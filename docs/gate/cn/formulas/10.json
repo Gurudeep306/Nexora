@@ -1,0 +1,42 @@
+[
+  {
+    "id": "slow-start-ack",
+    "name": "Slow start, per ACK",
+    "tex": "\\text{cwnd} = \\text{cwnd} + \\text{MSS}",
+    "when": "cwnd below ssthresh; for every ACK of new data",
+    "wrong": "per RTT: over a round trip the window doubles",
+    "lesson": "congestion-control",
+    "derive": "fig-grow",
+    "example": "ex-grow"
+  },
+  {
+    "id": "avoidance-ack",
+    "name": "Congestion avoidance, per ACK",
+    "tex": "\\text{cwnd} = \\text{cwnd} + \\dfrac{\\text{MSS}^2}{\\text{cwnd}}",
+    "when": "cwnd at or above ssthresh; a whole round adds one MSS",
+    "wrong": "one MSS per ACK: that is slow start",
+    "lesson": "congestion-control",
+    "derive": "fig-grow",
+    "example": "ex-grow"
+  },
+  {
+    "id": "slow-start-length",
+    "name": "Round trips of slow start",
+    "tex": "\\left\\lceil \\log_2 \\dfrac{\\text{ssthresh}}{\\text{MSS}} \\right\\rceil",
+    "when": "from 1 MSS to ssthresh, no loss, rwnd not smaller",
+    "wrong": "counting windows: that is one more",
+    "lesson": "congestion-control",
+    "derive": "fig-climb",
+    "example": "ex-climb"
+  },
+  {
+    "id": "slow-start-sum",
+    "name": "Segments sent in slow start",
+    "tex": "1 + 2 + \\dots + 2^{r-1} = 2^{r} - 1",
+    "when": "r rounds from one segment, ssthresh not reached",
+    "wrong": "2^r: one too many",
+    "lesson": "congestion-control",
+    "derive": "fig-ladder",
+    "example": "ex-ladder"
+  }
+]

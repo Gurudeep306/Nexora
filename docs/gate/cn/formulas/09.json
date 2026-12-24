@@ -80,7 +80,7 @@
     "example": "ex-udp-max"
   },
   {
-    "id": "internet-checksum",
+    "id": "udp-checksum",
     "name": "Internet checksum",
     "tex": "\\text{sum} + \\text{checksum} = \\text{FFFF}",
     "when": "one's complement sum of 16-bit words, carries brought round",
@@ -140,7 +140,7 @@
     "example": "ex-rwnd"
   },
   {
-    "id": "window-throughput",
+    "id": "tcp-window-throughput",
     "name": "Throughput of a window",
     "tex": "\\text{throughput} = \\min\\left(R,\\ \\dfrac{W}{\\text{RTT}}\\right)",
     "when": "no losses, W in bits",

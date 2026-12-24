@@ -1,0 +1,232 @@
+[
+  {
+    "id": "nx-cn-10-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A TCP sender has cwnd = 24 KB and rwnd = 10 KB. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "At most 10 KB may be on the way without an ACK."
+      },
+      {
+        "l": "B",
+        "t": "At the moment flow control limits the sender."
+      },
+      {
+        "l": "C",
+        "t": "A larger cwnd would make the transfer faster."
+      },
+      {
+        "l": "D",
+        "t": "rwnd was found by the sender through probing."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The smaller window counts: min(24, 10) = 10 KB, so (A).",
+      "The 10 KB come from the receiver, so flow control is the brake: (B).",
+      "(C) is false: cwnd is not the smaller one.",
+      "(D) is false: the receiver writes rwnd into each ACK. The sender probes for cwnd."
+    ],
+    "concept": "min(cwnd, rwnd); the smaller one names the brake.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Only the smaller window decides."
+      },
+      {
+        "answer": "D",
+        "why": "That describes cwnd."
+      }
+    ],
+    "blocks": [
+      "fig-narrow",
+      "ex-narrow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A TCP sender is in slow start with cwnd = 5 MSS and ssthresh = 64 MSS. Six new ACKs arrive, each for one segment. What is cwnd now, in MSS?",
+    "answer": 11,
+    "solution": [
+      "In slow start each ACK adds 1 MSS.",
+      "5 + 6 = 11."
+    ],
+    "concept": "Count the ACKs.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This doubles the window. Doubling belongs to a round of 5 ACKs, but 6 came."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "trick-per"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Every segment is acknowledged by itself, and nothing is lost. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In slow start cwnd grows by 1 MSS per ACK."
+      },
+      {
+        "l": "B",
+        "t": "In slow start cwnd grows by 1 MSS per RTT."
+      },
+      {
+        "l": "C",
+        "t": "In congestion avoidance cwnd grows by about 1 MSS per RTT."
+      },
+      {
+        "l": "D",
+        "t": "In congestion avoidance cwnd doubles per RTT."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) is the rule of slow start; per RTT this doubles the window, so (B) is false.",
+      "(C): w ACKs with 1/w each make one segment per RTT, so (D) is false."
+    ],
+    "concept": "Watch the unit: per ACK or per RTT.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "True per ACK, false per RTT, except for cwnd = 1."
+      },
+      {
+        "answer": "D",
+        "why": "Doubling belongs to slow start."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "trick-per"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP connection starts with cwnd = 1 MSS. MSS is 1 KB, ssthresh is 24 KB, and rwnd is 64 KB. Nothing is lost. What is cwnd in KB after 10 round trips?",
+    "answer": 29,
+    "solution": [
+      "1, 2, 4, 8, 16, 24: five round trips, the last doubling is cut off at 24.",
+      "Five more round trips add 1 KB each: 24 + 5 = 29."
+    ],
+    "concept": "Double up to ssthresh exactly, then add.",
+    "common_wrong": [
+      {
+        "answer": 37,
+        "why": "Here the doubling went on to 32 before it stopped."
+      },
+      {
+        "answer": 28,
+        "why": "This counts the first window as a round trip."
+      }
+    ],
+    "blocks": [
+      "fig-climb",
+      "ex-climb",
+      "trick-turning"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP sender starts with cwnd = 2 KB, which is one MSS. ssthresh is 16 KB, RTT is 30 ms, rwnd is large. After how many ms does cwnd reach 28 KB for the first time?",
+    "answer": 270,
+    "solution": [
+      "In MSS: start 1, ssthresh 8, target 14.",
+      "1 to 8 takes 3 RTTs, 8 to 14 takes 6 RTTs.",
+      "9 × 30 = 270 ms."
+    ],
+    "concept": "Turn KB into MSS first.",
+    "common_wrong": [
+      {
+        "answer": 450,
+        "why": "This adds 1 KB per RTT instead of 1 MSS = 2 KB."
+      },
+      {
+        "answer": 300,
+        "why": "This counts windows, not the round trips between them."
+      }
+    ],
+    "blocks": [
+      "fig-climb",
+      "ex-climb-time",
+      "trick-turning"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "TCP is in slow start from one segment, with a very large ssthresh and no loss. Segments are numbered from 1. In which round is segment 300 sent, if the first round is round 1?",
+    "answer": 9,
+    "solution": [
+      "256 ≤ 300 < 512, and 256 = 2⁸.",
+      "Eight round trips have passed, so it is round 9.",
+      "Check: after 8 rounds 2⁸ − 1 = 255 segments have left, after 9 rounds 511."
+    ],
+    "concept": "Round = exponent + 1.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "This is the number of RTTs before the round, not its number."
+      }
+    ],
+    "blocks": [
+      "fig-ladder",
+      "trick-power"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server sends a file of 100 segments. cwnd starts at 1 segment, ssthresh is 16 segments, nothing is lost. How many rounds are needed to send the whole file?",
+    "answer": 9,
+    "solution": [
+      "Slow start: 1 + 2 + 4 + 8 = 15 segments in 4 rounds.",
+      "Round 5 sends 16, then 17, 18, 19: totals 31, 48, 66, 85.",
+      "Round 9 may send 20; the last 15 segments fit."
+    ],
+    "concept": "Add up the windows, and watch for ssthresh.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "2⁷ − 1 = 127 would be enough if the doubling never stopped."
+      },
+      {
+        "answer": 8,
+        "why": "After 8 rounds 85 segments have left."
+      }
+    ],
+    "blocks": [
+      "fig-ladder",
+      "fig-climb"
+    ],
+    "source": "nexora"
+  }
+]

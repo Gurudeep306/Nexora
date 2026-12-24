@@ -3792,7 +3792,8 @@
       "pitfalls": [
         "Mixing up slow start (exponential) with congestion avoidance (linear)."
       ],
-      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1."
+      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1.",
+      "shortcut": "Per RTT the window doubles: 1, 2, 4, 8. That is exponential, whatever the name “slow” suggests.\n\n- **Works when:** the growth is seen over round trips.\n- **Fails when:** it is counted per ACK. Then it is +1 each time."
     },
     "cse-2008-cs-57": {
       "approach": "Count host bits from the mask: $255.255.248.0$ has 21 one-bits, leaving 11 host bits; subtract the all-zeros and all-ones addresses.",
