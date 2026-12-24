@@ -6,24 +6,45 @@
 
     const ruby: AtlasLanguage = {
       ready: true,
+      version: '3.4',
       line: 'Everything is an object, and code reads like English.',
+      docs: [{ label: 'Ruby documentation', href: 'https://docs.ruby-lang.org/en/3.4/' }],
       stops: {
         'pl-loops': { code: "3.times { |i| puts i }", out: '0\n1\n2', note: 'Blocks do the repeating; for is rare.' },
         'pl-bits': { none: 'What to write instead, when the idea is missing.' },
       },
     }
     export default ruby
+
+  Every program is run by the real compiler or interpreter, and has to print
+  exactly this: node scripts/languages/atlas/verify.mjs <language>. The rules
+  (lengths, every stop there) are in scripts/languages/atlas/shape.mjs.
 */
-export type AtlasStop =
-  | { code: string; /** What the program prints, exactly. */ out: string; /** One line: what is different here. */ note: string }
-  | { none: string }
+export interface AtlasProgram {
+  code: string
+  /** Other files the program needs, shown under it. */
+  files?: { name: string; code: string }[]
+  /** What is typed in while it runs. */
+  in?: string
+  /** What the program prints, exactly. "…" stands for a part that changes with every run. */
+  out?: string
+  /** The real error message, when the program is meant to stop with one. */
+  err?: string
+  /** One line: what is different here. */
+  note: string
+}
+export type AtlasStop = AtlasProgram | { none: string }
 
 export interface AtlasLanguage {
   /** Every program on the page has been run by the language's real compiler or interpreter. */
   ready: boolean
+  /** The version that ran them; the check reads it from the compiler. */
+  version: string
   /** One line on the language. */
   line: string
-  /** Topic id → the stop in this language; a stop left out isn't shown. */
+  /** The official documents the page was checked against. */
+  docs: { label: string; href: string }[]
+  /** Topic id → the stop in this language; a published page has every stop of the path. */
   stops: Record<string, AtlasStop>
 }
 
