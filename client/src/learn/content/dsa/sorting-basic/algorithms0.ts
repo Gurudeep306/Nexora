@@ -56,6 +56,7 @@ return 0;                                  // @none`,
       if (n < 2) throw new Error('Give at least two numbers.')
       const A = t.array('a', a, { label: 'in the order they arrived' })
       const m = t.meter('cmp', 'comparisons')
+      m.role = 'dim'
       for (let i = 0; i < n - 1; i++) {
         A.clear()
         for (let d = 0; d < i; d++) A.role(d, 'dim')

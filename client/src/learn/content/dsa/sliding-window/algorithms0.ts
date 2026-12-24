@@ -8,7 +8,7 @@ export const swOverlap: Algorithm = {
   id: 'sw-overlap',
   title: 'Every three-day block, one row each',
   blurb: 'Each row is one block of k days. The block below it shares all its days but two: one that left and one that came in.',
-  legend: { new: 'comes in', removed: 'has left', window: 'shared with the block above', done: 'finished row' },
+  legend: { new: 'comes in', removed: 'has left', done: 'already in the total' },
   inputs: [
     { name: 'arr', label: 'Rain each day (mm)', type: 'array', default: '4 0 7 2 9 1 3', maxLen: 8 },
     { name: 'k', label: 'Days in a block', type: 'number', default: '3', min: 2, max: 5 },
@@ -70,11 +70,13 @@ for (int r = k; r < n; r++) {
         colLabels: [...Array.from({ length: n }, (_, i) => `day ${i}`), 'total'],
       })
       const slow = t.meter('slow', 'numbers added, every block from scratch')
+      slow.role = 'dim'
       const fast = t.meter('fast', 'numbers added or taken away, sliding')
+      fast.role = 'done'
       let sum = 0
       for (let c = 0; c < K; c++) {
         G.set(0, c, a[c])
-        G.role(0, c, 'new')
+        G.role(0, c, 'done')
         sum += a[c]
       }
       G.set(0, n, sum)
@@ -86,7 +88,7 @@ for (int r = k; r < n; r++) {
         G.clear()
         for (let c = w; c < r; c++) {
           G.set(w, c, a[c])
-          G.role(w, c, 'window')
+          G.role(w, c, 'done')
         }
         G.set(w, r, a[r])
         G.role(w, r, 'new')

@@ -91,6 +91,7 @@ return -1;                                      // @absent`,
       const n = WORDS.length
       const A = t.array('pages', WORDS, { label: 'one word per page, in order' })
       const slow = t.meter('slow', 'pages read in order')
+      slow.role = 'dim'
       for (let i = 0; i < n; i++) {
         slow.add()
         const hit = WORDS[i] === w
@@ -105,6 +106,7 @@ return -1;                                      // @absent`,
       A.ptr('lo', lo).ptr('hi', hi)
       t.step('again', 'Close the book and start again. This time use what a dictionary offers: the words are in order.', { lo, hi })
       const fast = t.meter('fast', 'pages opened in the middle')
+      fast.role = 'done'
       while (lo <= hi) {
         const mid = Math.floor((lo + hi) / 2)
         fast.add()

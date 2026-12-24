@@ -9,7 +9,7 @@ export const preMilestones: Algorithm = {
   id: 'pre-milestones',
   title: 'Kilometre stones: the distance between two towns',
   blurb: 'Each trip is measured twice: by adding the roads on the way, and by subtracting two stones.',
-  legend: { active: 'road being added', compare: 'the stones read', write: 'new stone', found: 'the trip' },
+  legend: { active: 'road being added', compare: 'road or stones read', write: 'new stone', found: 'the trip' },
   inputs: [
     { name: 'roads', label: 'Roads between neighbouring towns (km)', type: 'array', default: '40 25 60 15 30 50 20', maxLen: 8 },
     { name: 'trips', label: 'Trips "from to; from to"', type: 'string', default: '1 5; 0 4; 2 7' },
@@ -86,12 +86,14 @@ for (int q = 0; q < trips; q++) {
       t.step('start', `Town 0 is the start of the highway, so its stone says 0. The ${n} roads lead to ${n} more towns.`)
       a.forEach((km, i) => {
         st.push(st[i] + km)
-        R.clear().role(i, 'active')
+        R.clear().role(i, 'compare')
         S.clear().role(i + 1, 'write').set(i + 1, st[i + 1])
         t.step('stone', `Drive road ${i}: ${st[i]} + ${km} = ${st[i + 1]}. Town ${i + 1} gets the stone ${st[i + 1]}.`, { town: i + 1 })
       })
       const slow = t.meter('slow', 'roads added, the slow way')
+      slow.role = 'dim'
       const fast = t.meter('fast', 'stones read, the fast way')
+      fast.role = 'done'
       for (const [f, g] of ts) {
         S.clear()
         let sum = 0

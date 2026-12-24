@@ -81,6 +81,7 @@ for (int j = 0; j < cnt[s]; j++)
       if (ps.some((p) => !Number.isInteger(p) || p < 0 || p > 9999)) throw new Error('Use numbers from 0 to 9999.')
       const A = t.array('heap', ps, { label: 'the heap of parcels' })
       const slow = t.meter('slow', 'parcels checked in the heap')
+      slow.role = 'dim'
       let at = -1
       for (let i = 0; i < ps.length; i++) {
         slow.add()
@@ -110,6 +111,7 @@ for (int j = 0; j < cnt[s]; j++)
       H.role(s, null, 'compare')
       t.step('shelf', `You ask for ${x}. It ends in ${s}, so walk straight to shelf ${s}.`, { mine: x, shelf: s })
       const fast = t.meter('fast', 'parcels checked on the shelf')
+      fast.role = 'done'
       const box = H.buckets[s]
       for (let j = 0; j < box.length; j++) {
         fast.add()

@@ -87,6 +87,7 @@ return 0;                                  // @none`,
         { label: 'row price + column price', rowLabels: a.map(String), colLabels: a.map(String) },
       )
       const seen = t.meter('seen', `pairs looked at, out of ${(n * (n - 1)) / 2}`)
+      seen.role = 'done'
       let lo = 0
       let hi = n - 1
       t.step('start', `Every pair is one cell: ${(n * (n - 1)) / 2} of them. Prices grow to the right and downwards, so the sums do too. Start at the top right.`, { lo: a[lo], hi: a[hi], voucher: T })
