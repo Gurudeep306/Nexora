@@ -20,38 +20,62 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a bank manager with a fixed cash reserve and a queue of customers who each declared, when they opened their account, the maximum loan they might ever ask for. Some customers already hold loans; some are asking for more right now. The manager must decide every request on the spot — and she can stay safe with one simple rule: **only grant a loan if, after granting it, she can still find an order in which every customer can repay in full**. If no such order exists, the request waits, even if the cash is physically in the drawer. That rule is the **Banker's algorithm**, and the order itself is called a **safe sequence**. This lesson builds the whole machinery — the four tables, the safety algorithm, the request algorithm, deadlock detection when avoidance was not used, and recovery — and walks every GATE numeric question through its tables.
+A small bank has 10 lakh in its safe. Three builders have each been promised a loan, paid out in parts as their houses grow. A builder who gets the full amount finishes the house, sells it and pays everything back. A builder who gets stuck halfway pays back nothing.
+
+7 lakh are out already, and 3 lakh are left in the safe. Now one of them asks for 3 lakh. Should the banker say yes? The money is there. But that is the wrong question. The right one is: **if I say yes, can everybody still finish?**
+
+:::why{#why-bankers}
+- **The problem:** we want to give out resources freely, but never get into a jam.
+- **The obvious way:** if the resource is there, hand it over.
+- **Where it hurts:** soon everybody has a part, nobody has enough, and the safe is empty. Nobody finishes, so nobody pays back.
+- **The idea:** ask everyone in advance for their **maximum**. Before each yes, play it through on paper: is there still an order in which all can finish? If not, let them wait, even if the money is there.
+:::
+
+:::viz{#story-bank-viz spec="os-story-bank" mode="animate"}
+:::
+
+:::terms{#terms-bankers}
+- **Allocation:** what each process has now.
+- **Max:** the most it may ever ask for, stated at the start.
+- **Need:** what it may still ask for: Max − Allocation.
+- **Available:** what is free now.
+- **Safe sequence:** an order in which every process can finish, one after another.
+- **Safe state:** a state for which such an order exists.
+:::
+
+:::world{#world-bankers}
+- **Real banks:** they keep a reserve, so that promises to customers can still be met.
+- **Embedded systems:** where the set of tasks and their needs are known in advance, a check like this can be made.
+- **Not in Linux or Windows:** programs do not know their maximum, and the check at every request would cost too much. But the *question* it asks, "can everyone still finish?", is used to **find** deadlocks too.
+:::
+
+**The path.** The four tables, then the idea of a safe order, then the check itself row by row. After that: what to do with a request, how to find a deadlock that already exists, and how to get out of it. GATE asks for numbers here, so every table is worked through.
 
 ## Where this fits
 
-The previous lesson (the deadlock lesson of this chapter) gave the four necessary conditions and the resource-allocation graphs. This lesson is what an operating system **does** about them: avoidance (never enter an unsafe state) and, when avoidance is not used, detection and recovery. The next lesson covers prevention (breaking a condition by policy). Everything here assumes the vocabulary of processes, resources and instances from that lesson.
-
-:::table{#radar title="GATE radar: the Banker's algorithm and deadlock detection" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 13 (1994 ×2, 1996, 2005, 2006, 2007, 2014, 2017, 2018, 2019, 2022, 2025, 2026) |
-| Marks | 1 one-mark MSQ (2022); 2-mark questions: 8 MCQ, 1 MSQ, 1 NAT-pattern DESC pair (1994), 1 five-mark DESC (1996) |
-| Pattern 1 | Run the safety algorithm on a given Allocation/Max/Available: 1996, 2017, 2018 |
-| Pattern 2 | Grant or refuse a specific request (REQ1/REQ2 style): 1996 (b), 2014 |
-| Pattern 3 | Which process finishes last, or which state description is right: 2007, 2017 |
-| Pattern 4 | Single-resource formulas: Σ sᵢ < m + n (2005), x_p + x_q conditions (2006, 2019) |
-| Pattern 5 | RAG / wait-for graph reasoning and aborts: 1994 ×2, 2022, 2025, 2026 |
-| What examiners test | Need = Max − Allocation; the pretend-grant-then-safety test; unsafe ≠ deadlocked; a cycle is deadlock only for single-instance resources; the cheapest-victim choice in recovery |
-:::
+- **You can already:** name the four conditions for a deadlock, and read a graph of who holds and who wants.
+- **What is still missing:** what an operating system can **do**.
+- **What you get here:** avoidance (never step into a dangerous state), and detection with recovery, for when nobody took care.
+- **What comes next:** prevention, where a simple rule makes the jam impossible from the start.
 
 ## The four tables of a Banker's state
 
 :::intuition{#bank-ledger title="The bank's ledger" depth="standard"}
-A bank never tracks "how much cash exists" alone. Its ledger has, for every customer, how much they have **borrowed** (Allocation), the **maximum** they declared (Max), and one line for the cash **still in the drawer** (Available). From the first two it can always compute how much more a customer could still ask for: **Need = Max − Allocation**. The Banker's algorithm keeps exactly these tables for the whole system, one column per resource type.
+What must the banker write down? For every builder:
+
+- how much they **have** already (Allocation);
+- how much they may want in **all** (Max).
+
+And one line for what is **left in the safe** (Available). Everything else can be worked out: what they may still ask for is Max − Allocation, the **Need**. With several kinds of resources, each number becomes a row with one column per kind.
 :::
 
 :::definition{#four-tables term="The four data structures of the Banker's algorithm" depth="standard"}
-For a system with $n$ processes $P_0 \\dots P_{n-1}$ and $m$ resource types $R_0 \\dots R_{m-1}$:
+For a system with $n$ processes $P_0 \dots P_{n-1}$ and $m$ resource types $R_0 \dots R_{m-1}$:
 
-- **Allocation** — an $n \\times m$ matrix; Allocation[$i$][$j$] = instances of $R_j$ currently held by $P_i$.
-- **Max** — an $n \\times m$ matrix; Max[$i$][$j$] = the **maximum** instances of $R_j$ that $P_i$ will ever declare it needs. Each process must announce its row of Max before it runs (in GATE questions the table is simply given).
+- **Allocation** — an $n \times m$ matrix; Allocation[$i$][$j$] = instances of $R_j$ currently held by $P_i$.
+- **Max** — an $n \times m$ matrix; Max[$i$][$j$] = the **maximum** instances of $R_j$ that $P_i$ will ever declare it needs. Each process must announce its row of Max before it runs (in GATE questions the table is simply given).
 - **Available** — a vector of length $m$; Available[$j$] = instances of $R_j$ currently free = total[$j$] − Σᵢ Allocation[$i$][$j$].
-- **Need** — an $n \\times m$ matrix, **never stored**: Need[$i$][$j$] = Max[$i$][$j$] − Allocation[$i$][$j$], computed on demand.
+- **Need** — an $n \times m$ matrix, **never stored**: Need[$i$][$j$] = Max[$i$][$j$] − Allocation[$i$][$j$], computed on demand.
 :::
 
 We use one running example all through this lesson: five processes P0–P4 and three resource types A, B, C with 10, 6 and 8 instances in total.
@@ -145,11 +169,19 @@ Need = (−1, 1) is impossible; the kernel rejects the Max declaration as invali
 ## Safe states and safe sequences
 
 :::intuition{#safe-analogy title="The repayment order" depth="standard"}
-Back at the bank: the manager is **safe** if she can point to an order of customers in which each one can repay everything it owes, one after another, using only the cash that will be in the drawer at that moment (its own repayments plus what earlier customers returned). If such an order exists, she can honour every loan eventually. If not, some customer might one day be unable to repay — the system is **unsafe**, and a deadlock may follow (not necessarily immediately).
+Now play it through on paper. Ask: "with the money in the safe, whose house can I finish *completely*?" That builder finishes and pays back *everything*. Now there is more in the safe. Ask again.
+
+- If you get to the end of the list, the state is **safe**. You know one way in which all goes well.
+- If you get stuck, it is **unsafe**. Things may still go well by luck, but you cannot promise it.
 :::
 
 :::definition{#safe-state term="Safe state and safe sequence" depth="standard"}
-A state is **safe** if there exists a sequence $\\langle P_{i_1}, P_{i_2}, \\dots, P_{i_n} \\rangle$ of **all** processes such that, for each $P_{i_k}$, the resources it can **still request** to complete (its Need) can be satisfied by the currently Available resources **plus** the resources held by all processes earlier in the sequence (they are assumed to finish and release). Such a sequence is a **safe sequence**. A state with at least one safe sequence is safe; otherwise it is **unsafe**.
+A state is **safe** if there is a sequence $\langle P_{i_1}, P_{i_2}, \dots, P_{i_n} \rangle$ of **all** processes such that each one's Need fits into
+
+- what is Available now, **plus**
+- everything held by the processes earlier in the sequence, because they finish and give it back.
+
+Such a sequence is a **safe sequence**. If there is none, the state is **unsafe**.
 :::
 
 :::theorem{#safe-implies-no-deadlock name="A safe state can never deadlock" depth="standard"}
@@ -157,7 +189,7 @@ If a system is in a safe state, it is impossible for it to reach a deadlock, no 
 :::
 
 :::proof{#safe-implies-no-deadlock-proof of="safe-implies-no-deadlock" depth="standard"}
-Take a safe sequence $\\langle P_{i_1}, \\dots, P_{i_n} \\rangle$. Claim: the processes can run to completion in that order. By definition, $P_{i_1}$'s Need fits in the current Available, so $P_{i_1}$ can get everything it needs, finish, and release all its held resources. Then Available grows by Allocation[$i_1$], and by the definition of the safe sequence $P_{i_2}$'s Need now fits; it finishes and releases. Inductively every process in the sequence finishes. Since all processes finish, no deadlock occurred. (Requests are always ≤ Need ≤ Max, so no process ever asks for more than the sequence accounts for.)
+Take a safe sequence $\langle P_{i_1}, \dots, P_{i_n} \rangle$. Claim: the processes can run to completion in that order. By definition, $P_{i_1}$'s Need fits in the current Available, so $P_{i_1}$ can get everything it needs, finish, and release all its held resources. Then Available grows by Allocation[$i_1$], and by the definition of the safe sequence $P_{i_2}$'s Need now fits; it finishes and releases. Inductively every process in the sequence finishes. Since all processes finish, no deadlock occurred. (Requests are always ≤ Need ≤ Max, so no process ever asks for more than the sequence accounts for.)
 :::
 
 The converse is false: an **unsafe** state does not mean deadlock right now — it means deadlock is *possible* for some future request pattern. This distinction is tested directly (GATE 2017, 2022).
@@ -250,7 +282,11 @@ Run it on the running example. Available is (4,1,3); only P3's Need (3,1,2) fits
 :::
 
 :::trick{#safety-trick title="Shortcut: scan in any order, the verdict does not change" depth="standard"}
-The safety algorithm may pick **any** fitting process at each pass — different picks give different safe sequences, but if one pick order gets stuck, every order gets stuck at the same state (the set of finished processes only grows). So in an exam, scan the table in whatever order is fastest and stop at the first process whose Need ≤ Work; you do not need to try all orders. *Worked use:* in the running example, pass 1 finds only P3 fits (4,1,3); after P3, three processes fit and any of them works — all orders end safe, e.g. P3 → P0 → P1 → P2 → P4.
+At each pass you may pick **any** process that fits. Different picks give different safe sequences, but never a different verdict: a pick only gives resources back, so it can never spoil anything for the others.
+
+So scan the table in whatever order is fastest, and take the first process with Need ≤ Work. You never have to go back.
+
+*Worked use:* in the running example, pass 1 finds that only P3 fits (4,1,3). After P3, three processes fit, and any of them works, for example P3 → P0 → P1 → P2 → P4.
 :::
 
 **Why it matters in GATE:** GATE 1996, 2017 and 2018 are exactly this scan. *Common mistake:* comparing Need to Available only once instead of updating Work after each pick; or forgetting that a finished process releases its **Allocation**, not its Need.
@@ -338,7 +374,13 @@ All orders that keep each next Need ≤ Work are valid; counting them (by code, 
 ## The resource-request algorithm
 
 :::intuition{#request-analogy title="The loan officer's three checks" depth="standard"}
-A customer asks for more money. The officer first checks the account agreement (did they declare enough room? — Request ≤ Need), then checks the drawer (is the cash there? — Request ≤ Available). If both pass, she does not hand over the cash yet: she **pretends** to grant it, re-runs the safety check on the imagined new ledger, and only then commits. If the imagined state is unsafe, the customer waits — even though the drawer currently has the cash.
+A builder asks for more. The banker makes three checks, in this order:
+
+1. **Was it agreed?** Request ≤ Need. If not, it is a mistake: more than the stated maximum.
+2. **Is it there?** Request ≤ Available. If not, the builder waits.
+3. **Will it end well?** The banker *pretends* to have paid, writes the new tables in pencil, and does the safety check on them.
+
+Only if the pencilled state is safe does the money go out. Otherwise the pencil marks are rubbed out and the builder waits, although the money is in the safe.
 :::
 
 :::definition{#request-algo term="The resource-request algorithm (Banker's)" depth="standard"}
@@ -453,11 +495,21 @@ Only P0's request may be permitted (GATE 2014 pattern).
 ## Deadlock detection: when avoidance was not used
 
 :::intuition{#detection-analogy title="The audit" depth="standard"}
-If the bank never used the safe-sequence rule, it may already be stuck. An auditor then walks the ledger with a different question: **given only what each customer is asking for right now** (not their declared maximum), can anyone complete? Whoever can, is assumed to finish and return everything; repeat. Anyone left at the end is deadlocked. That is the detection algorithm — it needs no Max, only current requests.
+Most systems do not check in advance. Then a jam may already be there. How do you find it? Ask a slightly different question: not "how much *could* each still want?", but "what is each one **asking for right now**?"
+
+- Whoever can get that is assumed to finish and give everything back. Repeat.
+- Those who are left at the end are stuck.
+
+No stated maximum is needed, only the current requests.
 :::
 
 :::definition{#detection-algo term="The deadlock-detection algorithm (multiple instances)" depth="standard"}
-Let Work = Available and Finish[$i$] = false. Repeat: find $i$ with Finish[$i$] = false and Request[$i$] ≤ Work (Request = the process's **current outstanding** request, which is ≤ Need); if found, set Work += Allocation[$i$], Finish[$i$] = true. If no such $i$ exists, stop: every process with Finish[$i$] = false is **deadlocked**. (If requests equal Needs, this is the same scan as the safety algorithm; the deadlocked set is the unfinished set.)
+1. Set Work = Available and Finish[$i$] = false for all. (A process that holds nothing can be marked true at once.)
+2. Find an $i$ with Finish[$i$] = false and Request[$i$] ≤ Work. Request is what the process asks for **now**.
+3. If there is one: Work += Allocation[$i$], Finish[$i$] = true. Go back to step 2.
+4. If there is none, stop. Every process with Finish[$i$] = false is **deadlocked**.
+
+It is the scan of the safety algorithm, with Request in the place of Need.
 :::
 
 :::viz{#detect-viz spec="os-bankers-algorithm-detect" mode="animate" depth="standard"}
@@ -492,7 +544,10 @@ Every process finishes in the reduction.
 ::::
 
 :::definition{#waitfor-cycle term="Cycles and deadlock: instance count decides" depth="standard"}
-In a **resource-allocation graph**, an assignment edge goes resource → process; a request (claim) edge goes process → resource. Reduce the graph to a **wait-for graph** (P → Q if P requests a resource all of whose instances Q holds and none are free). If every resource type has **exactly one instance**, a cycle in the wait-for graph is equivalent to deadlock. With **multiple instances**, a cycle is necessary but **not sufficient** — the reduction above (who can actually run now) is the correct test.
+In a **resource-allocation graph**, an assignment edge goes resource → process, and a request edge goes process → resource. The **wait-for graph** leaves out the resources: P → Q if P waits for something that Q holds.
+
+- **Exactly one instance of each type:** a cycle means a deadlock, and a deadlock means a cycle.
+- **Several instances:** a cycle is necessary but **not sufficient**. The scan above (who can really run now?) is the correct test.
 :::
 
 :::note{#detection-vs-safety title="Detection vs avoidance — and why it matters in GATE" depth="quick"}
@@ -568,7 +623,11 @@ Edges A → B and B → A; with free R 0 and S 0 the reduction is stuck at once,
 ### Resource-allocation graphs, walked
 
 :::definition{#rag-reduce term="Reducing a RAG with multiple instances" depth="standard"}
-Given a resource-allocation graph: compute free instances per resource (total − assigned). Then repeatedly: if a process's claims can **all** be met from the free instances, let it run to completion and release its assignments. If all processes reduce this way, the system is not deadlocked and the reduction order is a safe sequence. If some processes can never run, they are deadlocked.
+1. For each resource, work out what is free: total − assigned.
+2. Find a process whose requests can **all** be met from that. Let it run to its end and give back what it holds.
+3. Repeat.
+
+If all processes disappear in this way, there is no deadlock, and the order shows how they finish. Those that can never run are deadlocked.
 :::
 
 :::definition{#rag-edges term="Edge directions in a RAG" depth="standard"}
@@ -597,7 +656,13 @@ Not deadlocked; safe sequence **B → A**. (In the wait-for graph A → B exists
 ## Recovery from deadlock
 
 :::intuition{#recovery-analogy title="Releasing the knot" depth="standard"}
-Once detection confirms a deadlock, the knot must be cut. Cutting means taking resources away from some process: either **kill** it (termination — it loses everything and may restart), **snatch** some of its resources (preemption — they are given to others; the victim may have to redo work), or **roll it back** to an earlier checkpoint where it held fewer resources. Each cut costs work; the kernel picks the cheapest victim.
+You have found a jam. It will not go away by itself. Something must be taken from somebody, in one of three ways:
+
+- **Kill** a process. It loses its work, and all it held is free.
+- **Take away** some of its resources and give them to others.
+- **Roll it back** to an earlier saved point, where it held less.
+
+Every way costs work. So the kernel looks for the victim that costs least.
 :::
 
 :::definition{#recovery term="The three recovery routes" depth="standard"}
@@ -676,30 +741,34 @@ Aborting P1 alone does not suffice (P2↔P4 survives); aborting P2 alone does (G
 ## Single-resource shortcuts
 
 :::intuition{#single-res-analogy title="One currency, many purses" depth="standard"}
-When there is only **one** resource type, the tables collapse to numbers, and the safety question becomes simple arithmetic on sums. GATE asks these as quick MCQs (2005, 2006, 2019) — they are the same idea with different letters.
+With only **one** kind of resource, every row is a single number, and the safety check is simple arithmetic. GATE likes this as a quick question (2005, 2006, 2019). The letters change, the idea does not.
 :::
 
 :::derivation{#min-units of="four-tables" depth="standard"}
-$n$ processes share $m$ identical units; process $i$'s peak demand is $s_i$. The worst deadlock scenario is every process holding $s_i - 1$ units and asking for its last one, with nothing free. That is avoidable iff $\\sum_i (s_i - 1) < m$, i.e.
+$n$ processes share $m$ identical units; process $i$'s peak demand is $s_i$. The worst deadlock scenario is every process holding $s_i - 1$ units and asking for its last one, with nothing free. That is avoidable iff $\sum_i (s_i - 1) < m$, i.e.
 
-$$ m \\ge \\sum_i (s_i - 1) + 1 \\quad\\Longleftrightarrow\\quad \\sum_i s_i < m + n. $$
+$$ m \ge \sum_i (s_i - 1) + 1 \quad\Longleftrightarrow\quad \sum_i s_i < m + n. $$
 
-So the **minimum** total that guarantees deadlock freedom is $m_{min} = \\sum_i (s_i-1) + 1$, and the **maximum** number of processes each needing at most $k$ units is $n_{max} = \\lfloor (m-1)/(k-1) \\rfloor$ for $k > 1$. A deadlock is *possible* exactly when $n(k-1) \\ge m$.
+So the **minimum** total that guarantees deadlock freedom is $m_{min} = \sum_i (s_i-1) + 1$, and the **maximum** number of processes each needing at most $k$ units is $n_{max} = \lfloor (m-1)/(k-1) \rfloor$ for $k > 1$. A deadlock is *possible* exactly when $n(k-1) \ge m$.
 :::
 
 :::derivation{#sum-sufficient of="min-units" depth="standard"}
-GATE 2005's sufficient condition $\\sum_i s_i < m + n$ is the same inequality rearranged: it says even in the worst case (each process short by exactly one unit) at least one unit is still free, so someone can always complete. It is **sufficient**, not necessary.
+GATE 2005's sufficient condition $\sum_i s_i < m + n$ is the same inequality rearranged: it says even in the worst case (each process short by exactly one unit) at least one unit is still free, so someone can always complete. It is **sufficient**, not necessary.
 :::
 
 :::derivation{#xpxq of="min-units" depth="standard"}
-All $m$ units are held; processes $p$ and $q$ need nothing more (their remaining request is 0) and hold $x_p$ and $x_q$. They can finish and release $x_p + x_q$. After that, the system is safe iff at least one other process's remaining need $y_k$ fits: **safe ⟺ $x_p + x_q \\ge \\min_k y_k$**; and **no other process can complete** iff $x_p + x_q < \\min_k y_k$ (GATE 2019). A condition with $\\max_k y_k$ (GATE 2006's key) is stronger — sufficient for everyone to finish one by one, which is why it appears as the "guarantee" option.
+All $m$ units are held. Processes $p$ and $q$ need nothing more, so they can finish and give back $x_p + x_q$. What then?
+
+- The next process can finish if its remaining need $y_k$ fits. So **at least one** can go on exactly when $x_p + x_q \ge \min_k y_k$.
+- **No other process can complete** exactly when $x_p + x_q < \min_k y_k$ (GATE 2019).
+- If $x_p + x_q \ge \max_k y_k$ (GATE 2006's key), **every** other process fits, so all can surely finish. This is stronger than needed: it is sufficient for safety, not necessary.
 :::
 
 ::::example{#ex-min-units level="easy" title="Minimum units to be deadlock-free" depth="quick"}
 Five processes each may need at most 2 units of one resource type, and can request one at a time. What is the minimum number of units that guarantees no deadlock?
 
 :::step{why="Worst case: each of the 5 holds 1 and asks for 1 more; that deadlocks iff all m units are held, i.e. m = 5."}
-$m_{min} = \\sum (s_i - 1) + 1 = 5 \\times 1 + 1 = 6$.
+$m_{min} = \sum (s_i - 1) + 1 = 5 \times 1 + 1 = 6$.
 :::
 
 :::answer
@@ -711,7 +780,7 @@ $m_{min} = \\sum (s_i - 1) + 1 = 5 \\times 1 + 1 = 6$.
 There are 10 tape drives; each process may need up to 3. What is the largest number of processes that is guaranteed deadlock-free?
 
 :::step{why="n(k−1) < m must hold: n × 2 < 10."}
-$n_{max} = \\lfloor (10-1)/2 \\rfloor = 4$.
+$n_{max} = \lfloor (10-1)/2 \rfloor = 4$.
 :::
 
 :::answer
@@ -739,7 +808,7 @@ Condition B-style: x_p + x_q ≥ max y_k.
 :::
 
 :::answer
-$x_p + x_q \\ge \\max_k y_k$ (here 5 ≥ 5) guarantees every remaining process can finish one by one. (The precise safety threshold is ≥ min y_k = 3; the max-version is the sufficient "guarantee" the options ask for.)
+$x_p + x_q \ge \max_k y_k$ (here 5 ≥ 5) guarantees every remaining process can finish one by one. (The precise safety threshold is ≥ min y_k = 3; the max-version is the sufficient "guarantee" the options ask for.)
 :::
 ::::
 
@@ -747,11 +816,11 @@ $x_p + x_q \\ge \\max_k y_k$ (here 5 ≥ 5) guarantees every remaining process c
 All units are held; p and q need nothing more and hold x_p = 1, x_q = 1. The other processes' remaining requests are y = (3, 4, 5). Which condition guarantees that no process apart from p and q can complete?
 
 :::step{why="After p and q finish, 2 units are free — below every remaining need (min y = 3), so no other process can ever get what it asks for."}
-$x_p + x_q = 2 < \\min_k y_k = 3$.
+$x_p + x_q = 2 < \min_k y_k = 3$.
 :::
 
 :::answer
-$x_p + x_q < \\min_k y_k$ — only p and q can complete; the rest are stuck (option A in GATE 2019).
+$x_p + x_q < \min_k y_k$ — only p and q can complete; the rest are stuck (option A in GATE 2019).
 :::
 ::::
 
@@ -915,6 +984,19 @@ Work is a copy of Available so a failed safety scan can be discarded without tou
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: the Banker's algorithm and deadlock detection" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 13 (1994 ×2, 1996, 2005, 2006, 2007, 2014, 2017, 2018, 2019, 2022, 2025, 2026) |
+| Marks | 1 one-mark MSQ (2022); 2-mark questions: 8 MCQ, 1 MSQ, 1 NAT-pattern DESC pair (1994), 1 five-mark DESC (1996) |
+| Pattern 1 | Run the safety algorithm on a given Allocation/Max/Available: 1996, 2017, 2018 |
+| Pattern 2 | Grant or refuse a specific request (REQ1/REQ2 style): 1996 (b), 2014 |
+| Pattern 3 | Which process finishes last, or which state description is right: 2007, 2017 |
+| Pattern 4 | Single-resource formulas: Σ sᵢ < m + n (2005), x_p + x_q conditions (2006, 2019) |
+| Pattern 5 | RAG / wait-for graph reasoning and aborts: 1994 ×2, 2022, 2025, 2026 |
+| What examiners test | Need = Max − Allocation; the pretend-grant-then-safety test; unsafe ≠ deadlocked; a cycle is deadlock only for single-instance resources; the cheapest-victim choice in recovery |
+:::
 
 Each question below says what it tests and which section to revise; every numeric or trace question has its own animated walkthrough right before it.
 
@@ -1195,7 +1277,7 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - **Request algorithm:** Request > Need ⇒ error; Request > Available ⇒ wait; else pretend-grant and run safety — grant only if the trial state is safe, else roll back and wait.
 - **Detection** (no Max needed) uses current requests: same scan; the unfinished set at the end is the **deadlocked** set. In a wait-for graph, a cycle ⇔ deadlock only when every resource has one instance.
 - **Recovery:** terminate (abort, cheapest victim first), preempt (snatch resources, watch starvation), or roll back to a checkpoint.
-- Single resource type: deadlock-free guaranteed iff $\\sum (s_i - 1) < m$, i.e. $\\sum s_i < m + n$; $n_{max} = \\lfloor (m-1)/(k-1) \\rfloor$; with all units held and p, q free to finish, safe ⟺ $x_p + x_q \\ge \\min y_k$.
+- Single resource type: deadlock-free guaranteed iff $\sum (s_i - 1) < m$, i.e. $\sum s_i < m + n$; $n_{max} = \lfloor (m-1)/(k-1) \rfloor$; with all units held and p, q free to finish, safe ⟺ $x_p + x_q \ge \min y_k$.
 :::
 
 ## Common mistakes

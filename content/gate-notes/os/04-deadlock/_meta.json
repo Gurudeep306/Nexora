@@ -1,4 +1,5 @@
 {
+  "flow": true,
   "title": "Deadlock",
   "summary": "The four conditions and resource-allocation graphs, the Banker's algorithm and deadlock detection, and prevention and avoidance."
 }

@@ -177,11 +177,11 @@ A device needs 7 ms to get ready. The CPU polls every 0.3 ms and each poll costs
 happen, and how much CPU time is wasted on polls that find "not ready"?
 
 :::step{why="The number of polls is the wait divided by the interval, rounded UP — 7/0.3 = 23.33, so 24 polls."}
-$\\lceil 7 / 0.3 \\rceil = 24$ polls.
+$\lceil 7 / 0.3 \rceil = 24$ polls.
 :::
 
 :::step{why="Only the last poll finds the device ready; the other 23 are pure overhead."}
-$23 \\times 40\\ \\mu s = 920\\ \\mu s$ wasted.
+$23 \times 40\ \mu s = 920\ \mu s$ wasted.
 :::
 
 :::answer
@@ -196,11 +196,11 @@ interrupts the CPU runs one 1 ms ISR at the end. How much CPU time does each tec
 one request, and what could the CPU do with the difference?
 
 :::step{why="Polling: the CPU is busy for the whole wait."}
-$40\\ \\text{ms} = 40000\\ \\mu s$ of CPU.
+$40\ \text{ms} = 40000\ \mu s$ of CPU.
 :::
 
 :::step{why="Interrupt-driven: only the ISR runs on the CPU."}
-$1\\ \\text{ms} = 1000\\ \\mu s$ of CPU.
+$1\ \text{ms} = 1000\ \mu s$ of CPU.
 :::
 
 :::answer
@@ -289,11 +289,11 @@ A device transfers 4 KB blocks. Memory copy costs 0.2 µs per byte and the inter
 Compare the CPU time for one block when the ISR moves bytes one at a time vs one interrupt per block.
 
 :::step{why="Byte-wise: every byte pays the interrupt overhead plus the memory copy."}
-$4096 \\times (0.2 + 0.5) = 4096 \\times 0.7 = 2867.2\\ \\mu s$.
+$4096 \times (0.2 + 0.5) = 4096 \times 0.7 = 2867.2\ \mu s$.
 :::
 
 :::step{why="Block-wise: the memory copy is still per byte, but the 0.5 µs overhead is paid ONCE."}
-$4096 \\times 0.2 + 0.5 = 819.2 + 0.5 = 819.7\\ \\mu s$.
+$4096 \times 0.2 + 0.5 = 819.2 + 0.5 = 819.7\ \mu s$.
 :::
 
 :::answer
@@ -307,11 +307,11 @@ A disk spins at 7200 rpm with 32 sectors of 512 B per track. Memory time is 0.1 
 overhead 0.3 µs. If the transfer is byte-wise interrupt-driven, what percentage of the time is the CPU busy?
 
 :::step{why="Revolution: 60000/7200 = 8.333 ms; sector: 8.333/32 = 0.2604 ms = 260.4 µs; byte: 260.4/512 ≈ 0.5086 µs."}
-$b \\approx 0.5086\\ \\mu s$.
+$b \approx 0.5086\ \mu s$.
 :::
 
 :::step{why="CPU per byte = 0.1 + 0.3 = 0.4 µs; percentage = 0.4/0.5086 × 100."}
-$100 \\times 0.4 / 0.5086 \\approx 78.6\\%$.
+$100 \times 0.4 / 0.5086 \approx 78.6\%$.
 :::
 
 :::answer
@@ -471,7 +471,7 @@ On the GATE 2001 disk (byte time ≈ 1.2207 µs), a 2048-byte block is moved by 
 How much CPU time is stolen, and what fraction of the block's transfer time is that?
 
 :::step{why="Stolen time = bytes × memory time per byte."}
-$2048 \\times 0.1 = 204.8\\ \\mu s$.
+$2048 \times 0.1 = 204.8\ \mu s$.
 :::
 
 :::step{why="The block's wall-clock transfer time is 2048 × 1.2207 ≈ 2500 µs, so the fraction is 204.8/2500."}
@@ -489,15 +489,15 @@ A disk spins at 10000 rpm with 40 sectors of 1 KB per track. Memory time is 0.05
 overhead 0.2 µs. Find (a) the CPU % for byte-wise interrupt-driven transfer and (b) the DMA hold-up %.
 
 :::step{why="Revolution: 6 ms; sector: 6/40 = 0.15 ms = 150 µs; byte: 150/1024 ≈ 0.1465 µs."}
-$b \\approx 0.1465\\ \\mu s$.
+$b \approx 0.1465\ \mu s$.
 :::
 
 :::step{why="(a) CPU per byte = 0.05 + 0.2 = 0.25 µs, which is MORE than the 0.1465 µs the disk takes per byte."}
-$100 \\times 0.25 / 0.1465 \\approx 170.6\\%$ — over 100 %: byte-wise interrupts cannot keep up at all.
+$100 \times 0.25 / 0.1465 \approx 170.6\%$ — over 100 %: byte-wise interrupts cannot keep up at all.
 :::
 
 :::step{why="(b) DMA steals only the memory cycle: 0.05 µs per byte."}
-$100 \\times 0.05 / 0.1465 \\approx 34.1\\%$.
+$100 \times 0.05 / 0.1465 \approx 34.1\%$.
 :::
 
 :::answer
@@ -847,11 +847,11 @@ Same device as GATE 1997-b-74 (a = 10 ms, t = 4 ms, p = 3 ms, n = 1000 records),
 4 per block and one buffer reads ahead. Find the elapsed time.
 
 :::step{why="One block = 4 records, transfer = 16 ms; one access + block read = 10 + 16 = 26 ms; 250 blocks; last block's processing = 12 ms."}
-$T = 26 + 249 \\times \\max(26, 12) + 12$.
+$T = 26 + 249 \times \max(26, 12) + 12$.
 :::
 
 :::step{why="Since 26 > 12, the device dominates every step."}
-$T = 26 + 249 \\times 26 + 12 = 26 + 6474 + 12 = 6512$ ms.
+$T = 26 + 249 \times 26 + 12 = 26 + 6474 + 12 = 6512$ ms.
 :::
 
 :::answer
@@ -908,7 +908,7 @@ $0.09 + 1.0 = 1.09$ ms.
 :::
 
 :::step{why="Compare with always hitting the disk (10 ms): the cache cuts the average by a factor of ~9."}
-$10 / 1.09 \\approx 9.2$.
+$10 / 1.09 \approx 9.2$.
 :::
 
 :::answer
@@ -920,7 +920,7 @@ $10 / 1.09 \\approx 9.2$.
 A cache has memory access 0.1 ms and disk access 10 ms. What hit ratio makes the average access time 2 ms?
 
 :::step{why="Solve h × 0.1 + (1−h) × 10 = 2, i.e. 10 − 9.9h = 2."}
-$h = 8 / 9.9 \\approx 0.808$.
+$h = 8 / 9.9 \approx 0.808$.
 :::
 
 :::step{why="Set up the weighted average with unknown h and collect terms: h×0.1 + 10 − 10h = 2."}
@@ -993,7 +993,7 @@ Four jobs of 25, 75, 50 and 150 pages are submitted to a spooled printer that pr
 writes to the spool are negligible. When does the last page come out?
 
 :::step{why="Total pages = 25+75+50+150 = 300; the printer works through them at 4 ms each."}
-$300 \\times 4 = 1200$ ms.
+$300 \times 4 = 1200$ ms.
 :::
 
 :::step{why="The daemon prints the spooled files one at a time in submission order, so the last page is simply the last page of the queue."}
@@ -1500,7 +1500,7 @@ Our own questions in GATE formats: concepts first, then the numerical patterns.
   memory time $m$ — per byte if byte-wise: CPU % = $(m+h)/b \times 100$ (GATE 2001-b-56-c ≈ 41 %).
 - **DMA cycle stealing:** the controller steals one memory cycle per byte; CPU hold-up = $m/b \times 100$
   (GATE 2001-b-56-d ≈ 8.2 %); one interrupt per block. Byte time $b$ = revolution time ÷ sectors per track
-  ÷ bytes per sector, i.e. $b = \\frac{60000/\\text{rpm}}{\\text{sectors}} \\times \\frac{1000}{\\text{sector bytes}}$ µs.
+  ÷ bytes per sector, i.e. $b = \frac{60000/\text{rpm}}{\text{sectors}} \times \frac{1000}{\text{sector bytes}}$ µs.
 - **Device driver:** the kernel module speaking one device's register protocol; only real I/O devices
   (disk) need one — registers, cache, main memory do not (GATE 2001-a-22).
 - **Kernel I/O subsystem:** name resolution, buffer cache, I/O scheduling, error handling, protection,

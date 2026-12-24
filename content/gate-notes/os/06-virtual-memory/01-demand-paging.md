@@ -89,7 +89,7 @@ A system has a 32-bit virtual address space, 16 MB of RAM and a 1 TB disk with a
 Order the virtual address space, the physical memory and the secondary storage by size.
 
 :::step{why="32-bit VA = 2^32 B = 4 GB. RAM = 16 MB = 2^24 B. Disk = 1 TB."}
-$2^{24} < 2^{32} \\ll 2^{40}$.
+$2^{24} < 2^{32} \ll 2^{40}$.
 :::
 
 :::answer
@@ -154,11 +154,11 @@ V=0. It cannot: the MMU only raises a trap; the OS does the disk I/O.
 Pages are 1 KB (1024 bytes). For byte address 5000, find the page number and the offset.
 
 :::step{why="Page size 2^10: the offset is addr mod 1024, the page is floor(addr / 1024)."}
-Offset $= 5000 \\bmod 1024 = 904$; page $= \\lfloor 5000/1024 \\rfloor = 4$.
+Offset $= 5000 \bmod 1024 = 904$; page $= \lfloor 5000/1024 \rfloor = 4$.
 :::
 
 :::answer
-Page 4, offset 904. Check: $4 \\times 1024 + 904 = 4096 + 904 = 5000$. Only page 4 is translated; the
+Page 4, offset 904. Check: $4 \times 1024 + 904 = 4096 + 904 = 5000$. Only page 4 is translated; the
 offset 904 passes through unchanged.
 :::
 ::::
@@ -294,10 +294,10 @@ negligible. Effective access time is exactly this average.
 If a fraction $p$ of memory references fault, a non-faulting access costs the memory time $t_m$, and a
 faulting access costs the page-fault service time $t_f$ (which includes re-doing the access), then
 
-$$\\text{EMAT} = (1-p)\\, t_m + p\\, t_f.$$
+$$\text{EMAT} = (1-p)\, t_m + p\, t_f.$$
 
 If the question says the fault time is *additional* to the access (the access is repeated after the page
-arrives), use the additive form $\\text{EMAT} = (1-p)\\,t_m + p\\,(t_f + t_m)$. Read the wording.
+arrives), use the additive form $\text{EMAT} = (1-p)\,t_m + p\,(t_f + t_m)$. Read the wording.
 :::
 
 :::derivation{#emat-deriv of="emat-fault" depth="standard"}
@@ -317,7 +317,7 @@ When the question is per **instruction** rather than per access: an instruction 
 page fault adds $j$ more, and on average one fault occurs every $k$ instructions. Then the fault rate per
 instruction is $1/k$ and the effective instruction time is
 
-$$i + \\frac{j}{k}.$$
+$$i + \frac{j}{k}.$$
 
 The fault cost is *shared* over the $k$ instructions — not charged in full to one of them, and not
 multiplied by $k$.
@@ -325,18 +325,18 @@ multiplied by $k$.
 
 **Why it matters in GATE:** 1998 tests exactly $i + j/k$; 2000 (in the TLB lesson) and 2011 test the same
 rare × huge arithmetic per access; 2005 tests that more RAM means fewer faults and hence faster
-averages. *Common mistake:* answering $i + j\\,k$ or $(i+j)/k$ — always divide the event cost by the
+averages. *Common mistake:* answering $i + j\,k$ or $(i+j)/k$ — always divide the event cost by the
 event's period.
 
 ::::example{#ex-emat-1e-5 level="medium" title="One fault in 100,000 accesses" depth="standard"}
 Memory access 100 ns, page-fault service 8 ms, one fault per $10^5$ accesses. EMAT?
 
 :::step{why="Convert units first: 8 ms = 8 x 10^6 ns. p = 10^-5."}
-$p\\, t_f = 10^{-5} \\times 8 \\times 10^6 = 80$ ns.
+$p\, t_f = 10^{-5} \times 8 \times 10^6 = 80$ ns.
 :::
 
 :::step{why="Normal path: (1 - 10^-5) x 100 ≈ 100 ns."}
-$\\text{EMAT} \\approx 100 + 80 = 180$ ns.
+$\text{EMAT} \approx 100 + 80 = 180$ ns.
 :::
 
 :::answer
@@ -349,7 +349,7 @@ A memory access takes 1 µs. A page fault takes an **additional** 10 ms, after w
 normally. The hit ratio is 99.99 %. Average access time?
 
 :::step{why="10 ms = 10^4 µs; p = 10^-4. Because the fault is ADDITIONAL, the fault path costs t_f + t_m."}
-$\\text{EMAT} = 0.9999 \\times 1 + 0.0001 \\times (10^4 + 1)$ µs.
+$\text{EMAT} = 0.9999 \times 1 + 0.0001 \times (10^4 + 1)$ µs.
 :::
 
 :::answer
@@ -363,7 +363,7 @@ An instruction takes 5 µs of CPU time; a page fault adds 8 ms; on average one f
 instructions. Effective instruction time?
 
 :::step{why="Fault rate per instruction = 1/1000. 8 ms = 8000 µs. j/k = 8000/1000 = 8 µs."}
-$\\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
+$\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
 :::
 
 :::answer
@@ -372,9 +372,9 @@ $\\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
 ::::
 
 :::trick{#trick-rare title="Shortcut: rare x huge, multiply first" depth="standard"}
-For any tiny probability, compute $p \\times t_{event}$ FIRST and compare with the normal cost. If they
+For any tiny probability, compute $p \times t_{event}$ FIRST and compare with the normal cost. If they
 are comparable (as here: 80 ns vs 100 ns), the rare event dominates the average. *Worked use:* GATE
-2011's one-in-a-million fault: $10^{-6} \\times 10$ ms $= 10$ ns vs a 20 ns access — comparable, so
+2011's one-in-a-million fault: $10^{-6} \times 10$ ms $= 10$ ns vs a 20 ns access — comparable, so
 EMAT ≈ 30 ns, not 20 ns.
 :::
 
@@ -385,7 +385,7 @@ A TLB entry caches a translation that was valid when loaded, so a **TLB hit impl
 memory** — it can never fault. The valid bit lives in the PTE, which is consulted only on a **TLB
 miss**. Therefore, with TLB hit ratio $h$ and fault probability $p$ (of miss-path references):
 
-$$\\text{EMAT} = h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m) + (1-h)\\,p\\,t_f.$$
+$$\text{EMAT} = h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m) + (1-h)\,p\,t_f.$$
 
 The fault term is multiplied by $(1-h)$ — faults are discovered only on the miss path.
 :::
@@ -395,7 +395,7 @@ The fault term is multiplied by $(1-h)$ — faults are discovered only on the mi
 
 **Why it matters in GATE:** 2020 (TLB lesson) chains TLB hit/miss × fault × dirty; the rule "a TLB hit
 cannot fault, so multiply the fault rate by the miss share" is the step students forget. *Common
-mistake:* adding $p\\,t_f$ for ALL references instead of only the TLB-miss references.
+mistake:* adding $p\,t_f$ for ALL references instead of only the TLB-miss references.
 
 ::::example{#ex-tlb-fault level="medium" title="EMAT with TLB and faults" depth="standard"}
 TLB lookup 10 ns, memory access 50 ns, TLB hit ratio 0.9, and 1 % of the TLB-miss references fault.
@@ -406,7 +406,7 @@ Base $= 54 + 11 = 65$ ns.
 :::
 
 :::step{why="Fault term: only the miss share can fault: 0.1 x 0.01 x 10^6 ns = 1000 ns."}
-$\\text{EMAT} = 65 + 1000 = 1065$ ns.
+$\text{EMAT} = 65 + 1000 = 1065$ ns.
 :::
 
 :::answer
@@ -428,8 +428,8 @@ pages pay the write-back.
 The **dirty bit** (D) in a PTE is set by the hardware on every **write** to the page. When the page must
 be evicted, a dirty page is first **written back** to disk (swap space) — an extra disk write — while a
 clean page is dropped for free. On the fault path, if a fraction $q$ of victims are dirty, the average
-fault cost is $t_f + q\\,t_w$ where $t_w$ is the write-back time, giving
-$\\text{EMAT} = (1-p)t_m + p\\,(t_f + q\\,t_w)$.
+fault cost is $t_f + q\,t_w$ where $t_w$ is the write-back time, giving
+$\text{EMAT} = (1-p)t_m + p\,(t_f + q\,t_w)$.
 :::
 
 :::definition{#write-back term="Write-back" depth="standard"}
@@ -450,11 +450,11 @@ Memory access 20 ns; fault service 10 ms; fault rate $10^{-6}$; half of the faul
 the write-back costs 5 ms. EMAT?
 
 :::step{why="Average fault cost = t_f + q t_w = 10^7 + 0.5 x 5x10^6 = 10^7 + 2.5x10^6 = 1.25x10^7 ns."}
-$p \\times$ fault cost $= 10^{-6} \\times 1.25 \\times 10^7 = 12.5$ ns.
+$p \times$ fault cost $= 10^{-6} \times 1.25 \times 10^7 = 12.5$ ns.
 :::
 
 :::answer
-EMAT $\\approx 20 + 12.5 = 32.5$ ns.
+EMAT $\approx 20 + 12.5 = 32.5$ ns.
 :::
 ::::
 
@@ -463,11 +463,11 @@ An access costs $M = 100$ units when the page is present and $D = 10^7$ units wh
 measured average is $X = 200$ units. What is the fault rate?
 
 :::step{why="Solve X = (1-p) M + p D for p: X - M = p (D - M)."}
-$p = (200 - 100)/(10^7 - 100) = 100/9999900 \\approx 1.0001 \\times 10^{-5}$.
+$p = (200 - 100)/(10^7 - 100) = 100/9999900 \approx 1.0001 \times 10^{-5}$.
 :::
 
 :::answer
-$p = (X-M)/(D-M) \\approx 10^{-5}$ — one fault per ~100,000 accesses. The numerator must vanish when
+$p = (X-M)/(D-M) \approx 10^{-5}$ — one fault per ~100,000 accesses. The numerator must vanish when
 $X = M$ (no faults); that check kills the wrong options.
 :::
 ::::
@@ -619,7 +619,7 @@ A machine has a 32-bit virtual address space and 16 MB of RAM. What is the minim
 back the whole virtual space?
 
 :::step{why="VA = 2^32 B = 4 GB; RAM = 2^24 B = 16 MB. Worst case: every page not in RAM must be on disk."}
-Swap $\\ge 2^{32} - 2^{24} = 4\\,\\text{GB} - 16\\,\\text{MB} = 4080$ MB.
+Swap $\ge 2^{32} - 2^{24} = 4\,\text{GB} - 16\,\text{MB} = 4080$ MB.
 :::
 
 :::answer
@@ -639,7 +639,7 @@ flat page table would not fit in the universe.
 
 :::definition{#vm-64bit term="The 64-bit address space" depth="standard"}
 A 64-bit virtual address with 4 KB pages has $2^{52}$ pages. A flat page table with 8-byte entries would
-need $2^{52} \\times 8 = 2^{55}$ bytes = 32 PB for **one** process — impossible. Real 64-bit systems use
+need $2^{52} \times 8 = 2^{55}$ bytes = 32 PB for **one** process — impossible. Real 64-bit systems use
 fewer address bits in practice (48-bit VA on x86-64: still a 512 GB flat table — impossible), so page
 tables are **sparse and multilevel**, and demand paging loads even page-table pages on demand. The
 virtual space is limited by the address lines (MAR) and the swap space; the physical space is limited by
@@ -653,7 +653,7 @@ the installed RAM.
 4 KB pages, 8-byte PTEs. Size of one flat page table for 32-bit, 48-bit and 64-bit virtual spaces?
 
 :::step{why="Entries = 2^(VA bits - 12); size = entries x 8 B."}
-32-bit: $2^{20} \\times 8 = 8$ MB. 48-bit: $2^{36} \\times 8 = 2^{39}$ B = 512 GB. 64-bit: $2^{52} \\times 8 = 2^{55}$ B = 32 PB.
+32-bit: $2^{20} \times 8 = 8$ MB. 48-bit: $2^{36} \times 8 = 2^{39}$ B = 512 GB. 64-bit: $2^{52} \times 8 = 2^{55}$ B = 32 PB.
 :::
 
 :::answer
@@ -835,9 +835,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - **Page fault**: MMU traps; the OS saves state, checks legality, finds a free frame or evicts a victim
   (writing it back if **dirty**), reads the page from disk, sets V=1, restores and **retries** the
   instruction. Service time ~ms vs ~100 ns per access.
-- **EMAT** $= (1-p)t_m + p\\,t_f$ (or additive if the fault is "additional"); per instruction
-  $i + j/k$. With a TLB, faults are discovered only on the **miss path**: add $(1-h)\\,p\\,t_f$. Rare ×
-  huge — multiply first. Dirty fraction $q$ adds $q\\,t_w$ per fault.
+- **EMAT** $= (1-p)t_m + p\,t_f$ (or additive if the fault is "additional"); per instruction
+  $i + j/k$. With a TLB, faults are discovered only on the **miss path**: add $(1-h)\,p\,t_f$. Rare ×
+  huge — multiply first. Dirty fraction $q$ adds $q\,t_w$ per fault.
 - **Copy-on-write**: `fork()` copies the page table, shares frames (refcount up, read-only); the first
   write traps and copies just that page.
 - **Frame allocation**: equal ($F/n$) vs proportional (by size); replacement **global** vs **local**;
@@ -853,7 +853,7 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - Forgetting that in pure demand paging the FIRST reference to every page faults, including the very
   first instruction fetch.
 - Mixing units (ns vs ms) inside one EMAT sum — convert everything to one unit first.
-- Treating a one-in-a-million fault as negligible without multiplying: $10^{-6} \\times 10$ ms = 10 ns
+- Treating a one-in-a-million fault as negligible without multiplying: $10^{-6} \times 10$ ms = 10 ns
   is often comparable to the whole normal access.
 - Using the additive fault form when the question means the fault replaces the access (and vice versa) —
   read "additional" carefully.
