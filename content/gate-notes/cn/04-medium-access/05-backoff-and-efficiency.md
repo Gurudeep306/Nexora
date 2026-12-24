@@ -17,19 +17,64 @@ sources:
 updated: "2026-12-24"
 ---
 
-After a collision both hosts still have a frame to send. If both try again at once, they collide again. So each one waits for a random time: **binary exponential
-backoff**. By the end you can find the chance that a host wins, and the share of time that is left for frames.
+Two people meet in a doorway. “After you!” “No, after you!” Both step forward, both stop, both step forward again. If they always wait equally long, they will stand there for ever. How do they get out of it, without talking about it?
 
 **GATE 2027:** medium access control, Ethernet.
 
+:::why{#why}
+- **The problem:** After a [collision](lesson:csma-cd) both hosts have stopped, and both still have their frame.
+- **The obvious way:** Wait until the cable is silent, and send again.
+- **Where it hurts:** Both hear the silence at the same moment. Both start, and collide again, and again.
+- **The idea:** Each one waits for a **random** time. If that fails too, there are probably many hosts, so choose from a **longer** range the next time.
+:::
+
+:::terms{#terms}
+- **Slot:** The unit of waiting. It lasts one round trip, $2 T_p$.
+- **Window:** The numbers from which a host may choose, for example 0, 1, 2, 3.
+- **Backoff:** The waiting itself.
+- **Binary exponential backoff:** The window **doubles** after every collision: 2, 4, 8, 16, …
+- **Efficiency $\eta$:** The share of the time in which good frames are sent.
+:::
+
+## Two people in a doorway
+
+:::machine{#fig-door spec="cn-04-real-door" depth="quick"}
+:::
+
+- Equal waiting never helps, however long it is.
+- Different waiting helps at once.
+- Nobody has to know the other: the die makes the difference.
+
+## How large should the window be?
+
+1. **Always choose from 2 slots.** *Fails:* two hosts meet again in half of the cases. With 50 hosts, a slot with only one sender almost never comes.
+2. **Always choose from 1024 slots.** Collisions are seldom. *Fails:* two hosts wait about 340 slots until the first one starts, for nothing.
+3. **Begin small, and double after each failure.** With two hosts the wait is short. With many hosts, the window grows until it fits.
+
+No host knows how many others there are. But each collision is a hint, and the doubling listens to it. That is **binary exponential backoff**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Dice with more and more sides. First each throws a coin. The same side? Then a die with 4 sides, then 8. The more often it fails, the more sides, and the less likely it is that both throw the same.
+:::
+
+:::world{#world}
+- **Apps without a net:** When a server does not answer, many apps try again after 1, 2, 4, 8 seconds. It is the same idea.
+- **A server that comes back:** If thousands of clients tried again at the same second, it would fall over at once. So good clients add a random part to the wait.
+- **Wi-Fi:** It doubles its window too, when no [ACK](lesson:wireless-csma-ca) comes.
+:::
+
 ## Who wins the backoff race?
 
-After $k$ collisions of **this frame**, a host picks a slot from $0$ to $2^k - 1$. The smaller pick goes first. So write all pairs of picks into a grid, and count.
+**Picture it:** A and B have collided, and both throw their dice. Who sends first? The one with the smaller number. If both throw the same, they collide once more.
+
+You do not need a formula. Write all pairs of picks into a grid, one row for each number of A, one column for each of B. All pairs are equally likely, so just **count**.
 
 :::machine{#fig-race spec="cn-04-race" depth="quick"}
 :::
 
 **Rule:** the window has $2^k$ slots, up to $2^{10} = 1024$. After 16 collisions the frame is given up. One slot lasts $2 \, T_p$, on 10 Mbps Ethernet 51.2 µs.
+
+After the first collision there are 2 slots, after the second 4, after the third 8. Ten doublings are enough for a thousand hosts.
 
 ::::example{#ex-race level="medium" title="One collision against three" depth="quick"}
 A's frame has had 1 collision, B's frame 3. What is the chance that A goes first?
@@ -113,12 +158,16 @@ Every pick of A is met by exactly one equal pick of B. So a tie has the chance $
 
 ## The winner keeps winning
 
-A has sent its frame and takes a **new** one, which has had no collision yet. B still holds its old frame with the old count.
+**Picture it:** A has won and has sent its frame. It has more to send, so it takes a **new** frame. This one has had no collision yet. B still holds its old frame, with the old count.
+
+They collide again. Now A chooses from 0 and 1, and B from 0 to 3. The tired one waits longer, and the fresh one wins again. Is that fair?
 
 :::machine{#fig-capture spec="cn-04-capture" depth="quick"}
 :::
 
 **Rule:** if B has lost $k - 1$ races in a row, B picks from $2^k$ slots and A from 2. So A wins again with $1 - \frac{3}{2^{k+1}}$.
+
+The longer B loses, the smaller its chance. After ten lost races it has almost none. This is called the **capture effect**.
 
 ::::example{#ex-capture level="medium" title="B has lost twice" depth="quick"}
 A and B always have frames to send. A has won the first two races. What is the chance that A also wins the third?
@@ -195,12 +244,20 @@ Collisions are counted for a **frame**. Counting them for the host gives both th
 
 ## Efficiency
 
-Between two frames, time goes by with collisions. Look at one cycle: contention, frame, last bit.
+**Picture it:** you pay for a 10 Mbps cable. How much of it carries your frames? In between, time goes by with collisions and with waiting for silence.
+
+Look at one cycle. It has three parts:
+
+- the **contention**: some failed tries, until one host is alone,
+- the **frame** itself, the only useful part,
+- the **last bit**, which still has to leave the cable.
 
 :::machine{#fig-cost spec="cn-04-cost" depth="quick"}
 :::
 
 **Rule:** $\eta = \frac{T_t}{T_t + 2e \, T_p + T_p} = \frac{1}{1 + 6.44 \, a}$ with $a = \frac{T_p}{T_t}$.
+
+Here $e$ appears because a [slot succeeds](lesson:aloha) at best with $\frac{1}{e}$, so it takes $e$ slots on average. A small $a$ is good: long frames on a short cable.
 
 ::::example{#ex-cost level="medium" title="A 2 km Ethernet" depth="quick"}
 2 km of cable at $2 \times 10^8$ m/s, 10 Mbps, frames of 1000 bits. What is the efficiency?

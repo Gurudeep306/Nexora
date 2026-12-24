@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/fields",
+  "title": "What A really sends",
+  "data": {"data": 107, "fixed": true}
+}

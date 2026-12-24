@@ -17,18 +17,70 @@ sources:
 updated: "2026-12-24"
 ---
 
-Hosts that never compete never collide. Somebody has to say whose turn it is: a master that asks, or a **token** that goes round. Both cost time, and that time is what the questions ask for.
+In a meeting one microphone goes round the table. Only the one who holds it speaks. Nobody is ever interrupted, and everybody knows that their turn will come. But when only one person has something to say, the
+microphone still has to travel past all the others.
 
 **GATE support:** not named in the 2027 syllabus, but asked in 2004, 2007 and 2014. The method, one turn at a time, is useful everywhere.
 
+:::why{#why}
+- **The problem:** In a factory a robot must get its “stop!” within a few milliseconds, always.
+- **The obvious way:** Use [Ethernet with backoff](lesson:backoff-and-efficiency), as in the office.
+- **Where it hurts:** With bad luck, a frame collides again and again. The average is good, but nobody can promise a longest time.
+- **The idea:** No competition at all. Somebody hands out the turns: a master who asks, or a token that goes round.
+:::
+
+:::terms{#terms}
+- **Polling:** A master asks one station after the other: “do you have something?”
+- **Token:** A very short frame that means “you may send now”. There is only one.
+- **Ring:** Each station is joined to the next one, and the last to the first.
+- **Ring latency $T_p$:** The time a bit needs once round the ring.
+- **Hold:** How long a station keeps the token.
+- **Monitor:** A station that watches whether the token is still alive.
+:::
+
+## One microphone goes round
+
+:::machine{#fig-mic spec="cn-04-real-mic" depth="quick"}
+:::
+
+- There are no collisions, because there is only one microphone.
+- Passing it on takes time in which nobody speaks.
+- You can tell in advance how long you wait at most.
+
+## Who hands out the turns?
+
+1. **A master asks everybody in a row.** *Weak points:* asking takes time, and if the master fails, all is silent.
+2. **No master: the turn itself travels.** Whoever has the token may send, then passes it to the next one. *Weak point:* the token can get lost, for example by noise. Then nobody may ever send again.
+3. **One station watches.** If no token comes for too long, it makes a new one. *Open question:* how long is too long?
+
+The first is **polling**, the second the **token ring**, the third its **monitor**. In each case the question is the same: how much of one round is really used for data?
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Competing is like a crowd at a door: fast when few come, bad when many come. Taking turns is like a ticket machine: a little slow when you are alone, and still in good order when the hall is full.
+:::
+
+:::world{#world}
+- **USB:** Your keyboard never speaks first. The computer asks it again and again whether a key was pressed. That is polling.
+- **Bluetooth headsets:** In classic Bluetooth one device is the master and tells the other when it may send.
+- **Factories:** PROFIBUS, a network for machines, passes a token between its controllers.
+- **Offices:** IBM's token ring stood in many offices in the 1980s and 1990s. Cheap switches with Ethernet have replaced it.
+:::
+
 ## Polling
 
-A master asks one station after the other. Whoever is asked may send one frame. Look at how much of a turn is useful.
+**Picture it:** a master asks one station after the other. Whoever is asked may send one frame. Then the master asks the next one.
+
+- The **question** takes time: it travels there, the station thinks, the answer starts.
+- The **frame** is the only part you want.
+
+Look at one turn, and how much of it is useful.
 
 :::machine{#fig-poll spec="cn-04-poll" depth="quick"}
 :::
 
 **Rule:** $\eta = \frac{T_t}{T_t + T_{\text{poll}}}$, and the throughput is $\eta \cdot R$. The number of stations plays no part.
+
+If a question costs as long as a frame, half of the channel is lost. The number of stations changes only how long each one waits.
 
 ::::example{#ex-poll level="easy" title="One turn is enough" depth="quick"}
 20 stations share 10 Mbps. A polled station may send 1250 bytes, and each poll costs 250 µs. What is the largest throughput?
@@ -101,12 +153,16 @@ At most **100 µs**.
 
 ## Bits on the ring
 
-At 10 Mbps a new bit leaves every 0.1 µs. By then the one before has moved on by 20 m. So a bit on a cable has a **length**.
+**Picture it:** for the token ring you must know how long a bit travels once round. And here is a surprise: a bit on a cable has a **length**.
+
+At 10 Mbps a new bit leaves every 0.1 µs. By then the one before has moved on by 20 m. So the bits hang on the cable like wagons of a train, 20 m each. On a ring of 1 km there are only 50 of them.
 
 :::machine{#fig-bits spec="cn-04-ring-bits" depth="quick"}
 :::
 
 **Rule:** one bit is $\frac{v}{R}$ metres long. The latency of a ring is $\frac{d}{v} + \frac{N \, b}{R}$, with $b$ bits of delay in each of $N$ stations.
+
+First the time in the cable, then the time in the stations: each one reads a few bits before it passes them on.
 
 ::::example{#ex-latency level="medium" title="A ring with 20 stations" depth="quick"}
 A ring of 1 km runs at 4 Mbps, with 20 stations of 1 bit delay each, and $v = 2 \times 10^8$ m/s. What is its latency, and how many bits are on it?
@@ -179,12 +235,19 @@ $\frac{2000}{40} =$ **50 stations**.
 
 ## Efficiency of a token ring
 
-Whoever has the token sends one frame, then lets the token go. **When** it lets go decides the formula.
+**Picture it:** whoever has the token sends one frame. The frame goes once round the whole ring, and the sender takes it off again. But when should it pass the token on?
+
+- At once, when the last bit is out?
+- Only when its frame has come back, so that it knows that all is well?
+
+**When** the token goes on decides the formula.
 
 :::machine{#fig-token spec="cn-04-token" depth="quick"}
 :::
 
 **Rule:** one turn = hold + $\frac{T_p}{N}$, and $\eta = \frac{T_t}{\text{one turn}}$.
+
+The hop to the next station is always the same small part. All the difference is in the hold: the longer the station keeps the token, the less is left.
 
 | The token goes on | Hold |
 |---|---|
@@ -273,12 +336,16 @@ For $T_t \ge T_p$, early release and one token agree. For $T_t < T_p$ they diffe
 
 ## When is the token lost?
 
-If the token gets destroyed, nobody may send. One station, the **monitor**, watches. It must not lose patience too early.
+**Picture it:** the token has been destroyed, and nobody may send. The **monitor** has to make a new one. But if it is too impatient, there are suddenly **two** tokens, and frames collide on the ring.
+
+So it must be sure. How long can a healthy round last, if everybody uses all the time that is allowed?
 
 :::machine{#fig-lost spec="cn-04-lost" depth="quick"}
 :::
 
 **Rule:** wait for the slowest healthy round: $N \cdot T_{\text{hold}} + T_p$.
+
+Every station holds the token as long as it may, and the token travels once round. Longer than this, a healthy round cannot last.
 
 ::::example{#ex-lost level="easy" title="Patience of a monitor" depth="quick"}
 3 km of ring, $2 \times 10^8$ m/s, 20 stations that may each hold the token for 5 µs. How long must the monitor wait at least?

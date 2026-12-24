@@ -17,14 +17,61 @@ sources:
 updated: "2026-12-24"
 ---
 
-ALOHA hosts talk without listening. **Carrier sense** (CSMA) adds one rule: listen first, and stay silent while somebody else is sending. By the end you can say when that
-helps, and read any protocol that is built on it.
+Before you speak on a conference call, you listen for a moment whether somebody else is speaking. And still it happens that two start at the same time, both stop, and both say “sorry, you first”. Why does this
+happen, although both have listened?
 
 **GATE 2027:** medium access control.
 
+:::why{#why}
+- **The problem:** In [ALOHA](lesson:aloha) at most 18 % of the time is used, or 37 % with a clock.
+- **The obvious way:** Send fewer frames, so that fewer collide.
+- **Where it hurts:** Then the channel is empty most of the time. The real mistake is another one: hosts send into a frame that is **already on the cable**, although they could hear it.
+- **The idea:** Listen first. If somebody is sending, stay silent. This is **carrier sense**.
+:::
+
+:::terms{#terms}
+- **Carrier sense:** Listen whether there is a signal on the cable.
+- **CSMA:** Carrier sense multiple access: many hosts share a channel, and listen before they send.
+- **Idle, busy:** The channel is silent, or in use, **at the place where you listen**.
+- **Propagation delay $T_p$:** The time a signal needs from one end to the other.
+- **Vulnerable time:** The time in which another host can still start by mistake.
+:::
+
+## A call with a delay
+
+:::machine{#fig-call spec="cn-04-real-call" depth="quick"}
+:::
+
+- Both have followed the rule. Ravi listened, and it was quiet.
+- But it was quiet only **at his place**. Her voice was already on its way.
+- So listening helps, but it always tells you about the past.
+
+## From talking to listening
+
+1. **Just send** (ALOHA). *Fails:* you hit frames that have been on the cable for a long time.
+2. **Listen first.** *Fails, but seldom:* a frame that has just been started has not reached you yet.
+3. **And if it is busy?** You have to wait. But then for what? If all wait for the silence, all start in it together. *So one more rule is needed:* what to do when the channel becomes free.
+
+Point 2 is the first question of this lesson, and point 3 the second one.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Looking at a star. You see the light that left it long ago. Whether it still shines now, you cannot know. On a cable the delay is only microseconds, but the problem is the same.
+:::
+
+:::world{#world}
+- **Wi-Fi:** Your laptop listens before each frame. If the neighbour's Wi-Fi uses the same channel, both wait for each other.
+- **Walkie-talkies:** People do carrier sense by themselves: listen, press the button, speak.
+- **Satellite links:** Here it is no use. The signal is on its way for about a quarter of a second, so what you hear is old news.
+:::
+
 ## Why listening is not enough
 
-A cable that is silent **here** may be in use **there**. Let B listen earlier or later, and watch what it knows.
+**Picture it:** A starts to send. At the far end stands B, and wants to send too. How long is B in danger of making a mistake?
+
+- Right after A's start, B hears nothing. The first bit is still on its way.
+- When the first bit has arrived, B hears it and stays silent.
+
+So the danger is over sooner on a short cable. Let B listen earlier or later, and watch what it knows.
 
 :::machine{#fig-front spec="cn-04-front" depth="quick"}
 :::
@@ -32,6 +79,8 @@ A cable that is silent **here** may be in use **there**. Let B listen earlier or
 After A has started, B can be wrong for as long as A's first bit is on its way. Then it hears A, and from that moment on the frame is safe.
 
 **Rule:** a start stays unknown for $T_p = \frac{d}{v}$. This is the **vulnerable time** of CSMA. The frame length does not appear in it.
+
+Compare the three. A frame time is often a hundred times longer than $T_p$. That is why listening helps so much on a cable in a building.
 
 | Protocol | A frame can be hit by a start within |
 |---|---|
@@ -110,12 +159,16 @@ At 10 Mbps a frame lasts 100 µs. At 1000 Mbps it lasts 1 µs.
 
 ## When is the channel free?
 
+**Picture it:** there is a queue at a counter, and the clerk has just gone. Some stay and rush forward when the counter opens again. Others go away and look again later. What should hosts do?
+
 B and C want to send while A is sending. Both hear A, and both wait. What do they do when A stops? Choose the rule.
 
 :::machine{#fig-persist spec="cn-04-persist" depth="quick"}
 :::
 
 **Rule:** the three ways differ only in what a host does when it hears a busy channel.
+
+Staying wastes no time, but those who stay meet each other. Going away avoids that, but the channel may stand empty meanwhile. $p$-persistent is the middle way.
 
 | Rule | The channel is busy | The channel falls silent |
 |---|---|---|
@@ -198,12 +251,16 @@ $\frac{0.5}{0.5 + 0.25} =$ **2/3**.
 
 ## Read an unusual protocol
 
-Do not look for its name. Draw P's first bit on its way, and ask what Q has heard at the moment it wants to start. Move Q away until it just escapes.
+**Picture it:** GATE likes to invent protocols: “listens for 5 units, then sends”. You cannot know them by heart, and you need not. All of them have the same weak spot: is the first bit there **before** the other one starts?
+
+Draw P's first bit on its way, and ask what Q has heard at the moment it wants to start. Move Q away until it just escapes.
 
 :::machine{#fig-sense spec="cn-04-sense" depth="quick"}
 :::
 
 **Rule:** if Q begins to listen $s$ after P's start and listens for $w$, it hears P in time when $\frac{d}{v} \le s + w$.
+
+On the left is the time at which the bit arrives, on the right the last moment at which Q still listens. Arrive first, and there is no collision.
 
 ::::example{#ex-sense level="medium" title="The farthest safe place" depth="quick"}
 A host listens for 4 units of time and then sends, unless it has heard something. Signals travel 25 m in each unit. P starts at 0, and Q begins to listen at 2. How far away may Q be?
