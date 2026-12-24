@@ -7,6 +7,7 @@ const slips: PackSlips = {
   message: {
     stops: swap(right.message, ['None => println!("unknown"),', 'None => {\n                println!("unknown");\n                break;\n            }']),
     silent: swap(right.message, ['None => println!("unknown"),', 'None => {}']),
+    'still-stops': swap(right.message, ['        match find(name) {\n            None => println!("unknown"),\n            Some(s) => println!("{}", s.mark),\n        }', '        println!("{}", find(name).unwrap().mark);']),
   },
   repeat: {
     'from-zero': swap(right.repeat, ['best = xs[0]', 'best = 0']),

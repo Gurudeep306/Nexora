@@ -17,6 +17,7 @@ const slips: PackSlips = {
     'not-closed': swap(right.sum, ['finally:\n    close(f)', 'else:\n    close(f)']),
     partial: swap(right.sum, ['        total += int(line)      # ValueError if it is no number', '        try:\n            total += int(line)\n        except ValueError:\n            break']),
     'too-early': swap(right.sum, ['    print(total_of(f))\n', '    result = total_of(f)\n'], ['    print("bad line")\n', '    result = "bad line"\n'], ['finally:\n    close(f)\n', 'close(f)\nprint(result)\n']),
+    uncaught: swap(right.sum, ['try:\n    print(total_of(f))\nexcept ValueError:\n    print("bad line")\nfinally:\n    close(f)', 'print(total_of(f))\nclose(f)']),
   },
   best: {
     always: swap(right.best, ['score > best', 'score >= 0']),
@@ -24,6 +25,7 @@ const slips: PackSlips = {
     'nothing-saved': swap(right.best, ['best = -1                   # lower', 'best = 1000                 # lower']),
     'zero-lost': swap(right.best, ['best = -1 ', 'best = 0 ']),
     'as-text': swap(right.best, ['int(input())', 'input()'], ['int(f.read())', 'f.read().strip()'], ['best = -1 ', 'best = "" ']),
+    'first-run': swap(right.best, ['try:\n    with open("best.txt") as f:\n        best = int(f.read())\nexcept FileNotFoundError:\n    best = -1                   # lower than any score', 'with open("best.txt") as f:\n    best = int(f.read())']),
   },
 }
 export default slips

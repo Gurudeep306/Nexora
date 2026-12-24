@@ -7,6 +7,7 @@ const slips: PackSlips = {
   message: {
     stops: swap(right.message, ['  console.log(s === undefined ? "unknown" : s.mark);', '  if (s === undefined) {\n    console.log("unknown");\n    break;\n  }\n  console.log(s.mark);']),
     silent: swap(right.message, ['  console.log(s === undefined ? "unknown" : s.mark);', '  if (s !== undefined) console.log(s.mark);']),
+    'still-stops': swap(right.message, ['s === undefined ? "unknown" : s.mark', 's.mark']),
   },
   repeat: {
     'from-zero': swap(right.repeat, ['best = xs[0]', 'best = 0']),
