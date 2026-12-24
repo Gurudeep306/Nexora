@@ -55,7 +55,7 @@ const DOUBTS: Record<string, Doubt> = {
     name: 'CSMA/CD frame', ask: 'Is it 2 Tp R or Tp R?', tex: [String.raw`2\,T_p R`, String.raw`T_p R`],
     tests: [
       { name: 'Check the units', why: 'Seconds times bits per second are bits. Both readings give bits, so the units cannot decide.', seen: 'bits', gives: ['bits', 'bits'] },
-      { name: 'The worst collision', why: 'Tp is 5 µs and R is 10 Mbps. The far host starts after almost 5 µs, and its signal needs 5 µs back. The sender must still be sending at 10 µs.', seen: '100', gives: [String(minFrame({ rate: 1e7, length: 1000, speed: 2e8 })), String(minFrame({ rate: 1e7, length: 1000, speed: 2e8 }) / 2)] },
+      { name: 'The worst collision', why: 'Tp is 5 µs and R is 10 Mbps. The far host starts after almost 5 µs, and its signal needs 5 µs back. The sender must still be sending at 10 µs.', seen: '100', gives: [short(minFrame({ rate: 1e7, length: 1000, speed: 2e8 })), short(minFrame({ rate: 1e7, length: 1000, speed: 2e8 }) / 2)] },
     ],
   },
   baud: {

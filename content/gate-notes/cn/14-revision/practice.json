@@ -62,8 +62,8 @@
   "marks": 2,
   "text": "A sender may have 64 KB (1 KB = 1024 bytes) on the way. The round trip takes 128 ms, and the link is much faster. How many **Mbps** does it reach? (1 Mbps = $10^6$ bits per second, two decimals)",
   "answer": [
-   4.19,
-   4.2
+   4.09,
+   4.1
   ],
   "solution": [
    "One window for each round trip: $W / \\text{RTT}$.",
@@ -74,8 +74,8 @@
   "common_wrong": [
    {
     "answer": [
-     0.5,
-     0.53
+     0.51,
+     0.52
     ],
     "why": "The window is in bytes, the rate in bits: times 8."
    },
@@ -230,7 +230,7 @@
   "id": "nx-cn-14-02-q06",
   "type": "NAT",
   "marks": 2,
-  "text": "A 3-stage relay race: 6 packets cross 4 equal links with 3 routers between them. Each router first receives a whole packet and then sends it on. One packet needs 2 ms on one link, everything else takes no time. After how many ms has the last packet arrived?",
+  "text": "6 packets cross 4 equal links with 3 routers between them. Each router first receives a whole packet and then sends it on. One packet needs 2 ms on one link, everything else takes no time. After how many ms has the last packet arrived?",
   "answer": 18,
   "solution": [
    "Draw it: the first packet needs 4 steps. Then one more packet arrives in each step.",
