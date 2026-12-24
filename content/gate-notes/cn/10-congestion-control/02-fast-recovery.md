@@ -17,10 +17,26 @@ sources:
 updated: "2026-12-24"
 ---
 
-The window grows until something is lost. That is not a mistake: the loss is the only way to learn where the limit is. This lesson shows what a sender does next, how fast it
-is on average, and why two strangers end up with equal shares of a line.
+Your download runs well, the window grows from round to round, and then a segment is lost. It had to happen: the loss is how the sender finds the limit. But what now?
+Go on, slow down, or start all over?
 
-**In the GATE 2027 syllabus.**
+**In the GATE 2027 syllabus.** You can write down the window while all goes well. Now comes the other half.
+
+:::why{#why}
+- **The problem:** A window of 16 segments was too much, and one of them was dropped. The next window must be smaller. How much smaller?
+- **The obvious way:** Start again with 1 segment. That is safe for the network.
+- **Where it hurts:** After each single loss the line stands almost empty for several rounds. On a long download that happens again and again.
+- **The idea:** Listen to *how* you learned of the loss. If later segments still arrive, the network works: halve the window. If nothing arrives at all, start again at 1.
+:::
+
+:::terms{#terms}
+- **Duplicate ACK:** An ACK that asks once more for the same byte. It is sent because a later segment has arrived.
+- **Three duplicates:** Taken as a loss. One or two may only mean that segments overtook each other.
+- **Timeout:** The timer ran out and no ACK came.
+- **Fast retransmit:** After three duplicates, send the missing segment at once, without waiting for the timer.
+- **Fast recovery:** Go on at half the window, without a new slow start.
+- **Tahoe and Reno:** Two versions of TCP from Berkeley Unix. Tahoe has fast retransmit, Reno added fast recovery.
+:::
 
 ## Cards from a friend, or silence
 
@@ -52,21 +68,17 @@ You drive in fog. If you touch the kerb, you slow down to half and drive on. If 
 for the road ahead, only these two signs.
 :::
 
-## The words, and where you meet them
+They are not equally good, so TCP answers them differently.
 
-- **Duplicate ACK**: the card that repeats. **Three duplicates** are taken as a loss. One or two may only mean that segments overtook each other.
-- **Fast retransmit**: send the missing segment at once, without waiting for the timer.
-- **Fast recovery**: go on at half the window, without a new slow start.
-- **Tahoe** and **Reno**: two versions of TCP from Berkeley Unix. Tahoe has fast retransmit, Reno added fast recovery.
-
-You have seen it work:
-
-- A large download shows a speed that wobbles up and down, but stays near one value.
-- Start a second download: the first gets slower, and after a while both have about the same. Nobody told them to share.
+:::world{#world}
+- **A large download:** Its speed wobbles up and down around one value. That is the climbing and halving.
+- **A second download:** Start it while the first one runs. The first gets slower, and after a while both have about the same. Nobody told them to share.
+- **Weak Wi-Fi:** Wi-Fi repeats lost frames itself, but not for ever. A segment that is still lost looks to TCP like a full router, so it slows down although the line is free.
+:::
 
 ## The timeout: back to one
 
-Start with the worse news. The timer runs out and nothing has come back. The sender must believe that the network is blocked.
+**Picture it:** the worse news first. The timer runs out and nothing has come back. The sender must believe that the network is blocked.
 
 So it is as careful as at the very first segment. Only one thing is better than then: it knows roughly where the limit was.
 
@@ -172,7 +184,9 @@ MSS 1 KB, RTT 20 ms. A timeout occurs at 32 KB. How long until cwnd is 20 KB?
 
 ## Tahoe or Reno?
 
-Now the milder news: three duplicates. Old TCP, Tahoe, treated both signs alike and went back to 1. That wastes the line, because the duplicates prove that segments still arrive.
+**Picture it:** now the milder news, three duplicates. Old TCP, Tahoe, treated both signs alike and went back to 1.
+
+That wastes the line, because the duplicates prove that segments still arrive.
 Reno makes use of this proof. Watch both with the same loss:
 
 :::machine{#fig-two spec="cn-10-two" depth="quick"}
@@ -272,7 +286,7 @@ Rounds **11** and **14**. The lag is the slow start: ⌈log₂ 6⌉ = 3 rounds.
 
 ## The average speed of a long transfer
 
-A long download with Reno repeats one pattern: climb by ones, lose a segment, halve, climb again. Drawn over time it looks like a saw.
+**Picture it:** a long download with Reno repeats one pattern: climb by ones, lose a segment, halve, climb again. Drawn over time it looks like a saw.
 
 A saw has a simple average, and from it follows something useful:
 how fast TCP can be on a line that loses some packets.
@@ -371,9 +385,9 @@ About **14.6 Mbps**, 1.5% of the line. The loss sets the speed, not the cable.
 
 ## Who gets how much of the line?
 
-Two downloads share one line. One started early and is fast, the other has just begun. Neither knows of the other. Will the fast one stay ahead?
+**Picture it:** two downloads share one line. One started early and is fast, the other has just begun. Neither knows of the other. Will the fast one stay ahead?
 
-- While nothing is lost, both add the same. The gap stays.
+- While nothing is lost, both add the same: the gap stays.
 - When the line is full, both lose and both halve. A half of much is more than a half of little, so the gap shrinks.
 
 :::machine{#fig-fair spec="cn-10-fair" depth="quick"}

@@ -17,10 +17,26 @@ sources:
 updated: "2026-12-24"
 ---
 
-Nobody tells your laptop how fast the Internet is today. Still a download gets up to speed within a second, and does not push everybody else off the line.
-This lesson shows how a sender finds the right speed by itself, and how to write down its window for every round.
+In the evening the whole hostel streams, plays and downloads over one line. Nobody tells your laptop how much of it is free. Still your download runs, and does not push
+everybody else off. How does it know how fast to send?
 
-**In the GATE 2027 syllabus.**
+**In the GATE 2027 syllabus.** So far TCP repairs losses and respects a slow receiver. This chapter adds the last part: respect for the network in between.
+
+:::why{#why}
+- **The problem:** 50 laptops share one line. Together they could send ten times as much as it carries, and none of them can see the others.
+- **The obvious way:** Everyone sends as fast as it can and repeats what gets lost.
+- **Where it hurts:** The router in front of the line can store only so much. It throws the rest away, the senders repeat it, and the line fills up with copies. Everybody works
+  harder, and less and less arrives.
+- **The idea:** Each sender begins small and sends a little more as long as ACKs come back. When something is lost, it takes that as “too much” and goes back.
+:::
+
+:::terms{#terms}
+- **Congestion:** More packets reach a router than its outgoing line can carry. They queue, and when the queue is full, they are dropped.
+- **RTT (round trip time):** The time from sending a segment until its ACK is back.
+- **Round:** One window of segments leaves, and its ACKs come back. It takes one RTT.
+- **MSS:** The largest amount of data in one segment. Windows are counted in it: 4 MSS are four full segments.
+- **rwnd:** The receiver's free room, written into each ACK. You know it from [Flow control](lesson:tcp-flow-control).
+:::
 
 ## A road where everybody hurries
 
@@ -57,21 +73,18 @@ You cross a dark, unknown room: first carefully, then quicker while nothing is i
 One thing is different: here the furniture moves, so TCP never stops feeling its way.
 :::
 
-## The words, and where you meet them
+It has a quick phase, **slow start**, and a careful one, **congestion avoidance**. The window at which it changes from the first to the second is **ssthresh**, the slow start threshold.
 
-- **cwnd**: how much may be on the way without an ACK, as far as the network is concerned. Counted in **MSS**, full segments.
-- **Round**: one window leaves, and its ACKs come back. It takes one **RTT**, a round trip time.
-- **Slow start**: the quick first phase. **Congestion avoidance**: the careful second one.
-- **ssthresh**, the slow start threshold: the window at which the sender changes from quick to careful.
-
-You can see it at home:
-
-- Start a large download and watch the speed: it climbs in the first moment, although your line is the same all the time.
-- On Linux, `ss -ti` lists the open connections, each with its `cwnd` and `ssthresh`.
+:::world{#world}
+- **A large download:** Its speed climbs in the first moment, although your line is the same all the time. That is slow start.
+- **Your own computer:** On Linux, `ss -ti` lists the open connections, each with its `cwnd`, and often its `ssthresh`.
+- **A small web page:** It is often finished before slow start ends. So a shorter way to the server helps it more than a faster line.
+- **Not in UDP:** It has no window at all. A program that uses it, such as a video call, must slow down by itself.
+:::
 
 ## Flow control or congestion control?
 
-Two things can be too slow: the program at the end, or the network in the middle. They need two different brakes, because one of them talks and the other is silent.
+**Picture it:** two things can be too slow: the program at the end, or the network in the middle. They need two different brakes, because one of them talks and the other is silent.
 
 - The **receiver** writes its free room into every ACK. The sender only has to obey. That is **flow control**, with rwnd.
 - The **network** says nothing. The sender has to guess. That is **congestion control**, with cwnd.
@@ -160,7 +173,7 @@ Congestion control.
 
 ## How does the window grow?
 
-The sender knows nothing at first, so it starts with one segment. If it only crept up from there, a fast line would stay empty for long. So it grows quickly
+**Picture it:** the sender knows nothing at first, so it starts with one segment. If it only crept up from there, a fast line would stay empty for long. So it grows quickly
 at first, and slowly near the danger.
 
 It has no clock for this: **the ACKs drive it**.
@@ -262,6 +275,8 @@ In slow start with cwnd = 4, the receiver sends one ACK for every two segments. 
 :::
 
 ## The window after n rounds
+
+**Picture it:** you come home late and walk quickly up to the place where you stumbled yesterday, then slowly.
 
 When does the sender change from quick to careful? At **ssthresh**. Think of it as a note: “about here it went wrong the last time”. Below it, double. From it on, one more per round.
 
@@ -378,7 +393,7 @@ cwnd starts at 1 MSS, ssthresh is 16 MSS, RTT 50 ms. After which time does cwnd 
 
 ## When does segment k leave?
 
-A web page is small. It is often finished before slow start ends, so its loading time is a number of rounds and not size ÷ speed. That is why this question is asked:
+**Picture it:** you open a small web page. It is often finished before slow start ends, so its loading time is a number of rounds and not size ÷ speed. That is why this question is asked:
 in which round does a certain segment leave?
 
 Write the segments in rows, one row per round, and look at the last number of each row.
