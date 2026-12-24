@@ -17,11 +17,39 @@ sources:
 updated: "2026-12-22"
 ---
 
-A context-free grammar writes strings. A pushdown automaton reads them. They describe exactly the same
-languages, and both directions fit on one page. You need only a leftmost derivation: always replace the
-first variable.
+Your day has a list, and only the top entry counts. If it says “breakfast”, you cross it out and write “make tea, cut bread” in its place. If it says “make tea”, you do it. A list like this is a machine with a stack, and the rules for splitting are a grammar.
+
+:::why{#why-cfg-and-pda}
+- **The problem:** grammars make strings, stack machines check them. Is every language with a grammar also one with a machine, and the other way round?
+- **The obvious way:** design a clever machine for each grammar, as in the last lesson.
+- **Where it hurts:** that takes an idea each time. A compiler gets the grammar of a whole programming language, with hundreds of rules.
+- **The idea:** let the stack hold **what is still to come**. A variable on top is replaced by one of its right sides. A letter on top must be the next letter of the input. Two kinds of moves, and it works for every grammar.
+:::
+
+:::viz{#story-list-viz spec="toc-07-story-list" mode="animate"}
+:::
+
+:::terms{#terms-cfg-and-pda}
+- **To expand:** to replace a variable on top by the right side of one of its rules.
+- **To match:** to read a letter that equals the top, and pop it.
+- **Prediction:** the content of the stack. It says how the rest of the input should look.
+- **Leftmost derivation:** the first variable is always replaced. That is the one the stack shows on top.
+- **Empty stack:** nothing is still to come. If the input is over too, the string is accepted.
+:::
+
+:::world{#world-cfg-and-pda}
+- **Top-down parsers:** many compilers are written in exactly this way, with one function per variable. The stack is then the stack of function calls.
+- **Checking data files:** a program that reads JSON expects “value”, and replaces it by “object” or “list” when it sees the first sign.
+:::
 
 ## The stack holds what is still to come
+
+**By hand for `ab`** with the rules $S \to aSb$ and $S \to \varepsilon$. The stack is written with its top first:
+
+- Stack `S`. S is a variable: replace it, stack `aSb`. Nothing is read.
+- Top is a, the input begins with a: read it, stack `Sb`.
+- S on top: this time choose ε, stack `b`.
+- Top is b, the input is b: read it. Stack and input are both empty. Accepted.
 
 Put the start symbol on the stack. The stack is now a **promise**: the rest of the input must be
 something this stack can turn into.
@@ -38,6 +66,8 @@ the stack, one works, one accepts. Only the middle one works.
 :::
 
 ## Grammar to machine
+
+**Picture it:** a cook with a list. A dish on top is split into steps. A step on top is done. It never matters how the dish came onto the list.
 
 **Spot it:** “construct a PDA for this grammar”, or a machine whose stack holds variables and letters.
 
@@ -183,6 +213,8 @@ Yes. A grammar in **Greibach form** gives one move for each rule, and a string o
 
 ## Machine to grammar
 
+**Picture it:** you lend somebody a book in room p and get it back in room q. You do not care how often it changed hands on the way. “All that can happen between lending and return” gets one name.
+
 **Spot it:** variables with three parts, such as $[p\,X\,q]$.
 
 Take a machine that accepts by empty stack. Follow one symbol X from the moment it is on top until it is
@@ -285,6 +317,8 @@ $2^3$ and $3^3$
 :::
 
 ## Now build one
+
+Expand the rule in your head first, and look which symbol has to be on top.
 
 The grammar is given. Choose the moves, and remember which end of a rule goes on top.
 
