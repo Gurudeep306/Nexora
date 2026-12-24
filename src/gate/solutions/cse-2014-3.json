@@ -2276,6 +2276,7 @@
       "verification": "Forouzan lists synchronisation of bits under the physical layer."
     },
     "cse-2014-3-cs-24": {
+      "shortcut": "Find five 1s in a row and strike the next bit. One bit goes, so the answer has 10 bits: `0111110101`.\n\n- **Works when:** you go from the output back to the input, and the flag is `01111110`.\n- **Fails when:** the bit after five 1s is a 1. That is a flag or an error, and no data comes out.",
       "approach": "Undo the stuffing: delete the 0 that follows every run of five consecutive 1s in the output.",
       "concepts": [
         "Bit stuffing",

@@ -43,7 +43,7 @@ function serialScene(data: string, parity: Parity, start: number, stop: number, 
   const why: Record<string, [string, string]> = {
     start: ['A start bit goes first', 'The resting line is at 1, so a fall to 0 can only mean one thing: a character begins now. The receiver starts its clock at this edge.'],
     data: [`Then ${many(data.length, 'data bit')}`, 'These are the only bits that carry information. All others are the price of sending one character by itself.'],
-    parity: [`${parity === 'odd' ? 'Odd' : 'Even'} parity: ${c.parity}`, `The data has ${many([...data].filter((b) => b === '1').length, '1')}. The parity bit makes the number of 1s ${parity}, so one wrong bit is noticed.`],
+    parity: [`${parity === 'odd' ? 'Odd' : 'Even'} parity: ${c.parity}`, `The data has ${many([...data].filter((b) => b === '1').length, 'one')}. The parity bit makes the number of 1s ${parity}, so one wrong bit is noticed.`],
     stop: [`${many(stop, 'stop bit')}`, 'The line goes back to 1. That is the rest from which the next start bit can fall.'],
   }
   parts.forEach(([name, v], i) => {
@@ -250,6 +250,8 @@ function ballsScene(words: string[]): NetLesson {
   n.step(`${many(d, 'wrong bit')} lead from one to the other`, `Flip the ${d === 1 ? 'place' : `${d} places`} one by one. At 0 and at ${d} stands a codeword. Between them are words that nobody sends.`, [two(true), road((i) => (i === 0 || i === d ? 'done' : 'seen'))])
   n.step(d > 1 ? `Up to ${many(d - 1, 'error')} are noticed` : 'Not even one error is noticed', d > 1 ? `With at most ${d - 1} the word cannot have reached another codeword, so the receiver sees that it is none. ${d} errors can end on a codeword and pass.` : 'One wrong bit can already make another codeword.', [two(), road((i) => (i === d ? 'bad' : i === 0 ? 'done' : 'now'), d > 1 ? [{ id: 'det', row: 'r', from: 1, to: d - 1, label: 'noticed', side: 'over' }] : []), formula(['f', String.raw`d \ge t + 1 \ \Rightarrow\ t = d - 1 = ${d - 1}`])])
   n.step(t ? `Up to ${many(t, 'error')} ${t === 1 ? 'is' : 'are'} repaired` : 'None is repaired', t ? `The receiver takes the nearest codeword. That is the right one only while the two groups of near words do not touch${d % 2 === 0 ? ', and the middle word belongs to neither' : ''}.` : `A word with one error is as near to the other codeword as to the right one, so the receiver can only guess.`, [two(), road((i) => (i <= t ? 'done' : i >= d - t ? 'seen' : 'bad'), t ? [{ id: 'l', row: 'r', from: 0, to: t, label: 'near one', side: 'over' }, { id: 'r', row: 'r', from: d - t, to: d, label: 'near other', side: 'under' }] : []), formula(['f', String.raw`d \ge 2t + 1 \ \Rightarrow\ t = \left\lfloor \dfrac{d - 1}{2} \right\rfloor = ${t}`])], { result: `d = ${d}` })
+  const s = d - t - 1
+  if (t && s > t) n.step(`Repair ${t} and still notice ${s}`, `A word with ${s} errors is ${d - s} away from the other codeword. That is more than ${t}, so nobody repairs it to the wrong word: the receiver sees that ${s === t + 1 ? s : `${t + 1} to ${s}`} bits are wrong.`, [two(), road((i) => (i <= t ? 'done' : i <= s ? 'now' : 'seen'), [{ id: 'l', row: 'r', from: 0, to: t, label: 'repair', side: 'over' }, { id: 'det', row: 'r', from: t + 1, to: s, label: 'notice', side: 'under' }]), formula(['f', String.raw`d \ge t + s + 1 = ${t} + ${s} + 1`])], { result: `d = ${d}` })
   return n.done()
 }
 

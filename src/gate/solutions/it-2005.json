@@ -5195,6 +5195,7 @@
       "verification": "Matches the standard in-addr.arpa delegation used by PTR queries."
     },
     "it-2005-cs-78": {
+      "shortcut": "Degree 5: put five zeros behind the message. Then XOR `110101` under the first 1 that is left, again and again. Six XORs leave `01110`.\n\n- **Works when:** the generator has terms in the middle, and the message has too many 1s for ready-made remainders.\n- **Fails when:** you put six zeros behind, one for each bit of `110101`. The degree is 5, and the remainder would be moved by one place.",
       "approach": "Generator 110101 has degree 5: append five 0s to M and do modulo-2 (XOR) long division; the 5-bit remainder is the CRC.",
       "concepts": [
         "CRC",

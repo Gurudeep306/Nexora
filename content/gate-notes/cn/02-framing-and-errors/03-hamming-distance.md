@@ -180,6 +180,9 @@ $d \ge t + s + 1$
 :::answer
 $d = 4$. With $d = 3$ you may correct one **or** detect two, not both.
 :::
+
+:::machine{#fig-x-both spec="cn-02-ex-both" depth="quick"}
+:::
 ::::
 
 :::pyq{id="cse-2017-2-cs-34" view="row" title="Distance and corrected bits" tests="ex-four" depth="quick"}

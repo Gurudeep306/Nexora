@@ -60,6 +60,7 @@ add("ex-two-words", "framing/distance", "XOR marks the differences", a="101101",
 add("ex-parity-bit", "framing/balls", "One parity bit: every pair is at least 2 apart", codes=[{"name": "parity", "words": CODES["parity"]}])
 add("ex-repeat", "framing/balls", "Every bit five times", codes=[{"name": "five times", "words": CODES["five times"]}])
 add("ex-closed", "framing/balls", "The lightest word gives the distance", codes=[{"name": "closed", "words": CODES["closed"]}])
+add("ex-both", "framing/balls", "Distance 4: repair one, notice two", codes=[{"name": "d = 4", "words": "00000000 00001111 11110000 11111111".split()}])
 BLOCK = ["1011", "0100", "1110"]
 add("two-way", "framing/twoWay", "Rows and columns cross at the wrong bit", "Count the bits row by row, 5 to a row, and flip others.", rows=BLOCK, wrong=["8", "7, 9", "1, 3, 6, 8"])
 add("ex-same-row", "framing/twoWay", "Two wrong bits in one row", rows=BLOCK, wrong=["7, 9"])

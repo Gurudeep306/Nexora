@@ -89,7 +89,7 @@ function distanceSteps(a: string, b: string): Lesson {
   ;[...a].forEach((x, i) => g.set(2, i, x === b[i] ? 0 : 1))
   for (const i of differ) g.mark(0, i, 'focus').mark(1, i, 'focus').mark(2, i, 'active')
   m.step('XOR marks the differences', 'Equal bits give 0, different bits give 1.')
-  m.step(`Distance ${distance(a, b)}`, differ.length ? `The XOR has ${plural(differ.length, '1')}. So ${plural(differ.length, 'wrong bit')}, in exactly these places, would turn one word into the other.` : 'There is no 1, so the words are the same.', { result: `d = ${differ.length}` })
+  m.step(`Distance ${distance(a, b)}`, differ.length ? `The XOR has ${plural(differ.length, 'one')}. So ${plural(differ.length, 'wrong bit')}, in exactly these places, would turn one word into the other.` : 'There is no 1, so the words are the same.', { result: `d = ${differ.length}` })
   return m.done()
 }
 
@@ -257,7 +257,7 @@ function hammingSteps(data: string): Lesson {
     const others = x.places.filter((p) => p !== x.check && word[p - 1] === '1')
     s.set(x.check, bit)
     s.mark(x.check, 'active')
-    m.step(`Check bit ${x.check} is ${bit}`, `It looks after ${GROUPS[x.check].say}: all whose number has a ${x.check} in it when written as a sum of powers of 2. They hold ${plural(others.length, '1')}, so ${bit} makes it even.`)
+    m.step(`Check bit ${x.check} is ${bit}`, `It looks after ${GROUPS[x.check].say}: all whose number has a ${x.check} in it when written as a sum of powers of 2. They hold ${plural(others.length, 'one')}, so ${bit} makes it even.`)
   }
   s.dark()
   m.calm(false)
@@ -281,7 +281,7 @@ function repairSteps(data: string, wrong: number[]): Lesson {
     const odd = x.ones % 2 === 1
     if (odd) sum += x.check
     m.set({ place: sum })
-    m.step(`Group ${x.check}: ${plural(x.ones, '1')}, ${odd ? 'odd' : 'even'}`, odd ? `Something in this group is wrong. Add ${x.check}: the place is now ${sum}.` : `Nothing to add. If a single bit is wrong, it is not in this group.`)
+    m.step(`Group ${x.check}: ${plural(x.ones, 'one')}, ${odd ? 'odd' : 'even'}`, odd ? `Something in this group is wrong. Add ${x.check}: the place is now ${sum}.` : `Nothing to add. If a single bit is wrong, it is not in this group.`)
   }
   s.dark()
   if (!place) m.step('The sum is 0', wrong.length ? 'The receiver sees a good word, although bits have changed. Three or more errors can do that.' : 'All groups are even. The word is taken as it is.', { result: 'accepted' })
@@ -296,7 +296,7 @@ function repairSteps(data: string, wrong: number[]): Lesson {
 
 /* ------------------------------------------------------------------- views */
 
-const flips = (tries: string[], label = 'Flip these places'): Control => ({ kind: 'text', key: 'wrong', label, tries, max: 16, empty: 'none' })
+const flips = (tries: string[], label = 'Flip places'): Control => ({ kind: 'text', key: 'wrong', label, tries, max: 16, empty: 'none' })
 
 interface Pair { a: string; b: string }
 interface Block { rows: string[]; wrong: string[] }
@@ -320,11 +320,11 @@ export const views: Views = {
     make: (_, i) => distanceSteps(bitsOf(i.a, 'First word', 6), bitsOf(i.b, 'Second word', 6)),
   }),
   twoWay: view<Block>({
-    controls: (d) => [flips(d.wrong, 'Flip these bits (counted row by row)')],
+    controls: (d) => [flips(d.wrong, 'Flip these bits')],
     make: (d, i) => twoWaySteps(d.rows, placesOf(i.wrong, (d.rows.length + 1) * (d.rows[0].length + 1))),
   }),
   checksum: view<Words>({
-    controls: (d) => [{ kind: 'text', key: 'words', label: d.bits === 4 ? 'Words of 4 bits' : 'Words in hexadecimal', tries: d.words, max: 40 }],
+    controls: (d) => [{ kind: 'text', key: 'words', label: d.bits === 4 ? 'Words of 4 bits' : 'Hex words', tries: d.words, max: 40 }],
     make: (d, i) => {
       const bits = d.bits ?? 16
       const words = i.words.trim().split(/[\s,]+/).map((w) => (/^[0-9a-f]+$/i.test(w) ? parseInt(w, bits === 4 ? 2 : 16) : NaN))

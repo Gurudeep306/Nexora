@@ -1344,6 +1344,7 @@
       "verification": "This is the standard textbook statement (Silberschatz): the minimum number of frames is defined by the computer architecture."
     },
     "cse-2004-cs-22": {
+      "shortcut": "Count everything between two start bits: $1 + 8 + 1 + 2 = 12$. Then $9600/12 = 800$.\n\n- **Works when:** one signal carries one bit, as on this line.\n- **Fails when:** a signal carries more than one bit. With 4 levels, 9600 baud are 19200 bits per second, and the answer doubles.",
       "approach": "In asynchronous mode each character is framed with its own start, parity and stop bits; divide the bit rate by the bits per frame.",
       "concepts": [
         "Asynchronous transmission",
