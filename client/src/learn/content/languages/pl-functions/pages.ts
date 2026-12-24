@@ -10,15 +10,87 @@ export const define: Page = {
   title: 'Defining and calling',
   summary: 'Name a piece of work once, then use it by name.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why functions exist',
+      scene: 'A tile shop hears one question all day: a square room, so many metres a side. How many square metres of tiles?',
+      before: 'Without functions, the sum is written out again wherever it is needed.',
+      trouble: 'Ten places are ten chances to slip. And when the rule changes, you have to find all ten.',
+      idea: 'Write the work **once** and give it a name. Use the name: the work runs, and the answer comes back.',
+      like: [
+        ['tag', 'The job: area of a square', 'the **name** of the function'],
+        ['message', '“4 metres a side”', 'the **argument**, 4'],
+        ['calculator', 'Someone works it out', 'the **body**'],
+        ['receipt', '“16”', 'the value handed back'],
+      ],
+      terms: [
+        ['Define', 'Write the function down. Nothing runs yet.'],
+        ['Call', 'Use its name with brackets: `square(4)`. Now the body runs.'],
+        ['Return', 'Hand a value back to the place of the call.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-fn-call', caption: 'A call pushes a frame, does its work, and is replaced by the value it hands back.' },
     { t: 'syntax', id: 'define', title: 'One definition, taken apart' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why each step is there',
+      steps: [
+        ['Give it a name that says what comes back: `square`.', 'The call can then be read without looking inside.'],
+        [
+          { any: 'List in brackets what it needs from outside, each with its type.', python: 'List in brackets what it needs from outside.', js: 'List in brackets what it needs from outside.' },
+          'The body then works for every value, not only for one.',
+        ],
+        ['Write the work in the body.', 'It waits there until somebody calls.'],
+        [
+          { any: 'Hand the result back with `return`.', rust: 'Put the result last, without a semicolon.' },
+          { any: 'The caller can only use what is handed back.', rust: 'That last value is what the caller gets.' },
+        ],
+        ['Call it, and use what comes back.', 'A result that nobody stores or prints is lost.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'define',
       title: 'A call inside a call',
       ask: { q: 'What does the second line print?', options: ['4', '8', '16', '25'], answer: 2, miss: ['That is only the inner call.', '2 + 2 + 2 + 2: count again what square does with 4.', '', 'That is the first line.'], why: 'Inside first: square(2) becomes 4. Then square(4) becomes 16.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Follow every call, and what comes back from it.',
+      lab: 'define',
+      rows: [
+        { do: 'The first line needs `square(3)`. The body runs with x = 3 and hands back 9.', now: { x: '3' } },
+        { do: 'It also needs `square(4)`. The same body runs with x = 4 and hands back 16.', now: { x: '4' } },
+        { do: 'Both calls are now numbers: 9 + 16. Print the sum.', out: '25' },
+        { do: 'In the second line the inner call goes first: `square(2)` hands back 4.', now: { x: '2' } },
+        { do: 'That 4 goes into the outer call, which hands back 16. Print it.', now: { x: '4' }, out: '16' },
+        { do: '`rule(5)` draws its line itself and hands nothing back.', now: { width: '5' }, out: '-----' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The same work in many places', 'Tax for the basket, the bill and the refund: one function, three calls.'],
+        ['A long program', 'Named parts can be read and tested one at a time.'],
+        ['Work that somebody else has done', 'You call a square root without seeing how it works.'],
+      ],
+      avoid: ['The work is one short, clear line, used once. A name would only send the reader elsewhere.'],
+    },
     { t: 'breakit', id: 'define', title: 'Seven squared', say: 'It should print 49.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Printing the result inside instead of handing it back.', 'You see the number, but `square(3) + square(4)` has nothing to add.', 'Hand it back, and let the caller print.'],
+        ['Writing the function and never calling it.', { any: 'Nothing happens, and nothing complains.', rust: 'Nothing happens. The compiler only warns: `never used`.' }, 'Defining only prepares the work. Call it.'],
+      ],
+      points: [
+        'Define once, call as often as you like.',
+        'After the call, the value that came back stands in its place.',
+        'An inner call goes first.',
+        'Printing shows a value to people. Returning gives it to the program.',
+      ],
+    },
     {
       t: 'make',
       id: 'cube',
@@ -87,15 +159,77 @@ export const params: Page = {
   title: 'Parameters and results',
   summary: 'How values find their way in, and how two come out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Values in, results out',
+      scene: 'You pack 17 laddus into boxes of 5. How many boxes are full, and how many laddus are left over?',
+      idea: 'Hand the values over **in a fixed order**, and let one call bring back **both answers**.',
+      like: [
+        ['food', '17 laddus', 'the first argument, for `total`'],
+        ['box', '5 in each box', 'the second argument, for `size`'],
+        ['boxes', '3 full boxes', 'the first result'],
+        ['hand', '2 left over', 'the second result'],
+      ],
+      terms: [
+        ['Parameter', 'A name in the definition, such as `total`.'],
+        ['Argument', 'A value in the call, such as 17.'],
+        ['Remainder', 'What is left when you share out evenly.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-fn-args', caption: 'The names in the definition are parameters. The values in the call are arguments. Position pairs them.' },
     { t: 'syntax', id: 'params', title: 'A call that brings back two values' },
+    {
+      t: 'recipe',
+      title: 'How to pass values, and why this way',
+      steps: [
+        ['Name each parameter after its job: `total`, `size`.', 'Two plain numbers are easily mixed up. The names say which is which.'],
+        ['Put the arguments in the same order as the parameters.', 'Position pairs them: first to first, second to second.'],
+        [
+          { any: 'Hand both results back together.', c: 'Put both results into a small struct and hand that back.', java: 'Put both results into a small record and hand that back.' },
+          { any: 'Both come from the same division, so one call is enough.' },
+        ],
+        [
+          { any: 'At the call, give each result its own name.', c: 'At the call, take each result out by its name: `p.q`, `p.r`.', java: 'At the call, take each result out by its name: `p.q()`, `p.r()`.' },
+          { any: 'They come back in the order in which the function wrote them.', c: 'The name says which one you mean.', java: 'The name says which one you mean.' },
+        ],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: '23 laddus in boxes of 4. How many full boxes, and how many left over?',
+      algo: 'pl-fn-args',
+      input: { a: '23', b: '4' },
+    },
     {
       t: 'lab',
       id: 'params',
       title: 'Same values, other order',
       ask: { q: 'The second call swaps the arguments. What does it print?', options: ['3 2', '0 5', '5 0', '0 17'], answer: 1, miss: ['That was the first call. Now 5 is shared out in groups of 17.', '', 'The whole groups come first, then what is left.', 'What is left cannot be more than what you had: 5.'], why: '17 does not fit into 5 even once, so the answer is 0 and all 5 are left over.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['One piece of work, two answers', '135 minutes are 2 hours and 15 minutes.'],
+        ['An answer, and whether there is one', 'Looking up a name can bring back the number and a yes or no: found or not.'],
+        ['The same work with other values', 'Price, pieces, discount: the values change, the function stays.'],
+      ],
+      avoid: ['The two results have nothing to do with each other: write two functions.', 'You need five or six parameters: the function probably does more than one job.'],
+    },
     { t: 'breakit', id: 'params', title: 'Seventeen in fives', say: 'How often does 5 fit into 17? It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Swapping two arguments of the same type.', 'No error, only a wrong answer: 5 laddus in boxes of 17 fill no box.', { any: 'Compare the call with the definition, place by place.', python: 'Compare the call with the definition, or use the names: `divide(total=17, size=5)`.' }],
+        ['Sharing out into groups of 0.', { any: 'The program stops with an error.', c: 'Anything may happen. Usually the program is stopped.', cpp: 'Anything may happen. Usually the program is stopped.', js: 'No error: the remainder is `NaN`, not a number.' }, 'Test the size before you divide.'],
+      ],
+      points: [
+        'Parameters are names in the definition. Arguments are values in the call.',
+        'Position pairs them.',
+        'One call can bring back two results.',
+        'The same values in another order give another answer.',
+      ],
+    },
     { t: 'arrange', id: 'minutes', title: 'Seconds into minutes', goal: '130 seconds are 2 minutes and 10 seconds. The program should print 2 10.' },
     {
       t: 'make',
@@ -147,13 +281,73 @@ export const callStack: Page = {
   title: 'The call stack',
   summary: 'Who waits for whom, and why each call has its own variables.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who waits for whom',
+      scene: 'You are writing a letter when the phone rings. The caller asks for a date, so you open your calendar. Then back to the phone, then back to the letter.',
+      idea: 'A function that calls another one **waits**. It keeps its place and its own variables, and goes on when the other is done.',
+      like: [
+        ['pencil', 'The letter, half written', 'the first function, waiting'],
+        ['phone', 'The phone call', 'the function it called, waiting too'],
+        ['calendar', 'The look into the calendar', 'the newest call, the only one that runs'],
+      ],
+      terms: [
+        ['Frame', 'The place where one call keeps its variables, and where it has to go on.'],
+        ['Stack', 'A pile. What was put on last is taken off first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-fn-stack', caption: 'Every call gets its own frame on top. The one below waits until it is gone.' },
     { t: 'syntax', id: 'stack', title: 'The line where a function waits' },
+    {
+      t: 'recipe',
+      title: 'How to follow calls on paper',
+      steps: [
+        ['Write down where the program starts, with its variables.', 'That is the lowest frame. It leaves last.'],
+        ['For each call, put a new frame on top.', 'It has its own variables, even when the names are the same.'],
+        ['Follow only the frame on top.', 'All the others are waiting.'],
+        ['At the return, cross that frame out and hand its value down.', 'The function below goes on exactly where it stopped.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'stack',
       title: 'Three variables called x',
       ask: { q: 'What does the last line print?', options: ['main: 3 32', 'main: 1 32', 'main: 1 30', 'main: 2 32'], answer: 1, miss: ['b changed its own x, not this one. The x of the program is still 1.', '', 'That leaves out what b added.', 'a has an x of its own. This line prints the outer one.'], why: 'Each frame has its own x. Nothing done in a or b can change the x of the last line, which is still 1.' },
+    },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Three functions, three variables called x. Follow the frame on top.',
+      lab: 'stack',
+      rows: [
+        { do: 'The program sets its x to 1 and calls a. Now it waits.', now: { x: '1' } },
+        { do: 'a gets a frame with an x of its own: 2. It calls b, and waits too.', now: { x: '2' } },
+        { do: 'b has its own x as well: 3. It hands back 3 × 10, and its frame is gone.', now: { x: '3' } },
+        { do: 'a goes on. Its x is still 2, and got is 30.', now: { x: '2', got: '30' }, out: 'a: 2 30' },
+        { do: 'a hands back 2 + 30. The program goes on, and its x is still 1.', now: { x: '1', got: '32' }, out: 'main: 1 32' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading a crash report', 'It lists the calls that were waiting: how the program got there, not only where it stopped.'],
+        ['Pausing a program in a debugger', 'It shows the same frames, each with its own variables.'],
+        ['Building big work from small', '`max3` calls `max2` twice, and their numbers never get mixed up.'],
+      ],
+      avoid: ['You only want to know what a call gives you. Trust the function, and open it when the answer is wrong.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting a call to change your variable of the same name.', 'Your x is still 1, whatever a and b did with theirs.', 'Hand the value back, and store it.'],
+        ['Thinking that the caller goes on in the meantime.', 'You look for its output too early.', 'The line after the call runs only when the call is over.'],
+      ],
+      points: [
+        'Every call gets a frame of its own.',
+        'Only the frame on top runs. The others wait.',
+        'The last one called is the first one done.',
+        'The same name in two frames means two variables.',
+      ],
     },
     { t: 'arrange', id: 'sum', title: 'Build a function from another', goal: 'Put the lines in order so the program prints 25.' },
     {
@@ -175,13 +369,11 @@ export const callStack: Page = {
     },
     {
       t: 'deeper',
-      title: 'Where you will meet the stack',
+      title: 'How large is the stack?',
       blocks: [
         {
           t: 'md',
-          md: `- **Error traces.** A crash report lists the calls that were waiting: how the program got there, not only where it stopped.
-- **The debugger.** Pause a program and it shows the same frames, each with its own variables.
-- **Its size.** The stack is limited, often to a few megabytes. Calls that never return fill it: a stack overflow, which the recursion stop draws.
+          md: `The stack is limited, often to a few megabytes. Calls that never return fill it: a stack overflow, which the recursion stop draws.
 
 **Sources.** Bryant & O'Hallaron, *Computer Systems: A Programmer's Perspective*, §3.7; Nystrom, *Crafting Interpreters*, ch. 24.`,
         },
@@ -196,15 +388,93 @@ export const overloading: Page = {
   title: 'One name, two functions',
   summary: 'What happens when two functions share a name.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One question, two sums',
+      scene: '“How many tiles do I need?” For a square room one number is enough. A long room needs two: length and width.',
+      idea: {
+        any: 'A name belongs to **one** function. The compiler refuses a second one, so give each its own name.',
+        java: 'Both may be called `area`. The compiler looks at **what you give it** and picks the one that fits.',
+        cpp: 'Both may be called `area`. The compiler looks at **what you give it** and picks the one that fits.',
+        python: 'A name leads to **one** function. A second `area` takes the name away from the first, so give each its own name.',
+        js: 'A name leads to **one** function. A second `area` takes the name away from the first, so give each its own name.',
+      },
+      like: [
+        ['square', 'A square room: one side', 'a function with **one** parameter'],
+        ['ruler', 'A long room: two sides', 'a function with **two** parameters'],
+        ['tag', 'Which sum is it?', { any: 'the **name** decides', java: 'the **arguments** decide', cpp: 'the **arguments** decide' }],
+      ],
+      terms: [['Overloading', { any: 'Several functions with one name, told apart by what they are given. Your language does without it.', java: 'Several functions with one name, told apart by what they are given.', cpp: 'Several functions with one name, told apart by what they are given.' }]],
+    },
     { t: 'viz', algo: 'pl-fn-overload', caption: 'The same idea has three endings: the arguments choose, the newer one wins, or the compiler refuses.' },
     { t: 'syntax', id: 'overloading', title: 'Two areas, side by side' },
+    {
+      t: 'recipe',
+      title: 'How to keep two versions apart',
+      steps: [
+        ['Write down what each version is given.', { any: 'That is the difference between them, so the names should say it.', java: 'Only that tells them apart. The type of the result doesn’t.', cpp: 'Only that tells them apart. The type of the result doesn’t.' }],
+        [
+          { any: 'Give each its own name: `area_square`, `area_rect`.', js: 'Give each its own name: `areaSquare`, `areaRect`.', go: 'Give each its own name: `areaSquare`, `areaRect`.', java: 'Give both the same name.', cpp: 'Give both the same name.' },
+          { any: 'A reader sees at the call which sum it is.', java: 'They answer the same question.', cpp: 'They answer the same question.' },
+        ],
+        ['Let one version call the other where you can.', 'A square is a rectangle with two equal sides, so the sum is written once.'],
+        [
+          { any: 'Call the one you mean.', java: 'Call it, and check which one ran.', cpp: 'Call it, and check which one ran.' },
+          { any: 'Nothing is chosen for you.', java: '4 and 4.0 can lead to different functions.', cpp: '4 and 4.0 can lead to different functions.' },
+        ],
+      ],
+    },
     {
       t: 'lab',
       id: 'overloading',
       title: 'A square and a circle',
       ask: { q: 'The square has side 4, the circle radius 4.0. What is the first line?', options: ['16', '50.27', '8', '16.00'], answer: 0, miss: ['', 'That is the circle, and it comes second.', '4 × 2 is not the area. A square is side times side.', 'A whole number goes in, and a whole number comes out.'], why: 'The square runs first: 4 × 4 = 16. The circle has its own function and its own sum.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'The square has side 4, the circle radius 4.0. Two calls, two functions.',
+      lab: 'overloading',
+      rows: [
+        { do: { any: 'The first call names the square. Its parameter side becomes 4.', java: '4 is a whole number, so the version with a whole number runs. side becomes 4.', cpp: '4 is a whole number, so the version with a whole number runs. side becomes 4.' }, now: { side: '4' } },
+        { do: 'It hands back 4 × 4. Print it.', out: '16' },
+        { do: { any: 'The second call names the circle. Its parameter r becomes 4.0.', java: '4.0 is a decimal number, so the other version runs. r becomes 4.0.', cpp: '4.0 is a decimal number, so the other version runs. r becomes 4.0.' }, now: { r: '4.0' } },
+        { do: 'It hands back π × 4.0 × 4.0, about 50.265. Print two digits after the point.', out: '50.27' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['One question about different things', { any: 'Area of a square, area of a circle: two names that begin alike.', java: 'Area from one side or from two: the reader sees one idea.', cpp: 'Area from one side or from two: the reader sees one idea.' }],
+        ['In the library', {
+          c: '`abs` is for int, `labs` for long and `fabs` for double.',
+          cpp: '`std::abs` takes whole numbers and decimal numbers.',
+          java: '`println` takes a number, a text or a true or false.',
+          python: '`max` takes a list or several numbers. It is one function that looks at what it got.',
+          js: '`Math.max` takes any number of numbers. It is one function, written for that.',
+          go: 'The package strconv has `ParseInt`, `ParseFloat` and `ParseBool`.',
+          rust: 'A text has `split`, `splitn` and `split_whitespace`.',
+        }],
+      ],
+      avoid: [{ any: 'Don’t build one function that guesses which job is meant. Two names are clearer.', java: 'The versions do different jobs. Then one name misleads, and two names are clearer.', cpp: 'The versions do different jobs. Then one name misleads, and two names are clearer.' }],
+    },
     { t: 'breakit', id: 'overloading', title: 'More than one area', say: 'The square has side 4, so the first line should be 16.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [
+          { any: 'Using names that don’t say the difference: `area1`, `area2`.', java: 'Writing `area(4)` when you mean the circle.', cpp: 'Writing `area(4)` when you mean the circle.' },
+          { any: 'Sooner or later someone calls the wrong one. No error, only a wrong area.', java: 'No error, but 16: that is the square.', cpp: 'No error, but 16: that is the square.' },
+          { any: 'Put the shape into the name.', java: 'Write `area(4.0)`. The type of the value decides.', cpp: 'Write `area(4.0)`. The type of the value decides.' },
+        ],
+        ['Writing the same sum into both versions.', 'You repair one, and the bug lives on in the other.', 'Let one call the other.'],
+      ],
+      points: [
+        { any: 'One name, one function.', java: 'One name, several functions: what you pass decides.', cpp: 'One name, several functions: what you pass decides.' },
+        { any: 'A second function needs a second name.', java: 'The type of the result never decides.', cpp: 'The type of the result never decides.' },
+        'Versions that belong together share the work.',
+      ],
+    },
     {
       t: 'make',
       id: 'area',
@@ -254,15 +524,85 @@ export const defaultsPage: Page = {
   title: 'Default arguments',
   summary: 'A value to use when the caller leaves one out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The usual value',
+      scene: 'A shop adds 18 percent tax to nearly everything. Should the cashier have to type 18 for every single thing they sell?',
+      idea: {
+        any: 'Write the usual value **once**, in the definition. A caller who leaves it out gets it. A caller who gives another value gets that.',
+        c: 'Write a **second, shorter function**. It fills in the usual value and calls the full one.',
+        go: 'Write a **second, shorter function**. It fills in the usual value and calls the full one.',
+        java: 'Write a **shorter version** with the same name. It fills in the usual value and calls the full one.',
+        rust: 'Let the caller say “nothing chosen”: `None`. Then the function takes the usual value.',
+      },
+      like: [
+        ['receipt', 'The price, different every time', 'an argument you must always give'],
+        ['repeat', '18 percent, nearly always', 'the **default**'],
+        ['pencil', '5 percent, typed in this once', 'an argument that takes its place'],
+      ],
+      terms: [['Default', 'The value that is used when the caller chooses none.']],
+    },
     { t: 'viz', algo: 'pl-fn-default', caption: 'Leave an argument out and a value chosen in advance takes its place.' },
     { t: 'syntax', id: 'defaults', title: 'Where the default is written' },
+    {
+      t: 'recipe',
+      title: 'How to give a usual value, and why',
+      steps: [
+        ['Ask which value is nearly always the same.', 'Only that one earns a default. A price has no usual value.'],
+        [
+          { any: 'Put that parameter last.', c: 'Write the full function first, with every parameter.', go: 'Write the full function first, with every parameter.', java: 'Write the full version first, with every parameter.', rust: 'Make that parameter an `Option`.' },
+          { any: 'Arguments fill the places from the left, so only the end can stay empty.', c: 'All the real work is there, in one place.', go: 'All the real work is there, in one place.', java: 'All the real work is there, in one place.', rust: 'It holds either `Some` value or `None`.' },
+        ],
+        [
+          { any: 'Write the usual value behind it: `percent = 18`.', python: 'Write the usual value behind it: `percent=18`.', c: 'Write the short function: it passes 18 to the full one.', go: 'Write the short function: it passes 18 to the full one.', java: 'Write the short version: it passes 18 to the full one.', rust: 'In the body, take what came or the usual value: `percent.unwrap_or(18)`.' },
+          'When 18 changes, you change it here and nowhere else.',
+        ],
+        ['Try three calls: without a value, with 5, and with 0.', '0 is a value too, and must not turn into 18.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'When the percent is 0, step by step',
+      goal: 'A price of 200: first with the usual 18 percent, then with 0 percent.',
+      algo: 'pl-fn-default',
+      input: { a: '200', b: '0' },
+    },
     {
       t: 'lab',
       id: 'defaults',
       title: 'Hello by default',
       ask: { q: 'What does the first line print?', options: ['Asha', 'Hello Asha', 'Namaste Asha', 'An error'], answer: 1, miss: ['A greeting is always printed in front of the name.', '', 'That greeting was chosen for the other call.', 'Leaving a value out is allowed here: there is one to fall back on.'], why: 'No greeting was chosen for Asha, so the default, Hello, is used.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Settings with a usual choice', 'A printer makes one copy unless you ask for more.'],
+        ['In the library', {
+          c: '`putchar(c)` is `putc(c, stdout)` with the usual place, the screen, filled in.',
+          cpp: '`std::stoi` reads a number in base 10 unless you give another base.',
+          java: '`split(",")` is the short version of `split(",", 0)`.',
+          python: '`print` ends its line unless you give it another `end`.',
+          js: '`n.toString()` writes in base 10, `n.toString(2)` in base 2.',
+          go: '`fmt.Println` is `fmt.Fprintln` with the usual place, the screen, filled in.',
+          rust: '`args.next().unwrap_or(…)`: take what the user typed, or else the usual value.',
+        }],
+        ['A new choice in an old function', { any: 'Old calls leave it out and still work.', c: 'Old calls keep using the short function.', go: 'Old calls keep using the short function.', java: 'Old calls keep using the short version.', rust: 'The old function stays, and calls the new one with `None`.' }],
+      ],
+      avoid: ['There is no usual value. Then make the caller say it. A wrong guess goes unnoticed, an error doesn’t.'],
+    },
     { t: 'breakit', id: 'defaults', title: 'Nothing chosen', say: 'Where nothing is chosen, the usual value should step in.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking 0 for “nothing was given”.', 'Goods without tax are charged 18 percent.', 'Ask whether a value came, not whether it is 0.'],
+        ['Typing the usual value at every call.', 'The tax rises to 20, and some calls still say 18.', { any: 'Leave it out, and let the function fill it in.', c: 'Call the short function.', go: 'Call the short function.', java: 'Call the short version.', rust: 'Pass `None`.' }],
+      ],
+      points: [
+        'The usual value is written in one place.',
+        { any: 'Parameters with a default come last.', c: 'C has no defaults: a shorter function fills the value in.', go: 'Go has no defaults: a shorter function fills the value in.', java: 'Java has no defaults: a shorter version fills the value in.', rust: 'Rust has no defaults: `None` asks for the usual value.' },
+        'A value that is given always wins, even 0.',
+      ],
+    },
     {
       t: 'make',
       id: 'total',
