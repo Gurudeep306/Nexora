@@ -25,6 +25,8 @@ const whileLoop: Page = {
       terms: [
         ['Pass', 'One time round the loop.'],
         ['Condition', 'A question whose answer is only true or false, such as `n > 0`.'],
+        ['Test', 'Asking the condition, before every pass.'],
+        ['Update', 'The line that changes what the next test sees.'],
       ],
     },
     { t: 'viz', algo: 'pl-loop-ring', caption: 'Test, body, update, and back to the test.' },
@@ -68,9 +70,9 @@ const whileLoop: Page = {
     {
       t: 'use',
       good: [
-        ['Asking until the answer is right', 'On Linux, `sudo` asks for your password again after a wrong one, three times by default.'],
+        ['Asking until the answer is right', 'On Linux, `sudo` asks for your password again after a wrong one. By default you get three tries in all.'],
         ['Reading until the end', 'A program reads a file line by line and can’t know how many lines will come.'],
-        ['Getting closer step by step', 'Halve or subtract until the value is small enough.'],
+        ['Going on until a value is reached', 'The rupee that doubles until it is 1000. You write that loop yourself, further down.'],
       ],
       avoid: ['You know the number of passes, or you have a list to walk. A `for` loop, on the next pages, says that more clearly.'],
     },
@@ -151,6 +153,8 @@ const forLoop: Page = {
       t: 'start',
       title: 'When you know how many',
       scene: 'A food stall wants a price card for 1, 2, 3, 4 and 5 plates. You know the first line, the last line, and that each line adds one plate.',
+      before: 'With `while`, the start stands above the loop, the test on top, and the step at the bottom.',
+      trouble: 'Three places to look at. Forget the step at the bottom, and the loop never ends.',
       idea: 'A counting loop needs a start, a test and a step. `for` keeps them **together on one line**, so none can be forgotten.',
       like: [
         ['flag', 'Begin with 1 plate', 'the **start**'],
@@ -286,6 +290,8 @@ const forEach: Page = {
       t: 'start',
       title: 'When you want the items',
       scene: 'How many students passed? A teacher takes the top sheet of the pile, looks at the marks, then takes the next, until none is left.',
+      before: 'You could count the positions 0, 1, 2 and fetch the item at each one yourself.',
+      trouble: 'Count one too few, and the last student is missed. One too many, and you ask for a sheet that isn’t there.',
       idea: {
         any: 'Let the loop fetch. On every pass it puts the **next item** in your variable, and it stops by itself after the last one.',
         c: 'Think in items, not in numbers. C has no loop that fetches, so count the positions and take the **item** out first.',
@@ -410,6 +416,8 @@ const breakContinue: Page = {
       t: 'start',
       title: 'When a pass should not go to the end',
       scene: 'Which drawer holds your key? An empty drawer: go on to the next at once. The key: stop, and leave the others shut.',
+      before: 'Without a way out, the loop opens every drawer, even after the key is found.',
+      trouble: 'The passes after it are wasted. Or you keep an extra true-or-false variable, and test it on every pass.',
       idea: '`continue` drops the rest of **this pass**. `break` drops the rest of **the whole loop**.',
       like: [
         ['skip', 'An empty drawer: on to the next', '`continue`'],
@@ -426,7 +434,7 @@ const breakContinue: Page = {
         ['Take the next item.', 'Every decision is about this one item.'],
         ['First, `continue` for an item that doesn’t count.', 'The lines below then see only good items, with no deeper `if`.'],
         ['Then `break` when there is nothing more to learn.', 'The passes that are left can’t change the answer.'],
-        ['Do the real work last.', 'It runs only when neither word cut the pass short.'],
+        ['Then the work for every good item.', 'Does the item that stops you count too? Do its work just before `break`: the lines below never see it.'],
       ],
     },
     {
@@ -533,6 +541,8 @@ const invariants: Page = {
       t: 'start',
       title: 'How to know that a loop is right',
       scene: 'Who is the tallest in the queue? Walk along it and remember only the tallest **so far**. At the end, that is the tallest of all.',
+      before: 'You could try the loop on two or three lists and see that the answers are right.',
+      trouble: 'The next list may still be wrong: one with only negative numbers, or with one item. You can’t try them all.',
       idea: 'Find one sentence that is true at the start, and that every pass keeps true. Then it is true at the end.',
       like: [
         ['people', 'The queue', 'the **list**'],
@@ -576,7 +586,7 @@ const invariants: Page = {
       good: [
         ['Largest, smallest, longest, cheapest', 'Keep the best so far and compare each new item with it.'],
         ['Totals and counts', '“total is the sum so far” is a sentence of the same kind.'],
-        ['Hard loops', 'Searching by halves and sorting go wrong at the edges. The sentence shows which edge.'],
+        ['Finding faults in famous code', 'In 2015 researchers wrote such a sentence for the sort in Java’s library. It did not always hold: they had found a real bug.'],
       ],
       avoid: ['A loop that prints a fixed list needs no proof. Run it and look.'],
     },
