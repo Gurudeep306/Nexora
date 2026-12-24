@@ -26,6 +26,17 @@ export const kmp: Page = {
         { term: 'Match', md: 'A place where the whole pattern agrees with the text.' },
       ],
     },
+    { t: 'viz', algo: 'sal-keypad', caption: 'At the fifth key something goes wrong. Before you go on, think: how much is still ready?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the simple way repeat?', md: 'After a mismatch it moves by one, and reads letters again that it has just read.' },
+        { ask: 'What do I know about those letters?', md: 'Everything! They matched the word. So they **are** the beginning of the word, and I need not look at the text again.' },
+        { ask: 'What do I need to know, then?', md: 'Which later start is still possible. The end of what I read has to be a beginning of the word.' },
+        { ask: 'Does that depend on the text?', md: 'No, only on the word. So I can work it out once, before I open the book: for each part of the word, its longest end that is also its beginning.' },
+        { ask: 'So what is the method?', md: 'On a mismatch, do not go back in the text. Fall back in the word, to the length in the table. That is **KMP**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'sal-naive',
@@ -206,6 +217,31 @@ int find_all(const char *text, int n, const char *pat, int m, int *pi, int *star
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Falling back twice',
+          ask: 'The word is "aabaaa". You have matched "aabaa", and the next letter of the text is b. How much is ready after that?',
+          work: [
+            'The word wants an a here, so b is wrong. The longest border of "aabaa" is "aa".',
+            'After "aa", the word wants a b. That is what we have.',
+            'So "aab" is ready.',
+          ],
+          answer: '3 letters, and no letter was read again',
+        },
+        {
+          title: 'Fewest letters to add',
+          ask: 'Make "abcab" into a text that contains "abcab" twice. How few letters do you have to add at the end?',
+          work: [
+            'The longest border of "abcab" is "ab".',
+            'The second copy can begin at that "ab".',
+            'Only its last 5 − 2 = 3 letters are missing.',
+          ],
+          answer: '3 letters: abcab + cab',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'After a full match',
@@ -260,6 +296,17 @@ export const bordersPeriods: Page = {
         { term: 'Period', md: 'A number p such that every letter equals the one p places later.' },
         { term: 'Border', md: 'A shorter piece that is both the start and the end of the string.' },
         { term: 'Power', md: 'A string that is one block repeated a whole number of times: "abab" is "ab" twice.' },
+      ],
+    },
+    { t: 'viz', algo: 'sal-wallpaper', caption: 'Push the copy until it fits again. How far you pushed is the length of the pattern.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does it mean that something repeats?', md: 'Moved by one pattern, it looks the same again. So I can test it by **moving a copy**.' },
+        { ask: 'What do I see when the copy fits?', md: 'The part that overlaps is an end of the string, and also a beginning of it.' },
+        { ask: 'Have I seen that before?', md: 'Yes. An end that is also a beginning is a **border**, and KMP\'s table has the longest one already.' },
+        { ask: 'Longest border: what does that say about the move?', md: 'A large overlap means a small move. The longest border gives the shortest pattern.' },
+        { ask: 'So what is the method?', md: 'Shortest pattern = length − longest border. If it divides the length, the string is that piece, written several times.' },
       ],
     },
     {
@@ -368,6 +415,30 @@ int highest_power(const char *s, int n, int *pi) {
         { place: 'Genetics', md: 'Some stretches of DNA are one short unit repeated many times, and the number of repeats differs between people.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A lamp that blinks',
+          ask: 'On and off, one sign per second: 1101101101. After how many seconds does it repeat, and what comes next?',
+          work: [
+            'The longest border of 1101101101 has 7 signs: 1101101.',
+            '10 − 7 = 3. The pattern is 110.',
+            'The last pattern has only just begun, with 1. The next sign is the second one of 110.',
+          ],
+          answer: 'every 3 seconds; next comes 1',
+        },
+        {
+          title: 'Written several times?',
+          ask: 'Is "ababa" a piece written several times? And "ababab"?',
+          work: [
+            '"ababa": longest border "aba", so the pattern has 5 − 3 = 2 letters. 2 does not divide 5.',
+            '"ababab": longest border "abab", 6 − 4 = 2, and 2 divides 6.',
+          ],
+          answer: '"ababa" is not, "ababab" is "ab" three times',
+        },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-period-def', 'sal-q-periods-all', 'sal-q-power', 'sal-q-border-period-match', 'sal-q-shortest-pal'] },
     {
       t: 'deeper',
@@ -419,6 +490,17 @@ export const zFunction: Page = {
         { term: 'z[i]', md: 'How many letters, starting at i, agree with the beginning of the string.' },
         { term: 'Z-box', md: 'The matching stretch that reaches furthest right so far.' },
         { term: 'Mirror place', md: 'For i inside the box, the same place counted from the start of the string: i − l.' },
+      ],
+    },
+    { t: 'viz', algo: 'sal-tune', caption: 'From note 6 on there is a long repeat. Notes 7 to 9 lie inside it. How many comparisons do they need?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the simple way do twice?', md: 'It finds a long piece that is equal to the start. Then, for each place inside this piece, it compares again.' },
+        { ask: 'What do I know about places inside the piece?', md: 'The piece is a copy. Place 7 in the tune looks like place 2 at the start, and for place 2 I know the answer.' },
+        { ask: 'May I always copy the answer?', md: 'Only as far as the copy goes. If the old answer reaches its edge, I have to look at what comes after it.' },
+        { ask: 'How do I keep the work small?', md: 'Compare only to the right of the edge. The edge moves only to the right, so each letter is matched once.' },
+        { ask: 'So what is the method?', md: 'Remember the copy that reaches furthest, take the old answer inside it, and compare on only at its edge. That is the **Z-function**.' },
       ],
     },
     {
@@ -523,6 +605,31 @@ So for i inside the box, position i looks like position i − l. Start z[i] at m
         { place: 'Search', md: 'Join the pattern, a separator and the text. Wherever z equals the pattern\'s length, there is a match.' },
         { place: 'Finding the repeat', md: 'If z[p] reaches the end of the string, then the string repeats every p letters.' },
         { place: 'Autocomplete checks', md: '"How much of the typed text does this line begin with?" is one z value.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Finding a word with it',
+          ask: 'Look for "ab" in "cabab". You write "ab#cabab" and work out z. Where are the matches?',
+          work: [
+            'The word has 2 letters, so look for z = 2.',
+            'z of ab#cabab is –, 0, 0, 0, 2, 0, 2, 0.',
+            'Places 4 and 6 stand for letters 1 and 3 of the text, because 3 signs come first.',
+          ],
+          answer: 'at positions 1 and 3 of "cabab" (counting from 0)',
+        },
+        {
+          title: 'Does it start again?',
+          ask: 'The text is "banabanana". How many letters from position 4 on agree with the beginning?',
+          work: [
+            'From position 4: b a n a n a.',
+            'The beginning: b a n a b a.',
+            'b, a, n, a agree, then n and b differ.',
+          ],
+          answer: 'z[4] = 4',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-z-def', 'sal-q-z-search', 'sal-q-z-vs-pi', 'sal-q-z-cost', 'sal-q-z-fill'] },

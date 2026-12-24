@@ -30,6 +30,16 @@ export const disjointSets: Page = {
       ],
     },
     { t: 'viz', algo: 'dsu-labels', caption: 'The obvious way. Asking is instant, but look at how many labels one merge has to rewrite.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is slow about the group numbers?', md: 'The merge. Joining two groups means writing a new number on everyone in one of them.' },
+        { ask: 'Do I have to tell everybody?', md: 'Not really. It is enough that everybody **can find out**, when somebody asks.' },
+        { ask: 'What is the least I can write down?', md: 'One line: "the boss of group 7 now reports to the boss of group 3". All the people below still know their own boss.' },
+        { ask: 'And how do I answer a question then?', md: 'Follow the bosses up to the top, for both people. Same top, same group.' },
+        { ask: 'So what is the method?', md: 'Each person stores one name, the parent. *Find* climbs to the root, and *union* hangs one root under another. That is **union-find**.' },
+      ],
+    },
     { t: 'viz', algo: 'dsu-quick-union', caption: 'The forest on top, parent[] below. A union changes one cell: the old root now points to the new root.', ask: [{ at: 'link', nth: 4, q: 'mst-q-qu-ask' }] },
     {
       t: 'md',
@@ -61,6 +71,31 @@ Union-find can join groups, never split them. That is exactly what "edges arrive
         { place: 'Friend circles', md: 'As new friendships arrive, each one is at most one change of parent.' },
         { place: 'Photo tools', md: 'Neighbouring pixels of the same colour are joined, one pair at a time, into objects.' },
         { place: 'Laying cables', md: 'Before paying for a cable, ask whether its two offices are connected already.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Equal and not equal',
+          ask: 'a = b, b = c, d = e, a ≠ c. Can all of this be true at once?',
+          work: [
+            'Join for each "=": {a, b, c} and {d, e}.',
+            'Now test each "≠": are a and c in different groups?',
+            'Both have the same root.',
+          ],
+          answer: 'no, a ≠ c is against a = b = c',
+        },
+        {
+          title: 'How many circles are left?',
+          ask: '10 people. These friendships come in: 1–2, 3–4, 2–3, 1–4, 5–6. How many circles are there?',
+          work: [
+            'Start with 10 circles. A join of two different roots takes away one.',
+            '1–2, 3–4 and 2–3 join: 7 left.',
+            '1–4 are together already, so nothing changes. 5–6 join.',
+          ],
+          answer: '6',
+        },
       ],
     },
     {
@@ -119,6 +154,17 @@ export const fastDsu: Page = {
         { term: 'α(n)', md: 'A function that grows so slowly that it is at most 4 for any input you can store.' },
       ],
     },
+    { t: 'viz', algo: 'dsu-chain-of-command', caption: 'The first question is slow. What do the people on the phone do, so that the second one is fast?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is slow now?', md: 'The climb. If each join hangs the tall tree under the short one, the tree becomes a chain.' },
+        { ask: 'What do I learn on a long climb?', md: 'The root. And not only for myself: it is the root of everyone I passed.' },
+        { ask: 'So why let them climb again?', md: 'Write the root beside each of them, right away. That is **path compression**.' },
+        { ask: 'And can I keep the tree flat from the start?', md: 'Look at who goes one step deeper in a join: everyone in the tree that is hung below. So let that be the **smaller** one.' },
+        { ask: 'So what is the method?', md: 'Union by size, and path compression. Each is one line, and together a question takes almost constant time.' },
+      ],
+    },
     { t: 'viz', algo: 'dsu-compress', caption: 'find climbs to the root, then every waiting call re-points its node on the way back.', ask: [{ at: 'root', nth: 1, q: 'mst-q-comp-ask' }] },
     {
       t: 'md',
@@ -150,6 +196,31 @@ A node gets one step deeper only when its tree is hung under a tree at least as 
         { place: 'Office transfers', md: 'After asking your way up to the head office once, you save its number and call directly next time.' },
         { place: 'Grid puzzles and images', md: 'A picture of 1,000 × 1,000 needs about two million unions. That is quick only with short trees.' },
         { place: 'Kruskal\'s algorithm', md: 'The next lesson asks one question per road, so fast finds make sorting the slowest part.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How deep can it get?',
+          ask: 'With union by size only (no compression), how deep can a tree of 1,000,000 people be?',
+          work: [
+            'You go one step deeper only when your group is joined to one at least as large.',
+            'So your group at least doubles each time.',
+            '2²⁰ is just over a million.',
+          ],
+          answer: 'at most 19 steps',
+        },
+        {
+          title: 'Which one goes below?',
+          ask: 'Group X has 5 people, group Y has 5,000. Compare both ways to join them.',
+          work: [
+            'Y below X: 5,000 people get one step further from the root.',
+            'X below Y: only 5 people do.',
+            'The work of the join is the same, one line.',
+          ],
+          answer: 'X goes below Y',
+        },
       ],
     },
     {
@@ -201,20 +272,16 @@ export const kruskal: Page = {
         { term: 'Greedy', md: 'Taking the best-looking choice now, and never taking it back.' },
       ],
     },
-    {
-      t: 'md',
-      md: `## Why the answer has no loops
-
-Start with every possible road built, and try to save money. If some roads form a loop, you can remove any one of them and still go round the other way. So remove the **dearest** road of that loop. Nobody is cut off, and you pay less.
-
-Keep doing this. When no loop is left, removing any road would cut someone off. What remains joins n towns with exactly n − 1 roads: a tree.`,
-    },
     { t: 'viz', algo: 'mst-drop-loops', caption: 'Begin with every road and drop the dearest road that is not needed. Everyone stays connected to the end.' },
     {
-      t: 'md',
-      md: `## The same thing from the other side
-
-Testing for another way round after every removal is slow. So turn it around: begin with **no** roads, and add the cheap ones. "Are its two ends already joined?" is exactly the question that union-find answers.`,
+      t: 'think',
+      items: [
+        { ask: 'What does a good network look like?', md: 'It has no loop. On a loop, one cable can go and everyone is still joined, by the other way round.' },
+        { ask: 'Which cable of a loop goes?', md: 'The dearest one. So I could start with all cables, and take the dearest out of each loop until none is left.' },
+        { ask: 'What is slow about that?', md: 'Looking for loops again and again in a full network.' },
+        { ask: 'Can I do the same thing from the other side?', md: 'Yes. Start with **no** cables and go through the price list from the cheapest. A cable that would close a loop is the dearest of that loop, because all the others are in already. So skip it.' },
+        { ask: 'How do I know that it closes a loop?', md: 'Its two ends are in one group. **Union-find** answers that. Together this is **Kruskal\'s algorithm**.' },
+      ],
     },
     { t: 'viz', algo: 'mst-kruskal', caption: 'Solid roads are in the tree; faded ones are not, or not yet. The sorted row underneath shows which were taken and which were skipped.', ask: [{ at: 'add', nth: 3, q: 'mst-q-kr-ask' }] },
     {
@@ -253,6 +320,31 @@ Stop Kruskal when k groups remain and you have **k clusters** whose closest pair
         { place: 'Power and fibre', md: 'Otakar Borůvka described the first MST method in 1926, to plan an electricity network in Moravia.' },
         { place: 'Grouping data', md: 'Join the closest points first and stop early, and the pieces are clusters.' },
         { place: 'Rough tours', md: 'An MST gives a quick lower bound for the shortest round trip through all the cities.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Four villages',
+          ask: 'Prices: A–B 1, B–C 2, A–C 3, C–D 4, B–D 5. Which cables are bought, and for how much?',
+          work: [
+            'A–B (1) and B–C (2): both join something new.',
+            'A–C (3): A and C are joined already, so skip it.',
+            'C–D (4) joins D. Three cables for four villages, so stop.',
+          ],
+          answer: 'A–B, B–C, C–D for 7',
+        },
+        {
+          title: 'A cable that is there already',
+          ask: 'In the same map, C–D exists already and is free. What changes?',
+          work: [
+            'Join C and D first, for 0.',
+            'Then go on as before: A–B (1) and B–C (2).',
+            'Now all four are together.',
+          ],
+          answer: '3 instead of 7; a finished road is an edge of price 0',
+        },
       ],
     },
     {
@@ -305,6 +397,17 @@ export const prim: Page = {
         { term: 'Key', md: 'For a village without water, the price of the cheapest pipe that would connect it.' },
       ],
     },
+    { t: 'viz', algo: 'mst-village-water', caption: 'After each pipe the choice changes. Start in another village: does the total change?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is wrong with Kruskal here?', md: 'Its first pipes may lie far away from the tank. They are cheap, but no water flows in them.' },
+        { ask: 'What must be true after every step?', md: 'There is **one** network, and it holds the tank.' },
+        { ask: 'Which pipe can be next, then?', md: 'One that starts in the network and ends in a dry village. Every plan needs at least one of those.' },
+        { ask: 'Which of them?', md: 'The cheapest. If a plan used a dearer one to cross over, I could swap the two and save money.' },
+        { ask: 'So what is the method?', md: 'Keep the pipes that leave the network in a min-heap. Take the cheapest, add the new village and its pipes. That is **Prim\'s algorithm**.' },
+      ],
+    },
     { t: 'viz', algo: 'mst-prim', caption: 'Roads leaving the tree wait in the heap, cheapest on the left. A popped road into the tree is stale.', ask: [{ at: 'push', nth: 4, q: 'mst-q-prim-ask' }] },
     {
       t: 'idea',
@@ -347,6 +450,31 @@ When every pair of towns has a road (points on a map, a cost table), E is about 
         { place: 'Growing networks', md: 'Pipes, cables and roads that must work from the first day spread from what is already built.' },
         { place: 'Mazes', md: 'Give the walls random costs and run Prim. The tree is a maze with exactly one way between any two cells.' },
         { place: 'Dense maps', md: 'When every pair of points can be joined, Prim with a table avoids sorting millions of pairs.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Points on a plan',
+          ask: 'Lamps stand at (0,0), (3,0), (3,4) and (0,1). A cable costs its length. What does the cheapest net cost?',
+          work: [
+            'Start at (0,0). Nearest: (0,1), length 1.',
+            'Next: (3,0) is 3 away from (0,0).',
+            'Then (3,4) is 4 away from (3,0), and √18 ≈ 4.24 from (0,1).',
+          ],
+          answer: '1 + 3 + 4 = 8',
+        },
+        {
+          title: 'Prim or Dijkstra?',
+          ask: 'Roads S–A 2, A–B 2, S–B 3. Which roads does each of them keep, starting from S?',
+          work: [
+            'Both take S–A first.',
+            'Dijkstra asks how far B is from S: 3 directly, 4 by A. It keeps S–B.',
+            'Prim asks what it costs to join B: 2 from A, 3 from S. It keeps A–B.',
+          ],
+          answer: 'Dijkstra: S–A, S–B. Prim: S–A, A–B',
+        },
       ],
     },
     {

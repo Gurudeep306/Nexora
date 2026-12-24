@@ -26,6 +26,17 @@ export const suffixArray: Page = {
         { term: 'LCP', md: 'Longest common prefix: how many first letters two strings share.' },
       ],
     },
+    { t: 'viz', algo: 'sal-phone-book', caption: 'The list is sorted only once. After that, look how few times it has to be opened.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is KMP not enough here?', md: 'It is made for one word. For each new word it reads the whole text again.' },
+        { ask: 'What makes looking up fast?', md: 'Order. In a sorted list each look throws away half. So what in this text can I sort?' },
+        { ask: 'Every word in the text begins somewhere. What follows?', md: 'It is the **beginning of an ending**: "nas" stands at the front of "nas…". Sort all endings, and equal beginnings stand side by side.' },
+        { ask: 'Is that not a huge list?', md: 'Do not write the endings down. An ending is given by where it starts, so one number for each is enough.' },
+        { ask: 'So what is the method?', md: 'The start positions, in the sorted order of their endings. That is the **suffix array**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'sal-suffix-array',
@@ -231,6 +242,31 @@ void lcp_array(const char *s, int n, const int *sa, int *rank, int *lcp) {
         { place: 'Finding repeats', md: 'The largest LCP gives the longest passage that occurs twice in a text.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How often does it occur?',
+          ask: 'The sorted endings of "ananas" are ananas, anas, as, nanas, nas, s. How often does "an" occur?',
+          work: [
+            'All endings that begin with "an" stand side by side.',
+            'They are ananas and anas, rows 1 and 2.',
+            'Two halvings find the first and the last row.',
+          ],
+          answer: '2 times, without reading the text',
+        },
+        {
+          title: 'The longest repeat',
+          ask: 'What is the longest piece that occurs twice in "ananas"?',
+          work: [
+            'Compare neighbours only. ananas and anas share "ana".',
+            'anas and as share "a". as and nanas share nothing. nanas and nas share "na".',
+            'The largest is 3 letters.',
+          ],
+          answer: '"ana"',
+        },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-sa-abab', 'sal-q-lcp-abab', 'sal-q-kasai-why', 'sal-q-distinct', 'sal-q-sa-rounds', 'sal-q-sa-uses'] },
     {
       t: 'deeper',
@@ -290,6 +326,17 @@ export const ahoCorasick: Page = {
         { term: 'State', md: 'The node we are at: what we have matched so far.' },
         { term: 'Failure link', md: 'Where to continue when the next letter does not fit: the longest ending that is also a path in the trie.' },
         { term: 'Output', md: 'The words that end at this state.' },
+      ],
+    },
+    { t: 'viz', algo: 'sal-filter', caption: 'Read the message letter by letter. At any time, one ending is all there is to remember.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is repeated?', md: 'The message is read once for each word. With 10,000 words that is 10,000 readings.' },
+        { ask: 'Can I follow all the words at once?', md: 'Many of them begin in the same way: *car*, *cart*, *care*. Put them in a **trie**, and a common beginning is walked only once.' },
+        { ask: 'What happens when no branch fits?', md: 'The simple way starts again from the next letter. But I know the last letters I read. That is KMP\'s situation.' },
+        { ask: 'So what do I do then?', md: 'Keep the longest ending that is still a path in the trie, and go on from there. No letter is read again.' },
+        { ask: 'What is the method?', md: 'A trie of all the words, and from each node a link to its longest ending that is also in the trie. That is **Aho–Corasick**.' },
       ],
     },
     {
@@ -531,6 +578,31 @@ void scan(const char *text) {
         { place: 'Security scanners', md: 'Intrusion detection tools such as Snort look for thousands of known patterns in network traffic this way.' },
         { place: 'The `fgrep` command', md: 'It was written to search for many fixed words at once, using this algorithm.' },
         { place: 'Word filters', md: 'One pass over a message checks the whole list, and a longer list hardly slows it down.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A word inside a word',
+          ask: 'Words: "cart" and "art". The message is "cart". How is "art" noticed, although we are walking along "cart"?',
+          work: [
+            'After the letter t we stand at the node "cart", and report it.',
+            'Its link leads to the longest ending in the trie: "art".',
+            'Follow the links and report each word on the way.',
+          ],
+          answer: 'both are found at the same letter',
+        },
+        {
+          title: 'Is it worth it?',
+          ask: '10,000 words of 8 letters, and a message of 1,000 letters. Compare one reading for each word with a single machine.',
+          work: [
+            'One by one: 10,000 × 1,000 = 10,000,000 letters.',
+            'The machine: 80,000 letters to build it, once.',
+            'Then 1,000 steps for each message.',
+          ],
+          answer: '10 million steps for each message against about a thousand',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-trie-nodes', 'sal-q-aho-order', 'sal-q-aho-bfs', 'sal-q-aho-count', 'sal-q-aho-fail-hers', 'sal-q-aho-cost'] },

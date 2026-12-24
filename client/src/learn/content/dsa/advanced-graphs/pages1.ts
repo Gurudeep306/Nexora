@@ -29,6 +29,17 @@ export const scc: Page = {
         { term: 'Reversed graph', md: 'The same nodes, with every arrow turned round.' },
       ],
     },
+    { t: 'viz', algo: 'ag-one-way-town', caption: 'Try corner A as well. Which corners change from one list to the other?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When do two corners belong together?', md: 'When I can drive there **and** back. One search finds the "there". The "back" is a search along the arrows turned round.' },
+        { ask: 'Then two searches do for one corner. What is wasted?', md: 'The next corner starts from nothing, although the first search has seen most of the town.' },
+        { ask: 'Is there a place where one search is enough?', md: 'Yes: an area that no arrow enters. If I walk backwards from inside it, I cannot get out. Whatever I meet is the area, no more and no less.' },
+        { ask: 'And then?', md: 'Take that area away. Now some other area has no arrow coming in. The same trick again.' },
+        { ask: 'Who tells me where to start?', md: 'DFS. The corner that **finishes last** lies in such an area. Two passes over the town, and all areas are found.' },
+      ],
+    },
     {
       t: 'md',
       md: `## Where to start
@@ -68,6 +79,31 @@ Give every node an entry time, disc. Its **low** is the smallest disc it can cli
         { place: 'The web', md: 'Pages that can all reach each other by clicks form SCCs. Studies of the web found one giant one at its centre.' },
         { place: 'Program modules', md: 'Files that import each other in a loop form an SCC, and have to be built or refactored together.' },
         { place: 'One-way plans', md: 'A street plan works for everybody only if the whole town is a single SCC.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who depends on whom?',
+          ask: 'Four parts of a program: Login uses Mail, Mail uses User, User uses Login, and Report uses User. Which parts can only be shipped together?',
+          work: [
+            'Arrows: L → M, M → U, U → L, R → U.',
+            'L, M and U reach each other in a circle.',
+            'R reaches them, but none of them reaches R.',
+          ],
+          answer: 'Login, Mail and User are one block; Report stands alone',
+        },
+        {
+          title: 'One street more',
+          ask: 'Areas {A, B, C} and {D, E, F} are joined by C → D only. One more street is allowed. How do you get a single area?',
+          work: [
+            'From the first area one can get to the second, but not back.',
+            'So the new street has to lead from the second to the first.',
+            'Any corner will do, since inside an area everything is reachable.',
+          ],
+          answer: 'any street from D, E or F to A, B or C',
+        },
       ],
     },
     {
@@ -122,6 +158,17 @@ export const sccUses: Page = {
         { term: 'Clause', md: 'A rule about two yes-or-no choices, such as "A or B".' },
       ],
     },
+    { t: 'viz', algo: 'ag-gossip-min', caption: 'Seven people, three groups. Two of the groups will hear nothing unless you call them.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does the big map confuse me?', md: 'Because of its loops. Inside a loop, "before" and "after" mean nothing.' },
+        { ask: 'Does it matter where I am inside such a group?', md: 'No. From each member I can reach every other. So the whole group behaves like **one** place.' },
+        { ask: 'What is left when each group is one dot?', md: 'A map without loops. If there were a loop between groups, they would have been one group.' },
+        { ask: 'What is easy on a map without loops?', md: 'Everything from topological sort: who has no arrow in, who has no arrow out, the best path in one pass.' },
+        { ask: 'So what is the method?', md: 'Find the components, squeeze each one into a dot, and solve the question on the small map. That map is the **condensation**.' },
+      ],
+    },
     {
       t: 'md',
       md: `## By hand, on the map above
@@ -167,6 +214,31 @@ Each clause "a or b" becomes two arrows: not a → b, and not b → a. If x and 
         { place: 'Timetables', md: 'Each class takes slot 1 or slot 2, and some pairs may not share a slot. Those are 2-SAT rules.' },
         { place: 'Map labels', md: 'Each town\'s name goes to the left or right of its dot, and names must not overlap.' },
         { place: 'Package managers', md: 'Dependency loops are squeezed into one unit, and the units are then handled in order.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Coins in a one-way maze',
+          ask: 'Rooms A and B are joined both ways and hold 3 and 4 coins. B → C (2 coins), A → D (6 coins). Each room is emptied once. What is the most you can collect, starting in A?',
+          work: [
+            'A and B are one group: 3 + 4 = 7 coins.',
+            'From the group you can go to C (2) or to D (6), and there is no way back.',
+            '7 + 6 = 13.',
+          ],
+          answer: '13 coins: A, B, back to A, then D',
+        },
+        {
+          title: 'How many new flights?',
+          ask: 'After squeezing, the map has 5 dots: 3 have no arrow in, and 2 have no arrow out. Everything should be reachable from everywhere.',
+          work: [
+            'Each of the 3 needs an arrow in, and each of the 2 needs an arrow out.',
+            'One new flight, from a dot without a way out to a dot without a way in, helps both.',
+            'So the larger number decides.',
+          ],
+          answer: '3 flights',
+        },
       ],
     },
     {
@@ -223,13 +295,14 @@ export const bridgesPage: Page = {
     },
     { t: 'viz', algo: 'ag-close-each', caption: 'The obvious way: each road is closed in turn. The roads that sit on a loop always leave a way round.' },
     {
-      t: 'md',
-      md: `## Let one walk answer for every road
-
-Walk the map once and stamp each town with its arrival number. Deep in the walk, ask: *without the road I came by, how early a town can this part still reach?*
-
-- A town stamped at or before the upper end of the road: there is a way round.
-- Nothing that early: this road is the only link.`,
+      t: 'think',
+      items: [
+        { ask: 'When is a road not important?', md: 'When there is another way between its two ends. Then the road lies on a **loop**.' },
+        { ask: 'How do I notice loops cheaply?', md: 'DFS notices them. When it meets a place it has already visited, a loop has just closed.' },
+        { ask: 'Which roads are on that loop?', md: 'All the roads I walked since I was at that place. So the news must travel back up with me.' },
+        { ask: 'What is the shortest message that says enough?', md: 'One number for each place: *the earliest place that this part can still reach, without the road I came by*.' },
+        { ask: 'So what is the method?', md: 'Number the places as you arrive. On the way back, compare: if the part below reaches nothing as early as the upper end of the road, the road is a **bridge**.' },
+      ],
     },
     { t: 'viz', algo: 'ag-bridges', caption: 'Each town shows tin/low. Dashed roads are not walked yet; a back edge is a detour. A tree road u–v with low[v] > tin[u] is a bridge.', ask: [{ at: 'child', nth: 1, q: 'ag-q-br-ask' }] },
     {
@@ -263,6 +336,31 @@ The test becomes low[v] ≥ tin[u]: v's subtree can climb back at best to u itse
         { place: 'Telecom networks', md: 'Engineers look for the cable whose cut splits the network, and lay a second one beside it.' },
         { place: 'Water and power lines', md: 'A bridge is a pipe or line whose failure leaves some area without supply.' },
         { place: 'Social circles', md: 'A cut point is the one person through whom two groups know each other.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The cable at the edge',
+          ask: 'Computers 1–2–3–1 form a ring, 3–4 is one more cable, and 4–5–6–4 is a second ring. Which cable must not fail? And which computers?',
+          work: [
+            'Each cable in a ring has another way round.',
+            '3–4 is on no ring, so it is a bridge.',
+            'If computer 3 fails, 1 and 2 are cut off from 4. The same is true for 4 on the other side.',
+          ],
+          answer: 'cable 3–4; computers 3 and 4',
+        },
+        {
+          title: 'Bridges in a tree',
+          ask: 'A road map with 50 towns has no loop at all, and everything is joined. How many bridges are there?',
+          work: [
+            'Without loops, no road has another way round.',
+            'So every road is a bridge.',
+            'Joining 50 towns without a loop takes 49 roads.',
+          ],
+          answer: '49',
+        },
       ],
     },
     {
@@ -316,13 +414,16 @@ export const euler: Page = {
         { term: 'Euler circuit', md: 'An Euler path that ends where it began.' },
       ],
     },
+    { t: 'viz', algo: 'ag-postman', caption: 'Start at L, and then at A. The number of lines at the start decides everything.' },
     {
-      t: 'md',
-      md: `## Try it with a pencil
-
-Draw a square with both diagonals, without lifting the pencil or repeating a line. You cannot: all four corners have 3 lines.
-
-Leave one diagonal out. Now two corners have 3 lines and two have 2, and it works, **if you start at a corner with 3**.`,
+      t: 'think',
+      items: [
+        { ask: 'What happens at a corner when I pass through?', md: 'I come in by one line and leave by another. That uses two.' },
+        { ask: 'What if a corner has 3 lines?', md: 'One pass uses two of them, and one line is left over. It can only be the first line or the last line of my walk.' },
+        { ask: 'How many such corners can there be?', md: 'A walk has one start and one end. So two at most. With none, I end where I began.' },
+        { ask: 'I know now when it works. How do I find the walk?', md: 'Just walk. If you get stuck early, there are corners on your way with unused lines. A round trip from there fits exactly into the walk.' },
+        { ask: 'So what is the method?', md: 'Count the lines, start at an odd corner, walk until you are stuck, and insert the round trips. That is **Hierholzer\'s algorithm**.' },
+      ],
     },
     { t: 'viz', algo: 'ag-euler-degrees', caption: 'Each town shows its degree. Even towns are quiet; odd towns are marked, because the walk must start or end there.', ask: [{ at: 'degree', nth: 5, q: 'ag-q-deg-ask' }] },
     {
@@ -355,6 +456,30 @@ Walk along unused roads until you are stuck. The town where you are stuck is the
         { place: 'Street services', md: 'Garbage trucks, snow ploughs and letter carriers must cover streets, not corners.' },
         { place: 'Reading DNA', md: 'Short pieces are joined into a long sequence by an Euler path in a graph of overlaps.' },
         { place: 'Drawing machines', md: 'A pen plotter saves time when it draws long strokes without lifting the pen.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The seven bridges',
+          ask: 'Königsberg had four pieces of land with 5, 3, 3 and 3 bridges. Can you cross each bridge exactly once?',
+          work: [
+            'A walk allows at most two pieces with an odd number.',
+            'Here all four are odd.',
+          ],
+          answer: 'no, not even if you may start and end anywhere',
+        },
+        {
+          title: 'Dominoes',
+          ask: 'Put the dominoes 1–2, 2–3, 3–1, 1–4 in one row, with equal numbers touching. Is that possible?',
+          work: [
+            'Numbers are dots, dominoes are lines.',
+            'Number of lines: 1 has three, 2 has two, 3 has two, 4 has one.',
+            'Two odd ones, 1 and 4: start and end.',
+          ],
+          answer: 'yes: 1–2, 2–3, 3–1, 1–4',
+        },
       ],
     },
     {

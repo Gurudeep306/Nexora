@@ -27,13 +27,16 @@ export const floydWarshall: Page = {
         { term: 'Distance table', md: 'A square of numbers, where row i and column j hold the best length from i to j so far.' },
       ],
     },
+    { t: 'viz', algo: 'sp-courier-table', caption: 'At first only direct roads count. Then one hub opens at a time. Look at what each opening changes.' },
     {
-      t: 'md',
-      md: `## One new stop at a time
-
-Next allow Bhopal too. The question is again tiny: is i → Bhopal → j better? Both halves are read from the table, and they **already make use of Nagpur wherever that helped**.
-
-When every town has been allowed once, there are no rules left, so the table holds the true shortest distances. We never searched for a route. We only asked, n times over: *does this one extra stop help anybody?*`,
+      t: 'think',
+      items: [
+        { ask: 'What do I really want?', md: 'One number for each pair of towns: a table. So work on the table, not on the ways.' },
+        { ask: 'Which numbers do I have for free?', md: 'The direct roads.' },
+        { ask: 'What is the smallest change that could improve them?', md: 'Allow **one** town as a stop on the way. For each pair there is one question: is i → stop → j shorter?' },
+        { ask: 'And when I allow a second stop?', md: 'The same question. Both halves are in the table, and they use the first stop already wherever that helped.' },
+        { ask: 'So what is the method?', md: 'Open the stops one after the other, and ask every pair each time. When all are open, nothing is forbidden any more, and the table is right. That is **Floyd–Warshall**.' },
+      ],
     },
     { t: 'viz', algo: 'sp-floyd', caption: 'The highlighted row and column belong to the town now allowed as a middle stop. Every improvement adds a cell from that column to a cell from that row.', ask: [{ at: 'k', nth: 3, q: 'sp-q-fw-ask' }] },
     {
@@ -66,6 +69,31 @@ Swap min for **or** and + for **and**: if i reaches k and k reaches j, then i re
         { place: 'Distance charts', md: 'The triangle of distances printed in a road atlas is exactly this table.' },
         { place: 'Fare tables', md: 'The cheapest fare between every pair of cities, with changes allowed.' },
         { place: 'Who can reach whom', md: 'With yes and no in place of lengths, the table shows which web pages can lead to which.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The best place to meet',
+          ask: 'Distances: A–B 2, A–C 3, B–C 5, A–D 6, B–D 4, C–D 7. Everyone meets in one town. Which town has the smallest total?',
+          work: [
+            'Add up each row of the table.',
+            'A: 2 + 3 + 6 = 11. B: 2 + 5 + 4 = 11.',
+            'C: 3 + 5 + 7 = 15. D: 6 + 4 + 7 = 17.',
+          ],
+          answer: 'A or B, with 11 each',
+        },
+        {
+          title: 'The size decides',
+          ask: '300 depots, and later 10,000. Is n³ all right?',
+          work: [
+            '300³ = 27,000,000 simple steps, well under a second.',
+            '10,000³ = 1,000,000,000,000.',
+            'The table alone would have 100 million cells.',
+          ],
+          answer: 'fine for 300, hopeless for 10,000',
+        },
       ],
     },
     {
@@ -117,6 +145,17 @@ export const dagPaths: Page = {
         { term: 'Tie', md: 'Two routes with the same smallest length. Useful when we count routes.' },
       ],
     },
+    { t: 'viz', algo: 'sp-river', caption: 'No boat comes back up. So when you stand at a stop, has every boat that ends there been counted?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes shortest paths hard?', md: 'Not knowing when a number is final. Dijkstra needs a heap for that, Bellman-Ford needs many rounds.' },
+        { ask: 'When is a town\'s number final in general?', md: 'When every road into it has made its offer.' },
+        { ask: 'Here all roads go downhill. What does that give me?', md: 'All those roads come from higher up. If I go from top to bottom, they have all spoken before I arrive.' },
+        { ask: 'Does a negative road spoil it?', md: 'No. I never rely on "smallest first", only on the order.' },
+        { ask: 'So what is the method?', md: 'Put the towns in topological order and offer each road once. One pass, no heap, any weights.' },
+      ],
+    },
     { t: 'viz', algo: 'sp-dag', caption: 'Nodes are processed left to right in topological order. By the time a node is used, every arrow into it has been relaxed.', ask: [{ at: 'visit', nth: 3, q: 'sp-q-dag-ask' }] },
     {
       t: 'idea',
@@ -141,6 +180,31 @@ export const dagPaths: Page = {
         { place: 'Project schedules', md: 'Tasks only point to later tasks, so the plan is a DAG.' },
         { place: 'Text layout', md: 'Breaking a paragraph into good lines is a cheapest path from the first word to the last. TeX does it this way.' },
         { place: 'Comparing files', md: 'The smallest set of changes between two versions is a shortest path on a grid of steps right, down and diagonal.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Cheapest climb',
+          ask: 'From step 0 you may climb 1 or 2 steps at a time. Standing on steps 1 to 4 costs 3, 1, 5, 2. What is the cheapest way to stand on step 4?',
+          work: [
+            'Moves only go up, so there is no loop. The order is 0, 1, 2, 3, 4.',
+            'Step 1: 3. Step 2: min(0, 3) + 1 = 1. Step 3: min(3, 1) + 5 = 6.',
+            'Step 4: min(1, 6) + 2.',
+          ],
+          answer: '3, by steps 2 and 4',
+        },
+        {
+          title: 'Longest instead of shortest',
+          ask: 'In this kind of graph, can the longest path be found just as easily?',
+          work: [
+            'Turn the sign of every weight, and look for the shortest.',
+            'Negative weights do no harm here, because there are no loops.',
+            'In a graph with loops, this would go on for ever.',
+          ],
+          answer: 'yes, take max instead of min',
+        },
       ],
     },
     {
@@ -202,17 +266,16 @@ export const stateGraphs: Page = {
         { term: 'Bitmask', md: 'A number whose binary digits say which items you hold. 101 means keys 0 and 2.' },
       ],
     },
+    { t: 'viz', algo: 'sp-fuel', caption: 'A row is a charge, a column is a place. Move the charger to Dock and see what becomes impossible.' },
     {
-      t: 'md',
-      md: `## A map with two floors
-
-Print the city map twice and stack the copies.
-
-- Upper floor: you still have the coupon. Flights cost the full price.
-- Lower floor: the coupon is gone. Flights cost the full price here too.
-- Using the coupon is a **staircase down**: it takes you to the next city, at half price, one floor lower.
-
-There is no staircase up, so the "only once" rule enforces itself. What remains is an ordinary map and an ordinary shortest path.`,
+      t: 'think',
+      items: [
+        { ask: 'Why does the usual map fail?', md: 'It keeps one best number for each city. But arriving **with** the coupon for ₹400 and **without** it for ₹300 are both worth keeping.' },
+        { ask: 'How do I notice that in general?', md: 'Ask: can two travellers in the same place have different futures? If yes, the place alone says too little.' },
+        { ask: 'What is missing, then?', md: 'Exactly the thing that makes the difference: the coupon, the keys, the fuel. Write it beside the place.' },
+        { ask: 'What does the new map look like?', md: 'Two copies of the city map, one above the other. Upstairs you still hold the coupon. Using it is a **staircase down**, at half the price. There is none back up, so "only once" is kept by itself.' },
+        { ask: 'So what is the method?', md: 'A dot is (place, what matters). Then run the old algorithm on the bigger map. That is a **state graph**.' },
+      ],
     },
     { t: 'viz', algo: 'sp-coupon', caption: 'Top row: the coupon is still in your pocket. Bottom row (′): it is spent. Spending it is the only way down.', ask: [{ at: 'pop', nth: 5, q: 'sp-q-coupon-ask' }] },
     {
@@ -246,6 +309,31 @@ With different keys in your pocket, the same cell is a different situation. A st
         { place: 'Electric cars', md: 'The state is (town, charge left). The same town with a full battery offers more roads.' },
         { place: 'Games', md: 'The state is (room, keys held). A locked door is an edge that exists only for some states.' },
         { place: 'Lifts and puzzles', md: 'A lock with four wheels has 10,000 states, and each turn of a wheel is an edge.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two jugs',
+          ask: 'You have a 3-litre and a 5-litre jug and a tap. How do you measure exactly 4 litres?',
+          work: [
+            'A dot is (litres in the small jug, litres in the large jug). Moves: fill, empty, pour over.',
+            'BFS from (0, 0) finds (0,5), (3,2), (0,2), (2,0), (2,5), (3,4).',
+            'In (3,4), the large jug holds 4 litres.',
+          ],
+          answer: '6 moves; there are at most 4 × 6 = 24 dots to look at',
+        },
+        {
+          title: 'What belongs in the dot?',
+          ask: 'You walk through a maze, and every third step has to be a jump. What must the state remember?',
+          work: [
+            'The cell, of course.',
+            'Is the number of steps so far needed? 3 and 6 steps have the same future.',
+            'Only the remainder after dividing by 3 matters.',
+          ],
+          answer: '(cell, steps mod 3): three copies of the maze',
+        },
       ],
     },
     {

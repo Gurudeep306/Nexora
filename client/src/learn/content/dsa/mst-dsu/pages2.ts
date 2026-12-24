@@ -28,6 +28,17 @@ export const mstProperties: Page = {
         { term: 'Swap', md: 'Adding one edge to a tree and removing another from the loop it closes.' },
       ],
     },
+    { t: 'viz', algo: 'mst-cut-river', caption: 'One bridge is needed in any case. See what happens to a plan that chose a dear one.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I know about the cheapest bridge?', md: 'Every plan needs some bridge. If a plan has a dear one, I add the cheapest, a loop appears, and the dear one can go. So the cheapest bridge belongs in.' },
+        { ask: 'And the dearest road of a loop?', md: 'The same swap, seen from the other side. It can always go. So it is in no best plan.' },
+        { ask: 'What does that say about the way from A to F?', md: 'Take the steepest road on the tree\'s way, and cut it. The towns fall into two sides, and that road was the **cheapest** between them.' },
+        { ask: 'Can a detour do better?', md: 'No. It also has to cross between the two sides, and every crossing is at least as steep.' },
+        { ask: 'So what is the method?', md: 'Questions like "the smallest possible largest road from A to F" are read straight from the **path in the minimum spanning tree**.' },
+      ],
+    },
     {
       t: 'md',
       md: `## The gentlest route
@@ -65,6 +76,31 @@ Every spanning tree can be reached from the MST by swapping edges one at a time,
         { place: 'Heavy trucks', md: 'Sorted the other way, the tree finds the route whose weakest bridge is as strong as possible.' },
         { place: 'Network speed', md: 'Between two computers, the path with the widest narrowest link lies in the *maximum* spanning tree.' },
         { place: 'A new road offer', md: 'Compare its price with the dearest tree road on the loop it closes. If it is cheaper, swap.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A new road is built',
+          ask: 'The best network has the roads A–B 4, B–C 7, C–D 3. Now A–D can be built for 5. Should it be?',
+          work: [
+            'Adding A–D closes the loop A–B–C–D–A.',
+            'Its roads cost 4, 7, 3 and 5. The dearest is B–C with 7.',
+            'Take A–D in, and B–C out.',
+          ],
+          answer: 'yes, the total falls from 14 to 12',
+        },
+        {
+          title: 'A truck and its limits',
+          ask: 'Bridges on the ways from P to Q can carry: way 1: 10 t and 4 t. Way 2: 6 t, 7 t and 8 t. How heavy may the truck be?',
+          work: [
+            'On each way, the weakest bridge decides.',
+            'Way 1: 4 t. Way 2: 6 t.',
+            'For the *largest* smallest value, build the **maximum** spanning tree.',
+          ],
+          answer: '6 t, by way 2',
+        },
       ],
     },
     {
@@ -119,6 +155,17 @@ export const connectivity: Page = {
         { term: 'Offset', md: 'How much more a node has than its parent.' },
       ],
     },
+    { t: 'viz', algo: 'dsu-percolate', caption: 'Each hole only asks its neighbours. Yet the moment the water gets through is noticed at once.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can union-find not do?', md: 'Split. Once two groups are one, nobody remembers how they looked before.' },
+        { ask: 'So is it useless when roads close?', md: 'Only if I insist on going forwards. All closures are known from the start, so nobody forces me to.' },
+        { ask: 'What does a closure look like in a film that runs backwards?', md: 'An **opening**. And an opening is a join.' },
+        { ask: 'What if a rule says "these two are different", and not "together"?', md: 'Then store a bit more: beside my parent, also whether I am like it or not.' },
+        { ask: 'So what is the method?', md: 'Look for the point of view from which things only **grow together**: backwards in time, sorted by a limit, or with a small note on each link.' },
+      ],
+    },
     { t: 'viz', algo: 'dsu-reverse', caption: 'Start from the end with every road closed and reopen them backwards. Answers fill in from the right.', ask: [{ at: 'open', nth: 4, q: 'mst-q-rev-ask' }] },
     {
       t: 'idea',
@@ -163,6 +210,31 @@ Store "how much heavier than my parent" and add along the path: any two samples 
         { place: 'Exchange rates', md: '"1 dollar is 80 rupees" is an offset by multiplication. Follow the links to compare any two currencies.' },
         { place: 'Friends and rivals', md: '"The enemy of my enemy is my friend" is a parity: two "different" links make "same".' },
         { place: 'Rising water', md: 'Sort the ground by height and flood it from the lowest. Joins happen as the water rises.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Questions with a limit',
+          ask: 'Roads have heights 2, 5 and 9. Many trucks ask: can I get from X to Y on roads lower than my limit L? How do you avoid a search for each truck?',
+          work: [
+            'Sort the trucks by L, the smallest first.',
+            'For the next truck, join all roads lower than its L. Earlier roads stay joined.',
+            'Then compare the roots of X and Y.',
+          ],
+          answer: 'every road is joined once, and each truck costs two finds',
+        },
+        {
+          title: 'Friend or enemy',
+          ask: '"1 and 2 are on different sides. 2 and 3 are on different sides. 1 and 3 are on different sides." Is there a lie?',
+          work: [
+            'Each person stores 0 (same side as the root) or 1 (other side).',
+            'Root 1: 2 is 1 (different), and 3 is different from 2, so 0.',
+            'The third sentence wants 1 and 3 to differ, but both are 0.',
+          ],
+          answer: 'yes, the three sentences cannot all be true',
+        },
       ],
     },
     {

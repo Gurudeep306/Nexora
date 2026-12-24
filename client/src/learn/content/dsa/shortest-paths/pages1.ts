@@ -31,6 +31,16 @@ export const bfsDistances: Page = {
     },
     { t: 'viz', algo: 'sp-fewest-vs-cheapest', caption: 'One map, two questions. The route with the fewest roads and the route with the smallest total are different routes.' },
     {
+      t: 'think',
+      items: [
+        { ask: 'What does BFS really count?', md: 'Edges. It says "2 roads away". When every road is equally long, that is the same as the distance.' },
+        { ask: 'Where does that break?', md: 'One road of 9 km is one edge, and two roads of 1 km are two. BFS prefers the 9 km.' },
+        { ask: 'Is BFS wrong, or is my map wrong?', md: 'The map. It hides that the 9 km road is long. BFS did exactly what it promises.' },
+        { ask: 'Can I draw a map that does not hide it?', md: 'Yes. Put a milestone on the road after every kilometre. Now nine steps lead over the long road, and every step is 1 km.' },
+        { ask: 'So what is the method?', md: 'Change the graph until every step costs the same, then run plain BFS. When the lengths are large, that means far too many milestones, and the next lesson begins there.' },
+      ],
+    },
+    {
       t: 'idea',
       md: 'BFS takes nodes in layers: everything 1 step away, then everything 2 steps away. So the first time BFS reaches a node is along a path with the **fewest edges**.',
       points: ['Edge count = length only when every edge costs 1', 'O(V + E), the fastest shortest path there is', 'Different weights break it: one long road can lose to three short ones'],
@@ -71,6 +81,31 @@ A move does not have to be a step between neighbours. In a maze with portals, a 
         { place: 'Metro trips', md: '"Fewest changes" and "fewest stops" give every step the same cost, so BFS is enough.' },
         { place: 'Computer networks', md: 'Some routing methods choose the path with the fewest hops, whatever the speed of each cable.' },
         { place: 'Games', md: 'On a board where each move costs one turn, the fewest turns come from BFS.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Lifts and stairs',
+          ask: 'In a tower the lift stops only at floors 0, 5 and 10. A lift ride takes 1 minute, and so does one floor by stairs. How long from floor 0 to floor 4?',
+          work: [
+            'Each move costs 1 minute, so plain BFS works. The dots are floors.',
+            'Ring 1 from 0: floors 1, 5 and 10.',
+            'Floor 4 is beside floor 5, so it is in ring 2.',
+          ],
+          answer: '2 minutes: lift to 5, then one floor down',
+        },
+        {
+          title: 'When cutting is a bad idea',
+          ask: 'One road in the map is 1,000,000 m long, and lengths are given in metres. What happens if you cut it?',
+          work: [
+            'Cutting makes one step for each metre.',
+            'This one road becomes 999,999 new dots.',
+            'BFS has to visit all of them.',
+          ],
+          answer: 'a million steps for a single road, so use Dijkstra instead',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sp-q-bfs-when', 'sp-q-bfs-weighted', 'sp-q-subdivide-cost', 'sp-q-hops-then-cost', 'sp-q-portal-once'] },
@@ -119,16 +154,14 @@ export const dijkstra: Page = {
     },
     { t: 'viz', algo: 'sp-water', caption: 'Follow the clock. Each first arrival is a promise: no later water can reach this town earlier.' },
     {
-      t: 'md',
-      md: `## From water to a program
-
-A computer need not simulate each minute. It can jump from one arrival to the next, if it always knows **which town gets wet next**.
-
-- When a town gets wet at time d, each road of length w leaving it promises an arrival at d + w.
-- Keep all the promises. The smallest one happens next.
-- "Give me the smallest, again and again" is what a **min-heap** is made for.
-
-That is Dijkstra's algorithm: the water, without the waiting.`,
+      t: 'think',
+      items: [
+        { ask: 'What happens between two arrivals?', md: 'Nothing worth knowing. The water is somewhere on a road. So do not simulate the minutes. Jump to the next arrival.' },
+        { ask: 'How do I know which arrival is next?', md: 'When a town gets wet at minute d, each road of length w that leaves it promises an arrival at d + w. The **smallest promise** comes true first.' },
+        { ask: 'Can that one still be beaten?', md: 'Only by water that arrives earlier. But every other promise is later already, and roads only add time.' },
+        { ask: 'What gives me the smallest again and again?', md: 'A **min-heap**. That is the job it was made for.' },
+        { ask: 'So what is the method?', md: 'Take the smallest promise. If the town is dry, it is final. Then add the promises of its roads. That is **Dijkstra\'s algorithm**: the water, without the waiting.' },
+      ],
     },
     { t: 'viz', algo: 'sp-dijkstra', caption: 'A node is final the first time it leaves the heap. The heap row shows waiting entries, cheapest on the left; an entry whose node is already final is stale and skipped.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-dij-ask' }] },
     {
@@ -176,6 +209,31 @@ Nearest hospital, nearest exit, nearest shop: push **every** source into the hea
         { place: 'Map apps', md: 'Road length or driving time is the weight. Real services add shortcuts on top of this idea.' },
         { place: 'Internet routing', md: 'In the OSPF protocol, each router runs Dijkstra on a map of its network.' },
         { place: 'Games', md: 'A swamp costs more than a road, and characters look for the cheapest way across.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Longer in roads, shorter in minutes',
+          ask: 'Home–Bridge 7, Home–Park 2, Park–Shop 3, Shop–Bridge 1. How long to Bridge, and in what order do the places get wet?',
+          work: [
+            'Promises: Bridge 7, Park 2. Take Park (2).',
+            'Park promises Shop at 2 + 3 = 5. Take Shop (5).',
+            'Shop promises Bridge at 5 + 1 = 6, which beats 7.',
+          ],
+          answer: '6 minutes; the order is Park, Shop, Bridge',
+        },
+        {
+          title: 'The most reliable way',
+          ask: 'Links work with a chance of 0.9 (S–A), 0.9 (A–T) and 0.8 (S–T). Which way to T is more reliable?',
+          work: [
+            'Chances are multiplied: by A it is 0.9 × 0.9 = 0.81.',
+            'Directly it is 0.8.',
+            'A chance never grows on the way, just as a length never shrinks. So Dijkstra works, if you always take the **largest** first.',
+          ],
+          answer: 'by A, with 0.81',
+        },
       ],
     },
     {
@@ -231,6 +289,17 @@ export const zeroOneBfs: Page = {
         { term: 'Paid edge', md: 'Weight 1. The distance grows by one.' },
       ],
     },
+    { t: 'viz', algo: 'sp-toll-gates', caption: 'Read the line at the bottom from left to right. The numbers are always in order.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is Dijkstra\'s heap for?', md: 'It finds the smallest waiting number. That costs time, because the numbers may be anything.' },
+        { ask: 'Which numbers can wait here?', md: 'I am standing at a place with 4 coins. A free road gives 4 again, a gate gives 5. There is nothing else.' },
+        { ask: 'So what does the line look like?', md: 'Some 4s, then some 5s. It is sorted, as long as I put each newcomer on the right side.' },
+        { ask: 'Where does a newcomer go?', md: 'A 4 to the front, a 5 to the back. No searching at all.' },
+        { ask: 'So what is the method?', md: 'Dijkstra with a line that is open at both ends (a deque). Cost 0 joins the front, cost 1 joins the back. That is **0-1 BFS**.' },
+      ],
+    },
     { t: 'viz', algo: 'sp-01-bfs', caption: 'The deque only ever holds two distances: d at the front, d + 1 at the back. So the front is always the cheapest node.', ask: [{ at: 'pop', nth: 2, q: 'sp-q-01-ask' }] },
     {
       t: 'idea',
@@ -269,6 +338,31 @@ Mazes where you may break walls are the classic case: stepping into an open cell
         { place: 'Mazes with walls', md: 'Walking is free, and breaking a wall costs 1. The answer is the fewest walls to break.' },
         { place: 'Repairing directions', md: 'Arrows on a grid may be turned at cost 1. How few must be turned to reach the corner?' },
         { place: 'Metro lines', md: 'Staying on a line is free and changing costs 1, when only the number of changes matters.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Changing trains',
+          ask: 'Staying on your line costs nothing. Each change costs 1. You want the fewest changes. What are the dots?',
+          work: [
+            'A dot is (station, line).',
+            'Riding to the next station on the same line: cost 0.',
+            'Changing lines within a station: cost 1.',
+          ],
+          answer: 'dots are (station, line); 0-1 BFS gives the fewest changes',
+        },
+        {
+          title: 'Three kinds of cost',
+          ask: 'Now roads cost 0, 1 or 5. Does the trick still work?',
+          work: [
+            'From 4 coins you can reach 4, 5 and 9.',
+            'The 9 goes to the back. The next place gives another 5, which has to stand **before** the 9.',
+            'That place is in the middle of the line, neither front nor back.',
+          ],
+          answer: 'no; with more than two costs, take a heap',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sp-q-01-invariant', 'sp-q-01-complexity', 'sp-q-01-reverse', 'sp-q-01-signs', 'sp-q-01-weights'] },
@@ -312,6 +406,17 @@ export const bellmanFord: Page = {
         { term: 'Negative cycle', md: 'A loop whose total is below 0. Each lap makes you richer, so "cheapest" has no answer.' },
       ],
     },
+    { t: 'viz', algo: 'sp-routers', caption: 'Nobody here sees the whole network. Watch how the short way to D becomes known one wire per round.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What did Dijkstra promise that breaks here?', md: '"The smallest number is final." With a road of −4, a longer way can still become the cheaper one.' },
+        { ask: 'What is always true, whatever the weights are?', md: 'If I know the best number of u, then u\'s number plus the road is a fair offer to v.' },
+        { ask: 'In which order should I look at the roads?', md: 'I do not know. The right order would be the best way itself, road by road. So look at **all** of them, and then again.' },
+        { ask: 'How often is enough?', md: 'After each round, one more road of the best way is right. A best way through n towns has at most n − 1 roads.' },
+        { ask: 'So what is the method?', md: 'Offer every road n − 1 times. If one more round still finds something better, some loop makes money for ever. That is **Bellman-Ford**.' },
+      ],
+    },
     { t: 'viz', algo: 'sp-dijkstra-neg', caption: 'A negative arrow can make an already finished node cheaper, and Dijkstra never looks back.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-neg-ask' }] },
     { t: 'viz', algo: 'sp-bellman-ford', caption: 'Every round goes through the arrows in the same listed order. A bad order just needs more rounds.', ask: [{ at: 'round', nth: 2, q: 'sp-q-bf-ask' }] },
     {
@@ -353,6 +458,31 @@ Round r of Bellman-Ford adds at most one edge to every route, **if each round re
         { place: 'Currency trading', md: 'A round of exchanges that ends with more money than it began is a negative cycle, after taking logarithms.' },
         { place: 'Distance-vector routing', md: 'In protocols such as RIP, each router repeats what its neighbours tell it, round after round.' },
         { place: 'Timing rules', md: '"B starts at most 3 days after A" is an edge. A negative cycle means the rules contradict each other.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Changing money in a circle',
+          ask: '1 A gives 2 B. 1 B gives 3 C. 1 C gives 0.2 A. Is there free money?',
+          work: [
+            'Start with 1 A: that is 2 B, then 6 C, then 6 × 0.2 = 1.2 A.',
+            'Each round multiplies the money by 1.2.',
+            'With −log(rate) as the length of a road, this loop has a negative length.',
+          ],
+          answer: 'yes, 20% a round; Bellman-Ford finds it as a negative cycle',
+        },
+        {
+          title: 'Two rounds by hand',
+          ask: 'Roads S→A 4, S→B 5, B→A −3, read in this order. What is A after each round?',
+          work: [
+            'Round 1: A = 4, B = 5, then B offers 5 − 3 = 2, so A = 2.',
+            'Round 2: nothing gets better.',
+            'Dijkstra would have called A final at 4.',
+          ],
+          answer: '2 after round 1, and it stays',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sp-q-bf-rounds', 'sp-q-bf-detect', 'sp-q-bf-undirected', 'sp-q-bf-copy', 'sp-q-bf-shift', 'sp-q-bf-constraints'] },

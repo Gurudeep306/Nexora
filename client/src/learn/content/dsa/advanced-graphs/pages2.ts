@@ -29,6 +29,17 @@ export const matching: Page = {
         { term: 'Vertex cover', md: 'Chosen nodes that touch every edge.' },
       ],
     },
+    { t: 'viz', algo: 'ag-rides', caption: 'Ben has only one choice. Watch how the question travels from child to child.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is "first come, first served" bad?', md: 'Ravi may take the only job that Meena can do, although another one would have been fine for Ravi.' },
+        { ask: 'Do I have to start again then?', md: 'No. Everything can stay, except for one question: "Could you do something else?"' },
+        { ask: 'And if that job is taken, too?', md: 'Then the question goes on, to the person who has it. A chain appears: wants, has, wants, has, and at the end something free.' },
+        { ask: 'What does the chain change?', md: 'Everyone on it moves on by one, and there is one pair more. Nobody loses a job.' },
+        { ask: 'When is it the most possible?', md: 'When no such chain exists any more. That is **Kuhn\'s algorithm**: for each person, look for a chain that ends at something free.' },
+      ],
+    },
     { t: 'viz', algo: 'ag-kuhn', caption: 'Solid pairs are matched; faded ones are not used. A busy job is still possible if its holder can move, asked the same way.', ask: [{ at: 'busy', nth: 1, q: 'ag-q-kuhn-ask' }] },
     {
       t: 'idea',
@@ -61,6 +72,31 @@ A **vertex cover** picks people and jobs so every pair touches one of them. Each
         { place: 'Cabs and riders', md: 'An edge means the driver is near enough. A matching gives each rider a different car.' },
         { place: 'Projects and students', md: 'Each student lists the projects they can do, and each project takes one student.' },
         { place: 'Kidney exchange', md: 'Donors and patients who do not fit each other are paired across families. That uses matching in general graphs.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three lectures, three rooms',
+          ask: 'Maths fits rooms 1 and 2. Art fits only room 1. Music fits rooms 2 and 3. Maths has been given room 1. Can all three take place?',
+          work: [
+            'Art wants room 1, and asks Maths to change.',
+            'Maths can take room 2, which is free.',
+            'Music then takes room 3.',
+          ],
+          answer: 'yes: Maths 2, Art 1, Music 3',
+        },
+        {
+          title: 'Why four cannot work',
+          ask: 'Five people. Four of them can do only the jobs A, B and C. The fifth can do D. How many jobs can be done at most?',
+          work: [
+            'The four share three jobs, so one of them always goes away empty.',
+            'At most 3 of those 4 work, and also the fifth.',
+            'No clever swapping can change that.',
+          ],
+          answer: '4 of the 5 people get a job',
+        },
       ],
     },
     {
@@ -115,6 +151,17 @@ export const maxFlow: Page = {
         { term: 'Residual graph', md: 'The moves still possible: spare room forwards, and undoing backwards.' },
       ],
     },
+    { t: 'viz', algo: 'ag-water-pipes', caption: 'The first route is a mistake. Look at how it is mended without starting again.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the simplest thing to try?', md: 'Find a route with room, send what fits, and repeat.' },
+        { ask: 'Why can that stop too early?', md: 'An early route may use up a pipe that a better plan needs for something else.' },
+        { ask: 'Must I guess the right routes, then?', md: 'No. Let a later route **take back** what an earlier one did. If 5 run from A to B, then 5 "from B to A" just means: do not send them there.' },
+        { ask: 'How do I write that down?', md: 'For each pipe, two numbers: how much more it can take, and how much can be taken back. Both count as roads for the next search.' },
+        { ask: 'So what is the method?', md: 'Search for a route over both kinds of roads until there is none. That is **Ford–Fulkerson**. With BFS as the search it is called Edmonds–Karp.' },
+      ],
+    },
     { t: 'viz', algo: 'ag-augment', caption: 'Each pipe shows flow/capacity. The second route goes back against the first one\'s flow on A→B, which re-routes it.', ask: [{ at: 'search', nth: 2, q: 'ag-q-aug-ask' }] },
     {
       t: 'md',
@@ -154,6 +201,31 @@ Label every node with its BFS level. Push routes that step exactly one level for
         { place: 'Road traffic', md: 'Lanes give the capacity. The question is how many cars an hour can leave the stadium.' },
         { place: 'Railways', md: 'T. E. Harris posed the problem in the 1950s while studying how much a rail network could carry.' },
         { place: 'Assigning work', md: 'Workers to jobs becomes flow, when S feeds the workers and the jobs drain into T.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Ways that share no road',
+          ask: 'How many hikers can walk from S to T at the same time, if no path may be used by two of them? Paths: S–A, S–B, A–B, A–T, B–T.',
+          work: [
+            'Give each path the limit 1.',
+            'The most flow is then the number of separate ways.',
+            'S–A–T and S–B–T share nothing, and only two paths leave S.',
+          ],
+          answer: '2',
+        },
+        {
+          title: 'Several sources',
+          ask: 'Two lakes and three towns. Flow has one start and one end. What do you do?',
+          work: [
+            'Add a new start S, with a pipe to each lake. Its limit is what the lake can give.',
+            'Add a new end T, with a pipe from each town. Its limit is what the town needs.',
+            'Then ask for the most flow from S to T.',
+          ],
+          answer: 'one extra dot on each side, and the usual algorithm',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['ag-q-f-residual', 'ag-q-f-greedy', 'ag-q-f-ek', 'ag-q-f-dinic', 'ag-q-f-unit', 'ag-q-f-fill'] },
@@ -201,6 +273,17 @@ export const minCut: Page = {
         { term: 'Minimum cut', md: 'The cut with the smallest capacity.' },
       ],
     },
+    { t: 'viz', algo: 'ag-blockade', caption: 'Four ways to draw the line. The smallest sum turns out to be the most water that can arrive.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can never be beaten?', md: 'Draw any line between lake and city. All water has to cross it. So no more can arrive than the pipes over that line can carry.' },
+        { ask: 'Which line says the most?', md: 'The one with the smallest sum. The others only say something weaker.' },
+        { ask: 'Can the flow really be as large as that?', md: 'Look at the moment when no route is left. Colour everything that still has a route from the lake.' },
+        { ask: 'What about the pipes that leave the coloured part?', md: 'They are all **full**. Otherwise one more place would be coloured. So the flow over this line is exactly its sum.' },
+        { ask: 'So what is the method?', md: 'Run max flow, search once more from S, and the full pipes that leave the reached side are the **minimum cut**.' },
+      ],
+    },
     { t: 'viz', algo: 'ag-min-cut', caption: 'Bright nodes are what S still reaches through pipes with room. The pipes leaving that side are full, and they are the cut.', ask: [{ at: 'reach', nth: 4, q: 'ag-q-cut-ask' }] },
     {
       t: 'idea',
@@ -238,6 +321,31 @@ export const minCut: Page = {
         { place: 'Finding the bottleneck', md: 'Widening any road outside the tightest cut does not get one more car through.' },
         { place: 'Cutting out a photo', md: 'Pixels are nodes, and similar neighbours have strong links. The cheapest cut separates the object from the background.' },
         { place: 'Network safety', md: 'The fewest cables whose loss separates two offices is a minimum cut with every capacity equal to 1.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Photo: person or background?',
+          ask: 'Each pixel looks a bit like the person and a bit like the background. Neighbours should usually get the same answer. How is that a cut?',
+          work: [
+            'S means person, T means background. Each pixel is a dot, joined to both, and stronger where it fits better.',
+            'Neighbouring pixels are joined too: it costs something to separate them.',
+            'The cheapest cut puts each pixel on one side.',
+          ],
+          answer: 'a minimum cut separates the person from the background',
+        },
+        {
+          title: 'Which pipe to widen?',
+          ask: 'Lake–A 9, A–City 4, Lake–B 3, B–City 8. You may widen one pipe by 2. Which one?',
+          work: [
+            'By A at most 4 arrive, by B at most 3: together 7.',
+            'The narrowest line crosses A–City (4) and Lake–B (3).',
+            'Only pipes on that line help.',
+          ],
+          answer: 'A–City or Lake–B; then 9 arrive',
+        },
       ],
     },
     {
