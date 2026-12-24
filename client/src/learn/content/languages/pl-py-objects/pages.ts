@@ -11,14 +11,13 @@ const names: Page = {
       t: 'start',
       title: 'One thing, two names',
       scene: 'Your friend is called Priya at school and Pinky at home. If Priya cuts her hair, Pinky has short hair too. It was only ever one person.',
-      before: 'Many people picture a variable as a box, and `b = a` as copying into a second box.',
+      before: 'Many people picture a variable as a box, and `b = a` as a copy in a second box.',
       trouble: 'Then it is a riddle why a changes when you only touched b.',
       idea: 'A name is a **label** tied to an object. `b = a` ties a second label to the same object.',
       like: [
         ['person', 'The one person', 'the **object**'],
         ['tag', 'Priya, Pinky', 'the **names** a and b'],
-        ['scissors', 'A haircut, seen under both names', '`b.append(9)`'],
-        ['route', 'Giving the nickname to someone else', '`b = [0]`'],
+        ['scissors', 'A haircut: both names see it', '`b.append(9)`'],
       ],
       terms: [
         ['Object', 'What really lies in memory: a list, a number, a text.'],

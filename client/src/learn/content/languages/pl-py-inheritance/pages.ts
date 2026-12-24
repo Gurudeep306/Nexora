@@ -9,15 +9,15 @@ const up: Page = {
   blocks: [
     {
       t: 'start',
-      title: 'Say only what is different',
-      scene: 'You describe a square and a circle. Both have a name and an area, and both are shown in the same way. Only the way to the area differs.',
+      title: 'Say only what differs',
+      scene: 'A square and a circle both have a name and an area, and both are shown in the same way. Only the way to the area differs.',
       before: 'Without inheritance, you write two classes and copy the lines that are the same.',
       trouble: 'When you change one copy, you forget the other. With ten shapes, there are ten places to change.',
       idea: 'A **child** class takes everything from its **parent**. In the child you write only what is new or different.',
       like: [
         ['book', 'The rules for all shapes', 'the **parent**'],
         ['note', 'One extra page for circles', 'the **child**'],
-        ['eye', 'First your own page, then the book', 'how Python **looks up** a name'],
+        ['eye', 'First your page, then the book', 'how Python **looks**'],
       ],
       but: 'A child in real life gets something from both parents. Here, a child class takes over all of it.',
       terms: [
