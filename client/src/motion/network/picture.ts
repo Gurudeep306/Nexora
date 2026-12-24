@@ -62,6 +62,8 @@ export interface MapLink {
   tone?: Tone
   /** wireless: dotted. cut: broken in the middle. blocked: dashed, closed by the spanning tree. */
   state?: 'wireless' | 'cut' | 'blocked'
+  /** Blocked at this end: the bar stands at the closed port, not in the middle. */
+  shut?: 'a' | 'b'
 }
 export interface MapPacket {
   id: string

@@ -134,7 +134,12 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number
     out.push({ k: 'path', id: `${id}.1`, cls: 'nt-wire', tone: 'gone', d: line(p, mix(p, q, 0.4)) }, { k: 'path', id: `${id}.2`, cls: 'nt-wire', tone: 'gone', d: line(mix(p, q, 0.6), q) })
     out.push({ k: 'path', id: `${id}.x`, cls: 'nt-cross', tone: 'bad', d: `${line([m[0] - 5, m[1] - 5], [m[0] + 5, m[1] + 5])}${line([m[0] - 5, m[1] + 5], [m[0] + 5, m[1] - 5])}` })
   } else out.push({ k: 'path', id, cls: l.state === 'wireless' ? 'nt-wire nt-air' : l.state === 'blocked' ? 'nt-wire nt-shut' : 'nt-wire', tone: l.tone, d: line(p, q) })
-  if (l.state === 'blocked') out.push({ k: 'path', id: `${id}.bar`, cls: 'nt-cross', tone: 'bad', d: line([m[0] - uy * 8, m[1] + ux * 8], [m[0] + uy * 8, m[1] - ux * 8]) })
+  if (l.state === 'blocked') {
+    // Past the number of the closed port, where there is one.
+    const far = Math.min(0.5, (l.ports ? 26 : 10) / (len || 1))
+    const c = l.shut ? mix(p, q, l.shut === 'a' ? far : 1 - far) : m
+    out.push({ k: 'path', id: `${id}.bar`, cls: 'nt-cross', tone: 'bad', d: line([c[0] - uy * 8, c[1] + ux * 8], [c[0] + uy * 8, c[1] - ux * 8]) })
+  }
   const upright = Math.abs(uy) > Math.abs(ux)
   const aside = Math.max(9, busy ? busy / 2 + 6 : 0)
   const fits = m[0] + aside + labelW(l.label ?? '') <= width
