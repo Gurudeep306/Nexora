@@ -186,15 +186,15 @@
     {
      "id": "ravi-w",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "ravi-n",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
@@ -276,8 +276,8 @@
     {
      "id": "ravi-w",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "info",
+      "fill": "info",
       "cx": 455,
       "cy": 105
      }
@@ -285,8 +285,8 @@
     {
      "id": "ravi-n",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "info",
+      "fill": "info",
       "cx": 90,
       "cy": 215
      }
@@ -334,8 +334,8 @@
     {
      "id": "ravi-w",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "info",
+      "fill": "info",
       "cx": 185,
       "cy": 105
      }
@@ -343,8 +343,8 @@
     {
      "id": "ravi-n",
      "set": {
-      "tone": "success",
-      "fill": "success",
+      "tone": "info",
+      "fill": "info",
       "cx": 185,
       "cy": 80
      }

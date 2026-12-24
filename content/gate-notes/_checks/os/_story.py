@@ -42,9 +42,9 @@ class Story:
 
     @staticmethod
     def _tone(t, kind=None):
-        if t == "ink":
-            return {"tone": "ink", **({} if kind in ("text", "arrow", "line") else {"fill": "none"})}
-        return {"tone": t} if kind in ("text", "arrow", "line") or t == "muted" else {"tone": t, "fill": t}
+        if kind in ("text", "arrow", "line"):
+            return {"tone": t}
+        return {"tone": t, "fill": "none" if t in ("ink", "muted") else t}
 
     def icon(self, id, icon, w, n, label=None, r=26, nr=None, **kw):
         self._add({"cx": w[0], "cy": w[1], "r": r}, {"cx": n[0], "cy": n[1], "r": nr or r}, type="icon", id=id, icon=icon, label=label, **kw)
@@ -80,6 +80,8 @@ class Story:
                     d["hidden"] = True
                 else:
                     d["text" if self.kind(id) == "text" else "label"] = x
+            if v != "off" and any(e.get("hidden") for e in self.spec["elements"] if e["id"] in (id, id + "-w")):
+                d.setdefault("hidden", False)  # colouring or naming a hidden thing shows it
             at = d.pop("at", None)
             keys = ("x", "y") if self.kind(id) in ("box", "text") else ("cx", "cy")
             if id in self.movers:

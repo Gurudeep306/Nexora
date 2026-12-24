@@ -46,10 +46,10 @@
    "w": 160,
    "h": 54,
    "narrow": {
-    "x": 110,
+    "x": 150,
     "y": 135,
-    "w": 120,
-    "h": 50
+    "w": 180,
+    "h": 48
    }
   },
   {
@@ -244,8 +244,8 @@
      "id": "cpu",
      "set": {
       "label": "CPU: kernel mode",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
@@ -258,21 +258,22 @@
     {
      "id": "torch",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none"
      }
     },
     {
      "id": "bank",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "disk",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
@@ -333,8 +334,8 @@
     {
      "id": "lamp",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {

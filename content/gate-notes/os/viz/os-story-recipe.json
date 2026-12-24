@@ -174,7 +174,8 @@
      "id": "cooka",
      "set": {
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {
@@ -206,14 +207,16 @@
      "set": {
       "label": "now at step 4",
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {
      "id": "pota",
      "set": {
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {
@@ -230,15 +233,17 @@
     {
      "id": "cookb",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
      "id": "potb",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
@@ -246,8 +251,8 @@
      "set": {
       "hidden": false,
       "label": "now at step 1",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
@@ -265,13 +270,16 @@
      "id": "ph",
      "set": {
       "tone": "warning",
-      "fill": "warning"
+      "fill": "warning",
+      "hidden": false
      }
     },
     {
      "id": "cooka",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
      }
     },
     {
@@ -279,7 +287,8 @@
      "set": {
       "label": "stopped: step 4",
       "tone": "warning",
-      "fill": "warning"
+      "fill": "warning",
+      "hidden": false
      }
     },
     {
@@ -302,7 +311,8 @@
     {
      "id": "cardb",
      "set": {
-      "label": "now at step 3"
+      "label": "now at step 3",
+      "hidden": false
      }
     },
     {
@@ -320,7 +330,8 @@
      "id": "cooka",
      "set": {
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {
@@ -328,7 +339,8 @@
      "set": {
       "label": "now at step 4",
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {

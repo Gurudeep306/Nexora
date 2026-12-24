@@ -157,8 +157,9 @@
     {
      "id": "ch",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
@@ -211,14 +212,16 @@
      "id": "mc",
      "set": {
       "label": "memory: ls",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
      "id": "ch",
      "set": {
-      "label": "ls, pid 101"
+      "label": "ls, pid 101",
+      "hidden": false
      }
     },
     {
@@ -241,7 +244,8 @@
     {
      "id": "sh",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none"
      }
     },
     {
@@ -270,7 +274,9 @@
     {
      "id": "ch",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
      }
     },
     {

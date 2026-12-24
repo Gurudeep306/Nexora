@@ -202,15 +202,17 @@
     {
      "id": "c2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
      "id": "b2",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {

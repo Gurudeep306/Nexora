@@ -73,7 +73,6 @@
    "id": "wall",
    "label": "",
    "size": 13,
-   "tone": "muted",
    "x": 312,
    "y": 25,
    "w": 16,
@@ -232,8 +231,9 @@
      "id": "shm",
      "set": {
       "label": "x = 5",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
@@ -252,8 +252,8 @@
      "id": "mb",
      "set": {
       "label": "x = 5",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
@@ -271,7 +271,8 @@
      "id": "shm",
      "set": {
       "tone": "danger",
-      "fill": "danger"
+      "fill": "danger",
+      "hidden": false
      }
     },
     {
@@ -306,7 +307,8 @@
     {
      "id": "wall",
      "set": {
-      "tone": "muted"
+      "tone": "ink",
+      "fill": "none"
      }
     },
     {
@@ -366,8 +368,8 @@
      "id": "mb",
      "set": {
       "label": "x = 5",
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {

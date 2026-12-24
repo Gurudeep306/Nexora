@@ -40,7 +40,7 @@ def phone():
     s.step("While the slow storage writes the photo, the photo app needs no CPU at all. The OS lets it wait and runs the others.",
            msg="ink", pic="warning", dsk="warning", song="accent", say="Photo waits, others run")
     s.step("The turns change so fast that you see all three happening together. That is the main trick of an operating system: share quickly, and nobody notices the sharing.",
-           song="success", msg="success", pic="success", os="success", cpu="success", mem="success", dsk="success", spk="success", say="It looks like everything at once")
+           song="info", msg="info", pic="info", os="info", cpu="info", mem="info", dsk="info", spk="info", say="It looks like everything at once")
     s.save()
 
 
@@ -49,7 +49,7 @@ def torch():
               "Two apps run on one CPU: a torch with a bug, and your bank app. Between them and the hardware stands the kernel.", 380, 450)
     s.icon("torch", "phone", (110, 60), (75, 50), "Torch app")
     s.icon("bank", "bank", (530, 60), (265, 50), "Bank app")
-    s.box("cpu", (240, 34, 160, 54), (110, 135, 120, 50), "CPU: user mode", size=14)
+    s.box("cpu", (240, 34, 160, 54), (150, 135, 180, 48), "CPU: user mode", size=14)
     s.box("os", (90, 185, 460, 56), (20, 235, 300, 56), "Kernel", size=16)
     s.icon("disk", "disk", (190, 305), (75, 355), "Photos")
     s.icon("lamp", "power", (320, 305), (170, 355), "Lamp")
@@ -66,11 +66,11 @@ def torch():
     s.step("The CPU looks at its mode. In user mode it refuses the instruction, and wakes the kernel instead. The disk never hears of it.",
            cpu="danger", trap="on", say="The hardware says no")
     s.step("Now the CPU is in kernel mode and runs the kernel's own code. The kernel ends the faulty app. The bank app and your photos are untouched.",
-           bad="off", trap="off", cpu={"label": "CPU: kernel mode", "tone": "success", "fill": "success"}, os="accent", torch="muted", bank="success", disk="success", say="Only the faulty app ends")
+           bad="off", trap="off", cpu={"label": "CPU: kernel mode", "tone": "info", "fill": "info"}, os="accent", torch="muted", bank="info", disk="info", say="Only the faulty app ends")
     s.step("An honest torch app does it differently. It asks: please switch on the lamp. This request is a system call.",
            torch="accent", ask="on", bank="ink", disk="ink", say="Please switch on the lamp")
     s.step("The kernel checks whether this app may use the lamp, and then does it for the app.",
-           do="on", lamp="success", say="Checked, then done")
+           do="on", lamp="info", say="Checked, then done")
     s.step("The CPU goes back to user mode, and the torch app continues. The app got its light and never touched the hardware.",
            ask="off", do="off", os="ink", cpu={"label": "CPU: user mode", "tone": "accent", "fill": "accent"}, say="Back to user mode")
     s.save()
@@ -93,7 +93,7 @@ def recipe():
     s.step("She works on. The recipe is the same as before. What changes is her bowl and her place in the recipe.",
            carda={"label": "now at step 4", "tone": "accent", "fill": "accent"}, pota="accent", say="The recipe does not change")
     s.step("Ravi wants soup too. He uses the same book, but his own bowl and his own place. One program, two processes.",
-           cookb="success", potb="success", cardb={"hidden": False, "label": "now at step 1", "tone": "success", "fill": "success"}, say="One program, two processes")
+           cookb="info", potb="info", cardb={"hidden": False, "label": "now at step 1", "tone": "info", "fill": "info"}, say="One program, two processes")
     s.step("The phone rings for Asha. Before she leaves, she writes on a card exactly where she stopped.",
            ph="warning", cooka="muted", carda={"label": "stopped: step 4", "tone": "warning", "fill": "warning"}, say="Write down where you stopped")
     s.step("Ravi goes on, and nothing of Asha's gets mixed into his bowl. Her bowl and her card just wait.",
@@ -118,17 +118,17 @@ def clinic():
     s.icon("ravi", "user", *W["w2"], "Ravi", r=22, moves=True)
     s.text("say", (320, 348), (170, 445), "", size=15, weight="bold")
     s.step("Asha and Ravi could both go in at once. Only the doctor is missing. In the computer they are ready.",
-           asha="accent", ravi="success", wait="ink", say="Ready: only the CPU is missing")
+           asha="accent", ravi="info", wait="ink", say="Ready: only the CPU is missing")
     s.step("The doctor calls Asha. Now she is running. Only one patient can be in this room.",
            asha={"tone": "accent", "fill": "accent", "at": W["doc"]}, say="Asha runs, Ravi is ready")
     s.step("The doctor needs a picture of Asha's hand. She goes to the X-ray and waits. The doctor cannot help her now, even with time to spare.",
            asha={"tone": "warning", "fill": "warning", "at": W["xr"]}, say="Asha waits for something else")
     s.step("So the doctor does not sit idle, but calls Ravi. One patient's wait is another patient's turn.",
-           ravi={"tone": "success", "fill": "success", "at": W["doc"]}, say="The CPU stays busy")
+           ravi={"tone": "info", "fill": "info", "at": W["doc"]}, say="The CPU stays busy")
     s.step("The picture is ready. Does Asha walk straight in? No: Ravi is with the doctor. She goes back to the waiting room.",
            asha={"tone": "accent", "fill": "accent", "at": W["w1"]}, say="From waiting to ready, not to running")
     s.step("Ravi has been in for a long time. A bell rings, and he returns to the waiting room, although he is not finished. This is preemption.",
-           ravi={"tone": "success", "fill": "success", "at": W["w2"]}, say="The bell: back to ready")
+           ravi={"tone": "info", "fill": "info", "at": W["w2"]}, say="The bell: back to ready")
     s.step("Asha is called again, and the doctor goes on where they stopped. Ready, running, waiting: everything a process does is a walk between these rooms.",
            asha={"tone": "accent", "fill": "accent", "at": W["doc"]}, say="Asha runs again")
     s.save()
@@ -148,11 +148,11 @@ def shell():
     s.step("You type ls and press Enter. The shell must start another program, but it must also survive to show the next prompt.",
            term={"label": "$ ls"}, sh="accent", say="Start ls, but stay alive")
     s.step("fork: the shell copies itself. Process 101 is the child, with a copy of the same memory. Both continue at the same line.",
-           fk="on", ch="success", mc="on", st="fork()", say="Two equal processes")
+           fk="on", ch="info", mc="on", st="fork()", say="Two equal processes")
     s.step("How do they know who is who? fork gives each a different answer: the parent gets 101, the child gets 0.",
            st="parent: 101, child: 0", say="The return value tells them")
     s.step("exec: the child throws away its copy of the shell and loads the program ls. It is still process 101, with a new program inside.",
-           fk="off", mc={"label": "memory: ls", "tone": "success", "fill": "success"}, ch={"label": "ls, pid 101"}, st="exec(ls)", say="Same process, new program")
+           fk="off", mc={"label": "memory: ls", "tone": "info", "fill": "info"}, ch={"label": "ls, pid 101"}, st="exec(ls)", say="Same process, new program")
     s.step("wait: the shell stops here until its child has finished. It uses no CPU while it waits.",
            sh="muted", st="wait()", say="The parent waits")
     s.step("ls prints the file names and calls exit with status 0: all went well. Its memory is freed, only the small note with the status is left.",
@@ -180,7 +180,7 @@ def kitchen():
     s.step("We could build a second kitchen for the salad. That is a second process: safe, but expensive, and it cannot use this pantry.",
            say="A second kitchen costs a lot")
     s.step("Instead, a second cook comes into the same kitchen. That is a second thread. The salad starts while the soup still simmers.",
-           c2="success", b2="success", tk="ink", say="A second thread")
+           c2="info", b2="info", tk="ink", say="A second thread")
     s.step("Both use the same pantry and the same order tickets. In a program: the same code, global variables, heap and open files.",
            a1="on", a2="on", pan="accent", tk="accent", say="Shared: the kitchen")
     s.step("But each has a cutting board and a place in the recipe of their own. In a program: a stack, registers and a program counter for each thread.",
@@ -197,7 +197,7 @@ def ipc():
     s.icon("b", "user", (550, 70), (280, 55), "Process B")
     s.box("ma", (25, 130, 130, 50), (10, 120, 100, 50), "x = 5", size=15, mono=True)
     s.box("mb", (485, 130, 130, 50), (230, 120, 100, 50), "x = ?", size=15, mono=True)
-    s.box("wall", (312, 25, 16, 160), (164, 25, 12, 150), "", tone="muted")
+    s.box("wall", (312, 25, 16, 160), (164, 25, 12, 150), "")
     s.box("shm", (220, 125, 200, 60), (75, 205, 190, 50), "", size=15, mono=True, hidden=True)
     s.box("ker", (90, 245, 460, 56), (15, 300, 310, 56), "Kernel", size=16)
     s.arrow("wa", "ma", "shm", hidden=True)
@@ -210,13 +210,13 @@ def ipc():
     s.step("First way: both ask the kernel for one piece of memory that is visible on both sides, like a whiteboard set into the wall.",
            ker="accent", shm="on", wall="off", say="Shared memory: a whiteboard")
     s.step("A writes 5 on it, and B reads it. The kernel is not needed any more, and nothing is copied through it. This is the fastest way.",
-           ker="ink", shm={"label": "x = 5", "tone": "success", "fill": "success"}, wa="on", wb="on", mb={"label": "x = 5", "tone": "success", "fill": "success"}, say="Write here, read there")
+           ker="ink", shm={"label": "x = 5", "tone": "info", "fill": "info"}, wa="on", wb="on", mb={"label": "x = 5", "tone": "info", "fill": "info"}, say="Write here, read there")
     s.step("The price: if both write at the same moment, the result can be wrong. The two processes must agree on rules themselves.",
            shm="danger", wb="off", say="Fast, but you need rules")
     s.step("Second way: leave the wall closed. A gives the message to the kernel with send. The kernel keeps a copy.",
-           shm="off", wa="off", wall="muted", mb={"label": "x = ?", "tone": "warning", "fill": "warning"}, sa="on", ker={"label": "Kernel holds: 5", "tone": "accent", "fill": "accent"}, say="Message passing: a waiter")
+           shm="off", wa="off", wall="ink", mb={"label": "x = ?", "tone": "warning", "fill": "warning"}, sa="on", ker={"label": "Kernel holds: 5", "tone": "accent", "fill": "accent"}, say="Message passing: a waiter")
     s.step("When B calls receive, the kernel hands it the copy. Two copies make it slower, but A and B never touch the same memory.",
-           sa="off", sb="on", ker={"label": "Kernel", "tone": "ink", "fill": "none"}, mb={"label": "x = 5", "tone": "success", "fill": "success"}, say="Slower, but orderly")
+           sa="off", sb="on", ker={"label": "Kernel", "tone": "ink", "fill": "none"}, mb={"label": "x = 5", "tone": "info", "fill": "info"}, say="Slower, but orderly")
     s.save()
 
 

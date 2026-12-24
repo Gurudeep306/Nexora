@@ -269,13 +269,15 @@
     {
      "id": "msg",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none"
      }
     },
     {
      "id": "pic",
      "set": {
-      "tone": "muted"
+      "tone": "muted",
+      "fill": "none"
      }
     },
     {
@@ -386,7 +388,8 @@
      "id": "os",
      "set": {
       "tone": "accent",
-      "fill": "accent"
+      "fill": "accent",
+      "hidden": false
      }
     },
     {
@@ -488,57 +491,58 @@
     {
      "id": "song",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "msg",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "pic",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "os",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
      }
     },
     {
      "id": "cpu",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "mem",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "dsk",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
      "id": "spk",
      "set": {
-      "tone": "success",
-      "fill": "success"
+      "tone": "info",
+      "fill": "info"
      }
     },
     {
