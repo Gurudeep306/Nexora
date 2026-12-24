@@ -130,6 +130,8 @@ const text: Page = {
       t: 'start',
       title: 'What stays when the program ends?',
       scene: 'You keep a shopping list on the fridge. During the day you add milk, then rice. If you take a fresh sheet each time, only the last word is left.',
+      before: 'You keep everything in variables and print it.',
+      trouble: 'When the program ends, it’s all gone. Tomorrow you type it in again.',
       idea: 'Variables vanish when the program ends. A **file** stays. One letter decides: a fresh sheet, or writing below the old text.',
       like: [
         ['page', 'A fresh sheet', '`"w"`'],
@@ -244,6 +246,8 @@ const json: Page = {
       t: 'start',
       title: 'How do two programs talk to each other?',
       scene: 'You send a parcel to someone who speaks another language. You add a list of what is inside, in a form that both of you know.',
+      before: 'You write the data line by line in a form of your own.',
+      trouble: 'You need code to write it and code to read it back. The other program doesn’t know your form at all.',
       idea: '**JSON** is such a form. `dumps` turns your dicts and lists into a text, and `loads` turns the text back.',
       like: [
         ['parcel', 'Your data, packed', 'the **JSON text**'],
@@ -357,6 +361,8 @@ const csv: Page = {
       t: 'start',
       title: 'A table without lines and colours',
       scene: 'Your class keeps marks in Excel, and you want the average from a program. You save the sheet as text: one line for each row, a comma between the cells.',
+      before: 'You cut each line at the commas with `split(",")`.',
+      trouble: 'It works until a cell says “Pune, MH”. From there on, every value stands in the wrong column.',
       idea: 'That is **CSV**. A cell that holds a comma itself stands between quotes, and the `csv` module knows it.',
       like: [
         ['grid', 'One row of the sheet', 'one **line**'],

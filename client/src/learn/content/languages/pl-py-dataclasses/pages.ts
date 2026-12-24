@@ -126,6 +126,8 @@ const setter: Page = {
       t: 'start',
       title: 'A doorkeeper for one value',
       scene: 'In a weather program someone types 2500 instead of 25.00, or −300. Nothing can be that cold. The mistake should show at once, not in next month’s report.',
+      before: 'You check the value wherever the program sets it.',
+      trouble: 'In the tenth place the check is missing. The wrong value gets in, and shows up much later.',
       idea: 'A **setter** stands at the door. Whoever writes the value has to pass it, and it can say no.',
       like: [
         ['door', 'The door everyone uses', '`c`, the **property**'],
@@ -238,6 +240,8 @@ const data: Page = {
       t: 'start',
       title: 'A form with named fields',
       scene: 'In a shop, each item has a label with name and price. You want to fill it in, read it and compare two of them. Nothing else.',
+      before: 'You write `__init__` with one line per field, then `__repr__`, then `__eq__`.',
+      trouble: 'Each name stands there many times. A new field means changing three methods, and one is forgotten.',
       idea: 'You write down only the **fields**. `@dataclass` writes the usual methods around them.',
       like: [
         ['form', 'An empty form', 'the **class**'],
@@ -354,6 +358,8 @@ const fields: Page = {
       t: 'start',
       title: 'Own bag, sealed envelope',
       scene: 'Every customer gets their own shopping bag, never one that is in use. And a sealed envelope stays as it is; for a change, you write a new one.',
+      before: 'You would write `items: list = []`, as for a number.',
+      trouble: 'All objects would share this one list. Python sees it and refuses the class.',
       idea: '`default_factory` gives each object a **fresh** list. `frozen=True` **seals** the object.',
       like: [
         ['bag', 'A new bag for everyone', '`default_factory=list`'],

@@ -125,6 +125,8 @@ const combos: Page = {
       t: 'start',
       title: 'How many matches must be played?',
       scene: 'Four teams, and each plays each other once. You write the matches on paper. Did you forget one? Did you write one twice?',
+      before: 'You write one loop inside another over the same list.',
+      trouble: 'Every match comes twice, and each team also plays itself. You need extra tests to throw these out.',
       idea: 'These tools give **every** choice exactly once, in a fixed order. You only decide which kind of choice you mean.',
       like: [
         ['people', 'The teams', 'the **items**'],
@@ -239,6 +241,8 @@ const groups: Page = {
       t: 'start',
       title: 'Folding what is the same and side by side',
       scene: 'Beads on a string: two red, two blue, one red. You say “2 red, 2 blue, 1 red”, and anyone can thread the same string.',
+      before: 'You go through the items and remember the last one and a count.',
+      trouble: 'After the loop, the last group is still in your hand. Forget to print it, and it is missing.',
       idea: '`groupby` starts a new group whenever the item **changes**. It only looks at neighbours.',
       like: [
         ['dot', 'A bead', 'an **item**'],
@@ -351,6 +355,8 @@ const cache: Page = {
       t: 'start',
       title: 'Why work it out twice?',
       scene: 'Someone asks you 47 times 23. You work it out and write the answer on a note. When they ask again, you read the note.',
+      before: 'The function works everything out again at each call.',
+      trouble: 'A function that calls itself twice asks the same small questions again and again. fib(40) takes hundreds of millions of calls.',
       idea: '`@cache` keeps such notes for a function. Asked again with the same values, it doesn’t run: it hands back the answer.',
       like: [
         ['question', 'The question', 'the **arguments**'],

@@ -133,6 +133,8 @@ const none: Page = {
       t: 'start',
       title: 'And if there is nothing?',
       scene: 'You look for a phone number in a list. Maybe the person isn’t in it. Then you must not dial, you must first look whether there is a number.',
+      before: 'You use the result at once, because it was always there when you tried it.',
+      trouble: 'One day someone isn’t in the list. `None + 1` stops the program, at a user’s computer.',
       idea: '`int | None` says openly: here comes a number **or nothing**. The checker then insists that you look first.',
       like: [
         ['search', 'Looking someone up', 'a function that returns `int | None`'],
@@ -249,6 +251,8 @@ const generics: Page = {
       t: 'start',
       title: 'Whatever you put in, you get out',
       scene: 'A cloakroom takes coats, bags and umbrellas. Give a coat, and you get a coat back. The rule is the same for everything.',
+      before: 'You write `list` in and `object` out, or no hints at all.',
+      trouble: 'The checker then no longer knows that a list of numbers gives a number, and misses your mistakes.',
       idea: 'A **letter** such as `T` stands for any type. A list of `T` goes in, one `T` comes out: from numbers, a number.',
       like: [
         ['ticket', 'The same number on both halves', 'the same letter `T` twice'],

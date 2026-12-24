@@ -134,6 +134,8 @@ const errors: Page = {
       t: 'start',
       title: 'Report it, or keep it quiet?',
       scene: 'A guard walks through a building. A dripping tap he deals with himself. A fire he has to report. He must never treat a fire like a dripping tap.',
+      before: 'You write the same `try` and `except` around every risky step.',
+      trouble: 'Ten steps, ten copies. One of them catches too much and hides a real fault.',
       idea: '`__exit__` is **told** which error it was. `True` means “I have dealt with it”. Anything false lets the error go on.',
       like: [
         ['water', 'The dripping tap', 'an error you **expect**'],
@@ -245,6 +247,8 @@ const halves: Page = {
       t: 'start',
       title: 'Before and after, in one recipe',
       scene: 'Lay the table, eat, clear the table. The first and the last step belong together. What is eaten in between changes every day.',
+      before: 'You write a class with two methods, only to run one line before and one after.',
+      trouble: 'Eight lines for two. And what belongs together stands in two separate places.',
       idea: 'Write both steps in **one function** and put a `yield` between them. There the block runs.',
       like: [
         ['food', 'Laying the table', 'the lines **before** yield'],

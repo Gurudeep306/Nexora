@@ -129,6 +129,8 @@ const args: Page = {
       t: 'start',
       title: 'One wrapping for every size',
       scene: 'The gift shop doesn’t have a box for each gift. It has paper that fits a book, a ball or a bottle.',
+      before: 'You write a wrapper with exactly the parameters of one function.',
+      trouble: 'For the next function, with three parameters, you need another wrapper.',
       idea: '`*args, **kwargs` takes **whatever** comes in and hands it on unchanged. So one wrapper fits every function.',
       like: [
         ['bag', 'Everything put into one bag', '`*args, **kwargs` in the **def**'],
@@ -246,6 +248,8 @@ const params: Page = {
       t: 'start',
       title: 'Wrap it three times, please',
       scene: 'At the counter you say: “Double paper, please.” First the shop hears your wish, then it takes the gift, and later someone unwraps it.',
+      before: 'You write `twice`, `three_times` and `five_times`.',
+      trouble: 'Three decorators that differ in one number.',
       idea: '`@repeat(3)` is **two steps**: `repeat(3)` runs first and gives a decorator. This one then takes the function.',
       like: [
         ['loud', 'Your wish', '`repeat(3)`'],
@@ -366,6 +370,8 @@ const stack: Page = {
       t: 'start',
       title: 'Which one is on the outside?',
       scene: 'First you put on a shirt, then a coat. From outside, people see the coat. The other way round looks strange.',
+      before: 'You write one decorator that does everything: check, count and remember.',
+      trouble: 'Sometimes you need only the check. Then you write it a second time.',
       idea: 'Decorators are put on from the **bottom up**. The lowest is next to the function, the top one is outside.',
       like: [
         ['person', 'You', 'the **function**'],

@@ -125,6 +125,8 @@ const equal: Page = {
       t: 'start',
       title: 'Are these two the same?',
       scene: 'Two people hold a ticket for row 3, seat 12. Two pieces of paper, but the same seat. That is what counts at the door.',
+      before: 'You compare the parts yourself: `a.row == b.row and a.nr == b.nr`.',
+      trouble: 'You write that at every place. And a set still keeps both, because it doesn’t know your rule.',
       idea: 'With `__eq__` you say **what counts** when two objects are compared. With `__hash__` you say in which drawer of a set they belong.',
       like: [
         ['ticket', 'Same row, same number: equal', '`__eq__`'],
@@ -243,6 +245,8 @@ const maths: Page = {
       t: 'start',
       title: 'What does + mean here?',
       scene: 'A half and a third of a cake: how much is that together? On paper you just write a plus sign. In your program you want to do that too.',
+      before: 'You write methods with names: `a.add(b).add(c)`, `a.is_less(b)`.',
+      trouble: 'That is hard to read, and `sum` and `sorted` can’t use them.',
       idea: 'Every operator is a **method** with a fixed name. If your class has `__add__`, then `a + b` works.',
       like: [
         ['plus', 'The sign on paper', '`+` in your code'],
@@ -360,6 +364,8 @@ const collection: Page = {
       t: 'start',
       title: 'Why does for work with your class?',
       scene: 'You look after a bus with passengers. People ask: how many are there? Who sits in seat 2? Can you read out all the names?',
+      before: 'Others reach into your object: `len(bus.names)`, `for n in bus.names`.',
+      trouble: 'They depend on what is inside. If you store it in another way one day, all their code breaks.',
       idea: '`len`, `[ ]`, `in` and `for` are **questions**. If your class answers them, it can be used like a list.',
       like: [
         ['number', 'How many?', '`__len__`'],

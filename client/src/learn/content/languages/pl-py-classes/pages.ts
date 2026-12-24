@@ -127,6 +127,8 @@ const shared: Page = {
       t: 'start',
       title: 'One for all, or one for each?',
       scene: 'In a school the closing time hangs on a notice board. Everyone reads the same one. But each pupil has their own bag.',
+      before: 'You give every object its own copy of the value.',
+      trouble: 'If the tax changes, a thousand objects have to be changed. The one you miss goes on with the old value.',
       idea: 'What stands in the class is the notice board, there **once**. What `self` gets is the bag, one **for each**.',
       like: [
         ['archive', 'The notice board', 'a name in the **class**'],
@@ -240,6 +242,8 @@ const kinds: Page = {
       t: 'start',
       title: 'More than one way to begin',
       scene: 'A clock can be set by turning two wheels, or by telling it “9:05”. Afterwards it is the same clock.',
+      before: 'You take the text apart before each call, and hand hours and minutes to the class.',
+      trouble: 'The same three lines stand in many places. One of them forgets `int`, and the minutes are a text.',
       idea: '`__init__` is one way to make an object. A **classmethod** adds others: it reads a different form and then makes the object as usual.',
       like: [
         ['clock', 'The finished clock', 'the **object**'],
@@ -355,6 +359,8 @@ const privacy: Page = {
       t: 'start',
       title: 'A lid without a lock',
       scene: 'On the back of a radio it says “Do not open”. The screws are normal screws. You can open it, but then it’s your own risk.',
+      before: 'Everyone reads and changes every value directly.',
+      trouble: 'One line elsewhere sets the wrong tries back to 0, and your lock never blocks. You can’t see who did it.',
       idea: 'Python has no locked parts. An **underscore** in front of a name is the sign “do not open”.',
       like: [
         ['loud', 'What everyone may press', 'plain names: `press`'],

@@ -125,6 +125,8 @@ const window: Page = {
       t: 'start',
       title: 'When only the last few matter',
       scene: 'A thermometer reports every minute. The wall display shows only the last three readings. When a new one comes, the oldest has to go.',
+      before: 'You append each new item to a list, and delete the first one when the list gets too long.',
+      trouble: 'Two lines to keep in step. Forget the second, and the list grows until the program ends.',
       idea: 'Give the deque a **largest size**. When it is full and a new item comes in, the oldest falls out by itself.',
       like: [
         ['thermometer', 'A new reading', '`append(x)`'],
@@ -236,6 +238,8 @@ const counter: Page = {
       t: 'start',
       title: 'When the question is “how many of each?”',
       scene: 'The votes for class captain are in the box. You open them one by one and make a stroke next to each name.',
+      before: 'You keep a dict and ask for each item: is it in there already? If not, start at 0.',
+      trouble: 'Four lines for a simple count. And for the winner you still have to sort.',
       idea: 'A **Counter** is that sheet of paper: a dict from each thing to how often it came. It makes the strokes for you.',
       like: [
         ['checklist', 'The sheet with the names', 'the **Counter**'],
@@ -351,6 +355,8 @@ const defaults: Page = {
       t: 'start',
       title: 'When the first one always needs extra care',
       scene: 'You sort letters into pigeonholes by street. Each time a street comes up for the first time, you must stop and set up a new box.',
+      before: 'You write `if key not in groups: groups[key] = []` before each append.',
+      trouble: 'It stands in every such loop. Leave it out once, and the first new key stops the program with a `KeyError`.',
       idea: 'A **defaultdict** sets up the box by itself. You tell it once what a new box looks like.',
       like: [
         ['warehouse', 'The wall of boxes', 'the **defaultdict**'],

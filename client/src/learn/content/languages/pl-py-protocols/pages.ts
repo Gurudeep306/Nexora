@@ -127,6 +127,8 @@ const abc: Page = {
       t: 'start',
       title: 'A contract that is checked at once',
       scene: 'A shop takes cash and cards. Every way to pay must also be able to refund. You don’t want to learn that from an angry customer.',
+      before: 'You write in a comment which methods a child needs.',
+      trouble: 'Nobody checks the comment. The missing method is noticed only when a customer wants the money back.',
       idea: 'An **abstract** class lists what each child must have. If something is missing, Python doesn’t even make the object.',
       like: [
         ['list', 'What every way to pay must do', 'the **abstract methods**'],
@@ -242,6 +244,8 @@ const proto: Page = {
       t: 'start',
       title: 'The socket on the wall',
       scene: 'Any plug that fits the socket gets power. The lamp maker never had to ask the power company. Only the shape counts.',
+      before: 'You write one parent class, and everyone must inherit from it.',
+      trouble: 'A class from someone else’s library can’t do that. It has the right methods, and still isn’t allowed.',
       idea: 'A **Protocol** describes the shape: these methods, with these types. Classes that have them fit, without saying so.',
       like: [
         ['plug', 'The shape of the socket', 'the **Protocol**'],

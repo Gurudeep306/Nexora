@@ -126,6 +126,8 @@ const gather: Page = {
       t: 'start',
       title: 'Three washing machines',
       scene: 'Three loads of washing, an hour each. In one machine that takes three hours. With three machines side by side, it takes one.',
+      before: 'You await one download, then the next one.',
+      trouble: 'Each waits for the one before. A hundred pages of one second take a hundred seconds.',
       idea: '`gather` starts all the waits **together**. The whole takes as long as the slowest one, not as long as all of them added up.',
       like: [
         ['repeat', 'One machine, load after load', '`await` in a row'],
@@ -244,6 +246,8 @@ const threads: Page = {
       t: 'start',
       title: 'Two people, one notebook',
       scene: 'Two sellers share one notebook with the number of seats left. Both read “5”. Both sell one, and both write “4”. Two are sold, and only one is missing.',
+      before: 'You let both threads read and write as they like.',
+      trouble: 'In most runs it goes well. Once in a while a number is lost, and you can’t repeat it.',
       idea: '**Threads** run at the same time and share everything. A **lock** makes sure that only one at a time reads and writes.',
       like: [
         ['people', 'The two sellers', 'two **threads**'],
@@ -357,6 +361,8 @@ const gil: Page = {
       t: 'start',
       title: 'Waiting or working?',
       scene: 'A second cook helps if there is much to chop. But if there is only one knife, they take turns, and nothing gets faster.',
+      before: 'You start eight threads for a long calculation and expect it to be eight times as fast.',
+      trouble: 'It takes just as long as before, because only one of them calculates at any moment.',
       idea: 'In the usual Python there is one knife, the **GIL**: only one thread calculates at a time. While **waiting**, a thread puts it down.',
       like: [
         ['people', 'Two cooks in one kitchen', 'two **threads**'],

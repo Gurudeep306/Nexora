@@ -126,6 +126,8 @@ const once: Page = {
       t: 'start',
       title: 'Why keep what you use only once?',
       scene: 'Someone reads you prices, and you add them up without writing any down. If you want the largest as well, they have to read them again.',
+      before: 'You build a list of all squares and add them up.',
+      trouble: 'Ten million numbers lie in memory, though you look at each of them once.',
       idea: 'A **generator expression** hands over the values one by one and forgets them. It saves memory, and it works only **once**.',
       like: [
         ['loud', 'The prices read aloud', 'the **generator**'],
@@ -239,6 +241,8 @@ const pipe: Page = {
       t: 'start',
       title: 'A line of helpers',
       scene: 'Washing up: one washes, one dries, one puts away. No one waits until everything is washed. Each plate goes down the line on its own.',
+      before: 'You make a new list after each step: all lines, all clean ones, all errors.',
+      trouble: 'A large file is in memory three times. And if you want only the first hit, all the work was still done.',
       idea: 'Each step is a small generator that takes from the one **before** it. A value goes through all steps before the next one comes.',
       like: [
         ['people', 'The helpers', 'the **steps**'],
@@ -359,6 +363,8 @@ const from: Page = {
       t: 'start',
       title: 'Let someone else answer for a while',
       scene: 'You guide visitors through a museum. In the second room, a colleague takes over and shows everything there. Then you go on with the third room.',
+      before: 'You loop over the inner generator and yield each value again.',
+      trouble: 'Two more lines at each place. With trees, you easily forget one of the branches.',
       idea: '`yield from` hands over to another generator. All its values go **straight to the caller**, and then you continue.',
       like: [
         ['person', 'The guide', 'your **generator**'],

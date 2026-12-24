@@ -126,6 +126,8 @@ const sup: Page = {
       t: 'start',
       title: 'Do what the parent does, and one thing more',
       scene: 'The recipe for lemon cake says: “Make the basic cake. Then add lemon.” Nobody writes the basic cake down a second time.',
+      before: 'You copy the lines of the parent into the child, and add yours.',
+      trouble: 'When the parent changes, the copy stays old. The child then does it the way it was last year.',
       idea: '`super()` means “the version above me”. You call it, and then add your own part.',
       like: [
         ['book', '“See the basic cake, page 10”', '`super().__init__(…)`'],
@@ -237,6 +239,8 @@ const mro: Page = {
       t: 'start',
       title: 'Who is asked first?',
       scene: 'A form goes through an office: first the desk for stamps, then the one for signatures, then the archive. Each desk does its part and passes it on.',
+      before: 'You write a class for each mixture: with stars, in capitals, with both.',
+      trouble: 'Three small abilities already make seven mixtures, and each has copied lines.',
       idea: 'With several parents, Python puts all classes in **one line**. `super()` passes the call on to the next in line.',
       like: [
         ['people', 'The desks in their order', 'the **MRO**'],
@@ -347,6 +351,8 @@ const has: Page = {
       t: 'start',
       title: 'Is it one, or does it have one?',
       scene: 'A music player has a queue of songs. It is not a queue. Nobody should be able to push a song into the middle from behind.',
+      before: 'You make the player a child of `list`, to get its methods.',
+      trouble: 'It also gets `insert`, `sort` and `clear`. Anyone can now mix up the queue.',
       idea: 'Say the sentence aloud. “A dog **is an** animal”: inherit. “A car **has an** engine”: keep the engine as a value.',
       like: [
         ['car', 'The car', 'your **class**'],

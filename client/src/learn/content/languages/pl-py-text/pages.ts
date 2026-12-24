@@ -133,6 +133,8 @@ const search: Page = {
       t: 'start',
       title: 'Finding something whose shape you know',
       scene: 'You go through a long letter and look for amounts of money. You don’t know which ones. But you know what they look like: some digits next to each other.',
+      before: 'You go through the text letter by letter and ask `isdigit` each time.',
+      trouble: 'You must remember where a number began, and notice where it ends. Ten lines for one simple question.',
       idea: 'A **pattern** describes the shape. `re` slides it along the text until it fits.',
       like: [
         ['eye', 'The shape you look for', 'the **pattern**'],
@@ -247,6 +249,8 @@ const groups: Page = {
       t: 'start',
       title: 'Taking a text apart and putting it back',
       scene: 'A form wants the date as 23/12/2026. The computer has 2026-12-23. You pick out three pieces and write them down in another order.',
+      before: 'You cut with `split` and fixed positions such as `text[5:7]`.',
+      trouble: 'One space more, or a month with one digit, and you cut out the wrong piece.',
       idea: 'Round brackets in a pattern make a **group**. Each group remembers its piece, and `sub` can put the pieces back in a new order.',
       like: [
         ['scissors', 'Cutting out a piece', '`( )`'],
@@ -364,6 +368,8 @@ const dates: Page = {
       t: 'start',
       title: 'Which day is it in five days?',
       scene: 'A library book must come back in 14 days. Today is 20 February. Is that in March, and on which day? You take a calendar and count.',
+      before: 'You add 14 to the day, and take care of the end of the month yourself.',
+      trouble: '30 or 31 days? And February? Each rule is a line that can be wrong, and it shows only on some days.',
       idea: 'As a text, a date is only characters. As a **date**, it knows the calendar: long months, short months, leap years.',
       like: [
         ['calendar', 'The calendar', '`datetime`'],

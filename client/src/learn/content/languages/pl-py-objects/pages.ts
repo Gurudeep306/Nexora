@@ -126,6 +126,8 @@ const copies: Page = {
       t: 'start',
       title: 'A copy of the folder, or of the papers too?',
       scene: 'You copy the list on the front of a folder. The list is yours now. But it names the same papers in the same cupboard as before.',
+      before: 'You write `b = a` and believe you have a copy.',
+      trouble: 'There is still one object. The undo gives back the changed board.',
       idea: '`copy` makes a new **outer** list and shares what is inside. `deepcopy` copies everything, **all the way down**.',
       like: [
         ['list', 'A new list on the front', 'the new **outer** list'],
@@ -238,6 +240,8 @@ const count: Page = {
       t: 'start',
       title: 'Who switches the light off?',
       scene: 'The light should go off when the last person leaves the room. A counter at the door goes up when someone comes in, and down when someone goes.',
+      before: 'In languages such as C, you give memory back yourself.',
+      trouble: 'Too early, and someone still uses it. Forgotten, and the program grows and grows.',
       idea: 'Each object **counts** the names that point to it. When the count reaches 0, nobody can reach it any more, and it is removed.',
       like: [
         ['people', 'People in the room', '**names** that point to the object'],
@@ -351,6 +355,8 @@ const ring: Page = {
       t: 'start',
       title: 'Two who hold on to each other',
       scene: 'Two people wait in a hall. Each says: “I’ll go when the other one goes.” Everyone else has left, and the light is still on.',
+      before: 'With counting alone, you would have to cut every ring by hand.',
+      trouble: 'Miss one, and its objects stay in memory until the program ends.',
       idea: 'Two objects that point to **each other** never reach 0. A second helper, the **collector**, looks for such rings and removes them.',
       like: [
         ['people', 'The two who wait', 'two objects in a **ring**'],

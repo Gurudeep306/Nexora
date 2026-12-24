@@ -126,6 +126,8 @@ const priority: Page = {
       t: 'start',
       title: 'When two are equally urgent',
       scene: 'In the waiting room, a red card goes before a yellow one. Two people hold yellow cards. Then the one who came first goes first.',
+      before: 'You put just the priority and the task into the heap.',
+      trouble: 'When two priorities are equal, Python compares the tasks. Dicts can’t be compared, so the program stops.',
       idea: 'Put a **tuple** into the heap: first how urgent, then a running number, then the thing itself. Tuples are compared from left to right.',
       like: [
         ['flag', 'The colour of the card', 'the **priority**'],
@@ -236,6 +238,8 @@ const bisect: Page = {
       t: 'start',
       title: 'Finding a page without leafing through',
       scene: 'You look for page 312 in a book. You open it in the middle, see 250, and forget the whole left half. Then you do it again.',
+      before: 'You go through the list from the front until you find the place.',
+      trouble: 'In a million items that is up to a million looks, for each search.',
       idea: 'In a **sorted** list, one look in the middle rules out half of what is left. `bisect` does this for you.',
       like: [
         ['book', 'The pages in order', 'the **sorted list**'],
@@ -350,6 +354,8 @@ const ranges: Page = {
       t: 'start',
       title: 'Which drawer does it belong in?',
       scene: 'Letters up to 20 grams cost one price, up to 50 grams another, and so on. The clerk looks at the limits and picks the right line.',
+      before: 'You write a chain: `if`, `elif`, `elif`, one line for each range.',
+      trouble: 'Every new limit is a new line of code. One `<` in place of `<=`, and a grade is wrong.',
       idea: 'Keep the **limits** in one sorted list and the **answers** in another. The number of limits reached is the place of the answer.',
       like: [
         ['ruler', 'The marks on the scale', 'the list of **limits**'],
