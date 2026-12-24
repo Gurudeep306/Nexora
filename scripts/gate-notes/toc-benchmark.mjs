@@ -38,6 +38,10 @@ export const LIMITS = {
   /** Practice questions in a lesson. */
   practice: 5,
 }
+/** A chapter that follows the teaching flow (docs/teaching/FLOW.md, `flow` in its _meta.json) has room to explain. Its opening blocks are counted by flow-check.mjs. */
+export const FLOW_LIMITS = { ...LIMITS, lesson: 2400, section: 320 }
+const OPENING = /^(:{3,})(?:why|terms|world)\{.*\}\n[^]*?^\1$/gm
+
 const FIGURE = /^:{3,}(machine|strings|pattern|regex|mock|viz|lab)\{/m
 const BANNED = [/—/, /\bobviously\b/i, /\bclearly\b/i, /\btrivial(ly)?\b/i, /\bit is easy to see\b/i, /\bas we all know\b/i, /\bin this section\b/i]
 
@@ -58,12 +62,13 @@ export function trickProblems(text, labels, limit) {
 }
 
 /** What is below the benchmark in one lesson ([] when nothing is). `years` gives the year of a past question, `shortcuts` the trick in its solution. */
-export function lessonProblems(source, { practice = [], years = {}, shortcuts } = {}) {
+export function lessonProblems(source, { practice = [], years = {}, shortcuts, flow = false } = {}) {
+  const max = flow ? FLOW_LIMITS : LIMITS
   const out = []
   const body = source.split(/^---$/m).slice(2).join('---')
   const deep = [...body.matchAll(/^(:{3,})proof\{(.*)\}$/gm)]
   for (const m of deep) if (!/depth="deep"/.test(m[2])) out.push('a proof must be depth="deep": the lesson must work without it')
-  const all = body.replace(/^(:{3,})proof\{[^]*?^\1$/gm, '')
+  const all = body.replace(OPENING, '').replace(/^(:{3,})proof\{[^]*?^\1$/gm, '')
   const TRICK = /^(:{3,})trick\{(.*)\}\n([^]*?)^\1$/gm
   const MORE = /^(:{4,})example\{(.*\bview="row".*)\}\n([^]*?)^\1$/gm
   const plain = (s) => s.replace(TRICK, '').replace(MORE, '')
@@ -74,7 +79,7 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
     for (const p of trickProblems(text, ['Works when', 'Fails when', 'Example'], LIMITS.trick)) out.push(`the trick ${id}: ${p}`)
   }
 
-  if (wordsIn(prose(seen)) > LIMITS.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${LIMITS.lesson}`)
+  if (wordsIn(prose(seen)) > max.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${max.lesson}`)
   for (const re of BANNED) if (re.test(source)) out.push(`the text uses ${re.source.replace(/\\b/g, '')}`)
 
   const added = new Set()
@@ -94,7 +99,7 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts } 
     const say = (m) => out.push(`“${name}”: ${m}`)
     const tricks = s.match(/^:{3,}trick\{/gm)?.length ?? 0
     const n = wordsIn(prose(plain(s)))
-    if (n > LIMITS.section) say(`${n} words; the limit is ${LIMITS.section}`)
+    if (n > max.section) say(`${n} words; the limit is ${max.section}`)
     for (const p of prose(plain(s)).split(/\n\s*\n|\n(?=\s*(?:[-*]|\d+\.) )/)) if (!/^\s*\|/.test(p) && wordsIn(p) > LIMITS.paragraph) say(`a paragraph of ${wordsIn(p)} words (“${p.trim().slice(0, 40)}…”); the limit is ${LIMITS.paragraph}`)
 
     const pyqs = s.match(/^:{3,}pyq\{.*$/gm) ?? []
@@ -147,9 +152,11 @@ export function checkCourse(root = ROOT, only = '', subject = 'toc') {
   for (const ch of fs.readdirSync(dir).filter((d) => /^\d\d-/.test(d) && d.startsWith(only)).sort()) {
     const file = path.join(dir, ch, 'practice.json')
     const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
+    const metaFile = path.join(dir, ch, '_meta.json')
+    const flow = fs.existsSync(metaFile) && JSON.parse(fs.readFileSync(metaFile, 'utf8')).flow === true
     for (const f of fs.readdirSync(path.join(dir, ch)).filter((x) => /^\d\d-.*\.md$/.test(x)).sort()) {
       const practice = all.filter((q) => q.id.startsWith(`nx-${subject}-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
-      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts }) })
+      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, flow }) })
     }
   }
   return out

@@ -110,7 +110,7 @@
 }
 
 /* ── Blocks: a label and a margin rule, never a box ─────────────────── */
-.notes-root :is(.nb-intuition, .nb-definition, .nb-theorem, .nb-proof, .nb-derivation, .nb-example, .nb-check, .nb-trick, .nb-trap, .nb-summary, .nb-note, .nb-aside, .nb-table) {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-intuition, .nb-definition, .nb-theorem, .nb-proof, .nb-derivation, .nb-example, .nb-check, .nb-trick, .nb-trap, .nb-summary, .nb-note, .nb-aside, .nb-table) {
   margin: 1.9em 0;
   padding: 0.1em 0 0.1em 1.15em;
   border: 0;
@@ -125,7 +125,7 @@
   padding-left: 0;
   border-left: 0;
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-intuition, .nb-summary) {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-intuition, .nb-summary) {
   border-left-color: var(--read-accent);
 }
 .notes-root .nb-trick {
@@ -167,7 +167,7 @@
   color: var(--read-muted);
   -webkit-text-stroke: 0;
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-intuition, .nb-summary) .nb-kicker {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-intuition, .nb-summary) .nb-kicker {
   color: var(--read-accent);
 }
 .notes-root .nb-trick .nb-kicker {
@@ -192,7 +192,7 @@
    hairline, a slim header with a mono label, then the body. Asides
    (intuition, trick, trap, note) stay as margin rules, so the page has a
    rhythm of plates and asides. */
-.notes-root :is(.nb-definition, .nb-theorem, .nb-summary) {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) {
   overflow: hidden;
   padding: 0;
   border: 1px solid transparent;
@@ -205,7 +205,7 @@
   border-radius: var(--kit-card-radius, 12px);
   background-color: var(--color-bg-surface);
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) > .nb-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -214,18 +214,18 @@
   padding: 0.7em 1.15em;
   border-bottom: 1px solid var(--color-border);
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-kicker {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-kicker {
   font-family: var(--font-mono);
   font-size: 0.68em;
   font-weight: 500;
   color: var(--read-muted);
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-title {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) > .nb-head .nb-title {
   font-family: var(--read-heading, inherit);
   font-size: 1.02em;
   font-weight: 600;
 }
-.notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > .nb-body {
+.notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) > .nb-body {
   padding: 1em 1.15em 1.1em;
 }
 .notes-root .nb-definition dfn {
@@ -236,10 +236,10 @@
   margin-top: 0.6em;
 }
 @media (max-width: 639px) {
-  .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) {
+  .notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) {
     border-radius: var(--kit-card-radius-sm, 8px);
   }
-  .notes-root :is(.nb-definition, .nb-theorem, .nb-summary) > :is(.nb-head, .nb-body) {
+  .notes-root :is(.nb-why, .nb-terms, .nb-world, .nb-definition, .nb-theorem, .nb-summary) > :is(.nb-head, .nb-body) {
     padding-inline: 0.9em;
   }
 }
