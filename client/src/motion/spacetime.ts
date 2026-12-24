@@ -153,6 +153,7 @@ const outer = (s: SpaceData, place: string, side?: 'left' | 'right'): -1 | 0 | 1
 /** Joins every step of a run into one picture: the room it needs, and the place of each label. */
 export function measureSpace(frames: Frame[]): Record<string, SpaceMetrics> {
   const out: Record<string, SpaceMetrics> = {}
+  const together = new Set<string>()
   for (const f of frames)
     for (const s of f.structures) {
       if (s.kind !== 'space' || !s.space) continue
@@ -161,19 +162,22 @@ export function measureSpace(frames: Frame[]): Record<string, SpaceMetrics> {
       const add = <T extends object>(to: T[], xs: T[]) => xs.forEach((x) => to.some((y) => same({ ...y, tone: 0 }, { ...x, tone: 0 })) || to.push(x))
       add(m.all.signals, d.signals)
       add(m.all.spans, d.spans)
+      for (const x of d.spans) for (const y of d.spans) if (x !== y) together.add(`${s.id}|${spanKey(x)}|${spanKey(y)}`)
       add(m.all.moments, d.moments)
       add(m.all.dots, d.dots)
       add(m.all.states, d.states)
       m.all.now = Math.max(m.all.now ?? 0, d.now ?? 0)
     }
   // Spans beside the same end that overlap in time stand in columns, the shortest nearest to the cable.
-  for (const m of Object.values(out)) {
-    const taken: Record<string, { t0: number; t1: number; c: number }[]> = {}
+  // Two spans that no step shows at once may share a column.
+  for (const [id, m] of Object.entries(out)) {
+    const taken: Record<string, { place: string; label: string; t0: number; t1: number; c: number }[]> = {}
     for (const x of [...m.all.spans].sort((a, b) => a.t1 - a.t0 - (b.t1 - b.t0))) {
       const side = outer(m.all, x.place, x.side)
       const near = (taken[side || x.place] ??= [])
+      const apart = (o: (typeof near)[number]) => !together.has(`${id}|${spanKey(o)}|${spanKey(x)}`)
       let c = 0
-      while (near.some((o) => o.c === c && o.t0 < x.t1 && x.t0 < o.t1)) c++
+      while (near.some((o) => o.c === c && o.t0 < x.t1 && x.t0 < o.t1 && !apart(o))) c++
       near.push({ ...x, c })
       m.col[spanKey(x)] = c
     }
@@ -205,16 +209,23 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
   const flat = (label: string) => measure(label, TEXT) <= SPAN_FLAT
   const room = (side: -1 | 1) => {
     const here = all.spans.filter((x) => outer(all, x.place, x.side) === side)
-    const w = Math.max(0, ...here.map((x) => 16 + (flat(x.label) ? measure(x.label, TEXT) : TEXT + 2)))
+    // Each column is as wide as its widest label; `at` is where it starts.
+    const cols: number[] = []
+    for (const x of here) {
+      const c = run.col[spanKey(x)]
+      cols[c] = Math.max(cols[c] ?? 0, 16 + (flat(x.label) ? measure(x.label, TEXT) : TEXT + 2))
+    }
+    const at = [0]
+    for (let c = 0; c < cols.length; c++) at.push(at[c] + (cols[c] ?? 0))
     // States stand next to the cable, the spans outside them.
     const st = Math.max(0, ...all.states.filter((x) => outer(all, x.place, x.side) === side).map((x) => measure(x.text, TEXT) + 14))
-    return { w, st, n: Math.max(0, ...here.map((x) => run.col[spanKey(x)] + 1)) }
+    return { st, at, w: at.at(-1)! }
   }
   const [L, R] = [room(-1), room(1)]
-  const foot = width < 520 && L.st > 0
+  const foot = width < 520 && L.st + L.w > 0
   const times = Math.max(0, ...all.moments.map((x) => measure(x.label ?? clockText({ scale, unit }, x.t), TEXT)), all.now && !foot ? measure(clockText({ scale, unit }, (d.zero ?? 0) + Math.round(all.now * scale * 10) / 10 / scale), TEXT) + 6 : 0) + (foot && !all.moments.length ? 0 : 8)
-  const x0 = Math.max(times + L.st + L.n * L.w + 6, (names[0]?.w ?? 0) / 2)
-  const right = Math.max(R.st + R.n * R.w + 6, (names.at(-1)?.w ?? 0) / 2)
+  const x0 = Math.max(times + L.st + L.w + 6, (names[0]?.w ?? 0) / 2)
+  const right = Math.max(R.st + R.w + 6, (names.at(-1)?.w ?? 0) / 2)
   const cable = Math.max(96, d.places.length === 2 ? (names[0].w + names[1].w) / 2 + NAME_GAP + 1 : 0, Math.min(460, width - x0 - right))
   const at = all.places.map((p) => p.at)
   const [lo, hi] = [Math.min(...at), Math.max(...at)]
@@ -310,8 +321,7 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
     const side = outer(all, x.place, x.side)
     const c = run.col[spanKey(x)] ?? 0
     const way: -1 | 1 = side || (x.side === 'left' ? -1 : 1)
-    const colW = side < 0 ? L.w : side > 0 ? R.w : 30
-    const px = X(x.place) + way * (8 + (side < 0 ? L.st : side > 0 ? R.st : 0) + c * colW)
+    const px = X(x.place) + way * (8 + (side < 0 ? L.st : side > 0 ? R.st : 0) + (side < 0 ? L.at[c] : side > 0 ? R.at[c] : c * 30))
     const f = flat(x.label)
     const lw = f ? measure(x.label, TEXT) : TEXT + 2
     return { id: x.id, x: px, y0: Y(x.t0), y1: Y(x.t1), side: way, tone: x.tone, label: { text: x.label, x: px + way * (5 + lw / 2), y: (Y(x.t0) + Y(x.t1)) / 2, turn: f ? 0 : -90, size: TEXT } }
