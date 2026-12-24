@@ -4884,7 +4884,8 @@
       "pitfalls": [
         "BGP runs over TCP port 179, but its function is routing, so it is classified with the network layer."
       ],
-      "verification": "Only (B) and (C) have SMTP, BGP and TCP right; PPP (RFC 1661) is a data link protocol, which picks (B)."
+      "verification": "Only (B) and (C) have SMTP, BGP and TCP right; PPP (RFC 1661) is a data link protocol, which picks (B).",
+      "shortcut": "Start with the two sure ones. SMTP is application, so (A) and (D) fall. PPP makes frames, so S is 3, not 5: (B).\n\n- **Works when:** options differ in the protocols you are sure of. You then never have to decide about BGP.\n- **Fails when:** BGP is asked alone. It runs over TCP, so by what carries it, it is an application. GATE counted it by its job: routing."
     },
     "cse-2007-cs-71": {
       "approach": "Count only data accesses (not instruction fetches): find how many times the loop runs, and count the memory operands touched once before the loop and in each iteration.",

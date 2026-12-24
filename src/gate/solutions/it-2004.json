@@ -1226,7 +1226,8 @@
           "reason": "True: datagrams can arrive out of order."
         }
       ],
-      "verification": "This is why VoIP over packet networks needs jitter buffers."
+      "verification": "This is why VoIP over packet networks needs jitter buffers.",
+      "shortcut": "Ask one thing: is anything **reserved**? Packet switching reserves nothing. So links are used better, packets queue, and the queues change. Delay varies **more**, and (B) is false.\n\n- **Works when:** a statement compares capacity, delay or its variation.\n- **Fails when:** it speaks of order. That depends on the path: packets of a virtual circuit keep theirs, although nothing is reserved."
     },
     "it-2004-it-23": {
       "approach": "TCP is best-effort in throughput: it guarantees reliable, ordered delivery but no minimum rate, because congestion control can cut the rate arbitrarily low.",

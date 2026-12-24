@@ -1377,7 +1377,8 @@
       "pitfalls": [
         "Confusing a TCP connection with a virtual circuit — TCP does not reserve a path."
       ],
-      "verification": "TCP needs sequence numbers and reordering precisely because IP may deliver segments out of order over different paths."
+      "verification": "TCP needs sequence numbers and reordering precisely because IP may deliver segments out of order over different paths.",
+      "shortcut": "The path is chosen by **routers**, and routers read only the IP header. TCP and UDP look the same to them: (B).\n\n- **Works when:** the question is about what happens between the hosts.\n- **Fails when:** it asks in which order the program gets the data. There TCP puts it in order and UDP does not."
     },
     "cse-2005-cs-24": {
       "approach": "ARP maps a known network-layer (IP) address to the unknown link-layer (MAC) address on the same LAN, by broadcasting a request and receiving a unicast reply.",
@@ -5024,7 +5025,8 @@
         "Packet size in the options includes the 3-byte header.",
         "Hops = intermediate nodes + 1 = 3."
       ],
-      "verification": "Neighbouring sizes 8 (55) and 4 (56) are both worse than 6 (54)."
+      "verification": "Neighbouring sizes 8 (55) and 4 (56) are both worse than 6 (54).",
+      "shortcut": "Best data size $= \\sqrt{\\dfrac{MH}{h - 1}} = \\sqrt{\\dfrac{24 \\times 3}{2}} = 6$ bytes. Add the header: $9$, (D).\n\n- **Works when:** the root divides the message, and $h$ counts links: two nodes between make $3$.\n- **Fails when:** the root does not divide the message. Then try the divisors on both sides of it. Option (B) is the trap: $6$ is the data, not the packet."
     },
     "cse-2005-cs-74": {
       "approach": "For CSMA/CD the sender must still be transmitting when a collision indication returns: frame time ≥ RTT, plus the jamming signal that is sent on collision.",

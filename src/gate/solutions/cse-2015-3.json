@@ -3237,7 +3237,7 @@
         "number": 1575,
         "matchesKey": true
       },
-      "shortcut": "First packet end to end: $500+20+35+500+20=1075$; every further packet adds one $T_t$ (the links are the bottleneck): $1075+500=1575$.",
+      "shortcut": "Follow the first packet only: $500 + 20 + 35 + 500 + 20 = 1075$. The second lands one $T_t$ later: $1075 + 500 = 1575\\ \\mu$s.\n\n- **Works when:** both links have the same rate and the switch works on several packets at once.\n- **Fails when:** the switch handles one packet at a time and needs longer than $T_t$ for it. Then packets come apart by that longer time.",
       "pitfalls": [
         "Sending all 10000 bits as one packet (that gives $1000+20+35+1000+20=2075$).",
         "Adding the 35 µs switch delay only once for both packets incorrectly or forgetting it."

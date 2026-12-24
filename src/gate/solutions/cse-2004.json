@@ -948,7 +948,8 @@
           "reason": "Network layer routes (4), it is not end-to-end process communication; transport does not encode signals."
         }
       ],
-      "verification": "Each Group 1 item used once; item 2 is the physical-layer distractor."
+      "verification": "Each Group 1 item used once; item 2 is the physical-layer distractor.",
+      "shortcut": "Fix the layer that owns one word. **Processes** belongs to the transport layer, so R is 3. Only (A) has R-3.\n\n- **Works when:** an option gives each layer one job, and one job names processes, nodes or a physical link.\n- **Fails when:** two options agree on that layer. Then use \"node to next node\" for the network layer."
     },
     "cse-2004-cs-16": {
       "approach": "A bridge is a layer-2 device working with MAC addresses; a router is a layer-3 device working with IP addresses. Option B states the reverse.",

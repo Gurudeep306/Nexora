@@ -4363,7 +4363,7 @@
           "reason": "15 x 10 = 150 Mbps peak overflows the unbuffered link; 22 is below the average-rate limit of 30."
         }
       ],
-      "shortcut": "$S_1 = C/\\text{peak}$, $S_2 = C/\\text{average}$, and average $= \\text{peak} \\times \\frac{\\text{on}}{\\text{on}+\\text{off}}$.",
+      "shortcut": "No buffer: count **peaks**, $100/10 = 10$. Large buffer: count **averages**. On : off $= 1 : 2$ means on one third of the time, so three times as many: $30$. (A).\n\n- **Works when:** the buffer is large enough for one whole burst.\n- **Fails when:** $1:2$ is read as one half. The ratio is on to **off**, so the share is $1/(1 + 2)$.",
       "pitfalls": [
         "Duty cycle here is on:off = 1:2, so the on-fraction is 1/3, not 1/2."
       ],

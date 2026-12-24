@@ -3635,7 +3635,8 @@
         "Forgetting to convert bytes to bits.",
         "Adding only one of the two delays."
       ],
-      "verification": "The last bit leaves after $T_t$ and arrives $T_p$ later, so $T_t + T_p$."
+      "verification": "The last bit leaves after $T_t$ and arrives $T_p$ later, so $T_t + T_p$.",
+      "shortcut": "Light needs $1$ ms for $300$ km, so $2100$ km take $7$ ms. A byte at $100$ Mbps takes $0.08\\ \\mu$s, so $1000$ bytes take $0.08$ ms. Together $7.08$ ms.\n\n- **Works when:** the speed is $3 \\times 10^8$ m/s, as in air or space.\n- **Fails when:** the link is a cable at $2 \\times 10^8$ m/s. Then $1$ ms covers only $200$ km."
     },
     "cse-2022-cs-50": {
       "approach": "TCP numbers bytes, so the sequence space must cover every byte that can be sent in one MSL.",
