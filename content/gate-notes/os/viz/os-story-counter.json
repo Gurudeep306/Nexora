@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "title": "One long job in front",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "One CPU, and three pieces of work that want it: an hour of video export, and two letters you have just typed.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "lq",
+   "text": "Ready queue",
+   "size": 14,
+   "x": 170,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "y": 30
+   }
+  },
+  {
+   "type": "box",
+   "id": "q",
+   "label": "",
+   "size": 13,
+   "x": 30,
+   "y": 55,
+   "w": 330,
+   "h": 110,
+   "narrow": {
+    "x": 15,
+    "y": 45,
+    "w": 310,
+    "h": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "lc",
+   "text": "CPU",
+   "size": 14,
+   "x": 510,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 190
+   }
+  },
+  {
+   "type": "box",
+   "id": "cpu",
+   "label": "",
+   "size": 13,
+   "x": 440,
+   "y": 55,
+   "w": 140,
+   "h": 110,
+   "narrow": {
+    "x": 100,
+    "y": 205,
+    "h": 100
+   }
+  },
+  {
+   "type": "icon",
+   "id": "vid-w",
+   "icon": "video",
+   "label": "Export: 1 hour",
+   "cx": 290,
+   "cy": 100,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "vid-n",
+   "icon": "video",
+   "label": "Export: 1 hour",
+   "cx": 270,
+   "cy": 85,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "keyboard",
+   "label": "Key: 2 ms",
+   "cx": 195,
+   "cy": 100,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "keyboard",
+   "label": "Key: 2 ms",
+   "cx": 170,
+   "cy": 85,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "b-w",
+   "icon": "keyboard",
+   "label": "Key: 2 ms",
+   "cx": 95,
+   "cy": 100,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "b-n",
+   "icon": "keyboard",
+   "label": "Key: 2 ms",
+   "cx": 70,
+   "cy": 85,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 225,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 335
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The CPU is free. The export came first, the two key presses after it. First come, first served picks the export.",
+   "patches": [
+    {
+     "id": "vid-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vid-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who goes first?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The export runs. The keys need two thousandths of a second each, but they stand behind an hour of work. Your letters do not appear.",
+   "patches": [
+    {
+     "id": "vid-w",
+     "set": {
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "vid-n",
+     "set": {
+      "cx": 170,
+      "cy": 245
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Each key waits 1 hour"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A long job blocks everyone"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now try another rule: let the short work go first. The export goes back into the line, and the first key runs.",
+   "patches": [
+    {
+     "id": "vid-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 195,
+      "cy": 100
+     }
+    },
+    {
+     "id": "vid-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 170,
+      "cy": 85
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 245
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 290,
+      "cy": 100
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 270,
+      "cy": 85
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Another rule"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two milliseconds later the second key runs. Both letters are on the screen before you can blink.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 245
+     }
+    },
+    {
+     "id": "vid-w",
+     "set": {
+      "cx": 290,
+      "cy": 100
+     }
+    },
+    {
+     "id": "vid-n",
+     "set": {
+      "cx": 270,
+      "cy": 85
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "The keys wait 0 and 2 ms"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The letters appear at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the export runs, 4 ms later than before. In an hour nobody will notice. The work is the same, only the order changed.",
+   "patches": [
+    {
+     "id": "b-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "vid-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "vid-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 245
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "The export waits 4 ms"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same work, better order"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -585,11 +585,9 @@ $(0 + 3 + 3 + 6 + 6 + 9)/6 = 27/6 = 4.5$ s.
 :::
 
 :::answer
-4.5 s. The waiting grows by 3 s every 6 s, because each 6-second period brings 9 s of work: the queue
-keeps getting longer. If the period were 8 s instead (arrivals at 0, 8, 16 and 1, 9, 17), each period
-would bring 9 s of work into 8 s and the waits would be 0, 3, 1, 4, 2, 5 (average 2.5 s), still
-creeping upward. Questions of this kind are long only because there are many jobs; the method is just
-the table.
+**4.5 s.** The waiting grows by 3 s every 6 s, because each 6-second period brings 9 s of work. The queue keeps getting longer.
+
+With a period of 8 s instead (arrivals at 0, 8, 16 and 1, 9, 17), 9 s of work come into 8 s. The waits are 0, 3, 1, 4, 2, 5 (average 2.5 s), still creeping upward. Such questions are long only because there are many jobs.
 :::
 ::::
 

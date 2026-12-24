@@ -206,10 +206,9 @@ P1 0, P2 0, P3 $6-2 = 4$, P4 $7-3 = 4$, P5 0. Average $= 8/5 = 1.6$.
 :::
 
 :::answer
-Average waiting 1.6 (better than FCFS's 1.8), but the last process ends at 12 instead of 11. On one CPU the
-finishing time does not depend on the order; on several CPUs it does, because the order decides how
-well the work is spread. Lowering average waiting and finishing everything early are now **different**
-goals. We return to this with list scheduling at the end of the lesson.
+Average waiting is 1.6 (better than 1.8 for FCFS), but the last process ends at 12 instead of 11.
+
+On one CPU the finishing time does not depend on the order. On several it does, because the order decides how well the work is spread. Low average waiting and finishing everything early are now **different** goals. We return to this at the end of the lesson.
 :::
 ::::
 
@@ -891,10 +890,9 @@ $10 \times 1024/335 \approx 30.57$ ms.
 :::
 
 :::answer
-About 75.3 % and 24.7 %; T5's vruntime grows by about 30.57 ms for 10 ms of real running, so it has to
-wait about three times as long as T0 before it is "behind" again. Neighbouring nice levels differ by a
-factor of about 1.25 in weight (nice 0 against nice 1 is 1024 against 820, about 55.5 % against 44.5 %),
-which is the "about 10 % of CPU per nice level" rule of thumb.
+About 75.3 % and 24.7 %. T5's vruntime grows by about 30.57 ms for 10 ms of real running, so it must wait about three times as long as T0 before it is "behind" again.
+
+Neighbouring nice levels differ by a factor of about 1.25 in weight. Nice 0 against nice 1 is 1024 against 820, about 55.5 % against 44.5 %. That is the rule of thumb "about 10 % of CPU per nice level".
 :::
 ::::
 

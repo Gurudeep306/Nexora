@@ -580,12 +580,9 @@ Where does $n(2^{1/n} - 1)$ come from? The full proof is long, but the two-task 
 clearly.
 
 :::derivation{#ll-two-tasks of="ll-bound" depth="deep"}
-**The bound for two tasks.** Take T1 (period $p_1$, time $c_1$) and T2 (period $p_2$, time $c_2$) with
-$p_1 < p_2 < 2p_1$, so T1 has the higher priority and releases exactly two jobs, at $0$ and $p_1$, before
-T2's deadline $p_2$. (Liu and Layland show that larger ratios $p_2/p_1$ are never worse, so this case
-gives the bound.) We look for task sets that **just fit**: T2 meets its deadline, but any increase in an
-execution time would make it miss. The smallest utilisation among such sets is the bound, because any set
-below it has room to spare.
+**The bound for two tasks.** Take T1 (period $p_1$, time $c_1$) and T2 (period $p_2$, time $c_2$) with $p_1 < p_2 < 2p_1$. T1 has the higher priority and releases exactly two jobs, at $0$ and $p_1$, before T2's deadline $p_2$. (Liu and Layland show that larger ratios $p_2/p_1$ are never worse, so this case gives the bound.)
+
+We look for task sets that **just fit**: T2 meets its deadline, but any longer execution time would make it miss. The smallest utilisation among such sets is the bound, because any set below it has room to spare.
 
 *Case 1:* T1's second job finishes before $p_2$, that is $c_1 \le p_2 - p_1$. Then in $[0, p_2)$ T1 takes
 $2c_1$ and T2 can take the rest: $c_2 = p_2 - 2c_1$, and
