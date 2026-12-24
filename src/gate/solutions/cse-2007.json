@@ -4602,6 +4602,7 @@
       "verification": "$n=2,\\ p=\\tfrac12$: exactly one of two transmits with probability $\\tfrac12$; formula (A) gives $2\\cdot\\tfrac12\\cdot\\tfrac12=\\tfrac12$."
     },
     "cse-2007-cs-66": {
+      "shortcut": "One bit is $\\frac{v}{R}$ long. $\\frac{200}{10} = 20$ metres.\n\n- **Works when:** the speed is in metres per µs and the rate in Mbps: the µs cancel.\n- **Fails when:** the units differ. $2 \\times 10^8$ m/s has to become 200 m/µs first.",
       "approach": "One bit time $=1/\\text{bit rate}$; the equivalent cable length is the distance the signal travels in that time.",
       "concepts": [
         "Token ring",
