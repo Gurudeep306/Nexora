@@ -14,6 +14,21 @@ export const mstProperties: Page = {
       md: 'The MST is more than a cheap network. It answers questions about **every pair** of towns, and about what changes when a road is added or removed.',
     },
     {
+      t: 'why',
+      problem: 'The cheapest network is built. Now a truck with a delicate load asks: which route from A to F has the gentlest *steepest* road?',
+      first: 'List all the routes from A to F, and compare the steepest road of each.',
+      hurts: 'The number of routes explodes as the map grows, and tomorrow somebody will ask about B and E.',
+      idea: 'The tree holds the answer already. Each of its roads was the **cheapest way to join two sides**, so no detour can avoid a road at least that steep.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Bottleneck', md: 'The largest edge on a path: the one that decides whether the truck can pass.' },
+        { term: 'Minimax path', md: 'The path whose largest edge is as small as possible.' },
+        { term: 'Swap', md: 'Adding one edge to a tree and removing another from the loop it closes.' },
+      ],
+    },
+    {
       t: 'idea',
       md: '**Cycle rule**: the most expensive edge of any cycle (if it is the only one that expensive) is in no MST. So adding a road u–v to the tree closes one loop, and its dearest edge must go.',
       points: ['Tree path u…v: the smallest possible largest edge from u to v', 'Adding road u–v: swap it with the largest edge on the path if cheaper', 'All costs different: exactly one MST'],
@@ -25,6 +40,17 @@ export const mstProperties: Page = {
 A truck wants the route between two towns whose steepest road is as gentle as possible. That route is the path in the MST: no other route avoids a road at least as steep as the tree path's steepest.`,
     },
     { t: 'viz', algo: 'mst-path-max', caption: 'Walk the tree from A, carrying the largest edge so far as a badge.', ask: [{ at: 'visit', nth: 4, q: 'mst-q-pm-ask' }] },
+    {
+      t: 'steps',
+      title: 'By hand: from A to F in the tree of the last lessons',
+      items: [
+        { title: 'The tree', md: 'It has A–C 3, B–C 2, B–D 5, D–E 1 and D–F 4.' },
+        { title: 'Walk from A', md: 'To C the largest so far is 3. To B it stays 3, because 2 is smaller.' },
+        { title: 'To D', md: 'The road costs 5, so the largest is now 5.' },
+        { title: 'To F', md: 'The road costs 4, so it stays 5. The answer for A to F is 5.' },
+        { title: 'Try to beat it', md: 'The other roads between {A, B, C} and {D, E, F} cost 6 and 7. So no route does better than 5.' },
+      ],
+    },
     { t: 'code', title: 'Largest edge on every tree path', code: codeOf(mstPathMax) },
     {
       t: 'md',
@@ -33,6 +59,14 @@ A truck wants the route between two towns whose steepest road is as gentle as po
 Every spanning tree can be reached from the MST by swapping edges one at a time, and the second best needs just **one** swap. Try each road outside the tree; remove the largest tree edge on its loop that is strictly cheaper.`,
     },
     { t: 'viz', algo: 'mst-swap', caption: 'Each road outside the tree closes one loop. The marked tree edge on that loop is the one swapped out.', ask: [{ at: 'best', nth: 1, q: 'mst-q-swap-ask' }] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Heavy trucks', md: 'Sorted the other way, the tree finds the route whose weakest bridge is as strong as possible.' },
+        { place: 'Network speed', md: 'Between two computers, the path with the widest narrowest link lies in the *maximum* spanning tree.' },
+        { place: 'A new road offer', md: 'Compare its price with the dearest tree road on the loop it closes. If it is cheaper, swap.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -70,11 +104,38 @@ export const connectivity: Page = {
       md: 'Union-find only joins. Many problems look like they need more: roads closing, rules like "these two differ", weights between items. A small change of view brings each one back to plain joins.',
     },
     {
+      t: 'why',
+      problem: 'During a flood, roads close one after another. After each closure, the control room wants the number of separate areas.',
+      first: 'Keep a union-find, and remove a road when it closes.',
+      hurts: 'Union-find cannot un-join. Once 3 hangs under 5, it has forgotten which roads led to that. Counting from scratch after every closure is far too slow.',
+      idea: 'Play the film **backwards**. Then roads *open* one by one, and opening is a join. Collect the answers from the last to the first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Offline', md: 'All the questions are known before you start, so you may answer them in any order.' },
+        { term: 'Parity', md: 'Odd or even, written as 1 or 0.' },
+        { term: 'Xor', md: 'The sum of two parities: same gives 0, different gives 1.' },
+        { term: 'Offset', md: 'How much more a node has than its parent.' },
+      ],
+    },
+    {
       t: 'idea',
       md: 'Three tricks cover most of them: **play deletions backwards**, **sort the questions** so allowed edges only grow, and **store a relation to the parent** (a parity or an offset) on every node.',
       points: ['Closing roads in order = opening them in reverse', 'Questions with a limit L: sort by L, add edges as L grows', 'Xor or add along the path to compare any two nodes in a group'],
     },
     { t: 'viz', algo: 'dsu-reverse', caption: 'Start from the end with every road closed and reopen them backwards. Answers fill in from the right.', ask: [{ at: 'open', nth: 4, q: 'mst-q-rev-ask' }] },
+    {
+      t: 'steps',
+      title: 'By hand: six towns, five roads, closing in the order 4, 1, 5, 2, 3',
+      items: [
+        { title: 'The end of the film', md: 'Everything is closed, so there are 6 areas. Write 6 last.' },
+        { title: 'Reopen road 3 (3–1)', md: 'Two areas join: 5.' },
+        { title: 'Reopen road 2 (2–3), then road 5 (5–6)', md: '4, and then 3.' },
+        { title: 'Reopen road 1 (1–2)', md: 'The two were joined already, through 3. Still 3.' },
+        { title: 'Read it forwards', md: 'After the closures there are 3, 3, 4, 5 and 6 areas.' },
+      ],
+    },
     { t: 'code', title: 'Closures, answered backwards', code: codeOf(dsuReverse) },
     {
       t: 'md',
@@ -96,6 +157,14 @@ Store "how much heavier than my parent" and add along the path: any two samples 
       md: '## A grid is a graph too\n\nEach cell is a node; a new land cell unions with its land neighbours.',
     },
     { t: 'viz', algo: 'dsu-islands', caption: 'Letters name the islands. When a new cell touches an island, it takes that island\'s letter.', ask: [{ at: 'land', nth: 4, q: 'mst-q-isl-ask' }] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Exchange rates', md: '"1 dollar is 80 rupees" is an offset by multiplication. Follow the links to compare any two currencies.' },
+        { place: 'Friends and rivals', md: '"The enemy of my enemy is my friend" is a parity: two "different" links make "same".' },
+        { place: 'Rising water', md: 'Sort the ground by height and flood it from the lowest. Joins happen as the water rises.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',

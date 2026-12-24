@@ -13,6 +13,30 @@ export const scc: Page = {
       t: 'md',
       md: 'One-way streets: from A you can drive to B, but can you get back? Nodes that can all reach each other form a **strongly connected component** (SCC). Every directed graph splits into these groups, and finding them takes one or two DFS passes.',
     },
+    {
+      t: 'why',
+      problem: 'A town makes many of its streets one-way. In which areas can you drive from any corner to any other **and back**?',
+      first: 'From each corner, run a search and note whom it reaches. Two corners belong together when each reaches the other.',
+      hurts: 'That is one search per corner: about 10¹⁰ steps for 10⁵ corners. And every search leaks out of its own area along the arrows into others.',
+      idea: 'Some area has no arrow coming in from another. **Walk the arrows backwards from inside it, and you cannot get out.** That one search finds exactly this area. Then do the same for the rest.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Strongly connected', md: 'Each can reach the other, following the arrows.' },
+        { term: 'SCC', md: 'Strongly connected component: a largest possible group of such nodes.' },
+        { term: 'Finish order', md: 'The order in which DFS leaves the nodes.' },
+        { term: 'Reversed graph', md: 'The same nodes, with every arrow turned round.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Where to start
+
+We need a node in an area that nothing enters. DFS finds one for free: **the node that finishes last always lies in such an area**.
+
+The reason is simple. If another area had an arrow into it, then DFS, starting over there, would finish that other area even later. So pass 1 records the finish order, and pass 2 walks backwards from the last finisher.`,
+    },
     { t: 'viz', algo: 'ag-kosaraju', caption: 'Pass 1 writes the finish order. Pass 2 walks arrows backwards, starting from the last to finish. Each backward walk is exactly one group.', ask: [{ at: 'flip', nth: 1, q: 'ag-q-kos-ask' }] },
     {
       t: 'idea',
@@ -26,7 +50,26 @@ export const scc: Page = {
 Give every node an entry time, disc. Its **low** is the smallest disc it can climb back to through nodes still on a stack. When low[u] = disc[u], nothing below u escapes upward: pop the stack down to u, and that is one group.`,
     },
     { t: 'viz', algo: 'ag-tarjan', caption: 'Each node shows disc/low. A node whose low equals its own disc closes a group, and the group leaves the stack.', ask: [{ at: 'tree', nth: 3, q: 'ag-q-tar-ask' }] },
+    {
+      t: 'steps',
+      title: 'By hand, on the graph above',
+      items: [
+        { title: 'Go in from A', md: 'A 0, B 1, C 2. C points back to A, so low[C] = 0, and then low[B] = 0.' },
+        { title: 'On from B into D', md: 'D 3, E 4, F 5. F points back to D, so low[F] = 3, and E gets 3 too.' },
+        { title: 'Back at D', md: 'low[D] = 3 is its own number. Nothing below D climbs higher, so close {D, E, F}.' },
+        { title: 'Back at A', md: 'low[A] = 0 is its own number, so close {A, B, C}.' },
+        { title: 'G and H', md: 'G points to F, but that group is closed: ignore it. H points back to G, so {G, H} closes as the third.' },
+      ],
+    },
     { t: 'code', title: 'Tarjan\'s algorithm', code: codeOf(agTarjan) },
+    {
+      t: 'world',
+      items: [
+        { place: 'The web', md: 'Pages that can all reach each other by clicks form SCCs. Studies of the web found one giant one at its centre.' },
+        { place: 'Program modules', md: 'Files that import each other in a loop form an SCC, and have to be built or refactored together.' },
+        { place: 'One-way plans', md: 'A street plan works for everybody only if the whole town is a single SCC.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -63,6 +106,31 @@ export const sccUses: Page = {
       t: 'md',
       md: 'Some cities are joined by one-way flights. How many new flights make every city reachable from every other? Shrink each group of mutually reachable cities to one dot first; the answer is then a simple count.',
     },
+    {
+      t: 'why',
+      problem: 'An airline has one-way flights between 200 cities. How many **new** flights make every city reachable from every other?',
+      first: 'Try adding one flight, then two, and test every choice.',
+      hurts: 'There are about 40,000 possible flights, so 800 million pairs of them. Each needs a full test.',
+      idea: 'Inside a strongly connected group you can go anywhere already, so squeeze it into **one dot**. The big messy map becomes a small one without loops, and there the answer is a simple count.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Condensation', md: 'The graph in which every SCC is one node.' },
+        { term: 'Source group', md: 'A dot with no arrow coming in. Nobody can get there from outside.' },
+        { term: 'Sink group', md: 'A dot with no arrow going out. Nobody can leave.' },
+        { term: 'Clause', md: 'A rule about two yes-or-no choices, such as "A or B".' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## By hand, on the map above
+
+- The groups are {A, B, C}, {D, E, F} and {G, H}.
+- Nothing enters the first or the last, so there are 2 sources. Nothing leaves {D, E, F}, so there is 1 sink.
+- Each source needs an arrow in, and each sink an arrow out. One new flight can serve one of each.
+- So 2 flights are needed: from D's group to A, and from D's group to G.`,
+    },
     { t: 'viz', algo: 'ag-condense', caption: 'Arrows inside a group fade away. Only arrows between groups are counted, in and out, for each group.', ask: [{ at: 'count', nth: 3, q: 'ag-q-cond-ask' }] },
     {
       t: 'idea',
@@ -75,9 +143,32 @@ export const sccUses: Page = {
 
 Each clause "a or b" becomes two arrows: not a → b, and not b → a. If x and not x land in the same group, each forces the other and no answer exists. Otherwise one always does: set x true when x's group comes later in arrow order.`,
     },
+    {
+      t: 'md',
+      md: `**In everyday words.** "Asha or Ravi must come" says two things. If Asha stays home, Ravi must come. If Ravi stays home, Asha must come. So every rule about two choices is a pair of "if this, then that" arrows.`,
+    },
     { t: 'viz', algo: 'ag-two-sat', caption: 'Every clause adds two arrows. After the groups are found, each letter is checked once.', ask: [{ at: 'scc', nth: 1, q: 'ag-q-sat-ask' }] },
+    {
+      t: 'steps',
+      title: 'By hand: (A or B), (not A or C), (not B or not C), (B or C)',
+      items: [
+        { title: 'Draw arrows', md: 'The four rules give eight arrows. For example, "not A or C" gives A → C and not C → not A.' },
+        { title: 'Try A = true', md: 'Rule 2 forces C to be true. Then rule 3 forces B to be false.' },
+        { title: 'Go on from "not B"', md: 'Rule 1 needs A, which is true already. We are back where we began, with no conflict.' },
+        { title: 'Check all the rules', md: 'A true, B false, C true satisfies all four.' },
+        { title: 'When it is impossible', md: 'Only if following the arrows from A leads to "not A", and from "not A" back to A.' },
+      ],
+    },
     { t: 'code', title: '2-SAT on top of SCCs', code: codeOf(agTwoSat) },
     { t: 'code', title: 'Arrows needed to make everything reachable', code: codeOf(agCondense) },
+    {
+      t: 'world',
+      items: [
+        { place: 'Timetables', md: 'Each class takes slot 1 or slot 2, and some pairs may not share a slot. Those are 2-SAT rules.' },
+        { place: 'Map labels', md: 'Each town\'s name goes to the left or right of its dot, and names must not overlap.' },
+        { place: 'Package managers', md: 'Dependency loops are squeezed into one unit, and the units are then handled in order.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -114,11 +205,48 @@ export const bridgesPage: Page = {
       t: 'md',
       md: 'A storm closes one road. Can you still drive between any two towns? Roads whose loss splits the map are **bridges**; towns whose loss splits it are **articulation points** (cut points). One DFS finds both.',
     },
+    {
+      t: 'why',
+      problem: 'Before the monsoon, the road department asks: which single road, if it is washed away, cuts some town off?',
+      first: 'Close one road, search from any town to see if everyone is reached, open it again, and try the next.',
+      hurts: 'Correct, but it takes one full search per road. With 10⁵ roads that is about 10¹⁰ steps.',
+      idea: 'A road is safe exactly when there is **another way round**, which means it lies on a loop. One DFS can notice, for every road, whether a loop goes round it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Bridge', md: 'An edge whose removal splits the graph. It lies on no cycle.' },
+        { term: 'Articulation point', md: 'A node whose removal splits the graph. Also called a cut point.' },
+        { term: 'tin', md: 'The time at which DFS enters a node: 0, 1, 2 and so on.' },
+        { term: 'low', md: 'The earliest entry time that a node\'s part of the walk can reach by one back edge.' },
+      ],
+    },
+    { t: 'viz', algo: 'ag-close-each', caption: 'The obvious way: each road is closed in turn. The roads that sit on a loop always leave a way round.' },
+    {
+      t: 'md',
+      md: `## Let one walk answer for every road
+
+Walk the map once and stamp each town with its arrival number. Deep in the walk, ask: *without the road I came by, how early a town can this part still reach?*
+
+- A town stamped at or before the upper end of the road: there is a way round.
+- Nothing that early: this road is the only link.`,
+    },
     { t: 'viz', algo: 'ag-bridges', caption: 'Each town shows tin/low. Dashed roads are not walked yet; a back edge is a detour. A tree road u–v with low[v] > tin[u] is a bridge.', ask: [{ at: 'child', nth: 1, q: 'ag-q-br-ask' }] },
     {
       t: 'idea',
       md: 'low[v] is the earliest entry time reachable from v\'s subtree using one back edge. **u–v is a bridge exactly when low[v] > tin[u]**: nothing below v gets around it.',
       points: ['Skip the edge to the parent, not every edge to it', 'Bridges: low[v] > tin[u]', 'Cut points: low[v] ≥ tin[u], plus a root rule'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand, on the map above',
+      items: [
+        { title: 'Stamp the towns', md: 'A 0, B 1, C 2, D 3, E 4, F 5, G 6.' },
+        { title: 'C sees A', md: 'So low[C] = 0. The loop A, B, C is safe.' },
+        { title: 'F sees D', md: 'So low[F] = 3, and E and D get 3 as well.' },
+        { title: 'G sees nobody else', md: 'low[G] = 6, which is later than F\'s 5. So F–G is a bridge.' },
+        { title: 'The road C–D', md: 'low[D] = 3 is later than C\'s 2, so nothing below D gets round it. C–D is a bridge too.' },
+      ],
     },
     { t: 'code', title: 'Find every bridge', code: codeOf(agBridges) },
     {
@@ -129,6 +257,14 @@ The test becomes low[v] ≥ tin[u]: v's subtree can climb back at best to u itse
     },
     { t: 'viz', algo: 'ag-articulation', caption: 'The same DFS. A warm mark means a town whose removal strands a part of the map.', ask: [{ at: 'child', nth: 6, q: 'ag-q-ap-ask' }] },
     { t: 'code', title: 'Find every cut point', code: codeOf(agArticulation) },
+    {
+      t: 'world',
+      items: [
+        { place: 'Telecom networks', md: 'Engineers look for the cable whose cut splits the network, and lay a second one beside it.' },
+        { place: 'Water and power lines', md: 'A bridge is a pipe or line whose failure leaves some area without supply.' },
+        { place: 'Social circles', md: 'A cut point is the one person through whom two groups know each other.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -165,6 +301,29 @@ export const euler: Page = {
       t: 'md',
       md: 'Can a postman walk every street exactly once? Euler asked this about the seven bridges of Königsberg in 1736. The answer depends only on **degrees**, the number of roads at each town.',
     },
+    {
+      t: 'why',
+      problem: 'A garbage truck must drive **every** street of an area once, and nobody wants to pay for driving a street twice.',
+      first: 'Try routes on the map until one works.',
+      hurts: 'Every junction offers a choice, so the number of routes explodes. And if you never find one, you still cannot say that none exists.',
+      idea: 'Look at the corners, not the routes. Each pass through a corner uses **two** streets, one in and one out. So a corner with an odd number can only be the start or the end.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Degree', md: 'How many streets meet at a corner.' },
+        { term: 'Euler path', md: 'A walk that uses every edge exactly once.' },
+        { term: 'Euler circuit', md: 'An Euler path that ends where it began.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Try it with a pencil
+
+Draw a square with both diagonals, without lifting the pencil or repeating a line. You cannot: all four corners have 3 lines.
+
+Leave one diagonal out. Now two corners have 3 lines and two have 2, and it works, **if you start at a corner with 3**.`,
+    },
     { t: 'viz', algo: 'ag-euler-degrees', caption: 'Each town shows its degree. Even towns are quiet; odd towns are marked, because the walk must start or end there.', ask: [{ at: 'degree', nth: 5, q: 'ag-q-deg-ask' }] },
     {
       t: 'idea',
@@ -178,7 +337,32 @@ export const euler: Page = {
 Walk along unused roads until you are stuck. The town where you are stuck is the end of the remaining walk, so write it down and step back. Back at a town with unused roads, walk again: that detour slots in right there.`,
     },
     { t: 'viz', algo: 'ag-hierholzer', caption: 'The stack is the walk so far. A town with no unused arrow is popped onto the path. The path is written backwards.', ask: [{ at: 'stuck', nth: 1, q: 'ag-q-hier-ask' }] },
+    {
+      t: 'steps',
+      title: 'By hand: arrows S→A, A→B, A→C, C→D, D→A',
+      items: [
+        { title: 'Walk without thinking', md: 'S, A, B. At B there is no arrow left. We are stuck, though three arrows are unused.' },
+        { title: 'Write down the end', md: 'Nothing can come after B, so B is the last stop. Step back to A.' },
+        { title: 'A still has an arrow', md: 'Walk A, C, D, A. Now everything is used up.' },
+        { title: 'Step all the way back', md: 'Write A, D, C, A, S.' },
+        { title: 'Read backwards', md: 'S, A, C, D, A, B. The detour slipped in exactly where it belonged.' },
+      ],
+    },
     { t: 'code', title: 'Hierholzer\'s algorithm', code: codeOf(agHierholzer) },
+    {
+      t: 'world',
+      items: [
+        { place: 'Street services', md: 'Garbage trucks, snow ploughs and letter carriers must cover streets, not corners.' },
+        { place: 'Reading DNA', md: 'Short pieces are joined into a long sequence by an Euler path in a graph of overlaps.' },
+        { place: 'Drawing machines', md: 'A pen plotter saves time when it draws long strokes without lifting the pen.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'warn',
+      title: 'Not the travelling salesman',
+      md: `Using every **road** once is easy to decide. Visiting every **town** once sounds similar, but no fast method is known for it. Read carefully which of the two is being asked.`,
+    },
     {
       t: 'callout',
       kind: 'interview',
