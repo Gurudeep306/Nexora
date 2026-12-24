@@ -39,9 +39,8 @@ export const questions: Question[] = [
     title: 'The same as a[2]',
     prompt: '`int a[5]; int *p = a;` Which are the same int as `a[2]`? Select all.',
     options: ['`*(a + 2)`', '`p[2]`', '`*a + 2`', '`*(p + 8)`'],
-    miss: ['', '', 'This reads a[0] and adds 2 to it.', 'That is 8 ints further on, not 8 bytes.'],
     answers: [0, 1],
-    explain: 'a[i] is only another way to write *(a + i), and p holds the same address as a.',
+    explain: 'a[i] is only another way to write *(a + i), and p holds the same address as a. `*a + 2` adds 2 to a[0], and `p + 8` is 8 ints further on, not 8 bytes.',
   },
   {
     id: 'ptr-ari-out', topic: T, page: 'arithmetic', kind: 'text', difficulty: 'hard',
@@ -64,9 +63,8 @@ export const questions: Question[] = [
     title: 'Which ones dangle?',
     prompt: 'Which pointers lead to something that is gone? Select all.',
     options: ['`&x`, handed back by a function whose local is x', 'p, after its block was freed', 'p, set to NULL', '`&g`, where g is a global variable'],
-    miss: ['', '', 'It leads nowhere, and says so.', 'A global lives as long as the program.'],
     answers: [0, 1],
-    explain: 'Both still hold an address that looks fine. No if can find that out.',
+    explain: 'Both still hold an address that looks fine, and no if can find that out. NULL leads nowhere and says so, and a global lives as long as the program.',
   },
   {
     id: 'ptr-nul-free', topic: T, page: 'null', kind: 'mcq', difficulty: 'medium',

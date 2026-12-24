@@ -24,9 +24,8 @@ export const questions: Question[] = [
     title: 'Which are fine?',
     prompt: 'Which are fine? Select all.',
     options: ['`free(NULL);`', '`p = malloc(8); free(p);`', '`free(p); free(p);`', '`int x; free(&x);`'],
-    miss: ['', '', 'Twice for one block is a double free.', 'x never came from malloc.'],
     answers: [0, 1],
-    explain: 'Give back what you asked for, once. Giving back a null pointer does nothing, in C and in C++.',
+    explain: 'Give back what you asked for, once: twice is a double free, and x never came from malloc. Giving back a null pointer does nothing, in C and in C++.',
   },
   {
     id: 'dyn-grw-copies', topic: T, page: 'grow', kind: 'numeric', difficulty: 'medium',

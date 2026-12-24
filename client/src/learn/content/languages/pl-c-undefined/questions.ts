@@ -25,9 +25,8 @@ export const questions: Question[] = [
     title: 'Find the undefined ones',
     prompt: 'Which are undefined? Select all.',
     options: ['Reading a[5] of an int a[5]', 'Following a null pointer', '`unsigned u = 0; u--;`', '`free(NULL);`'],
-    miss: ['', '', 'Unsigned numbers go round, and that is defined.', 'The standard says that it does nothing.'],
     answers: [0, 1],
-    explain: 'Annex J.2 of the standard lists about two hundred of them. A handful causes nearly all the trouble.',
+    explain: 'Unsigned numbers go round, and free(NULL) does nothing: both are defined. Annex J.2 of the standard lists about two hundred of them. A handful causes nearly all the trouble.',
   },
   {
     id: 'cud-nu-shift', topic: T, page: 'numbers', kind: 'mcq', difficulty: 'hard',
@@ -61,9 +60,8 @@ export const questions: Question[] = [
     title: 'Which are fine?',
     prompt: 'Which lines are well defined? Select all.',
     options: ['`i = i + 1;`', '`a[i] = i++;`', '`i = i++;`', '`if (i < n && a[i] > 0) i++;`'],
-    miss: ['', 'i is read on the left and changed on the right.', 'i is changed twice, with no order between.', ''],
     answers: [0, 3],
-    explain: 'In the first, i is changed once, and only read to find its new value. In the last, && fixes the order.',
+    explain: 'In the first, i is changed once, and only read to find its new value. In the last, && fixes the order. a[i] = i++ reads i on one side and changes it on the other, and i = i++ changes it twice.',
   },
   {
     id: 'cud-or-call', topic: T, page: 'order', kind: 'mcq', difficulty: 'medium',

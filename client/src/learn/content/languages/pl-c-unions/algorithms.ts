@@ -20,7 +20,7 @@ export const enums: Algorithm = {
   random: () => ({ s: pick(['LOW, MID = 5, HIGH', 'RED, GREEN, BLUE', 'MON = 1, TUE, WED', 'OK, WARN = 10, BAD']) }),
   code: {},
   run: (inp) => {
-    let r = String(inp.s ?? '').split(',').map((x) => x.match(/^\s*([A-Za-z_]\w{0,5})\w*\s*(?:=\s*(\d{1,3}))?\s*$/)).filter((x): x is RegExpMatchArray => !!x).slice(0, 4).map((m) => [m[1], m[2]] as const)
+    let r: (readonly [string, string | undefined])[] = String(inp.s ?? '').split(',').map((x) => x.match(/^\s*([A-Za-z_]\w{0,5})\w*\s*(?:=\s*(\d{1,3}))?\s*$/)).filter((x): x is RegExpMatchArray => !!x).slice(0, 4).map((m) => [m[1], m[2]] as const)
     if (r.length < 2) r = [['LOW', undefined], ['MID', '5'], ['HIGH', undefined]]
     return trace((t) => {
       const G = t.grid('g', r.map((x) => [x[0], '']), { colLabels: ['name', 'number'] })

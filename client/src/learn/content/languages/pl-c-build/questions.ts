@@ -35,9 +35,8 @@ export const questions: Question[] = [
     title: 'What goes into a header?',
     prompt: 'What belongs into prices.h? Select all.',
     options: ['`int total(int price, int n);`', '`struct Price { int rupees; };`', '`int sold = 0;`', 'The whole body of total'],
-    miss: ['', '', 'Each file that includes it would make its own sold.', 'Then every file would bring its own total.'],
     answers: [0, 1],
-    explain: 'Say what exists, and how it looks. Make it in the .c file.',
+    explain: 'A header says what exists, and how it looks. With `int sold = 0;` or a body in it, each file that includes it would make its own, and the linker would refuse.',
   },
   {
     id: 'cbu-he-guard', topic: T, page: 'headers', kind: 'mcq', difficulty: 'medium',
