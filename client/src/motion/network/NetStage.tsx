@@ -7,7 +7,7 @@
 */
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { useContext, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useBox } from '../automata/MachineStage.tsx'
 import { SetInput } from '../compiler/setInput.ts'
 import type { FigureStage } from '../Figure.tsx'
@@ -26,6 +26,8 @@ const at = (p: Pose, turn?: number) => `translate(${p.x.toFixed(1)} ${p.y.toFixe
 
 export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureStage }) {
   const [box, width] = useBox<HTMLDivElement>()
+  // Several figures stand on one page: their clips and patterns must not share a name.
+  const mine = useId().replace(/[^\w-]/g, '')
   const reduced = usePrefersReduced()
   const lay = useMemo(() => {
     if (!width) return null
@@ -114,14 +116,14 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
       {lay && (
         <div className="nt-in" style={{ height: lay.h * k }}>
           <div style={{ width: lay.w, height: lay.h, transform: k < 1 ? `scale(${k})` : undefined, transformOrigin: '0 0' }}>
-            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role="img" aria-label={stage.label}>
+            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role="img" aria-label={stage.label} style={{ '--nt-hatch': `url(#nt-hatch-${mine})` } as CSSProperties}>
               <defs>
-                <pattern id="nt-hatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <pattern id={`nt-hatch-${mine}`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <path className="nt-hatch-line" d="M0 0V6" />
                 </pattern>
                 {items.map((it) =>
                   it.k === 'window' ? (
-                    <clipPath key={it.id} id={clipId(it.id)}>
+                    <clipPath key={it.id} id={clipId(mine, it.id)}>
                       <rect ref={keep(it.id)} width={it.w} height={it.h} transform={at(it as never)} />
                     </clipPath>
                   ) : null,
@@ -131,7 +133,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
                 if (it.k === 'tex' || it.k === 'window') return null
                 const shape = it.k === 'point' ? <Handle key={it.id} it={it} keep={keep(it.id)} /> : <Shape key={it.id} it={it} keep={keep(it.id)} />
                 return it.clip ? (
-                  <g key={it.id} clipPath={`url(#${clipId(it.clip)})`}>
+                  <g key={it.id} clipPath={`url(#${clipId(mine, it.clip)})`}>
                     {shape}
                   </g>
                 ) : (
@@ -149,7 +151,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
   )
 }
 
-const clipId = (id: string) => `nt-${id.replace(/[^\w-]/g, '_')}`
+const clipId = (mine: string, id: string) => `nt-${mine}-${id.replace(/[^\w-]/g, '_')}`
 
 /** One item's pose, written to its element. */
 function write(el: SVGElement | HTMLElement, it: Item, p: Pose) {
@@ -233,8 +235,17 @@ function Formula({ it, keep }: { it: Tex; keep: Keep }) {
   useLayoutEffect(() => {
     const el = inner.current
     if (!el) return
-    const fit = Math.min(1, it.w / (el.scrollWidth || 1), it.h / (el.scrollHeight || 1))
-    el.style.transform = fit < 0.999 ? `scale(${fit})` : ''
+    let on = true
+    const fit = () => {
+      const k = Math.min(1, it.w / (el.scrollWidth || 1), it.h / (el.scrollHeight || 1))
+      if (on) el.style.transform = k < 0.999 ? `scale(${k})` : ''
+    }
+    fit()
+    // The first formula of a page is measured before its font has arrived.
+    void document.fonts?.ready.then(fit)
+    return () => {
+      on = false
+    }
   }, [html, it.w, it.h])
   return (
     <div className="nt-tex" data-tone={it.tone} ref={keep as (el: HTMLDivElement | null) => void} style={{ width: it.w, height: it.h }}>
