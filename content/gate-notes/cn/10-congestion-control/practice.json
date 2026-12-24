@@ -228,5 +228,228 @@
       "fig-climb"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP connection has cwnd = 40 MSS when its retransmission timer runs out. No other loss follows. After how many round trips, counted from the moment when cwnd is 1 MSS, does cwnd reach 25 MSS?",
+    "answer": 10,
+    "solution": [
+      "ssthresh = 40/2 = 20 MSS, cwnd = 1 MSS.",
+      "1, 2, 4, 8, 16, 20: five round trips.",
+      "20 to 25: five more. Together 10."
+    ],
+    "concept": "Double up to half, then ones.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "Here 16 was doubled past the threshold or the cut-off step was forgotten."
+      },
+      {
+        "answer": 24,
+        "why": "This adds one per round trip from the start."
+      }
+    ],
+    "blocks": [
+      "fig-timeout",
+      "ex-timeout",
+      "trick-half-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "TCP starts with cwnd = 1 MSS in round 1 and ssthresh = 16 MSS. The retransmission timer runs out for a segment of round 7. Slow start then begins in round 8. What is cwnd in round 13, in MSS?",
+    "answer": 10,
+    "solution": [
+      "Rounds 1 to 7: 1, 2, 4, 8, 16, 17, 18.",
+      "Timeout at 18: ssthresh = 9.",
+      "Rounds 8 to 13: 1, 2, 4, 8, 9, 10."
+    ],
+    "concept": "The threshold comes from the window at the loss.",
+    "common_wrong": [
+      {
+        "answer": 17,
+        "why": "This still uses the old threshold of 16 after the loss."
+      },
+      {
+        "answer": 9,
+        "why": "That is round 12."
+      }
+    ],
+    "blocks": [
+      "fig-timeout",
+      "ex-timeout-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about TCP Tahoe and TCP Reno are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "After three duplicate ACKs Reno goes on with half the window."
+      },
+      {
+        "l": "B",
+        "t": "After a timeout Reno goes on with half the window."
+      },
+      {
+        "l": "C",
+        "t": "After three duplicate ACKs Tahoe starts with cwnd = 1 MSS."
+      },
+      {
+        "l": "D",
+        "t": "Both set ssthresh to half the window at a loss."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Three duplicates: Reno halves (A), Tahoe goes to 1 (C).",
+      "Timeout: both go to 1, so (B) is false.",
+      "The threshold is halved in every case: (D)."
+    ],
+    "concept": "Sign, version, threshold.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A timeout is the strong sign for both."
+      }
+    ],
+    "blocks": [
+      "fig-two",
+      "trick-bottom"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three duplicate ACKs arrive when cwnd is 32 MSS. How many round trips earlier does Reno reach 32 MSS again than Tahoe? Both begin with their new window at the same time, and nothing more is lost.",
+    "answer": 4,
+    "solution": [
+      "ssthresh = 16 in both.",
+      "Reno: 16 to 32 takes 16 round trips.",
+      "Tahoe: 1, 2, 4, 8, 16 takes 4, then 16 more: 20.",
+      "20 − 16 = 4."
+    ],
+    "concept": "The lag is exactly the slow start.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "This is the time Reno needs, not the difference."
+      }
+    ],
+    "blocks": [
+      "fig-two",
+      "ex-two-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The window of a long TCP transfer moves between 10 and 20 segments of 1000 bytes, like a saw. The RTT is 80 ms. What is the average throughput in Mbps?",
+    "answer": 1.5,
+    "solution": [
+      "Average window: (10 + 20)/2 = 15 segments = 120 000 bits.",
+      "120 000 bits / 0.08 s = 1 500 000 bits per second.",
+      "1.5 Mbps."
+    ],
+    "concept": "Average window per RTT.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This uses the top of the saw, 20 segments, all the time."
+      },
+      {
+        "answer": 0.1875,
+        "why": "These are megabytes per second."
+      }
+    ],
+    "blocks": [
+      "fig-tooth",
+      "ex-tooth",
+      "trick-three-quarters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "On a long TCP transfer the share of lost segments falls to a quarter. RTT and MSS stay the same, and the line is not the limit. What happens to the average throughput?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It stays the same."
+      },
+      {
+        "l": "B",
+        "t": "It becomes √2 times as high."
+      },
+      {
+        "l": "C",
+        "t": "It doubles."
+      },
+      {
+        "l": "D",
+        "t": "It becomes four times as high."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Throughput is proportional to 1/√p.",
+      "√(1/4) = 1/2, and 1 / (1/2) = 2."
+    ],
+    "concept": "Speed goes with one over the root of p.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That would be 1/p, without the root."
+      }
+    ],
+    "blocks": [
+      "fig-tooth",
+      "ex-tooth-loss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-10-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Two TCP connections with the same RTT share a line. At first one sends 10 and the other 90 segments per RTT. Whenever the line is full, both halve; otherwise both add the same. After how many common losses is the difference below 6 segments for the first time?",
+    "answer": 4,
+    "solution": [
+      "Difference at the start: 80.",
+      "After each loss it is halved: 40, 20, 10, 5.",
+      "5 < 6 after the fourth loss."
+    ],
+    "concept": "Only the halving changes the gap.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "After three losses the gap is still 10."
+      }
+    ],
+    "blocks": [
+      "fig-fair",
+      "ex-fair",
+      "trick-gap"
+    ],
+    "source": "nexora"
   }
 ]

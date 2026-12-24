@@ -38,5 +38,45 @@
     "lesson": "congestion-control",
     "derive": "fig-ladder",
     "example": "ex-ladder"
+  },
+  {
+    "id": "back-to-window",
+    "name": "Time back to the old window after a timeout",
+    "tex": "\\left(\\left\\lceil \\log_2 \\dfrac{W}{2} \\right\\rceil + \\dfrac{W}{2}\\right) \\cdot \\text{RTT}",
+    "when": "timeout (or Tahoe) at window W in MSS, start at 1 MSS, no further loss",
+    "wrong": "only W/2 round trips: that is Reno after three duplicates",
+    "lesson": "fast-recovery",
+    "derive": "fig-timeout",
+    "example": "ex-timeout"
+  },
+  {
+    "id": "saw-throughput",
+    "name": "Average throughput of the saw",
+    "tex": "\\text{throughput} = \\dfrac{3}{4} \\cdot \\dfrac{W}{\\text{RTT}}",
+    "when": "long transfer, every loss halves a window of W",
+    "wrong": "W/RTT: the top is reached only for a moment",
+    "lesson": "fast-recovery",
+    "derive": "fig-tooth",
+    "example": "ex-tooth"
+  },
+  {
+    "id": "loss-throughput",
+    "name": "Throughput from the loss rate",
+    "tex": "\\text{throughput} \\approx \\dfrac{1.22 \\cdot \\text{MSS}}{\\text{RTT} \\sqrt{p}}",
+    "when": "long transfer, losses found by three duplicates, the line is not the limit",
+    "wrong": "1/p instead of one over its root",
+    "lesson": "fast-recovery",
+    "derive": "fig-tooth",
+    "example": "ex-tooth"
+  },
+  {
+    "id": "aimd-gap",
+    "name": "Gap between two flows",
+    "tex": "\\text{gap after } k \\text{ common losses} = \\dfrac{\\text{gap at the start}}{2^k}",
+    "when": "same RTT, both lose together",
+    "wrong": "thinking that adding closes the gap",
+    "lesson": "fast-recovery",
+    "derive": "fig-fair",
+    "example": "ex-fair"
   }
 ]

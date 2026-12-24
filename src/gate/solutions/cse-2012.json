@@ -4301,7 +4301,8 @@
         "max": 10,
         "unit": "MSS",
         "caption": "cwnd (MSS) per transmission"
-      }
+      },
+      "shortcut": "Write the windows: 2, 4, 8, 9, 10. Timeout at 10: threshold 5. Again from 2: 2, 4, 5, 6, 7. The tenth transmission uses 7 MSS, and 8 MSS after its ACKs. The question can be read both ways, so all got the marks.\n\n- **Works when:** the start of slow start is taken from the question, here 2.\n- **Fails when:** you begin with 1 MSS out of habit."
     },
     "cse-2012-cs-46": {
       "approach": "Each state remembers the last two symbols read (q is the dead state). On symbol $c$ from state $xy$ go to $yc$, unless $xyc$ contains three zeros. Fill in only the arcs not already drawn.",
