@@ -384,7 +384,7 @@ T
     },
     'pl-testing': {
       note: '`assert` is built in. FiveAM is a well-known test library, installed apart.',
-      code: `(defun leap-p (year)
+      code: `(defun leap-year-p (year)
   (or (and (zerop (mod year 4))
            (plusp (mod year 100)))
       (zerop (mod year 400))))
@@ -392,7 +392,7 @@ T
 (defparameter *cases* '((2028 t) (1900 nil) (2000 t)))
 
 (loop for (year expected) in *cases*
-      do (assert (eq (leap-p year) expected)))
+      do (assert (eq (leap-year-p year) expected)))
 
 (format t "~a tests passed~%" (length *cases*))`,
       out: '3 tests passed',

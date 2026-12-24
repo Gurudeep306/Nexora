@@ -5,13 +5,14 @@ const scheme: AtlasLanguage = {
   version: 'Guile 3.0',
   line: 'A small, clean Lisp: a few rules that fit together. These programs use Guile.',
   about: {
-    why: 'In 1975 two researchers at MIT built a tiny Lisp to try out ideas about how programs work. A few rules turned out to be enough.',
+    why: 'First described at MIT in 1975. The idea: take away what is weak instead of adding features, until a few rules are enough.',
     use: 'Teaching, and scripts inside other programs: Guile drives the package manager Guix and the music writer LilyPond.',
     not: `Large programs that need many ready libraries. Each Scheme has its own, and they often don't fit another one.`,
   },
   docs: [
     { label: 'Guile reference manual', href: 'https://www.gnu.org/software/guile/manual/html_node/index.html' },
     { label: 'The R7RS standard', href: 'https://small.r7rs.org/' },
+    { label: 'Where Scheme came from', href: 'https://people.csail.mit.edu/jaffer/r3rs_2.html' },
     { label: 'Where Guile came from', href: 'https://www.gnu.org/software/guile/manual/html_node/History.html' },
   ],
   stops: {
@@ -44,7 +45,7 @@ const scheme: AtlasLanguage = {
 (2 3)`,
     },
     'pl-strings': {
-      note: 'Names begin with `string-`. `string-append` joins and gives a new string.',
+      note: 'Most names begin with `string-`; `substring` cuts a piece out. `string-append` joins and gives a new string.',
       code: `(define s "red,green,blue")
 (define (show x) (display x) (newline))
 

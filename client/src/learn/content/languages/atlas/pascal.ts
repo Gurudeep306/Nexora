@@ -162,7 +162,7 @@ FALSE
 nobody`,
     },
     'pl-if': {
-      note: 'No semicolon before `else`. `case` takes values and ranges, and no `break` is needed.',
+      note: 'No semicolon before the `else` of an `if`; in a `case` it is fine. `case` takes values and ranges, without `break`.',
       code: `program Choices;
 var
   Marks: Integer;
@@ -313,7 +313,7 @@ SECOND LINE
 FALSE`,
     },
     'pl-functions': {
-      note: `A \`function\` gives a value back, a \`procedure\` doesn't. The answer goes into \`Result\`.`,
+      note: `A \`function\` gives a value back, a \`procedure\` doesn't. The answer goes into \`Result\`, or without \`{$mode objfpc}\` into the function's own name.`,
       code: `program Functions;
 {$mode objfpc}
 
@@ -362,7 +362,7 @@ end.`,
       out: '220',
     },
     'pl-passing': {
-      note: 'You get a copy, even of a whole array, unless the parameter says `var`.',
+      note: 'You get a copy, even of a whole fixed array, unless the parameter says `var`. A dynamic array whose type has a name is shared.',
       code: `program Passing;
 type
   TThree = array[1..3] of Integer;

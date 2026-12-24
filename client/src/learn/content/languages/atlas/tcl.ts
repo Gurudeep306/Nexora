@@ -210,7 +210,7 @@ puts [total 10 "twenty"]`,
     (file "main.tcl" line 6)`,
     },
     'pl-errors': {
-      note: '`try` has `on error` to catch and `finally` for the end. `throw` gives an error a kind.',
+      note: '`throw` gives an error a kind, and `trap` catches that kind. `on error` would catch any; `finally` runs at the end.',
       code: `proc read_age {text} {
     if {![string is integer -strict $text]} {
         throw {AGE BAD} "not a number: $text"

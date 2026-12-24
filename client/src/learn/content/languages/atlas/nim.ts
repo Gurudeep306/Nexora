@@ -5,7 +5,7 @@ const nim: AtlasLanguage = {
   version: 'Nim 2.2',
   line: 'Reads like Python, compiles to C, and runs about as fast.',
   about: {
-    why: 'Andreas Rumpf wanted a small language that compiles to C, with macros: code that writes code. The first version came in 2008.',
+    why: 'Andreas Rumpf wanted a small language that compiles to C, with macros: code that writes code. Nim grew from that.',
     use: 'Command-line tools, games, and Nimbus, a program that helps run the Ethereum network.',
     not: 'Teams that need many ready libraries and people who know the language: Python, Go and Rust have far more of both.',
   },
@@ -322,7 +322,7 @@ echo numbers`,
 @[1, 2, 3, 4]`,
     },
     'pl-recursion': {
-      note: 'Every `proc` has a ready variable called `result`. An `int` holds 20!, but not 21!.',
+      note: 'A `proc` that gives a value back has a ready variable `result`. An `int` holds 20!, but not 21!.',
       code: `proc factorial(n: int): int =
   if n <= 1:
     1

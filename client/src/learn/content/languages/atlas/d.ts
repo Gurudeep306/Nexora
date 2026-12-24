@@ -5,7 +5,7 @@ const d: AtlasLanguage = {
   version: 'D 2.111',
   line: 'As fast and close to the machine as C++, with much less to write.',
   about: {
-    why: 'Walter Bright had written C++ compilers for years and wanted a better C++. The first D came out in 2001.',
+    why: 'Walter Bright had written C++ compilers for years and wanted a better C++. That is how D began.',
     use: 'Fast systems: the storage of Weka, sound plugins, and passenger information for railways.',
     not: 'A first language, as its makers say themselves, and work that a garbage collector may never pause.',
   },

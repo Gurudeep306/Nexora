@@ -5,7 +5,7 @@ const elixir: AtlasLanguage = {
   version: 'Elixir 1.18',
   line: `Functions and patterns on Erlang's machine, built for many small processes at once.`,
   about: {
-    why: `José Valim began it in 2011. He wanted the strengths of Erlang's machine, with tools that make writing for it easier.`,
+    why: `José Valim wanted the strengths of Erlang's machine, with tools that make writing for it easier.`,
     use: 'Servers with very many people at once, such as the chat service Discord, and websites built with Phoenix.',
     not: 'Heavy calculation, which its machine does slowly, and small tools, which need that machine installed too.',
   },
