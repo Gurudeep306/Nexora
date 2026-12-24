@@ -81,16 +81,17 @@ export const media: Views = {
     controls: (d) => (d.tries ? [choice('orbit', 'Orbit', d.tries.map((x) => [x, `${x}`]), d.orbit)] : []),
     make: (d, input) => {
       const orbit = input.orbit ?? d.orbit
-      const [km, why] = ({ GEO: [35786, 'One round takes a day, so the satellite stands still over one place. Three of them see almost the whole Earth.'], MEO: [20200, 'One round takes 12 hours. Navigation satellites fly here.'], LEO: [550, 'One round takes about 95 minutes. A satellite is soon out of sight, so thousands take turns.'] } as Record<string, [number, string]>)[orbit]
+      const [km, why] = ({ GEO: [36000, 'One round takes a day, so the satellite stands still over one place. Three of them see almost the whole Earth.'], MEO: [20000, 'One round takes about 12 hours. Navigation satellites fly here.'], LEO: [600, 'One round takes about 97 minutes. A satellite is soon out of sight, so thousands take turns.'] } as Record<string, [number, string]>)[orbit]
       const hop = (km / C) * 1000
       const at = (k: number) => +(k * hop).toFixed(3)
       const panel = (k: number): TimePanel => ({ kind: 'time', id: 'time', unit: 'ms', span: at(4.15), now: at(k), lanes: [{ id: 'a', name: 'You', x: 0 }, { id: 's', name: orbit, x: 1 }, { id: 'b', name: 'Server', x: 2 }], sends: [['a', 's'], ['s', 'b'], ['b', 's'], ['s', 'a']].map(([from, to], i) => ({ id: `h${i}`, from, to, at: at(i), tt: 0, tp: at(1), name: i < 2 ? 'question' : 'answer', tone: i === k - 1 ? ('now' as const) : ('done' as const) })), braces: k >= 1 ? [{ id: 'up', lane: 's', from: 0, to: at(1), label: time(+hop.toFixed(1)), side: 'left' as const, tone: 'now' as const }] : [] })
-      const ms = (k: number) => num(k * +hop.toFixed(1), 1)
+      const ms = (k: number) => num(k * hop, 1)
+      const eq = Number.isInteger(hop) ? '=' : T`\approx`
       const n = net('Up and down again')
-      n.step(`${orbit}: ${num(km)} km up`, why, [panel(0)])
-      n.step('Up', 'Through space a signal has the full speed of light, 300000 km a second.', [panel(1), formula([['u', T`\frac{${num(km)}}{300000} = \now{${ms(1)}\ \text{ms}}`]])], { result: `${ms(1)} ms` })
-      n.step('And down', 'The satellite sends it on, on another frequency. One way is two of these crossings.', [panel(2), formula([['u', T`2 \times ${ms(1)} = \now{${ms(2)}\ \text{ms}}`]])], { result: `${ms(2)} ms one way` })
-      n.step('The answer comes the same way', `Question and answer cross four times. ${km > 30000 ? 'No faster link and no faster server makes this shorter.' : 'On the ground it goes on through fibre.'}`, [panel(4), formula([['u', T`4 \times ${ms(1)} = \now{${ms(4)}\ \text{ms}}`]])], { result: `${ms(4)} ms round trip` })
+      n.step(`${orbit}: about ${num(km)} km up`, why, [panel(0)])
+      n.step('Up', 'Through space a signal has the full speed of light, 300000 km a second.', [panel(1), formula([['u', T`\frac{${num(km)}}{300000} ${eq} \now{${ms(1)}\ \text{ms}}`]])], { result: `${ms(1)} ms` })
+      n.step('And down', 'The satellite sends it on, on another frequency. One way is two of these crossings.', [panel(2), formula([['u', T`2 \times ${ms(1)} ${eq} \now{${ms(2)}\ \text{ms}}`]])], { result: `${ms(2)} ms one way` })
+      n.step('The answer comes the same way', `Question and answer cross four times. ${km > 30000 ? 'No faster link and no faster server makes this shorter.' : 'On the ground it goes on through fibre.'}`, [panel(4), formula([['u', T`4 \times ${ms(1)} ${eq} \now{${ms(4)}\ \text{ms}}`]])], { result: `${ms(4)} ms round trip` })
       return n.done()
     },
   }),
