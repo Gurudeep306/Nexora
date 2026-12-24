@@ -5042,6 +5042,7 @@
       "verification": "With b₁ = b₂ = 0 the expression gives p₁ + p₂ = 1, as it should."
     },
     "it-2005-cs-75": {
+      "shortcut": "Turn it round: how long may a cycle last? 100 bits at $\\frac{2}{3}$ bit in a microsecond need 150 µs. A slot is $10 + 5 = 15$ µs. So $\\frac{150}{15} = 10$ stations.\n\n- **Works when:** each station has one slot in a cycle.\n- **Fails when:** a slot is only the burst. The words “plus the end-to-end propagation delay” add the 5 µs, and without them the answer would be 15.",
       "approach": "One TDM cycle has N slots; each station sends 100 bits per cycle, so its throughput is 100 bits ÷ (N × slot time).",
       "concepts": [
         "TDM",
