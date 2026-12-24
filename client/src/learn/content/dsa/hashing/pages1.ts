@@ -6,7 +6,7 @@ export const whatIsHashing: Page = {
   id: 'what-is-hashing',
   title: 'What hashing is, and why it exists',
   summary: 'Work out where a thing must be from the thing itself, and you never have to search for it. That one idea is hashing.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -52,6 +52,15 @@ An array can jump to cell 7 in one step, but only if you already know the number
       ],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What does the clerk do again and again in the heap?', md: 'Picks up a parcel that is not yours. Each look rules out only one parcel.' },
+        { ask: 'What do I know that I am not using?', md: 'Your number. It is on the parcel and in your mouth, but the heap ignores it until the parcel is in the hand.' },
+        { ask: 'Could the number itself say where the parcel lies?', md: 'Yes, if the parcel was **put there because of its number**. So the decision is made when it is stored, not when it is searched.' },
+        { ask: 'So what is the method?', md: 'One rule from number to shelf, used for putting away and for finding. That is **hashing**.' },
+      ],
+    },
+    {
       t: 'idea',
       md: '**Do not search for a thing: calculate where it must be.** Store with a rule, and find with the same rule.',
       points: ['A hash function turns a key into a bucket number', 'Storing and finding both follow that number', 'You only ever look inside one bucket'],
@@ -85,6 +94,23 @@ If you need things in order, a sorted array or a tree is the better tool.`,
 
 The sign to watch for in a problem: you keep asking **"have I seen this?"** or **"what goes with this?"**`,
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A cloakroom',
+          ask: '100 hooks. The rule is "last two digits of the ticket". Ticket 5837 is handed in. Which hook, and how many hooks must be checked later?',
+          work: ['The last two digits of 5837 are 37.', 'The coat hangs on hook 37 because of this rule.', 'When the ticket comes back, the same rule gives 37 again.'],
+          answer: 'Hook 37, and only one hook is checked',
+        },
+        {
+          title: 'A bad rule',
+          ask: 'A school sorts 600 pupils onto shelves by the **first letter of the school\'s name** on their card. How long is the longest shelf?',
+          work: ['Every card names the same school, so every card gives the same letter.', 'All 600 land on one shelf.', 'A rule must give different things different places.'],
+          answer: '600: the shelves did not help at all',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-why-same-rule', 'hash-q-heap-vs-shelf', 'hash-q-hash-order-lost', 'hash-q-office-match'] },
   ],
 }
@@ -93,7 +119,7 @@ export const hashFunctions: Page = {
   id: 'hash-functions',
   title: 'Hash functions',
   summary: 'Turn any key into a bucket number, so a lookup jumps straight to one small place instead of scanning everything.',
-  minutes: 16,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -106,13 +132,22 @@ export const hashFunctions: Page = {
       hurts: 'Ten-digit roll numbers would need **ten billion cells** to store 50,000 students. Almost all of them would stay empty, and a name has no cell at all.',
       idea: 'Use a small array, and a rule that **squeezes any key into its range**. Division gives one for free: the remainder is always smaller than the number you divide by.',
     },
-    { t: 'viz', algo: 'hash-servers', caption: 'A web shop with four servers. Watch how a returning visitor is found although nobody wrote anything down.' },
     {
       t: 'terms',
       items: [
         { term: 'k mod m', md: 'The remainder when k is divided by m. 23 = 3 × 7 + 2, so 23 mod 7 = 2. In code: `k % m`.' },
         { term: 'm', md: 'The number of buckets. They are numbered 0 to m − 1, exactly the possible remainders.' },
         { term: 'Character code', md: 'The number a computer stores for a letter: a = 97, b = 98, c = 99.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-servers', caption: 'A web shop with four servers. Watch how a returning visitor is found although nobody wrote anything down.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What opens a cell in one step?', md: 'An array does, but only if I know the **index**. So the real problem is: how do I get an index from a key?' },
+        { ask: 'Can the key itself be the index?', md: 'Then 20417 needs a cell 20417, and ten-digit keys need ten billion cells. Too many cells, nearly all empty.' },
+        { ask: 'How do I make a big number small, always the same way?', md: 'The **remainder** does it. Whatever the key is, key mod m lies between 0 and m − 1.' },
+        { ask: 'So what is the method?', md: 'Turn the key into a number, take the remainder, open that cell. The rule is a **hash function**. Two keys may still get the same cell, and the next two lessons plan for that.' },
       ],
     },
     {
@@ -224,6 +259,29 @@ long long hash_str(const char *s, long long m) {
         { place: 'Passwords', md: 'Sites store a hash, never the password. That needs a special slow hash that nobody can run backwards, not the quick one used here.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Lockers',
+          ask: '12 lockers, key 100, rule key mod 12. Which locker?',
+          work: ['12 × 8 = 96.', '100 − 96 = 4.'],
+          answer: 'Locker 4',
+        },
+        {
+          title: 'A negative key',
+          ask: 'A table has 7 buckets. In C++ or Java, −3 % 7 gives −3. Which bucket should −3 use?',
+          work: ['−3 is not a valid index.', 'Add the size once: −3 + 7 = 4.', 'In code: ((k % m) + m) % m.'],
+          answer: 'Bucket 4',
+        },
+        {
+          title: 'Choosing the size',
+          ask: 'All keys are even: 2, 4, 6, 8, … Is 8 or 7 the better number of buckets?',
+          work: ['With 8, an even key leaves an even remainder: only buckets 0, 2, 4, 6 are used.', 'With 7, the keys 2, 4, 6, 8, 10, 12, 14 give 2, 4, 6, 1, 3, 5, 0.', 'Every bucket is used.'],
+          answer: '7: a prime shares no pattern with the keys',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-same-key', 'hash-q-collision-why', 'hash-q-neg-mod', 'hash-q-string-order', 'hash-q-good-hash'] },
     {
       t: 'deeper',
@@ -260,7 +318,7 @@ export const chaining: Page = {
   id: 'chaining',
   title: 'Separate chaining',
   summary: 'Each bucket keeps a small list. Insert, find and delete hash the key, then walk only that one list.',
-  minutes: 16,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -273,13 +331,22 @@ export const chaining: Page = {
       hurts: 'Both lose data. Store 15 and then 8 in 7 buckets: both belong to bucket 1. If 8 replaces 15, a student who is enrolled is suddenly "not found".',
       idea: 'Treat a bucket as a **small box, not a single seat**. A post office does this with one pigeonhole per street: letters for the same street share it, and you flip through only that hole.',
     },
-    { t: 'viz', algo: 'hash-register', caption: 'A paper register. One place per page loses a name; a list per page does not.' },
     {
       t: 'terms',
       items: [
         { term: 'Chain', md: 'The list of keys kept in one bucket.' },
         { term: 'Walk the chain', md: 'Compare your key with each key in that list, one by one.' },
         { term: 'Append', md: 'Add at the end of the list.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-register', caption: 'A paper register. One place per page loses a name; a list per page does not.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Two keys want one bucket. Can I avoid it?', md: 'No. With more keys than buckets, some bucket must get two.' },
+        { ask: 'So what must a bucket be able to do?', md: 'Hold **several** keys, and I do not know in advance how many.' },
+        { ask: 'Which structure grows one item at a time?', md: 'A linked list. Put one on every bucket.' },
+        { ask: 'So what is the method?', md: 'Go to the bucket, then walk its list. That is **separate chaining**. It costs the length of one list, so there must be enough buckets to keep the lists short.' },
       ],
     },
     {
@@ -413,6 +480,23 @@ So chaining is fast while there are about as many buckets as keys. The load fact
         { place: 'A paper register', md: 'Names filed under A, B, C …: open the letter, then read down that page only.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How full?',
+          ask: '1,000 buckets hold 3,000 keys, spread evenly. How many keys does a search for a missing key compare with?',
+          work: ['Each chain holds 3,000 ÷ 1,000 = 3 keys on average.', 'A missing key is compared with the whole chain.'],
+          answer: 'About 3',
+        },
+        {
+          title: 'The last one in the chain',
+          ask: 'Bucket 2 of a table with m = 5 got the keys 7, 12, 22, 2 in this order, each added at the end. How many comparisons find 22?',
+          work: ['The chain is 7 → 12 → 22 → 2.', 'Compare with 7, with 12, with 22.'],
+          answer: '3 comparisons',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-chain-where', 'hash-q-chain-worst', 'hash-q-chain-avg', 'hash-q-chain-order'] },
     {
       t: 'deeper',
@@ -438,7 +522,7 @@ export const openAddressing: Page = {
   id: 'open-addressing',
   title: 'Open addressing',
   summary: 'Keys live in the array itself; a taken slot sends us to the next slot on a probe path. Deletes leave tombstones.',
-  minutes: 17,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
@@ -451,7 +535,6 @@ export const openAddressing: Page = {
       hurts: 'Collisions are certain long before the table is full. A table that refuses a key when half its cells are empty is useless.',
       idea: 'Do what people do in a cinema. Seat 10 is taken? Take **the next free seat**. Anyone looking for you starts at 10 and walks the same way.',
     },
-    { t: 'viz', algo: 'hash-cinema', caption: 'Four guests and one row of seats. Watch what goes wrong when someone leaves.' },
     {
       t: 'terms',
       items: [
@@ -459,6 +542,16 @@ export const openAddressing: Page = {
         { term: 'Probe', md: 'One look at one slot.' },
         { term: 'Tombstone', md: 'A mark that says "someone sat here and left". It is not the same as empty.' },
         { term: 'Cluster', md: 'A run of full slots side by side. The longer it is, the longer the walks.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-cinema', caption: 'Four guests and one row of seats. Watch what goes wrong when someone leaves.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is slow about chains?', md: 'Every key lives somewhere else in memory, and I jump there by an arrow.' },
+        { ask: 'Can all keys live inside the one array?', md: 'Yes, if a key whose cell is taken may sit in **another** cell.' },
+        { ask: 'How will I find it again?', md: 'Only if the other cell is not chosen freely. It must follow from a **fixed path**: next cell, next cell, and so on.' },
+        { ask: 'So what is the method?', md: 'Walk the path until you meet the key or an empty cell. That is **open addressing**. A deleted key must leave a mark, or the walk would stop too early.' },
       ],
     },
     {
@@ -621,6 +714,23 @@ void removek(long long k) { int s = slot(k); if (s >= 0) t[s] = -2; }`,
         { place: 'A car park', md: 'Your usual bay is taken, so you drive on to the next free one, and later search from your usual bay.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Where does it land?',
+          ask: 'm = 8, linear probing. Slots 3, 4 and 5 are taken. Key 11 arrives. Which slot?',
+          work: ['11 mod 8 = 3. Taken.', 'Slot 4: taken. Slot 5: taken.', 'Slot 6 is free.'],
+          answer: 'Slot 6, at the fourth look',
+        },
+        {
+          title: 'A search that must not stop',
+          ask: 'm = 8. Keys 3, 11 and 19 were inserted, then 11 was deleted and marked. Where is 19 found?',
+          work: ['3 went to slot 3, 11 to slot 4, 19 to slot 5.', 'Look for 19: slot 3 holds 3.', 'Slot 4 has the mark "deleted", so walk on.', 'Slot 5 holds 19.'],
+          answer: 'Slot 5, thanks to the mark',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-tombstone', 'hash-q-probe-order', 'hash-q-cluster', 'hash-q-oa-full'] },
     {
       t: 'deeper',
@@ -650,7 +760,7 @@ export const loadFactor: Page = {
   id: 'load-factor',
   title: 'Load factor and rehashing',
   summary: 'Keep n/m small by doubling the table when it fills up. Each doubling is slow, but rare, so inserts stay O(1) on average.',
-  minutes: 15,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -663,13 +773,22 @@ export const loadFactor: Page = {
       hurts: 'The rule becomes mod 9, so nearly **everyone must move**. Adding rooms one at a time means moving everybody again and again.',
       idea: 'Move everybody, but **rarely**: when it gets crowded, double the rooms. After a big move there is so much space that the next one is far away.',
     },
-    { t: 'viz', algo: 'hash-crowd', caption: 'Two parcel offices over four days. Compare the "fixed" column with the "double" column.' },
     {
       t: 'terms',
       items: [
         { term: 'Load factor', md: 'Keys ÷ buckets, written n/m. It is the average number of keys in a bucket.' },
         { term: 'Rehash', md: 'Make a bigger table and place every key again, because each bucket number depends on m.' },
         { term: 'Amortised', md: 'The average over many operations, when a rare one is expensive and the rest are cheap.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-crowd', caption: 'Two parcel offices over four days. Compare the "fixed" column with the "double" column.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes a table slow?', md: 'Not many keys, but many keys **per bucket**. So watch n ÷ m, not n.' },
+        { ask: 'Can I choose m large enough at the start?', md: 'Only if I know how many keys will come. Usually I do not.' },
+        { ask: 'So the table must grow. By how much?', md: 'One bucket at a time means moving all keys at every insert: 1 + 2 + 3 + … moves, about n²/2.' },
+        { ask: 'What if it doubles?', md: 'Then the moves are 1 + 2 + 4 + 8 + …, and that sum is less than **2n**. So: double when it gets crowded, and insert every key again. That is **rehashing**.' },
       ],
     },
     {
@@ -744,6 +863,23 @@ void maybe_grow(void) {
         { place: 'Growing arrays', md: 'C++\'s `vector` and Java\'s `ArrayList` also grow by a factor and copy, for the same reason.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Will it grow?',
+          ask: '64 buckets, limit 0.75, and 48 keys are stored. Does the next key make it grow?',
+          work: ['The limit is 64 × 0.75 = 48 keys.', 'The next key is number 49.', '49 is more than 48.'],
+          answer: 'Yes, to 128 buckets',
+        },
+        {
+          title: 'Reserve first',
+          ask: '1,000 keys are coming and the limit is 0.75. The sizes are powers of two. Which size avoids every move?',
+          work: ['1,000 ÷ 0.75 is about 1,334 buckets.', '1,024 is too small.', 'The next power of two is 2,048.'],
+          answer: '2,048 buckets',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-alpha', 'hash-q-grow-factor', 'hash-q-reserve', 'hash-q-rehash-why'] },
     {
       t: 'deeper',
@@ -778,7 +914,7 @@ export const setsMaps: Page = {
   id: 'sets-maps',
   title: 'Sets and maps in five languages',
   summary: 'The hash set answers "have I seen it?" and the hash map answers "what do I know about it?", each in O(1) on average.',
-  minutes: 17,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
@@ -791,13 +927,22 @@ export const setsMaps: Page = {
       hurts: 'The last student needs 999 comparisons. All together that is about **5,00,000**, and for 1,00,000 people it would be about 5 billion.',
       idea: 'You never needed the list, only one answer: **seen it, or not?** A hash table gives that in one step, so ask it once per card.',
     },
-    { t: 'viz', algo: 'hash-crawler', caption: 'Four web pages that link to each other. The set of visited pages is what makes the crawler stop.' },
     {
       t: 'terms',
       items: [
         { term: 'Set', md: 'A hash table that stores only keys. It answers "is it there?"' },
         { term: 'Map', md: 'A hash table that stores a note, called the **value**, beside each key. It answers "what goes with it?"' },
         { term: 'Hashable', md: 'Usable as a key. A key must not change while it is stored, or its bucket would be wrong.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-crawler', caption: 'Four web pages that link to each other. The set of visited pages is what makes the crawler stop.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I keep repeating?', md: 'For every new card I read the whole list of old cards.' },
+        { ask: 'What do I want to know from that list?', md: 'Only yes or no: is this card in it? Never the order, never the position.' },
+        { ask: 'Which structure answers only that, but at once?', md: 'A hash table with keys alone. That is a **set**.' },
+        { ask: 'So what is the method?', md: 'Ask first: do I need "whether" or "what"? For "whether" use a **set**. For a fact about each key, store the fact beside it: that is a **map**.' },
       ],
     },
     {
@@ -910,6 +1055,29 @@ Counting only from true starts keeps it quick, and the order never had to be sor
         { place: 'A web crawler', md: 'Keeps a set of addresses it has visited, so it does not go round in circles.' },
         { place: 'A phone\'s contacts', md: 'A map from a number to a name shows who is calling.' },
         { place: 'A compiler', md: 'A map from each variable\'s name to its type and place, called the symbol table.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Common friends',
+          ask: 'Asha knows {Ravi, Mina, Kabir}. Bina knows {Mina, Tara, Ravi}. Whom do both know?',
+          work: ['Put Asha\'s friends in a set.', 'Mina is in it, Tara is not, Ravi is in it.', 'Three questions, not nine comparisons.'],
+          answer: 'Mina and Ravi',
+        },
+        {
+          title: 'Set or map?',
+          ask: 'You must report the **row number** where each roll number first appeared. Which one do you need?',
+          work: ['"Has it appeared?" would be a set.', 'Here every roll number needs a fact: its row.', 'Store it only if the roll number is not there yet.'],
+          answer: 'A map from roll number to row',
+        },
+        {
+          title: 'Pages in a book',
+          ask: 'Which numbers from 1 to 6 are missing in 4 1 6 2 4?',
+          work: ['The set is {4, 1, 6, 2}.', 'Ask for 1, 2, 3, 4, 5, 6 in turn.', '3 and 5 are not in the set.'],
+          answer: '3 and 5',
+        },
       ],
     },
     { t: 'check', ids: ['hash-q-set-or-map', 'hash-q-ordered', 'hash-q-unhashable', 'hash-q-consec-cost', 'hash-q-js-keys'] },

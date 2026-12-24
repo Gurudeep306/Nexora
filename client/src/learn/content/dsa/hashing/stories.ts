@@ -1,9 +1,9 @@
 import type { Algorithm } from '../../../engine/types'
-import { story } from '../../../algorithms/story'
+import { scene } from '../scene'
 
 /* Hashing: one everyday scene for each lesson, shown before its algorithm. */
 
-const servers = story(
+const servers = scene(
   'hash-servers',
   'Four servers and one rule',
   'Visitors are sent to a server by a remainder. Nobody writes down who went where, and still everybody is found again.',
@@ -37,7 +37,7 @@ no list of visitors was needed           // @done`,
   },
 )
 
-const register = story(
+const register = scene(
   'hash-register',
   'A register with a page for each letter',
   'First one name is allowed per page, and somebody disappears. Then a page may hold a list.',
@@ -79,7 +79,7 @@ found                                    // @found`,
   },
 )
 
-const cinema = story(
+const cinema = scene(
   'hash-cinema',
   'Seats in a cinema: take the next free one',
   'Each ticket names a seat. If it is taken, the guest moves on. Whoever looks for a guest walks the same way.',
@@ -121,7 +121,7 @@ so mark the seat "left", not empty       // @mark`,
   },
 )
 
-const crowd = story(
+const crowd = scene(
   'hash-crowd',
   'Eight shelves for ever, or shelves that double',
   'The same parcels arrive in two offices. One keeps its 8 shelves. The other doubles them when they are full and moves everything.',
@@ -160,7 +160,7 @@ compare the two offices                  // @done`,
   },
 )
 
-const crawler = story(
+const crawler = scene(
   'hash-crawler',
   'A crawler that does not walk in circles',
   'A search engine follows links from page to page. The pages link back to each other, so it must know where it has been.',
@@ -209,7 +209,7 @@ no new links: finished                   // @done`,
   },
 )
 
-const votes = story(
+const votes = scene(
   'hash-votes',
   'Counting votes on the blackboard',
   'Eleven paper slips, one tally on the board. One pass over the slips answers every question about them.',
@@ -241,7 +241,7 @@ read the board: who has exactly one?     // @single`,
   },
 )
 
-const refund = story(
+const refund = scene(
   'hash-refund',
   'Which payment belongs to this refund?',
   'An accountant reads the bank entries once. A payment and its refund add up to 0, so each entry knows exactly what its partner looks like.',
@@ -278,7 +278,7 @@ what is left is not settled              // @done`,
   },
 )
 
-const cities = story(
+const cities = scene(
   'hash-cities',
   'Eight forms, but how many cities?',
   'People write the same city in many ways. Give each spelling one label, and equal labels meet in one box.',
@@ -307,7 +307,7 @@ each box is one city                     // @done`,
   },
 )
 
-const badDay = story(
+const badDay = scene(
   'hash-bad-day',
   'The day every parcel ends in 0',
   'The same office and the same rule on two different days, and then a rule that nobody outside knows.',

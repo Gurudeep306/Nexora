@@ -7,6 +7,7 @@ import type { Algorithm } from '../../../engine/types'
 export const sbDupesPairs: Algorithm = {
   id: 'sb-dupes-pairs',
   title: 'Looking for a repeat in an unsorted list',
+  story: true,
   blurb: 'Nothing tells you where a twin could be, so every value has to be compared with every value after it.',
   legend: { active: 'the value held', compare: 'compared with it', found: 'the twins', dim: 'no twin behind it' },
   inputs: [{ name: 'arr', label: 'Roll numbers', type: 'array', default: '17 42 8 35 21 60 35', maxLen: 8 }],

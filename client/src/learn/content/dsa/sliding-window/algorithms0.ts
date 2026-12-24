@@ -7,6 +7,7 @@ import type { Algorithm } from '../../../engine/types'
 export const swOverlap: Algorithm = {
   id: 'sw-overlap',
   title: 'Every three-day block, one row each',
+  story: true,
   blurb: 'Each row is one block of k days. The block below it shares all its days but two: one that left and one that came in.',
   legend: { new: 'comes in', removed: 'has left', done: 'already in the total', dim: 'the slow way' },
   inputs: [

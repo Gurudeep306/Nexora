@@ -1,9 +1,9 @@
 import type { Algorithm } from '../../../engine/types'
-import { story } from '../../../algorithms/story'
+import { scene } from '../scene'
 
 /* Prefix sums: one everyday scene for each lesson, shown before its algorithm. */
 
-const passbook = story(
+const passbook = scene(
   'pre-passbook',
   'A bank passbook writes the balance once',
   'Every line needs the balance after it. The bank does not add up the whole book again. It uses the line above.',
@@ -31,7 +31,7 @@ for each entry
   },
 )
 
-const meter = story(
+const meter = scene(
   'pre-meter',
   'The electricity meter never starts again',
   'A meter shows all units since it was installed. The bill for any months is one reading minus another.',
@@ -61,7 +61,7 @@ check by adding the months               // @check`,
   },
 )
 
-const trek = story(
+const trek = scene(
   'pre-trek',
   'Which stretch of the walk climbs exactly 7 metres?',
   'A trek goes up and down. At every point you know your height. A stretch that climbs 7 must have started exactly 7 lower.',
@@ -108,7 +108,7 @@ for each piece of the path
   },
 )
 
-const crates = story(
+const crates = scene(
   'pre-crates',
   'Apples in boxes of five',
   'Each day some apples arrive and full boxes of five are closed. When the same number is left over twice, everything between fills boxes exactly.',
@@ -149,7 +149,7 @@ each evening
   },
 )
 
-const train = story(
+const train = scene(
   'pre-train',
   'How full is the train between two stations?',
   'Nobody counts heads on every section. The guard notes only who gets in and who gets out.',
@@ -186,7 +186,7 @@ walk along the line once
   },
 )
 
-const field = story(
+const field = scene(
   'pre-field',
   'How often is each field counted?',
   'We want only the bottom-right part of a map, but we may use only boxes that start in the top-left corner. Count how often each field is counted.',
@@ -228,7 +228,7 @@ the corner was taken away twice          // @twice
   },
 )
 
-const undo = story(
+const undo = scene(
   'pre-undo',
   'Can the first three days be taken out again?',
   'Three running results over the same week. To get the last days alone, the first days must be undone. Two of the three can do it.',

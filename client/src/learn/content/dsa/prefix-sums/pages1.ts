@@ -6,7 +6,7 @@ export const whatIsAPrefixSum: Page = {
   id: 'what-is-a-prefix-sum',
   title: 'What prefix sums are, and why they exist',
   summary: 'Write the total so far beside every item, and the total of any stretch becomes one subtraction. Highway kilometre stones have always worked this way.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
@@ -26,6 +26,15 @@ export const whatIsAPrefixSum: Page = {
         { term: 'Prefix sum', md: 'The total of one prefix. This is the number on the stone.' },
         { term: 'Range', md: 'A stretch of neighbouring items, given by its first and last position.' },
         { term: 'Query', md: 'One question about the data, such as "what is the total of this range?"' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the clerk add twice?', md: 'Two passengers ask about overlapping trips, and the roads in the overlap are added for both.' },
+        { ask: 'Can I prepare answers for all trips?', md: '1,000 towns make about 5 lakh trips. That is too much to prepare and to store.' },
+        { ask: 'Is there a small set of answers from which all others follow?', md: 'The distances **from town 0**. There are only 1,000 of them.' },
+        { ask: 'So what is the method?', md: 'Any trip is one of those distances minus another. Prepare the totals once and subtract. These are **prefix sums**.' },
       ],
     },
     {
@@ -83,6 +92,23 @@ The stone at the near town says exactly how long that part is. Take it away, and
 3. Run the idea backwards to change whole ranges quickly.
 4. Take it to grids, and to operations other than adding.`,
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A water tank',
+          ask: 'The meter showed 340 litres on Monday morning and 415 on Friday morning. How much was used from Monday to Thursday?',
+          work: ['The meter holds the total since the start.', '415 − 340 = 75.'],
+          answer: '75 litres',
+        },
+        {
+          title: 'Pages read',
+          ask: 'Total pages read at the end of each day: 12, 20, 45, 51. How many on day 3?',
+          work: ['Day 3 is the total after day 3 minus the total after day 2.', '45 − 20 = 25.'],
+          answer: '25 pages',
+        },
+      ],
+    },
     { t: 'check', ids: ['pre-q-stone-why', 'pre-q-stone-meter', 'pre-q-stone-change', 'pre-q-stone-order'] },
   ],
 }
@@ -91,7 +117,7 @@ export const runningTotals: Page = {
   id: 'running-totals',
   title: 'Running totals',
   summary: 'Each prefix sum is the one before it plus one value, so one pass builds them all.',
-  minutes: 11,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -110,6 +136,16 @@ export const runningTotals: Page = {
         { term: 'a[i]', md: 'The value at position i. Positions are counted from 0.' },
         { term: 'P[i]', md: 'The total of the first i values. P[3] covers a[0], a[1] and a[2].' },
         { term: 'P[0]', md: 'The total before anything has been added, which is 0.' },
+      ],
+    },
+    { t: 'viz', algo: 'pre-passbook', caption: 'Five entries in a passbook. For each new balance, only the line above is read.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do the totals of over 6 and over 7 have in common?', md: 'Everything except one number. The first six overs are in both.' },
+        { ask: 'So what am I doing twice?', md: 'Adding those six overs again.' },
+        { ask: 'What must I keep so that I need not?', md: 'Just the last total. Then the next one is **last total + new value**.' },
+        { ask: 'So what is the method?', md: 'Keep all the totals in an array, with a 0 in front for "nothing yet". Each one is the total before it plus one value. These are the **prefix sums**.' },
       ],
     },
     {
@@ -139,6 +175,16 @@ The array P has **n + 1** cells. The extra cell at the front, P[0] = 0, removes 
       t: 'idea',
       md: 'A prefix sum stores the total so far, **so each one costs a single addition on top of the previous one**.',
       points: ['P[0] = 0', 'P[i + 1] = P[i] + a[i]', 'n values → n + 1 prefix sums, built in O(n)'],
+    },
+    {
+      t: 'steps',
+      title: 'One more, backwards: the totals are 0, 4, 4, 9, 7. What were the values?',
+      items: [
+        { title: 'The idea', md: 'Each total is the one before plus one value. So each value is a **difference of neighbours**.' },
+        { title: 'First two', md: '4 − 0 = **4**, then 4 − 4 = **0**.' },
+        { title: 'Last two', md: '9 − 4 = **5**, then 7 − 9 = **−2**. The total fell, so the value was negative.' },
+        { title: 'What this shows', md: 'Nothing is lost. Values and running totals hold the same information, in two forms.' },
+      ],
     },
     {
       t: 'code',
@@ -172,6 +218,23 @@ for (int i = 0; i < n; i++) P[i + 1] = P[i] + a[i];`,
         { place: 'A spreadsheet', md: 'A "running total" column uses this very formula: the cell above plus the cell to the left.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Steps of a walk',
+          ask: 'Build the prefix sums of 3, −1, 4. How many numbers do you get?',
+          work: ['Start with 0.', '0 + 3 = 3, then 3 − 1 = 2, then 2 + 4 = 6.'],
+          answer: '0, 3, 2, 6: four numbers for three values',
+        },
+        {
+          title: 'Highest point',
+          ask: 'A game gives the points +5, −3, +4, −8. What was the highest score on the way?',
+          work: ['Totals: 0, 5, 2, 6, −2.', 'Take the largest total, not the largest value.'],
+          answer: '6, after the third move',
+        },
+      ],
+    },
     { t: 'check', ids: ['pre-q-def', 'pre-q-p0', 'pre-q-size', 'pre-q-build-cost', 'pre-q-overflow', 'pre-q-recover'] },
     {
       t: 'deeper',
@@ -194,7 +257,7 @@ export const rangeSum: Page = {
   id: 'range-sum',
   title: 'Range sum in O(1)',
   summary: 'The sum of a[l..r] is P[r + 1] − P[l]: two lookups instead of a loop, however long the range.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -213,6 +276,16 @@ export const rangeSum: Page = {
         { term: 'l and r', md: 'The first and last position of the range. Both are included.' },
         { term: 'a[l..r]', md: 'The values from position l to position r.' },
         { term: 'O(1)', md: 'The work does not grow with the size of the input. Here it is always two lookups.' },
+      ],
+    },
+    { t: 'viz', algo: 'pre-meter', caption: 'A meter that only counts up. Two readings give the use of any months in between.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which work repeats between two questions?', md: 'Days 40 to 300 and days 41 to 299 are nearly the same sum, but I add all of it twice.' },
+        { ask: 'Is there a sum I could prepare that helps every question?', md: 'All ranges would be n²/2 sums, too many. But the sums that **start at day 0** are only n.' },
+        { ask: 'How do I get a range out of those?', md: 'The total up to 300 is my range **plus** days 0 to 39. That second part is also a prepared sum.' },
+        { ask: 'So what is the method?', md: 'Prepare the totals once, then subtract: P[r + 1] − P[l]. That is a **range sum in O(1)**.' },
       ],
     },
     {
@@ -247,6 +320,16 @@ Build once in O(n), then answer each of q queries in O(1): **O(n + q)** in total
       t: 'idea',
       md: 'A range is a long prefix minus a short prefix, **so any range sum costs two lookups**.',
       points: ['sum(l..r) = P[r + 1] − P[l]', 'build O(n), query O(1)', 'the array must not change between queries'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: the whole list, and a single value, in a = 5 1 4 2 6 3',
+      items: [
+        { title: 'P again', md: '0, 5, 6, 10, 12, 18, 21.' },
+        { title: 'Everything, positions 0 to 5', md: 'P[6] − P[0] = 21 − **0** = 21. This is why P starts with a 0: no special case at the front.' },
+        { title: 'Only position 3', md: 'P[4] − P[3] = 12 − 10 = **2**, which is a[3].' },
+        { title: 'The rule in words', md: 'Take the total after the last one you want, minus the total **before the first one** you want.' },
+      ],
     },
     {
       t: 'md',
@@ -293,6 +376,29 @@ You need not add both sides again at every position. If you know the **total** a
         { place: 'Games', md: 'Picking a random reward by chance uses running totals of the chances.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A week of sales',
+          ask: 'Sales are 10 20 30 40 50. What is the sum of positions 1 to 3?',
+          work: ['P = 0, 10, 30, 60, 100, 150.', 'P[4] − P[1] = 100 − 10.'],
+          answer: '90',
+        },
+        {
+          title: 'The average',
+          ask: 'Same list. What is the **average** of positions 2 to 4?',
+          work: ['Sum: P[5] − P[2] = 150 − 30 = 120.', 'There are 4 − 2 + 1 = 3 values.', '120 ÷ 3 = 40.'],
+          answer: '40',
+        },
+        {
+          title: 'Balance point',
+          ask: 'At which position of 1 7 3 6 5 6 is the sum on the left equal to the sum on the right?',
+          work: ['The total is 28.', 'Position 3 (value 6): left is 1 + 7 + 3 = 11.', 'Right is 28 − 11 − 6 = 11.'],
+          answer: 'Position 3',
+        },
+      ],
+    },
     { t: 'check', ids: ['pre-q-formula', 'pre-q-len1', 'pre-q-cost', 'pre-q-update', 'pre-q-balance', 'pre-q-avg'] },
     {
       t: 'deeper',
@@ -323,7 +429,7 @@ export const prefixMap: Page = {
   id: 'prefix-map',
   title: 'Prefix sums with a hash map',
   summary: 'A subarray sums to k exactly when two prefix sums differ by k. Store the prefix sums seen so far and look up P − k.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -342,6 +448,16 @@ export const prefixMap: Page = {
         { term: 'Subarray', md: 'A run of neighbouring values, with no gaps.' },
         { term: 'Empty prefix', md: 'The total before the first value: 0. It lets a run start at the very beginning.' },
         { term: 'need', md: 'The earlier total you are looking for: P − k.' },
+      ],
+    },
+    { t: 'viz', algo: 'pre-trek', caption: 'A trek with ups and downs. At each height, the notebook tells whether you were ever exactly 7 lower.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I know already?', md: 'Any run is a difference: total now − total before the run.' },
+        { ask: 'What do I want?', md: 'That difference must be 7. I stand at one end, so "total now" is known.' },
+        { ask: 'So what am I looking for?', md: 'Not a run. I am looking for an **earlier total equal to now − 7**. The unknown is a single number.' },
+        { ask: 'So what is the method?', md: 'At every position, ask a map how often the total "now − 7" came before, and add that to the answer. This is the **prefix sum with a hash map**.' },
       ],
     },
     {
@@ -375,6 +491,16 @@ So walk left to right with the running sum P. The number of subarrays ending her
       t: 'idea',
       md: 'Turn "find a subarray with property X" into "find an earlier prefix that pairs with this one", **so one pass with a map replaces the O(n²) search**.',
       points: ['need = P − k', 'count: map of prefix → how many', 'longest: map of prefix → first index', 'start with the empty prefix 0'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: runs with sum 0 in 1 −1 1 −1',
+      items: [
+        { title: 'Totals', md: 'Before the start 0, then 1, 0, 1, 0.' },
+        { title: 'Sum 0 means equal totals', md: 'A run adds nothing exactly when the total before it equals the total after it.' },
+        { title: 'Count equal pairs', md: 'Total 0 occurs **3** times: 3 pairs. Total 1 occurs **2** times: 1 pair.' },
+        { title: 'Answer', md: '3 + 1 = **4** runs: both pairs 1 −1, the middle −1 1, and the whole list.' },
+      ],
     },
     {
       t: 'md',
@@ -458,6 +584,23 @@ long long count_k(const int *a, int n, int k, long long *seen, int OFFSET) {
         { place: 'Checking logs', md: 'The memory in use returns to an earlier value. Everything taken in between was given back.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Pocket money',
+          ask: 'Changes of ₹ 1, 1, 1. How many runs add up to 2?',
+          work: ['Totals: 0, 1, 2, 3.', 'At 2 we need 0: seen once. At 3 we need 1: seen once.'],
+          answer: '2 runs',
+        },
+        {
+          title: 'The longest one',
+          ask: 'Which is the **longest** run with sum 3 in 1 2 −2 2 1?',
+          work: ['Totals: 0, 1, 3, 1, 3, 4.', 'For the longest, remember the **first** place of each total.', 'Total 4 at the end needs 1, first seen after value 1: length 4.', 'Total 3 after four values needs 0, at the start: length 4 too.'],
+          answer: 'Length 4',
+        },
+      ],
+    },
     { t: 'check', ids: ['pre-q-need', 'pre-q-empty', 'pre-q-negatives', 'pre-q-order', 'pre-q-longest-first', 'pre-q-count-small'] },
     {
       t: 'deeper',
@@ -480,7 +623,7 @@ export const balanceRemainder: Page = {
   id: 'balance-remainder',
   title: 'Balances and remainders',
   summary: 'Recode the values, then look for equal prefixes: equal 0s and 1s become sum 0, and divisible by k becomes equal remainders.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -499,6 +642,16 @@ export const balanceRemainder: Page = {
         { term: 'Recode', md: 'Replace each value by another, so that the question becomes one you can already answer.' },
         { term: 'Balance', md: 'The running total of the +1s and −1s.' },
         { term: 'Remainder', md: 'What is left after dividing. 17 divided by 5 leaves 2.' },
+      ],
+    },
+    { t: 'viz', algo: 'pre-crates', caption: 'Apples packed in fives. Watch for an evening with the same number left over as before.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Can I use the last lesson directly?', md: 'It finds runs with a given **sum**. Here there is no sum, only "as many wins as losses".' },
+        { ask: 'Can I choose numbers so that the condition becomes a sum?', md: 'Win +1, loss −1. Equal counts cancel, so the sum is 0.' },
+        { ask: 'And "divisible by 5"?', md: 'The difference of two totals is divisible by 5 exactly when both leave the **same remainder**.' },
+        { ask: 'So what is the method?', md: 'Ask what must be **equal at both ends** of the run: the balance, or the remainder. Then find equal prefixes with a map.' },
       ],
     },
     {
@@ -531,6 +684,16 @@ export const balanceRemainder: Page = {
       t: 'idea',
       md: 'Recode the values so the condition becomes "two prefixes are equal", **then count or locate equal prefixes with a map**.',
       points: ['0/1 balance → treat 0 as −1', 'divisible by k → equal remainders', 'a remainder group of size c gives c(c − 1)/2 pairs'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: runs with a sum divisible by 3 in 2 1 3 4',
+      items: [
+        { title: 'Running totals', md: '0, 2, 3, 6, 10.' },
+        { title: 'Remainders by 3', md: '0, 2, **0**, **0**, 1.' },
+        { title: 'Pairs of equal remainders', md: 'Remainder 0 occurs three times, so there are 3 pairs.' },
+        { title: 'The three runs', md: '2 1 (sum 3), 3 (sum 3) and 2 1 3 (sum 6). For a negative total, add 3 to the remainder until it is not negative.' },
+      ],
     },
     {
       t: 'md',
@@ -616,6 +779,23 @@ The hand's position is the remainder of the running total.`,
         { place: 'DNA', md: 'Biologists look for stretches where G and C letters outweigh the others, by scoring letters +1 and −1.' },
         { place: 'Packing in fives', md: 'Which run of daily deliveries fills boxes of 5 with nothing left over? Equal remainders tell you.' },
         { place: 'Matching brackets', md: 'Count "(" as +1 and ")" as −1. A balanced piece starts and ends at the same height.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Heads and tails',
+          ask: 'H T T H H. What is the longest stretch with as many H as T?',
+          work: ['H is +1 and T is −1. Balances: 0, 1, 0, −1, 0, 1.', 'Balance 0 is at the start and after 4 throws: length 4.', 'Balance 1 is after 1 and after 5 throws: length 4.'],
+          answer: '4 throws',
+        },
+        {
+          title: 'Negative numbers',
+          ask: 'Is −1 the same remainder as 4 when dividing by 5?',
+          work: ['Two numbers have the same remainder if their difference is divisible by 5.', '4 − (−1) = 5.', 'In code: ((x % 5) + 5) % 5 gives 4 for both.'],
+          answer: 'Yes',
+        },
       ],
     },
     { t: 'check', ids: ['pre-q-recode', 'pre-q-zo-first', 'pre-q-mod-equal', 'pre-q-mod-neg', 'pre-q-mod-pairs', 'pre-q-recode-match'] },

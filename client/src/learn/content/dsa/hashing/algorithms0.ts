@@ -7,6 +7,7 @@ import type { Algorithm } from '../../../engine/types'
 export const hashParcels: Algorithm = {
   id: 'hash-parcels',
   title: 'Finding a parcel: one heap, or ten shelves',
+  story: true,
   blurb: 'The same parcel is found twice: by going through a heap, and by walking straight to the shelf its last digit names.',
   legend: { active: 'in hand now', compare: 'the shelf the rule names', found: 'your parcel', done: 'put away, or checked on the shelf', dim: 'checked, not yours' },
   inputs: [

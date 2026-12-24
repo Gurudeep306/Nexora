@@ -9,6 +9,7 @@ const WORDS = ['ant', 'bat', 'bee', 'cat', 'cow', 'dog', 'elk', 'emu', 'fox', 'h
 export const bsPageByPage: Algorithm = {
   id: 'bs-page-by-page',
   title: 'A dictionary, page by page and then by halves',
+  story: true,
   blurb: 'The same word is looked up twice. Reading in order drops one page per look. Opening in the middle drops half of them.',
   legend: { active: 'page opened', dim: 'cannot hold the word', found: 'the word', done: 'opened in the middle so far' },
   inputs: [{ name: 'word', label: `Word (${WORDS[0]} … ${WORDS[WORDS.length - 1]})`, type: 'string', default: 'rat' }],

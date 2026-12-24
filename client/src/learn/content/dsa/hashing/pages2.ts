@@ -6,7 +6,7 @@ export const frequency: Page = {
   id: 'frequency',
   title: 'Frequency counting',
   summary: 'Count how often each value appears in one pass, then answer questions from the counts: anagrams, first unique, most frequent.',
-  minutes: 15,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -19,7 +19,6 @@ export const frequency: Page = {
       hurts: '60 slips × 59 others is 3,540 comparisons, and most of them repeat work already done. For 1,00,000 slips it is hopeless.',
       idea: 'Do what every classroom does: write the names on the board and add **one tally mark per slip**. After one pass the board can answer every question.',
     },
-    { t: 'viz', algo: 'hash-votes', caption: 'Eleven votes. The slips are read once, and then only the small board is used.' },
     {
       t: 'terms',
       items: [
@@ -27,6 +26,16 @@ export const frequency: Page = {
         { term: 'Count map', md: 'The board: a map from each value to its number of marks.' },
         { term: 'Pass', md: 'One walk over the data from start to end.' },
         { term: 'Anagram', md: 'A word made from exactly the letters of another, such as "listen" and "silent".' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-votes', caption: 'Eleven votes. The slips are read once, and then only the small board is used.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the slow way repeat?', md: 'It counts Asha\'s slips again every time it meets one of them.' },
+        { ask: 'What if I counted each name only once?', md: 'Then I need a place to keep the count **per name** while I read.' },
+        { ask: 'Name in, number out: what is that?', md: 'A map. Each slip adds one to its entry.' },
+        { ask: 'Can I answer while I count?', md: 'Not always. "Appears only once" is known only at the end. So: one pass to count, one pass to ask. That is a **frequency map**.' },
       ],
     },
     {
@@ -120,6 +129,29 @@ for (int x = 0; x <= MAXV; x++)
         { place: 'Compressing files', md: 'Huffman coding first counts each letter, then gives the common ones shorter codes.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Pairs of socks',
+          ask: 'Colours in the drawer: r b r g b r r. How many pairs can you make?',
+          work: ['Count: r = 4, b = 2, g = 1.', 'Each colour gives count ÷ 2 pairs, rounded down: 2 + 1 + 0.'],
+          answer: '3 pairs',
+        },
+        {
+          title: 'Can the note be made?',
+          ask: 'Cut single letters out of "aabbc" to write "abba". Is it possible?',
+          work: ['Letters you have: a 2, b 2, c 1.', 'Letters you need: a 2, b 2.', 'No need is larger than what you have.'],
+          answer: 'Yes',
+        },
+        {
+          title: 'A palindrome from the letters?',
+          ask: 'Can the letters of "carrace" be put in an order that reads the same backwards?',
+          work: ['Count: c 2, a 2, r 2, e 1.', 'Every letter needs a partner on the other side, except one in the middle.', 'Only e has an odd count.'],
+          answer: 'Yes: racecar',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-anagram-trace', 'hash-q-array26', 'hash-q-ransom', 'hash-q-topk-bucket'] },
     {
       t: 'deeper',
@@ -142,7 +174,7 @@ export const twoSum: Page = {
   id: 'two-sum',
   title: 'The two-sum family',
   summary: 'For each value, look up the partner it needs among the values already seen: pairs, counts of pairs, differences and XORs in one pass.',
-  minutes: 16,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -155,13 +187,22 @@ export const twoSum: Page = {
       hurts: '9 prices make 36 pairs, which is fine. 1,00,000 prices make about 5 billion.',
       idea: 'Think of finding a shoe. Holding the left one, you do not compare all shoes with each other: you ask for **its partner**. Holding ₹15, the only possible partner is ₹6.',
     },
-    { t: 'viz', algo: 'hash-refund', caption: 'Payments and refunds. For each entry the partner is already known before anyone searches.' },
     {
       t: 'terms',
       items: [
         { term: 'Target', md: 'The total you want, here 21.' },
         { term: 'Partner', md: 'The one value that completes x to the target: target − x. The paused question calls it the need.' },
         { term: 'Index', md: 'A value\'s position in the list, counted from 0.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-refund', caption: 'Payments and refunds. For each entry the partner is already known before anyone searches.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the double loop look for?', md: 'For each x it walks through all the others, asking "do you add up to 21 with me?"' },
+        { ask: 'Do I really need to ask everybody?', md: 'No. With x = 15 only one value works: 21 − 15 = 6. **I know exactly what I am looking for.**' },
+        { ask: 'How do I check quickly whether 6 is there?', md: 'That is "is x present?", the question a hash table answers in one step.' },
+        { ask: 'So what is the method?', md: 'At each x, ask the map for 21 − x among the values before it, then store x. If a pair exists, the later one finds the earlier. One pass: that is **two-sum with a map**.' },
       ],
     },
     {
@@ -274,6 +315,29 @@ So "seen" is not enough any more. The map must remember **how many times** each 
         { place: 'Harder problems', md: '3-sum fixes one value and then looks for a pair. "Stretch with sum k" looks up an earlier running total.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A gift card',
+          ask: 'Prices 7, 2, 13, 11 and a card of ₹9. Which items?',
+          work: ['At 7: need 2. Not seen. Store 7.', 'At 2: need 7. Seen at index 0.'],
+          answer: 'Items 0 and 1',
+        },
+        {
+          title: 'Difference, not sum',
+          ask: 'Find two values that differ by 3 in 10 4 7. Which partners do you ask for at x?',
+          work: ['At 10: ask for 13 and 7. None. Store 10.', 'At 4: ask for 7 and 1. None. Store 4.', 'At 7: ask for 10 and 4. Both are there.'],
+          answer: '7 with 10, and 7 with 4',
+        },
+        {
+          title: 'No pair at all',
+          ask: '1 2 4 with target 7. What does the map hold at the end?',
+          work: ['At 1: need 6. At 2: need 5. At 4: need 3.', 'None was seen, and each value was stored.'],
+          answer: '1, 2 and 4, and the answer is "no pair"',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-twosum-self', 'hash-q-pairs-trace', 'hash-q-diff-partner', 'hash-q-xor-partner', 'hash-q-twosum-sorted'] },
     {
       t: 'deeper',
@@ -306,7 +370,7 @@ export const grouping: Page = {
   id: 'grouping',
   title: 'Grouping by a key',
   summary: 'Design a key that is equal exactly for the things that belong together, then let a map collect each group.',
-  minutes: 16,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -319,13 +383,22 @@ export const grouping: Page = {
       hurts: '1,00,000 words make about 5 billion comparisons of whole words.',
       idea: 'A post office does not compare letters with each other. Each letter carries a **PIN code** and is dropped into that box. Give every word a code, and equal codes meet by themselves.',
     },
-    { t: 'viz', algo: 'hash-cities', caption: 'Eight forms and three cities. The label is chosen so that every spelling of a city gets the same one.' },
     {
       t: 'terms',
       items: [
         { term: 'Group key', md: 'The code. It is the same for things that belong together and different for things that do not.' },
         { term: 'Canonical form', md: 'One agreed way to write things that count as the same, such as letters in alphabetical order.' },
         { term: 'Isomorphic', md: 'Of the same shape: each letter of one word can be swapped for one letter of the other.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-cities', caption: 'Eight forms and three cities. The label is chosen so that every spelling of a city gets the same one.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does comparing words tell me?', md: 'Only whether **these two** belong together. For all words that means all pairs.' },
+        { ask: 'What do the words of one group have in common?', md: 'The same letters. Only the order differs.' },
+        { ask: 'Can I write that down as one value?', md: 'Sort the letters: eat, tea and ate all become "aet".' },
+        { ask: 'So what is the method?', md: 'Use the label as the key of a map, and equal ones meet by themselves. That is **grouping by a key**. The real work is to find a good label.' },
       ],
     },
     {
@@ -436,6 +509,29 @@ Write down each swap the first time you meet it (e → a, g → d) and check it 
         { place: 'Duplicate customers', md: '"+91 98765 43210" and "9876543210" group together once spaces and +91 are removed.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By length',
+          ask: 'Group the words sun, rain, sky, wind, fog by length. What is the key and what are the groups?',
+          work: ['The key is the number of letters.', 'sun 3, rain 4, sky 3, wind 4, fog 3.'],
+          answer: '3 → sun, sky, fog and 4 → rain, wind',
+        },
+        {
+          title: 'Same pattern of steps',
+          ask: 'Group 2 5 7, 1 4 6 and 3 4 9 so that lists with the same **jumps** are together.',
+          work: ['The jumps of 2 5 7 are +3 +2.', 'The jumps of 1 4 6 are +3 +2.', 'The jumps of 3 4 9 are +1 +5.'],
+          answer: '2 5 7 with 1 4 6, and 3 4 9 alone',
+        },
+        {
+          title: 'A label that is too weak',
+          ask: 'Someone groups words by "sum of the letter numbers" (a = 1, b = 2, …). Do "ad" and "bc" end up together?',
+          work: ['ad gives 1 + 4 = 5.', 'bc gives 2 + 3 = 5.', 'They share a label but not their letters.'],
+          answer: 'Yes, and that is wrong: the label lost too much',
+        },
+      ],
+    },
     { t: 'check', ids: ['hash-q-key-design', 'hash-q-count-key', 'hash-q-shape-key', 'hash-q-two-maps'] },
     {
       t: 'deeper',
@@ -461,7 +557,7 @@ export const pitfalls: Page = {
   id: 'pitfalls',
   title: 'Hashing pitfalls: bad keys and anti-hash tests',
   summary: 'O(1) is an average. Keys that all collide make every operation O(n); know how it happens and how to defend.',
-  minutes: 15,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -474,13 +570,22 @@ export const pitfalls: Page = {
       hurts: 'All 300 are on shelf 0. The rule did not change and the clerk made no mistake, yet the office is **one heap again**, at up to 300 checks per customer.',
       idea: 'The speed rests on one hope: **that keys spread out**. If someone may choose keys to break it, keep the rule secret and pick it at random when the program starts.',
     },
-    { t: 'viz', algo: 'hash-bad-day', caption: 'One rule, two days. The rule never changes, only the numbers that arrive.' },
     {
       t: 'terms',
       items: [
         { term: 'Worst case', md: 'The slowest that can happen, here every key in one bucket.' },
         { term: 'Seed', md: 'A secret random number mixed into every hash. It stays the same during one run.' },
         { term: 'Anti-hash test', md: 'An input made on purpose so that all keys collide.' },
+      ],
+    },
+    { t: 'viz', algo: 'hash-bad-day', caption: 'One rule, two days. The rule never changes, only the numbers that arrive.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does O(1) come from?', md: 'From short chains. And those come from keys that spread over the buckets.' },
+        { ask: 'Is that certain?', md: 'No. It is a hope about the keys. Nothing in the code forces it.' },
+        { ask: 'Who could break it?', md: 'Anyone who knows the rule. They choose keys that all give the same remainder.' },
+        { ask: 'So how do I defend?', md: 'I cannot forbid keys, but I can hide the rule: add a random number chosen when the program starts. That is a **seeded hash**.' },
       ],
     },
     {
@@ -575,6 +680,29 @@ int bucket_of(long long k, int m) { return (int)(mix((uint64_t)k) % (uint64_t)m)
         { place: 'Web servers', md: 'In 2011 researchers showed that one request full of colliding names could keep a server busy. Many languages then added seeds.' },
         { place: 'Python', md: 'It mixes a random seed into the hashes of strings each time it starts. Whole numbers are not seeded.' },
         { place: 'Contests', md: 'On Codeforces, other people may write tests against your solution, including anti-hash ones.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How slow is it really?',
+          ask: '1,00,000 keys all fall into one chain. How many comparisons do the inserts cost together?',
+          work: ['Key number i walks past i − 1 keys.', '0 + 1 + … + 99,999 is about 1,00,000² ÷ 2.'],
+          answer: 'About 5 billion',
+        },
+        {
+          title: 'Reading order',
+          ask: 'A program prints the keys of an `unordered_map` and expects them in sorted order. It worked in the test. Is it safe?',
+          work: ['The order comes from the bucket numbers, not from the keys.', 'It can change when the table grows, or with another compiler.', 'If order matters, use a sorted map or sort the keys.'],
+          answer: 'No',
+        },
+        {
+          title: 'Asking changes the map',
+          ask: 'In C++, what does `if (m[42])` do when 42 is not in the map?',
+          work: ['The brackets create the entry 42 with value 0.', 'The size of the map grows by one, just from asking.', 'Use `count` or `find` to ask.'],
+          answer: 'It inserts 42',
+        },
       ],
     },
     { t: 'check', ids: ['hash-q-worst-total', 'hash-q-defend', 'hash-q-glue', 'hash-q-mutable-key'] },

@@ -8,6 +8,7 @@ import { fillRow, paintRow, pairs, show, timeline } from './algorithms1'
 export const ivRelations: Algorithm = {
   id: 'iv-relations',
   title: 'Two bookings: when do they clash?',
+  story: true,
   blurb: 'Booking B moves through the day while booking A stays. Two comparisons are enough to tell at every moment whether they share some time.',
   legend: { found: 'time they share', dim: 'no shared time' },
   inputs: [

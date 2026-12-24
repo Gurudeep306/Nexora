@@ -9,6 +9,7 @@ const pairsOf = (n: number) => (n * (n - 1)) / 2
 export const saSplitWork: Algorithm = {
   id: 'sa-split-work',
   title: 'Why splitting helps: the comparisons, counted',
+  story: true,
   blurb: 'Each row is one plan for the same papers: how large the piles are, what sorting them by hand costs, and what joining them again costs.',
   legend: { active: 'being worked out', done: 'plan finished', best: 'cheapest plan' },
   inputs: [{ name: 'n', label: 'Papers', type: 'number', default: '64', min: 4, max: 1024 }],

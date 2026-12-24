@@ -8,6 +8,7 @@ import { pairs } from './algorithms1'
 export const preMilestones: Algorithm = {
   id: 'pre-milestones',
   title: 'Kilometre stones: the distance between two towns',
+  story: true,
   blurb: 'Each trip is measured twice: by adding the roads on the way, and by subtracting two stones.',
   legend: { active: 'road being added', compare: 'road or stones read', write: 'new stone', done: 'the fast way', dim: 'the slow way' },
   inputs: [
