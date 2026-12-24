@@ -6,7 +6,7 @@ export const sortingTool: Page = {
   id: 'sorting-tool',
   title: 'Sorting as a tool',
   summary: 'Most interview problems use sorting as a first step: compress big values to ranks, pair values from both ends, sort by a custom key, or sort indices instead of values.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -25,6 +25,17 @@ export const sortingTool: Page = {
         { term: 'Rank', md: 'The place of a value among all the different values, counted from 0.' },
         { term: 'Coordinate compression', md: 'Replacing each value by its rank.' },
         { term: 'Greedy', md: 'Taking the choice that looks best now and never going back. It needs a reason why that is safe.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-skates', caption: 'Four children and five pairs of skates. First without an order, then with one.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes the direct way slow?', md: 'It tries pairs that can never be the answer.' },
+        { ask: 'Which pairs matter?', md: 'Often the ones that are **close** in value, or the two extremes.' },
+        { ask: 'In which order are those easy to find?', md: 'Sorted. Close values become neighbours, and extremes stand at the ends.' },
+        { ask: 'May I sort at all?', md: 'Yes, unless the original positions matter. Then keep each index beside its value.' },
+        { ask: 'So what is the habit?', md: 'Before a double loop, ask: **would order help?**' },
       ],
     },
     {
@@ -110,6 +121,16 @@ void compress(const long long *a, int n, int *r) {
       points: ['ranks: compress, then index arrays', 'extremes: pair or match from both ends', 'neighbours: closest pairs, gaps, merging ranges'],
     },
     {
+      t: 'steps',
+      title: 'One more: can one person go to all meetings? 13–15, 9–10, 9:30–11',
+      items: [
+        { title: 'Direct way', md: 'Compare every meeting with every other one.' },
+        { title: 'Sort by the start', md: '9–10, 9:30–11, 13–15.' },
+        { title: 'Only neighbours', md: '9:30 is before 10, so the first two overlap. The answer is **no**.' },
+        { title: 'Why are neighbours enough?', md: 'If a meeting ends before the next one starts, it also ends before all later ones start.' },
+      ],
+    },
+    {
       t: 'md',
       md: `More patterns you will meet:
 
@@ -129,6 +150,29 @@ void compress(const long long *a, int n, int *r) {
         { place: 'Tournaments', md: 'Seeding pairs the strongest player with the weakest in the first round.' },
         { place: 'Maps with huge coordinates', md: 'Only the order of the points matters, so ranks take the place of the numbers.' },
         { place: 'Scheduling', md: 'Sort by finishing time, by deadline or by length, then decide in one walk.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Small ranks',
+          ask: 'Replace 900 15 900 40 by ranks, starting at 0.',
+          work: ['Sorted, without repeats: 15 40 900.', 'Ranks: 15 → 0, 40 → 1, 900 → 2.'],
+          answer: '2 0 2 1',
+        },
+        {
+          title: 'Largest triangle',
+          ask: 'Sticks 2 9 4 6. Which three make a triangle with the largest perimeter?',
+          work: ['Sorted: 2 4 6 9.', 'Try the three largest: 4 + 6 = 10 is more than 9. It works.'],
+          answer: '4, 6 and 9, perimeter 19',
+        },
+        {
+          title: 'Popular papers',
+          ask: 'A researcher\'s papers have 6 1 5 0 3 citations. What is the largest h with h papers of at least h citations?',
+          work: ['Sorted from the top: 6 5 3 1 0.', 'The third has 3, which is at least 3. The fourth has 1, less than 4.'],
+          answer: '3',
+        },
       ],
     },
     { t: 'check', ids: ['sa-q-tool-rank', 'sa-q-tool-indices', 'sa-q-tool-largest', 'sa-q-tool-pair', 'sa-q-tool-exchange'] },

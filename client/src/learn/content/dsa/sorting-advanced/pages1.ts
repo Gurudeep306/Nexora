@@ -6,7 +6,7 @@ export const whyFasterSorts: Page = {
   id: 'why-faster-sorts',
   title: 'Why faster sorts exist',
   summary: 'Sorting two small piles is much cheaper than sorting one big one. From that single fact come merge sort, quick sort and almost every sort in real use.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
@@ -26,6 +26,16 @@ export const whyFasterSorts: Page = {
         { term: 'Divide and conquer', md: 'Split a problem into smaller ones of the same kind, solve those, and combine the results.' },
         { term: 'Merge', md: 'Join two sorted piles into one by always taking the smaller of the two top sheets.' },
         { term: 'log₂ n', md: 'How many times n can be halved until 1 is left. For 64 it is 6, and for 10 lakh about 20.' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does the work go?', md: 'Into comparing pairs, and the number of pairs grows with the **square** of the size.' },
+        { ask: 'What does half the size cost?', md: 'A quarter. So two halves cost only half as much as the whole.' },
+        { ask: 'What is still missing?', md: 'The two sorted halves must become one list.' },
+        { ask: 'Is that expensive?', md: 'No. Only the two fronts can be next, so each comparison places one value.' },
+        { ask: 'So what is the plan?', md: 'Split, solve the parts, join them. This is **divide and conquer**, the idea behind this whole chapter.' },
       ],
     },
     {
@@ -76,6 +86,23 @@ After them comes a surprise: a proof that no sort that only compares can do bett
         { place: 'Many computers', md: 'Each machine sorts its share of the data at the same time, and the results are merged.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Split twice',
+          ask: '16 sheets. All pairs cost 120. What does it cost with four piles of 4?',
+          work: ['Each pile: 4 × 3 / 2 = 6 pairs, together 24.', 'Join into two piles of 8: at most 16. Join these: at most 16.', '24 + 16 + 16 = 56.'],
+          answer: 'At most 56 instead of 120',
+        },
+        {
+          title: 'Better computer or better method?',
+          ask: 'One million values. A computer that is 1,000 times faster uses n² steps, the slow one n log n. Which finishes first?',
+          work: ['n² is 10¹² steps. Divided by 1,000: 10⁹.', 'n log₂ n is about 2 × 10⁷.', '10⁹ / (2 × 10⁷) = 50.'],
+          answer: 'The slow computer, about 50 times earlier',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-split-quarter', 'sa-q-split-levels', 'sa-q-split-where', 'sa-q-split-small'] },
   ],
 }
@@ -84,7 +111,7 @@ export const mergeSort: Page = {
   id: 'merge-sort',
   title: 'Merge sort',
   summary: 'Split the array in half, sort each half, then merge the two sorted halves in one pass. O(n log n) on every input, and stable.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -104,6 +131,17 @@ export const mergeSort: Page = {
         { term: 'Base case', md: 'The piece so small that nothing is left to do. Here, one value.' },
         { term: 'Level', md: 'All pieces of the same size. An array of 8 has levels with pieces of 4, 2 and 1.' },
         { term: 'Buffer', md: 'Extra memory in which the merged values are written.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-desk', caption: 'A small desk and eight sheets. Joining two sorted piles needs only the two fronts.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'If one split helps, what about the halves?', md: 'They are sorting problems too, only smaller. The same trick helps again.' },
+        { ask: 'When must I stop splitting?', md: 'At **one** value. It is sorted without any work.' },
+        { ask: 'Where is the work done then?', md: 'Only in joining. On each level all n values are joined once.' },
+        { ask: 'How many levels are there?', md: 'As often as n can be halved: log₂ n. For 1,000 values about 10.' },
+        { ask: 'So what is the method?', md: 'Split down to single values, merge on the way back. This is **merge sort**.' },
       ],
     },
     {
@@ -141,6 +179,16 @@ That is **divide and conquer**: the hard work happens on the way back up, in the
       t: 'idea',
       md: 'Merge sort does **n work per level** of the tree, and halving gives **log₂ n levels**. So it costs n log n on every input, sorted or not.',
       points: ['merge two sorted lists: O(n + m)', 'log₂ n levels of merging', 'stable: on a tie, take from the left'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: an odd number of values, 5 1 4 2 3',
+      items: [
+        { title: 'Split', md: '5 1 4 and 2 3. The halves may differ by one. That is no problem.' },
+        { title: 'Left half', md: '5 and 1 give 1 5. With 4: **1 4 5**.' },
+        { title: 'Right half', md: '2 and 3 give **2 3**.' },
+        { title: 'Merge', md: '1 or 2? 1. Then 4 or 2? 2. Then 4 or 3? 3. Copy 4 5. Result **1 2 3 4 5**.' },
+      ],
     },
     {
       t: 'viz',
@@ -233,6 +281,29 @@ That is **divide and conquer**: the hard work happens on the way back up, in the
         { place: 'External sorting', md: 'Files of hundreds of GB are sorted in pieces and merged from disk.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many levels?',
+          ask: 'How many levels does merge sort have for 1,000 values, and how much work is it?',
+          work: ['2¹⁰ = 1,024, so 10 levels.', 'Each level moves 1,000 values.'],
+          answer: 'About 10,000 steps',
+        },
+        {
+          title: 'Fewest and most',
+          ask: 'Two sorted lists of 4 values each are merged. How many comparisons at least, at most?',
+          work: ['At least: 1 2 3 4 with 5 6 7 8. After 4 comparisons the first list is empty.', 'At most: each comparison places one value, and the last needs none.'],
+          answer: '4 at least, 7 at most',
+        },
+        {
+          title: 'A tie',
+          ask: 'Merge 2a 5 and 2b 3. Which 2 goes first?',
+          work: ['On a tie, take from the left.', '2a, 2b, 3, 5.', 'So the old order of equal values is kept.'],
+          answer: '2a, and the sort stays stable',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-ms-levels', 'sa-q-ms-merge-cmp', 'sa-q-ms-space', 'sa-q-ms-stable', 'sa-q-ms-best', 'sa-q-ms-fill'] },
     {
       t: 'deeper',
@@ -253,7 +324,7 @@ export const inversions: Page = {
   id: 'inversions',
   title: 'Counting inversions and bottom-up merging',
   summary: 'A merge can count the pairs that are out of order while it works. Merge sort can also run without recursion, merging runs of width 1, 2, 4 and so on.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -272,6 +343,17 @@ export const inversions: Page = {
         { term: 'Inversion', md: 'A pair in which the larger value stands before the smaller one.' },
         { term: 'Crossing pair', md: 'One value is in the left half and the other in the right half.' },
         { term: 'Bottom-up', md: 'Starting with the smallest pieces and joining them, with no recursion.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-films', caption: 'My friend\'s ranking in my numbers. The marked films are the ones we disagree on.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is a disagreement, in numbers?', md: 'A larger number standing before a smaller one.' },
+        { ask: 'Where have I seen such pairs being repaired?', md: 'In sorting. Every sort must put them right.' },
+        { ask: 'Which sort repairs many at once?', md: 'Merge sort. One value from the right passes **all** that still wait on the left.' },
+        { ask: 'Can I count them without looking at each?', md: 'Yes. The left part is sorted, so I know how many are waiting.' },
+        { ask: 'So what is the method?', md: 'Run merge sort and add that number at each step. This is **counting inversions**.' },
       ],
     },
     {
@@ -299,6 +381,17 @@ export const inversions: Page = {
       t: 'idea',
       md: 'Inversions = inversions in the left half + in the right half + pairs that **cross** the middle. The merge counts the crossing ones: each value taken from R adds the number of values still waiting in L.',
       points: ['count += mid − i + 1 when R’s front is taken', 'O(n log n) instead of O(n²)', 'use 64-bit counts: up to n(n − 1)/2'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: count the inversions of 1 5 3 2 4',
+      items: [
+        { title: 'Left half 1 5 3', md: 'The pair (5, 3): **1**. Sorted: 1 3 5.' },
+        { title: 'Right half 2 4', md: 'None. Sorted: 2 4.' },
+        { title: 'Merge: take 1, then 2', md: 'When 2 is taken, 3 and 5 are waiting. Add **2**.' },
+        { title: 'Take 3, then 4', md: 'When 4 is taken, only 5 waits. Add **1**.' },
+        { title: 'Total', md: '1 + 2 + 1 = **4**: (5, 3), (5, 2), (5, 4), (3, 2).' },
+      ],
     },
     {
       t: 'code',
@@ -397,6 +490,29 @@ export const inversions: Page = {
         { place: 'Judging a sort', md: 'The count tells how far a list is from sorted, before you decide how to sort it.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Small one',
+          ask: 'How many inversions has 3 1 2?',
+          work: ['(3, 1) and (3, 2).', '(1, 2) is in order.'],
+          answer: '2',
+        },
+        {
+          title: 'The most',
+          ask: 'What is the largest possible number for 6 values, and for which order?',
+          work: ['All 6 × 5 / 2 pairs are wrong.', 'That happens when the order is reversed.'],
+          answer: '15, for 6 5 4 3 2 1',
+        },
+        {
+          title: 'Two friends',
+          ask: 'My ranking is 1 2 3 4. One friend has 2 1 4 3, another 4 1 2 3. Who is closer to me?',
+          work: ['2 1 4 3: the pairs (2, 1) and (4, 3). Two.', '4 1 2 3: the pairs (4, 1), (4, 2), (4, 3). Three.'],
+          answer: 'The first friend',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-inv-count', 'sa-q-inv-reversed', 'sa-q-inv-swaps', 'sa-q-inv-cross', 'sa-q-bu-rounds', 'sa-q-inv-type'] },
   ],
 }
@@ -405,7 +521,7 @@ export const quickSort: Page = {
   id: 'quick-sort',
   title: 'Quick sort',
   summary: 'Pick a pivot, move smaller values to its left and bigger ones to its right, then sort each side. In place and fast in practice: O(n log n) on average.',
-  minutes: 15,
+  minutes: 19,
   blocks: [
     {
       t: 'md',
@@ -424,6 +540,17 @@ export const quickSort: Page = {
         { term: 'Pivot', md: 'The value chosen as the dividing line.' },
         { term: 'Partition', md: 'Move smaller values to the left of the pivot and larger ones to the right. The sides themselves are not sorted.' },
         { term: 'Final place', md: 'The position a value has in the sorted array. After a partition the pivot is there.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-class', caption: 'Six children and one who stands still. A place that is marked as final never changes again.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does merging need extra memory?', md: 'The two halves are mixed: small values lie in both.' },
+        { ask: 'What if they were not mixed?', md: 'If all small values were left and all large ones right, there would be nothing to join.' },
+        { ask: 'How do I decide "small" and "large"?', md: 'Compare everything with **one** chosen value.' },
+        { ask: 'What do I know about that value afterwards?', md: 'Its place is final: all smaller ones are to its left.' },
+        { ask: 'So what is the method?', md: 'Divide around one value, then do the same on both sides. This is **quick sort**, and the value is the **pivot**.' },
       ],
     },
     {
@@ -451,6 +578,16 @@ export const quickSort: Page = {
       t: 'idea',
       md: 'After a partition the pivot is in its **final** place: everything left of it is ≤ it and everything right of it is bigger. The two sides never need to mix again.',
       points: ['partition: O(n), in place', 'recurse on each side', 'merge sort works after splitting; quick sort works before'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: finish the job on 3 2 5 6 9',
+      items: [
+        { title: 'What is final?', md: 'The **5** at index 2. Two small jobs remain: 3 2 and 6 9.' },
+        { title: 'Left: 3 2 around 2', md: '3 is larger. The 2 changes places with it: **2 3**.' },
+        { title: 'Right: 6 9 around 9', md: '6 belongs to its left. Nothing moves: **6 9**.' },
+        { title: 'Together', md: '**2 3 5 6 9**, after 4 + 1 + 1 = 6 comparisons. Nothing had to be merged.' },
+      ],
     },
     {
       t: 'viz',
@@ -558,6 +695,29 @@ void quick_sort(int *a, int lo, int hi) {
         { place: 'At home', md: 'Sorting a big pile of clothes: first by "mine" and "not mine", then each pile alone.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Partition',
+          ask: 'Partition 8 2 7 1 5 around the last value.',
+          work: ['8 stays. 2 goes into the zone: 2 8 7 1 5.', '7 stays. 1 goes into the zone: 2 1 7 8 5.', 'The pivot changes places with 7.'],
+          answer: '2 1 5 8 7',
+        },
+        {
+          title: 'Who was the pivot?',
+          ask: 'After one partition the array is 2 1 4 3 6 8 7. Which value was the pivot?',
+          work: ['All left of it are smaller, all right of it larger.', '6: left 2 1 4 3, right 8 7. That fits.', 'For 4 the 3 on its right is wrong. No other value fits.'],
+          answer: '6',
+        },
+        {
+          title: 'Good luck',
+          ask: '7 values, and each pivot lands in the middle. How many comparisons?',
+          work: ['First round: 6 comparisons. Two sides of 3 remain.', 'Each side needs 2 more. Then only single values are left.'],
+          answer: '6 + 2 + 2 = 10, not 21',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-qs-partition', 'sa-q-qs-final', 'sa-q-qs-inplace', 'sa-q-qs-stable', 'sa-q-qs-hoare-pivot', 'sa-q-qs-compare'] },
   ],
 }
@@ -566,7 +726,7 @@ export const pivots: Page = {
   id: 'pivots',
   title: 'Choosing the pivot',
   summary: 'A bad pivot makes quick sort O(n²). Random or median-of-three pivots avoid it, and a three-way partition handles many equal values.',
-  minutes: 14,
+  minutes: 18,
   blocks: [
     {
       t: 'md',
@@ -585,6 +745,17 @@ export const pivots: Page = {
         { term: 'Balanced split', md: 'Both sides have about the same size, so the pieces shrink quickly.' },
         { term: 'Median', md: 'The middle value once everything is in order.' },
         { term: 'Median of three', md: 'The middle one of the first, the middle and the last value: a cheap guess at the median.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-divider', caption: 'A pile that is already in order. Compare the bigger side for each possible divider.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes quick sort slow?', md: 'A split in which one side is nearly empty. Then the problem hardly shrinks.' },
+        { ask: 'Must the split be perfect?', md: 'No. Even 1 : 3 leaves only a few more rounds than 1 : 1.' },
+        { ask: 'How many values are good enough as pivots?', md: 'About **half** of all: those that are neither very small nor very large.' },
+        { ask: 'Why not always take the same place?', md: 'Because real data is often sorted already, and somebody could build a bad input on purpose.' },
+        { ask: 'So what is the method?', md: 'Take a **random pivot**, or the median of three.' },
       ],
     },
     {
@@ -626,6 +797,16 @@ export const pivots: Page = {
       points: ['never take the first or last value blindly', 'median of three fixes sorted input', 'recurse on the smaller side first: O(log n) stack'],
     },
     {
+      t: 'steps',
+      title: 'One more: what if all values are equal, 5 5 5 5?',
+      items: [
+        { title: 'Two zones', md: '"At most 5" takes every value. So one side gets all, the other nothing.' },
+        { title: 'Next round', md: 'Again only one value is finished. The worst case, though **nothing had to be sorted**.' },
+        { title: 'Three zones', md: 'Smaller, **equal**, larger. All four values land in the middle.' },
+        { title: 'Result', md: 'The middle zone is final at once. One round, and finished.' },
+      ],
+    },
+    {
       t: 'md',
       md: `One more trap: **many equal values**. With all values equal, Lomuto puts every one of them on the left, and quick sort is O(n²) again. The fix is a **three-way partition** (the Dutch national flag): a "<" zone, an "=" zone and a ">" zone. The "=" zone is final at once, and only the other two are sorted further.`,
     },
@@ -652,6 +833,29 @@ export const pivots: Page = {
       items: [
         { place: 'Safe libraries', md: 'C++ switches to heapsort when the splits stay bad, so one unlucky input cannot freeze a program.' },
         { place: 'Many equal keys', md: 'Sorting a million people by country gives long runs of ties. The three-way split handles them in one go.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Median of three',
+          ask: 'Which pivot does "median of first, middle, last" choose in 4 9 2 7 5?',
+          work: ['First 4, middle 2, last 5.', 'In order: 2 4 5.'],
+          answer: '4',
+        },
+        {
+          title: 'Price of bad luck',
+          ask: '1,000 sorted values, always the last as pivot. How many comparisons?',
+          work: ['999 + 998 + … + 1 = 1,000 × 999 / 2.', 'With good splits it would be about 10 × 1,000.'],
+          answer: '499,500 instead of about 10,000',
+        },
+        {
+          title: 'How likely is a good one?',
+          ask: '100 different values. How likely does a random pivot leave at most 75 on each side?',
+          work: ['Bad are the 24 smallest and the 24 largest: they leave 76 or more on one side.', '100 − 48 = 52 are good.'],
+          answer: '52 of 100, about one in two',
+        },
       ],
     },
     { t: 'check', ids: ['sa-q-pv-sorted', 'sa-q-pv-random', 'sa-q-pv-median3', 'sa-q-pv-equal', 'sa-q-pv-split', 'sa-q-pv-stack'] },

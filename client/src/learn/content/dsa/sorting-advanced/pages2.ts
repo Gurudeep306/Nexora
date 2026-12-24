@@ -6,7 +6,7 @@ export const quickselect: Page = {
   id: 'quickselect',
   title: 'Quickselect: the k-th smallest in O(n)',
   summary: 'Partition once, then keep only the side that holds position k. On average the work halves each step, so finding the k-th smallest costs O(n), not O(n log n).',
-  minutes: 12,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
@@ -24,6 +24,17 @@ export const quickselect: Page = {
       items: [
         { term: 'k-th smallest', md: 'The value at position k of the sorted array. This lesson counts k from 0 in code.' },
         { term: 'Discard', md: 'Leave a part alone for good, because the answer cannot be there.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-income', caption: 'Seven incomes. After each question, some people go home, and nobody is ever sorted.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I need?', md: 'One value at one place. The order of the others is wasted work.' },
+        { ask: 'What does one partition tell me?', md: 'How many values are smaller than the pivot. So I know the pivot\'s place in the sorted order.' },
+        { ask: 'What if it is not the place I want?', md: 'Then I know on which **side** the answer lies.' },
+        { ask: 'What about the other side?', md: 'It can never hold the answer. Never touch it again.' },
+        { ask: 'So what is the method?', md: 'Partition, keep one side, repeat. This is **quickselect**.' },
       ],
     },
     {
@@ -46,6 +57,16 @@ export const quickselect: Page = {
       t: 'idea',
       md: 'Quick sort recurses into **both** sides; quickselect into **one**. With a random pivot the parts shrink geometrically: n + n/2 + n/4 + … ≈ 2n.',
       points: ['average O(n), worst O(n²)', 'k is a 0-based index into the sorted order', 'the array is rearranged, not sorted'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: the third smallest of 7 10 4 3 20 15 (index 2)',
+      items: [
+        { title: 'Around 15', md: '7 10 4 3 **15** 20. The pivot is at index 4. We want 2, so keep the left side.' },
+        { title: 'Around 3', md: '**3** 10 4 7. The pivot is at index 0. We want 2, so keep the right side: 10 4 7.' },
+        { title: 'Around 7', md: '4 **7** 10. The 7 is at index 2 of the whole array.' },
+        { title: 'Answer', md: '**7**. We looked at 5, then 3, then 2 values.' },
+      ],
     },
     {
       t: 'code',
@@ -120,6 +141,29 @@ export const quickselect: Page = {
         { place: 'C++ nth_element', md: 'The library function for exactly this job, built on quickselect.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Turn the question round',
+          ask: 'You want the third largest of 10 values. Which index in ascending order is it?',
+          work: ['The largest has index 9, the second largest 8.', 'The third largest has 10 − 3.'],
+          answer: 'Index 7',
+        },
+        {
+          title: 'Which side?',
+          ask: 'The pivot lands at index 6. You want index 9. Which part do you keep, and which index do you look for?',
+          work: ['9 is larger than 6, so keep the right side.', 'Indexes count in the whole array, so nothing is subtracted.'],
+          answer: 'The right side, still index 9',
+        },
+        {
+          title: 'How much work?',
+          ask: '1,000 values, and each pivot halves the rest. How many looks?',
+          work: ['1,000 + 500 + 250 + 125 + …', 'The sum stays below 2 × 1,000.'],
+          answer: 'Under 2,000, though sorting takes about 10,000',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-sel-largest', 'sa-q-sel-avg', 'sa-q-sel-worst', 'sa-q-sel-after', 'sa-q-sel-heap'] },
   ],
 }
@@ -128,7 +172,7 @@ export const countingSort: Page = {
   id: 'counting-sort',
   title: 'Counting sort',
   summary: 'When values are small whole numbers, count each one, turn the counts into positions with a running sum, and place every value. O(n + k) with no comparisons, and stable.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -148,6 +192,17 @@ export const countingSort: Page = {
         { term: 'cnt[v]', md: 'How many times the value v appears.' },
         { term: 'Running sum', md: 'The total so far, from the Prefix sums chapter. Here it tells where each value\'s block ends.' },
         { term: 'Slot', md: 'A position in the output array.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-stars', caption: 'Nine reviews and five trays. Two short walks and no comparison.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a comparison tell me here?', md: 'Very little. Thousands of sheets have the same mark.' },
+        { ask: 'What do I know about a mark before I compare it?', md: 'Its place. 0 comes before 1, and 1 before 2, whatever the other sheets are.' },
+        { ask: 'What must I remember?', md: 'For each possible mark, how many there are.' },
+        { ask: 'When is this a bad idea?', md: 'When there are far more possible values than sheets. Then most trays stay empty.' },
+        { ask: 'So what is the method?', md: 'Count each value, then write them out in order. This is **counting sort**.' },
       ],
     },
     {
@@ -181,6 +236,16 @@ export const countingSort: Page = {
       t: 'idea',
       md: 'Counting sort costs **O(n + k)** for values 0 to k. It beats n log n when k is about n or smaller, and it is **stable** because the last copy of each value is placed into the last free slot for it.',
       points: ['time and memory O(n + k)', 'right-to-left placement keeps ties in order', 'useless when k is huge, like values up to 10⁹'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: negative values, −2 1 −2 0',
+      items: [
+        { title: 'Problem', md: 'There is no tray with the number −2.' },
+        { title: 'Shift', md: 'Add 2 to every value: 0 3 0 2. The smallest is now 0.' },
+        { title: 'Count', md: 'Trays 0 to 3 hold 2, 0, 1, 1.' },
+        { title: 'Collect and shift back', md: '0 0 2 3, minus 2: **−2 −2 0 1**.' },
+      ],
     },
     {
       t: 'code',
@@ -236,6 +301,29 @@ export const countingSort: Page = {
         { place: 'Radix sort', md: 'The next lesson uses counting sort as its engine.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Tally',
+          ask: 'Sort 3 1 3 0 by counting.',
+          work: ['Trays 0 to 3 hold 1, 1, 0, 2.', 'Write 0 once, 1 once, 2 never, 3 twice.'],
+          answer: '0 1 3 3',
+        },
+        {
+          title: 'Letters',
+          ask: 'Sort the letters of "banana".',
+          work: ['a 3, b 1, n 2.', 'Collect in order of the alphabet.'],
+          answer: 'aaabnn',
+        },
+        {
+          title: 'Suitable or not?',
+          ask: '1,000 numbers between 0 and one billion. Counting sort?',
+          work: ['It needs one billion trays for 1,000 numbers.', 'Merge sort needs about 10,000 comparisons.'],
+          answer: 'No, take merge sort or radix sort',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-cnt-when', 'sa-q-cnt-cost', 'sa-q-cnt-stable', 'sa-q-cnt-neg', 'sa-q-cnt-fill'] },
   ],
 }
@@ -244,7 +332,7 @@ export const radixSort: Page = {
   id: 'radix-sort',
   title: 'Radix sort',
   summary: 'Sort by the last digit, then the one before it, and so on, each time with a stable counting sort. Fixed-width numbers sort in linear time.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -263,6 +351,17 @@ export const radixSort: Page = {
         { term: 'Ones, tens, hundreds', md: 'The last digit of a number, the one before it, and the one before that.' },
         { term: 'Pass', md: 'One complete round of counting sort, using one digit.' },
         { term: 'Base', md: 'How many different digits there are: 10 for us, often 256 in a computer.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-birthdays', caption: 'Six birthdays. Follow the three cards from March through both passes.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why are the trays too many?', md: 'Because I use the whole number as one key.' },
+        { ask: 'Can I cut the key into small pieces?', md: 'Yes, into digits. Each needs only ten trays.' },
+        { ask: 'Which digit first?', md: 'The **last** pass wins. So the most important digit must come last, and the ones digit first.' },
+        { ask: 'What keeps the earlier work alive?', md: 'Ties must not be disturbed. So each pass must be stable.' },
+        { ask: 'So what is the method?', md: 'One stable counting sort for each digit, from right to left. This is **radix sort**.' },
       ],
     },
     {
@@ -294,6 +393,16 @@ export const radixSort: Page = {
       points: ['every pass must be stable', '32-bit integers: 4 passes of base 256', 'also sorts fixed-length strings'],
     },
     {
+      t: 'steps',
+      title: 'One more: different lengths, 7 105 34',
+      items: [
+        { title: 'Fill up with zeros', md: '007, 105, 034.' },
+        { title: 'Ones digit', md: '4, 5, 7: 034 105 007.' },
+        { title: 'Tens digit', md: '105 and 007 both have 0, a tie, so 105 stays first: 105 007 034.' },
+        { title: 'Hundreds digit', md: '007 and 034 have 0, and 105 has 1: **7 34 105**.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Not always faster',
@@ -319,6 +428,29 @@ For strings of equal length, the "digits" are the characters, sorted from the la
         { place: 'Suffix arrays', md: 'The index behind some text searches is built with radix passes.' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two passes',
+          ask: 'Sort 32 13 12 31 digit by digit.',
+          work: ['Ones: 31 | 32 12 | 13.', 'Tens: 12 13 | 31 32.'],
+          answer: '12 13 31 32',
+        },
+        {
+          title: 'Words',
+          ask: 'Sort cab, abc, bca letter by letter from the right.',
+          work: ['Last letter: bca, cab, abc.', 'Middle letter: cab, abc, bca.', 'First letter: abc, bca, cab.'],
+          answer: 'abc, bca, cab',
+        },
+        {
+          title: 'Fewer passes',
+          ask: 'Phone numbers have 10 digits. How many passes with 10 trays, and with 100 trays?',
+          work: ['10 trays take one digit per pass.', '100 trays take two digits per pass.'],
+          answer: '10 passes, or 5',
+        },
+      ],
+    },
     { t: 'check', ids: ['sa-q-rad-passes', 'sa-q-rad-stable', 'sa-q-rad-order', 'sa-q-rad-cost'] },
   ],
 }
@@ -327,7 +459,7 @@ export const lowerBound: Page = {
   id: 'lower-bound',
   title: 'Why no comparison sort beats n log n',
   summary: 'A sort that only compares values is a binary tree of questions with n! leaves. Its height, the worst-case number of comparisons, is at least log₂(n!) ≈ n log₂ n.',
-  minutes: 13,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -347,6 +479,17 @@ export const lowerBound: Page = {
         { term: 'Decision tree', md: 'A drawing of all questions. Each answer leads to the next question, and each end is one finished order.' },
         { term: 'Leaf', md: 'An end of the tree, where the answer is known.' },
         { term: 'Lower bound', md: 'Proof that no method of this kind can need less.' },
+      ],
+    },
+    { t: 'viz', algo: 'sa-race', caption: 'Three runners. Each question crosses out some of the six results.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a sorting program really find out?', md: 'Which of the possible orders the input has.' },
+        { ask: 'How many orders are there?', md: 'n × (n − 1) × … × 1, written n!. For 10 values already 36 lakh.' },
+        { ask: 'What does one comparison do?', md: 'It splits the orders that are still possible into two groups. In the worst case the **larger** group is left.' },
+        { ask: 'How often must I halve?', md: 'Until one is left: log₂(n!) times, which is about n log₂ n.' },
+        { ask: 'So what have we shown?', md: 'No sort that only compares can beat n log n. This argument is called the **decision tree** bound.' },
       ],
     },
     {
@@ -385,6 +528,16 @@ export const lowerBound: Page = {
       points: ['3 values: at least 3 comparisons', 'the bound is for the worst case', 'counting and radix sort do not compare, so it does not apply'],
     },
     {
+      t: 'steps',
+      title: 'One more: four values',
+      items: [
+        { title: 'How many orders?', md: '4 × 3 × 2 × 1 = **24**.' },
+        { title: 'Four questions', md: 'They separate at most 2 × 2 × 2 × 2 = 16 cases. Too few.' },
+        { title: 'Five questions', md: 'At most 32 cases. That could be enough, so the limit is **5**.' },
+        { title: 'Does a real sort reach it?', md: 'Merge sort: 1 + 1 for the pairs, and at most 3 to join them. Together **5**. Nobody can do better.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'interview',
       title: 'The same argument elsewhere',
@@ -396,6 +549,29 @@ export const lowerBound: Page = {
         { place: 'Twenty questions', md: 'Twenty yes-or-no answers separate about 10 lakh things, and no more. It is the same limit.' },
         { place: 'Compression', md: 'No program can shrink every file, by the same kind of counting.' },
         { place: 'Planning', md: 'Knowing the limit tells you to stop looking for a faster comparison sort, and to use the values themselves.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Guess a number',
+          ask: 'A number from 1 to 100. How many yes-or-no questions are needed in the worst case?',
+          work: ['6 questions separate 64 cases, which is too few.', '7 separate 128.'],
+          answer: '7',
+        },
+        {
+          title: 'Six values',
+          ask: 'At least how many comparisons to sort 6 values?',
+          work: ['6! = 720 orders.', '2⁹ = 512 is too few, and 2¹⁰ = 1,024 is enough.'],
+          answer: 'At least 10',
+        },
+        {
+          title: 'A limit can be too low',
+          ask: 'Finding the largest of 8 values has 8 possible results. Are 3 comparisons enough?',
+          work: ['Counting says at least 3.', 'But everyone except the largest must lose once, and each comparison has one loser.'],
+          answer: 'No, it takes 7. Counting gives a lower limit, not always the true price',
+        },
       ],
     },
     { t: 'check', ids: ['sa-q-lb-leaves', 'sa-q-lb-four', 'sa-q-lb-escape', 'sa-q-lb-bits', 'sa-q-lb-merge'] },
