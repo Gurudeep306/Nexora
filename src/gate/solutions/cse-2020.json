@@ -3284,6 +3284,7 @@
           "reason": "I is misaligned and IV is outside the ISP space."
         }
       ],
+      "shortcut": "/21 has the step 8. 84 leaves a rest, so I is out. 144 is 128 or more, outside a /17 that starts at 0, so IV is out. Left: II and III, option (B).\n\n- **Works when:** the block sizes are equal and large enough.\n- **Fails when:** one option is smaller. A /22 from 64 starts well, but has only 1022 hosts for 1500 computers.",
       "pitfalls": [
         "A block like 84.0/21 would have host bits set in its network address — it is not a legal prefix."
       ],

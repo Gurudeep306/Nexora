@@ -1406,7 +1406,8 @@
       "pitfalls": [
         "Treating routers as data-link devices (switches) that never reach the network layer."
       ],
-      "verification": "Each of the 3 links has a sender and a receiver data link layer: 3 × 2 = 6. The network layer runs once in each of the 4 nodes."
+      "verification": "Each of the 3 links has a sender and a receiver data link layer: 3 × 2 = 6. The network layer runs once in each of the 4 nodes.",
+      "shortcut": "With $r$ routers: network $= r + 2$, data link $= 2(r + 1)$. Here $r = 2$ gives $4$ and $6$: (C).\n\n- **Works when:** every machine on the way is a router or one of the two hosts.\n- **Fails when:** switches stand on the way. They add links but no network layer: network stays $r + 2$, data link is $2 \\times$ links."
     },
     "cse-2013-cs-15": {
       "approach": "Definition: an index is clustered when the order of data records on disk matches (or is close to) the order of the index entries on the search key.",

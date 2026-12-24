@@ -8,17 +8,19 @@ import { layout as bits } from './bits.ts'
 import { layout as formula } from './formula.ts'
 import { layout as header } from './header.ts'
 import type { Item, Layout, Placed, Pt } from './item.ts'
+import { layout as lanes } from './lanes.ts'
 import { layout as numbers } from './line.ts'
 import { layout as map, problems as mapProblems } from './map.ts'
 import { layout as plot } from './plot.ts'
 import { layout as ruler, rulerProblems } from './ruler.ts'
+import { layout as states, stateProblems } from './states.ts'
 import { layout as table } from './table.ts'
 import { layout as time } from './time.ts'
 import { layout as unit } from './unit.ts'
 
-const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
 /** What is wrong with one step of a panel, by kind. */
-const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems }
+const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems }
 
 const TITLE = 24
 const BELOW = 26

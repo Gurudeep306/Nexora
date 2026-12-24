@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/cut",
+  "title": "Total length, MF and offset",
+  "data": {
+    "sizes": [
+      "2420 820"
+    ]
+  }
+}

@@ -1685,7 +1685,8 @@
           "reason": "TCP congestion control (slow start, AIMD) is unrelated."
         }
       ],
-      "verification": "Standard textbook association (Tanenbaum, Kurose)."
+      "verification": "Standard textbook association (Tanenbaum, Kurose).",
+      "shortcut": "Counting needs hearsay: a number built on a neighbour's number, which was built on yours. Only distance vector works like that. Link state routers work from the links themselves.\n\n- **Works when:** the options name whole families of routing.\n- **Fails when:** BGP is an option. It listens to neighbours too, but each route carries its whole path, so a router sees itself in it."
     },
     "it-2005-cs-30": {
       "approach": "Both GET and POST can carry form fields to the server; the question explicitly removes security from consideration, so neither method is ruled out.",
@@ -5043,6 +5044,7 @@
       "verification": "With b₁ = b₂ = 0 the expression gives p₁ + p₂ = 1, as it should."
     },
     "it-2005-cs-75": {
+      "shortcut": "Turn it round: how long may a cycle last? 100 bits at $\\frac{2}{3}$ bit in a microsecond need 150 µs. A slot is $10 + 5 = 15$ µs. So $\\frac{150}{15} = 10$ stations.\n\n- **Works when:** each station has one slot in a cycle.\n- **Fails when:** a slot is only the burst. The words “plus the end-to-end propagation delay” add the 5 µs, and without them the answer would be 15.",
       "approach": "One TDM cycle has N slots; each station sends 100 bits per cycle, so its throughput is 100 bits ÷ (N × slot time).",
       "concepts": [
         "TDM",
@@ -5139,6 +5141,7 @@
           "reason": "One /25 and two /26 blocks, all aligned and disjoint — feasible."
         }
       ],
+      "shortcut": "A /25 can start only at 0 or 128. (A) and (B) have a /25 at 64, and (C) has a /26 at 224, which is no multiple of 64. Only (D) is left.\n\n- **Works when:** the options are full plans.\n- **Fails when:** all starts are good. Then blocks can still overlap: 0/25 and 64/26 both look right alone.",
       "pitfalls": [
         "Ignoring alignment: a /26 must start at .0, .64, .128 or .192."
       ],
@@ -6005,7 +6008,8 @@
           }
         ],
         "caption": "Router graph (unit costs)"
-      }
+      },
+      "shortcut": "All links cost 1, so a cost is a number of links. Count on the picture. A to D is 2 by B, not 3. C to F is 2 by E, not 3. D to A is 2, not 3. Only the table of B has no such slip: C.\n\n- **Works when:** every link has the same cost.\n- **Fails when:** costs differ. In R1–R3–R2 with $3+2$ against a direct 6, more links are cheaper."
     },
     "it-2005-cs-85-2": {
       "approach": "When A fails, B and C still hear stale routes to A from each other and from D, E, F, so distance-vector suffers count-to-infinity: costs grow by about 1 per update interval and never reach ∞ in 100 intervals.",
@@ -6162,7 +6166,8 @@
           ]
         ],
         "reveal": 0
-      }
+      },
+      "shortcut": "With unit links and the destination gone, each round writes 1 + the smallest number among the neighbours. The smallest old cost is 1, so after $k$ rounds F says $k+1$. After 100 rounds: 101, finite.\n\n- **Works when:** no value stands for infinity, as here, where none is named.\n- **Fails when:** 16 means infinite, as in RIP. Then F says $\\infty$ long before round 100."
     }
   }
 }

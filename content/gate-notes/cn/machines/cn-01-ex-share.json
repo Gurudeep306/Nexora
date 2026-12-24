@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "layers/job",
+  "title": "Who may send now?",
+  "data": {
+    "cases": [
+      {
+        "job": "Take turns on a shared cable",
+        "layer": "link",
+        "why": "Machines on one cable are neighbours. The lower half of the data link layer, medium access control, decides who sends."
+      }
+    ]
+  }
+}

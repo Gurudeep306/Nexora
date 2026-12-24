@@ -254,3 +254,58 @@ def checksum(data):
     while s >> 16:
         s = (s & 0xFFFF) + (s >> 16)
     return s ^ 0xFFFF
+
+
+# Selective acknowledgement (RFC 2018): which stretches behind the hole have arrived
+def sack_blocks(first, arrivals, room=3):
+    """Byte by byte: the blocks in one SACK option, the one that holds the newest segment first."""
+    have, last_told, now = set(), {}, 0
+    for seq, size in arrivals:
+        now += 1
+        have.update(range(seq, seq + size))
+        ack = first
+        while ack in have:
+            ack += 1
+        blocks, start = [], None
+        for b in range(ack, max(have) + 2):
+            if b in have and start is None:
+                start = b
+            if b not in have and start is not None:
+                blocks.append((start, b))
+                start = None
+        # A block that was told or grew keeps the best rank any of its bytes had.
+        newest = [b for b in blocks if b[0] <= seq < b[1]]
+        rest = sorted((b for b in blocks if b not in newest), key=lambda b: (min((last_told[x] for x in range(*b) if x in last_told), default=10**9), b[0]))
+        order = newest + rest
+        last_told = {b[0]: i for i, b in enumerate(order)}
+    return [list(b) for b in order[:room]]
+
+
+# Tiny segments: Nagle at the sender, Clark at the receiver
+def nagle(writes, mss, rtt, on=True):
+    """Millisecond by millisecond: [time, bytes] of every segment."""
+    out, waiting, clear, t = [], 0, -1, 0
+    left = sorted(writes)
+    while left or waiting:
+        while left and left[0][0] == t:
+            waiting += left.pop(0)[1]
+            while waiting >= mss or (waiting and (not on or t >= clear)):
+                n = min(mss, waiting)
+                out.append([t, n])
+                waiting, clear = waiting - n, t + rtt
+        if waiting and t >= clear:
+            out.append([t, waiting])
+            waiting, clear = 0, t + rtt
+        t += 1
+    return out
+
+
+def silly(buffer, mss, read, reads, clark):
+    out, free = [], 0
+    for _ in range(reads):
+        free = min(buffer, free + read)
+        if clark and free < mss and 2 * free < buffer:
+            continue
+        out += [mss] * (free // mss) + ([free % mss] if free % mss else [])
+        free = 0
+    return out

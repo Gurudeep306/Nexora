@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "routing/dijkstra",
+ "title": "Plan on the map",
+ "hint": "The cheapest open router is settled in each step.",
+ "wide": true,
+ "data": {
+  "world": true,
+  "from": "Home",
+  "ask": "How does the map become a table?",
+  "can": "You can now build a forwarding table from a map."
+ }
+}

@@ -39,16 +39,17 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 3 | Flow control on a link | `03-flow-control` | Topic 2 | 4 | 14 | 25 | 8 |
 | 4 | Medium access | `04-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
 | 5 | Ethernet and switches | `05-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
-| 6 | IP addressing | `06-ip-addressing` | Topic 4 | 4 | 13 | 29 | 10 |
+| 6 | IP addressing | `06-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
 | 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 19 | 34 | 18 |
-| 8 | Routing | `08-routing` | Topic 5 | 5 | 13 | 16 | 5 |
+| 8 | Routing | `08-routing` | Topic 5 | 7 | 17 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
 | 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
 | 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total** | | | **64** | **200** | **262** | **88** |
+| 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
+| | **Total** | | | **72** | **224** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -473,6 +474,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
+| How an address is made | 32 bits are cut into four octets; the places with a 1 are added; and back again | — |
 | Classes and how many networks | The first bits decide the class; the free bits left over are counted | `cse-2012-cs-23` |
 | Special addresses | An address falls through the tests: this host, loopback, private, network, broadcast | — |
 | Unique numbers from addresses | A 50-bit number is built from an address and a counter that runs over | `cse-2014-3-cs-27` |
@@ -522,6 +524,23 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 |---|---|---|
 | Which interface? | The address is laid over each row; matching bits light, and the longest survives | `cse-2004-cs-55` `it-2006-cs-63` `cse-2014-3-cs-26` `cse-2015-2-cs-41` **`cse-2023-cs-55`** **`cse-2025-1-cs-30`** |
 | How many addresses go this way? | Prefixes as nested blocks; what is cut out of the larger one is counted | **`cse-2024-1-cs-48`** |
+
+### cn-06-05-address-assignment · How an address is given out
+
+- Scope: GATE 2027
+- Goal: Size a block for a need, follow it from the registry to a subnet, and set up one device by hand or by DHCP.
+- Needs first: cidr
+- `pyq_topics`: cn/ip
+- Traps: Router ports need addresses too; the gateway must lie in the host's own network.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| How large must the block be? | The need goes against class C, class B and the power of two that fits; the unused part is counted | — |
+| Who fixes which bits? | IANA, registry, provider, organisation and host fix the 32 bits from the front to the back | — |
+| How one device gets its address | Four values by hand or by DHCP on the home network; one wrong value and what stops working | — |
+
+The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that can send.
 
 ## Chapter 7: Inside an IP packet
 
@@ -630,38 +649,66 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 ## Chapter 8: Routing
 
-### cn-08-01-shortest-paths · Graphs, flooding and shortest paths
+Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
+
+### cn-08-01-forwarding-and-routing · Forwarding and routing
 
 - Scope: GATE 2027
-- Goal: Turn a network into a graph, flood it, and find all shortest paths from one node.
+- Goal: Say who fills a table and who reads it, and follow a packet hop by hop.
 - Needs first: forwarding
 - `pyq_topics`: cn/routing
-- Traps: Flooding needs a way to stop: a hop limit or sequence numbers.
-- PYQs: 1
+- Traps: An entry names the next router, not the way; a router can forward without any routing protocol.
+- PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which algorithm belongs to which protocol? | The same network solved twice: with the whole map, and with the neighbours' word only | **`cse-2025-2-cs-7`** |
-| Dijkstra by hand | The settled set grows; each row of the table is one node added; the reader's own network | — |
-| How far does a flood go? | Copies multiply over the links; the hop limit or a memory of what was seen stops them | — |
+| Who does what: routing or forwarding? | A packet crosses the network; at each router only the table of that router is open | — |
+| Follow the packet through the tables | The packet does what typed tables say, and circles when three of them point in a ring | — |
 
-### cn-08-02-distance-vector · Distance vector routing
+### cn-08-02-shortest-paths · Shortest paths
 
 - Scope: GATE 2027
-- Goal: Run any round of the algorithm by hand.
+- Goal: Run Dijkstra, turn the tree into a table, and find the links that carry nothing.
+- Needs first: forwarding-and-routing
+- `pyq_topics`: cn/routing
+- Traps: A final router is never changed again; a link is unused when its own ends have a cheaper way.
+- PYQs: 2
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Dijkstra by hand | The settled set grows; each row of the table is one router; the reader's own network | — |
+| Which links are never used? | Each link is held against the best way around it; what loses goes dark; the costs change | `cse-2010-cs-54` `cse-2010-cs-55` |
+
+### cn-08-03-flooding · Flooding
+
+- Scope: GATE 2027
+- Goal: Count the copies of a flood, with a memory and with a hop limit.
 - Needs first: shortest-paths
 - `pyq_topics`: cn/routing
-- Traps: Use the neighbour's old vector in a synchronous round; add the cost to the neighbour, not the old cost of the route.
-- PYQs: 6
+- Traps: Flooding needs a way to stop: a hop limit or sequence numbers.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| How many copies, if everyone sends once? | Copies are counted where they leave the routers: 2E − N + 1 grows out of the picture | — |
+| How far does a hop limit let it go? | Copies multiply hop by hop until the limit; the memory of old packets is switched on and off | — |
+
+### cn-08-04-distance-vector · Distance vector routing
+
+- Scope: GATE 2027
+- Goal: Run any update and any round of the algorithm by hand.
+- Needs first: shortest-paths
+- `pyq_topics`: cn/routing
+- Traps: Use the neighbour's old vector in a synchronous round; add the cost to the neighbour; the router's own old table plays no part.
+- PYQs: 4
 
 | Category | The animation | PYQs |
 |---|---|---|
 | One update from the neighbours | The neighbours' vectors arrive, the cost of each link is added, the smallest of each row wins | `it-2007-cs-60` **`cse-2021-2-cs-45`** |
 | Round after round | Vectors cross all links at once; after k rounds every path of k + 1 links is known | `it-2005-cs-85-1` |
-| Which links are never used? | The shortest paths light up; what stays dark is counted; the weights change | `cse-2010-cs-54` `cse-2010-cs-55` |
 | A link gets cheaper | Good news runs through the network, one hop in each round | `cse-2011-cs-52` |
 
-### cn-08-03-count-to-infinity · Counting to infinity
+### cn-08-05-count-to-infinity · Counting to infinity
 
 - Scope: GATE 2027
 - Goal: Follow the count after a failure, and say what split horizon repairs.
@@ -673,23 +720,24 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | Category | The animation | PYQs |
 |---|---|---|
 | Bad news travels slowly | A link fails; two routers believe each other and count up together | `it-2005-cs-29` `it-2005-cs-85-2` `cse-2011-cs-53` |
-| Who speaks first? | The loop appears or not, depending on whose update comes first; split horizon closes the case | **`cse-2022-cs-47`** |
+| Who speaks first? | The loop appears or not, depending on whose update comes first | **`cse-2022-cs-47`** |
+| What does split horizon cure? | The same break under three rules: a line is cured, a triangle still counts | — |
 
-### cn-08-04-link-state · Link state routing
+### cn-08-06-link-state · Link state routing
 
 - Scope: GATE 2027
 - Goal: Build the map from the packets, run Dijkstra, and compare with distance vector.
-- Needs first: distance-vector
+- Needs first: distance-vector, flooding
 - `pyq_topics`: cn/routing
-- Traps: Every node runs the algorithm on its own copy.
-- PYQs: 2
+- Traps: Every router runs the algorithm on its own copy; a link state packet holds only the router's own links.
+- PYQs: 3
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Link state or distance vector? | The same change in the same network under both: messages, work and time are counted | `it-2008-it-67` `cse-2014-1-cs-23` |
 | From packets to forwarding table | Link state packets flood, the map fits together, the tree gives the first hops | — |
+| Link state or distance vector? | The same break in the same network under both; after each hop the routers that are right are counted | `it-2008-it-67` `cse-2014-1-cs-23` **`cse-2025-2-cs-7`** |
 
-### cn-08-05-routing-protocols · RIP, OSPF and BGP
+### cn-08-07-routing-protocols · RIP, OSPF and BGP
 
 - Scope: GATE support
 - Goal: Name the algorithm, the carrier and the area of each protocol.
@@ -700,7 +748,8 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which protocol is it? | Two autonomous systems: OSPF or RIP inside, BGP between, each packet opened to its carrier | `cse-2014-2-cs-23` **`cse-2017-2-cs-9`** **`cse-2023-cs-15`** |
+| Which protocol is it? | A message of each protocol is opened from outside, down to what it carries | `cse-2014-2-cs-23` **`cse-2017-2-cs-9`** **`cse-2023-cs-15`** |
+| Between networks: the path in BGP | An address block is announced from network to network; the path grows, and a loop is refused | — |
 | Why routing is split into levels | A flat table with every network shrinks as areas and autonomous systems close up into one row each | — |
 
 ## Chapter 9: TCP and UDP

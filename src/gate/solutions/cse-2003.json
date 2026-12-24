@@ -5848,6 +5848,7 @@
           "reason": "Correct: both reduce to network 128.8.1.0."
         }
       ],
+      "shortcut": "31 = 0001 1111 keeps only the last five bits of the third octet, so compare the rests by 32. 129 and 161 both leave 1. In (B) 28 and 29 differ; in (A) and (C) the second octet differs already. Option (D).\n\n- **Works when:** the mask is taken as printed, with a hole.\n- **Fails when:** the mask is a normal one, such as 255.255.224.0. Then the whole quotient counts, not the rest: 129 and 161 would be on two networks.",
       "verification": "Recomputed 129 & 31 = 129 − 128 = 1 and 161 & 31 = 161 − 160 = 1."
     },
     "cse-2003-cs-83": {

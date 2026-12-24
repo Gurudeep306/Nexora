@@ -4154,6 +4154,7 @@
           "reason": "117 = 0111 0101 lies in .96–.127, not .64–.95."
         }
       ],
+      "shortcut": "The /27 from 64 ends at 95, and 117 is behind it. The /24 of 144.16.68 holds it: eth2, option (C).\n\n- **Works when:** the longest rows are tested first.\n- **Fails when:** the address ends with 90. Then eth3 is right.",
       "pitfalls": [
         "Assuming the most specific-looking entry (eth3) matches without masking."
       ],
@@ -4363,7 +4364,7 @@
           "reason": "15 x 10 = 150 Mbps peak overflows the unbuffered link; 22 is below the average-rate limit of 30."
         }
       ],
-      "shortcut": "$S_1 = C/\\text{peak}$, $S_2 = C/\\text{average}$, and average $= \\text{peak} \\times \\frac{\\text{on}}{\\text{on}+\\text{off}}$.",
+      "shortcut": "No buffer: count **peaks**, $100/10 = 10$. Large buffer: count **averages**. On : off $= 1 : 2$ means on one third of the time, so three times as many: $30$. (A).\n\n- **Works when:** the buffer is large enough for one whole burst.\n- **Fails when:** $1:2$ is read as one half. The ratio is on to **off**, so the share is $1/(1 + 2)$.",
       "pitfalls": [
         "Duty cycle here is on:off = 1:2, so the on-fraction is 1/3, not 1/2."
       ],
@@ -4524,6 +4525,7 @@
           "reason": "Correct: the host bits are all 1 for each of the three masks."
         }
       ],
+      "shortcut": "Add 1: 144.16.96.0. $96 = 3 \\times 32$, so 5 + 8 = 13 zeros stand at the end, and /19 is the shortest prefix. /20 and /21 fit too. Option (D).\n\n- **Works when:** you look for all masks that are possible.\n- **Fails when:** the network address is given as well. 144.16.64.0 with this broadcast address leaves only 255.255.224.0.",
       "pitfalls": [
         "A broadcast address only tells you the host bits are all ones; the trailing ones in 95 fit several prefix lengths."
       ],

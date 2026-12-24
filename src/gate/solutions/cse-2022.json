@@ -1350,6 +1350,7 @@
           "reason": "Overcounts; there are only six distinct links inside."
         }
       ],
+      "shortcut": "Count each segment with its switch or bus once, then every cable between two routers or from a router to a single machine, but only on the inside of the firewall. That gives 6: option (C).\n\n- **Works when:** the drawing shows every cable.\n- **Fails when:** the cable to the Internet is counted too. It is not **inside** the network and would give one too many.",
       "pitfalls": [
         "Counting the To-Internet link, which is outside the enterprise network."
       ],
@@ -3487,6 +3488,7 @@
           "reason": "Correct: 12.20.168.0/22 covers 168–171 (the 168.0/23 and 170.0/23 subnets)."
         }
       ],
+      "shortcut": "Count in steps of 2 in the third octet: 164 (which covers 166 as well), 168, 170. So 164 to 167 and 168 to 171: 164/22 and 168/22, options (B) and (D).\n\n- **Works when:** the blocks have no holes between them.\n- **Fails when:** you look for one prefix. 164 to 171 has the size of a /21, but 164 is no multiple of 8, so (C) does not exist.",
       "pitfalls": [
         "Choosing one big prefix without checking alignment of the network address."
       ],
@@ -3563,7 +3565,8 @@
       "pitfalls": [
         "Ignoring the race and answering 1 (always loops) or 0."
       ],
-      "verification": "Two independent senders with identical average rates: the first to send is each with probability 1/2."
+      "verification": "Two independent senders with identical average rates: the first to send is each with probability 1/2.",
+      "shortcut": "The loop appears exactly when P's old vector leaves before Q's news. Two senders with the same average rate: each is first with probability $1/2$. Answer 0.5.\n\n- **Works when:** both send at random times with equal rates.\n- **Fails when:** the rates differ. If P sends twice as often, it is first with probability $2/3$."
     },
     "cse-2022-cs-48": {
       "approach": "Edges go only from a larger to a smaller-or-equal vertex, so every tree edge points downward and cycles are impossible. A spanning tree rooted at 5 is fixed by choosing one parent (a larger vertex) for each of 1–4.",
@@ -3632,7 +3635,8 @@
         "Forgetting to convert bytes to bits.",
         "Adding only one of the two delays."
       ],
-      "verification": "The last bit leaves after $T_t$ and arrives $T_p$ later, so $T_t + T_p$."
+      "verification": "The last bit leaves after $T_t$ and arrives $T_p$ later, so $T_t + T_p$.",
+      "shortcut": "Light needs $1$ ms for $300$ km, so $2100$ km take $7$ ms. A byte at $100$ Mbps takes $0.08\\ \\mu$s, so $1000$ bytes take $0.08$ ms. Together $7.08$ ms.\n\n- **Works when:** the speed is $3 \\times 10^8$ m/s, as in air or space.\n- **Fails when:** the link is a cable at $2 \\times 10^8$ m/s. Then $1$ ms covers only $200$ km."
     },
     "cse-2022-cs-50": {
       "approach": "TCP numbers bytes, so the sequence space must cover every byte that can be sent in one MSL.",

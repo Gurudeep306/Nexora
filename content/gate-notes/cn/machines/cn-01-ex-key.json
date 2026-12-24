@@ -1,0 +1,21 @@
+{
+  "kind": "network",
+  "view": "layers/share",
+  "title": "One byte of data",
+  "data": {
+    "data": 1,
+    "headers": [
+      {
+        "name": "TCP",
+        "bytes": 20,
+        "layer": "transport"
+      },
+      {
+        "name": "IP",
+        "bytes": 20,
+        "layer": "network"
+      }
+    ],
+    "fixed": true
+  }
+}

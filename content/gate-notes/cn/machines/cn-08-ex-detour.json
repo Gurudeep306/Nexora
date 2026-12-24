@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "routing/change",
+ "title": "The direct link loses its job",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "X Y 9",
+     "Y Z 1",
+     "X Z 5"
+    ]
+   }
+  ],
+  "to": "X",
+  "link": [
+   "X",
+   "Y"
+  ],
+  "costs": [
+   2
+  ]
+ }
+}

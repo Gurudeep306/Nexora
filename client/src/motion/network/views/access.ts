@@ -1,4 +1,10 @@
-/* The figures of chapter 4, Medium access (docs/ui/network-figures.md). */
+/* The figures of chapter 4, Medium access (docs/ui/network-figures.md). The work is in ../access/. */
 import type { Views } from '../../compiler/view.ts'
+import { againViews } from '../access/again.ts'
+import { airViews } from '../access/air.ts'
+import { alohaViews } from '../access/aloha.ts'
+import { cableViews } from '../access/cable.ts'
+import { shareViews } from '../access/share.ts'
+import { turnViews } from '../access/turns.ts'
 
-export const views: Views = {}
+export const views: Views = { ...shareViews, ...alohaViews, ...cableViews, ...againViews, ...airViews, ...turnViews }

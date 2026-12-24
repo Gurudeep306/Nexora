@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/trace",
+  "title": "A router that says nothing",
+  "data": {
+    "silent": "r1"
+  }
+}
