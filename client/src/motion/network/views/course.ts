@@ -52,7 +52,7 @@ export const views: Views = {
         const p = PLACES[slug(c.id)]
         const lit = (l: Layer) => p.layer === 'all' || p.layer === l
         const segs: Seg[] = UNIT.map((u) => ({ id: u.layer, layer: u.layer, name: u.name, tone: !p.layer ? 'gone' : lit(u.layer) ? (p.layer === 'all' ? undefined : 'now') : 'gone' }))
-        n.step(`${c.n}. ${c.title}`, p.asks, [
+        n.step(c.title, p.asks, [
           world({
             tones: Object.fromEntries(p.at.map((m) => [m, 'now' as const])),
             links: p.links,
