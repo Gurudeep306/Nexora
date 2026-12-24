@@ -6,6 +6,18 @@ import type { Ask } from './content/languages/pack'
 
 export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'pitfall'
 
+/** A sentence (inline Markdown), or one for each language that needs its own; `any` is for the rest. */
+export type Said = string | ({ any?: string } & Partial<Record<PlLang, string>>)
+
+/** One step of a worked example: what happens and why, what the values are after it, and what it prints. */
+export interface WorkedRow {
+  do: Said
+  /** Name → value after this step. */
+  now?: Record<string, string>
+  /** The lines this step prints. */
+  out?: Said
+}
+
 export type Block =
   | { t: 'md'; md: string }
   /**
@@ -72,6 +84,25 @@ export type Block =
   | { t: 'review'; id: string; title: string; make: string; points: { id: string; ask: string }[] }
   /** A way into another stop or a track's chapter, for readers of these languages; hidden until that topic is written. */
   | { t: 'door'; topic: string; langs?: PlLang[]; say: string }
+  /*
+   * The ten steps (docs/languages/PLAN.md §5): what stands around the beats, so that a first-time reader knows why
+   * the idea exists before meeting its syntax. Short points only; every sentence may differ by language (`Said`).
+   */
+  /** Opens the page: an everyday problem, what people did before and what went wrong, the idea in simple words, and every term the page needs. */
+  | { t: 'start'; title: string; scene: Said; /** Owed on a stop's first page. */ before?: Said; trouble?: Said; idea: Said; /** The picture: [icon (ui/pl/icons.ts), everyday thing, its place in the program]. */ like: [icon: string, thing: Said, place: Said][]; /** Where the comparison stops being true, if it could mislead. */ but?: Said; /** [term, meaning], for terms first met here. */ terms?: [Said, Said][] }
+  /** The rule as numbered steps, each with the reason it is there. */
+  | { t: 'recipe'; title: string; steps: [act: Said, why: Said][] }
+  /**
+   * A second example, one step at a time. `algo`: the rows are worked out by that animation from `input`, so they
+   * can't be wrong. `lab`: the rows are written, under a lab the page has already shown, and the lines they print
+   * together are what the lab prints.
+   */
+  | { t: 'worked'; title: string; goal: Said; algo: string; input: Record<string, string> }
+  | { t: 'worked'; title: string; goal: Said; lab: string; rows: WorkedRow[] }
+  /** Where the idea earns its place: [where, what it does there], and when something else is better. */
+  | { t: 'use'; title?: string; good: [where: Said, how: Said][]; avoid: Said[] }
+  /** Before the questions: [mistake, what you then see, what to do instead], then the page in a few points for someone revising. */
+  | { t: 'recap'; mistakes: [wrong: Said, seen: Said, right: Said][]; points: Said[] }
   /** Books and chapters to read alongside (ids from docs/ai-courses/sources/books.json). */
   | { t: 'readmore'; items: { book: string; where: string; why: string }[] }
 

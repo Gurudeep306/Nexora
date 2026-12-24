@@ -7,8 +7,35 @@ const maths: Page = {
   title: 'Rounding, and math.h',
   summary: 'Four ways to a whole number.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Four ways to a whole number',
+      scene: '37 children go on a trip, 20 in each bus. That makes 1.85 buses. Nobody can order 1.85 buses, and 1 is not enough.',
+      before: 'Without choosing, you write `(int)x`, and C drops everything behind the point.',
+      trouble: '1.85 buses become 1, and 17 children stay behind. 0.29 rupees become 28 paise.',
+      idea: 'There are four ways to a whole number: down, up, to the nearest, or just drop what is behind the point. **You** choose.',
+      like: [
+        ['bus', 'Enough buses for all', '`ceil`: up'],
+        ['coins', 'How many full rupees are there?', '`floor`: down'],
+        ['receipt', 'A bill to the nearest rupee', '`round`: the nearest'],
+      ],
+      terms: [
+        ['double', 'A number with a point. Many, such as 0.29, are stored only nearly.'],
+        ['Cast to int', '`(int)x`: only the part before the point stays.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-round', caption: 'Try 2.5, then −0.7.' },
     { t: 'syntax', id: 'maths', title: 'They take a double and give a double' },
+    {
+      t: 'recipe',
+      title: 'How to round, and why',
+      steps: [
+        ['Say in words what should happen to a rest.', 'Buses go up, full boxes go down, prices to the nearest.'],
+        ['Take the function: `ceil`, `floor` or `round`.', 'The name in the code tells the next reader what you meant.'],
+        ['Put it into a whole number at the end.', 'The functions give a double, such as 2.0.'],
+        ['Try a number below 0.', 'Down is −3 for −2.5, dropping gives −2.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'paise',
@@ -21,7 +48,39 @@ const maths: Page = {
         why: '0.29 × 100 comes out as 28.999…, and a cast cuts off all of that.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Above zero, step by step',
+      goal: 'What do the four give for 2.4?',
+      algo: 'pl-c-num-round',
+      input: { x: '2.4' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Pages and buses', 'Items divided by room, rounded up.'],
+        ['Screens', 'A place in the picture must be a whole pixel.'],
+        ['Distances', '`sqrt(dx*dx + dy*dy)`, as in maps and games.'],
+      ],
+      avoid: [
+        'Money: count in whole paise, and there is nothing to round until you divide.',
+        'Whole numbers rounded up: `(n + seats - 1) / seats` needs no double.',
+      ],
+    },
     { t: 'breakit', id: 'abs', title: 'How far from zero?', say: 'It should print 2.5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `ceil(37 / 20)`.', 'It gives 1: two ints were divided first.', '`ceil(37 / 20.0)`.'],
+        ['Leaving out `-lm`.', '“undefined reference to sqrt”, on Linux.', 'Put `-lm` at the end of the command.'],
+      ],
+      points: [
+        'floor down, ceil up, round to the nearest.',
+        '`(int)` drops, so it goes towards 0.',
+        'round takes a half away from 0.',
+        'fabs for a double, abs for an int.',
+      ],
+    },
     {
       t: 'make',
       id: 'buses',
@@ -63,8 +122,37 @@ const limits: Page = {
   title: 'Where a type ends',
   summary: 'Every type has a largest number.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When the counter is full',
+      scene: 'An old scooter counts kilometres with five wheels. It shows 99999. One more kilometre, and it shows 00000, as if it were new.',
+      before: 'You could use `int` for everything and never think about its end.',
+      trouble: 'The sum of two large numbers comes out below 0, and no message tells you.',
+      idea: 'Every type has a fixed number of bits, so it has a **largest number**. Know it, and ask before you pass it.',
+      like: [
+        ['gauge', 'Five wheels', 'the bits of the **type**'],
+        ['trophy', '99999', '`INT_MAX`'],
+        ['again', 'Back to 00000', 'what an **unsigned** number does'],
+      ],
+      but: 'Only unsigned numbers go round like the wheels. For an int, anything may happen.',
+      terms: [
+        ['Bit', 'One place that holds 0 or 1.'],
+        ['Signed', 'Can be below 0. An `int` is signed.'],
+        ['Overflow', 'A result that is too large for its type.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-fit', caption: 'Try 40000, then 3000000000.' },
     { t: 'syntax', id: 'limits', title: 'Ask for the limits, or pick the size' },
+    {
+      t: 'recipe',
+      title: 'How to stay inside, and why',
+      steps: [
+        ['Think of the largest number that may come.', 'People, paise, bytes, milliseconds: they grow.'],
+        ['Choose a type that holds it.', '`int64_t` always has 64 bits. A `long` has 32 on Windows.'],
+        ['If it may still not fit, ask first: `b > INT_MAX - a`.', 'After the sum it is too late: the overflow has happened.'],
+        ['For the smallest or largest so far, start with `INT_MAX` or `INT_MIN`.', 'Then any real number is better.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'wrap',
@@ -77,7 +165,38 @@ const limits: Page = {
         why: 'After 255 comes 0 again. 260 − 256 is 4.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A larger number, step by step',
+      goal: 'Does 70000 fit into 8, 16 and 32 bits?',
+      algo: 'pl-c-num-fit',
+      input: { v: '70000' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['File sizes', 'A signed 32-bit number ends at 2 GB. Many old programs stopped there.'],
+        ['Ariane 5, 1996', 'A speed did not fit into 16 bits. The rocket was lost about 40 seconds after the start.'],
+        ['Small devices', 'Where memory is short, `uint8_t` saves space.'],
+      ],
+      avoid: [
+        'An ordinary counter in an ordinary program: `int` is fine.',
+      ],
+    },
     { t: 'breakit', id: 'factorial', title: '1 × 2 × 3 … × 13', say: 'It should print 6227020800.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `long n = 100000 * 100000;`.', 'A wrong number: two ints are multiplied as ints.', '`100000LL * 100000`.'],
+        ['Counting down with an unsigned number: `i >= 0`.', 'The loop never ends, since below 0 comes the largest.', 'Use an `int`, or stop at 0.'],
+      ],
+      points: [
+        'limits.h holds the ends of all types.',
+        'Unsigned goes round, signed is undefined.',
+        'Ask before you add.',
+        '`int32_t` and `int64_t` say their size in the name.',
+      ],
+    },
     { t: 'arrange', id: 'smallest', title: 'Start from the limit', goal: 'Find the smallest of three numbers. It prints 12.' },
     {
       t: 'make',
@@ -120,8 +239,35 @@ const parse: Page = {
   title: 'From text to number',
   summary: 'strtol says how far it got.',
   blocks: [
+    {
+      t: 'start',
+      title: '“12 years”',
+      scene: 'A form asks for the age. One person writes 12, one “12 years”, one “twelve”, one nothing at all. Which of them are fine?',
+      before: 'You could call `atoi(s)`.',
+      trouble: 'It gives 0 for “twelve”, and 0 for “0”. You can’t tell a mistake from a number.',
+      idea: '`strtol` reads digits as far as it can, and then shows you **where it stopped**. From that place you know everything.',
+      like: [
+        ['form', 'What someone wrote', 'the text `s`'],
+        ['eye', 'Reading until it makes no sense', '`strtol`'],
+        ['pin', 'A finger on that spot', '`end`'],
+      ],
+      terms: [
+        ['Parse', 'To read a text and turn it into a value.'],
+        ['Base', 'How many digits there are: 10 for everyday numbers, 2 for bits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-strtol', caption: 'Try 700, tea and 3.5.' },
     { t: 'syntax', id: 'parse', title: 'The number, and where it stopped' },
+    {
+      t: 'recipe',
+      title: 'How to read a number safely, and why',
+      steps: [
+        ['Make a pointer `char *end`, and pass `&end`.', 'strtol has to change it, so it needs its address.'],
+        ['Call `strtol(s, &end, 10)`.', '10 is the base. With 0 it would guess.'],
+        ['If `end == s`, there was no number.', 'It did not move from the first letter.'],
+        ['If `*end` is not the end mark, something follows.', 'Is “12 years” fine for you? You decide.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'atoi',
@@ -134,7 +280,38 @@ const parse: Page = {
         why: 'And you cannot tell this 0 from a real 0. That is the trouble with atoi.',
       },
     },
+    {
+      t: 'worked',
+      title: 'No number at all, step by step',
+      goal: 'Where does end point after reading `tea`?',
+      algo: 'pl-c-num-strtol',
+      input: { s: 'tea' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Words after the command', 'In `head -n 5`, the 5 arrives as a text.'],
+        ['Settings and forms', 'Every number from outside starts as a text.'],
+        ['A list of numbers', 'Begin the next read at `end`.'],
+      ],
+      avoid: [
+        'Numbers you print yourself and read back: `scanf`, with a look at its result, is shorter.',
+      ],
+    },
     { t: 'breakit', id: 'house', title: 'House number ten', say: 'The number on the door is 010, so it should print 10.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `atoi` for what someone typed.', '“abc” and “0” both give 0.', '`strtol`, and look at end.'],
+        ['Checking only that there is a number.', '“7up” passes as 7.', 'Check that nothing follows too.'],
+      ],
+      points: [
+        'Two results: the number, and where it stopped.',
+        '`end == s`: nothing read.',
+        '`*end == \'\\0\'`: all of it read.',
+        'Too large: errno is ERANGE.',
+      ],
+    },
     {
       t: 'make',
       id: 'whole',
@@ -177,8 +354,35 @@ const time: Page = {
   title: 'Dates and time',
   summary: 'Seconds since 1970, and a struct.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One count for the whole world',
+      scene: 'It is noon in Delhi, morning in London, night in New York. When exactly did a message arrive? Everybody’s clock says something else.',
+      before: 'You could store day, month, year, hour and minute as five numbers.',
+      trouble: 'How long is it from 28 February to 1 March? And in which country was it 10 o’clock?',
+      idea: 'Count the **seconds since one moment** that all agree on. Turn the count into a date only to show it.',
+      like: [
+        ['timer', 'The count, the same everywhere', '`time_t`'],
+        ['clock', 'The clock on your wall', '`localtime`'],
+        ['calendar', 'How you like to write it', '`strftime`'],
+      ],
+      terms: [
+        ['Epoch', 'The start of the count: 1 January 1970, midnight in Greenwich time.'],
+        ['struct tm', 'Day, month, year, hour and so on, each in a field.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-time' },
     { t: 'syntax', id: 'time', title: 'A number for the machine, a struct for you' },
+    {
+      t: 'recipe',
+      title: 'How to work with dates, and why',
+      steps: [
+        ['Get the moment with `time(NULL)`.', 'One number: easy to store, compare and subtract.'],
+        ['Turn it into fields with `localtime`.', 'It knows the time zone and the length of each month.'],
+        ['Add 1900 to the year, 1 to the month.', 'The year is counted from 1900, the month from 0.'],
+        ['For a text, use `strftime`.', 'It adds them for you, and writes names of days and months.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'zero',
@@ -191,7 +395,39 @@ const time: Page = {
         why: 'tm_year counts from 1900, tm_mon from 0. Only the day starts at 1.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One day and one minute',
+      goal: 'Turn 86460 seconds into days, hours and minutes.',
+      algo: 'pl-c-num-time',
+      input: { t: '86460' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every file', 'It carries the time of its last change. make decides by that.'],
+        ['`date +%Y`', 'The command understands the same letters as strftime.'],
+        ['Logs', 'Sorted by one number, they are sorted by time.'],
+      ],
+      avoid: [
+        'How long did it take? The clock may be set while you measure. Use `clock_gettime` with `CLOCK_MONOTONIC`.',
+        'Adding 86400 for “tomorrow” fails where clocks change in summer. Add to `tm_mday`, then `mktime`.',
+      ],
+    },
     { t: 'breakit', id: 'republic', title: 'Republic Day', say: 'It should print 26/1/2027.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping two results of `localtime`.', 'Both show the same date.', 'Copy the struct at once.'],
+        ['Calling `mktime` with fields never set.', 'A strange date.', 'Start with `struct tm t = {0};`, and `tm_isdst = -1`.'],
+      ],
+      points: [
+        'Store seconds, show dates.',
+        'Months from 0, years from 1900.',
+        'mktime goes back from fields to seconds.',
+        'strftime writes the text.',
+      ],
+    },
     { t: 'arrange', id: 'pretty', title: 'A date to read', goal: 'Print second 0 as 01 January 1970.' },
     {
       t: 'make',
@@ -234,8 +470,35 @@ const random: Page = {
   title: 'Numbers by chance',
   summary: 'rand looks random. The seed decides.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A shuffled pack with a number',
+      scene: 'Someone has shuffled many packs of cards, and numbered them. Take pack 7 today and pack 7 tomorrow: the cards come in the same order.',
+      before: 'You could write a list of numbers into the program, and take one after the other.',
+      trouble: 'After the third game, the players know the list.',
+      idea: '`rand` works out the next number from the last one. It only **looks** like chance. The seed says where it begins.',
+      like: [
+        ['number', 'The number on the pack', 'the **seed**, in `srand`'],
+        ['card', 'The next card', '`rand()`'],
+        ['clock', 'Taking a pack by the time of day', '`srand(time(NULL))`'],
+      ],
+      terms: [
+        ['Seed', 'The number from which all the others are worked out.'],
+        ['RAND_MAX', 'The largest number that rand can give.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-seed' },
     { t: 'syntax', id: 'random', title: 'One seed, then many numbers' },
+    {
+      t: 'recipe',
+      title: 'How to roll dice, and why',
+      steps: [
+        ['Call `srand` once, at the start of main.', 'Without it, every run gives the same numbers.'],
+        ['Call `rand()` for each throw.', 'It gives 0 to RAND_MAX.'],
+        ['Take `% 6`.', 'The rest of a division by 6 is 0 to 5.'],
+        ['Add the smallest number you want: `+ 1`.', 'That moves 0 to 5 up to 1 to 6.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'twice',
@@ -248,7 +511,37 @@ const random: Page = {
         why: 'srand puts it back to the same start, so the same number comes out.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another seed, step by step',
+      goal: 'Start with 5 and see which numbers follow.',
+      algo: 'pl-c-num-seed',
+      input: { s: '5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Games', 'Dice, cards, where the next brick falls.'],
+        ['Tests', 'A fixed seed brings the same data back, and with it the same fault.'],
+        ['Trying many cases', 'Throw a million times and count, when the sum is too hard.'],
+      ],
+      avoid: [
+        'Passwords, keys, prizes: whoever knows the seed knows all. Ask the system, for instance with `getrandom`.',
+      ],
+    },
     { t: 'breakit', id: 'dice', title: 'A thousand throws', say: 'It should print 1 to 6.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `srand(time(NULL))` before each throw.', 'The same number again and again within a second.', 'Once, at the start.'],
+        ['Writing `rand() % 6 + 1` for 0 to 6.', '0 never comes.', 'From lo to hi there are hi − lo + 1 numbers.'],
+      ],
+      points: [
+        'Same seed, same numbers.',
+        '`lo + rand() % (hi - lo + 1)`.',
+        'Good for games and tests, never for secrets.',
+      ],
+    },
     { t: 'arrange', id: 'coin', title: 'Fair or not?', goal: 'Toss a coin 1000 times, count the heads, and say whether that looks fair. It prints fair.' },
     {
       t: 'make',

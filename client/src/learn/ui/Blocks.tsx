@@ -130,7 +130,7 @@ function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank
       fallback={
         <>
           {'title' in b && b.title && <h2 className="sr-only">{b.title}</h2>}
-          <div className="lbi-wait" aria-busy="true" />
+          <div className="lbi-wait" data-beat={b.t === 'start' ? 'start' : undefined} aria-busy="true" />
         </>
       }
     >
@@ -288,6 +288,11 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
+    case 'start':
+    case 'recipe':
+    case 'worked':
+    case 'use':
+    case 'recap':
     case 'syntax':
     case 'bridge':
     case 'breakit':

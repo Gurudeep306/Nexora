@@ -7,8 +7,35 @@ const heap: Page = {
   title: 'heapq: smallest in front',
   summary: 'A plain list, kept in just enough order.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you don’t have to sort everything',
+      scene: 'A hospital desk always needs the most urgent case next. New people keep coming. Sorting the whole pile of cards after each arrival would never end.',
+      before: 'Without a heap, you sort the list again after every new item, or search all of it for the smallest.',
+      trouble: 'Both look at everything, each time. But you only want one item: the smallest.',
+      idea: 'A **heap** keeps just enough order. The smallest is always in front, and the rest is only roughly sorted.',
+      like: [
+        ['flag', 'The next case, on top', '`heap[0]`'],
+        ['plus', 'A new card climbs to its place', '`heappush`'],
+        ['hand', 'Take the top card', '`heappop`'],
+      ],
+      terms: [
+        ['Heap', 'A list in which no item is larger than the two below it.'],
+        ['Parent', 'The item one level above, when the list is drawn as a tree.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-push', caption: 'The number under a node is its place in the list.' },
     { t: 'syntax', id: 'heap', title: 'Functions, not methods' },
+    {
+      t: 'recipe',
+      title: 'How to use a heap, and why',
+      steps: [
+        ['Start with a list, empty or full. For a full one, call `heapify` once.', 'A heap is a plain list, but its order has to be right first.'],
+        ['Add with `heappush(heap, x)`, never with `append`.', 'The new item must climb, or the front is no longer the smallest.'],
+        ['Take with `heappop(heap)`.', 'It gives the smallest and puts the next one in front.'],
+        ['To only look, read `heap[0]`.', 'The front is the only place you can be sure of.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'pops',
@@ -21,7 +48,38 @@ const heap: Page = {
         why: 'heappop always takes the smallest one that is left.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another newcomer, step by step',
+      goal: 'Push 1 into the heap 4, 6, 9. Watch how far it climbs.',
+      algo: 'pl-py-heap-push',
+      input: { a: '4 6 9', x: '1' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['What is due next?', 'The event loop of `asyncio` keeps its waiting timers in a heap, the earliest in front.'],
+        ['The best few of many', '`Counter.most_common(k)` uses `heapq.nlargest`, so it need not sort everything.'],
+        ['Shortest routes', 'Dijkstra’s method always goes on from the nearest place it hasn’t finished.'],
+      ],
+      avoid: [
+        'You need everything in order, once. `sorted` is simpler.',
+        'You look for items in the middle. A heap can’t find them quickly.',
+      ],
+    },
     { t: 'breakit', id: 'is-sorted', title: 'Prices, cheapest first', say: 'It should print 20 35 50 80.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Adding with `heap.append(x)`.', 'Later, `heappop` may give a number that isn’t the smallest.', 'Use `heappush`, or `heapify` once after many appends.'],
+        ['Writing `heap.heappush(x)`.', '`AttributeError`: a list has no such method.', 'They are functions of the module: `heapq.heappush(heap, x)`.'],
+      ],
+      points: [
+        'The smallest is always `heap[0]`. The rest is not sorted.',
+        'Push and pop take about log n steps: 20 for a million items.',
+        'For the largest first, push the numbers with a minus sign.',
+      ],
+    },
     { t: 'arrange', id: 'three', title: 'The three cheapest', goal: 'Turn the list into a heap and take the three smallest out of it. It prints 1 2 3.' },
     {
       t: 'make',
@@ -64,8 +122,35 @@ const priority: Page = {
   title: 'A queue with priorities',
   summary: 'Tuples: how urgent, a number, the thing.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When two are equally urgent',
+      scene: 'In the waiting room, a red card goes before a yellow one. Two people hold yellow cards. Then the one who came first goes first.',
+      before: 'You put just the priority and the task into the heap.',
+      trouble: 'When two priorities are equal, Python compares the tasks. Dicts can’t be compared, so the program stops.',
+      idea: 'Put a **tuple** into the heap: first how urgent, then a running number, then the thing itself. Tuples are compared from left to right.',
+      like: [
+        ['flag', 'The colour of the card', 'the **priority**'],
+        ['ticket', 'The number drawn at the door', 'the **running number**'],
+        ['person', 'The person', 'the **task**, never compared'],
+      ],
+      terms: [
+        ['Tuple', 'A few values in a fixed order, such as `(2, 0, "tea")`.'],
+        ['Priority', 'A number that says how urgent something is. Here 1 is the most urgent.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-tasks', caption: '1 is the most urgent.' },
     { t: 'syntax', id: 'tuple', title: 'Three parts, compared in order' },
+    {
+      t: 'recipe',
+      title: 'How to build it, and why',
+      steps: [
+        ['Start a counter at 0.', 'It will never give the same number twice.'],
+        ['Push `(priority, number, task)`.', 'The heap compares the parts in this order.'],
+        ['Add 1 to the counter after each push.', 'Whoever came first keeps the smaller number.'],
+        ['Pop, and use only the last part.', 'The first two have done their work.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'tie',
@@ -78,7 +163,37 @@ const priority: Page = {
         why: 'Both are 1, so the names are compared, and asha comes first in the alphabet.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other priorities, step by step',
+      goal: 'tea has 3, exam and game have 2, bus has 1. Who comes out when?',
+      algo: 'pl-py-heap-tasks',
+      input: { p: '3 2 2 1' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Running things at a set time', 'Python’s `sched` module keeps its events in a heap, by time and then by priority.'],
+        ['Printers and support desks', 'Urgent work first, and in order of arrival within a level.'],
+      ],
+      avoid: [
+        'Everything is equally urgent. Then a deque is a simpler queue.',
+        'Priorities change all the time. A heap can’t find an entry in the middle.',
+      ],
+    },
     { t: 'breakit', id: 'dicts', title: 'Two jobs at once', say: 'It should print the job a.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the running number when tasks are dicts or objects.', 'It works until two priorities are equal, then a `TypeError`.', 'Always put a number between priority and task.'],
+        ['Reading priorities from input as text.', '10 comes out before 9.', 'Turn them into numbers with `int`.'],
+      ],
+      points: [
+        'Smaller number means more urgent.',
+        'The running number ends every tie: first come, first served.',
+        'The task itself is never compared.',
+      ],
+    },
     {
       t: 'make',
       id: 'doctor',
@@ -119,8 +234,36 @@ const bisect: Page = {
   title: 'bisect: halve, not search',
   summary: 'Twenty looks for a million items.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Finding a page without leafing through',
+      scene: 'You look for page 312 in a book. You open it in the middle, see 250, and forget the whole left half. Then you do it again.',
+      before: 'You go through the list from the front until you find the place.',
+      trouble: 'In a million items that is up to a million looks, for each search.',
+      idea: 'In a **sorted** list, one look in the middle rules out half of what is left. `bisect` does this for you.',
+      like: [
+        ['book', 'The pages in order', 'the **sorted list**'],
+        ['eye', 'One look in the middle', 'one comparison'],
+        ['scissors', 'The half you forget', 'places never looked at again'],
+      ],
+      but: 'You stop when you see page 312. bisect goes on until it knows the place where x belongs, found or not.',
+      terms: [
+        ['Bisect', 'To cut into two halves.'],
+        ['Position', 'The place in the list, counted from 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-bisect', caption: 'Each look throws half of the rest away.' },
     { t: 'syntax', id: 'sides', title: 'In front of the equal ones, or behind' },
+    {
+      t: 'recipe',
+      title: 'How to use it, and why',
+      steps: [
+        ['Make sure the list is sorted.', 'Otherwise the forgotten half may hold the answer.'],
+        ['Choose the side: `bisect_left` in front of equal ones, `bisect_right` behind them.', 'It only matters when x is in the list.'],
+        ['Read the result as a place, from 0 to `len(a)`.', 'It says where x would go, not whether it is there.'],
+        ['To know whether it is there, compare `a[i]` with x.', 'First check that i is still inside the list.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'between',
@@ -133,7 +276,39 @@ const bisect: Page = {
         why: 'In front of the first 20 is place 1, behind the last one is place 4. The difference is how many there are.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another search, step by step',
+      goal: 'Look for 25 in 5, 12, 18, 25, 31. Count the looks.',
+      algo: 'pl-py-heap-bisect',
+      input: { a: '5 12 18 25 31', x: '25' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Finding the change that broke a program', '`git bisect` halves the list of versions in the same way.'],
+        ['How many lie between two values?', 'One search for each end, and subtract.'],
+        ['The nearest one below', 'The item just in front of the place it finds.'],
+      ],
+      avoid: [
+        'The list isn’t sorted, and you search only once. Then use `in`.',
+        'You only ask “is it there?”, many times. A `set` is simpler and faster.',
+      ],
+    },
     { t: 'breakit', id: 'found', title: 'Is it in the list?', say: 'It should print no: there is no 25.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using it on an unsorted list.', 'A wrong place, and no error.', 'Sort first, or don’t use bisect.'],
+        ['Reading `a[i]` when x is larger than everything.', '`IndexError`, because i is `len(a)`.', 'Check `i < len(a)` first.'],
+      ],
+      points: [
+        'Each look halves what is left: 20 looks for a million.',
+        'The list has to be sorted.',
+        'Left gives the place in front of equal ones, right the place behind.',
+        'The difference of the two is how many there are.',
+      ],
+    },
     {
       t: 'make',
       id: 'budget',
@@ -175,8 +350,35 @@ const ranges: Page = {
   title: 'Drawers with limits',
   summary: 'Grades, slabs, sizes: which range?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which drawer does it belong in?',
+      scene: 'Letters up to 20 grams cost one price, up to 50 grams another, and so on. The clerk looks at the limits and picks the right line.',
+      before: 'You write a chain: `if`, `elif`, `elif`, one line for each range.',
+      trouble: 'Every new limit is a new line of code. One `<` in place of `<=`, and a grade is wrong.',
+      idea: 'Keep the **limits** in one sorted list and the **answers** in another. The number of limits reached is the place of the answer.',
+      like: [
+        ['ruler', 'The marks on the scale', 'the list of **limits**'],
+        ['list', 'The price next to each range', 'the list of **answers**'],
+        ['target', 'Where the weight falls', 'what `bisect` gives'],
+      ],
+      terms: [
+        ['Limit', 'The number at which one range ends and the next one starts.'],
+        ['Table', 'Data that takes the place of a row of `if` and `elif`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-grade', caption: 'Put a mark exactly on a limit and see what happens.' },
     { t: 'syntax', id: 'table', title: 'A table instead of elif' },
+    {
+      t: 'recipe',
+      title: 'How to build such a table, and why',
+      steps: [
+        ['Write the limits in order.', 'bisect needs them sorted.'],
+        ['Write one answer more than there are limits.', 'Below the first limit is a range too.'],
+        ['Ask for each limit itself: does it belong to the upper range or the lower?', 'That decides between `bisect_right` and `bisect_left`.'],
+        ['Test with a value exactly on a limit.', 'That is where such code goes wrong.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'insort',
@@ -189,7 +391,38 @@ const ranges: Page = {
         why: 'bisect finds the place, and insert puts it there. The list is sorted after every step.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other marks, step by step',
+      goal: 'One mark below every limit, one exactly on a limit: 39 and 75.',
+      algo: 'pl-py-heap-grade',
+      input: { m: '39 75' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Grades from marks', 'The Python documentation of bisect shows this very table.'],
+        ['Picking at random, some more often', '`random.choices` adds up the weights and finds the winner’s drawer with bisect.'],
+        ['Tax slabs, postage, clothes sizes', 'New rules mean new numbers, and the code stays the same.'],
+      ],
+      avoid: [
+        'There are only two cases. An `if` is easier to read.',
+        'The ranges have gaps or overlap. Then write out the tests.',
+      ],
+    },
     { t: 'breakit', id: 'on-the-line', title: 'Exactly 60', say: 'With 60 you get a C. It should print C.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['As many answers as limits.', '`IndexError` for the highest values.', 'You need one answer more than limits.'],
+        ['Changing the limits and forgetting the answers.', 'No error, but wrong grades.', 'Keep both lists next to each other, and test each edge.'],
+      ],
+      points: [
+        'Limits and answers are data. The code is one line.',
+        '“From 60 on” needs `bisect_right`, “up to 60” needs `bisect_left`.',
+        '`insort` puts a new item in its place, so a list stays sorted.',
+      ],
+    },
     { t: 'arrange', id: 'size', title: 'What size?', goal: 'Up to 90 cm is S, up to 100 is M, up to 110 is L, above that XL. For 100 it prints M.' },
     {
       t: 'make',
