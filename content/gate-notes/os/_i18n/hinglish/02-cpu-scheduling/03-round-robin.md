@@ -1,56 +1,61 @@
 ---
 title: "Round robin aur time quantum"
-source: "3079843f7c268371fff6f11cbc60be921788d34a"
+source: "54a8de3715e140cfe26ddf275e727de88321391b"
 ---
 
-Ek teacher ko socho jo doubt-clearing session mein students ki lambi line dekh rahi hai. Agar woh har student ka
-poora jawab deti hai usse pehle ki agla student bol sake, toh twenty-minute wala question sabko roke rakhta hai,
- aur ten-second wala student aadha ghanta wait kar sakta hai. Ek fair teacher har student ko do minute deti hai.
- Agar doubt clear nahi hua, toh student line ke peeche chala jata hai aur agle round mein do aur minute milte
- hain. Koi bhi pehla jawab ke liye zyada der wait nahi karta, aur koi bhi hamesha ke liye room hold nahi
- kar sakta.
+Tees students apne doubts lekar teacher ke darwaze par khade hain. Ek ko bees minute chahiye. Ek ko sirf das second. Teacher pehle se nahi jaan sakti ki kisko kitna time lagega, kyunki students khud bhi nahi bata sakte.
 
-Woh hai **round robin (RR)**, woh scheduling policy jo har time-sharing system ke peeche hai. Yeh FCFS hai
- bas ek change ke saath: ek **timer**. Har process CPU ko ek baar mein zyada se zyada ek **time quantum**
- (ise **time slice** bhi kehte hain) ke liye use kar sakta hai; jab quantum khatam ho jata hai, process ko
- ready queue ke peeche bhej diya jata hai. Yeh lesson round robin ko dhyan se banata hai, kyunki GATE isse
- kai tarike se poochhta hai: Gantt chart bilkul sahi banana (isme yeh bhi ki do processes ek hi instant
- queue mein kab join karte hain), response time ko bound karna, switches mein time lagne par quantum choose
- karna, context switches ginti karna, I/O karne wale processes ko schedule karna, aur RR ko FCFS aur SJF se
- compare karna.
+Isliye "sabse chhota pehle" yahan nahi chalega. Aur "jo pehle aaya, woh pehle" mein das second wale student ko aadha ghanta rukna pad sakta hai. *Aap* kya karte? Kai teachers khud hi is jawab tak pahunchte hain: har ek ko do minute, phir agla, aur jiska kaam baaki hai woh dobara line mein lag jaye.
+
+:::why{#why-rr}
+- **Problem:** ek computer par kai log baithe hain, ya ek phone par kai apps chal rahe hain, aur har kisi ko jaldi koi jawab dikhna chahiye.
+- **Seedha tarika:** sabse chhota kaam pehle chalao. Isse average sabse accha aata hai.
+- **Dikkat kahan hai:** OS ko lengths pata nahi hotin, aur ho sakta hai ki lambe job ki baari kabhi na aaye.
+- **Idea:** kisi se kuch mat poochho. Sabko ek jaisa chhota turn do, timer se CPU wapas lo, aur jiska kaam baaki hai use line ke peeche bhej do.
+:::
+
+:::viz{#story-teacher-viz spec="os-story-teacher" mode="animate"}
+:::
+
+:::terms{#terms-rr}
+- **Time quantum (time slice), $q$:** sabse lamba turn, jiske baad process se CPU le liya jata hai.
+- **Queue ka tail aur front:** naya process tail par judta hai, aur agla turn front wale ko milta hai.
+- **Expire hona:** time khatam ho gaya aur process ka kaam abhi baaki hai, toh quantum expire ho gaya.
+- **Response time:** arrival se CPU par pehle turn tak ka time.
+- **Context switch ka kharcha, $s$:** har baar process badalne mein khoya hua time.
+:::
+
+:::world{#world-rr}
+- **Linux mein yeh isi naam se milta hai:** real-time threads ki policy `SCHED_RR`, barabar priority wale threads ke beech round robin hai.
+- **Aapke laptop ke normal apps:** woh bhi timer ke saath baari-baari chalte hain, bas turn ki length aur order zyada samajhdari se chune jate hain.
+- **Networks:** routers aksar har flow se baari-baari ek packet lete hain, taaki ek bada download sabko na rok de.
+- **Kab nahi chahiye:** agar koi jawab ka wait hi nahi kar raha, jaise raat bhar chalne wali computation mein, toh chhote turns sirf switches badhate hain.
+:::
+
+Yahi **round robin (RR)** hai. Yeh FCFS hi hai, bas ek change ke saath: ek **timer**. Hum ise step by step banayenge, kyunki GATE is par kai tarike se poochhta hai:
+
+1. chart bilkul sahi banana, tab bhi jab do processes ek hi instant par queue mein aayein;
+2. kisi ko zyada se zyada kitna wait karna pad sakta hai;
+3. jab switches mein time lagta ho, tab quantum kaise chunein;
+4. switches ginna, I/O jodna, aur FCFS aur SJF se compare karna.
 
 ## Where this fits {#where-this-fits}
 
-Is lesson ko [Lesson 1](lesson:scheduling-basics) ka sab kuch chahiye: ready queue, dispatcher, timer
-interrupt se preemption, paanch criteria, Gantt charts, aur context switch ka kharcha. Lesson 2 (FCFS, SJF
- aur SRTF) woh policies deta hai jinse hum round robin compare karte hain; aap yeh lesson pehle bhi padh sakte
- ho, kyunki hum woh sab dobara kahenge jo humein chahiye. Lesson 4 (priority scheduling aur multilevel
- queues) har priority level ke andar round robin use karta hai, aur ek multilevel feedback queue alag-alag
- quanta wale round-robin queues ka stack hai.
-
-:::table{#radar title="GATE radar: round robin" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 9 (1993, 1996, 1997, 1998, 2008 IT, 2012, 2014, 2020, 2022) |
-| Marks | 1 one-mark matching question (1997); 8 two-mark questions: 5 MCQ, 2 NAT, 1 single-answer MSQ |
-| Pattern 1 | Completion time of one job under RR with quantum 1, all jobs present at the start: 1993, 1996 |
-| Pattern 2 | Completion order or average turnaround under RR against FCFS or SJF: 2012, 2020 |
-| Pattern 3 | Choosing the quantum: the response bound with switching cost (1998); a huge quantum turns RR into FCFS (2008) |
-| Pattern 4 | RR with processes that loop CPU and I/O: 2014 |
-| Pattern 5 | Counting context switches, or working backwards from them to the bursts: 2022 |
-| Pattern 6 | Which policy suits time-sharing (round robin): 1997 |
-| What examiners test | Exact queue order after every quantum, the same-instant rule, that unused quantum is not carried over, (n − 1)q + ns, q/(q + s), that turnaround is not monotonic in q |
-:::
+- **Aapko pehle se aata hai:** Gantt charts banana aur paanch criteria use karna, [Lesson 1](lesson:scheduling-basics) se. Aapne yeh bhi dekha hai ki "sabse chhota pehle" ki keemat kya hai. Jitna chahiye, utna hum yahan dohra denge.
+- **Abhi kya kami hai:** aisa rule jo lengths jaane bina *sabko* jaldi turn dene ka wada kare.
+- **Aage kya aayega:** Lesson 4 har priority level ke andar round robin use karta hai. Multilevel feedback queue alag-alag quanta wali round-robin queues ka stack hai.
 
 ## The idea: FCFS plus a timer {#the-idea-fcfs-plus-a-timer}
 
 :::intuition{#rr-intuition title="Baari lein, thoda-thoda samay" depth="standard"}
-FCFS ek sense mein fair hai: koi aage nahi nikalta. Magar jaise hi ek process ko CPU milta hai woh poore burst
- tak rakhta hai, toh ek chhota interactive job lambi computation ke peeche phans sakta hai (convoy effect).
- Round robin FIFO line ki fairness rakhta hai aur convoy hata deta hai: har process ko ek chhota turn milta
- hai, aur jise aur chahiye woh dobara line mein lag jata hai. Chhote jobs ek-do turns mein khatam ho jate
- hain, isliye jaldi nikal jate hain; lambi jobs ab bhi steady progress karte hain; aur **har** process ko
- bounded time mein dobara CPU milta hai. Woh bounded wait hi hai jo terminal par type karne wale ko chahiye.
+Teacher ke rule ko FCFS se compare karo:
+
+- **Kya wahi rehta hai:** line. Koi kisi se aage nahi nikalta, aur naye log peeche lagte hain.
+- **Kya badalta hai:** koi bhi ek turn se zyada nahi ruk sakta. Isliye convoy nahi banta.
+- **Chhote jobs** ek-do turns mein khatam hokar jaldi nikal jate hain.
+- **Lambe jobs** bhi aage badhte rehte hain, thoda-thoda karke.
+
+Aur **har** process ko ek limited time ke andar CPU dobara milta hai. Keyboard par baithe insaan ko bilkul yahi chahiye.
 :::
 
 :::definition{#rr-def term="Round-robin scheduling" depth="standard"}
@@ -169,9 +174,7 @@ Completion times P1 6, P3 8, P2 11; turnaround P1 6, P2 10, P3 5 (average 7); wa
 
 ## When two processes join the queue at the same instant {#when-two-processes-join-the-queue-at-the-same-in}
 
-Do students ki tasveer socho jo teacher ke darwaze par bilkul usi pal pahunchte hain jab pichle student ke do
-minute khatam hote hain. Line ke peeche pehle kaun jata hai? Jawab poora chart badal deta hai, isliye humein ek
-rule fix karna hoga.
+Ek chhoti si baat poora chart badal sakti hai. Asha ke do minute theek 10:14 par khatam hote hain. Theek 10:14 par hi Ravi darwaze se andar aata hai. Dono line ke peeche jate hain. Aage kaun khada hoga? Humein ek pakka rule chahiye.
 
 Running example ko dobara $t = 2$ par dekho. Bilkul ek hi pal par do cheezein hoti hain: P1 ka quantum expire
  hota hai, aur P3 aata hai. Dono ko tail par jana hai. Kis order mein?
@@ -199,11 +202,12 @@ Animation ke do charts $t = 2$ se alag ho jate hain aur end tak dobara nahi milt
  yeh numeric answers badal deta hai.
 
 :::trap{#trap-tie title="Slice ke dauraan arrival tie nahi hai" depth="standard"}
-Rule sirf tab matter karta hai jab arrival **bilkul** quantum khatam hone ke instant par ho. Jo process slice ke
- dauraan pehle aaya ho, woh pehle se hi queue mein hai aur dono conventions ke neeche preempted process se aage
- hai. Aur jo process $t$ par apna burst khatam karke system chhod deta hai, uske liye order karne ki kuch baat
- nahi rehti. Kai GATE questions aise bane hote hain ki koi exact tie nahi hota, aur tab dono conventions ek hi
- chart deti hain; pareshaan hone se pehle tie check karo.
+Yeh rule sirf tab matter karta hai jab arrival **bilkul** quantum khatam hone ke instant par ho.
+
+- Jo process slice *ke dauraan* aaya, woh pehle se queue mein hai, dono conventions mein preempted process se aage.
+- Jo process usi instant apna burst khatam karta hai, woh chala jata hai, toh order karne ko kuch bachta hi nahi.
+
+GATE ke kai questions mein exact tie hota hi nahi, aur dono conventions ek hi chart deti hain. Isliye pareshaan hone se pehle dekho ki tie hai bhi ya nahi.
 :::
 
 ::::example{#ex-rr-tie level="medium" title="Wahi jobs, do jawab" depth="standard"}
@@ -238,17 +242,16 @@ ek expiry ek hi instant par ho, toh GATE ka usual rule newcomer ko pehle queue k
 
 ## How long can a process wait? The response-time bound {#how-long-can-a-process-wait-the-response-time-bo}
 
-Busy bank ke token counter ki tarah socho: jab aapka turn khatam hota hai aap token lete ho, aur board wada
- karta hai ki agla token fixed time mein milega. Round robin har process ko yahi wada karta hai, aur hum prove
- kar sakte hain ki woh wait kitni lambi ho sakti hai.
+"Sabse chhota pehle" kisi se koi wada nahi kar sakta tha. Round robin kar sakta hai. Agar aapko pata hai ki line mein kitne log hain aur ek turn kitna lamba hai, toh aap apne agle turn tak ka sabse lamba wait nikal sakte ho. Chaar students aur do minute ke saath try karo: aapse pehle zyada se zyada teen log jayenge, yaani zyada se zyada chhah minute.
 
 Round robin ka bada wada yeh hai ki koi bhi turn ke liye zyada der wait nahi karta. Hum use exact bana sakte hain.
 
 :::theorem{#rr-response-bound name="(n − 1)q bound" depth="standard"}
-Maano $n$ processes round robin ke neeche quantum $q$ ke saath CPU share karte hain, koi process na aata hai na
- jata hai, aur switching free hai. Toh ek process ka turn khatam hone ke baad, use $(n - 1)q$ ke andar dobara
- CPU mil jata hai. Agar har switch ka kharcha $s$ hai, toh gap zyada se zyada $(n - 1)q + ns$ hai, aur ek turn
- ke start se agle turn ke start tak ka time zyada se zyada $n(q + s)$ hai.
+Maano $n$ processes round robin mein quantum $q$ ke saath CPU share karte hain, aur koi process na aata hai na jata hai.
+
+- **Switching free ho:** apna turn khatam hone ke baad process ko $(n - 1)q$ ke andar dobara CPU mil jata hai.
+- **Har switch ka kharcha $s$ ho:** gap zyada se zyada $(n - 1)q + ns$ hai.
+- **Ek turn ke start se agle turn ke start tak:** zyada se zyada $n(q + s)$.
 :::
 
 :::proof{#rr-response-bound-proof of="rr-response-bound" depth="standard"}
@@ -323,9 +326,12 @@ $q \le 88/5 = 17.6$ ms.
 
 ## Choosing the quantum {#choosing-the-quantum}
 
-Phone call ki tarah socho jisme har interruption par aapko yeh dobara samjhana padta hai ki aap kahan the: jitni
-lambi aap bina toote bol saken, utna hi kam time switch mein waste hota hai — lekin sabko sunne ke liye utni hi
-lambi wait karni padti hai. Quantum woh bina-toote bolne ka time hai.
+Ek turn kitna lamba hona chahiye? Wapas usi teacher ke paas chalo. Har baar naya student baithta hai, toh kuch second lagte hain.
+
+- **Das second ke turns:** sabki baari jaldi aati hai, magar zyadatar time baithne aur uthne mein chala jata hai.
+- **Ek ghante ke turns:** time lagbhag waste nahi hota, magar line aage hi nahi badhti. Yeh phir se FCFS hai.
+
+Sahi value dono ke beech mein hai. Chalo, dono chhor exact karte hain.
 
 Quantum round robin ka ek hi knob hai, aur uski range ke dono chhor bure hain.
 
@@ -340,10 +346,10 @@ arrival ke order mein judte hain, aur dispatcher hamesha front leta hai. Yahi FC
 interrupt har baar set hota hai, jisse thoda kharcha aata hai magar schedule mein kuch nahi badalta.)
 :::
 
-Isliye jaise-jaise $q$ badhta hai, round robin FCFS aur uske convoy effect ki taraf slide karta hai. Jaise-jaise
-$q$ ghata hai, iska ulta hota hai: turns chhote hote hain, response tez hota hai, aur limit mein $n$ processes
-mein se har ek lagta hai jaise apne processor par $1/n$ speed se chal raha ho. Silberschatz is limit ko
-**processor sharing** kehte hain. Magar yeh sirf ek limit hai, kyunki har turn ka context switch kharcha hai.
+- **$q$ badhne par** round robin dheere-dheere FCFS aur uske convoy effect ki taraf jata hai.
+- **$q$ ghatne par** response tez ho jata hai. Limit mein aisa lagta hai ki $n$ processes mein se har ek ke paas apna processor hai, jo $1/n$ speed se chalta hai. Silberschatz is limit ko **processor sharing** kehte hain.
+
+Magar yeh sirf ek limit hai, kyunki har turn ka ek context switch kharcha hai.
 
 :::derivation{#rr-utilisation of="rr-def" depth="standard"}
 Maano har process CPU-bound hai, isliye har turn poora quantum use karta hai, aur har switch ka kharcha $s$ hai.
@@ -352,10 +358,9 @@ Useful fraction hai
 
 $$ U = \frac{q}{q + s}, \qquad \text{wasted fraction} = \frac{s}{q + s}. $$
 
-Agar iske bajaye ek process ke bursts quantum se chhote hain (ek I/O-bound process jiske bursts length $b < q$
-ke hain), toh har burst ab bhi ek switch ka kharcha leta hai, isliye aise processes ke liye useful fraction
-$b/(b + s)$ hai: quantum ab matter nahi karta, kyunki woh kabhi poora use nahi karte. General mein, useful
-utilisation $W/(W + I + ks)$ hai work $W$, idle time $I$ aur $k$ switches ke liye, jaise Lesson 1 mein hai.
+Agar process ke bursts quantum se chhote hon, maano $b < q$, jaise I/O-bound process mein, toh kya hoga? Har burst par phir bhi ek switch lagta hai, isliye uska useful fraction $b/(b + s)$ hai. Ab quantum matter nahi karta, kyunki woh kabhi poora use hi nahi hota.
+
+General mein, useful utilisation $W/(W + I + ks)$ hai, jahan kaam $W$, idle time $I$ aur switches $k$ hain, jaise Lesson 1 mein tha.
 :::
 
 :::viz{#overhead-viz spec="os-rr-overhead" mode="animate" depth="standard"}
@@ -459,10 +464,7 @@ $q = 7$ pehle se alag hai, kyunki P3 7 units ke baad preempt ho jata.
 
 ## Turnaround time against the quantum {#turnaround-time-against-the-quantum}
 
-Chaar dost ek pencil share karne ki tasveer socho, har ek ko ek baar mein q seconds likhne ki ijazat hai. q lamba
-karne se spasht hai ki har dost kul milakar jaldi khatam karta hai — ya karta hai? Kabhi-kabhi chhota pencil-time
- ek chhote note wale dost ko doosron ke pehle andar-bahar nikalne deta hai, aur totals hairan karne wale tarike
- se badal jate hain.
+Mann mein ek guess aata hai: quantum lamba hoga toh rukawatein kam hongi, isliye average mein sab jaldi khatam karenge. Kya yeh sach hai? Guess par bharosa mat karo. Unhi chaar processes ko ek ke baad ek alag-alag quantum ke saath dekho.
 
 Yeh guess karna natural hai ki lamba quantum hamesha average turnaround ghata deta hai, kyunki kam interruptions ka
 matlab hota hai jaldi completion. Yeh sach nahi hai, aur GATE ise test karna pasand karta hai.
@@ -477,19 +479,22 @@ matlab hota hai jaldi completion. Yeh sach nahi hai, aur GATE ise test karna pas
 | Context switches | 13 | 8 | 5 | 5 | 4 | 4 | 4 | 3 |
 :::
 
-Turnaround upar jata hai, neeche jata hai, upar, neeche. Isse kya drive hota hai yeh hai ki **kya processes kam
-turns mein khatam hote hain**. $q = 5$ par, P1 (burst 5) apne pehle turn mein khatam ho jata hai bajaye end par
-wapas aane ke; $q = 6$ par kuch naya ek turn mein fit nahi hota, magar P3 ab P4 se pehle 6 units ek hi baar mein
-chalata hai, jo P4 ko peeche dhekel deta hai. General lesson, jise Silberschatz bhi kheenchta hai, yeh hai ki
-average turnaround tab behtar hota hai jab **zyadatar processes apna agla CPU burst ek single quantum ke andar
-khatam kar lein**; un points ke beech yeh dono taraf ja sakta hai. Switches ki sankhya, iske vipreet, is example
-mein $q$ badhne ke saath kabhi nahi badhti, kyunki har burst ko $\lceil b/q \rceil$ turns chahiye.
+Turnaround upar jata hai, neeche, phir upar, phir neeche. Asli wajah yeh hai ki **processes kam turns mein khatam hote hain ya nahi**:
+
+- $q = 5$ par P1 (burst 5) apne pehle turn mein hi khatam ho jata hai; use end mein wapas nahi aana padta.
+- $q = 6$ par koi naya process ek turn mein fit nahi hota, magar ab P3, P4 se pehle 6 units chalta hai, jisse P4 aur peeche chala jata hai.
+
+General lesson, jo Silberschatz mein bhi hai: average turnaround tab accha hota hai jab **zyadatar processes apna burst ek quantum ke andar khatam kar lein**. Un points ke beech woh kisi bhi taraf ja sakta hai.
+
+Yahan $q$ badhne par switches ki sankhya kabhi nahi badhti, kyunki har burst ko $\lceil b/q \rceil$ turns chahiye.
 
 :::derivation{#rr-equal-jobs of="rr-def" depth="standard"}
-Round robin sabse bure haal mein hota hai jab saare jobs ek hi length ke ho. Lo $n$ jobs, har ek length $L$ ke,
-sab time 0 par present, $q$ se $L$ divide hota hai aur switching free hai. Har round har job ko $q$ deta hai, toh
-sab jobs aakhri round mein bhi chal rahe hote hain, jo $nL - nq$ par shuru hota hai. Us round mein woh ek ke baad
- ek khatam hote hain, $nL - (n-1)q, \dots, nL - q, nL$ par. Average completion (aur turnaround) time hai
+Round robin sabse bure haal mein tab hota hai jab saare jobs ek hi length ke hon. Length $L$ ke $n$ jobs lo, sab time 0 par present, $L$ poora divide hota hai $q$ se, aur switching free hai.
+
+- Har round har job ko $q$ deta hai, isliye aakhri round mein bhi sab jobs chal rahe hote hain. Yeh round $nL - nq$ par shuru hota hai.
+- Us round mein woh ek ke baad ek khatam hote hain: $nL - (n-1)q, \dots, nL - q, nL$ par.
+
+Average completion (aur turnaround) time hai
 
 $$ nL - \frac{(n - 1)q}{2}. $$
 
@@ -638,25 +643,24 @@ hai), isliye turns dhyan se count karo, ya chart banao. $q = 1$ ke saath upar ka
 
 ## Counting context switches {#counting-context-switches}
 
-Relay race ki tarah socho: har baar jab baton haath badalta hai, team ek pal kho deti hai. Handoovers ginti karna
-bilkul context switches ginti karne jaisa hai — aur GATE kabhi-kabhi aapko yeh count ulta nikaalne ke liye kehta hai.
+Har baar CPU haath badalta hai toh time lagta hai, isliye switches ginna kaam ki baat hai. Gantt chart mein yeh aasan hai: gino ki naam kitni jagah badalta hai. GATE kabhi-kabhi ulta poochhta hai: switches yeh hain, toh kaunse bursts possible hain?
 
 :::definition{#cs-count term="Round robin mein context switches ginti karna" depth="standard"}
-Ek **context switch** tab hota hai jab CPU ek process se **doosre** process par badalta hai: ek quantum expire hone
-ke baad, aur jab ek process khatam ho ya block ho aur doosra dispatch ho. Agar wahi process dobara dispatch ho
-(jab woh queue mein akela tha), toh koi switch nahi hota. Kya bilkul pehla dispatch bhi count hota hai yeh ek
-convention hai jo questions state karti hain. Sab present hone aur koi idle time na hone par, switches ki sankhya
-merged Gantt chart ke pieces ki sankhya minus ek hoti hai.
+**Context switch** tab hota hai jab CPU ek process se kisi **doosre** process par jata hai: quantum expire hone ke baad, ya process ke khatam hone ya block hone ke baad.
+
+- Agar wahi process dobara dispatch ho, kyunki queue mein woh akela tha, toh koi switch nahi hota.
+- Sabse pehla dispatch gina jayega ya nahi, yeh ek convention hai jo question batata hai.
+- Sab present hon aur idle time na ho, toh switches ki sankhya merged Gantt chart ke pieces ki sankhya minus ek hoti hai.
 :::
 
 :::viz{#cs-count-viz spec="os-rr-cs-count" mode="animate" depth="standard"}
 :::
 
-Burst $b$ wale process ko $\lceil b/q \rceil$ turns milte hain. Agar chart mein same process ke do turns ek saath
-nahi hain, toh pieces ki sankhya $\sum \lceil b_i/q \rceil$ hai aur switches ki sankhya ek kam. Animation mein turns
-$2 + 3 + 1 + 2 = 8$ pieces mein judte hain, same process ke koi do adjacent nahi, isliye 7 switches hain. Jab ek
-process end par akela hota hai, toh uske turns ek piece mein merge ho jate hain aur count kam ho jati hai (neeche
-wale backwards example ka option (b) mein ek hai).
+Burst $b$ wale process ko $\lceil b/q \rceil$ turns milte hain.
+
+- Agar ek hi process ke do turns saath-saath nahi aate, toh $\sum \lceil b_i/q \rceil$ pieces bante hain, aur switches ek kam hote hain.
+- Animation mein turns ka jod $2 + 3 + 1 + 2 = 8$ pieces hai, isliye 7 switches hain.
+- Jab koi process end mein akela bachta hai, toh uske turns ek piece mein merge ho jate hain aur count kam ho jata hai. Neeche ke ulte example ka option (b) aisa hi hai.
 
 :::trick{#trick-cs-count title="Ek line mein switches count karo" depth="standard"}
 Merged-chart pieces minus ek. Worked use: A, B, C ke liye bursts 5, 3, 4 ke saath aur $q = 2$ (neeche ka example),
@@ -684,9 +688,12 @@ $\lceil 5/2 \rceil + \lceil 3/2 \rceil + \lceil 4/2 \rceil = 3 + 2 + 2 = 7$ piec
 ::::
 
 ::::example{#ex-rr-reverse level="gate" title="Switches se ulta kaam" depth="standard"}
-X, Y aur Z 0 par isi order mein aate hain aur $q = 3$ ke saath round robin ke neeche chalte hain. Y se Z tak bilkul
-do context switches hain, Z se Y tak bilkul ek, aur X mein uske pehli turn ke baad koi nahi. Kaunsa burst set
-possible nahi hai: (a) X 2, Y 5, Z 5; (b) X 3, Y 6, Z 9; (c) X 1, Y 4, Z 4; (d) X 3, Y 7, Z 5?
+X, Y aur Z 0 par isi order mein aate hain aur $q = 3$ ke saath round robin mein chalte hain. Y se Z par bilkul do context switches hain, Z se Y par bilkul ek, aur X ke pehle turn ke baad X par koi nahi. Kaunsa burst set possible NAHI hai?
+
+- (a) X 2, Y 5, Z 5
+- (b) X 3, Y 6, Z 9
+- (c) X 1, Y 4, Z 4
+- (d) X 3, Y 7, Z 5
 
 :::step{why="X dobara nahi chalta, isliye X ≤ 3 (woh apne pehle turn mein khatam hota hai). Saare options yeh satisfy karte hain."}
 Order X, Y, Z se shuru hota hai.
@@ -710,25 +717,25 @@ par inequalities mein.
 
 ## Round robin with I/O {#round-robin-with-i-o}
 
-Ek kitchen ki tasveer socho jisme ek stove aur kai pots hain: ek cook thodi der stove use karta hai, phir pot ko
-side counter (I/O device) par rakh deta hai jab tak khana pakta hai, aur baad mein wapas aata hai. Jab pot counter
-par hota hai toh woh stove ka turn nahi leta.
+Jis student ko library se kitaab laani hai, woh line mein khada nahi rehta. Woh chala jata hai, baad mein wapas aata hai aur end mein lag jata hai. I/O shuru karne wala process bhi yahi karta hai.
 
-Real processes ek baar compute karke exit nahi karte; woh CPU aur I/O bursts alternate karte hain. Round robin
-unhe koi naya rule diye bina handle karta hai: jo process ek CPU burst khatam karke I/O shuru kare woh ready queue
-chhod deta hai (baaki ka quantum chhodkar); jab uska I/O khatam hota hai woh **tail** par dobara jud jata hai,
-bilkul naye arrival ki tarah, aur jab uska wapas aana quantum expiry ke saath coincide kare toh same-instant rule
-lagta hai.
+Real processes CPU aur I/O bursts alternate karte hain. Round robin ko iske liye koi naya rule nahi chahiye:
+
+- Jab CPU burst khatam hota hai aur I/O shuru hota hai, process ready queue chhod deta hai. Bacha hua quantum chhoot jata hai.
+- I/O khatam hone par woh **tail par dobara judta hai**, bilkul naye arrival ki tarah.
+- Agar woh theek usi instant wapas aaye jab kisi ka quantum khatam ho raha ho, toh same-instant rule lagta hai.
 
 :::viz{#rr-io-viz spec="os-rr-io" mode="animate" depth="standard"}
 :::
 
 :::definition{#rr-io term="CPU–I/O loops ke saath round robin" depth="standard"}
-Ek process ke liye jo loop karta hai "compute $t_c$, phir I/O $t_{io}$ ke liye": har CPU burst $t_c$ ko zyada se
-zyada $q$ ke turns mein kaata jata hai; jab burst ka aakhri turn time $e$ par khatam hota hai, process $e$ se
-$e + t_{io}$ tak I/O mein hota hai aur is dauraan ready queue mein nahi hota; $e + t_{io}$ par woh apne agle CPU
-burst ke saath tail par jud jata hai. Jab tak question na kahe ki device shared hai, har process ka apna device
-hota hai, isliye I/O CPU ke saath aur doosre processes ke I/O ke saath overlap hota hai.
+Ek process loop karta hai: "$t_c$ compute, phir $t_{io}$ ka I/O":
+
+- $t_c$ ka har CPU burst zyada se zyada $q$ ke turns mein kaata jata hai;
+- jab burst ka aakhri turn time $e$ par khatam hota hai, process $e$ se $e + t_{io}$ tak I/O mein hota hai, ready queue mein nahi;
+- $e + t_{io}$ par woh apne agle burst ke saath tail par judta hai.
+
+Jab tak question na kahe ki device shared hai, har process ka apna device hota hai. Isliye I/O, CPU ke saath aur doosre I/O ke saath overlap hota hai.
 :::
 
 ::::example{#ex-rr-io level="gate" title="Pehla I/O kab khatam hota hai? (GATE 2014 style)" depth="standard"}
@@ -763,19 +770,20 @@ nahi hota, isliye woh turns nahi leta.
 
 ### Round robin and I/O-bound processes: virtual round robin {#round-robin-and-i-o-bound-processes-virtual-roun}
 
-Round robin har process ko ek jaisa treat karta hai, magar processes ek jaise nahi hote. Ek CPU-bound process har
-baar apna poora quantum use karta hai. Ek I/O-bound process thoda quantum use karta hai, I/O ke liye block ho jata
-hai, aur phir sab CPU-bound processes ke peeche queue ke **peeche** jud jata hai. Stallings point out karte hain ki
-yeh unfair hai: I/O-bound process ko CPU ka bahut chhota share milta hai, aur jiske devices woh busy rakh sakta tha
-woh idle rehte hain jab woh wait karta hai. Unka fix, **virtual round robin (VRR)**, GATE syllabus ke bahar hai
-magar jaanna zaruri hai.
+Library se wapas aaya student thoda ghaate mein rehta hai. Do tarah ke processes compare karo:
+
+- CPU-bound process har baar apna poora quantum use karta hai.
+- I/O-bound process thoda sa use karta hai, block hota hai, aur phir sab lambe processes ke **peeche** judta hai.
+
+Isliye I/O-bound process ko CPU ka bahut chhota share milta hai, aur uske wait ke dauraan uska device khaali baitha rehta hai (yeh baat Stallings batate hain). Unka ilaaj hai **virtual round robin (VRR)**. Yeh GATE syllabus ke bahar hai, magar jaanne layak hai.
 
 :::definition{#vrr term="Virtual round robin (GATE ke bahar)" depth="deep"}
-**Virtual round robin** I/O se wapas aane wale processes ke liye ek **auxiliary queue** (FIFO) add karta hai. Jab
-dispatcher choose kare, auxiliary queue ka preference main ready queue par hota hai. Auxiliary queue se dispatched
-process sirf us quantum ka **bacha hua hissa** chalta hai jo usne block hone se pehle use nahi kiya tha; phir woh
-aam taur par main queue mein chala jata hai. I/O-bound processes is tarah apna fair share lete hain bina usse exceed
-kiye.
+**Virtual round robin** I/O se wapas aane wale processes ke liye ek doosri, **auxiliary queue** (FIFO) jodta hai.
+
+- Dispatcher chunte waqt auxiliary queue ko main ready queue se pehle dekhta hai.
+- Usse liya gaya process sirf quantum ke us **bache** hisse tak chalta hai jo usne pehle use nahi kiya tha. Phir woh hamesha ki tarah main queue mein jata hai.
+
+Is tarah I/O-bound processes ko unka fair share milta hai, magar usse zyada nahi.
 :::
 
 ::::example{#ex-vrr level="medium" title="Virtual round robin I/O-bound process ko kya deta hai" depth="deep"}
@@ -800,9 +808,7 @@ banaaye rakhte hain.
 
 ## Round robin against FCFS, SJF and SRTF {#round-robin-against-fcfs-sjf-and-srtf}
 
-Chaar log round table par debate karne ki tasveer socho: FCFS ek aadmi ko tab tak bolne deta hai jab tak woh khatam
-na kare, SJF chair usse deta hai jiske paas sabse chhota point hai, aur round robin har ko har turn mein do minute
-deta hai. Har rule alag measure par jeetta hai.
+Ab aap chaar rules jaante ho. Sabse accha kaunsa hai? Yeh is par depend karta hai ki paanch numbers mein se aapko kiski parwah hai. Isliye sabko saath-saath rakhkar dekho.
 
 :::viz{#compare-viz spec="os-rr-compare" mode="animate" depth="standard"}
 :::
@@ -819,11 +825,14 @@ deta hai. Har rule alag measure par jeetta hai.
 | Suits | Batch, as a tie-breaker | Batch with known lengths | Batch with known lengths | Time-sharing, interactive systems |
 :::
 
-Running example par averages hain: FCFS waiting 5.5 / response 5.5; SJF 3.75 / 3.75; SRTF 3.25 / 2; round robin
-($q = 2$) 7 / 1.75. Round robin ka waiting time sabse kharab aur response time sabse accha hai, aur chaaron mein
-se wahi ek hai jise burst lengths ki koi jaankari nahi chahiye aur jo har process ko guaranteed agla turn deta hai.
-Isi liye **time-sharing** systems iska use karte hain, aur isi liye yeh standard jawab hai jab GATE "time sharing"
-ko ek policy ke saath jodta hai.
+Running example par average waiting aur response times yeh hain:
+
+- FCFS: 5.5 aur 5.5
+- SJF: 3.75 aur 3.75
+- SRTF: 3.25 aur 2
+- round robin ($q = 2$): 7 aur 1.75
+
+Round robin ka waiting time sabse kharab aur response time sabse accha hai. Ise burst lengths bhi nahi chahiye, aur yeh sabko agle turn ki guarantee deta hai. Isi liye **time-sharing** systems ise use karte hain, aur jab GATE "time sharing" ko ek policy ke saath match karta hai, toh jawab yahi hota hai.
 
 :::table{#policy-matching title="Kaunsa discipline kaunse kaam ke saath" depth="quick"}
 | Job | Natural discipline | Why |
@@ -884,6 +893,20 @@ useful hai? (b) Ek process ke ek turn ke end se uske agle turn ke start tak sabs
 ::::
 
 ## GATE questions on this lesson {#gate-questions-on-this-lesson}
+
+:::table{#radar title="GATE radar: round robin" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 9 (1993, 1996, 1997, 1998, 2008 IT, 2012, 2014, 2020, 2022) |
+| Marks | 1 one-mark matching question (1997); 8 two-mark questions: 5 MCQ, 2 NAT, 1 single-answer MSQ |
+| Pattern 1 | Completion time of one job under RR with quantum 1, all jobs present at the start: 1993, 1996 |
+| Pattern 2 | Completion order or average turnaround under RR against FCFS or SJF: 2012, 2020 |
+| Pattern 3 | Choosing the quantum: the response bound with switching cost (1998); a huge quantum turns RR into FCFS (2008) |
+| Pattern 4 | RR with processes that loop CPU and I/O: 2014 |
+| Pattern 5 | Counting context switches, or working backwards from them to the bursts: 2022 |
+| Pattern 6 | Which policy suits time-sharing (round robin): 1997 |
+| What examiners test | Exact queue order after every quantum, the same-instant rule, that unused quantum is not carried over, (n − 1)q + ns, q/(q + s), that turnaround is not monotonic in q |
+:::
 
 Neeche har question bataata hai ki woh kya test karta hai aur lesson ka kaunsa hissa revise karna hai. Har numeric
 ya trace question ka apna animated walkthrough bhi hai — question try karne se pehle use dekho.
