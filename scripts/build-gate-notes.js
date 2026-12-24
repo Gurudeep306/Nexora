@@ -45,6 +45,7 @@ const DEFAULTS = {
   content: path.join(ROOT, "content", "gate-notes"),
   out: path.join(ROOT, "src", "gate", "notes"),
   questions: path.join(ROOT, "src", "gate", "questions.json"),
+  formulas: (subject) => path.join(ROOT, "docs", "gate", subject, "formulas"),
 };
 
 /* ── The block vocabulary ─────────────────────────────────────────────── */
@@ -88,6 +89,8 @@ const BLOCKS = {
   strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
   mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
+  // Every formula of the course, from docs/gate/<subject>/formulas (client/src/gate/notes/render/FormulaSheet.tsx).
+  formulas: { attrs: {}, leaf: true },
   // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
@@ -265,6 +268,7 @@ class Compiler {
     this.practice = [];
     this.viz = [];
     this.machines = [];
+    this.sheets = [];
     this.strings = [];
     this.patterns = [];
     this.regex = [];
@@ -584,7 +588,8 @@ class Compiler {
     if (name === "pyq" && attrs.id) this.pyqs.push({ id: attrs.id, line, tests: splitList(attrs.tests) });
     if (name === "practice" && attrs.id) this.practice.push({ id: attrs.id, line });
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
-    if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line });
+    if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line, id });
+    if (name === "formulas") this.sheets.push({ node, line });
     if (name === "strings" && attrs.spec) this.strings.push({ spec: attrs.spec, line });
     if (name === "pattern" && attrs.spec) this.patterns.push({ spec: attrs.spec, line });
     if (name === "regex" && attrs.spec) this.regex.push({ spec: attrs.spec, line });
@@ -760,6 +765,34 @@ function loadBank(file) {
   };
 }
 
+/** The formulas of a subject by chapter, each with the figure that makes it and the example that uses it. */
+function formulaSheet(dir, s, katex, say) {
+  const out = [];
+  for (const ch of s.chapters) {
+    const file = path.join(dir, `${ch.id.slice(0, 2)}.json`);
+    if (!fs.existsSync(file)) continue;
+    const items = [];
+    for (const f of JSON.parse(fs.readFileSync(file, "utf8"))) {
+      const lesson = s.lessons.find((l) => l.fm.id === f.lesson);
+      if (!lesson) {
+        say(`"${f.id}" belongs to ${f.lesson}, which is not a lesson of ${s.id}`);
+        continue;
+      }
+      const figure = lesson.c.machines.find((m) => m.id === f.derive)?.spec;
+      if (!figure) say(`"${f.id}": ${f.lesson} has no figure "${f.derive}"`);
+      if (!lesson.c.ids.has(f.example)) say(`"${f.id}": ${f.lesson} has no example "${f.example}"`);
+      try {
+        katex?.renderToString(f.tex, { throwOnError: true, strict: "ignore" });
+      } catch (e) {
+        say(`"${f.id}": KaTeX cannot parse its formula: ${e.message}`);
+      }
+      items.push({ id: f.id, name: f.name, tex: f.tex, when: f.when, wrong: f.wrong, lesson: f.lesson, title: lesson.fm.title, figure, example: f.example });
+    }
+    if (items.length) out.push({ n: ch.n, title: ch.title, items });
+  }
+  return out;
+}
+
 const listDir = (dir) => {
   try {
     return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -852,6 +885,11 @@ async function build(opts = {}) {
       for (const v of c.regex) {
         if (s.regex.has(v.spec)) s.regexUsed.add(v.spec);
         else report.error(file, v.line, `:::regex spec "${v.spec}" — no file content/gate-notes/${s.id}/regex/${v.spec}.json`);
+      }
+      for (const v of c.sheets) {
+        v.node.sheet = formulaSheet(o.formulas(s.id), s, tools.katex, (msg) => missing(file, v.line, `:::formulas: ${msg}`));
+        // Their figures play inside the sheet, so they belong to this lesson too.
+        for (const ch of v.node.sheet) for (const f of ch.items) if (f.figure) c.machines.push({ spec: f.figure, line: v.line });
       }
       for (const v of c.machines) {
         if (s.machines.has(v.spec)) s.machinesUsed.add(v.spec);

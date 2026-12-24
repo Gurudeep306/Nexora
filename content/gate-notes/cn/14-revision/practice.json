@@ -1,0 +1,351 @@
+[
+ {
+  "id": "nx-cn-14-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$R$ is a rate in bits per second, $T_p$ a time in seconds, $d$ a distance in metres, $v$ a speed in metres per second and $L$ a frame in bits. Which of these are a number of **bits**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R \\times T_p$"
+   },
+   {
+    "l": "B",
+    "t": "$T_p \\,/\\, (L/R)$"
+   },
+   {
+    "l": "C",
+    "t": "$d / L$"
+   },
+   {
+    "l": "D",
+    "t": "$2\\,d\\,R / v$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: bits per second times seconds are bits. This is what fits on the way.",
+   "B: seconds divided by seconds have no unit. This is $a$.",
+   "C: metres divided by bits are metres for each bit.",
+   "D: $d/v$ is a time, and a time times a rate is a number of bits. The 2 has no unit. This is the smallest frame of CSMA/CD."
+  ],
+  "concept": "Write the units into the formula and cancel them.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "$2dR/v$ is $2T_pR$: the same kind of number."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "$a$ compares two times. What is left has no unit."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "delay",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A sender may have 64 KB (1 KB = 1024 bytes) on the way. The round trip takes 128 ms, and the link is much faster. How many **Mbps** does it reach? (1 Mbps = $10^6$ bits per second, two decimals)",
+  "answer": [
+   4.19,
+   4.2
+  ],
+  "solution": [
+   "One window for each round trip: $W / \\text{RTT}$.",
+   "$64 \\times 1024 \\times 8 = 524{,}288$ bits.",
+   "$524{,}288 / 0.128 = 4{,}096{,}000$ bits per second."
+  ],
+  "concept": "One window per round trip.",
+  "common_wrong": [
+   {
+    "answer": [
+     0.5,
+     0.53
+    ],
+    "why": "The window is in bytes, the rate in bits: times 8."
+   },
+   {
+    "answer": [
+     8.19,
+     8.2
+    ],
+    "why": "The ACK needs the way back. Take the whole round trip, not half of it."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "tcp-flow-control",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "On a shared cable with CSMA/CD the rate becomes ten times as high, and the frames keep their smallest size. What must happen to the **length** of the cable?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It may stay as it is"
+   },
+   {
+    "l": "B",
+    "t": "It must be 5 times shorter"
+   },
+   {
+    "l": "C",
+    "t": "It must be 10 times shorter"
+   },
+   {
+    "l": "D",
+    "t": "It may be 10 times longer"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The sender must still be sending when news of a collision comes back: $L \\ge 2\\,d\\,R / v$.",
+   "$L$ and $v$ stay. If $R$ grows ten times, $d$ must shrink ten times."
+  ],
+  "concept": "Hold the formula fixed and ask what one factor does to another.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The factor 2 is there before and after. It does not change the comparison."
+   },
+   {
+    "answer": "A",
+    "why": "The frame leaves ten times as fast, so there is ten times less time to hear of a collision."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "csma-cd",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Stop-and-Wait reaches an efficiency of exactly 25% with frames that take 4 ms to send. ACKs take no time. How long is **one way**, in ms?",
+  "answer": 6,
+  "solution": [
+   "25% means that the cycle is four times the sending time: $4 \\times 4 = 16$ ms.",
+   "$16 - 4 = 12$ ms are the way there and back.",
+   "One way: 6 ms."
+  ],
+  "concept": "An efficiency of 1/n means a cycle of n sendings.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "This is there and back."
+   },
+   {
+    "answer": 8,
+    "why": "The cycle already holds the 4 ms of sending: take them away first."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "stop-and-wait",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "You are not sure about the largest window of Selective Repeat with $k$ bits. Which cases **can decide** between $2^{k-1}$ and $2^k - 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$k = 1$"
+   },
+   {
+    "l": "B",
+    "t": "$k = 2$"
+   },
+   {
+    "l": "C",
+    "t": "$k = 3$"
+   },
+   {
+    "l": "D",
+    "t": "$k$ grows without end"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "$k = 1$: $2^0 = 1$ and $2^1 - 1 = 1$. Both agree, so nothing is decided.",
+   "$k = 2$: 2 and 3. They differ, and the case can be drawn by hand.",
+   "$k = 3$: 4 and 7. They differ as well.",
+   "“$k$ grows without end”: both grow without end. This tells you nothing."
+  ],
+  "concept": "Only a case in which the versions differ can decide.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "With $k = 1$ both give 1."
+   },
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "$k = 3$ decides too. It is only more to draw."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "selective-repeat",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 3-stage relay race: 6 packets cross 4 equal links with 3 routers between them. Each router first receives a whole packet and then sends it on. One packet needs 2 ms on one link, everything else takes no time. After how many ms has the last packet arrived?",
+  "answer": 18,
+  "solution": [
+   "Draw it: the first packet needs 4 steps. Then one more packet arrives in each step.",
+   "$4 + 5 = 9$ steps, which is $N + h - 1 = 6 + 4 - 1$.",
+   "$9 \\times 2 = 18$ ms."
+  ],
+  "concept": "The first packet pays for all links, each later one for one step.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "$6 \\times 4 \\times 2$ lets only one link work at a time."
+   },
+   {
+    "answer": 20,
+    "why": "$N + h$ counts one step too many: the first packet is in both numbers."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "store-and-forward",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The mean wait in a queue is $\\frac{I}{1-I}\\,T_t$, where $I$ is the load. What does the formula say for $I \\to 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The wait goes to $T_t$"
+   },
+   {
+    "l": "B",
+    "t": "The wait grows without end"
+   },
+   {
+    "l": "C",
+    "t": "The wait goes to 0"
+   },
+   {
+    "l": "D",
+    "t": "The wait stays at $T_t / 2$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Below the line stands $1 - I$, which goes to 0.",
+   "So the wait grows without end, although the link is still just fast enough on average.",
+   "That is why a router is not run at 100%."
+  ],
+  "concept": "Ask a formula what happens at the ends of its scale.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This would be $I\\,T_t$: it forgets that the queue makes others wait."
+   },
+   {
+    "answer": "C",
+    "why": "For $I \\to 0$ the wait goes to 0, not for $I \\to 1$."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "delay",
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-14-02-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A counter for bytes has $n$ bits, and the link carries $R$ **bits** per second. After which time does the counter start again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$2^n / R$"
+   },
+   {
+    "l": "B",
+    "t": "$2^n \\times R / 8$"
+   },
+   {
+    "l": "C",
+    "t": "$2^n / (8R)$"
+   },
+   {
+    "l": "D",
+    "t": "$8 \\times 2^n / R$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$2^n$ bytes must pass, which are $8 \\times 2^n$ bits.",
+   "Bits divided by bits per second are seconds."
+  ],
+  "concept": "Bytes on one side and bits on the other: a factor of 8 is missing.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This divides bytes by bits per second. The answer is 8 times too small."
+   },
+   {
+    "answer": "B",
+    "why": "This multiplies by the rate: a faster link would need longer."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "revise": "sequence-wraparound",
+  "source": "nexora"
+ }
+]

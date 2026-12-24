@@ -36,6 +36,7 @@ import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
 const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
+const FormulaSheet = lazy(() => import('./FormulaSheet').then((m) => ({ default: m.FormulaSheet })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
@@ -93,6 +94,9 @@ function tex(src: string, display: boolean) {
   }
   return html
 }
+
+/** One formula on its own line. */
+export const TexLine = ({ src }: { src: string }) => <span className="nm" dangerouslySetInnerHTML={{ __html: tex(src, true) }} />
 
 /* ── Inline ──────────────────────────────────────────────────────────── */
 
@@ -470,6 +474,11 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
   mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
+  formulas: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <FormulaSheet node={node} />
+    </Suspense>
+  ),
   pattern: ({ node }) => <PatternSlot node={node} />,
   regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,

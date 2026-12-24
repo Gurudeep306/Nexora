@@ -55,6 +55,7 @@ export type BlockName =
   | 'machine'
   | 'strings'
   | 'mock'
+  | 'formulas'
   | 'pattern'
   | 'regex'
   | 'lab'
@@ -74,6 +75,30 @@ export interface DirectiveNode {
   why?: Inline[]
   c: Node[]
   line: number
+  /** :::formulas only: the subject's formulas by chapter. */
+  sheet?: FormulaChapter[]
+}
+
+export interface FormulaEntry {
+  id: string
+  name: string
+  tex: string
+  /** What must hold for it. */
+  when: string
+  /** The nearest wrong formula, and what it forgets. */
+  wrong: string
+  lesson: string
+  /** The title of that lesson. */
+  title: string
+  /** The figure that makes it (a name in the lesson's machines). */
+  figure?: string
+  /** The id of its worked example in that lesson. */
+  example: string
+}
+export interface FormulaChapter {
+  n: number
+  title: string
+  items: FormulaEntry[]
 }
 
 export type Node =
