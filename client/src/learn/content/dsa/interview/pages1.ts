@@ -47,11 +47,6 @@ export const solvingRoutine: Page = {
       ask: [{ at: 'look', nth: 7, q: 'int-q-map-answer' }],
     },
     {
-      t: 'idea',
-      md: '**Say the brute force first, then improve it.** A correct slow answer is a foothold.',
-      points: ['The slow part is usually a question asked again and again', 'Remember the answers (a map, a running minimum) instead', 'Then code, then test by hand'],
-    },
-    {
       t: 'md',
       md: `**How to find the improvement.** Point at the inner loop and ask: what question does it answer? In two sum it asks "is the partner somewhere before me?". A map answers that in one step. In the stock problem below it asks "what was the cheapest earlier day?". One running minimum answers it.`,
     },
@@ -59,6 +54,11 @@ export const solvingRoutine: Page = {
       t: 'viz',
       algo: 'int-stock-one-pass',
       caption: 'Best day to buy and sell: the brute force tries every pair of days; keeping the cheapest day so far makes it one pass.',
+    },
+    {
+      t: 'idea',
+      md: '**Say the brute force first, then improve it.** A correct slow answer is a foothold.',
+      points: ['The slow part is usually a question asked again and again', 'Remember the answers (a map, a running minimum) instead', 'Then code, then test by hand'],
     },
     {
       t: 'steps',
@@ -194,11 +194,6 @@ export const patternRecognition: Page = {
       ask: [{ at: 'card', nth: 3, q: 'int-q-knight-pattern' }],
     },
     {
-      t: 'idea',
-      md: '**Read the clues, not the story.** The constraints and the shape of the question name the technique.',
-      points: ['Sorted or monotone → binary search', 'Contiguous → window or prefix sums', 'Connected → BFS or DFS; choices → DP or backtracking'],
-    },
-    {
       t: 'md',
       md: `| The problem says… | Think… |
 |---|---|
@@ -217,6 +212,11 @@ export const patternRecognition: Page = {
       t: 'viz',
       algo: 'int-binary-answer',
       caption: 'A disguised sorted input: "the slowest speed that still finishes". If a speed works, every faster one works, so binary search the speed.',
+    },
+    {
+      t: 'idea',
+      md: '**Read the clues, not the story.** The constraints and the shape of the question name the technique.',
+      points: ['Sorted or monotone → binary search', 'Contiguous → window or prefix sums', 'Connected → BFS or DFS; choices → DP or backtracking'],
     },
     {
       t: 'steps',

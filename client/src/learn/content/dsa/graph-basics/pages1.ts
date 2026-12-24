@@ -53,17 +53,17 @@ Before searching a graph, we want a feel for it. Who is well connected? Who is a
     },
     { t: 'viz', algo: 'gb-degree', caption: 'Watch each edge add 1 to both of its ends. The total always lands on twice the number of edges.', ask: [{ at: 'edge', nth: 3, q: 'gb-q-deg-ask' }] },
     {
-      t: 'idea',
-      md: 'A **graph** is a set of **nodes** (vertices) joined by **edges**. A node\'s **degree** is how many edges touch it.',
-      points: ['Edges can be two-way (undirected) or one-way arrows (directed)', 'Edges can carry a weight: a distance, a cost, a time', 'Sum of all degrees = 2 × number of edges'],
-    },
-    {
       t: 'md',
       md: `## Arrows change the count
 
 With arrows, a node has two counts: arrows **in** and arrows **out**. A node with nothing coming in is a **source**; nothing going out, a **sink**. "Who does everyone trust?" is just "in-degree n − 1, out-degree 0".`,
     },
     { t: 'viz', algo: 'gb-in-out', caption: 'Each arrow adds one to the out-count of its tail and one to the in-count of its head.', ask: [{ at: 'arrow', nth: 5, q: 'gb-q-judge-ask' }] },
+    {
+      t: 'idea',
+      md: 'A **graph** is a set of **nodes** (vertices) joined by **edges**. A node\'s **degree** is how many edges touch it.',
+      points: ['Edges can be two-way (undirected) or one-way arrows (directed)', 'Edges can carry a weight: a distance, a cost, a time', 'Sum of all degrees = 2 × number of edges'],
+    },
     {
       t: 'steps',
       title: 'By hand: five roads, A–B, A–C, B–C, C–D, D–E',

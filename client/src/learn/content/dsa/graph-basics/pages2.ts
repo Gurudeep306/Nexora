@@ -141,15 +141,15 @@ A clash is final. Every colour was forced, so no other split could have worked.`
     },
     { t: 'viz', algo: 'gb-bipartite', caption: 'Every neighbour gets the other colour. A clash is one edge with the same colour on both ends.', ask: [{ at: 'pop', nth: 3, q: 'gb-q-bip-ask' }] },
     {
-      t: 'idea',
-      md: 'A graph is **bipartite** when its nodes split into two sides with every edge going across. Colour with BFS: **neighbours get the other colour**, and a same-colour edge means no split exists.',
-      points: ['Start a fresh colouring in every uncoloured component', 'Bipartite exactly when there is no odd-length cycle', 'O(V + E)'],
-    },
-    {
       t: 'viz',
       algo: 'gb-bipartite',
       initial: { edges: 'A-B B-C C-D D-E E-A' },
       caption: 'A cycle of five: going round, the colours alternate and come back wrong. Odd cycles always clash.',
+    },
+    {
+      t: 'idea',
+      md: 'A graph is **bipartite** when its nodes split into two sides with every edge going across. Colour with BFS: **neighbours get the other colour**, and a same-colour edge means no split exists.',
+      points: ['Start a fresh colouring in every uncoloured component', 'Bipartite exactly when there is no odd-length cycle', 'O(V + E)'],
     },
     {
       t: 'steps',

@@ -39,17 +39,17 @@ The reason is simple. If another area had an arrow into it, then DFS, starting o
     },
     { t: 'viz', algo: 'ag-kosaraju', caption: 'Pass 1 writes the finish order. Pass 2 walks arrows backwards, starting from the last to finish. Each backward walk is exactly one group.', ask: [{ at: 'flip', nth: 1, q: 'ag-q-kos-ask' }] },
     {
-      t: 'idea',
-      md: 'The node that finishes last sits in a group nothing else points into. **Walking arrows backwards from it can never leave its group.**',
-      points: ['Pass 1: DFS, record finish order', 'Pass 2: reversed arrows, latest finisher first', 'Each pass-2 tree is one SCC; O(n + m)'],
-    },
-    {
       t: 'md',
       md: `## Tarjan: one pass
 
 Give every node an entry time, disc. Its **low** is the smallest disc it can climb back to through nodes still on a stack. When low[u] = disc[u], nothing below u escapes upward: pop the stack down to u, and that is one group.`,
     },
     { t: 'viz', algo: 'ag-tarjan', caption: 'Each node shows disc/low. A node whose low equals its own disc closes a group, and the group leaves the stack.', ask: [{ at: 'tree', nth: 3, q: 'ag-q-tar-ask' }] },
+    {
+      t: 'idea',
+      md: 'The node that finishes last sits in a group nothing else points into. **Walking arrows backwards from it can never leave its group.**',
+      points: ['Pass 1: DFS, record finish order', 'Pass 2: reversed arrows, latest finisher first', 'Each pass-2 tree is one SCC; O(n + m)'],
+    },
     {
       t: 'steps',
       title: 'By hand, on the graph above',
@@ -133,11 +133,6 @@ export const sccUses: Page = {
     },
     { t: 'viz', algo: 'ag-condense', caption: 'Arrows inside a group fade away. Only arrows between groups are counted, in and out, for each group.', ask: [{ at: 'count', nth: 3, q: 'ag-q-cond-ask' }] },
     {
-      t: 'idea',
-      md: 'Shrinking every SCC to a dot leaves a **DAG, the condensation**. Questions about reachability, sources and sinks, or best paths through cycles become DAG questions.',
-      points: ['Arrows to add: max(sources, sinks), or 0 if one group', 'Best path with cycles: sum each group, then DP on the DAG', 'Tarjan already numbers groups in reverse topological order'],
-    },
-    {
       t: 'md',
       md: `## 2-SAT
 
@@ -148,6 +143,11 @@ Each clause "a or b" becomes two arrows: not a → b, and not b → a. If x and 
       md: `**In everyday words.** "Asha or Ravi must come" says two things. If Asha stays home, Ravi must come. If Ravi stays home, Asha must come. So every rule about two choices is a pair of "if this, then that" arrows.`,
     },
     { t: 'viz', algo: 'ag-two-sat', caption: 'Every clause adds two arrows. After the groups are found, each letter is checked once.', ask: [{ at: 'scc', nth: 1, q: 'ag-q-sat-ask' }] },
+    {
+      t: 'idea',
+      md: 'Shrinking every SCC to a dot leaves a **DAG, the condensation**. Questions about reachability, sources and sinks, or best paths through cycles become DAG questions.',
+      points: ['Arrows to add: max(sources, sinks), or 0 if one group', 'Best path with cycles: sum each group, then DP on the DAG', 'Tarjan already numbers groups in reverse topological order'],
+    },
     {
       t: 'steps',
       title: 'By hand: (A or B), (not A or C), (not B or not C), (B or C)',
@@ -255,7 +255,7 @@ Walk the map once and stamp each town with its arrival number. Deep in the walk,
 
 The test becomes low[v] ≥ tin[u]: v's subtree can climb back at best to u itself, so removing u strands it. The root has no "above", so it needs its own rule: it is a cut point when it has two or more DFS children.`,
     },
-    { t: 'viz', algo: 'ag-articulation', caption: 'The same DFS. A warm mark means a town whose removal strands a part of the map.', ask: [{ at: 'child', nth: 6, q: 'ag-q-ap-ask' }] },
+    { t: 'viz', algo: 'ag-articulation', caption: 'The same DFS. A marked town is one whose removal strands a part of the map.', ask: [{ at: 'child', nth: 6, q: 'ag-q-ap-ask' }] },
     { t: 'code', title: 'Find every cut point', code: codeOf(agArticulation) },
     {
       t: 'world',
@@ -326,17 +326,17 @@ Leave one diagonal out. Now two corners have 3 lines and two have 2, and it work
     },
     { t: 'viz', algo: 'ag-euler-degrees', caption: 'Each town shows its degree. Even towns are quiet; odd towns are marked, because the walk must start or end there.', ask: [{ at: 'degree', nth: 5, q: 'ag-q-deg-ask' }] },
     {
-      t: 'idea',
-      md: 'Every pass through a town uses two roads. **So all degrees must be even (a circuit), or exactly two odd (a path between them)**, and the roads must be joined.',
-      points: ['Arrows: in = out everywhere, or one start (+1) and one end (−1)', 'Isolated towns do not matter', 'Check that every road is reachable'],
-    },
-    {
       t: 'md',
       md: `## Building the walk
 
 Walk along unused roads until you are stuck. The town where you are stuck is the end of the remaining walk, so write it down and step back. Back at a town with unused roads, walk again: that detour slots in right there.`,
     },
     { t: 'viz', algo: 'ag-hierholzer', caption: 'The stack is the walk so far. A town with no unused arrow is popped onto the path. The path is written backwards.', ask: [{ at: 'stuck', nth: 1, q: 'ag-q-hier-ask' }] },
+    {
+      t: 'idea',
+      md: 'Every pass through a town uses two roads. **So all degrees must be even (a circuit), or exactly two odd (a path between them)**, and the roads must be joined.',
+      points: ['Arrows: in = out everywhere, or one start (+1) and one end (−1)', 'Isolated towns do not matter', 'Check that every road is reachable'],
+    },
     {
       t: 'steps',
       title: 'By hand: arrows S→A, A→B, A→C, C→D, D→A',

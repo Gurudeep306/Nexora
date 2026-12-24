@@ -117,17 +117,17 @@ export const maxFlow: Page = {
     },
     { t: 'viz', algo: 'ag-augment', caption: 'Each pipe shows flow/capacity. The second route goes back against the first one\'s flow on A→B, which re-routes it.', ask: [{ at: 'search', nth: 2, q: 'ag-q-aug-ask' }] },
     {
-      t: 'idea',
-      md: 'The **residual graph** has a move u→v with room cap − flow, and a back move v→u with room flow. **Augment along any S→T route in it until none exists.**',
-      points: ['Push the route\'s smallest room', 'Back moves undo earlier choices', 'Whole-number capacities give a whole-number answer'],
-    },
-    {
       t: 'md',
       md: `## Pick the route well
 
 Any route works, but a bad choice can take a number of rounds that grows with the capacities. **Edmonds–Karp** always takes the shortest route (BFS), which needs O(n · m) rounds whatever the numbers.`,
     },
     { t: 'viz', algo: 'ag-edmonds-karp', caption: 'BFS finds the route with the fewest pipes. Each push fills at least one of its pipes.', ask: [{ at: 'push', nth: 3, q: 'ag-q-ek-ask' }] },
+    {
+      t: 'idea',
+      md: 'The **residual graph** has a move u→v with room cap − flow, and a back move v→u with room flow. **Augment along any S→T route in it until none exists.**',
+      points: ['Push the route\'s smallest room', 'Back moves undo earlier choices', 'Whole-number capacities give a whole-number answer'],
+    },
     {
       t: 'steps',
       title: 'By hand, on the network above',

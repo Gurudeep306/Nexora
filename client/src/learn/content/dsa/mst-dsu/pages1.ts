@@ -30,11 +30,6 @@ export const disjointSets: Page = {
       ],
     },
     { t: 'viz', algo: 'dsu-labels', caption: 'The obvious way. Asking is instant, but look at how many labels one merge has to rewrite.' },
-    {
-      t: 'idea',
-      md: 'Store every group as a **tree**. Each person points to a parent; the root is the group\'s name. Two people are in one group exactly when they have the same root.',
-      points: ['find(x): follow parents up to the root', 'union(a, b): hang one root under the other', 'Only roots matter; the shape of a tree is free'],
-    },
     { t: 'viz', algo: 'dsu-quick-union', caption: 'The forest on top, parent[] below. A union changes one cell: the old root now points to the new root.', ask: [{ at: 'link', nth: 4, q: 'mst-q-qu-ask' }] },
     {
       t: 'md',
@@ -43,6 +38,11 @@ export const disjointSets: Page = {
 Union-find can join groups, never split them. That is exactly what "edges arrive over time" needs. It also spots loops: if an edge's two ends already share a root, there was a path between them, so the edge closes a cycle.`,
     },
     { t: 'viz', algo: 'dsu-redundant', caption: 'Solid edges joined two groups; faded ones are not added yet. The first edge whose ends share a root is the extra one.', ask: [{ at: 'join', nth: 4, q: 'mst-q-red-ask' }] },
+    {
+      t: 'idea',
+      md: 'Store every group as a **tree**. Each person points to a parent; the root is the group\'s name. Two people are in one group exactly when they have the same root.',
+      points: ['find(x): follow parents up to the root', 'union(a, b): hang one root under the other', 'Only roots matter; the shape of a tree is free'],
+    },
     {
       t: 'steps',
       title: 'By hand: edges 1–2, 2–3, 4–5, 1–4, 3–5, 2–5',
@@ -119,11 +119,6 @@ export const fastDsu: Page = {
         { term: 'α(n)', md: 'A function that grows so slowly that it is at most 4 for any input you can store.' },
       ],
     },
-    {
-      t: 'idea',
-      md: '**Path compression**: when find reaches the root, point every node it passed straight at the root. **Union by size**: hang the smaller tree under the bigger one.',
-      points: ['Compression: the next find from those nodes takes one step', 'By size: no tree grows taller than log₂ n', 'Both together: about 4 steps per operation, for any n'],
-    },
     { t: 'viz', algo: 'dsu-compress', caption: 'find climbs to the root, then every waiting call re-points its node on the way back.', ask: [{ at: 'root', nth: 1, q: 'mst-q-comp-ask' }] },
     {
       t: 'md',
@@ -132,6 +127,11 @@ export const fastDsu: Page = {
 A node gets one step deeper only when its tree is hung under a tree at least as big. Its group then at least doubles. A group can double only log₂ n times, so no node is ever more than log₂ n steps from its root.`,
     },
     { t: 'viz', algo: 'dsu-by-size', caption: 'The size sits under each root. The smaller root always goes under the bigger one.', ask: [{ at: 'link', nth: 4, q: 'mst-q-size-ask' }] },
+    {
+      t: 'idea',
+      md: '**Path compression**: when find reaches the root, point every node it passed straight at the root. **Union by size**: hang the smaller tree under the bigger one.',
+      points: ['Compression: the next find from those nodes takes one step', 'By size: no tree grows taller than log₂ n', 'Both together: about 4 steps per operation, for any n'],
+    },
     {
       t: 'steps',
       title: 'By hand: eight people, joined with care',
@@ -216,12 +216,12 @@ Keep doing this. When no loop is left, removing any road would cut someone off. 
 
 Testing for another way round after every removal is slow. So turn it around: begin with **no** roads, and add the cheap ones. "Are its two ends already joined?" is exactly the question that union-find answers.`,
     },
+    { t: 'viz', algo: 'mst-kruskal', caption: 'Solid roads are in the tree; faded ones are not, or not yet. The sorted row underneath shows which were taken and which were skipped.', ask: [{ at: 'add', nth: 3, q: 'mst-q-kr-ask' }] },
     {
       t: 'idea',
       md: 'Sort roads by cost. Go through them cheapest first; take a road if its two ends are in **different** groups, skip it if they are already joined.',
       points: ['"Already joined?" is find(u) = find(v)', 'Taking a road is union(u, v)', 'Stop at n − 1 roads; cost O(E log E) for the sort'],
     },
-    { t: 'viz', algo: 'mst-kruskal', caption: 'Solid roads are in the tree; faded ones are not, or not yet. The sorted row underneath shows which were taken and which were skipped.', ask: [{ at: 'add', nth: 3, q: 'mst-q-kr-ask' }] },
     {
       t: 'steps',
       title: 'By hand, on the map above',
@@ -305,12 +305,12 @@ export const prim: Page = {
         { term: 'Key', md: 'For a village without water, the price of the cheapest pipe that would connect it.' },
       ],
     },
+    { t: 'viz', algo: 'mst-prim', caption: 'Roads leaving the tree wait in the heap, cheapest on the left. A popped road into the tree is stale.', ask: [{ at: 'push', nth: 4, q: 'mst-q-prim-ask' }] },
     {
       t: 'idea',
       md: 'The tree is one side of a cut. The cheapest road crossing it is safe (the cut rule), so take it, and the new town\'s roads become candidates.',
       points: ['Heap of (cost, town); skip towns already in the tree', 'Dijkstra\'s shape, but the key is the road\'s cost, not the distance', 'O(E log E) with a heap, O(V²) with a table'],
     },
-    { t: 'viz', algo: 'mst-prim', caption: 'Roads leaving the tree wait in the heap, cheapest on the left. A popped road into the tree is stale.', ask: [{ at: 'push', nth: 4, q: 'mst-q-prim-ask' }] },
     {
       t: 'steps',
       title: 'By hand, on the same map, starting at A',

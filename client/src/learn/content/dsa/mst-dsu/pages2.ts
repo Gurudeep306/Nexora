@@ -29,17 +29,17 @@ export const mstProperties: Page = {
       ],
     },
     {
-      t: 'idea',
-      md: '**Cycle rule**: the most expensive edge of any cycle (if it is the only one that expensive) is in no MST. So adding a road u–v to the tree closes one loop, and its dearest edge must go.',
-      points: ['Tree path u…v: the smallest possible largest edge from u to v', 'Adding road u–v: swap it with the largest edge on the path if cheaper', 'All costs different: exactly one MST'],
-    },
-    {
       t: 'md',
       md: `## The gentlest route
 
 A truck wants the route between two towns whose steepest road is as gentle as possible. That route is the path in the MST: no other route avoids a road at least as steep as the tree path's steepest.`,
     },
     { t: 'viz', algo: 'mst-path-max', caption: 'Walk the tree from A, carrying the largest edge so far as a badge.', ask: [{ at: 'visit', nth: 4, q: 'mst-q-pm-ask' }] },
+    {
+      t: 'idea',
+      md: '**Cycle rule**: the most expensive edge of any cycle (if it is the only one that expensive) is in no MST. So adding a road u–v to the tree closes one loop, and its dearest edge must go.',
+      points: ['Tree path u…v: the smallest possible largest edge from u to v', 'Adding road u–v: swap it with the largest edge on the path if cheaper', 'All costs different: exactly one MST'],
+    },
     {
       t: 'steps',
       title: 'By hand: from A to F in the tree of the last lessons',
@@ -119,12 +119,12 @@ export const connectivity: Page = {
         { term: 'Offset', md: 'How much more a node has than its parent.' },
       ],
     },
+    { t: 'viz', algo: 'dsu-reverse', caption: 'Start from the end with every road closed and reopen them backwards. Answers fill in from the right.', ask: [{ at: 'open', nth: 4, q: 'mst-q-rev-ask' }] },
     {
       t: 'idea',
       md: 'Three tricks cover most of them: **play deletions backwards**, **sort the questions** so allowed edges only grow, and **store a relation to the parent** (a parity or an offset) on every node.',
       points: ['Closing roads in order = opening them in reverse', 'Questions with a limit L: sort by L, add edges as L grows', 'Xor or add along the path to compare any two nodes in a group'],
     },
-    { t: 'viz', algo: 'dsu-reverse', caption: 'Start from the end with every road closed and reopen them backwards. Answers fill in from the right.', ask: [{ at: 'open', nth: 4, q: 'mst-q-rev-ask' }] },
     {
       t: 'steps',
       title: 'By hand: six towns, five roads, closing in the order 4, 1, 5, 2, 3',

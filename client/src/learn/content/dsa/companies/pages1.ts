@@ -45,11 +45,6 @@ export const serviceTests: Page = {
       ask: [{ at: 'space', nth: 3, q: 'co-q-stars-row3' }],
     },
     {
-      t: 'idea',
-      md: '**Every pattern is a table of counts per row.** Fill in the table for rows 1, 2 and 3, find the formula, then write one loop per column of the table.',
-      points: ['Spaces usually fall by one per row: n − i', 'Stars often grow by two: 2i − 1', 'Numbers in a row are a second loop variable'],
-    },
-    {
       t: 'md',
       md: `**Numbers come apart the same way every time.** \`m % 10\` is the last digit and \`m / 10\` drops it. One loop gives the digit count, the digit sum, the reverse, palindromes and Armstrong numbers.`,
     },
@@ -58,6 +53,11 @@ export const serviceTests: Page = {
       algo: 'co-digits',
       caption: 'Take the last digit, push it onto rev, drop it from m. When m reaches 0, rev holds the digits reversed.',
       ask: [{ at: 'take', nth: 2, q: 'co-q-digit-second' }],
+    },
+    {
+      t: 'idea',
+      md: '**Every pattern is a table of counts per row.** Fill in the table for rows 1, 2 and 3, find the formula, then write one loop per column of the table.',
+      points: ['Spaces usually fall by one per row: n − i', 'Stars often grow by two: 2i − 1', 'Numbers in a row are a second loop variable'],
     },
     {
       t: 'steps',

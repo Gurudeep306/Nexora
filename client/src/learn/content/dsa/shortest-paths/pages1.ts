@@ -130,7 +130,7 @@ A computer need not simulate each minute. It can jump from one arrival to the ne
 
 That is Dijkstra's algorithm: the water, without the waiting.`,
     },
-    { t: 'viz', algo: 'sp-dijkstra', caption: 'Green nodes are final. The heap row shows waiting entries, cheapest on the left; an entry whose node is already final is stale and skipped.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-dij-ask' }] },
+    { t: 'viz', algo: 'sp-dijkstra', caption: 'A node is final the first time it leaves the heap. The heap row shows waiting entries, cheapest on the left; an entry whose node is already final is stale and skipped.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-dij-ask' }] },
     {
       t: 'idea',
       md: 'Keep a best-known distance for every node. Repeatedly take the **closest unfinished** node: its distance is final, because any other route to it would have to leave the finished nodes further away. Then relax its edges.',
@@ -313,12 +313,12 @@ export const bellmanFord: Page = {
       ],
     },
     { t: 'viz', algo: 'sp-dijkstra-neg', caption: 'A negative arrow can make an already finished node cheaper, and Dijkstra never looks back.', ask: [{ at: 'pop', nth: 3, q: 'sp-q-neg-ask' }] },
+    { t: 'viz', algo: 'sp-bellman-ford', caption: 'Every round goes through the arrows in the same listed order. A bad order just needs more rounds.', ask: [{ at: 'round', nth: 2, q: 'sp-q-bf-ask' }] },
     {
       t: 'idea',
       md: '**Bellman-Ford** just relaxes every edge, again and again. After round k, every shortest path that uses at most k edges is correct. A shortest path never repeats a node, so it has at most n − 1 edges: **n − 1 rounds** are enough.',
       points: ['O(V · E)', 'Negative weights are fine', 'Stop early if a round changes nothing', 'If round n still improves something, a negative cycle is reachable'],
     },
-    { t: 'viz', algo: 'sp-bellman-ford', caption: 'Every round goes through the arrows in the same listed order. A bad order just needs more rounds.', ask: [{ at: 'round', nth: 2, q: 'sp-q-bf-ask' }] },
     {
       t: 'steps',
       title: 'By hand, on the graph above (5 nodes, so at most 4 rounds)',
