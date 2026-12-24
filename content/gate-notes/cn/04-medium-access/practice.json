@@ -938,5 +938,185 @@
    "ex-cost-least"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Five stations P, Q, R, S, T stand in a row. Each hears only its direct neighbours. Look only at the data frames. Which pairs of transmissions can take place at the same time without a collision?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P to Q and R to S"
+   },
+   {
+    "l": "B",
+    "t": "Q to P and R to S"
+   },
+   {
+    "l": "C",
+    "t": "P to Q and S to T"
+   },
+   {
+    "l": "D",
+    "t": "Q to R and S to T"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Ask each receiver whether it hears the other sender.",
+   "A: Q hears P and also R, the other sender. Collision at Q.",
+   "B: P is far from R, and S is far from Q. Both frames arrive.",
+   "C: Q does not hear S, and T does not hear P.",
+   "D: R hears both Q and S. Collision at R."
+  ],
+  "concept": "Only what the receivers hear matters.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R is hidden from P. Its frame is for S, but Q hears it as well."
+   },
+   {
+    "answer": "C",
+    "why": "This leaves out B. In B the two senders hear each other. Yet no receiver is disturbed: these are exposed stations."
+   }
+  ],
+  "blocks": [
+   "fig-hidden",
+   "fig-exposed",
+   "trick-receivers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three Wi-Fi hosts hear each other and always count correctly. Their backoff counters are 7, 4 and 9, and no new frames arrive. After the frame of the second host has been sent, how many more slots in total are counted down until the last host sends?",
+  "answer": 5,
+  "solution": [
+   "The smallest counter, 4, goes first. The others now show 3 and 5.",
+   "After 3 more slots the next host sends, and the last one shows 2.",
+   "After 2 more slots it sends: $3 + 2 = 5$."
+  ],
+  "concept": "Counters stop while the air is busy, so nothing is counted twice.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "This counts from the beginning. Four of those slots were over before the first frame."
+   },
+   {
+    "answer": 8,
+    "why": "This adds 3 and 5 and forgets that both counters run at the same time."
+   }
+  ],
+  "blocks": [
+   "fig-wifi",
+   "trick-subtract"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a wireless LAN DIFS is 50 µs, a slot 20 µs and SIFS 10 µs. A frame lasts 600 µs and an ACK 40 µs. A host's counter shows 6. How many microseconds after the air has fallen silent is the ACK received?",
+  "answer": 820,
+  "solution": [
+   "$50 + 6 \\cdot 20 = 170$ µs until the frame starts.",
+   "$600 + 10 + 40 = 650$ µs more until the end of the ACK.",
+   "Together 820 µs."
+  ],
+  "concept": "DIFS, slots, frame, SIFS, ACK.",
+  "common_wrong": [
+   {
+    "answer": 860,
+    "why": "This puts a DIFS before the ACK. A SIFS stands there."
+   },
+   {
+    "answer": 700,
+    "why": "This leaves out the six slots."
+   }
+  ],
+  "blocks": [
+   "fig-wifi",
+   "ex-wifi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A host uses RTS and CTS. SIFS lasts 10 µs, RTS 30 µs, CTS 25 µs, the data frame 500 µs and the ACK 25 µs. A hidden station hears only the CTS. For how many microseconds after the end of the CTS must it stay silent?",
+  "answer": 545,
+  "solution": [
+   "What is still to come: SIFS, frame, SIFS, ACK.",
+   "$10 + 500 + 10 + 25 = 545$ µs."
+  ],
+  "concept": "The announced time runs from the end of the frame that carries it to the end of the ACK.",
+  "common_wrong": [
+   {
+    "answer": 580,
+    "why": "This is the time in the RTS: it still contains a SIFS and the CTS."
+   },
+   {
+    "answer": 510,
+    "why": "This stops at the end of the frame. The ACK has to be protected too."
+   }
+  ],
+  "blocks": [
+   "fig-reserve",
+   "trick-remaining"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A and C are both in range of an access point, but cannot hear each other. A has a long frame for the access point. Which message makes C stay silent while A sends it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The RTS from A"
+   },
+   {
+    "l": "B",
+    "t": "The CTS from the access point"
+   },
+   {
+    "l": "C",
+    "t": "The first bits of A's frame"
+   },
+   {
+    "l": "D",
+    "t": "The ACK from the access point"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "C cannot hear A, so neither the RTS nor the frame reaches it.",
+   "The CTS is sent by the access point, which C does hear. It carries the time to stay silent.",
+   "The ACK comes too late: A's frame is over by then."
+  ],
+  "concept": "The hidden station is warned by the receiver, not by the sender.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The RTS comes from A, and C is out of A's range."
+   },
+   {
+    "answer": "D",
+    "why": "The ACK also comes from the access point, but only after the frame."
+   }
+  ],
+  "blocks": [
+   "fig-reserve"
+  ],
+  "source": "nexora"
  }
 ]

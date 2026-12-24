@@ -3520,6 +3520,7 @@
       "verification": "200 bytes at 20 Mbps take $1600 / (20\\times10^6) = 80\\ \\mu s = 2 \\times 40\\ \\mu s$ ✓."
     },
     "cse-2016-2-cs-54": {
+      "shortcut": "Look at II first, the word **detection** is wrong: Wi-Fi avoids collisions, and RTS and CTS only make them rare and short. So II is false. Only option B leaves it out.\n\n- **Works when:** one wrong word settles a statement, and only one option is left.\n- **Fails when:** several options leave out II. Then check I (channels 1, 6 and 11 do not overlap) and III (each unicast frame gets an ACK).",
       "approach": "Recall 802.11 facts: channels 1, 6, 11 in 2.4 GHz are non-overlapping; RTS/CTS is for collision avoidance; unicast data frames get link-layer ACKs.",
       "concepts": [
         "IEEE 802.11",

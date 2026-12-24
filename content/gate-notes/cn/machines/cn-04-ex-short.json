@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/reserve",
+  "title": "A very short frame",
+  "data": {"frame": 4, "fixed": true}
+}

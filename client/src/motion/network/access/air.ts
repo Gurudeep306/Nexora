@@ -101,8 +101,7 @@ function cycle(d: Cycle, input: Input) {
 interface Reserve {
   /** Lengths in slots of time. */
   frame: number
-  /** The hidden station also wants to send. */
-  hidden?: boolean
+  fixed?: boolean
 }
 function reserve(d: Reserve, input: Input) {
   const frame = given(input, 'frame', d.frame)
@@ -134,7 +133,7 @@ function reserve(d: Reserve, input: Input) {
   const quiet = [...C, { at: t.cts + cts + tp, text: 'must be silent' }]
   n.step('A asks first', 'A short RTS says who wants to send, and for how long. C is too far away and hears nothing of it.', show(rts + tp, 'rts', { C }))
   n.step('The access point answers for all to hear', 'The CTS repeats the time. C does hear the access point, so C now knows that the air is taken.', show(t.cts + cts + tp, 'cts', { C: quiet }))
-  n.step('The long frame is safe', `C keeps silent for the time written in the CTS (its NAV), although it hears nothing of A's frame.`, show(t.data + frame + tp, 'data', { C: quiet }))
+  n.step('The frame is safe', `C keeps silent for the time written in the CTS (its NAV), although it hears nothing of A's frame.`, show(t.data + frame + tp, 'data', { C: quiet }))
   n.step('The ACK ends the reservation', 'It is inside the reserved time too. After it, everybody waits a DIFS and competes again.', show(t.end, 'ack', { C: [...quiet, { at: t.end, text: 'may compete' }] }), { result: `${num(rts + cts + 2 * (sifs + tp))} units of extra time protect a frame of ${num(frame)}` })
   return n.done()
 }
@@ -142,5 +141,5 @@ function reserve(d: Reserve, input: Input) {
 export const airViews: Views = {
   hidden: view<Hidden>({ controls: (d) => (d.move ? [{ kind: 'number', key: 'range', label: 'A radio reaches, steps', min: 1, max: d.hosts.length - 1, value: d.range ?? 1 }] : []), make: hidden }),
   wifi: view<Cycle>({ controls: (d) => (d.set ?? []).map((name) => ({ kind: 'number', key: name, label: `First number of ${name}`, min: 0, max: 7, value: d.radios.find((r) => r.name === name)!.count[0] }) as Control), make: cycle }),
-  reserve: view<Reserve>({ controls: (d) => [{ kind: 'number', key: 'frame', label: 'Length of the frame', min: 4, max: 24, value: d.frame }], make: reserve }),
+  reserve: view<Reserve>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'frame', label: 'Length of the frame', min: 4, max: 24, value: d.frame }]), make: reserve }),
 }

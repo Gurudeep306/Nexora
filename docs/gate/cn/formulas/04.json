@@ -178,5 +178,25 @@
     "lesson": "backoff-and-efficiency",
     "derive": "fig-cost",
     "example": "ex-cost"
+  },
+  {
+    "id": "wifi-cycle",
+    "name": "One 802.11 cycle",
+    "tex": "\\text{DIFS} + k \\cdot \\text{slot} + T_t + \\text{SIFS} + T_{\\text{ACK}}",
+    "when": "the air stays silent while the counter k runs down, and the frame arrives",
+    "wrong": "a DIFS before the ACK: the shorter SIFS stands there",
+    "lesson": "wireless-csma-ca",
+    "derive": "fig-wifi",
+    "example": "ex-wifi"
+  },
+  {
+    "id": "nav",
+    "name": "Time announced in the RTS",
+    "tex": "3\\,\\text{SIFS} + T_{\\text{CTS}} + T_t + T_{\\text{ACK}}",
+    "when": "counted from the end of the RTS; the CTS announces 2 SIFS + frame + ACK",
+    "wrong": "adding the DIFS: it comes after the reservation",
+    "lesson": "wireless-csma-ca",
+    "derive": "fig-reserve",
+    "example": "ex-reserve"
   }
 ]
