@@ -46,7 +46,7 @@ for (const auto& [k, v] : m) {
 `,
     'pl-map-get': prog`
 // hash(key) → bucket   @start,hash
-// then == inside it    @equal
+// then == inside it    @equal,found
 if (m.contains(key)) {
     std::cout << "yes\n";
 } else {

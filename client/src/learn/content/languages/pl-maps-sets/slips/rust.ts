@@ -28,6 +28,7 @@ const slips: PackSlips = {
     'counts-moves': right.walk.replace('seen.len()', 'text.trim().len() + 1'),
     'moves-only': swap(right.walk, ['seen.len()', 'text.trim().len()']),
     'sum-as-key': swap(right.walk, ['HashSet::from([(0, 0)])', 'HashSet::from([0])'], ['seen.insert((x, y))', 'seen.insert(x + y)']),
+    glued: swap(right.walk, ['HashSet::from([(0, 0)])', 'HashSet::from(["00".to_string()])'], ['seen.insert((x, y))', 'seen.insert(format!("{x}{y}"))']),
   },
 }
 export default slips

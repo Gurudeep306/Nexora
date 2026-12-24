@@ -197,7 +197,7 @@ export const ordered: Algorithm = {
   id: 'pl-map-tree',
   title: 'Keys in order',
   blurb: 'The names arrive in any order and come out sorted.',
-  legend: { active: 'printed now', new: 'the new key', done: 'already printed', compare: 'the smallest left' },
+  legend: { active: 'printed now', new: 'the new key', done: 'already printed', compare: 'the smallest left', dim: 'taken already' },
   inputs: [{ name: 'ws', label: 'keys (up to 4, each up to 4 letters)', type: 'string', default: 'mina asha ravi dev' }],
   random: () => ({ ws: pick(['mina asha ravi dev', 'lime fig pear kiwi', 'dog cat emu ant', 'd b e a']) }),
   code: {},
@@ -216,7 +216,7 @@ export const ordered: Algorithm = {
         first()
         const left = ws.map((w, i) => ({ w, i })).sort((a, b) => (a.w < b.w ? -1 : 1))
         left.forEach(({ w, i }, k) => {
-          if (k) A.role(left[k - 1].i, 'done')
+          if (k) A.role(left[k - 1].i, 'dim')
           A.role(i, 'compare')
           S.push(w)
           t.step('sort', k ? `Of those that are left, "${w}" is the smallest.` : `"${w}" is the smallest. It goes first.`)
@@ -277,7 +277,7 @@ export const get: Algorithm = {
   id: 'pl-map-get',
   title: 'Two questions for every key',
   blurb: 'Which bucket? And then: is it really you?',
-  legend: { window: 'the bucket', compare: 'another key', found: 'equal: this is it', dim: 'free' },
+  legend: { active: 'equal: this is it', window: 'the bucket', compare: 'another key', dim: 'free' },
   inputs: [
     { name: 'ws', label: 'keys in the map (up to 6)', type: 'string', default: 'tom ravi meena asha' },
     { name: 'q', label: 'look up', type: 'string', default: 'asha' },
@@ -307,9 +307,9 @@ export const get: Algorithm = {
         H.clear()
         const k = here[i]
         if (k === q) {
-          H.g.role(b, i, 'found')
+          H.g.role(b, i, 'active')
           t.print('yes')
-          t.step('equal', `Second question: is "${k}" equal to "${q}"? Yes. Found.`, { bucket: b })
+          t.step('found', `Second question: is "${k}" equal to "${q}"? Yes. Found.`, { bucket: b })
           return
         }
         H.g.role(b, i, 'compare')

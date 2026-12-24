@@ -16,6 +16,8 @@ const slips: PackSlips = {
     'other-side': right['after-at'].replace('s[at+1:]', 's[:at]'),
     'whole-line': right['after-at'].replace('at == -1', 'at < -1'),
     'at-zero': swap(right['after-at'], ['at == -1', 'at <= 0']),
+    'last-at': swap(right['after-at'], ['strings.Index(', 'strings.LastIndex(']),
+    between: swap(right['after-at'], ['s[at+1:]', 'strings.Split(s, "@")[1]']),
   },
   'sum-fields': {
     'stops-at-gap': right['sum-fields'].replace('\t\t\ttotal += n\n\t\t}', '\t\t\ttotal += n\n\t\t} else {\n\t\t\tbreak\n\t\t}'),
@@ -32,6 +34,7 @@ const slips: PackSlips = {
     'no-minus': right.double.replace('err != nil', 'err != nil || s[0] == \'-\''),
     'as-it-was': swap(right.double, ['n * 2', 'n']),
     'only-digits': swap(right.double, ['\tn, err := strconv.Atoi(s)', '\tdigits := ""\n\tfor _, c := range s {\n\t\tif c >= \'0\' && c <= \'9\' {\n\t\t\tdigits += string(c)\n\t\t}\n\t}\n\tn, err := strconv.Atoi(digits)']),
+    'drops-half': swap(right.double, ['strconv.Atoi(s)', 'strconv.ParseFloat(s, 64)'], ['n * 2', 'int(n) * 2']),
   },
 }
 export default slips

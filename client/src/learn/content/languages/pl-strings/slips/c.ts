@@ -15,6 +15,7 @@ const slips: PackSlips = {
     'keeps-at': right['after-at'].replace('at + 1', 'at'),
     'other-side': right['after-at'].replace('printf("%s\\n", at + 1)', 'printf("%.*s\\n", (int)(at - s), s)'),
     'at-zero': swap(right['after-at'], ['at == NULL', 'at == NULL || at == s']),
+    'last-at': swap(right['after-at'], ['strchr', 'strrchr']),
   },
   'sum-fields': {
     'stops-at-gap': right['sum-fields'].replace('total += atoi(s + i + 1);', 'if (s[i + 1] == \',\') break;\n            total += atoi(s + i + 1);'),
@@ -30,6 +31,7 @@ const slips: PackSlips = {
     'no-minus': right.double.replace('end == s', 'end == s || s[0] == \'-\''),
     'as-it-was': swap(right.double, ['n * 2', 'n']),
     'only-digits': swap(right.double, ['    char *end;\n    long n = strtol(s, &end, 10);\n    if (end == s || *end != \'\\0\') {', '    int found = 0;\n    long n = 0;\n    for (int i = 0; s[i] != \'\\0\'; i++) {\n        if (s[i] >= \'0\' && s[i] <= \'9\') {\n            n = n * 10 + (s[i] - \'0\');\n            found = 1;\n        }\n    }\n    if (!found) {']),
+    'drops-half': swap(right.double, ['long n = strtol(s, &end, 10)', 'long n = (long)strtod(s, &end)']),
   },
 }
 export default slips

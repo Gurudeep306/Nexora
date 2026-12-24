@@ -29,6 +29,7 @@ const slips: PackSlips = {
     'counts-moves': right.walk.replace('seen.size()', 'moves.size() + 1'),
     'moves-only': swap(right.walk, ['seen.size()', 'moves.size()']),
     'sum-as-key': swap(right.walk, ['#include <utility>\n', ''], ['std::set<std::pair<int, int>> seen = {{0, 0}}', 'std::set<int> seen = {0}'], ['seen.insert({x, y})', 'seen.insert(x + y)']),
+    glued: swap(right.walk, ['#include <utility>\n', '#include <string>\n'], ['std::set<std::pair<int, int>> seen = {{0, 0}}', 'std::set<std::string> seen = {"00"}'], ['seen.insert({x, y})', 'seen.insert(std::to_string(x) + std::to_string(y))']),
   },
 }
 export default slips
