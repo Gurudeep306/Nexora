@@ -23,7 +23,7 @@ export const push: Algorithm = {
   id: 'pl-py-heap-push',
   title: 'The newcomer climbs',
   blurb: 'A heap is a plain list. Item i stands above items 2i + 1 and 2i + 2, and is never larger than they are.',
-  legend: { active: 'the newcomer', compare: 'its parent', found: 'the smallest' },
+  legend: { active: 'the newcomer', compare: 'its parent', pick: 'the smallest' },
   inputs: [
     { name: 'a', label: 'In the heap', type: 'array', default: '3 7 5', maxLen: 6 },
     { name: 'x', label: 'Push', type: 'number', default: '2', min: 0, max: 99 },
@@ -65,7 +65,7 @@ export const push: Algorithm = {
         t.step('swap', `They change places. ${x} is at position ${p} now.`)
         i = p
       }
-      T.clear().role(id[0], 'found')
+      T.clear().role(id[0], 'pick')
       t.step('after', `a[0] is ${h[0]}, the smallest. The rest is only roughly in order: [${h.join(', ')}].`)
     })
   },
@@ -79,7 +79,7 @@ export const tasks: Algorithm = {
   id: 'pl-py-heap-tasks',
   title: 'The most urgent leaves first',
   blurb: 'A tuple of priority, number and name. Tuples are compared from the left.',
-  legend: { found: 'on top', dim: 'has left' },
+  legend: { pick: 'on top', dim: 'has left' },
   inputs: [{ name: 'p', label: 'Priorities of tea, exam, game, bus', type: 'array', default: '2 1 3 1', maxLen: 4 }],
   random: () => ({ p: Array.from({ length: 4 }, () => rint(1, 3)).join(' ') }),
   code: {},
@@ -103,7 +103,7 @@ export const tasks: Algorithm = {
           t.ask({ q: tie >= 0 ? `Two tasks have priority ${e.x}. Which one leaves now?` : 'Which task leaves now?', answer: e.name, wrong: other, why: tie >= 0 ? 'The priorities are equal, so the running number decides.' : 'The smallest priority number is on top.' })
         }
         G.keep('dim')
-        for (let c = 0; c < 3; c++) G.role(e.i, c, 'found')
+        G.role(e.i, 2, 'pick')
         t.print(e.name)
         t.step('pop', k + 1 < order.length && order[k + 1].x === e.x ? `${e.name} leaves. The next one is just as urgent, but came later.` : `${e.name} leaves: ${k + 1 < order.length ? 'nothing in the heap is smaller' : 'it is the last one'}.`)
         for (let c = 0; c < 3; c++) G.role(e.i, c, 'dim')
@@ -119,7 +119,7 @@ export const halve: Algorithm = {
   id: 'pl-py-heap-bisect',
   title: 'Where does it belong?',
   blurb: 'bisect_left finds the first place where x fits, and halves what is left with each look.',
-  legend: { active: 'looked at', dim: 'ruled out', found: 'x goes in front of it' },
+  legend: { active: 'looked at', dim: 'ruled out', pick: 'x goes in front of it' },
   inputs: [
     { name: 'a', label: 'Sorted list', type: 'array', default: '10 20 20 30 40 50 70', maxLen: 8 },
     { name: 'x', label: 'x', type: 'number', default: '20', min: 0, max: 99 },
@@ -158,7 +158,7 @@ export const halve: Algorithm = {
         t.step(a[mid] < x ? 'right' : 'left', a[mid] < x ? `${a[mid]} is smaller. Everything up to it is out.` : `${a[mid]} is not smaller. ${x} goes here or further left.`, { lo, hi })
       }
       A.clear()
-      if (ans < n) A.role(ans, 'found')
+      if (ans < n) A.role(ans, 'pick')
       t.step('after', `The answer is ${lo}, after ${looks} look${looks === 1 ? '' : 's'}. ${ans === n ? 'It goes to the very end.' : a[ans] === x ? `There ${a.filter((v) => v === x).length > 1 ? `is the first ${x}` : `is ${x}`}.` : `${x} is not in the list, but this is its place.`}`, { lo, hi })
     })
   },
@@ -170,7 +170,7 @@ export const drawers: Algorithm = {
   id: 'pl-py-heap-grade',
   title: 'From a mark to a grade',
   blurb: 'Four limits make five drawers. bisect says how many limits the mark has reached.',
-  legend: { done: 'reached', found: 'the grade' },
+  legend: { done: 'reached', pick: 'the grade' },
   inputs: [{ name: 'm', label: 'Marks', type: 'array', default: '72 60 95', maxLen: 4 }],
   random: () => ({ m: [rint(20, 99), [40, 60, 75, 90][rint(0, 3)], rint(20, 99)].join(' ') }),
   code: {},
@@ -187,7 +187,7 @@ export const drawers: Algorithm = {
         if (k === edge) t.ask({ q: `The mark is ${m}. Which grade?`, answer: names[i], wrong: [names[i - 1] ?? 'D', names[i + 1] ?? 'C'], why: cuts.includes(m) ? `${m} is exactly on a limit. bisect_right counts it as reached.` : `${i} limit${i === 1 ? ' is' : 's are'} reached.` })
         G.clear()
         for (let c = 1; c <= i; c++) G.role(0, c, 'done')
-        G.role(1, i, 'found')
+        G.role(1, i, 'pick')
         t.print(names[i])
         t.step('mark', `${m} has reached ${i} of the limits. grades[${i}] is ${names[i]}.`, { mark: m, i })
       })
