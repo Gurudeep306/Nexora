@@ -17,8 +17,25 @@ sources:
 updated: "2026-12-23"
 ---
 
-Your phone shows a message as “delivered”. How can it know? It never saw the other phone. This lesson builds the simplest answer that works,
-finds out why it is slow, and measures how slow.
+Your phone shows a message as “delivered”. How can it know? It never saw the other phone. You can find a damaged frame with a
+[CRC](lesson:crc) by now. But finding it does not bring it back, and the sender is far away and has seen nothing.
+
+:::why{#why}
+- **The problem:** a photo of 2 MB leaves in about 1,400 frames. Noise on a cable or a radio link destroys one of them now and then. The photo is useless
+  if a single one is missing.
+- **The obvious way:** send all 1,400 one after another and hope.
+- **Where it hurts:** the receiver throws a damaged frame away, and the sender never hears of it. A slow receiver has a second trouble: frames come faster than
+  it can store them, and good ones are lost too.
+- **The idea:** send one frame, stop, and wait until the other side says “I have it”. Silence means: send it again.
+:::
+
+:::terms{#terms}
+- **Frame:** the piece of data that crosses one link in one go.
+- **ACK (acknowledgement):** a very short frame that comes back and says “arrived whole”.
+- **Transmission delay $T_t$:** the time to push the whole frame onto the link. For $L$ bits at $R$ bits per second it is $T_t = L/R$.
+- **Propagation delay $T_p$:** the time one bit is on the way. For a distance $d$ at speed $v$ it is $T_p = d/v$.
+- **Flow control:** the receiver decides how fast the sender may go on.
+:::
 
 ## A phone call over a bad line
 
@@ -29,48 +46,36 @@ You dictate a phone number to a friend. The line crackles.
 
 - If you read everything at once, a part can get lost and **neither of you notices**.
 - If you stop after each part and wait for “OK”, a loss shows itself: the OK does not come.
-- The price is time. You stand still while the words travel there and the OK travels back.
-
-Networks have the same trouble. A cable or a radio link damages a bit now and then. The receiver finds the damage with a
-[CRC](lesson:crc) and throws the frame away.
-
-But that does not bring the frame back. And the sender is far away and has seen nothing.
+- The price is time. You stand still while your words travel there and the OK travels back.
 
 ## From “just send it” to a protocol
 
-Build it yourself, one repair at a time. Each idea fails, and its failure gives the next one.
+Build it yourself. Each idea fails, and its failure gives the next one.
 
 1. **Just send.** All frames go out one after another. *Fails:* a lost frame is never noticed.
-2. **Let the receiver answer.** It returns a short frame for each good one, the **acknowledgement** or **ACK**. The sender waits for it before it sends the
-   next. *Fails:* if the frame is lost, no ACK ever comes, and the sender waits for ever.
-3. **Add a timer.** No ACK in time? Send the same frame again. *Fails:* if only the ACK was lost, the receiver now has the frame twice and
-   would hand on the same data twice.
-4. **Number the frames.** A frame with the same number is a copy: throw it away, but send the ACK again. Nothing fails any more.
+2. **Let the receiver answer.** It sends an ACK for each good frame, and the sender waits for it. *Fails:* if the frame is lost, no ACK ever comes, and the
+   sender waits for ever.
+3. **Add a timer.** No ACK in time? Send the same frame again. *Fails:* if only the ACK was lost, the receiver now has the same frame twice and hands its data on twice.
+4. **Number the frames.** The same number again means a copy: throw it away, but send the ACK again. Now every single loss is repaired.
 
-That is **Stop-and-Wait**: send one frame, stop, wait for its ACK, go on. The answers do a second job too. A slow receiver can hold its ACK back,
-and the sender cannot flood it. This is why the topic is called **flow control**.
+That is **Stop-and-Wait**. The answers do a second job: a slow receiver holds its ACK back, and the sender cannot flood it. That is the **flow control** in
+the title of this chapter.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
-One truck carries goods over a mountain. The next truck may leave only when the driver of the first has come back with a signed receipt. Nothing gets lost
+One truck carries goods over a mountain. The next one may leave only when the driver of the first is back with a signed receipt. Nothing gets lost
 unseen, and most of the time the loading ramp stands empty.
 :::
 
-## Where you meet it
-
-- **Wi-Fi**: a station sends one frame and waits for the ACK of the access point before it goes on. If none comes, it sends again.
-- **DNS**: your laptop sends one question, starts a timer, and asks again when no answer comes. The answer itself is the ACK.
-- **File copies when a computer starts over the network** (TFTP): one block of 512 bytes, one ACK, the next block.
-
-All three send little at a time or have a short way. On a long, fast link the waiting is a disaster. How bad is it? For that we need two words:
-
-- **Transmission delay** $T_t$: the time to push the whole frame onto the link. Loading the truck. For $L$ bits at $R$ bits per second it is $T_t = L/R$.
-- **Propagation delay** $T_p$: the time one bit is on the way. The drive. For a distance $d$ at speed $v$ it is $T_p = d/v$.
-
-Both are built up in [The four delays](lesson:delay).
+:::world{#world}
+- **Wi-Fi:** a station sends a frame and waits for the ACK of the access point. If none comes, it sends the frame again.
+- **DNS:** your laptop asks one question, starts a timer, and asks again when no answer comes. The answer itself is the ACK.
+- **TFTP:** a computer that starts over the network loads its first program in blocks of 512 bytes: a block, an ACK, the next block.
+- **Not on long fast links:** there the waiting is a disaster. The rest of this lesson measures it, and [the next one](lesson:sliding-window) repairs it.
+:::
 
 ## Efficiency and throughput
 
-A link costs money every second, whether bits flow or not. So the first question is: **which share of the time is the sender really sending?** That
+**Picture it:** you rent a link and pay for every second, whether bits flow or not. So the first question is: **which share of the time is the sender really sending?** That
 share is the **efficiency** $\eta$ (also called utilization).
 
 - Useful time: the sender pushes out a frame, $T_t$.
@@ -213,7 +218,7 @@ $500 / 0.2$
 
 ## Find the frame size or the delay
 
-Now turn the question round. You build the link and may choose the frame. How large must it be, so that the line is not empty half of the time?
+**Picture it:** now turn the question round. You build the link and may choose the frame. How large must it be, so that the line is not empty half of the time?
 
 - The wait of $2T_p$ is fixed by the distance. It costs the same after a small frame and after a large one.
 - So send more in each turn: a longer frame fills more of the cycle. One big truck in place of a small one.
@@ -350,7 +355,7 @@ $2 \times 10^8 \times 0.0015 = $ **300 km**.
 
 ## What makes it better or worse?
 
-A company replaces its 1 Mbps line by a 10 Mbps line and pays ten times as much. The files hardly come faster. Why?
+**Picture it:** a company replaces its 1 Mbps line by a 10 Mbps line and pays ten times as much. The files hardly come faster. Why?
 
 - A faster line shortens only the **sending**. The bits still need the same time for the way.
 - So the sender is done sooner and then waits just as long as before.
@@ -457,14 +462,14 @@ The efficiency falls to about a **ninth**, and the throughput grows by only **9%
 
 ## Lost frames and lost ACKs
 
-So far everything arrived. On a real link two things can go wrong, and the sender sees the same in both cases: **no ACK**.
+**Picture it:** you pay online, the page hangs, and you press the button again. Did you pay twice? On a link two things can go wrong, and the sender sees the same in both cases: **no ACK**.
 
 - **The frame is lost.** The receiver knows nothing about it. The sender's **timer** runs out, and it sends the frame again.
 
 :::machine{#fig-lose-frame spec="cn-03-lose-frame" depth="quick"}
 :::
 
-- **Only the ACK is lost.** The receiver has the frame, and now gets it a second time. Think of a bank that books a payment twice. The
+- **Only the ACK is lost.** The receiver has the frame, and now gets it a second time. The
 **number** on each frame shows that it is a copy:
 
 :::machine{#fig-lose-ack spec="cn-03-lose-ack" depth="quick"}
