@@ -279,7 +279,7 @@ export const layering: Views = {
     make: (d, input) => {
       const data = input.data === undefined ? d.data : whole(input, 'data', 1, 1460)
       const over = d.headers.reduce((s, h) => s + h.bytes, 0)
-      const bar = (k: number): UnitPanel => ({ kind: 'unit', id: 'unit', rows: [{ id: 'u', name: 'On the wire', segs: [...d.headers.slice(0, k).map((h, i): Seg => ({ id: h.name, layer: h.layer, name: h.name, note: `${h.bytes} B`, size: Math.max(0.12, h.bytes / (data + over)), tone: i === k - 1 ? 'now' : undefined })).reverse(), { id: 'data', layer: 'app', name: 'Data', note: `${data} B`, size: data / (data + over) }] }] })
+      const bar = (k: number): UnitPanel => ({ kind: 'unit', id: 'unit', rows: [{ id: 'u', name: 'On the wire', segs: [...d.headers.slice(0, k).map((h, i): Seg => ({ id: h.name, layer: h.layer, name: h.name, note: `${h.bytes} B`, size: Number(Math.max(0.12, h.bytes / (data + over)).toFixed(3)), tone: i === k - 1 ? 'now' : undefined })).reverse(), { id: 'data', layer: 'app', name: 'Data', note: `${data} B`, size: Number((data / (data + over)).toFixed(3)) }] }] })
       const eta = data / (data + over)
       const n = net('How much is data?')
       n.step('What you want to send', `${many(data, 'byte')} of data. This part of the wire is useful.`, [bar(0), formula([['e', String.raw`\text{share} = \frac{\now{D}}{\,?\,}`]])])
