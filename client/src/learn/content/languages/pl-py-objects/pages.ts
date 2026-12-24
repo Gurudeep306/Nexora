@@ -127,7 +127,7 @@ const copies: Page = {
       title: 'A copy of the folder, or of the papers too?',
       scene: 'You copy the list on the front of a folder. The list is yours now. But it names the same papers in the same cupboard as before.',
       before: 'You write `b = a` and believe you have a copy.',
-      trouble: 'There is still one object. The undo gives back the changed board.',
+      trouble: 'There is still one object. Change b, and the state you wanted to keep has changed too.',
       idea: '`copy` makes a new **outer** list and shares what is inside. `deepcopy` copies everything, **all the way down**.',
       like: [
         ['list', 'A new list on the front', 'the new **outer** list'],
