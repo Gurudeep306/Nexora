@@ -155,6 +155,7 @@ void two_singles(const int *a, int n, int *p, int *q) {
         { op: 'Range XOR queries', time: 'O(n + q)', space: 'O(n)' },
       ],
     },
+    { t: 'viz', algo: 'bit-raid', caption: 'In real use: the spare disk is the XOR of the others.' },
     {
       t: 'world',
       items: [

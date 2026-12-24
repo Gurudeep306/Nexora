@@ -506,6 +506,7 @@ export const frequency: Page = {
 }`,
       },
     },
+    { t: 'viz', algo: 'str-break-cipher', caption: 'In real use: counting letters breaks a simple secret code.' },
     {
       t: 'world',
       items: [

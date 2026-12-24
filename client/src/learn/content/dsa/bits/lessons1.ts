@@ -459,6 +459,7 @@ unsigned rotl(unsigned x, int k) {      /* 0 <= k < 32 */
         { op: 'Gray code of i', time: 'O(1)', note: 'i ^ (i >> 1)' },
       ],
     },
+    { t: 'viz', algo: 'bit-rgb', caption: 'In real use: shift, then mask, to read one part of a packed number.' },
     {
       t: 'world',
       items: [

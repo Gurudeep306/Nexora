@@ -33,6 +33,7 @@ export const callStack: Page = {
         { term: 'Frame', md: 'One item in the pile: the variables of one waiting call.' },
       ],
     },
+    { t: 'viz', algo: 'rec-queue', caption: 'The question travels forward, the answers travel back.' },
     {
       t: 'viz',
       algo: 'rec-fact-stack',
@@ -349,6 +350,7 @@ export const recursionTree: Page = {
         { term: 'Subset', md: 'Any choice of items, from none to all.' },
       ],
     },
+    { t: 'viz', algo: 'rec-secret', caption: 'Each round is one level of the tree, and holds more people than all the rounds before it.' },
     {
       t: 'viz',
       algo: 'rec-fib-tree',

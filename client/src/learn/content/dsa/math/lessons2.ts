@@ -410,6 +410,7 @@ export const probability: Page = {
         { term: 'Linearity', md: 'The average of a sum is the sum of the averages.' },
       ],
     },
+    { t: 'viz', algo: 'math-prob-deals', caption: 'One round tells you little. Many rounds settle near 1.' },
     {
       t: 'viz',
       algo: 'math-prob-fixed-points',
