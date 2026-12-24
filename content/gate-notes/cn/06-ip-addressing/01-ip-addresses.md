@@ -100,7 +100,7 @@ will be wrong. We need a form for people that turns back into the same bits.
 
 **Rule:** an octet is the sum of the places with a 1: 128, 64, 32, 16, 8, 4, 2, 1. The largest is 255.
 
-Why these places? In 192 the 9 counts hundreds, because each place is worth ten times the next. With two digits, 0 and 1, each place is worth **twice** the next. All eight
+Why these places? In 192 the 1 counts hundreds, the 9 tens and the 2 ones: each place is worth ten times the next. With two digits, 0 and 1, each place is worth **twice** the next. All eight
 together give $255 = 2^8 - 1$. That is why 256 never stands in an address.
 
 And how many addresses are there? Each of the 32 bits doubles the number: $2^{32}$ = 4,294,967,296. That is less than one for each person on earth.
