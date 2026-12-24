@@ -6,7 +6,7 @@ export const gridPaths: Page = {
   id: 'grid-paths',
   title: 'Grid paths',
   summary: 'Two-dimensional states: count paths, route around walls and find the cheapest walk, all from the cell above and the cell on the left.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -28,6 +28,15 @@ export const gridPaths: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'dp1-robot-routes',
+      caption: 'Six routes for a tiny floor. At the end, look at the two squares before the corner.',
+    },
+    {
+      t: 'md',
+      md: 'The corner only needed two numbers. Every other square can work the same way.',
+    },
+    {
       t: 'steps',
       title: 'A 2 × 3 floor, by hand',
       items: [
@@ -45,6 +54,16 @@ export const gridPaths: Page = {
       ask: [{ at: 'fill', nth: 3, q: 'dp1-q-grid-corner' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What makes drawing routes hopeless?', md: 'A 20 × 20 floor has over 3,500 crore of them. But it has only 400 squares.' },
+        { ask: 'Can I count per square instead?', md: 'Yes, if I know for each square how many routes reach it.' },
+        { ask: 'How did the robot get here?', md: 'Its last move was right or down. So it came from the left or from above, and nowhere else.' },
+        { ask: 'In which order do I fill the squares?', md: 'Row by row, the way I read. Then both of those squares are always ready.' },
+        { ask: 'So what is the method?', md: 'Each square is the sum of the one above and the one on the left. This is a **grid DP**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'Now the state has **two** indices: paths[r][c]. The last move into (r, c) was down from (r − 1, c) or right from (r, c − 1). Filling row by row, left to right, guarantees both are ready. A blocked cell simply holds 0, and its zero flows into its neighbours.',
     },
@@ -57,6 +76,16 @@ export const gridPaths: Page = {
     {
       t: 'md',
       md: 'Swap "count" for "cheapest" and the same grid finds the minimum-cost walk: each cell pays its own cost plus the cheaper of above and left. Walking back from the corner along the cheaper neighbour rebuilds the route.',
+    },
+    {
+      t: 'steps',
+      title: 'Prices on the floor: 1 4 in the first row, 2 3 in the second',
+      items: [
+        { title: 'The start', md: 'It costs 1.' },
+        { title: 'Right of it', md: 'Only from the left: 1 + 4 = 5.' },
+        { title: 'Below the start', md: 'Only from above: 1 + 2 = 3.' },
+        { title: 'The corner', md: 'From above it would be 5 + 3, from the left 3 + 3. Keep 6: down, then right.' },
+      ],
     },
     {
       t: 'viz',
@@ -122,6 +151,13 @@ return row[C - 1];`,
       md: 'A wall in the first row or column blocks everything after it in that row or column. Do not set the whole first row to 1 blindly: build it with the same rule (from the left only).',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'A table in the middle', ask: 'A 3 × 3 room has a table on the middle square. How many routes lead from corner to corner, right and down only?', work: ['The first row and column are 1 1 1. The middle square is 0.', 'The square right of the table: 1 from above + 0. The one below it: 0 + 1.', 'The corner: 1 + 1.'], answer: '2' },
+        { title: 'Cheapest walk', ask: 'Prices are 1 2 5 in the first row and 3 1 1 in the second. What does the cheapest walk cost?', work: ['First row, adding up: 1, 3, 8.', 'Second row: 1 + 3 = 4, then 1 + 3 = 4, then 1 + 4 = 5.'], answer: '5' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Warehouse robots', md: 'Counting or pricing routes across a floor with blocked cells.' },
@@ -158,7 +194,7 @@ export const knapsack01: Page = {
   id: 'knapsack-01',
   title: '0/1 knapsack',
   summary: 'Each item is taken once or not at all. A table over (items, capacity), the one-row trick, and subset sum.',
-  minutes: 20,
+  minutes: 24,
   blocks: [
     {
       t: 'md',
@@ -203,6 +239,16 @@ export const knapsack01: Page = {
       ask: [{ at: 'fill', nth: 20, q: 'dp1-q-knap-corner' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What does each item ask me?', md: 'In or out. With n items that is 2ⁿ bags, and many of them look alike from here on.' },
+        { ask: 'When are two half-packed bags alike?', md: 'When the same items are still to come and the same room is left. Only the more valuable one matters.' },
+        { ask: 'So what must I remember?', md: 'Two numbers: how many items I have looked at, and how much room there is.' },
+        { ask: 'How does one item change that?', md: 'Out: the room stays. In: its weight leaves the room, and its value is added.' },
+        { ask: 'So what is the method?', md: 'For every item and every room, keep the better of the two cases. That is the **0/1 knapsack**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'State: best[i][c] = most value using only the first i items with capacity c. For item i there are two choices. **Skip**: best[i − 1][c]. **Take** (if it fits): best[i − 1][c − w] + v. The answer is the corner best[n][C]. A walk back up the table tells which items were taken.',
     },
@@ -215,6 +261,16 @@ export const knapsack01: Page = {
     {
       t: 'md',
       md: 'Drop the values and keep only "can this weight be made exactly?". That is **subset sum**: can[s] becomes true when can[s − x] was true. Equal-sum partition asks for can[total / 2].',
+    },
+    {
+      t: 'steps',
+      title: 'Which weights can you make with 3 and 5?',
+      items: [
+        { title: 'Nothing used', md: 'Only 0.' },
+        { title: 'Add the 3', md: 'Everything so far, and everything so far plus 3: 0 and 3.' },
+        { title: 'Add the 5', md: 'Again both: 0, 3, 5 and 8.' },
+        { title: 'Ask', md: '8 is possible. 6 is not, because the 3 may be used only once.' },
+      ],
     },
     {
       t: 'viz',
@@ -264,6 +320,13 @@ return best[C];`,
       md: 'Looping c **upward** in the one-row version lets an item be added again and again: best[c − w] may already include it. That is the unbounded knapsack of the next lesson. Direction is the whole difference.',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'Last evening before the exam', ask: 'You have 5 hours. Topic A takes 2 hours and brings 6 marks, B takes 3 and brings 8, C takes 4 and brings 9. What do you study?', work: ['C alone fills 4 hours: 9 marks, and the hour left is wasted.', 'A and B fill all 5 hours: 6 + 8 = 14.'], answer: 'A and B, 14 marks' },
+        { title: 'Two fair piles', ask: 'Can 3, 1, 4 and 2 be split into two piles of equal weight?', work: ['The total is 10, so one pile must be exactly 5.', '3 + 2 = 5, and 1 + 4 is the other pile.'], answer: 'yes' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Budgets', md: 'Which projects to fund when the money is fixed and a half-funded project is worth nothing.' },
@@ -301,7 +364,7 @@ export const coins: Page = {
   id: 'unbounded-knapsack',
   title: 'Unbounded knapsack and coins',
   summary: 'Unlimited copies of each item: fewest coins, counting combinations, and counting orders.',
-  minutes: 19,
+  minutes: 23,
   blocks: [
     {
       t: 'md',
@@ -323,6 +386,15 @@ export const coins: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'dp1-last-coin',
+      caption: 'We do not know the best payment, but we know it ends with some coin.',
+    },
+    {
+      t: 'md',
+      md: 'The same question, on an amount you can check with your fingers.',
+    },
+    {
       t: 'steps',
       title: 'Pay 5 with coins 1, 3 and 4',
       items: [
@@ -340,8 +412,28 @@ export const coins: Page = {
       ask: [{ at: 'try', nth: 7, q: 'dp1-q-coin-six' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Why can I not trust the largest coin?', md: 'For 6, the 4 leaves 2, and 2 is awkward with coins 1, 3 and 4.' },
+        { ask: 'What do I know about the best payment?', md: 'Not much. But it has a last coin, and there are only three choices for it.' },
+        { ask: 'What if I take the last coin away?', md: 'The rest must be a best payment too. If a better one existed, I would use it and improve the whole.' },
+        { ask: 'Which answers do I need, then?', md: 'Those for smaller amounts. So work from 0 upwards, and everything is ready.' },
+        { ask: 'So what is the method?', md: 'For each amount, try every coin as the last one and keep the fewest. This is **coin change**, an unbounded knapsack.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'With unlimited copies, the amount left after the last coin is again any amount, so fewest[a] = 1 + min over coins of fewest[a − coin]. In the one-row knapsack this is the **upward** loop: best[c − w] may already contain the same item, and that is allowed now.',
+    },
+    {
+      t: 'steps',
+      title: 'Ways to pay 3 with coins 1 and 2',
+      items: [
+        { title: 'Only coin 1', md: 'Amounts 0, 1, 2 and 3 each have 1 way.' },
+        { title: 'Now allow coin 2, amount 2', md: 'The old way, and a 2 added to amount 0: 1 + 1 = 2.' },
+        { title: 'Amount 3', md: 'The old way, and a 2 added to amount 1: 1 + 1 = 2.' },
+        { title: 'Read them', md: '1 + 1 + 1 and 1 + 2. The order 2 + 1 was not counted again, because coin 2 came second.' },
+      ],
     },
     {
       t: 'viz',
@@ -417,6 +509,13 @@ for (int k = 0; k < m; k++)                 /* coins outside: combinations */
       md: 'Use a large finite value for "impossible", not INT_MAX: INT_MAX + 1 overflows to a negative number and wins every min. Print −1 when the final cell is still "impossible".',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'Cutting a rod', ask: 'A rod is 4 m long. Pieces of 1, 2, 3 and 4 m sell for ₹2, ₹5, ₹7 and ₹9. What is the most you can get?', work: ['1 m: 2. 2 m: 5, better than 2 + 2.', '3 m: 7 in one piece, and 5 + 2 is also 7.', '4 m: 9 in one piece, 7 + 2 = 9, but 5 + 5 = 10.'], answer: '₹10' },
+        { title: 'Four runs', ask: 'You score 4 runs with ones and twos only. How many combinations are there, and how many orders?', work: ['Combinations: 1 1 1 1, 1 1 2 and 2 2.', 'Orders: 1 1 1 1 has 1, 1 1 2 has 3, and 2 2 has 1.'], answer: '3 combinations, 5 orders' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Vending machines', md: 'Giving change with the fewest coins, whatever coins the country uses.' },
@@ -454,7 +553,7 @@ export const lis: Page = {
   id: 'lis',
   title: 'Longest increasing subsequence',
   summary: 'The O(n²) DP over "ends at i", the O(n log n) tails method, and rebuilding the subsequence.',
-  minutes: 20,
+  minutes: 24,
   blocks: [
     {
       t: 'md',
@@ -477,6 +576,15 @@ export const lis: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'dp1-next-bigger',
+      caption: 'Follow the tempting way first. Which mark closed the door?',
+    },
+    {
+      t: 'md',
+      md: 'Taking a number is a promise: everything later must be bigger. So keep track of how each row ends.',
+    },
+    {
       t: 'steps',
       title: 'By hand on 3 10 4 5',
       items: [
@@ -494,6 +602,16 @@ export const lis: Page = {
       ask: [{ at: 'start', nth: 6, q: 'dp1-q-lis-len5' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What went wrong with "take the next bigger"?', md: 'It committed to one row. The 9 made it impossible to take 4, 5 and 7.' },
+        { ask: 'What decides whether a new number can join a row?', md: 'Only the last number of that row. The ones before it do not matter.' },
+        { ask: 'So which rows should I remember?', md: 'For each number, the longest row that ends with it. That is one answer per position.' },
+        { ask: 'How does a new number find its answer?', md: 'It looks at all earlier, smaller numbers, joins the longest of their rows, and adds 1.' },
+        { ask: 'So what is the method?', md: 'Fill "longest row ending here" from left to right and take the largest. It is the **longest increasing subsequence**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'The trick is the state: len[i] = longest increasing subsequence that **ends exactly at i**. Then a[i] follows some earlier a[j] < a[i], so len[i] = 1 + max len[j]. The answer is the largest len[i], since the best run can end anywhere. Two loops: O(n²).',
     },
@@ -506,6 +624,16 @@ export const lis: Page = {
     {
       t: 'md',
       md: 'For n = 10⁵, O(n²) is too slow. Keep tails[k] = smallest possible last value of an increasing run of length k + 1. Smaller tails leave more room to grow, and tails is always sorted, so one binary search places each number: O(n log n).',
+    },
+    {
+      t: 'steps',
+      title: 'The faster way on 3 10 4 5: keep the smallest endings',
+      items: [
+        { title: '3', md: 'A row of 1 can end in 3. Write 3.' },
+        { title: '10', md: 'It extends the row: 3, 10.' },
+        { title: '4', md: 'A row of 2 can now end in 4, which is easier to extend than 10: 3, 4.' },
+        { title: '5', md: 'It extends again: 3, 4, 5. Three entries, so the longest row has 3 numbers.' },
+      ],
     },
     {
       t: 'viz',
@@ -564,6 +692,13 @@ return size;`,
       t: 'callout',
       kind: 'pitfall',
       md: 'For **non-decreasing** runs (equal values allowed), search for the first tail **greater than** x (upper bound) instead of greater or equal. And tails is not the subsequence itself: rebuild with parents.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Rising temperatures', ask: 'Readings are 2, 5, 3, 4 and 1. How long is the longest rising row?', work: ['Ends at 2: 1. Ends at 5: 2. Ends at 3: 2.', 'Ends at 4: after 3, so 3. Ends at 1: 1.'], answer: '3, for 2 3 4' },
+        { title: 'Endings by hand', ask: 'Use the faster way on 4 8 2 5 7. What does the list of endings look like at the end?', work: ['4, then 4 8.', '2 replaces 4: 2 8. 5 replaces 8: 2 5.', '7 is larger than all of them: 2 5 7.'], answer: '2 5 7, so the length is 3' },
+      ],
     },
     {
       t: 'world',
