@@ -511,7 +511,7 @@ const lines: Page = {
         ['Constant', 'A name for a value that never changes, such as TOP for 3.'],
       ],
     },
-    { t: 'viz', algo: 'pl-proj-index' },
+    { t: 'viz', algo: 'pl-proj-index', caption: 'Type your own words. A / starts a new line.' },
     {
       t: 'recipe',
       title: 'How to build an index, and why',
