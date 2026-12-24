@@ -9,7 +9,7 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8` |
 | [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9` |
 | [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d`; again at PR 791, `23d87c43`, and PR 797, `b62b7385` |
-| [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8` |
+| [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
 | [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
@@ -17,13 +17,13 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 
 What comes next, in this order:
 
-1. Part 6 again when its fixes are in. Then the last open points: modules and projects (P13 to P15).
-2. `first-screen.cjs` once more on part 7 (PR 774) after it is merged, because the player's layout changed in `f28ff06b`. Part 3 passed again after its merge (launch branch `647fe331`, 30 pages, both sizes, seven languages).
+1. The last open points: strings, maps and iteration (A13 to A17), modules and projects (P13 to P15).
+2. `first-screen.cjs` once more on parts 5, 6 and 8 after they are merged. Loops, recursion and all of part 7 passed on the launch branch `02777ef7` (32 pages, both sizes, seven languages). Part 3 passed again after its merge (launch branch `647fe331`, 30 pages, both sizes, seven languages).
 3. The language tracks are reviewed separately, once they are written.
 
 ## Where it stands (2026-12-23)
 
-**Twenty-two of the twenty-nine stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** (PR 787), **functions, scope, passing, recursion and closures** (C14's fix is in PR 797, not merged yet), **testing and the next language** (PR 796, not merged yet), **and memory, records, debugging, errors and files** (PR 792). All twenty-nine stops of the shared path have been read. The shared faults
+**Twenty-four of the twenty-nine stops have twelve yeses: Loops, the six of Start and Values, conditions, if and patterns** (PR 787), **functions, scope, passing, recursion and closures** (C14's fix is in PR 797, not merged yet), **testing and the next language** (PR 796, not merged yet), **arrays and grids** (PR 799, not merged yet), **and memory, records, debugging, errors and files** (PR 792). All twenty-nine stops of the shared path have been read. The shared faults
 E1 to E10, E12 and E13 ([01.md](01.md)) are fixed in the format, so line 11 is now each stop's own: some pictures still have words that are too small, and `first-screen.cjs`
 measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9.
 
@@ -44,11 +44,11 @@ measures them.  Numbers in the tables are the lines of the quality bar, PLAN §9
 | `pl-passing` (second look) | 1 to 12 | | |
 | `pl-recursion` (second look) | 1 to 12 | | |
 | `pl-closures` (third look) | 1 to 12 | | |
-| `pl-arrays` | 1, 4 to 9, 12 | 2, 3, 10, 11 | |
-| `pl-grids` | 1, 2, 5 to 9, 12 | 3, 4, 10, 11 | |
-| `pl-strings` | 1, 3 to 9, 12 | 2, 10, 11 | |
-| `pl-maps-sets` | 1, 3, 7 to 9, 12 | 2, 4, 5, 6, 10, 11 | |
-| `pl-iteration` | 1, 5, 7 to 9, 12 | 2, 3, 4, 6, 10, 11 | |
+| `pl-arrays` (second look) | 1 to 12 | | |
+| `pl-grids` (second look) | 1 to 12 | | |
+| `pl-strings` (second look) | 1, 2, 4 to 9, 11, 12 | 3, 10 | |
+| `pl-maps-sets` (second look) | 1, 4 to 9, 11, 12 | 2, 3, 10 | |
+| `pl-iteration` (second look) | 1 to 9, 11, 12 | 10 | |
 | `pl-memory` (second look) | 1 to 12 | | |
 | `pl-structs` (second look) | 1 to 12 | | |
 | `pl-debugging` (second look) | 1 to 12 | | |
