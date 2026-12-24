@@ -40,16 +40,16 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 4 | Medium access | `04-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
 | 5 | Ethernet and switches | `05-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
 | 6 | IP addressing | `06-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
-| 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 19 | 34 | 18 |
+| 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 20 | 34 | 18 |
 | 8 | Routing | `08-routing` | Topic 5 | 7 | 17 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
 | 11 | Application layer | `11-application-layer` | Topic 7 | 5 | 20 | 17 | 5 |
 | 12 | Network security | `12-network-security` | Topic 7 | 2 | 7 | 17 | 5 |
-| 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
+| 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 4 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
 | 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
-| | **Total** | | | **72** | **224** | **262** | **88** |
+| | **Total** | | | **72** | **227** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -1055,7 +1055,6 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| The whole course in one animation | 23 acts on one network, from the first bit to the last of 56 frames | |
 | What changes at each hop? | One packet, every field before and after each hop | |
 | Which one is missing? | Take a protocol away and see which test fails first | |
 
