@@ -356,6 +356,7 @@ const gil: Page = {
   id: 'cores',
   title: 'Which one for what?',
   summary: 'Waiting or calculating: that is the question.',
+  plainWords: ['key'],
   blocks: [
     {
       t: 'start',

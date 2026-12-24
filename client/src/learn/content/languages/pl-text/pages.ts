@@ -129,6 +129,7 @@ const unicode: Page = {
   id: 'unicode',
   title: 'Every language in the world',
   summary: 'What नमस्ते and an emoji look like in memory, and why their length surprises you.',
+  plainWords: ['list'],
   blocks: [
     {
       t: 'start',

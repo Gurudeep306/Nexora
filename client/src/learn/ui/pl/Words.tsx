@@ -9,7 +9,7 @@ import type { CourseWord } from '../../content/languages/words'
  * Underlines each word of the course the first time a page uses it (PLAN §10).
  * The other courses share this reader, so the list is downloaded only when `on`.
  */
-export function CourseWords({ blocks, on, children }: { blocks: Block[]; on: boolean; children: ReactNode }) {
+export function CourseWords({ blocks, plain, on, children }: { blocks: Block[]; plain?: string[]; on: boolean; children: ReactNode }) {
   const [words, setWords] = useState<CourseWord[]>([])
   useEffect(() => {
     if (!on) return
@@ -20,7 +20,7 @@ export function CourseWords({ blocks, on, children }: { blocks: Block[]; on: boo
       here = false
     }
   }, [on])
-  const plan = useMemo(() => wordPlan(blocks, words), [blocks, words])
+  const plan = useMemo(() => wordPlan(blocks, words, plain), [blocks, words, plain])
   const mark = useMemo(
     () => (sentence: string, token: number, s: string) => {
       const spots = plan.get(sentence)?.filter((x) => x.token === token)
