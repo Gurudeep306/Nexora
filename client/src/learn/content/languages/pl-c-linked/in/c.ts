@@ -37,7 +37,7 @@ while (p != NULL &&
 }
 if (p != NULL) {
     if (prev == NULL)
-        head = p->next;    // @skip
+        head = p->next;    // @first
     else
         prev->next = p->next; // @skip
     free(p);               // @free

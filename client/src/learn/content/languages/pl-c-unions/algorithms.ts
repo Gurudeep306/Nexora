@@ -84,7 +84,7 @@ export const read: Algorithm = {
       }
       look([0], 'int', 'type', 'And what is left over: int.')
       A.clear()
-      const all = { [DECL[0]]: 'an array of 3 pointers to int', [DECL[1]]: 'a pointer to an array of 3 ints', [DECL[2]]: 'a pointer to a function, int to int', [DECL[3]]: 'a function that gives a pointer to int' }[s]!
+      const all = { [DECL[0]]: 'an array of 3 int pointers', [DECL[1]]: 'a pointer to an array of 3 ints', [DECL[2]]: 'a pointer to a function', [DECL[3]]: 'a function, gives an int *' }[s]!
       W.set(0, all)
       t.step('after', 'Give such a type a name with typedef, and nobody has to read it twice.')
     }, { snug: true })

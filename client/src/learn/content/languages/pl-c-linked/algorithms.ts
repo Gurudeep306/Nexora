@@ -113,7 +113,7 @@ export const remove: Algorithm = {
         L.clear().role(id[i], 'removed')
         if (i) L.link(id[i - 1], nx).linkRole(id[i - 1], 'write')
         else L.setHead(nx).ptr('head', nx)
-        t.step('skip', i ? `${a[i - 1]} now points to ${nx ? a[i + 1] : 'nothing, NULL'}. ${x} is out of the list, but still in memory.` : `head moves on. ${x} is out of the list, but still in memory.`)
+        t.step(i ? 'skip' : 'first', i ? `${a[i - 1]} now points to ${nx ? a[i + 1] : 'nothing, NULL'}. ${x} is out of the list, but still in memory.` : `head moves on. ${x} is out of the list, but still in memory.`)
         L.clear().ptr('p', undefined).ptr('prev', undefined).remove(id[i]).ptr('head', L.head)
         t.step('free', 'free gives its memory back.')
         t.step('after', 'No other node was touched.')
