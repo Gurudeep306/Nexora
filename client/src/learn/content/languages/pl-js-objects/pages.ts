@@ -250,7 +250,7 @@ const methods: Page = {
     {
       t: 'start',
       title: 'Do not write down your age',
-      scene: 'A form asks for your birth date and your age. Next year the age is wrong, and the date is still right. So keep the date, and work out the age.',
+      scene: 'A form asks for your birth date and your age. Next year the age is wrong, and the date is still right. One of them should not be stored.',
       before: 'Without methods, data and the functions for it stand apart, and a total is stored as one more field.',
       trouble: 'Somebody changes the items and forgets the total. Now the object contradicts itself.',
       idea: 'Put the function **into the object**. A **getter** works the value out each time, but reads like a field.',

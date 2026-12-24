@@ -13,7 +13,7 @@ const dot: Page = {
       scene: 'Two people read the same card aloud: “My name is …”. The sentence is the same. What it means depends on who is speaking.',
       before: 'Without `this`, each object needs its own function with its own name written in it.',
       trouble: 'Ten shops, ten functions that are almost the same. A change has to be made ten times.',
-      idea: 'Write the function once and say `this` for **“the one I am called on”**. It is decided **at each call**: the object before the dot.',
+      idea: 'Write the function once. Say `this` for **“the one I am called on”**. **Each call** decides: it is the object before the dot.',
       like: [
         ['page', 'The card with the sentence', 'the function'],
         ['person', 'The one who is speaking', 'the object before the dot'],

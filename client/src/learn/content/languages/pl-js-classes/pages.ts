@@ -7,8 +7,36 @@ const fields: Page = {
   title: 'A plan for many objects',
   summary: 'Each object gets its own fields. The methods are there once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One form, filled in many times',
+      scene: 'A school has one empty form for every new pupil: name, class, no marks yet. The form exists once. Each pupil gets a filled-in copy.',
+      before: 'Before classes came in 2015, people used constructor functions and wrote each method into the prototype.',
+      trouble: 'One thing stood in several places. Whoever forgot `new` got no object and no clear message.',
+      idea: 'A **class** is the plan: which **fields** each object starts with, and which **methods** they all share.',
+      like: [
+        ['form', 'The empty form', '`class Cup { … }`'],
+        ['page', 'One filled-in form', '`new Cup(200)`'],
+        ['pencil', 'What you write into it first', '`constructor(size)`'],
+      ],
+      terms: [
+        ['Class', 'A plan from which you make objects of the same kind.'],
+        ['Constructor', 'The part that runs once for each new object and fills it.'],
+        ['Field', 'A value that each object has for itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-fields', caption: 'Any start value, the same picture.' },
     { t: 'syntax', id: 'parts', title: 'The parts of a class' },
+    {
+      t: 'recipe',
+      title: 'How to write a class',
+      steps: [
+        ['Write down what each object must remember.', 'These are the fields. Nothing else belongs there.'],
+        ['Give fixed starting values as fields: `full = false;`.', 'They are set anew for each object, also lists.'],
+        ['What comes from outside goes through the `constructor`.', '`this.size = size` moves the argument into the object.'],
+        ['Add methods for what the object can do.', 'They stand once and find the object through `this`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'own-list',
@@ -21,7 +49,44 @@ const fields: Page = {
         why: 'Two carts, two lists. A list in the prototype would be shared, a field is not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two carts, two lists',
+      goal: 'Does the second cart see the tea?',
+      lab: 'own-list',
+      rows: [
+        { do: 'Make a. Its field `items` gets a new list.', now: { 'a.items': '[]' } },
+        { do: 'Make b. The line `items = []` runs again: another new list.', now: { 'a.items': '[]', 'b.items': '[]' } },
+        { do: 'Put tea into the list of a.', now: { 'a.items': "['tea']", 'b.items': '[]' } },
+        { do: 'Count the items of a.', now: { 'a.items': "['tea']", 'b.items': '[]' }, out: '1' },
+        { do: 'Count the items of b.', now: { 'a.items': "['tea']", 'b.items': '[]' }, out: '0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Built-in ones', '`Date` and `Map` are classes: `new Map()` makes an object from the plan.'],
+        ['Things with a life of their own', 'Players, carts, timers: data that changes, and the methods that change it.'],
+      ],
+      avoid: [
+        'You need just one object, or only data without behaviour. Write `{ … }`.',
+        'The class has a constructor and nothing else. A small function that returns an object does the same.',
+      ],
+    },
     { t: 'breakit', id: 'self', title: 'What is the dog called?', say: 'It should print Rex.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `Cup(200)` without `new`.', "TypeError: Class constructor Cup cannot be invoked without 'new'.", 'Write `new Cup(200)`.'],
+        ['Writing `size` for `this.size` in a method.', 'A ReferenceError, or the wrong variable.', 'Fields always need `this.`.'],
+      ],
+      points: [
+        'A class is a plan, `new` makes an object from it.',
+        'Fields: each object has its own.',
+        'Methods: there once, shared by all.',
+        'The constructor takes what comes from outside.',
+      ],
+    },
     {
       t: 'make',
       id: 'player',
@@ -65,8 +130,35 @@ const built: Page = {
   title: 'One class on top of another',
   summary: 'extends takes everything over. super() runs the upper constructor.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A flat on top of a house',
+      scene: 'A house stands. You add a flat on its roof. It uses the same stairs and water, and has rooms of its own. The house must stand first.',
+      before: 'Without `extends`, you copy the shared fields and methods into each class.',
+      trouble: 'A mistake in the shared part must be repaired in every copy, and one is always forgotten.',
+      idea: '`extends` says: **everything from there, plus this**. `super(…)` lets the upper class **build its part first**.',
+      like: [
+        ['house', 'The house that stands already', '`class Animal`'],
+        ['layers', 'The flat on top', '`class Dog extends Animal`'],
+        ['hammer', 'The house is built first', '`super(name)`'],
+      ],
+      terms: [
+        ['To inherit', 'A class gets the fields and methods of another one.'],
+        ['super', 'In a constructor: run the constructor of the upper class.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-super', caption: 'Watch this: empty at first, then the dog.' },
     { t: 'syntax', id: 'extend', title: 'Take over, and add' },
+    {
+      t: 'recipe',
+      title: 'How to build on a class',
+      steps: [
+        ['Say the sentence “a dog is an animal”.', 'If it sounds wrong, do not use `extends`.'],
+        ['Write `class Dog extends Animal`.', 'The methods of Animal are found through the chain.'],
+        ['Need your own constructor? Call `super(…)` first.', 'It makes the object. Before that there is no `this`.'],
+        ['Then set the fields that are new.', 'The upper class has done its part already.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-constructor',
@@ -79,7 +171,42 @@ const built: Page = {
         why: 'Without one, JavaScript writes it for you: it hands all arguments on to super().',
       },
     },
+    {
+      t: 'worked',
+      title: 'No constructor of its own',
+      goal: 'Where does the name Rex go?',
+      lab: 'no-constructor',
+      rows: [
+        { do: '`new Dog("Rex")`: Dog has no constructor, so one is added that passes everything on.' },
+        { do: 'Animal’s constructor runs with “Rex”.', now: { 'd.name': 'Rex' } },
+        { do: 'Now the fields of Dog are set.', now: { 'd.name': 'Rex', 'd.legs': '4' } },
+        { do: 'Print both.', now: { 'd.name': 'Rex', 'd.legs': '4' }, out: 'Rex 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Errors of your own', '`class NotFound extends Error {}`: `catch` can tell it from other errors.'],
+        ['Elements for web pages', 'Your own page element is a class that extends `HTMLElement`.'],
+      ],
+      avoid: [
+        'A cart **has** a price list, it **is** not one. Then keep the list in a field of the cart.',
+      ],
+    },
     { t: 'breakit', id: 'this-first', title: 'A dog with a name', say: 'It should print Rex 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing a constructor and forgetting `super()`.', 'A ReferenceError as soon as the object is made.', 'Call it first, with what the upper class needs.'],
+        ['Forgetting an argument: `super()` for `super(name)`.', 'No error. The name is `undefined`.', 'Look at what the upper constructor takes.'],
+      ],
+      points: [
+        '`extends`: all from above, plus what is new.',
+        '`super(…)` comes before `this`.',
+        'Without a constructor, all arguments are passed on.',
+        'Use it only where “is a” is true.',
+      ],
+    },
     {
       t: 'make',
       id: 'square',
@@ -125,8 +252,34 @@ const over: Page = {
   title: 'The same method, done differently',
   summary: 'A lower class may replace a method, or add to it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The same order, done differently',
+      scene: 'You say “Say hello” to a dog, a cat and a duck. Each obeys in its own way. You need not know which animal it is.',
+      before: 'Without this, you write `if (kind === "dog") … else if (kind === "cat") …` wherever an animal is used.',
+      trouble: 'A new animal means a new branch in every one of those places.',
+      idea: 'Each class writes **its own version** of the method. The call is always the same, and the **object decides** which one runs.',
+      like: [
+        ['loud', 'The order: “Say hello”', '`pet.hi()`'],
+        ['person', 'Each one does it its own way', '`hi()` in each class'],
+        ['plus', 'First as usual, then a bit more', '`super.hi() + ", wuff"`'],
+      ],
+      terms: [
+        ['To override', 'To write a method again in a lower class. It is found first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-override', caption: 'Then make a Cat. It has no hi of its own.' },
     { t: 'syntax', id: 'replace', title: 'Replace, or add to it' },
+    {
+      t: 'recipe',
+      title: 'Replace it, or add to it?',
+      steps: [
+        ['Give the method the same name as above.', 'The search starts at the object’s own class, so yours is found first.'],
+        ['Should the old one still do its work? Call `super.hi()`.', 'You need not write it a second time.'],
+        ['Add yours before or after it.', 'The order decides what the user sees.'],
+        ['Give back the same kind of value.', 'Whoever calls it does not know which version runs.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'from-above',
@@ -139,7 +292,42 @@ const over: Page = {
         why: 'this.kind() starts its search at the object, and Dog has a kind of its own.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Which kind is asked?',
+      goal: 'hi stands in Animal. It calls kind, which exists twice.',
+      lab: 'from-above',
+      rows: [
+        { do: '`new Dog().hi()`: Dog has no hi, so the one of Animal runs.', now: { this: 'a Dog' } },
+        { do: 'In it stands `this.kind()`. `this` is still the dog.', now: { this: 'a Dog' } },
+        { do: 'The search begins at Dog, and there is a kind.', now: { this: 'a Dog', 'this.kind()': 'a dog' } },
+        { do: 'Put together and print.', now: { this: 'a Dog', 'this.kind()': 'a dog' }, out: 'I am a dog' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['`toString`', 'Every object has one. Write your own, and `String(dog)` shows a name.'],
+        ['Drawing shapes', 'Circle and square each have a `draw()`. The page calls it on all of them.'],
+      ],
+      avoid: [
+        'The classes stand four or five deep. Nobody finds out any more which version runs.',
+      ],
+    },
     { t: 'breakit', id: 'itself', title: 'Two sounds', say: 'It should print Hi, wuff.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Mistyping the name: `tostring`.', 'No error. The old version runs.', 'If your version is never called, compare the names letter by letter.'],
+        ['Forgetting the `return` when you use `super.hi()`.', 'The caller gets `undefined`.', '`return super.hi() + …`'],
+      ],
+      points: [
+        'The same name in a lower class wins.',
+        '`super.hi()` calls the version above, with the same `this`.',
+        '`this.kind()` always starts at the object itself.',
+        'The caller need not know the class.',
+      ],
+    },
     { t: 'arrange', id: 'shout', title: 'Louder, please', goal: 'A Shouter says the same as a Talker, in capital letters: HI.' },
     {
       t: 'make',
@@ -184,8 +372,35 @@ const hidden: Page = {
   title: 'Private fields and static ones',
   summary: 'What nobody outside may touch, and what belongs to the class itself.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The cash box behind the counter',
+      scene: 'In a shop, the cash box stands behind the counter. Customers ask for the price and pay. Nobody reaches into the box, so the sum is always right.',
+      before: 'Without private fields, people wrote an underscore: `_size`. It means “please do not touch”.',
+      trouble: 'Nothing stops anybody. One line somewhere sets the balance to -5, and you search for hours.',
+      idea: '**`#`** makes a field that **only the class itself** can see. **`static`** makes one that belongs to the class, **not to each object**.',
+      like: [
+        ['lock', 'The cash box', '`#size`'],
+        ['eye', 'The display shows the sum', '`get size()`'],
+        ['shop', 'One counter for the whole shop', '`static made`'],
+      ],
+      terms: [
+        ['Private', 'Can be read and written only by code inside the class.'],
+        ['Static', 'Belongs to the class itself. It exists once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-private', caption: 'made is there once, #size in each cup.' },
     { t: 'syntax', id: 'marks', title: 'Two marks in front of a name' },
+    {
+      t: 'recipe',
+      title: 'How to protect a value',
+      steps: [
+        ['Declare it at the top: `#size;`.', 'Without this line, `this.#size` is a SyntaxError.'],
+        ['Change it only in methods, and check there.', 'No wrong value can come in by another way.'],
+        ['Let others read it with a getter.', 'They see it, but they cannot write it.'],
+        ['Does it count for all objects together? Make it `static`.', 'Call it on the class: `Cup.made`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'numbers',
@@ -198,7 +413,44 @@ const hidden: Page = {
         why: 'The first ticket takes 1, the second one 2. Then next stands at 3.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Tickets with a number',
+      goal: 'The class remembers which number comes next.',
+      lab: 'numbers',
+      rows: [
+        { do: '`next` belongs to the class. It starts at 1.', now: { 'Ticket.next': '1' } },
+        { do: 'The first ticket takes 1, then `next` goes up.', now: { 'a.id': '1', 'Ticket.next': '2' } },
+        { do: 'The second one takes 2.', now: { 'a.id': '1', 'b.id': '2', 'Ticket.next': '3' } },
+        { do: 'Print the number of b.', now: { 'b.id': '2', 'Ticket.next': '3' }, out: '2' },
+        { do: 'Print the number that comes next.', now: { 'b.id': '2', 'Ticket.next': '3' }, out: '3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Balances and codes', 'Every change goes through a method that checks it.'],
+        ['Helpers of a class', '`Array.isArray` and `Date.now` are static: you need no object for them.'],
+      ],
+      avoid: [
+        'Plain data without rules. Hiding it only makes it longer to read.',
+        'Real secrets such as passwords. `#` protects from mistakes, not from someone who can read the file.',
+      ],
+    },
     { t: 'breakit', id: 'whose', title: 'How many cups?', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `cup.#size` outside the class.', 'A SyntaxError: the program does not even start.', 'Add a getter or a method.'],
+        ['Turning such an object into JSON.', 'The private field is missing.', 'Give the class a `toJSON()` if it should be there.'],
+      ],
+      points: [
+        '`#name`: only code in the class sees it.',
+        'A getter without a setter: others may read only.',
+        '`static`: once, on the class.',
+        'Lower classes do not see the `#` fields either.',
+      ],
+    },
     { t: 'arrange', id: 'parse', title: 'From a text', goal: 'A static method that builds a point from "3,4". It prints 7.' },
     {
       t: 'make',
