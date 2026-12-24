@@ -16,21 +16,72 @@ sources:
 updated: "2026-12-24"
 ---
 
-Radio, telephone lines and cable television carry only a band of high frequencies. Plain high and low voltages do not
-fit. So the sender takes a wave that fits, and changes it with every bit.
+You turn the knob to 98.3, and one station speaks. At 101.1 there is another. Both are in your room at the same time, all day. How does a radio keep them apart, and what does the number mean?
+
+You know [how fast a channel can be](lesson:channel-capacity). But many channels do not carry plain high and low voltages at all: the air, television cable, the old telephone line. So bits need a wave to ride on.
 
 Scope: **GATE support**. The syllabus names no signals, but the data link, delay and Ethernet questions stand on them.
 
+:::why{#why}
+- **The problem:** Two radio stations in one town want to send sound. All parts of a voice lie below about 4 kHz.
+- **The obvious way:** Turn the sound straight into radio waves of the same frequencies.
+- **Where it hurts:** At 3 kHz a radio wave is 100 km long, and a good antenna needs a quarter of that. And both stations would use the same frequencies, so every receiver hears a mix.
+- **The idea:** Each station takes one fast wave of its own and changes it a little, in step with the message.
+:::
+
+:::terms{#terms}
+- **Carrier:** The steady, fast wave that carries the message.
+- **Modulation:** Changing the carrier so that it says something.
+- **Modem:** A box that modulates on one side and **dem**odulates on the other.
+- **Amplitude, frequency, phase:** The height of a wave, its speed, and the point where it starts.
+- **Baud $S$:** Symbols in a second.
+- **Sample:** One measured value of a smooth curve.
+:::
+
+## Two stations, one air
+
+:::machine{#fig-radio spec="cn-15-story-radio" depth="quick"}
+:::
+
+- The number on the radio is the frequency of the **carrier**.
+- The message is not the wave. It is in the **changes** of the wave.
+
+## Make the wave say something
+
+Take one steady wave and try to put 1 and 0 on it.
+
+1. **Leave it as it is.** *Fails:* a wave that never changes says nothing.
+2. **Strong for 1, weak for 0.** *Fails sometimes:* somebody walks through the room, the signal gets weaker, and a 1 looks like a 0.
+3. **Fast for 1, slow for 0.** Height no longer matters. *But* two frequencies need more room in the air.
+4. **Start the wave at another point for each bit.** One frequency, and height does not matter. *But* it is still one bit in each symbol.
+5. **Change height and starting point together.** Now 16 or 64 different waves are possible, and each says 4 or 6 bits. The price: they look alike, and noise mixes them up sooner.
+
+These are ASK, FSK, PSK and QAM.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+You hum one steady tone. Louder and softer, higher and lower, or a small hiccup in it: with each of them you could send bits. The tone is the carrier, and the changes are the message.
+:::
+
+:::world{#world}
+- **FM radio:** 98.3 means a carrier of 98.3 MHz. FM changes its frequency in step with the music.
+- **Wi-Fi:** The carrier has about 2.4, 5 or 6 GHz. Near the router up to 1024 different waves are in use (Wi-Fi 6), far away only two or four.
+- **A TV remote control:** Its infrared light blinks about 38,000 times a second, and bits switch this blinking on and off. Many phone cameras can see it.
+:::
+
 ## Amplitude, frequency or phase?
 
-A wave has three things you can change: its height, its speed and its starting point.
+**Picture it:** a guitar string is plucked again and again. You can pluck it harder, you can press it so that the tone gets higher, or you can pluck a little earlier than expected. Nothing
+else can be changed in a plain tone.
+
+- So a wave has three things you can change: its height, its speed and its starting point.
+- Each of them gives one way to write bits. The three are called **keying**:
 
 :::machine{#fig-keys spec="cn-15-keys" depth="quick"}
 :::
 
 **Rule:** ASK changes the amplitude, FSK the frequency, PSK the phase. QPSK has four phases and carries two bits in each symbol.
 
-A **modem** does this at the sender, and undoes it at the receiver.
+The letter in front says what changes: **a**mplitude, **f**requency or **p**hase. SK is short for shift keying. A **modem** does this at the sender, and undoes it at the receiver.
 
 ::::example{#ex-keys level="easy" title="Four phases" depth="quick"}
 A modem changes only the phase, to one of 0°, 90°, 180° and 270°, and does so 1200 times a second. Name it and give the bit rate.
@@ -113,14 +164,18 @@ FSK and PSK are not touched.
 
 ## QAM and the constellation
 
-Change height **and** phase together, and each wave becomes a point: its distance from the middle is the height, its angle is the phase.
+**Picture it:** you throw darts at a board with a few marked spots. The receiver sees where the dart landed and takes the nearest spot. More spots say more with one dart, but they stand
+closer, and a shaking hand hits the neighbour.
+
+- Change height **and** phase together, and each wave is one spot on such a board.
+- Its distance from the middle is the height, its angle is the phase:
 
 :::machine{#fig-points spec="cn-15-points" depth="quick"}
 :::
 
 **Rule:** $R = S \log_2 M$, where $M$ is the number of points.
 
-More points stand closer together. The noise that 16 points survive throws a symbol of 64 points over.
+It is the rule for levels again, only that a level is a point now. More points stand closer together. The noise that 16 points survive throws a symbol of 64 points over.
 
 ::::example{#ex-points level="easy" title="Sixteen points" depth="quick"}
 16-QAM at 2400 baud. What is the bit rate?
@@ -213,12 +268,18 @@ A modem uses 4 amplitudes and 8 phases in all combinations, at 4000 baud. Which 
 
 ## From sound to bits: PCM
 
-Here the source is a smooth curve and the line carries bits. **Pulse code modulation** looks, rounds and writes.
+**Picture it:** a nurse writes down the temperature of a patient every hour. The curve on the paper has only a few points, rounded to a tenth, and still the doctor sees the fever rise
+and fall.
+
+- So far bits became waves. Here it is the other way round: a voice is a smooth curve, and the line carries bits.
+- **Pulse code modulation** does what the nurse does. It looks, rounds and writes:
 
 :::machine{#fig-pcm spec="cn-15-pcm" depth="quick"}
 :::
 
 **Rule:** $R = 2 f_{\max} \times n$ for samples of $n$ bits.
+
+In words: looks in a second, times bits for each look. Two looks for each turn of the fastest part are enough, the same two as in [Nyquist’s limit](lesson:channel-capacity).
 
 ::::example{#ex-pcm level="easy" title="One telephone call" depth="quick"}
 A voice reaches up to 4000 Hz, and a sample has 8 bits. Which bit rate?

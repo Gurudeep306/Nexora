@@ -16,23 +16,79 @@ sources:
 updated: "2026-12-24"
 ---
 
-A signal needs something to travel in. The choice decides how far it comes, how fast it is, and what can disturb it.
+A film reaches your phone by radio, came to your house as light in glass, and perhaps left its server over a metre of copper. Why three kinds, and not the best one everywhere?
+
+You know what can happen to a [signal on its way](lesson:signals-and-bandwidth). Now you choose what it travels in, and what helps it on when the medium ends.
 
 Scope: **GATE support**. The syllabus names no signals, but the data link, delay and Ethernet questions stand on them.
 
+:::why{#why}
+- **The problem:** An office wants to reach a laptop in the next room, a branch 40 km away, and a ship.
+- **The obvious way:** One good copper cable for all of them.
+- **Where it hurts:** The network cable of an office is made for 100 m. For 40 km it would need a box every 100 m, 399 of them. And a ship cannot drag a cable.
+- **The idea:** Choose by three questions. How far? What disturbs it on the way? Does somebody move?
+:::
+
+:::terms{#terms}
+- **Medium:** What the signal travels in: copper, glass or air.
+- **Twisted pair:** Two copper wires turned around each other.
+- **Coaxial cable:** One wire in the middle, and a metal tube around it as a shield.
+- **Fibre:** A thin thread of glass that guides light. Its **core** is inside, its **cladding** around it.
+- **Refractive index $n$:** How many times slower light is in a material than in empty space.
+- **Geostationary:** So high that a satellite seems to stand still over one place.
+- **Repeater:** A box that reads the bits and sends them on as new.
+:::
+
+## Three places to reach
+
+:::machine{#fig-choose spec="cn-15-story-choose" depth="quick"}
+:::
+
+- **Copper** is cheap and easy to plug in. It ends early.
+- **Glass** goes far, and no motor disturbs it. It must be laid with care.
+- **Air** needs no cable at all. Everybody hears it, so it must be shared.
+
+## From copper to glass to air
+
+Each medium was the answer to what the one before could not do.
+
+1. **Two copper wires.** *Fails:* they work like an antenna and pick up the disturbance of everything around them.
+2. **Twist them.** Now both pick up the same, and the difference between them stays clean. *Fails:* after some hundred metres the signal is too weak.
+3. **Put repeaters on the way.** *Fails:* a long line needs hundreds of boxes, each with electricity.
+4. **Send light through glass.** It gets much weaker only after tens of kilometres. *Fails:* a phone or a ship cannot hang on a thread.
+5. **Send radio through the air.** It reaches what moves, and everybody has to share it.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Copper for the room, glass for the country, air for what moves.
+:::
+
+:::world{#world}
+- **Cut open an old network cable:** Inside are four pairs, each twisted differently.
+- **The sea floor:** Nearly all traffic between continents runs through fibre cables there, not over satellites.
+- **A microwave oven:** It works at about 2.45 GHz and can disturb Wi-Fi in the 2.4 GHz band while it runs.
+- **Satellite internet:** Networks with low satellites answer much faster than those with high ones. This lesson computes why.
+:::
+
 ## Twisted pair, coaxial cable, fibre
 
-Copper cable is a **twisted pair** for a reason.
+**Picture it:** two people walk side by side in the rain. One gets much wetter than the other, unless they change places all the time. Then both are equally wet, and the
+**difference** between them is as before.
+
+- This is the trick of the **twisted pair**. The message is the difference between two wires.
+- A disturbance that hits both in the same way disappears when you subtract:
 
 :::machine{#fig-pair spec="cn-15-pair" depth="quick"}
 :::
 
-A **fibre** carries light. It stays inside while it meets the wall flat enough.
+Glass needs another trick. Look up from under water: straight above you see the sky, but from the side the surface is a mirror. A **fibre** is built from that. Light stays inside while it
+meets the wall flat enough.
 
 :::machine{#fig-fibre spec="cn-15-fibre" depth="quick"}
 :::
 
 **Rule:** all light stays above the critical angle, $\sin\theta_c = n_2 / n_1$. In the glass it travels at $v = c / n_1$.
+
+The angle is measured from the upright, so a large angle means flat. The closer the two indices are, the flatter the light has to go. Now compare all three cables:
 
 :::machine{#fig-compare spec="cn-15-compare" depth="quick"}
 :::
@@ -125,12 +181,18 @@ Fibre also has the rate.
 
 ## Through the air
 
-**Radio** of low frequency goes round corners and through walls. **Microwaves** go straight, so towers must see each other. A **satellite** is a tower at a great height.
+**Picture it:** your neighbour’s bass comes through the wall, and the light of a torch does not. Radio waves behave in the same way: the slow ones pass walls, the fast ones need a free view.
+
+- **Radio** of low frequency goes round corners and through walls.
+- **Microwaves** go straight, so towers must see each other.
+- A **satellite** is a tower at a great height. It sees a whole continent, and the way up is long:
 
 :::machine{#fig-sky spec="cn-15-sky" depth="quick"}
 :::
 
 **Rule:** one crossing takes $t = h / c$, with $c = 3 \times 10^8$ m/s.
+
+Handy: 300 km take one millisecond. Nothing makes this shorter except a lower satellite.
 
 ::::example{#ex-sky level="medium" title="Question and answer over a satellite" depth="quick"}
 A geostationary satellite flies about 36,000 km high. How long until the answer to a tiny question is back?
@@ -209,12 +271,18 @@ About **0.2%.** [Sliding windows](lesson:stop-and-wait) cure this.
 
 ## Repeater or amplifier?
 
-Every medium ends somewhere. Then a box must help the signal on. There are two kinds.
+**Picture it:** a rumour goes through a row of people. If each one only says louder what he heard, the mumbling gets louder too. If each one understands it and says it again in clear words,
+it stays clean, unless somebody understood it wrongly.
+
+- Every medium ends somewhere. Then a box must help the signal on.
+- One kind only makes louder, the other one understands and says it anew:
 
 :::machine{#fig-repair spec="cn-15-repair" depth="quick"}
 :::
 
 **Rule:** an amplifier makes signal **and** noise louder. A repeater reads the bits and writes new ones.
+
+So the noise of all stretches adds up behind amplifiers, and starts from zero behind each repeater. The price: a repeater must know how the bits are written, an amplifier need not.
 
 Both work at the physical layer: they read no address. A **hub** is a repeater with many ports.
 

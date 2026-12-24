@@ -1,4 +1,5 @@
 {
   "title": "The physical layer",
-  "summary": "Bits become signals: bandwidth and noise, the fastest rate a channel allows, carriers, shared lines, and the wires, light and radio they travel on."
+  "summary": "Bits become signals: bandwidth and noise, the fastest rate a channel allows, carriers, shared lines, and the wires, light and radio they travel on.",
+  "flow": true
 }
