@@ -75,7 +75,7 @@ function textOf(node: ReactNode): string {
 
 function Tabs({ tabs, label, compact }: { tabs: PageTab[]; label: string; compact?: boolean }) {
   return (
-    <nav className="ph-tabs" data-compact={compact || undefined} aria-label={`Sections of ${label}`}>
+    <nav className="ph-tabs" data-compact={compact || undefined} aria-label={`Sections of ${label}${compact ? ', in the bar' : ''}`}>
       {tabs.map((t) => (
         <Link key={t.to} to={t.to} className="ph-tab" aria-current={t.current ? 'page' : undefined}>
           {t.label}

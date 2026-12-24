@@ -5,7 +5,8 @@
  * the animation, its sentence and its buttons are on the first screen, no
  * line of its code is cut off, the page never scrolls sideways, and the text
  * inside every picture of the page is large enough to read (11 px at least,
- * 12 px for a value or code in a box).
+ * 12 px for a value or code in a box). At the last step the buttons still take
+ * the same room, so the page does not jump while the animation plays.
  *
  * Needs the site running here (npm run dev, npm run client:dev) and an
  * account: LOOK_USER and LOOK_PASS.
@@ -93,11 +94,18 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
         return out
       })
+      if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
+      // The page must not jump while the animation plays: at the last step the buttons take as much room as at the first.
+      const rows = () => page.evaluate(() => Math.round(document.querySelector('.viz-player .viz-controls').getBoundingClientRect().height))
+      const first = await rows()
+      await page.locator('.viz-player .viz-scrub').first().press('End')
+      await page.waitForTimeout(60)
+      const last = await rows()
+      if (last !== first) said.push(`the buttons are ${first} px high at the first step and ${last} px at the last: the page jumps`)
       for (const s of said) {
         bad++
         console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: ${s}`)
       }
-      if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
     }
     await context.close()
   }
