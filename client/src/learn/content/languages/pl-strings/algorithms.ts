@@ -11,9 +11,13 @@ import { rint } from '../../../algorithms/util'
 
 const shown = (ch: string) => (ch === ' ' ? '␣' : ch)
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
-const str = (v: unknown, d: string, max: number) => {
-  const s = typeof v === 'string' ? [...v].slice(0, max).join('') : ''
-  return s.length ? s : d
+/** The text as it was typed. What the picture can't show gets a sentence, never a quiet change. */
+const str = (v: unknown, what: string, max: number, min = 1) => {
+  const s = String(v ?? '')
+  if (!s) throw new Error(`Type ${what} first.`)
+  if (!/^[ -~]+$/.test(s)) throw new Error('Use plain English letters, digits and signs here.')
+  if (s.length > max || s.length < min) throw new Error(`Type ${what} of ${min} to ${max} characters.`)
+  return s
 }
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
@@ -37,20 +41,20 @@ export const find: Algorithm = {
   blurb: 'Try the word at every start until all its letters fit.',
   legend: { window: 'tried here', removed: 'does not fit' },
   inputs: [
-    { name: 'text', label: 'text (up to 11 letters)', type: 'string', default: 'banana band' },
+    { name: 'text', label: 'text (up to 10 characters)', type: 'string', default: 'bad bands' },
     { name: 'pat', label: 'look for (up to 4)', type: 'string', default: 'band' },
   ],
   random: () =>
     pick([
-      { text: 'banana band', pat: 'band' },
-      { text: 'the cat sat', pat: 'at' },
-      { text: 'mississippi', pat: 'ssip' },
+      { text: 'bad bands', pat: 'band' },
+      { text: 'a cat sat', pat: 'at' },
+      { text: 'assassin', pat: 'ssi' },
       { text: 'hello', pat: 'xyz' },
     ]),
   code: {},
   run: (inp, lang) => {
-    const text = [...str(inp.text, 'banana band', 11)]
-    const pat = [...str(inp.pat, 'band', 4)]
+    const text = [...str(inp.text, 'a text', 10)]
+    const pat = [...str(inp.pat, 'a word to look for', 4)]
     const n = text.length
     const m = pat.length
     return trace((t) => {
@@ -141,15 +145,15 @@ export const split: Algorithm = {
   title: 'A cut at every comma',
   blurb: 'Each comma ends a field. The end of the text ends the last one.',
   legend: { active: 'the comma', window: 'the field it ends', new: 'the new field' },
-  inputs: [{ name: 's', label: 'text (up to 13 characters)', type: 'string', default: 'ravi,19,,Pune' }],
-  random: () => pick([{ s: 'ravi,19,,Pune' }, { s: 'a,b,c' }, { s: ',x,' }, { s: 'no commas' }]),
+  inputs: [{ name: 's', label: 'text (up to 10 characters)', type: 'string', default: 'ana,7,,Goa' }],
+  random: () => pick([{ s: 'ana,7,,Goa' }, { s: 'a,b,c' }, { s: ',x,' }, { s: 'no commas' }]),
   code: {},
   run: (inp) => {
-    const s = [...str(inp.s, 'ravi,19,,Pune', 13)]
+    const s = [...str(inp.s, 'a text', 10)]
     const n = s.length
     return trace((t) => {
       const A = t.array('s', s.map(shown), { label: 'text', dense: true })
-      const F = t.array('fields', [], { label: 'fields' })
+      const F = t.array('fields', [], { label: 'fields', dense: true })
       t.step('start', 'Walk along the text. A field starts at 0.', { from: 0 })
       const commas = s.filter((c) => c === ',').length
       t.ask({ q: 'How many fields will there be?', answer: String(commas + 1), wrong: [String(commas), String(commas + 2)] })
@@ -166,11 +170,9 @@ export const split: Algorithm = {
         if (s[i] !== ',') continue
         const v = field(i)
         A.role(i, 'active')
-        A.ptr('cut', i)
         t.step('cut', v === '' ? 'A comma straight away: this field is empty. It still counts.' : `A comma at ${i}. The field before it is "${v}".`, { from, fields: F.length })
         from = i + 1
       }
-      A.ptr('cut', null)
       const v = field(n)
       F.role(F.length - 1, 'new')
       t.step('last', v === '' ? 'The text ends on a comma, so the last field is empty.' : `No more commas. The rest is the last field: "${v}".`, { from, fields: F.length })
@@ -190,15 +192,14 @@ export const build: Algorithm = {
   title: 'The pile of copies',
   blurb: 'The same word, made letter by letter in two ways.',
   legend: { active: 'the new letter', done: 'old letters, handled again', dim: 'left behind, or still empty' },
-  inputs: [{ name: 'word', label: 'word (2 to 5 letters)', type: 'string', default: 'code' }],
-  random: () => ({ word: pick(['code', 'tree', 'apple', 'loop', 'at']) }),
+  inputs: [{ name: 'word', label: 'word (2 to 4 letters)', type: 'string', default: 'code' }],
+  random: () => ({ word: pick(['code', 'tree', 'loop', 'at']) }),
   code: {},
   run: (inp, lang) => {
-    let word = [...str(inp.word, 'code', 5)]
-    if (word.length < 2) word = [...'code']
+    const word = [...str(inp.word, 'a word', 4, 2)]
     const n = word.length
     return trace((t) => {
-      const G = t.grid('pile', word.map(() => word.map(() => '')), { label: 'first way', rowLabels: word.map((_, k) => `s ${k + 1}`) })
+      const G = t.grid('pile', word.map(() => word.map(() => '')), { label: 'first way', rowLabels: word.map((_, k) => `s ${k + 1}`), dense: true })
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) G.role(r, c, 'dim')
       let again = 0
       const name = lang === 'c' ? 'looked at again' : 'copied again'
@@ -249,7 +250,10 @@ export const parse: Algorithm = {
   random: () => ({ s: pick(['407', '19', '12x', '2026', '007', 'abc']) }),
   code: {},
   run: (inp) => {
-    const s = [...str(inp.s, '407', 6)]
+    const typed = typeof inp.s === 'string' ? inp.s : '407'
+    if (typed === '') throw new Error('Type a number first.')
+    if ([...typed].length > 6) throw new Error('Type at most 6 characters.')
+    const s = [...typed]
     return trace((t) => {
       const A = t.array('s', s.map(shown), { label: 'text', dense: true })
       const N = t.array('n', [0], { label: 'n', index: false })
@@ -259,7 +263,7 @@ export const parse: Algorithm = {
         A.clear()
         if (!/[0-9]/.test(s[i])) {
           A.role(i, 'removed')
-          t.step('bad', `'${shown(s[i])}' is not a digit. Stop: this text is not a number.`, { n })
+          t.step('bad', s[i] === '-' && !i ? 'This program knows only digits, no minus. Stop. The ready-made ways do know it.' : `'${shown(s[i])}' is not a digit. Stop: this text is not a number.`, { n })
           return
         }
         const d = Number(s[i])

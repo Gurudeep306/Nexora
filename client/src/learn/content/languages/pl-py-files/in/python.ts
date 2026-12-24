@@ -65,11 +65,11 @@ for row in rows:      # @cut,keep
     ],
     open: [
       ['with', 'closes the file at the end, even after an error'],
-      ' open("diary.txt", ',
+      ' open(\n    "diary.txt", ',
       ['"a"', 'a adds, w starts again, r reads'],
-      ', ',
+      ',\n    ',
       ['encoding="utf-8"', 'how letters become bytes; always say it'],
-      ') as f:\n    ',
+      ',\n) as f:\n    ',
       ['f.write(line + "\\n")', 'write adds no line break by itself'],
       '\n    ',
       ['print(line, file=f)', 'print can write to a file, too'],
@@ -79,18 +79,18 @@ for row in rows:      # @cut,keep
       ['json.dumps(data)', 'value to text; s is for string'],
       '\n',
       ['json.loads(text)', 'text to value'],
-      '\n\nwith open("d.json", "w", encoding="utf-8") as f:\n    ',
+      '\n\nwith open(\n    "d.json", "w",\n    encoding="utf-8",\n) as f:\n    ',
       ['json.dump(data, f', 'straight into an open file'],
-      ', ',
+      ',\n        ',
       ['indent=2', 'over several lines, easy to read'],
-      ', ',
+      ',\n        ',
       ['ensure_ascii=False', 'keeps ₹ and Hindi letters as they are'],
       ')',
     ],
     csv: [
-      'import csv\n\nwith open("sales.csv", ',
+      'import csv\n\nwith open(\n    "sales.csv", ',
       ['newline=""', 'csv takes care of line breaks itself'],
-      ', encoding="utf-8") as f:\n    for row in ',
+      ',\n    encoding="utf-8",\n) as f:\n    for row in ',
       ['csv.DictReader(f)', 'the first line gives the column names'],
       ':\n        ',
       ['row["city"]', 'a field by its name'],
@@ -113,10 +113,15 @@ print(p.stem, p.suffix)
       code: prog`
 from pathlib import Path
 
-with open("n.txt", "w", encoding="utf-8") as f:
+with open(
+    "n.txt", "w",
+    encoding="utf-8",
+) as f:
     f.write("one")
     f.write("two")
-print(Path("n.txt").read_text(encoding="utf-8"))
+text = Path("n.txt").read_text(
+    encoding="utf-8")
+print(text)
 `,
       out: 'onetwo\n',
     },
@@ -134,7 +139,9 @@ print(json.loads(text))
 import csv
 import io
 
-f = io.StringIO('name,city\nOm,"Pune, MH"\n')
+f = io.StringIO(
+    'name,city\n'
+    'Om,"Pune, MH"\n')
 for row in csv.DictReader(f):
     print(row["city"])
 `,
@@ -168,23 +175,35 @@ print(file)
       code: prog`
 notes = ["milk", "rice", "soap"]
 for note in notes:
-    with open("notes.txt", "w", encoding="utf-8") as f:
+    with open(
+        "notes.txt", "w",
+        encoding="utf-8",
+    ) as f:
         print(note, file=f)
 
-with open("notes.txt", encoding="utf-8") as f:
+with open(
+    "notes.txt",
+    encoding="utf-8",
+) as f:
     print(*f.read().split())
 `,
-      line: 3,
+      line: [3, 4],
       kind: 'wrong',
       shows: 'soap\n',
       why: 'The file is opened anew for each note, and "w" wipes it each time. Open it once, and write all three.',
       fix: prog`
 notes = ["milk", "rice", "soap"]
-with open("notes.txt", "w", encoding="utf-8") as f:
+with open(
+    "notes.txt", "w",
+    encoding="utf-8",
+) as f:
     for note in notes:
         print(note, file=f)
 
-with open("notes.txt", encoding="utf-8") as f:
+with open(
+    "notes.txt",
+    encoding="utf-8",
+) as f:
     print(*f.read().split())
 `,
       out: 'milk rice soap\n',
@@ -193,7 +212,7 @@ with open("notes.txt", encoding="utf-8") as f:
       code: prog`
 import json
 
-student = {"name": "Asha", "age": 19}
+student = {"name": "Asha"}
 text = str(student)
 print(json.loads(text)["name"])
 `,
@@ -205,7 +224,7 @@ print(json.loads(text)["name"])
       fix: prog`
 import json
 
-student = {"name": "Asha", "age": 19}
+student = {"name": "Asha"}
 text = json.dumps(student)
 print(json.loads(text)["name"])
 `,
@@ -216,11 +235,15 @@ print(json.loads(text)["name"])
 import csv
 import io
 
-f = io.StringIO("name,score\nom,9\nzoya,85\n")
-scores = [row["score"] for row in csv.DictReader(f)]
+f = io.StringIO(
+    "name,score\n"
+    "om,9\nzoya,85\n")
+rows = csv.DictReader(f)
+scores = [r["score"]
+          for r in rows]
 print(max(scores))
 `,
-      line: 5,
+      line: 8,
       kind: 'wrong',
       shows: '9\n',
       why: 'Every field of a CSV is text, and as text "9" comes after "85". Turn each one into a number while reading.',
@@ -228,8 +251,12 @@ print(max(scores))
 import csv
 import io
 
-f = io.StringIO("name,score\nom,9\nzoya,85\n")
-scores = [int(row["score"]) for row in csv.DictReader(f)]
+f = io.StringIO(
+    "name,score\n"
+    "om,9\nzoya,85\n")
+rows = csv.DictReader(f)
+scores = [int(r["score"])
+          for r in rows]
 print(max(scores))
 `,
       out: '85\n',
@@ -242,7 +269,7 @@ print(max(scores))
       out: 'out/may.pdf\n',
     },
     visit: {
-      before: 'import json\n\ntext = \'{"name": "asha", "visits": 4}\'',
+      before: 'import json\n\ntext = (\'{"name": "asha",\'\n        \' "visits": 4}\')',
       lines: ['data = json.{{loads|dumps}}(text)', 'data["visits"] += 1', 'text = json.{{dumps|loads}}(data)', 'print(text)'],
       out: '{"name": "asha", "visits": 5}\n',
     },

@@ -324,5 +324,10 @@ fn main() {
     undo: { idiom: '`pop()` gives an Option, so an empty list is no special case.', starter: 'use std::io::{self, Read};\n\nfn main() {\n    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let xs: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n\n    // your code here\n}\n' },
     room: { idiom: '`Vec::with_capacity(n)` gets the room at once. `xs.capacity()` shows it.', starter: 'use std::io;\n\nfn main() {\n    let mut line = String::new();\n    io::stdin().read_line(&mut line).unwrap();\n    let n: i32 = line.trim().parse().unwrap();\n\n    // your code here\n}\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'let a = [3, 1, 4];\nlet mut b = a;\nb[0] = 99;\nprintln!("{}", a[0]);', answer: 0, miss: ['', 'b has a row of its own. a does not notice the change.', 'Nothing is wrong with the second line. It is allowed.'], explain: 'An array of numbers is copied. With a `Vec` the row would move to b, and a could not be used any more.' },
+    'ar-bnd-three': { explain: 'Rust stops with a panic: index out of bounds. The positions are 0, 1 and 2.' },
+    'ar-lst-add': { options: ['xs.push(40)', 'xs.append(40)', 'xs[xs.len()] = 40'], answer: 0, miss: ['', 'append wants another Vec, not one item.', 'There is no such position yet, and [ ] never makes one.'], explain: '`push` makes room if it must, and then adds.' },
+  },
 }
 export default pack

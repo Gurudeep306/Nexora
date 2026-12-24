@@ -136,7 +136,8 @@ print(board)
       shows: '[[1, 0], [1, 0]]\n',
       why: '* 2 on the outside copies the pointer, not the row. Both rows are one list. A comprehension makes a new row each time.',
       fix: prog`
-board = [[0] * 2 for _ in range(2)]
+board = [[0] * 2
+         for _ in range(2)]
 board[0][0] = 1
 print(board)
 `,
@@ -206,26 +207,40 @@ print(len(alive))
     },
     walk: {
       code: prog`
-friends = {"asha": ["om"], "om": ["zoya"], "zoya": ["asha"]}
+friends = {
+    "asha": ["om"],
+    "om": ["zoya"],
+    "zoya": ["asha"],
+}
 
 def count(name):
-    return 1 + sum(count(f) for f in friends[name])
+    total = 1
+    for f in friends[name]:
+        total += count(f)
+    return total
 
 print(count("asha"))
 `,
-      line: 4,
+      line: 10,
       kind: 'compile',
-      shows: 'Traceback (most recent call last):\n  File "main.py", line 6, in <module>\n    print(count("asha"))\n          ~~~~~^^^^^^^^\n  …\nRecursionError: maximum recursion depth exceeded',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 13, in <module>\n    print(count("asha"))\n          ~~~~~^^^^^^^^\n  …\nRecursionError: maximum recursion depth exceeded',
       match: 'RecursionError: maximum recursion depth exceeded',
       why: 'From zoya it goes back to asha, and round again. Whoever walks through pointers must remember where they have been.',
       fix: prog`
-friends = {"asha": ["om"], "om": ["zoya"], "zoya": ["asha"]}
+friends = {
+    "asha": ["om"],
+    "om": ["zoya"],
+    "zoya": ["asha"],
+}
 
 def count(name, seen):
     if name in seen:
         return 0
     seen.add(name)
-    return 1 + sum(count(f, seen) for f in friends[name])
+    total = 1
+    for f in friends[name]:
+        total += count(f, seen)
+    return total
 
 print(count("asha", set()))
 `,

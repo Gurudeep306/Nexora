@@ -11,9 +11,11 @@ const slips: PackSlips = {
   again: {
     stuck: swap(s.again, [READ, ''], ['    bool found', READ.replace(/^ {4}/gm, '') + '    bool found']),
     silent: swap(s.again, [String.raw`            printf("%d: correct\n", guess);` + '\n', '']),
+    'goes-on': swap(s.again, ['while (!found)', 'while (true)'], ['&guess) != 1) return 1;', '&guess) != 1) break;'], ['    bool found = false;\n', ''], ['            found = true;\n', '']),
   },
   seven: {
     six: swap(s.seven, ['used < 7', 'used < 6']),
+    eight: swap(s.seven, ['used < 7', 'used < 8']),
     late: swap(s.seven, ['if (found)', 'if (used < 7)']),
     'one-tries': swap(s.seven, ['%d %s!', '%d tries!'], [', used == 1 ? "try" : "tries"', '']),
   },

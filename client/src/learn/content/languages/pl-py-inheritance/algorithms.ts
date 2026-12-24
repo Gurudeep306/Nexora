@@ -14,7 +14,7 @@ export const up: Algorithm = {
   id: 'pl-py-inh-up',
   title: 'Up, until somebody has it',
   blurb: 'A method is looked for in the class of the object, then in the parent, then further up.',
-  legend: { active: 'looked at now', found: 'found', dim: 'not here' },
+  legend: { active: 'looked at now', pick: 'found', dim: 'not here' },
   inputs: [{ name: 'm', label: 'Method', type: 'string', default: 'sleep', hint: 'bark, eat, sleep or fly' }],
   random: () => ({ m: ['bark', 'eat', 'sleep', 'fly'][rint(0, 3)] }),
   code: {},
@@ -36,7 +36,7 @@ export const up: Algorithm = {
         G.clear()
         seen.forEach(([r, c]) => G.role(r, c, 'dim'))
         if (i === at) {
-          G.role(i, cls[i].has.indexOf(m), 'found')
+          G.role(i, cls[i].has.indexOf(m), 'pick')
           t.step('found', `${cls[i].n} has ${m}. The search ends here${m === 'eat' ? ', and the eat of Animal is never reached' : ''}.`)
         } else {
           G.role(i, 0, 'active')

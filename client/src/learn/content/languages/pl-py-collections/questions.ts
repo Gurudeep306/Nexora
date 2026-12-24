@@ -47,7 +47,7 @@ export const questions: Question[] = [
     id: 'col-wi-tail', topic: T, page: 'window', kind: 'fill', difficulty: 'medium',
     title: 'The end of a long file',
     prompt: 'Keep only the last 10 lines of an open file `f`.',
-    code: 'last = [[0]](f, [[1]]=10)',
+    code: 'last = [[0]](\n    f, [[1]]=10)',
     lang: 'python',
     blanks: [['deque', 'collections.deque'], ['maxlen']],
     explain: 'The whole file runs through, and ten lines stay in memory.',

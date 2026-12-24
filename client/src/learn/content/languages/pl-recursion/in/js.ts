@@ -451,7 +451,8 @@ function f(n) {
 }` },
     'rc-lim-python': { answer: 1, explain: 'JavaScript throws a `RangeError`: Maximum call stack size exceeded.' },
     'rc-lim-match': { code: prog`
-RangeError: Maximum call stack size exceeded` },
+RangeError: Maximum call stack
+size exceeded` },
   },
 }
 export default pack
