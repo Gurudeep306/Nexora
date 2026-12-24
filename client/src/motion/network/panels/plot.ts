@@ -20,13 +20,35 @@ function ticks(a: Axis): number[] {
 export const layout: Layout<PlotPanel> = (steps, width) => {
   const s0 = steps[0]
   const yT = steps.flatMap((s) => ticks(s.y)).map(say)
-  const left = Math.max(...yT.map((t) => textWidth(t, 11, true, 500))) + 10
+  const left = Math.max(0, ...yT.map((t) => textWidth(t, 11, true, 500))) + 10
   const ends = Math.max(0, ...steps.flatMap((s) => s.lines.map((l) => (l.name ? small(l.name) + 10 : 0))))
   // The name of a line stands at its end, or above it when that costs too much width.
   const beside = ends > 0 && ends < width * 0.24
   const right = beside ? ends : 10
   const top = 24
   const [w, h] = [width - left - right, Math.max(150, Math.min(260, (width - left - right) * 0.52))]
+
+  /** Where the name of a level is free of every curve of the run: over or under its line, at the left or the right end. */
+  const spot = (s: PlotPanel, at: number, label: string): { x: number; dy: number; anchor?: 'end' } => {
+    const X = (v: number) => left + ((v - s.x.min) / (s.x.max - s.x.min)) * w
+    const Y = (v: number) => top + h - ((v - s.y.min) / (s.y.max - s.y.min)) * h
+    const wide = small(label)
+    const hits = (x0: number, y0: number) => {
+      let n = 0
+      for (const l of steps.flatMap((t) => t.lines)) for (let i = 1; i < l.points.length; i++) {
+        const [[ax, ay], [bx, by]] = [l.points[i - 1], l.points[i]]
+        for (let k = 0; k <= 8; k++) {
+          const [x, y] = [X(ax + ((bx - ax) * k) / 8), Y(ay + ((by - ay) * k) / 8)]
+          if (x > x0 - 4 && x < x0 + wide + 4 && Math.abs(y - y0) < 11) n++
+        }
+      }
+      return n
+    }
+    const y = Y(at)
+    const free = [[left + 6, -9], [left + 6, 10], [left + w - 4 - wide, -9], [left + w - 4 - wide, 10]].filter(([, dy]) => y + dy < top + h - 6)
+    const [x, dy] = free.map((c) => ({ c, n: hits(c[0], y + c[1]) })).reduce((a, b) => (b.n < a.n ? b : a)).c
+    return x > left + 6 ? { x: x + wide, dy, anchor: 'end' } : { x, dy }
+  }
 
   return {
     need: 200, h: top + h + 40,
@@ -52,7 +74,7 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
         const pts: [Pt, Pt] = m.axis === 'y' ? [[left, Y(m.at)], [left + w, Y(m.at)]] : [[X(m.at), top], [X(m.at), top + h]]
         out.push({ k: 'path', id: m.id, cls: 'nt-mark', tone: m.tone, d: line(...pts) })
         const flip = m.axis === 'x' && X(m.at) + small(m.label) + 6 > left + w
-        out.push({ k: 'text', id: `${m.id}.t`, cls: 'nt-mark-t', tone: m.tone, t: m.label, ...(m.axis === 'y' ? { x: left + 6, y: Y(m.at) - 9 } : { x: X(m.at) + (flip ? -6 : 6), y: top + 6, anchor: flip ? ('end' as const) : undefined }) })
+        out.push({ k: 'text', id: `${m.id}.t`, cls: 'nt-mark-t', tone: m.tone, t: m.label, ...(m.axis === 'y' ? (({ x, dy, anchor }) => ({ x, y: Y(m.at) + dy, anchor }))(spot(s, m.at, m.label)) : { x: X(m.at) + (flip ? -6 : 6), y: top + 6, anchor: flip ? ('end' as const) : undefined }) })
       }
       const used: number[] = []
       for (const l of s.lines) {

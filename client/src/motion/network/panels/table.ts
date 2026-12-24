@@ -4,15 +4,17 @@ import type { TablePanel } from '../picture.ts'
 import { line, type Item, type Layout } from './item.ts'
 
 const LINE = 17
-const PAD = 8
 const textW = (t: string, head = false) => textWidth(t, 12.5, false, head ? 500 : 600)
 
 export const layout: Layout<TablePanel> = (steps, width) => {
   const n = Math.max(...steps.map((s) => s.cols.length))
-  const each = (c: number) => steps.flatMap((s) => [s.cols[c] ?? '', ...s.rows.map((r) => r.cells[c] ?? '')])
-  const want = Array.from({ length: n }, (_, c) => Math.max(...each(c).map((t) => textW(t))) + PAD * 2)
-  const least = Array.from({ length: n }, (_, c) => Math.max(...each(c).flatMap((t) => t.split(' ').map((w) => textW(w)))) + PAD * 2)
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
+  const each = (c: number) => steps.flatMap((s) => [s.cols[c] ?? '', ...s.rows.map((r) => r.cells[c] ?? '')])
+  const longest = Array.from({ length: n }, (_, c) => Math.max(...each(c).flatMap((t) => t.split(' ').map((w) => textW(w)))))
+  // On a narrow stage the columns stand closer.
+  const PAD = sum(longest) + 16 * n <= width ? 8 : 5
+  const want = Array.from({ length: n }, (_, c) => Math.max(...each(c).map((t) => textW(t))) + PAD * 2)
+  const least = longest.map((w) => w + PAD * 2)
   let ws = [...want]
   const over = sum(want) - width
   if (over > 0) {

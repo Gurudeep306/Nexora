@@ -101,7 +101,7 @@
 .nt text.nt-brace-t[data-tone='bad'] { fill: var(--err); }
 
 /* a stream of numbered bytes and its windows (panels/ruler.ts) */
-.nt-ruler-cell { fill: var(--fig-wash); }
+.nt-ruler-cell { fill: var(--fig-wash); stroke: var(--fig-paper); stroke-width: 1px; }
 .nt-ruler-cell[data-tone='now'] { fill: var(--fig-accent); }
 .nt-ruler-cell[data-tone='seen'] { fill: var(--fig-faint); }
 .nt-ruler-cell[data-tone='done'] { fill: var(--fig-line); }
@@ -119,6 +119,18 @@
 .nt-ruler-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
 .nt text.nt-ruler-edge-name { font: 600 11.5px var(--fig-mono); }
 .nt text.nt-ruler-edge-name[data-tone='now'] { fill: var(--fig-accent); }
+
+/* bars on a line of numbers (panels/line.ts) */
+.nt-bar { fill: var(--fig-faint); }
+.nt-bar[data-tone='now'] { fill: var(--fig-accent); }
+.nt-bar[data-tone='done'] { fill: var(--fig-line); }
+.nt-bar[data-tone='bad'] { fill: var(--err); }
+.nt-bar[data-tone='seen'] { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.nt-bar[data-tone='gone'] { fill: none; stroke: var(--fig-quiet); stroke-dasharray: 3 3; }
+.nt text.nt-bar-t { font-weight: 600; }
+.nt text.nt-bar-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt-pointer { fill: none; stroke: var(--fig-accent); stroke-width: 2px; stroke-linecap: round; }
+.nt text.nt-pointer-t { font: 600 11.5px var(--fig-mono); fill: var(--fig-accent); }
 
 /* a table */
 .nt text.nt-th { fill: var(--fig-index); }

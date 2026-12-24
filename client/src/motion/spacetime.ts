@@ -212,7 +212,7 @@ export function spaceLayout(s: Structure, metrics: SpaceMetrics | undefined, wid
   }
   const [L, R] = [room(-1), room(1)]
   const foot = width < 520 && L.st > 0
-  const times = Math.max(0, ...all.moments.map((x) => measure(x.label ?? clockText({ scale, unit }, x.t), TEXT)), all.now && !foot ? measure(clockText({ scale, unit }, Math.round(all.now * scale * 10) / 10 / scale), TEXT) + 6 : 0) + (foot && !all.moments.length ? 0 : 8)
+  const times = Math.max(0, ...all.moments.map((x) => measure(x.label ?? clockText({ scale, unit }, x.t), TEXT)), all.now && !foot ? measure(clockText({ scale, unit }, (d.zero ?? 0) + Math.round(all.now * scale * 10) / 10 / scale), TEXT) + 6 : 0) + (foot && !all.moments.length ? 0 : 8)
   const x0 = Math.max(times + L.st + L.n * L.w + 6, (names[0]?.w ?? 0) / 2)
   const right = Math.max(R.st + R.n * R.w + 6, (names.at(-1)?.w ?? 0) / 2)
   const cable = Math.max(96, d.places.length === 2 ? (names[0].w + names[1].w) / 2 + NAME_GAP + 1 : 0, Math.min(460, width - x0 - right))
