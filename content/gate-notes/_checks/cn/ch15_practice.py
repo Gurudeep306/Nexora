@@ -123,4 +123,4 @@ always = lambda errors: all(not crc_ok("".join("1" if i in e else "0" for i in r
 answer("nx-cn-15-03-q09", choices(A=always(combinations(range(10), 1)), B=always(combinations(range(10), 2)), C=always(combinations(range(10), 3)), D=always((i, *m, i + 2) for i in range(8) for m in ((), (i + 1,)))))
 answer("nx-cn-15-03-q10", page(8, 25, 3))
 
-all_answered("nx-cn-14")
+all_answered("nx-cn-15")
