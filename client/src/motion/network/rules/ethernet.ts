@@ -6,6 +6,7 @@
   Domains   domains
   Switches  forward, send, storm, switchesNeeded, crossing
   Tree      tree, messages, tables
+  VLANs     vlanSend
 
   Checked against a second program in Python: tests/network-ethernet.test.js.
 */
@@ -234,4 +235,46 @@ export function tables(net: Bridges, open: Open): Record<string, Table> {
   const out: Record<string, Table> = Object.fromEntries(Object.keys(net.bridges).map((b) => [b, {}]))
   for (const h of Object.keys(net.hosts)) send(net, out, h, ALL, open)
   return out
+}
+
+/* ------------------------------------------------------------------ VLANs */
+
+/** Switches in a row, each joined to the next by a trunk; a host hangs on one switch, and its port belongs to one VLAN. */
+export interface Vlans {
+  switches: string[]
+  hosts: Record<string, { on: string; vlan: number }>
+}
+export interface VlanStep {
+  at: string
+  vlan: number
+  /** It came over a trunk, with a tag. */
+  tagged: boolean
+  act: 'flood' | 'forward' | 'drop'
+  /** Host ports: no tag. */
+  hosts: string[]
+  /** Neighbour switches: over the trunk, with the tag. */
+  trunks: string[]
+}
+/** One frame through switches with VLANs. `tables[switch]` maps "vlan/host" to the host or switch behind the port, and learns. */
+export function vlanSend(net: Vlans, tables: Record<string, Record<string, string>>, from: string, to: string): VlanStep[] {
+  const { vlan, on } = net.hosts[from]
+  const log: VlanStep[] = []
+  let now = [{ at: on, by: from }]
+  while (now.length) {
+    const next: typeof now = []
+    for (const { at, by } of now) {
+      const table = (tables[at] ??= {})
+      table[`${vlan}/${from}`] = by
+      const i = net.switches.indexOf(at)
+      const near = [net.switches[i - 1], net.switches[i + 1]].filter((s) => s !== undefined)
+      const mine = Object.keys(net.hosts).filter((h) => net.hosts[h].on === at && net.hosts[h].vlan === vlan)
+      const known = to === ALL ? undefined : table[`${vlan}/${to}`]
+      const out = known === undefined ? [...mine, ...near].filter((x) => x !== by) : known === by ? [] : [known]
+      const trunks = out.filter((x) => near.includes(x))
+      log.push({ at, vlan, tagged: net.switches.includes(by), act: known === undefined ? 'flood' : known === by ? 'drop' : 'forward', hosts: out.filter((x) => !near.includes(x)), trunks })
+      next.push(...trunks.map((s) => ({ at: s, by: at })))
+    }
+    now = next
+  }
+  return log
 }
