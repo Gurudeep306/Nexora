@@ -4,6 +4,11 @@ const lua: AtlasLanguage = {
   ready: true,
   version: 'Lua 5.4',
   line: 'Small and fast, made to live inside games and other programs.',
+  about: {
+    why: 'A team in Brazil made it in 1993, so that engineers could adjust a large program without building it again.',
+    use: 'Inside other programs: game engines, Neovim, Redis. Roblox uses its own version of it.',
+    not: 'A whole program on its own. The library is very small, so you would add a lot yourself.',
+  },
   docs: [
     { label: 'Lua 5.4 reference manual', href: 'https://www.lua.org/manual/5.4/' },
     { label: 'Programming in Lua', href: 'https://www.lua.org/pil/' },

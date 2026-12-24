@@ -4,6 +4,11 @@ const julia: AtlasLanguage = {
   ready: true,
   version: 'Julia 1.10',
   line: 'Reads like maths, runs close to the speed of C.',
+  about: {
+    why: 'Scientists wrote a first version in an easy language and a second one in C, for speed. Julia (2012) wants one version to do both.',
+    use: 'Simulations, optimisation, climate and physics research.',
+    not: 'Websites and very short scripts. Code is compiled when it first runs, and Python has far more libraries.',
+  },
   docs: [
     { label: 'Julia 1.10 documentation', href: 'https://docs.julialang.org/en/v1.10/' },
     { label: 'Julia style guide', href: 'https://docs.julialang.org/en/v1.10/manual/style-guide/' },

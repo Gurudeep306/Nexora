@@ -4,6 +4,11 @@ const ruby: AtlasLanguage = {
   ready: true,
   version: 'Ruby 3.4',
   line: 'Everything is an object, and code reads close to English.',
+  about: {
+    why: 'In the 1990s scripts were short but hard to read. Yukihiro Matsumoto wanted a language that is a pleasure for the person writing it.',
+    use: 'Websites built with Ruby on Rails, such as GitHub and Shopify, and command line tools such as Homebrew.',
+    not: 'Heavy calculation or phone apps. It runs much slower than C or Java, and few libraries help there.',
+  },
   docs: [
     { label: 'Ruby 3.4 documentation', href: 'https://docs.ruby-lang.org/en/3.4/' },
     { label: 'Ruby style guide', href: 'https://rubystyle.guide/' },

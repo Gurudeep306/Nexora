@@ -4,6 +4,11 @@ const r: AtlasLanguage = {
   ready: true,
   version: 'R 4.4',
   line: 'Made for statistics: every value is a whole row of values.',
+  about: {
+    why: 'In the early 1990s two statisticians in Auckland wanted a free language in which the data comes first, not the loop.',
+    use: 'Statistics, medical studies, biology, and the charts in research papers.',
+    not: 'Apps, websites or general tools. Python is usually the easier choice there.',
+  },
   docs: [
     { label: 'An introduction to R', href: 'https://cran.r-project.org/doc/manuals/r-release/R-intro.html' },
     { label: 'Tidyverse style guide', href: 'https://style.tidyverse.org/' },

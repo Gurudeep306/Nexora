@@ -106,6 +106,20 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
   return (
     <IndexTemplate variant="narrow" header={<PageHeader title={label} fact={data.line} />}>
       <div className="lh lh-atlas">
+        <dl className="lh-atlas-about">
+          <div>
+            <dt>Why it came about</dt>
+            <dd>{data.about.why}</dd>
+          </div>
+          <div>
+            <dt>Where it is used</dt>
+            <dd>{data.about.use}</dd>
+          </div>
+          <div>
+            <dt>When to choose another</dt>
+            <dd>{data.about.not}</dd>
+          </div>
+        </dl>
         <div className="lh-atlas-top">
           <p className="lh-atlas-ran">Every program here was run with {data.version}, and prints exactly what you see.{varies && ' “…” stands for a part that changes with every run.'}</p>
           <nav aria-label="Jump to a stage">

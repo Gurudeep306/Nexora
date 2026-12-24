@@ -69,7 +69,7 @@ export async function runStop(id, runner, stop, times = 1) {
     for (const step of runner.build ?? []) {
       const b = await run(step, at(built))
       said += b.err + b.out
-      if (b.code !== 0) return [{ code: b.code, out: '', err: said }]
+      if (b.code !== 0) return [{ code: b.code, out: '', err: (runner.tidy ?? ((s) => s))(tidy(said)) }]
     }
     const results = []
     for (let n = 1; n <= times; n++) {

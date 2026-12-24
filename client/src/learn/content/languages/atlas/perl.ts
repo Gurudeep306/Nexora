@@ -4,6 +4,11 @@ const perl: AtlasLanguage = {
   ready: true,
   version: 'Perl 5.38',
   line: 'Made for text: patterns and quick scripts are built into the language.',
+  about: {
+    why: 'In 1987 Larry Wall had to pull reports out of many text files, and the usual text tools were not enough. So he wrote his own.',
+    use: 'Log files, cleaning up text, server scripts that have run for years.',
+    not: 'A new large project. Most teams now pick Python, and short Perl is hard for others to read.',
+  },
   docs: [
     { label: 'Perl documentation', href: 'https://perldoc.perl.org/5.38.2/perl' },
     { label: 'perlstyle: the style guide', href: 'https://perldoc.perl.org/5.38.2/perlstyle' },
