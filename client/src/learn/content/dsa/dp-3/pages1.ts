@@ -10,7 +10,7 @@ export const bitmaskDp: Page = {
   blocks: [
     {
       t: 'md',
-      md: 'A delivery van starts at the depot, visits 4 shops and comes back. Trying every order means 3! = 6 tours for 4 cities, but 19! ≈ 10¹⁷ for 20. Yet two tours that have visited the same set and stand at the same shop can finish in exactly the same ways.',
+      md: 'A delivery van starts at the depot, visits 3 shops and comes back. That is 3! = 6 orders to try, but 19 shops have 19! ≈ 10¹⁷. Yet two tours that have visited the same set and stand at the same shop can finish in exactly the same ways.',
     },
     {
       t: 'why',
