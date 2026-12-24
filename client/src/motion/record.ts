@@ -17,6 +17,7 @@
 import type { PartKind, PartLoad } from './parts.tsx'
 import type { Block, Field, Frame, GateKind, InputSpec, Lesson, Link, Note, Pointer, Region, Structure, Tone } from './model.ts'
 import { storedTone } from './model.ts'
+import { heard, placeAt, travel } from './spacetime.ts'
 
 /** A frame stores tones, never their figure-grammar aliases (`current` → `active`; model.ts TONE_ALIASES). */
 function storeTones(f: Frame): Frame {
@@ -32,6 +33,7 @@ function storeTones(f: Frame): Frame {
     for (const i of s.intervals ?? []) i.tone = storedTone(i.tone)
     for (const x of s.shade ?? []) x.tone = storedTone(x.tone)
     for (const b of Object.values(s.beside ?? {})) if (b.tone) b.tone = storedTone(b.tone)
+    for (const x of [...(s.space?.signals ?? []), ...(s.space?.spans ?? []), ...(s.space?.moments ?? []), ...(s.space?.dots ?? []), ...(s.ring?.arcs ?? [])]) x.tone = storedTone(x.tone)
     for (const m of s.messages ?? []) m.tone = storedTone(m.tone)
   }
   return f
@@ -275,6 +277,27 @@ export class Motion {
     const s: Structure = { id, kind: 'hash', title: o.title, order: [] }
     this.structures.push(s)
     return new HashApi(this, s, buckets)
+  }
+
+  /**
+   * Distance across, time down, both to scale (docs/ui/space-and-ring.md). `places` run left to right: names, or
+   * [name, distance]. `tp` is the delay from the first to the last; `shared` makes overlapping signals a collision.
+   */
+  space(id: string, places: (string | [string, number])[], o: { title?: string; tp: number; shared?: boolean; unit?: string; scale?: number }) {
+    const at = places.map((p, i) => (typeof p === 'string' ? { name: p, at: i } : { name: p[0], at: p[1] })).sort((a, b) => a.at - b.at)
+    if (at.length < 2) throw new Error('A space-time picture needs two places')
+    const s: Structure = { id, kind: 'space', title: o.title, space: { places: at, tp: o.tp, shared: o.shared, unit: o.unit, scale: o.scale, signals: [], spans: [], moments: [], dots: [], states: [], now: 0 } }
+    this.structures.push(s)
+    for (const p of at) this.addBlock({ id: `${id}:${p.name}`, of: id, shape: 'cell', group: 'chip', fields: [{ key: 'v', value: p.name }] })
+    return new SpaceApi(this, s)
+  }
+
+  /** Stations on a ring; signals go round clockwise (docs/ui/space-and-ring.md). */
+  ring(id: string, stations: string[], o: { title?: string; bits?: number } = {}) {
+    const s: Structure = { id, kind: 'ring', title: o.title, ring: { stations: [...stations], arcs: [], bits: o.bits } }
+    this.structures.push(s)
+    for (const n of stations) this.addBlock({ id: `${id}:${n}`, of: id, shape: 'cell', group: 'io', fields: [{ key: 'v', value: n }] })
+    return new RingApi(this, s)
   }
 
   /**
@@ -1601,6 +1624,161 @@ export class ListingApi {
   /** Cut the code in front of a line; the group that starts there gets this name. */
   cut(id: string, name: string) {
     this.s.cuts!.push({ before: id, name })
+    return this
+  }
+}
+
+/* ------------------------------------------------------- space and time, ring */
+
+export class SpaceApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  private get d() {
+    return this.s.space!
+  }
+
+  /**
+   * A machine sends from time `at`, for `for` units of time (Tt). With no `to` the signal spreads both ways along the
+   * whole cable. `delay` replaces the travel time worked out from the distance. `lost`: how far it gets, 0 to 1.
+   */
+  send(from: string, o: { at: number; for: number; to?: string; delay?: number; label?: string; tone?: Tone; lost?: number; id?: string }) {
+    const id = o.id ?? this.m.uid(`${this.s.id}_s`)
+    if (this.d.signals.some((g) => g.id === id || g.id.startsWith(`${id}~`))) throw new Error(`Signal "${id}" already exists`)
+    const [first, last] = [this.d.places[0].name, this.d.places.at(-1)!.name]
+    const ends = o.to ? [o.to] : [first, last].filter((x) => x !== from)
+    const far = ends.reduce((a, b) => (travel(this.d, from, b) > travel(this.d, from, a) ? b : a))
+    for (const to of ends) {
+      placeAt(this.d, to)
+      this.d.signals.push({ id: ends.length > 1 ? `${id}~${to}` : id, from, to, t0: o.at, tt: o.for, tp: o.delay ?? travel(this.d, from, to), tone: o.tone ?? 'base', label: to === far ? o.label : undefined, lost: o.lost })
+    }
+    return id
+  }
+
+  private of(id: string) {
+    const g = this.d.signals.filter((x) => x.id === id || x.id.startsWith(`${id}~`))
+    if (!g.length) throw new Error(`No signal "${id}"`)
+    return g
+  }
+
+  /** When a place hears a signal: [first bit, last bit]. */
+  heard(id: string, place: string): [number, number] {
+    for (const g of this.of(id)) {
+      const h = heard(this.d, g, place)
+      if (h) return h
+    }
+    throw new Error(`"${place}" never hears "${id}"`)
+  }
+
+  /** The sender stops at time `t` (it noticed a collision). */
+  stop(id: string, t: number) {
+    for (const g of this.of(id)) g.tt = Math.max(0, Math.min(g.tt, t - g.t0))
+    return this
+  }
+
+  /** Colour signals, spans, moments or dots by state. */
+  tone(ids: string | string[], tone: Tone) {
+    for (const id of [ids].flat()) for (const x of [...this.d.signals, ...this.d.spans, ...this.d.moments, ...this.d.dots]) if (x.id === id || x.id.startsWith(`${id}~`)) x.tone = tone
+    return this
+  }
+
+  /** Move the clock: what happens later is not drawn yet. null shows everything. */
+  clock(t: number | null) {
+    this.d.now = t
+    return this
+  }
+
+  /** Measure a length of time beside a place. */
+  span(place: string, t0: number, t1: number, label: string, o: { id?: string; tone?: Tone; side?: 'left' | 'right' } = {}) {
+    placeAt(this.d, place)
+    const id = o.id ?? this.m.uid(`${this.s.id}_d`)
+    this.d.spans.push({ id, place, t0, t1, label, tone: o.tone ?? 'base', side: o.side })
+    return id
+  }
+
+  /** Mark a moment across the picture. Its label is the time itself when left out. */
+  moment(t: number, label?: string, o: { id?: string; tone?: Tone } = {}) {
+    const id = o.id ?? this.m.uid(`${this.s.id}_t`)
+    this.d.moments.push({ id, t, label, tone: o.tone ?? 'base' })
+    return id
+  }
+
+  /** Mark a point: something happens at this place and time. */
+  dot(place: string, t: number, tone: Tone = 'active', id = this.m.uid(`${this.s.id}_p`)) {
+    placeAt(this.d, place)
+    this.d.dots.push({ id, place, t, tone })
+    return id
+  }
+
+  /** What a machine does from time `t` on, written beside it until its next state (a TCP state, a counter, cwnd). */
+  state(place: string, t: number, text: string, id = this.m.uid(`${this.s.id}_w`)) {
+    placeAt(this.d, place)
+    this.d.states.push({ id, place, t, text })
+    return id
+  }
+
+  /** Take signals, spans, moments, dots or states away; with no ids, all of them (a new run). */
+  clear(ids?: string | string[]) {
+    const out = ids === undefined ? null : [ids].flat()
+    const keep = (x: { id: string }) => !!out && !out.some((id) => x.id === id || x.id.startsWith(`${id}~`))
+    const d = this.d
+    d.signals = d.signals.filter(keep)
+    d.spans = d.spans.filter(keep)
+    d.moments = d.moments.filter(keep)
+    d.dots = d.dots.filter(keep)
+    d.states = d.states.filter(keep)
+    return this
+  }
+
+  /** The block of a machine's name (for `m.mark` and `m.point`). */
+  place(name: string) {
+    placeAt(this.d, name)
+    return `${this.s.id}:${name}`
+  }
+}
+
+export class RingApi {
+  readonly m: Motion
+  readonly s: Structure
+  constructor(m: Motion, s: Structure) {
+    this.m = m
+    this.s = s
+  }
+
+  /** Where a station stands, in turns from the first one. */
+  at(station: string) {
+    const i = this.s.ring!.stations.indexOf(station)
+    if (i < 0) throw new Error(`The ring has no station "${station}"`)
+    return i / this.s.ring!.stations.length
+  }
+
+  /** The block of a station (for `m.mark` and `m.point`). */
+  station(name: string) {
+    this.at(name)
+    return `${this.s.id}:${name}`
+  }
+
+  /** Put a signal on the cable: its head and its length in turns. Give a larger head later and it travels on. */
+  arc(id: string, head: number, len: number, o: { label?: string; tone?: Tone } = {}) {
+    const arcs = this.s.ring!.arcs
+    const old = arcs.find((a) => a.id === id)
+    if (old) Object.assign(old, { head, len }, o)
+    else arcs.push({ id, head, len, tone: o.tone ?? 'base', label: o.label })
+    return id
+  }
+
+  remove(id: string) {
+    this.s.ring!.arcs = this.s.ring!.arcs.filter((a) => a.id !== id)
+    return this
+  }
+
+  /** Text in the middle of the ring, a line each. */
+  centre(...lines: string[]) {
+    this.s.ring!.centre = lines
     return this
   }
 }

@@ -14,7 +14,7 @@ export type Control =
   /** Several lines (a grammar, a program): named examples, and an editor for the reader's own. */
   | { kind: 'lines'; key: string; label: string; tries: { name: string; lines: string[] }[]; max: number }
   | { kind: 'choice'; key: string; label: string; options: [value: string, name: string][]; value?: string }
-  | { kind: 'number'; key: string; label: string; min: number; max: number; value: number }
+  | { kind: 'number'; key: string; label: string; min: number; max: number; value: number; /** One press; 1 when left out. */ step?: number }
 
 export type Input = Record<string, string>
 
