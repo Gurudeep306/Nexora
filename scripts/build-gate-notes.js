@@ -794,6 +794,8 @@ async function build(opts = {}) {
   };
 
   for (const s of subjects) {
+    // In a build with drafts, a lesson of a draft subject may point at one that is still being written.
+    const missing = o.drafts && s.meta.status !== "published" ? report.warn : report.error;
     for (const l of s.lessons) {
       const { file, fm, c } = l;
       // Links.
@@ -817,7 +819,7 @@ async function build(opts = {}) {
           dest = parts.length === 2 ? resolveLesson(`${parts[0]}/${parts[1]}`, s.id) : null;
         }
         if (!dest) {
-          report.error(file, link.line, `link "${link.href}" points at no lesson`);
+          missing(file, link.line, `link "${link.href}" points at no lesson`);
           continue;
         }
         if (anchor && !dest.c.ids.has(anchor)) report.error(file, link.line, `link "${link.href}": no heading or block "${anchor}" in ${dest.subject}/${dest.fm.id}`);
@@ -827,7 +829,7 @@ async function build(opts = {}) {
       l.prereqs = [];
       for (const ref of Array.isArray(fm.prerequisites) ? fm.prerequisites : []) {
         const dest = resolveLesson(ref, s.id);
-        if (!dest) report.error(file, l.fmLine("prerequisites"), `prerequisite "${ref}" is not a lesson`);
+        if (!dest) missing(file, l.fmLine("prerequisites"), `prerequisite "${ref}" is not a lesson`);
         else if (dest === l) report.error(file, l.fmLine("prerequisites"), "a lesson cannot be its own prerequisite");
         else l.prereqs.push(dest);
       }

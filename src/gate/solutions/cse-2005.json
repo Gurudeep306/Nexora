@@ -1602,6 +1602,7 @@
           "reason": "$252 = 11111100_2$ borrows 6 bits → $2^6 = 64$ subnets."
         }
       ],
+      "shortcut": "64 = $2^6$, so the third octet begins with six ones: 1111 1100 = 252, option (D). 64 itself is no mask octet, because a mask has its ones in front.\n\n- **Works when:** the number of subnets is a power of two and all subnet numbers may be used.\n- **Fails when:** the old rule is meant, which drops the first and the last subnet. Then 6 bits give only 62, and 64 departments need 254.",
       "pitfalls": [
         "The mask encodes the number of subnet *bits*, not the number 64 itself."
       ],

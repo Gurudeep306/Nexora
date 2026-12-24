@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "addressing/share",
+  "title": "Largest first leaves no hole",
+  "hint": "Try the smallest first as well.",
+  "data": {
+    "whole": "198.51.100.0/24",
+    "needs": [
+      "Labs 100",
+      "Office 50",
+      "Library 25",
+      "Link 2"
+    ]
+  }
+}

@@ -1969,7 +1969,8 @@
           "reason": "Exactly S1 and S3 hold."
         }
       ],
-      "verification": "Standard textbook comparison (Kurose–Ross, LS vs DV)."
+      "verification": "Standard textbook comparison (Kurose–Ross, LS vs DV).",
+      "shortcut": "Start with S2. Link state routers all compute on the same map, so no loop persists: S2 is false. A and C are out. S1 is true, since each of 500 routers runs Dijkstra on 4000 links, so B is out. Answer D.\n\n- **Works when:** the options are sets of statements.\n- **Fails when:** each statement is judged alone. Then S3 needs its reason: the news floods at once, nobody recomputes before passing it on."
     },
     "cse-2014-1-cs-24": {
       "approach": "A message digest is produced by a cryptographic hash function. Separate the hash functions from the ciphers in the list.",

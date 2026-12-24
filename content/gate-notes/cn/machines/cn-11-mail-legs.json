@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "apps/mail",
+ "title": "One mail, three legs",
+ "hint": "Change how the two of them read and write. One leg never changes.",
+ "data": {}
+}

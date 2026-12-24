@@ -2176,7 +2176,7 @@
           "reason": "Persistence is per server, so several pages on the same server can be fetched over one connection."
         }
       ],
-      "shortcut": "1.1 = persistent + pipelined, both bounded by \"same server\". Anything crossing servers on one connection is false.",
+      "shortcut": "Test the servers first: a TCP connection has two fixed ends, so B is false. The others stay with one server: A and D are the open connection, C is pipelining.\n\n- **Works when:** the version is 1.1, where both are allowed.\n- **Fails when:** the version is 1.0. There the connection closes after one file, unless keep-alive is agreed on.",
       "pitfalls": [
         "Reading (B) as true because HTTP 1.1 is \"persistent\" — persistence never spans servers.",
         "Confusing pipelining (C) with HTTP/2 multiplexing; pipelining is already in HTTP 1.1."
@@ -7468,7 +7468,7 @@
           "reason": "24 is not a multiple of 32, so 202.17.24.0 has non-zero host bits and is not a /19 boundary."
         }
       ],
-      "shortcut": "/19 ⇒ third-octet step 2^(24−19) = 32. Options with third octet ∈ {0, 32, 64, 96, …} in 202.16/202.17 are valid.",
+      "shortcut": "6000 needs $2^{13}$, and all options are /19: the step is 32 in the third octet. 0, 64 and 32 are multiples, 24 is not. 202.16 and 202.17 are both in the /15. So A, B, C.\n\n- **Works when:** size, start and place are each tested.\n- **Fails when:** an option starts with 202.18. Its start may be fine, but it lies outside 202.16.0.0/15.",
       "pitfalls": [
         "Using a /20 (4096 addresses) — too small for 6000.",
         "Forgetting that a /15 spans two second-octet values (16 and 17), and rejecting (B).",

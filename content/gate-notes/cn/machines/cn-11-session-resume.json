@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "view": "apps/resume",
+ "title": "The line breaks at page 8",
+ "hint": "Take the checkpoints away, or set them closer.",
+ "data": {
+  "pages": 10,
+  "broke": 8,
+  "every": 3
+ }
+}

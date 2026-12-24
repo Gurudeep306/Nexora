@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "One of the three is lost",
+  "hint": "Choose the segment that gets lost and see who believes what.",
+  "data": {
+    "show": [
+      "numbers"
+    ],
+    "set": [
+      "lose",
+      "bytes"
+    ],
+    "lose": [
+      2
+    ]
+  }
+}

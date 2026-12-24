@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "addressing/write",
+  "title": "From 32 bits to four numbers",
+  "hint": "Pick another octet and add it up yourself first.",
+  "data": {
+    "tries": [
+      "192.168.1.10",
+      "203.0.113.5",
+      "198.51.100.80",
+      "255.255.255.255"
+    ],
+    "octet": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-close",
+  "title": "Closing the connection",
+  "hint": "Each direction is closed by its own FIN."
+}

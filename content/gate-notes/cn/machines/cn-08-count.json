@@ -1,0 +1,31 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "Two routers believe each other",
+ "hint": "The marked links form the loop.",
+ "data": {
+  "nets": [
+   {
+    "name": "Line of three",
+    "lines": [
+     "A B",
+     "B C"
+    ]
+   },
+   {
+    "name": "Line of four",
+    "lines": [
+     "A B",
+     "B D",
+     "D C"
+    ]
+   }
+  ],
+  "to": "C",
+  "lost": [
+   "B",
+   "C"
+  ],
+  "rule": "none"
+ }
+}

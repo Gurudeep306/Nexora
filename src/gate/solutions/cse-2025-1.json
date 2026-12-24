@@ -4751,7 +4751,7 @@
           "reason": "The default route is used only when nothing else matches; here three entries match."
         }
       ],
-      "shortcut": "Turn each entry into a range of third octets: /17 → 128–255, /18 at 64 → 64–127, /24 → 255 only. $109$ lies in 64–127, the longest such range-entry → E3.",
+      "shortcut": "Longest first. /24 needs 255: no. /18 from 64 holds 64 to 127, and 109 is inside. Stop: E3, option (A).\n\n- **Works when:** you read the rows by length.\n- **Fails when:** you stop at the first row that matches. E1 matches too, but its prefix is shorter.",
       "pitfalls": [
         "Stopping at the first matching row (E1) instead of picking the longest prefix.",
         "Comparing 145.36.64.0 with 145.36.109.70 digit by digit and deciding \"not equal\" without applying the /18 mask."

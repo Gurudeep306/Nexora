@@ -3607,6 +3607,7 @@
           "reason": "i belongs to Interface 0, not Interface 1."
         }
       ],
+      "shortcut": "As ranges of the third octet: 170 to 171, 168 to 169, 166 to 167, 164 to 167. So 171 → a, 167 → c (the longer row), 163 → e, 165 → d. Option (A).\n\n- **Works when:** the first two octets agree with the rows.\n- **Fails when:** a value is in two ranges and you take the wider one. 167 is in both, and R2 has the longer mask.",
       "pitfalls": [
         "Picking the /22 route for 167 — longest prefix wins."
       ],

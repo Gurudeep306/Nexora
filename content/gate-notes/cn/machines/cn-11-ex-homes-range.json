@@ -1,0 +1,56 @@
+{
+ "kind": "network",
+ "view": "apps/read",
+ "title": "Only the rest, please",
+ "data": {
+  "talks": [
+   {
+    "name": "Request",
+    "from": "The browser",
+    "lines": [
+     [
+      "GET /film.mp4 HTTP/1.1",
+      "The same file again",
+      "The first connection broke after 4 MB."
+     ],
+     [
+      "Host: www.example.com",
+      "Which site",
+      "One machine may serve many sites, so the name goes along. HTTP/1.1 demands this line."
+     ],
+     [
+      "Range: bytes=4000000-",
+      "From here on",
+      "Bytes are counted from 0, so 4 000 000 is the first one that is missing."
+     ],
+     [
+      "",
+      "An empty line",
+      "Here the header ends. A GET has nothing after it."
+     ]
+    ]
+   },
+   {
+    "name": "Answer",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 206 Partial",
+      "Only a part",
+      "206 instead of 200: this is not the whole file."
+     ],
+     [
+      "Content-Length: 6000000",
+      "What is still to come",
+      "10 MB minus the 4 MB that are there already."
+     ],
+     [
+      "",
+      "An empty line",
+      "Here the header ends and the file begins."
+     ]
+    ]
+   }
+  ]
+ }
+}

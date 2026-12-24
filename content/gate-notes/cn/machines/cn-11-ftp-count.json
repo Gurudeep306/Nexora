@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/session",
+ "title": "Every transfer has its own",
+ "hint": "Change the number of transfers.",
+ "data": {
+  "transfers": [
+   "LIST",
+   "RETR a.txt"
+  ],
+  "most": 5
+ }
+}

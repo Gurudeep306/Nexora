@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/pathmtu",
+  "title": "The largest packet that fits",
+  "hint": "Make the last link the narrowest.",
+  "data": {
+    "mtus": [
+      "1400 1300",
+      "1500 1500",
+      "1300 1400"
+    ]
+  }
+}

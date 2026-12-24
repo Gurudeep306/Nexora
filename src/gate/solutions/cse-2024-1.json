@@ -7393,7 +7393,7 @@
         "number": 40,
         "matchesKey": true
       },
-      "shortcut": "R2 gets exactly the hosts in $128$–$191$ (inside .128/25 but outside .192/26): .132 and .191 → $40$ packets.",
+      "shortcut": "Cut the last octet at 64, 128 and 192. R2 owns only 128 to 191, because from 192 on R4 is longer. 132 and 191 are there: $2 \\times 20 = 40$.\n\n- **Works when:** all rows share the first three octets.\n- **Fails when:** you count every host in the /25. 205 is in it too, but goes to R4.",
       "pitfalls": [
         "Sending .205 to R2 because it is in .128/25 — the /26 entry .192 is longer and wins (R4).",
         "Sending .191 to R4 — .192/26 starts at 192, so 191 is outside it.",

@@ -1,0 +1,19 @@
+{
+ "kind": "network",
+ "view": "apps/pop",
+ "title": "Fetched, marked, and then?",
+ "hint": "Pull the cable and look at the server again.",
+ "data": {
+  "mails": [
+   "1",
+   "2",
+   "3"
+  ],
+  "commands": [
+   "RETR 1",
+   "DELE 1",
+   "RETR 2",
+   "DELE 2"
+  ]
+ }
+}

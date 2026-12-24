@@ -3841,6 +3841,7 @@
           "reason": "2047 subtracts only one reserved address."
         }
       ],
+      "shortcut": "256 − 248 = 8 values of the third octet: $8 \\times 256 - 2 = 2046$, option (C).\n\n- **Works when:** the mask ends in the third octet.\n- **Fails when:** the question asks for **subnets**. A class B network with this mask has $2^5 = 32$ of them.",
       "pitfalls": [
         "Forgetting to subtract both the subnet and broadcast addresses."
       ],

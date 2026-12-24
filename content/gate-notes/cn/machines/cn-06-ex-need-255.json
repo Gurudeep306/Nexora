@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/need",
+  "title": "One host too many",
+  "data": {
+    "tries": [
+      "255",
+      "254"
+    ]
+  }
+}

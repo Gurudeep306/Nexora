@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/slots",
+  "title": "Longer bursts",
+  "data": {"hosts": 8, "bits": 800, "rate": 10, "length": 1000, "fixed": true}
+}

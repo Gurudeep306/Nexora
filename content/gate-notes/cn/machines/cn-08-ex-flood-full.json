@@ -1,0 +1,21 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "A flood where everyone has three links",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "A B",
+     "A C",
+     "A D",
+     "B C",
+     "B D",
+     "C D"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}
