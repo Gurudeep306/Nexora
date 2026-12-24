@@ -11,6 +11,22 @@ export const persistentSegmentTree: Page = {
       md: 'A shared document has an "undo to any version" button. Saving a full copy after every edit costs O(n) each time. A segment tree changes only one path per update. What if we copied just that path and kept the old one too?',
     },
     {
+      t: 'why',
+      problem: 'An online shop must answer: what was the total stock of shelves l to r **last Tuesday**? The numbers change thousands of times a day.',
+      first: 'Save a full copy of the data after each change.',
+      hurts: 'With 10⁵ shelves and 10⁵ changes, that is 10¹⁰ stored numbers, nearly all of them the same.',
+      idea: 'One change touches only one path of a segment tree, about 17 nodes. **Make new copies of just those, and share all the rest** with the old version. Old data is never erased.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Segment tree', md: 'A tree in which every node keeps the sum of a range, and its children keep the two halves.' },
+        { term: 'Version', md: 'The whole tree as it was after some change. It is found from its own root.' },
+        { term: 'Persistent', md: 'Old versions stay readable.' },
+        { term: 'Shared node', md: 'One node used by many versions, because its range did not change.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-persist-update',
       caption: 'Each update makes one new node per level. Everything off the path is shared with the old version.',
@@ -34,6 +50,17 @@ Each version is just a pointer to its root. Old roots still see their old nodes,
       t: 'idea',
       md: '**Copy the path, share the rest**: O(log n) new nodes per update, and every version is a root you can still query.',
       points: ['Never change a node: make a new one', 'Version = root pointer', 'Range of an array = version r + 1 minus version l'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: [5, 2, 7, 1], then set place 2 to 4',
+      items: [
+        { title: 'Version 0', md: 'Seven nodes: the root 15, the halves 7 and 8, and four leaves.' },
+        { title: 'New leaf', md: 'Make a leaf with 4. The old leaf with 7 stays where it is.' },
+        { title: 'New parent', md: 'The right half becomes 4 + 1 = 5. It points to the new leaf and to the **old** leaf with 1.' },
+        { title: 'New root', md: '7 + 5 = 12. It points to the old left half and to the new right half.' },
+        { title: 'Two versions, ten nodes', md: 'Start at the old root and you read 15. Start at the new one and you read 12.' },
+      ],
     },
     {
       t: 'code',
@@ -178,6 +205,14 @@ int kth(int a, int b, int lo, int hi, int k) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Version control', md: 'A new Git commit stores new objects for what changed, and points to the old ones for the rest.' },
+        { place: 'File systems', md: 'Copy-on-write systems such as ZFS and Btrfs make snapshots by sharing unchanged blocks.' },
+        { place: 'Functional languages', md: 'Their standard maps and lists return a new version and keep the old one valid.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Size the node pool',
@@ -223,6 +258,22 @@ export const treap: Page = {
       md: 'A plain search tree becomes a long chain if keys arrive sorted. Red-black trees fix this with many rotation cases. A treap uses a coin: give every key a random priority and keep the highest on top. The shape then looks random, whatever the order of the keys.',
     },
     {
+      t: 'why',
+      problem: 'A leaderboard must insert scores, delete them and say who is 500th, while thousands play.',
+      first: 'Keep the scores in a binary search tree.',
+      hurts: 'If scores arrive in rising order, each new one hangs below the last. The tree becomes a chain, and each step costs up to n.',
+      idea: 'A tree built from keys in **random order** is nearly always short. We cannot choose the order of arrival, so give each key a random ticket, and shape the tree **as if** the highest tickets had come first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Key', md: 'What we search by. Smaller keys are on the left, larger ones on the right.' },
+        { term: 'Priority', md: 'The random ticket. A parent always has a higher one than its children.' },
+        { term: 'Rotation', md: 'Swapping a node with its parent without disturbing the order of the keys.' },
+        { term: 'Treap', md: '*Tree* and *heap* in one: a search tree by key, a heap by priority.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-treap-insert',
       caption: 'Insert as a leaf by key, then rotate up while the priority beats the parent’s.',
@@ -250,6 +301,17 @@ Insert is split, then merge twice. Delete is split twice, then merge.
       t: 'idea',
       md: '**Random priorities give expected depth O(log n)**, and split and merge turn every operation into one walk down the tree.',
       points: ['BST by key, heap by priority', 'split: one path; merge: higher priority on top', 'Keep subtree sizes for the k-th key and ranks'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: key 50 (ticket 40), 30 (70), then 40 (90)',
+      items: [
+        { title: '50 comes first', md: 'It is the root.' },
+        { title: '30 comes', md: 'It is smaller, so it goes to the left of 50. Its ticket 70 beats 40, so it rotates up and becomes the root.' },
+        { title: '40 comes', md: 'Larger than 30 and smaller than 50, so it goes down to the left of 50.' },
+        { title: 'Ticket 90 beats 40', md: 'It rotates above 50. It also beats 30\'s ticket 70, so it rotates once more, to the top.' },
+        { title: 'Look at it', md: '40 on top, 30 on the left, 50 on the right. The highest ticket is the root, and the keys are in order.' },
+      ],
     },
     {
       t: 'code',
@@ -444,6 +506,14 @@ int kth(int t, int k) {                          /* k from 1 */
     }
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Leaderboards', md: 'With the size of every subtree stored, "who is 500th?" is one walk down.' },
+        { place: 'Text editors', md: 'A text kept in an ordered tree can cut, paste and move long parts without shifting every letter.' },
+        { place: 'Skip lists', md: 'Redis keeps sorted sets in a skip list, another structure that stays fast because of random choices.' },
+      ],
     },
     {
       t: 'callout',

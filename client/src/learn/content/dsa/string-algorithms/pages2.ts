@@ -11,6 +11,30 @@ export const rollingHash: Page = {
       md: 'Are two 1,000-letter pieces of a string equal? Letter by letter that is 1,000 steps, and you may need a million such checks. What if every piece had a fingerprint, one number, ready in O(1)?',
     },
     {
+      t: 'why',
+      problem: 'A college collects 10⁵ essays. Which passages of 50 letters appear in more than one of them?',
+      first: 'Compare each passage with every other passage, letter by letter.',
+      hurts: 'A million passages make about 5 × 10¹¹ pairs, with up to 50 letters each.',
+      idea: 'Give each passage a **fingerprint**: one number worked out from its letters. Compare numbers, not letters. And when the window slides by one letter, update the number and do not start again.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Hash', md: 'The number worked out from a string. Equal strings always get equal hashes.' },
+        { term: 'Modulus', md: 'We keep only the remainder after dividing by M, so that the number stays small.' },
+        { term: 'Collision', md: 'Two different strings that happen to get the same hash.' },
+        { term: 'Rolling', md: 'Updating the hash when one letter leaves the window and one enters.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## A string is a number
+
+In 352, the 3 counts hundreds, the 5 tens and the 2 ones. Give letters values too, a = 1, b = 2, c = 3, and use a larger base such as 31.
+
+To slide a window over the digits 3 5 2 7, from 352 to 527: take away 300, multiply by 10, add 7. **Three small steps, however long the window is.**`,
+    },
+    {
       t: 'viz',
       algo: 'sal-hash',
       caption: 'h[k] is the hash of the first k letters. Any piece’s hash is then one subtraction and one multiplication.',
@@ -37,6 +61,16 @@ hash(s[l..r]) = h[r + 1] − h[l] · p[r − l + 1]   (mod M).
       t: 'idea',
       md: '**A hash turns "are these pieces equal?" into comparing two numbers.**',
       points: ['Prefix hashes: any piece in O(1)', 'Roll a window: remove, shift, add', 'Use two moduli (or a random base) against collisions'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: "abcabc" with base 31, keeping remainders by 101',
+      items: [
+        { title: 'Prefix by prefix', md: 'h[1] = 1. h[2] = 1 × 31 + 2 = 33. h[3] = 33 × 31 + 3 = 1026, and its remainder is 16.' },
+        { title: 'Go on', md: 'h[6] comes out as 53, and 31³ has the remainder 97.' },
+        { title: 'The hash of the last "abc"', md: '53 − 16 × 97 = −1499, and its remainder is 16.' },
+        { title: 'Compare', md: 'The first "abc" has h[3] = 16. The numbers agree, so the pieces are probably equal. Here they are.' },
+      ],
     },
     {
       t: 'code',
@@ -153,6 +187,14 @@ long long get(int l, int r) {          /* hash of s[l..r], inclusive */
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Plagiarism checks', md: 'Documents are compared by the hashes of their short passages.' },
+        { place: 'Backup tools', md: 'The rsync program uses a rolling checksum to find the parts of a file that the other side already has.' },
+        { place: 'Version control', md: 'Git names every file version by a hash of its content. It uses a stronger kind, made to avoid collisions.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'One small modulus is not enough',
@@ -197,6 +239,22 @@ export const manacher: Page = {
       md: 'Find the longest palindrome inside "abacdcaba". The simple way: try every centre and grow outwards while both sides match. It is short to write, but on "aaaa…a" every centre grows far.',
     },
     {
+      t: 'why',
+      problem: 'Find the longest piece of a text that reads the same in both directions, such as "madam".',
+      first: 'Take every piece, and check it from both ends.',
+      hurts: 'A string of 5,000 letters has about 12 million pieces, and long ones take thousands of steps each.',
+      idea: 'Start from the **middle**. A palindrome grows by one letter on each side while they agree. And inside a big palindrome, the right half repeats the left half, so half of the answers can be copied.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Palindrome', md: 'A string that reads the same forwards and backwards.' },
+        { term: 'Centre', md: 'Its middle: a letter in "aba", a gap between letters in "abba".' },
+        { term: 'Radius', md: 'How far it stretches from its centre.' },
+        { term: 'Mirror', md: 'The position equally far on the other side of the centre.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-expand',
       caption: 'Every letter and every gap is a centre: 2n − 1 of them. Each grows until the two sides differ.',
@@ -221,6 +279,17 @@ Two tricks make it linear.
       t: 'idea',
       md: '**Inside the rightmost palindrome, a centre starts from its mirror’s radius.**',
       points: ['Add # so every palindrome is odd', 'd[i] starts at min(d[2c − i], r − i)', 'r only moves right: O(n)'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: "#a#b#a#c#a#b#a#c#"',
+      items: [
+        { title: 'Centre on b, place 3', md: 'It grows to "aba", so the radius is 3. The box covers places 0 to 6.' },
+        { title: 'Place 5 is inside the box', md: 'Its mirror is place 1, where the radius is 1. Start from 1. One comparison shows that it stops there.' },
+        { title: 'Centre on c, place 7', md: 'Outside the box. It grows to "abacaba", radius 7. The box now covers 0 to 14.' },
+        { title: 'Places 8 to 14', md: 'Their mirrors, 6 down to 0, are solved. Copy the radius, and compare only where the copy touches the edge of the box.' },
+        { title: 'Read the answer', md: 'The largest radius is 7, so the longest palindrome has 7 letters.' },
+      ],
     },
     {
       t: 'code',
@@ -298,6 +367,14 @@ int longest_palindrome(const char *s, int n, char *t, int *d, int *start) {
     return d[best];
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'DNA', md: 'Many enzymes cut where a strand equals its partner strand read backwards. That is a close cousin of a palindrome.' },
+        { place: 'Puzzles and interviews', md: '"Longest palindromic substring" is a classic. The simple growing method is usually accepted there.' },
+        { place: 'Many questions on one text', md: 'Once the radii are known, "is this piece a palindrome?" takes one look.' },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-pal-count', 'sal-q-centres', 'sal-q-man-cap', 'sal-q-expand-cost', 'sal-q-man-order', 'sal-q-pal-query'] },
     {

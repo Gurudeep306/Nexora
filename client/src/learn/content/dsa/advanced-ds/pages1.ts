@@ -11,6 +11,32 @@ export const binaryLifting: Page = {
       md: 'A company tree has 10⁵ people. "Who is 70,000 levels above Asha?" and "Who is the lowest manager of both Asha and Ravi?" Walking up one parent at a time is 10⁵ steps per question. With 10⁵ questions, that is far too slow.',
     },
     {
+      t: 'why',
+      problem: 'In a company of 10⁵ people, each knows only their own boss. "Who is 70,000 levels above Asha?" There are 10⁵ such questions.',
+      first: 'Ask the boss, then the boss\'s boss, one level at a time.',
+      hurts: 'One question may take 10⁵ steps, so all of them take 10¹⁰. And the same stretch of the chain is climbed again and again.',
+      idea: 'Give everyone a few more phone numbers: the person 2 levels up, 4 up, 8 up, and so on. Then **any distance is a few big jumps**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Ancestor', md: 'Anyone above you in the tree: the parent, the parent\'s parent, up to the root.' },
+        { term: 'Depth', md: 'How many steps a node is below the root.' },
+        { term: 'Power of two', md: '1, 2, 4, 8, 16 … Every whole number is a sum of different ones.' },
+        { term: 'LCA', md: 'Lowest common ancestor: the deepest node that is above both u and v.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Seventeen numbers are enough
+
+To pay ₹11 with notes of 1, 2, 4 and 8, you use 8 + 2 + 1. Distances work the same way.
+
+Nobody needs the number of all 10⁵ people above. With jumps of 1, 2, 4 … up to 65,536, that is **17 entries per person**, and any climb takes at most 17 jumps.
+
+The table fills itself: 8 levels up is "4 up, and then 4 up from there".`,
+    },
+    {
       t: 'viz',
       algo: 'ads-lift-table',
       caption: 'Row b holds the node 2ᵇ steps up. Each entry is two jumps from the row above: 2ᵇ = 2ᵇ⁻¹ + 2ᵇ⁻¹.',
@@ -40,6 +66,17 @@ For the **lowest common ancestor** (LCA) of u and v, first lift the deeper one t
       t: 'idea',
       md: '**up[b][v] = up[b − 1][ up[b − 1][v] ]**: a table of jumps of 2ᵇ answers ancestor and LCA questions in O(log n).',
       points: ['Build: O(n log n) time and memory', 'k-th ancestor: one jump per 1-bit of k', 'LCA: level the depths, then jump while the two stay apart'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the lowest common manager of 9 and 12',
+      items: [
+        { title: 'Look at the depths', md: '12 is at depth 5 and 9 at depth 4. Lift 12 by one, to 11.' },
+        { title: 'Try a jump of 4', md: 'Both would land on 0. That is a common manager, but perhaps not the lowest, so do not jump.' },
+        { title: 'Try a jump of 2', md: '11 would reach 4, and 9 would reach 3. They are different, so jump.' },
+        { title: 'Try a jump of 1', md: 'Both would land on 1. Do not jump.' },
+        { title: 'Take one last step', md: '4 and 3 are just below the meeting point. Their parent, 1, is the answer.' },
+      ],
     },
     {
       t: 'code',
@@ -197,6 +234,14 @@ int lca(int u, int v) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Family trees and biology', md: 'The LCA of two species is their latest common ancestor.' },
+        { place: 'Version control', md: 'To merge two branches, Git first looks for their best common ancestor.' },
+        { place: 'Networks shaped like trees', md: 'The distance between two nodes follows from three depths: theirs and the LCA\'s.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'The root points to itself',
@@ -239,6 +284,21 @@ export const sqrtDecomposition: Page = {
       md: 'You keep the daily sales of 10⁵ shops. Owners change one number at a time, and a manager asks for the total of shops l to r. A plain array makes each total O(n). A prefix-sum array makes each change O(n). Can both be fast enough?',
     },
     {
+      t: 'why',
+      problem: 'A chain has 10⁵ shops. Sales figures change all day, and the manager keeps asking for the total of shops l to r.',
+      first: 'Add up the shops from l to r. Or keep running totals, so that a sum is one subtraction.',
+      hurts: 'Adding costs up to 10⁵ steps per question. Running totals make questions free, but one changed figure spoils up to 10⁵ of them.',
+      idea: 'Meet in the middle, as a company does. **Give every group of shops a supervisor who knows the group\'s total.** A change touches one supervisor. A question asks a few of them.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Block', md: 'A group of neighbouring cells, about √n of them.' },
+        { term: 'Summary', md: 'What the supervisor of a block knows: its sum, its largest value, and so on.' },
+        { term: 'Loose cells', md: 'Cells at the two ends of a question, whose block is only partly inside it.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-sqrt',
       caption: 'Blocks of B cells keep their sum. A query adds the loose cells at its two ends and the stored sums in between.',
@@ -259,6 +319,17 @@ The cost B + n / B is smallest when **B = √n**. So every query costs O(√n). 
       t: 'idea',
       md: 'Pick **B ≈ √n**: no query touches more than about 2√n loose cells plus √n block summaries.',
       points: ['Update: change the cell and its block', 'Query: loose left cells, whole blocks, loose right cells', 'Works for any summary you can update: sum, min, counts'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 3 1 4 1 | 5 9 2 6 | 5 3 5 8, sum of places 1 to 10',
+      items: [
+        { title: 'Summaries', md: 'Twelve cells in blocks of four. The sums are 9, 22 and 21.' },
+        { title: 'Loose cells on the left', md: 'Places 1, 2 and 3: 1 + 4 + 1 = 6.' },
+        { title: 'One whole block', md: 'Its supervisor says 22. The total is 28, and four cells were not opened.' },
+        { title: 'Loose cells on the right', md: 'Places 8, 9 and 10: 5 + 3 + 5 = 13. The answer is 41.' },
+        { title: 'Now change place 5 from 9 to 2', md: 'Only one summary changes: 22 becomes 15.' },
+      ],
     },
     {
       t: 'code',
@@ -365,6 +436,14 @@ long long range_sum(int l, int r) {                  /* a[l] + ... + a[r] */
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Counting stock', md: 'Totals per shelf and per aisle let you count a warehouse without opening every box.' },
+        { place: 'Databases', md: 'Some keep the smallest and largest value of each block of rows, and skip blocks that cannot match.' },
+        { place: 'Skip pointers in search', md: 'Long lists of documents get a shortcut about every √n entries.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'When to reach for it',
@@ -407,6 +486,21 @@ export const mo: Page = {
       md: '"How many different values are in a[l..r]?" No simple summary can be stored for this. But a window [L, R] that slides from query to query, keeping a count per value, needs only small moves each time. The trick is the order of the queries.',
     },
     {
+      t: 'why',
+      problem: 'A log holds 10⁵ page visits. For 10⁵ time ranges you are asked: how many **different** people visited?',
+      first: 'For each range, walk over it and count the different names.',
+      hurts: 'Up to 10¹⁰ steps. And block summaries do not help: two blocks with 5 different people each may hold 5 together, or 10.',
+      idea: 'Two ranges that nearly overlap have nearly the same answer. Keep one window with its counts, and **visit the ranges in an order where the window hardly has to move**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Offline', md: 'You know all the questions before you begin, so you may choose the order.' },
+        { term: 'Window', md: 'The stretch from L to R whose counts you are holding now.' },
+        { term: 'Add and remove', md: 'Moving an end of the window by one cell, and updating the counts.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-mo-run',
       caption: 'The window keeps a count of each value. A value enters when its count goes from 0 to 1 and leaves when it drops back to 0.',
@@ -435,6 +529,16 @@ In total about (n + q)·√n moves.
       t: 'idea',
       md: '**Offline + sorted by (block of l, r)**: a window that adds and removes one cell at a time answers every query in O((n + q)·√n).',
       points: ['Needs: all queries known first', 'Needs: add and remove one cell in O(1)', 'Odd blocks sort r downwards: R sweeps back instead of jumping'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 1 2 1 3 2 2 4 1, ranges 0–3, 1–5 and 2–7',
+      items: [
+        { title: 'Range 0–3', md: 'Add 1, 2, 1, 3. The counts are 1 twice, 2 once and 3 once: three different values.' },
+        { title: 'To range 1–5', md: 'Add two cells on the right (2 and 2), and remove one on the left (a 1). There is still one 1 left. Three different values.' },
+        { title: 'To range 2–7', md: 'Add 4 and 1, and remove a 2. Four different values.' },
+        { title: 'Count the work', md: 'Ten moves in all. Starting again each time would read 4 + 5 + 6 = 15 cells.' },
+      ],
     },
     {
       t: 'code',
@@ -579,6 +683,14 @@ void distinct_in_ranges(int n, int q) {
     }
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Planning errands', md: 'You sort your stops by area so that you do not cross the city for each one. This is the same idea.' },
+        { place: 'Reports over many periods', md: 'When all the date ranges are known, one window can serve them in a good order.' },
+        { place: 'When it does not fit', md: 'If each question depends on the last answer, the order is fixed, and Mo cannot help.' },
+      ],
     },
     {
       t: 'callout',

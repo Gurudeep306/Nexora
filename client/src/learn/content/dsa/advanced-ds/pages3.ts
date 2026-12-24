@@ -11,6 +11,22 @@ export const heavyLight: Page = {
       md: 'A road network shaped like a tree. Tolls change on single roads, and drivers ask for the total toll between two towns. A segment tree handles changes and sums on an array. Can we lay the tree out as an array so every path is only a few ranges?',
     },
     {
+      t: 'why',
+      problem: 'Towns are joined by roads in the shape of a tree. Tolls change every day, and drivers ask for the total toll between two towns.',
+      first: 'Walk along the road from one town to the other and add the tolls.',
+      hurts: 'A long, thin tree has routes of 10⁵ roads, and 10⁵ drivers ask. A segment tree would be fast, but it works on an **array**, not on a tree.',
+      idea: 'Cut the tree into long chains and lay them one after another in an array. If each route uses only a **few chains**, it becomes a few ranges, and ranges are easy.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Subtree size', md: 'How many nodes hang below a node, with itself.' },
+        { term: 'Heavy child', md: 'The child with the biggest subtree. The others are light.' },
+        { term: 'Chain', md: 'Nodes joined by heavy edges, from top to bottom.' },
+        { term: 'Head', md: 'The top node of a chain.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-hld-build',
       caption: 'Each node’s heavy child has the biggest subtree. Chains follow heavy edges and fill the array in one stretch each.',
@@ -34,6 +50,17 @@ export const heavyLight: Page = {
       t: 'idea',
       md: '**Heavy child first** makes each chain one range, and **light edges halve the size**, so a path is O(log n) ranges: O(log² n) per query with a segment tree.',
       points: ['Heavy child = biggest subtree', 'Path query: jump from the deeper chain head', 'Subtree of v = positions pos[v] .. pos[v] + size[v] − 1'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the path from 9 to 12',
+      items: [
+        { title: 'Look at the chains', md: '9 is on the chain that starts at 0. 12 is on the chain 2, 11, 12.' },
+        { title: 'Move the deeper head', md: 'Head 2 is deeper than head 0. Add the whole piece 2, 11, 12 in one range: 7 + 3 + 2 = 12.' },
+        { title: 'Jump over the chain', md: 'The parent of 2 is 0, so we stand at 0.' },
+        { title: 'Now both are on one chain', md: 'Add 0, 1, 3, 6, 9 in one range: 4 + 2 + 1 + 8 + 1 = 16.' },
+        { title: 'Answer', md: '28, from two ranges. The path has eight nodes.' },
+      ],
     },
     {
       t: 'code',
@@ -267,6 +294,14 @@ long long path_sum(int u, int v) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Road trees', md: 'Tolls, loads or delays on a network without loops, when both changes and questions keep coming.' },
+        { place: 'Company charts', md: '"Total budget along the line from this person to the director", while budgets change.' },
+        { place: 'Link monitoring', md: 'The slowest link between two machines in a tree of switches: a maximum in place of a sum.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Values on edges',
@@ -309,6 +344,21 @@ export const centroid: Page = {
       md: '"How many pairs of towns are exactly k roads apart?" Checking every pair is O(n²). For arrays, divide and conquer splits at the middle. A tree has no middle, but it has a centroid: a node whose removal leaves pieces of at most half the size.',
     },
     {
+      t: 'why',
+      problem: 'In a tree of 10⁵ towns, a delivery firm asks: how many pairs of towns are exactly 20 roads apart?',
+      first: 'From each town, walk outwards and count the towns at distance 20.',
+      hurts: 'That is up to 10⁵ walks over up to 10⁵ towns: 10¹⁰ steps.',
+      idea: 'Divide and conquer. Find a town in the **middle**, and count only the pairs whose route passes through it. Remove it. The rest falls into pieces of at most half the size, so do the same in each.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Centroid', md: 'A node whose removal leaves pieces of at most half the nodes.' },
+        { term: 'Piece', md: 'A connected part that is left after some centroids were removed.' },
+        { term: 'Centroid tree', md: 'The centroids, each placed under the one that was removed just before it in its area.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-centroid',
       caption: 'Walk towards any piece bigger than half until none is left. That node is the centroid; remove it and repeat in each piece.',
@@ -334,6 +384,17 @@ So a question about paths becomes: for each centroid c, combine the paths that g
       t: 'idea',
       md: '**Split at the centroid, recurse on the pieces**: depth O(log n), and every path u–v passes through a centroid that is an ancestor of both in the centroid tree.',
       points: ['Centroid: every piece ≤ n / 2', 'Each node is in O(log n) pieces', 'Path u–v ↔ their LCA in the centroid tree'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the tree of 11 nodes above',
+      items: [
+        { title: 'Start at 0', md: 'The part below 1 has 8 of the 11 nodes, more than half. Step to 1.' },
+        { title: 'Keep stepping', md: 'The part below 2 has 7, and the part below 3 has 6. Step to 2, then to 3.' },
+        { title: 'Stop at 3', md: 'No piece around it has more than 5 nodes. So 3 is the centroid.' },
+        { title: 'Remove it', md: 'Three pieces are left, with 5, 3 and 2 nodes. Each one gets its own centroid.' },
+        { title: 'Count the levels', md: 'Pieces halve every time, so even 10⁵ nodes need at most 17 levels.' },
+      ],
     },
     {
       t: 'code',
@@ -547,6 +608,14 @@ int nearest(int v) {
     return r;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Nearest open shop', md: 'Shops open one by one, and people ask for the closest one along the roads of a tree.' },
+        { place: 'Counting pairs', md: '"How many pairs are at most k apart?" on a tree-shaped network of machines.' },
+        { place: 'Not a map centre', md: 'The centroid balances the **number of nodes**, not the distances. The middle by distance can be another node.' },
+      ],
     },
     {
       t: 'callout',

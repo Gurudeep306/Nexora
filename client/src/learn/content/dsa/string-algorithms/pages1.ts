@@ -11,6 +11,22 @@ export const kmp: Page = {
       md: 'Search a long chat for the word "aaab". The simple way puts the word under each position and compares letter by letter. On a text like "aaaa…ab", every try reads 4 letters and fails at the last one. Watch how much work it repeats.',
     },
     {
+      t: 'why',
+      problem: 'You press "find" in a book of a million letters, looking for one word. The answer should appear at once.',
+      first: 'Lay the word under the text. Compare letter by letter. On a mismatch, move the word one place and start again.',
+      hurts: 'In "aaaa…ab", each try matches almost the whole word and fails at its last letter. A word of 1,000 letters may cost a billion comparisons.',
+      idea: 'A failed try is not wasted: you **know the letters you just read**, because they matched the word. Use that to decide how far the word can slide.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Text and pattern', md: 'The text T is searched. The pattern P is the word we look for.' },
+        { term: 'Prefix and suffix', md: 'A piece at the start, and a piece at the end. "ab" is a prefix of "abc", and "bc" is a suffix.' },
+        { term: 'Border', md: 'A shorter piece that is both a prefix and a suffix. "abcab" has the border "ab".' },
+        { term: 'Match', md: 'A place where the whole pattern agrees with the text.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-naive',
       caption: 'Each shift starts again from the pattern’s first letter. Count how often the same text letters are read.',
@@ -42,6 +58,17 @@ For this we need π[i]: the longest border of the pattern’s first i + 1 letter
       t: 'idea',
       md: 'On a mismatch, **slide the pattern to its longest border** instead of starting over.',
       points: ['π[i] = longest border of P[0..i]', 'Fall with j = π[j − 1]', 'At most 2n comparisons: O(n + m)'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: find "abcabd" in "abcabcabd"',
+      items: [
+        { title: 'Match five letters', md: '"abcab" agrees. The sixth letter of the text is c, but the pattern wants d.' },
+        { title: 'What do we know?', md: 'The last five letters read were "abcab". They end in "ab", and the pattern also starts with "ab".' },
+        { title: 'Slide by three', md: 'Put the pattern\'s "ab" under that "ab". Two letters match already, and we do not read them again.' },
+        { title: 'Carry on from the same c', md: 'The pattern now wants c there. It agrees, and so do a, b and d.' },
+        { title: 'Found at place 3', md: 'Ten comparisons for nine letters. The position in the text never moved back.' },
+      ],
     },
     {
       t: 'code',
@@ -171,6 +198,14 @@ int find_all(const char *text, int n, const char *pat, int m, int *pi, int *star
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Reading a stream', md: 'Data from a network cannot be rewound. KMP never needs to look back at the text.' },
+        { place: 'DNA', md: 'With only four letters, near misses are common, and restarting from scratch costs a lot.' },
+        { place: 'Editors', md: 'For short words the simple search is often good enough. KMP is the promise that no text can make it slow.' },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'After a full match',
@@ -213,6 +248,21 @@ export const bordersPeriods: Page = {
       md: '"abcabcab" is built by repeating a short piece. Which piece, and how short can it be? You do not need to try every length. One look at π answers it, because every border hides a repeat.',
     },
     {
+      t: 'why',
+      problem: 'A long message is a short piece repeated: "abcabcabc…". Store the piece once, with a count. Which piece?',
+      first: 'Try the lengths 1, 2, 3 and so on, and check whether repeating that many letters builds the whole string.',
+      hurts: 'Each length needs a walk over the string. For a million letters and hundreds of possible lengths, that is hundreds of full passes.',
+      idea: 'Slide a copy of the string along itself. Where the two agree again, the string repeats. **That agreement is a border, and π already knows it.**',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Period', md: 'A number p such that every letter equals the one p places later.' },
+        { term: 'Border', md: 'A shorter piece that is both the start and the end of the string.' },
+        { term: 'Power', md: 'A string that is one block repeated a whole number of times: "abab" is "ab" twice.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-borders',
       caption: 'Walking π from the end lists every border, longest first. Each border b gives the period n − b.',
@@ -232,6 +282,17 @@ If that period divides n, the string is an exact power: "abababab" is "ab" four 
       t: 'idea',
       md: '**Smallest period = n − π[n − 1].** Walk π[b − 1] from there to list every border.',
       points: ['A border of a border is a border', 'Each border b gives period n − b', 'Period divides n: the string is a power'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: "abacabaabacaba", 14 letters',
+      items: [
+        { title: 'Longest border', md: 'π of the last letter is 7: "abacaba" is both the start and the end.' },
+        { title: 'First period', md: 'Slide by 14 − 7 = 7, and the string agrees with itself.' },
+        { title: 'Does 7 divide 14?', md: 'Yes. So the string is "abacaba" written twice.' },
+        { title: 'The next border', md: 'Look inside the border: π gives 3, "aba". Its period is 14 − 3 = 11.' },
+        { title: 'And the last one', md: 'π gives 1, "a", with period 13. Then 0, and we stop. The borders are 7, 3 and 1.' },
+      ],
     },
     {
       t: 'code',
@@ -299,6 +360,14 @@ int highest_power(const char *s, int n, int *pi) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Compression', md: 'A repeated block is stored once, together with how often it comes.' },
+        { place: 'Music and signals', md: 'The period of a beat is the smallest shift after which it matches itself.' },
+        { place: 'Genetics', md: 'Some stretches of DNA are one short unit repeated many times, and the number of repeats differs between people.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-period-def', 'sal-q-periods-all', 'sal-q-power', 'sal-q-border-period-match', 'sal-q-shortest-pal'] },
     {
       t: 'deeper',
@@ -338,6 +407,21 @@ export const zFunction: Page = {
       md: 'In "aabxaab", position 4 starts with "aab" again: 3 letters of the string’s start reappear there. Call that number z[4]. Can we find z for every position without comparing from scratch each time?',
     },
     {
+      t: 'why',
+      problem: 'For every position of a long string, you want to know: how many letters from here agree with the **start** of the string?',
+      first: 'At each position, compare with the start, letter by letter, until they differ.',
+      hurts: 'On "aaaa…a" every position agrees all the way to the end. A million letters then cost about 5 × 10¹¹ comparisons.',
+      idea: 'Suppose a long stretch was just found to be a **copy of the start**. For places inside it, the answers were already worked out at the start. Look there first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'z[i]', md: 'How many letters, starting at i, agree with the beginning of the string.' },
+        { term: 'Z-box', md: 'The matching stretch that reaches furthest right so far.' },
+        { term: 'Mirror place', md: 'For i inside the box, the same place counted from the start of the string: i − l.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-z',
       caption: 'The Z-box [l, r) is the match that reaches furthest right. Inside it, values are copied from the start instead of compared.',
@@ -355,6 +439,17 @@ So for i inside the box, position i looks like position i − l. Start z[i] at m
       t: 'idea',
       md: '**Inside the Z-box, copy from the start; outside it, compare.**',
       points: ['z[i] = longest common prefix of s and s[i..]', 'Start from min(z[i − l], r − i)', 'Search: z of P + "$" + T equals |P| at a match'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: "aabxaabxcaab"',
+      items: [
+        { title: 'Position 1', md: '"a" agrees and then a differs from b, so z[1] = 1. Positions 2 and 3 start with b and x: 0.' },
+        { title: 'Position 4', md: '"aabx" agrees and then c differs from a, so z[4] = 4. The box covers positions 4 to 7.' },
+        { title: 'Position 5 is inside the box', md: 'It is the copy of position 1, where the answer was 1. Start from 1. The next letter differs, so z[5] = 1.' },
+        { title: 'Positions 6 and 7', md: 'Copies of 2 and 3, so 0.' },
+        { title: 'Position 9', md: 'Outside the box, so compare: "aab" gives z[9] = 3.' },
+      ],
     },
     {
       t: 'code',
@@ -421,6 +516,14 @@ So for i inside the box, position i looks like position i − l. Start z[i] at m
     {
       t: 'md',
       md: 'To search, compute z of P + "$" + T, where "$" appears in neither string. Every position with z equal to |P| is a match. The "$" stops any match from running past the pattern.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Search', md: 'Join the pattern, a separator and the text. Wherever z equals the pattern\'s length, there is a match.' },
+        { place: 'Finding the repeat', md: 'If z[p] reaches the end of the string, then the string repeats every p letters.' },
+        { place: 'Autocomplete checks', md: '"How much of the typed text does this line begin with?" is one z value.' },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-z-def', 'sal-q-z-search', 'sal-q-z-vs-pi', 'sal-q-z-cost', 'sal-q-z-fill'] },
     {
