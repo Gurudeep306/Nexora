@@ -6,7 +6,7 @@ title: CIDR and aggregation
 order: 3
 prerequisites: [subnetting]
 pyq_topics: [cn/ip]
-est_minutes: 45
+est_minutes: 50
 difficulty: core
 status: published
 needs_review: false
@@ -14,17 +14,61 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch06_lessons.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cn/ip); every key derived again in _checks/cn/ip_pyqs.py."
   - "Facts checked against RFC 4632 (CIDR) and Kurose and Ross, Computer Networking, chapter 4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Classes offer blocks of 256, 65,536 or 16 million addresses, and nothing between. **CIDR** lets the border stand anywhere. After
-this lesson you can cut a block for a customer, join blocks into one route, and turn any range into prefixes.
+A shop sells shoes in three sizes: 5, 10 and 50. That sounds silly, but until 1993 networks were sold like this. A college with 2000 machines had to take the size for
+65,534, or eight pairs of the small one. How do you get a block that **fits**?
+
+With [subnets](lesson:subnetting) you moved the border inside your own network. Now the whole Internet does it, before the block is even given out.
+
+:::why{#why}
+- **The problem:** A college needs 2000 addresses. The classes offer 254, 65,534 or 16 million hosts.
+- **The obvious way:** Take the next larger size, class B.
+- **Where it hurts:** 63,534 of 65,536 addresses lie idle, and class B networks run out. Eight class C networks waste little, but cost eight rows in every router of the world.
+- **The idea:** Forget the classes. Write the length of the network part beside the address, `/21`, and cut each block as large as the need.
+:::
+
+:::terms{#terms}
+- **Block:** A run of addresses that all begin with the same bits.
+- **Prefix:** These common bits at the front. `/21` means 21 of them.
+- **CIDR (Classless Inter-Domain Routing):** Addresses with a free border, in use since 1993. Say “cider”.
+- **Aggregation:** Several neighbouring blocks written as one shorter prefix. Also called supernetting or summarising.
+- **Provider (ISP):** The company that connects you, and gives you a part of its own block.
+:::
 
 Scope: **GATE 2027** (CIDR notation is named in the syllabus). Three questions in the last three years.
 
+## Three sizes for the whole world
+
+:::machine{#fig-sizes spec="cn-06-story-sizes" depth="quick"}
+:::
+
+Two things ran out at the same time, and each repair made the other one worse:
+
+- **Large blocks** waste addresses.
+- **Many small blocks** fill the routing tables.
+- A block of the **right** size, written as one row, saves both.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A block of land is cut in half, and a half in half again. Every plot comes from such cuts. So plots have sizes 1, 2, 4, 8, …, each plot has a clean edge, and two halves of
+the same plot can always be put together again.
+:::
+
+:::world{#world}
+- **Your college:** Look up its web address with `nslookup`, then ask a whois page for that IP address. You see its block in CIDR form and the organisation that holds it.
+- **Firewall rules:** “Allow 10.20.0.0/16” lets a whole company in with one line.
+- **Cloud networks:** The first question when you make one is “which CIDR block?”.
+- **Routing between providers:** Networks announce prefixes such as 198.51.0.0/17 to each other, not single hosts.
+:::
+
 ## Why classes were given up
 
-A college needs 2000 addresses. Class C is far too small, and class B leaves 97 % of its addresses unused.
+Build the right block for the 2000 machines, step by step:
+
+1. Count what must fit: 2000 hosts and the 2 addresses that no host gets, so 2002.
+2. Host bits come whole. 10 bits give 1024 addresses, too few. 11 bits give 2048.
+3. All other bits are the prefix: 32 − 11 = **21**.
 
 :::machine{#fig-cidr-why spec="cn-06-cidr-why" depth="quick"}
 :::
@@ -34,16 +78,26 @@ A block $/p$ holds $2^{32-p}$ addresses and starts at a **multiple of its size**
 and a number that ends with $k$ zeros is a multiple of $2^k$.
 :::
 
+Try it with small numbers. A block of 4 has 2 host bits, so its first address ends with `00`: 0, 4, 8 or 12. The four addresses 2, 3, 4, 5 are `0010`, `0011`, `0100`, `0101`. They
+share no front, so no prefix can name them, although they are four in a row.
+
 Every question in this lesson uses these two facts.
 
 ## One prefix for a range
 
-A block is all addresses with one front. So write both ends in bits and look for the front they share.
+**Picture it:** a colleague writes “our machines go from 198.51.96.0 to 198.51.103.255”. The router wants one prefix. Is there one? A prefix is a promise about the front:
+**everything** with this front belongs to it, and nothing else.
+
+- Write the first and the last address in bits, one above the other.
+- Read from the left. As long as they agree, this is the front.
+- Then check the promise: behind the front, the first one must be all zeros and the last one all ones. Otherwise the block also holds strangers.
 
 :::machine{#fig-front spec="cn-06-front" depth="quick"}
 :::
 
 **Rule:** one prefix is exact only when, after the common front, the first end has only zeros and the last end only ones.
+
+In words: the range must be a whole plot, from edge to edge.
 
 ::::example{#ex-front level="easy" title="172.20.48.0 to 172.20.63.255" depth="quick"}
 Write the range as one prefix, if that is possible.
@@ -129,13 +183,19 @@ How many prefixes describe 198.51.100.32 to 198.51.100.159 exactly?
 
 ## Cut a block for a customer
 
-Three tests, in this order: is it **large enough**, does it **start at a multiple of its size**, does it lie **inside** the
-provider's block?
+**Picture it:** you are the provider. You hold 198.51.0.0/17, a plot of 32,768 addresses, and a customer needs 4000. You may not simply take the next 4000 numbers. Three things
+can go wrong, so ask three questions:
+
+1. Is it **large enough**? 4000 + 2 needs 4096 addresses, a /20.
+2. Does it **start at a multiple of its size**? Otherwise it is no block at all.
+3. Does it lie **inside** your own block, and is it still free? Otherwise you give away land of somebody else.
 
 :::machine{#fig-align spec="cn-06-align" depth="quick"}
 :::
 
 **Rule:** half of a $/p$ is a $/(p+1)$, a quarter a $/(p+2)$. The parts must not overlap.
+
+In words: one bit more in the prefix is one cut through the middle. The number after the slash grows while the block shrinks. That feels wrong at first: /24 is **smaller** than /20.
 
 ::::example{#ex-cut level="medium" title="Half to A, a quarter to B" depth="quick"}
 The provider has 198.51.64.0/20. A gets half, B a quarter. A takes 198.51.64.0/21. What can B get?
@@ -222,7 +282,12 @@ Only **172.16.96.0/20**.
 
 ## Join routes into one
 
-Cutting, backwards. Two neighbours of the same size join when the pair is a real block.
+**Picture it:** a provider has given four neighbouring blocks to four customers. A router in another country does not care which customer is which: for all four the packet takes the
+same way. So why should it hold four rows?
+
+- Two halves of one plot, same way out: put them together. One bit less in the prefix.
+- Two neighbours that are **not** halves of the same plot stay two rows. 1 and 2 stand side by side, but the plots are 0–1 and 2–3.
+- After each joining, look again. The new block may have a partner too.
 
 :::machine{#fig-join spec="cn-06-join" depth="quick"}
 :::
@@ -231,6 +296,8 @@ Cutting, backwards. Two neighbours of the same size join when the pair is a real
 Two blocks $/p$ join to a $/(p-1)$ when they are neighbours and the first starts at a multiple of the **double** size. Then they differ
 only in bit $p$.
 :::
+
+In words: the only difference is their last prefix bit, 0 in one and 1 in the other. Leave this bit out, and the shorter prefix holds both and nothing else.
 
 ::::example{#ex-join level="medium" title="Four blocks of three sizes" depth="quick"}
 Join 10.4.8.0/22, 10.4.12.0/23, 10.4.14.0/24 and 10.4.15.0/24.
