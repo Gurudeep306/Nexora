@@ -25,7 +25,7 @@ You save a text under the name `notes.txt` and switch off the computer. A week l
 
 But look at what the disk really is: millions of numbered blocks, all alike. It does not know what a file is, what a name is, or who you are.
 
-Somebody must remember that `notes.txt` is *yours*, that it is 5000 bytes long, and that its parts lie in blocks 7, 91 and 40. This somebody is the **file system**.
+Somebody must remember that `notes.txt` is *yours*, that it is 5000 bytes long, and that its parts lie in blocks 7 and 91. This somebody is the **file system**.
 
 :::why{#why-file-systems}
 - **The problem:** we want to keep data for years and find it again **by name**.
