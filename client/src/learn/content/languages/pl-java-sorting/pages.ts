@@ -7,8 +7,35 @@ const natural: Page = {
   title: 'A natural order',
   summary: 'Comparable: minus, zero or plus.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Back to back',
+      scene: 'To line up a class by height, nobody measures anyone. Two children stand back to back: shorter, taller or the same. That is all.',
+      before: 'Without a rule of its own, each class came with its own sorting, and the comparing was written into it.',
+      trouble: 'A new class meant one more sort to write, and one more to get wrong.',
+      idea: 'Java brings the sorting. Your class only answers one small question: **do I come before you?**',
+      like: [
+        ['people', 'Two children back to back', '`a.compareTo(b)`'],
+        ['minus', 'I am shorter', 'below 0: a goes first'],
+        ['plus', 'I am taller', 'above 0: b goes first'],
+      ],
+      terms: [
+        ['Natural order', 'The one obvious order of a class: numbers by size, text by letters.'],
+        ['Sign', 'Minus, zero or plus. How large the number is doesn’t matter.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-sign', caption: 'The answer is only a sign. How large it is does not matter.' },
     { t: 'syntax', id: 'comparable', title: 'Teach your class its order' },
+    {
+      t: 'recipe',
+      title: 'How to give a class its order',
+      steps: [
+        ['Write `implements Comparable<Time>`.', 'It tells sort, TreeSet and max that your objects can be compared.'],
+        ['In `compareTo`, compare the most important part first.', 'For times: the hour.'],
+        ['Only if that is 0, compare the next part.', 'The minutes matter only within the same hour.'],
+        ['Use `Integer.compare(mine, other)`.', 'Mine first means from small to large.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'strings',
@@ -21,7 +48,40 @@ const natural: Page = {
         why: 'a stands 3 places before d. So always ask `< 0`, never `== -1`.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What the numbers say',
+      goal: 'Compare letters and numbers, and read only the sign.',
+      lab: 'strings',
+      rows: [
+        { do: 'a against d: a stands three letters earlier, so the answer is minus.', now: { a: '97', d: '100' }, out: '-3' },
+        { do: 'd against a: the other way round, so plus.', now: { a: '97', d: '100' }, out: '3' },
+        { do: '5 against 500: far apart, but the answer is just −1. Only the sign counts.', out: '-1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Text, dates and amounts', '`String`, `LocalDate` and `BigDecimal` all bring their own order.'],
+        ['Sorted sets and maps', 'TreeSet and TreeMap ask `compareTo` for every place.'],
+      ],
+      avoid: [
+        'Several orders are equally good: a student by name, or by marks? Then leave it out, and hand over a Comparator.',
+      ],
+    },
     { t: 'breakit', id: 'dearest', title: 'The cheapest first', say: 'It should print pen, book, bag.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You test `compareTo(b) == 1`.', '“d” against “a” gives 3, and your test says no.', 'Test the sign: `> 0`.'],
+        ['You return only 1 or −1, never 0.', 'A TreeSet never notices that two are the same.', 'Equal ones must give 0.'],
+      ],
+      points: [
+        'Minus: I go first. Zero: a tie. Plus: you go first.',
+        'Only the sign counts.',
+        'One class, one natural order.',
+      ],
+    },
     {
       t: 'make',
       id: 'times',
@@ -63,8 +123,36 @@ const comparator: Page = {
   title: 'Any other order',
   summary: 'Comparator: first this, then that.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The merit list',
+      scene: 'On a merit list, the best marks stand on top. Asha and Zoya both have 7. Who comes first? Then the name decides.',
+      before: 'A class has only one natural order. For a second one, you wrote a whole class that compares.',
+      trouble: 'Six lines around one comparison, again for each order.',
+      idea: 'An order is **an object**. You build it from a property, turn it round, and add a second rule for ties.',
+      like: [
+        ['star', 'First by marks', '`comparingInt(Student::marks)`'],
+        ['undo', 'Best on top', '`.reversed()`'],
+        ['letters', 'The same marks? By name', '`.thenComparing(Student::name)`'],
+      ],
+      terms: [
+        ['Comparator', 'An object that says which of two others comes first.'],
+        ['Tie', 'Two items that are equal for the first rule.'],
+        ['Student::marks', 'Short for `s -> s.marks()`: how to get at the property.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-then', caption: 'Give all three the same marks. Now only names decide.' },
     { t: 'syntax', id: 'comparing', title: 'An order in one line' },
+    {
+      t: 'recipe',
+      title: 'How to build an order',
+      steps: [
+        ['Name the main property: `comparingInt(Student::marks)`.', 'It sorts from small to large.'],
+        ['Turn it round if needed: `.reversed()`.', 'It turns all that stands before it, so put it right here.'],
+        ['Add the rule for ties: `.thenComparing(Student::name)`.', 'It is asked only when the first rule says 0.'],
+        ['Hand it to `sort`.', 'The list has one order now, the class needs none.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'reversed',
@@ -77,7 +165,43 @@ const comparator: Page = {
         why: 'reversed turns round everything before it: marks and names.',
       },
     },
+    {
+      t: 'worked',
+      title: 'reversed at the very end',
+      goal: 'See what happens to the names when reversed comes last.',
+      lab: 'reversed',
+      rows: [
+        { do: 'Three students: Asha 7, Zoya 7, Ravi 4.' },
+        { do: 'By marks, from small to large: Ravi first. Asha and Zoya are tied.', now: { order: 'Ravi, then a tie' } },
+        { do: 'By name within the tie: Asha before Zoya.', now: { order: 'Ravi, Asha, Zoya' } },
+        { do: '`reversed()` turns all of it round, the names too. Zoya is on top.', now: { order: 'Zoya, Asha, Ravi' }, out: 'Zoya' },
+        { do: 'Then Asha.', out: 'Asha' },
+        { do: 'Ravi has the fewest marks, and comes last.', out: 'Ravi' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tables', 'A click on “price” or “date” sorts the same rows by another Comparator.'],
+        ['Text without capitals', '`String.CASE_INSENSITIVE_ORDER` is a ready-made one.'],
+      ],
+      avoid: [
+        'One order is the obvious one everywhere. Then put it into the class, with Comparable.',
+      ],
+    },
     { t: 'breakit', id: 'object', title: 'Names from Z to A', say: 'It should print [Zoya, Ravi, Asha].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `reversed()` last, and mean only the marks.', 'The names come out from Z to A.', 'Put it right after the marks.'],
+        ['A name is null.', 'A NullPointerException in the middle of sorting.', 'Hand `comparing` a second rule, `nullsLast(naturalOrder())`: they go to the end.'],
+      ],
+      points: [
+        'Property, direction, rule for ties.',
+        '`reversed` turns everything before it.',
+        'As many orders as you like, for any class.',
+      ],
+    },
     { t: 'arrange', id: 'short-first', title: 'Short words first', goal: 'Sort by length, and words of the same length by the alphabet: [egg, fig, apple].' },
     {
       t: 'make',
@@ -104,8 +228,33 @@ const stable: Page = {
   title: 'Ties keep their order',
   summary: 'Stable: a promise you can build on.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Sorted twice',
+      scene: 'You sort a pile of cards by name. Then you sort it by class. Inside each class, are the names still in order?',
+      before: 'Not every way of sorting keeps equal ones in their old order.',
+      trouble: 'Then the first sort was for nothing: inside a class, the names are jumbled.',
+      idea: 'A **stable** sort never lets equal items pass each other. So the last sort counts most, and earlier ones decide the ties.',
+      like: [
+        ['id', 'Two cards of the same class', 'a tie: compare gives 0'],
+        ['ordered', 'They stay as they were', 'stable'],
+      ],
+      terms: [
+        ['Stable', 'Equal items keep the order they had before.'],
+        ['Tie', 'The comparator says 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-stable', caption: 'Give all the same number. What does sorting change?' },
     { t: 'syntax', id: 'which-sort', title: 'Three ways to sort' },
+    {
+      t: 'recipe',
+      title: 'How to sort by two things',
+      steps: [
+        ['First sort by the less important one.', 'It prepares the order within the ties.'],
+        ['Then sort by the more important one.', 'Stable means that ties keep the first order.'],
+        ['Or say both at once with `thenComparing`.', 'The same result in one sort, and easier to read.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'twice',
@@ -118,7 +267,42 @@ const stable: Page = {
         why: 'The second sort leaves ties alone. So the order by name is still there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'By name, then by grade',
+      goal: 'Sort four students twice, and look at the ties.',
+      lab: 'twice',
+      rows: [
+        { do: 'They stand as they came.', now: { xs: 'Zoya 2, Ravi 1, Asha 2, Dev 1' } },
+        { do: 'Sort by name.', now: { xs: 'Asha 2, Dev 1, Ravi 1, Zoya 2' } },
+        { do: 'Sort by grade. Dev stood before Ravi, and still does.', now: { xs: 'Dev 1, Ravi 1, Asha 2, Zoya 2' }, out: '1 Dev\n1 Ravi' },
+        { do: 'Asha stood before Zoya, and still does.', now: { xs: 'Dev 1, Ravi 1, Asha 2, Zoya 2' }, out: '2 Asha\n2 Zoya' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Mails', 'Sort by date, then by sender: each sender’s mails stay in order of date.'],
+        ['The API promises it', '`List.sort` and `Collections.sort` are stable, in every Java.'],
+      ],
+      avoid: [
+        'A PriorityQueue: equal items come out in any order.',
+        '`Arrays.sort(int[])` needs no such promise: equal ints can’t be told apart.',
+      ],
+    },
     { t: 'breakit', id: 'int-array', title: 'The largest first', say: 'It should print [9, 5, 1].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You sort by grade first, then by name.', 'The names win, and the grades are mixed.', 'The most important order comes last.'],
+        ['You expect `stream().sorted()` to change the list.', 'The list stays as it was.', 'Keep the result, or call `list.sort`.'],
+      ],
+      points: [
+        'Ties keep their old order.',
+        'Sort by the most important thing last.',
+        'Or use `thenComparing` once.',
+      ],
+    },
     { t: 'arrange', id: 'two-sorts', title: 'Two sorts in a row', goal: 'Short words first, and the alphabet for ties, with two simple sorts: [egg, fig, apple].' },
     {
       t: 'make',
@@ -166,8 +350,34 @@ const traps: Page = {
   title: 'When comparing lies',
   summary: 'Two quiet traps in one page.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Past the end of the scale',
+      scene: 'An old scale goes up to 5 kg. Put more on it, and the needle runs right round to 1. It looks light, but it is heavy.',
+      before: 'To compare two numbers, many people write `a - b`. Minus means that a is smaller.',
+      trouble: 'That works for small numbers. With large ones, the result does not fit into an int, and its sign turns round.',
+      idea: 'Never calculate to compare. **Ask**: `Integer.compare(a, b)` can’t run past the end.',
+      like: [
+        ['scale', 'The needle that runs round', '`a - b` that does not fit into an int'],
+        ['eye', 'Look at both, side by side', '`Integer.compare(a, b)`'],
+      ],
+      terms: [
+        ['Overflow', 'The result is too large for its type, and comes out wrong.'],
+        ['int', 'Holds up to about 2.1 billion, plus or minus.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-minus', caption: 'Now try 5 and 3. This is why tests don’t find it.' },
     { t: 'syntax', id: 'safe', title: 'The safe ways' },
+    {
+      t: 'recipe',
+      title: 'How to compare safely',
+      steps: [
+        ['For ints, use `Integer.compare`.', 'It compares, and does not calculate.'],
+        ['For decimals, use `Double.compare`.', '`(int) (x - y)` turns 0.5 into 0: a false tie.'],
+        ['Or let `comparingInt` do it.', 'It calls the safe one inside.'],
+        ['Test with very large and very small numbers.', 'With 1, 2 and 3, the mistake never shows.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'decimals',
@@ -180,7 +390,36 @@ const traps: Page = {
         why: 'equals says no, compareTo says 0. The two sets listen to different ones.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other large numbers',
+      goal: 'Compare 1 500 000 000 and −1 500 000 000 in both ways.',
+      algo: 'pl-java-so-minus',
+      input: { a: '1500000000', b: '-1500000000' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every comparator', 'One more word to type, and no trap left.'],
+        ['A true story', 'The sum of two ints broke `binarySearch` inside Java itself. It lay there for about nine years.'],
+      ],
+      avoid: [
+        '`a - b` is fine for the distance itself, if both numbers are small.',
+      ],
+    },
     { t: 'breakit', id: 'overflow', title: 'From small to large', say: 'It should print [-2000000000, 1, 2000000000].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You use `compareTo` and `equals` as if they were the same.', '`1.0` and `1.00` as BigDecimal: compare says 0, equals says no.', 'Choose one. TreeSet asks compare, HashSet asks equals.'],
+        ['You tested with ages, and it worked.', 'Money or time stamps are larger, and the order breaks.', '`Integer.compare`, always.'],
+      ],
+      points: [
+        '`a - b` can turn its sign round.',
+        '`Integer.compare` and `Double.compare` are safe.',
+        'Small tests hide the mistake.',
+      ],
+    },
     {
       t: 'make',
       id: 'nearest',

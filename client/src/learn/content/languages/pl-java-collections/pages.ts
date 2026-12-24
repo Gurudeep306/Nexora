@@ -7,8 +7,37 @@ const family: Page = {
   title: 'Four families',
   summary: 'List, Set, Queue, and Map beside them.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Four needs, four families',
+      scene: 'A tea stall notes each sale: tea, milk, tea. How many sales were there? How many different things? Who is next? What does milk cost?',
+      before: 'Java’s first version had arrays, `Vector` and `Hashtable`. Each library added its own kinds of list.',
+      trouble: 'Different names for the same job. Code written for one kind did not fit the others.',
+      idea: 'First ask what you **need** from the data. Then pick the family that is made for it.',
+      like: [
+        ['ordered', 'A row of seats, each with a number', '`List`: items by position'],
+        ['people', 'A guest list: each guest once', '`Set`: no repeats'],
+        ['ticket', 'The line at a counter', '`Queue`: first in, first out'],
+        ['phone', 'A phone book', '`Map`: from a key to its value'],
+      ],
+      terms: [
+        ['Collection', 'One object that holds many others.'],
+        ['Key and value', 'What you look up, and what you find there.'],
+        ['Interface', 'A list of what an object can do. The class behind it does the work.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-tree', caption: 'Try all four needs. Most programs get by with these four classes.' },
     { t: 'syntax', id: 'four', title: 'One of each' },
+    {
+      t: 'recipe',
+      title: 'How to choose, and why',
+      steps: [
+        ['Ask how you will look things up.', 'The need decides, not the kind of data.'],
+        ['By key? Take a Map. Each once? A Set.', 'They find an item without walking through all of them.'],
+        ['Next in line? A Queue. Otherwise, a List.', 'A List keeps everything in order, so it is the safe first choice.'],
+        ['Write the interface on the left, the class after `new`.', 'Then you can change the class later in one place.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'same-adds',
@@ -21,7 +50,43 @@ const family: Page = {
         why: 'The list keeps all three. The set turns the second tea away.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One day at the tea stall',
+      goal: 'Put the same three sales into a list and a set, and count both.',
+      lab: 'same-adds',
+      rows: [
+        { do: 'Make a list and a set. Both are empty.', now: { list: '[]', set: '{}' } },
+        { do: 'tea comes. Both take it.', now: { list: '[tea]', set: '{tea}' } },
+        { do: 'milk comes. It is new for both.', now: { list: '[tea, milk]', set: '{tea, milk}' } },
+        { do: 'tea again. The list takes it. The set has it already, and stays as it is.', now: { list: '[tea, milk, tea]', set: '{tea, milk}' } },
+        { do: 'Print the two sizes: three sales, two different things.', now: { list: '[tea, milk, tea]', set: '{tea, milk}' }, out: '3 2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The lines of a file', '`Files.readAllLines` gives a `List`: the order matters, and lines may repeat.'],
+        ['The settings of your computer', '`System.getenv()` gives a `Map` from each name to its value.'],
+        ['All time zones', '`ZoneId.getAvailableZoneIds()` gives a `Set`: each name once.'],
+      ],
+      avoid: [
+        'A fixed number of plain ints: an `int[]` is smaller and faster.',
+      ],
+    },
     { t: 'breakit', id: 'walk-map', title: 'Who is how old?', say: 'It should print Asha 21.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You call `add` on a map.', 'It does not compile: a map takes two things at once.', 'Write `put(key, value)`.'],
+        ['You ask a set for its first item with `get(0)`.', 'It does not compile: a set has no positions.', 'If you need positions, take a List.'],
+      ],
+      points: [
+        'List: order and positions. Set: each once. Queue: next in line. Map: by key.',
+        'Start with ArrayList, HashSet, ArrayDeque and HashMap.',
+        'List, Set and Queue are Collections. Map stands beside them.',
+      ],
+    },
     { t: 'arrange', id: 'guests', title: 'Who came?', goal: 'Asha rings twice. Print `true` for the first time, `false` for the second, then the number of guests, 1.' },
     {
       t: 'make',
@@ -62,8 +127,35 @@ const plug: Page = {
   title: 'Say what, not how',
   summary: 'The interface on the left, the class on the right.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One socket for every charger',
+      scene: 'Two friends keep the same shopping list: one in a notebook, one on loose cards. Do they hold the same items? You only read them out.',
+      before: 'Without a shared name, you write the method once for each class: one for ArrayList, one for LinkedList.',
+      trouble: 'The same lines twice. And whoever changes the class has to change every method that takes it.',
+      idea: 'Ask for **what it can do**, not for how it is made. Then everything that can do it fits.',
+      like: [
+        ['plug', 'The shape of the socket', '`List`, the interface'],
+        ['phone', 'The phone that is plugged in', '`ArrayList` or `LinkedList`, the class'],
+        ['checked', 'Whatever fits gets power', 'a method that takes a `List`'],
+      ],
+      but: 'A socket is a thing. An interface is only a promise, which the compiler checks.',
+      terms: [
+        ['Class', 'The plan of an object: what it holds, and how it works.'],
+        ['Implements', 'A class says: I can do all that this interface lists.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-plug', caption: 'Now hand over a HashSet.' },
     { t: 'syntax', id: 'declare', title: 'Two names in one line' },
+    {
+      t: 'recipe',
+      title: 'How to declare it, and why',
+      steps: [
+        ['On the left, write the interface: `List<String>`.', 'The rest of the program sees only that.'],
+        ['After `new`, write a class: `new ArrayList<>()`.', 'An interface has no code of its own, so something must do the work.'],
+        ['In parameters, ask for the least you need.', 'The less you ask for, the more fits.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'equal-lists',
@@ -76,7 +168,41 @@ const plug: Page = {
         why: 'List promises: two lists are equal if they have the same items in the same order. The class plays no part.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two lists, compared',
+      goal: 'Find out if a notebook and a stack of cards hold the same items.',
+      lab: 'equal-lists',
+      rows: [
+        { do: 'Make an ArrayList. The variable a is only a List.', now: { a: '[tea, milk]' } },
+        { do: 'Make a LinkedList with the same items. b is a List too.', now: { a: '[tea, milk]', b: '[tea, milk]' } },
+        { do: '`a.equals(b)` compares the items one by one: tea with tea, milk with milk.', now: { a: '[tea, milk]', b: '[tea, milk]' } },
+        { do: 'All are equal, and both end here. The classes were never asked.', now: { a: '[tea, milk]', b: '[tea, milk]' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sorting', '`Collections.sort` is written once, and takes every kind of `List`.'],
+        ['Starting another program', '`ProcessBuilder` takes its command as a `List<String>`. Which class, you choose.'],
+      ],
+      avoid: [
+        'You need something that only the class has, such as `ensureCapacity`. Then name the class.',
+      ],
+    },
     { t: 'breakit', id: 'new-list', title: 'An empty shopping list', say: 'It should print [tea].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `ArrayList<String>` as the parameter.', 'A call with a LinkedList or with `List.of(…)` does not compile.', 'Ask for `List<String>`.'],
+        ['You call `getFirst()` on a `Collection`.', 'It does not compile, though the object could do it.', 'The type on the left decides. Ask for a `List`.'],
+      ],
+      points: [
+        'Interface on the left, class after `new`.',
+        'The type of the variable decides what you may call.',
+        'Two Lists are equal if their items are, in the same order.',
+      ],
+    },
     {
       t: 'make',
       id: 'total',
@@ -116,8 +242,36 @@ const boxes: Page = {
   title: 'Numbers in boxes',
   summary: 'int outside, Integer inside.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A coin has to go into a box',
+      scene: 'A courier takes parcels only. To send a single coin you put it into a small box, and the other side takes it out again.',
+      before: 'Until 2004 you wrote it by hand: `new Integer(5)` to put a number in, `intValue()` to take it out.',
+      trouble: 'A lot of text for one number. And two boxes with the same number are still two boxes.',
+      idea: 'Collections hold only **objects**. So Java puts each int into an Integer for you, and takes it out again.',
+      like: [
+        ['coins', 'The coin', '`int`, the bare number'],
+        ['parcel', 'The box around it', '`Integer`, the object'],
+        ['truck', 'The courier who takes boxes only', '`List<Integer>`'],
+      ],
+      terms: [
+        ['Primitive', 'A bare value such as int, double or boolean. It is no object.'],
+        ['Boxing', 'Putting a primitive into its object. Unboxing takes it out.'],
+        ['Reference', 'The way to an object. A list holds references, not the objects.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-box', caption: 'Try 127, then 128.' },
     { t: 'syntax', id: 'boxing', title: 'In and out of the box' },
+    {
+      t: 'recipe',
+      title: 'How to work with numbers in a list',
+      steps: [
+        ['Declare `List<Integer>`.', '`List<int>` is refused: an int is no object.'],
+        ['Add and read as if they were ints.', 'Java puts in the boxing for you.'],
+        ['Compare with `equals`, never with `==`.', '`==` asks if it is the same box, not the same number.'],
+        ['Take the number out first if you calculate: `int n = xs.get(0)`.', 'With an int, `==` compares numbers again.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-ways',
@@ -130,7 +284,41 @@ const boxes: Page = {
         why: 'Boxes for −128 to 127 are shared. All others are made new, and == compares boxes.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same list, box by box',
+      goal: 'Compare two hundreds and two thousands, by box and by number.',
+      lab: 'two-ways',
+      rows: [
+        { do: 'Four numbers go in. The two 100s share one ready-made box, each 1000 gets its own.', now: { xs: '[100, 100, 1000, 1000]' } },
+        { do: '`==` on the two 100s: the same box.', out: 'true' },
+        { do: '`==` on the two 1000s: two boxes, so no.', out: 'false' },
+        { do: '`equals` on the two 1000s looks inside: the same number.', out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting', 'A count per word is a `Map<String, Integer>`: the numbers live in boxes.'],
+        ['A number that may be missing', '`Integer.getInteger("port")` gives null if nobody set it. An int can’t say that.'],
+      ],
+      avoid: [
+        'Millions of numbers: an `int[]` has no boxes, and takes far less memory.',
+      ],
+    },
     { t: 'breakit', id: 'remove-ten', title: 'Without the 10', say: 'It should print [20, 30].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `int n = map.get("x")` for a key that is missing.', 'A NullPointerException: null has no number to take out.', 'Use `getOrDefault("x", 0)`.'],
+        ['You test `==` with small numbers, and it works.', 'From 128 on it says false.', 'Compare with `equals`, or take the ints out.'],
+      ],
+      points: [
+        'A collection holds objects, so ints travel in Integer boxes.',
+        'Java boxes and unboxes by itself.',
+        '`equals` compares the numbers, `==` the boxes.',
+      ],
+    },
     { t: 'arrange', id: 'same-number', title: 'First and last', goal: 'Print `same` if the first and the last number of the list are equal. Here they are.' },
     {
       t: 'make',
@@ -173,8 +361,35 @@ const readonly: Page = {
   title: 'Read only: view or copy?',
   summary: 'Who can still change it?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Behind glass, or a photo?',
+      scene: 'The class list hangs behind glass at school. You can look through the glass, or take a photo home. Tomorrow the teacher adds a name.',
+      before: 'Without protection, you hand out the list itself.',
+      trouble: 'Whoever gets it can clear it. And you never find out who did.',
+      idea: 'A **view** is the glass: nobody changes it from outside, but it shows every change. A **copy** is the photo.',
+      like: [
+        ['shield', 'The glass in front of the list', '`Collections.unmodifiableList(xs)`'],
+        ['copy', 'The photo on your phone', '`List.copyOf(xs)`'],
+        ['pencil', 'The teacher with the key', 'the code that still has `xs`'],
+      ],
+      terms: [
+        ['View', 'An object that holds nothing itself, and shows another one.'],
+        ['Copy', 'A new object with the same items.'],
+        ['final', 'The variable always leads to the same object. The object may change.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-view', caption: 'A window shows what happens behind it. A photo stays as it was.' },
     { t: 'syntax', id: 'three-ways', title: 'Three lists you can’t change' },
+    {
+      t: 'recipe',
+      title: 'How to hand out a list safely',
+      steps: [
+        ['Ask: may the other side change it?', 'If not, never hand out the list itself.'],
+        ['Ask: should they see later changes?', 'Yes means a view. No means a copy.'],
+        ['In doubt, take `List.copyOf(xs)`.', 'Nothing that happens later can reach it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'final-list',
@@ -187,7 +402,41 @@ const readonly: Page = {
         why: 'final locks the variable, not the object: xs will always lead to this list, and the list may change.',
       },
     },
+    {
+      t: 'worked',
+      title: 'final, line by line',
+      goal: 'See what final locks, and what it does not.',
+      lab: 'final-list',
+      rows: [
+        { do: 'Make an empty list. xs is final: it will always lead to this list.', now: { xs: '[]' } },
+        { do: 'Add 1. The list changes, not the variable, so it is allowed.', now: { xs: '[1]' } },
+        { do: 'Add 2. The same again.', now: { xs: '[1, 2]' } },
+        { do: 'Print it. A line such as `xs = other` would not even compile.', now: { xs: '[1, 2]' }, out: '[1, 2]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The settings of the computer', '`System.getenv()` hands out a map that nobody can change.'],
+        ['Fixed choices', 'The sizes of a shirt: `List.of("S", "M", "L")`.'],
+      ],
+      avoid: [
+        'A list that you go on filling yourself. That one stays an ArrayList inside your class.',
+      ],
+    },
     { t: 'breakit', id: 'list-of', title: 'One more colour', say: 'It should print [red, blue, green].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You think that `final` makes a list read-only.', 'It still grows and shrinks.', 'Use `List.copyOf` or `List.of`.'],
+        ['You hand out a view, and go on changing the list.', 'The other side sees numbers change while it works.', 'Hand out a copy.'],
+      ],
+      points: [
+        'View: no changes through it, but it shows them all.',
+        'Copy: it stays as it was.',
+        '`final` locks the variable, not the list.',
+      ],
+    },
     {
       t: 'make',
       id: 'keep-order',
