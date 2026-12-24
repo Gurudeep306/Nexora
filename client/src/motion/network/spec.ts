@@ -25,10 +25,11 @@ import { views as apps } from './views/apps.ts'
 import { views as security } from './views/security.ts'
 import { views as journey } from './views/journey.ts'
 import { views as physical } from './views/physical.ts'
+import { views as course } from './views/course.ts'
 import { views as revision } from './views/revision.ts'
 
 /** One file per chapter; NetworkFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { example, story, layers, framing, window, access, ethernet, addressing, packets, routing, tcp, congestion, apps, security, journey, revision, physical }
+export const MODULES: Record<string, Views> = { example, story, layers, framing, window, access, ethernet, addressing, packets, routing, tcp, congestion, apps, security, journey, revision, physical, course }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

@@ -40,7 +40,10 @@ for path in sorted(glob.glob(os.path.join(ROOT, "docs/gate/cn/formulas", "*.json
             problems.append(f"{at}: {f['lesson']} has no figure #{f['derive']} that derives it")
         if f["example"] not in blocks(text, "example"):
             problems.append(f"{at}: {f['lesson']} has no worked example #{f['example']}")
+revision = {re.sub(r"^\d\d-", "", os.path.basename(f))[:-3] for f in glob.glob(os.path.join(NOTES, "14-revision", "*.md"))}  # they repeat rules of other chapters
 for slug, text in lessons.items():
+    if slug in revision:
+        continue
     rules = [r for r in re.findall(r"^\*\*Rule:\*\*(.*)$", text, re.M) if re.search(r"\$[^$]*(=|\\le|\\ge|\\approx)[^$]*\$", r)]
     if len(rules) > per[slug]:
         problems.append(f"{slug}: {len(rules)} rules with a formula, {per[slug]} in the ledger")

@@ -41,7 +41,7 @@ If a line of a table tells you nothing, follow its link. The lesson starts from 
 | smallest frame, longest cable | [a round trip in bits](lesson:csma-cd) |
 | who sends first after a collision? | [make the grid of all picks](lesson:backoff-and-efficiency) |
 | stations that cannot hear each other | [draw the circles](lesson:wireless-csma-ca) |
-| ports, tables, loops | [let the switch learn, frame by frame](lesson:switches) |
+| ports, tables, loops | [let the switch learn, frame by frame](lesson:hubs-and-switches) |
 :::
 
 ## First moves in the Internet
