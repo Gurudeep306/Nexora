@@ -22,5 +22,6 @@
         "layer": "link"
       }
     ]
-  }
+  },
+  "wide": true
 }

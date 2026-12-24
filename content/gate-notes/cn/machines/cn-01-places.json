@@ -9,5 +9,6 @@
     "users": 30,
     "talk": 10,
     "free": true
-  }
+  },
+  "wide": true
 }

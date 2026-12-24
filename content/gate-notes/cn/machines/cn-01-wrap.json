@@ -2,5 +2,6 @@
   "kind": "network",
   "view": "layers/wrap",
   "title": "Wrapping",
-  "hint": "Watch the two rows of addresses: one changes on the way, one does not."
+  "hint": "Watch the two rows of addresses: one changes on the way, one does not.",
+  "wide": true
 }

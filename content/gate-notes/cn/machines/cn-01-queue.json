@@ -11,5 +11,6 @@
     ],
     "out": 3,
     "free": true
-  }
+  },
+  "wide": true
 }

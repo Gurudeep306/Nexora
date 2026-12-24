@@ -3,5 +3,6 @@
   "view": "layers/ways",
   "title": "Three ways",
   "hint": "The same page over a circuit, as datagrams, and over a virtual circuit.",
-  "data": {}
+  "data": {},
+  "wide": true
 }

@@ -5,5 +5,6 @@
   "hint": "Each header stays on until its twin layer on the other side takes it off.",
   "data": {
     "bytes": 1000
-  }
+  },
+  "wide": true
 }

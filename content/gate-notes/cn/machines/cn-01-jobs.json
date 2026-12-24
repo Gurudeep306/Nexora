@@ -2,5 +2,6 @@
   "kind": "network",
   "view": "layers/jobs",
   "title": "The jobs",
-  "hint": "Five problems on one way. Each calls its own layer."
+  "hint": "Five problems on one way. Each calls its own layer.",
+  "wide": true
 }

@@ -7,7 +7,7 @@ export const num = (x: number, digits = 3) => String(+x.toFixed(digits))
 export const and = (xs: (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
 export const many = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 /** 0.05 ms reads better as 50 µs, 8000 ms as 8 s. */
-export const time = (ms: number) => (ms === 0 ? '0' : ms < 0.1 ? `${num(ms * 1000)} µs` : ms >= 1000 ? `${num(ms / 1000)} s` : `${num(ms)} ms`)
+export const time = (ms: number) => (ms === 0 ? '0' : ms < 0.1 ? `${num(ms * 1000)} µs` : ms >= 1000 ? `${num(ms / 1000, 4)} s` : `${num(ms)} ms`)
 export const texTime = (ms: number) => time(ms).replace(/ (.*)$/, (_, u) => String.raw`\ \text{${u}}`)
 export const speed = (mbps: number) => (mbps >= 1000 ? `${num(mbps / 1000)} Gbps` : mbps < 1 ? `${num(mbps * 1000)} kbps` : `${num(mbps)} Mbps`)
 
@@ -55,13 +55,14 @@ export function spaceTime(stops: Stop[], links: Link[], packets: Packet[], hops:
     title: o.title,
     beside: o.beside,
     lanes: stops.map((s, i) => ({ id: s.id, name: s.name, x: i === 0 ? 0 : (x = +(x + (flat ? 1 : Math.max(least, links[i - 1].prop))).toFixed(3)) })),
-    span: o.span ?? Math.max(...hops.map((h) => h.landed)),
+    span: +(o.span ?? Math.max(...hops.map((h) => h.landed))).toFixed(5),
     unit: 'ms',
-    sends: hops.map((h) => ({ id: `${packets[h.packet].name}-${h.link}`, from: stops[h.link].id, to: stops[h.link + 1].id, at: h.start, tt: h.sent - h.start, tp: links[h.link].prop, name: packets[h.packet].name, tone: o.tone?.(h) })),
-    braces: o.braces,
+    sends: hops.map((h) => ({ id: `${packets[h.packet].name}-${h.link}`, from: stops[h.link].id, to: stops[h.link + 1].id, at: +h.start.toFixed(5), tt: +(h.sent - h.start).toFixed(5), tp: links[h.link].prop, name: packets[h.packet].name, tone: o.tone?.(h) })),
+    braces: o.braces?.map((b) => ({ ...b, from: +b.from.toFixed(5), to: +b.to.toFixed(5) })),
     moments: o.moments,
-    now: o.now,
+    now: o.now === undefined ? undefined : +o.now.toFixed(5),
   }
 }
 
-export const formula = (lines: [id: string, tex: string, tone?: Tone][], o: { id?: string; beside?: boolean; title?: string } = {}): FormulaPanel => ({ kind: 'formula', id: o.id ?? 'sum', title: o.title, beside: o.beside, lines: lines.map(([id, tex, tone]) => ({ id, tex, tone })) })
+export type Line = [id: string, tex: string, tone?: Tone]
+export const formula = (lines: Line[], o: { id?: string; beside?: boolean; title?: string } = {}): FormulaPanel => ({ kind: 'formula', id: o.id ?? 'sum', title: o.title, beside: o.beside, lines: lines.map(([id, tex, tone]) => ({ id, tex, tone })) })

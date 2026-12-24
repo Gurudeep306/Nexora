@@ -96,8 +96,8 @@ export const timing: Views = {
       const [h] = run(p, [link])
       const stops = pair(d)
       const pic = (now: number, braces: 0 | 1 | 2) => spaceTime(stops, [link], p, [h], { now, tone: () => 'now', braces: [...(braces > 0 ? [{ id: 'tt', lane: 'a', from: 0, to: h.sent, label: `Tt = ${time(h.sent)}`, side: 'left' as const }] : []), ...(braces > 1 ? [{ id: 'tp', lane: 'b', from: h.sent, to: h.landed, label: `Tp = ${time(link.prop)}`, side: 'right' as const }] : [])] })
-      const tt = (now = false) => T`T_t = ${now ? T`\now{L / R}` : 'L / R'} = ${bits} / (${num(x.mbps)} \times 10^6) = ${texTime(h.sent)}`
-      const tp = (now = false) => T`T_p = ${now ? T`\now{d / v}` : 'd / v'} = ${num(x.km)} \times 10^3 / (${x.v} \times 10^8) = ${texTime(link.prop)}`
+      const tt = (now = false) => T`T_t = ${now ? T`\now{\frac{L}{R}}` : T`\frac{L}{R}`} = \frac{${bits}}{${num(x.mbps)} \times 10^6} = ${texTime(h.sent)}`
+      const tp = (now = false) => T`T_p = ${now ? T`\now{\frac{d}{v}}` : T`\frac{d}{v}`} = \frac{${num(x.km)} \times 10^3}{${x.v} \times 10^8} = ${texTime(link.prop)}`
       const n = net('One packet, one link')
       n.step('The first bit leaves', `${stops[0].name} has ${x.bytes} bytes, that is ${bits} bits, and the link takes ${speed(x.mbps)}. Bits enter it one after another.`, [pic(0, 0), formula([['tt', 'T_t = \\,?']])])
       n.step('The last bit leaves', `R bits go in each second, so L bits need L / R. Until now ${stops[0].name} was busy. This is the transmission delay.`, [pic(h.sent, 1), formula([['tt', tt(true)]])])
@@ -127,8 +127,8 @@ export const timing: Views = {
       n.step('The wire is empty', `${stops[0].name} begins to send and does not stop. How many bits are on their way before the first one lands?`, [map, plot(0)])
       n.step('Half way', `After ${time(link.prop / 2)} the first bit is in the middle of the wire. All bits sent so far are behind it.`, [map, plot(link.prop / 2)])
       n.step('The first bit lands', `It took Tp = ${time(link.prop)}. In that time R × Tp bits have left. All of them are on the wire.`, [map, plot(link.prop), formula([['b', T`\text{bits} = \now{R \times T_p}`]])])
-      n.step('Now it stays full', 'For each bit that enters, one lands. The wire never holds more. This number is the bandwidth-delay product.', [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p = ${num(x.mbps)} \times 10^6 \times ${num(link.prop)} \times 10^{-3} = \now{${num(link.rate * link.prop)}}`]])])
-      n.step('How long is one bit?', `${num(link.rate * link.prop)} bits share ${num(x.km)} km. So one bit covers v / R metres. A faster link has shorter bits.`, [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p = ${num(link.rate * link.prop)}`], ['w', T`\text{one bit} = \now{v / R} = ${num((x.v * 100) / x.mbps)}\ \text{m}`]])], { result: `${num(link.rate * link.prop)} bits` })
+      n.step('Now it stays full', 'For each bit that enters, one lands. The wire never holds more. This number is the bandwidth-delay product.', [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p`], ['v', T`= ${num(x.mbps)} \cdot 10^6 \times ${num(link.prop)} \cdot 10^{-3} = \now{${num(link.rate * link.prop)}}`]])])
+      n.step('How long is one bit?', `${num(link.rate * link.prop)} bits share ${num(x.km)} km. So one bit covers v / R metres. A faster link has shorter bits.`, [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p`], ['v', T`= ${num(link.rate * link.prop)}`], ['w', T`\text{one bit} = \now{\frac{v}{R}} = ${num((x.v * 100) / x.mbps)}\ \text{m}`]])], { result: `${num(link.rate * link.prop)} bits` })
       return n.done()
     },
   }),
@@ -164,7 +164,7 @@ export const timing: Views = {
       n.step(`${d.n} packets, one link`, `They reach the router at the same moment. Each needs ${time(hops[0].sent)} on the link.`, [rows(-1)])
       hops.forEach((h, i) => n.step(`${packets[i].name} waits ${time(h.start)}`, i === 0 ? 'Nobody is in front of it.' : `${many(i, 'packet')} in front of it, each for one Tt.`, [rows(i)]))
       const avg = hops.reduce((s, h) => s + h.start, 0) / d.n
-      n.step('The average', `0, 1, … up to ${d.n - 1} times Tt: the middle of that is half of ${d.n - 1}.`, [rows(d.n), formula([['a', T`\frac{0 + 1 + \dots + (N-1)}{N}\,T_t = \now{\frac{N-1}{2}\,T_t} = ${texTime(avg)}`]])], { result: time(avg) })
+      n.step('The average', `0, 1, … up to ${d.n - 1} times Tt: the middle of that is half of ${d.n - 1}.`, [rows(d.n), formula([['a', T`\text{wait} = \frac{0 + 1 + \dots + (N-1)}{N}\,T_t`], ['b', T`= \now{\frac{N-1}{2}\,T_t} = ${texTime(avg)}`]])], { result: time(avg) })
       return n.done()
     },
   }),
@@ -196,7 +196,7 @@ export const timing: Views = {
       if (n > 2) say.step('One lands after another', equalSize ? `All arrivals are ${time(land[1] - land[0])} apart${equalLinks ? ', one transmission' : `: one transmission on the slowest link, ${speed(slow / 1000)}. Faster links after it cannot close the gaps`}.` : `The packets differ in size. A short one catches up with the long one in front and waits for it.`, [pic(n - 1, { pick: n - 1, braces: [{ id: 'first', from: 0, to: land[0], label: 'first packet' }, { id: 'rest', from: land[0], to: land[n - 1], label: equalSize ? `N − 1 = ${n - 1} more` : 'the others' }] })])
       const total = land[n - 1]
       const lines: [string, string][] = equalSize && equalLinks
-        ? [['f', T`T = \now{(N + h - 1)\,T_t}${wires ? ' + h\\,T_p' : ''}${proc ? T` + (h-1)\,T_{proc}` : ''}`], ['v', T`= (${n} + ${h} - 1) \times ${texTime(packets[0].bits / links[0].rate)}${wires ? ` + ${texTime(wires)}` : ''}${proc ? ` + ${texTime((h - 1) * proc)}` : ''} = ${texTime(total)}`]]
+        ? [['f', T`T = \now{(N + h - 1)\,T_t}${wires ? ' + h\\,T_p' : ''}`], ...(proc ? [['g', T`+\;(h-1)\,T_{proc}`] as [string, string]] : []), ['v', T`= ${proc ? n + h - 1 : `(${n} + ${h} - 1)`} \times ${texTime(packets[0].bits / links[0].rate)}${wires ? ` + ${texTime(wires)}` : ''}${proc ? ` + ${texTime((h - 1) * proc)}` : ''} = ${texTime(total)}`]]
         : equalSize
           ? [['f', T`T = \sum \frac{L}{R_i}${wires ? T` + \sum T_{p}` : ''} + (N-1)\,\now{\frac{L}{R_{min}}}`], ['v', T`= ${texTime(land[0])} + ${n - 1} \times ${texTime(packets[0].bits / slow)} = ${texTime(total)}`]]
           : [['f', T`T = \frac{\text{all bits}}{R} + (h-1)\,\now{\frac{L_{max}}{R}}${wires ? ' + h\\,T_p' : ''}`], ['v', T`= ${texTime(packets.reduce((s, p) => s + p.bits, 0) / slow)} + ${h - 1} \times ${texTime(big / slow)}${wires ? ` + ${texTime(wires)}` : ''} = ${texTime(total)}`]]
@@ -249,7 +249,7 @@ export const timing: Views = {
       n.step('Large packets: a poor pipeline', `On each of the h − 1 = ${d.hops - 1} further links the stream is delayed by one whole packet. The larger x, the longer.`, [plot(1), formula([['f', f], ['e', T`= M + (h-1)H + \frac{MH}{x} + \now{(h-1)x}`]])])
       n.step('The sum has a lowest point', 'One term falls and one rises. Their product is the same for every x, and two numbers with a fixed product have the smallest sum when they are equal.', [plot(2), formula([['e', T`\frac{MH}{x} = (h-1)x`]])])
       n.step('Solve for x', `The best is ${num(star, 2)} bytes of data. If it does not divide the message, try the divisors on both sides.`, [plot(3), formula([['e', T`\now{x = \sqrt{\frac{MH}{h-1}}} = \sqrt{\frac{${d.m} \times ${d.head}}{${d.hops - 1}}} = ${num(star, 2)}`]])])
-      n.step(`With ${x} bytes of data`, `(${d.m / x} + ${d.hops - 1}) packets of ${x + d.head} bytes: ${num(cost(d.m, d.head, d.hops, x))} byte times. ${Math.abs(x - star) < 1e-9 ? 'No other size is faster.' : `Compare it with the sizes nearer to ${num(star, 1)}.`}`, [plot(4), formula([['e', T`x = ${num(star, 2)}`], ['s', T`\text{whole packet} = x + H = ${x} + ${d.head} = \now{${x + d.head}}`]])], { result: `packet of ${x + d.head} bytes` })
+      n.step(`With ${x} bytes of data`, `(${d.m / x} + ${d.hops - 1}) packets of ${x + d.head} bytes: ${num(cost(d.m, d.head, d.hops, x))} byte times. ${Math.abs(x - star) < 1e-9 ? 'No other size is faster.' : `Compare it with the sizes nearer to ${num(star, 1)}.`}`, [plot(4), formula([['e', T`x = ${num(star, 2)}`], ['s', T`x + H = ${x} + ${d.head} = \now{${x + d.head}}`]])], { result: `packet of ${x + d.head} bytes` })
       return n.done()
     },
   }),

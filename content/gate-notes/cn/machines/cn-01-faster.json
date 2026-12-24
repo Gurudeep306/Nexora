@@ -16,5 +16,6 @@
     "setup": 100,
     "data": 10000,
     "header": 400
-  }
+  },
+  "wide": true
 }

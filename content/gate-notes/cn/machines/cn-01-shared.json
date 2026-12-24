@@ -2,5 +2,6 @@
   "kind": "network",
   "view": "layers/shared",
   "title": "Not alone",
-  "hint": "Only one of the four delays changes."
+  "hint": "Only one of the four delays changes.",
+  "wide": true
 }

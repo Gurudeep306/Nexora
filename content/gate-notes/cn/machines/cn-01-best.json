@@ -8,5 +8,6 @@
     "head": 4,
     "hops": 3,
     "at": 20
-  }
+  },
+  "wide": true
 }

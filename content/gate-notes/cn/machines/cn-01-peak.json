@@ -8,5 +8,6 @@
     "peak": 6,
     "on": 1,
     "off": 3
-  }
+  },
+  "wide": true
 }

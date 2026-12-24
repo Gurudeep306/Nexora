@@ -185,7 +185,7 @@ export const layering: Views = {
   osi: view<{ look?: string }>({
     make: (d) => {
       const n = net('Seven layers and five')
-      const t = (upTo: number, now: string[]): TablePanel => ({ kind: 'table', id: 'osi', cols: ['OSI', 'Its job', 'Internet'], rows: OSI.map((r, i) => ({ id: r.id, cells: [r.osi, r.does, i >= upTo ? r.five : ''], tone: now.includes(r.id) ? 'now' : i >= upTo ? 'done' : undefined })) })
+      const t = (upTo: number, now: string[]): TablePanel => ({ kind: 'table', id: 'osi', cols: d.look ? ['OSI', 'Internet'] : ['OSI', 'Its job', 'Internet'], rows: OSI.map((r, i) => ({ id: r.id, cells: [r.osi, ...(d.look ? [] : [r.does]), i >= upTo ? r.five : ''], tone: now.includes(r.id) ? 'now' : i >= upTo ? 'done' : undefined })) })
       n.step('OSI has seven', 'A model on paper that gives every job its own layer. Numbers are counted from the wire: layer 2 is data link, layer 3 is network.', [t(7, [])])
       n.step('Four pairs are the same', 'Transport, network, data link and physical do the same work in both. A “layer 4 firewall” therefore looks as far as ports.', [t(3, [])])
       n.step('Three become one', 'The Internet has no layers for session and presentation. A program that needs checkpoints or encryption brings them itself, or uses a library such as TLS.', [t(0, [])], { result: 'seven become five' })

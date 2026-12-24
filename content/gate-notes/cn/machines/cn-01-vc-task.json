@@ -82,5 +82,6 @@
         "key": "outPort"
       }
     ]
-  }
+  },
+  "wide": true
 }

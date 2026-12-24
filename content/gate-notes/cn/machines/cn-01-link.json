@@ -12,5 +12,6 @@
       "mbps",
       "km"
     ]
-  }
+  },
+  "wide": true
 }

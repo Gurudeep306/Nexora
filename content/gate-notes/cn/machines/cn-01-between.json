@@ -31,5 +31,6 @@
         "why": "Only the two programs know what a page is. All layers below carry it as closed data."
       }
     ]
-  }
+  },
+  "wide": true
 }

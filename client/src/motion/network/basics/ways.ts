@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import { net, type BitsPanel, type MapPacket, type MapPanel, type PlotPanel, type TablePanel, type Tone } from '../picture.ts'
 import { arrivals, backlog, circuit, cut, followVc, moreThan, run, type Packet, type VcSwitch } from '../rules/delay.ts'
 import { LINKS as WORLD, world, type Name as Place } from '../world.ts'
-import { and, chain, choice, formula, many, num, number, spaceTime, speed, texTime, time, whole, type Stop } from './shared.ts'
+import { and, chain, choice, formula, many, num, number, spaceTime, speed, texTime, time, whole, type Line, type Stop } from './shared.ts'
 import { HOME_LINKS, REQUEST } from './timing.ts'
 
 const T = String.raw
@@ -21,15 +21,15 @@ export const ROUND: Place[] = ['home', 'r1', 'r3', 'r2', 'server']
 export const TRAITS: Record<string, { say: string; is: Record<Way, string>; why: string }> = {
   setup: { say: 'Set-up first?', is: { circuit: 'yes', datagram: 'no', virtual: 'yes' }, why: 'A circuit and a virtual circuit both need every switch on the way to know them before data comes.' },
   reserved: { say: 'Capacity kept for you?', is: { circuit: 'yes', datagram: 'no', virtual: 'not by itself' }, why: 'Only a circuit holds its share when it is silent. That is why it wastes, and why it never queues.' },
-  path: { say: 'Path', is: { circuit: 'one', datagram: 'chosen for each packet', virtual: 'one' }, why: 'A datagram meets a fresh decision at every router. The other two decided once, at set-up.' },
+  path: { say: 'Path', is: { circuit: 'one', datagram: 'per packet', virtual: 'one' }, why: 'A datagram meets a fresh decision at every router. The other two decided once, at set-up.' },
   order: { say: 'Arrive in order?', is: { circuit: 'yes', datagram: 'not promised', virtual: 'yes' }, why: 'On one path, first in is first out. On two paths a later packet can overtake.' },
   address: { say: 'In every packet', is: { circuit: 'nothing', datagram: 'full address', virtual: 'a short number' }, why: 'A datagram must explain itself at every router. A virtual circuit points to a row that is already there.' },
   store: { say: 'Stored at each switch?', is: { circuit: 'no', datagram: 'yes', virtual: 'yes' }, why: 'Both packet ways store and forward. In a circuit bits run through.' },
   delay: { say: 'Delay', is: { circuit: 'constant', datagram: 'varies', virtual: 'varies' }, why: 'Where links are shared there are queues, and queues change.' },
-  death: { say: 'A switch dies', is: { circuit: 'lost, dial again', datagram: 'packets go round', virtual: 'lost, set up again' }, why: 'State that lives in a switch dies with it. Datagram routers keep none about you.' },
+  death: { say: 'In a crash', is: { circuit: 'redial', datagram: 'go round', virtual: 'redo set-up' }, why: 'State that lives in a switch dies with it. Datagram routers keep none about you.' },
 }
 const traits = (keys: string[], upTo: number, only?: Way): TablePanel => ({
-  kind: 'table', id: 'traits', cols: only ? ['', WAY[only]] : ['', 'Circuit', 'Datagram', 'Virtual circuit'],
+  kind: 'table', id: 'traits', cols: only ? ['', WAY[only]] : ['', 'Circuit', 'Datagram', 'Virtual'],
   rows: keys.map((k, i) => ({ id: k, cells: [TRAITS[k].say, ...(only ? [i <= upTo ? TRAITS[k].is[only] : ''] : (['circuit', 'datagram', 'virtual'] as Way[]).map((w) => (i <= upTo ? TRAITS[k].is[w] : '')))], tone: i === upTo ? 'now' : undefined })),
 })
 
@@ -191,17 +191,17 @@ export const ways: Views = {
       const few = k <= 12
       const steps = spaceTime(stops, x.links, few ? x.packets : [], few ? x.hops : [], { id: 'time', span, tone: () => 'now' })
       const n = net('Circuit or packets?')
-      const [c1, p1]: [[string, string], [string, string]] = [['c', T`T_c = \text{set-up} + \frac{M}{R} + h T_p = ${texTime(d.setup)} + ${texTime(x.circuit.sent - x.circuit.setup)} + ${texTime(wires)} = ${texTime(x.circuit.landed)}`], ['p', T`T_p = (N + h - 1)\frac{L}{R} + h T_p = ${k + d.hops - 1} \times ${texTime((d.data + d.header) / x.links[0].rate)} + ${texTime(wires)} = ${texTime(x.packet)}`]]
-      p1[1] = p1[1].replace('T_p = (N', T`T_{pkt} = (N`)
-      n.step('The circuit', `First the set-up, then one long transmission. Bits are not stored on the way, so M / R is paid once although there are ${d.hops} links.`, [line, formula([c1])])
-      n.step('The packets', `No set-up. But ${many(k, 'header')} travel too, and each router after the first link delays the stream by one packet.`, [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, formula([c1, p1])])
+      const c1: Line[] = [['c', T`T_c = T_{setup} + \frac{M}{R} + h T_p`], ['cv', T`= ${num(d.setup)} + ${num(x.circuit.sent - x.circuit.setup)} + ${num(wires)} = ${texTime(x.circuit.landed)}`]]
+      const p1: Line[] = [['p', T`T_{pkt} = (N + h - 1)\frac{L}{R} + h T_p`], ['pv', T`= ${k + d.hops - 1} \times ${num((d.data + d.header) / x.links[0].rate)} + ${num(wires)} = ${texTime(x.packet)}`]]
+      n.step('The circuit', `First the set-up, then one long transmission. Bits are not stored on the way, so M / R is paid once although there are ${d.hops} links.`, [line, formula(c1)])
+      n.step('The packets', `No set-up. But ${many(k, 'header')} travel too, and each router after the first link delays the stream by one packet.`, [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, formula([...c1, ...p1])])
       const win = x.packet < x.circuit.landed ? 'Packets' : x.packet > x.circuit.landed ? 'The circuit' : 'Nobody'
       const top = Math.max(...d.tries, bits)
       const xs = Array.from({ length: 9 }, (_, i) => Math.max(1, Math.round((top * i) / 8 / d.data)) * d.data)
       const plot: PlotPanel = {
         kind: 'plot', id: 'race', x: { label: 'message, kbit', min: 0, max: Math.max(...xs) / 1000 }, y: { label: 'ms', min: 0, max: Math.ceil(1.1 * Math.max(...xs.map((b) => Math.max(both(d, b).packet, both(d, b).circuit.landed)))) },
-        lines: [{ id: 'c', name: 'circuit', points: [...new Set(xs)].map((b) => [b / 1000, both(d, b).circuit.landed]) }, { id: 'p', name: 'packets', points: [...new Set(xs)].map((b) => [b / 1000, both(d, b).packet]), dash: true }],
-        points: [{ id: 'you', x: bits / 1000, y: Math.min(x.packet, x.circuit.landed), label: time(Math.min(x.packet, x.circuit.landed)), tone: 'now' }],
+        lines: [{ id: 'c', name: 'circuit', points: [...new Set(xs)].map((b) => [b / 1000, +both(d, b).circuit.landed.toFixed(4)]) }, { id: 'p', name: 'packets', points: [...new Set(xs)].map((b) => [b / 1000, +both(d, b).packet.toFixed(4)]), dash: true }],
+        points: [{ id: 'you', x: bits / 1000, y: +Math.min(x.packet, x.circuit.landed).toFixed(4), label: time(Math.min(x.packet, x.circuit.landed)), tone: 'now' }],
       }
       n.step(win === 'Nobody' ? 'A tie' : `${win} win${win === 'Packets' ? '' : 's'} here`, 'Set-up is paid once, headers with every packet. So a short message suits packets, and a very long one a circuit.', [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, plot], { result: win === 'Nobody' ? 'equal' : `${win.toLowerCase().replace('the ', '')} by ${time(Math.abs(x.packet - x.circuit.landed))}` })
       return n.done()

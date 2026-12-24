@@ -12,5 +12,6 @@
       "BGP",
       "PPP"
     ]
-  }
+  },
+  "wide": true
 }
