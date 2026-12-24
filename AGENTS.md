@@ -747,6 +747,12 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Content authoring
 
+- **Every lesson follows the teaching flow** (owner, 2026-12-24; `docs/teaching/FLOW.md`): a real problem, why the
+  idea came, the words needed, the picture, one example by hand, and only then the algorithm, formula or question.
+  Points, not paragraphs, but never terse. Improve what exists, don't rewrite it. Blocks `why`, `terms`, `world`
+  (DSA and notes); a finished chapter sets `flow: true` and is then checked (`check-learn.mjs`,
+  `scripts/gate-notes/flow-check.mjs`). It outranks the subject guides on openings and word limits.
+
 - **Learn**: algorithms are written with `trace()`/`Tracer`, using
   `t.step(stepId, note, vars)`, and code lines are tagged `// @step`. Views are
   array, list, tree, graph, hash, grid, stack, queue and meter. Every
