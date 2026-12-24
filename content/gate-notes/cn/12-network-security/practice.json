@@ -1,0 +1,161 @@
+[
+ {
+  "id": "nx-cn-12-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each two members of a group share a secret key of their own. The group grows from 20 to 25 people. How many new keys are needed?",
+  "answer": 110,
+  "solution": [
+   "20 people: 20 · 19/2 = 190 keys.",
+   "25 people: 25 · 24/2 = 300 keys.",
+   "300 − 190 = **110**."
+  ],
+  "concept": "One key for each pair: n(n − 1)/2.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This counts only the pairs among the 5 new people."
+   },
+   {
+    "answer": 100,
+    "why": "This counts the pairs of old with new, but not the 10 among the new."
+   }
+  ],
+  "blocks": [
+   "fig-pairs",
+   "ex-keys-leave"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In an RSA system p = 7, q = 11 and the public exponent is e = 13. What is the private exponent d, with 0 < d < φ(n)?",
+  "answer": 37,
+  "solution": [
+   "φ = 6 · 10 = 60.",
+   "61, 121, 181, 241, 301, 361, 421 leave a rest by 13; 481 = 8 · 60 + 1 = 13 · 37.",
+   "d = **37**."
+  ],
+  "concept": "e·d leaves 1 modulo φ(n).",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This is the inverse modulo n = 77, not modulo φ = 60."
+   }
+  ],
+  "blocks": [
+   "fig-rsa-inverse",
+   "trick-rest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The modulus of an RSA system is n = 221, and φ(n) = 192 is known. What is the difference of the two primes?",
+  "answer": 4,
+  "solution": [
+   "p + q = 221 − 192 + 1 = 30.",
+   "(p − q)² = 30² − 4 · 221 = 16.",
+   "The difference is **4**: 17 and 13."
+  ],
+  "concept": "φ = n − (p + q) + 1.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "This is the sum of the primes."
+   },
+   {
+    "answer": 16,
+    "why": "This is the square of the difference."
+   }
+  ],
+  "blocks": [
+   "fig-ex-rsa-factor",
+   "trick-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The public key of an RSA system is (e, n) = (7, 33). Which number is sent for the message m = 5?",
+  "answer": 14,
+  "solution": [
+   "5² = 25, 5⁴ ≡ 25² = 625 ≡ 31.",
+   "5⁶ ≡ 31 · 25 = 775 ≡ 16, 5⁷ ≡ 16 · 5 = 80 ≡ **14** (mod 33)."
+  ],
+  "concept": "c = mᵉ mod n: square and take the rest.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This takes the power modulo φ = 20."
+   },
+   {
+    "answer": 2,
+    "why": "This is 5 · 7 mod 33. The exponent is a power, not a factor."
+   }
+  ],
+  "blocks": [
+   "fig-rsa",
+   "ex-rsa-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Two parties use Diffie-Hellman with modulus 13 and base 2. Their secrets are 5 and 8. What is their common key?",
+  "answer": 3,
+  "solution": [
+   "A = 2⁵ mod 13 = 6, B = 2⁸ mod 13 = 9.",
+   "K = 9⁵ mod 13 = 6⁸ mod 13 = **3**.",
+   "Shorter: 40 mod 12 = 4, and 2⁴ = 16 leaves 3."
+  ],
+  "concept": "K = g to the ab, modulo p.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This multiplies the two numbers that travel: 6 · 9 mod 13."
+   },
+   {
+    "answer": 4,
+    "why": "This is the exponent 40 mod 12, not the power."
+   }
+  ],
+  "blocks": [
+   "fig-dh",
+   "trick-ab"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Eve watches a Diffie-Hellman exchange with modulus 11 and base 2. She sees the numbers 9 and 6. Which key do the two parties have?",
+  "answer": 5,
+  "solution": [
+   "Powers of 2 modulo 11: 2, 4, 8, 5, 10, 9, 7, 3, 6, 1.",
+   "9 is power 6, and 6 is power 9.",
+   "6 · 9 = 54, 54 mod 10 = 4, 2⁴ = 16 leaves **5**."
+  ],
+  "concept": "With a small modulus the secret exponent is found by trying.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This multiplies the two numbers that travel: 54 mod 11."
+   }
+  ],
+  "blocks": [
+   "ex-dh-eve",
+   "trick-ab"
+  ],
+  "source": "nexora"
+ }
+]

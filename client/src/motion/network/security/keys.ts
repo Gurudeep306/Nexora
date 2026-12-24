@@ -57,10 +57,10 @@ function pairSteps(N: number): Lesson {
     nodes: at.map((p, i) => ({ id: `p${i}`, part: 'laptop', name: `P${i + 1}`, at: p, tone: i === k - 1 ? 'now' : i < k ? undefined : 'gone' })),
     links: at.flatMap((_, j) => at.slice(0, j).map((_, i) => ({ a: `p${i}`, b: `p${j}`, tone: j === k - 1 ? ('now' as const) : j < k ? ('seen' as const) : ('gone' as const), ...(j < k ? {} : { state: 'wireless' as const }) }))),
   })
-  const sum = (k: number) => Array.from({ length: k - 1 }, (_, i) => i + 1).join(' + ')
+  const sum = (k: number) => (k > 5 ? String.raw`1 + 2 + \cdots + ${k - 1}` : Array.from({ length: k - 1 }, (_, i) => i + 1).join(' + '))
   n.step('One person', 'Nobody to talk to, no key.', [map(1), formula([{ id: 'k', tex: String.raw`\text{keys} = 0` }])])
   for (let k = 2; k <= N; k++) n.step(`Person ${k} joins`, `P${k} needs a key of its own with each of the ${k - 1} before. A shared one would let the others read along.`, [map(k), formula([{ id: 'k', tex: String.raw`\text{keys} = ${k > 2 ? `${sum(k - 1)} + ` : ''}\now{${k - 1}}${k > 2 ? ` = ${pairKeys(k)}` : ''}` }])])
-  n.step('The rule behind it', `Each of the ${N} has ${N - 1} keys. This counts every key twice, once at each end. So divide by 2.`, [map(N + 1), formula([{ id: 'k', tex: String.raw`\text{secret keys} = \frac{n(n-1)}{\now{2}} = \frac{${N} \cdot ${N - 1}}{2} = ${pairKeys(N)}` }])])
+  n.step('The rule behind it', `Each of the ${N} has ${N - 1} keys. This counts every key twice, once at each end. So divide by 2.`, [map(N + 1), formula([{ id: 'k', tex: String.raw`\text{secret keys} = \frac{n(n-1)}{\now{2}}` }, { id: 'v', tex: String.raw`= \frac{${N} \cdot ${N - 1}}{2} = ${pairKeys(N)}` }])])
   n.step('With key pairs', 'With public key cryptography everybody has one pair and publishes one half of it. All the others use the same public key.', [map(N + 1), formula([{ id: 'k', tex: String.raw`\text{secret keys} = \frac{n(n-1)}{2} = ${pairKeys(N)}` }, { id: 'p', tex: String.raw`\text{public and private} = \now{2n} = ${2 * N}` }])], { result: `${pairKeys(N)} against ${2 * N}` })
   return n.done()
 }
@@ -104,10 +104,11 @@ function factorSteps(N: number, phi: number): Lesson {
     n.step(title, why, [formula([...lines, { id, tex }])], result ? { result } : {})
     lines.push({ id, tex: plain })
   }
-  step('Multiply φ out', 'The two unknown primes appear as product and as sum. The product is n, and n is known.', 'a', String.raw`\varphi = (p-1)(q-1) = \now{pq} - (p+q) + 1`, String.raw`\varphi = n - (p+q) + 1`)
-  step('So the sum is known', 'Solve for p + q.', 'b', String.raw`p + q = n - \varphi + 1 = ${N} - ${phi} + 1 = \now{${x.sum}}`, String.raw`p + q = ${x.sum}`)
+  step('Multiply φ out', 'φ is (p − 1)(q − 1). The two unknown primes appear as product and as sum. The product is n, and n is known.', 'a', String.raw`\varphi = \now{pq} - (p+q) + 1`, String.raw`\varphi = n - (p+q) + 1`)
+  step('So the sum is known', 'Solve for p + q: n − φ + 1.', 'b', String.raw`p + q = ${N} - ${phi} + 1 = \now{${x.sum}}`, String.raw`p + q = ${x.sum}`)
   step('Sum and product give the difference', '(p − q)² = (p + q)² − 4pq. Everything on the right is known.', 'c', String.raw`(p-q)^2 = ${x.sum}^2 - 4 \cdot ${N} = \now{${x.square}}`, String.raw`p - q = \sqrt{${x.square}} = ${x.root}`)
-  step('Half the sum, half the difference', 'Sum plus difference is 2p, sum minus difference is 2q.', 'd', String.raw`p = \tfrac{${x.sum} + ${x.root}}{2} = \now{${x.p}},\quad q = \tfrac{${x.sum} - ${x.root}}{2} = ${x.q}`, '', `${x.p} and ${x.q}`)
+  step('Half the sum, half the difference', 'Sum plus difference is 2p, sum minus difference is 2q.', 'd', String.raw`p = \tfrac{${x.sum} + ${x.root}}{2} = \now{${x.p}}`, String.raw`p = ${x.p}`)
+  step('And the other one', `Check it: ${x.p} · ${x.q} = ${N}.`, 'e', String.raw`q = \tfrac{${x.sum} - ${x.root}}{2} = \now{${x.q}}`, '', `${x.p} and ${x.q}`)
   return n.done()
 }
 

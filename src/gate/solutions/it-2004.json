@@ -1375,7 +1375,8 @@
       "pitfalls": [
         "Mixing up the signing direction (sender's private key) with the secrecy direction (receiver's public key)."
       ],
-      "verification": "Secrecy requires that only the receiver can decrypt; only the receiver's private key is secret to him, so encryption must use the matching public key."
+      "verification": "Secrecy requires that only the receiver can decrypt; only the receiver's private key is secret to him, so encryption must use the matching public key.",
+      "shortcut": "Only the receiver may read. So the opening key is the receiver's private key, and the locking key is its partner, the receiver's public key: A.\n\n- **Works when:** the message must stay secret.\n- **Fails when:** the message must prove its sender. Then the sender's private key locks it."
     },
     "it-2004-it-26": {
       "approach": "Count the zero bits in the mask to get the host bits $h$; usable hosts $=2^h-2$.",

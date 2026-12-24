@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/tls",
+ "title": "What happens before the lock closes",
+ "hint": "Compare with TLS 1.2.",
+ "data": {}
+}

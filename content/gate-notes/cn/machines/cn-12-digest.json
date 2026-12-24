@@ -1,0 +1,33 @@
+{
+ "kind": "network",
+ "view": "security/digest",
+ "title": "Messages fall into few values",
+ "hint": "Take the other list.",
+ "data": {
+  "lists": [
+   {
+    "name": "Six wishes",
+    "texts": [
+     "Hi",
+     "Pay 10",
+     "See you",
+     "Exam at 9",
+     "OK",
+     "Pay 100",
+     "Good night",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "name": "Same letters",
+    "texts": [
+     "cab",
+     "Pay 12",
+     "Pay 21"
+    ]
+   }
+  ],
+  "values": 8
+ }
+}
