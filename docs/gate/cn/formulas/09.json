@@ -118,5 +118,75 @@
     "lesson": "tcp-loss-and-timer",
     "derive": "fig-timer",
     "example": "ex-timer"
+  },
+  {
+    "id": "usable-window",
+    "name": "Usable window",
+    "tex": "\\text{usable} = \\min(\\text{cwnd}, \\text{rwnd}) - (\\text{LastByteSent} - \\text{LastByteAcked})",
+    "when": "at any moment; a negative result means 0",
+    "wrong": "min(cwnd, rwnd): forgets what is already on the way",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-usable",
+    "example": "ex-usable"
+  },
+  {
+    "id": "receive-window",
+    "name": "Advertised window",
+    "tex": "\\text{rwnd} = \\text{buffer} - (\\text{LastByteRcvd} - \\text{LastByteRead})",
+    "when": "bytes behind a hole are not counted in LastByteRcvd here",
+    "wrong": "buffer size: true only while the buffer is empty",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-reader",
+    "example": "ex-rwnd"
+  },
+  {
+    "id": "window-throughput",
+    "name": "Throughput of a window",
+    "tex": "\\text{throughput} = \\min\\left(R,\\ \\dfrac{W}{\\text{RTT}}\\right)",
+    "when": "no losses, W in bits",
+    "wrong": "W / Tp: the ACK needs a whole round trip",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-pipe",
+    "example": "ex-scale"
+  },
+  {
+    "id": "window-needed",
+    "name": "Window that fills the link",
+    "tex": "W = \\dfrac{R \\cdot \\text{RTT}}{8}",
+    "when": "W in bytes, R in bits per second",
+    "wrong": "R · RTT bytes: forgets the 8",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-scale",
+    "example": "ex-scale"
+  },
+  {
+    "id": "window-scale",
+    "name": "Largest scaled window",
+    "tex": "W_{\\max} = 65535 \\times 2^{s}",
+    "when": "shift s from 0 to 14, agreed in the SYNs",
+    "wrong": "65535 × 2^16: the shift is limited to 14",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-scale",
+    "example": "ex-scale"
+  },
+  {
+    "id": "wrap-time",
+    "name": "Time for one lap of the numbers",
+    "tex": "T_{\\text{wrap}} = \\dfrac{8 \\cdot 2^{n}}{R}",
+    "when": "every byte has a number of n bits, and the link is always busy",
+    "wrong": "2^n / R: bytes divided by bits per second",
+    "lesson": "sequence-wraparound",
+    "derive": "fig-lap",
+    "example": "ex-lap"
+  },
+  {
+    "id": "wrap-bits",
+    "name": "Bits for the sequence number",
+    "tex": "2^{n} \\ge \\dfrac{R \\cdot T}{8}",
+    "when": "T is the lifetime of a segment",
+    "wrong": "with the RTT in place of T: that is the window",
+    "lesson": "sequence-wraparound",
+    "derive": "fig-bits",
+    "example": "ex-bits"
   }
 ]

@@ -3254,7 +3254,8 @@
         "Forgetting to convert the 65535-byte window to bits (or the bandwidth to bytes).",
         "Taking the maximum shift as 16."
       ],
-      "verification": "$65535 \\times 8 = 524280$ bits and $524280 / 1048560 = 0.5$ s exactly."
+      "verification": "$65535 \\times 8 = 524280$ bits and $524280 / 1048560 = 0.5$ s exactly.",
+      "shortcut": "65535 bytes are 524 280 bits, and 1048560 is exactly twice that. So one window lasts half a second: α = 500. The largest shift is 14, which gives β = 65535 × 2¹⁴.\n\n- **Works when:** the window is the full 16-bit field.\n- **Fails when:** you divide bytes by bits per second. That gives 63 ms, the trap in A and B."
     },
     "cse-2015-2-cs-35": {
       "approach": "Solve the grammar's set equations bottom-up with Arden's theorem ($X = AX + B \\Rightarrow X = A^*B$): substitute $X_2$ into $X_1$, solve $X_1$, then prefix the 1 for $X_0$.",

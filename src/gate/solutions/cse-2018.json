@@ -2003,7 +2003,8 @@
         "Forgetting that sequence numbers count bytes, not bits (that gives 4.29 s).",
         "The starting value 1234 does not matter; only the size of the space does."
       ],
-      "verification": "$1\\text{ Gbps} = 125$ MB/s and $4.295\\times10^9 / 1.25\\times10^8 = 34.36$."
+      "verification": "$1\\text{ Gbps} = 125$ MB/s and $4.295\\times10^9 / 1.25\\times10^8 = 34.36$.",
+      "shortcut": "32 bits last 34.4 s at 1 Gbps. The start 1234 does not matter, because one full lap is always 2³² bytes. Answer: 34.\n\n- **Works when:** the field has 32 bits and numbers bytes. For other speeds divide by the speed in Gbps.\n- **Fails when:** the numbers count packets. Then multiply by the packet size."
     },
     "cse-2018-cs-26": {
       "approach": "P is 2×2 (eigenvectors are 2-vectors). Two distinct eigenvalues would give two independent eigenvectors, so the eigenvalue must be repeated and its eigenspace is 1-dimensional. That makes P defective, so it is not diagonalizable. Nothing forces the eigenvalue to be 0.",

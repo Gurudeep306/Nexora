@@ -4323,7 +4323,8 @@
       "pitfalls": [
         "The 32-bit clock wraps only every $2^{32}$ ms $\\approx 49.7$ days, far longer than 64 s, so the clock itself is not the constraint."
       ],
-      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$."
+      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$.",
+      "shortcut": "One new number per lifetime: 1/64 = 0.0156 per second, closest to 0.015. The clock rate of 1000 per second is not needed.\n\n- **Works when:** the minimum rate is asked.\n- **Fails when:** the maximum rate is asked. Then the clock is the limit: 1000 per second."
     },
     "cse-2009-cs-48": {
       "approach": "An error pattern $E(x)$ goes undetected only if $G(x)$ divides $E(x)$. If $(1+x) \\mid G(x)$, then $G(1)=0$; an odd number of errors gives $E(1)=1 \\ne 0$, so $G$ can never divide $E$.",

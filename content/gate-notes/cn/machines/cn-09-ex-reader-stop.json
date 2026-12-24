@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "tcp/reader",
+  "title": "The program does not read",
+  "data": {
+    "read": 0,
+    "wake": 1,
+    "rounds": 4,
+    "fixed": true
+  }
+}
