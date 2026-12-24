@@ -42,7 +42,7 @@ for (const name of names)  // @after
 `,
     'pl-map-get': prog`
 // the key picks a bucket  @start,hash
-// then === inside it      @equal
+// then === inside it      @equal,found
 if (m.has(key)) {
   console.log("yes");
 } else {
@@ -370,7 +370,7 @@ console.log(seen.size);
     'ms-cnt-walk': { prompt: 'A `Map` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', answer: 0, miss: ['', 'That is the alphabet. Nobody has sorted the keys.', 'The language promises an order here.'], explain: 'A Map keeps the order in which keys came first.' },
     'ms-cnt-more': { options: ['count.set(w, count.get(w) + 1)', 'count.set(w, (count.get(w) ?? 0) + 1)', 'count[w]++'], answer: 1, miss: ['The first time that is undefined + 1, and that is NaN.', '', 'That hangs something on the object, outside the map.'], explain: '`?? 0` puts in a 0 when the key is not there yet.' },
     'ms-ord-way': { options: ['m.sort()', '[...m.keys()]', '[...m.keys()].sort()'], answer: 2, miss: ['Only an array has sort. A Map has not.', 'That is the order in which the keys were added.', ''], explain: 'Take the keys out into an array, and sort that.' },
-    'ms-key-twice': { code: 'const s = new Set([[1, 2], [1, 2]]);\nconsole.log(s.size);', answer: 2, explain: 'The arrays look the same but are two objects, and a Set asks whether it is the very same one. Make a text of the pair: `1,2`.' },
+    'ms-key-twice': { code: 'const s = new Set();\ns.add([1, 2]);\ns.add([1, 2]);\nconsole.log(s.size);', answer: 2, explain: 'The arrays look the same but are two objects, and a Set asks whether it is the very same one. Make a text of the pair: `1,2`.' },
   },
 }
 export default pack

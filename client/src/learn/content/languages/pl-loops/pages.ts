@@ -10,8 +10,37 @@ const whileLoop: Page = {
   title: 'Again, until it is false',
   summary: 'A loop asks a question. While the answer is yes, it goes round again.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why loops exist',
+      scene: 'You have 1 rupee, and it doubles every day. On which day will you have 1000? You can’t say beforehand. You go day by day and look.',
+      before: 'Without repeating, a program for ten days holds the same lines ten times.',
+      trouble: 'One change means ten changes. And here you don’t even know how many days to write.',
+      idea: 'Write the work **once**. Ask a yes-or-no question before each round, and go round again while the answer is yes.',
+      like: [
+        ['question', 'Still less than 1000?', 'the **test**'],
+        ['calendar', 'Count one more day', 'the **body**'],
+        ['coins', 'The money doubles', 'the **update**'],
+      ],
+      terms: [
+        ['Pass', 'One time round the loop.'],
+        ['Condition', 'A question whose answer is only true or false, such as `n > 0`.'],
+        ['Test', 'Asking the condition, before every pass.'],
+        ['Update', 'The line that changes what the next test sees.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-ring', caption: 'Test, body, update, and back to the test.' },
     { t: 'syntax', id: 'while', title: 'The parts of a while loop' },
+    {
+      t: 'recipe',
+      title: 'How to build one, and why each step is there',
+      steps: [
+        ['Set the starting value before the loop.', 'The first test needs something to look at.'],
+        ['Write the test: what must be true to go round again?', 'It is asked before every pass, so a loop may run zero times.'],
+        ['Write the body: the work of one pass.', 'It is written once and runs on every pass.'],
+        ['Update the value the test looks at.', 'If it never changes, the answer stays yes, and the loop never ends.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'digits',
@@ -24,7 +53,43 @@ const whileLoop: Page = {
         why: 'n goes 4721, 472, 47, 4, then 0. Four passes, one for each digit.', miss: ['n is 4 after three passes, and 4 is still above 0.', '', 'That counts the last test too, but it says no: the body does not run.', 'Each pass drops a digit, so n does reach 0.'],
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Count the digits of 4721 by dropping the last digit until nothing is left.',
+      lab: 'digits',
+      rows: [
+        { do: 'Read the number. No digit is counted yet.', now: { n: '4721', digits: '0' } },
+        { do: '4721 is above 0, so go in. Count one, then drop the 1.', now: { n: '472', digits: '1' } },
+        { do: '472 is above 0. Count one, drop the 2.', now: { n: '47', digits: '2' } },
+        { do: '47 is above 0. Count one, drop the 7.', now: { n: '4', digits: '3' } },
+        { do: '4 is above 0 too. Count one, and nothing is left of n.', now: { n: '0', digits: '4' } },
+        { do: '0 is not above 0. Leave the loop and print the count.', now: { n: '0', digits: '4' }, out: 'digits: 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Asking until the answer is right', 'On Linux, `sudo` asks for your password again after a wrong one. By default you get three tries in all.'],
+        ['Reading until the end', 'A program reads a file line by line and can’t know how many lines will come.'],
+        ['Going on until a value is reached', 'The rupee that doubles until it is 1000. You write that loop yourself, further down.'],
+      ],
+      avoid: ['You know the number of passes, or you have a list to walk. A `for` loop, on the next pages, says that more clearly.'],
+    },
     { t: 'breakit', id: 'no-update', title: 'Count down from 3', say: 'It should print 3, 2, 1, then `go!`.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking the loop leaves in the middle of the body.', 'A line you expected to be skipped runs once more.', 'The test is asked once per pass. The rest of the body still runs.'],
+        ['Setting the start inside the loop.', 'It never ends: each pass begins again from the start.', 'Set it once, above the loop.'],
+      ],
+      points: [
+        'Test, body, update, and back to the test.',
+        'The test comes first, so the body may run zero times.',
+        'Something in the body must move towards a no.',
+        'The last test says no: always one test more than passes.',
+      ],
+    },
     { t: 'arrange', id: 'halves', title: 'Keep halving', goal: 'Start at 100. Print it, halve it, and stop when nothing is left.' },
     {
       t: 'make',
@@ -84,8 +149,42 @@ const forLoop: Page = {
   title: 'Counting with for',
   summary: 'Start, test and step, together on one line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When you know how many',
+      scene: 'A food stall wants a price card for 1, 2, 3, 4 and 5 plates. You know the first line, the last line, and that each line adds one plate.',
+      before: 'With `while`, the start stands above the loop, the test on top, and the step at the bottom.',
+      trouble: 'Three places to look at. Forget the step at the bottom, and the loop never ends.',
+      idea: 'A counting loop needs a start, a test and a step. `for` keeps them **together on one line**, so none can be forgotten.',
+      like: [
+        ['flag', 'Begin with 1 plate', 'the **start**'],
+        ['question', 'Still 5 plates or fewer?', 'the **test**'],
+        ['plus', 'One plate more', 'the **step**'],
+      ],
+      terms: [
+        ['Counter', 'The variable that counts the passes, often called `i`.'],
+        ['Range', 'All the numbers from a start up to an end. The end is often left out.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-for', caption: 'Always one question more than passes. Try 0.' },
     { t: 'syntax', id: 'for', title: 'The parts of a for loop' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Say how many passes you want.', 'That number decides the end, so say it before you type.'],
+        ['Choose the first number.', 'Start at 0 for places in a list, and at 1 when people read the numbers.'],
+        ['Choose the end, and check whether it is included.', 'One number too few or too many is the usual fault of a counting loop.'],
+        ['Use the counter in the body.', 'It has a new value on every pass, so the same line gives a new result.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'A shorter run, step by step',
+      goal: 'The same loop with n = 2. Count the questions, then the passes.',
+      algo: 'pl-loop-for',
+      input: { n: '2' },
+    },
     {
       t: 'lab',
       id: 'evens',
@@ -97,7 +196,29 @@ const forLoop: Page = {
         why: 'It starts at 0 and stops before 10. The end is not included.', miss: ['', '10 is the end, and the end is left out.', 'The start is 0, and 0 is printed.', 'That goes up by one; this loop goes up by two.'],
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Doing something a fixed number of times', '`ping -c 5` sends five packets to a computer, then stops.'],
+        ['Working with places', 'Seat 1, seat 2, seat 3: the counter is the seat number.'],
+        ['Taking every second or every tenth', 'Change the step, and the loop skips the rest.'],
+      ],
+      avoid: ['You can’t say how many passes beforehand: use `while`.', 'You want the items of a list and not their places: the next page has a loop for that.'],
+    },
     { t: 'breakit', id: 'off-by-one', title: 'Add 1 to 5', say: 'It should print 15.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the counter to reach the end that was left out.', 'The last line of output is missing.', 'From 0 up to 5, with 5 left out, the last number is 4. Move the end by one.'],
+        ['Changing the counter inside the body too.', { any: 'Numbers are skipped.', python: 'Nothing changes: the next pass takes the next number of the range anyway.', rust: 'The compiler refuses: `i` can’t be changed.' }, 'Leave the counter to the loop.'],
+      ],
+      points: [
+        'Start, test and step stand on one line.',
+        'From 0 up to n, with n left out, is exactly n passes.',
+        { any: 'Counting down needs a smaller end and a step of −1.', rust: 'Counting down: write the range upwards and add `.rev()`.' },
+        'Known count: `for`. Unknown count: `while`.',
+      ],
+    },
     { t: 'arrange', id: 'countdown', title: 'Countdown', goal: 'Print 5, 4, 3, 2, 1, then `go!`.' },
     {
       t: 'make',
@@ -165,9 +286,44 @@ const forEach: Page = {
   title: 'One item at a time',
   summary: 'When you want the items, not the counting.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When you want the items',
+      scene: 'How many students passed? A teacher takes the top sheet of the pile, looks at the marks, then takes the next, until none is left.',
+      before: 'You could count the positions 0, 1, 2 and fetch the item at each one yourself.',
+      trouble: 'Count one too few, and the last student is missed. One too many, and you ask for a sheet that isn’t there.',
+      idea: {
+        any: 'Let the loop fetch. On every pass it puts the **next item** in your variable, and it stops by itself after the last one.',
+        c: 'Think in items, not in numbers. C has no loop that fetches, so count the positions and take the **item** out first.',
+      },
+      like: [
+        ['pages', 'The pile of sheets', 'the **list**'],
+        ['page', 'The sheet in your hand', 'the **variable** of the loop'],
+        ['tick', 'Looking at its marks', 'the **body**'],
+      ],
+      but: 'A pile gets smaller. The list stays whole: the loop only looks.',
+      terms: [
+        ['List', 'Many values kept in order under one name.'],
+        ['Item', 'One of those values.'],
+        ['Position', 'The place of an item. The first position is 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-each', caption: 'Each pass hands you the next item.' },
     { t: 'syntax', id: 'list', title: 'A list, in one breath' },
     { t: 'syntax', id: 'each', title: 'The parts of the loop' },
+    {
+      t: 'recipe',
+      title: 'How to walk a list, and why',
+      steps: [
+        ['Before the loop, set up what you collect: a total, a count.', 'It must stay from pass to pass, so it can’t be made anew inside.'],
+        ['Name the variable after one item: `m` or `mark`.', 'It holds the item itself, not its position.'],
+        [
+          { any: 'In the body, use that one item.', c: 'Take the item out on the first line of the body: `int m = marks[i];`.' },
+          { any: 'The next pass brings the next item, so you never touch a position.', c: 'The lines below then read as if the loop had handed it over.' },
+        ],
+        ['Use the result after the loop.', 'Only then has every item been seen.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'passed',
@@ -179,7 +335,43 @@ const forEach: Page = {
         why: '72, 90 and 58 pass. The loop looks at 35 too, but does not count it.', miss: ['58 is above 40 too.', '', '35 is below 40, so it is looked at but not counted.'],
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Count the marks of 40 or more in 72, 35, 90 and 58.',
+      lab: 'passed',
+      rows: [
+        { do: 'Nobody has passed yet.', now: { passed: '0' } },
+        { do: '72 is at least 40: count it.', now: { passed: '1' } },
+        { do: '35 is not. The count stays.', now: { passed: '1' } },
+        { do: '90 is: count it.', now: { passed: '2' } },
+        { do: '58 is: count it.', now: { passed: '3' } },
+        { do: 'Every item has been seen. Leave the loop and print.', now: { passed: '3' }, out: 'passed 3 of 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Totals and counts', '`wc` counts the lines of every file you name, and adds them up.'],
+        ['Doing the same to every item', 'Send each customer a message, print each name.'],
+        ['Looking for something', 'Walk until you find it. The next page shows how to stop early.'],
+      ],
+      avoid: ['You need the position, two neighbours, or only every second item: count with `for`.', 'There is no list, only a question: use `while`.'],
+    },
     { t: 'breakit', id: 'position', title: 'Show the marks', say: 'It should print 72, 35 and 90.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Setting the total to 0 inside the loop.', 'The answer is only the last item.', 'Set it once, above the loop.'],
+        ['Printing the result inside the loop.', 'One line for every item, instead of one answer.', 'Print after the loop, when every item has been seen.'],
+      ],
+      points: [
+        { any: 'The loop hands you the item, not its position.', c: 'The loop counts positions. The first line of the body turns the position into the item.' },
+        { any: 'It stops by itself after the last item.', c: 'C never checks where the list ends. The count of items has to be right.' },
+        'An empty list means zero passes, and no error.',
+        'What must last from pass to pass is made before the loop.',
+      ],
+    },
     { t: 'arrange', id: 'total', title: 'Add them all', goal: 'Print the total of 72, 35, 90 and 58.' },
     {
       t: 'make',
@@ -220,8 +412,38 @@ const breakContinue: Page = {
   title: 'Leaving early, skipping one',
   summary: 'break leaves the loop. continue leaves only this pass.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When a pass should not go to the end',
+      scene: 'Which drawer holds your key? An empty drawer: go on to the next at once. The key: stop, and leave the others shut.',
+      before: 'Without a way out, the loop opens every drawer, even after the right one.',
+      trouble: 'The passes after it are wasted. Or you keep an extra true-or-false variable, and test it on every pass.',
+      idea: '`continue` drops the rest of **this pass**. `break` drops the rest of **the whole loop**.',
+      like: [
+        ['skip', 'An empty drawer: on to the next', '`continue`'],
+        ['key', 'Found it: stop looking', '`break`'],
+        ['box', 'Drawers never opened', 'items the loop never sees'],
+      ],
+    },
     { t: 'viz', algo: 'pl-loop-jump', caption: 'A 0 is skipped. A negative number ends the loop.' },
     { t: 'syntax', id: 'jumps', title: 'Two small words' },
+    {
+      t: 'recipe',
+      title: 'How to leave early, and why this order',
+      steps: [
+        ['Take the next item.', 'Every decision is about this one item.'],
+        ['First, `continue` for an item that doesn’t count.', 'The lines below then see only good items, with no deeper `if`.'],
+        ['Then `break` when there is nothing more to learn.', 'The passes that are left can’t change the answer.'],
+        ['Then the work for every good item.', 'Does the item that stops you count too? Do its work just before `break`: the lines below never see it.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another list, step by step',
+      goal: 'The values are 6, 0, −1 and 9. Zeros are skipped, and a negative number ends the loop.',
+      algo: 'pl-loop-jump',
+      input: { a: '6 0 -1 9' },
+    },
     {
       t: 'lab',
       id: 'skip-stop',
@@ -233,8 +455,30 @@ const breakContinue: Page = {
         why: '4 + 7. The 0 is skipped, and −2 ends the loop before 5 is seen.', miss: ['That adds the 5, but the loop has ended by then.', 'That is the sum of all five: nothing skipped, nothing ended.', '', '−2 is never added: break comes before the add.'],
       },
     },
-    { t: 'breakit', id: 'skipped-update', title: 'All but 2', say: 'It should print 0, 1, 3 and 4.' },
     { t: 'viz', algo: 'pl-loop-grid', caption: 'A loop inside a loop. break ends only the inner one.' },
+    {
+      t: 'use',
+      good: [
+        ['`break`: searching', '`grep -m 1` stops reading a file at the first line that matches.'],
+        ['`break`: a stop signal', 'A menu asks for a choice until someone types `quit`.'],
+        ['`continue`: bad data', 'Git passes over the empty lines in a `.gitignore` file and reads the rest.'],
+      ],
+      avoid: ['The rule for stopping is simple: put it in the test of a `while`, where readers look first.', 'A loop with many ways out is hard to follow. Put the search in a function that returns.'],
+    },
+    { t: 'breakit', id: 'skipped-update', title: 'All but 2', say: 'It should print 0, 1, 3 and 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting `break` to leave every loop around it.', 'The outer loop goes on and finds more.', 'It leaves only the nearest loop. “Go deeper” below shows how to leave two.'],
+        ['Doing the work first and checking for the skip afterwards.', 'Items you meant to skip are in the total.', 'Check first, then work.'],
+      ],
+      points: [
+        '`continue`: on to the next pass.',
+        '`break`: out of the nearest loop.',
+        'Neither one looks at the lines below it.',
+        'After a search, ask whether the loop found anything or simply ran out.',
+      ],
+    },
     { t: 'arrange', id: 'search', title: 'Stop when you find it', goal: 'Find the first number above 5 in 3, 8, 5, 9. Print it, then look no further.' },
     {
       t: 'make',
@@ -293,8 +537,39 @@ const invariants: Page = {
   title: 'Is the loop right?',
   summary: 'Find one sentence that is true after every pass.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How to know that a loop is right',
+      scene: 'Who is the tallest in the queue? Walk along it and remember only the tallest **so far**. At the end, that is the tallest of all.',
+      before: 'You could try the loop on two or three lists and see that the answers are right.',
+      trouble: 'The next list may still be wrong: one with only negative numbers, or with one item. You can’t try them all.',
+      idea: 'Find one sentence that is true at the start, and that every pass keeps true. Then it is true at the end.',
+      like: [
+        ['people', 'The queue', 'the **list**'],
+        ['person', 'The tallest you remember', '`best`'],
+        ['swap', 'Someone taller: remember them instead', 'the **update** of `best`'],
+      ],
+      terms: [['So far', 'Among the items the loop has already seen.']],
+    },
     { t: 'viz', algo: 'pl-loop-max', caption: 'After every pass: **best is the largest so far**. At the end, "so far" is everything.' },
     { t: 'syntax', id: 'largest', title: 'Where the sentence becomes true' },
+    {
+      t: 'recipe',
+      title: 'How to check a loop with one sentence',
+      steps: [
+        ['Say what your variable means: best is the largest so far.', 'A name with a clear meaning can be checked. One without can’t.'],
+        ['Make it true before the first pass.', 'Take the first item. It is the largest of the one item seen.'],
+        ['See that a pass keeps it true.', 'A larger item replaces best. Any other item changes nothing.'],
+        ['Read it once more at the end.', 'Now “so far” means the whole list, and that is the answer.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'All below zero, step by step',
+      goal: 'The largest of −7, −2 and −9. Check the sentence after every pass.',
+      algo: 'pl-loop-max',
+      input: { a: '-7 -2 -9' },
+    },
     {
       t: 'lab',
       id: 'tie',
@@ -306,7 +581,29 @@ const invariants: Page = {
         why: 'With `>` a tie changes nothing, so the first 9 stays. With `>=` a tie moves on to the later 9.', miss: ['', 'It is the other way round: `>` is the one that ignores a tie.', '`>=` also moves when the two are equal.'],
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Largest, smallest, longest, cheapest', 'Keep the best so far and compare each new item with it.'],
+        ['Totals and counts', '“total is the sum so far” is a sentence of the same kind.'],
+        ['Finding faults in famous code', 'In 2015 researchers wrote such a sentence for the sort in Java’s library. It did not always hold: they had found a real bug.'],
+      ],
+      avoid: ['A loop that prints a fixed list needs no proof. Run it and look.'],
+    },
     { t: 'breakit', id: 'from-zero', title: 'The warmest night', say: 'The nights were −8, −3 and −5 degrees. It should print −3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing with one easy list and calling it right.', 'It fails later, on a list you did not try.', 'Try one item, a tie, and the best item at either end.'],
+        ['Forgetting that the list may be empty.', { any: 'An error: there is no first item.', c: 'A meaningless number: C reads past the list without a word.', cpp: 'A meaningless number or a crash: C++ does not check `a[0]`.', js: 'The answer is `undefined`.' }, 'Decide before the loop what the answer is for no items.'],
+      ],
+      points: [
+        'Say what each variable means after a pass.',
+        'True at the start, kept by each pass, so true at the end.',
+        'Start best with a real item, not with a guess.',
+        '`>` keeps the first of two equal items, `>=` the last.',
+      ],
+    },
     { t: 'arrange', id: 'smallest', title: 'The smallest', goal: 'Print the smallest of 31, 12, 74 and 55.' },
     {
       t: 'make',
