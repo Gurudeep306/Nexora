@@ -6,7 +6,7 @@ export const partitionDp: Page = {
   id: 'partition-dp',
   title: 'Partition DP',
   summary: 'Cut a sequence into pieces. The state is a prefix, and the choice is where the last piece begins.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -28,6 +28,15 @@ export const partitionDp: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'dp2-cut-early',
+      caption: 'Each cut makes a real word, and still the reading gets stuck. Twice.',
+    },
+    {
+      t: 'md',
+      md: 'The trouble was going back and forth. Now go through the text once and write down what works.',
+    },
+    {
       t: 'steps',
       title: 'Read "iamin" with the words i, am, in, a',
       items: [
@@ -45,8 +54,28 @@ export const partitionDp: Page = {
       ask: [{ at: 'try', nth: 2, q: 'dp2-q-wb-final' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Why is the first word a bad place to decide?', md: '"a" is a word, but it leaves "min". I only find out later.' },
+        { ask: 'Which piece can I judge safely?', md: 'The last one. If it is a word, I only need to know whether everything before it can be read.' },
+        { ask: 'What must I remember?', md: 'For each front part of the text: can it be read, yes or no? How it was cut does not matter.' },
+        { ask: 'Where can the last word start?', md: 'Try each place. One good place is enough.' },
+        { ask: 'So what is the method?', md: 'Go through the front parts from short to long and choose the last piece. This is **partition DP**.' },
+      ],
+    },
+    {
       t: 'md',
       md: '**Partition DP** asks: where does the **last piece** start? If it is s[i..j − 1], the rest is the prefix of length i, already solved. can[j] = some i with can[i] and s[i..j − 1] a word. Swap "some" for "min" or "count" and the same loop finds the fewest pieces or the number of splits.',
+    },
+    {
+      t: 'steps',
+      title: 'Boards 4, 2, 3 and 3 for two painters, each painting a block in a row',
+      items: [
+        { title: 'The second painter takes one board', md: 'The loads are 9 and 3. The slower one needs 9.' },
+        { title: 'Two boards', md: '6 and 6. The slower one needs 6.' },
+        { title: 'Three boards', md: '4 and 8. The slower one needs 8.' },
+        { title: 'Keep the best worst case', md: '6. We only had to choose where the last block starts.' },
+      ],
     },
     {
       t: 'viz',
@@ -128,6 +157,13 @@ int word_break(const char *s, int maxLen) {
       md: 'Greedy "take the longest word that fits" fails. With the words a, aa and aab, on "aaab" it takes "aa", then "a", and is stuck on "b", while a | aab works.',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'Two readings', ask: 'The words are not, note, book and ebook. In how many ways can you read notebook?', work: ['Last word book: note is left, and it is a word.', 'Last word ebook: not is left, and it is a word.'], answer: '2' },
+        { title: 'Two evenings', ask: 'Chapters have 3, 1, 2 and 4 pages. You read them in order on two evenings. How few pages can the longer evening have?', work: ['Cut after the first chapter: 3 and 7. After two: 4 and 6. After three: 6 and 4.', 'The longer evenings are 7, 6 and 6.'], answer: '6 pages' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Hashtags', md: 'Finding the words inside #incredibleindia.' },
@@ -161,7 +197,7 @@ export const stockStateMachine: Page = {
   id: 'stock-state-machine',
   title: 'State machines: buying and selling',
   summary: 'When the past matters only through a small fact (holding a share or not, trades left), make that fact part of the state.',
-  minutes: 19,
+  minutes: 23,
   blocks: [
     {
       t: 'md',
@@ -206,8 +242,28 @@ export const stockStateMachine: Page = {
       ask: [{ at: 'low', nth: 1, q: 'dp2-q-stock-one' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'What do I need to know tonight about all past days?', md: 'Not which trades I made. Only the money I have, and what I may do tomorrow.' },
+        { ask: 'What decides what I may do tomorrow?', md: 'Whether I hold a share, and whether I sold today and must rest.' },
+        { ask: 'How many situations are there?', md: 'A few. Give each one a name, and draw an arrow for each allowed move.' },
+        { ask: 'What if two histories end in the same situation?', md: 'They have the same future. Keep only the one with more money.' },
+        { ask: 'So what is the method?', md: 'Every day, each situation takes the best arrow that leads into it. This is a **state machine DP**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'Add rules and one number is not enough. With a **cooldown** after each sale, tonight you are in one of three situations: **hold** a share, **just sold**, or **rest** with nothing. Each night\'s three values come from last night\'s along the allowed moves only.',
+    },
+    {
+      t: 'steps',
+      title: 'Prices 1, 4, 2 and 6, with one day of rest after each sale',
+      items: [
+        { title: 'Without the rest', md: 'Buy at 1, sell at 4, buy at 2, sell at 6: 3 + 4 = 7.' },
+        { title: 'With the rest', md: 'After selling at 4, day 3 is a rest day. We cannot buy at 2.' },
+        { title: 'Wait instead', md: 'Hold from 1 to 6: 5. Or trade only 2 to 6: 4.' },
+        { title: 'What changed', md: 'The best plan is now 5. One small rule created a third situation: just sold.' },
+      ],
     },
     {
       t: 'viz',
@@ -295,6 +351,13 @@ export const stockStateMachine: Page = {
       md: 'Update all states from **yesterday\'s** values. Writing hold first and then using the new hold for sold lets you buy and sell on the same day.',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'One trade', ask: 'Prices are 5, 2, 6, 1 and 4. You may buy once and sell once later. What is the most you can earn?', work: ['Keep the lowest price so far: 5, 2, 2, 1, 1.', 'Selling each day would earn 0, 0, 4, 0 and 3.'], answer: '4' },
+        { title: 'A fee per trade', ask: 'Prices are 1, 4, 3 and 6, and every trade costs a fee of 2. What is the best?', work: ['Two trades: 3 − 2 = 1 and 3 − 2 = 1. Together 2.', 'One long trade: 5 − 2 = 3.'], answer: '3, with one trade' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Traffic lights and lifts', md: 'Machines that are always in one situation and move by fixed rules.' },
@@ -328,7 +391,7 @@ export const gameDp: Page = {
   id: 'game-dp',
   title: 'Game DP',
   summary: 'Two players, best play. A position is winning if some move leads to a losing one. Grundy numbers add games together.',
-  minutes: 19,
+  minutes: 23,
   blocks: [
     {
       t: 'md',
@@ -351,6 +414,15 @@ export const gameDp: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'dp2-all-games',
+      caption: 'Draw all the games, then look at the numbers in the circles.',
+    },
+    {
+      t: 'md',
+      md: 'Only five different piles. Judge them from the smallest, one after the other.',
+    },
+    {
       t: 'steps',
       title: 'The smallest piles, by hand (take 1, 3 or 4)',
       items: [
@@ -368,8 +440,29 @@ export const gameDp: Page = {
       ask: [{ at: 'decide', nth: 6, q: 'dp2-q-wl-seven' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Must I follow every game to its end?', md: 'No. A pile of 1 is the same situation, whoever took what before.' },
+        { ask: 'Which pile can I judge at once?', md: 'The empty one. The player to move cannot move, and loses.' },
+        { ask: 'When is a pile good for me?', md: 'When I can hand over a pile that is bad for the other player.' },
+        { ask: 'When is it bad?', md: 'When every move hands over a good pile. No clever play can change that.' },
+        { ask: 'So what is the method?', md: 'Judge piles from small to large, as winning or losing for the player to move. This is **game DP**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'A position is **winning** if you can move to a position that is losing **for the opponent**. It is **losing** if every move hands them a win (or there is no move). Positions with fewer stones are decided first. Several piles at once need more than W or L: each position gets a **Grundy number**, the smallest value not reached by any move (the **mex**).',
+    },
+    {
+      t: 'steps',
+      title: 'Numbers instead of W and L (take 1, 3 or 4)',
+      items: [
+        { title: 'Pile 0', md: 'No move at all. Give it the number 0.' },
+        { title: 'Pile 1', md: 'It can reach 0. The smallest number it cannot reach is 1.' },
+        { title: 'Pile 2 and pile 3', md: '2 reaches only a pile with number 1, so it gets 0. 3 reaches piles with 0 and 0, so it gets 1.' },
+        { title: 'Pile 4', md: 'It reaches piles 3, 1 and 0, with numbers 1, 1 and 0. The smallest missing number is 2.' },
+        { title: 'Read them', md: '0 means losing. Every other number means winning.' },
+      ],
     },
     {
       t: 'viz',
@@ -464,6 +557,13 @@ long long first_ahead(const long long *a, int n) {
       t: 'callout',
       kind: 'pitfall',
       md: 'Grabbing the bigger end is not optimal: on 8 15 3 7, taking 8 (bigger than 7) lets the opponent take 15. And a position with no moves is **losing**, not neutral.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Take 1 to 4', ask: 'There are 12 matches, and each player takes 1, 2, 3 or 4. Whoever cannot move loses. What is your first move?', work: ['0 is lost. 1 to 4 are won, because you can leave 0.', '5 is lost: every move leaves 1 to 4. In the same way 10 is lost.', 'From 12 you can leave 10.'], answer: 'take 2' },
+        { title: 'Coins at the ends', ask: 'The row is 4, 9, 3. Players take turns taking a coin from either end. By how much does the first player win or lose?', work: ['Take 4: the other takes 9, you get 3. 7 against 9.', 'Take 3: the other takes 9, you get 4. 7 against 9.', 'Both choices uncover the 9.'], answer: 'loses by 2' },
+      ],
     },
     {
       t: 'world',
