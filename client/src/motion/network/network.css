@@ -210,7 +210,7 @@
 .nt text.nt-now-time { font-weight: 600; }
 
 /* a collision */
-.nt-hatch { fill: url(#nt-hatch); stroke: var(--err); stroke-width: 1.25px; }
+.nt-hatch { fill: var(--nt-hatch); stroke: var(--err); stroke-width: 1.25px; }
 .nt-hatch-line { stroke: var(--err); stroke-width: 1.5px; }
 
 /* formulas */

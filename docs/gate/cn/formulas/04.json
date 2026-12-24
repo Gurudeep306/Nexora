@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tdm-rate",
+    "name": "Rate of one host with fixed slots",
+    "tex": "\\frac{L}{N \\left( \\frac{L}{R} + T_p \\right)}",
+    "when": "every host has one slot in a cycle, and a slot holds the burst and one propagation delay",
+    "wrong": "R / N: forgets the time in which the last bit leaves the cable",
+    "lesson": "sharing-a-channel",
+    "derive": "fig-slots",
+    "example": "ex-slots"
+  },
+  {
+    "id": "fdm-frame-time",
+    "name": "Time for a frame in one of N bands",
+    "tex": "\\frac{N \\cdot L}{R}",
+    "when": "the bands are equal and guard bands are ignored",
+    "wrong": "L / R: a lone host does not get the bands of the others",
+    "lesson": "sharing-a-channel",
+    "derive": "fig-bands",
+    "example": "ex-bands"
+  },
+  {
+    "id": "cdma-decode",
+    "name": "The bit of one sender out of the sum",
+    "tex": "\\text{bit} = \\frac{1}{m} \\sum_{i=1}^{m} s_i \\cdot c_i",
+    "when": "the patterns are orthogonal and all chips start together",
+    "wrong": "reading 0 as the bit 0: 0 means that the host was silent",
+    "lesson": "sharing-a-channel",
+    "derive": "fig-codes",
+    "example": "ex-codes"
+  }
+]

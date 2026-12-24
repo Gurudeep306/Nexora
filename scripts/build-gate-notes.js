@@ -794,8 +794,8 @@ async function build(opts = {}) {
   };
 
   for (const s of subjects) {
-    // While a subject is a draft, a lesson may point at one that is still being written.
-    const missing = s.meta.status === "published" ? report.error : report.warn;
+    // In a build with drafts, a lesson of a draft subject may point at one that is still being written.
+    const missing = o.drafts && s.meta.status !== "published" ? report.warn : report.error;
     for (const l of s.lessons) {
       const { file, fm, c } = l;
       // Links.
