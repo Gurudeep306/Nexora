@@ -360,5 +360,10 @@ int main() {
     undo: { idiom: '`push_back` and `pop_back` make a vector a stack. `std::stack` offers only those two.', starter: '#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n}\n' },
     room: { idiom: 'C++20 has `std::bit_ceil`: the smallest power of two that is not below n.', starter: '#include <iostream>\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    // your code here\n}\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'std::vector<int> a = {3, 1, 4};\nauto b = a;\nb[0] = 99;\nstd::cout << a[0];', answer: 0, miss: ['', 'b has a row of its own. a does not notice the change.', 'Nothing is wrong with the second line. It is allowed.'], explain: 'In C++, `auto b = a` copies every item. For a second name, write `auto &b = a`.' },
+    'ar-bnd-three': { answer: 3, miss: ['The last item is at position 2.', 'That would need a check, and nobody makes one.', 'There is no such value here.', ''], explain: '`a[i]` never checks. `a.at(i)` does, and throws an exception.' },
+    'ar-lst-add': { options: ['xs[xs.size()] = 40', 'xs.push_back(40)', 'xs.push(40)'], answer: 1, miss: ['That writes one place past the end. The vector does not grow.', '', 'A vector has no push. That one belongs to a stack.'], explain: '`push_back` makes room if it must, and then adds.' },
+  },
 }
 export default pack

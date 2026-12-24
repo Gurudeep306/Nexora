@@ -600,7 +600,11 @@ int *make(void) {
 int x = 1;
 
 int f(void) { return x; }
-int g(void) { int x = 2; x++; return f(); }
+int g(void) {
+    int x = 2;
+    x++;
+    return f();
+}
 
 int main(void) {
     printf("%d\n", g());

@@ -101,7 +101,7 @@ export const questions: Question[] = [
     id: 'du-co-iter', topic: T, page: 'collection', kind: 'fill', difficulty: 'medium',
     title: 'The shortest __iter__',
     prompt: 'Playlist keeps its songs in the list `self._songs`. Hand the question on.',
-    code: 'def __iter__(self):\n    return [[0]](self.[[1]])',
+    code: 'def __iter__(self):\n    return [[0]](\n        self.[[1]])',
     lang: 'python',
     blanks: [['iter'], ['_songs']],
     explain: 'Each for loop gets a fresh iterator of the list inside.',

@@ -592,25 +592,37 @@ int main() {
 }` },
     'pa-ref-swap': { answer: 1, explain: 'With `int&` the parameter is the caller\'s own variable under another name.' },
     'pa-sh-after': { code: prog`
-void change(std::vector<int>& xs) { xs[0] = 9; }
+void change(
+    std::vector<int>& xs
+) {
+    xs[0] = 9;
+}
 
 int main() {
-    std::vector<int> nums = {1, 2, 3};
+    std::vector<int> nums =
+        {1, 2, 3};
     change(nums);
     std::cout << nums[0];
 }` },
     'pa-sh-rebind': { explain: 'There is no &, so xs is a copy, and the 9 goes into that one.', code: prog`
-void change(std::vector<int> xs) { xs[0] = 9; }
+void change(
+    std::vector<int> xs
+) {
+    xs[0] = 9;
+}
 
 int main() {
-    std::vector<int> nums = {1, 2, 3};
+    std::vector<int> nums =
+        {1, 2, 3};
     change(nums);
     std::cout << nums[0];
 }` },
     'pa-sh-cpp': { answer: 0, explain: 'A plain vector parameter copies everything. Write & to share, const & to share for reading.' },
     'pa-sh-append': { prompt: 'A function takes `std::vector<int>& xs`. Which of these can the caller notice afterwards? Select all.' },
     'pa-str-out': { code: prog`
-void loud(std::string s) { s += "!"; }
+void loud(std::string s) {
+    s += "!";
+}
 
 int main() {
     std::string word = "ok";

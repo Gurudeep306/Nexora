@@ -189,12 +189,27 @@ export const overload: Algorithm = {
   },
 }
 
+/** A number the way std::cout writes it: six digits, and from a million on (or below 0.0001) with an exponent. */
+const coutNum = (v: number) => {
+  const [digits, exp] = v.toExponential(5).split('e')
+  const e = Number(exp)
+  return v && (e < -4 || e >= 6) ? `${Number(digits)}e${e < 0 ? '-' : '+'}${String(Math.abs(e)).padStart(2, '0')}` : String(Number(v.toPrecision(6)))
+}
+/** And the way Java writes a double: with an exponent from ten million on, or below 0.001. */
+const javaNum = (v: number) => {
+  if (v && (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-3)) {
+    const [digits, exp] = v.toExponential().split('e')
+    return `${digits.includes('.') ? digits : `${digits}.0`}E${Number(exp)}`
+  }
+  return Number.isInteger(v) ? v.toFixed(1) : String(v)
+}
+
 /** What the chosen version gives, printed the way the language prints it. */
 const area = (lang: PlLang, version: number, parts: string[]) => {
   const n = parts.map((p) => (p.startsWith("'") ? p.charCodeAt(1) : parseFloat(p)))
   if (version === 2) {
     const v = 3.14 * n[0] * n[0]
-    return lang === 'cpp' ? String(Number(v.toPrecision(6))) : Number.isInteger(v) ? v.toFixed(1) : String(v)
+    return lang === 'cpp' ? coutNum(v) : javaNum(v)
   }
   return String(Math.imul(n[0], n[version === 1 ? 1 : 0]))
 }

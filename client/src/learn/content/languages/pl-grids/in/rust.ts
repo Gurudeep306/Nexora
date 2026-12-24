@@ -264,5 +264,8 @@ println!("{sum}");             // @after
     reshape: { idiom: '`xs.chunks(width)` hands out the rows one by one.', starter: main('    let mut text = String::new();\n    io::stdin().read_to_string(&mut text).unwrap();\n    let mut xs: Vec<usize> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();\n    let width = xs.remove(0);\n\n    // your code here\n', IO) },
     peak: { idiom: '`for (r, row) in g.iter().enumerate()` gives the number and the row together.', starter: main(`${read}\n    // your code here\n`, IO) },
   },
+  questions: {
+    'gr-mem-lies': { code: 'let g = [[0; 3]; 2];', answer: 0, miss: ['', 'The rows follow each other without a gap.', 'Row 0 comes first, then row 1. The columns are cut up.'], explain: 'Six numbers side by side, row after row. With `Vec<Vec<i32>>`, each row lies on its own.' },
+  },
 }
 export default pack
