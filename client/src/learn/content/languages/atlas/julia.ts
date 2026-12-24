@@ -5,13 +5,14 @@ const julia: AtlasLanguage = {
   version: 'Julia 1.10',
   line: 'Reads like maths, runs close to the speed of C.',
   about: {
-    why: 'Scientists wrote a first version in an easy language and a second one in C, for speed. Julia (2012) wants one version to do both.',
+    why: 'Its makers used many languages, each good at one part of the work and bad at others. In 2012 they wanted one: easy, and as fast as C.',
     use: 'Simulations, optimisation, climate and physics research.',
     not: 'Websites and very short scripts. Code is compiled when it first runs, and Python has far more libraries.',
   },
   docs: [
     { label: 'Julia 1.10 documentation', href: 'https://docs.julialang.org/en/v1.10/' },
     { label: 'Julia style guide', href: 'https://docs.julialang.org/en/v1.10/manual/style-guide/' },
+    { label: 'Where Julia came from', href: 'https://julialang.org/blog/2012/02/why-we-created-julia/' },
   ],
   stops: {
     'pl-arrays': {
@@ -286,13 +287,13 @@ println(total)`,
     push!(list, 4)
 end
 
-function replace(list)
+function restart(list)
     list = [0]
 end
 
 numbers = [1, 2, 3]
 add_item!(numbers)
-replace(numbers)
+restart(numbers)
 println(numbers)
 println(sort(numbers, rev = true))`,
       out: `[1, 2, 3, 4]

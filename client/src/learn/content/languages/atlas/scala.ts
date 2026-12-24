@@ -5,13 +5,14 @@ const scala: AtlasLanguage = {
   version: 'Scala 2.13',
   line: `Functions and objects in one language, on Java's machine.`,
   about: {
-    why: 'Functional languages were elegant, but companies ran on Java. Martin Odersky joined both in 2004, on the same machine Java uses.',
+    why: `Java's rules got in Martin Odersky's way when he added functional ideas to it. Scala (2003) starts fresh, but still uses Java's libraries.`,
     use: 'Large data jobs with Apache Spark, and servers with many users.',
     not: 'Small scripts, or a first language. Compiling takes time, and there is a lot to learn.',
   },
   docs: [
     { label: 'Tour of Scala', href: 'https://docs.scala-lang.org/tour/tour-of-scala.html' },
     { label: 'Scala style guide', href: 'https://docs.scala-lang.org/style/' },
+    { label: 'Where Scala came from', href: 'https://www.artima.com/articles/the-origins-of-scala' },
   ],
   stops: {
     'pl-arrays': {

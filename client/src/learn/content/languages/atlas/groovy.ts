@@ -5,13 +5,14 @@ const groovy: AtlasLanguage = {
   version: 'Groovy 4.0',
   line: 'Java with less to write. Gradle builds and Jenkins pipelines are written in it.',
   about: {
-    why: `Java needed many lines for small jobs. Groovy (2003) runs beside Java code and leaves out what a script doesn't need.`,
+    why: 'Simple jobs took many lines in Java. In 2003 James Strachan wanted a language as light as Ruby, but close to Java.',
     use: 'Gradle build files, Jenkins pipelines, and tests with Spock.',
     not: 'New Android or server projects. Kotlin has mostly taken that place, in Gradle too.',
   },
   docs: [
     { label: 'Groovy documentation', href: 'https://groovy-lang.org/documentation.html' },
     { label: 'Groovy style guide', href: 'https://groovy-lang.org/style-guide.html' },
+    { label: 'Where Groovy came from', href: 'https://hopl4.sigplan.org/details/hopl-4-papers/8/A-history-of-the-Groovy-programming-language' },
   ],
   stops: {
     'pl-arrays': {
@@ -252,21 +253,21 @@ Hello, Asha!
 2 to 9`,
     },
     'pl-scope': {
-      note: `A method can't see the \`def\` variables of the script. A block \`{ }\` can, and it can change them.`,
+      note: `A method can't see the script's \`def\` variables, only those made without \`def\`. A block \`{ }\` sees both.`,
       code: `def total = 10
 shared = 5
 
 def look() {
-    binding.hasVariable('total') ? 'seen' : 'no total here'
+    println shared
+    println binding.hasVariable('total')
 }
 
-println look()
+look()
 [1, 2].each { total += it }
-println total
-println shared`,
-      out: `no total here
-13
-5`,
+println total`,
+      out: `5
+false
+13`,
     },
     'pl-passing': {
       note: 'As in Java: a method gets the same object, and `=` inside only moves its own name.',
@@ -288,7 +289,7 @@ println numbers`,
     'pl-recursion': {
       note: 'An `int` overflows without a word. A `G` at the end makes a number of any size.',
       code: `def factorial(n) {
-    n <= 1 ? n : n * factorial(n - 1)
+    n <= 1 ? 1 : n * factorial(n - 1)
 }
 
 println factorial(5)

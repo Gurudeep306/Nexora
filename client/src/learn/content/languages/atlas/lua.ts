@@ -12,6 +12,7 @@ const lua: AtlasLanguage = {
   docs: [
     { label: 'Lua 5.4 reference manual', href: 'https://www.lua.org/manual/5.4/' },
     { label: 'Programming in Lua', href: 'https://www.lua.org/pil/' },
+    { label: 'Where Lua came from', href: 'https://www.lua.org/history.html' },
   ],
   stops: {
     'pl-arrays': {

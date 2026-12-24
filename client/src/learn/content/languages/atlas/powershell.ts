@@ -5,13 +5,14 @@ const powershell: AtlasLanguage = {
   version: 'PowerShell 7.5',
   line: 'A shell that passes objects along, not text. At home on Windows, runs everywhere.',
   about: {
-    why: 'Many settings of Windows could not be reached by commands that pass text. In 2006 Microsoft made a shell that passes objects.',
+    why: 'Shells passed plain text, so each command had to cut the facts out of it again. Since 2006 PowerShell passes whole objects instead.',
     use: 'Looking after Windows computers, Microsoft 365 and Azure, and automating office work.',
     not: 'Apps, websites or fast programs. It is slow, and made for looking after systems.',
   },
   docs: [
     { label: 'PowerShell documentation', href: 'https://learn.microsoft.com/en-us/powershell/scripting/' },
     { label: 'PowerShell practice and style', href: 'https://poshcode.gitbook.io/powershell-practice-and-style' },
+    { label: 'Where PowerShell came from', href: 'https://mail.jsnover.com/Docs/MonadManifesto.pdf' },
   ],
   stops: {
     'pl-arrays': {

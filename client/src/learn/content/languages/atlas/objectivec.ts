@@ -5,13 +5,14 @@ const objectivec: AtlasLanguage = {
   version: 'Apple Clang 17',
   line: `C with objects that send each other messages. Apple's language before Swift.`,
   about: {
-    why: `In the early 1980s C had no objects. Brad Cox and Tom Love added messages from Smalltalk, and Apple's systems were later built on it.`,
+    why: 'In the early 1980s Brad Cox and Tom Love wanted programmers to get far more done. They added objects in the style of Smalltalk to C.',
     use: `Older iPhone and Mac apps, and parts of Apple's own libraries.`,
     not: `A new app. Swift has been Apple's language for those since 2014. These programs also need a Mac.`,
   },
   docs: [
     { label: 'Programming with Objective-C', href: 'https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/' },
     { label: 'Google Objective-C style guide', href: 'https://google.github.io/styleguide/objcguide.html' },
+    { label: 'Where Objective-C came from', href: 'https://hopl4.sigplan.org/details/hopl-4-papers/18/The-Origins-of-Objective-C-at-PPI-Stepstone-and-its-Evolution-at-NeXT' },
   ],
   stops: {
     'pl-arrays': {
@@ -276,31 +277,32 @@ caught NSRangeException
 checked`,
     },
     'pl-files': {
-      note: 'Strings read and write whole files. `atomically` writes a new file first, so none is left half done.',
+      note: '`atomically` writes a new file first, so none is left half done. Look at the result: `NO` or `nil` means it failed.',
       code: `#import <Foundation/Foundation.h>
 
 int main(void) {
   @autoreleasepool {
     NSString *path = @"notes.txt";
-    [@"first line\\nsecond line" writeToFile:path
-                                 atomically:YES
-                                   encoding:NSUTF8StringEncoding
-                                      error:NULL];
-    NSString *text = [NSString
+    NSError *error = nil;
+    BOOL saved = [@"first line\\nsecond line"
+        writeToFile:path atomically:YES
+           encoding:NSUTF8StringEncoding error:&error];
+    NSString *text = saved ? [NSString
         stringWithContentsOfFile:path
-                        encoding:NSUTF8StringEncoding
-                           error:NULL];
+        encoding:NSUTF8StringEncoding error:&error] : nil;
+    if (!text) {
+      printf("%s\\n", error.localizedDescription.UTF8String);
+      return 1;
+    }
     printf("%s\\n", text.uppercaseString.UTF8String);
-
     NSFileManager *files = [NSFileManager defaultManager];
-    [files removeItemAtPath:path error:NULL];
-    printf("%d\\n", [files fileExistsAtPath:path]);
+    printf("%d\\n", [files removeItemAtPath:path error:&error]);
   }
   return 0;
 }`,
       out: `FIRST LINE
 SECOND LINE
-0`,
+1`,
     },
     'pl-functions': {
       note: 'C functions, and methods whose name is spread between the arguments: `areaWithWidth:height:`.',
@@ -448,30 +450,31 @@ box is gone
 done`,
     },
     'pl-structs': {
-      note: 'A C `struct` for plain values, copied by `=`. A record of objects is a class with properties.',
+      note: 'A C `struct` is for plain values, copied by `=`. A record of objects is a class with a `@property` for each field.',
       code: `#import <Foundation/Foundation.h>
 
-typedef NS_ENUM(NSInteger, Level) {
-  LevelBeginner,
-  LevelExpert
-};
+typedef NS_ENUM(NSInteger, Level) { LevelNew, LevelExpert };
+typedef struct { int x, y; } Point2D;
 
-typedef struct {
-  int x, y;
-} Point2D;
+@interface Student : NSObject
+@property(nonatomic, copy) NSString *name;
+@property(nonatomic) Level level;
+@end
+@implementation Student
+@end
 
 int main(void) {
-  Point2D p = {.x = 1, .y = 2};
-  Point2D q = p;
+  Point2D p = {.x = 1, .y = 2}, q = p;
   q.x = 9;
   printf("%d %d\\n", p.x, q.x);
-
-  Level level = LevelExpert;
-  printf("%ld\\n", (long)level);
+  Student *asha = [[Student alloc] init];
+  asha.name = @"Asha";
+  asha.level = LevelExpert;
+  printf("%s %ld\\n", asha.name.UTF8String, (long)asha.level);
   return 0;
 }`,
       out: `1 9
-1`,
+Asha 1`,
     },
     'pl-modules': {
       note: 'The header `.h` says what there is, the `.m` file does it. Prefixes like `NS` keep names apart.',
@@ -498,7 +501,7 @@ int main(void) {
       out: 'Hello, Asha!',
     },
     'pl-testing': {
-      note: 'XCTest comes with Xcode. `NSCAssert` stops any program when a check is wrong.',
+      note: 'XCTest comes with Xcode. `NSAssert` can be switched off for finished apps, so compare and stop yourself.',
       code: `#import <Foundation/Foundation.h>
 
 static BOOL isLeap(int year) {
@@ -511,7 +514,10 @@ int main(void) {
         @{@2028 : @YES, @1900 : @NO, @2000 : @YES};
     for (NSNumber *year in cases) {
       BOOL expected = [cases[year] boolValue];
-      NSCAssert(isLeap(year.intValue) == expected, @"%@", year);
+      if (isLeap(year.intValue) != expected) {
+        printf("wrong for %d\\n", year.intValue);
+        return 1;
+      }
     }
     printf("%lu tests passed\\n", (unsigned long)cases.count);
   }
@@ -571,7 +577,7 @@ int main(void) {
 1`,
     },
     'pl-first-program': {
-      note: 'All of C works, so does `printf`. `#import` is `#include` that never loads a file twice.',
+      note: 'All of C works, so does `printf`. Apps use `NSLog`, which adds the time. `#import` never loads a file twice.',
       code: `#import <Foundation/Foundation.h>
 
 int main(void) {

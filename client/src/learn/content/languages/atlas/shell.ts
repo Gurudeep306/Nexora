@@ -5,13 +5,14 @@ const shell: AtlasLanguage = {
   version: 'Bash 5.2',
   line: 'The language of the terminal: it starts other programs and connects them.',
   about: {
-    why: 'Typing the same commands every day is slow and goes wrong. A script keeps them in a file and runs them in order.',
+    why: 'Typing the same commands every day is slow and goes wrong. A script keeps them in a file, and that file is a new command.',
     use: 'Installing software, backups, servers, and the steps that build and test a project.',
     not: 'Long scripts, decimals or records. After about a hundred lines, Python is easier to keep correct.',
   },
   docs: [
     { label: 'Bash reference manual', href: 'https://www.gnu.org/software/bash/manual/bash.html' },
     { label: 'ShellCheck wiki', href: 'https://www.shellcheck.net/wiki/' },
+    { label: 'What a shell is', href: 'https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html' },
   ],
   stops: {
     'pl-arrays': {

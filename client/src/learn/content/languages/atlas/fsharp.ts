@@ -5,17 +5,18 @@ const fsharp: AtlasLanguage = {
   version: 'F# 9.0',
   line: `Functions first, on .NET: values that don't change and types you rarely write.`,
   about: {
-    why: 'Don Syme at Microsoft Research brought the ideas of OCaml to .NET, so that functional code could use all its libraries.',
+    why: 'Don Syme at Microsoft Research wanted many more programmers to use typed functional code. In 2002 he brought the ideas of OCaml to .NET.',
     use: 'Finance, data work, and rules that must not be wrong, often beside C# programs.',
     not: 'When you need many examples or a large team. On .NET, most of both use C#.',
   },
   docs: [
     { label: 'F# documentation', href: 'https://learn.microsoft.com/en-us/dotnet/fsharp/' },
     { label: 'F# style guide', href: 'https://learn.microsoft.com/en-us/dotnet/fsharp/style-guide/' },
+    { label: 'Where F# came from', href: 'https://fsharp.org/history/hopl-final/hopl-fsharp.pdf' },
   ],
   stops: {
     'pl-arrays': {
-      note: 'Items are separated by `;`. A list grows at the front with `::`, an array never.',
+      note: '`;` separates items. `::` gives a new list with one more in front. An array keeps its size, but its items can change.',
       code: `let nums = [ 3; 1; 4 ]
 let more = 9 :: nums
 printfn "%A" more
@@ -24,11 +25,13 @@ printfn "%A" (List.tryItem 99 nums)
 
 let array = [| 1..5 |]
 array[0] <- 10
+printfn "%A" array
 printfn "%A" array[1..2]
 printfn "%d" array.Length`,
       out: `[9; 3; 1; 4]
 3 4
 None
+[|10; 2; 3; 4; 5|]
 [|2; 3|]
 5`,
     },
@@ -354,10 +357,12 @@ printfn "%d tests passed" cases.Length`,
     'pl-projects': {
       note: 'An expense list: one pipe from the lines typed in to the sorted totals.',
       code: `let rows =
-    stdin.ReadToEnd().Trim().Split '\\n'
-    |> Array.map (fun line ->
+    Seq.initInfinite (fun _ -> stdin.ReadLine())
+    |> Seq.takeWhile (fun line -> not (isNull line))
+    |> Seq.map (fun line ->
         let parts = line.Split ' '
         parts[0], int parts[1])
+    |> Seq.toArray
 
 rows
 |> Array.groupBy fst

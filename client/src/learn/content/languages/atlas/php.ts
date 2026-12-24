@@ -5,13 +5,14 @@ const php: AtlasLanguage = {
   version: 'PHP 8.3',
   line: 'The language of web servers: it starts, answers one request and forgets.',
   about: {
-    why: 'In 1994 most web pages were fixed files. Rasmus Lerdorf made small tools to put live data into his own page, and they grew into PHP.',
+    why: 'In 1994 Rasmus Lerdorf wrote small tools to count the visits to his online resume. People wanted more, and they grew into PHP.',
     use: 'Websites: WordPress, Wikipedia and a large share of all others.',
     not: 'Programs without a web page, such as games, phone apps or heavy calculation.',
   },
   docs: [
     { label: 'PHP manual', href: 'https://www.php.net/manual/en/' },
     { label: 'PER coding style', href: 'https://www.php-fig.org/per/coding-style/' },
+    { label: 'Where PHP came from', href: 'https://www.php.net/manual/en/history.php.php' },
   ],
   stops: {
     'pl-arrays': {
