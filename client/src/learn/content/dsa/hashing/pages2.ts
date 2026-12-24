@@ -6,7 +6,7 @@ export const frequency: Page = {
   id: 'frequency',
   title: 'Frequency counting',
   summary: 'Count how often each value appears in one pass, then answer questions from the counts: anagrams, first unique, most frequent.',
-  minutes: 13,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -19,6 +19,7 @@ export const frequency: Page = {
       hurts: '60 slips × 59 others is 3,540 comparisons, and most of them repeat work already done. For 1,00,000 slips it is hopeless.',
       idea: 'Do what every classroom does: write the names on the board and add **one tally mark per slip**. After one pass the board can answer every question.',
     },
+    { t: 'viz', algo: 'hash-votes', caption: 'Eleven votes. The slips are read once, and then only the small board is used.' },
     {
       t: 'terms',
       items: [
@@ -48,6 +49,16 @@ export const frequency: Page = {
       t: 'idea',
       md: '**Build a count map in one pass, then answer from it.** Two O(n) passes beat one O(n²) nested loop.',
       points: ['Letters only? An array of 26 counts is the fastest map', 'Compare two counts to test anagrams', 'Keep the original order in a second pass'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: are "listen" and "silent" made of the same letters?',
+      items: [
+        { title: 'Count up', md: 'l, i, s, t, e, n get **+1** each.' },
+        { title: 'Count down', md: 'Walk through "silent" and subtract: s, i, l, e, n, t each go back to **0**.' },
+        { title: 'Read the board', md: 'Every count is 0, so the letters are the same.' },
+        { title: 'If one were wrong', md: 'For "listen" and "silence", n would end at 0, but c at −1, e at −1 and t at +1. Any count that is not 0 says no.' },
+      ],
     },
     {
       t: 'md',
@@ -131,7 +142,7 @@ export const twoSum: Page = {
   id: 'two-sum',
   title: 'The two-sum family',
   summary: 'For each value, look up the partner it needs among the values already seen: pairs, counts of pairs, differences and XORs in one pass.',
-  minutes: 14,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
@@ -144,6 +155,7 @@ export const twoSum: Page = {
       hurts: '9 prices make 36 pairs, which is fine. 1,00,000 prices make about 5 billion.',
       idea: 'Think of finding a shoe. Holding the left one, you do not compare all shoes with each other: you ask for **its partner**. Holding ₹15, the only possible partner is ₹6.',
     },
+    { t: 'viz', algo: 'hash-refund', caption: 'Payments and refunds. For each entry the partner is already known before anyone searches.' },
     {
       t: 'terms',
       items: [
@@ -181,6 +193,16 @@ export const twoSum: Page = {
       t: 'idea',
       md: '**Look for the partner, not the pair.** At each x, ask the map for target − x among the values already seen, then add x.',
       points: ['Look up before you insert: x never pairs with itself', 'Store an index to return positions, a count to count pairs', 'Works for any "x op y = k" you can solve for y'],
+    },
+    {
+      t: 'steps',
+      title: 'One more, where the same number is used twice: 5 3 5 with target 10',
+      items: [
+        { title: 'At 5', md: 'The partner is 5. The map is still empty, so no. Remember **5 → 0**.' },
+        { title: 'At 3', md: 'The partner is 7. Not seen. Remember 3 → 1.' },
+        { title: 'At 5 again', md: 'The partner is 5, seen at index 0. The pair is (0, 2).' },
+        { title: 'Why look first and store second?', md: 'If the first 5 had been stored before looking, it would have found **itself**, and one item would be counted twice.' },
+      ],
     },
     {
       t: 'code',
@@ -284,7 +306,7 @@ export const grouping: Page = {
   id: 'grouping',
   title: 'Grouping by a key',
   summary: 'Design a key that is equal exactly for the things that belong together, then let a map collect each group.',
-  minutes: 14,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
@@ -297,6 +319,7 @@ export const grouping: Page = {
       hurts: '1,00,000 words make about 5 billion comparisons of whole words.',
       idea: 'A post office does not compare letters with each other. Each letter carries a **PIN code** and is dropped into that box. Give every word a code, and equal codes meet by themselves.',
     },
+    { t: 'viz', algo: 'hash-cities', caption: 'Eight forms and three cities. The label is chosen so that every spelling of a city gets the same one.' },
     {
       t: 'terms',
       items: [
@@ -326,6 +349,16 @@ export const grouping: Page = {
       t: 'idea',
       md: '**Same key ⇔ same group.** Design the key, and the map does the grouping in one pass.',
       points: ['Anagrams: sorted letters, or the 26 letter counts', 'Same shape: first-occurrence pattern ("abb" → 0,1,1)', 'Points on a line: the reduced slope'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: group numbers by the sum of their digits: 12, 7, 21, 30, 16',
+      items: [
+        { title: 'Choose the label', md: 'The label of 12 is 1 + 2 = **3**.' },
+        { title: 'Drop them in', md: '12 → 3, 7 → 7, 21 → 3, 30 → 3, 16 → 7.' },
+        { title: 'Read the boxes', md: 'Box 3 holds 12, 21, 30. Box 7 holds 7, 16.' },
+        { title: 'A test for a label', md: 'Members of one group must **always** get the same label, and members of different groups **never** the same one.' },
+      ],
     },
     {
       t: 'code',
@@ -428,7 +461,7 @@ export const pitfalls: Page = {
   id: 'pitfalls',
   title: 'Hashing pitfalls: bad keys and anti-hash tests',
   summary: 'O(1) is an average. Keys that all collide make every operation O(n); know how it happens and how to defend.',
-  minutes: 13,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -441,6 +474,7 @@ export const pitfalls: Page = {
       hurts: 'All 300 are on shelf 0. The rule did not change and the clerk made no mistake, yet the office is **one heap again**, at up to 300 checks per customer.',
       idea: 'The speed rests on one hope: **that keys spread out**. If someone may choose keys to break it, keep the rule secret and pick it at random when the program starts.',
     },
+    { t: 'viz', algo: 'hash-bad-day', caption: 'One rule, two days. The rule never changes, only the numbers that arrive.' },
     {
       t: 'terms',
       items: [
@@ -470,6 +504,16 @@ export const pitfalls: Page = {
       t: 'idea',
       md: 'O(1) is an **average over keys you did not choose**. Keys that all collide make each operation O(n) and n operations O(n²).',
       points: ['Contest judges build such keys on purpose', 'Defend with a randomly seeded hash', 'Or use an ordered map: O(log n) guaranteed'],
+    },
+    {
+      t: 'steps',
+      title: 'One more pitfall: a key that changes after it was stored',
+      items: [
+        { title: 'Store it', md: 'The list [1, 2] is a key. Say its hash sends it to bucket 5.' },
+        { title: 'Change it', md: 'Somebody adds 3 to that same list. Its hash now says bucket 1.' },
+        { title: 'Look for it', md: 'The search opens bucket 1 and finds nothing. The key is still in bucket 5, where nobody will look.' },
+        { title: 'The rule', md: 'Never change a key inside a table. Python does not even accept a list as a key; use a **tuple**.' },
+      ],
     },
     {
       t: 'code',

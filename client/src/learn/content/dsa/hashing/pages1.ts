@@ -93,7 +93,7 @@ export const hashFunctions: Page = {
   id: 'hash-functions',
   title: 'Hash functions',
   summary: 'Turn any key into a bucket number, so a lookup jumps straight to one small place instead of scanning everything.',
-  minutes: 14,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
@@ -106,6 +106,7 @@ export const hashFunctions: Page = {
       hurts: 'Ten-digit roll numbers would need **ten billion cells** to store 50,000 students. Almost all of them would stay empty, and a name has no cell at all.',
       idea: 'Use a small array, and a rule that **squeezes any key into its range**. Division gives one for free: the remainder is always smaller than the number you divide by.',
     },
+    { t: 'viz', algo: 'hash-servers', caption: 'A web shop with four servers. Watch how a returning visitor is found although nobody wrote anything down.' },
     {
       t: 'terms',
       items: [
@@ -140,6 +141,16 @@ Two keys in one bucket is a **collision**. Collisions cannot be avoided (more ke
       t: 'idea',
       md: 'A hash function sends every key to one bucket, **so a lookup checks one bucket, not the whole collection**.',
       points: ['Same key → always the same bucket', 'Different keys may collide', 'Good functions spread keys evenly'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: a key that is a word, "cab", in 7 buckets',
+      items: [
+        { title: 'Letters as numbers', md: 'a = 1, b = 2, c = 3. So "cab" is 3, 1, 2.' },
+        { title: 'Do not just add', md: '3 + 1 + 2 = 6, and "abc" and "bac" give 6 too. All words with the same letters would collide.' },
+        { title: 'Use the position', md: 'Multiply by 31 before adding each letter: 3, then 3 × 31 + 1 = 94, then 94 × 31 + 2 = **2916**.' },
+        { title: 'Into the range', md: '2916 = 416 × 7 + **4**, so "cab" goes to bucket 4. "abc" gives 1026, and that is bucket **4** as well: a collision by chance, not by rule.' },
+      ],
     },
     {
       t: 'md',
@@ -249,7 +260,7 @@ export const chaining: Page = {
   id: 'chaining',
   title: 'Separate chaining',
   summary: 'Each bucket keeps a small list. Insert, find and delete hash the key, then walk only that one list.',
-  minutes: 14,
+  minutes: 16,
   blocks: [
     {
       t: 'md',
@@ -262,6 +273,7 @@ export const chaining: Page = {
       hurts: 'Both lose data. Store 15 and then 8 in 7 buckets: both belong to bucket 1. If 8 replaces 15, a student who is enrolled is suddenly "not found".',
       idea: 'Treat a bucket as a **small box, not a single seat**. A post office does this with one pigeonhole per street: letters for the same street share it, and you flip through only that hole.',
     },
+    { t: 'viz', algo: 'hash-register', caption: 'A paper register. One place per page loses a name; a list per page does not.' },
     {
       t: 'terms',
       items: [
@@ -295,6 +307,16 @@ export const chaining: Page = {
       t: 'idea',
       md: 'Chaining stores colliding keys in a list per bucket, **so the cost of an operation is the length of one chain**.',
       points: ['Insert: hash, check the chain, append', 'Find and delete: hash, walk the chain', 'Short chains → O(1) on average'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: take a key out of the chain 10 → 3 → 24',
+      items: [
+        { title: 'Go to the bucket', md: 'To remove 3, work out 3 mod 7 = 3 and open bucket 3.' },
+        { title: 'Walk with a finger behind', md: '10 is not 3. Remember 10 and step on. The next key is 3.' },
+        { title: 'Close the gap', md: 'Let 10 point to 24. The chain is now **10 → 24**.' },
+        { title: 'What did it cost?', md: 'Two looks. The other six buckets and their keys were not touched.' },
+      ],
     },
     {
       t: 'code',
@@ -416,7 +438,7 @@ export const openAddressing: Page = {
   id: 'open-addressing',
   title: 'Open addressing',
   summary: 'Keys live in the array itself; a taken slot sends us to the next slot on a probe path. Deletes leave tombstones.',
-  minutes: 15,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -429,6 +451,7 @@ export const openAddressing: Page = {
       hurts: 'Collisions are certain long before the table is full. A table that refuses a key when half its cells are empty is useless.',
       idea: 'Do what people do in a cinema. Seat 10 is taken? Take **the next free seat**. Anyone looking for you starts at 10 and walks the same way.',
     },
+    { t: 'viz', algo: 'hash-cinema', caption: 'Four guests and one row of seats. Watch what goes wrong when someone leaves.' },
     {
       t: 'terms',
       items: [
@@ -471,6 +494,16 @@ export const openAddressing: Page = {
       t: 'idea',
       md: 'Open addressing stores keys in the array and **probes along a fixed path until it finds the key or an empty slot**.',
       points: ['Empty slot ends a search', 'Tombstone: keep searching, but insert may reuse it', 'Keep the table under about 70% full'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: how long is the walk when the table fills up?',
+      items: [
+        { title: 'Half full', md: 'Every second slot is free on average, so a new key looks at about **2** slots.' },
+        { title: 'Nine tenths full', md: 'Only one slot in ten is free. If each look hits a random slot, a new key needs about **10** looks.' },
+        { title: 'Ninety-nine percent full', md: 'About **100** looks. The keys are the same; only the free space is gone.' },
+        { title: 'What to do?', md: 'Keep a good part of the table free. That is why these tables grow long before they are full.' },
+      ],
     },
     {
       t: 'code',
@@ -617,7 +650,7 @@ export const loadFactor: Page = {
   id: 'load-factor',
   title: 'Load factor and rehashing',
   summary: 'Keep n/m small by doubling the table when it fills up. Each doubling is slow, but rare, so inserts stay O(1) on average.',
-  minutes: 13,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
@@ -630,6 +663,7 @@ export const loadFactor: Page = {
       hurts: 'The rule becomes mod 9, so nearly **everyone must move**. Adding rooms one at a time means moving everybody again and again.',
       idea: 'Move everybody, but **rarely**: when it gets crowded, double the rooms. After a big move there is so much space that the next one is far away.',
     },
+    { t: 'viz', algo: 'hash-crowd', caption: 'Two parcel offices over four days. Compare the "fixed" column with the "double" column.' },
     {
       t: 'terms',
       items: [
@@ -662,6 +696,16 @@ export const loadFactor: Page = {
       t: 'idea',
       md: 'Keep the **load factor n/m below a limit by doubling m and re-inserting every key**: rare and expensive, but O(1) per insert on average.',
       points: ['Grow by a factor (×2), never by a constant (+10)', 'Every key moves: its bucket depends on m', 'Total work for n inserts is under 3n'],
+    },
+    {
+      t: 'steps',
+      title: 'One more: will a table with 16 buckets grow? (limit 0.75)',
+      items: [
+        { title: 'The limit in keys', md: '16 × 0.75 = **12** keys are allowed.' },
+        { title: 'Key 12 arrives', md: '12 ÷ 16 = 0.75. The limit is reached but not passed. Nothing happens.' },
+        { title: 'Key 13 arrives', md: '13 ÷ 16 is about 0.81. Too much, so double to **32** buckets and insert every key again.' },
+        { title: 'Afterwards', md: '13 ÷ 32 is about 0.41. The next growth comes only after 24 keys.' },
+      ],
     },
     {
       t: 'code',
@@ -734,7 +778,7 @@ export const setsMaps: Page = {
   id: 'sets-maps',
   title: 'Sets and maps in five languages',
   summary: 'The hash set answers "have I seen it?" and the hash map answers "what do I know about it?", each in O(1) on average.',
-  minutes: 15,
+  minutes: 17,
   blocks: [
     {
       t: 'md',
@@ -747,6 +791,7 @@ export const setsMaps: Page = {
       hurts: 'The last student needs 999 comparisons. All together that is about **5,00,000**, and for 1,00,000 people it would be about 5 billion.',
       idea: 'You never needed the list, only one answer: **seen it, or not?** A hash table gives that in one step, so ask it once per card.',
     },
+    { t: 'viz', algo: 'hash-crawler', caption: 'Four web pages that link to each other. The set of visited pages is what makes the crawler stop.' },
     {
       t: 'terms',
       items: [
@@ -775,6 +820,16 @@ export const setsMaps: Page = {
       t: 'idea',
       md: 'A **set** remembers what you have seen; a **map** remembers a fact about each key. **Both answer in O(1) on average.**',
       points: ['Replace "search the array again" with a lookup', 'A map can store an index, a count or a list', 'Ordered (tree) versions cost O(log n) but keep keys sorted'],
+    },
+    {
+      t: 'steps',
+      title: 'One more, with a map: at which positions does 7 repeat in 7 3 5 7 1 7?',
+      items: [
+        { title: 'Position 0', md: '7 is not in the map. Store **7 → 0**.' },
+        { title: 'Positions 1 and 2', md: '3 and 5 are new: store 3 → 1 and 5 → 2.' },
+        { title: 'Position 3', md: '7 is in the map, last seen at 0. The distance is 3 − 0 = **3**. Now store 7 → 3.' },
+        { title: 'Position 5', md: '7 was last seen at 3. The distance is **2**. A set could only say "seen before"; the map also says **where**.' },
+      ],
     },
     {
       t: 'code',
