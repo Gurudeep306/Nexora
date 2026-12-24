@@ -7,8 +7,36 @@ const method: Page = {
   title: 'What is self?',
   summary: 'A method gets the value before the dot as self.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Ask the room itself',
+      scene: 'You are buying a carpet. For each room you need its area. You’d like to ask the room: how large are you?',
+      before: 'Loose variables, `w1`, `h1`, `w2`, `h2`, and a function that takes two numbers.',
+      trouble: 'Mix up `w1` and `h2`, and the program calculates happily with two different rooms.',
+      idea: 'A **struct** keeps together what belongs together. A **method** is a function that such a value can be asked for: `r.area()`.',
+      like: [
+        ['house', 'One room with its sides', '`Rect { w: 3, h: 4 }`'],
+        ['question', '“How large are you?”', '`r.area()`'],
+        ['hand', '“Me, this one”', '`self`'],
+      ],
+      terms: [
+        ['Struct', 'A type of your own, made of named fields.'],
+        ['`impl`', 'The block in which the functions of a type stand.'],
+        ['Method', 'A function whose first parameter is self. You call it with a dot.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-method' },
     { t: 'syntax', id: 'parts', title: 'Fields here, methods there' },
+    {
+      t: 'recipe',
+      title: 'How to write a method',
+      steps: [
+        ['Write the struct with its fields.', 'They say what such a value consists of.'],
+        ['Open an `impl Rect { … }`.', 'What stands in there belongs to the type.'],
+        ['Write `&self` as the first parameter.', 'That is the value before the dot.'],
+        ['Read the fields with `self.w`.', 'Without self, the function wouldn’t know whose w you mean.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'rest',
@@ -21,7 +49,37 @@ const method: Page = {
         why: '..r fills in all fields that you did not write. Here that is only h.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another room, step by step',
+      goal: 'A room of 5 by 2 is made wider. What does it say about its area?',
+      algo: 'pl-rust-sct-method',
+      input: { w: '5', h: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Everything with a dot', '`v.len()` and `s.trim()` are methods too.'],
+        ['Things from your subject', 'An order, an account, a point on a map.'],
+        ['Making a new one', '`Rect::square(3)`: a function without self, called with `::`.'],
+      ],
+      avoid: [
+        'You only bundle two values for a moment. A pair `(w, h)` is enough.',
+      ],
+    },
     { t: 'breakit', id: 'noself', title: 'The area of a room', say: 'It should print 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting self in the body: `w * h`.', '`cannot find value \'w\' in this scope`', 'Write `self.w * self.h`.'],
+        ['Leaving out the brackets: `r.area`.', '`attempted to take value of method`', 'A method is called: `r.area()`.'],
+      ],
+      points: [
+        'Fields: what it is. Methods: what you can ask it.',
+        '`r.area()` puts r in as `self`.',
+        'With a dot when there’s self, with `::` when there isn’t.',
+      ],
+    },
     { t: 'arrange', id: 'grow', title: 'Wider, then higher', goal: 'grow makes w larger by that much, and h twice as large as the new w. It prints 5 10.' },
     {
       t: 'make',
@@ -64,8 +122,35 @@ const selves: Page = {
   title: 'Look, change, or take',
   summary: '&self, &mut self and self say what a method needs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Look at it, repaint it, scrap it',
+      scene: 'You take your car to three people. One looks at it, one repaints it, one scraps it. After the third, you have no car.',
+      before: 'A method’s name must tell whether it changes the object, and names can mislead.',
+      trouble: 'You call something that sounds harmless, and afterwards the order is changed or closed.',
+      idea: 'The first parameter says it: **`&self`** looks, **`&mut self`** changes, **`self`** takes it for good.',
+      like: [
+        ['eye', 'One looks', '`&self`'],
+        ['pencil', 'One repaints', '`&mut self`'],
+        ['bin', 'One scraps it', '`self`'],
+      ],
+      terms: [
+        ['Receiver', 'The value before the dot, the one that becomes self.'],
+        ['`Self`', 'With a capital S: the type itself, a short word for its name.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-selves' },
     { t: 'syntax', id: 'three', title: 'Three promises' },
+    {
+      t: 'recipe',
+      title: 'Which self do I write?',
+      steps: [
+        ['Begin with `&self`.', 'It allows the most to your callers.'],
+        ['Does the method write to a field? Then `&mut self`.', 'The caller then needs `let mut`.'],
+        ['Should the value be gone afterwards? Then `self`.', 'Nobody can send an order twice.'],
+        ['Should calls follow one another? Take `self` and give back `Self`.', 'So `Pen::new().color("red")` works.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'builder',
@@ -78,7 +163,37 @@ const selves: Page = {
         why: 'The pen moves through the chain, and both changes are in it at the end.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another order, step by step',
+      goal: '4 teas, then 1 more. Which call ends it?',
+      algo: 'pl-rust-sct-selves',
+      input: { n: '4', m: '1' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Questions', '`len`, `is_empty`: always `&self`.'],
+        ['Changes', '`push`, `clear`: always `&mut self`.'],
+        ['Turning into something else', '`into_bytes`, `join`: they use the value up.'],
+      ],
+      avoid: [
+        '`self` for a method that only calculates. The caller loses the value for nothing.',
+      ],
+    },
     { t: 'breakit', id: 'counter', title: 'Count the steps', say: 'It should print 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling a `&mut self` method on `let o`.', '`cannot borrow \'o\' as mutable`', 'Write `let mut o`.'],
+        ['Using the value after a method with `self`.', '`borrow of moved value`', 'It’s gone. Ask before, or let the method take `&self`.'],
+      ],
+      points: [
+        '`&self` looks, `&mut self` changes, `self` takes.',
+        'The compiler holds the method to its word.',
+        'Start with the smallest right: `&self`.',
+      ],
+    },
     {
       t: 'make',
       id: 'purse',
@@ -120,8 +235,36 @@ const door: Page = {
   title: 'Only through one door',
   summary: 'Private fields and a new that checks.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Nobody reaches into the safe',
+      scene: 'At the bank you don’t take money out of the safe yourself. You go to the counter. There they count, check and write it down.',
+      before: 'All fields are open. Any line in the program can write into them.',
+      trouble: 'Somewhere someone writes a mark of 500. Which of the 200 places was it?',
+      idea: 'Make the field **private** and offer a few functions. Then there’s one place that checks, and a wrong value can’t arise.',
+      like: [
+        ['lock', 'The safe', 'a private field'],
+        ['door', 'The counter', '`pub fn add`'],
+        ['checked', 'They check the form', '`new` gives back an `Option`'],
+      ],
+      terms: [
+        ['Private', 'Visible only in its own module. In Rust that’s the normal case.'],
+        ['`pub`', 'Makes something visible outside.'],
+        ['Module', 'A closed part of the program: `mod bank { … }`, or a file.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-door' },
     { t: 'syntax', id: 'new', title: 'new, and what is private' },
+    {
+      t: 'recipe',
+      title: 'How to protect a rule',
+      steps: [
+        ['Say the rule in one sentence.', '“A score is never above 100.”'],
+        ['Leave the field without `pub`.', 'Now only this module can write to it.'],
+        ['Write a `new` that checks and can say None.', 'So no wrong value is ever made.'],
+        ['Let each `&mut self` method keep the rule.', 'These are the only places you must check.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'cap',
@@ -134,7 +277,37 @@ const door: Page = {
         why: 'add stops at 100, so the second step starts from there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other tries, step by step',
+      goal: '101 and 60, then plus 50. What does the score show?',
+      algo: 'pl-rust-sct-door',
+      input: { a: '101', b: '60', k: '50' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Values with limits', 'Marks, percentages, times of day.'],
+        ['Parts that must fit together', 'A `String` promises correct UTF-8, so its bytes are private.'],
+        ['Changing it later', 'What nobody sees, you can rebuild without breaking anyone’s code.'],
+      ],
+      avoid: [
+        'A plain bundle without a rule, such as a point with x and y. Open fields are simpler.',
+      ],
+    },
     { t: 'breakit', id: 'private', title: 'Fifty more', say: 'It should print 150.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making everything `pub` because of an error.', 'It compiles, and the check is gone.', 'Ask what the caller wants to do, and offer a function for that.'],
+        ['Checking in `new`, but not in `add`.', 'The value is right at first and wrong later.', 'Every way in needs the check.'],
+      ],
+      points: [
+        'Fields are private until you write `pub`.',
+        'Few doors, and a check at each.',
+        'Then a wrong value can’t exist.',
+      ],
+    },
     {
       t: 'make',
       id: 'clock',
@@ -176,8 +349,35 @@ const drop: Page = {
   title: 'The end of a value',
   summary: 'drop runs by itself, and the last one goes first.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The last one out switches off the light',
+      scene: 'Three doors are opened one after the other: garden, house, room. On the way back they’re closed in reverse: room, house, garden.',
+      before: 'You close things by hand at the end of a function: files, connections, locks.',
+      trouble: 'An early `return` in the middle skips the end. The file stays open.',
+      idea: 'Write the tidying up **once**, in `drop`. Rust calls it when the value ends, whichever way the function is left.',
+      like: [
+        ['door', 'A door that closes by itself', '`impl Drop`'],
+        ['layers', 'Last opened, first closed', 'reverse order'],
+        ['key', 'Close this one now', '`drop(b)`'],
+      ],
+      terms: [
+        ['Drop', 'The trait for tidying up. Its method `drop` runs at the end of a value.'],
+        ['Trait', 'A list of methods that a type promises to have. A later chapter shows them in full.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-drop' },
     { t: 'syntax', id: 'impl', title: 'What should happen at the end' },
+    {
+      t: 'recipe',
+      title: 'How to let a value tidy up',
+      steps: [
+        ['Ask what has to happen at the end.', 'Memory frees itself; you only add what is special.'],
+        ['Write `impl Drop for Door` with `fn drop(&mut self)`.', 'It runs once for each value.'],
+        ['Never call `x.drop()` yourself.', 'It would run twice, so Rust refuses it.'],
+        ['Does it have to end earlier? Write `drop(x)`.', 'This function takes x, and x ends there.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -190,7 +390,37 @@ const drop: Page = {
         why: 'First in, then b, then a at the closing brace, and only then end.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other doors, step by step',
+      goal: 'Doors 5, 6 and 7: one is closed early. In which order do they close?',
+      algo: 'pl-rust-sct-drop',
+      input: { n: '5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files and connections', 'They close when their variable ends.'],
+        ['Locks', 'The lock opens at the brace, even after an early `return`.'],
+        ['Measuring time', 'Start in `new`, print the time in `drop`.'],
+      ],
+      avoid: [
+        'Something that can fail and must be noticed. `drop` gives back no error, so offer a method for it.',
+      ],
+    },
     { t: 'breakit', id: 'call', title: 'Close it now', say: 'It should print bye tea, then end.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `let _ = Door(1);`.', 'It closes at once, not at the end.', '`_` keeps nothing. Use a name: `let _door = Door(1);`.'],
+        ['Relying on `drop` after `std::process::exit`.', 'It doesn’t run.', '`exit` ends the program at once. Let `main` come to its end.'],
+      ],
+      points: [
+        '`drop` runs by itself, once.',
+        'Last made, first gone.',
+        '`drop(x)` ends a value early.',
+      ],
+    },
     { t: 'arrange', id: 'impl', title: 'Say goodbye', goal: 'A door that says when it closes. It prints open, then door 7 closes.' },
     {
       t: 'make',

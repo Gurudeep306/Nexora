@@ -7,8 +7,35 @@ const option: Page = {
   title: 'There, or not there',
   summary: 'Option is Some with a value, or None.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Is there anything in the letterbox?',
+      scene: 'You go to the letterbox. Sometimes there is a letter, sometimes nothing. Nobody tries to read the letter before opening the box.',
+      before: 'Many languages have a value called null. It can stand anywhere, in place of any object.',
+      trouble: 'Forget one check and the program crashes. Tony Hoare, who introduced it, called it his billion-dollar mistake.',
+      idea: 'The type says it: an `Option` is either **`Some`** with a value or **`None`**. You must open it before you can use the value.',
+      like: [
+        ['inbox', 'The letterbox', '`Option<i32>`'],
+        ['mail', 'A letter in it', '`Some(5)`'],
+        ['cross', 'Empty', '`None`'],
+      ],
+      terms: [
+        ['Option', 'A type for “maybe a value”. It’s always there; you needn’t import it.'],
+        ['Unwrap', 'To take the value out. `unwrap()` stops the program if there’s none.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-option' },
     { t: 'syntax', id: 'open', title: 'Four ways to open it' },
+    {
+      t: 'recipe',
+      title: 'How to deal with an Option',
+      steps: [
+        ['Ask what should happen when nothing is there.', 'That is the real question, and only you can answer it.'],
+        ['Is there a stand-in value? `unwrap_or(0)`.', 'One line, and it can’t crash.'],
+        ['Do the two cases differ? `match`, or `if let Some(x)`.', 'In the arm for Some you have the value itself.'],
+        ['Take `unwrap` only when None can’t happen.', 'Otherwise the program stops there.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'both',
@@ -21,7 +48,37 @@ const option: Page = {
         why: 'The stand-in is used only for None. a gives its 3, b gives 10.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A name that is there',
+      goal: 'This time asha is looked up. Which lines behave differently?',
+      algo: 'pl-rust-res-option',
+      input: { k: 'asha' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Searching', '`find`, `get` and `max` give an Option, since there may be no answer.'],
+        ['Fields that may be empty', 'A middle name, a second phone number.'],
+        ['The end of a row', '`next()` says None when nothing more comes.'],
+      ],
+      avoid: [
+        'Something went wrong and the reader should know why. That’s a `Result`.',
+      ],
+    },
     { t: 'breakit', id: 'add', title: 'One above the best', say: 'It should print 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `unwrap()` everywhere, to be done with it.', '`called \'Option::unwrap()\' on a \'None\' value`', 'Decide what None means: `unwrap_or`, or a `match`.'],
+        ['Using −1 or 0 for “nothing”.', 'Someone adds it to a sum.', 'Give back an `Option`. Then it can’t be mistaken for a number.'],
+      ],
+      points: [
+        '`Some(x)` or `None`: it’s in the type.',
+        'You can’t use the value without opening the Option.',
+        '`unwrap_or` is the short way, `match` the full one.',
+      ],
+    },
     {
       t: 'make',
       id: 'second',
@@ -63,8 +120,35 @@ const chain: Page = {
   title: 'Step by step, without an if',
   summary: 'map, and_then and unwrap_or carry None along.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A relay race',
+      scene: 'Four runners pass on a stick. If one drops it, those after them don’t start. There is no result, and nobody falls over.',
+      before: 'After each step you ask: was there something? Then comes the next `if`, inside the last one.',
+      trouble: 'Three steps, three levels deep. The real work is hidden between the checks.',
+      idea: '`map` and `and_then` run only for `Some`. **None falls through** to the end, where you say what counts then.',
+      like: [
+        ['person', 'A runner with the stick', '`Some(x)`'],
+        ['skip', 'The others don’t start', '`None` skips the steps'],
+        ['flag', 'What the board shows then', '`.unwrap_or(0)`'],
+      ],
+      terms: [
+        ['`map`', 'Changes the value inside. None stays None.'],
+        ['`and_then`', 'For a step that can itself say None.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-chain' },
     { t: 'syntax', id: 'steps', title: 'What each one does' },
+    {
+      t: 'recipe',
+      title: 'How to build such a chain',
+      steps: [
+        ['Start with something that gives an Option.', 'For example the first word of a line.'],
+        ['Does the step always work? Use `map`.', 'It puts the result back into Some.'],
+        ['Can the step fail too? Use `and_then`.', 'It doesn’t wrap a second time.'],
+        ['End with `unwrap_or(…)`.', 'One place that decides what None means.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'filter',
@@ -77,7 +161,37 @@ const chain: Page = {
         why: '4 becomes 5, the filter turns it into None, and or puts its Some(9) there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A text without a number',
+      goal: '“km” instead of “21 km”. Where does it stop?',
+      algo: 'pl-rust-res-chain',
+      input: { s: 'km' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Settings', 'Look up, read as a number, else take 8080.'],
+        ['Input', 'The first word of the line, if there is one.'],
+        ['From Result to Option', '`.ok()` throws the reason away and keeps the value.'],
+      ],
+      avoid: [
+        'Every step needs its own message. Then use `?` with a `Result`, on the next page.',
+      ],
+    },
     { t: 'breakit', id: 'nested', title: 'Read a digit', say: 'It should print Some(7).' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting `unwrap_or(load())` to work only for None.', '`load` always runs.', 'Use `unwrap_or_else(load)`.'],
+        ['Reading the first Option without asking whether the text is empty.', 'None, although you expected a word.', '`"".split_whitespace().next()` is None, and that’s right.'],
+      ],
+      points: [
+        '`map` for steps that always work, `and_then` for those that may not.',
+        'One None, and all later steps are skipped.',
+        'Say once, at the end, what None means.',
+      ],
+    },
     { t: 'arrange', id: 'age', title: 'Next year', goal: 'Take what is after the colon, read it, add 1. It prints 18.' },
     {
       t: 'make',
@@ -127,8 +241,35 @@ const question: Page = {
   title: 'Out with the first error',
   summary: 'The ? opens an Ok, or leaves with the Err.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Stopped at the first check',
+      scene: 'At the airport there are three checks. Fail the first, and you go straight back. The second never sees you.',
+      before: 'C functions often return a number: 0 for good, something else for an error. You have to look at it yourself.',
+      trouble: 'Nothing happens when you don’t look. The program works on with a value that means nothing.',
+      idea: 'A `Result` is **`Ok`** with a value or **`Err`** with a reason. A `?` opens the Ok, or leaves the function at once with the Err.',
+      like: [
+        ['tick', 'Passed, go on', '`Ok(12)`'],
+        ['cross', 'Back, with a reason', '`Err(…)`'],
+        ['door', 'The way out at each check', '`?`'],
+      ],
+      terms: [
+        ['Result', 'A type for “worked, or not and why”.'],
+        ['`?`', 'After a call: take the value out of Ok, or return with the Err.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-question' },
     { t: 'syntax', id: 'mark', title: 'What the ? stands for' },
+    {
+      t: 'recipe',
+      title: 'How to write a function that can fail',
+      steps: [
+        ['Write `-> Result<T, E>`.', 'The caller sees at once that it can fail.'],
+        ['Put `?` after each call that can fail.', 'You go on with the plain value.'],
+        ['End with `Ok(value)`.', 'The good result is wrapped as well.'],
+        ['Let the caller decide with a `match`.', 'Up there you know whether to ask again or give up.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'quarter',
@@ -141,7 +282,37 @@ const question: Page = {
         why: 'The first half is Some(3), so ? opens it. The second half is None, and that is the answer.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Only numbers this time',
+      goal: '4, 9 and 2: no word is wrong. Which way does it take?',
+      algo: 'pl-rust-res-question',
+      input: { s: '4 9 2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files', 'Open, read, close: each step may fail, and each gets a `?`.'],
+        ['Input from people', 'Any word may be a typing mistake.'],
+        ['main itself', '`fn main() -> Result<…>` lets you use `?` there too.'],
+      ],
+      avoid: [
+        'You can repair it on the spot, for example by asking again. Then use `match`.',
+      ],
+    },
     { t: 'breakit', id: 'main', title: 'Read and add', say: 'It should print 43.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Not looking at a Result.', 'A warning: `unused \'Result\' that must be used`', 'Add `?`, or say with a `match` what should happen.'],
+        ['Ending with `n` instead of `Ok(n)`.', '`mismatched types`: expected `Result`', 'Wrap it: `Ok(n)`.'],
+      ],
+      points: [
+        '`Ok` or `Err`, and Err carries a reason.',
+        '`?` goes on, or goes out.',
+        'Whoever calls decides what to do.',
+      ],
+    },
     { t: 'arrange', id: 'two', title: 'Two that may fail', goal: 'add reads two numbers, and leaves at the first error. It prints Ok(42).' },
     {
       t: 'make',
@@ -191,8 +362,35 @@ const reason: Page = {
   title: 'Say what went wrong',
   summary: 'An Err carries a reason that helps someone.',
   blocks: [
+    {
+      t: 'start',
+      title: '“Error 5”, or something that helps?',
+      scene: 'The door at the station stays shut. The display says “Error 5”. Another one says: “Your ticket is for tomorrow.” Which one helps you?',
+      before: 'One number or one empty value for everything that can go wrong.',
+      trouble: 'The user is helpless. And you search the code for hours for the reason that was known in that moment.',
+      idea: 'Put into the `Err` **what went wrong, and with what**. The place that notices it knows best.',
+      like: [
+        ['ticket', '“It’s for tomorrow”', '`Err("too old")`'],
+        ['form', 'One of several known reasons', 'an `enum` of errors'],
+        ['languages', 'Said in your own words', '`map_err`'],
+      ],
+      terms: [
+        ['`map_err`', 'Changes the reason in an Err. An Ok stays as it is.'],
+        ['`into()`', 'Turns a value into the type that is wanted here, such as a text in quotes into a `String`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-reason' },
     { t: 'syntax', id: 'make', title: 'Making an error' },
+    {
+      t: 'recipe',
+      title: 'How to write a good reason',
+      steps: [
+        ['Collect what can go wrong.', 'Each case needs its own answer.'],
+        ['Turn foreign errors into your words: `map_err(…)`.', '“invalid digit” says little to someone typing an age.'],
+        ['Leave early: `return Err(…)`.', 'After that, everything below may count on good values.'],
+        ['Name the value it is about.', '“200 is too old” is better than “too old”.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'empty',
@@ -205,7 +403,37 @@ const reason: Page = {
         why: 'Errors of the library can be printed with {}. They know what was wrong, but not where: that part you add.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three other answers',
+      goal: 'Which of them is good, and what is the reason for the others?',
+      algo: 'pl-rust-res-reason',
+      input: { s: '130 5 abc' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Forms', 'Each field says what is wrong with it.'],
+        ['Libraries', 'An `enum` of reasons lets the caller react to each one.'],
+        ['Small programs', '`Box<dyn Error>` takes any error, and `?` turns it into one.'],
+      ],
+      avoid: [
+        'A mistake in your own code, such as a wrong index. Let it stop with a panic; nobody can react to it.',
+      ],
+    },
     { t: 'breakit', id: 'text', title: 'Below zero', say: 'It should print Err("below zero").' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Throwing the old reason away with `map_err(|_| "error")`.', 'Nobody knows what happened.', 'Keep it in the message: `|e| format!("age: {e}")`.'],
+        ['Printing the reason inside the function and giving back 0.', 'The caller goes on with 0.', 'Give back the Err. Let the caller print.'],
+      ],
+      points: [
+        'An Err says what, and with which value.',
+        '`map_err` puts it in your words.',
+        'An enum for programs, a sentence for people.',
+      ],
+    },
     {
       t: 'make',
       id: 'password',
