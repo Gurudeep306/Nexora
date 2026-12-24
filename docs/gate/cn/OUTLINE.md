@@ -40,7 +40,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 4 | Medium access | `04-medium-access` | Topic 3 | 7 | 25 | 24 | 6 |
 | 5 | Ethernet and switches | `05-ethernet-and-switches` | Topic 3 | 3 | 13 | 8 | 1 |
 | 6 | IP addressing | `06-ip-addressing` | Topic 4 | 5 | 17 | 29 | 10 |
-| 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 19 | 34 | 18 |
+| 7 | Inside an IP packet | `07-ip-packets` | Topic 4 | 7 | 20 | 34 | 18 |
 | 8 | Routing | `08-routing` | Topic 5 | 5 | 13 | 16 | 5 |
 | 9 | TCP and UDP | `09-tcp-and-udp` | Topic 6 | 7 | 27 | 28 | 10 |
 | 10 | Congestion control | `10-congestion-control` | Topic 6 | 3 | 11 | 12 | 6 |
@@ -49,7 +49,7 @@ Every one of the 262 `cn` questions in `src/gate/questions.json` is under exactl
 | 13 | The whole journey | `13-whole-journey` | Topic 7 | 2 | 2 | 4 | 3 |
 | 14 | Revision | `14-revision` | Base | 3 | 0 | 0 | 0 |
 | 15 | The physical layer | `15-physical-layer` | Topic 1 | 5 | 16 | 0 | 0 |
-| | **Total** | | | **70** | **215** | **262** | **88** |
+| | **Total** | | | **70** | **216** | **262** | **88** |
 
 ## Chapter 1: Layers, switching and delay
 
@@ -603,6 +603,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | Category | The animation | PYQs |
 |---|---|---|
 | How a host gets its address | Discover, offer, request, acknowledge between a new laptop and two servers | **`cse-2026-2-cs-12`** |
+| How long is the address mine? | A lease as a line of time with two alarms, at one half and at seven eighths | — |
 
 ### cn-07-05-icmp · ICMP, ping and traceroute
 

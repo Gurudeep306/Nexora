@@ -208,7 +208,7 @@ Host, 4 routers, host.
 :::practice{id="nx-cn-07-03-q04" view="row" title="A frame between two routers" depth="quick"}
 :::
 
-:::proof{#why-two of="why two kinds of addresses" depth="deep"}
+:::proof{#why-two of="the need for two kinds of addresses" depth="deep"}
 Could one address do both jobs? A MAC address is fixed in the card and says nothing about the place. A router would need a row for every
 card in the world. An IP address begins with its network, so one row serves a whole network.
 

@@ -134,7 +134,7 @@ Row 2.
 :::practice{id="nx-cn-07-06-q05" view="row" title="Why the TCP checksum too?" depth="quick"}
 :::
 
-:::proof{#why-nat-ports of="why the address alone is not enough" depth="deep"}
+:::proof{#why-nat-ports of="the need for ports in NAT" depth="deep"}
 Suppose the router replaced only the address. Laptop and phone both send from port 50000 to the same server and port. Outside, both packets
 carry the same four numbers: 203.0.113.5, 50000, 198.51.100.80, 80.
 
