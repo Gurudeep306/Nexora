@@ -18,19 +18,44 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* The current GATE CSE syllabus lists no memory chips
-under Digital Logic, and no Digital Logic question in our bank asks about them.
+A porter has a parcel for room 9. The hostel has four blocks with four rooms each. He does not open sixteen
+doors. He looks at the number, walks to the right block, and knocks at the right door.
 
-We still teach this lesson for one practical reason: **every memory question in Computer
-Organisation uses exactly this arithmetic**. How many address lines does a chip need? How many
-chips make a bigger memory, and how are they wired? Which chip answers address `9A3C`?
+Your phone does the same with billions of cells, many millions of times a second. It gives an address, and exactly one
+word answers. How does one number find its place among billions?
 
-Why does main memory need refreshing while a cache does not? These are questions about how a
-memory is *organised*, and the answers are short once you see a memory as a grid of cells, a
-decoder that picks one row, and a few rules for stacking chips.
+This is the first of three lessons that go **beyond** the current GATE syllabus for Digital Logic:
 
-This lesson builds those rules from scratch, proves the two counting facts you will use most, and
-works fourteen examples, four of them edge cases that cost marks in COA papers.
+1. **Memory** (this lesson): how cells become chips, and chips become a big memory.
+2. **Data converters:** how a voltage becomes a number, and a number becomes a voltage.
+3. **Logic families:** what is really inside a gate.
+
+Read this one even if you skip the others. Every memory question in **Computer Organisation** uses exactly this arithmetic.
+
+:::why{#why-memory title="Why memory is built as a grid" depth="quick"}
+- **The problem:** Store very many words, and reach any one of them quickly from its number.
+- **The obvious way:** Put all words in one long list, with one selecting wire for each.
+- **Where it hurts:** A million words would need a million wires across the chip. And no single chip is ever big enough.
+- **The idea:** Cut the address in two. One part picks a row or a chip, the other picks the place inside it. Two short choices replace one very long one.
+:::
+
+:::viz{#world-hostel spec="world-parcel-for-room-nine" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-memory depth="quick"}
+- **Word:** the group of bits that you read or write in one go.
+- **Address:** the number of a word. Its bits arrive on the **address lines**.
+- **Data lines:** the wires that carry the word itself, one for each bit.
+- **$W \times B$:** a memory of $W$ words with $B$ bits each.
+- **Chip select:** the input that tells a chip "you are meant". All other chips stay silent.
+- **Volatile:** the contents are lost when the power goes off.
+:::
+
+By the end of this lesson you can:
+
+- say how many address lines, data lines and chips a memory needs;
+- wire small chips into a **wider** and a **longer** memory, and say which chip answers an address such as `9A3C`;
+- explain why main memory must be **refreshed** while a cache need not.
 
 ## Where this fits
 
@@ -142,6 +167,13 @@ A $32\text{K} \times 8$ chip holds 256 Kbit. The tempting wrong answer for its a
 $\log_2(256\text{K}) = 18$, which counts **bits**. The memory addresses **words**: $\log_2(32\text{K}) = 15$
 address lines and 8 data lines. The opposite slip, using bytes when the memory is word-addressable,
 gives the same kind of error: 4 KB of 32-bit words is 1024 words, so 10 address lines, not 12.
+:::
+
+:::world{#world-memory depth="quick"}
+- **Cache and main memory:** a processor keeps a few megabytes of fast SRAM on its own chip, and the gigabytes in cheaper DRAM beside it.
+- **Pen drives, SSDs and phone storage:** they use flash. It keeps its data without power, but it is erased only in whole blocks.
+- **A RAM stick:** it carries several identical chips side by side. Each gives a few bits, and together they give a 64-bit word.
+- **What an address cannot do:** it cannot find a word by its **contents**. For "where is the word 25?" the machine must look through the addresses, or use special hardware.
 :::
 
 ## Inside a chip: the cell array and its decoders

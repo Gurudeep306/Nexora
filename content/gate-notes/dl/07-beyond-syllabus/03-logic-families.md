@@ -19,21 +19,38 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* Every gate in Chapters 2 to 6 was a perfect symbol: a
-1 went in, a clean 1 came out, instantly and for free.
+Your phone gets warm when you play a game, and stays cool when it lies on the table. On paper, both are the
+same gates with the same truth tables. So where does the heat come from? And why does one chip run for
+years on a small cell, while another needs a fan?
 
-Real gates are built from transistors, and the way they are built decides how fast they are, how
-much power they burn, how much noise they tolerate and how many other gates they can drive.
+A truth table cannot answer this. For once we have to open the gate and look inside.
 
-The current GATE CSE syllabus no longer covers this, but the papers of 1991, 1994 and 1998 did,
-with four questions in our bank.
+:::why{#why-families title="Why we look inside a gate" depth="quick"}
+- **The problem:** Real gates take time, use power and are disturbed by noise. Someone must choose a way to build them.
+- **The obvious way:** Take one transistor as a switch to 0, and a resistor that pulls the output up to 1.
+- **Where it hurts:** Whenever the output is 0, current runs through the resistor straight to ground. The gate gets warm while it does nothing.
+- **The idea:** Replace the resistor by a **second switch** that always does the opposite of the first. Now nothing flows while the output rests. That is CMOS, and nearly every chip today is built this way.
+:::
 
-This lesson treats the MOS transistor as a switch controlled by a voltage, uses that one idea to
-read pass-transistor networks (the 1991 question) and to design CMOS gates, then turns to the
-electrical numbers that describe a **logic family**: voltage levels and noise margins (the 1998
-question), fan-out, power and speed, and the comparison of TTL, ECL, CMOS, nMOS and GaAs (the
-1994 and 1991 questions).
+:::viz{#world-tank spec="world-tank-with-two-taps" mode="animate" depth="standard"}
+:::
 
+:::terms{#terms-families depth="quick"}
+- **MOS transistor:** a switch that a voltage opens and closes. NMOS is on at 1, PMOS is on at 0.
+- **CMOS:** gates made of both kinds, which work against each other in pairs.
+- **Floating:** a wire that is connected to neither 0 nor 1.
+- **Logic family:** a whole way of building gates, such as TTL, ECL or CMOS.
+- **Noise margin:** how much disturbance a signal can take and still be read correctly.
+- **Fan-out:** how many inputs one output can drive.
+:::
+
+By the end of this lesson you can:
+
+- read any network of transistor switches, and say when its output floats;
+- draw the CMOS circuit of a gate, and count its transistors;
+- work with noise margins, fan-out and power, and compare the classic families.
+
+This is optional: the current GATE CSE syllabus leaves it out. Four old questions, from 1991, 1994 and 1998, are solved here.
 ## Where this fits
 
 [Chapter 2, Lesson 1](lesson:logic-gates) defined the gates by their truth tables and showed the
@@ -89,10 +106,14 @@ and disconnects them when it is **off**; its gate draws no current.
 Here $V_{tn}$ and $\lvert V_{tp} \rvert$ are the **threshold voltages**.
 
 With $V_{DD} = 5$ V and thresholds of 0.7 V (illustrative values, ignoring the body effect), an
-NMOS passes a 1 as 4.3 V and a PMOS passes a 0 as 0.7 V. A node can be in one of four states:
-**driven 0**, **driven 1** (strong or degraded), **floating** (Z: no conducting path to any
-driven node, so it keeps whatever charge it had, which is not a reliable logic value) or **in
-contention** (X: paths to both a 0 and a 1).
+NMOS passes a 1 as 4.3 V and a PMOS passes a 0 as 0.7 V.
+
+A node can be in one of four states:
+
+- **Driven 0**.
+- **Driven 1**, strong or degraded.
+- **Floating** (Z): no conducting path to any driven node. It keeps whatever charge it had, which is not a reliable logic value.
+- **In contention** (X): there are paths to both a 0 and a 1.
 :::
 
 :::theorem{#threshold-theorem name="NMOS passes a strong 0 but a degraded 1" depth="standard"}
@@ -360,6 +381,13 @@ $f = \overline{a}\,\overline{b}\,y$, floating otherwise; a 1 arrives strong at 5
 NMOS on at gate 1, passes a strong 0; PMOS on at gate 0, passes a strong 1. Series = AND, parallel = OR.
 No conducting path means a floating output (Z); paths to both values mean contention (X). A transmission
 gate passes both values cleanly. The 1991 network: $f = \overline{a}bx + a\overline{b}y$, floating for $a = b$.
+:::
+
+:::world{#world-families depth="quick"}
+- **Lower voltage, longer battery:** the power for switching grows with the **square** of the voltage. So chips went from 5 V down to about 1 V.
+- **Battery saver:** your phone lowers the clock and the voltage together. Each change costs less, and there are fewer of them.
+- **Old parts and new parts:** a TTL output promises only 2.4 V for a 1. A 5 V CMOS input may want 3.5 V. Connected directly, the pair may fail.
+- **What CMOS does not give for free:** very small transistors leak a little even when they are off. So a phone in your pocket still uses some power.
 :::
 
 ## Building gates in CMOS
@@ -1059,12 +1087,14 @@ from $V_{DD}$ to ground continuously.
 So, compared with nMOS, CMOS has **lower power dissipation** (near zero static power) as its
 decisive advantage.
 
-It is **not** smaller (twice the transistors per input, plus wells), it needs **more** masks
-(well and extra implant steps), and it is **not** clearly faster: each CMOS input drives two
-transistor gates (twice the input capacitance), its cells are larger so wires are longer, and its
-PMOS devices must be made wider to keep up with the NMOS. nMOS, for its part, has a slow, weak
-pull-up (the load must be weak so that $V_{OL}$ stays low), so neither family wins on speed
-outright.
+The other three claims fail:
+
+- **Not smaller:** it has twice the transistors per input, plus wells.
+- **More masks, not fewer:** the wells and extra implants need their own steps.
+- **Not clearly faster:** each CMOS input drives two transistor gates, so twice the input capacitance. Its cells are larger, so the wires are longer. And its PMOS devices must be made wider to keep up with the NMOS.
+
+nMOS has its own weakness, a slow pull-up: the load must be weak so that $V_{OL}$ stays low. So neither
+family wins on speed outright.
 
 Speed is not counted as an advantage of CMOS over nMOS.
 :::

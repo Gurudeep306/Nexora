@@ -18,22 +18,38 @@ sources:
 updated: "2026-10-22"
 ---
 
-*Optional: beyond the core GATE syllabus.* Every circuit in this subject so far lives in a world
-of two voltages, "low" and "high", 0 and 1. The world outside does not: a microphone, a
-thermometer or a battery produces a voltage that can take any value in a range.
+A vegetable seller has an old balance and four weights: 8, 4, 2 and 1 kg. A sack lies on one side. He can only
+ask one thing: "is this too much?". Yet after **four** tries he knows its weight.
 
-Two circuits sit on the border. A **digital-to-analog converter** (DAC) takes an $n$-bit number
-and produces a voltage proportional to it; an **analog-to-digital converter** (ADC) does the
-reverse, measuring a voltage and writing it down as an $n$-bit number.
+Your phone has the same trouble with your voice. The microphone gives a voltage that can take any value,
+but the processor knows only 0 and 1. Something must do the weighing, thousands of times every second.
 
-This lesson builds both from parts you already know: resistors that turn binary weights into
-currents, comparators that answer one yes/no question each, and a register that plays a binary
-search.
+:::why{#why-converters title="Why converters exist" depth="quick"}
+- **The problem:** Sound, heat and light change smoothly. Circuits store only bits. Both directions are needed: the voltage in, and the sound out again.
+- **The obvious way:** Compare the voltage with every possible level at once, one comparator for each.
+- **Where it hurts:** 8 bits need 255 comparators, and 16 bits need 65,535. Counting up level by level needs one comparator, but it is slow.
+- **The idea:** Work like the seller. Try the biggest bit first, keep it if it is not too much, and go on. Each try gives one bit. The other direction is simply adding up the weights of the bits.
+:::
 
-We prove the two facts that make the classic circuits work (the R-2R ladder halves its current at
-every node; successive approximation finds the right code in exactly $n$ steps), and we count
-what each ADC design costs in comparators and in clock cycles.
+:::viz{#world-sack spec="world-weighing-with-four-weights" mode="animate" depth="standard"}
+:::
 
+:::terms{#terms-converters depth="quick"}
+- **Analog:** it can take any value in a range, like a voltage or a temperature.
+- **DAC:** digital-to-analog converter. A number goes in, a voltage comes out.
+- **ADC:** analog-to-digital converter. A voltage goes in, a number comes out.
+- **Reference $V_{ref}$:** the full voltage that everything is compared with.
+- **Step size $\Delta$:** the voltage of the smallest bit, $V_{ref}/2^n$.
+- **Quantisation error:** the rest that is lost, because there is no smaller step.
+:::
+
+By the end of this lesson you can:
+
+- build a DAC in two ways, and prove that the **R-2R ladder** halves its current at every node;
+- compare flash, counter and successive-approximation ADCs by comparators and by clock cycles;
+- turn any voltage into its code and back, and say how much was lost.
+
+This lesson is optional: it is beyond the core GATE syllabus.
 ## Where this fits
 
 The number a DAC reads is a binary fraction in disguise: the code $b_{n-1}\dots b_0$ is turned
@@ -131,6 +147,13 @@ As a percentage **of full scale** the resolution is $100/(2^n - 1)$: $6.67\%$ fo
 $0.392\%$ for 8 bits. Some books quote it relative to $V_{ref}$ instead, $100/2^n$ ($6.25\%$,
 $0.391\%$); read which one the question means. The real error is to mix them, for example
 dividing $V_{FS}$ by $2^n$.
+:::
+
+:::world{#world-converters depth="quick"}
+- **Recording and playing music:** a CD holds 44,100 samples a second, each of 16 bits. An ADC made them, and a DAC in the player turns them back into a voltage.
+- **Digital thermometer:** the sensor gives a small voltage, and an ADC turns it into the number on the display.
+- **Phone camera:** each point of the sensor collects light as a charge. ADCs on the same chip read it out as numbers.
+- **What a converter cannot do:** bring back the lost rest. More bits make it smaller, never zero.
 :::
 
 ## The weighted-resistor DAC
