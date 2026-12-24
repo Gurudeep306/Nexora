@@ -1737,7 +1737,7 @@
           "reason": "Wrong: TCP SYN before the DNS request is impossible with an empty DNS cache."
         }
       ],
-      "shortcut": "Name → connection → page → contents of the page. Only one option starts with (ii) and ends with (iii).",
+      "shortcut": "The name comes first: (ii), so A and D are out. The image is named in the index page, so (i) stands before (iii): C.\n\n- **Works when:** the image is on the same server.\n- **Fails when:** it is on another one. Then a DNS query and a SYN stand between (i) and (iii).",
       "pitfalls": [
         "Forgetting that TCP needs an IP address, i.e. DNS must finish first.",
         "Assuming the browser can request images in parallel with the index page — it does not know their URLs yet."

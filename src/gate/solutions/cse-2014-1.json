@@ -2082,7 +2082,8 @@
           "reason": "TCP needs the IP address that DNS provides."
         }
       ],
-      "verification": "Each step uses what the previous one produced (IP → connection → request → response)."
+      "verification": "Each step uses what the previous one produced (IP → connection → request → response).",
+      "shortcut": "Page before connection? No: 2 before 1. Connection before address? No: 4 before 2. So 4, 2, 1, 3: A. The start 4, 2 alone leaves only A.\n\n- **Works when:** the name is not cached.\n- **Fails when:** the address is typed in or cached. Then step 4 is missing."
     },
     "cse-2014-1-cs-26": {
       "approach": "The monitor waits for the longest possible token rotation: ring propagation time plus the maximum holding time of the stations.",
