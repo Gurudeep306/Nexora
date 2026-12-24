@@ -4,7 +4,7 @@
 */
 import { net, type HeaderField, type HeaderPanel, type MapPacket, type NetLesson, type Panel, type Tone } from '../picture.ts'
 import { checksumAfter, fragment, headerWords, onesSum, parseIp, type Ipv4Header } from '../rules/ip.ts'
-import { LINKS, MACHINES, TO_SERVER, world, type Name } from '../world.ts'
+import { MACHINES, world, type Name } from '../world.ts'
 
 const n = (x: number) => x.toLocaleString('en-US')
 export const hex = (w: number) => w.toString(16).padStart(4, '0')
@@ -18,16 +18,16 @@ export type Marks = Record<string, { tone?: Tone; was?: string }>
 export function headerPanel(h: Ipv4Header & { from: string; to: string }, marks: Marks = {}, shown?: string[]): HeaderPanel {
   const sum = headerWords(h)[5]
   const fields: HeaderField[] = [
-    { id: 'version', name: 'Version', bits: 4, value: '4' },
+    { id: 'version', name: 'Version', short: 'Ver', bits: 4, value: '4' },
     { id: 'hlen', name: 'HLEN', bits: 4, value: '5' },
     { id: 'tos', name: 'Service', bits: 8, value: '0' },
     { id: 'total', name: 'Total length', bits: 16, value: n(h.total) },
     { id: 'id', name: 'Identification', bits: 16, value: n(h.id) },
-    { id: 'flags', name: 'Flags', bits: 3, value: h.dontFragment ? 'DF' : h.moreFragments ? 'MF' : '0' },
-    { id: 'offset', name: 'Fragment offset', bits: 13, value: n(h.offset ?? 0) },
+    { id: 'flags', name: 'Flags', short: 'F', bits: 3, value: h.dontFragment ? 'DF' : h.moreFragments ? 'MF' : '0' },
+    { id: 'offset', name: 'Fragment offset', short: 'Offset', bits: 13, value: n(h.offset ?? 0) },
     { id: 'ttl', name: 'TTL', bits: 8, value: `${h.ttl}` },
     { id: 'protocol', name: 'Protocol', bits: 8, value: PROTOCOL[h.protocol] ?? `${h.protocol}` },
-    { id: 'sum', name: 'Header checksum', bits: 16, value: hex(sum) },
+    { id: 'sum', name: 'Header checksum', short: 'Checksum', bits: 16, value: hex(sum) },
     { id: 'source', name: 'Source address', bits: 32, value: h.from },
     { id: 'target', name: 'Destination address', bits: 32, value: h.to },
   ]
@@ -40,7 +40,6 @@ const now = (...ids: string[]): Marks => Object.fromEntries(ids.map((i) => [i, {
 
 export function fieldsLesson(total: number, protocol: number): NetLesson {
   const h = packetOf(LAPTOP, SERVER, { total, protocol })
-  const all = ['version', 'hlen', 'tos', 'total', 'id', 'flags', 'offset', 'ttl', 'protocol', 'sum', 'source', 'target']
   let seen: string[] = []
   const l = net('Each field has a reader')
   const way: Name[] = ['laptop', 'home', 'r1', 'r2', 'server']
@@ -56,7 +55,6 @@ export function fieldsLesson(total: number, protocol: number): NetLesson {
   add('Is it lost in a loop?', 'Each router takes 1 away. At 0 the packet is thrown away.', ['ttl'], ['home', 'r1', 'r2'])
   add('Is the header still right?', 'One wrong bit in the address would send it to a stranger. So every router checks the sum, over the header only.', ['sum'], ['home', 'r1', 'r2', 'server'])
   add('Who gets the data?', `The number ${protocol} means ${PROTOCOL[protocol] ?? 'another protocol'}. The target host hands the data to it. Ports are not here: they are in the TCP or UDP header.`, ['protocol'], ['server'])
-  void all
   return l.done()
 }
 
@@ -178,4 +176,3 @@ export function promiseLesson(): NetLesson {
   l.step('One promise: best effort', 'Because routers remember nothing, they stay simple and fast. Order and safety are made at the two ends.', [map(['1', 'server', undefined, 'done'], ['2', 'server', undefined, 'done'], ['3 again', 'server', ['r1', 'r2'], 'done']), list(R)], { result: 'best effort' })
   return l.done()
 }
-export { LINKS, TO_SERVER }
