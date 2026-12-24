@@ -30,6 +30,17 @@ export const divideConquer: Page = {
         { term: 'Merge', md: 'Join two sorted lists into one sorted list.' },
       ],
     },
+    { t: 'viz', algo: 'rec-two-piles', caption: 'Only the two top sheets are ever compared.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which part of sorting is easy?', md: 'Putting two sorted piles together. The smallest sheet must lie on top of one of them.' },
+        { ask: 'Where do I get two sorted piles from?', md: 'Suppose two friends sort one half each. What they do is the same job with half the sheets.' },
+        { ask: 'How small must a pile be, so that no work is left?', md: 'One sheet. It is sorted.' },
+        { ask: 'Does that really save anything?', md: 'Each round of merging touches all n sheets. There are only log₂ n rounds. n · log n against n².' },
+        { ask: 'Does it work for other problems?', md: 'Ask: if I had the answers for both halves, could I put them together **cheaply**? If yes, use **divide and conquer**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'rec-merge-sort',
@@ -171,6 +182,29 @@ long long pw(long long x, long long n, long long m) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Merge 2 7 9 and 1 8. How many comparisons?',
+          work: ['1; then 2; then 7; then 8.', 'Pile 2 is empty: lay down 9.'],
+          answer: '1 2 7 8 9 after 4 comparisons',
+        },
+        {
+          title: 'The largest by halves',
+          ask: 'Find the largest of 8 numbers by halves. How many comparisons? Is it better than one walk?',
+          work: ['4 + 2 + 1 = 7.', 'One walk also takes 7.'],
+          answer: 'the same; halving helps only when it saves work',
+        },
+        {
+          title: 'Fast power',
+          ask: '3¹⁶ by halves: how many multiplications?',
+          work: ['3¹⁶ = (3⁸)², 3⁸ = (3⁴)², 3⁴ = (3²)², 3² = 3 · 3.'],
+          answer: '4, in place of 15',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Counting votes', md: 'Each booth counts its own, then districts add up the booths, and states the districts.' },
@@ -225,6 +259,16 @@ export const tailCalls: Page = {
         { term: 'Tail call', md: 'A call that is the very last thing a function does.' },
         { term: 'Pending work', md: 'What is still to be done after the call comes back, such as "times n".' },
         { term: 'Accumulator', md: 'An extra argument that carries the answer so far.' },
+      ],
+    },
+    { t: 'viz', algo: 'rec-baton', caption: 'Look at who waits in plan 1, and that nobody does in plan 2.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does each frame have to stay?', md: 'Because something is left to do after the answer comes: "times n". The frame remembers this n.' },
+        { ask: 'Could I do that work before I call?', md: 'Yes, if I carry the result so far with me. n = 4, so far 1. Then n = 3, so far 4.' },
+        { ask: 'What is left to do after the call now?', md: 'Nothing. The answer of the last call is already the answer of all. Its frame could be thrown away.' },
+        { ask: 'What does that look like?', md: 'Two values that change each round, and a test for the end. This is a **loop**. Many languages don’t do the step for you, so write the loop yourself.' },
       ],
     },
     {
@@ -335,6 +379,29 @@ long long fact_loop(int n) {              /* the same, as a loop */
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is it a tail call?',
+          ask: '`return 1 + len(rest)` and `return len(rest, count + 1)`. Which one?',
+          work: ['The first still has to add 1 after the call.', 'The second hands everything over.'],
+          answer: 'the second',
+        },
+        {
+          title: 'As a loop',
+          ask: '`gcd(a, b)`: if b = 0 return a, else return gcd(b, a mod b). Write it as a loop.',
+          work: ['Nothing is done after the call.', 'while b ≠ 0: (a, b) ← (b, a mod b).'],
+          answer: 'one line in a loop, then return a',
+        },
+        {
+          title: 'Two calls',
+          ask: 'fib(n) = fib(n − 1) + fib(n − 2). Can both be tail calls?',
+          work: ['After both calls an addition is left.', 'But carry two numbers: (a, b) → (b, a + b).'],
+          answer: 'not as written; with two carried values it is a loop',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'A relay race', md: 'Hand over the baton and you are finished. You do not wait at the track for the end.' },
@@ -386,6 +453,17 @@ export const memoisation: Page = {
         { term: 'Subproblem', md: 'One smaller question that the recursion asks.' },
         { term: 'Overlapping', md: 'The same subproblem comes up in several places of the tree.' },
         { term: 'State', md: 'The arguments that fully describe a subproblem.' },
+      ],
+    },
+    { t: 'viz', algo: 'rec-stairs', caption: 'Each stair is worked out once, then only read.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the tree of fib(6) show?', md: 'fib(4) stands there twice, fib(3) three times. Each time a whole tree hangs below it.' },
+        { ask: 'How many **different** questions are there?', md: 'fib(0) to fib(6): only 7. All the rest are repeats.' },
+        { ask: 'When are two calls the same question?', md: 'When all arguments are equal, and the function looks at nothing else. Then the answer is the same as well.' },
+        { ask: 'So what do I change?', md: 'Two lines. Before working: is it in the notebook? After working: write it in. This is **memoisation**.' },
+        { ask: 'What does it cost now?', md: 'Different questions times the work for each. For fib: n · 1. This is how you will count in dynamic programming too.' },
       ],
     },
     {
@@ -519,6 +597,29 @@ long long paths(int i, int j) {                 /* moves: right or down */
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the questions',
+          ask: '`paths(r, c)` = paths(r − 1, c) + paths(r, c − 1) on a 10 × 10 grid. How many different questions?',
+          work: ['r has 10 values, c has 10.'],
+          answer: '100, though the plain recursion makes tens of thousands of calls',
+        },
+        {
+          title: 'By hand',
+          ask: 'Stairs with moves of 1, 2 or 3. ways(1) = 1, ways(2) = 2, ways(3) = 4. ways(5)?',
+          work: ['ways(4) = 4 + 2 + 1 = 7.', 'ways(5) = 7 + 4 + 2.'],
+          answer: '13',
+        },
+        {
+          title: 'Does it help?',
+          ask: 'Merge sort with a notebook: is it faster?',
+          work: ['Each call gets another part of the list.', 'No question comes twice.'],
+          answer: 'no; first look for repeats',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Browser cache', md: 'A picture that was loaded once is not fetched again.' },
@@ -575,6 +676,16 @@ export const toIteration: Page = {
         { term: 'Heap memory', md: 'The large part of memory where ordinary lists live.' },
         { term: 'Prefix notation', md: 'The sign comes first: `+ 2 3` means 2 + 3.' },
         { term: 'Bottom-up', md: 'Begin with the smallest answer and build up to the one you want.' },
+      ],
+    },
+    { t: 'viz', algo: 'rec-todo-pile', caption: 'The pile remembers what is still to be done.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does a deep recursion crash?', md: 'Each waiting call lies in a small, fixed piece of memory: the call stack. It holds some thousands of frames, not millions.' },
+        { ask: 'What is kept there for me?', md: 'For each waiting call: which part it had, and where it wanted to go on. That is only a **list of unfinished work**.' },
+        { ask: 'Can I keep this list myself?', md: 'Yes: a stack of my own, in ordinary memory. Push what is still to be done, pop the next.' },
+        { ask: 'Do I always need the stack?', md: 'No. If nothing is left to do after the call, a loop with one or two variables is enough. If I can start from the smallest answer, fill a table **bottom-up**.' },
       ],
     },
     {
@@ -699,6 +810,29 @@ long long eval_prefix(char **t, int n, long long *st) {   /* st: room for n valu
         { op: 'Recursion, depth d', time: 'same', space: 'd frames on the call stack' },
         { op: 'Loop or bottom-up', time: 'same', space: 'O(1) or the table' },
         { op: 'Explicit stack', time: 'same', space: 'd entries in heap memory' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'In which order?',
+          ask: 'You push 1, then 2, then 3, and pop until it is empty. What order? How do you get 1 2 3?',
+          work: ['The last one in comes out first: 3 2 1.', 'Push them the other way round.'],
+          answer: '3 2 1; push 3, 2, 1 to get 1 2 3',
+        },
+        {
+          title: 'Prefix by hand',
+          ask: '`− 9 * 2 3`, read from the right. The result?',
+          work: ['Push 3, push 2. The *: 2 · 3 = 6, push.', 'Push 9. The −: 9 − 6.'],
+          answer: '3',
+        },
+        {
+          title: 'Bottom-up',
+          ask: 'fib(6) without a recursion and with two boxes.',
+          work: ['(0, 1) → (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13).', 'After 6 moves the first box holds fib(6).'],
+          answer: '8',
+        },
       ],
     },
     {
