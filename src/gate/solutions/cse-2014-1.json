@@ -2084,6 +2084,7 @@
       "verification": "Each step uses what the previous one produced (IP → connection → request → response)."
     },
     "cse-2014-1-cs-26": {
+      "shortcut": "All ten hold the token for 2 µs, and it travels 2 km: $20 + 10 = 30$ µs.\n\n- **Works when:** the monitor holds the token like the others.\n- **Fails when:** the monitor itself does not send: nine holds and 28 µs. The key accepts 28 to 30.",
       "approach": "The monitor waits for the longest possible token rotation: ring propagation time plus the maximum holding time of the stations.",
       "concepts": [
         "Token ring",

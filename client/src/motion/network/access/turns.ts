@@ -17,6 +17,7 @@ interface Poll {
   tt: number
   /** Which station has a frame; all when left out. */
   busy?: boolean[]
+  fixed?: boolean
 }
 function poll(d: Poll, input: Input) {
   const [ask, tt] = [given(input, 'ask', d.ask), given(input, 'tt', d.tt)]
@@ -49,13 +50,14 @@ interface Bits {
   delay: number
   /** Bits of the token. */
   token?: number
+  fixed?: boolean
 }
 function bits(d: Bits, input: Input) {
   const [length, rate, stations] = [given(input, 'length', d.length), given(input, 'rate', d.rate), given(input, 'stations', d.stations)]
   const r = ringLatency({ length, speed: PACE, rate, stations, bits: d.delay })
   const drawn = Math.min(stations, 8)
   const m = motion({ id: 'bits', eyebrow: 'Token ring', title: 'How many bits fit on the ring?' })
-  const R = m.ring('r', Array.from({ length: drawn }, (_, i) => LETTERS[i]), { bits: r.bits <= 80 ? Math.round(r.bits) : undefined })
+  const R = m.ring('r', Array.from({ length: drawn }, (_, i) => LETTERS[i]), { bits: r.bits <= 120 ? Math.round(r.bits) : undefined })
   R.centre(`${num(bitLength(rate, PACE))} m`, 'for one bit')
   R.arc('one', 1 / drawn, Math.min(1, 1 / r.bits), { tone: 'named' })
   m.step('A bit has a length', `The signal covers ${PACE} m in 1 µs. At ${num(rate)} Mbps, ${num(rate)} ${rate === 1 ? 'bit leaves' : 'bits leave'} in that time, so one bit is ${PACE} / ${num(rate)} m long.`)
@@ -79,6 +81,7 @@ interface Token {
   release?: Release
   /** Offer all three rules. */
   rules?: boolean
+  fixed?: boolean
 }
 const RULE: Record<Release, [name: string, why: string]> = {
   early: ['After the last bit is sent', 'The holder lets the token go as soon as its last bit has left.'],
@@ -129,6 +132,7 @@ interface Lost {
   hold: number
   tp: number
   unit?: string
+  fixed?: boolean
 }
 function lost(d: Lost, input: Input) {
   const [stations, hold] = [given(input, 'stations', d.stations), given(input, 'hold', d.hold)]
@@ -158,16 +162,16 @@ function lost(d: Lost, input: Input) {
 }
 
 export const turnViews: Views = {
-  poll: view<Poll>({ controls: (d) => [{ kind: 'number', key: 'ask', label: 'One question, µs', min: 1, max: 100, value: d.ask }, { kind: 'number', key: 'tt', label: 'One frame, µs', min: 10, max: 1000, value: d.tt, step: 10 } as Control], make: poll }),
-  bits: view<Bits>({ controls: (d) => [{ kind: 'number', key: 'rate', label: 'Rate, Mbps', min: 1, max: 16, value: d.rate }, { kind: 'number', key: 'length', label: 'Ring, m', min: 200, max: 4000, value: d.length, step: 200 } as Control, { kind: 'number', key: 'stations', label: 'Stations', min: 2, max: 40, value: d.stations }], make: bits }),
+  poll: view<Poll>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'ask', label: 'One question, µs', min: 1, max: 100, value: d.ask }, { kind: 'number', key: 'tt', label: 'One frame, µs', min: 10, max: 1000, value: d.tt, step: 10 } as Control]), make: poll }),
+  bits: view<Bits>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'rate', label: 'Rate, Mbps', min: 1, max: 16, value: d.rate }, { kind: 'number', key: 'length', label: 'Ring, m', min: 200, max: 4000, value: d.length, step: 200 } as Control, { kind: 'number', key: 'stations', label: 'Stations', min: 2, max: 40, value: d.stations }]), make: bits }),
   token: view<Token>({
-    controls: (d) => [
+    controls: (d) => (d.fixed ? [] : [
       ...(d.rules ? [{ kind: 'choice', key: 'release', label: 'The token goes on', options: (Object.keys(RULE) as Release[]).map((r) => [r, RULE[r][0]]), value: d.release ?? 'early' } as Control] : []),
       { kind: 'number', key: 'n', label: 'Stations', min: 2, max: 20, value: d.n },
       { kind: 'number', key: 'tt', label: 'Frame time, ms', min: 1, max: 10, value: d.tt },
       { kind: 'number', key: 'tp', label: 'Ring latency, ms', min: 1, max: 10, value: d.tp },
-    ],
+    ]),
     make: token,
   }),
-  lost: view<Lost>({ controls: (d) => [{ kind: 'number', key: 'stations', label: 'Stations', min: 2, max: 50, value: d.stations }, { kind: 'number', key: 'hold', label: `Longest hold, ${d.unit ?? 'ms'}`, min: 1, max: 20, value: d.hold }], make: lost }),
+  lost: view<Lost>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'stations', label: 'Stations', min: 2, max: 50, value: d.stations }, { kind: 'number', key: 'hold', label: `Longest hold, ${d.unit ?? 'ms'}`, min: 1, max: 20, value: d.hold }]), make: lost }),
 }

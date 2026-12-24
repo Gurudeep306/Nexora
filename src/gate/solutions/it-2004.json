@@ -5039,6 +5039,7 @@
       "verification": "Agrees with the known Go-Back-N and Selective Repeat bounds."
     },
     "it-2004-it-82": {
+      "shortcut": "A single host, frame removed first: send 800 µs, last bit round 400 µs, token round 400 µs. $\\frac{8000}{1600} = 5$ Mbps.\n\n- **Works when:** only one host sends, so the token travels the whole ring.\n- **Fails when:** other hosts wait for the token. Then it needs only one hop.",
       "approach": "With a single sender, each frame cycle = transmit the frame, wait for its last bit to come back round the ring (removal), then release the token, which must travel round the ring once to come back.",
       "concepts": [
         "Token ring",

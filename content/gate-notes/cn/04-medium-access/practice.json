@@ -1118,5 +1118,168 @@
    "fig-reserve"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A master polls 5 stations over a 10 Mbps channel. Each poll costs 100 µs. In every round, 2 stations send a frame of 1000 bytes each, and the other 3 have nothing to send. What is the throughput in Mbps? (Answer to two decimals.)",
+  "answer": [
+   7.55,
+   7.7
+  ],
+  "solution": [
+   "One round has 5 polls and 2 frames: $5 \\cdot 100 + 2 \\cdot 800 = 2100$ µs.",
+   "It carries $2 \\cdot 8000 = 16000$ bits.",
+   "$16000 / 2100 = 7.62$ Mbps."
+  ],
+  "concept": "Silent stations cost a poll as well. Take the whole round.",
+  "common_wrong": [
+   {
+    "answer": 8.89,
+    "why": "This counts only the polls of the two stations that send."
+   },
+   {
+    "answer": 3.81,
+    "why": "This counts only one of the two frames."
+   }
+  ],
+  "blocks": [
+   "fig-poll",
+   "ex-poll-silent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A token ring has 1.6 km of cable, a rate of 16 Mbps and 32 stations with a delay of 2 bits each. Signals travel at $2 \\times 10^8$ m/s. What is the ring latency in microseconds?",
+  "answer": 12,
+  "solution": [
+   "Cable: $1600 / 200 = 8$ µs.",
+   "Stations: $32 \\cdot 2 = 64$ bits, at 16 Mbps 4 µs.",
+   "Together 12 µs, or 192 bits."
+  ],
+  "concept": "The delay in the stations is given in bits. The rate turns it into time.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is the cable alone."
+   },
+   {
+    "answer": 10,
+    "why": "This takes 1 bit for each station, not 2."
+   }
+  ],
+  "blocks": [
+   "fig-bits",
+   "ex-latency"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A token ring has 20 equally spaced stations, a ring latency of 2 ms and a frame time of 5 ms. A station releases the token only after its whole frame has come back. All stations always have frames. What is the efficiency? (Answer to three decimals.)",
+  "answer": [
+   0.703,
+   0.706
+  ],
+  "solution": [
+   "Hold: $5 + 2 = 7$ ms.",
+   "The way to the next station: $2 / 20 = 0.1$ ms.",
+   "$5 / 7.1 = 0.704$."
+  ],
+  "concept": "One turn is hold plus one hop.",
+  "common_wrong": [
+   {
+    "answer": 0.98,
+    "why": "This is early release: $5 / 5.1$."
+   },
+   {
+    "answer": 0.556,
+    "why": "This adds the whole ring instead of one hop: $5 / 9$."
+   }
+  ],
+  "blocks": [
+   "fig-token",
+   "trick-hold"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a token ring with early release, all N stations always have frames to send. Which changes, each made alone, raise the efficiency?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Longer frames"
+   },
+   {
+    "l": "B",
+    "t": "A longer ring"
+   },
+   {
+    "l": "C",
+    "t": "A higher transmission rate"
+   },
+   {
+    "l": "D",
+    "t": "More stations on the same ring, with no delay of their own"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "$\\eta = T_t / (T_t + T_p / N)$.",
+   "A: a longer frame raises $T_t$. D: more stations make each hop shorter.",
+   "B: a longer ring raises $T_p$. C: a higher rate lowers $T_t$, and $T_p$ of the cable stays."
+  ],
+  "concept": "Efficiency grows with $T_t$ and falls with the way to the next station.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The throughput in Mbps grows, but a larger share of the time is lost."
+   }
+  ],
+  "blocks": [
+   "fig-token",
+   "ex-token-early"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A token ring of 4 km has 15 stations, the monitor included. Each may hold the token for 6 µs. Signals travel at $2 \\times 10^8$ m/s. How many microseconds must the monitor wait at least before it takes the token as lost?",
+  "answer": 110,
+  "solution": [
+   "All holds: $15 \\cdot 6 = 90$ µs.",
+   "One trip round the ring: $4000 / 200 = 20$ µs.",
+   "Together 110 µs."
+  ],
+  "concept": "The slowest healthy round is still healthy.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "This forgets that the token has to travel."
+   },
+   {
+    "answer": 26,
+    "why": "This counts only one hold."
+   }
+  ],
+  "blocks": [
+   "fig-lost",
+   "trick-slowest"
+  ],
+  "source": "nexora"
  }
 ]

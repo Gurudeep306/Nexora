@@ -198,5 +198,55 @@
     "lesson": "wireless-csma-ca",
     "derive": "fig-reserve",
     "example": "ex-reserve"
+  },
+  {
+    "id": "polling",
+    "name": "Efficiency of polling",
+    "tex": "\\eta = \\frac{T_t}{T_t + T_{\\text{poll}}}",
+    "when": "every polled station has a full frame",
+    "wrong": "dividing the rate by the number of stations: that gives the share of one",
+    "lesson": "polling-and-token-ring",
+    "derive": "fig-poll",
+    "example": "ex-poll"
+  },
+  {
+    "id": "ring-bit-length",
+    "name": "Length of a bit",
+    "tex": "\\frac{v}{R}\\ \\text{metres}",
+    "when": "v is the signal speed on the cable, R the rate",
+    "wrong": "R / v: a higher rate makes bits shorter",
+    "lesson": "polling-and-token-ring",
+    "derive": "fig-bits",
+    "example": "ex-bits-fast"
+  },
+  {
+    "id": "ring-latency",
+    "name": "Latency of a ring",
+    "tex": "\\frac{d}{v} + \\frac{N\\,b}{R}",
+    "when": "each of N stations delays by b bits",
+    "wrong": "leaving the delay of the stations in bits",
+    "lesson": "polling-and-token-ring",
+    "derive": "fig-bits",
+    "example": "ex-latency"
+  },
+  {
+    "id": "token-ring",
+    "name": "Efficiency of a token ring",
+    "tex": "\\eta = \\frac{T_t}{\\text{hold} + T_p/N}",
+    "when": "hold is T_t (early), max(T_t, T_p) (one token) or T_t + T_p (delayed); all stations send",
+    "wrong": "adding the whole ring: the token goes only to the next station",
+    "lesson": "polling-and-token-ring",
+    "derive": "fig-token",
+    "example": "ex-token"
+  },
+  {
+    "id": "token-lost",
+    "name": "When the token counts as lost",
+    "tex": "N \\cdot T_{\\text{hold}} + T_p",
+    "when": "each of N stations may hold it for its full time",
+    "wrong": "waiting only one trip round the ring",
+    "lesson": "polling-and-token-ring",
+    "derive": "fig-lost",
+    "example": "ex-lost"
   }
 ]
