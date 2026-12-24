@@ -26,6 +26,17 @@ export const heavyLight: Page = {
         { term: 'Head', md: 'The top node of a chain.' },
       ],
     },
+    { t: 'viz', algo: 'ads-road-names', caption: 'A road keeps its name on the larger side. Then count how many names you meet on a long drive.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can I do well already?', md: 'Sums over a **range** of an array, with changes. A segment tree does both quickly.' },
+        { ask: 'Why does that not help in a tree?', md: 'A route in a tree is not a range. If I number the towns as they come, the numbers on a route are scattered.' },
+        { ask: 'What if the tree were one long chain?', md: 'Then a route would be a range. So cut the tree into chains, and write one after the other.' },
+        { ask: 'Which chains? A route should use only a few of them.', md: 'At each fork, let the chain go on to the **larger** side. If a route leaves a chain, it goes to a side with at most half of the towns. That happens at most 17 times for 10⁵ towns.' },
+        { ask: 'So what is the method?', md: 'Chains along the heavy children, laid out in one array, and one range question for each chain. That is **heavy-light decomposition**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'ads-hld-build',
@@ -302,6 +313,31 @@ long long path_sum(int u, int v) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'How often can the road change its name?',
+          ask: 'A tree has 1,000 towns. On the way from the root to some town, how often can you change to another chain at most?',
+          work: [
+            'Each change goes to a side with at most half of the towns.',
+            '1,000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1.',
+            'That is nine halvings.',
+          ],
+          answer: '9 times at most',
+        },
+        {
+          title: 'One long line',
+          ask: 'The tree is a single line of 1,000 towns. How many chains are there, and what does a question cost?',
+          work: [
+            'Each town has only one child, so the chain never ends.',
+            'All the towns are on one chain.',
+            'A route is one range.',
+          ],
+          answer: 'one chain, and one question to the segment tree',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Values on edges',
@@ -356,6 +392,17 @@ export const centroid: Page = {
         { term: 'Centroid', md: 'A node whose removal leaves pieces of at most half the nodes.' },
         { term: 'Piece', md: 'A connected part that is left after some centroids were removed.' },
         { term: 'Centroid tree', md: 'The centroids, each placed under the one that was removed just before it in its area.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-fair-split', caption: 'Start at A and follow the depot. When does it stop walking?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where do I look for pairs of towns first?', md: 'At one town X. Every route either passes through X, or it does not. The two kinds can be counted separately.' },
+        { ask: 'How do I count the routes through X?', md: 'One walk from X gives the distance to every town. Two distances that add up to 20 make a pair, if they lie on different sides of X.' },
+        { ask: 'And the routes that miss X?', md: 'They lie completely inside one of the pieces that are left without X. That is the same question on a smaller map.' },
+        { ask: 'Which X is a good choice?', md: 'One that leaves only **small** pieces. In a chain, the end leaves one piece that is hardly smaller. The middle halves it.' },
+        { ask: 'So what is the method?', md: 'Take the town where no piece is larger than half, count the routes through it, remove it, and do the same in each piece. That is **centroid decomposition**.' },
       ],
     },
     {
@@ -615,6 +662,31 @@ int nearest(int v) {
         { place: 'Nearest open shop', md: 'Shops open one by one, and people ask for the closest one along the roads of a tree.' },
         { place: 'Counting pairs', md: '"How many pairs are at most k apart?" on a tree-shaped network of machines.' },
         { place: 'Not a map centre', md: 'The centroid balances the **number of nodes**, not the distances. The middle by distance can be another node.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many rounds?',
+          ask: 'A tree has 1,000,000 towns. How often can a piece be split until only single towns are left?',
+          work: [
+            'Each round leaves pieces of at most half the size.',
+            '2²⁰ = 1,048,576 is just above a million.',
+            'So after 19 halvings a piece has one town.',
+          ],
+          answer: 'about 20 rounds, and in each round every town is looked at once',
+        },
+        {
+          title: 'Pairs by hand',
+          ask: 'The centroid X has three neighbours, A, B and C. Below A there is one more town, D. How many pairs are exactly 2 roads apart, with a route through X?',
+          work: [
+            'Distances from X: A 1, B 1, C 1, D 2.',
+            '1 + 1: A–B, A–C and B–C, all on different sides.',
+            '0 + 2: X–D.',
+          ],
+          answer: '4 pairs',
+        },
       ],
     },
     {

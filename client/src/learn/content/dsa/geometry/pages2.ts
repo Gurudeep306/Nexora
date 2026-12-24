@@ -26,6 +26,17 @@ export const polygons: Page = {
         { term: 'Ray', md: 'A line that starts at a point and goes one way for ever.' },
       ],
     },
+    { t: 'viz', algo: 'geo-strips', caption: 'Follow the sum. It goes below zero first, and at the end exactly the field is left.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can I measure easily?', md: 'The land between one side and the road below: its width times its middle height.' },
+        { ask: 'But I want the field, not the land down to the road.', md: 'Under the upper sides I measure field and land together. Under the lower sides, I measure only the land. So: upper minus lower.' },
+        { ask: 'How does the program know upper from lower?', md: 'It need not. Walk round the field: on the upper sides you go left, on the lower ones right. The **sign of the width** does it.' },
+        { ask: 'And the well: inside or outside?', md: 'Look from it in one direction. Each fence changes inside to outside, or outside to inside. Far away I am outside.' },
+        { ask: 'So what is the method?', md: 'Add signed pieces, once round: the **shoelace formula**. For a point, count the fences on one ray: an odd number means inside.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'geo-shoelace',
@@ -191,6 +202,31 @@ int locate(const Pt *p, int n, Pt q) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A triangle',
+          ask: 'Corners (0, 0), (4, 0), (1, 3). What is the area?',
+          work: [
+            'Cross products round the triangle: 0·0 − 4·0 = 0.',
+            '4·3 − 1·0 = 12.',
+            '1·0 − 0·3 = 0. The sum is 12, which is twice the area.',
+          ],
+          answer: '6',
+        },
+        {
+          title: 'Counting fences',
+          ask: 'From a house you look to the east and see 3 fences of the same field. From the next house you see 2. Which house is inside?',
+          work: [
+            'At the end of the view you are outside.',
+            'Go back: 1 fence means inside, 2 outside, 3 inside.',
+            'The other house: 1 inside, 2 outside.',
+          ],
+          answer: 'the first one',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Rays through corners',
@@ -246,6 +282,17 @@ export const hull: Page = {
         { term: 'Lower and upper hull', md: 'The part of the fence below, and the part above, from the leftmost to the rightmost point.' },
         { term: 'Chain', md: 'The points kept so far, as a stack: the newest is on top.' },
         { term: 'Pop', md: 'Take the newest point off the stack.' },
+      ],
+    },
+    { t: 'viz', algo: 'geo-fence-pairs', caption: 'Testing pairs gives the right fence. The number of checks is the trouble.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a fence round all trees look like?', md: 'Like a rubber band. Going round it, I always turn the same way. An inward bend could be cut off, and the fence would be shorter.' },
+        { ask: 'Which trees are on it for certain?', md: 'The one furthest to the left, and the one furthest to the right.' },
+        { ask: 'Can I build it in order, from left to right?', md: 'Yes. Each new tree is the furthest right so far, so it belongs to the fence for the moment.' },
+        { ask: 'What may be wrong now?', md: 'The tree **before** it. If the fence bends inwards there, that tree was on it too early. Take it out, and look at the one before that.' },
+        { ask: 'So what is the method?', md: 'Sort by x, keep a stack, and pop while the last turn goes the wrong way. Once below, once above. That is the **monotone chain**.' },
       ],
     },
     {
@@ -409,6 +456,31 @@ int convex_hull(Pt *p, int n, Pt *h) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The lower fence by hand',
+          ask: 'Trees, sorted: (0, 1), (2, 0), (4, 2), (6, 0). Which are on the lower fence?',
+          work: [
+            '(0, 1), (2, 0), then (4, 2): the turn goes left. Fine so far.',
+            'Now (6, 0): from (2, 0) by (4, 2) to (6, 0) it turns right. Take out (4, 2).',
+            '(0, 1), (2, 0), (6, 0): left.',
+          ],
+          answer: '(0, 1), (2, 0), (6, 0)',
+        },
+        {
+          title: 'Each tree out only once',
+          ask: '100,000 trees, and at some new tree 500 old ones are taken out at once. Is the method slow, then?',
+          work: [
+            'A tree that was taken out never comes back on this side.',
+            'So there are at most 100,000 removals in all.',
+            'The sorting is the larger part of the work.',
+          ],
+          answer: 'no, 500 once is not 500 each time',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Keep or drop collinear points?',
@@ -470,6 +542,16 @@ export const pairs: Page = {
       t: 'viz',
       algo: 'geo-all-pairs',
       caption: 'The obvious way. Watch the counter: eight planes already need 28 distances.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is wasted?', md: 'Most pairs are far apart. A plane over Delhi is measured against one over Chennai.' },
+        { ask: 'How do I leave out far pairs?', md: 'Split the sky down the middle. Each half is the same question with fewer planes. Say the best of both halves is 5 km.' },
+        { ask: 'What have I missed?', md: 'Pairs with one plane on each side. But only planes **within 5 km of the line** can still beat the 5 km.' },
+        { ask: 'And if all planes are near the line?', md: 'Look at them from bottom to top. Within 5 km of height there is room for only a few, because on each side any two are at least 5 km apart.' },
+        { ask: 'So what is the method?', md: 'Solve both halves, then check the strip, each plane against at most 7 others. That is **divide and conquer**, with n log n steps.' },
+      ],
     },
     {
       t: 'viz',
@@ -766,6 +848,31 @@ long long farthest_pair(const Pt *h, int k) {
         { place: 'Avoiding collisions', md: 'Ships, planes and drones need warnings about the nearest pair.' },
         { place: 'Finding doubles', md: 'Two shops at almost the same place on a map are often one shop, entered twice.' },
         { place: 'Farthest pair', md: 'It gives the width of a set of points: how large a cover or a plate must be.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'What is in the strip?',
+          ask: 'The line is at x = 10, and the best so far is 3. Planes at x = 2, 6, 8, 9, 12, 13, 15. Which of them are looked at again?',
+          work: [
+            'Closer than 3 to the line: x between 7 and 13.',
+            '8, 9 and 12 are inside.',
+            '13 is exactly 3 away, so it cannot be part of a **better** pair.',
+          ],
+          answer: '8, 9 and 12',
+        },
+        {
+          title: 'One dimension only',
+          ask: 'Times of the day: 14, 3, 27, 9, 25. Which two are closest?',
+          work: [
+            'Sort them: 3, 9, 14, 25, 27.',
+            'The closest pair stands side by side.',
+            'Differences: 6, 5, 11, 2.',
+          ],
+          answer: '25 and 27; on a line, sorting alone is enough',
+        },
       ],
     },
     {

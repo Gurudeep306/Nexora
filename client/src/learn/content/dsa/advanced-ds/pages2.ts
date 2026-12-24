@@ -26,6 +26,17 @@ export const persistentSegmentTree: Page = {
         { term: 'Shared node', md: 'One node used by many versions, because its range did not change.' },
       ],
     },
+    { t: 'viz', algo: 'ads-backup', caption: 'Each evening only one page is new. The other places in the row point to old pages.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I lose the past?', md: 'Because I write over it. So: **never write over anything**. Whatever changes, gets a new place.' },
+        { ask: 'Do I need a new copy of everything?', md: 'No. What has not changed can be used by both, the old and the new version. Nobody will ever change it.' },
+        { ask: 'What changes in a segment tree, when one value changes?', md: 'Only the nodes from that leaf up to the root: about 17 for 10⁵ values. All other subtrees stay as they are.' },
+        { ask: 'How do I find an old version?', md: 'Each change creates a new root. Keep the list of roots. From an old root I see only old nodes.' },
+        { ask: 'So what is the method?', md: 'Copy the path, share the rest, and remember the root. That is a **persistent** structure.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'ads-persist-update',
@@ -213,6 +224,31 @@ int kth(int a, int b, int lo, int hi, int k) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'How much memory?',
+          ask: '100,000 values and 100,000 changes. Compare full copies with copied paths.',
+          work: [
+            'Full copies: 100,000 × 100,000 = 10,000,000,000 values.',
+            'Paths: about 18 nodes for each change, so 1,800,000.',
+            'And about 200,000 nodes for the first tree.',
+          ],
+          answer: '2 million nodes against 10 thousand million values',
+        },
+        {
+          title: 'Undo and go on',
+          ask: 'Versions 0, 1 and 2 exist. You go back to version 1 and change something. What happens to version 2?',
+          work: [
+            'The new version copies a path of version 1.',
+            'Nothing in version 2 is touched.',
+            'Versions 2 and 3 both come from version 1, like two branches.',
+          ],
+          answer: 'it stays; now there is also a version 3 beside it',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Size the node pool',
@@ -271,6 +307,17 @@ export const treap: Page = {
         { term: 'Priority', md: 'The random ticket. A parent always has a higher one than its children.' },
         { term: 'Rotation', md: 'Swapping a node with its parent without disturbing the order of the keys.' },
         { term: 'Treap', md: '*Tree* and *heap* in one: a search tree by key, a heap by priority.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-sorted-chain', caption: 'The same five scores twice. Only the order in which they go in is different.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When does a search tree go wrong?', md: 'When the keys arrive in order. Each goes below the last one, and a chain appears.' },
+        { ask: 'And when is it fine?', md: 'When they arrive in a mixed order. Then the root is some middle key, and both sides get their share.' },
+        { ask: 'I cannot choose the order. Can I pretend?', md: 'Give each key a random ticket when it arrives. Then build the tree that we **would have**, if the highest ticket had come first.' },
+        { ask: 'What does that tree look like?', md: 'Left and right follow the keys, as always. From top to bottom, the tickets get smaller. There is only one such tree.' },
+        { ask: 'So what is the method?', md: 'Put the key in, and repair the tree until the tickets are in order, with split and merge. Tree plus heap: a **treap**.' },
       ],
     },
     {
@@ -513,6 +560,31 @@ int kth(int t, int k) {                          /* k from 1 */
         { place: 'Leaderboards', md: 'With the size of every subtree stored, "who is 500th?" is one walk down.' },
         { place: 'Text editors', md: 'A text kept in an ordered tree can cut, paste and move long parts without shifting every letter.' },
         { place: 'Skip lists', md: 'Redis keeps sorted sets in a skip list, another structure that stays fast because of random choices.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Draw the tree',
+          ask: 'Keys with tickets: 10 (5), 20 (9), 30 (2), 40 (7). What does the treap look like?',
+          work: [
+            'The highest ticket is the root: 20.',
+            'To its left is only 10. To its right are 30 and 40.',
+            '40 has the higher ticket (7), so it is on top, and 30 is its left child.',
+          ],
+          answer: 'root 20, left 10, right 40, and 30 below 40 on the left',
+        },
+        {
+          title: 'Who is third?',
+          ask: 'Each node also knows how many keys its subtree has. In the tree above (10, 20, 30, 40), find the third smallest key.',
+          work: [
+            'At 20: the left side has 1 key, so 20 is number 2.',
+            'Third means: go right, and look for the 3 − 2 = 1st key there.',
+            'At 40: the left side has 1 key, so the first one is there.',
+          ],
+          answer: '30',
+        },
       ],
     },
     {

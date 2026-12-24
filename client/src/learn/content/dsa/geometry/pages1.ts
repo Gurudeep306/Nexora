@@ -26,6 +26,17 @@ export const vectors: Page = {
         { term: 'Cross product', md: 'x of the first times y of the second, minus the other way round. It says to which side the second step turns.' },
       ],
     },
+    { t: 'viz', algo: 'geo-treasure', caption: 'Three walks, one arrow. Change the order of the walks: where do you end up now?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is a direction, for a program?', md: 'Not an angle. Two numbers: so far to the east, so far to the north. Walks are added number by number.' },
+        { ask: 'Do I need the angle to say "ahead" or "behind"?', md: 'No. If I walk 3 east, something 5 to the east is ahead, and something 5 to the west is behind. The **sign** says it.' },
+        { ask: 'And when I walk at a slant?', md: 'Then east and north both count, each as much as I move that way: 3 × its east + 1 × its north. That is the **dot product**.' },
+        { ask: 'What about left and right?', md: 'The same idea with the numbers crossed over: the **cross product**. Its sign says left or right.' },
+        { ask: 'So what is the method?', md: 'Keep whole numbers, multiply, add, and look only at the sign. Angles and roots can stay in the drawer.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'geo-dot',
@@ -168,6 +179,31 @@ void angle_sort(Pt *v, int n) { qsort(v, n, sizeof(Pt), by_angle); }`,
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who is closer?',
+          ask: 'You are at (0, 0). A shop is at (5, 5), and another at (1, 7). Which one is closer? No roots allowed.',
+          work: [
+            'Squares of the distances: 25 + 25 = 50.',
+            'And 1 + 49 = 50.',
+            'With roots, both are 7.0710…, and a rounding error might call one of them closer.',
+          ],
+          answer: 'neither, they are exactly equally far',
+        },
+        {
+          title: 'Square corners',
+          ask: 'Is the corner at B a right angle, for A (1, 2), B (3, 3), C (2, 5)?',
+          work: [
+            'From B to A: (−2, −1). From B to C: (−1, 2).',
+            'Dot product: (−2)·(−1) + (−1)·2 = 2 − 2.',
+            '0 means: neither ahead nor behind.',
+          ],
+          answer: 'yes, a right angle',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Cross products need 64 bits',
@@ -225,6 +261,17 @@ export const orientation: Page = {
         { term: 'Counter-clockwise', md: 'Against the hands of a clock. Turning left all the time takes you round this way.' },
         { term: 'Collinear', md: 'All on one straight line.' },
         { term: 'Convex', md: 'A shape without dents. Going round it, you always turn the same way.' },
+      ],
+    },
+    { t: 'viz', algo: 'geo-road-side', caption: 'You see it at a glance. The number under the picture says the same, by its sign.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why not compare slopes?', md: 'A road that goes straight up has no slope: the division would be by 0. And a slope does not say which way I drive.' },
+        { ask: 'What do I really ask?', md: 'On which side of my direction does the next step go?' },
+        { ask: 'When is a step exactly straight ahead?', md: 'When it is a multiple of my direction: (2, 1) and (4, 2). Then 2·2 − 1·4 = 0.' },
+        { ask: 'And if it is a little more to the north, (4, 3)?', md: '2·3 − 1·4 = 2, above 0. That is left. With (4, 1) it is −2, which is right.' },
+        { ask: 'So what is the method?', md: 'a.x·b.y − a.y·b.x, and look at the sign. Above 0 left, below 0 right, 0 straight. That is the **orientation test**.' },
       ],
     },
     {
@@ -363,6 +410,31 @@ int is_convex(const Pt *p, int n) {            /* corners in order */
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Left or right?',
+          ask: 'You drive (2, 1) → (5, 2) → (6, 5). Which way do you turn?',
+          work: [
+            'First step: (3, 1). Second step: (1, 3).',
+            '3·3 − 1·1 = 8.',
+            'Above 0.',
+          ],
+          answer: 'left',
+        },
+        {
+          title: 'Is the well inside the triangle?',
+          ask: 'The corners are (0, 0), (6, 0) and (0, 6), going round to the left. Is (2, 3) inside?',
+          work: [
+            'Side 1: 6·3 − 0·2 = 18, so left.',
+            'Side 2, from (6, 0) by (−6, 6): the well is (−4, 3) away, (−6)·3 − 6·(−4) = 6, so left.',
+            'Side 3, from (0, 6) by (0, −6): the well is (2, −3) away, 0·(−3) − (−6)·2 = 12, so left.',
+          ],
+          answer: 'yes, it is on the left of all three sides',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Left depends on the direction',
@@ -410,6 +482,17 @@ export const segments: Page = {
         { term: 'Proper crossing', md: 'The two cross at a point inside both, not at an end.' },
         { term: 'Bounding box', md: 'The smallest upright rectangle around a segment.' },
         { term: 'Parameter t', md: 'How far along AB you are: 0 at A, 1 at B, ½ in the middle.' },
+      ],
+    },
+    { t: 'viz', algo: 'geo-sight', caption: 'Three walls, three different reasons. Then move Ana and look again.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I want to know first?', md: 'Only **whether** the two roads cross. Where they cross is a second question, and often nobody asks it.' },
+        { ask: 'How do I see that two roads do not cross?', md: 'Both ends of one road lie on the same side of the other. Then it never gets across.' },
+        { ask: 'Is it enough to test one of the roads?', md: 'No. The road C–D may be split by the long line through A and B, far away from the real road. So test it the other way round, too.' },
+        { ask: 'What if a side is exactly 0?', md: 'Then an end lies on the other line. It touches the road only if it also lies between its ends.' },
+        { ask: 'So what is the method?', md: 'Four times "which side?": C and D seen from A–B, then A and B seen from C–D. Both pairs separated means that the roads **cross**.' },
       ],
     },
     {
@@ -577,6 +660,30 @@ int line_meet(Pt a, Pt b, Pt c, Pt d, double *x, double *y) {
         { place: 'Circuit boards', md: 'Two copper tracks on one layer must not cross, so design programs test them against each other.' },
         { place: 'Games', md: '"Can this player see that one?" asks whether the line between them crosses a wall.' },
         { place: 'Maps', md: 'Laying one map over another needs all the points where their borders cross.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Do they cross?',
+          ask: 'A (0, 0), B (4, 4), and C (0, 4), D (4, 0).',
+          work: [
+            'Seen from A–B: C gives 4·4 − 4·0 = 16, D gives 4·0 − 4·4 = −16. Different sides.',
+            'Seen from C–D, which goes (4, −4): A gives 4·(−4) − (−4)·0 = −16, B gives 4·0 − (−4)·4 = 16. Different sides.',
+          ],
+          answer: 'yes, they cross',
+        },
+        {
+          title: 'On the line, but too far',
+          ask: 'A (0, 0), B (2, 2). C (5, 5) lies on the same line, and D (6, 2) does not. Do they touch?',
+          work: [
+            'C gives 0, so it is on the line through A and B.',
+            'But 5 is not between 0 and 2.',
+            'So C is beyond the end of the road, and D gives 2·2 − 2·6 = −8.',
+          ],
+          answer: 'no',
+        },
       ],
     },
     {

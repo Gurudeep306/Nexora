@@ -26,15 +26,16 @@ export const binaryLifting: Page = {
         { term: 'LCA', md: 'Lowest common ancestor: the deepest node that is above both u and v.' },
       ],
     },
+    { t: 'viz', algo: 'ads-stairs', caption: 'Try 7, 8 and 15 floors as well. Every number is a sum of these four buttons, in exactly one way.' },
     {
-      t: 'md',
-      md: `## Seventeen numbers are enough
-
-To pay ₹11 with notes of 1, 2, 4 and 8, you use 8 + 2 + 1. Distances work the same way.
-
-Nobody needs the number of all 10⁵ people above. With jumps of 1, 2, 4 … up to 65,536, that is **17 entries per person**, and any climb takes at most 17 jumps.
-
-The table fills itself: 8 levels up is "4 up, and then 4 up from there".`,
+      t: 'think',
+      items: [
+        { ask: 'What is slow?', md: 'The step is always the same size: one level. For 70,000 levels that is 70,000 steps.' },
+        { ask: 'What if everybody had the number of **all** people above?', md: 'Then one look would do. But 10⁵ people with up to 10⁵ numbers each is far too much to store.' },
+        { ask: 'Is there something between "one" and "all"?', md: 'Paying with notes: 1, 2, 4, 8 … make every sum, and only few notes are needed. So store only the person 1, 2, 4, 8 … levels up.' },
+        { ask: 'How do I find who is 8 up?', md: 'I ask the person 4 up who is 4 up from **there**. Each entry comes from two entries that are done already.' },
+        { ask: 'So what is the method?', md: 'Fill the table from small jumps to large ones. For k levels, take one jump for each 1 in the binary form of k. That is **binary lifting**.' },
+      ],
     },
     {
       t: 'viz',
@@ -242,6 +243,31 @@ int lca(int u, int v) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which jumps?',
+          ask: 'Asha wants the person 22 levels up. Which jumps are used, and how many?',
+          work: [
+            '22 = 16 + 4 + 2.',
+            'In binary, that is 10110.',
+            'One jump for each 1.',
+          ],
+          answer: 'three jumps: 16, 4 and 2',
+        },
+        {
+          title: 'A game with arrows',
+          ask: 'A board has 5 fields, and an arrow leads from each one: 1→3, 2→1, 3→5, 4→2, 5→4. You are on 1. Where are you after 1,000 moves?',
+          work: [
+            'After 1: 3. After 2: 5. After 4: from 5 two moves on, so 2.',
+            '1 → 3 → 5 → 4 → 2 → 1: a circle of five.',
+            '1,000 is a multiple of 5. On a board without such a small circle, the table gives it in 10 looks.',
+          ],
+          answer: 'on field 1 again',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'The root points to itself',
@@ -296,6 +322,17 @@ export const sqrtDecomposition: Page = {
         { term: 'Block', md: 'A group of neighbouring cells, about √n of them.' },
         { term: 'Summary', md: 'What the supervisor of a block knows: its sum, its largest value, and so on.' },
         { term: 'Loose cells', md: 'Cells at the two ends of a question, whose block is only partly inside it.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-shelves', caption: 'Whole cases are read from the label, parts are counted. Then one new book arrives.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Two simple ways, each bad at one thing. What are they?', md: 'No summary: changes are free, and questions are slow. Running totals: questions are free, and changes are slow.' },
+        { ask: 'Why are running totals slow to change?', md: 'Each total depends on **everything** before it. One new book, and thousands of totals are wrong.' },
+        { ask: 'What if a summary covers only a few shelves?', md: 'Then a change spoils only one summary, and a question can still skip many shelves at once.' },
+        { ask: 'How many shelves for each summary?', md: 'Few: then there are many labels to read. Many: then there is much to count at the ends. The two are in balance at √n.' },
+        { ask: 'So what is the method?', md: 'Blocks of about √n, each with its own summary. Whole blocks by the label, and the ends by hand. That is **square root decomposition**.' },
       ],
     },
     {
@@ -444,6 +481,31 @@ long long range_sum(int l, int r) {                  /* a[l] + ... + a[r] */
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The best block size',
+          ask: '1,000,000 values. How large should a block be, and how much does one question cost at most, roughly?',
+          work: [
+            '√1,000,000 = 1,000. So 1,000 blocks of 1,000.',
+            'At most about 1,000 whole blocks.',
+            'And fewer than 1,000 loose values at each end.',
+          ],
+          answer: '1,000; about 3,000 steps in place of a million',
+        },
+        {
+          title: 'Not only sums',
+          ask: 'Now the question is: what is the **largest** value from l to r? What does the label hold, and what does a change cost?',
+          work: [
+            'The label holds the largest value of its block.',
+            'A larger new value: compare it with the label, one step.',
+            'If the largest value gets smaller, the block has to be looked through again.',
+          ],
+          answer: 'the maximum; a change costs up to √n steps',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'When to reach for it',
@@ -498,6 +560,17 @@ export const mo: Page = {
         { term: 'Offline', md: 'You know all the questions before you begin, so you may choose the order.' },
         { term: 'Window', md: 'The stretch from L to R whose counts you are holding now.' },
         { term: 'Add and remove', md: 'Moving an end of the window by one cell, and updating the counts.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-errands', caption: 'The same five errands twice, only in another order. Watch the number of moves.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can I do quickly?', md: 'If I know the answer for 3–8, I get 3–9 by adding one house. And 4–8 by taking one away.' },
+        { ask: 'So when is a question cheap?', md: 'When it lies **close to the last one**. The work is the distance the two ends move.' },
+        { ask: 'Can I choose which question comes next?', md: 'Yes, if all questions are known before I start. I work in my own order, and hand the answers back in theirs.' },
+        { ask: 'Which order? By the start alone?', md: 'Then the end jumps back and forth all the time. By the end alone, and the start jumps.' },
+        { ask: 'So what is the method?', md: 'Group the questions by their start, into blocks of √n. Inside a block, go by the end. The end sweeps in one direction, and the start only trembles. That is **Mo\'s order**.' },
       ],
     },
     {
@@ -690,6 +763,30 @@ void distinct_in_ranges(int n, int q) {
         { place: 'Planning errands', md: 'You sort your stops by area so that you do not cross the city for each one. This is the same idea.' },
         { place: 'Reports over many periods', md: 'When all the date ranges are known, one window can serve them in a good order.' },
         { place: 'When it does not fit', md: 'If each question depends on the last answer, the order is fixed, and Mo cannot help.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which first?',
+          ask: 'Blocks of 3: starts 0–2 and 3–5. Questions: (4, 9), (1, 8), (0, 2), (5, 6). In what order?',
+          work: [
+            'Starts 0 to 2: (1, 8) and (0, 2). By the end: (0, 2), then (1, 8).',
+            'Starts 3 to 5: (4, 9) and (5, 6). By the end: (5, 6), then (4, 9).',
+          ],
+          answer: '(0, 2), (1, 8), (5, 6), (4, 9)',
+        },
+        {
+          title: 'When it does not work',
+          ask: 'Between the questions, the values change. Can you still sort the questions?',
+          work: [
+            'The answer to a question depends on the changes before it.',
+            'Another order would mix up earlier and later values.',
+            'There is a version that also moves in time, but it is slower.',
+          ],
+          answer: 'not like this; for changes and questions together, take a structure such as a segment tree',
+        },
       ],
     },
     {
