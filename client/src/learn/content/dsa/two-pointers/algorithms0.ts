@@ -8,7 +8,7 @@ export const tpPairsTable: Algorithm = {
   id: 'tp-pairs-table',
   title: 'Every pair of prices, and the few that need a look',
   blurb: 'Each cell is the sum of two prices. One look at the right cell crosses out a whole row or a whole column.',
-  legend: { active: 'the pair being looked at', dim: 'crossed out without a look', found: 'the answer' },
+  legend: { active: 'the pair being looked at', dim: 'crossed out without a look', found: 'the answer', done: 'pairs looked at so far' },
   inputs: [
     { name: 'arr', label: 'Prices, in increasing order', type: 'array', default: '10 20 35 45 60 70 90', maxLen: 8 },
     { name: 'target', label: 'Voucher', type: 'number', default: '105', min: 1, max: 400 },

@@ -4,13 +4,13 @@ import type { Algorithm } from '../../../engine/types'
 
 /* Binary search, the first lesson: the obvious way through a dictionary, page after page. */
 
-const WORDS = ['ant', 'bee', 'cat', 'cow', 'dog', 'elk', 'fox', 'goat', 'hen', 'lion', 'owl', 'pig', 'rat', 'swan', 'tiger', 'wolf']
+const WORDS = ['ant', 'bat', 'bee', 'cat', 'cow', 'dog', 'elk', 'emu', 'fox', 'hen', 'jay', 'owl', 'pig', 'ram', 'rat', 'yak']
 
 export const bsPageByPage: Algorithm = {
   id: 'bs-page-by-page',
   title: 'A dictionary, page by page and then by halves',
   blurb: 'The same word is looked up twice. Reading in order drops one page per look. Opening in the middle drops half of them.',
-  legend: { active: 'page opened', dim: 'cannot hold the word', found: 'the word' },
+  legend: { active: 'page opened', dim: 'cannot hold the word', found: 'the word', done: 'opened in the middle so far' },
   inputs: [{ name: 'word', label: `Word (${WORDS[0]} … ${WORDS[WORDS.length - 1]})`, type: 'string', default: 'rat' }],
   random: () => ({ word: WORDS[rint(4, WORDS.length - 1)] }),
   code: {
@@ -92,6 +92,8 @@ return -1;                                      // @absent`,
       const A = t.array('pages', WORDS, { label: 'one word per page, in order' })
       const slow = t.meter('slow', 'pages read in order')
       slow.role = 'dim'
+      const fast = t.meter('fast', 'pages opened in the middle')
+      fast.role = 'done'
       for (let i = 0; i < n; i++) {
         slow.add()
         const hit = WORDS[i] === w
@@ -105,8 +107,6 @@ return -1;                                      // @absent`,
       let hi = n - 1
       A.ptr('lo', lo).ptr('hi', hi)
       t.step('again', 'Close the book and start again. This time use what a dictionary offers: the words are in order.', { lo, hi })
-      const fast = t.meter('fast', 'pages opened in the middle')
-      fast.role = 'done'
       while (lo <= hi) {
         const mid = Math.floor((lo + hi) / 2)
         fast.add()

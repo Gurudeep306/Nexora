@@ -23,7 +23,7 @@ const CS = 'cheatsheet'
 const CT = 'chapter-test'
 
 export const questions: Question[] = [
-  mcq('bs-q-dictionary-look', 'halving', 'easy', 'What one look tells', 'You search "rat" and open the page with "goat". Why may you ignore every page before it?', ['The words are in order, so all of them come before "goat", and "rat" comes after it', 'Because "rat" is a short word', 'Because the front half is usually wrong', 'You may not: the word could still be there'], 0, 'Order is the whole reason. Every earlier page holds a word that comes before "goat", and "rat" comes later. In an unsorted book the last answer would be right.'),
+  mcq('bs-q-dictionary-look', 'halving', 'easy', 'What one look tells', 'You search "rat" and open the page with "hen". Why may you ignore every page before it?', ['The words are in order, so all of them come before "hen", and "rat" comes after it', 'Because "rat" is a short word', 'Because the front half is usually wrong', 'You may not: the word could still be there'], 0, 'Order is the whole reason. Every earlier page holds a word that comes before "hen", and "rat" comes later. In an unsorted book the last answer would be right.'),
   /* ── Halving ── */
   num('bs-q-guess-left', HV, 'easy', 'Numbers still possible', 'The range is 17..23, the guess is 20 and the secret is 23. After the friend answers, how many numbers are still possible?', 3, '"Higher" rules out 17 to 20. Only 21, 22 and 23 are left: the 7 numbers became 3.'),
   num('bs-q-classic-hi', HV, 'easy', 'The new hi', 'Searching for 23 with lo = 5 and hi = 9: mid = 7 and a[mid] = 56. What is hi after this step?', 6, '56 > 23, so the target can only be left of mid: hi = mid − 1 = 6. Cells 5 and 6 are left.'),

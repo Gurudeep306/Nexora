@@ -8,7 +8,7 @@ export const swOverlap: Algorithm = {
   id: 'sw-overlap',
   title: 'Every three-day block, one row each',
   blurb: 'Each row is one block of k days. The block below it shares all its days but two: one that left and one that came in.',
-  legend: { new: 'comes in', removed: 'has left', done: 'already in the total' },
+  legend: { new: 'comes in', removed: 'has left', done: 'already in the total', dim: 'the slow way' },
   inputs: [
     { name: 'arr', label: 'Rain each day (mm)', type: 'array', default: '4 0 7 2 9 1 3', maxLen: 8 },
     { name: 'k', label: 'Days in a block', type: 'number', default: '3', min: 2, max: 5 },

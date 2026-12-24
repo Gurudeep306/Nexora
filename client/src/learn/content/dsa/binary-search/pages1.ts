@@ -10,7 +10,7 @@ export const halving: Page = {
   blocks: [
     {
       t: 'md',
-      md: `You look up "rat" in a dictionary. You open it somewhere in the middle and see "goat". Without thinking, you ignore the whole front half. You have just run one of the most powerful algorithms in computing.`,
+      md: `You look up "rat" in a dictionary. You open it somewhere in the middle and see "hen". Without thinking, you ignore the whole front half. You have just run one of the most powerful algorithms in computing.`,
     },
     {
       t: 'why',

@@ -8,7 +8,7 @@ export const hashParcels: Algorithm = {
   id: 'hash-parcels',
   title: 'Finding a parcel: one heap, or ten shelves',
   blurb: 'The same parcel is found twice: by going through a heap, and by walking straight to the shelf its last digit names.',
-  legend: { active: 'in hand now', compare: 'the shelf the rule names', found: 'your parcel', done: 'put away', dim: 'checked, not yours' },
+  legend: { active: 'in hand now', compare: 'the shelf the rule names', found: 'your parcel', done: 'put away, or checked on the shelf', dim: 'checked, not yours' },
   inputs: [
     { name: 'parcels', label: 'Parcels (last four digits of the phone number)', type: 'array', default: '4127 9853 7720 3364 6675 2243 5518 8091', maxLen: 9 },
     { name: 'mine', label: 'Your parcel', type: 'number', default: '5518', min: 0, max: 9999 },
@@ -82,6 +82,9 @@ for (int j = 0; j < cnt[s]; j++)
       const A = t.array('heap', ps, { label: 'the heap of parcels' })
       const slow = t.meter('slow', 'parcels checked in the heap')
       slow.role = 'dim'
+      const fast = t.meter('fast', 'parcels checked on the shelf')
+      fast.role = 'done'
+      const H = t.hash('shelves', 10, { label: 'ten shelves, by last digit (empty at first)' })
       let at = -1
       for (let i = 0; i < ps.length; i++) {
         slow.add()
@@ -95,8 +98,7 @@ for (int j = 0; j < cnt[s]; j++)
         A.role(i, 'dim')
       }
       A.clear()
-      const H = t.hash('shelves', 10, { label: 'ten shelves, by last digit' })
-      t.step('shelves', `${at < 0 ? `${x} is not in the heap, and it took every check to know that. ` : ''}Now put up ten shelves, numbered 0 to 9.`, { mine: x })
+      t.step('shelves', `${at < 0 ? `${x} is not in the heap, and it took every check to know that. ` : ''}Now use the ten shelves, numbered 0 to 9.`, { mine: x })
       ps.forEach((p, i) => {
         const s = p % 10
         A.clear().role(i, 'active')
@@ -110,8 +112,6 @@ for (int j = 0; j < cnt[s]; j++)
       const s = x % 10
       H.role(s, null, 'compare')
       t.step('shelf', `You ask for ${x}. It ends in ${s}, so walk straight to shelf ${s}.`, { mine: x, shelf: s })
-      const fast = t.meter('fast', 'parcels checked on the shelf')
-      fast.role = 'done'
       const box = H.buckets[s]
       for (let j = 0; j < box.length; j++) {
         fast.add()
