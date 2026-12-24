@@ -7,8 +7,35 @@ const dot: Page = {
   title: 'The object before the dot',
   summary: 'this is decided by the call, each time anew.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who is “I”?',
+      scene: 'Two people read the same card aloud: “My name is …”. The sentence is the same. What it means depends on who is speaking.',
+      before: 'Without `this`, each object needs its own function with its own name written in it.',
+      trouble: 'Ten shops, ten functions that are almost the same. A change has to be made ten times.',
+      idea: 'Write the function once. Say `this` for **“the one I am called on”**. **Each call** decides: it is the object before the dot.',
+      like: [
+        ['page', 'The card with the sentence', 'the function'],
+        ['person', 'The one who is speaking', 'the object before the dot'],
+        ['message', '“I”', '`this`'],
+      ],
+      terms: [
+        ['this', 'A word whose value is set anew at each call.'],
+        ['Strict mode', 'Stricter rules, switched on by `"use strict"`. Classes and modules always have them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-dot', caption: 'Then call a.hi(). The function is the same.' },
     { t: 'syntax', id: 'kinds', title: 'Look at the call' },
+    {
+      t: 'recipe',
+      title: 'How to find out what this is',
+      steps: [
+        ['Do not look at where the function is written. Find the call.', 'The same function can have another `this` each time.'],
+        ['Is there a dot? `this` is the object right before the last dot.', '`a.b.f()` gives b, not a.'],
+        ['Is there a `new`? `this` is the new object.', 'It has just been made and is still empty.'],
+        ['No dot at all? In strict mode, `this` is `undefined`.', 'The function was called on nobody.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'last-dot',
@@ -21,7 +48,41 @@ const dot: Page = {
         why: 'Only the object right before the last dot counts. That is trip.stop, and its city is Goa.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two cities, one function',
+      goal: 'Trip and stop both have a city. Which one is meant?',
+      lab: 'last-dot',
+      rows: [
+        { do: 'Trip has the city Pune. Its stop has the city Goa.' },
+        { do: '`trip.stop.name()`: the last dot stands behind `trip.stop`.', now: { this: 'trip.stop' } },
+        { do: 'In the function, `this.city` is the city of the stop.', now: { this: 'trip.stop', 'this.city': 'Goa' }, out: 'Goa' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every method you call', 'In `cart.add("tea")`, the method finds its own items through `this`.'],
+        ['Calls in a row', 'A method that ends with `return this` can be followed by the next dot.'],
+      ],
+      avoid: [
+        'The function belongs to no object. Pass what it needs as an argument, and everybody can see it.',
+      ],
+    },
     { t: 'breakit', id: 'no-this', title: 'Two teas', say: 'It should print 20.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking `this` is the object the function was written in.', 'It is right until somebody calls the function in another way.', 'Look at the call.'],
+        ['Storing the method under a new name and calling that.', '`this` is not your object any more.', 'Keep the dot, or see the next page.'],
+      ],
+      points: [
+        '`this` is decided by the call.',
+        'It is the object right before the last dot.',
+        'With `new`, it is the new object.',
+        'Inside a method, fields need `this.`.',
+      ],
+    },
     {
       t: 'make',
       id: 'chain',
@@ -65,8 +126,34 @@ const lost: Page = {
   title: 'How this gets lost',
   summary: 'Hand a method to somebody else, and its object stays behind.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A number without a name',
+      scene: 'You give a friend a phone number on a slip of paper. Later the friend calls and does not know whom to ask for. The name stayed with you.',
+      before: 'In older code, `this` was saved in a variable before: `const self = this`.',
+      trouble: 'You must think of it every time. If you forget, the function runs later without its object.',
+      idea: 'Passing `box.show` passes **only the function**. Wrap it so that the **dot is still there** when it runs.',
+      like: [
+        ['phone', 'The number on the slip', '`box.show`'],
+        ['person', 'The name that stayed behind', '`box`'],
+        ['message', '“Call Asha on this number”', '`() => box.show()`'],
+      ],
+      terms: [
+        ['Callback', 'A function you hand to somebody else, who calls it later.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-lost', caption: 'Then call box.show(). Now there is a dot.' },
     { t: 'syntax', id: 'cures', title: 'Handing on a method' },
+    {
+      t: 'recipe',
+      title: 'How to pass a method on',
+      steps: [
+        ['See whether brackets stand behind it.', '`box.show` hands the function over. `box.show()` runs it now.'],
+        ['Ask who will call it.', 'A timer, a button and `forEach` call it without your object.'],
+        ['Wrap it: `() => box.show()`.', 'The dot is in the wrapper, so it is there at the call.'],
+        ['Or tie it: `box.show.bind(box)`.', 'That is a new function that keeps its object.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'strict',
@@ -79,7 +166,42 @@ const lost: Page = {
         why: 'The same function, called twice. Only the first call has an object before the dot.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With the dot, and without',
+      goal: 'One function, called in two ways.',
+      lab: 'strict',
+      rows: [
+        { do: '`say` answers whether `this` is the shop.' },
+        { do: '`const say = shop.say` stores only the function.' },
+        { do: '`shop.say()`: the shop stands before the dot.', now: { this: 'shop' }, out: 'true' },
+        { do: '`say()`: nothing stands before it. In strict mode, `this` is undefined.', now: { this: 'undefined' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Buttons', '`button.addEventListener("click", () => cart.add())` keeps the cart.'],
+        ['Timers', '`setTimeout` calls your function later, without your object.'],
+      ],
+      avoid: [
+        'The function does not use `this`. Then `setTimeout(tick, 100)` is fine without a wrapper.',
+      ],
+    },
     { t: 'breakit', id: 'for-each', title: 'Into the cart', say: 'It should print 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling instead of passing: `setTimeout(box.show(), 100)`.', 'It runs at once, and the timer gets what it returned.', 'No brackets, or a wrapper.'],
+        ['Taking a method out: `const { show } = box`.', '`show()` has lost its object, too.', 'Call `box.show()`.'],
+      ],
+      points: [
+        'A method passed on is only a function.',
+        'Whoever calls it decides about `this`.',
+        '`() => box.show()` keeps the dot.',
+        '`bind` makes a function that keeps its object.',
+      ],
+    },
     { t: 'arrange', id: 'bell', title: 'Ring it later', goal: 'run gets a function and calls it. It prints before, then ding.' },
     {
       t: 'make',
@@ -124,8 +246,34 @@ const arrow: Page = {
   title: 'Arrow functions have none',
   summary: 'They use the this of the place where they were written.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The address of the parents',
+      scene: 'A child is asked where it lives. It has no address of its own, so it gives the address of its parents. It is the same wherever it is asked.',
+      before: 'Without arrow functions, each inner `function` has its own `this`, and people wrote `var that = this` above it.',
+      trouble: 'Forget that line, and inside `map` or a timer, the fields of the object are gone.',
+      idea: 'An arrow function has **no `this` of its own**. It uses the one of the place **where it was written**.',
+      like: [
+        ['person', 'A grown-up with an own address', 'a method: own `this`'],
+        ['house', 'The home of the parents', 'the method around it'],
+        ['people', 'The child gives that address', '`() => this.tax`'],
+      ],
+      terms: [
+        ['Arrow function', 'A short function: `(x) => x + 1`. It has no `this` of its own.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-arrow', caption: 'a and b are written side by side, and see different things.' },
     { t: 'syntax', id: 'where', title: 'Which one goes where?' },
+    {
+      t: 'recipe',
+      title: 'Method or arrow?',
+      steps: [
+        ['A function that belongs to an object: write `all(xs) { … }`.', 'It needs the object before the dot.'],
+        ['A function inside that method: write an arrow.', 'It should use the same `this` as the method.'],
+        ['To know what an arrow sees, look outwards.', 'The next normal function around it decides.'],
+        ['No function around it? Then there is no object to find.', 'That is why an arrow is a bad method.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'as-method',
@@ -138,7 +286,41 @@ const arrow: Page = {
         why: 'The arrow function was written outside of any function, and the this there is not o.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An arrow as a method',
+      goal: 'Does get find the object o?',
+      lab: 'as-method',
+      rows: [
+        { do: 'The object has a field n and an arrow function.' },
+        { do: 'The arrow was written outside of any function. The curly brackets of an object are no function.' },
+        { do: '`o.get()`: the dot does not matter to an arrow. Its `this` is the one of the file, and has no n.', now: { 'o.n': '5', 'this.n': 'undefined' }, out: 'undefined' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['`map`, `filter` and `forEach` in a method', '`xs.map((x) => x + this.tax)` finds the tax.'],
+        ['Fields of a class', '`click = () => this.count++` can be passed on without losing the object.'],
+      ],
+      avoid: [
+        'Methods of an object, and functions in a `prototype`. They need the `this` of the call.',
+      ],
+    },
     { t: 'breakit', id: 'inner', title: 'All prices, three times', say: 'It should print [ 3, 6 ].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Trying to give an arrow another `this` with `call`.', 'Nothing changes: `this` stays as it was.', 'Write a normal function if the call should decide.'],
+        ['Using `new` with an arrow function.', 'A TypeError: it is not a constructor.', 'Write a class.'],
+      ],
+      points: [
+        'An arrow has no `this` of its own.',
+        'It uses the `this` of the place where it is written.',
+        'Inside methods: arrows. As methods: not.',
+        '`call`, `bind` and the dot do not change it.',
+      ],
+    },
     { t: 'arrange', id: 'cheap', title: 'What costs little?', goal: 'A method that keeps the prices up to its limit: [ 20, 50 ].' },
     {
       t: 'make',
@@ -183,8 +365,34 @@ const tied: Page = {
   title: 'Say it yourself: call and bind',
   summary: 'One sets this for a single call, the other for ever.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Fill in the name for good',
+      scene: 'An office has a letter: “Dear …, your order is ready.” You can say the name each time. Or you print a pile with the name already on it.',
+      before: 'Without them, you put the function into the object for a moment, only to call it with a dot.',
+      trouble: 'That leaves an extra field behind, and it may overwrite one with the same name.',
+      idea: '`call` runs the function **now** with the `this` you name. `bind` makes a **new function** that keeps it.',
+      like: [
+        ['loud', 'Say the name while reading', '`f.call(o, 1)`'],
+        ['printer', 'Print the name on it', '`f.bind(o)`'],
+        ['pages', 'The letter without a name is still there', '`f` is as before'],
+      ],
+      terms: [
+        ['Bound function', 'A new function whose `this` is fixed for good.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-bind', caption: 'Then try g.call(b, "!"). Who wins?' },
     { t: 'syntax', id: 'three', title: 'Three ways to pass it' },
+    {
+      t: 'recipe',
+      title: 'call, apply or bind?',
+      steps: [
+        ['Shall it run now? Take `call`.', 'First the object, then the arguments.'],
+        ['Are the arguments in an array? Take `apply`.', 'It takes them as one list. `f.call(o, ...xs)` does the same.'],
+        ['Shall it run later, by somebody else? Take `bind`.', 'It runs nothing yet, it gives a function.'],
+        ['Keep what `bind` returns.', 'The old function has not changed.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'borrow',
@@ -197,7 +405,42 @@ const tied: Page = {
         why: 'call puts the text in the place of the array. map walks over whatever this is.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Borrow a method',
+      goal: 'A text has no map. Can it use the one of the arrays?',
+      lab: 'borrow',
+      rows: [
+        { do: 'Take the function `map` out of the arrays. It has no object now.' },
+        { do: '`map.call("ab", twice)`: the text is `this`, `twice` is the argument.', now: { this: 'ab' } },
+        { do: '`map` goes through `this`: first a, then b. Each is doubled.', now: { this: 'ab', r: "['aa', 'bb']" } },
+        { do: 'Print the new array.', now: { r: "['aa', 'bb']" }, out: "[ 'aa', 'bb' ]" },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Older React classes', 'Their constructors tie each handler: `this.click = this.click.bind(this)`.'],
+        ['Setting an argument in advance', '`add.bind(null, 5)` gives a function that adds 5.'],
+      ],
+      avoid: [
+        'You only want to keep the dot. `() => box.show()` is shorter and easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'unused', title: 'Tied, and yet lost', say: 'It should print 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `f.bind(o)` where it should run.', 'Nothing happens.', '`bind` only makes a function. Call it: `f.bind(o)()`, or take `f.call(o)`.'],
+        ['Binding a bound function again.', 'The first object stays.', 'Bind the original function.'],
+      ],
+      points: [
+        '`call`: run now, arguments one by one.',
+        '`apply`: run now, arguments in an array.',
+        '`bind`: run later, `this` stays tied.',
+        'A bound function cannot get another `this`.',
+      ],
+    },
     {
       t: 'make',
       id: 'button',

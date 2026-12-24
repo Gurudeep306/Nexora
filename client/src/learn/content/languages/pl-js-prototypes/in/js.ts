@@ -98,7 +98,8 @@ while (p) {
     later: {
       code: prog`
 const animal = { legs: 4 };
-const cat = Object.create(animal);
+const cat =
+  Object.create(animal);
 animal.legs = 3;
 console.log(cat.legs);
 `,
@@ -120,9 +121,10 @@ console.log(before, b.n);
 function Cup(size) {
   this.size = size;
 }
-Cup.prototype.full = function () {
-  return this.size + " ml";
-};
+Cup.prototype.full =
+  function () {
+    return this.size + " ml";
+  };
 
 const a = new Cup(200);
 const b = new Cup(300);
