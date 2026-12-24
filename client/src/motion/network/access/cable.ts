@@ -151,8 +151,8 @@ function least(d: Least, input: Input) {
   const LINE = {
     tp: d.repeaters ? T`T_p = \frac{d}{v} + ${d.repeaters} \cdot ${tex(d.each!)} = ${tex(tp)}\ \text{µs}` : T`T_p = \frac{d}{v} = \frac{${tex(length)}}{${PACE}} = ${tex(tp)}\ \text{µs}`,
     need: T`T_t \ge \now{T_p + T_p}`,
-    bits: T`\frac{L}{R} \ge 2\,T_p \;\Rightarrow\; L \ge \now{2\,T_p\,R}`,
-    value: T`L \ge 2 \cdot ${tex(tp)} \cdot ${tex(rate)} = \now{${tex(bits)}\ \text{bits}}`,
+    bits: T`L = T_t\,R \ge \now{2\,T_p\,R}`,
+    value: T`L \ge 2 \cdot ${tex(tp)} \cdot ${tex(rate)} = \now{${tex(bits)}}`,
   }
   const show = (now: number, o: { b?: boolean; tt?: number; lines: (keyof typeof LINE)[]; braces?: TimePanel['braces']; moments?: Moment[]; who: 'A' | 'B' | null; bad?: boolean }): Panel[] => [
     {
@@ -177,14 +177,14 @@ function least(d: Least, input: Input) {
   ]
   const one = { id: 'one', lane: 'A', from: 0, to: tp, label: 'Tp', side: 'left' as const }
   const two = { id: 'two', lane: 'A', from: tp, to: 2 * tp, label: 'Tp', side: 'left' as const }
-  const hitB: Moment = { id: 'hb', lane: 'B', at: news.b, label: 'B notices', side: 'right', tone: 'bad' }
-  const hitA: Moment = { id: 'ha', lane: 'A', at: news.a, label: 'A notices', side: 'left', tone: 'bad' }
+  const hitB: Moment = { id: 'hb', lane: 'B', at: news.b, label: 'clash', side: 'right', tone: 'bad' }
+  const hitA: Moment = { id: 'ha', lane: 'A', at: news.a, label: 'told', side: 'left', tone: 'bad' }
   n.step('A starts to send', `The first bit is on its way to B, the farthest host. The trip takes ${num(tp)} µs${d.repeaters ? ', with the wait inside each repeater' : ''}.`, show(late, { lines: ['tp'], who: 'A' }))
   n.step('B starts just before the bit arrives', 'B has heard nothing yet, so it is allowed to send. This is the latest moment at which B can still make the mistake.', show(tp, { b: true, lines: ['tp'], who: 'B', braces: [{ ...one, tone: 'now' }], moments: [hitB] }))
   n.step('The news travels back', 'B notices almost at once. A knows nothing until the signal of B has come all the way: another Tp.', show(2 * tp, { b: true, lines: ['tp', 'need'], who: null, braces: [one, { ...two, tone: 'now' }], moments: [hitB, hitA] }))
   n.step('A must still be sending then', 'A host listens only while it sends. So its frame must last at least until the news of the latest collision is back.', show(2 * tp, { b: true, lines: ['tp', 'need', 'bits'], who: 'A', braces: [one, two], moments: [hitB, hitA] }))
   n.step('Put the numbers in', `At ${num(rate)} Mbps, ${num(2 * tp)} µs are ${num(rate)} × ${num(2 * tp)} bits.`, show(2 * tp, { b: true, lines: ['tp', 'need', 'bits', 'value'], who: null, braces: [one, two], moments: [hitB, hitA] }), { result: bitsAndBytes(bits) })
-  n.step('What a shorter frame does', 'This frame ends after 1.3 Tp. A has stopped listening when the news comes back, so it believes that the frame arrived. Nobody sends it again.', show(2.5 * tp, { b: true, tt: 1.3 * tp, lines: ['tp', 'need', 'bits', 'value'], who: 'A', bad: true, moments: [hitB, { id: 'ha', lane: 'A', at: 1.3 * tp, label: 'A has stopped', side: 'left', tone: 'bad' }] }))
+  n.step('What a shorter frame does', 'This frame ends after 1.3 Tp. A has stopped listening when the news comes back, so it believes that the frame arrived. Nobody sends it again.', show(2.5 * tp, { b: true, tt: 1.3 * tp, lines: ['tp', 'need', 'bits', 'value'], who: 'A', bad: true, moments: [hitB, { id: 'ha', lane: 'A', at: 1.3 * tp, label: 'ended', side: 'left', tone: 'bad' }] }))
   return n.done()
 }
 

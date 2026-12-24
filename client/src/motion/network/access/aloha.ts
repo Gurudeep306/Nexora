@@ -1,7 +1,6 @@
 /* Medium access, chapter 4: ALOHA, from one slot to the curve. The chances come from ../rules/access.ts. */
-import { motion } from '../../record.ts'
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
-import { net, type Panel, type PlotPanel } from '../picture.ts'
+import { net, type Panel, type PlotPanel, type Tone } from '../picture.ts'
 import { aloha, bestP, exactlyOne, patterns, pureAloha, slottedAloha } from '../rules/access.ts'
 import { and, count, given, num, tex } from './say.ts'
 
@@ -20,25 +19,20 @@ function slot(d: Slot, input: Input) {
   const all = patterns(p).sort((a, b) => a.sends.filter(Boolean).length - b.sends.filter(Boolean).length)
   const names = p.map((_, i) => LETTERS[i])
   const good = all.filter((x) => x.ok)
-  const m = motion({ id: 'slot', eyebrow: 'ALOHA', title: 'Exactly one sender' })
-  // One row for each pattern; a pattern is the hosts that send.
-  const T = m.table('t', [...names, 'chance'], all.map((x) => [...x.sends.map((s) => (s ? 'sends' : '–')), num(x.chance, 4)]))
-  const rows = T.ids()
-  const mark = (pick: (x: (typeof all)[number]) => boolean, tone: 'done' | 'muted') => all.forEach((x, i) => pick(x) && T.mark(rows[i], tone))
-  m.step('Everything that can happen in one slot', `Each of the ${p.length} hosts sends or stays silent: ${2 ** p.length} patterns. A row's chance multiplies one number for each host.`)
-  mark((x) => !x.sends.some(Boolean), 'muted')
-  m.step('Nobody sends', 'The slot passes empty. It is lost.')
-  m.calm()
-  mark((x) => x.sends.filter(Boolean).length > 1, 'muted')
-  m.step('Two or more send', 'Their frames collide, and all of them are lost.')
-  m.calm()
-  mark((x) => x.ok, 'done')
+  const m = net('Exactly one sender')
+  const show = (tone: (x: (typeof all)[number]) => Tone | undefined): Panel[] => [
+    { id: 't', kind: 'table', cols: [...names, 'chance'], rows: all.map((x) => ({ id: x.sends.map(Number).join(''), cells: [...x.sends.map((v) => (v ? 'sends' : '–')), num(x.chance, 4)], tone: tone(x) })) },
+  ]
+  const n = (x: (typeof all)[number]) => x.sends.filter(Boolean).length
+  const p0 = all.find((x) => n(x) === 0)!
+  const many = all.filter((x) => n(x) > 1).reduce((a, x) => a + x.chance, 0)
+  m.step('Everything that can happen in one slot', `Each of the ${p.length} hosts sends or stays silent: ${2 ** p.length} patterns. The chance of a row multiplies one number for each host.`, show(() => undefined))
+  m.step('Nobody sends', `The slot passes empty. That happens with chance ${num(p0.chance, 4)}.`, show((x) => (n(x) === 0 ? 'bad' : undefined)))
+  m.step('Two or more send', `Their frames collide, and all of them are lost. Together: ${num(many, 4)}.`, show((x) => (n(x) > 1 ? 'bad' : undefined)))
   const same = p.every((x) => x === p[0])
-  m.step('Exactly one sends', `One host sends and all the others stay silent. There are ${p.length} such rows, one for each host.`)
   const total = exactlyOne(p)
-  m.calm()
-  mark((x) => !x.ok, 'muted')
-  m.step('Add the good rows', same ? `All ${p.length} rows are equal, so this is ${p.length} · p · (1 − p)${p.length === 2 ? '' : ` to the power ${p.length - 1}`}.` : 'The hosts have different chances, so there is no short formula. Add the products one by one.', { result: `${good.map((x) => num(x.chance, 4)).join(' + ')} = ${num(total, 4)}` })
+  m.step('Exactly one sends', `One host sends and all the others stay silent. There are ${p.length} such rows, one for each host.`, show((x) => (x.ok ? 'now' : undefined)))
+  m.step('Add the good rows', same ? `All ${p.length} rows are equal, so this is ${p.length} times one of them: n · p · (1 − p) to the power n − 1.` : 'The hosts have different chances, so there is no short formula. Add the products one by one.', show((x) => (x.ok ? 'now' : 'gone')), { result: `${good.map((x) => num(x.chance, 4)).join(' + ')} = ${num(total, 4)}` })
   return m.done()
 }
 
@@ -86,32 +80,34 @@ function zone(d: Zone, input: Input) {
   const run = aloha(starts, 1, slotted)
   const me = run[d.mine]
   const names = starts.map((_, i) => LETTERS[i])
-  const m = motion({ id: 'zone', eyebrow: 'ALOHA', title: slotted ? 'Slotted ALOHA' : 'Pure ALOHA' })
-  const L = m.timeline('lanes', { title: 'One lane for each host; time in frame times T', lanes: ['danger', ...names] })
-  const id = (i: number) => `f${i}`
-  const asked = aloha(starts, 1, false)
-  asked.forEach((f, i) => L.bar(names[i], f.start, f.start + 1, { id: id(i), lane: i + 1 }))
-  m.mark(id(d.mine), 'active')
-  m.step(`Look at the frame of ${names[d.mine]}`, 'Every host sends when it likes. All frames have the same length, one frame time T.')
+  const m = net(slotted ? 'Slotted ALOHA' : 'Pure ALOHA')
+  const me0 = starts[d.mine]
+  const span = Math.ceil(Math.max(...starts.map((x) => (d.both || d.slotted ? Math.ceil(x) : x))) + 1.2)
+  const ME = names[d.mine]
+  const show = (o: { snapped?: boolean; zone?: [from: number, to: number][]; tone: (i: number) => Tone | undefined }): Panel[] => [
+    {
+      id: 'lanes',
+      kind: 'lanes',
+      span,
+      unit: 'T',
+      ticks: Array.from({ length: span + 1 }, (_, i) => i),
+      rows: names.map((x) => ({ id: x, name: x })),
+      bars: starts.map((x, i) => ({ id: `f${i}`, row: names[i], from: o.snapped ? run[i].start : x, to: (o.snapped ? run[i].start : x) + 1, name: names[i], tone: o.tone(i) })),
+      braces: (o.zone ?? []).map(([from, to], k) => ({ id: `z${k}`, row: names[0], from: Math.max(0, from), to: Math.min(span, to), label: 'T', tone: 'bad' as const })),
+    },
+  ]
+  const mine = (i: number): Tone | undefined => (i === d.mine ? 'now' : undefined)
+  m.step(`Look at the frame of ${ME}`, 'Every host sends when it likes. All frames have the same length, one frame time T.', show({ tone: mine }))
   if (slotted) {
-    run.forEach((f, i) => (L.s.spans![id(i)] = { lane: i + 1, start: f.start, end: f.start + 1 }))
-    m.step('Every start waits for the next tick', 'A frame that is ready between two ticks waits. So two frames now overlap completely, or not at all.')
-    L.bar('T', me.start - 1, me.start, { id: 'before', lane: 0, tone: 'warn' })
-    m.step('Who can hit it?', `Only a frame that became ready in the same waiting time, one T before the tick. Such a frame starts on the same tick as ${names[d.mine]}.`)
+    m.step('Every start waits for the next tick', 'A frame that is ready between two ticks waits. So two frames now overlap completely, or not at all.', show({ snapped: true, tone: mine }))
+    m.step('Who can hit it?', `Only a frame that became ready in the same T, before the tick at ${num(me.start)}. It would start on the same tick as ${ME}. The danger lasts 1 T.`, show({ snapped: true, tone: mine, zone: [[me.start - 1, me.start]] }))
   } else {
-    L.bar('T before', me.from, me.start, { id: 'before', lane: 0, tone: 'warn' })
-    m.step('An earlier start can hit it', 'A frame that started less than T before is still on the channel when this one begins.')
-    L.bar('T after', me.start, me.to, { id: 'after', lane: 0, tone: 'warn' })
-    m.step('A later start can hit it too', 'A frame that starts before this one has ended runs into its tail. So the danger lasts 2T.')
+    m.step('An earlier start can hit it', `A frame that started less than T before is still on the channel when ${ME} begins.`, show({ tone: mine, zone: [[me0 - 1, me0]] }))
+    m.step('A later start can hit it too', `A frame that starts before ${ME} has ended runs into its tail. So the danger lasts 2 T.`, show({ tone: mine, zone: [[me0 - 1, me0], [me0, me0 + 1]] }))
   }
-  m.calm()
-  m.mark(id(d.mine), me.ok ? 'done' : 'error')
-  me.hits.forEach((j) => m.mark(id(j), 'error'))
-  m.step(me.ok ? 'Nobody starts in the danger zone' : `${and(me.hits.map((j) => names[j]))} ${me.hits.length > 1 ? 'start' : 'starts'} in it`, me.ok ? `${names[d.mine]} survives.` : 'The frames overlap, and none of them can be read.')
-  m.calm()
-  run.forEach((f, i) => m.mark(id(i), f.ok ? 'done' : 'error'))
+  m.step(me.ok ? 'Nobody else starts in the danger zone' : `${and(me.hits.map((j) => names[j]))} ${me.hits.length > 1 ? 'start' : 'starts'} in it`, me.ok ? `${ME} survives.` : 'The frames overlap, and none of them can be read.', show({ snapped: slotted, tone: (i) => (i === d.mine ? (me.ok ? 'now' : 'bad') : me.hits.includes(i) ? 'bad' : undefined), zone: slotted ? [[me.start - 1, me.start]] : [[me0 - 1, me0], [me0, me0 + 1]] }))
   const ok = run.filter((f) => f.ok).length
-  m.step('The same test for every frame', slotted ? 'The danger zone is one T long. With Poisson traffic, the chance that nobody else starts in it is e to the power −G.' : 'The danger zone is two T long. With Poisson traffic, the chance that nobody else starts in it is e to the power −2G.', { result: `${ok} of ${count(run.length, 'frame')} ${ok === 1 ? 'survives' : 'survive'}; S = G · ${slotted ? 'e^(−G)' : 'e^(−2G)'}` })
+  m.step('The same test for every frame', `With Poisson traffic, the chance that nobody else starts in ${slotted ? 'one T is e to the power −G' : '2 T is e to the power −2G'}. Red frames are lost.`, show({ snapped: slotted, tone: (i) => (run[i].ok ? 'done' : 'bad') }), { result: `${ok} of ${count(run.length, 'frame')} ${ok === 1 ? 'survives' : 'survive'}; S = G · ${slotted ? 'e^(−G)' : 'e^(−2G)'}` })
   return m.done()
 }
 

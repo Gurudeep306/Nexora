@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "Silence is not proof",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 8}, {"name": "B", "x": 2, "ready": 3, "tt": 8, "dice": []}, {"name": "C", "x": 4, "ready": 2, "tt": 8}], "rule": {"listen": "one"}, "set": [{"host": "C", "what": "ready", "label": "C wants to send at, µs", "min": 0, "max": 12}]}
+}

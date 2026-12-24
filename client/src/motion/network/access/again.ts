@@ -1,5 +1,4 @@
 /* Medium access, chapter 4: after a collision. Backoff, capture and what it all costs, from ../rules/access.ts. */
-import { motion } from '../../record.ts'
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type TimePanel } from '../picture.ts'
 import { choices, efficiency, race, raceGrid } from '../rules/access.ts'
@@ -23,44 +22,44 @@ function dice(d: Race, input: Input) {
   const grid = raceGrid(a, b)
   const r = race(a, b)
   const [m, n] = [grid.length, grid[0].length]
-  const M = motion({ id: 'race', eyebrow: 'Backoff', title: 'Who goes first?' })
-  const G = M.grid('g', grid.map((row) => row.map(() => '')), { rowHeads: grid.map((_, i) => `A ${i}`), colHeads: grid[0].map((_, j) => `B ${j}`) })
-  const paint = (who: 'A' | 'B' | 'tie', tone: 'base' | 'done' | 'muted', text: string) => grid.forEach((row, i) => row.forEach((x, j) => x === who && (G.set(i, j, text), G.mark(i, j, tone))))
+  const M = net('Who goes first?')
+  type Who = 'A' | 'B' | 'tie'
+  const SIGN: Record<Who, string> = { A: 'A', B: 'B', tie: '=' }
+  /** `on`: the groups that are written in, the last one lit. */
+  const show = (on: Who[], lit = true): Panel[] => [
+    {
+      id: 'g',
+      kind: 'bits',
+      title: 'Columns: the slot B picks',
+      heads: grid[0].map((_, k) => String(k)),
+      rows: grid.map((row, k) => ({ id: `r${k}`, name: `A picks ${k}`, cells: row.map((x) => ({ v: on.includes(x) ? SIGN[x] : '', tone: lit && on.at(-1) === x ? ('now' as const) : on.includes(x) ? ('seen' as const) : undefined })) })),
+    },
+  ]
   const slots = (k: number, w: number) => `${k} ${k === 1 ? 'collision' : 'collisions'}: slots 0 to ${w - 1}`
-  M.step('Every pair of picks', `The frame of A has had ${slots(a, m)}. The frame of B has had ${slots(b, n)}. All ${r.all} pairs are equally likely.`)
-  paint('A', 'done', 'A')
-  M.step('A picks the smaller slot', 'A starts first. B then hears it and waits, so A gets the cable.', { result: `A: ${r.a} of ${r.all}` })
-  paint('A', 'base', 'A')
-  paint('tie', 'done', '=')
-  M.step('Both pick the same slot', `They start together and collide again. For the next pick, both windows double.`, { result: `again: ${r.tie} of ${r.all}` })
-  paint('tie', 'base', '=')
-  paint('B', 'done', 'B')
-  M.step('B picks the smaller slot', r.b ? 'Now B gets the cable, and A waits.' : 'There is no such pair.', { result: `B: ${r.b} of ${r.all}` })
-  paint('B', 'base', 'B')
-  paint('tie', 'muted', '=')
-  M.step('Count the three groups', a === b ? 'Both choose from the same window, so A and B have the same chance.' : `${a < b ? 'A' : 'B'} chooses from the smaller window, so it wins more often.`, { result: `A ${share(r.a, r.all)}, again ${share(r.tie, r.all)}, B ${share(r.b, r.all)}` })
+  M.step('Every pair of picks', `The frame of A has had ${slots(a, m)}. The frame of B has had ${slots(b, n)}. All ${r.all} pairs are equally likely.`, show([]))
+  M.step('A picks the smaller slot', 'A starts first. B then hears it and waits, so A gets the cable.', show(['A']), { result: `A first: ${r.a} of ${r.all}` })
+  M.step('Both pick the same slot', 'They start together and collide again. For the next pick, both windows double.', show(['A', 'tie']), { result: `again: ${r.tie} of ${r.all}` })
+  M.step('B picks the smaller slot', r.b ? 'Now B gets the cable, and A waits.' : 'There is no such pair.', show(['A', 'tie', 'B']), { result: `B first: ${r.b} of ${r.all}` })
+  M.step('Count the three groups', a === b ? 'Both choose from the same window, so A and B have the same chance.' : `${a < b ? 'A' : 'B'} chooses from the smaller window, so it wins more often.`, show(['A', 'B', 'tie'], false), { result: `A ${share(r.a, r.all)}, again ${share(r.tie, r.all)}, B ${share(r.b, r.all)}` })
   return M.done()
 }
 
 /** The winner starts each new frame at one collision, the loser's count goes on. */
 function capture(d: { rounds: number }, input: Input) {
   const rounds = given(input, 'rounds', d.rounds)
-  const M = motion({ id: 'capture', eyebrow: 'Backoff', title: 'The winner keeps winning' })
-  const T = M.table('t', ['race', 'A picks from', 'B picks from', 'A first', 'again', 'B first'], [])
-  M.step('Two hosts with many frames each', 'Both want to send all the time. Every time a frame is out, both try at once and collide.')
-  let loser = 1
+  const M = net('The winner keeps winning')
+  const rows: { id: string; cells: string[] }[] = []
+  const show = (): Panel[] => [{ id: 't', kind: 'table', cols: ['Race', 'A picks from', 'B picks from', 'A first'], rows: rows.map((x, i) => ({ ...x, tone: i === rows.length - 1 ? ('now' as const) : undefined })) }]
+  M.step('Two hosts with many frames each', 'Both want to send all the time. Every time a frame is out, both try at once and collide.', show())
   let last = 0
   for (let k = 1; k <= rounds; k++) {
-    M.calm()
-    const r = race(1, loser)
-    const row = T.add([k, choices(1), choices(loser), num(r.a / r.all), num(r.tie / r.all), num(r.b / r.all)])
-    T.mark(row, 'active', 3)
+    // B has lost k − 1 races with the same frame.
+    const r = race(1, k)
+    rows.push({ id: `r${k}`, cells: [String(k), String(choices(1)), String(choices(k)), num(r.a / r.all)] })
     last = r.a / r.all
-    M.step(k === 1 ? 'The first race is fair' : `Race ${k}: A has a new frame`, k === 1 ? 'Both frames have had one collision, so both pick 0 or 1. Say A wins.' : `The new frame of A has had one collision. The old frame of B has had ${loser}, so B picks from ${choices(loser)} slots.`)
-    loser++
+    M.step(k === 1 ? 'The first race is fair' : `Race ${k}: A has a new frame`, k === 1 ? 'Both frames have had one collision, so both pick 0 or 1. Say A wins.' : `The new frame of A has had one collision. The old frame of B has had ${k}, so B picks from ${choices(k)} slots.`, show())
   }
-  M.calm()
-  M.step('This is capture', 'The count belongs to the frame. The loser waits longer and longer, while the winner always starts again at one collision.', { result: `after ${rounds - 1} lost races, A is first with ${num(last)}` })
+  M.step('This is capture', 'The count belongs to the frame. The loser waits longer and longer, while the winner always starts again at one collision.', [{ ...show()[0], rows: rows.map((x) => ({ ...x })) } as Panel], { result: `after ${rounds - 1} lost ${rounds === 2 ? 'race' : 'races'}, A is first with ${num(last)}` })
   return M.done()
 }
 

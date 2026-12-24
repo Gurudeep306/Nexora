@@ -1,5 +1,4 @@
 /* Medium access, chapter 4: the channel divided by time, by frequency and by code. The numbers come from ../rules/access.ts. */
-import { motion } from '../../record.ts'
 import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net, type Panel, type TimePanel } from '../picture.ts'
 import { cdma, decode, fdm, tdm, walsh } from '../rules/access.ts'
@@ -76,30 +75,42 @@ function bands(d: Bands, input: Input) {
   const unit = d.unit ?? 'ms'
   const names = frames.map((_, i) => LETTERS[i])
   const done = fdm(frames, d.tt)
-  const end = Math.max(...done.slots, ...done.bands)
-  const m = motion({ id: 'bands', eyebrow: 'Medium access', title: 'Slots or bands' })
-  const S = m.timeline('slots', { title: 'Time slots: the full rate, one after another', lanes: ['channel'] })
-  const F = m.timeline('bands', { title: `Frequency bands: 1/${n} of the rate, side by side`, lanes: names })
-  S.bar('', 0, 0.001, { id: 's0', tone: 'muted' })
+  const end = Math.max(...frames) * n * d.tt
+  const m = net('Slots or bands')
   const rounds = Math.max(...frames)
-  frames.forEach((k, i) => k && F.bar(names[i], 0, 0.001, { id: `f${i}`, lane: i }))
-  m.removeBlock('s0')
-  delete S.s.spans!.s0
-  for (let r = 0; r < rounds; r++) for (let i = 0; i < n; i++) S.bar(r < frames[i] ? names[i] : '–', (r * n + i) * d.tt, (r * n + i + 1) * d.tt, { id: `s${r}.${i}`, tone: 'muted' })
-  const at = (t: number) => {
-    S.clock(t)
-    F.clock(t)
-    frames.forEach((k, i) => k && F.extend(`f${i}`, Math.max(0.001, Math.min(t, done.bands[i]))))
-    for (let r = 0; r < rounds; r++) for (let i = 0; i < n; i++) m.mark(`s${r}.${i}`, r >= frames[i] ? 'muted' : (r * n + i + 1) * d.tt <= t ? 'done' : 'base')
-  }
+  const show = (now: number): Panel[] => [
+    {
+      id: 'slots',
+      kind: 'lanes',
+      title: 'Time slots: the full rate, one after another',
+      span: end,
+      unit,
+      now,
+      rows: [{ id: 'ch', name: 'channel' }],
+      bars: Array.from({ length: rounds * n }, (_, k) => {
+        const [r, i] = [Math.floor(k / n), k % n]
+        return { id: `s${k}`, row: 'ch', from: k * d.tt, to: (k + 1) * d.tt, name: r < frames[i] ? names[i] : '–', tone: r < frames[i] ? undefined : ('gone' as const) }
+      }),
+    },
+    {
+      id: 'bands',
+      kind: 'lanes',
+      title: `Bands: 1/${n} of the rate each, side by side`,
+      span: end,
+      unit,
+      now,
+      rows: names.map((x) => ({ id: x, name: x })),
+      bars: frames.flatMap((k, i) => [
+        ...Array.from({ length: k }, (_, r) => ({ id: `f${i}.${r}`, row: names[i], from: r * n * d.tt, to: (r + 1) * n * d.tt, name: names[i] })),
+        ...(k < rounds ? [{ id: `e${i}`, row: names[i], from: k * n * d.tt, to: end, name: '–', tone: 'gone' as const }] : []),
+      ]),
+    },
+  ]
   const wait = frames.map((k, i) => (k ? `${names[i]} has ${k}` : `${names[i]} has none`))
-  at(0)
-  m.step('The same frames, two ways', `${and(wait)}. One frame takes ${num(d.tt)} ${unit} at the full rate.`)
-  at(n * d.tt)
-  m.step(`After ${num(n * d.tt)} ${unit}`, `With slots, one full cycle has passed. With bands, every host has sent one frame at 1/${n} of the rate, so one frame took ${n} times as long.`)
-  at(end)
+  m.step('The same frames, two ways', `${and(wait)}. One frame takes ${num(d.tt)} ${unit} at the full rate.`, show(0))
+  if (rounds > 1) m.step(`After ${num(n * d.tt)} ${unit}`, `With slots, one full cycle has passed. In a band, one frame took ${n} times as long, because it had only 1/${n} of the rate.`, show(n * d.tt))
   const idle = frames.some((k) => k < rounds)
-  m.step(idle ? 'Silent hosts still cost' : 'Both are finished', idle ? 'A slot without a frame passes empty, and a band without a frame stays unused. Nobody else may take them.' : 'Everybody had something to send all the time. Then nothing is wasted by either way.', { result: names.map((x, i) => (frames[i] ? `${x}: slots ${num(done.slots[i])}, bands ${num(done.bands[i])} ${unit}` : '')).filter(Boolean).join(' · ') })
+  m.step(idle ? 'Silent hosts still cost' : 'Both are finished', idle ? 'A slot without a frame passes empty, and a band without a frame stays unused. Nobody else may take them.' : 'Everybody had something to send all the time. Then nothing is wasted by either way.', show(end), { result: names.map((x, i) => (frames[i] ? `${x}: slots ${num(done.slots[i])}, bands ${num(done.bands[i])} ${unit}` : '')).filter(Boolean).join(' · ') })
   return m.done()
 }
 
