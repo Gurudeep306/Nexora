@@ -7,8 +7,36 @@ const derive: Page = {
   title: 'A Dog is an Animal',
   summary: 'Take a class and add what is new.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why build on what is there',
+      scene: 'A lorry driver may drive everything a car driver may, and lorries too. For the new licence, nobody learns to steer all over again.',
+      before: 'Without it, you copy the whole class Animal into Dog and add a line.',
+      trouble: 'Then every correction has to be made twice, and sooner or later one is forgotten.',
+      idea: 'Say that a Dog **is an** Animal. It gets everything an Animal has, and you write only what is new.',
+      like: [
+        ['card', 'The car licence', 'the **base** class'],
+        ['truck', 'The lorry licence', 'the **derived** class'],
+        ['plus', 'What is new in it', 'its own members'],
+      ],
+      but: 'A licence can be taken away. A Dog is an Animal for good: you can’t change the base while the program runs.',
+      terms: [
+        ['Base class', 'The class you build on, here Animal.'],
+        ['Derived class', 'The new class. It contains a whole base object, and more.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-inside', caption: 'Animal is the base class, Dog the derived class.' },
     { t: 'syntax', id: 'derive', title: 'A colon, and public' },
+    {
+      t: 'recipe',
+      title: 'How to derive, and why each step is there',
+      steps: [
+        ['Ask first: is every Dog an Animal?', 'If the answer is "mostly", take a member instead.'],
+        ['Write `class Dog : public Animal`.', '`public` means: everybody may use a Dog as an Animal.'],
+        ['Write only the new members.', 'The others are there already.'],
+        ['Use the old ones by name: `d.birthday()`.', 'They work on the Animal part of the dog.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'both',
@@ -21,7 +49,43 @@ const derive: Page = {
         why: 'birthday comes with the Animal part. learn is the new function of Dog.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'One dog gets older and learns something.',
+      lab: 'both',
+      rows: [
+        { do: 'd has an Animal part, with name and age, and its own part, with tricks.', now: { d: 'Rex, 3 years, 0 tricks' } },
+        { do: 'birthday was written in Animal. It adds a year to the Animal part.', now: { d: 'Rex, 4 years, 0 tricks' } },
+        { do: 'learn was written in Dog.', now: { d: 'Rex, 4 years, 1 trick' } },
+        { do: 'Print old and new members together.', out: 'Rex 4 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Errors of the library', '`std::runtime_error` is a `std::exception`, so one `catch` can take both.'],
+        ['Files', 'A `std::ofstream` is a `std::ostream`: whatever prints to the screen also prints to it.'],
+        ['Windows and buttons', 'Each button is a widget: it has a place, a size and a picture.'],
+      ],
+      avoid: [
+        'You only want to use some code again. Put an object of that class inside as a member.',
+        'The base was not made for it, like `std::vector`. Write a class that has a vector.',
+      ],
+    },
     { t: 'breakit', id: 'closed', title: 'Feed the dog', say: 'It should print yum.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading a private member of the base.', 'It does not compile. The member is there, but locked.', 'Use the public functions of the base.'],
+        ['Giving the derived class a member with the same name.', 'Now there are two, and each part uses its own.', 'Leave it out: it is there already.'],
+      ],
+      points: [
+        'A derived object holds a whole base object.',
+        'Say it aloud: "a Dog is an Animal". If it sounds wrong, it is.',
+        '`public` in that line is what you want, nearly always.',
+      ],
+    },
     { t: 'arrange', id: 'bark', title: 'Make it bark', goal: 'Write Dog, so that a dog can eat and bark. It prints yum, then woof.' },
     {
       t: 'make',
@@ -62,8 +126,35 @@ const order: Page = {
   title: 'Base first',
   summary: 'Who fills the base part, and when.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the base comes first',
+      scene: 'A house is built from the ground up: foundation, walls, roof. When it is pulled down, the roof goes first. Any other order ends badly.',
+      before: 'If the upper part came first, it would have to use a part that is not there yet.',
+      trouble: 'A dog would ask its Animal part for a name, and find rubbish.',
+      idea: 'Build the **base** completely, then the rest. Take it down the other way round.',
+      like: [
+        ['layers', 'The foundation', 'the **base** part'],
+        ['house', 'The walls on it', 'the derived part'],
+        ['repeat', 'Pull it down, roof first', 'the destructors, in reverse'],
+      ],
+      but: 'Builders can go back and change the foundation. When your constructor body runs, the base is finished.',
+      terms: [
+        ['Constructor chain', 'The constructors of all levels, which run one after the other from the base up.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-order', caption: 'A house: foundation first, roof last. And the roof comes off first.' },
     { t: 'syntax', id: 'base-ctor', title: 'Hand the values down' },
+    {
+      t: 'recipe',
+      title: 'How to hand values down, and why there',
+      steps: [
+        ['Take all values the whole object needs.', 'A dog needs a name, though the name belongs to Animal.'],
+        ['Hand the base its share first: `: Animal(name)`.', 'It is built before anything of Dog, so it stands at the start of the list.'],
+        ['Then your own members: `, tricks(t)`.', 'They come right after the base.'],
+        ['Use the body only for what is left.', 'By then everything exists.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'three-levels',
@@ -76,7 +167,44 @@ const order: Page = {
         why: 'Each one waits for its base. Animal has none, so it is the first to finish.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Make one Puppy and listen.',
+      lab: 'three-levels',
+      rows: [
+        { do: 'Puppy wants to start, but it is a Dog. So the Dog has to be built first.' },
+        { do: 'The Dog wants to start, but it is an Animal. So that comes before it.' },
+        { do: 'Animal has no base. It is built, and prints first.' },
+        { do: 'Then the Dog part is built and prints.' },
+        { do: 'Last comes the Puppy itself.', out: 'Animal Dog Puppy' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every derived object', 'The order is always the same, whatever you write in the list.'],
+        ['Errors of your own', 'Your exception hands its text down: `: std::runtime_error("no key")`.'],
+        ['Cleaning up', 'The derived part may still use the base while it ends, for that is still there.'],
+      ],
+      avoid: [
+        'The base needs no values and has an empty constructor. Then you needn’t mention it.',
+        'Your constructor only passes everything on. `using Animal::Animal;` takes over those of the base.',
+      ],
+    },
     { t: 'breakit', id: 'no-base-value', title: 'Name the dog', say: 'It should print Rex.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Setting a member of the base in your own list.', 'It does not compile: only the base fills its members.', 'Hand the value to the constructor of the base.'],
+        ['Using your own member to build the base.', 'It has no value yet, whatever order you write.', 'Work it out from the parameters.'],
+      ],
+      points: [
+        'Base first, then the members, then the body.',
+        'Destroying goes the other way round.',
+        '`: Animal(name)` is the only place to hand values to the base.',
+      ],
+    },
     { t: 'arrange', id: 'constructor', title: 'Write the constructor', goal: 'A Dog gets a name and a number of tricks. It prints: Rex knows 3.' },
     {
       t: 'make',
@@ -102,8 +230,34 @@ const slicing: Page = {
   title: 'Slicing',
   summary: 'A copy into the base loses the rest.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why part of an object can get lost',
+      scene: 'You put a large photo into a small frame. It fits only because the edges are cut off. The frame looks fine, and nobody tells you what is missing.',
+      before: 'An Animal variable has room for an Animal, and for nothing more.',
+      trouble: 'Copy a Dog into it, and its tricks are gone. The compiler says nothing.',
+      idea: 'Don’t put the dog into an Animal box. Use a **reference** or a pointer: they only show where the dog is.',
+      like: [
+        ['square', 'The large photo', 'a Dog'],
+        ['scissors', 'Cut to fit the frame', '`Animal a = d;`'],
+        ['link', 'A note that says where the photo hangs', '`Animal& a = d;`'],
+      ],
+      but: 'Cut-off edges lie on the floor. The dog itself is not damaged: only the copy is smaller.',
+      terms: [
+        ['Slicing', 'Copying only the base part of a derived object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-slice', caption: 'The compiler says nothing, because an Animal can be made from an Animal.' },
     { t: 'syntax', id: 'slice', title: 'One sign makes the difference' },
+    {
+      t: 'recipe',
+      title: 'How to avoid it, and why it works',
+      steps: [
+        ['Take parameters as `const Animal&`.', 'No new Animal is made, so nothing is cut.'],
+        ['For a list of mixed kinds, store pointers.', 'A vector of Animal has places of one size only.'],
+        ['If you need the Dog part, keep a Dog.', 'An Animal can never give back what was not copied.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sizes',
@@ -116,7 +270,42 @@ const slicing: Page = {
         why: 'The Dog has 8 bytes. The copy is an Animal, whatever it was copied from.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Measure a Dog, and the Animal copied from it.',
+      lab: 'sizes',
+      rows: [
+        { do: 'An Animal holds one int, the age: 4 bytes.', now: { a: 'not made yet' } },
+        { do: 'A Dog holds that one and its tricks: 4 + 4 = 8 bytes.', now: { d: 'age 3, tricks 5' } },
+        { do: '`Animal a = d;` makes a new Animal. Only the age is copied.', now: { a: 'age 3' } },
+        { do: 'Print both sizes.', out: '8 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Catching errors', 'The C++ Core Guidelines say: catch by reference. By value, your exception would be sliced.'],
+        ['Mixed lists', 'Shapes, accounts or players of several kinds stay whole behind pointers.'],
+        ['Functions for all kinds', 'One function with `Animal&` works for every animal.'],
+      ],
+      avoid: [
+        'You want just the base part, and on purpose. Say so: `static_cast<Animal>(d)` or a comment.',
+      ],
+    },
     { t: 'breakit', id: 'gone', title: 'Count the tricks', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking a parameter by value: `void show(Animal a)`.', 'Every dog that is handed over loses its own part.', 'Write `const Animal& a`.'],
+        ['Assigning through a reference: `a = otherDog;`.', 'Only the Animal parts are copied: a mixture of two dogs.', 'Assign Dog to Dog.'],
+      ],
+      points: [
+        'A base variable has room for the base only.',
+        'References and pointers don’t cut.',
+        'There is no warning, so look for the missing `&`.',
+      ],
+    },
     {
       t: 'make',
       id: 'birthday',
@@ -154,8 +343,36 @@ const has: Page = {
   title: 'Is a, or has a?',
   summary: 'A member is usually the better choice.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why having is often better than being',
+      scene: 'A car has an engine. Nobody would say that a car is an engine. You start the car with a key, and it starts the engine for you.',
+      before: 'With inheritance, a Car would offer everything an Engine can do, to everybody.',
+      trouble: 'Then someone calls `burn(5)` on a car that is standing still, and your rules are broken.',
+      idea: 'Put the engine **inside**, as a private member. The car decides what to pass on.',
+      like: [
+        ['car', 'The car', 'your class'],
+        ['gauge', 'The engine under the bonnet', 'a private **member**'],
+        ['key', 'You turn the key', 'a public function that uses it'],
+      ],
+      but: 'You can open the bonnet. A private member can’t be reached from outside at all.',
+      terms: [
+        ['Composition', 'Building an object out of others: "has a".'],
+        ['Interface', 'All that a class offers to the outside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-has', caption: 'Say it aloud: "a car is an engine" sounds wrong, and it is wrong.' },
     { t: 'syntax', id: 'has', title: 'A member instead of a base' },
+    {
+      t: 'recipe',
+      title: 'How to decide, and why this way',
+      steps: [
+        ['Say both aloud: "a Car is an Engine", "a Car has an Engine".', 'The wrong one sounds wrong.'],
+        ['If it is "has", make it a private member.', 'Nobody outside can depend on it.'],
+        ['Offer only the functions that make sense.', 'Each passes the work on to the member.'],
+        ['If it is "is", ask once more: everywhere, without a surprise?', 'Only then derive.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'too-much',
@@ -168,7 +385,42 @@ const has: Page = {
         why: 'With public inheritance, Pile offers everything a vector can do, wanted or not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'See what a Pile gives away when it is a vector.',
+      lab: 'too-much',
+      rows: [
+        { do: 'Pile is derived from vector, and adds one function: put.', now: { p: 'empty' } },
+        { do: 'put(1) and put(2) work as planned.', now: { p: '1 2' } },
+        { do: 'clear was never written in Pile. But a vector has it, so Pile has it too.', now: { p: 'empty' } },
+        { do: 'Everything is gone.', out: '0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside the library', '`std::stack` has a container inside, and offers only a few of its calls.'],
+        ['Exchanging a part', 'You can take another container inside, and no caller notices.'],
+        ['The C++ Core Guidelines', 'C.120: use class hierarchies only for things that really form one.'],
+      ],
+      avoid: [
+        'Others must be able to use your object **as** the other one, through a reference. That is what inheritance is for.',
+      ],
+    },
     { t: 'breakit', id: 'square', title: 'A wider square', say: 'It should print 4 x 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making the inner part public, or handing out a reference to it.', 'Everybody can get round your class again.', 'Keep it private.'],
+        ['Deriving to save a few lines that pass calls on.', 'You get all functions, also those that break your rule.', 'Write the few lines.'],
+      ],
+      points: [
+        '"Is a" is public inheritance, "has a" is a member.',
+        'When in doubt, take a member.',
+        'A derived class must be able to stand in for its base everywhere.',
+      ],
+    },
     {
       t: 'make',
       id: 'recent',

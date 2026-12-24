@@ -7,8 +7,36 @@ const functions: Page = {
   title: 'One text, many types',
   summary: 'The compiler writes the rest for you.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you write it once for every type',
+      scene: 'With one biscuit cutter you cut stars from any dough: vanilla, chocolate, ginger. The shape is made once, the dough can be anything.',
+      before: 'Without it, you write `larger` for int, again for double, and again for string.',
+      trouble: 'Three texts that differ in one word. A mistake in one has to be mended in all.',
+      idea: 'Leave the type **open**, and call it T. The compiler fills it in for each type you use.',
+      like: [
+        ['star', 'The cutter', 'the **template**'],
+        ['food', 'The dough', 'the type T'],
+        ['sparkles', 'A star of chocolate', 'the function made for one type'],
+      ],
+      but: 'A cutter works on any dough. A template compiles only for types that can do what its lines ask for.',
+      terms: [
+        ['Template', 'A pattern with an open type. The compiler makes real functions from it.'],
+        ['Instantiate', 'To fill in the type and make the real function.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-make', caption: 'Add char at the end. What does the compiler write then?' },
     { t: 'syntax', id: 'function', title: 'T stands for a type' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why each step is there',
+      steps: [
+        ['Write it for one type first, and test it.', 'Mistakes are easier to see there.'],
+        ['Put `template <typename T>` above it.', 'It says: T stands for a type that will come later.'],
+        ['Replace the type by T where it may change.', 'A count stays an int, even if the items are strings.'],
+        ['Call it as usual: `larger(3, 8)`.', 'The compiler reads the type from the arguments.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'static',
@@ -21,7 +49,43 @@ const functions: Page = {
         why: 'count<int> and count<double> are two functions, so each has its own n.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Two calls for int, one for double. Who shares a counter?',
+      lab: 'static',
+      rows: [
+        { do: '`count<int>()` is needed, so the compiler makes it. It has an n of its own.', now: { n: '1' } },
+        { do: '`count<int>()` again: the same function, and the same n.', now: { n: '2' } },
+        { do: '`count<double>()` is another function. Its n starts afresh.', now: { n: '1' } },
+        { do: 'Three calls, one line.', out: '1 2 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['In the library', '`std::max`, `std::swap` and `std::sort` are templates.'],
+        ['Tools for any container', 'Printing, searching, adding up: written once.'],
+        ['No price while running', 'Each type gets a function made to measure, as if you had written it by hand.'],
+      ],
+      avoid: [
+        'You need it for one type only. A plain function is easier to read and has clearer messages.',
+        'The code differs from type to type. Then write separate functions with one name.',
+      ],
+    },
     { t: 'breakit', id: 'two-types', title: 'The larger one', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out what can’t be guessed: `make()` for `T make()`.', 'It does not compile: no argument shows the type.', 'Write it: `make<int>()`.'],
+        ['Using T for something only some types can do.', 'The error appears at the first type that can’t.', 'Say what you need: that is the page on concepts.'],
+      ],
+      points: [
+        'A template is a pattern, not yet a function.',
+        'For each type used, the compiler makes one function.',
+        'The type is read from the arguments, or written in `< >`.',
+      ],
+    },
     { t: 'arrange', id: 'show', title: 'Show any vector', goal: 'One function prints a vector of ints, and then a vector of strings.' },
     {
       t: 'make',
@@ -65,8 +129,36 @@ const classes: Page = {
   title: 'Classes for any type',
   summary: 'This is how vector is made.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a container needn’t know what it holds',
+      scene: 'A factory makes egg boxes and chocolate boxes. The machine is the same. You only set two things: what goes in, and how many places.',
+      before: 'Without it, you write a class for a list of ints, and one more for each other type.',
+      trouble: 'The logic is the same in all of them, and so is every mistake.',
+      idea: 'Leave the type **and the number** open in the class. Both are filled in when you use it.',
+      like: [
+        ['factory', 'The machine', 'the class template'],
+        ['boxes', 'What goes in', 'the type `T`'],
+        ['grid', 'How many places', 'the number `N`'],
+      ],
+      but: 'The machine can be set again tomorrow. Here T and N are fixed when the program is compiled.',
+      terms: [
+        ['Class template', 'A pattern for classes. `Block<int, 4>` is a class made from it.'],
+        ['Template parameter', 'What is left open in the pattern: a type or a number.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-last' },
     { t: 'syntax', id: 'class', title: 'A type and a number' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why each step is there',
+      steps: [
+        ['Write `template <typename T, int N>` above the class.', 'Both names can be used inside.'],
+        ['Use T for the items and N for the size.', '`T data[N]` lies in the object itself, with no extra block.'],
+        ['Write the functions inside the class.', 'The compiler must see their bodies to fill in T.'],
+        ['Use it with both filled in: `Block<int, 4> b;`.', 'That makes a class of its own, with its own size.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sizes',
@@ -79,7 +171,43 @@ const classes: Page = {
         why: 'Each is a type of its own, with its own size: 4 × 4 bytes and 4 × 1 byte.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'How many bytes are four ints, and four chars?',
+      lab: 'sizes',
+      rows: [
+        { do: '`Block<int, 4>`: the compiler puts in int and 4. The member is `int data[4]`.' },
+        { do: 'An int has 4 bytes here: 4 × 4 = 16.' },
+        { do: '`Block<char, 4>` is another class, with `char data[4]`.' },
+        { do: 'A char always has 1 byte: 4 × 1 = 4.', out: '16 and 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every container', '`std::vector<int>`, `std::map<std::string, int>`.'],
+        ['Fixed sizes', '`std::array<int, 3>` has the 3 in its type.'],
+        ['Boxes for one value', '`std::optional<T>` and `std::unique_ptr<T>`.'],
+      ],
+      avoid: [
+        'The number is known only when the program runs. Take a `std::vector`.',
+        'Only one type will ever go in. An ordinary class is enough.',
+      ],
+    },
     { t: 'breakit', id: 'other-size', title: 'Copy a block', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading N from the keyboard.', 'It does not compile: N must be known before the program runs.', 'Use a vector.'],
+        ['Putting the functions into a .cpp file.', 'The linker reports an undefined reference.', 'Keep them in the header.'],
+      ],
+      points: [
+        '`Block<int, 3>` and `Block<int, 4>` are two different types.',
+        'Type and number are filled in while compiling.',
+        'This is how vector, map and array are made.',
+      ],
+    },
     {
       t: 'make',
       id: 'recent',
@@ -121,8 +249,36 @@ const concepts: Page = {
   title: 'Concepts',
   summary: 'Say what a type has to be able to do.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a template should say what it needs',
+      scene: 'At a fairground ride stands a sign: at least 120 cm. You see at the entrance whether you may go in, not halfway through the ride.',
+      before: 'Without a sign, a template takes any type and tries.',
+      trouble: 'If it doesn’t fit, the error comes from deep inside, in code you have never seen.',
+      idea: 'Write the condition **at the entrance**. The compiler checks it at the call and says what is missing.',
+      like: [
+        ['ruler', 'The sign: at least 120 cm', 'the **concept**'],
+        ['person', 'A guest', 'the type'],
+        ['ticket', 'You may ride, or you may not', 'it compiles, or a clear message'],
+      ],
+      but: 'A sign can’t tell whether you will enjoy it. A concept checks that the lines compile, not that they make sense.',
+      terms: [
+        ['Concept', 'A condition on a type, with a name. It is true or false while compiling.'],
+        ['Requires', 'The word behind which you list what a type must be able to do.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-check', caption: 'Now try Point.' },
     { t: 'syntax', id: 'concept', title: 'Name it, then ask for it' },
+    {
+      t: 'recipe',
+      title: 'How to ask for it, and why each step is there',
+      steps: [
+        ['Look for a ready one: `std::integral`, `std::floating_point`.', 'They are tested, and every reader knows them.'],
+        ['If there is none, write your own with `requires`.', 'List the lines that must compile for the type.'],
+        ['Put its name where `typename` stood.', 'Now the condition is part of the function.'],
+        ['Write a second function for the others.', 'The compiler takes the one whose condition fits best.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'pick',
@@ -135,7 +291,43 @@ const concepts: Page = {
         why: 'A char is a small whole number for C++, so std::integral says yes to it too.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Three functions called show. Which one takes which value?',
+      lab: 'pick',
+      rows: [
+        { do: 'show(3): an int is a whole number, so `std::integral` says yes. "whole" fits better than "other".' },
+        { do: 'show(\'a\'): a char is also a whole number for C++. "whole" again.' },
+        { do: 'show(2.5): `std::integral` says no, `std::floating_point` says yes.' },
+        { do: '"other" was never needed.', out: 'whole whole fraction' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The library since C++20', '`std::ranges::sort` asks for something that can be sorted, and says so if it can’t.'],
+        ['Several versions', 'Numbers are doubled, everything else is written twice.'],
+        ['Reading other people’s code', 'The condition tells you what may go in.'],
+      ],
+      avoid: [
+        'The function should take any type at all. Then ask for nothing.',
+        'Your compiler is older than C++20. A `static_assert` in the body gives a clear message too.',
+      ],
+    },
     { t: 'breakit', id: 'half', title: 'Half of it', say: 'It should print 3 and then 2.5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking for one exact type when several would do.', '`long` is refused, though it would work.', 'Ask for what the type can do, not for its name.'],
+        ['Asking for more than the body uses.', 'Types are turned away without need.', 'List only the lines you really use.'],
+      ],
+      points: [
+        'A concept is a yes or no about a type.',
+        'The error appears at your call, in one line.',
+        'With several functions, the one with the closest condition is taken.',
+      ],
+    },
     {
       t: 'make',
       id: 'twice',
@@ -177,8 +369,36 @@ const early: Page = {
   title: 'Done while compiling',
   summary: 'The fastest work is already done.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why work can be done beforehand',
+      scene: 'For a party, the food is cooked the evening before. When the guests come, it only has to be carried in. Nobody waits.',
+      before: 'A value that never changes is worked out again each time the program starts.',
+      trouble: 'And a mistake in it shows up only when somebody runs that part.',
+      idea: 'Let the **compiler** work it out. The finished program has only the result.',
+      like: [
+        ['clock', 'The evening before', 'while compiling'],
+        ['food', 'The finished dish', 'the result, stored in the program'],
+        ['people', 'The guests arrive', 'the program runs'],
+      ],
+      but: 'Food goes cold. A result from the compiler stays right for as long as the program does.',
+      terms: [
+        ['`constexpr`', 'On a variable: known while compiling. On a function: may be run by the compiler.'],
+        ['`static_assert`', 'A check by the compiler. If it is false, there is no program.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-power' },
     { t: 'syntax', id: 'constexpr', title: 'Ask the compiler' },
+    {
+      t: 'recipe',
+      title: 'How to use it, and why each step is there',
+      steps: [
+        ['Write `constexpr` before the function.', 'It allows the compiler to run it. The body stays as it was.'],
+        ['Store the result in a `constexpr` variable.', 'This makes sure that it is done while compiling.'],
+        ['Give only values that are known by then.', 'The compiler can’t wait for the keyboard.'],
+        ['Test it with `static_assert`.', 'A wrong result stops the build, long before a user sees it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'special',
@@ -191,7 +411,43 @@ const early: Page = {
         why: 'A specialisation fits exactly one type. All others use the general text.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'One pattern for all types, and one just for int.',
+      lab: 'special',
+      rows: [
+        { do: 'The general pattern says "something" for every type.' },
+        { do: 'Then there is a version written for int alone.' },
+        { do: '`name<int>()`: the version for int fits exactly, so it is taken.' },
+        { do: '`name<long>()`: long is not int. The general one is taken.', out: 'int something' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sizes and limits', '`std::array<int, square(5)>` needs its number while compiling.'],
+        ['Tables', 'Square roots or check sums, worked out once by the compiler.'],
+        ['Tests that cost nothing', 'They run with each build and are not in the finished program.'],
+      ],
+      avoid: [
+        'The value comes from a file or from the user. Then it is an ordinary function.',
+        'The calculation is huge. Everybody who builds the program waits for it each time.',
+      ],
+    },
     { t: 'breakit', id: 'late', title: 'The square of 5', say: 'It should print 25.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking `const` for the same thing.', 'A `const` may get its value at run time, and then can’t be a size.', 'Write `constexpr`.'],
+        ['Thinking a `constexpr` function always runs early.', 'With run-time values it runs like any other.', 'Store it in a `constexpr` variable.'],
+      ],
+      points: [
+        'The compiler can run functions and keep the results.',
+        '`constexpr` on a function means "may", on a variable "must".',
+        '`static_assert` tests without running the program.',
+      ],
+    },
     { t: 'arrange', id: 'gcd', title: 'Test it while compiling', goal: 'gcd finds the largest number that divides both. The compiler checks it once, then main prints 6.' },
     {
       t: 'make',
