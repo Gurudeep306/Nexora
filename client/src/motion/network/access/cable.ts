@@ -22,7 +22,9 @@ interface Run {
   /** What the reader may move: a host's start or its frame's length. */
   set?: { host: string; what: 'ready' | 'tt' | 'x'; label: string; min: number; max: number; step?: number }[]
   /** Let the reader choose the rule. */
-  rules?: ('aloha' | 'one' | 'non' | 'cd')[]
+  rules?: ('aloha' | 'one' | 'non' | 'p' | 'cd')[]
+  /** What the coin of each host shows, slot after slot, under the p rule: 1 is "send". */
+  coins?: Record<string, number[]>
   /** The machine the first host's frame is for: is it spoiled there? The other end when left out. */
   to?: string
 }
@@ -30,6 +32,7 @@ const RULES: Record<string, [name: string, rule: Partial<CableRule>]> = {
   aloha: ['Do not listen', { listen: false, detect: false }],
   one: ['Listen, then send at once', { listen: 'one', detect: false }],
   non: ['Listen, else come back later', { listen: 'non', detect: false }],
+  p: ['Listen, then toss a coin', { listen: 'p', detect: false }],
   cd: ['Listen before and while sending', { listen: 'one', detect: true }],
 }
 const setting = (s: NonNullable<Run['set']>[number]) => `${s.host}.${s.what}`
@@ -49,11 +52,11 @@ function bands(talk: Talk, i: number, hosts: Host[], tone: Tone): Send[] {
 
 function runSteps(data: Run, input: Input) {
   const unit = data.unit ?? 'µs'
+  const rule: CableRule = { ...data.rule, ...(input.rule ? RULES[input.rule][1] : {}) }
   const hosts = data.hosts.map((h) => {
     const mine = Object.fromEntries((data.set ?? []).filter((s) => s.host === h.name).map((s) => [s.what, given(input, setting(s), h[s.what])]))
-    return { ...h, ...mine }
+    return { ...h, ...mine, ...(rule.listen === 'p' ? { dice: data.coins?.[h.name] ?? [1] } : {}) }
   })
-  const rule: CableRule = { ...data.rule, ...(input.rule ? RULES[input.rule][1] : {}) }
   const { events, talks } = cable(hosts, rule)
   const span = Math.max(...talks.flatMap((s) => hosts.map((h) => hearing(s, h.x)[1])), ...events.map((e) => e.t)) * 1.04
   const at = (name: string) => hosts.find((h) => h.name === name)!
@@ -80,13 +83,14 @@ function runSteps(data: Run, input: Input) {
     const me = at(e.host)
     const heard = talks.filter((s) => s.host !== e.host && s.from <= e.t).map((s) => ({ s, on: hearing(s, me.x) }))
     const busy = heard.filter((h) => h.on[0] <= e.t && e.t < h.on[1]).map((h) => h.s.host)
-    if (e.kind === 'busy') return [`${e.host} hears that the cable is busy`, rule.listen === 'non' ? `The signal of ${and(busy)} is passing. ${e.host} goes away and comes back after a random time.` : `The signal of ${and(busy)} is passing. ${e.host} keeps listening and will send the moment it falls silent.`]
+    if (e.kind === 'busy') return [`${e.host} hears that the cable is busy`, rule.listen === 'non' ? `The signal of ${and(busy)} is passing. ${e.host} goes away and comes back after a random time.` : rule.listen === 'p' ? `The signal of ${and(busy)} is passing. When it falls silent, ${e.host} tosses a coin in every slot.` : `The signal of ${and(busy)} is passing. ${e.host} keeps listening and will send the moment it falls silent.`]
     if (e.kind === 'start') {
       const coming = heard.filter((h) => h.on[0] > e.t)
       const ended = heard.filter((h) => h.on[1] === e.t)
       const again = e.try > 1 ? `Try ${e.try}: ` : ''
       if (!rule.listen) return [`${e.host} sends`, busy.length ? `${e.host} does not listen first, so it does not know that ${and(busy)} is on the cable.` : `Its frame is ready, and nobody has to be asked.`]
       if (coming.length) return [`${e.host} starts too`, `${again}${e.host} hears nothing, so it may send. But the signal of ${and(coming.map((c) => c.s.host))} is already on its way and arrives in ${t(Math.min(...coming.map((c) => c.on[0])) - e.t)}.`]
+      if (rule.listen === 'p' && heard.length) return [`The coin of ${e.host} says: send`, `The cable is silent. In every slot ${e.host} sends with chance p, and otherwise waits for the next slot.`]
       if (ended.length) return [`${e.host} sends as soon as it is silent`, `${again}the last bit of ${and(ended.map((c) => c.s.host))} has just passed ${e.host}, so ${e.host} starts at once.`]
       return [`${e.host} listens, then sends`, `${again}the cable is silent at ${e.host}, so it may send.`]
     }
@@ -116,6 +120,101 @@ function runSteps(data: Run, input: Input) {
   }
   const lost = talks.filter((s) => hosts.some((h) => h.name !== s.host && damage(talks, s, h.x) !== null)).length
   n.step('The whole story', lost ? 'Hatched: places where two signals are on the cable at the same time. Nothing sent there can be read.' : 'No two signals were at one place at the same time, so nothing was lost.', panel(span, [], seen), { result: `${talks.length - lost} of ${talks.length} ${talks.length === 1 ? 'transmission' : 'transmissions'} arrived whole` })
+  return n.done()
+}
+
+/* --------------------------------------- how long does silence deceive? */
+
+interface Blind {
+  /** metres */
+  length: number
+  /** When B starts to listen, in tenths of Tp. */
+  at: number
+  fixed?: boolean
+}
+function blind(d: Blind, input: Input) {
+  const length = given(input, 'length', d.length)
+  const tp = length / PACE
+  const t = (given(input, 'at', d.at) / 10) * tp
+  const fooled = t < tp
+  const n = net('The blind time')
+  const show = (now: number, o: { who?: 'A' | 'B' | null; note?: string; clash?: boolean; brace?: Tone; lines?: { id: string; tex: string }[] }): Panel[] => [
+    {
+      id: 'cable',
+      kind: 'time',
+      shared: true,
+      span: 2.6 * tp,
+      unit: 'µs',
+      now,
+      lanes: [
+        { id: 'A', name: 'A', x: 0, tone: o.who === 'A' ? 'now' : undefined },
+        { id: 'B', name: 'B', x: 1, tone: o.who === 'B' ? 'now' : undefined, note: o.note ? [{ at: t, text: o.note }] : undefined },
+      ],
+      sends: [
+        { id: 'a', from: 'A', to: 'B', at: 0, tt: 1.5 * tp, tp, name: "A's frame", tone: o.who === 'A' ? 'now' : 'seen' },
+        ...(o.clash ? [{ id: 'b', from: 'B', to: 'A', at: t, tt: 0.6 * tp, tp, name: 'B', tone: o.who === 'B' ? ('now' as const) : ('seen' as const) }] : []),
+      ],
+      braces: o.brace ? [{ id: 'blind', lane: 'A', from: 0, to: tp, label: 'Tp', side: 'left', tone: o.brace }] : [],
+    },
+    { id: 'sum', kind: 'formula', beside: true, lines: o.lines ?? [{ id: 'v', tex: String.raw`\text{blind time} = \dots` }] },
+  ]
+  const known = { id: 'v', tex: String.raw`\text{blind time} = \now{T_p = \frac{d}{v}}` }
+  n.step('A has started', 'Its first bit is on the cable. Nobody else can know that yet, because a signal has to travel.', show(Math.min(t, tp) * 0.8, { who: 'A' }))
+  n.step(`B listens after ${num(t)} µs`, fooled ? `Silence. The first bit of A arrives only at ${num(tp)} µs. By the rule, B may send.` : `The first bit of A arrived at ${num(tp)} µs. B hears it, and waits.`, show(t, { who: 'B', note: fooled ? 'silence' : 'busy' }))
+  if (fooled) n.step('So B sends, and both frames are lost', 'B has kept the rule, and the frames collide anyway. Silence means only that nothing has arrived here yet.', show(2.6 * tp, { who: null, note: 'silence', clash: true }))
+  else n.step('No collision', 'Once the first bit has passed a host, that host knows. From then on listening protects the frame.', show(2.6 * tp, { who: null, note: 'busy' }))
+  n.step('How long can B be fooled?', 'From the start of A until its first bit reaches the farthest host. That is one propagation delay, whatever the frame length.', show(2.6 * tp, { who: null, note: fooled ? 'silence' : 'busy', clash: fooled, brace: 'now', lines: [known] }))
+  n.step('Put the numbers in', `${num(length)} m at ${PACE} m in each µs.`, show(2.6 * tp, { who: null, note: fooled ? 'silence' : 'busy', clash: fooled, brace: 'seen', lines: [{ ...known, tex: known.tex.replace(/\\now\{(.*)\}$/, '$1') }, { id: 'n', tex: String.raw`= \frac{${tex(length)}}{${PACE}} = \now{${tex(tp)}\ \text{µs}}` }] }), { result: `blind for ${num(tp)} µs` })
+  return n.done()
+}
+
+/* ---------------------------- a protocol that listens for a fixed time */
+
+interface Sense {
+  /** metres, metres in one unit of time */
+  d: number
+  v: number
+  /** Q begins to listen this long after P has started, and listens this long. */
+  begin: number
+  listen: number
+  max: number
+  fixed?: boolean
+}
+function sense(s: Sense, input: Input) {
+  const d = given(input, 'd', s.d)
+  const begin = given(input, 'begin', s.begin)
+  const arrive = d / s.v
+  const go = begin + s.listen
+  const safe = arrive <= go
+  const n = net('Does Q hear P in time?')
+  const span = Math.max(s.max / s.v, go, arrive) * 1.35
+  const show = (now: number, who: 'P' | 'Q' | null, o: { heard?: boolean; clash?: boolean; listen?: Tone; lines: { id: string; tex: string }[] }): Panel[] => [
+    {
+      id: 'air',
+      kind: 'time',
+      shared: true,
+      span,
+      now,
+      lanes: [
+        { id: 'P', name: 'P', x: 0, tone: who === 'P' ? 'now' : undefined },
+        { id: 'Q', name: 'Q', x: 1, tone: who === 'Q' ? 'now' : undefined },
+      ],
+      sends: [
+        { id: 'p', from: 'P', to: 'Q', at: 0, tt: span, tp: arrive, name: 'P', tone: who === 'P' ? 'now' : 'seen' },
+        ...(o.clash ? [{ id: 'q', from: 'Q', to: 'P', at: go, tt: span, tp: arrive, name: 'Q', tone: 'bad' as const }] : []),
+      ],
+      braces: [{ id: 'l', lane: 'Q', from: begin, to: go, label: 'listens', side: 'right', tone: o.listen }],
+      moments: o.heard ? [{ id: 'h', lane: 'Q', at: arrive, label: 'heard', side: 'right', tone: 'now' }] : [],
+    },
+    { id: 'sum', kind: 'formula', beside: true, lines: o.lines },
+  ]
+  const one = { id: 'a', tex: String.raw`\text{arrives} = \frac{d}{v} = \frac{${tex(d)}}{${tex(s.v)}} = ${tex(arrive)}` }
+  const two = { id: 'g', tex: String.raw`\text{starts} = ${begin ? `${tex(begin)} + ` : ''}${tex(s.listen)}${begin ? ` = ${tex(go)}` : ''}` }
+  n.step('P sends, Q listens', `P starts at 0. Q listens from ${num(begin)} on, for ${num(s.listen)} units. Until then it is silent.`, show(Math.min(arrive, go) * 0.7, 'P', { lines: [{ id: 'a', tex: String.raw`\text{arrives} = \now{\frac{d}{v}}` }] }))
+  n.step('When is the first bit at Q?', `${num(d)} m at ${num(s.v)} m in each unit of time.`, show(arrive, 'P', { heard: arrive <= go && arrive >= begin, lines: [{ ...one, tex: one.tex.replace(`= ${tex(arrive)}`, String.raw`= \now{${tex(arrive)}}`) }] }))
+  n.step('When would Q start?', 'At the end of its listening time, if it has heard nothing up to then.', show(Math.max(go, arrive), 'Q', { listen: 'now', heard: arrive <= go && arrive >= begin, lines: [one, { ...two, tex: two.tex.replace(/= (.*)$/, String.raw`= \now{$1}`) }] }))
+  n.step(safe ? 'P is heard in time' : 'Q is one step too early', safe ? 'The first bit arrives while Q still listens, or earlier. Q hears it, and waits.' : `At ${num(go)} Q has heard nothing, so it sends. The first bit of P arrives at ${num(arrive)}. The frames collide.`, show(span, safe ? null : 'Q', { heard: safe && arrive >= begin, clash: !safe, lines: [one, two] }), { result: safe ? 'no collision' : 'collision' })
+  n.step('The farthest safe place', `The two moments may just be equal. Then the distance is ${num(s.v)} times ${num(go)}.`, show(span, null, { heard: safe && arrive >= begin, clash: !safe, lines: [one, two, { id: 'm', tex: String.raw`\frac{d}{v} \le ${tex(go)} \;\Rightarrow\; d \le \now{${tex(s.v * go)}\ \text{m}}` }] }), { result: `safe up to ${num(s.v * go)} m` })
   return n.done()
 }
 
@@ -287,6 +386,14 @@ export const cableViews: Views = {
     ],
     problems: (d) => (d.hosts.length < 2 ? ['a cable needs two hosts'] : []),
     make: runSteps,
+  }),
+  blind: view<Blind>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'at', label: 'B listens at, tenths of Tp', min: 1, max: 20, value: d.at }, { kind: 'number', key: 'length', label: 'Cable, m', min: 100, max: 3000, value: d.length, step: 100 }]),
+    make: blind,
+  }),
+  sense: view<Sense>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'd', label: 'Distance of Q, m', min: 10, max: d.max, value: d.d, step: 10 }, { kind: 'number', key: 'begin', label: 'Q begins to listen at', min: 0, max: 5, value: d.begin }]),
+    make: sense,
   }),
   least: view<Least>({ controls: leastControls, make: least }),
   unknown: view<Unknown>({

@@ -82,7 +82,7 @@ function bands(d: Bands, input: Input) {
     {
       id: 'slots',
       kind: 'lanes',
-      title: 'Time slots: the full rate, one after another',
+      title: 'Slots: the full rate, in turns',
       span: end,
       unit,
       now,
@@ -95,7 +95,7 @@ function bands(d: Bands, input: Input) {
     {
       id: 'bands',
       kind: 'lanes',
-      title: `Bands: 1/${n} of the rate each, side by side`,
+      title: `Bands: 1/${n} of the rate each, all the time`,
       span: end,
       unit,
       now,
@@ -109,6 +109,7 @@ function bands(d: Bands, input: Input) {
   const wait = frames.map((k, i) => (k ? `${names[i]} has ${k}` : `${names[i]} has none`))
   m.step('The same frames, two ways', `${and(wait)}. One frame takes ${num(d.tt)} ${unit} at the full rate.`, show(0))
   if (rounds > 1) m.step(`After ${num(n * d.tt)} ${unit}`, `With slots, one full cycle has passed. In a band, one frame took ${n} times as long, because it had only 1/${n} of the rate.`, show(n * d.tt))
+  else m.step(`After ${num(d.tt)} ${unit}`, `The first slot is over, so ${names[0]} ${frames[0] ? 'has its frame out' : 'has let its slot pass'}. In a band only 1/${n} of a frame is out by now.`, show(d.tt))
   const idle = frames.some((k) => k < rounds)
   m.step(idle ? 'Silent hosts still cost' : 'Both are finished', idle ? 'A slot without a frame passes empty, and a band without a frame stays unused. Nobody else may take them.' : 'Everybody had something to send all the time. Then nothing is wasted by either way.', show(end), { result: names.map((x, i) => (frames[i] ? `${x}: slots ${num(done.slots[i])}, bands ${num(done.bands[i])} ${unit}` : '')).filter(Boolean).join(' · ') })
   return m.done()

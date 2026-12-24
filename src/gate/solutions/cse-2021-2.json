@@ -4769,6 +4769,7 @@
       }
     },
     "cse-2021-2-cs-54": {
+      "shortcut": "A frame lasts 1 ms, and 1000 starts a second make $G = 1$. Each start survives with $e^{-2}$. So $1000 \\cdot 0.1353 = 135$.\n\n- **Works when:** the given rate counts all transmissions, as it does here.\n- **Fails when:** the channel is slotted. Then a start survives with $e^{-G}$, and 368 frames arrive.",
       "approach": "Compute the offered load G in frames per frame-time and use the pure ALOHA throughput $S = G e^{-2G}$ (success needs no other transmission in a 2-frame-time vulnerable window).",
       "concepts": [
         "Pure ALOHA",
