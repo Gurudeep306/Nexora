@@ -1595,6 +1595,7 @@
       "verification": "Each false option contradicts a standard fact."
     },
     "it-2005-cs-28": {
+      "shortcut": "A bridge is a switch: it splits collision domains and lets every broadcast pass. So the sentence about the **broadcast** domain is the false one.\n\n- **Works when:** the box is a bridge or a switch without VLANs.\n- **Fails when:** the box is a router. A router splits both kinds.",
       "approach": "A bridge is a layer-2 device that splits collision domains but forwards broadcast frames to all ports, so it does not split the broadcast domain.",
       "concepts": [
         "Bridge",

@@ -380,6 +380,17 @@ $\frac{0.672}{8}$
 :::practice{id="nx-cn-05-01-q05" view="row" title="Many small messages" depth="quick"}
 :::
 
+## The whole picture
+
+You press a key in a remote session. One byte sets out:
+
+- TCP and IP add 40 bytes, because they have questions of their own. Now it is a packet of 41 bytes.
+- Ethernet puts the **addresses** and the **type** in front, 5 bytes of **padding** and the **CRC** behind.
+- On the wire, 8 bytes wake the receiver, then the frame follows, then a **gap**.
+- The receiving card compares the address, checks the CRC, looks at the type, and hands the packet to IP.
+
+84 byte times for one key. At 100 Mbps this is over in 6.72 µs.
+
 :::summary{#summary title="On one screen" depth="quick"}
 - A frame answers four questions: for whom, from whom, what is inside, arrived whole?
 - Frame = data + 18 bytes. Data: 46 to 1500, so frames of 64 to 1518.
