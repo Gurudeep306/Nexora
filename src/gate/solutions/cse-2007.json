@@ -4550,6 +4550,7 @@
       "verification": "Reordered $S_2$ by swapping non-conflicting adjacent operations into $r_2(X)r_2(Y)w_2(Y)r_1(X)r_1(Y)w_1(X)$ — a serial $T_2T_1$ schedule."
     },
     "cse-2007-cs-65": {
+      "shortcut": "Test the options with $n = 1$. A lone station succeeds with chance $p$. Only (A) and (C) give $p$. With $n = 2$ there are two ways to be the only one, so the factor $n$ is needed: (A).\n\n- **Works when:** some station, no matter which, is the only sender.\n- **Fails when:** the question names one station. Then (C) is right.",
       "approach": "Exactly one transmitter: choose which station ($n$ ways), it transmits ($p$), the other $n-1$ stay silent ($(1-p)^{n-1}$).",
       "concepts": [
         "Slotted ALOHA",

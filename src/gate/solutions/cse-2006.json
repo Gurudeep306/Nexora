@@ -277,6 +277,7 @@
           "reason": "Queueing delay is not controlled by TTL."
         }
       ],
+      "shortcut": "TTL is a counter that every router lowers. A counter can only stop endless travelling: option (C). It is no clock, so (A), (B) and (D) fall.\n\n- **Works when:** the options speak of time.\n- **Fails when:** the question is about reassembly at the target. There a real timer runs, in seconds.",
       "verification": "RFC 791 describes TTL as an upper bound on datagram lifetime, decremented per hop."
     },
     "cse-2006-cs-6": {

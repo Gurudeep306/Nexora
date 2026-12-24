@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "physical/baud",
+  "title": "From bits to baud",
+  "data": {
+    "baud": 8000,
+    "levels": [
+      4,
+      64
+    ],
+    "bits": "100111010010110100011011"
+  }
+}

@@ -1539,6 +1539,7 @@
           "reason": "Traceroute discovers the actual path empirically; it does not compute a shortest path."
         }
       ],
+      "shortcut": "Remember the trick with TTL: 1, 2, 3, … Each packet dies one router further, and that router reports to A. “Ascending order” in (C) describes exactly this.\n\n- **Works when:** one option says that each router on the way answers A in order.\n- **Fails when:** the option speaks of a list **inside** the packet. That is the Record Route option of IP, not traceroute, option (B).",
       "pitfalls": [
         "Reading “starting with the first router” in A as the TTL technique — A still says routers are *queried about the next router*."
       ],
@@ -5374,7 +5375,8 @@
           "reason": "6 does not arise from either computation."
         }
       ],
-      "verification": "Both parties get 4, and 3¹⁰ mod 7 = (3⁶)·3⁴ mod 7 = 81 mod 7 = 4."
+      "verification": "Both parties get 4, and 3¹⁰ mod 7 = (3⁶)·3⁴ mod 7 = 81 mod 7 = 4.",
+      "shortcut": "The key is 3 to the 2 · 5 = 10, modulo 7. Exponents repeat after 6, so take 3⁴ = 81. 81 − 77 = 4.\n\n- **Works when:** the modulus is prime: the exponent is reduced modulo p − 1.\n- **Fails when:** you reduce modulo p. 10 mod 7 = 3 gives 6, which is option D."
     },
     "it-2005-cs-80": {
       "approach": "Check each DTD against the document: the second Book has no title (so title must be optional), type has only an attribute (so it is EMPTY), and accno holds text (#PCDATA). Also the declarations themselves must be legal DTD syntax.",

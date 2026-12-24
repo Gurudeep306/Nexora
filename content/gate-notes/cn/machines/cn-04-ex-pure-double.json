@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/curve",
+  "title": "More traffic, less throughput",
+  "data": {"G": 1, "rate": 1, "bits": 2000}
+}

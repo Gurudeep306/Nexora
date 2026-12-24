@@ -20,13 +20,18 @@ function ticks(a: Axis): number[] {
 export const layout: Layout<PlotPanel> = (steps, width) => {
   const s0 = steps[0]
   const yT = steps.flatMap((s) => ticks(s.y)).map(say)
-  const left = Math.max(0, ...yT.map((t) => textWidth(t, 11, true, 500))) + 10
+  const room = Math.max(0, ...yT.map((t) => textWidth(t, 11, true, 500))) + 10
   const ends = Math.max(0, ...steps.flatMap((s) => s.lines.map((l) => (l.name ? small(l.name) + 10 : 0))))
   // The name of a line stands at its end, or above it when that costs too much width.
   const beside = ends > 0 && ends < width * 0.24
   const right = beside ? ends : 10
   const top = 24
-  const [w, h] = [width - left - right, Math.max(150, Math.min(260, (width - left - right) * 0.52))]
+  const all = width - room - right
+  // A true scale: the largest frame of the shape of the two ranges, in the middle.
+  const shape = (s0.y.max - s0.y.min) / (s0.x.max - s0.x.min)
+  const w = s0.square ? Math.min(all, 250 / shape) : all
+  const h = s0.square ? w * shape : Math.max(150, Math.min(260, all * 0.52))
+  const left = room + (all - w) / 2
 
   /** Where the name of a level is free of every curve of the run: over or under its line, at the left or the right end. */
   const spot = (s: PlotPanel, at: number, label: string): { x: number; dy: number; anchor?: 'end' } => {
@@ -94,7 +99,17 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
         out.push({ k: 'point', id: p.id, x, y, tone: p.tone, drag: p.drag ? { key: p.drag, x0: left, x1: left + w, min: s.x.min, max: s.x.max, value: p.x, label: s0.x.label } : undefined })
         if (p.label) {
           const half = small(p.label) / 2 + 2
-          out.push({ k: 'text', id: `${p.id}.t`, cls: 'nt-point-t', tone: p.tone, x: Math.max(left + half, Math.min(width - half, x)), y: y - 15 < top - 4 ? y + 17 : y - 15, t: p.label, anchor: 'middle' })
+          // Over the point, or where no name stands already.
+          const spots: Pt[] = [[x, y - 15], [x, y + 17], [x + half + 9, y], [x - half - 9, y], [x + half + 6, y - 15], [x - half - 6, y - 15]]
+          const free = spots.map(([a, b]): Pt => [Math.max(left + half, Math.min(width - half, a)), b]).filter(([, b]) => b >= top - 4 && b <= top + h - 6)
+          const clear = free.find(([a, b]) => !out.some((o) => {
+            if (o.k !== 'text' || !/curve-t|mark-t|point-t/.test(o.cls)) return false
+            const w = small(o.t)
+            const mid = o.anchor === 'end' ? o.x - w / 2 : o.anchor === 'middle' ? o.x : o.x + w / 2
+            return Math.abs(mid - a) < w / 2 + half + 2 && Math.abs(o.y - b) < 14
+          }))
+          const [a, b] = clear ?? free[0] ?? spots[0]
+          out.push({ k: 'text', id: `${p.id}.t`, cls: 'nt-point-t', tone: p.tone, x: a, y: b, t: p.label, anchor: 'middle' })
         }
       }
       return out

@@ -1,0 +1,39 @@
+"""The figure files of chapter 13, written to cn/machines/cn-13-*.json. Never edit those by hand.
+
+    python3 content/gate-notes/_checks/cn/_figs13.py --write
+"""
+import json
+import os
+import sys
+
+from cnlib import ROOT
+
+FIGS = {}
+
+
+def fig(name, view, title, hint=None, rest=None, **data):
+    FIGS[f"cn-13-{name}"] = {"kind": "network", "view": view if "/" in view else f"journey/{view}", "title": title, **({"hint": hint} if hint else {}), **({"rest": rest} if rest else {}), "data": data}
+
+
+# What happens after you press Enter?
+fig("order", "order", "What leaves the laptop, one by one", "Start from another situation.", states=["empty", "restart", "name", "open"])
+fig("trips", "apps/time", "Name, page, objects", "Change the way HTTP is used.", objects=4, connections=2, dns=2, fixed=["dns"])
+fig("ex-order-restart", "order", "From the power button to the image", states=["restart"])
+fig("ex-order-other", "order", "The image is somewhere else", states=["empty"], image="other")
+fig("ex-trips-ms", "budget", "In milliseconds", dns=[5, 30, 40], rtt=60, tls=0, kbytes=50, mbps=10)
+fig("ex-trips-best", "apps/time", "Six objects, address unknown", objects=6, connections=3, dns=2, fixed=["objects", "connections", "dns"])
+
+
+def text(v):
+    return json.dumps(v, ensure_ascii=False, indent=1) + "\n"
+
+
+if __name__ == "__main__":
+    folder = os.path.join(ROOT, "content/gate-notes/cn/machines")
+    if "--write" in sys.argv:
+        for name, v in FIGS.items():
+            open(os.path.join(folder, f"{name}.json"), "w", encoding="utf-8").write(text(v))
+    on_disk = {f[:-5] for f in os.listdir(folder) if f.startswith("cn-13-")}
+    assert on_disk == set(FIGS), sorted(on_disk ^ set(FIGS))
+    assert all(open(os.path.join(folder, f"{n}.json"), encoding="utf-8").read() == text(v) for n, v in FIGS.items()), "run _figs13.py --write"
+    print(f"{len(FIGS)} figure files")

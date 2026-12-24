@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/best",
+  "title": "Two hosts",
+  "data": {"hosts": 2, "p": 0.3}
+}

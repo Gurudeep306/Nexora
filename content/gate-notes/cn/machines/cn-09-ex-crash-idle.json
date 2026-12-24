@@ -1,0 +1,43 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The server comes back with a new life",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "server",
+        "do": "crash"
+      },
+      {
+        "at": 270,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 330,
+        "who": "client",
+        "do": "send",
+        "bytes": 100
+      }
+    ],
+    "show": [
+      "states"
+    ],
+    "from": 170,
+    "start": {
+      "title": "A quiet, open connection",
+      "text": "Both sides are ESTABLISHED. The server machine is about to lose power."
+    }
+  }
+}

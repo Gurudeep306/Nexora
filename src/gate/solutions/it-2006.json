@@ -1097,7 +1097,8 @@
           "reason": "Statement 2 is false."
         }
       ],
-      "verification": "E.g. SHA-256 always outputs 256 bits regardless of input length."
+      "verification": "E.g. SHA-256 always outputs 256 bits regardless of input length.",
+      "shortcut": "Statement 2 swaps the two lengths, so it is out, and with it B and D. Is 3 true? There are more messages than digests, so two must share one: yes. C.\n\n- **Works when:** the digest has a fixed length.\n- **Fails when:** the messages are fewer than the digests. Then a hash without clashes can be built."
     },
     "it-2006-cs-21": {
       "approach": "Concept tested: **valid / satisfiable / unsatisfiable**, and the duality with the negation.",
@@ -4473,6 +4474,7 @@
           "reason": "Z replies with TCP RST, not ICMP."
         }
       ],
+      "shortcut": "TCP can say no itself, with RST. UDP has no such message and needs ICMP. So Y (UDP) sends it and Z (TCP) does not: option (A).\n\n- **Works when:** the hosts are up and only the port is closed.\n- **Fails when:** the hosts are off. Then neither answers, and the last router reports “host unreachable” for both.",
       "pitfalls": [
         "\"Opening a UDP connection\" just means sending a datagram — there is no handshake."
       ],

@@ -23,7 +23,7 @@ function pieceTask({ total, mtu, piece }: { total: number; mtu: number; piece: n
   const p = fragment({ start: 0, data: total - 20, more: false, header: 20 }, mtu)[piece - 1]
   const answer = { total: String(pieceTotal(p)), more: p.more ? '1' : '0', offset: String(pieceOffset(p)) }
   return {
-    ask: `A packet of ${total} bytes (header 20) meets an MTU of ${mtu}. Fill in the header of piece ${piece}.`,
+    ask: `A packet of ${total.toLocaleString('en-US')} bytes (header 20) meets an MTU of ${mtu.toLocaleString('en-US')}. Fill in the header of piece ${piece}.`,
     clue: 'How much data fits in a piece, as a multiple of 8?',
     gaps: [{ key: 'total', label: 'Total length', max: 5 }, { key: 'more', label: 'MF', options: ['0', '1'] }, { key: 'offset', label: 'Offset', max: 5 }],
     answer,

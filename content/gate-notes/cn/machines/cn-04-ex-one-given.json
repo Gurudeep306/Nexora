@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/slot",
+  "title": "Three equal hosts",
+  "data": {"p": [0.2, 0.2, 0.2]}
+}
