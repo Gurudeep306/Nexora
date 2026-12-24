@@ -4,17 +4,17 @@ One look and one shell for the whole course. You write a function from numbers t
 them, and gives the reader Play, the scrubber, speed, full screen, controls, tasks, phone layout and reduced motion.
 Code: `client/src/motion/network/`. The quality bar: `docs/gate/cn/BENCHMARK.md` §2.
 
-**State (2026-12-23).** Settled, write against it now: file names, `picture.ts` (panels, `net()`), `world.ts`, the figure file, views, acts.
-Being built by the course base, in this order: shell, `map`, `header`, `bits`, `unit`, `table`, `formula`, `plot`, acts. By topic 3: `time`.
-By topic 6: the byte ruler. Views can be written and tested before the drawing is there: they are data.
+**Look first**: `npm run client:dev`, then `/viz-lab?machine=cn/cn-00-example`. One short figure for every kind of panel, played as a scene. The code
+to copy is `network/views/example.ts`; the files are `cn/machines/cn-00-….json` (they go away at the release).
 
 ## The technology, chosen once for all topics
 
 - **Panels are data, the renderer is shared.** No topic draws, times or styles. So when the base improves how a router, a packet or a camera
   move looks, every figure of the course gets it.
-- **SVG and HTML, moved by one seekable GSAP timeline** (already in the repo). One clock for all panels of a step: a packet on the map, its band in
-  the space-time picture and the byte in the header move together, and the scrubber can stop *between* two steps. Packets follow
-  the real path of the link.
+- **SVG and HTML on one clock of our own** (`between.ts`). For any two steps it gives the place of everything at every moment, as a plain function. So
+  a packet on the map, its band in the space-time picture and the byte in the header move together; what a packet causes appears when it
+  lands; and the tests look at every sixtieth of a second for jumps. The page is written directly, without React, while things move.
+  An animation library was considered (GSAP is in the repo): it moves things as well, but could not be checked frame by frame by the notes build.
 - **A camera**: on a big scene the map moves in on the machines a step is about, and out again (`focus` on the map panel).
 - **KaTeX** for formulas, term by term. **ELK is not needed**: networks have given places.
 - **No 3D and no video for teaching scenes.** They hide values, cannot be read by a screen reader, and are heavy on a phone.
@@ -85,32 +85,31 @@ export const views: Views = {
 | Kind | Shows | Notes |
 |---|---|---|
 | `map` | Machines, links with speeds or costs, numbered switch ports, packets | A packet is at a node or `[a, b, t]` on a link; `via` names the nodes it passes. **Copied or cut**: new packets with `from: "old id"` start where the old one was. **Dropped**: tone `bad`, then leave it out. `segs` shows its headers |
-| `time` | Space across, time down, to scale: frames as slanted bands, braces, moments, a label beside each host | `lost` ends a band on the way; `now` hides what is still to come. `Lane.note` is the state label |
+| `time` | Space across, time down, to scale: frames as slanted bands, braces, moments, a label beside each host | Give all sends from the first step and move `now`: what is below it is not drawn yet. `tt: 0` is an arrow (an ACK); `lost` ends a band on the way; `shared` hatches collisions by itself. `Lane.note` is the state label: earlier ones stay, in grey |
 | `header` | A header by bit position, `width` bits a row | Mark single fields with `tone`; `was` shows the value before |
 | `bits` | Rows of equal cells: bits, frame numbers, slots; `ranges` are named brackets | The long division shifts rows with `shift` |
 | `unit` | Bars cut into headers and data, one row per layer or fragment | Layer colours |
 | `table` | A table with toned rows and cells | |
 | `formula` | KaTeX lines; `\now{…}` lights a term | Same line id = the line is rewritten in place |
 | `plot` | Curves, points, thresholds | Draw a curve step by step by giving more `points` each step |
-| `ruler` (topic 6) | A byte stream with moving window edges | |
+| `ruler` | Bytes or numbered frames along their own numbers, with windows and named edges that slide over them | Write it with `sender()` and `receiver()` of `panels/ruler.ts`. `mod: 8` writes 0 again after 7. About ten cells fit in a row on a phone |
 
 Order: the leading panel first. `beside: true` puts a panel to the right of the one before it from 640 px on. At most three panels, and at most one of
 them changes shape in a step.
 
-### Adding a panel kind (`time`: topic 3, `ruler`: topic 6)
+### Things that come out of other things
 
-1. The type goes in `picture.ts` and in the union `Panel` (`TimePanel` is there: change it if you must, and say so).
-2. `panels/<kind>.ts` exports a **pure layout function**, no React:
+`from: "<full id>"` on a new packet, a `unit` piece or a `formula` line makes it start where that thing stood on the step before. Full ids are
+"panel.thing": `map.n.r1` a machine, `map.p.<packet>.<layer or body>`, `st.brace.tt`, `unit.<row>.<piece>`. That is how a formula is built from its picture: mark
+the length, then let its term fly out of it.
 
-   ```ts
-   export function layout(steps: TimePanel[], width: number): Placed
-   // Placed = { w, h, need, steps: Item[][] }
-   ```
+### Adding a panel kind
 
-   It sees the panel on all steps of the run at once, so the scale and the height stay the same from first to last. `need` is the width it wants;
-   the build refuses more than the stage has. An `Item` is a rectangle, a path, a text or a machine with an id, a tone and a layer
-   (`panels/item.ts`), so that the shared stage can draw and move it.
-3. One line in `panels/index.ts`.
+1. The type goes in `picture.ts` and in the union `Panel`.
+2. `panels/<kind>.ts` exports a **pure layout function**, no React: `layout: Layout<YourPanel>` (`panels/item.ts`). It sees the panel on all steps of the run
+   at once, so the scale and the height stay the same from first to last. `need` is the width it wants; the build refuses more than the stage has.
+   An `Item` is a rectangle, a path, a text, a machine, a point or a formula, with an id, a tone and a layer.
+3. One line in `panels/index.ts`, its styles in `network.css`, an example in `views/example.ts`.
 
 ## Rules
 
