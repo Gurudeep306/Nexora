@@ -40,3 +40,8 @@ assert LIGHT / 1.5 == 2 * 10**8 and F(100_000, 2 * 10**8) == F(5, 10_000)
 assert crossing(36_000) * 1000 == 120 and 4 * 120 == 480
 assert F(100, 4) == 25
 print("worked examples of chapter 15 hold")
+
+# The scenes that open the lessons: a radio wave of 3 kHz and of 100 MHz with a quarter of it as antenna, a box every 100 m for 40 km.
+assert 3 * 10**8 / 3000 == 100_000 and 100_000 / 4 == 25_000
+assert 3 * 10**8 / 10**8 == 3 and 3 / 4 == 0.75
+assert 40_000 // 100 - 1 == 399 and [m.bit_length() - 1 for m in (2, 4, 16)] == [1, 2, 4]

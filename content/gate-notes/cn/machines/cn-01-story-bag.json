@@ -1,0 +1,170 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A letter in an envelope in a bag",
+  "hint": "Which label changes on the way, and which one stays?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "pd",
+        "part": "post",
+        "name": "Post, Delhi",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "pn",
+        "part": "post",
+        "name": "Post, Nagpur",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "pc",
+        "part": "post",
+        "name": "Post, Chennai",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "asha",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          4,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "pd"
+      },
+      {
+        "a": "pd",
+        "b": "pn"
+      },
+      {
+        "a": "pn",
+        "b": "pc"
+      },
+      {
+        "a": "pc",
+        "b": "asha"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The words alone",
+        "why": "“Come on Sunday.” If you hand over only this sheet, nobody can bring it anywhere.",
+        "notes": {
+          "you": "only words"
+        }
+      },
+      {
+        "title": "An envelope around it",
+        "why": "Now it says “Asha, Chennai”. This label is for the whole way.",
+        "notes": {
+          "you": "for Asha"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "you",
+            "name": "Asha",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "A bag around the envelope",
+        "why": "The office in Delhi puts it into a bag marked “Nagpur”. The driver reads this label only.",
+        "notes": {
+          "you": "",
+          "pd": "bag: Nagpur"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "pd",
+              "pn",
+              0.5
+            ],
+            "name": "Nagpur",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "In Nagpur the bag has done its work",
+        "why": "The bag is opened and thrown away. The envelope still says “Asha, Chennai”, and it is read to choose the next office.",
+        "notes": {
+          "pd": "",
+          "pn": "bag off"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "pn",
+            "name": "Asha",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "A new bag for the next road",
+        "why": "The envelope goes into a bag marked “Chennai”. The outer label is new, the inner one is untouched.",
+        "notes": {
+          "pn": "bag: Chennai"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "pn",
+              "pc",
+              0.5
+            ],
+            "name": "Chennai",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Last on, first off",
+        "why": "In Chennai the bag comes off, then Asha opens the envelope, and at the end she has the words.",
+        "result": "the envelope went all the way, each bag one road",
+        "notes": {
+          "pn": "",
+          "asha": "reads it"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "asha",
+            "name": "words",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

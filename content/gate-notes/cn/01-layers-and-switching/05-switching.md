@@ -14,16 +14,64 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cn/layering); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Facts checked against Kurose and Ross, Computer Networking, section 1.3, Peterson and Davie, Computer Networks: A Systems Approach, section 3.1, and Tanenbaum and Wetherall, Computer Networks, section 5.1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Between two machines lie switches, and somebody must decide which way the data goes and who may use the links. There are
-three answers. You will be able to tell them apart from one sentence, follow a virtual circuit through its tables, and
-compute which way is faster.
+On an old telephone you could say nothing for ten minutes, and the line stayed yours. Nobody else could use it, and you paid. On the Internet your silence costs nothing,
+because others send in it. What was changed?
+
+You know how packets [cross a chain of links](lesson:store-and-forward). Now somebody must decide which way they go, and who may use the links. There are three answers.
 
 Scope: **GATE 2027** (circuit, packet and virtual circuit switching).
 
+:::why{#why}
+- **The problem:** A million people have a phone, but between two cities lie only a few cables. Who may use them, and when?
+- **The obvious way:** Reserve a line for each call, from the first word to the last. Telephone networks did this for about a hundred years.
+- **Where it hurts:** You load a page in one second and read it for a minute. A reserved line would be empty for 60 of 61 seconds, and closed to everybody else.
+- **The idea:** Reserve nothing. Cut the data into packets, write on each where it goes, and let it use a link only while it crosses it.
+:::
+
+:::terms{#terms}
+- **Switching:** Passing data on, from one link to the next one of its way.
+- **Set-up:** What must happen before the first data may go.
+- **Circuit:** A way with a reserved share of every link on it.
+- **Datagram:** A packet that carries the full address and finds its way alone.
+- **Virtual circuit:** A way that is fixed before, but without a reserved share.
+- **VCI:** The short number that a packet carries on a virtual circuit.
+- **Port of a switch:** A socket where one cable goes in. It is not the port of a program.
+:::
+
+## One line between two towns
+
+:::machine{#fig-line spec="cn-01-story-line" depth="quick"}
+:::
+
+- **Reserving** gives you a promise: the line is there at every moment. You pay with all the time when you are silent.
+- **Sharing** wastes nothing. You pay with a wait, now and then, and nobody can say before how long.
+
+## Three ways, each from the trouble of another
+
+1. **Reserve a line.** *Trouble:* it is empty most of the time, and the call must first be set up.
+2. **Reserve nothing, and put the full address on each packet.** *Trouble:* every router looks up a long address for every packet. Two packets may go different ways and change places.
+3. **Find the way once, and write a short number for it into every switch.** The packets then carry only the number, and all go the same way. *Trouble:* a set-up is needed again, and when a switch dies, its
+   rows die with it.
+
+None of them wins everywhere. They are the **circuit**, the **datagram** and the **virtual circuit**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A circuit is a road closed for you alone. A datagram is a car with an address, whose driver asks at every crossing. A virtual circuit is a bus line: the route is fixed, and the road is
+shared with everybody.
+:::
+
+:::world{#world}
+- **The Internet:** IP uses datagrams. Run `tracert` to one address on two days, and the way may differ.
+- **Old telephone networks:** Circuits. Today most calls travel as packets, also on 4G phones.
+- **Inside large providers:** MPLS puts a short label on packets, and each router swaps it for the next one. This is the idea of the virtual circuit.
+:::
+
 ## Decide once, or decide each time
+
+Watch the same data go in all three ways:
 
 :::machine{#fig-ways spec="cn-01-ways" depth="quick"}
 :::
@@ -33,12 +81,18 @@ nothing by itself.
 
 ## Which kind of switching is this?
 
-Two questions settle it. Is there a **set-up**? Is capacity **reserved**?
+**Picture it:** a company wants to join two offices. One salesman promises “a line for you alone”, the next “a fixed path”, the third “send whenever you like”. What do they
+really sell?
+
+- Ask first: is there a **set-up** before the data?
+- Then ask: is capacity **reserved**, also while you are silent?
 
 :::machine{#fig-traits spec="cn-01-traits" depth="quick"}
 :::
 
 **Rule:** set-up and reserved: circuit. Set-up only: virtual circuit. Neither: datagram.
+
+Everything else follows. A set-up fixes the way, so the order stays. A reservation removes the queues, so the delay is constant, and it wastes what you do not use.
 
 ::::example{#ex-kind level="medium" title="Three networks" depth="quick"}
 Name the kind. (1) Every packet carries the full address. (2) Packets carry a number of 12 bits, and share the links. (3) A silent
@@ -140,12 +194,17 @@ Only **(i)**.
 
 ## Follow a virtual circuit number
 
-The number (VCI) is valid on **one link** only. Each switch looks it up and writes the next one.
+**Picture it:** a cloakroom gives you number 7 for your coat. The cloakroom next door has a number 7 too, and nobody is confused, because a number counts only at its own desk.
+
+- If the whole world shared one list of numbers, every new connection would have to ask everybody whether a number is free.
+- So a number (VCI) is valid on **one link** only. Each switch looks it up and writes the next one:
 
 :::machine{#fig-vc spec="cn-01-vc" depth="quick"}
 :::
 
 **Rule:** the pair (in port, in number) finds the row. The out number of one switch is the in number of the next.
+
+The port must be part of the pair: two neighbours may have chosen the same number without knowing of each other.
 
 ::::example{#ex-vc level="medium" title="One row for each switch" depth="quick"}
 A connection passes 4 switches. How many table rows does it need, and how many different numbers can its packets carry on the way?
@@ -229,12 +288,18 @@ The network can have more, as long as no link carries more than 1024.
 
 ## Which one is faster?
 
-On a circuit nothing is stored, so the message is transmitted **once**, whatever the number of links.
+**Picture it:** you can wait for a taxi that then takes you there without a stop, or walk to the bus at once and stop at every corner. For a short trip the waiting decides, for
+a long one the stops do.
+
+- A circuit loses time **before** the data, at the set-up. Then nothing is stored, and the message is transmitted **once**, whatever the number of links.
+- Packets start at once. They lose time with headers, and at every router:
 
 :::machine{#fig-faster spec="cn-01-faster" depth="quick"}
 :::
 
 **Rule:** circuit $T_{setup} + \dfrac{M}{R} + h T_p$. Packets $(N + h - 1)\dfrac{L}{R} + h T_p$.
+
+The set-up is paid once and never grows. The headers grow with the message. So a very long message favours the circuit, and a short one never does.
 
 ::::example{#ex-faster level="medium" title="A million bits" depth="quick"}
 $10^6$ bits, 3 links of 1 Mbps with 2 ms each. Circuit: set-up 100 ms. Packets: 10,000 bits of data and 400 of header.

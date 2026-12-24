@@ -14,23 +14,76 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cn/layering); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Field sizes checked against RFC 791, RFC 8200, RFC 768, RFC 9293 and IEEE 802.3."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Every layer writes its notes on a **header** and puts it in front of the data. This lesson follows the headers: who puts
-them on, who reads them, who takes them off, and how much of the wire they cost.
+You send a friend the two letters “hi”. More than 60 bytes leave your laptop. Who added the others, and who needs them?
+
+You know the [five layers](lesson:layer-jobs) now. This lesson follows what they write on your data: who puts it on, who reads it, who takes it off, and how much of the wire it costs.
 
 Scope: **GATE 2027** (principles of layering).
 
+:::why{#why}
+- **The problem:** Your two letters reach a router together with the packets of thousands of strangers. Nothing in the letters “hi” says where they want to go.
+- **The obvious way:** One big label in front, with everything on it that anybody may need.
+- **Where it hurts:** Every machine on the way must then understand all of it. And when a new kind of cable needs a new address, the label changes for the whole world.
+- **The idea:** Each layer writes a small label of its own. Only the same layer on the other side reads it.
+:::
+
+:::terms{#terms}
+- **Header:** The label a layer puts in front of the data.
+- **Trailer:** A label behind the data. Ethernet has one: the check that finds damage.
+- **Payload:** What a layer was given to carry. It does not look inside.
+- **Encapsulation:** The wrapping itself, header after header.
+- **MAC address:** The number of a network card. It leads as far as the next router.
+- **IP address:** The number of a host. It is used on the whole way.
+- **Port:** The number of a process on its host.
+:::
+
+## A letter does not travel alone
+
+The post had the same problem long ago, and solved it with two labels.
+
+:::machine{#fig-bag spec="cn-01-story-bag" depth="quick"}
+:::
+
+- The **envelope** has the address for the whole way. Nobody changes it.
+- The **bag** has the label for one road. At each office the old bag comes off and a new one goes on.
+- What was wrapped last is opened first.
+
+## Wrap “hi” yourself
+
+Start with the bare letters. Each time something fails, one more label comes in front.
+
+1. **Only “hi”.** *Fails:* it reaches your friend’s laptop, where 20 programs run. Which one should get it?
+2. **Add port numbers.** That is the work of the transport layer. *Fails:* the routers do not know which laptop is meant.
+3. **Add the addresses of both hosts.** That is the network layer. *Fails:* several machines hear your Wi-Fi. Which of them should take it now?
+4. **Add the address of the next machine**, and a check behind the data. That is the data link layer.
+5. **At the first router** this last label has done its work. It comes off, and a new one for the next link goes on. The labels inside stay as they are.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+An envelope in a bag. The bag is for one road, the envelope for the whole way, and the words inside are only for the reader.
+:::
+
+:::world{#world}
+- **Wireshark:** This free program shows every packet of your machine unfolded: Ethernet, then IP, then TCP, then the data. It is the order of the wrapping.
+- **At home:** A page comes to your router over glass fibre and goes on by Wi-Fi. The outer label is new, the IP packet inside goes on.
+- **VPN:** It puts a whole IP packet inside another one. The outer addresses lead to the VPN server, and the inner ones to the real target.
+:::
+
 ## What is the unit called here?
 
-Going down, each layer puts its header before what it was given and **never looks inside**. With each header the unit gets a
-new name.
+**Picture it:** a parcel in a shop is “the order”. In the lorry it is “the freight”. It is the same thing with another cover, and each trade has its own word for it.
+
+- On the way down each layer puts its header before what it was given and **never looks inside**.
+- With each header the unit gets a new name. So when somebody says “frame”, you know at which layer they are.
 
 :::machine{#fig-sink spec="cn-01-sink" depth="quick"}
 :::
 
 **Rule:** message, segment, packet, frame, bits. UDP's unit is called a datagram, and so is IP's in many papers.
+
+Read it from the inside to the outside: the program has a message, and each step down adds one label. Nothing is taken away until the other side.
 
 ::::example{#ex-unit level="easy" title="Name it at three places" depth="quick"}
 What is the unit called when (1) TCP gives it to IP, (2) IP gives it to Ethernet, (3) it is on the cable?
@@ -124,7 +177,7 @@ Which are true? (i) IP carries a TCP segment and a UDP datagram in the same way.
 
 ## A router opens, a switch only looks
 
-The frame is made for one link. The packet inside is made for the whole way.
+Now follow the wrapped data along the way. The frame is made for one link, like the bag. The packet inside is made for the whole way, like the envelope.
 
 :::machine{#fig-wrap spec="cn-01-wrap" depth="quick"}
 :::
@@ -133,12 +186,18 @@ So the **MAC addresses change** at every router and the **IP addresses stay** (o
 
 ## How often is each layer visited?
 
-Walk along the path and count what each machine does with the packet.
+**Picture it:** you travel from Delhi to Chennai and change twice. You get on three times and off three times: that belongs to the **roads**. Somebody looks at your ticket in Delhi, at both changes and in Chennai:
+that belongs to the **places**.
+
+- A router must open the frame, because the address of the host is inside. Then it wraps a new one.
+- So each router handles the frame **twice**, in and out, and looks at the packet **once**. Walk along the path and count:
 
 :::machine{#fig-visits spec="cn-01-visits" depth="quick"}
 :::
 
 **Rule:** with r routers, network **r + 2** times and data link **2(r + 1)** times.
+
+The first number counts machines: r routers and the two hosts. The second counts ends of links: r routers cut the way into r + 1 links, and each link has two ends.
 
 ::::example{#ex-visits level="medium" title="Three routers" depth="quick"}
 A packet goes from S through three routers to D. How often is each layer visited?
@@ -227,12 +286,18 @@ A packet visited the network layer 5 times and the data link layer 12 times. How
 
 ## Which field, and how long?
 
-A field is as long as what it must count or name. Learn it together with **the machine that reads it**.
+**Picture it:** the makers of a form must decide how many boxes to print for a phone number. Too few, and some people cannot fill it in. Too many, and every form in the
+world wastes paper.
+
+- A header has the same problem. A field of $n$ bits can name $2^n$ things and no more.
+- So a field is as long as what it must count or name. Learn it together with **the machine that reads it**.
 
 :::machine{#fig-fields spec="cn-01-fields" depth="quick"}
 :::
 
 **Rule:** 48 MAC, 32 IPv4, 128 IPv6, 16 port, 32 TCP sequence number, 8 TTL and protocol.
+
+One bit more doubles what a field can name. IPv4 has 32 bits for about 4.3 billion addresses, fewer than there are people. IPv6 took 128, so that this does not happen again.
 
 ::::example{#ex-field level="easy" title="How many ports are there?" depth="quick"}
 How many different port numbers can a host use with TCP?
@@ -307,12 +372,18 @@ How many bits of an Ethernet frame with UDP over IPv4 are MAC addresses, IP addr
 
 ## How much of the wire is payload?
 
-Headers travel like data and take the same time. The useful share is data over everything.
+**Picture it:** somebody sends you a pen in a box the size of a shoe. The lorry is full, and most of what it carries is cardboard. Sending ten pens in the same box costs no more.
+
+- Headers travel like data and take the same time on the wire.
+- They are equally long for one byte and for a thousand. So small packets waste the most.
+- The useful share is data over everything:
 
 :::machine{#fig-share spec="cn-01-share" depth="quick"}
 :::
 
 **Rule:** share = D / (D + O), with O the sum of **all** headers and trailers.
+
+For a large D the share comes close to 1. For D = O it is one half. It never gets to 1, because every packet pays for its headers.
 
 ::::example{#ex-share level="medium" title="Rate for the data" depth="quick"}
 Packets carry 1000 bytes of data under TCP, IP and Ethernet (20, 20 and 18 bytes). How much data passes a 10 Mbps link each second?

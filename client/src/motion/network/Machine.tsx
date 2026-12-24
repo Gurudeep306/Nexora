@@ -125,6 +125,13 @@ const ART: Record<Part, ReactElement> = {
       <path className="nt-line" d="M-11 0H-7M7 0H11M-18 -6V6M18 -6V6M0 9V13M-5 17a6 6 0 0 1 10 0" />
     </>
   ),
+  gate: (
+    <>
+      {box(-23, -10, 15, 28.5, 2.5)}
+      <path className="nt-line" d="M-19.5 -5.5H-11.5V2H-19.5Z" />
+      <path className="nt-mark" d="M-8 6H23M0 3 -3 9M8 3 5 9M16 3 13 9M23 1V18.5" />
+    </>
+  ),
 }
 
 export const Machine = ({ part }: { part: Part }) => ART[part]

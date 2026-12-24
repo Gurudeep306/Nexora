@@ -51,7 +51,7 @@ The view `story/tell` plays a scene from its figure file. See `machines/cn-03-st
     ] } }
 ```
 
-- Parts from outside a network: `person`, `house`, `post`, `shop`, `tower`, `satellite`; and all machines of the map.
+- Parts from outside a network: `person`, `house`, `post`, `shop`, `tower`, `satellite`, `gate`; and all machines of the map.
 - `notes` stay until another step changes them. `tones`, `links`, `focus` and `packets` hold for one step. `panels` adds any other panel (a table, bits, a header).
 - A story has 4 to 8 steps. The first idea **fails on screen** before the better one appears.
 - It is a scene in which **this** problem really occurs, not a loose comparison. Where a comparison stops being true, say so.
