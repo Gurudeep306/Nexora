@@ -1,0 +1,25 @@
+{
+  "kind": "network",
+  "view": "window/design",
+  "title": "From the link to the number field",
+  "hint": "Put in the numbers of a question and say each line before it comes.",
+  "data": {
+    "protocol": "gbn",
+    "tries": [
+      {
+        "name": "long link",
+        "bits": 10000,
+        "rate": 10000000,
+        "tp": 20,
+        "use": 100
+      },
+      {
+        "name": "half is enough",
+        "bits": 10000,
+        "rate": 10000000,
+        "tp": 20,
+        "use": 50
+      }
+    ]
+  }
+}

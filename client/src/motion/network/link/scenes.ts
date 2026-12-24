@@ -159,7 +159,10 @@ function momentsOf(r: Run): Moment[] {
     let at = 0
     let best = Infinity
     for (let i = 0; i + 1 < out.length; i++) {
-      const cost = loud(out[i]) + loud(out[i + 1]) + (out[i].sent.length + out[i + 1].sent.length + out[i].accept.length + out[i + 1].accept.length) / 10
+      // Two throws, two keeps or two copies in a row are one thing to say.
+      const [p, q] = [out[i], out[i + 1]]
+      const same = !p.lostFrame.length && !q.lostFrame.length && !p.timeout.length && !q.timeout.length && (['refuse', 'keep', 'copy'] as const).some((k) => p[k].length && q[k].length)
+      const cost = (same ? 0 : loud(p) + loud(q)) + (out[i].sent.length + out[i + 1].sent.length + out[i].accept.length + out[i + 1].accept.length) / 10
       if (cost < best) [at, best] = [i, cost]
     }
     const [x, y] = [out[at], out[at + 1]]
@@ -214,6 +217,8 @@ function runScene(d: RunScene, loseFrames: number[], loseAnswers: number[]): Net
 
   n.step('Two windows', `R1 may have ${many(d.window, 'frame')} out without an ACK. R2 takes ${WR === 1 ? 'only the next frame in order' : `any of the next ${WR} frames and keeps those that come early`}.`, [map([]), { ...time(0), sends: [] }, { ...windows(-1 + 1e-12 + 1, undefined), rows: ['A', 'B'].map((id) => ({ id, name: id === 'A' ? 'R1' : 'R2', cells: range(d.frames, (i) => i).map((i) => ({ id: `${id}${i}`, v: no(i) })) })), ranges: [{ id: 'wa', row: 'A', from: 0, to: Math.min(d.frames, d.window) - 1, label: 'may be sent', side: 'over' }, { id: 'wb', row: 'B', from: 0, to: Math.min(d.frames, WR) - 1, label: WR === 1 ? 'next' : 'may be kept', side: 'under' }] }])
   const seen = new Set<number>()
+  let thrown = false
+  let started = false
   for (const m of momentsOf(r)) {
     const again = m.sent.filter((i) => seen.has(i))
     m.sent.forEach((i) => seen.add(i))
@@ -221,13 +226,21 @@ function runScene(d: RunScene, loseFrames: number[], loseAnswers: number[]): Net
     const parts: string[] = []
     if (m.wrong.length) parts.push(d.bits ? `R2 waits for a new frame ${no(m.wrong[0])}. The number fits, so it takes the old data. Nobody notices.` : 'Nothing on the frame says that it is a copy. R2 takes the old data for new, and nobody notices.')
     if (m.accept.length) parts.push(`R2 takes ${fr(m.accept)} in order.`)
+    const heard = parts.length
     if (m.keep.length) parts.push(`${cap(fr(m.keep))} came early: R2 keeps ${m.keep.length > 1 ? 'them' : 'it'} and waits for the gap to close.`)
-    if (m.refuse.length) parts.push(`${cap(fr(m.refuse))} arrived whole, but R2 has no place for anything except the next one. It throws ${m.refuse.length > 1 ? 'them' : 'it'} away.`)
-    if (m.copy.length) parts.push(`${cap(fr(m.copy))}: a copy. R2 drops it and answers again.`)
+    if (m.refuse.length) parts.push(thrown ? `R2 throws away ${fr(m.refuse)} as well.` : `${cap(fr(m.refuse))} arrived whole, but R2 has no place for anything except the next one. It throws ${m.refuse.length > 1 ? 'them' : 'it'} away.`)
+    thrown ||= m.refuse.length > 0
+    if (m.copy.length) parts.push(m.copy.length > 1 ? `${cap(fr(m.copy))} are copies. R2 drops them and answers again.` : `${cap(fr(m.copy))} is a copy. R2 drops it and answers again.`)
     if (m.lostAnswer) parts.push(m.lostAnswer > 1 ? `${m.lostAnswer} ACKs are lost.` : 'The ACK is lost.')
     if (m.timeout.length) parts.push(sr || d.window === 1 ? `The timer of ${fr([m.timeout[0]])} runs out, so only ${d.window === 1 ? 'this frame' : 'that one'} goes again.` : `The timer of ${fr([m.timeout[0]])} runs out. R1 goes back to it and sends the window again.`)
     else if (again.length) parts.push(`R1 sends ${fr(again)} again.`)
-    if (fresh.length) parts.push(`R1 sends ${fr(fresh)}${m.settle && !m.timeout.length ? ': the ACK moved the window' : ''}.`)
+    if (fresh.length) {
+      const say = `R1 sends ${fr(fresh)}${!started ? ' and starts its timer' : m.settle && !m.timeout.length ? ': the ACK moved the window' : ''}.${d.bits && fresh.some((i) => i && i % N === 0) ? ` After ${N - 1} comes 0 again.` : ''}`
+      // What is sent and taken in the same step is told in that order.
+      if (heard && fresh.some((i) => m.accept.includes(i)) && !m.settle) parts.unshift(say)
+      else parts.push(say)
+      started = true
+    }
     else if (m.settle && parts.length < 2) parts.push('The ACK moves the window of R1.')
     if (m.lostFrame.length) parts.push(`${cap(fr(m.lostFrame))} ${m.lostFrame.length > 1 ? 'are' : 'is'} lost on the way.`)
     if (!parts.length) parts.push('An old ACK arrives and changes nothing.')
@@ -236,7 +249,7 @@ function runScene(d: RunScene, loseFrames: number[], loseAnswers: number[]): Net
   }
   const sent = r.sendings.filter((x) => x.kind === 'frame').length
   const good = r.right
-  n.step(good ? 'All delivered, once and in order' : 'The data is wrong', good ? `${many(d.frames, 'frame')} took ${many(sent, 'sending')} and ${tidy(r.end)} ms.` : `R2 handed up the frames ${list(r.delivered.map((i) => i + 1))}, counted from 1. R1 has all its ACKs and believes that all is well.`, show(r.end).map((p) => (p.kind === 'bits' && !good ? { ...p, rows: p.rows.map((x) => (x.id === 'B' ? { ...x, cells: x.cells.map((c, i) => ({ ...c, tone: r.delivered[i] === i ? c.tone : ('bad' as const) })) } : x)) } : p)), { result: good ? many(sent, 'sending') : 'wrong data' })
+  n.step(good ? 'All delivered, once and in order' : 'The data is wrong', good ? `${many(d.frames, 'frame')} took ${many(sent, 'sending')} and ${tidy(r.end)} ms.` : `Counted from 1, R2 handed up ${r.delivered.length === 1 ? 'only frame' : 'the frames'} ${list(r.delivered.map((i) => i + 1))}. R1 has all its ACKs and believes that all is well.`, show(r.end).map((p) => (p.kind === 'bits' && !good ? { ...p, rows: p.rows.map((x) => (x.id === 'B' ? { ...x, cells: x.cells.map((c, i) => ({ ...c, tone: r.delivered[i] === i ? c.tone : ('bad' as const) })) } : x)) } : p)), { result: good ? many(sent, 'sending') : 'wrong data' })
   return n.done()
 }
 const cap = (t: string) => t[0].toUpperCase() + t.slice(1)
@@ -379,7 +392,7 @@ function threeScene(frames: number, window: number, lost: number[]): NetLesson {
   ]
   all.forEach(([, name], i) => n.step(name, why[i], [strips(i + 1), table(i + 1)]))
   const [a, b, c] = all.map((x) => x[2].end)
-  n.step('What to remember', `Here they need ${tidy(a)}, ${tidy(b)} and ${tidy(c)} ms. Without losses the last two take the same time: the number of the window decides the speed, the protocol decides what a loss costs.`, [strips(3), { ...table(3), rows: table(3).rows.map((r) => ({ ...r, tone: 'done' as const })) }])
+  n.step('What to remember', `Here they need ${tidy(a)}, ${tidy(b)} and ${tidy(c)} ms. ${lost.length ? 'Without losses the last two take the same time' : 'The last two take the same time, because nothing was lost'}: the size of the window decides the speed, the protocol decides what a loss costs.`, [strips(3), { ...table(3), rows: table(3).rows.map((r) => ({ ...r, tone: 'done' as const })) }])
   return n.done()
 }
 
