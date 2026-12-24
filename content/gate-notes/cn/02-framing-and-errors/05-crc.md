@@ -32,7 +32,7 @@ such a hole in the middle of a frame?
 - **Burst:** The stretch from the first wrong bit to the last. Bits between them may be right.
 - **Generator $G$:** The agreed number, written as bits. $x^3 + x + 1$ is `1011`: a 1 for each power that is there.
 - **Degree $r$:** The highest power in $G$. It is one less than its number of bits.
-- **XOR (⊕):** Two equal bits give 0, two different ones give 1.
+- **XOR ($\oplus$):** Two equal bits give 0, two different ones give 1.
 - **CRC:** The remainder of the division, $r$ bits long. It goes behind the message.
 :::
 
@@ -253,7 +253,7 @@ groups of three from the end
 **Picture it:** you choose the lock for a million computers. Which kinds of damage can never pass, and which can, by accident?
 
 - Write the wrong bits as a word $E$: a 1 where a bit has flipped.
-- What arrives is the sent frame ⊕ $E$. The sent frame leaves no remainder, so all that counts is $E$:
+- What arrives is the sent frame $\oplus\ E$. The sent frame leaves no remainder, so all that counts is $E$:
 
 :::machine{#fig-catches spec="cn-02-catches" depth="quick"}
 :::
@@ -269,7 +269,7 @@ groups of three from the end
 $$\text{missed: } \frac{1}{2^{r-1}} \text{ of the bursts of } r + 1 \text{ bits,} \quad \frac{1}{2^{r}} \text{ of longer ones}$$
 :::
 
-In words: each more bit in the check halves what is missed. With 32 bits a long burst passes once in about four thousand million times.
+In words: each extra bit in the check halves what is missed. With 32 bits a long burst passes once in about four thousand million times.
 
 ::::example{#ex-sixteen level="medium" title="A CRC with 16 bits" depth="quick"}
 $G$ has degree 16 and ends in 1. Which bursts are always caught, and which share of the 17-bit bursts is missed?
