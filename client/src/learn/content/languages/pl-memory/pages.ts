@@ -24,7 +24,8 @@ export const stack: Page = {
       ],
       but: 'The shopkeeper wipes the slate. A call that ends wipes nothing: the next one writes over it.',
       terms: [
-        ['Local variable', 'A variable made inside a function.'],
+        ['Memory', 'Where a running program keeps its values.'],
+        ['Local variable', 'A variable made inside a function. It belongs to one call.'],
         ['Frame', 'The room of one call: a slot for each of its local variables.'],
         ['Stack', 'The memory for frames, the newest on top.'],
       ],
@@ -477,7 +478,7 @@ export const cleanup: Page = {
         'A block goes back once, and only when nobody needs it.',
         { any: 'Here the language frees it, once no arrow is left.', c: 'In C you do it, with `free`.', cpp: 'In C++ the owner does it, at its closing brace.', rust: 'In Rust the owner does it, at its closing brace.' },
         { any: 'One forgotten arrow keeps a block for ever.', c: 'A block without an address can’t be freed any more.', cpp: 'What a long-lived vector holds stays with it.', rust: 'What a long-lived list holds stays with it.' },
-        'A leak gives no error message.',
+        'A leak gives no error message. You only see memory growing.',
       ],
     },
     {
@@ -558,7 +559,7 @@ export const depth: Page = {
       title: 'How to tell if a depth is safe, and why',
       steps: [
         ['Find the case that makes no further call.', 'Without it the calls never stop.'],
-        ['Check that every start gets there.', 'A step can jump over it.'],
+        ['Check that every start gets there.', 'A step of 2 can jump over a stop at 0.'],
         ['Count how many calls wait at the deepest point.', 'Each holds a frame. Calls that have returned cost nothing.'],
         ['Compare that with the room. Does it grow with the input? Write a loop.', { any: 'Thousands of frames usually fit. A million often doesn’t.', python: 'Python stops at 1000 calls, unless you change the limit.', go: 'A loop needs only one frame.' }],
       ],
