@@ -192,5 +192,203 @@
    "trick-ortho"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three hosts share a slotted channel. In every slot A sends with probability 0.5, B with probability 0.2 and C with probability 0.2. What is the probability that a slot carries exactly one frame?",
+  "answer": 0.48,
+  "solution": [
+   "Only A: $0.5 \\cdot 0.8 \\cdot 0.8 = 0.32$.",
+   "Only B: $0.5 \\cdot 0.2 \\cdot 0.8 = 0.08$. Only C: the same, 0.08.",
+   "Together $0.32 + 0.08 + 0.08 = 0.48$."
+  ],
+  "concept": "One host sends and all the others are silent. Add the cases.",
+  "common_wrong": [
+   {
+    "answer": 0.68,
+    "why": "This is the chance that at least one host sends: $1 - 0.32$. Some of these slots hold a collision."
+   },
+   {
+    "answer": 0.32,
+    "why": "This is only the case of A."
+   }
+  ],
+  "blocks": [
+   "fig-one",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five hosts share a slotted channel, and all of them send with the same probability p in every slot. If p is chosen as well as possible, what fraction of the slots carries a frame without a collision? (Answer to three decimals.)",
+  "answer": [
+   0.409,
+   0.411
+  ],
+  "solution": [
+   "The best value is $p = 1/5 = 0.2$: one sender on average.",
+   "$P = 5 \\cdot 0.2 \\cdot 0.8^4 = 0.8^4$.",
+   "$0.8^4 = 0.4096$, about 0.410."
+  ],
+  "concept": "At the best p the factor n·p is 1, so only the silence of the others is left.",
+  "common_wrong": [
+   {
+    "answer": 0.368,
+    "why": "This is 1/e, the limit for very many hosts. Five hosts do better."
+   },
+   {
+    "answer": 0.328,
+    "why": "This is $0.8^5$, the chance that nobody sends."
+   }
+  ],
+  "blocks": [
+   "fig-best",
+   "ex-best"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pure ALOHA channel runs at 2 Mbps with frames of 1000 bits. All stations together start 500 frames per second, counting new frames and repeated ones, as a Poisson process. How many frames per second are received without a collision? (Round to the nearest integer.)",
+  "answer": [
+   302,
+   304
+  ],
+  "solution": [
+   "A frame time is $1000 / (2 \\cdot 10^6) = 0.5$ ms.",
+   "$G = 500 \\cdot 0.0005 = 0.25$.",
+   "A frame survives with $e^{-0.5} = 0.6065$.",
+   "$500 \\cdot 0.6065 = 303$ frames per second."
+  ],
+  "concept": "Find G in starts for each frame time. Then starts a second times $e^{-2G}$.",
+  "common_wrong": [
+   {
+    "answer": 389,
+    "why": "This uses $e^{-G}$, the danger zone of slotted ALOHA."
+   },
+   {
+    "answer": 152,
+    "why": "This is $S \\cdot 1000$. But a second has 2000 frame times, not 1000."
+   }
+  ],
+  "blocks": [
+   "fig-curve",
+   "trick-survive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "G is the number of frames that all stations start in one frame time, and S the number that arrive. Traffic is Poisson. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "G counts only the new frames"
+   },
+   {
+    "l": "B",
+    "t": "Pure ALOHA has its highest S at G = 0.5"
+   },
+   {
+    "l": "C",
+    "t": "In pure ALOHA, S is larger at G = 1 than at G = 0.5"
+   },
+   {
+    "l": "D",
+    "t": "For the same G above 0, slotted ALOHA has a larger S than pure ALOHA"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: G counts every start, so repeated frames are included.",
+   "B: $0.5 \\cdot e^{-1} = 0.184$ is the top of pure ALOHA.",
+   "C: at $G = 1$ pure ALOHA has $e^{-2} = 0.135$, less than at $G = 0.5$.",
+   "D: $G e^{-G}$ against $G e^{-2G}$: the ratio is $e^{G}$, which is above 1."
+  ],
+  "concept": "G is what is started, S what arrives. The two protocols differ only in the exponent.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The repeated frames are on the channel too, and they can hit others."
+   },
+   {
+    "answer": "C",
+    "why": "Beyond the top, more starts mean fewer arrivals."
+   }
+  ],
+  "blocks": [
+   "fig-curve",
+   "fig-zone"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a slotted ALOHA system with Poisson traffic, 60% of the slots are empty. What percentage of the slots carries a frame without a collision? (Answer to one decimal.)",
+  "answer": [
+   30.4,
+   30.9
+  ],
+  "solution": [
+   "$e^{-G} = 0.6$, so $G = -\\ln 0.6 = 0.511$.",
+   "$S = G e^{-G} = 0.511 \\cdot 0.6 = 0.306$.",
+   "That is 30.6% of the slots. The other 9.4% are collisions."
+  ],
+  "concept": "The empty slots give G, and G gives everything else.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "This takes every slot that is not empty as a success. Some of them hold collisions."
+   }
+  ],
+  "blocks": [
+   "trick-empty",
+   "ex-slotted-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a pure ALOHA system with Poisson traffic, G = 0.2. Every frame is repeated until it arrives. How many times is a frame transmitted on average? (Answer to two decimals.)",
+  "answer": [
+   1.48,
+   1.5
+  ],
+  "solution": [
+   "One try succeeds with $q = e^{-2 \\cdot 0.2} = e^{-0.4} = 0.670$.",
+   "The average number of tries is $1 / q = e^{0.4} = 1.49$."
+  ],
+  "concept": "The average number of tries is one over the chance of success.",
+  "common_wrong": [
+   {
+    "answer": 1.22,
+    "why": "This is $e^{0.2}$, the value for slotted ALOHA."
+   },
+   {
+    "answer": 0.67,
+    "why": "This is the chance of success. A frame needs at least one try."
+   }
+  ],
+  "blocks": [
+   "fig-tries",
+   "trick-ratio"
+  ],
+  "source": "nexora"
  }
 ]

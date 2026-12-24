@@ -28,5 +28,55 @@
     "lesson": "sharing-a-channel",
     "derive": "fig-codes",
     "example": "ex-codes"
+  },
+  {
+    "id": "one-sender",
+    "name": "Exactly one of n hosts sends",
+    "tex": "P = n \\, p \\, (1-p)^{n-1}",
+    "when": "all hosts send with the same p; otherwise add one product for each host",
+    "wrong": "p(1-p)^{n-1}: this is the chance of one given host",
+    "lesson": "aloha",
+    "derive": "fig-one",
+    "example": "ex-one"
+  },
+  {
+    "id": "best-p",
+    "name": "The best p in a slot",
+    "tex": "p = \\frac{1}{n}, \\quad P = \\left(1 - \\frac{1}{n}\\right)^{n-1}",
+    "when": "n equal hosts that always have a frame",
+    "wrong": "1/e for a small group: that is only the limit for many hosts",
+    "lesson": "aloha",
+    "derive": "fig-best",
+    "example": "ex-best"
+  },
+  {
+    "id": "pure-aloha",
+    "name": "Throughput of pure ALOHA",
+    "tex": "S = G \\, e^{-2G}",
+    "when": "Poisson traffic, equal frames, and G counts repeated frames too",
+    "wrong": "e^{-G}: forgets the frames that started just before",
+    "lesson": "aloha",
+    "derive": "fig-curve",
+    "example": "ex-pure"
+  },
+  {
+    "id": "slotted-aloha",
+    "name": "Throughput of slotted ALOHA",
+    "tex": "S = G \\, e^{-G}",
+    "when": "Poisson traffic, and every frame fills one slot",
+    "wrong": "e^{-2G}: the danger zone is one slot, not two",
+    "lesson": "aloha",
+    "derive": "fig-snap",
+    "example": "ex-slotted"
+  },
+  {
+    "id": "tries",
+    "name": "Average number of tries",
+    "tex": "E = \\frac{1}{q}",
+    "when": "every try succeeds with the same chance q, and nobody gives up",
+    "wrong": "1/q − 1: this counts only the failed tries",
+    "lesson": "aloha",
+    "derive": "fig-tries",
+    "example": "ex-tries"
   }
 ]

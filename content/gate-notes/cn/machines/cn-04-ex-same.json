@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/zone",
+  "title": "Ready in the same slot",
+  "data": {"starts": [1.1, 1.9, 2.5], "mine": 0, "slotted": true}
+}

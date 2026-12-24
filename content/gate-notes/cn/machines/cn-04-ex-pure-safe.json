@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/zone",
+  "title": "Which frames survive?",
+  "data": {"starts": [0, 0.8, 2, 3.2], "mine": 2}
+}
