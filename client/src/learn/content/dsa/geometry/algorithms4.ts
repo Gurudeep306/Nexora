@@ -10,6 +10,7 @@ import { minus, plane, pointsOf, randomPoints, sq, type Pt } from './plane'
 
 export const geoAllPairs: Algorithm = {
   id: 'geo-all-pairs',
+  story: true,
   title: 'Closest pair, the obvious way',
   blurb: 'Stand at each point in turn and measure the distance to every later one. The counter shows what that costs.',
   legend: { active: 'the point we measure from', best: 'the closest pair so far' },

@@ -7,6 +7,7 @@ import { ROAD_HINT, randomBridgy, readRoads } from './kit'
 
 export const agCloseEach: Algorithm = {
   id: 'ag-close-each',
+  story: true,
   title: 'Close each road and look',
   blurb: 'Close one road, search from one end, and see whether the other end is still reached. One whole search per road.',
   legend: { active: 'town the search starts from', removed: 'closed road', found: 'still reached', dim: 'cut off', done: 'safe road', best: 'bridge' },

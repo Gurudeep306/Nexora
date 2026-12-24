@@ -6,6 +6,7 @@ import { byName, parseEdges, randomEdges } from '../graph-basics/kit'
 
 export const topoRescan: Algorithm = {
   id: 'topo-rescan',
+  story: true,
   title: 'The plain way: scan the list again and again',
   blurb: 'Read the task list from the top until a task with nothing left to wait for turns up. Do it, and start again from the top.',
   legend: { active: 'task being looked at', compare: 'what it still waits for', done: 'finished', found: 'free: do it now' },

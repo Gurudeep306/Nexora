@@ -29,13 +29,16 @@ export const cycles: Page = {
         { term: 'Back edge', md: 'An edge from where you stand to a node still on your trail. It closes a loop.' },
       ],
     },
+    { t: 'viz', algo: 'gb-sheet', caption: 'Two cells are met twice. Only one of the two meetings is a loop. Watch which cells are still on the trail.' },
     {
-      t: 'md',
-      md: `## How a walker notices a loop
-
-You explore a cave, chalking each room as you enter. You walk into a new-looking tunnel and find a room **with chalk on it**. You did not come from there just now. So there are two different ways to reach that room, and two ways make a loop.
-
-One false alarm to avoid: the room you *just left* also has chalk. Going straight back through the same door is not a loop. So remember which room you came from, and ignore it.`,
+      t: 'think',
+      items: [
+        { ask: 'How would I notice a loop on foot?', md: 'I put chalk in each room. One day I walk into a room that I have not just left, and it has chalk. Then there are two ways to it, and two ways make a loop.' },
+        { ask: 'Why "not just left"?', md: 'The room behind me has chalk too. Going back through the same door is no loop, so I remember where I came from.' },
+        { ask: 'Is chalk also enough when streets are one-way?', md: 'No. A → B, A → C, C → B meets B twice, and still nobody can drive in a circle.' },
+        { ask: 'What does a real loop look like then?', md: 'The arrow leads to a room that is **still on my trail**. A room I have finished is harmless.' },
+        { ask: 'So what is the method?', md: 'DFS with three states: untouched, on the trail, finished. An arrow to a node on the trail is a **cycle**.' },
+      ],
     },
     { t: 'viz', algo: 'gb-cycle-undirected', caption: 'DFS remembers its parent. A visited neighbour that is not the parent means a second route: a cycle.', ask: [{ at: 'visit', nth: 5, q: 'gb-q-cyc-und-ask' }] },
     {
@@ -68,6 +71,30 @@ A→B, A→C, C→B: B is seen twice, yet there is no loop. What matters is whet
         { place: 'Deadlock', md: 'Program 1 holds a file and waits for program 2, which waits for program 1. In the drawing of who waits for whom, that is a cycle.' },
         { place: 'Spreadsheets', md: 'If A1 uses B1 and B1 uses A1, the sheet warns you of a circular reference.' },
         { place: 'Power and road networks', md: 'Here a loop is welcome: if one line fails, there is another way round.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two programs that wait for ever',
+          ask: 'P holds the printer and wants the scanner. Q holds the scanner and wants the printer. What happens?',
+          work: [
+            'Draw "waits for": P → Q, because Q has what P wants. And Q → P.',
+            'Start at P, go to Q.',
+            'Q\'s arrow leads to P, which is still on the trail.',
+          ],
+          answer: 'a loop, so neither ever goes on: a deadlock',
+        },
+        {
+          title: 'Counting instead of searching',
+          ask: 'A two-way road map has 6 towns, all joined together, and 6 roads. Is there a loop?',
+          work: [
+            'Joining 6 towns without a loop takes 5 roads, because each road brings in one new town.',
+            'The sixth road therefore joins two towns that were connected already.',
+          ],
+          answer: 'yes, at least one',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-why-parent', 'gb-q-visited-not-enough', 'gb-q-n-edges-one-cycle', 'gb-q-colour-order', 'gb-q-cycle-match'] },
@@ -127,17 +154,16 @@ export const bipartite: Page = {
         { term: 'Clash', md: 'An edge whose two ends have the same colour. It proves that no split exists.' },
       ],
     },
+    { t: 'viz', algo: 'gb-buses', caption: 'Only the first seat is a free choice. Then try one more quarrel, Anu-Mia, and see where it breaks.' },
     {
-      t: 'md',
-      md: `## Following the consequences
-
-"Consequences spread to neighbours" is a search. BFS or DFS both work:
-
-- Colour the first node red.
-- Each time you cross an edge, switch colour.
-- If you meet a node that already has a colour, check it. Different from yours is fine. The same as yours is a **clash**.
-
-A clash is final. Every colour was forced, so no other split could have worked.`,
+      t: 'think',
+      items: [
+        { ask: 'How many splits are there to try?', md: 'Each of 30 children has two choices: 2³⁰, about a billion. Most of them break at the very first quarrel.' },
+        { ask: 'What do I know once Anu has a seat?', md: 'Everyone who quarrels with Anu must be in the other bus. That was not a choice.' },
+        { ask: 'And then?', md: 'Their rivals must be in the first bus again. The news runs along the quarrels, from neighbour to neighbour. That is a search.' },
+        { ask: 'What if a child already has a seat?', md: 'Then I check it. The other bus is fine. The same bus is a clash, and it cannot be mended, because every seat was forced.' },
+        { ask: 'So what is the method?', md: 'BFS that hands each neighbour the opposite colour. If no line joins two equal colours, the graph is **bipartite**.' },
+      ],
     },
     { t: 'viz', algo: 'gb-bipartite', caption: 'Every neighbour gets the other colour. A clash is one edge with the same colour on both ends.', ask: [{ at: 'pop', nth: 3, q: 'gb-q-bip-ask' }] },
     {
@@ -168,6 +194,29 @@ A clash is final. Every colour was forced, so no other split could have worked.`
         { place: 'Rides and orders', md: 'Drivers on one side, riders on the other. An edge means "this driver can take this rider".' },
         { place: 'Two exam slots', md: 'Join two exams if a student takes both. A two-colouring is a timetable without clashes.' },
         { place: 'Chessboard', md: 'One step sideways always changes the colour of the square, so every grid is bipartite.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three who all quarrel',
+          ask: 'Anu, Raj and Mia all quarrel with each other. Are two buses enough?',
+          work: [
+            'Anu takes bus 1, so Raj must take bus 2.',
+            'Mia quarrels with Anu, so not bus 1. She also cannot take bus 2.',
+          ],
+          answer: 'no, a ring of three needs three buses',
+        },
+        {
+          title: 'Rings of four and five',
+          ask: 'Children in a ring, each quarrelling with the two beside them. Do 4 work? Do 5?',
+          work: [
+            'Seat them in turn: 1, 2, 1, 2. The last (2) sits beside the first (1). Fine.',
+            'With five: 1, 2, 1, 2, 1. The last (1) sits beside the first (1). Clash.',
+          ],
+          answer: '4 works and 5 does not: only rings of odd length are a problem',
+        },
       ],
     },
     { t: 'code', title: 'Two-colouring with BFS', code: codeOf(gbBipartite) },
@@ -216,6 +265,17 @@ export const gridsAsGraphs: Page = {
         { term: 'Flood fill', md: 'A search that spreads from a cell to all joined cells of the same kind, like spilt water.' },
       ],
     },
+    { t: 'viz', algo: 'gb-paint', caption: 'Click another square, and see which squares the paint can reach.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Have I solved something like this before?', md: 'Yes. Counting groups of villages joined by roads. An island is a group too.' },
+        { ask: 'What are the dots here?', md: 'The squares of land.' },
+        { ask: 'And the lines?', md: 'Two squares of land that share a side.' },
+        { ask: 'Must I write all the lines down?', md: 'No. From (r, c) there are only four places to go: one row up or down, one column left or right. I can work them out when I need them.' },
+        { ask: 'What is new, then?', md: 'Only that a step may leave the picture, so I test that first. After that it is the old search. On a grid it is called **flood fill**.' },
+      ],
+    },
     { t: 'viz', algo: 'gb-islands', caption: 'Each unclaimed land cell starts a flood fill that paints its whole island.', ask: [{ at: 'start', nth: 2, q: 'gb-q-isl-ask' }] },
     {
       t: 'idea',
@@ -255,6 +315,31 @@ In a maze each move costs one step, so BFS gives the fewest moves and writes the
         { place: 'Paint bucket', md: 'The fill tool in a drawing app floods from the clicked pixel to its joined neighbours.' },
         { place: 'Minesweeper', md: 'Opening an empty square floods open the empty region around it.' },
         { place: 'Robots and games', md: 'Floor tiles are nodes, and BFS finds a short way round the furniture.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Minesweeper',
+          ask: 'You open a square with no mine around it, and a large area opens by itself. Which search is that?',
+          work: [
+            'A square with no mine around it has eight safe neighbours. Here corners count.',
+            'Each of them is opened. If it also has no mine around it, it opens its own neighbours.',
+            'A square with a number is opened, but it does not spread.',
+          ],
+          answer: 'flood fill with 8 neighbours, which stops at the numbers',
+        },
+        {
+          title: 'Counting by hand',
+          ask: 'Rows 110, 010, 001 (1 is land). How many islands, if only sides count? And if corners count too?',
+          work: [
+            'The three 1s at the top left touch by their sides: one island.',
+            'The 1 at the bottom right has 0s above it and to its left.',
+            'By a corner, it touches the 1 in the middle.',
+          ],
+          answer: '2 islands by sides, 1 if corners count',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-grid-edges', 'gb-q-grid-recursion', 'gb-q-dirs', 'gb-q-diagonal'] },
@@ -307,6 +392,17 @@ export const multiSourceBfs: Page = {
         { term: 'Nearest source', md: 'The start whose wave touches the node first.' },
       ],
     },
+    { t: 'viz', algo: 'gb-taps', caption: 'All taps open together. Move a tap, and see which squares change hands.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Can I solve it for one hospital?', md: 'Yes, BFS does it: ring 1, ring 2, and so on.' },
+        { ask: 'What is wasted when I repeat it for each hospital?', md: 'At every house I keep the smallest number and throw all the others away.' },
+        { ask: 'When could I have known that a number is useless?', md: 'The moment another hospital had reached that house sooner.' },
+        { ask: 'How do I notice that in time?', md: 'Let all the searches run side by side: ring 1 of every hospital, then ring 2 of every hospital. The first to arrive wins.' },
+        { ask: 'So what is the method?', md: 'One queue, with **every** hospital in it at distance 0. The rest of BFS does not change. That is **multi-source BFS**.' },
+      ],
+    },
     { t: 'viz', algo: 'gb-multi-source', caption: 'Both sources start in the queue at 0. The waves grow together, and each cell is claimed by the nearer one.', ask: [{ at: 'push', nth: 3, q: 'gb-q-ms-ask' }] },
     {
       t: 'idea',
@@ -338,6 +434,31 @@ When the answer is "how many minutes", process the queue **one level at a time**
         { place: 'Fire drill maps', md: 'From every exit at once, the waves give each room its nearest exit.' },
         { place: 'Spreading illness or fire', md: 'Several starting points spread together. The wave number is the time of arrival.' },
         { place: 'Delivery areas', md: 'Each address belongs to the shop whose wave reaches it first, when all streets take equal time.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Where should the new shop open?',
+          ask: 'Houses 0 to 9 stand in a row, with shops at 1 and 8. Who walks furthest?',
+          work: [
+            'Fill from both shops together: 1 0 1 2 3 3 2 1 0 1.',
+            'The largest number is 3, at houses 4 and 5.',
+            'With a new shop at 4 it becomes 1 0 1 1 0 1 2 1 0 1.',
+          ],
+          answer: 'houses 4 and 5; a shop at 4 brings the longest walk from 3 down to 2',
+        },
+        {
+          title: 'Fire in a field',
+          ask: 'A 3 × 3 field burns at two opposite corners, and fire moves one square a minute (not by corners). When is everything burning?',
+          work: [
+            'Minute 0: 2 squares.',
+            'Minute 1: each corner lights 2 neighbours, so 6 squares burn.',
+            'Minute 2: the middle and the other two corners follow.',
+          ],
+          answer: 'after 2 minutes; from one corner it would take 4',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['gb-q-ms-why', 'gb-q-super-source', 'gb-q-rot-minus1', 'gb-q-level-size', 'gb-q-ms-1d'] },

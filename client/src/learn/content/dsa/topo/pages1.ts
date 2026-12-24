@@ -29,14 +29,16 @@ export const dags: Page = {
         { term: 'Topological order', md: 'A line of all the nodes in which every arrow points forward.' },
       ],
     },
+    { t: 'viz', algo: 'topo-dressing', caption: 'A rushed morning, and then a careful one. Every arrow has to point to the right.' },
     {
-      t: 'md',
-      md: `## Two things to notice before any algorithm
-
-- **Several answers can be right.** Socks, shirt, shoes and shirt, socks, shoes are both fine. So a program is judged by whether any rule is broken, not by one fixed answer.
-- **Sometimes no answer exists.** If you need experience to get a job, and a job to get experience, you can never begin. A loop of "before" rules has no first task.
-
-Let us first learn to **check** a line somebody proposes. Finding one comes next.`,
+      t: 'think',
+      items: [
+        { ask: 'What does a rule really say?', md: '"Socks before shoes" says nothing about the shirt. It fixes the order of **two** things only.' },
+        { ask: 'So is there one right answer?', md: 'Usually many. Shirt, socks, shoes and socks, shirt, shoes both keep the rule.' },
+        { ask: 'How do I check an answer then?', md: 'Not against a solution, but against the rules. Give each thing its place in the line, and compare two numbers for each rule.' },
+        { ask: 'Can it happen that there is no answer?', md: 'Yes. You need experience to get a job, and a job to get experience. In a loop, nobody can be first.' },
+        { ask: 'So what are we looking for?', md: 'A line of the dots in which every arrow points right. It is called a **topological order**, and it exists exactly when there is no loop.' },
+      ],
     },
     { t: 'viz', algo: 'topo-order-check', caption: 'Line the tasks up and every arrow must point to the right. One arrow pointing left is enough to reject the order.' },
     {
@@ -69,6 +71,31 @@ Follow arrows from any node. In a DAG you can never come back to a node, so the 
         { place: 'Compiling a program', md: 'A file is built after the files it uses.' },
         { place: 'Spreadsheets', md: 'A cell is worked out after the cells in its formula.' },
         { place: 'Course plans', md: 'A course is taken after its prerequisites.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is this lesson plan in order?',
+          ask: 'Plan: Loops, Variables, Arrays, Sorting. Rules: Variables before Loops, Loops before Arrays, Arrays before Sorting.',
+          work: [
+            'Places: Loops 1, Variables 2, Arrays 3, Sorting 4.',
+            'Variables (2) before Loops (1)? No.',
+            'The other two rules hold: 1 < 3 and 3 < 4.',
+          ],
+          answer: 'one rule is broken; swap the first two and all three hold',
+        },
+        {
+          title: 'How many good orders?',
+          ask: 'Four jobs: A before B, and C before D. Nothing else. In how many orders can they be done?',
+          work: [
+            'Without rules there are 4 × 3 × 2 × 1 = 24 orders.',
+            'In half of them A comes before B: 12.',
+            'In half of those C comes before D.',
+          ],
+          answer: '6 orders',
+        },
       ],
     },
     {
@@ -128,14 +155,15 @@ export const kahn: Page = {
     },
     { t: 'viz', algo: 'topo-rescan', caption: 'The obvious way. The scan reads the list from the top every time, and most looks find a task that is still blocked.' },
     {
-      t: 'md',
-      md: `## Let the finished task tell the others
-
-When a task becomes free, *something just happened*: the last thing it was waiting for got finished. So there is no need to search. **The finished task knows exactly who was waiting for it**, because its arrows point to them.
-
-- Each task keeps one number: how many things it still waits for.
-- Finishing a task lowers that number for each task it points to.
-- A number that reaches 0 says "I am free now".`,
+      t: 'think',
+      items: [
+        { ask: 'Which jobs can go first?', md: 'One that waits for nothing. Any of them will do, because no rule speaks against it.' },
+        { ask: 'What does the obvious way repeat?', md: 'After each job it asks every other job "are you free now?", and nearly all of them say no, again.' },
+        { ask: 'When does a "no" turn into a "yes"?', md: 'Only when the last thing the job was waiting for is finished. Nothing else can change it.' },
+        { ask: 'Who knows that this has just happened?', md: 'The job that finished. Its arrows point to exactly the jobs that were waiting for it.' },
+        { ask: 'What does a waiting job have to remember?', md: 'Not whom it waits for, only **how many**. One number, lowered by 1 each time.' },
+        { ask: 'So what is the method?', md: 'Count the arrows into each job. Do a job with 0, lower the count of those behind it, and queue whoever reaches 0. That is **Kahn\'s algorithm**.' },
+      ],
     },
     { t: 'viz', algo: 'topo-kahn', caption: 'The grid counts the arrows still coming into each task. When a count hits 0, the task joins the queue.', ask: [{ at: 'push', nth: 2, q: 'topo-q-kahn-ask' }] },
     {
@@ -176,6 +204,31 @@ Tasks on a cycle wait for each other, so none of their counts ever reaches 0. Th
         { place: 'Package installers', md: 'A package is installed once everything it depends on is in place.' },
         { place: 'Build tools', md: 'Files with nothing left to wait for can be compiled at the same time on several cores.' },
         { place: 'Kitchens', md: '"Chop" and "boil" can start now. "Mix" waits for both, and starts when the second one ends.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How a spreadsheet calculates',
+          ask: 'A1 = 5, B1 = A1 × 2, C1 = A1 + B1, D1 = C1 − 1. In what order, and with what results?',
+          work: [
+            'They wait for: A1 0, B1 1, C1 2, D1 1.',
+            'A1 is free: 5. Now B1 waits for 0 and C1 for 1.',
+            'B1 = 10 frees C1, and C1 = 15 frees D1.',
+          ],
+          answer: 'A1, B1, C1, D1, and D1 = 14',
+        },
+        {
+          title: 'Stuck half way',
+          ask: 'Jobs A → B → C → B, and A → D. What does Kahn write?',
+          work: [
+            'Counts: A 0, B 2, C 1, D 1.',
+            'Do A. B falls to 1, D falls to 0. Do D.',
+            'B still waits for C, and C for B. The queue is empty.',
+          ],
+          answer: 'only A and D: 2 of 4, so there is a loop among the rest',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-kahn-first', 'topo-q-kahn-order', 'topo-q-kahn-count', 'topo-q-kahn-cycle-test', 'topo-q-kahn-fill', 'topo-q-unique', 'topo-q-kahn-complexity'] },
@@ -225,13 +278,16 @@ export const dfsOrder: Page = {
         { term: 'Finish order', md: 'The nodes in the order in which they finished.' },
       ],
     },
+    { t: 'viz', algo: 'topo-supper', caption: 'Ask for the last thing first. Then watch the order in which things are finished.' },
     {
-      t: 'md',
-      md: `## The same goal, from the other end
-
-Kahn asks "who can go **first**?" and works forward. DFS asks "who can go **last**?" and works backward.
-
-A task that nothing else depends on can safely be put at the very end. Put it there and forget it. Now some other task has nothing left after it, so it takes the second-last place. **The line fills up from right to left.**`,
+      t: 'think',
+      items: [
+        { ask: 'Who can surely go last?', md: 'A job that nothing else has to follow. Put it at the end of the line and forget it.' },
+        { ask: 'How do I find such a job?', md: 'Follow the arrows until there is none left. That is what DFS does when it goes in deep.' },
+        { ask: 'And who takes the second last place?', md: 'Step back one arrow. If everything after this job has its place already, it is this one.' },
+        { ask: 'When exactly is that true?', md: 'When DFS **leaves** a node. On the way in, some of what must follow is still missing. On the way out, nothing is.' },
+        { ask: 'So what is the method?', md: 'Write each node down when its call returns, and read the list backwards. That is the **reverse finish order**.' },
+      ],
     },
     { t: 'viz', algo: 'topo-dfs', caption: 'A node joins the finish list only when everything it points to is already there.', ask: [{ at: 'finish', nth: 3, q: 'topo-q-dfs-ask' }] },
     {
@@ -267,6 +323,31 @@ A task that nothing else depends on can safely be put at the very end. Put it th
       items: [
         { place: 'The `make` tool', md: 'To build a file, it first goes and builds what the file needs, then the file itself.' },
         { place: 'Loading modules', md: 'When a program imports a module, that module\'s own imports are loaded first.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Installing one app',
+          ask: 'The app needs a photo library and a login library. Both need a network library. In what order are they installed?',
+          work: [
+            'App → photo → network. Network needs nothing, so it finishes first.',
+            'Back in photo: all it needs is there.',
+            'Login finds network installed already. Then the app.',
+          ],
+          answer: 'network, photo, login, app; here an arrow means "needs", so the list does not have to be turned round',
+        },
+        {
+          title: 'Entering is not enough',
+          ask: 'Arrows A → B, A → C, C → B. DFS from A tries B before C. Compare the order of entering with the reverse finish order.',
+          work: [
+            'It enters A, B, C. But C must come before B, so this order is wrong.',
+            'It finishes B first, then C, then A.',
+            'Backwards: A, C, B.',
+          ],
+          answer: 'A C B keeps all three arrows, A B C breaks one',
+        },
       ],
     },
     {

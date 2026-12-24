@@ -10,6 +10,7 @@ import { needCount, parsePairs, randomPairs, upTo } from './kit'
 
 export const dsuLabels: Algorithm = {
   id: 'dsu-labels',
+  story: true,
   title: 'A group label on every person',
   blurb: 'Asking is one comparison. Merging must rewrite the label of everybody in one of the two groups.',
   legend: { compare: 'the two people', write: 'label being rewritten', done: 'already rewritten' },
@@ -65,6 +66,7 @@ count the rewrites                        // @done`,
 
 export const mstDropLoops: Algorithm = {
   id: 'mst-drop-loops',
+  story: true,
   title: 'Start with every road, drop the dear ones',
   blurb: 'Go from the dearest road to the cheapest. If everyone stays connected without it, it was on a loop and can go.',
   legend: { active: 'road being tried', dim: 'dropped', done: 'needed: kept' },

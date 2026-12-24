@@ -29,6 +29,17 @@ export const whatIsAGraph: Page = {
         { term: 'Degree', md: 'How many edges touch a node. A person\'s degree is their number of friends.' },
       ],
     },
+    { t: 'viz', algo: 'gb-story', caption: 'Listen to the story and draw. At the end, look at what is left on the page: only places and tracks.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do the stories have in common?', md: 'A train map, a class of friends, a list of courses. In each there are **things**, and some **pairs** of things belong together.' },
+        { ask: 'What may I forget?', md: 'Whether the thing is a station or a student. Its colour, its size, where it lies on the paper. None of that decides who can reach whom.' },
+        { ask: 'What must I keep?', md: 'The things, and the pairs. If one pair is lost, a road is lost.' },
+        { ask: 'What changes from story to story?', md: 'Does a link work both ways? Does it carry a number, such as a length? Two small notes are enough for that.' },
+        { ask: 'So what is the method?', md: 'Name the dots, name the lines, note the direction and the number. This drawing is a **graph**, and every program in this chapter works on it.' },
+      ],
+    },
     {
       t: 'md',
       md: `## Turning a story into a graph
@@ -92,6 +103,40 @@ Read every graph problem with these three in hand. They decide which algorithm i
         { place: 'Maps', md: 'Junctions are nodes and roads are edges, with the length written on each edge.' },
         { place: 'Social networks', md: 'Accounts are nodes. A friendship is a two-way edge, and a "follow" is an arrow.' },
         { place: 'The web', md: 'Pages are nodes and links are arrows. A link takes you there but does not bring you back.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who hears the news first?',
+          ask: 'A club of 200 people has one message and time for one phone call. Meena tells 14 people, everyone else fewer. What do you measure, and what does it not tell you?',
+          work: [
+            'People are dots. "Tells" is an arrow, because telling goes one way.',
+            'The number of people somebody tells is the out-degree. The largest is 14, so call Meena.',
+            'But whom do those 14 tell? One count per dot cannot say.',
+          ],
+          answer: 'the out-degree; how far the news travels after that needs a search',
+        },
+        {
+          title: 'A tournament',
+          ask: 'Six teams each play every other team once. How many matches are there?',
+          work: [
+            'Teams are dots and matches are lines.',
+            'Each of the 6 dots has 5 lines, which gives 6 × 5 = 30 line ends.',
+            'Every line has two ends.',
+          ],
+          answer: '30 / 2 = 15 matches',
+        },
+        {
+          title: 'Shaking hands',
+          ask: 'Five people say how many hands they shook: 3, 3, 2, 2, 1. Can that be true?',
+          work: [
+            'Each handshake is a line with two ends, so all the counts together must be even.',
+            '3 + 3 + 2 + 2 + 1 = 11.',
+          ],
+          answer: 'no, somebody has miscounted',
+        },
       ],
     },
     {
@@ -159,6 +204,17 @@ export const storingGraphs: Page = {
         { term: 'V and E', md: 'The number of nodes (vertices) and the number of edges.' },
       ],
     },
+    { t: 'viz', algo: 'gb-contacts', caption: 'The same question, asked of a list and of a page. Count how many reads were for nothing.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What will the program ask, all day long?', md: '"I am at this node. Who is next to it?" A search asks almost nothing else.' },
+        { ask: 'What does the obvious way read for nothing?', md: 'Every line that names two other towns. With 100,000 roads and 4 at your town, 99,996 reads are wasted.' },
+        { ask: 'Where should the answer lie, so that nothing is wasted?', md: 'All in one place, under the node\'s own name.' },
+        { ask: 'What does it cost to put it there?', md: 'One walk over the roads at the start. A two-way road is written twice, once for each end.' },
+        { ask: 'So what is the method?', md: 'One list for each node, filled in a single pass. That is an **adjacency list**.' },
+      ],
+    },
     { t: 'viz', algo: 'gb-adj-list', caption: 'One list per node. An undirected edge is written into both lists.', ask: [{ at: 'edge', nth: 2, q: 'gb-q-list-ask' }] },
     {
       t: 'idea',
@@ -207,6 +263,31 @@ A table wins when there are few nodes and you keep asking about pairs: flight fa
         { place: 'Phone contacts', md: 'Every phone holds only its owner\'s contacts. That is an adjacency list spread over people.' },
         { place: 'Flight fares', md: 'Among 200 airports, a 200 × 200 fare table is small, and any fare is one look away. That is a matrix.' },
         { place: 'Web crawlers', md: 'For every page they store the pages it links to: one list per page.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A city map in memory',
+          ask: '1,000,000 junctions, about 4 roads at each. How much memory do a table and lists need?',
+          work: [
+            'The table has 1,000,000 × 1,000,000 cells. With 1 byte each, that is a million megabytes.',
+            'The lists hold 4 numbers of 4 bytes for each junction: 16 bytes.',
+            '16 bytes × 1,000,000 junctions.',
+          ],
+          answer: 'about 16 MB for the lists; the table fits in no ordinary computer',
+        },
+        {
+          title: 'Flights between 200 airports',
+          ask: 'You ask thousands of times whether there is a direct flight from X to Y. Which storage?',
+          work: [
+            'The table has 200 × 200 = 40,000 cells, which is tiny.',
+            'Each question is then a single look.',
+            'With lists, each question walks along the flights of X, and there may be over a hundred.',
+          ],
+          answer: 'the table',
+        },
       ],
     },
     {
@@ -265,13 +346,14 @@ export const bfs: Page = {
     },
     { t: 'viz', algo: 'gb-rumour', caption: 'News starts with Asha. Watch the days: everyone told today was told by someone who heard it yesterday, and repeated news is ignored.' },
     {
-      t: 'md',
-      md: `## Two rules turn this into an algorithm
-
-- **Finish today before tomorrow.** People who heard first also speak first. A waiting line does exactly that, so we use a **queue**.
-- **Never tell anyone twice.** Mark a node the moment it is found. Without the mark, two friends would keep telling each other for ever.
-
-That is all of BFS. Here it is on a plain graph.`,
+      t: 'think',
+      items: [
+        { ask: 'When do I know somebody\'s distance for certain?', md: 'On the day they first hear the news. Any other way to them would have told them earlier.' },
+        { ask: 'Who must speak first?', md: 'Those who heard it yesterday, before those who hear it today. If somebody jumped the line, a longer way could arrive first.' },
+        { ask: 'What keeps people in the order they came?', md: 'A waiting line: join at the back, leave from the front. In a program that is a **queue**.' },
+        { ask: 'What goes wrong now?', md: 'Two friends keep telling each other for ever. So put a mark on everyone the moment they hear it, and never tell a marked person again.' },
+        { ask: 'So what is the method?', md: 'Take the front of the queue, tell its unmarked neighbours, mark them, and let them join the back. That is **breadth-first search**.' },
+      ],
     },
     { t: 'viz', algo: 'gb-bfs', caption: 'Badges show each node\'s distance from A. The queue keeps the waves in order.', ask: [{ at: 'pop', nth: 4, q: 'gb-q-bfs-ask' }] },
     {
@@ -305,6 +387,31 @@ Let every node remember **who found it** (its parent). Walking parents back from
         { place: 'People you may know', md: 'Accounts two steps away are friends of your friends: ring 2.' },
         { place: 'Metro planner', md: '"Fewest stops" counts edges, so rings from your station give the answer.' },
         { place: 'Puzzles', md: 'Each position of a sliding puzzle is a node and each move is an edge. Rings give the fewest moves.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A knight on a chessboard',
+          ask: 'What is the fewest number of moves from the corner a1 to d4?',
+          work: [
+            'The squares are dots. Two are joined if a knight can jump between them.',
+            'Ring 1 from a1 is b3 and c2.',
+            'From b3 the knight can jump to d4, so d4 is in ring 2.',
+          ],
+          answer: '2 moves',
+        },
+        {
+          title: 'One letter at a time',
+          ask: 'Change CAT into DOG, one letter per step, with only these words allowed: CAT, COT, DOT, COG, DOG. How many steps?',
+          work: [
+            'Words are dots. A line joins two words that differ in one letter.',
+            'Ring 1 is COT. Ring 2 is DOT and COG.',
+            'Both are one letter away from DOG, so it is in ring 3.',
+          ],
+          answer: '3 steps, and there are two shortest ways',
+        },
       ],
     },
     {
@@ -375,13 +482,16 @@ export const dfs: Page = {
         { term: 'Recursion', md: 'A function that calls itself. The caller waits until the inner call is done.' },
       ],
     },
+    { t: 'viz', algo: 'gb-thread', caption: 'Watch the thread. It grows while you go on, and shrinks when you step back.' },
     {
-      t: 'md',
-      md: `## The way back is free
-
-When you go from room to room, the last one you left is the first one you return to. Last in, first out: that is a **stack**.
-
-Function calls already behave this way. When \`dfs(A)\` calls \`dfs(B)\`, A waits, frozen, until B is finished. So recursion holds the thread for you: **entering a node is a call, and backing up is a return.**`,
+      t: 'think',
+      items: [
+        { ask: 'In rings, what do I have to remember?', md: 'Every room that is seen and not yet explored. In a large building that is a long list, and I run back and forth between far places.' },
+        { ask: 'What if I simply walk on?', md: 'Then I only carry the way back. The next room is always next door.' },
+        { ask: 'What do I do at a dead end?', md: 'Go back one room and look for another door there. The room I left **last** is the first one I come back to.' },
+        { ask: 'What remembers "last in, first out"?', md: 'A stack. And function calls already are one: while `dfs(B)` runs, `dfs(A)` waits for it.' },
+        { ask: 'So what is the method?', md: 'Mark the room, call yourself for each unmarked neighbour, and return when there is none. That is **depth-first search**.' },
+      ],
     },
     { t: 'viz', algo: 'gb-dfs', caption: 'The call stack is the thread. Badges show when each node was entered and left.', ask: [{ at: 'leave', nth: 1, q: 'gb-q-dfs-ask' }] },
     {
@@ -428,6 +538,31 @@ Replace BFS's queue with a stack and pop the newest node first. Pushing neighbou
         { place: 'Folder size', md: 'To add up a folder, go into each folder inside it first, then come back with the total.' },
         { place: 'Solving a Sudoku', md: 'Fill one cell and follow it as far as it goes. If it fails, step back and try the next digit.' },
         { place: 'Installing a program', md: 'Install what it needs first, and what *that* needs, before the program itself.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How big is this folder?',
+          ask: 'Photos holds 100 MB of its own and a folder Trip with files of 300 MB and 200 MB. In which order are the sizes known?',
+          work: [
+            'Photos cannot answer before Trip does, so go into Trip.',
+            'Trip adds 300 + 200 = 500 and gives it back.',
+            'Photos adds its own 100.',
+          ],
+          answer: 'Trip 500 MB first, then Photos 600 MB: an answer comes on the way back',
+        },
+        {
+          title: 'Order of the visit',
+          ask: 'Edges A–B, A–C, B–D, C–D. DFS from A takes neighbours in alphabetical order. Which order?',
+          work: [
+            'A goes into B, its first neighbour.',
+            'B\'s unmarked neighbour is D, and D\'s is C.',
+            'C has only marked neighbours, so everything returns.',
+          ],
+          answer: 'A B D C, although C is right beside A',
+        },
       ],
     },
     {
@@ -490,6 +625,17 @@ export const connectedComponents: Page = {
         { term: 'Label', md: 'The colour or number written on each node to name its group.' },
       ],
     },
+    { t: 'viz', algo: 'gb-generators', caption: 'Before each new generator, ask why this village needs one.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the smallest question here?', md: 'Which villages belong together with Ava? One search from Ava answers it.' },
+        { ask: 'What did that search tell me that I did not ask for?', md: 'The whole group. Everyone it reached can also reach each other, so not one of those pairs needs a search of its own.' },
+        { ask: 'How do I keep that?', md: 'Write the number of the group on each village the search touches.' },
+        { ask: 'Who still needs a search?', md: 'Only a village without a number. No search so far has reached it, so it must be a new group.' },
+        { ask: 'So what is the method?', md: 'Walk through the list once, and start a search at every village without a number. The number of searches is the number of **connected components**.' },
+      ],
+    },
     { t: 'viz', algo: 'gb-components', caption: 'Each unlabelled node starts a new search, and its search paints one whole component.', ask: [{ at: 'start', nth: 3, q: 'gb-q-comp-ask' }] },
     {
       t: 'idea',
@@ -514,6 +660,31 @@ export const connectedComponents: Page = {
         { place: 'Photo tools', md: 'Touching pixels of the same colour form one component. That is what a "magic wand" selects.' },
         { place: 'Broken networks', md: 'After a cable is cut, each component is a set of machines that can still talk to each other.' },
         { place: 'Duplicate accounts', md: 'Join accounts that share a phone number. Each component is probably one person.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'One person, many accounts',
+          ask: 'Account 1 has mail p and phone 7. Account 2 has phone 7 and mail q. Account 3 has mail q. Account 4 has mail z. How many people?',
+          work: [
+            '1 and 2 share a phone, so draw a line. 2 and 3 share a mail, so draw another.',
+            'A search from 1 reaches 2, and through 2 also 3.',
+            'Account 4 has no line at all.',
+          ],
+          answer: '2 people, although accounts 1 and 3 have nothing in common',
+        },
+        {
+          title: 'Joining the islands',
+          ask: '9 villages form 4 groups. How many new roads are needed so that everyone can reach everyone?',
+          work: [
+            'One new road joins two groups into one.',
+            'So each road lowers the number of groups by 1 at most.',
+            'From 4 groups to 1 is three steps.',
+          ],
+          answer: '3 roads',
+        },
       ],
     },
     {

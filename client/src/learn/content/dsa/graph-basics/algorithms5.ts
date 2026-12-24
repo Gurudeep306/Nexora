@@ -17,6 +17,7 @@ const FRIENDS: [string, string][] = [
 
 export const gbRumour: Algorithm = {
   id: 'gb-rumour',
+  story: true,
   title: 'News spreading through friends',
   blurb: 'Each day, everyone who heard the news yesterday tells all their friends. The day you first hear it is your distance from the start.',
   legend: { active: 'speaking now', new: 'hears it for the first time', found: 'heard it', compare: 'knew already' },

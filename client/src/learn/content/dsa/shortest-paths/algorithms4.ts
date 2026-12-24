@@ -12,6 +12,7 @@ const HINT = 'Roads with lengths, like A-B:4'
 
 export const spFewestVsCheapest: Algorithm = {
   id: 'sp-fewest-vs-cheapest',
+  story: true,
   title: 'Fewest roads or fewest kilometres?',
   blurb: 'Write down every route between two towns with its number of roads and its total length. The two winners need not be the same.',
   legend: { active: 'route being measured', best: 'smallest total', found: 'fewest roads' },
@@ -80,6 +81,7 @@ the smallest total: what this chapter finds       // @total`,
 
 export const spWater: Algorithm = {
   id: 'sp-water',
+  story: true,
   title: 'Water running along the roads',
   blurb: 'Water leaves the start at minute 0 and runs 1 km per minute along every road. The minute a town first gets wet is its shortest distance.',
   legend: { active: 'water arrives now', done: 'wet', compare: 'late water, no effect' },

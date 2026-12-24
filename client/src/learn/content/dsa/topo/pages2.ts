@@ -29,13 +29,16 @@ export const schedule: Page = {
         { term: 'Critical path', md: 'The chain of tasks that decides the finish day.' },
       ],
     },
+    { t: 'viz', algo: 'topo-house', caption: 'One row for each job, one column for each day. Look at what each bar has to wait for.' },
     {
-      t: 'md',
-      md: `## Catching the loop in the act
-
-Imagine following prerequisites with a finger: Algorithms needs Data Structures, needs Discrete Maths, needs … Algorithms. You are back at a course **your finger is still tracing**. The loop is precisely the part of the trail from that course to here.
-
-A course you finished checking *earlier* is different. It led nowhere bad, so meeting it again is fine. That is why DFS needs three colours and not two.`,
+      t: 'think',
+      items: [
+        { ask: '"Impossible" is no help. What would help?', md: 'To see the loop itself, so that somebody can take out one rule.' },
+        { ask: 'Where is the loop while DFS runs?', md: 'On the trail. The arrow leads back to a course my finger is still on, and the loop is the trail from there to here.' },
+        { ask: 'Why not look at every course I have met?', md: 'A course that is finished led nowhere bad. Meeting it again is harmless.' },
+        { ask: 'And if there is no loop, how long does it take?', md: 'Everything that is free now can be done in the same semester. What becomes free by that waits for the next one.' },
+        { ask: 'So what are the methods?', md: 'Keep the **trail on a stack** to print a loop. Run Kahn **in rounds** to count semesters: the rounds are as many as the longest chain.' },
+      ],
     },
     { t: 'viz', algo: 'topo-cycle-report', caption: 'Grey nodes are on the current path. An arrow into a grey node closes a cycle, and the stack spells it out.', ask: [{ at: 'enter', nth: 6, q: 'topo-q-cycle-report-ask' }] },
     {
@@ -75,6 +78,31 @@ With unlimited workers, a task starts when its **slowest** requirement finishes.
         { place: 'Project planning', md: 'The critical path shows which delay moves the whole deadline, and which does not.' },
         { place: 'Databases', md: 'When transactions wait for each other in a loop, the database finds the loop and cancels one of them.' },
         { place: 'Import errors', md: 'A "circular import" message in Python means that modules need each other in a loop.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which delay hurts?',
+          ask: 'Ground work 2 days, then walls 3, then roof 2. The garden (1 day) waits only for the ground work. What if the garden is 2 days late? And the walls?',
+          work: [
+            'The long chain is 2 + 3 + 2 = 7 days. The garden is ready on day 3.',
+            'The garden 2 days late: day 5, still before day 7.',
+            'The walls 2 days late: the roof moves too.',
+          ],
+          answer: 'the garden changes nothing; the walls move the end from day 7 to day 9',
+        },
+        {
+          title: 'Counting semesters',
+          ask: 'A → C, B → C, C → D, B → E. All courses are offered each semester. How many semesters?',
+          work: [
+            'Free at the start: A and B. Semester 1.',
+            'That frees C and E. Semester 2.',
+            'C frees D. Semester 3.',
+          ],
+          answer: '3, the length of the chain A → C → D',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-grey-black', 'topo-q-print-cycle', 'topo-q-sem-count', 'topo-q-crit-day', 'topo-q-arrow-way', 'topo-q-alien-rule', 'topo-q-alien-prefix'] },
@@ -123,13 +151,16 @@ export const longestPath: Page = {
         { term: 'Relax', md: 'Offer a node a better value along an arrow. It keeps the better of the two.' },
       ],
     },
+    { t: 'viz', algo: 'topo-ski', caption: 'Every slope goes down, so nobody can ski in a circle. Read each badge as "the best way to arrive here".' },
     {
-      t: 'md',
-      md: `## Building the answer from the left
-
-Ask one node: *what is the longest chain that ends at me?* It has to arrive through one of the arrows into me. So it is the best chain ending at one of those earlier nodes, plus one more step.
-
-That is easy, **if those earlier nodes already know their answers**. A topological order guarantees precisely this: everything that points into you has been handled before you. One walk from left to right is enough.`,
+      t: 'think',
+      items: [
+        { ask: 'What do all the ways to one place have in common?', md: 'Each ends with one last arrow, and that arrow comes from some place just before.' },
+        { ask: 'If I knew the best way to each of those places, what would be left?', md: 'Almost nothing: add the last arrow to each, and take the largest.' },
+        { ask: 'So which question should I ask at every place?', md: '"What is the longest chain that ends **here**?" One number per place is enough. The way itself I can forget.' },
+        { ask: 'When may I ask it?', md: 'When all the places before it have answered. A topological order promises exactly that.' },
+        { ask: 'So what is the method?', md: 'One walk along the topological order, each node taking the best of the nodes before it. That is **dynamic programming on a DAG**.' },
+      ],
     },
     { t: 'viz', algo: 'topo-longest', caption: 'Each node offers "my length + 1" along its arrows. In topological order every offer has arrived before a node is used.', ask: [{ at: 'visit', nth: 4, q: 'topo-q-long-ask' }] },
     {
@@ -176,6 +207,30 @@ Dijkstra breaks on negative weights. In a DAG, relax each arrow once in topologi
         { place: 'Deadlines', md: 'The longest chain of tasks is the shortest time in which a project can finish.' },
         { place: 'Processors', md: 'The slowest chain of gates in a chip limits how fast its clock can tick.' },
         { place: 'Version history', md: 'Commits form a DAG, and tools walk it in order to draw the log.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A staircase of boxes',
+          ask: 'Boxes of width 5, 3, 8, 4, 2 stand in a row. Pick as many as you can from left to right, each smaller than the one before.',
+          work: [
+            'Draw an arrow from each box to every smaller one on its right. There is no loop.',
+            'Longest chain ending at 5: 1. At 3: 2. At 8: 1. At 4: 2.',
+            'At 2: one more than the best before it, 2 + 1.',
+          ],
+          answer: '3 boxes: 5, 3, 2',
+        },
+        {
+          title: 'Why the largest step is a bad guide',
+          ask: 'From S: to A for 5, to B for 1. From A to T for 1, from B to T for 9. Longest way from S to T?',
+          work: [
+            'Taking the largest step first gives 5 + 1 = 6.',
+            'Ask T instead: by A it is 5 + 1 = 6, by B it is 1 + 9 = 10.',
+          ],
+          answer: '10, by B',
+        },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-long-why-dag', 'topo-q-long-value', 'topo-q-paths-count', 'topo-q-neg-dijkstra', 'topo-q-dp-direction', 'topo-q-game', 'topo-q-dp-match'] },
