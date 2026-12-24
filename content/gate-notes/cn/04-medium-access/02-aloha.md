@@ -17,19 +17,73 @@ sources:
 updated: "2026-12-24"
 ---
 
-In ALOHA a host with a frame simply sends it. If the frame is lost, it waits a random time and sends again. That sounds hopeless, but it can be computed. By the end
-you can write the chance of success from the words of the question, and derive both throughput curves.
+The University of Hawaii has its buildings on several islands, and in 1971 one large computer stood near Honolulu. How should the other islands use it? A cable through the sea was out of the question. So they took
+one radio channel for all, and the simplest rule one can think of.
 
 **GATE 2027:** medium access control.
 
+:::why{#why}
+- **The problem:** Many terminals share one radio channel. Each has something to send only now and then, for a short moment.
+- **The obvious way:** [Fixed slots](lesson:sharing-a-channel): everybody gets a turn.
+- **Where it hurts:** With 100 terminals you wait for 99 empty slots, although nobody else wants to send. Almost the whole channel stands idle.
+- **The idea:** No turns at all. Send when you have something. If no answer comes, it was lost: wait a random time, and send again.
+:::
+
+:::terms{#terms}
+- **Frame time $T$:** The time to send one frame, $\frac{L}{R}$. All frames have the same length here.
+- **Load $G$:** How many frames are started in one frame time, by all hosts together. Repeated ones count too.
+- **Throughput $S$:** How many frames arrive well in one frame time. It can never be more than 1.
+- **$p$:** The chance that one host sends in a slot.
+- **Poisson traffic:** Many independent hosts, so frames start at random moments. The chance that none starts in a time with $x$ starts on average is $e^{-x}$.
+:::
+
+## Four islands and one channel
+
+:::machine{#fig-islands spec="cn-04-real-islands" depth="quick"}
+:::
+
+- Nobody asks, nobody listens. That is all there is to **ALOHA**.
+- A lost frame shows itself: the answer does not come.
+- The **random** wait is the heart of it. With equal waiting times, two frames that collided once would collide for ever.
+
+## How good can such a rule be?
+
+It sounds hopeless. Let us think it through, from quiet to busy:
+
+1. **Few frames.** They hardly ever meet. Almost all arrive, but the channel is mostly empty.
+2. **More frames.** More arrive, and more collide. Each collision brings two more tries, and so still more frames.
+3. **Too many frames.** Now almost every frame is hit. The channel is busy all the time, and nothing gets through.
+
+So somewhere in the middle there must be a **best load**. This lesson finds it, in three steps: first one slot, then no slots at all, then a clock that all share.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+People walk through a door without looking. With few people all goes well. With more, they bump into each other and try again, which makes the crowd still larger. Even at the best moment, somebody really passes only a third of the
+time, or less.
+:::
+
+:::world{#world}
+- **Your phone:** When it first calls a mobile tower, it has no turn yet. It sends a short signal in a shared slot, and tries again after a random time if no answer comes. That is slotted ALOHA.
+- **RFID tags:** A reader in a warehouse asks many tags at once. Each picks a random slot for its answer.
+- **Sensors in fields (LoRaWAN):** They send a few bytes a few times a day. For this the simplest rule is good enough.
+- **Ethernet:** Its inventors knew ALOHA, and improved it. The next lessons follow them.
+:::
+
 ## Exactly one sender in a slot
 
-A slot is useful only if **one** host sends **and all the others stay silent**. Watch every pattern that can happen.
+**Picture it:** start with a single slot. Some hosts have a frame, and each one throws a coin: send now, or not? They cannot see each other's coins.
+
+- Nobody sends: the slot is empty.
+- Two or more send: the slot is lost.
+- **Exactly one sends, and all the others stay silent:** only then the slot is useful.
+
+Watch every pattern that can happen.
 
 :::machine{#fig-one spec="cn-04-one-sender" depth="quick"}
 :::
 
 **Rule:** add one product for each host: it sends, the others do not. With $n$ equal hosts, $P = n \, p \, (1 - p)^{n - 1}$.
+
+Read it as: choose the one that sends ($n$ ways), let it send ($p$), and let the other $n - 1$ stay silent. Forget no silence: it is what makes the slot good.
 
 ::::example{#ex-one level="easy" title="Three different hosts" depth="quick"}
 A, B and C send in a slot with chances 0.1, 0.2 and 0.3. What is the chance that the slot carries a frame without a collision?
@@ -114,12 +168,16 @@ $2 \cdot 0.4 \cdot 0.6 =$ **0.48**. The other 16% are collisions, and $36 + 48 +
 
 ## The best p
 
-If all are shy, slots stay empty. If all are eager, they collide. Drag the point to find the top between the two.
+**Picture it:** you may set the coin yourself. How eager should the hosts be? If all are shy, most slots stay empty. If all are eager, most slots are lost.
+
+With 10 hosts and $p = 0.5$, five send in a normal slot. With $p = 0.01$, most slots have none. Drag the point to find the top between the two.
 
 :::machine{#fig-best spec="cn-04-best-p" depth="quick"}
 :::
 
 **Rule:** the best chance is $p = \frac{1}{n}$. Then $P = \left(1 - \frac{1}{n}\right)^{n - 1}$, which sinks towards $\frac{1}{e} = 0.368$ as $n$ grows.
+
+In words: on average **one** host should send. With 10 hosts each sends in every tenth slot. And even at its best, a large network uses only about 37 % of its slots.
 
 ::::example{#ex-best level="easy" title="Four hosts at their best" depth="quick"}
 Four hosts share a slotted channel. Which $p$ is best, and how many slots are then useful?
@@ -190,7 +248,9 @@ About **27%** is lost. Half the best $p$ would cost only 18%, so too few senders
 
 ## Pure ALOHA
 
-Without slots a host starts at any moment. All frames last one **frame time** $T = \frac{L}{R}$. When is one frame safe?
+**Picture it:** the islands had no common clock, so there were no slots. A host starts at **any** moment. Then two frames can also touch only a little, and still both are lost.
+
+All frames last one frame time $T$. When is one frame safe? Move the other one, and look when it stops hurting.
 
 :::machine{#fig-zone spec="cn-04-zone" depth="quick"}
 :::
@@ -201,6 +261,8 @@ The danger zone is $2T$ long. Let $G$ be the number of starts in one $T$, **new 
 :::
 
 **Rule:** $S = G \, e^{-2G}$ frames arrive in one $T$. The most is $\frac{1}{2e} = 0.184$, at $G = \frac12$.
+
+Read it as: $G$ frames are started, and each one survives with $e^{-2G}$, the chance that nobody else starts in its danger zone. At the best load, only 18 % of the time is used.
 
 ::::example{#ex-pure level="medium" title="From starts to arrivals" depth="quick"}
 Pure ALOHA at 1 Mbps with frames of 2000 bits. All hosts together start 250 frames a second. How many arrive?
@@ -279,7 +341,9 @@ $\frac{1839}{2} = 919.7$, so **919 hosts**.
 
 ## Slotted ALOHA
 
-Take the same traffic, but let every frame wait for the next tick of a clock.
+**Picture it:** in pure ALOHA the frame before and the frame after are both dangerous. What if all hosts had the same clock, and could start only when it ticks? Then a frame waits a little, but frames can no longer touch only a little.
+
+Take the same traffic, and let every frame wait for the next tick.
 
 :::machine{#fig-snap spec="cn-04-snap" depth="quick"}
 :::
@@ -287,6 +351,8 @@ Take the same traffic, but let every frame wait for the next tick of a clock.
 Two frames now overlap fully or not at all. Only a frame that became ready in the **same** slot is dangerous, so the zone is $T$ long and not $2T$.
 
 **Rule:** $S = G \, e^{-G}$. The most is $\frac{1}{e} = 0.368$, at $G = 1$: twice as much as without slots.
+
+The only change is the exponent: the danger zone is half as long. This small rule **doubles** what gets through.
 
 ::::example{#ex-slotted level="easy" title="The same traffic on ticks" depth="quick"}
 1 Mbps, frames of 2000 bits, 250 starts a second in all. How many frames arrive in slotted ALOHA?
@@ -357,12 +423,16 @@ $S = 2.30 \cdot 0.1 =$ **0.23**. Yes, overloaded: $G$ is above 1, and fewer star
 
 ## How many tries does it take?
 
+**Picture it:** a user does not care about the channel. The only question is: how long until **my** frame is through? So count the tries of one frame. It is like throwing a die until a six comes: 6 throws on average.
+
 Let every try succeed with the same chance $q$. How often must a frame be sent?
 
 :::machine{#fig-tries spec="cn-04-tries" depth="quick"}
 :::
 
 **Rule:** a frame needs $\frac{1}{q}$ tries on average.
+
+If every fourth try succeeds, you need four tries on average. But it can take many more: the chances start afresh each time.
 
 ::::example{#ex-tries level="easy" title="Tries at the top of the curve" depth="quick"}
 Slotted ALOHA runs at its best load, $G = 1$. How often is a frame sent on average?

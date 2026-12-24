@@ -17,12 +17,57 @@ sources:
 updated: "2026-12-24"
 ---
 
-TCP has about 4.3 billion byte numbers. On a fast link they are used up in seconds, and then they begin again.
-By the end you can compute how long one lap takes, how many bits a protocol needs, and where a new connection should begin to count.
+An old car shows 99,999 km. One kilometre later it shows 00000, as if it were new. TCP's counter has the same trouble, only faster: on a line of 10 Gbps it starts again after three and a half seconds.
 
 **In the GATE 2027 syllabus.** One division answers three of the four past questions.
 
+:::why{#why}
+- **The problem:** TCP numbers every byte, but its field has only 32 bits. After about 4.3 billion bytes the numbers are used up.
+- **The obvious way:** Simply begin at 0 again.
+- **Where it hurts:** A copy of an old segment may still be on its way. If it arrives when its number is in use again, old bytes land in the middle of the new file. No checksum notices it.
+- **The idea:** Make sure that one lap of the numbers takes longer than any segment can live. Then no old copy is left when a number comes back.
+:::
+
+:::terms{#terms}
+- **Wraparound:** The counter passes its largest value and begins again at 0.
+- **Lap time $T_{\text{wrap}}$:** How long it takes until the same number is used again.
+- **Lifetime $T$:** The longest time a segment can survive in the network.
+- **ISN (initial sequence number):** The number with which a connection begins to count.
+- **Timestamp:** A TCP option that adds the time of sending to each segment.
+:::
+
+## Two people with the same token
+
+At a bank counter the machine prints tokens with two digits.
+
+:::machine{#fig-token spec="cn-09-story-token" depth="quick"}
+:::
+
+- Using a number twice is no problem by itself.
+- It becomes one if somebody **still holds the old one**.
+- So two times are compared: how long a lap takes, and how long an old token lives.
+
+## Three ways out
+
+1. **Wait before you use a number again.** *Fails:* a fast link would stand still for minutes.
+2. **Take more digits.** With each bit more, a lap takes twice as long. *Price:* a longer field in every single header, for ever.
+3. **Add a second sign.** Write the time on it as well: “07, from the morning”. The field stays as it is. Fast links do it this way, with the timestamp.
+
+And there is a second trap. A computer that crashes forgets which numbers it has used. If it always began at 0, it would hand out the old tokens again. So the *first* number needs care too.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A clock with only an hour hand. “Come at 5” is clear today. A note “come at 5” found a day later is not, because the hand has gone round. The faster the hand turns, the sooner old notes become dangerous.
+:::
+
+:::world{#world}
+- **Car, water and power meters:** They all begin again after their last digit. Whoever reads them must do so at least once per lap.
+- **GPS:** Its week number had 10 bits and began again at 0 in April 2019, after 1024 weeks. Some old receivers then showed a wrong date.
+- **Your own system:** Linux adds timestamps to its TCP segments by default. In Wireshark you see them as `TSval`.
+:::
+
 ## When does a number come again?
+
+**Picture it:** bytes leave one after the other, and each takes the next number, like a hand that moves round a dial. How long does it take to come back to the same place? The faster the line, the shorter.
 
 A copy of a segment can get stuck in the network and arrive late. That is dangerous if its number is in use again.
 
@@ -30,6 +75,8 @@ A copy of a segment can get stuck in the network and arrive late. That is danger
 :::
 
 **Rule:** $T_{\text{wrap}} = \dfrac{8 \cdot 2^{n}}{R}$ for numbers with n bits that count bytes. It must be longer than a segment can live.
+
+In words: all the numbers there are, turned into bits, divided by the speed. At 1 Mbps a lap takes over nine hours, at 1 Gbps only 34 seconds.
 
 Fast links break this rule with 32 bits. There each segment also carries a **timestamp**: an old copy shows an old time and is thrown away.
 
@@ -118,12 +165,16 @@ A protocol numbers its **packets** with 16 bits. Each packet has 1000 bytes, the
 
 ## How many bits are needed?
 
+**Picture it:** you design a new protocol for a very fast link. How long must the field for the number be? Too short is dangerous, and too long costs space in every packet.
+
 Turn the question round. All bytes that leave during one lifetime need different numbers.
 
 :::machine{#fig-bits spec="cn-09-bits-for" depth="quick"}
 :::
 
 **Rule:** $2^{n} \ge \dfrac{R \cdot T}{8}$, with the smallest whole n. T is the lifetime, not the RTT.
+
+Count what leaves in one lifetime, and take the next power of two. Ten times the speed costs only three or four bits more.
 
 ::::example{#ex-bits level="medium" title="400 Mbps, lifetime 100 s" depth="quick"}
 A protocol numbers bytes. The link has 400 Mbps, and a segment lives for at most 100 s. How many bits must the number have?
@@ -211,6 +262,8 @@ R = 8 × 2³² / 120.
 :::
 
 ## Where does a connection begin to count?
+
+**Picture it:** a server sends the bytes 0 to 5000 and crashes. A second later it is back, opens a connection to the same client, and begins with byte 0 again. Some of its old segments are still travelling.
 
 A host that crashes forgets its numbers, but its old segments still travel. If it always began at 0, old and new would mix.
 

@@ -3,11 +3,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { views as framing } from '../client/src/motion/network/views/framing.ts'
-import { views as window_ } from '../client/src/motion/network/views/window.ts'
 import { views as story } from '../client/src/motion/network/views/story.ts'
+import { views as window_ } from '../client/src/motion/network/views/window.ts'
 
 const DIR = new URL('../content/gate-notes/cn/machines/', import.meta.url)
-const VIEWS = { framing, window: window_, story }
+const VIEWS = { framing, story, window: window_ }
 const first = (c) => (c.kind === 'choice' ? c.value ?? c.options[0][0] : c.kind === 'number' ? c.value : c.kind === 'flag' ? c.value : c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.tries[0])
 const others = (c) => (c.kind === 'choice' ? c.options.map((o) => o[0]) : c.kind === 'number' ? [c.min, c.max] : c.kind === 'flag' ? [true, false] : c.kind === 'lines' ? c.tries.map((t) => t.lines.join('\n')) : c.tries)
 /** Words that point at the page: the picture may stand elsewhere on a phone. */

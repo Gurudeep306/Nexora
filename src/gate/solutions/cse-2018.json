@@ -1337,7 +1337,8 @@
         "Mixing up the per-ACK increase (+1 MSS) with the per-RTT effect (doubling).",
         "Mixing up slow start (exponential) with congestion avoidance (additive, +1 MSS per RTT)."
       ],
-      "verification": "Example: cwnd 1 → 2 → 4 → 8 MSS over successive RTTs."
+      "verification": "Example: cwnd 1 → 2 → 4 → 8 MSS over successive RTTs.",
+      "shortcut": "+1 MSS per ACK, × 2 per RTT. (i) says +2 per ACK, (ii) doubles per ACK, (iii) says +1 per RTT: all false. Only (iv).\n\n- **Works when:** slow start, one ACK per segment.\n- **Fails when:** the phase is congestion avoidance. Then (iii) is the true one."
     },
     "cse-2018-cs-15": {
       "approach": "A trial ends the game unless it is a tie. Winning on the 3rd trial means two ties and then a non-tie, a geometric probability.",

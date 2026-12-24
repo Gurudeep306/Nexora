@@ -91,6 +91,8 @@ const BLOCKS = {
   mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
   // Every formula of the course, from docs/gate/<subject>/formulas (client/src/gate/notes/render/FormulaSheet.tsx).
   formulas: { attrs: {}, leaf: true },
+  // Every :::trick of the course, collected from its lessons (client/src/gate/notes/render/TrickSheet.tsx).
+  tricks: { attrs: {}, leaf: true },
   // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
@@ -269,6 +271,7 @@ class Compiler {
     this.viz = [];
     this.machines = [];
     this.sheets = [];
+    this.trickNodes = [];
     this.strings = [];
     this.patterns = [];
     this.regex = [];
@@ -589,7 +592,8 @@ class Compiler {
     if (name === "practice" && attrs.id) this.practice.push({ id: attrs.id, line });
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
     if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line, id });
-    if (name === "formulas") this.sheets.push({ node, line });
+    if (name === "formulas" || name === "tricks") this.sheets.push({ node, line });
+    if (name === "trick") this.trickNodes.push(node);
     if (name === "strings" && attrs.spec) this.strings.push({ spec: attrs.spec, line });
     if (name === "pattern" && attrs.spec) this.patterns.push({ spec: attrs.spec, line });
     if (name === "regex" && attrs.spec) this.regex.push({ spec: attrs.spec, line });
@@ -793,6 +797,17 @@ function formulaSheet(dir, s, katex, say) {
   return out;
 }
 
+/** The tricks of a subject by chapter, as its lessons say them. */
+function trickSheet(s) {
+  return s.chapters
+    .map((ch) => ({
+      n: ch.n,
+      title: ch.title,
+      items: s.lessons.filter((l) => l.chapterId === ch.id).flatMap((l) => l.c.trickNodes.map((t) => ({ id: t.id, name: t.attrs.title, lesson: l.fm.id, title: l.fm.title, c: t.c }))),
+    }))
+    .filter((ch) => ch.items.length);
+}
+
 const listDir = (dir) => {
   try {
     return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
@@ -887,6 +902,10 @@ async function build(opts = {}) {
         else report.error(file, v.line, `:::regex spec "${v.spec}" — no file content/gate-notes/${s.id}/regex/${v.spec}.json`);
       }
       for (const v of c.sheets) {
+        if (v.node.name === "tricks") {
+          v.node.tricks = trickSheet(s);
+          continue;
+        }
         v.node.sheet = formulaSheet(o.formulas(s.id), s, tools.katex, (msg) => missing(file, v.line, `:::formulas: ${msg}`));
         // Their figures play inside the sheet, so they belong to this lesson too.
         for (const ch of v.node.sheet) for (const f of ch.items) if (f.figure) c.machines.push({ spec: f.figure, line: v.line });

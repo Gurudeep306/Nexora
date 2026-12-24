@@ -7511,7 +7511,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "Rounds $= \\log_2(\\text{ssthresh}/\\text{MSS}) + 1 = \\log_2 8 + 1 = 4$.",
+      "shortcut": "In MSS: ssthresh is 8. The windows 1, 2, 4, 8 are four rounds, and with 8 the threshold is reached: 4.\n\n- **Works when:** the question counts rounds of transmission, including the one that uses 8 MSS.\n- **Fails when:** it asks for the round trips until then. That would be log₂ 8 = 3.",
       "pitfalls": [
         "Starting cwnd at 2 KB but counting doublings only ($\\log_2 8 = 3$) — the first round (cwnd = 1 MSS) is also a round of transmission.",
         "Using the receiver window 48 KB as the threshold.",

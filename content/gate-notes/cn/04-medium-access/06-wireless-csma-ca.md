@@ -17,14 +17,63 @@ sources:
 updated: "2026-12-24"
 ---
 
-CSMA/CD needs a host that hears a collision while it sends. A radio cannot: its own signal drowns everything else, and the collision may be somewhere out of reach. So Wi-Fi
-(IEEE 802.11) **avoids** collisions, and asks for an answer after each frame. That is CSMA/CA.
+Your laptop and your friend's phone use the same Wi-Fi, but a thick wall stands between you. Your laptop listens, and hears nothing. It sends, and the frame is lost, because the phone was sending too. Listening was right, but it
+listened in the wrong place.
 
 **GATE 2027:** medium access control, wireless LAN.
 
+:::why{#why}
+- **The problem:** Many devices share one radio channel, just as hosts once shared a cable.
+- **The obvious way:** Take [CSMA/CD](lesson:csma-cd): listen while you send, and stop when you hear a collision.
+- **Where it hurts:** A radio is deaf while it sends. Its own signal is many thousand times stronger than any other. And the collision may happen at the receiver, where the sender cannot hear it at all.
+- **The idea:** If you cannot notice a collision, **avoid** it: wait a random time before you send. And let the receiver confirm each frame.
+:::
+
+:::terms{#terms}
+- **Access point (AP):** The box that joins the radio devices to the cable.
+- **Range:** How far a signal can be heard. Outside of it, there is silence.
+- **CSMA/CA:** CSMA with collision **avoidance**.
+- **ACK:** A very short frame from the receiver: “arrived whole”.
+- **DIFS and SIFS:** Two fixed waiting times. SIFS is the shorter one, for answers. DIFS is for new frames.
+- **RTS and CTS:** “Request to send” and “clear to send”, two short frames that book the air.
+:::
+
+## Two rooms and one desk
+
+:::machine{#fig-desk spec="cn-04-real-desk" depth="quick"}
+:::
+
+- Each speaker hears only one room, but the listener hears both.
+- So “it is quiet here” does not mean “it is quiet **there**”.
+- The one in the middle can warn everybody.
+
+## From the cable to the air
+
+1. **Take CSMA/CD as it is.** *Fails:* a radio cannot hear a collision while it sends.
+2. **Then let the receiver answer.** Every good frame gets an **ACK**. No ACK means: send again. *Fails:* a collision now costs the **whole** frame, because nobody stops early.
+3. **So avoid collisions in advance.** Throw the die **before** the first try, not after a failure. *Fails:* the station behind the wall still hears nothing.
+4. **Let the receiver warn it.** It says aloud: “I am getting a frame, for so long.” Now also the hidden one keeps quiet.
+
+Points 1 to 3 are the normal way of Wi-Fi. Point 4 is an extra that can be switched on.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+On a cable, all sit in one room. In the air, everyone stands in a circle of light and sees only what is inside. Two circles can overlap at the access point, without seeing each other.
+:::
+
+:::world{#world}
+- **Your Wi-Fi router:** Its settings may show an “RTS threshold”. Only frames longer than this are booked with RTS and CTS.
+- **A slow evening:** In a block of flats many networks share one channel. All count down, and wait for each other. That is why another channel can help.
+- **Speed on the box and speed in life:** Waiting times, ACKs and headers take a good part of the air. So a “300 Mbps” Wi-Fi never copies a file at 300 Mbps.
+:::
+
 ## Hidden and exposed stations
 
-On a cable all hosts hear the same. In the air each one hears only what is near. Yet a sender listens where **it** stands.
+**Picture it:** four stations stand in a row, and each one hears only its neighbours. There are two mistakes that a careful listener can make:
+
+- It hears silence and sends, but at the **receiver** there is noise.
+- It hears noise and waits, although its frame would disturb nobody.
+
+Watch the first mistake.
 
 :::machine{#fig-hidden spec="cn-04-hidden" depth="quick"}
 :::
@@ -35,6 +84,8 @@ That was the **hidden** station: silence where it stands, noise at the receiver.
 :::
 
 **Rule:** a collision happens at a **receiver**. Two frames may fly at once if neither receiver hears the other sender.
+
+So never ask “does the sender hear something?”. Ask at each receiver: how many senders are in **your** range? One is good, two are a collision.
 
 ::::example{#ex-hidden level="medium" title="Four stations in a row" depth="quick"}
 A, B, C, D stand in a row, and each hears only its direct neighbours. A sends to B. Which stations are hidden from A, and which of them would spoil the frame?
@@ -108,12 +159,16 @@ A now hears C, and D now hears B.
 
 ## The 802.11 cycle
 
-Everyone who waited would start at the same moment, and no one would notice the collision. So in Wi-Fi hosts pick a random number **before** they send.
+**Picture it:** A is sending, and B and C wait. When A stops, both would start at the same moment. On a cable they would notice it, here nobody would. So in Wi-Fi every host throws the die **before** it sends.
+
+The one with the smaller number starts first. The other hears it, **stops** counting, and goes on later from where it was. So it does not lose its place in the queue.
 
 :::machine{#fig-wifi spec="cn-04-wifi" depth="quick"}
 :::
 
 **Rule:** quiet for one DIFS, count down the slots, send, wait a SIFS, get the ACK. A counter **stops** while the air is busy. If no ACK comes, the window doubles.
+
+Every step has a reason: DIFS gives answers the first right, the count avoids the common start, the ACK tells what the radio cannot hear.
 
 ::::example{#ex-wifi level="medium" title="One whole cycle" depth="quick"}
 DIFS 34 µs, slot 9 µs, SIFS 16 µs, ACK 24 µs. A frame lasts 200 µs, and the counter shows 3. When is the ACK received, counted from the moment the air falls silent?
@@ -190,12 +245,16 @@ SIFS is the **shorter** one. That is why an ACK gets the air before any new fram
 
 ## RTS and CTS
 
-The hidden station cannot hear the sender. But it can hear the **receiver**. So let the receiver say that a frame is coming.
+**Picture it:** a long frame is on the air for a long time, and the station behind the wall can destroy it at any moment. It cannot hear the sender. But it can hear the **receiver**.
+
+So first a very short question: “May I send?” Then the receiver answers, and **everybody around it** hears that a frame is coming.
 
 :::machine{#fig-reserve spec="cn-04-reserve" depth="quick"}
 :::
 
 **Rule:** RTS, CTS, frame, ACK, with a SIFS between them. Whoever hears the RTS or the CTS keeps silent for the time written in it (its NAV).
+
+A collision can still happen, but now it hits only the short RTS. A small loss instead of a large one.
 
 ::::example{#ex-reserve level="medium" title="What does the RTS announce?" depth="quick"}
 SIFS 16 µs, CTS 24 µs, ACK 24 µs, frame 200 µs. For how long must others keep silent after the RTS?

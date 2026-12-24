@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/output",
+  "title": "Mostly drip",
+  "data": {
+    "capacity": 2,
+    "fill": 1,
+    "peak": 5,
+    "data": 6,
+    "fixed": true
+  }
+}

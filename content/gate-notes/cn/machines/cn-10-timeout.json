@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "After a timeout",
+  "hint": "Move the loss, or make it three duplicates.",
+  "data": {
+    "n": 13,
+    "threshold": 8,
+    "events": {
+      "6": "timeout"
+    }
+  }
+}

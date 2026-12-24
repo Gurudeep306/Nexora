@@ -17,19 +17,70 @@ sources:
 updated: "2026-12-24"
 ---
 
-A CSMA host that has caused a collision goes on sending a destroyed frame to its end. **Collision detection** (CSMA/CD) adds: keep listening while you send, and
-stop at once. This works only if the frame is long enough. By the end you can derive how long, and turn that rule in every direction.
+Two people start to speak at the same time, and both stop after half a word. Nobody finishes the sentence first. An old Ethernet card does the same. But this has a price: a very short word is over before you can notice
+anything. So Ethernet had to forbid short words.
 
 **GATE 2027:** medium access control, Ethernet.
 
+:::why{#why}
+- **The problem:** [CSMA](lesson:csma) makes collisions seldom, but they still happen, in the first moments of a frame.
+- **The obvious way:** Send the frame to its end, and wait for an answer. None comes? Send it again.
+- **Where it hurts:** A frame of 12,000 bits at 10 Mbps lasts 1200 µs. If it is hit after 5 µs, 1195 µs are wasted on a frame that is broken already.
+- **The idea:** Keep listening **while** you send. If you hear anything but yourself, stop at once. This is **collision detection**.
+:::
+
+:::terms{#terms}
+- **Collision detection (CD):** A host compares what is on the cable with what it sends. If they differ, somebody else is sending too.
+- **Transmission time $T_t$:** The time to push the whole frame out, $\frac{L}{R}$.
+- **Round trip $2 T_p$:** To the far end and back.
+- **Jam:** A short burst of noise after a collision, so that everybody notices it.
+- **Repeater:** A box between two cables that sends the signal on, fresh and strong.
+:::
+
+## A short word and a long sentence
+
+:::machine{#fig-short spec="cn-04-real-short" depth="quick"}
+:::
+
+- Asha can notice a collision only **while she is speaking**.
+- After a short word she is done, and takes the noise for something new.
+- With a long sentence, Ravi's voice reaches her in time.
+
+## Build the rule yourself
+
+1. **Listen, then send.** *Fails:* two start almost together, and both send broken frames to the end.
+2. **Keep listening while sending, and stop.** The channel is free again within microseconds. *Fails:* a short frame is over before the news of the collision is back. The host believes that all went well, and the frame is lost.
+3. **Forbid short frames.** A frame must last until the worst possible news is back. *Open question:* how long is that?
+4. **And after the stop?** Both still have a frame to send. They must not start again together. [The next lesson](lesson:backoff-and-efficiency) solves this.
+
+Points 1 to 3 are **CSMA/CD**. The question in point 3 is the most frequent GATE question about Ethernet.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+You shout into a canyon and want to know if somebody at the far end shouts too. You must go on shouting until that voice could have reached you. Your voice goes there, the other comes back: **twice** the way.
+:::
+
+:::world{#world}
+- **The 64 bytes of Ethernet:** The smallest frame that every network card still uses today comes from this rule: 512 bits, for a cable system of 10 Mbps.
+- **Today's cables:** A switch port has separate wires for both directions. So nothing collides there, and CSMA/CD is switched off. The frame format has stayed.
+- **Wi-Fi:** It cannot do this, because its own signal drowns all others. It has to [avoid collisions](lesson:wireless-csma-ca).
+:::
+
 ## Minimum frame size
 
-A host listens only **while it sends**. So the news of a collision must be back before its frame ends. Look for the latest moment at which it can come.
+**Picture it:** A starts to send. At the far end, B hears nothing yet and starts as well, in the last possible moment. That is the **worst case**: now the signals collide right in front of B, as far from A as possible.
+
+- A's first bit needed one $T_p$ to get there.
+- The news needs one $T_p$ to come back.
+- Only a host that is **still sending** then can notice it.
 
 :::machine{#fig-least spec="cn-04-least" depth="quick"}
 :::
 
 **Rule:** $T_t \ge 2 \, T_p$, so $L \ge 2 \, T_p \, R = \frac{2 \, d \, R}{v}$.
+
+One $T_p$ carries the first bit to the far end. The other brings the bad news back.
+
+A faster rate needs longer frames, because the bits are out sooner. A longer cable needs longer frames, because the news takes longer.
 
 One $T_p$ carries the first bit to the far end. The other brings the bad news back.
 
@@ -133,12 +184,16 @@ It is also needed. Take the farthest host, $x = T_p$, and let it start just befo
 
 ## Solve for the other unknown
 
-It is the same rule with another letter alone on its side. Choose what is missing.
+**Picture it:** the frame size is often fixed: Ethernet has kept its 64 bytes. Now you want to make the network ten times faster. What must you give up? With the same frames, the cable may be only a tenth as long.
+
+It is the same rule, with another letter alone on its side. Choose what is missing.
 
 :::machine{#fig-unknown spec="cn-04-unknown" depth="quick"}
 :::
 
 **Rule:** at the limit $\frac{L}{R} = \frac{2d}{v}$. So $d \le \frac{L \, v}{2R}$, $\; R \le \frac{L \, v}{2d}$ and $v \ge \frac{2 R d}{L}$.
+
+Do not learn three formulas. Write “sending time = round trip”, put in what you know, and solve.
 
 ::::example{#ex-unknown level="easy" title="How long may the cable be?" depth="quick"}
 Frames have at least 64 bytes, the rate is 100 Mbps, and signals travel at $2 \times 10^8$ m/s. How long may the cable be?
@@ -213,12 +268,16 @@ It shrinks to **one fifth**.
 
 ## With repeaters and a jam
 
-A repeater reads the signal and sends it on fresh. That costs time, and the news of a collision must pass it again.
+**Picture it:** a signal gets weaker on its way, so a long cable needs helpers. A **repeater** reads the signal and sends it on fresh. But reading takes a moment.
+
+The news of a collision has to pass the same repeater again on its way back. So its delay counts in both directions, just like the cable.
 
 :::machine{#fig-relay spec="cn-04-relay" depth="quick"}
 :::
 
 **Rule:** with $k$ repeaters of delay $r$, $\; T_p = \frac{d}{v} + k \, r$. The rest stays: $L \ge 2 \, T_p \, R$.
+
+Think of a repeater as some more metres of cable. A delay of 1 µs is like 200 m.
 
 ::::example{#ex-relay level="medium" title="Two repeaters on the way" depth="quick"}
 800 m of cable at 100 Mbps and $2 \times 10^8$ m/s, with two repeaters of 1 µs each. What is the smallest frame?
@@ -291,6 +350,7 @@ $40 \cdot 10 = 400$ bits, and 32 more.
 
 ## What a station does
 
+**Picture it:** put all the pieces together, and follow one host from “I have a frame” to “done”. It has to decide again and again: is it silent? Do I still hear only myself? How often have I failed?
 
 :::machine{#fig-station spec="cn-04-station" depth="quick"}
 :::
@@ -301,6 +361,8 @@ $40 \cdot 10 = 400$ bits, and 32 more.
 4. Wait a random number of slots, then go to 1. After 16 collisions, give up.
 
 **Rule:** a host notices one $T_p$ after the **other** host has started.
+
+Not one $T_p$ after its own start: what counts is when the **other** signal sets out.
 
 ::::example{#ex-station level="medium" title="When does each one notice?" depth="quick"}
 One way takes 4 µs. A starts at 0 and B at 3 µs. The rate is 10 Mbps. When does each host notice, and how many bits has A sent by then?

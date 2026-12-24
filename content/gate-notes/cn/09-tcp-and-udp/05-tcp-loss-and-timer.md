@@ -17,12 +17,60 @@ sources:
 updated: "2026-12-24"
 ---
 
-A segment can vanish, and nobody tells the sender. It has two signs only: the same ACK again and again, or silence.
-By the end you can say which of the two repairs a loss, compute the timeout from samples, and read a SACK option.
+On a train the picture of a page stops halfway for a second, and then goes on as if nothing had happened. One segment was lost. Who noticed, and how, if nobody ever sends a message “I am lost”?
 
 **In the GATE 2027 syllabus.** Congestion control is built on the same two signs.
 
+:::why{#why}
+- **The problem:** A router drops a segment and tells nobody. The sender must find out by itself that byte 5000 never arrived.
+- **The obvious way:** Wait a fixed time, say one second, and send again.
+- **Where it hurts:** In your home network an answer takes 2 ms, so one second is 500 times too long. Over a satellite it takes more than half a second, and a little delay is enough to send everything twice.
+- **The idea:** Measure how long answers usually take, and wait a bit more than that. And watch for a quicker sign: the answers to later segments.
+:::
+
+:::terms{#terms}
+- **RTT:** The time from sending a segment until its ACK comes back.
+- **RTO (retransmission timeout):** How long the sender waits before it sends again.
+- **SRTT:** The smoothed RTT, an average in which new samples count a little.
+- **RTTVAR:** How much the samples usually differ from this average.
+- **Duplicate ACK:** The same ACK number again, although nothing new has arrived in order.
+- **SACK:** An option in which the receiver also lists what it has behind a hole.
+:::
+
+## Waiting for dinner
+
+You know this question from everyday life: how long do you wait before you ask again?
+
+:::machine{#fig-dinner spec="cn-09-story-dinner" depth="quick"}
+:::
+
+- Too early costs a second dinner, too late costs the evening.
+- The right moment comes from **experience**: the usual time, and how much it varies.
+- The neighbour's dinner is better than any clock.
+
+## From a fixed clock to two good signs
+
+1. **A fixed time.** *Fails:* no single number fits both your home network and a satellite.
+2. **The average of the measured times.** *Fails:* about half of all good answers come later than the average. They would all be sent twice.
+3. **The average plus some room.** The more the times jump, the more room. That is the **RTO**. *Still slow:* the sender stands idle until it is over.
+4. **Look at the later segments.** Each one that arrives behind the hole brings the same ACK once more. After three of these the sender repeats at once. That is **fast retransmit**.
+
+Why three and not one? Segments can overtake each other on the way. One duplicate is often nothing.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+The timer is the alarm clock for the worst case. The duplicates are the neighbour who already eats. When the last order of the evening is lost, there is no neighbour behind you, and only the clock can help.
+:::
+
+:::world{#world}
+- **Count your own losses:** `netstat -s` prints statistics for TCP, among them how many segments were sent again.
+- **In Wireshark:** The marks “TCP Dup ACK” and “TCP Fast Retransmission” show both signs of this lesson in real traffic.
+- **A frozen page that suddenly goes on:** Often the last segment was lost. There was nothing behind it, so only the timer was left.
+- **SACK:** Common systems offer it in their SYN today. A capture shows it as “SACK permitted”.
+:::
+
 ## Timer or three duplicates?
+
+**Picture it:** ten segments are on the way and one is lost. Which of the two signs comes first depends on one thing: how many segments travel **behind** the lost one? Each of them can send you a hint.
 
 Every segment that arrives behind a hole brings the same ACK again. Choose what is lost and watch the right column.
 
@@ -115,6 +163,8 @@ without the timer? And if its fourth is lost?
 
 ## Which statement about TCP is false?
 
+**Picture it:** the exam gives you four sentences about TCP, and one of them is false. It often contains “always”, “never” or “fixed”.
+
 Such a word is a claim about every moment of every connection. One number against it is enough.
 
 :::machine{#fig-claims spec="cn-09-claims" depth="quick"}
@@ -205,6 +255,8 @@ It repeats 2 only.
 
 ## How long is the timeout?
 
+**Picture it:** the last answers took 30, 34, 29 and 60 ms. How long would you wait for the next one? You would take the usual time, and add more if the values jump.
+
 Too short, and good segments are sent twice. Too long, and every loss costs seconds. So TCP measures, and keeps two numbers: the average and the spread.
 
 :::machine{#fig-timer spec="cn-09-timer" depth="quick"}
@@ -217,6 +269,8 @@ R is the new sample. The first one gives SRTT = R and RTTVAR = R/2. After that, 
 **Rule:** $\text{SRTT} = \tfrac78\,\text{SRTT} + \tfrac18\,R$.
 
 **Rule:** $\text{RTO} = \text{SRTT} + 4 \cdot \text{RTTVAR}$. Real systems also keep a smallest value, often 1 s or less.
+
+In words: a new sample moves the average by one eighth of the difference, so one strange value does little harm. The spread is counted four times, so the timer is long exactly when the network is restless.
 
 ::::example{#ex-timer level="medium" title="Two samples: 100 and 120 ms" depth="quick"}
 The first two samples of a connection are 100 ms and 120 ms. Find RTO after each.
@@ -326,6 +380,8 @@ and what is true?
 :::
 
 ## What does SACK add?
+
+**Picture it:** three segments out of ten are lost. The ACK stops at the first hole. The sender repeats that one, waits a round trip, learns of the second hole, waits again. Three holes, three round trips.
 
 A plain ACK names the first hole and is silent about the rest. The SACK option lists the blocks that are already here.
 

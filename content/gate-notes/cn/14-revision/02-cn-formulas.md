@@ -34,17 +34,18 @@ First look something up. Then press **Test me**: the formulas are covered, and y
 
 ## When you are not sure of a formula
 
-**Picture it:** the clock runs, and you remember two versions: $1 + 2a$ or $1 + a$? A second look at the sheet is not allowed. But you can still **ask the thing
-itself**. Take a case so small that you see the truth without any formula, and look which version agrees.
+**Picture it:** the clock runs, and you remember two versions: $1 + 2a$ or $1 + a$? The sheet is far away. You can still **ask the thing itself**.
 
-1. **Units.** Bits must come out where bits are asked. This throws out many mistakes at once.
-2. **The end of the scale.** Set a length, a delay or a loss to 0. What must happen then?
-3. **The smallest real case.** One frame, two bits, four addresses. Draw it and count.
+Take a case so small that you see the truth.
+
+1. **Units.** Bits must come out where bits are asked.
+2. **The end of the scale.** Set a delay or a loss to 0.
+3. **The smallest real case.** One frame, two bits, four addresses.
 
 :::machine{#fig-doubt spec="cn-14-doubt" depth="quick"}
 :::
 
-**Rule:** a case in which both versions agree decides nothing. Look for one in which they differ.
+**Rule:** a case in which both versions agree decides nothing.
 
 ::::example{#ex-offset level="medium" title="Divide by 8, or not?" depth="quick"}
 The offset field of a fragment has 13 bits, and a packet may have 65,535 bytes. Does the field count bytes or groups of 8 bytes?
@@ -53,8 +54,8 @@ The offset field of a fragment has 13 bits, and a packet may have 65,535 bytes. 
 $2^{13} - 1 = 8191$
 :::
 
-:::step{why="If it counted bytes, no fragment could start behind byte 8191. A packet of 65,535 bytes could not be cut."}
-It must reach about 65,535, and $8191 \times 8 = 65{,}528$.
+:::step{why="If it counted bytes, no fragment could start behind byte 8191."}
+$8191 \times 8 = 65{,}528$ reaches the end.
 :::
 
 :::answer
@@ -126,7 +127,7 @@ $1 + p$ gives 2. $1/(1-p)$ grows without end.
 :::
 ::::
 
-Eight questions, one formula each:
+Eight questions:
 
 :::practice{id="nx-cn-14-02-q01" view="row" title="Which two formulas are bits?" depth="quick"}
 :::

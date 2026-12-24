@@ -17,12 +17,59 @@ sources:
 updated: "2026-12-24"
 ---
 
-A fast server can drown a slow phone. So the receiver writes into every ACK how much room it has left.
-By the end you can say how many bytes may leave now, what happens at window 0, and which window a long fast path needs.
+A server sends 100 MB in a second. Your old phone writes them to its memory card at 10 MB a second. The network is fine, nothing gets damaged. Where do the other 90 MB go?
 
 **In the GATE 2027 syllabus.** The other limit, for the network in between, is the next chapter.
 
+:::why{#why}
+- **The problem:** The receiver puts arriving bytes into a buffer until the program reads them. The program may be slow, and the buffer is not endless.
+- **The obvious way:** Send as fast as the line allows. What does not fit is thrown away and sent again later.
+- **Where it hurts:** Good data travels round half the world only to be thrown away at the door. Then it travels again, and meets a full buffer again.
+- **The idea:** The receiver knows its free room exactly. It writes the number into every ACK, and the sender never has more than that on the way.
+:::
+
+:::terms{#terms}
+- **Buffer:** Memory in which bytes wait until the program takes them.
+- **rwnd (receive window):** The free room in the receiver's buffer, sent with every ACK.
+- **cwnd:** A second limit that protects the network. The [next chapter](lesson:congestion-control) builds it.
+- **In flight:** Sent, but not yet acknowledged.
+- **RTT:** The time from sending until the ACK is back.
+- **Probe:** A tiny segment that only asks: “any room by now?”
+:::
+
+## A plate that is full
+
+Before any formula, watch the same trouble at a table.
+
+:::machine{#fig-roti spec="cn-09-story-roti" depth="quick"}
+:::
+
+- Only the eater knows the plate. So the eater must speak, and the cook must obey.
+- “Room for 0” is a perfectly good answer.
+- A lost word can stop everything. So the silent side must ask.
+
+## From the plate to TCP
+
+1. **Send without looking.** *Fails:* good data is thrown away.
+2. **Stop after every segment and wait**, as in [Stop-and-Wait](lesson:stop-and-wait). *Fails:* safe, but on a long way almost nothing gets through.
+3. **Let the receiver name its free room.** Many segments may be on the way, but never more than fit. That is the window **rwnd**.
+4. **Say 0 when it is full.** *Fails:* if the next answer is lost, both sides wait. So the sender sends **probes**.
+5. **Say every tiny bit of room at once.** *Fails:* then tiny segments travel with large headers. So both sides wait until it is worth it.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A tank with a tap. The sender fills it, the program empties it, and the receiver calls out how much space is left. The sender may never have more water in the pipe than this space.
+:::
+
+:::world{#world}
+- **Pausing a video:** The player stops reading when it has stored enough. Its buffer fills, rwnd goes to 0, and the server stops, without any message “pause”.
+- **In Wireshark:** The marks “TCP ZeroWindow” and “TCP Window Full” show that a receiver is too slow. The network is not to blame then.
+- **Long fast links:** With a window of 64 KB and an RTT of 200 ms, one connection reaches only 2.6 Mbps, however fast the line is.
+- **Typing in SSH:** Each key should arrive at once. Such programs switch off the collecting of small pieces (`TCP_NODELAY`).
+:::
+
 ## How much may I send now?
+
+**Picture it:** you are the sender and ask yourself before each segment: may I? There is a number from the network and a number from the receiver. You have to respect both, so the smaller one decides.
 
 Two limits lie over the same bytes: cwnd for the network, rwnd for the receiver. Bytes already on the way have used up a part.
 
@@ -30,6 +77,8 @@ Two limits lie over the same bytes: cwnd for the network, rwnd for the receiver.
 :::
 
 **Rule:** $\text{usable} = \min(\text{cwnd}, \text{rwnd}) - (\text{LastByteSent} - \text{LastByteAcked})$, and never less than 0.
+
+In words: what is allowed, minus what is already out there. If the result is 0, you wait for the next ACK. It frees bytes, and it may bring a new rwnd.
 
 ::::example{#ex-usable level="medium" title="The receiver is the limit" depth="quick"}
 cwnd is 8 KB and rwnd is 5 KB. LastByteSent = 20480, LastByteAcked = 17408. How many bytes may leave now?
@@ -110,12 +159,16 @@ Acknowledged up to 2048, sent up to 7168. After a loss cwnd falls to 4 KB; rwnd 
 
 ## What if the program reads slowly?
 
+**Picture it:** now sit at the other end. Bytes come in from the network at one side, and your program takes some out at the other. Which number do you write into the next ACK?
+
 The receive buffer is a tank. Segments fill it, the program empties it, and rwnd is the free part.
 
 :::machine{#fig-reader spec="cn-09-reader" depth="quick"}
 :::
 
 **Rule:** $\text{rwnd} = \text{buffer} - (\text{LastByteRcvd} - \text{LastByteRead})$.
+
+The difference in the bracket is what lies in the buffer: received, but not yet read. All the rest is room.
 
 At window 0 the sender stops. A small **probe** now and then asks for the window. Otherwise one lost ACK would leave both sides waiting for ever.
 
@@ -196,6 +249,8 @@ After about **65.5 ms**. From then on the average speed is 2 Mbps.
 
 ## When is 64 KB too small?
 
+**Picture it:** you pay for 100 Mbps, and one download from another continent still crawls. The line is not full, and nothing is lost. The sender has simply sent its whole window and is waiting for the ACK.
+
 In one round trip only one window can leave. Compare the time it takes to send it with the RTT.
 
 :::machine{#fig-pipe spec="cn-09-pipe" depth="quick"}
@@ -204,6 +259,8 @@ In one round trip only one window can leave. Compare the time it takes to send i
 **Rule:** $\text{throughput} = \min\left(R,\ \dfrac{W}{\text{RTT}}\right)$, with W in bits.
 
 **Rule:** $W = \dfrac{R \cdot \text{RTT}}{8}$ bytes keep the link busy.
+
+Think of the path as a pipe: R is how thick it is, the RTT how long. W is what fits into it. A smaller window leaves gaps in the pipe.
 
 The window field has 16 bits: 65535 at most. The scale option shifts it to the left, by a number that each side names in its SYN.
 
@@ -315,6 +372,8 @@ About **85.9 Gbps**. More than 14 is not allowed, so that old and new sequence n
 :::
 
 ## Who prevents tiny segments?
+
+**Picture it:** you type one letter, and a packet of 41 bytes leaves: 40 for the address, 1 for you. It is like sending each word of a letter in its own envelope.
 
 One byte of data travels with 40 bytes of headers. A slow writer makes such packets at the sender:
 

@@ -56,6 +56,7 @@ export type BlockName =
   | 'strings'
   | 'mock'
   | 'formulas'
+  | 'tricks'
   | 'pattern'
   | 'regex'
   | 'lab'
@@ -76,7 +77,9 @@ export interface DirectiveNode {
   c: Node[]
   line: number
   /** :::formulas only: the subject's formulas by chapter. */
-  sheet?: FormulaChapter[]
+  sheet?: SheetChapter<FormulaEntry>[]
+  /** :::tricks only: the subject's tricks by chapter. */
+  tricks?: SheetChapter<TrickEntry>[]
 }
 
 export interface FormulaEntry {
@@ -95,10 +98,19 @@ export interface FormulaEntry {
   /** The id of its worked example in that lesson. */
   example: string
 }
-export interface FormulaChapter {
+export interface TrickEntry {
+  id: string
+  name: string
+  lesson: string
+  /** The title of that lesson. */
+  title: string
+  /** The move, then its lines: works when, fails when, example. */
+  c: Node[]
+}
+export interface SheetChapter<T> {
   n: number
   title: string
-  items: FormulaEntry[]
+  items: T[]
 }
 
 export type Node =

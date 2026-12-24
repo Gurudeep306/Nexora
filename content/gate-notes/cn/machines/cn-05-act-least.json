@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/least",
+  "title": "How long must a frame be?",
+  "data": {"length": 1000, "rate": 100, "fixed": true}
+}

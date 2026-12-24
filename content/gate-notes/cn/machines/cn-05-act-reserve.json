@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/reserve",
+  "title": "Book the air",
+  "data": {"frame": 10}
+}
