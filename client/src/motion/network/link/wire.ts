@@ -6,6 +6,7 @@
 */
 import { view, type Control, type Views } from '../../compiler/view.ts'
 import { net, type BitsPanel, type Cell, type FormulaPanel, type NetLesson, type PlotPanel, type TablePanel, type Tone, type UnitPanel } from '../picture.ts'
+import { TO_SERVER, world, type Name } from '../world.ts'
 import { byteStuff, character, checkBits, checksum, closest, crc, flip, isBits, missed, moves, polynomial, waveform, type LineCode } from '../rules/errors.ts'
 
 const tidy = (n: number, d = 2) => String(Number(n.toFixed(d)))
@@ -83,17 +84,21 @@ function clockScene(data: string, drift: number): NetLesson {
 
 /* -------------------------------------------------------------- line codes */
 
-export const CODES: Record<Exclude<LineCode, 'thomas'>, { name: string; rule: string; levels: number }> = {
-  nrz: { name: 'NRZ', rule: 'A 1 is high, a 0 is low, for the whole bit. In a long run of equal bits nothing moves, so the receiver’s clock has nothing to hold on to.', levels: 1 },
-  nrzi: { name: 'NRZ-I', rule: 'A 1 is a change at the start of the bit, a 0 is no change. Runs of 1s are safe now. Runs of 0s are still flat, so 4B/5B breaks them up first.', levels: 1 },
-  rz: { name: 'RZ', rule: 'Up for a 1, down for a 0, and back to zero in the middle. Every bit has an edge for the clock. The price: two signals for each bit and three levels.', levels: 2 },
-  ami: { name: 'AMI', rule: 'A 0 is no voltage. The 1s take turns: up, down, up. So the average is zero and the signal passes through transformers. Long runs of 0s are still flat.', levels: 1 },
-  manchester: { name: 'Manchester', rule: 'Always a move in the middle: up for a 1, down for a 0 (Ethernet’s way; some books turn it round). The clock is in the signal. The price: twice the baud.', levels: 2 },
-  differential: { name: 'Differential Manchester', rule: 'Always a move in the middle, for the clock. The data is at the start of the bit: a move there is a 0, no move is a 1. Swapped wires change nothing.', levels: 2 },
+export const CODES: Record<Exclude<LineCode, 'thomas'>, { name: string; short: string; rule: string; levels: number }> = {
+  nrz: { name: 'NRZ', short: 'NRZ', rule: 'A 1 is high, a 0 is low, for the whole bit. In a long run of equal bits nothing moves, so the receiver’s clock has nothing to hold on to.', levels: 1 },
+  nrzi: { name: 'NRZ-I', short: 'NRZ-I', rule: 'A 1 is a change at the start of the bit, a 0 is no change. Runs of 1s are safe now. Runs of 0s are still flat, so 4B/5B breaks them up first.', levels: 1 },
+  rz: { name: 'RZ', short: 'RZ', rule: 'Up for a 1, down for a 0, and back to zero in the middle. Every bit has an edge for the clock. The price: two signals for each bit and three levels.', levels: 2 },
+  ami: { name: 'AMI', short: 'AMI', rule: 'A 0 is no voltage. The 1s take turns: up, down, up. So the average is zero and the signal passes through transformers. Long runs of 0s are still flat.', levels: 1 },
+  manchester: { name: 'Manchester', short: 'Manch.', rule: 'Always a move in the middle: up for a 1, down for a 0 (Ethernet’s way; some books turn it round). The clock is in the signal. The price: twice the baud.', levels: 2 },
+  differential: { name: 'Differential Manchester', short: 'Diff.', rule: 'Always a move in the middle, for the clock. The data is at the start of the bit: a move there is a 0, no move is a 1. Swapped wires change nothing.', levels: 2 },
 }
 type Code = keyof typeof CODES
 /** The line rests low, so that the first 1 of NRZ-I and AMI goes up. */
 const drawn = (bits: string, code: Code) => waveform(bits, code, code === 'nrzi' || code === 'ami' ? -1 : 1)
+/** The level before the first bit, for the codes where a change at its start counts. */
+const RESTS: Partial<Record<Code, number>> = { nrzi: -1, ami: 0, differential: 1 }
+const line = (bits: string, code: Code, upto: number, lift = 0): [number, number][] => [...(RESTS[code] === undefined ? [] : [[0, lift + RESTS[code]] as [number, number]]), ...trace(drawn(bits, code).slice(0, upto), lift)]
+const edges = (bits: string, code: Code) => moves(drawn(bits, code)).length + (RESTS[code] !== undefined && drawn(bits, code)[0][0] !== RESTS[code] ? 1 : 0)
 /** Why the line moves, or rests, at this bit. */
 function reason(code: Code, bits: string, i: number): string {
   const one = bits[i] === '1'
@@ -110,17 +115,16 @@ function reason(code: Code, bits: string, i: number): string {
 }
 /** One code alone is drawn bit by bit. */
 function oneCode(n: ReturnType<typeof net>, bits: string, code: Code, heads: BitsPanel): NetLesson {
-  const wave = drawn(bits, code)
   const at = (upto: number, now: number): [BitsPanel, PlotPanel] => [
     { ...heads, rows: [{ ...heads.rows[0], cells: heads.rows[0].cells.map((c, i) => ({ ...c, tone: i === now ? ('now' as const) : i < upto ? ('done' as const) : undefined })) }] },
-    { id: 'waves', kind: 'plot', x: { label: 'bit', min: 0, max: bits.length, ticks: range(bits.length + 1) }, y: { label: '', min: -1.4, max: 1.4, ticks: [] }, lines: [{ id: code, name: CODES[code].name, points: trace(wave.slice(0, upto)), tone: 'now' }] },
+    { id: 'waves', kind: 'plot', x: { label: 'bit', min: 0, max: bits.length, ticks: range(bits.length + 1) }, y: { label: '', min: -1.4, max: 1.4, ticks: [] }, lines: [{ id: code, name: CODES[code].short, points: line(bits, code, upto), tone: 'now' }] },
   ]
   const each = bits.length > 7 ? 2 : 1
   for (let i = 0; i < bits.length; i += each) {
     const last = Math.min(bits.length, i + each) - 1
     n.step(last > i ? `Bits ${i + 1} and ${last + 1}: ${bits.slice(i, last + 1)}` : `Bit ${i + 1}: ${bits[i]}`, last > i && bits[i] !== bits[last] ? `${reason(code, bits, i)} ${reason(code, bits, last)}` : reason(code, bits, last), at(last + 1, last))
   }
-  n.step(CODES[code].name, CODES[code].rule, at(bits.length, -1), { result: `${moves(wave).length} edges` })
+  n.step(CODES[code].name, CODES[code].rule, at(bits.length, -1), { result: many(edges(bits, code), 'edge') })
   return n.done()
 }
 
@@ -128,15 +132,15 @@ function codesScene(bits: string, codes: Code[]): NetLesson {
   const n = net('The same bits, different signals')
   const lift = (i: number) => (codes.length - 1 - i) * 3
   const heads: BitsPanel = { id: 'bits', kind: 'bits', rows: [{ id: 'b', name: 'bits', cells: [...bits].map((v, i) => ({ id: `b${i}`, v })) }] }
+  if (codes.length === 1) return oneCode(n, bits, codes[0], heads)
   const plot = (upto: number, now: number): PlotPanel => ({
     id: 'waves', kind: 'plot',
     x: { label: 'bit', min: 0, max: bits.length, ticks: range(bits.length + 1) }, y: { label: '', min: -1.4, max: lift(0) + 1.4, ticks: [] },
-    lines: codes.slice(0, upto).map((c, i) => ({ id: c, name: CODES[c].name, points: trace(drawn(bits, c), lift(i)), tone: i === now ? ('now' as const) : undefined })),
+    lines: codes.slice(0, upto).map((c, i) => ({ id: c, name: CODES[c].short, points: line(bits, c, bits.length, lift(i)), tone: i === now ? ('now' as const) : undefined })),
   })
-  if (codes.length === 1) return oneCode(n, bits, codes[0], heads)
-  codes.forEach((c, i) => n.step(CODES[c].name, CODES[c].rule, [heads, plot(i + 1, i)]))
-  const count = codes.map((c) => [CODES[c].name, String(moves(drawn(bits, c)).length), CODES[c].levels === 2 ? '2 × bit rate' : 'bit rate'])
-  if (codes.length > 1) n.step('Edges cost signals', 'An edge in every bit keeps the clock, but it needs two signals for one bit. The baud counts signals a second, the bit rate counts bits.', [heads, plot(codes.length, -1), { id: 't', kind: 'table', cols: ['Code', 'Edges here', 'Baud'], rows: count.map((r, i) => ({ id: codes[i], cells: r })) }])
+  const table = (upto: number): TablePanel => ({ id: 't', kind: 'table', cols: ['Code', 'Edges', 'Baud'], rows: codes.map((c, i) => ({ id: c, cells: i < upto ? [CODES[c].name, String(edges(bits, c)), CODES[c].levels === 2 ? '2 × bit rate' : 'bit rate'] : [CODES[c].name, '', ''], tone: i === upto - 1 ? ('now' as const) : undefined })) })
+  codes.forEach((c, i) => n.step(CODES[c].name, CODES[c].rule, [heads, plot(i + 1, i), table(i + 1)]))
+  n.step('Edges cost signals', 'An edge in every bit keeps the clock, but it needs two signals for one bit. The baud counts signals a second, the bit rate counts bits.', [heads, plot(codes.length, -1), table(codes.length)])
   return n.done()
 }
 
@@ -216,10 +220,11 @@ function linksScene(): NetLesson {
   const p: [string, string, string, number][] = [['f1', 'Flag', '1 B', 1], ['ad', 'FF', '1 B', 1], ['co', '03', '1 B', 1], ['pr', 'Proto', '2 B', 1.4], ['da', 'Data', '≤ 1500 B', 2.6], ['fc', 'FCS', '2 B', 1.4], ['f2', 'Flag', '1 B', 1]]
   const u = (rows: UnitPanel['rows']): UnitPanel => ({ id: 'u', kind: 'unit', rows })
   const H = (now?: string) => ({ id: 'h', name: 'HDLC', segs: seg(h, now) })
+  const kinds = (now?: string): TablePanel => ({ id: 't', kind: 'table', cols: ['Starts', 'Kind', 'Does'], rows: [['i', '0', 'I', 'data'], ['s', '10', 'S', 'ACK, reject'], ['u', '11', 'U', 'set up, end']].map(([id, ...cells]) => ({ id, cells, tone: id === now ? ('now' as const) : undefined })) })
   const P = (now?: string) => ({ id: 'p', name: 'PPP', segs: seg(p, now) })
-  n.step('HDLC: flags at both ends', 'Both flags are 01111110. HDLC works on bits, so it keeps the flag out of the data with bit stuffing.', [u([H('f1')])])
-  n.step('One control field, three kinds of frame', 'Its first bits say which kind this is. I-frames carry data and two numbers, N(S) and N(R): a sliding window with the ACK riding along.', [u([H('co')]), { id: 't', kind: 'table', cols: ['Starts', 'Kind', 'Does'], rows: [{ id: 'i', cells: ['0', 'I', 'data'], tone: 'now' }, { id: 's', cells: ['10', 'S', 'ACK, reject'] }, { id: 'u', cells: ['11', 'U', 'set up, end'] }] }])
-  n.step('FCS: a CRC at the end', 'It covers address, control and data. A frame with a wrong CRC is thrown away. HDLC may ask for it again with an S-frame.', [u([H('fc')]), { id: 't', kind: 'table', cols: ['Starts', 'Kind', 'Does'], rows: [{ id: 'i', cells: ['0', 'I', 'data'] }, { id: 's', cells: ['10', 'S', 'ACK, reject'], tone: 'now' }, { id: 'u', cells: ['11', 'U', 'set up, end'] }] }])
+  n.step('HDLC: flags at both ends', 'Both flags are 01111110. HDLC works on bits, so it keeps the flag out of the data with bit stuffing.', [u([H('f1')]), kinds()])
+  n.step('One control field, three kinds of frame', 'Its first bits say which kind this is. I-frames carry data and two numbers, N(S) and N(R): a sliding window with the ACK riding along.', [u([H('co')]), kinds('i')])
+  n.step('FCS: a CRC at the end', 'It covers address, control and data. A frame with a wrong CRC is thrown away. HDLC may ask for it again with an S-frame.', [u([H('fc')]), kinds('s')])
   const same: TablePanel = { id: 't', kind: 'table', cols: ['', 'HDLC', 'PPP'], rows: [{ id: 'i', cells: ['stuffs', 'bits', 'bytes'] }, { id: 's', cells: ['repeats lost', 'yes', 'no'] }, { id: 'u', cells: ['names the cargo', 'no', 'yes'], tone: 'now' }] }
   n.step('PPP adds one field', 'Address and control never change here: FF and 03. New is the protocol field. It says what the data is: 0021 is IPv4, C021 is LCP, which sets the link up.', [u([H(), P('pr')]), same])
   n.step('PPP stuffs bytes and repeats nothing', 'It puts 7D before a special byte and flips one bit of it: 7E goes out as 7D 5E. A damaged frame is dropped, and a higher layer must care.', [u([H(), P('f1')]), { ...same, rows: same.rows.map((r) => ({ ...r, tone: r.id === 's' ? ('now' as const) : undefined })) }])
@@ -283,7 +288,7 @@ function catchScene(g: string): NetLesson {
   const P = polynomial(g)
   add('1 bit', x.one, x.one.missed ? 'Single errors pass' : 'A single error never passes', `All patterns in a frame of ${len} bits were divided by G = ${P}. One wrong bit is xⁱ, a single term. ${g.at(-1) === '1' && r ? 'A G with two terms or more never divides it.' : 'This G is a single power of x at heart, so some pass.'}`, String.raw`E = x^i`)
   add('2 bits', x.two, x.two.missed ? 'Two errors can pass' : 'Two errors do not pass here', `Two wrong bits are xⁱ times (xᵏ + 1). They pass when G divides xᵏ + 1, for the distance k between them.`, String.raw`E = x^i\,(x^k + 1)`)
-  add('odd number', x.odd, x.odd.missed ? 'Odd numbers can pass' : 'No odd number passes', even ? 'G has an even number of terms, so x + 1 divides it. Then every multiple of G has an even number of terms too, and an odd pattern is none.' : 'G has an odd number of terms, so x + 1 does not divide it. G itself is an odd error pattern that passes.', String.raw`(x + 1) \mid G \ \Rightarrow\ \text{odd errors are caught}`)
+  add('odd number', x.odd, x.odd.missed ? 'Odd numbers can pass' : 'No odd number passes', even ? 'G has an even number of terms, so x + 1 divides it. Then every multiple of G has an even number of terms too, and an odd pattern is none.' : 'G has an odd number of terms, so x + 1 does not divide it. G itself is an odd error pattern that passes.', String.raw`(x + 1) \mid G`)
   add(`burst ≤ ${r}`, x.short, x.short.missed ? 'Short bursts can pass' : `No burst up to ${r} passes`, `A burst runs from the first wrong bit to the last. Up to ${r} bits it is shorter than G, so ${g.at(-1) === '1' ? 'it cannot be a multiple' : 'only a G that ends in 1 is sure to catch it'}.`, String.raw`\text{length} \le r = ${r}`)
   add(`burst ${r + 1}`, x.next, 'As long as G: one passes', `Of all bursts with ${r + 1} bits only G itself slips through. First and last bit are 1, the other ${r - 1} are free: one in ${2 ** (r - 1)}.`, String.raw`\text{missed: } \dfrac{1}{2^{r-1}} = \dfrac{1}{${2 ** (r - 1)}}`)
   return n.done()
@@ -304,6 +309,23 @@ function checksScene(words: string[], a: number, b: number): NetLesson {
   n.step('One bit flips: both notice', 'Neither value fits the data any more.', [table([row('s', 'sent', words, 'done'), row('b', '1 bit', burst, 'now')])])
   n.step('Two words change places', 'A sum does not depend on the order, so the checksum stays the same. In a division every bit has its place, so the CRC changes.', [table([row('s', 'sent', words, 'done'), row('b', '1 bit', burst), row('w', 'swapped', swapped, 'now')])], { result: `checksum ${sum(words) === sum(swapped) ? 'blind' : 'sees it'}, CRC ${rem(words) === rem(swapped) ? 'blind' : 'sees it'}` })
   n.step('So who uses which?', 'A network card divides in hardware as the bits pass, so frames carry a CRC. IP, UDP and TCP are worked out by software, and a sum is quick there.', [{ id: 't', kind: 'table', cols: ['', 'Unit', 'Sum', 'CRC'], rows: [{ id: 's', cells: ['Ethernet', 'frame', '', '32 bits'], tone: 'now' }, { id: 'b', cells: ['IPv4', 'header', '16 bits', ''] }, { id: 'w', cells: ['TCP, UDP', 'segment', '16 bits', ''] }] }])
+  return n.done()
+}
+
+/** One segment from host to host: which check is made anew where. */
+function hopsScene(): NetLesson {
+  const n = net('Who works out which check, and how often?')
+  const made = { crc: 1, ip: 1, tcp: 1 }
+  const table = (now: boolean): TablePanel => ({ id: 't', kind: 'table', cols: ['Check', 'Covers', 'Made'], rows: ([['crc', 'CRC', 'frame'], ['ip', 'IPv4', 'IP header'], ['tcp', 'TCP', 'segment']] as const).map(([id, name, covers]) => ({ id, cells: [name, covers, `${made[id]} ×`], tone: now && id !== 'tcp' ? ('seen' as const) : undefined })) })
+  const map = (at: Name) => world({ only: TO_SERVER, packets: [{ id: 'p', at, name: 'frame', tone: 'now' }] })
+  n.step('The laptop makes all three', 'TCP adds up its segment, IP its header, and the network card divides the whole frame.', [map('laptop'), table(false)])
+  n.step('The switch changes nothing', 'It checks the CRC and passes the same frame on. Nothing in it is new, so nothing is worked out again.', [map('switch'), table(false)])
+  for (const [r, name] of [['home', 'The home router'], ['r1', 'R1'], ['r2', 'R2']] as [Name, string][]) {
+    made.crc++
+    made.ip++
+    n.step(`${name} makes two anew`, `It lowers the TTL, so the IPv4 checksum changes. The packet leaves in a new frame, so the CRC is new too. ${r === 'home' ? 'With address translation (NAT) it would have to correct the TCP checksum as well.' : 'The segment inside is not touched.'}`, [map(r), table(true)])
+  }
+  n.step('The server tests all three', 'Only the TCP checksum has come the whole way. It is the one that can notice damage done inside a router.', [map('server'), table(false)], { result: `${made.crc}, ${made.ip}, ${made.tcp}` })
   return n.done()
 }
 
@@ -359,5 +381,6 @@ export const views: Views = {
       return catchScene(g)
     },
   }),
+  hops: view<object>({ make: hopsScene }),
   checks: view<{ words: string[] }>({ make: (d) => checksScene(d.words, 0, 1) }),
 }

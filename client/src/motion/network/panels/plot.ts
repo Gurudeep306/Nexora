@@ -20,7 +20,7 @@ function ticks(a: Axis): number[] {
 export const layout: Layout<PlotPanel> = (steps, width) => {
   const s0 = steps[0]
   const yT = steps.flatMap((s) => ticks(s.y)).map(say)
-  const left = Math.max(...yT.map((t) => textWidth(t, 11, true, 500))) + 10
+  const left = Math.max(0, ...yT.map((t) => textWidth(t, 11, true, 500))) + 10
   const ends = Math.max(0, ...steps.flatMap((s) => s.lines.map((l) => (l.name ? small(l.name) + 10 : 0))))
   // The name of a line stands at its end, or above it when that costs too much width.
   const beside = ends > 0 && ends < width * 0.24

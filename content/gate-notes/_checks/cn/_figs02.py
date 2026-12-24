@@ -38,14 +38,73 @@ add("ex-back", "framing/stuffing", "The last 0 goes too", tries=["1111100111110"
 add("ex-other-flag", "framing/stuffing", "Three 1s in the flag, so stuff after two", tries=["110111"], flags=["01110", "0111", FLAG])
 add("ex-flag-inside", "framing/stuffing", "The flag as data", tries=["01111110"], flags=[FLAG])
 add("ex-all-stations", "framing/stuffing", "The address field is stuffed too", tries=["11111111"], flags=[FLAG])
-add("count", "framing/count", "One damaged length, and every later frame is lost", "Set the damaged length to its true value 3 and see the frames come back.", sizes=[4, 3, 5, 3], broken=1, says=5)
+add("lengths", "framing/count", "One damaged length, and every later frame is lost", "Set the damaged length to its true value 3 and see the frames come back.", sizes=[4, 3, 5, 3], broken=1, says=5)
 add("ex-lost-length", "framing/count", "The second length arrives as 4", sizes=[5, 3, 4, 4], broken=1, says=4)
 add("bytes", "framing/bytes", "An escape byte before every special byte", "Type A to Z. F is the flag, E the escape byte. Say the length first.", tries=["A F E B", "A B C", "E E E"])
 add("ex-two-flags", "framing/bytes", "Every data byte is a flag", tries=["F F"])
 add("ex-unescape", "framing/bytes", "The byte after an E is taken as it is", tries=["E F A"])
 add("ex-ppp-bytes", "framing/bytes", "Flag, letter, escape", "F stands for 7E, E for 7D and A for 41.", tries=["F A E"])
 add("links", "framing/links", "HDLC and PPP, field over field")
-add("ex-both-ways", "window/piggy", "An answer rides home on data", "Let B's data be ready later. When does the answer go alone?", ready=20, patience=10)
+add("ex-both-ways", "window/piggy", "An answer rides home on data", "Let R2's data be ready later. When does the answer go alone?", ready=20, patience=10)
+
+# ── 3  Distance ─────────────────────────────────────────────────────────────
+CODES = {
+    "four": "00000 00111 11100 11011".split(),
+    "parity": "0000 0011 0101 0110 1001 1010 1100 1111".split(),
+    "five times": "00000 11111".split(),
+    "closed": "000000 110100 011010 101110".split(),
+}
+add("distance", "framing/distance", "Count the places that differ", "Change one bit of a word and say the new distance.", a="00111", b="11100")
+add("balls", "framing/balls", "The walk from one codeword to the nearest other one", "Try the other codes, or write your own words of equal length.", codes=[{"name": n, "words": w} for n, w in CODES.items() if n != "closed"])
+add("ex-two-words", "framing/distance", "XOR marks the differences", a="101101", b="110100")
+add("ex-parity-bit", "framing/balls", "One parity bit: every pair is at least 2 apart", codes=[{"name": "parity", "words": CODES["parity"]}])
+add("ex-repeat", "framing/balls", "Every bit five times", codes=[{"name": "five times", "words": CODES["five times"]}])
+add("ex-closed", "framing/balls", "The lightest word gives the distance", codes=[{"name": "closed", "words": CODES["closed"]}])
+BLOCK = ["1011", "0100", "1110"]
+add("two-way", "framing/twoWay", "Rows and columns cross at the wrong bit", "Count the bits row by row, 5 to a row, and flip others.", rows=BLOCK, wrong=["8", "7, 9", "1, 3, 6, 8"])
+add("ex-same-row", "framing/twoWay", "Two wrong bits in one row", rows=BLOCK, wrong=["7, 9"])
+add("ex-rectangle", "framing/twoWay", "Four corners of a rectangle", "Move one corner and see the counts turn odd.", rows=BLOCK, wrong=["1, 3, 6, 8"])
+add("ex-three-rows", "framing/twoWay", "Three wrong bits in one column", rows=BLOCK, wrong=["2, 7, 12"])
+add("ex-span", "framing/distance", "The XOR of two codewords", a="101100", b="011010")
+
+# ── 4  The Hamming code ─────────────────────────────────────────────────────
+add("count", "framing/checkBits", "Every place needs an answer of its own", "Set 11, then 12 data bits. What happens?", data=16)
+add("ex-four-data", "framing/checkBits", "Eight answers for eight needs", data=4)
+add("ex-byte", "framing/checkBits", "A byte needs four checks", data=8)
+add("place", "framing/hamming", "Each check bit makes its own places even", "Type your own data. Say each check bit before the step.", data=["1011", "0110", "11001"])
+add("ex-eight", "framing/hamming", "Twelve places for one byte", data=["10110101"])
+add("ex-reversed", "framing/hamming", "Data 0, 1, 1, 0 from place 3 on", data=["0110"])
+add("ex-unknown", "framing/hamming", "The finished word, to compare", data=["1011"])
+add("repair", "framing/hamming", "The failed checks add up to the place", "Flip another place and find it from the checks alone.", data=["1011", "0110"], wrong=["5", "4", "7"])
+add("ex-check-bit", "framing/hamming", "Only check 4 fails", data=["1011"], wrong=["4"])
+add("ex-from-behind", "framing/hamming", "The same word with place 1 first", data=["0110"], wrong=["6"])
+add("ex-innocent", "framing/hamming", "Two wrong bits, one innocent bit flipped", data=["1011"], wrong=["3, 5"])
+add("ex-nowhere", "framing/hamming", "The checks name a place that is not there", data=["10110101"], wrong=["5, 8"])
+
+# ── 5  CRC ──────────────────────────────────────────────────────────────────
+G3 = "1011"
+add("divide", "framing/crc", "Long division, one XOR at a time", "Try your own message and generator. Say the remainder first.", messages=["1101", "11010011", "100100"], generators=[G3, "1001", "10011"])
+add("ex-degree", "framing/crc", "Four zeros for a generator of degree 4", messages=["1101011"], generators=["10011"])
+add("ex-zero", "framing/crc", "The remainder is 000 and is sent", messages=["10110"], generators=[G3])
+add("ex-receive", "framing/crc", "The receiver divides what arrived", "Flip nothing, or another bit, and look at the remainder.", messages=["1101"], generators=[G3], wrong=["6"])
+add("ex-options", "framing/crc", "The one frame that divides", messages=["1001"], generators=[G3])
+add("ex-fold", "framing/crc", "The division that folding saves", messages=["10111"], generators=["1001"])
+add("catches", "framing/catches", "All error patterns of a frame, tried one by one", "Compare a generator with three terms and one with four.", generators=[G3, "11101", "10011"])
+add("ex-terms", "framing/catches", "Four terms: every odd number of errors is caught", generators=["11101"])
+add("ex-like-g", "framing/crc", "An error that is a multiple of G", "Flip one bit fewer. Is it noticed now?", messages=["1101"], generators=[G3], wrong=["2, 4, 5"])
+add("ex-seven-apart", "framing/crc", "Two wrong bits, seven places apart", messages=["10110"], generators=[G3], wrong=["1, 8"])
+add("ex-share", "framing/catches", "Of the bursts with 5 bits, one in eight passes", generators=["10011"])
+
+# ── 6  The Internet checksum ────────────────────────────────────────────────
+add("sum", "framing/checksum", "The carry walks round to the other end", "Write your own words. Add them before you play.", words=["8A3C 9512 4001", "FFFF 0001", "1234 5678 9ABC"])
+add("ex-four-bits", "framing/checksum", "The same rule with 4 bits", words=["1011 0110 1100"], bits=4)
+add("ex-receiver", "framing/checksum", "Sender and receiver add the same words", words=["4500 0030 F21C"])
+add("ex-unseen", "framing/checksum", "Two different messages, one checksum", "Play both and compare the results.", words=["3A01 1200", "3A02 11FF"])
+add("ex-ttl", "framing/checksum", "The word falls by 0100, the checksum grows by 0100", "Play both and compare the results.", words=["4006 B1E6", "3F06 B1E6"])
+add("ex-all-ones", "framing/checksum", "0000 and FFFF count the same", "Play both and compare the results.", words=["0000 4A3B", "FFFF 4A3B"])
+add("both", "framing/checks", "One bit flips, then two words change places", words=["01001000", "01001001", "00100001"])
+add("ex-swap", "framing/checks", "The sum does not see the order", words=["10100101", "00001111", "11000011"])
+add("ex-every-hop", "framing/hops", "Three checks on the way through three routers")
 
 if __name__ == "__main__":
     FIGS.write()

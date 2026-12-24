@@ -188,7 +188,7 @@ $12000/5 = 2400$
 
 Some links work with whole bytes. The simplest frame says its own length. But one damaged length cuts every later frame in the wrong place:
 
-:::machine{#fig-count spec="cn-02-count" depth="quick"}
+:::machine{#fig-lengths spec="cn-02-lengths" depth="quick"}
 :::
 
 So real links use a **flag byte**. If the data holds a byte that looks like it, an **escape byte** goes in front:
@@ -319,8 +319,8 @@ $1024 \times 2/256 = 8$
 
 **Spot it:** “HDLC”, “PPP”, “I-frame, S-frame, U-frame”, or “which protocol stuffs bytes”.
 
-Both use the flag `01111110`, `7E` in hexadecimal. HDLC works on bits and can repeat lost frames. PPP, spoken between a provider
-and your router, works on bytes and names what it carries.
+Both use the flag `01111110`, `7E` in hexadecimal. HDLC works on bits and can repeat lost frames. PPP, for home
+routers, works on bytes and names what it carries.
 
 :::machine{#fig-links spec="cn-02-links" depth="quick"}
 :::
@@ -331,10 +331,10 @@ and your router, works on bytes and names what it carries.
 | S | 10 | says “ready”, “not ready” or “send again” |
 | U | 11 | sets the link up and ends it |
 
-N(S) is the number of this frame. N(R) is the number of the frame that is **expected** next.
+N(S) numbers this frame. N(R) is the frame **expected** next.
 
 ::::example{#ex-nr level="medium" title="What does N(R) = 5 say?" depth="quick"}
-Station B sends an I-frame with N(S) = 2 and N(R) = 5. What does station A learn?
+B sends an I-frame with N(S) = 2 and N(R) = 5. What does A learn?
 
 
 :::step{why="N(S) belongs to B's own data."}

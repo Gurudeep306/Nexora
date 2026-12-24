@@ -1,16 +1,9 @@
 {
   "kind": "network",
-  "view": "framing/count",
-  "title": "One damaged length, and every later frame is lost",
-  "hint": "Set the damaged length to its true value 3 and see the frames come back.",
+  "view": "framing/checkBits",
+  "title": "Every place needs an answer of its own",
+  "hint": "Set 11, then 12 data bits. What happens?",
   "data": {
-    "sizes": [
-      4,
-      3,
-      5,
-      3
-    ],
-    "broken": 1,
-    "says": 5
+    "data": 16
   }
 }

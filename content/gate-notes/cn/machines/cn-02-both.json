@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/checks",
+  "title": "One bit flips, then two words change places",
+  "data": {
+    "words": [
+      "01001000",
+      "01001001",
+      "00100001"
+    ]
+  }
+}

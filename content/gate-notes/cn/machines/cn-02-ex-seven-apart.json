@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "Two wrong bits, seven places apart",
+  "data": {
+    "messages": [
+      "10110"
+    ],
+    "generators": [
+      "1011"
+    ],
+    "wrong": [
+      "1, 8"
+    ]
+  }
+}
