@@ -4852,6 +4852,7 @@
       "verification": "With only key-based FDs, every relation is in BCNF by definition."
     },
     "cse-2009-cs-57": {
+      "shortcut": "Frames on the link: $T_p/T_t = 25$. The next power of two is $32 = 2^5$.\n\n- **Works when:** the question asks for the frames **in transit within the link**.\n- **Fails when:** full utilization is asked. Then it is $1 + 2a = 51$ frames and 6 bits, and that is no option here.",
       "approach": "Count the frames that can be in flight inside the link at once: propagation time ÷ transmission time. Each needs a distinct sequence number, so $l = \\lceil \\log_2(\\text{count}) \\rceil$.",
       "concepts": [
         "Transmission delay",
@@ -4907,6 +4908,7 @@
       "verification": "25 frames × 1 ms = 25 ms = propagation time ✓; 5 bits → 32 ≥ 25 ✓."
     },
     "cse-2009-cs-58": {
+      "shortcut": "Wait = time until the ACK − time of the window. The ACK rides on a frame: $1 + 25 + 1 + 25 = 52$ ms. Window: 32 ms. $52 - 32 = 20$ ms.\n\n- **Works when:** the receiver has data ready at once.\n- **Fails when:** the ACK goes alone and takes no time. Then it is 51 ms and the wait 19 ms.",
       "approach": "Timeline: the sender sends $2^5 = 32$ frames in 32 ms. The earliest acknowledgement for frame 1 is piggybacked on a 1000-bit data frame the receiver starts as soon as frame 1 arrives.",
       "concepts": [
         "Sliding window",

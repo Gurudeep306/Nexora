@@ -1,0 +1,871 @@
+[
+  {
+    "id": "nx-cn-03-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Stop-and-Wait on a 2 Mbps link: frames of 6000 bits, ACKs of 1000 bits, 4 ms one way. ACKs are sent at 2 Mbps too. What is the efficiency in percent, to one decimal?",
+    "answer": [
+      26,
+      26.2
+    ],
+    "solution": [
+      "Frame: $6000/2000 = 3$ ms. ACK: $1000/2000 = 0.5$ ms.",
+      "Cycle: $3 + 4 + 0.5 + 4 = 11.5$ ms.",
+      "$3/11.5 = 26.1\\%$"
+    ],
+    "concept": "The ACK has a size, so its time belongs to the cycle.",
+    "common_wrong": [
+      {
+        "answer": 42.9,
+        "why": "This counts the propagation delay once and leaves the ACK out."
+      },
+      {
+        "answer": 27.3,
+        "why": "This leaves out the 0.5 ms of the ACK."
+      }
+    ],
+    "blocks": [
+      "rule-cycle",
+      "ex-with-ack"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Stop-and-Wait on a 1 Mbps link. Each frame has 900 data bytes and 100 header bytes. One way takes 0.7 ms, and the receiver needs 0.6 ms to handle a frame. The ACK takes no time. How many data bytes per second get across?",
+    "answer": 90000,
+    "solution": [
+      "The frame has 1000 bytes: 8 ms.",
+      "Cycle: $8 + 0.7 + 0.6 + 0.7 = 10$ ms.",
+      "900 data bytes each 10 ms: $90\\,000$ bytes per second."
+    ],
+    "concept": "The header uses the line, but it is not data.",
+    "common_wrong": [
+      {
+        "answer": 100000,
+        "why": "This counts the 100 header bytes as data."
+      }
+    ],
+    "blocks": [
+      "trick-length-over-cycle",
+      "ex-header"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A 16 kbps link has a one-way delay of 25 ms. ACKs take no time. What is the smallest Stop-and-Wait frame for an efficiency of at least 60%?",
+    "options": [
+      {
+        "l": "A",
+        "t": "75 bytes"
+      },
+      {
+        "l": "B",
+        "t": "150 bytes"
+      },
+      {
+        "l": "C",
+        "t": "1200 bytes"
+      },
+      {
+        "l": "D",
+        "t": "60 bytes"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The wait is $2 \\times 25 = 50$ ms and may be 40% of the cycle.",
+      "So $T_t \\ge \\frac{0.6}{0.4} \\times 50 = 75$ ms.",
+      "$75 \\times 16 = 1200$ bits, which is 150 bytes."
+    ],
+    "concept": "First the time that must be filled, then bits, then bytes.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "1200 is the number of bits."
+      },
+      {
+        "answer": "A",
+        "why": "This takes one propagation delay for the wait."
+      }
+    ],
+    "blocks": [
+      "rule-least-frame",
+      "ex-eighty"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Frames of 3000 bits go over a 1 Mbps link with Stop-and-Wait. The signal runs at $2 \\times 10^8$ m/s and ACKs take no time. What is the largest length of the link, in kilometres, for an efficiency of at least 25%?",
+    "answer": 900,
+    "solution": [
+      "$T_t = 3$ ms, so the cycle may be $3/0.25 = 12$ ms.",
+      "The wait is $9$ ms, one way $4.5$ ms.",
+      "$2 \\times 10^8 \\times 0.0045 = 900\\,000$ m."
+    ],
+    "concept": "One quarter: the wait is three frames long.",
+    "common_wrong": [
+      {
+        "answer": 1800,
+        "why": "This takes the whole wait for one way."
+      },
+      {
+        "answer": 1200,
+        "why": "This takes the wait for four frames instead of three."
+      }
+    ],
+    "blocks": [
+      "trick-wait-in-frames",
+      "ex-longest-link"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A Stop-and-Wait link has $a = 0.6$. The link becomes three times as long, the rate twice as high and the frame four times as large. What is the new efficiency in percent, to one decimal?",
+    "answer": [
+      35.6,
+      35.8
+    ],
+    "solution": [
+      "Length and rate stand above in $a$, the frame size below.",
+      "$a = 0.6 \\times 3 \\times 2 / 4 = 0.9$",
+      "$1/(1 + 1.8) = 35.7\\%$"
+    ],
+    "concept": "Change a first, then use the formula once.",
+    "common_wrong": [
+      {
+        "answer": 45.5,
+        "why": "This is the efficiency before the change."
+      }
+    ],
+    "blocks": [
+      "rule-cycle",
+      "ex-faster-and-larger"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A Stop-and-Wait link is much longer than one frame. ACKs take no time. Which changes raise its **efficiency**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Larger frames"
+      },
+      {
+        "l": "B",
+        "t": "A higher bit rate"
+      },
+      {
+        "l": "C",
+        "t": "A shorter link"
+      },
+      {
+        "l": "D",
+        "t": "A shorter header with the same frame size"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The efficiency is $1/(1+2a)$ with $a = dR/(vL)$.",
+      "A larger $L$ and a smaller $d$ make $a$ smaller.",
+      "A higher $R$ makes $a$ larger: the throughput grows a little, the efficiency falls.",
+      "D changes how much of the frame is data. It does not change how busy the link is."
+    ],
+    "concept": "A higher rate helps the throughput, not the efficiency.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "With twice the rate the frame is out in half the time, but the wait stays."
+      }
+    ],
+    "blocks": [
+      "trick-product",
+      "ex-ten-times"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "On a link every frame is lost with probability 0.2 and every ACK with probability 0.25. Stop-and-Wait repeats a frame until its ACK arrives. How many frame sendings do 150 frames need on average?",
+    "answer": 250,
+    "solution": [
+      "A sending succeeds if frame and ACK both arrive: $0.8 \\times 0.75 = 0.6$.",
+      "$150 / 0.6 = 250$"
+    ],
+    "concept": "Both directions must work, so the shares are multiplied.",
+    "common_wrong": [
+      {
+        "answer": 187.5,
+        "why": "This forgets that ACKs get lost as well."
+      },
+      {
+        "answer": 272.7,
+        "why": "This adds the two loss probabilities: $150/0.55$."
+      }
+    ],
+    "blocks": [
+      "rule-sendings",
+      "ex-both-lost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-01-q08",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Frames and ACKs may be lost, but never overtake each other. Which statements about Stop-and-Wait are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "One bit is enough for the number of a frame."
+      },
+      {
+        "l": "B",
+        "t": "Without numbers, a lost ACK makes the receiver hand up a frame twice."
+      },
+      {
+        "l": "C",
+        "t": "Without numbers, a lost frame makes the receiver miss data."
+      },
+      {
+        "l": "D",
+        "t": "The timer should run at least one round trip."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: only this frame and the next one must be told apart.",
+      "B: the repeated frame looks like new data.",
+      "C is false: the frame never arrived, so it is simply sent again.",
+      "D: a shorter timer repeats frames that arrived well."
+    ],
+    "concept": "Numbers are there for copies, and copies come from lost ACKs and short timers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A lost frame alone does no harm, even without numbers."
+      }
+    ],
+    "blocks": [
+      "ex-no-number",
+      "ex-early"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A sender uses a window of 6 frames. A frame takes 2 ms to send, one way takes 14 ms, and ACKs take no time. What is the efficiency in percent?",
+    "answer": 40,
+    "solution": [
+      "Cycle: $2 + 28 = 30$ ms.",
+      "In it 6 frames are sent: 12 ms.",
+      "$12/30 = 40\\%$"
+    ],
+    "concept": "Window times $T_t$ over the cycle.",
+    "common_wrong": [
+      {
+        "answer": 42.9,
+        "why": "This divides by the round trip of 28 ms and forgets the frame itself."
+      },
+      {
+        "answer": 75,
+        "why": "This counts one propagation delay."
+      }
+    ],
+    "blocks": [
+      "rule-window",
+      "ex-four-frames"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Frames of 5000 bits go over a 1 Mbps link with 60 ms one way. An ACK has 500 bits and goes back at the same rate. What is the smallest window for an efficiency of at least 50%?",
+    "answer": 13,
+    "solution": [
+      "Frame 5 ms, ACK 0.5 ms. Cycle: $5 + 120 + 0.5 = 125.5$ ms.",
+      "Half of it must be filled: $62.75$ ms.",
+      "$62.75/5 = 12.55$, so 13 frames."
+    ],
+    "concept": "Fill the wanted share of the cycle, then round up.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "12 frames fill only 60 ms, which is 47.8%."
+      }
+    ],
+    "blocks": [
+      "trick-share-of-cycle",
+      "ex-sixty"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 4 Mbps link has a one-way delay of 9 ms. Frames have 1000 bytes and ACKs take no time. What is the smallest window that keeps the sender always busy?",
+    "answer": 10,
+    "solution": [
+      "$T_t = 8000/4000 = 2$ ms",
+      "$1 + 2a = 1 + 2 \\times 9/2 = 10$"
+    ],
+    "concept": "The frame itself, then $2a$ more.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "This is $2a$. The sender must also be busy while the first frame is sent."
+      },
+      {
+        "answer": 73,
+        "why": "This takes 1000 bytes for 1000 bits."
+      }
+    ],
+    "blocks": [
+      "rule-full",
+      "ex-sixteen"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A window of $W$ frames just keeps a link busy. ACKs take no time and $a$ is large. Which change needs the largest new window?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The rate is doubled."
+      },
+      {
+        "l": "B",
+        "t": "The frames are half as long."
+      },
+      {
+        "l": "C",
+        "t": "The link is twice as long and the frames are twice as long."
+      },
+      {
+        "l": "D",
+        "t": "The rate is doubled and the frames are half as long."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "$W = 1 + 2a$ and $a = dR/(vL)$.",
+      "A and B double $a$. C leaves it as it is.",
+      "D makes it four times as large."
+    ],
+    "concept": "The window follows a, and a follows d, R and 1/L.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Both changes cancel: more time on the way, but also more bits in each frame."
+      }
+    ],
+    "blocks": [
+      "rule-full",
+      "ex-double-rate"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Every byte gets a number of its own on a 200 Mbps link. No number may come back within 100 seconds. How many bits must the number have at least?",
+    "answer": 32,
+    "solution": [
+      "Bytes in 100 s: $200 \\times 10^6 \\times 100 / 8 = 2.5 \\times 10^9$.",
+      "$2^{31} = 2.15 \\times 10^9$ is too small, $2^{32} = 4.29 \\times 10^9$ is enough."
+    ],
+    "concept": "Count what is numbered in the given time, then take the next power of two.",
+    "common_wrong": [
+      {
+        "answer": 35,
+        "why": "This numbers bits: $2 \\times 10^{10}$."
+      },
+      {
+        "answer": 31,
+        "why": "This rounds down."
+      }
+    ],
+    "blocks": [
+      "trick-count-then-double",
+      "ex-thirty-seconds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The window must be 1 + 2a frames for a full link, and a = 40. How many bits are needed to give all frames of one window different numbers?",
+    "answer": 7,
+    "solution": [
+      "$W = 1 + 80 = 81$",
+      "$64 < 81 \\le 128 = 2^7$"
+    ],
+    "concept": "Different numbers inside one window: at least W numbers.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "Selective Repeat would need $2W = 162$ numbers. The question asks only for different numbers in one window."
+      }
+    ],
+    "blocks": [
+      "rule-numbers",
+      "ex-twenty-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Both sides always have frames of 2000 bits to send on a 1 Mbps link with 19 ms one way. ACKs only ride on data frames. The receiver starts a data frame at the very moment a frame has arrived. What is the smallest window for a link that is always busy?",
+    "answer": 21,
+    "solution": [
+      "A frame takes 2 ms. The ACK comes back with a frame of 2 ms.",
+      "Cycle: $2 + 19 + 2 + 19 = 42$ ms",
+      "$42/2 = 21$"
+    ],
+    "concept": "With piggybacking the answer takes a whole frame time: $2 + 2a$.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "This is $1 + 2a$, for an ACK that takes no time."
+      }
+    ],
+    "blocks": [
+      "trick-ack-as-frame",
+      "ex-both-busy"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A message of 8 frames is sent with Go-Back-N and a window of 3. Every 4th sending is lost, ACKs never. How many frame sendings are needed?",
+    "answer": 19,
+    "solution": [
+      "Write a new row after each loss that the sender goes back to. Bold is lost.",
+      "1 2 3 **4** 5 6",
+      "4 **5** 6 7",
+      "5 **6** 7 8",
+      "6 **7** 8",
+      "7 8",
+      "$6 + 4 + 4 + 3 + 2 = 19$"
+    ],
+    "concept": "Count every sending, also those that are thrown away: they decide which one is the next 4th.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This counts one extra sending for each loss, as in Selective Repeat."
+      },
+      {
+        "answer": 14,
+        "why": "This adds a window for only two losses. The repeated frames get lost too."
+      }
+    ],
+    "blocks": [
+      "trick-new-row",
+      "ex-every-fourth"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Go-Back-N with a window of 5. Frames 0, 1, 2, … are sent, and only frame 6 is lost, once. The sender has always more to send. How many frames are sent a second time?",
+    "answer": 5,
+    "solution": [
+      "When the timer of frame 6 runs out, frames 6 to 10 are out: one full window.",
+      "All five go again, although four of them arrived well."
+    ],
+    "concept": "One loss brings a whole window back.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Only Selective Repeat sends just the lost frame."
+      },
+      {
+        "answer": 4,
+        "why": "This leaves out the lost frame itself."
+      }
+    ],
+    "blocks": [
+      "trick-window-per-loss",
+      "ex-ten-frames"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A satellite link runs at 2 Mbps. The way from ground to ground over the satellite takes 250 ms. Go-Back-N uses a window of 63 frames of 4000 bits. ACKs take no time and nothing is lost. What is the throughput in kbps, rounded to a whole number?",
+    "answer": [
+      501.9,
+      502.1
+    ],
+    "solution": [
+      "$T_t = 2$ ms. Cycle: $2 + 500 = 502$ ms.",
+      "$63 \\times 4000 = 252\\,000$ bits in 502 ms: 502 kbps."
+    ],
+    "concept": "First check that the window is shorter than the cycle. Then window over cycle.",
+    "common_wrong": [
+      {
+        "answer": 1004,
+        "why": "This uses the 250 ms for the way there and back."
+      }
+    ],
+    "blocks": [
+      "rule-gbn-rate",
+      "ex-satellite"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Go-Back-N on a link with $a = 4.5$. Its window keeps the link full, its timer is $2T_p$, and every frame is lost with probability 0.1. What is the efficiency in percent, to one decimal?",
+    "answer": [
+      47.3,
+      47.4
+    ],
+    "solution": [
+      "$\\eta = \\dfrac{1-p}{1 + 2ap} = \\dfrac{0.9}{1 + 9 \\times 0.1}$",
+      "$0.9/1.9 = 47.4\\%$"
+    ],
+    "concept": "A loss costs the time of a whole cycle, not of one frame.",
+    "common_wrong": [
+      {
+        "answer": 90,
+        "why": "This would be Selective Repeat: only the lost frame goes again."
+      },
+      {
+        "answer": 9,
+        "why": "This is Stop-and-Wait: $0.9/10$."
+      }
+    ],
+    "blocks": [
+      "rule-gbn-loss",
+      "ex-one-in-ten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 10 Mbps link is 6000 km long and the signal runs at $2 \\times 10^8$ m/s. Frames have 10,000 bits and ACKs take no time. Go-Back-N is to use the link fully. How many bits does the frame number need at least?",
+    "answer": 6,
+    "solution": [
+      "$T_t = 1$ ms, $T_p = 30$ ms, so $W = 1 + 60 = 61$.",
+      "Go-Back-N needs $61 + 1 = 62$ numbers.",
+      "$32 < 62 \\le 64 = 2^6$"
+    ],
+    "concept": "Window first, then one number more, then the power of two.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "This doubles the window, as for Selective Repeat."
+      },
+      {
+        "answer": 5,
+        "why": "This forgets the way back: 31 frames."
+      }
+    ],
+    "blocks": [
+      "trick-one-more",
+      "ex-sixty-four"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-03-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Frame numbers have 3 bits. A Go-Back-N sender uses the largest window that is safe, on a link with $a = 9.5$. ACKs take no time. What is the efficiency?",
+    "options": [
+      {
+        "l": "A",
+        "t": "20%"
+      },
+      {
+        "l": "B",
+        "t": "35%"
+      },
+      {
+        "l": "C",
+        "t": "40%"
+      },
+      {
+        "l": "D",
+        "t": "100%"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The largest safe window is $2^3 - 1 = 7$.",
+      "$1 + 2a = 20$",
+      "$7/20 = 35\\%$"
+    ],
+    "concept": "The field limits the window, and the window limits the rate.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "This takes a window of 8, which Go-Back-N may not use."
+      },
+      {
+        "answer": "A",
+        "why": "This takes 4, the limit of Selective Repeat."
+      }
+    ],
+    "blocks": [
+      "rule-gbn-window",
+      "ex-from-field"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Frame numbers have 5 bits. The receiver has room for 12 frames that come early. What is the largest window the sender may use?",
+    "answer": 20,
+    "solution": [
+      "$2^5 = 32$ numbers must hold both windows.",
+      "$32 - 12 = 20$"
+    ],
+    "concept": "Sender's window plus receiver's window is at most the number of numbers.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "Half and half is only the case of two equal windows."
+      },
+      {
+        "answer": 31,
+        "why": "This is Go-Back-N, where the receiver has a window of 1."
+      }
+    ],
+    "blocks": [
+      "trick-add-windows",
+      "ex-unequal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Selective Repeat with 2-bit numbers and a window of 3 on both sides. Frames 0, 1 and 2 arrive, and all three ACKs are lost. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The receiver now accepts the numbers 3, 0 and 1."
+      },
+      {
+        "l": "B",
+        "t": "The repeated frame 0 is taken for a new frame."
+      },
+      {
+        "l": "C",
+        "t": "The repeated frame 2 is taken for a new frame."
+      },
+      {
+        "l": "D",
+        "t": "With a window of 2 the repeated frames would be seen as copies."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The receiver has moved on by three: it waits for 3, 0 and 1.",
+      "Old 0 and 1 are among them, old 2 is not. So B is true and C is false.",
+      "With a window of 2 it waits for 2 and 3 while 0 and 1 are repeated. They do not touch."
+    ],
+    "concept": "Write down what the receiver waits for, then look for old numbers in it.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Number 2 is not in the receiver's new window. It drops that copy."
+      }
+    ],
+    "blocks": [
+      "rule-half",
+      "ex-old-for-new"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A 1 Mbps link has 40 ms one way. Frames have 1000 bytes and ACKs take no time. Selective Repeat should reach at least 70%. How many bits does the frame number need at least?",
+    "answer": 4,
+    "solution": [
+      "$T_t = 8$ ms. Cycle: $8 + 80 = 88$ ms, or 11 frames.",
+      "$0.7 \\times 11 = 7.7$, so $W = 8$.",
+      "$2 \\times 8 = 16 = 2^4$"
+    ],
+    "concept": "Share of the cycle, round up, double, power of two.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "This gives numbers to one window only."
+      },
+      {
+        "answer": 5,
+        "why": "This fills the whole link: $W = 11$, 22 numbers."
+      }
+    ],
+    "blocks": [
+      "trick-bits-plus-one",
+      "ex-from-use"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Selective Repeat with 4-bit numbers uses its largest window on a link with $a = 15.5$. ACKs take no time and nothing is lost. What is the efficiency in percent?",
+    "answer": 25,
+    "solution": [
+      "The largest window is $2^{4-1} = 8$.",
+      "$1 + 2a = 32$",
+      "$8/32 = 25\\%$"
+    ],
+    "concept": "Half of the numbers, then window over cycle.",
+    "common_wrong": [
+      {
+        "answer": 46.9,
+        "why": "This takes 15, the limit of Go-Back-N."
+      },
+      {
+        "answer": 50,
+        "why": "This takes all 16 numbers for the window."
+      }
+    ],
+    "blocks": [
+      "rule-half",
+      "ex-back-from-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Go-Back-N and Selective Repeat both use a window of 5. The 3rd sending is lost, once, in a long run of frames, and no ACK is lost. How many more sendings does Go-Back-N need than Selective Repeat?",
+    "answer": 4,
+    "solution": [
+      "Go-Back-N sends the whole window again: 5.",
+      "Selective Repeat sends the lost frame again: 1.",
+      "$5 - 1 = 4$"
+    ],
+    "concept": "A loss costs a window or a single frame.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "Selective Repeat also needs one sending more."
+      }
+    ],
+    "blocks": [
+      "ex-same-loss",
+      "trick-same-speed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-03-04-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A link loses 5% of its frames and has $a = 9.5$. ACKs take no time, and the timer runs $2T_p$. Go-Back-N has a window that fills the link. Selective Repeat has one so large that its sender never stops. Which list has the efficiencies of Stop-and-Wait, Go-Back-N and Selective Repeat?",
+    "options": [
+      {
+        "l": "A",
+        "t": "4.75%, 48.7%, 95%"
+      },
+      {
+        "l": "B",
+        "t": "5%, 95%, 95%"
+      },
+      {
+        "l": "C",
+        "t": "4.75%, 95%, 48.7%"
+      },
+      {
+        "l": "D",
+        "t": "4.75%, 90.3%, 95%"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Stop-and-Wait: $0.95/20 = 4.75\\%$",
+      "Go-Back-N: $0.95/(1 + 19 \\times 0.05) = 0.95/1.95 = 48.7\\%$",
+      "Selective Repeat: $1 - p = 95\\%$"
+    ],
+    "concept": "All three have $1-p$ above. What stands below is the price of the protocol.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With $a = 9.5$ and $p = 0.05$ the part $2ap$ is 0.95, not 0.05."
+      }
+    ],
+    "blocks": [
+      "rule-three",
+      "ex-three-shares"
+    ],
+    "source": "nexora"
+  }
+]

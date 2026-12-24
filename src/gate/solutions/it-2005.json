@@ -4890,6 +4890,7 @@
       "verification": "Units: 1e9 bit/s × 10 µs = 10⁴ bits."
     },
     "it-2005-cs-72": {
+      "shortcut": "One half means: the frame is as long as the round trip. $4$ bits in a ms $\\times\\ 40$ ms $= 160$ bits.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** you stop at the number 160. The options have it as bits and as bytes.",
       "approach": "Stop-and-wait efficiency is $T_t/(T_t+2T_p)$ when the ACK time is negligible; set it ≥ 1/2 and solve for the frame length.",
       "concepts": [
         "Stop-and-wait",

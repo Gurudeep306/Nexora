@@ -2607,6 +2607,7 @@
       "verification": "$4608 / 384 = 12$ ✓."
     },
     "cse-2015-3-cs-28": {
+      "shortcut": "$1 + 2a = 201$ and one number more: 202. The next power of two is $256 = 2^8$.\n\n- **Works when:** the protocol is Go-Back-N and the link is to be busy all the time.\n- **Fails when:** it is Selective Repeat. Then the window is doubled: 402 numbers, 9 bits.",
       "approach": "Full utilisation needs window $N \\ge 1 + 2a$ ($a = T_p/T_t$); Go-Back-N needs at least $N + 1$ sequence numbers.",
       "concepts": [
         "Go-Back-N",

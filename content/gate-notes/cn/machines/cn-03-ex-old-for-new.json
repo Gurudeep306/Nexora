@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "Three ACKs are lost, and old data is taken for new",
+  "data": {
+    "protocol": "sr",
+    "window": 3,
+    "bits": 2,
+    "frames": 6,
+    "answerLoss": [
+      "1, 2, 3"
+    ]
+  }
+}

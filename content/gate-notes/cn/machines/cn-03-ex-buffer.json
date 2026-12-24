@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "The buffer fills behind the gap",
+  "data": {
+    "protocol": "sr",
+    "window": 4,
+    "bits": 3,
+    "frames": 5,
+    "frameLoss": [
+      "1"
+    ]
+  }
+}

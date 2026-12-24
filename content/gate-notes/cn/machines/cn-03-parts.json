@@ -1,0 +1,23 @@
+{
+  "kind": "network",
+  "view": "window/cycle",
+  "title": "Every part of a cycle on the clock",
+  "hint": "Put in the numbers of any question. Leave out a line that it does not give.",
+  "data": {
+    "tries": [
+      {
+        "name": "with ACK",
+        "bits": 8000,
+        "rate": 1000000,
+        "tp": 3,
+        "ack": 1000
+      },
+      {
+        "name": "ACK for free",
+        "bits": 8000,
+        "rate": 1000000,
+        "tp": 3
+      }
+    ]
+  }
+}

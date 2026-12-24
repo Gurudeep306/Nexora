@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "Four frames leave a small gap",
+  "data": {
+    "window": 4,
+    "bits": 12000
+  }
+}

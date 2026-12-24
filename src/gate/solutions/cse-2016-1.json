@@ -3589,6 +3589,7 @@
       "verification": "Tokens available in 1.1 s = 1 MB (initial) + 10 × 1.1 = 12 MB, exactly the data sent."
     },
     "cse-2016-1-cs-55": {
+      "shortcut": "Bytes of one frame ÷ one cycle. Four parts of 0.1 s each (frame, way, ACK, way): $1000/0.4 = 2500$ bytes per second.\n\n- **Works when:** one frame is out at a time and nothing is lost.\n- **Fails when:** you use the sender's 80 kbps for the ACK too. It goes at the receiver's 8 kbps, so it takes 0.1 s, not 0.01 s.",
       "approach": "In stop-and-wait, one frame is delivered per cycle = frame transmission + propagation + ACK transmission + propagation; throughput = frame size / cycle time.",
       "concepts": [
         "stop-and-wait ARQ",

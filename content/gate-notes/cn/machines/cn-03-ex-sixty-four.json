@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/design",
+  "title": "The window is a power of two",
+  "data": {
+    "protocol": "gbn",
+    "tries": [
+      {
+        "name": "a = 31.5",
+        "bits": 8000,
+        "rate": 8000000,
+        "tp": 31.5,
+        "use": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/curve",
+  "title": "Twice the frame, half the a",
+  "data": {
+    "bits": 10000,
+    "rate": 1,
+    "tp": 10
+  }
+}

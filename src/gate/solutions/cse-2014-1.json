@@ -2155,6 +2155,7 @@
       "verification": "Windows per RTT: 2,4,8,16,18,20,22,24,26,28,30,32 — 11 transitions = 1100 ms."
     },
     "cse-2014-1-cs-28": {
+      "shortcut": "The cycle holds $105.46/5.46 \\approx 19.3$ frames. 60% of it: $11.6$, so $W = 12$. Four bits count to 12, and Selective Repeat needs one bit more: 5.\n\n- **Works when:** the protocol is Selective Repeat with equal windows.\n- **Fails when:** you double first and round later in a close case. Round $W$ up, then double.",
       "approach": "Find the window $W$ that gives 60% utilisation, then use the selective-repeat rule: the sequence space must be at least $2W$.",
       "concepts": [
         "Selective repeat",
