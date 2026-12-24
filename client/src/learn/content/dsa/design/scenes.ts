@@ -53,7 +53,7 @@ const tea = scene({
   id: 'des-scene-tea',
   title: 'The tea stall: why the last hour is a bad judge',
   blurb: 'A shelf for 3 things. Tea is asked for all day; three guests want something rare.',
-  legend: { active: 'asked for now', compare: 'has to go', done: 'stays' },
+  legend: { active: 'asked for now', compare: 'has to go' },
   plan: `
 LAST USE: the one untouched longest must go    // @order
   one rare wish after another pushes tea out   // @out
@@ -63,7 +63,7 @@ COUNT: note how often each thing was asked for // @count
   run: () =>
     trace((t) => {
       const A = t.array('A', ['milk', 'rusk', 'tea'], { label: 'shelf, last used on the right' })
-      A.role(2, 'done')
+      A.role(2, 'active')
       t.step('order', 'Tea was asked for 9 times today, and just now again. It stands on the right, the safest place.')
       for (const x of ['jam', 'kiwi', 'fig']) {
         A.clear()
@@ -90,7 +90,6 @@ COUNT: note how often each thing was asked for // @count
         weakest = x
       }
       M.clear()
-      M.mark('tea', 'done')
       t.step('stay', 'The rare wishes only pushed out each other. Tea and milk are still there. The new question is how to find the smallest count without reading them all.')
     }),
 })
@@ -100,15 +99,15 @@ const log = scene({
   title: 'Find the first error: a photocopy or a bookmark?',
   blurb: 'A log of 8 lines. Count how many lines are read, and how many are kept.',
   legend: { active: 'read now', window: 'read and kept' },
-  inputs: [{ name: 'at', label: 'The error is in line', type: 'number', default: '3', min: 1, max: 8, hint: '1 to 8' }],
-  random: () => ({ at: String(rint(1, 8)) }),
+  inputs: [{ name: 'at', label: 'The error is at place', type: 'number', default: '2', min: 0, max: 7, hint: '0 to 7' }],
+  random: () => ({ at: String(rint(0, 7)) }),
   plan: `
 PHOTOCOPY: read and keep every line, then look // @copy
 BOOKMARK: remember only the next line number   // @open
   asked for a line: read it, move the bookmark // @next
   it is the error: stop reading                // @stop`,
   run: ({ at }) => {
-    const e = whole(at, 1, 8, 'a line')
+    const e = whole(at, 0, 7, 'a place') + 1
     return trace((t) => {
       const A = t.array('A', Array.from({ length: 8 }, (_, i) => (i + 1 === e ? 'ERR' : 'ok')), { label: 'the log' })
       A.range([{ from: 0, to: 7, role: 'window' }])
@@ -119,7 +118,7 @@ BOOKMARK: remember only the next line number   // @open
       for (let i = 0; i < e; i++) {
         A.clear().role(i, 'active')
         A.ptr('next', i + 1 < 8 ? i + 1 : null)
-        t.step(i === e - 1 ? 'stop' : 'next', i === e - 1 ? `Line ${e} is the error. Stop here: ${count(e, 'line')} read, and never more than the bookmark kept.` : `Line ${i + 1} is fine. The bookmark moves on by one.`, { read: i + 1, kept: 1 })
+        t.step(i === e - 1 ? 'stop' : 'next', i === e - 1 ? `Place ${e - 1} is the error. Stop here: ${count(e, 'line')} read, and never more than the bookmark kept.` : `Place ${i} is fine. The bookmark moves on by one.`, { read: i + 1, kept: 1 })
       }
     })
   },
@@ -129,7 +128,7 @@ const coats = scene({
   id: 'des-scene-coats',
   title: 'A cloakroom with 5 hooks: the number says which hook',
   blurb: 'Each guest’s ticket number, divided by 5, leaves a remainder. That is the hook.',
-  legend: { active: 'hung up now', compare: 'looked at', done: 'your coat' },
+  legend: { active: 'hung up now, or your coat', compare: 'looked at' },
   inputs: [{ name: 'q', label: 'Which ticket comes back?', type: 'number', default: '32', hint: '14, 7, 20, 32 or 11' }],
   random: () => ({ q: String([14, 7, 20, 32, 11][rint(0, 4)]) }),
   plan: `
@@ -159,7 +158,7 @@ to fetch: calculate the hook again             // @go
       for (let i = 0; i < on[b].length; i++) {
         H.clear()
         const hit = on[b][i] === want
-        H.role(b, i, hit ? 'done' : 'compare')
+        H.role(b, i, hit ? 'active' : 'compare')
         t.step(hit ? 'found' : 'look', hit ? `${want}. Found after ${count(i + 1, 'look')}. The other four hooks were never touched.` : `The first coat there is ${on[b][i]}. Not this one, look at the next.`)
       }
     })

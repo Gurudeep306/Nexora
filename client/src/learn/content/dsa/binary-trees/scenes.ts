@@ -119,8 +119,8 @@ a match asks both sides for their rounds
 the final's answer is the height of the tree   // @final`,
   run: () =>
     trace((t) => {
-      const T = t.tree('T', { label: 'the cup, final on top', binary: true })
-      const { root, ids } = grow(T, ['Final', ['Semi 1', ['Match', ['A'], ['B']], ['C']], ['Semi 2', ['D'], ['E']]])
+      const T = t.tree('T', { label: 'F final, S1 and S2 semi-finals, M match', binary: true })
+      const { root, ids } = grow(T, ['F', ['S1', ['M', ['A'], ['B']], ['C']], ['S2', ['D'], ['E']]])
       for (const n of 'ABCDE') T.note(ids[n], '0').role(ids[n], 'done')
       t.step('team', 'Five teams. A team has played 0 rounds before its first match. C, D and E start one round later than A and B.')
       const go = (id: string): number => {
@@ -131,7 +131,7 @@ the final's answer is the height of the tree   // @final`,
         const b = go(r)
         const h = Math.max(a, b) + 1
         T.keep('done').role(l, 'compare').role(r, 'compare').role(id, 'active').note(id, String(h))
-        t.step(id === root ? 'final' : 'match', id === root ? `The final: one side needs ${a} rounds, the other ${b}. It has to wait for the longer side: ${Math.max(a, b)} + 1 = ${h}. The cup takes ${h} rounds.` : `${T.v(id)}: its two sides say ${a} and ${b}. The later one decides: ${Math.max(a, b)} + 1 = ${h}.`)
+        t.step(id === root ? 'final' : 'match', id === root ? `The final: one side needs ${a} rounds, the other ${b}. It has to wait for the longer side: ${Math.max(a, b)} + 1 = ${h}. The cup takes ${h} rounds.` : `${T.v(id) === 'M' ? 'Match M' : `Semi-final ${T.v(id)}`}: its two sides say ${a} and ${b}. The later one decides: ${Math.max(a, b)} + 1 = ${h}.`)
         T.role(l, 'done').role(r, 'done').role(id, 'done')
         return h
       }
@@ -231,7 +231,7 @@ step back: the old number is valid again`,
     const g = Number(goal)
     if (!Number.isInteger(g) || g < 1 || g > 40) throw new Error('Use a goal from 1 to 40.')
     return trace((t) => {
-      const T = t.tree('T', { label: 'climb of each stretch', binary: true })
+      const T = t.tree('T', { label: 'climb of each stretch, still needed below', binary: true })
       const root = T.node(5)
       T.setRoot(root)
       const put = (p: string, i: number, v: number) => {
@@ -251,7 +251,7 @@ step back: the old number is valid again`,
         const c = Number(T.v(id))
         const left = need - c
         const trail = [...way, c]
-        T.role(id, 'active').note(id, `needs ${left}`)
+        T.role(id, 'active').note(id, String(left))
         const kids = [T.left(id), T.right(id)].filter((k): k is string => !!k)
         if (kids.length) {
           t.step('climb', `${need} − ${c} = ${left} still needed. Both trails from here start with this number.`, { needed: left })
@@ -374,7 +374,7 @@ read it back: a word makes a node              // @read
   run: () =>
     trace((t) => {
       const T = t.tree('T', { label: 'the quiz in memory', binary: true })
-      const { root } = grow(T, ['Fur?', ['Cat'], ['Wings?', ['Bird']]])
+      const { root } = grow(T, ['Fur?', ['Cat'], ['Fly?', ['Bird']]])
       const F = t.array('F', [], { label: 'the text file' })
       const save = (id: string | null, parent: string | null, side: string) => {
         T.keep('done')
@@ -463,7 +463,7 @@ nothing on the right: finished                 // @done`,
       let cur: string | undefined = '4'
       const at = (id: string) => {
         G.keep('done')
-        G.role(id, 'active').ptr('you', id)
+        G.role(id, 'active')
       }
       while (cur) {
         const c: string = cur
@@ -497,7 +497,6 @@ nothing on the right: finished                 // @done`,
         }
       }
       G.keep('done')
-      G.ptr('you', undefined)
       t.step('done', `Written down: ${O.values().join(', ')}, in order. All threads are gone, the cave is as before, and no list of open turnings was carried.`)
     }),
 })

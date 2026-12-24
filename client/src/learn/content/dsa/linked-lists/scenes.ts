@@ -226,7 +226,7 @@ const track = scene({
   id: 'll-scene-track',
   title: 'Two runners on a round track must meet',
   blurb: 'One runs twice as fast. Watch the gap between them.',
-  legend: { active: 'the slow runner', compare: 'the fast runner', done: 'they meet' },
+  legend: { active: 'the slow runner', compare: 'the fast runner' },
   inputs: [{ name: 'gap', label: 'Fast starts this far behind', type: 'number', default: '4', min: 1, max: 7, hint: '1 to 7 posts' }],
   random: () => ({ gap: String(rint(1, 7)) }),
   plan: `
@@ -238,13 +238,15 @@ gap 0: they stand at the same post             // @meet`,
     const g0 = whole(gap, 1, 7, 'a gap')
     return trace((t) => {
       const names = Array.from({ length: 8 }, (_, i) => String(i))
-      const G = t.graph('G', names, names.map((a, i) => ({ from: a, to: String((i + 1) % 8) })), { label: 'the round track', directed: true })
+      // eight posts on a circle, so the road looks round
+      const posts = names.map((id, i) => ({ id, x: Math.round(50 + 44 * Math.sin((i * Math.PI) / 4)), y: Math.round(50 - 44 * Math.cos((i * Math.PI) / 4)) }))
+      const G = t.graph('G', posts, names.map((a, i) => ({ from: a, to: String((i + 1) % 8) })), { label: 'the round track', directed: true })
       let slow = g0
       let fast = 0
       let g = g0
       const show = () => {
         G.clear()
-        G.role(String(fast), 'compare').role(String(slow), 'active').ptr('slow', String(slow)).ptr('fast', String(fast))
+        G.role(String(fast), 'compare').role(String(slow), 'active')
       }
       show()
       t.step('start', `Fast stands ${count(g, 'post')} behind slow. On a straight road fast would run past and never come back. Here the road is a circle.`, { gap: g })
@@ -258,7 +260,7 @@ gap 0: they stand at the same post             // @meet`,
         }
       }
       G.clear()
-      G.role(String(slow), 'done').ptr('slow', String(slow)).ptr('fast', String(fast))
+      G.role(String(slow), 'active')
       t.step('meet', `Both are at post ${slow}. The gap falls 1 at a time, so it can never jump over 0. If two runners meet, the road has a loop.`, { gap: 0 })
     })
   },
@@ -371,7 +373,7 @@ const roads = scene({
   id: 'll-scene-roads',
   title: 'Where do the two roads to school join?',
   blurb: 'Asha’s road is shorter. Each walks their own road, then the other’s.',
-  legend: { active: 'Asha', compare: 'Ravi', done: 'both at the junction' },
+  legend: { active: 'Asha', compare: 'Ravi' },
   plan: `
 Asha starts at home A, Ravi at home B           // @start
 each minute both walk one post on              // @walk
@@ -419,7 +421,7 @@ the first post where both stand is the junction // @meet`,
         )
       }
       G.clear()
-      G.role('J', 'done').ptr('Asha', 'J').ptr('Ravi', 'J')
+      G.role('J', 'active').ptr('Asha', 'J').ptr('Ravi', 'J')
       t.step('meet', 'Both are at J. Each has walked A’s own road, B’s own road and the shared road once: the same distance, so they arrive in the same minute.', { minute: 7 })
     }),
 })
@@ -437,8 +439,8 @@ join: line 2 behind the last of line 1         // @join`,
   run: () =>
     trace((t) => {
       const people: [string, number][] = [['Asha', 2], ['Ravi', 1], ['Ila', 1], ['Dev', 2], ['Om', 1]]
-      const Q = t.queue('Q', 'the mixed line (year in brackets)')
-      people.forEach(([n, y]) => Q.push(`${n} (${y})`))
+      const Q = t.queue('Q', 'the mixed line, with the year')
+      people.forEach(([n, y]) => Q.push(`${n} ${y}`))
       const F = t.queue('F', 'first years')
       const S = t.queue('S', 'second years')
       Q.role(0, 'compare')
@@ -456,9 +458,12 @@ join: line 2 behind the last of line 1         // @join`,
       F.clear()
       S.clear()
       const all = S.items.map((c) => c.v)
+      const first = F.items.map((c) => c.v)
       t.drop(S)
-      all.forEach((v) => F.push(v))
-      F.role(3, 'active')
+      t.drop(F)
+      const J = t.queue('J', 'one line again')
+      ;[...first, ...all].forEach((v) => J.push(v))
+      J.role(3, 'active')
       t.step('join', 'Asha steps behind Om. That single move joins the two lines: Ravi, Ila, Om, Asha, Dev. In a list it is one arrow.')
     }),
 })

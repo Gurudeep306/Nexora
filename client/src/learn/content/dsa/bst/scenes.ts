@@ -32,11 +32,11 @@ function plant(T: TTree, keys: number[]) {
 
 const guess = scene({
   id: 'bst-scene-guess',
-  title: 'Guess the number in 4 questions',
-  blurb: 'I think of a number from 1 to 15. "Lower" or "higher" rules out half each time.',
+  title: 'Guess the number in 3 questions',
+  blurb: 'I think of a number from 1 to 7. "Lower" or "higher" rules out half each time.',
   legend: { active: 'your guess', dim: 'ruled out' },
-  inputs: [{ name: 'x', label: 'The secret number', type: 'number', default: '6', min: 1, max: 15, hint: '1 to 15' }],
-  random: () => ({ x: String(rint(1, 15)) }),
+  inputs: [{ name: 'x', label: 'The secret number', type: 'number', default: '5', min: 1, max: 7, hint: '1 to 7' }],
+  random: () => ({ x: String(rint(1, 7)) }),
   plan: `
 guess the middle of what is left               // @guess
   "lower": everything above is ruled out       // @lower
@@ -44,11 +44,11 @@ guess the middle of what is left               // @guess
   "yes": found                                 // @yes
 the questions always form the same tree        // @tree`,
   run: ({ x }) => {
-    const s = whole(x, 1, 15, 'a number')
+    const s = whole(x, 1, 7, 'a number')
     return trace((t) => {
-      const A = t.array('A', Array.from({ length: 15 }, (_, i) => i + 1), { label: 'still possible', dense: true })
+      const A = t.array('A', Array.from({ length: 7 }, (_, i) => i + 1), { label: 'still possible' })
       let lo = 1
-      let hi = 15
+      let hi = 7
       let q = 0
       const asked: number[] = []
       for (;;) {
@@ -56,7 +56,7 @@ the questions always form the same tree        // @tree`,
         q++
         asked.push(m)
         A.role(m - 1, 'active')
-        t.step('guess', `Question ${q}: "Is it ${m}?" It is the middle of ${count(hi - lo + 1, 'number')}.`, { questions: q })
+        t.step('guess', `Question ${q}: "Is it ${m}?" ${hi === lo ? 'It is the only number left.' : `It is the middle of ${hi - lo + 1} numbers.`}`, { questions: q })
         if (m === s) break
         if (s < m) for (let i = m; i <= hi; i++) A.role(i - 1, 'dim')
         else for (let i = lo; i <= m; i++) A.role(i - 1, 'dim')
@@ -67,10 +67,10 @@ the questions always form the same tree        // @tree`,
       t.step('yes', `"Yes." Found with ${count(q, 'question')}; asking 1, 2, 3 … would take ${s}.`, { questions: q })
       t.drop(A)
       const T = t.tree('T', { label: 'all your questions, drawn once', binary: true })
-      const ids = plant(T, [8, 4, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15])
+      const ids = plant(T, [4, 2, 6, 1, 3, 5, 7])
       for (const k of asked) T.role(ids[k], 'done')
       T.role(ids[s], 'active')
-      t.step('tree', 'You always begin with 8, then 4 or 12, and so on. Draw the questions, and you have a search tree: left means lower, right means higher.', { questions: q })
+      t.step('tree', 'You always begin with 4, then 2 or 6, and so on. Draw the questions, and you have a search tree: left means lower, right means higher.', { questions: q })
     })
   },
 })
@@ -191,7 +191,7 @@ the allowed range at each place                // @range`,
       t.step('miss', '55 is smaller than 60. Go left: nothing there. The search answers "55 is not here".')
       T.clear().role(d, 'removed').role(root, 'compare')
       t.step('there', 'But it is here, below 30. It agrees with its parent 30 and breaks the promise of its grandparent 50: everything on the left is smaller than 50.')
-      T.clear().note(root, 'any').note(a, 'below 50').note(b, 'above 50').note(d, '30 to 50').note(e, '50 to 70').note(c, 'below 30').role(d, 'removed')
+      T.clear().note(root, 'any').note(a, '<50').note(b, '>50').note(d, '30 to 50').note(e, '50 to 70').note(c, '<30').role(d, 'removed')
       t.step('range', 'So each place has an allowed range, and it shrinks on the way down. Right of 30 and left of 50 allows only 30 to 50. 55 is caught at once.')
     }),
 })

@@ -292,10 +292,10 @@ A NOTE BESIDE EACH: write the lowest so far    // @note
 
 const path = scene({
   id: 'stk-scene-path',
-  title: 'What does cd ../music do? Walking through folders',
+  title: 'What does cd ../song do? Walking through folders',
   blurb: 'A path is a list of orders. ".." takes back the newest one.',
   legend: { active: 'read now', done: 'carried out' },
-  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'home/photos/../music/./rock/..', hint: 'names, . and .. with / between them, at most 8 parts' }],
+  inputs: [{ name: 'p', label: 'Path', type: 'string', default: 'home/pics/../song/./rock/..', hint: 'names, . and .. with / between them, at most 8 parts' }],
   random: () => ({ p: ['a/b/../../c', 'home/../..', 'x/./y/../z'][rint(0, 2)] }),
   plan: `
 for each part of the path
