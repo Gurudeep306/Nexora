@@ -1,6 +1,7 @@
 import type { Block } from './types'
 import type { CourseWord } from './content/languages/words'
 import { inlineTokens } from './mdInline.ts'
+import { everydayOf, isStepBlock, sentencesOf } from './ten.ts'
 
 /** Where a course word stands in a sentence: the plain-text token it is in, and its letters there. */
 export interface WordSpot {
@@ -15,6 +16,11 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 /** The sentences of a page that never change, in reading order. Folds are left out: they open later. */
 function sentences(blocks: Block[]): string[] {
   return blocks.flatMap((b) => {
+    // Only the ones that are the same in every language: a language's own sentence keeps its words plain.
+    if (isStepBlock(b)) {
+      const everyday = everydayOf(b)
+      return sentencesOf(b).filter((s) => typeof s === 'string' && !everyday.includes(s)) as string[]
+    }
     if (b.t === 'viz') return b.caption ? [b.caption] : []
     if (b.t === 'breakit' || b.t === 'move' || b.t === 'project' || b.t === 'door') return b.say ? [b.say] : []
     if (b.t === 'arrange') return [b.goal]
