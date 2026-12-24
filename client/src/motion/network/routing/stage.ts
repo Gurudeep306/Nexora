@@ -135,7 +135,7 @@ export class Stage {
 
   private map(): MapPanel {
     const link = (a: string, b: string, c: number) => ({
-      label: this.o.plain ? undefined : (this.labels[key(a, b)] ?? String(c)),
+      label: this.o.plain || this.cut.has(key(a, b)) ? undefined : (this.labels[key(a, b)] ?? String(c)),
       tone: this.links[key(a, b)],
       state: this.cut.has(key(a, b)) ? ('cut' as const) : undefined,
     })

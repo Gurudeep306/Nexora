@@ -90,7 +90,7 @@ export function idleSteps(net: Net, d: NetData): NetLesson {
     s.step(`${a}–${b}: ${idle.includes(l) ? 'never used' : 'used'}`, cost === INF ? `There is no other way from ${a} to ${b}.` : `The best way around is ${pathTo(around.prev, b).join(' → ')}, cost ${cost}. The link costs ${c}${cost < c ? ', so nobody takes it' : cost === c ? ', the same, so it can be used' : ', which is cheaper'}.`)
   }
   s.calm().only(net.links.filter((l) => !idle.includes(l)).map(([a, b]) => [a, b]))
-  s.step(`${idle.length} of ${net.links.length} links are never used`, 'A longer path could swap such a link for the cheaper way around it, so no pair of routers needs it.', String(idle.length))
+  s.step(idle.length ? `${idle.length} of ${net.links.length} links ${idle.length === 1 ? 'is' : 'are'} never used` : 'Every link can be used', !idle.length ? 'No link costs more than the way around it, so its own two ends can always use it.' : 'A longer path could swap such a link for the cheaper way around it, so no pair of routers needs it.', String(idle.length))
   return s.done(d)
 }
 

@@ -7,14 +7,17 @@ import type { Horizon } from '../rules/routing.ts'
 
 type Broken = NetData & { lost: [string, string]; /** Fix the rule in place of the three buttons. */ rule?: Horizon }
 
+const MEMORY: [string, string] = ['once', 'Remembered']
+const LIMITS: [string, string][] = [2, 3, 4].map((n) => [String(n), `${n} hops`])
+
 export const views: Views = {
   forward: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from, to } = netOf(d, i.net); return forwardSteps(net, from, to, d) } }),
   trace: view<NetData & { next: Record<string, string>; ttl: number }>({ make: (d) => { const { net, from, to } = netOf(d, undefined); return traceSteps(net, d.next, from, to, d.ttl, d) } }),
   dijkstra: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return dijkstraSteps(net, from, d) } }),
   idle: view<NetData>({ controls: netControls, make: (d, i) => { const { net } = netOf(d, i.net); if (net.links.length > 12) throw new Error('Use at most 12 links.'); return idleSteps(net, d) } }),
   flood: view<NetData & { /** Open with the hop limit in place of the memory. */ limit?: true }>({
-    controls: (d) => [...netControls(d), { kind: 'choice', key: 'memory', label: 'Old packets', options: ([['once', 'Remembered'], ['ttl', 'Hop limit only']] as [string, string][]).sort(() => (d.limit ? -1 : 1)) }, { kind: 'number', key: 'ttl', label: 'Hop limit', min: 1, max: 4, value: 3 }],
-    make: (d, i) => { const { net, from } = netOf(d, i.net); return floodSteps(net, from, i.memory === 'once', Number(i.ttl), d) },
+    controls: (d) => [...netControls(d), { kind: 'choice', key: 'memory', label: 'Old packets', options: d.limit ? [LIMITS[1], LIMITS[0], LIMITS[2], MEMORY] : [MEMORY, ...LIMITS] }],
+    make: (d, i) => { const { net, from } = netOf(d, i.net); return floodSteps(net, from, i.memory === 'once', Number(i.memory), d) },
   }),
   copies: view<NetData>({ controls: netControls, make: (d, i) => { const { net, from } = netOf(d, i.net); return copiesSteps(net, from, d) } }),
   map: view<NetData>({ controls: netControls, make: (d, i) => mapSteps(netOf(d, i.net, 5).net, d) }),

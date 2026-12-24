@@ -120,6 +120,11 @@ export function lossSteps(net: Net, lost: [string, string], to: string, horizon:
       s.step(`Round ${k}: everyone has ∞`, `${skipped}${all.length > 8 ? `The count stops only because ${limit} means infinite.` : 'The bad news has reached everybody.'}`, some(k, 'round'))
       continue
     }
+    if (k === all.length - 1) {
+      const last = rows.find((r) => now[r][to].cost !== all[k - 1].table[r][to].cost)!
+      s.step(`Round ${k}: every table is right again`, `${skipped}${last} now has ${now[last][to].cost} through ${now[last][to].next}. A way to ${to} was left, and everyone has found it.`, some(k, 'round'))
+      continue
+    }
     const loop = rows.map((r) => follow(now, r, to)).find((f) => f.loop)
     const moved = rows.find((r) => now[r][to].cost !== all[k - 1].table[r][to].cost && now[r][to].cost < INF)
     const said = moved && now[moved][to].next && `${moved} hears ${show(all[k - 1].table[now[moved][to].next!][to].cost)} from ${now[moved][to].next} and writes ${now[moved][to].cost}. `
@@ -154,7 +159,7 @@ export function changeSteps(net: Net, link: [string, string], cost: number, to: 
     const now = r && all[k].table[r][to]
     s.step(`Round ${k}`, `${i > 0 && k > shown[i - 1] + 1 ? `Rounds ${shown[i - 1] + 1} to ${k - 1} climb in the same way. ` : ''}${now ? `${r} now has ${show(now.cost)} through ${now.next}.` : `No way to ${to} changes, but the news still goes round.`}`)
   })
-  s.calm().step(`Stable after ${some(all.length - 1, 'round')}`, cost < old ? 'Good news is a smaller number, so everyone takes it at once. It travels one link per round.' : 'Bad news is a larger number. As long as an old smaller one is about, somebody believes it.', some(all.length - 1, 'round'))
+  s.calm().step(`Stable after ${some(all.length - 1, 'round')}`, all.length === 1 ? 'Nobody uses this link, not even now: the way around is still cheaper. So no router has news to send.' : cost < old ? 'Good news is a smaller number, so everyone takes it at once. It travels one link per round.' : 'Bad news is a larger number. As long as an old smaller one is about, somebody believes it.', some(all.length - 1, 'round'))
   return s.done(d)
 }
 
