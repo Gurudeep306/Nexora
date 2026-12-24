@@ -21,7 +21,7 @@ const json: Page = {
         why: 'A field can be left out, but an item cannot: the places must stay. So null is written.',
       },
     },
-    { t: 'breakit', id: 'date-back', title: 'A trip comes back', say: 'It should print Goa, then 2026.' },
+    { t: 'breakit', id: 'date-back', title: 'A trip comes back', say: 'It should print Goa, then 14.' },
     { t: 'arrange', id: 'safe', title: 'Is it JSON at all?', goal: 'A function that gives the value, or null for a broken text. It prints 2 null.' },
     {
       t: 'make',
@@ -140,7 +140,7 @@ const patterns: Page = {
         why: 'Without ^ and $, a piece is enough. 12345 contains four digits, but it is not four digits.',
       },
     },
-    { t: 'breakit', id: 'dot', title: 'Is it a price?', say: 'It should print true false.' },
+    { t: 'breakit', id: 'dot', title: 'Is it a price?', say: 'It should print true, then false.' },
     {
       t: 'make',
       id: 'plates',

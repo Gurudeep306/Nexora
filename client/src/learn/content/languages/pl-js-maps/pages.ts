@@ -15,7 +15,7 @@ const keys: Page = {
       title: 'In which order?',
       ask: {
         q: 'What is printed?',
-        options: ['b 2 1 | b 2 1', '1 2 b | b 2 1', '1 2 b | 1 2 b'],
+        options: ['b 2 1, then b 2 1', '1 2 b, then b 2 1', '1 2 b, then 1 2 b'],
         miss: ['An object puts keys that look like whole numbers first.', '', 'A Map always keeps the order in which the keys came.'],
         answer: 1,
         why: 'In an object, whole numbers come first, from small to large. A Map keeps the order of arrival.',

@@ -125,7 +125,7 @@ const made: Page = {
   summary: 'Four small steps, and none of them is magic.',
   blocks: [
     { t: 'viz', algo: 'pl-js-pro-new', caption: 'Follow the arrow called proto.' },
-    { t: 'syntax', id: 'constructor', title: 'A function that builds' },
+    { t: 'syntax', id: 'with-new', title: 'A function that builds' },
     {
       t: 'lab',
       id: 'keys',

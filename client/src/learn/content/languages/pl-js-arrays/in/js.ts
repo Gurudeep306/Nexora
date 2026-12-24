@@ -119,9 +119,13 @@ const people = [
   { name: "Asha", mark: 90 },
 ];
 people.sort(
-  (a, b) => b.mark - a.mark || a.name.localeCompare(b.name),
+  (a, b) =>
+    b.mark - a.mark ||
+    a.name.localeCompare(b.name),
 );
-for (const p of people) console.log(p.name);
+for (const p of people) {
+  console.log(p.name);
+}
 `,
       out: 'Asha\nZoya\nRavi\n',
     },
@@ -137,9 +141,10 @@ console.log(
     },
     flat: {
       code: prog`
-const lines = ["red blue", "green"];
-const a = lines.map((l) => l.split(" "));
-const b = lines.flatMap((l) => l.split(" "));
+const lines = ["red blue", "tea"];
+const cut = (l) => l.split(" ");
+const a = lines.map(cut);
+const b = lines.flatMap(cut);
 console.log(a.length, b.length);
 `,
       out: '2 3\n',
@@ -157,7 +162,10 @@ console.log(shelves);
       shows: "[ [ 'tea' ], [ 'tea' ], [ 'tea' ] ]\n",
       why: 'fill puts the same array into all three places. Array.from calls the function once for each place, so each shelf is an array of its own.',
       fix: prog`
-const shelves = Array.from({ length: 3 }, () => []);
+const shelves = Array.from(
+  { length: 3 },
+  () => [],
+);
 shelves[0].push("tea");
 console.log(shelves);
 `,
@@ -224,7 +232,8 @@ const items = [
   { name: "cake", price: 50 },
 ];
 const total = items.reduce(
-  (sum, item) => sum + item.price, 0
+  (sum, item) => sum + item.price,
+  0,
 );
 console.log(total);
 `,

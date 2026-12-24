@@ -25,7 +25,7 @@ export const questions: Question[] = [
     id: 'jsob-pa-in', topic: T, page: 'paths', kind: 'fill', difficulty: 'easy',
     title: 'Take a field away',
     prompt: 'The password should not be in the object any more.',
-    code: 'const user = { name: "Om", pw: "x" };\n[[0]] user.pw;\nconsole.log(user);',
+    code: 'const user =\n  { name: "Om", pw: "x" };\n[[0]] user.pw;\nconsole.log(user);',
     lang: 'js',
     blanks: [['delete']],
     explain: '`delete` removes the field. Setting it to undefined would leave the name there.',

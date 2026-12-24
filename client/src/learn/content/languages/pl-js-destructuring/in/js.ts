@@ -114,7 +114,8 @@ console.log(a, b);
     },
     without: {
       code: prog`
-const user = { name: "Om", pin: 42, age: 30 };
+const user =
+  { name: "Om", pin: 42, age: 30 };
 const { pin, ...rest } = user;
 console.log(rest);
 `,
@@ -122,18 +123,24 @@ console.log(rest);
     },
     'one-level': {
       code: prog`
-const a = { name: "tea", tags: ["hot"] };
+const a =
+  { name: "tea", tags: ["hot"] };
 const b = { ...a };
 b.name = "cake";
 b.tags.push("sweet");
-console.log(a.name, a.tags.length);
+console.log(a.name);
+console.log(a.tags.length);
 `,
-      out: 'tea 2\n',
+      out: 'tea\n2\n',
     },
     defaults: {
       code: prog`
-function order(what, { size = "small", hot = true } = {}) {
-  console.log(what, size, hot ? "hot" : "cold");
+function order(
+  what,
+  { size = "small", hot = true } = {},
+) {
+  const t = hot ? "hot" : "cold";
+  console.log(what, size, t);
 }
 
 order("tea", {});
@@ -166,7 +173,8 @@ console.log(a, b)
     },
     renamed: {
       code: prog`
-const item = { name: "tea", price: 20 };
+const item =
+  { name: "tea", price: 20 };
 const { cost: price } = item;
 console.log(price);
 `,
@@ -175,7 +183,8 @@ console.log(price);
       shows: 'undefined\n',
       why: 'The field stands left of the colon, the new name right of it. There is no field cost, so you get undefined.',
       fix: prog`
-const item = { name: "tea", price: 20 };
+const item =
+  { name: "tea", price: 20 };
 const { price: cost } = item;
 console.log(cost);
 `,
@@ -183,8 +192,8 @@ console.log(cost);
     },
     order: {
       code: prog`
-const user = { name: "Om", age: 30 };
-const older = { age: 31, ...user };
+const om = { name: "Om", age: 30 };
+const older = { age: 31, ...om };
 console.log(older);
 `,
       line: 2,
@@ -192,8 +201,8 @@ console.log(older);
       shows: "{ age: 30, name: 'Om' }\n",
       why: 'The dots come last, so the old age replaces the new one. First pour in, then write what is different.',
       fix: prog`
-const user = { name: "Om", age: 30 };
-const older = { ...user, age: 31 };
+const om = { name: "Om", age: 30 };
+const older = { ...om, age: 31 };
 console.log(older);
 `,
       out: "{ name: 'Om', age: 31 }\n",

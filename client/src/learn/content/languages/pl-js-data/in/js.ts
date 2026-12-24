@@ -111,66 +111,81 @@ console.log(JSON.stringify(xs));
     },
     'which-month': {
       code: prog`
-const d = new Date(Date.UTC(2026, 3, 1));
-console.log(d.toISOString().slice(0, 10));
+const ms = Date.UTC(2026, 3, 1);
+const text =
+  new Date(ms).toISOString();
+console.log(text.slice(0, 10));
 `,
       out: '2026-04-01\n',
     },
     whole: {
       code: prog`
 const code = "12345";
-console.log(/\d{4}/.test(code), /^\d{4}$/.test(code));
+console.log(/\d{4}/.test(code));
+console.log(/^\d{4}$/.test(code));
 `,
-      out: 'true false\n',
+      out: 'true\nfalse\n',
     },
     remembers: {
       code: prog`
 const re = /a/g;
-console.log(re.test("cat"), re.test("cat"));
+console.log(re.test("cat"));
+console.log(re.test("cat"));
 `,
-      out: 'true false\n',
+      out: 'true\nfalse\n',
     },
   },
   breaks: {
     'date-back': {
       code: prog`
-const trip = { to: "Goa", day: new Date("2026-03-14") };
-const back = JSON.parse(JSON.stringify(trip));
+const day = new Date("2026-03-14");
+const trip = { to: "Goa", day };
+const text = JSON.stringify(trip);
+const back = JSON.parse(text);
 console.log(back.to);
-console.log(back.day.getUTCFullYear());
+console.log(back.day.getUTCDate());
 `,
-      line: 4,
+      line: 6,
       kind: 'runtime',
-      shows: 'Goa\nTypeError: back.day.getUTCFullYear is not a function',
-      match: 'TypeError: back.day.getUTCFullYear is not a function',
-      why: 'day went out as a Date and came back as a text. A text has no getUTCFullYear. Build a Date from it.',
+      shows: 'Goa\nTypeError: back.day.getUTCDate is not a function',
+      match: 'TypeError: back.day.getUTCDate is not a function',
+      why: 'day went out as a Date and came back as a text. A text has no getUTCDate. Build a Date from it.',
       fix: prog`
-const trip = { to: "Goa", day: new Date("2026-03-14") };
-const back = JSON.parse(JSON.stringify(trip));
+const day = new Date("2026-03-14");
+const trip = { to: "Goa", day };
+const text = JSON.stringify(trip);
+const back = JSON.parse(text);
 console.log(back.to);
-console.log(new Date(back.day).getUTCFullYear());
+const d = new Date(back.day);
+console.log(d.getUTCDate());
 `,
-      out: 'Goa\n2026\n',
+      out: 'Goa\n14\n',
     },
     'one-date': {
       code: prog`
-const day = (d) => d.toISOString().slice(0, 10);
+const day = (d) =>
+  d.toISOString().slice(0, 10);
 
-const start = new Date("2026-03-01");
+const start =
+  new Date("2026-03-01");
 const end = start;
-end.setUTCDate(end.getUTCDate() + 7);
+const n = end.getUTCDate();
+end.setUTCDate(n + 7);
 console.log(day(start), day(end));
 `,
-      line: 4,
+      line: 6,
       kind: 'wrong',
       shows: '2026-03-08 2026-03-08\n',
       why: 'There is only one Date with two names. set… changes it, and both names see that. Make a new one first.',
       fix: prog`
-const day = (d) => d.toISOString().slice(0, 10);
+const day = (d) =>
+  d.toISOString().slice(0, 10);
 
-const start = new Date("2026-03-01");
+const start =
+  new Date("2026-03-01");
 const end = new Date(start);
-end.setUTCDate(end.getUTCDate() + 7);
+const n = end.getUTCDate();
+end.setUTCDate(n + 7);
 console.log(day(start), day(end));
 `,
       out: '2026-03-01 2026-03-08\n',
@@ -178,22 +193,25 @@ console.log(day(start), day(end));
     dot: {
       code: prog`
 const price = /^\d+.\d\d$/;
-console.log(price.test("12.50"), price.test("12x50"));
+console.log(price.test("12.50"));
+console.log(price.test("12x50"));
 `,
       line: 1,
       kind: 'wrong',
-      shows: 'true true\n',
+      shows: 'true\ntrue\n',
       why: 'In a pattern, a dot stands for any character, also for an x. A real dot needs a backslash before it.',
       fix: prog`
 const price = /^\d+\.\d\d$/;
-console.log(price.test("12.50"), price.test("12x50"));
+console.log(price.test("12.50"));
+console.log(price.test("12x50"));
 `,
-      out: 'true false\n',
+      out: 'true\nfalse\n',
     },
     'first-only': {
       code: prog`
 const day = "2026-03-14";
-console.log(day.replace("-", "/"));
+const text = day.replace("-", "/");
+console.log(text);
 `,
       line: 2,
       kind: 'wrong',
@@ -201,7 +219,9 @@ console.log(day.replace("-", "/"));
       why: 'With a text to look for, replace changes only the first one it meets. replaceAll changes them all.',
       fix: prog`
 const day = "2026-03-14";
-console.log(day.replaceAll("-", "/"));
+const text =
+  day.replaceAll("-", "/");
+console.log(text);
 `,
       out: '2026/03/14\n',
     },

@@ -129,7 +129,8 @@ console.log(o.get());
     borrow: {
       code: prog`
 const map = Array.prototype.map;
-console.log(map.call("ab", (c) => c + c));
+const twice = (c) => c + c;
+console.log(map.call("ab", twice));
 `,
       out: "[ 'aa', 'bb' ]\n",
     },
@@ -176,7 +177,9 @@ const cart = {
   items: [],
   add(x) { this.items.push(x); },
 };
-["tea", "milk"].forEach((x) => cart.add(x));
+["tea", "milk"].forEach(
+  (x) => cart.add(x),
+);
 console.log(cart.items.length);
 `,
       out: '2\n',
@@ -186,12 +189,14 @@ console.log(cart.items.length);
 const scale = {
   factor: 3,
   all(xs) {
-    return xs.map(function (x) { return x * this.factor; });
+    return xs.map(function (x) {
+      return x * this.factor;
+    });
   },
 };
 console.log(scale.all([1, 2]));
 `,
-      line: 4,
+      line: [4, 5],
       kind: 'wrong',
       shows: '[ NaN, NaN ]\n',
       why: 'The inner function is called by map, without a dot. It has a this of its own, and there is no factor in it.',
@@ -199,7 +204,9 @@ console.log(scale.all([1, 2]));
 const scale = {
   factor: 3,
   all(xs) {
-    return xs.map((x) => x * this.factor);
+    return xs.map((x) => {
+      return x * this.factor;
+    });
   },
 };
 console.log(scale.all([1, 2]));
@@ -208,17 +215,23 @@ console.log(scale.all([1, 2]));
     },
     unused: {
       code: prog`
-const box = { n: 5, show() { console.log(this.n); } };
+const box = {
+  n: 5,
+  show() { console.log(this.n); },
+};
 const f = box.show;
 f.bind(box);
 f();
 `,
-      line: [3, 4],
+      line: [6, 7],
       kind: 'wrong',
       shows: 'undefined\n',
       why: 'bind does not change f. It gives a new function, and here nobody keeps it.',
       fix: prog`
-const box = { n: 5, show() { console.log(this.n); } };
+const box = {
+  n: 5,
+  show() { console.log(this.n); },
+};
 const f = box.show;
 const g = f.bind(box);
 g();

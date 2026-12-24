@@ -111,24 +111,29 @@ for (const k of ["b", "2", "1"]) {
   obj[k] = true;
   map.set(k, true);
 }
-console.log(Object.keys(obj).join(" "), "|", [...map.keys()].join(" "));
+const a = Object.keys(obj);
+const b = [...map.keys()];
+console.log(a.join(" "));
+console.log(b.join(" "));
 `,
-      out: '1 2 b | b 2 1\n',
+      out: '1 2 b\nb 2 1\n',
     },
     nan: {
       code: prog`
 const s = new Set([NaN, [1]]);
-console.log(s.has(NaN), s.has([1]));
+console.log(s.has(NaN));
+console.log(s.has([1]));
 `,
-      out: 'true false\n',
+      out: 'true\nfalse\n',
     },
     'only-one': {
       code: prog`
 const a = new Set([1, 2, 3]);
 const b = new Set([1, 2]);
-console.log(a.difference(b).size, b.difference(a).size);
+console.log(a.difference(b).size);
+console.log(b.difference(a).size);
 `,
-      out: '1 0\n',
+      out: '1\n0\n',
     },
     private: {
       code: prog`
@@ -136,15 +141,17 @@ const visits = new WeakMap();
 const user = { name: "Asha" };
 
 function visit(u) {
-  visits.set(u, (visits.get(u) ?? 0) + 1);
+  const n = visits.get(u) ?? 0;
+  visits.set(u, n + 1);
 }
 
 visit(user);
 visit(user);
 visit(user);
-console.log(user, visits.get(user));
+console.log(user);
+console.log(visits.get(user));
 `,
-      out: "{ name: 'Asha' } 3\n",
+      out: "{ name: 'Asha' }\n3\n",
     },
   },
   breaks: {
@@ -178,7 +185,11 @@ if (known.has(word)) {
 const seen = new Set();
 seen.add([2, 5]);
 const now = [2, 5];
-console.log(seen.has(now) ? "seen" : "new");
+if (seen.has(now)) {
+  console.log("seen");
+} else {
+  console.log("new");
+}
 `,
       line: [2, 4],
       kind: 'wrong',
@@ -188,15 +199,19 @@ console.log(seen.has(now) ? "seen" : "new");
 const seen = new Set();
 seen.add([2, 5].join());
 const now = [2, 5];
-console.log(seen.has(now.join()) ? "seen" : "new");
+if (seen.has(now.join())) {
+  console.log("seen");
+} else {
+  console.log("new");
+}
 `,
       out: 'seen\n',
     },
     'array-set': {
       code: prog`
-const chess = new Set(["om", "ila"]);
-const cricket = ["ila", "dev"];
-const both = chess.intersection(cricket);
+const a = new Set(["om", "ila"]);
+const b = ["ila", "dev"];
+const both = a.intersection(b);
 console.log(both.size);
 `,
       line: [2, 3],
@@ -205,9 +220,9 @@ console.log(both.size);
       match: 'TypeError',
       why: 'The right side must be a set as well. An array has no size, and that is what the message is about.',
       fix: prog`
-const chess = new Set(["om", "ila"]);
-const cricket = new Set(["ila", "dev"]);
-const both = chess.intersection(cricket);
+const a = new Set(["om", "ila"]);
+const b = new Set(["ila", "dev"]);
+const both = a.intersection(b);
 console.log(both.size);
 `,
       out: '1\n',

@@ -109,7 +109,9 @@ Promise.{=how}([           // @how
     'at-once': {
       code: prog`
 console.log("1");
-new Promise(() => console.log("2"));
+new Promise(() => {
+  console.log("2");
+});
 console.log("3");
 `,
       out: '1\n2\n3\n',
@@ -133,8 +135,9 @@ Promise.reject(new Error("no"))
     },
     mixed: {
       code: prog`
-Promise.all([1, Promise.resolve(2)])
-  .then((list) => console.log(list));
+const two = Promise.resolve(2);
+Promise.all([1, two])
+  .then((all) => console.log(all));
 `,
       out: '[ 1, 2 ]\n',
     },
@@ -246,7 +249,9 @@ main();
       fix: prog`
 const double = async (x) => x * 2;
 async function main() {
-  const list = await Promise.all([1, 2].map(double));
+  const list = await Promise.all(
+    [1, 2].map(double),
+  );
   console.log(list);
 }
 main();

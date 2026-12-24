@@ -103,7 +103,8 @@ console.log(               // @after
   labs: {
     'dot-or-bracket': {
       code: prog`
-const user = { name: "Om", key: "k7" };
+const user =
+  { name: "Om", key: "k7" };
 const key = "name";
 console.log(user.key, user[key]);
 `,
@@ -131,7 +132,8 @@ console.log(circle.d);
     },
     frozen: {
       code: prog`
-const a = Object.freeze({ n: 1, box: { k: 1 } });
+const a = { n: 1, box: { k: 1 } };
+Object.freeze(a);
 a.n = 5;
 a.box.k = 5;
 console.log(a.n, a.box.k);
@@ -143,19 +145,23 @@ console.log(a.n, a.box.k);
     count: {
       code: prog`
 const count = {};
-for (const word of ["tea", "milk", "tea"]) {
-  count.word = (count[word] ?? 0) + 1;
+const words = ["tea", "milk", "tea"];
+for (const word of words) {
+  const n = count[word] ?? 0;
+  count.word = n + 1;
 }
 console.log(count);
 `,
-      line: 3,
+      line: 5,
       kind: 'wrong',
       shows: '{ word: 1 }\n',
       why: 'After the dot stands a name, not a variable. So there is one field, called word. Square brackets look the variable up.',
       fix: prog`
 const count = {};
-for (const word of ["tea", "milk", "tea"]) {
-  count[word] = (count[word] ?? 0) + 1;
+const words = ["tea", "milk", "tea"];
+for (const word of words) {
+  const n = count[word] ?? 0;
+  count[word] = n + 1;
 }
 console.log(count);
 `,
@@ -164,15 +170,19 @@ console.log(count);
     includes: {
       code: prog`
 const cart = [{ id: 1 }, { id: 2 }];
-console.log(cart.includes({ id: 2 }));
+const item = { id: 2 };
+console.log(cart.includes(item));
 `,
-      line: 2,
+      line: 3,
       kind: 'wrong',
       shows: 'false\n',
       why: '{ id: 2 } in this line makes a new object, and includes compares with ===. Ask for the id instead.',
       fix: prog`
 const cart = [{ id: 1 }, { id: 2 }];
-console.log(cart.some((item) => item.id === 2));
+const item = { id: 2 };
+const found =
+  cart.some((x) => x.id === item.id);
+console.log(found);
 `,
       out: 'true\n',
     },
@@ -181,12 +191,13 @@ console.log(cart.some((item) => item.id === 2));
 const cart = {
   prices: [20, 30],
   total() {
-    return this.prices[0] + this.prices[1];
+    const [a, b] = this.prices;
+    return a + b;
   },
 };
 console.log(cart.total);
 `,
-      line: 7,
+      line: 8,
       kind: 'wrong',
       shows: '[Function: total]\n',
       why: 'total is a method. Without round brackets you get the function itself, and it does not run.',
@@ -194,7 +205,8 @@ console.log(cart.total);
 const cart = {
   prices: [20, 30],
   total() {
-    return this.prices[0] + this.prices[1];
+    const [a, b] = this.prices;
+    return a + b;
   },
 };
 console.log(cart.total());
@@ -203,22 +215,23 @@ console.log(cart.total());
     },
     walk: {
       code: prog`
-const prices = { tea: 10, cake: 40 };
+const cost = { tea: 10, cake: 40 };
 let sum = 0;
-for (const p of prices) {
+for (const p of cost) {
   sum += p;
 }
 console.log(sum);
 `,
       line: 3,
       kind: 'compile',
-      shows: 'TypeError: prices is not iterable',
-      match: 'TypeError: prices is not iterable',
+      shows: 'TypeError: cost is not iterable',
+      match: 'TypeError: cost is not iterable',
       why: 'for…of walks over lists, and a plain object is none. Object.values makes a list of its values.',
       fix: prog`
-const prices = { tea: 10, cake: 40 };
+const cost = { tea: 10, cake: 40 };
 let sum = 0;
-for (const p of Object.values(prices)) {
+const all = Object.values(cost);
+for (const p of all) {
   sum += p;
 }
 console.log(sum);

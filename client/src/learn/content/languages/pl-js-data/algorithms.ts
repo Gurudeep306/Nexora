@@ -111,7 +111,6 @@ export const walk: Algorithm = {
   run: (inp) => {
     const s = typed(inp.s, /^[A-Za-z0-9 ]{1,9}$/, 'Type up to 9 letters, digits and spaces.')
     const hit = s.match(/\d+/)
-    const digit = (c: string) => c >= '0' && c <= '9'
     return trace((t) => {
       const A = t.array('a', [...s].map((c) => (c === ' ' ? '␣' : c)), { label: 'text', dense: true })
       t.step('start', 'The pattern asks for digits. The search begins at place 0.')

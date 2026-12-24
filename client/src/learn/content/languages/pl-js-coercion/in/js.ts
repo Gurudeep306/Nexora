@@ -93,13 +93,21 @@ console.log("6" / "2", "6" + "2");
     },
     chain: {
       code: prog`
-console.log("" == 0, "0" == 0, "" == "0");
+console.log(
+  "" == 0,
+  "0" == 0,
+  "" == "0",
+);
 `,
       out: 'true true false\n',
     },
     boolean: {
       code: prog`
-console.log(Boolean("0"), Boolean([]), Boolean(""));
+console.log(
+  Boolean("0"),
+  Boolean([]),
+  Boolean(""),
+);
 `,
       out: 'true true false\n',
     },
@@ -114,16 +122,18 @@ console.log([1, 2] + [3]);
     sum: {
       code: prog`
 const line = "3 4";
-const [a, b] = line.split(" ");
+const parts = line.split(" ");
+const [a, b] = parts;
 console.log(a + b);
 `,
-      line: 2,
+      line: [3, 4],
       kind: 'wrong',
       shows: '34\n',
       why: 'split gives texts, and + glues them. Turn both parts into numbers as soon as they come in.',
       fix: prog`
 const line = "3 4";
-const [a, b] = line.split(" ").map(Number);
+const parts = line.split(" ");
+const [a, b] = parts.map(Number);
 console.log(a + b);
 `,
       out: '7\n',
@@ -153,8 +163,8 @@ if (Number(answer) === 3) {
     },
     volume: {
       code: prog`
-const settings = { volume: 0 };
-const volume = settings.volume || 50;
+const saved = { volume: 0 };
+const volume = saved.volume || 50;
 console.log(volume);
 `,
       line: 2,
@@ -162,8 +172,8 @@ console.log(volume);
       shows: '50\n',
       why: '0 counts as false, so || takes the 50. But somebody has chosen the 0. ?? jumps in only for null and undefined.',
       fix: prog`
-const settings = { volume: 0 };
-const volume = settings.volume ?? 50;
+const saved = { volume: 0 };
+const volume = saved.volume ?? 50;
 console.log(volume);
 `,
       out: '0\n',
@@ -179,7 +189,8 @@ console.log("Cart: " + cart);
       why: '+ needs a text, and this is all a plain object says about itself. JSON.stringify shows what is in it.',
       fix: prog`
 const cart = { tea: 2 };
-console.log("Cart: " + JSON.stringify(cart));
+const text = JSON.stringify(cart);
+console.log("Cart: " + text);
 `,
       out: 'Cart: {"tea":2}\n',
     },

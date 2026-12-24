@@ -122,14 +122,17 @@ class Cart {
 const a = new Cart();
 const b = new Cart();
 a.items.push("tea");
-console.log(a.items.length, b.items.length);
+console.log(a.items.length);
+console.log(b.items.length);
 `,
-      out: '1 0\n',
+      out: '1\n0\n',
     },
     'no-constructor': {
       code: prog`
 class Animal {
-  constructor(name) { this.name = name; }
+  constructor(name) {
+    this.name = name;
+  }
 }
 class Dog extends Animal {
   legs = 4;
@@ -143,7 +146,9 @@ console.log(d.name, d.legs);
     'from-above': {
       code: prog`
 class Animal {
-  hi() { return "I am " + this.kind(); }
+  hi() {
+    return "I am " + this.kind();
+  }
   kind() { return "an animal"; }
 }
 class Dog extends Animal {
@@ -195,7 +200,9 @@ console.log(new Dog("Rex").name);
     'this-first': {
       code: prog`
 class Animal {
-  constructor(name) { this.name = name; }
+  constructor(name) {
+    this.name = name;
+  }
 }
 class Dog extends Animal {
   constructor(name) {
@@ -206,14 +213,16 @@ class Dog extends Animal {
 const d = new Dog("Rex");
 console.log(d.name, d.legs);
 `,
-      line: [6, 7],
+      line: [8, 9],
       kind: 'compile',
       shows: "ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor",
       match: "ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor",
       why: 'super() makes the object. Before that call there is no this. Swap the two lines.',
       fix: prog`
 class Animal {
-  constructor(name) { this.name = name; }
+  constructor(name) {
+    this.name = name;
+  }
 }
 class Dog extends Animal {
   constructor(name) {
@@ -232,11 +241,13 @@ class Animal {
   hi() { return "Hi"; }
 }
 class Dog extends Animal {
-  hi() { return this.hi() + ", wuff"; }
+  hi() {
+    return this.hi() + ", wuff";
+  }
 }
 console.log(new Dog().hi());
 `,
-      line: 5,
+      line: 6,
       kind: 'compile',
       shows: 'RangeError: Maximum call stack size exceeded',
       match: 'RangeError: Maximum call stack size exceeded',
@@ -246,7 +257,9 @@ class Animal {
   hi() { return "Hi"; }
 }
 class Dog extends Animal {
-  hi() { return super.hi() + ", wuff"; }
+  hi() {
+    return super.hi() + ", wuff";
+  }
 }
 console.log(new Dog().hi());
 `,

@@ -91,7 +91,7 @@ export const questions: Question[] = [
     id: 'jsel-si-err', topic: T, page: 'side', kind: 'fill', difficulty: 'easy',
     title: 'Error first',
     prompt: 'The file may be missing. Complete the check.',
-    code: 'fs.readFile(path, "utf8", (err, text) => {\n  if ([[0]]) {\n    console.log("no file");\n    return;\n  }\n  console.log(text);\n});',
+    code: 'fs.readFile(path, (err, text) => {\n  if ([[0]]) {\n    console.log("no file");\n    return;\n  }\n  console.log(text);\n});',
     lang: 'js',
     blanks: [['err', 'err !== null', 'err != null']],
     explain: 'In Node, the first argument of a callback is the error, or null.',

@@ -88,26 +88,29 @@ console.log("go");         // @go
   labs: {
     'two-timers': {
       code: prog`
-setTimeout(() => console.log("a"), 40);
-setTimeout(() => console.log("b"), 10);
-console.log("c");
+const say = (x) => console.log(x);
+setTimeout(() => say("a"), 40);
+setTimeout(() => say("b"), 10);
+say("c");
 `,
       out: 'c\nb\na\n',
     },
     'one-more': {
       code: prog`
-setTimeout(() => console.log("T"));
+const say = (x) => console.log(x);
+setTimeout(() => say("T"));
 queueMicrotask(() => {
-  console.log("1");
-  queueMicrotask(() => console.log("2"));
+  say("1");
+  queueMicrotask(() => say("2"));
 });
 `,
       out: '1\n2\nT\n',
     },
     'both-late': {
       code: prog`
-setTimeout(() => console.log("a"), 20);
-setTimeout(() => console.log("b"), 5);
+const say = (x) => console.log(x);
+setTimeout(() => say("a"), 20);
+setTimeout(() => say("b"), 5);
 const end = Date.now() + 60;
 while (Date.now() < end) {}
 `,
@@ -150,18 +153,20 @@ setTimeout(() => {
     'still-empty': {
       code: prog`
 const list = [];
-Promise.resolve("tea").then((x) => {
+const p = Promise.resolve("tea");
+p.then((x) => {
   list.push(x);
 });
 console.log(list.length);
 `,
-      line: 5,
+      line: 6,
       kind: 'wrong',
       shows: '0\n',
       why: 'The promise is ready, but its function still has to stand in the queue until the program has ended.',
       fix: prog`
 const list = [];
-Promise.resolve("tea").then((x) => {
+const p = Promise.resolve("tea");
+p.then((x) => {
   list.push(x);
   console.log(list.length);
 });
@@ -193,19 +198,22 @@ setTimeout(() => {
     'no-file': {
       code: prog`
 const fs = require("fs");
-fs.readFile("nothing.txt", "utf8", (err, text) => {
+const path = "nothing.txt";
+fs.readFile(path, (err, text) => {
   console.log(text.length);
 });
 `,
-      line: 3,
+      line: 4,
       kind: 'compile',
       shows: "TypeError: Cannot read properties of undefined (reading 'length')",
       match: "TypeError: Cannot read properties of undefined (reading 'length')",
       why: 'There is no such file, so err is set and text is undefined. Look at err before you touch the data.',
       fix: prog`
 const fs = require("fs");
-fs.readFile("nothing.txt", "utf8", (err, text) => {
-  console.log(err ? "no file" : text.length);
+const path = "nothing.txt";
+fs.readFile(path, (err, text) => {
+  if (err) console.log("no file");
+  else console.log(text.length);
 });
 `,
       out: 'no file\n',

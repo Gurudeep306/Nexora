@@ -68,7 +68,7 @@ while (p) {
       ['b.list = [...b.list, 5]', 'b gets a list of its own'],
       ';',
     ],
-    constructor: [
+    'with-new': [
       'function ',
       ['Cup(size)', 'capital letter: to be called with new'],
       ' {\n  ',
@@ -126,16 +126,18 @@ Cup.prototype.full = function () {
 
 const a = new Cup(200);
 const b = new Cup(300);
-console.log(Object.keys(a), a.full === b.full);
+console.log(Object.keys(a));
+console.log(a.full === b.full);
 `,
-      out: "[ 'size' ] true\n",
+      out: "[ 'size' ]\ntrue\n",
     },
     instance: {
       code: prog`
 const e = new TypeError("no");
-console.log(e instanceof Error, e instanceof Object);
+console.log(e instanceof Error);
+console.log(e instanceof Object);
 `,
-      out: 'true true\n',
+      out: 'true\ntrue\n',
     },
   },
   breaks: {
@@ -156,7 +158,8 @@ for (const key in tea) {
 const drink = { size: "small" };
 const tea = Object.create(drink);
 tea.name = "chai";
-for (const key of Object.keys(tea)) {
+const own = Object.keys(tea);
+for (const key of own) {
   console.log(key);
 }
 `,
@@ -178,7 +181,8 @@ console.log(om.items.length);
 const cart = { items: [] };
 const asha = Object.create(cart);
 const om = Object.create(cart);
-asha.items = [...asha.items, "tea"];
+const old = asha.items;
+asha.items = [...old, "tea"];
 console.log(om.items.length);
 `,
       out: '0\n',
@@ -210,7 +214,8 @@ console.log(c.size);
     words: {
       code: prog`
 const count = {};
-for (const w of ["tea", "constructor"]) {
+const words = ["tea", "constructor"];
+for (const w of words) {
   count[w] = (count[w] ?? 0) + 1;
 }
 console.log(count["constructor"]);
@@ -221,7 +226,8 @@ console.log(count["constructor"]);
       why: 'count looks empty, but Object.prototype behind it has a field constructor. That one is found, and 1 is glued on.',
       fix: prog`
 const count = Object.create(null);
-for (const w of ["tea", "constructor"]) {
+const words = ["tea", "constructor"];
+for (const w of words) {
   count[w] = (count[w] ?? 0) + 1;
 }
 console.log(count["constructor"]);

@@ -125,7 +125,11 @@ console.log(n, count.n);
     join: {
       code: prog`
 const path = require("node:path");
-console.log(path.posix.join("/shop/src", "../data/a.json"));
+const full = path.posix.join(
+  "/shop/src",
+  "../data/a.json",
+);
+console.log(full);
 `,
       out: '/shop/data/a.json\n',
     },
@@ -139,7 +143,9 @@ console.log(a === b);
     },
     'then-loaded': {
       code: prog`
-import("node:path").then(() => console.log("ready"));
+import("node:path").then(
+  () => console.log("ready"),
+);
 console.log("go on");
 `,
       out: 'go on\nready\n',
@@ -148,8 +154,9 @@ console.log("go on");
   breaks: {
     exact: {
       code: prog`
-const { baseName } = require("node:path");
-console.log(baseName("/home/om/tea.txt"));
+const { baseName } =
+  require("node:path");
+console.log(baseName("/om/tea.txt"));
 `,
       line: 1,
       kind: 'compile',
@@ -157,15 +164,17 @@ console.log(baseName("/home/om/tea.txt"));
       match: 'TypeError: baseName is not a function',
       why: 'It is called basename. With require, a wrong name is simply undefined, until you call it. An import would have refused it at once.',
       fix: prog`
-const { basename } = require("node:path");
-console.log(basename("/home/om/tea.txt"));
+const { basename } =
+  require("node:path");
+console.log(basename("/om/tea.txt"));
 `,
       out: 'tea.txt\n',
     },
     'own-folder': {
       code: prog`
 const path = require("./path");
-console.log(path.basename("/x/a.txt"));
+const name = path.basename("/x/a.txt");
+console.log(name);
 `,
       line: 1,
       kind: 'compile',
@@ -174,7 +183,8 @@ console.log(path.basename("/x/a.txt"));
       why: './ says: a file of mine, beside this one. There is none. path is built into Node, so write node:path.',
       fix: prog`
 const path = require("node:path");
-console.log(path.basename("/x/a.txt"));
+const name = path.basename("/x/a.txt");
+console.log(name);
 `,
       out: 'a.txt\n',
     },
@@ -200,19 +210,21 @@ console.log(module.exports);
     'not-yet': {
       code: prog`
 async function main() {
-  const { join } = import("node:path");
+  const { join } =
+    import("node:path");
   console.log(join("a", "b"));
 }
 main();
 `,
-      line: 2,
+      line: 3,
       kind: 'compile',
       shows: 'TypeError: join is not a function',
       match: 'TypeError: join is not a function',
       why: 'import() gives a promise, and a promise has no join. Await it to get the exports.',
       fix: prog`
 async function main() {
-  const { join } = await import("node:path");
+  const { join } =
+    await import("node:path");
   console.log(join("a", "b"));
 }
 main();
