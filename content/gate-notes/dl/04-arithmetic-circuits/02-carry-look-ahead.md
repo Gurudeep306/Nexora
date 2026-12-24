@@ -18,22 +18,36 @@ sources:
 updated: "2026-10-19"
 ---
 
-The ripple-carry adder of [Lesson 1](lesson:adders-ripple-carry) is small and simple, and slow:
-its carry walks through the stages one at a time, so a 64-bit addition waits for 129 gate delays.
+The four clerks are back. This time nobody passes a chit. Each clerk looks at the own two digits and
+calls out one word: **make** (I will send a carry), **pass** (I will send one if I get one) or **stop**
+(I never will).
 
-A **carry look-ahead adder** (CLA) refuses to wait. It notices that every carry is a Boolean
-function of the input bits alone, so it can be computed **directly**, in a fixed number of gate
-levels, without waiting for the carry below.
+Everybody hears every call. Now the clerk on the far left knows at once whether a carry
+is coming.
 
-The trick is to describe each bit position by two signals, **generate** and **propagate**, and
-then expand the carry recurrence.
+:::why{#why-cla title="Why carry look-ahead exists" depth="quick"}
+- **The problem:** The ripple adder of [Lesson 1](lesson:adders-ripple-carry) is small and simple, but a 64-bit addition waits for 129 gate delays.
+- **The obvious way:** Use faster gates.
+- **Where it hurts:** Gates twice as fast still leave a wait that grows with every extra bit. The trouble is the **queue**, not the clerks.
+- **The idea:** A carry depends only on the input bits, and all of them are there from the start. So let each column announce what it will do, and work out every carry directly from the announcements.
+:::
 
-This lesson builds the 4-bit CLA, counts its gates, delay and fan-in exactly as GATE asks,
-discovers why "constant time" is a lie once gates have a fan-in limit, and fixes it with a
-**tree** of look-ahead units whose delay grows only like $\log n$.
+:::viz{#world-announce spec="world-everyone-announces-first" mode="animate" depth="standard"}
+:::
 
-It ends with the hybrid designs real chips use (carry-select, carry-skip, rippled CLA blocks) and
-the opposite extreme, the bit-serial adder.
+:::terms{#terms-cla depth="quick"}
+- **Generate ($g$):** both bits are 1, so the column makes a carry whatever happens on its right.
+- **Propagate ($p$):** exactly one bit is 1, so the column passes on any carry it receives.
+- **Look-ahead unit:** the block that turns all the $g$ and $p$ signals into carries at once.
+- **Fan-in:** how many inputs one gate has. It is how many voices one clerk can listen to.
+- **Block:** a few columns treated as one, with a $G$ and a $P$ of its own.
+:::
+
+By the end of this lesson you can:
+
+- write any carry as a formula in $g$ and $p$, and count the unit's gates, delay and fan-in;
+- explain why "constant time" stops being true for wide numbers, and how a **tree** of units brings the delay to about $\log n$;
+- compare the designs in between: carry-select, carry-skip, rippled blocks and the bit-serial adder.
 
 ## Where this fits
 
@@ -134,6 +148,13 @@ precisely because its sum formula needs it.
 :::note{#recap-gp title="Recap" depth="quick"}
 $g_i = a_ib_i$ (make), $p_i = a_i \oplus b_i$ (pass), $c_{i+1} = g_i + p_ic_i$, $s_i = p_i \oplus c_i$. For carries
 alone, $p_i$ may be $a_i + b_i$.
+:::
+
+:::world{#world-cla depth="quick"}
+- **Processors:** the adder is used in almost every instruction, so its delay helps to decide the clock speed. Real ones use trees that grew out of this idea.
+- **The 74182 chip:** four 4-bit arithmetic chips and one look-ahead chip gave the minicomputers of the 1970s a fast 16-bit adder. You will meet the pair below.
+- **FPGAs:** they take the other road. They keep the ripple, but give it special very fast carry wires from one cell to the next.
+- **When not to use it:** a slow device that must be tiny or run on little power is better with a ripple or a bit-serial adder. Speed there buys nothing.
 :::
 
 ## Unrolling the recurrence
@@ -658,9 +679,11 @@ whether the guest is vegetarian: wasteful, but the guest never waits.
 :::definition{#carry-select term="Carry-select adder" depth="standard"}
 Split $n$ bits into blocks. The lowest block is an ordinary adder.
 
-Every higher block has **two** adders, one with carry in 0 and one with carry in 1, and a row of
-2:1 multiplexers (one per sum bit plus one for the block's carry out) that picks the correct
-result using the carry out of the block below ([Chapter 5, Lesson 2](lesson:multiplexers) builds
+Every higher block has **two** adders, one with carry in 0 and one with carry in 1. A row of 2:1
+multiplexers, one per sum bit plus one for the block's carry out, then picks the correct result. It
+is steered by the carry out of the block below.
+
+([Chapter 5, Lesson 2](lesson:multiplexers) builds
 the 2:1 MUX; here it is a 2-level AND-OR switch $Y = \bar s\,d_0 + s\,d_1$, assuming the
 complement of the select is available at the same time).
 
@@ -913,10 +936,13 @@ $0010\,0011$.
 ## Try it
 
 On the lab's **Delay vs width** tab, the table shows the worst-case delays of the three designs
-for 4 to 64 bits, measured on the same netlists: the ripple column doubles with $n$ ($2n + 1$);
-the carry-select column (fixed 4-bit blocks) still grows linearly, 2 units per extra block, so
-its steps double (9, 11, 15, 23, 39); the look-ahead column grows only by a few units per
-doubling (4, 7, 8, 11, 12), about 4 each time $n$ is multiplied by 4, which is $\Theta(\log n)$.
+for 4 to 64 bits, measured on the same circuits:
+
+- **Ripple** doubles whenever $n$ doubles ($2n + 1$).
+- **Carry-select** (fixed 4-bit blocks) still grows linearly, 2 units per extra block. So its steps
+  double: 9, 11, 15, 23, 39.
+- **Look-ahead** grows only by a few units per doubling: 4, 7, 8, 11, 12. That is about 4 each time
+  $n$ is multiplied by 4, which is $\Theta(\log n)$.
 
 On the **Race** tab, try 16 bits with $A = 1$, $B = -1$; its gate counters include the subtract
 XOR row and the two flag gates (18 more gates than the bare adders).

@@ -1,0 +1,624 @@
+{
+ "version": 1,
+ "title": "One clerk for each column",
+ "width": 640,
+ "height": 284,
+ "narrow": {
+  "width": 360,
+  "height": 284
+ },
+ "intro": "Four clerks sit in a row to add 0111 and 0001. Each looks after one column, and works only on that column.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four clerks add 7 + 1, one column each",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Four clerks add 7 + 1",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "a0",
+   "type": "box",
+   "x": 466,
+   "y": 72,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 466,
+   "y": 108,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 466,
+   "y": 176,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "a1",
+   "type": "box",
+   "x": 338,
+   "y": 72,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 338,
+   "y": 108,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 338,
+   "y": 176,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "a2",
+   "type": "box",
+   "x": 210,
+   "y": 72,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 210,
+   "y": 108,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 210,
+   "y": 176,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "a3",
+   "type": "box",
+   "x": 82,
+   "y": 72,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 82,
+   "y": 108,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 82,
+   "y": 176,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "w0",
+   "type": "text",
+   "x": 513.0,
+   "y": 54,
+   "text": "ones",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 293.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "w1",
+   "type": "text",
+   "x": 385.0,
+   "y": 54,
+   "text": "twos",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 217.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "w2",
+   "type": "text",
+   "x": 257.0,
+   "y": 54,
+   "text": "fours",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 141.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "w3",
+   "type": "text",
+   "x": 129.0,
+   "y": 54,
+   "text": "eights",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 65.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 370.0,
+   "y": 144,
+   "w": 30,
+   "h": 28,
+   "mono": true,
+   "hidden": true,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 202.0
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 242.0,
+   "y": 144,
+   "w": 30,
+   "h": 28,
+   "mono": true,
+   "hidden": true,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 126.0
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 114.0,
+   "y": 144,
+   "w": 30,
+   "h": 28,
+   "mono": true,
+   "hidden": true,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 50.0
+   }
+  },
+  {
+   "id": "clock",
+   "type": "text",
+   "x": 320,
+   "y": 236,
+   "text": "turn 0",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 266,
+   "text": "Each clerk may write one digit and pass one chit",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The ones clerk has 1 + 1 = 10. The clerk writes 0 and passes a chit “carry 1” to the left.",
+   "patches": [
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 1"
+     }
+    },
+    {
+     "id": "s0",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "hidden": false,
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 + 1 = 10: write 0, carry 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only now can the twos clerk start: 1 + 0, and the chit, is 10 again. Write 0, pass a chit.",
+   "patches": [
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 2"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "hidden": false,
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 + 0 + the chit = 10: write 0, carry 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The fours clerk was ready from the start, but had to wait for the chit. 1 + 0 + 1 is 10 once more.",
+   "patches": [
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 3"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "hidden": false,
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 + 0 + the chit = 10: write 0, carry 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The eights clerk gets the chit last: 0 + 0 + 1 = 1. The answer is 1000, which is 8.",
+   "patches": [
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 4"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0 + 0 + the chit = 01: write 1, carry 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every clerk does the same small job, so one circuit copied four times will do. The price is the waiting line.",
+   "patches": [
+    {
+     "id": "a3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "clock",
+     "set": {
+      "text": "4 columns, 4 turns"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "64 columns would need 64 turns",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

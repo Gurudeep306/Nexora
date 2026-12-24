@@ -1,0 +1,589 @@
+{
+ "version": 1,
+ "title": "Announce first, then add together",
+ "width": 640,
+ "height": 296,
+ "narrow": {
+  "width": 360,
+  "height": 296
+ },
+ "intro": "The four clerks add 1011 and 0110. This time each one first calls out what the own column will do with a carry.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The same clerks, but nobody waits for a chit: 11 + 6",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Nobody waits: 11 + 6",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "a0",
+   "type": "box",
+   "x": 466,
+   "y": 60,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 466,
+   "y": 96,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "s0",
+   "type": "box",
+   "x": 466,
+   "y": 164,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 266,
+    "w": 54
+   }
+  },
+  {
+   "id": "a1",
+   "type": "box",
+   "x": 338,
+   "y": 60,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 338,
+   "y": 96,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "s1",
+   "type": "box",
+   "x": 338,
+   "y": 164,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 190,
+    "w": 54
+   }
+  },
+  {
+   "id": "a2",
+   "type": "box",
+   "x": 210,
+   "y": 60,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 210,
+   "y": 96,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "s2",
+   "type": "box",
+   "x": 210,
+   "y": 164,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 114,
+    "w": 54
+   }
+  },
+  {
+   "id": "a3",
+   "type": "box",
+   "x": 82,
+   "y": 60,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 82,
+   "y": 96,
+   "w": 94,
+   "h": 32,
+   "mono": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "s3",
+   "type": "box",
+   "x": 82,
+   "y": 164,
+   "w": 94,
+   "h": 34,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 38,
+    "w": 54
+   }
+  },
+  {
+   "id": "p0",
+   "type": "text",
+   "x": 513.0,
+   "y": 146,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 293.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "x": 385.0,
+   "y": 146,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 217.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "x": 257.0,
+   "y": 146,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 141.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "p3",
+   "type": "text",
+   "x": 129.0,
+   "y": 146,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 65.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c0",
+   "type": "text",
+   "x": 513.0,
+   "y": 218,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 293.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 385.0,
+   "y": 218,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 217.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 257.0,
+   "y": 218,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 141.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "c3",
+   "type": "text",
+   "x": 129.0,
+   "y": 218,
+   "text": "",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 65.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "clock",
+   "type": "text",
+   "x": 320,
+   "y": 248,
+   "text": "turn 0",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 278,
+   "text": "Who will send a carry to the left?",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Every clerk looks at the own two bits and calls out at once: 1 and 1 “make” a carry, 1 and 0 “pass” one on.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "text": "pass",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "text": "make",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "text": "pass",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "text": "pass",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 1"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two 0s would call “stop”"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The eights clerk hears it all: the twos make a carry, and the fours pass it. So a carry is coming, no chit needed.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "text": "carry 1",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 2"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "make, then pass: it reaches the eights"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In the same turn every other clerk works out the own carry too, from the same calls.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "text": "carry 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "text": "carry 0",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "text": "carry 1",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "text": "carry 1",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "All four carries, at the same time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Everyone adds and writes, together. The last carry leaves on the left, so the answer is 1 0001, which is 17.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "clock",
+     "set": {
+      "text": "turn 3"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "11 + 6 = 17",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three turns, and it stays three as long as everyone can hear everyone. In a big hall that gets hard.",
+   "patches": [
+    {
+     "id": "clock",
+     "set": {
+      "text": "3 turns, not one per column"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The limit is how many can be heard at once",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

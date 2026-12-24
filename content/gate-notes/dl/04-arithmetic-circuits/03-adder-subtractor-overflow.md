@@ -18,21 +18,37 @@ sources:
 updated: "2026-10-19"
 ---
 
-A processor does not keep a separate subtractor next to its adder. It subtracts **with the
-adder**, using the rule from [Chapter 1, Lesson 9](lesson:code-arithmetic#radix-sub):
-$A - B = A + \bar B + 1$ in two's complement.
+A small machine can add two numbers. You now want it to **subtract** as well: to give change, to compare
+two prices, to count down. Must you build a second machine? It turns out that a switch on four wires is
+enough.
 
-All the hardware needs is a way to invert $B$ on demand and to inject the "+1", and both come
-almost free: a row of XOR gates and the adder's own carry in.
+Then a second surprise. You ask for 6 + 3, and the machine proudly shows −7. Nothing is broken. So who
+tells you that this answer is not to be trusted?
 
-This lesson builds that **adder–subtractor**, reads off exactly which operations its control
-lines can produce (GATE 2003), and adds the **flag logic** every ALU has: carry, overflow,
-negative and zero, including the overflow detector built from the last two carries.
+:::why{#why-addsub title="Why one adder does both jobs" depth="quick"}
+- **The problem:** A processor needs $A + B$ and $A - B$, and it must know when an answer does not fit.
+- **The obvious way:** Build an adder and a subtractor side by side, and choose one result.
+- **Where it hurts:** That doubles the hardware, and only one half works at a time. It still says nothing about answers that are too big.
+- **The idea:** Chapter 1 showed that $A - B = A + \bar B + 1$. So flip $B$ on demand, and put the "+1" into the carry input, which was free anyway. For the warning, compare the last two carries.
+:::
 
-Then it builds the **BCD adder circuit**, a binary adder with a correction detector and a second
-adder, and finishes with adders used as **code converters** (GATE 1996). The number-level rules
-(why $\bar B + 1$ negates, why overflow is $c_n \ne c_{n-1}$, why BCD adds 6) are proved in
-Chapter 1; here we turn them into gates.
+:::viz{#world-switch spec="world-one-machine-two-jobs" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-addsub depth="quick"}
+- **Controlled inverter:** an XOR gate used as a switch. With 0 it lets a bit through, with 1 it flips it.
+- **Control line:** a wire that says **what** to do. It carries no data.
+- **Overflow (V):** the signed answer does not fit, so its sign is wrong.
+- **Flags:** four single bits kept after each operation: carry, overflow, negative and zero.
+- **ALU:** the adder–subtractor with AND, OR and XOR beside it, and a selector for the result.
+- **BCD:** decimal digits stored in 4 bits each, as in Chapter 1.
+:::
+
+By the end of this lesson you can:
+
+- draw the adder–subtractor, and list exactly what its control lines can and cannot make it do;
+- build the overflow detector, and compare two numbers with one subtraction;
+- build a BCD adder, and recognise an adder that is being used as a **code converter**.
 
 ## Where this fits
 
@@ -179,6 +195,13 @@ $S = 0$ ($Z = 1$), $C = c_n = 1$, $V = 1 \oplus 1 = 0$.
 $C = 1$ (no borrow), $Z = 1$, $V = 0$ for every $A$: this is how a "compare equal" instruction sets its flags.
 :::
 ::::
+
+:::world{#world-addsub depth="quick"}
+- **Every `if (a < b)`:** the processor subtracts, throws the difference away, and keeps only the flags. The jump that follows reads them.
+- **Ariane 5, 1996:** the rocket's guidance software put a value into 16 bits that did not fit. The error was not handled, and the rocket was lost about 40 seconds after launch.
+- **Languages differ:** Java lets an `int` wrap round silently. Python never overflows, because its integers grow. The hardware flag is there in both cases.
+- **What the flag does not do:** it warns, but it does not repair. The program has to look at it and decide.
+:::
 
 ## The control lines
 

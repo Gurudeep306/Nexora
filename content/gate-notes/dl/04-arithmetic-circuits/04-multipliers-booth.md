@@ -18,22 +18,35 @@ sources:
 updated: "2026-10-19"
 ---
 
-Multiplying binary numbers is long multiplication with the easiest possible times table: a digit
-of the multiplier is 0 or 1, so each **partial product** is either 0 or a copy of the
-multiplicand, and a copy is just an AND of every multiplicand bit with that multiplier bit.
+You make a photo sharper on your phone. For every dot, the phone multiplies several brightness values
+by small weights and adds them up. A photo has millions of dots, so that is many millions of
+multiplications for one tap. How can a chip that only knows on and off multiply at all, and how does it
+do so many?
 
-The hard part is adding the partial products. This lesson builds the two classic hardware
-answers. The **array multiplier** lays out every partial product at once and adds them with a
-grid of full adders: $n^2$ cells, all working at the same time, with a delay that grows only
-**linearly** with $n$ (the fact GATE has asked twice).
+:::why{#why-multipliers title="Why multipliers look the way they do" depth="quick"}
+- **The problem:** Multiply 13 by 11, in bits: 1101 × 1011. Then do it again, millions of times.
+- **The obvious way:** Add 13 to itself eleven times.
+- **Where it hurts:** For two 32-bit numbers that could mean billions of additions for **one** product.
+- **The idea:** Use long multiplication from school. In binary each row is either zeros or a **copy** of the first number, so an $n$-bit multiplication needs only $n$ rows to be added. Then choose: one adder that takes $n$ turns, or a whole grid of adders that works at once.
+:::
 
-The **sequential multiplier** uses one adder $n$ times, shifting between additions, and Booth's
-algorithm from [Chapter 1, Lesson 10](lesson:multiplication-booth#booth-recode) is that same
-datapath with the adder–subtractor of [Lesson 3](lesson:adder-subtractor-overflow) in place of
-the adder.
+:::viz{#world-photo spec="world-brightness-times-weight" mode="animate" depth="standard"}
+:::
 
-We count gates, trace the critical path cell by cell, prove the $\Theta(n)$ delay, and see why
-faster trees exist.
+:::terms{#terms-multipliers depth="quick"}
+- **Multiplicand:** the number that gets copied (1101).
+- **Multiplier:** the number whose bits decide which copies are used (1011).
+- **Partial product:** one row, which is a shifted copy or all zeros.
+- **Array multiplier:** a grid with a cell for every bit of every row, all working at once.
+- **Sequential multiplier:** one adder and shift registers that do one row per clock.
+- **Booth recoding:** replacing a run of 1s by one subtraction and one addition.
+:::
+
+By the end of this lesson you can:
+
+- count the AND gates and adders of an $n \times n$ array, and trace its slowest path cell by cell;
+- prove that its delay grows only **linearly** with $n$, which GATE has asked twice;
+- run a sequential and a Booth multiplier clock by clock, and say what each one costs.
 
 ## Where this fits
 
@@ -197,6 +210,13 @@ $6 + 3 = 9$ product bits.
 rows, and therefore the delay.
 :::
 ::::
+
+:::world{#world-multipliers depth="quick"}
+- **Photos, sound and maps:** filters, music effects and 3D graphics are long lists of "multiply, then add". Chips for them have many multipliers side by side.
+- **Language models and image recognition:** they too are mostly multiply-and-add. The chips built for them carry thousands of small multipliers.
+- **Tiny controllers:** some of the smallest microcontrollers have no multiplier at all. Their programs multiply by shifting and adding, one bit at a time.
+- **When not to multiply:** to multiply by 8, shift three places. Compilers make that swap for you.
+:::
 
 ## The delay of the array
 

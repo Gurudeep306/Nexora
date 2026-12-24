@@ -1,0 +1,772 @@
+{
+ "version": 1,
+ "title": "Multiplying with copies and shifts",
+ "width": 640,
+ "height": 304,
+ "narrow": {
+  "width": 360,
+  "height": 304
+ },
+ "intro": "Making a photo sharper means many small multiplications like this one. The machine writes numbers in bits.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "A photo filter multiplies: brightness 13 × weight 11",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Photo filter: 13 × 11",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "q0",
+   "type": "text",
+   "x": 40,
+   "y": 81,
+   "text": "bit 1 of 11",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "q0-n",
+   "type": "text",
+   "x": 10,
+   "y": 81,
+   "text": "bit 1",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "p00",
+   "type": "box",
+   "x": 414,
+   "y": 64,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 308,
+    "w": 33
+   }
+  },
+  {
+   "id": "p01",
+   "type": "box",
+   "x": 370,
+   "y": 64,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 270,
+    "w": 33
+   }
+  },
+  {
+   "id": "p02",
+   "type": "box",
+   "x": 326,
+   "y": 64,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "p03",
+   "type": "box",
+   "x": 282,
+   "y": 64,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "q1",
+   "type": "text",
+   "x": 40,
+   "y": 123,
+   "text": "bit 1 of 11",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "q1-n",
+   "type": "text",
+   "x": 10,
+   "y": 123,
+   "text": "bit 1",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "p10",
+   "type": "box",
+   "x": 370,
+   "y": 106,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 270,
+    "w": 33
+   }
+  },
+  {
+   "id": "p11",
+   "type": "box",
+   "x": 326,
+   "y": 106,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "p12",
+   "type": "box",
+   "x": 282,
+   "y": 106,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "p13",
+   "type": "box",
+   "x": 238,
+   "y": 106,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "q2",
+   "type": "text",
+   "x": 40,
+   "y": 165,
+   "text": "bit 0 of 11",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "q2-n",
+   "type": "text",
+   "x": 10,
+   "y": 165,
+   "text": "bit 0",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "p20",
+   "type": "box",
+   "x": 326,
+   "y": 148,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "p21",
+   "type": "box",
+   "x": 282,
+   "y": 148,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "p22",
+   "type": "box",
+   "x": 238,
+   "y": 148,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "p23",
+   "type": "box",
+   "x": 194,
+   "y": 148,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "q3",
+   "type": "text",
+   "x": 40,
+   "y": 207,
+   "text": "bit 1 of 11",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "q3-n",
+   "type": "text",
+   "x": 10,
+   "y": 207,
+   "text": "bit 1",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "p30",
+   "type": "box",
+   "x": 282,
+   "y": 190,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "p31",
+   "type": "box",
+   "x": 238,
+   "y": 190,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "0",
+   "size": 17,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "p32",
+   "type": "box",
+   "x": 194,
+   "y": 190,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "p33",
+   "type": "box",
+   "x": 150,
+   "y": 190,
+   "w": 39,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 80,
+    "w": 33
+   }
+  },
+  {
+   "id": "sum",
+   "type": "text",
+   "x": 320,
+   "y": 252,
+   "text": "",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 284,
+   "text": "13 is 1101, and 11 is 1011",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Take the last bit of 11. It is 1, so write a copy of 1101. No times table is needed.",
+   "patches": [
+    {
+     "id": "p00",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p02",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p03",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "13"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1 × 1101 is a copy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next bit is 1 too: another copy, one place to the left. The total is 13 + 26 = 39.",
+   "patches": [
+    {
+     "id": "p00",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p02",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p03",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p12",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p13",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "13 + 26 = 39"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One place left means twice as much"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "This bit is 0, so the row is all zeros and nothing is added.",
+   "patches": [
+    {
+     "id": "p10",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p12",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p13",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p20",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "p21",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "p22",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "p23",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0 × 1101 is a row of zeros"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The last bit is 1: a copy three places to the left, worth 104. The total is 143.",
+   "patches": [
+    {
+     "id": "p30",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p31",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p32",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p33",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "39 + 104 = 143",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One adder did this in four turns"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Or put a small circuit on every square, and let all sixteen work at once. That is faster, and needs far more hardware.",
+   "patches": [
+    {
+     "id": "p00",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p01",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p02",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p03",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p12",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p13",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p20",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p21",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p22",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p23",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p30",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p31",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p32",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "p33",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One adder, four turns; or a whole grid at once",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

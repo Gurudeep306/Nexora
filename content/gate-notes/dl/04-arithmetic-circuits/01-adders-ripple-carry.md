@@ -18,21 +18,45 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every processor spends most of its arithmetic time adding. In
-[Chapter 1, Lesson 9](lesson:code-arithmetic) you learned to add binary numbers on paper, column
-by column, carrying a 1 to the left when a column overflows. This chapter builds the **hardware**
-that does exactly that.
+Four clerks sit in a row to add two long numbers. Each looks after one column. A clerk adds two digits,
+writes one digit down, and passes a small chit to the left if there is something to carry. Every
+clerk's job is easy. So why does the whole row still take so long?
 
-We start with the smallest pieces, the **half adder** (one column, two bits) and the **full
-adder** (one column, two bits and an incoming carry), and we design both the way every
-combinational circuit is designed: from a truth table.
+Because the clerk on the left cannot finish before the chit arrives, and it comes through everybody
+else. That one sentence is most of what GATE asks about adders.
 
-Then we chain full adders into a **ripple-carry adder**, the circuit that literally does the
-paper method, and we ask the question GATE asks most often about it: **how long does it take?**
+So far you can write numbers in bits (Chapter 1), take decisions with gates (Chapter 2), and do it
+cheaply (Chapter 3). This chapter puts the three together and builds a machine that **calculates**:
 
-The answer depends on how you count delays (textbooks and GATE use several conventions; we name
-four), so the second half of the lesson is about delay models, the slowest possible inputs, and
-pipelining.
+1. **Adders** (this lesson): one small circuit per column, and the price of waiting.
+2. **Carry look-ahead:** how to stop waiting.
+3. **Subtracting and overflow:** the same adder, one switch, and a warning lamp.
+4. **Multipliers:** many additions, done in turns or all at once.
+
+:::why{#why-adders title="Why adders are built column by column" depth="quick"}
+- **The problem:** Add two 32-bit numbers with gates, in far less time than one tick of a processor's clock.
+- **The obvious way:** Write a truth table for the whole sum and minimise it, as in Chapter 3.
+- **Where it hurts:** The table has 64 inputs, so it has $2^{64}$ rows. Nobody can write it, and no map can hold it.
+- **The idea:** Adding on paper uses the **same small rule in every column**. Build a circuit for one column, copy it 32 times, and wire each carry to the next column.
+:::
+
+:::viz{#world-clerks spec="world-clerks-and-a-chit" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-adders depth="quick"}
+- **Sum bit:** the digit that a column writes down.
+- **Carry:** the 1 that a column passes to the next one on the left.
+- **Half adder:** the circuit for a column with two bits and nothing coming in.
+- **Full adder:** the circuit for a column with two bits **and** an incoming carry.
+- **Ripple:** the carry moves through the columns one after another, like a wave.
+- **Delay:** the time from the last change at the inputs until the output is final.
+:::
+
+By the end of this lesson you can:
+
+- design a half adder, a full adder and both subtractors from their truth tables;
+- chain them into an $n$-bit adder, and count its gates in NAND or NOR;
+- work out **how long it takes** in each of the four ways GATE counts delay, and name the slowest inputs.
 
 ## Where this fits
 
@@ -119,6 +143,13 @@ independent Boolean functions whose bits, read together as $CS$, happen to spell
 
 :::note{#recap-ha title="Recap" depth="quick"}
 Half adder: $S = A \oplus B$ (parity of the column), $C = AB$ (both 1). Two gates, no carry in.
+:::
+
+:::world{#world-adders depth="quick"}
+- **Every array access:** to read `a[i]`, the processor first adds the start address and the offset. So adders work even in programs that never do any arithmetic.
+- **The next instruction:** after most instructions the processor adds the instruction's length to the program counter. That is one more addition each time.
+- **Prices and minutes:** a lift that counts floors, a watch that counts seconds and a till that totals a bill all add 1s or prices with this same circuit.
+- **When not to ripple:** a wide, fast processor does not use a plain ripple adder for its main sums. The wait grows with every bit, and Lesson 2 removes it.
 :::
 
 ## The full adder
@@ -1230,8 +1261,6 @@ $Z = z_3z_2z_1z_0 = 1000$ after clock 3: $7 + 1 = 8$ ✓.
 0000, 0000, 1000, 0000: the result appears three clocks after its inputs and leaves again when the zeros arrive.
 :::
 ::::
-
-
 
 ::::example{#ex-pipe-gate level="gate" title="Latency and throughput of a pipelined adder" depth="standard"}
 A 16-bit adder is split into 4 pipeline stages of 4 bits each; a stage's logic takes 9 units and a
