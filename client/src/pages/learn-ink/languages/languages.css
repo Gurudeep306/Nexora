@@ -199,11 +199,34 @@
 }
 
 /* ── Atlas ── */
-:root[data-ui='ink'] .lh-atlas-stops { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+:root[data-ui='ink'] .lh-atlas-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+:root[data-ui='ink'] .lh-atlas-ran { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lh-atlas-jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .lh-atlas-jump a { display: inline-flex; align-items: center; min-block-size: 32px; padding-inline: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
+:root[data-ui='ink'] .lh-atlas-jump a:hover { box-shadow: inset 0 0 0 999px var(--hover); }
+:root[data-ui='ink'] .lh-atlas-jump a:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
+@media (pointer: coarse) { :root[data-ui='ink'] .lh-atlas-jump a { min-block-size: 44px; } }
+:root[data-ui='ink'] .lh-atlas-stops { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .lh-atlas-stop { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
-:root[data-ui='ink'] .lh-atlas-note { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
-:root[data-ui='ink'] .lh-atlas-code { margin: 0; padding: var(--s4); overflow-x: auto; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-regular) var(--t-code) / 1.6 var(--font-code); }
-:root[data-ui='ink'] .lh-atlas-out { margin: 0; padding-inline-start: var(--s3); box-shadow: inset 2px 0 0 var(--area-solid); overflow-x: auto; color: var(--text-2); font: var(--w-regular) var(--t-code) / 1.6 var(--font-code); }
+:root[data-ui='ink'] .lh-atlas-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 32px; }
+:root[data-ui='ink'] .lh-atlas-note { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); overflow-wrap: break-word; }
+:root[data-ui='ink'] .lh-atlas-none { padding: var(--s3) var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-2); }
+:root[data-ui='ink'] .lh-atlas-none strong { color: var(--text); font-weight: var(--w-label); }
+/* One box per program: its code, then what goes in and what comes out. Rows are separated by a hairline. */
+:root[data-ui='ink'] .lh-atlas-run { margin-block-start: var(--s2); overflow: hidden; border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .lh-atlas-run pre { margin: 0; padding: var(--card-pad); overflow-x: auto; color: var(--text); font: var(--w-regular) var(--t-code) / 1.6 var(--font-code); tab-size: 4; }
+:root[data-ui='ink'] .lh-atlas-run pre:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: calc(-1 * var(--focus-w)); }
+:root[data-ui='ink'] .lh-atlas-row { display: grid; grid-template-columns: minmax(0, 1fr); border-block-start: var(--hair-w) solid var(--hair); }
+:root[data-ui='ink'] .lh-atlas-row pre { padding-block: 0 var(--s3); }
+:root[data-ui='ink'] .lh-atlas-label { margin: 0; padding: var(--s3) var(--card-pad) var(--s1); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lh-atlas-row[data-kind='out'] { background-color: var(--surface-2); }
+:root[data-ui='ink'] .lh-atlas-row[data-kind='err'] .lh-atlas-label { color: var(--err); }
+@container lh (min-width: 560px) {
+  :root[data-ui='ink'] .lh-atlas-row:not([data-kind='file']) { grid-template-columns: 88px minmax(0, 1fr); }
+  :root[data-ui='ink'] .lh-atlas-row:not([data-kind='file']) .lh-atlas-label { padding: var(--s3) 0 var(--s3) var(--card-pad); line-height: calc(var(--t-code) * 1.6); }
+  :root[data-ui='ink'] .lh-atlas-row:not([data-kind='file']) pre { padding-block: var(--s3); }
+}
+:root[data-ui='ink'] .lh-atlas-sources { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-ui='ink'] :is(.lh-stage-panel, .lh-chev) { transition: none; }

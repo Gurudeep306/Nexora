@@ -29,7 +29,10 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `3
+5
+4
+3, 1, 4`,
     },
     'pl-grids': {
       note: 'For numbers, a C grid is simplest: one block of memory. `NSArray` rows are for objects.',
@@ -49,7 +52,9 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `0 5 0 
+0 0 0 
+c`,
     },
     'pl-strings': {
       note: 'Long names say what they do. Every one gives a new string; `NSMutableString` can change.',
@@ -71,7 +76,11 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `green
+green
+RED,GREEN,BLUE
+pink,green,blue
+yes`,
     },
     'pl-maps-sets': {
       note: 'A map is an `NSDictionary`. A missing key gives `nil`, and a message to `nil` answers 0.',
@@ -91,10 +100,12 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `2
+nil
+3`,
     },
     'pl-iteration': {
-      note: 'No map or filter in the library. A loop does it, or `enumerateObjects` with a block.',
+      note: 'No `map` in the library, and a filter needs an `NSPredicate`. A loop is usual, or a block.',
       code: `#import <Foundation/Foundation.h>
 
 int main(void) {
@@ -112,7 +123,9 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `20
+0 a
+1 b`,
     },
     'pl-conditions': {
       note: '`BOOL` is `YES` or `NO`. `==` on objects asks if it is the same one; use `isEqual`.',
@@ -134,7 +147,10 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `YES
+0
+1
+nobody`,
     },
     'pl-if': {
       note: `C's \`if\` and \`switch\`: whole numbers only, and \`break\` after each case. For text, use \`if\`.`,
@@ -157,7 +173,8 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `B
+weekend`,
     },
     'pl-loops': {
       note: `C's loops, and \`for … in\` for the items of a list.`,
@@ -179,7 +196,12 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `1
+2
+3
+n = 5
+n = 3
+2`,
     },
     'pl-patterns': {
       note: 'Two C loops, one inside the other.',
@@ -197,7 +219,13 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `*
+**
+***
+****
+1 
+1 2 
+1 2 3 `,
     },
     'pl-debugging': {
       note: '`file:line:column`, then what is wrong: this type has no such method. Found before it runs.',
@@ -210,8 +238,10 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
-      err: 'TODO',
+      err: `main.m:6:26: error: no visible @interface for 'NSString' declares the selector 'upperCase'
+    6 |     printf("%s\\n", [name upperCase].UTF8String);
+      |                     ~~~~ ^~~~~~~~~
+1 error generated.`,
     },
     'pl-errors': {
       note: 'A method that can fail gives `NO` or `nil` and fills in an `NSError`. Exceptions are for bugs.',
@@ -236,7 +266,9 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `error 260
+caught NSRangeException
+checked`,
     },
     'pl-files': {
       note: 'Strings read and write whole files. `atomically` writes a new file first, so none is left half done.',
@@ -261,7 +293,9 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `FIRST LINE
+SECOND LINE
+0`,
     },
     'pl-functions': {
       note: 'C functions, and methods whose name is spread between the arguments: `areaWithWidth:height:`.',
@@ -286,7 +320,8 @@ int main(void) {
   printf("%d\\n", [Shape areaWithWidth:2 height:5]);
   return 0;
 }`,
-      out: 'TODO',
+      out: `12
+10`,
     },
     'pl-scope': {
       note: 'As in C: a name lives in its block. `static` keeps a value between calls.',
@@ -310,7 +345,9 @@ int main(void) {
   printf("%d\\n", visits());
   return 0;
 }`,
-      out: 'TODO',
+      out: `99
+10
+2`,
     },
     'pl-passing': {
       note: 'Numbers are copied. An object is passed by its pointer, so the function changes the same one.',
@@ -331,7 +368,8 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `inside: 4
+4 3`,
     },
     'pl-recursion': {
       note: `C's function calls. \`long long\` holds up to 20!, a \`double\` goes on but isn't exact.`,
@@ -351,7 +389,9 @@ int main(void) {
   printf("%g\\n", large(25));
   return 0;
 }`,
-      out: 'TODO',
+      out: `120
+2432902008176640000
+1.55112e+25`,
     },
     'pl-closures': {
       note: 'A block starts with `^`. It copies the variables around it; `__block` lets it change one.',
@@ -372,7 +412,8 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `2
+15`,
     },
     'pl-memory': {
       note: 'Each object counts its owners and goes when none is left. The compiler does the counting (ARC).',
@@ -396,7 +437,10 @@ int main(void) {
   printf("done\\n");
   return 0;
 }`,
-      out: 'TODO',
+      out: `same box: 1
+one owner left
+box is gone
+done`,
     },
     'pl-structs': {
       note: 'A C `struct` for plain values, copied by `=`. A record of objects is a class with properties.',
@@ -421,7 +465,8 @@ int main(void) {
   printf("%ld\\n", (long)level);
   return 0;
 }`,
-      out: 'TODO',
+      out: `1 9
+1`,
     },
     'pl-modules': {
       note: 'The header `.h` says what there is, the `.m` file does it. Prefixes like `NS` keep names apart.',
@@ -445,7 +490,7 @@ int main(void) {
   return [NSString stringWithFormat:@"Hello, %@!", name];
 }
 @end` }],
-      out: 'TODO',
+      out: 'Hello, Asha!',
     },
     'pl-testing': {
       note: 'XCTest comes with Xcode. `NSCAssert` stops any program when a check is wrong.',
@@ -467,7 +512,7 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: '3 tests passed',
     },
     'pl-projects': {
       note: 'An expense list: C reads the lines, a dictionary adds up, and it sorts its own keys.',
@@ -497,7 +542,9 @@ int main(void) {
       in: `tea 10
 bus 25
 tea 20`,
-      out: 'TODO',
+      out: `tea      30
+bus      25
+Total: 55`,
     },
     'pl-next-language': {
       note: 'The trap: a message to `nil` is no error. It does nothing and answers 0.',
@@ -514,7 +561,9 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `0
+0
+1`,
     },
     'pl-first-program': {
       note: 'All of C works, so does `printf`. `#import` is `#include` that never loads a file twice.',
@@ -524,7 +573,7 @@ int main(void) {
   printf("Hello, Nexora!\\n");
   return 0;
 }`,
-      out: 'TODO',
+      out: 'Hello, Nexora!',
     },
     'pl-variables': {
       note: `Plain values are C's. Objects are held by a pointer, \`*\`, and their text starts with \`@"\`.`,
@@ -541,7 +590,7 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: 'Asha is 20',
     },
     'pl-numbers': {
       note: `C's numbers. To put one into a list or a map, wrap it: \`@7\` is an \`NSNumber\`.`,
@@ -558,7 +607,10 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `3 3.5
+-1
+8
+equal`,
     },
     'pl-bits': {
       note: `Exactly as in C. Apple's options are masks like these, joined with \`|\`.`,
@@ -574,7 +626,9 @@ int main(void) {
   printf("%s\\n", options & NSBackwardsSearch ? "on" : "off");
   return 0;
 }`,
-      out: 'TODO',
+      out: `2 7 5
+16
+on`,
     },
     'pl-text': {
       note: 'An `NSString` counts UTF-16 pieces with `length`. `UTF8String` turns it into C text.',
@@ -590,7 +644,10 @@ int main(void) {
   }
   return 0;
 }`,
-      out: 'TODO',
+      out: `3
+9
+65
+b`,
     },
     'pl-input-output': {
       note: `Reading is C's. Apps rarely do it: they get their input from the screen.`,
@@ -610,7 +667,9 @@ int main(void) {
 }`,
       in: `Asha
 3 4`,
-      out: 'TODO',
+      out: `Hello, Asha!
+Sum: 7
+1.50`,
     },
   },
 }
