@@ -13,25 +13,74 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every count is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "Facts checked against Tanenbaum and Wetherall, Computer Networks, section 5.2, and Kurose and Ross, Computer Networking, section 4.7 of the older editions."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A router has news for everybody, and nobody has a table yet. So it sends the packet on **every** link, and the others do the
-same. This surely reaches all. How many copies does it cost, and what makes it stop?
+A cable has just been cut. One router sees it, and all the others must hear of it now. But the tables may be the very thing that is wrong. **How do you
+reach everybody when you cannot trust any list?**
+
+For [shortest paths](lesson:shortest-paths) you had a map in front of you. A router has to be told first what the network looks like, and this is the way the news travels.
 
 Scope: **GATE 2027**, named in the syllabus.
 
-**Flooding:** send a packet on every link except the one it came by.
+:::why{#why}
+- **The problem:** A router has news for all 50 others. It knows only its own neighbours, and its table may be empty or wrong.
+- **The obvious way:** Send 50 packets, one to each router.
+- **Where it hurts:** Each of them needs a table entry on the way. That is what does not exist yet, so the news about the ways would need the ways.
+- **The idea:** Tell all neighbours, and let each of them do the same. Then the news needs no list, and finds every place that can be reached at all.
+:::
+
+:::terms{#terms}
+- **Flooding:** Send a packet on every link except the one it came by.
+- **Copy:** One crossing of one link. A flood of one packet makes many copies.
+- **Sequence number:** A number that the source writes on its news: my first, my second, my third.
+- **Hop limit:** The number of links that a copy may still cross. Each router takes 1 away.
+- **Circle:** A way that leads back to where it began. In a network without one there is exactly one way between two places.
+:::
+
+## The exam has moved
+
+Nobody has a list of the whole class. Still everyone gets the news. Watch how, and watch what goes wrong.
+
+:::machine{#fig-news spec="cn-08-story-news" depth="quick"}
+:::
+
+- After two rounds **everybody knows**. No list was needed, and nobody planned anything.
+- But three friends know each other in a circle, so the news runs round and round.
+- A short memory cures it. “Asha, number 1” is enough to know a copy when you see it.
+
+## Build it yourself
+
+1. **Pass it on to everybody you know.** *Fails:* you also send it back to the one who told you.
+2. **To everybody but the one it came from.** *Fails:* in a circle it comes back from the other side, for ever.
+3. **Add a brake.** There are two:
+   - **A memory.** The packet carries its source and a sequence number. A router drops what it has seen before.
+   - **A hop limit.** Each copy may cross only so many links, and then it is dropped. Nobody has to remember anything.
+
+Now the same with routers. Choose the brake and compare the counts:
 
 :::machine{#fig-flood spec="cn-08-flood" depth="quick"}
 :::
 
-Without a stop, copies circle for ever. There are two brakes. A **memory**: the packet carries its source and a sequence
-number, and a router drops what it has seen. Or a **hop limit**: each copy may cross only so many links.
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A stone falls into a pond, and a ring of waves runs out in all directions. It needs no address. It reaches every shore, and it reaches each one by the
+shortest way first.
+:::
+
+:::world{#world}
+- **[Link state routing](lesson:link-state):** Every router floods the news about its own links. This is the main use of flooding.
+- **A switch:** When it does not know [where a receiver is](lesson:hubs-and-switches), it sends the frame out of all ports but one.
+- **Bluetooth mesh:** Lamps in a building pass on a message to all lamps they reach. Each remembers what it has seen, and a hop limit stops the rest.
+- **Not for your data:** A film would cross every cable of the network, although one person watches it. Flooding is for short news to everybody.
+:::
 
 ## How many copies, if everyone sends once?
 
-Count the copies where they **leave** a router.
+**Picture it:** you want to know the price of one flood before you allow it in your network. How many times will this packet use a cable? Following each copy with your finger is hopeless in a large network.
+
+- Every router has a memory, so each one sends exactly **once**.
+- When it sends, it uses all its links but one: the link the news came by.
+- So do not follow the copies. Count them where they **leave** a router.
 
 :::machine{#fig-copies spec="cn-08-copies" depth="quick"}
 :::
@@ -40,6 +89,8 @@ Count the copies where they **leave** a router.
 
 Each link has two ends, so sending on all links would make $2E$ copies. Every router except the source spares one: the link
 the packet came by.
+
+What it says: more links make a flood dearer, two copies for each. The shape of the network does not count, nor who begins. With the fewest possible links, $E = N - 1$, no copy is wasted.
 
 ::::example{#ex-copies level="easy" title="Seven links" depth="quick"}
 5 routers, 7 links. One router floods a packet with a sequence number. How many copies cross the links?
@@ -127,7 +178,13 @@ $4 \cdot 9$.
 
 ## How far does a hop limit let it go?
 
-Nobody remembers anything, so a router sends on **every** copy it gets, also the tenth. Watch the copies multiply.
+A memory needs room in every router. The other brake needs none, and you pay for it in copies.
+
+**Picture it:** a letter says “copy me for all your friends, up to three times removed”. You get the same letter from four people. You do not remember, so you copy it four times. That is how chain letters fill a town.
+
+- A router sends on **every** copy it gets, also the tenth.
+- So the copies do not add up, they **multiply** at every hop.
+- Too small a limit, and the far routers hear nothing. Too large, and the network drowns.
 
 :::machine{#fig-flood-limit spec="cn-08-flood-limit" depth="quick"}
 :::
@@ -136,6 +193,8 @@ Nobody remembers anything, so a router sends on **every** copy it gets, also the
 links to the farthest router.
 
 The source uses all $g$ links. Each copy becomes $g - 1$: every link but the one it came by.
+
+With $g = 2$, a ring, there are 2 copies in each hop, for ever. With $g = 3$ they double each time, and with $g = 4$ they triple.
 
 ::::example{#ex-hops level="medium" title="Three links everywhere" depth="quick"}
 Every router has exactly 3 links. A packet starts with hop limit 3. How many copies are sent?

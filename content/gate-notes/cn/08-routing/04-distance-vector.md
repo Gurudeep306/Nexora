@@ -13,27 +13,85 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every table and answer is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "Facts checked against Kurose and Ross, Computer Networking, section 5.2, and Tanenbaum and Wetherall, Computer Networks, section 5.2."
-updated: "2026-12-23"
+  - "The two methods of the ARPANET: McQuillan, Richer and Rosen, “The New Routing Algorithm for the ARPANET”, IEEE Transactions on Communications, 1980."
+updated: "2026-12-24"
 ---
 
-No router has a map now. Each one knows its own links and hears **one list of numbers** from each neighbour. That is enough to
-find every shortest path. You will do one update, then a whole round, and say when the tables stop changing.
+You stand in a village without a map and want to go to the hospital. You can only ask the people next door how far it is
+**from their door**. Is that enough to find the shortest way?
+
+[Dijkstra](lesson:shortest-paths) needed the whole map. Here nobody has one. Still, all routers will end up with the same shortest ways.
 
 Scope: **GATE 2027**, named in the syllabus.
 
-A **distance vector** is that list: “I reach T at cost 5, U at cost 3, …”. It names costs, not ways.
+:::why{#why}
+- **The problem:** A router sees only its own cables. It must know the best next hop to every place in the network, also to those it has never heard of.
+- **The obvious way:** Collect the whole map in every router, then plan on it.
+- **Where it hurts:** Each router must store all links of the network and compute all ways itself. When the ARPANET went over to this in 1979, its routing needed three times the memory it had needed before.
+- **The idea:** Ask only the neighbours, and only one thing: “how far is it from you?” Add your own link, and keep the best offer. Then tell your neighbours your new numbers.
+:::
+
+:::terms{#terms}
+- **Distance vector:** The list a router tells its neighbours: “I reach T at cost 5, U at cost 3, …”. It names costs, not ways.
+- **Report:** One number from such a list.
+- **Round:** Everybody sends its vector once, and everybody updates once.
+- **Stable:** One more round changes nothing.
+- **∞:** “I know no way.”
+:::
+
+## Three signs and no map
+
+Three neighbour villages have a sign for the hospital. To whom do you walk?
+
+:::machine{#fig-signs spec="cn-08-story-signs" depth="quick"}
+:::
+
+- **The nearest neighbour** can be far from the goal: $1 + 9$.
+- **The neighbour with the best sign** can be far from you: $8 + 2$.
+- Only the **sum** counts: the road to the neighbour plus the number on its sign.
+
+This sum has a name, the **Bellman-Ford equation**. Here it grows step by step:
 
 :::machine{#fig-equation spec="cn-08-equation" depth="quick"}
 :::
 
+## Where do the signs come from?
+
+You trusted three signs. But who measured them? Start with signs that are all empty.
+
+1. **Everyone writes only what it sees:** 0 for itself, and the cost of its own links. *Fails:* two streets away is unknown already.
+2. **Tell your sign to the neighbours, once.** Now everybody knows what is two links away. *Fails:* places farther off are still missing.
+3. **Do it again and again.** Each time the knowledge reaches one link farther, until nothing changes any more.
+4. **Never stop.** Send your list every now and then, also when all is quiet. Then a changed cable shows itself in the next rounds.
+
+That is **distance vector routing**: each router tells its neighbours its distances to everybody.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Signposts that are painted by asking next door. Every sign is right, although not one painter has seen the whole country. And every sign is only as true as
+the sign next door.
+:::
+
+:::world{#world}
+- **[RIP](lesson:routing-protocols):** Routers in small networks send their list to the neighbours every 30 seconds.
+- **The first Internet:** Its forerunner, the ARPANET, began with a method of this kind. Later it changed to [link state](lesson:link-state).
+- **Wireless mesh networks:** The protocol Babel works with distance vectors, and is used where each node knows only the nodes in radio reach.
+- **Its weak side:** You must believe your neighbour. The [next lesson](lesson:count-to-infinity) shows what an old number can do.
+:::
+
 ## One update from the neighbours
+
+**Picture it:** you are router R, and it is time for an update. From each neighbour lies a fresh list on your table. Take an empty sheet and write your own new list, one destination after the other.
+
+- For each destination: on every list, add the cost of your link to that neighbour.
+- The smallest sum is your new cost, and the neighbour it came from is your next hop.
+- Your old list goes into the bin. It was built on older reports.
 
 :::machine{#fig-update spec="cn-08-update" depth="quick"}
 :::
 
 **Rule:** $D_x(y) = \min_v \{\, c(x, v) + D_v(y) \,\}$ over all neighbours $v$. The $v$ that gives the minimum is the next hop.
 
-This is the **Bellman-Ford equation**. Only link costs and the vectors just received go in. What the router had in its table
+Read it aloud: “my distance to $y$ is the smallest, over all neighbours, of my link to the neighbour plus its distance to $y$.” Only link costs and the vectors just received go in. What the router had in its table
 before plays no part.
 
 ::::example{#ex-update level="easy" title="Two neighbours" depth="quick"}
@@ -127,12 +185,19 @@ $3 + D_Z(T) > 8$, so $D_Z(T) > 5$.
 
 ## Round after round
 
-In one **round** everybody sends its vector and everybody updates, all with the vectors from **before** the round.
+One update uses the neighbours' lists. But the neighbours are updating too, and their neighbours as well. When is it over?
+
+**Picture it:** a new shop opens at the end of a long street. Each evening everybody talks to the people next door, and to nobody else. The news moves one house in each evening. After four evenings it is four houses away.
+
+- In one **round** everybody sends its vector and everybody updates.
+- All work with the vectors from **before** the round. What you find out tonight, the neighbour hears tomorrow.
 
 :::machine{#fig-rounds spec="cn-08-rounds" depth="quick"}
 :::
 
 **Rule:** at the start a router knows its own links. After $k$ rounds, every shortest path of at most $k+1$ links is known.
+
+Why $k + 1$ and not $k$? The first link is known without asking anybody.
 
 News travels one link in each round. A shortest path never visits a router twice, so it has at most $N-1$ links. That makes at
 most **$N-2$ rounds** of change, and one more in which nothing changes.
@@ -222,12 +287,19 @@ $1 + 9 = 10$.
 
 ## A link gets cheaper
 
-A smaller number is taken by everyone who hears it. So good news runs one link in each round and never comes back.
+Now all signs are right and quiet. Then something in the network changes. Take the pleasant case first: a cable is replaced by a faster one.
+
+**Picture it:** a new bridge makes the way to the town shorter. You hear a smaller number than the one on your sign. There is nothing to think about: it is better, so you take it and tell it to the next.
+
+- A smaller number is taken by everyone who hears it.
+- So good news runs one link in each round and never comes back.
 
 :::machine{#fig-change spec="cn-08-change" depth="quick"}
 :::
 
 **Rule:** the ends of the link change at once. A router whose best path to the link's far end crosses $k$ more links knows it after $k$ rounds.
+
+So far-away routers send their packets the old way for a few more rounds. That does no harm: the old way still works, it only costs more.
 
 ::::example{#ex-change level="medium" title="Four in a line" depth="quick"}
 P–Q 5, Q–R 1, R–S 1. The link P–Q falls to 2. When does each router know its new cost to P?

@@ -13,28 +13,95 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every path, cost and answer is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "Facts checked against Kurose and Ross, Computer Networking, chapters 4 and 5, and Peterson and Davie, Computer Networks: A Systems Approach, chapter 3."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A packet for the web server reaches router R1. R1 has three links and a few microseconds. **Which link?** This chapter
-shows who wrote the answer into R1's table, and what happens on the day the answer is wrong.
+You tap a link. A moment later your packet lies in a router in some basement. The router has three cables, a few
+microseconds, and has never heard of you. **Which cable?**
+
+You know [how an address is matched](lesson:forwarding) against a table. But somebody must have written that table. This chapter shows who, and
+what happens on the day it is wrong.
 
 Scope: **GATE 2027**, needed for distance vector and link state routing.
 
-The whole chapter is one story. Play it once now. You will meet each act again, slowly, in its own lesson.
+:::why{#why}
+- **The problem:** A page often crosses ten or more routers between the server and you. Each of them must choose one cable for each packet, and all the choices together must lead to you.
+- **The obvious way:** The sender writes the whole way on the packet: first this router, then that one.
+- **Where it hurts:** The sender would have to know every cable in the world, today. One cable breaks, and all packets with the old way written on them are stuck.
+- **The idea:** Write only the destination on the packet. Every router keeps a small list with the next step, and the routers keep these lists right among themselves.
+:::
+
+:::terms{#terms}
+- **Router:** A machine that joins networks. It takes a packet from one link and puts it on another.
+- **Table entry:** One row of the list: for this destination, go to that neighbour.
+- **Next hop:** The neighbour named in the entry. One hop is one step from router to router.
+- **Protocol:** Rules for a talk between machines: who sends what, and when.
+- **TTL:** A counter in each packet. Every router takes 1 away, and at 0 the packet is thrown away.
+:::
+
+## A parcel through four offices
+
+You send a parcel to the port. Two ways of telling the offices where it must go:
+
+:::machine{#fig-parcel spec="cn-08-story-parcel" depth="quick"}
+:::
+
+- With the way written on the parcel, one fallen bridge stops everything.
+- With only the **destination** on it, each office decides for itself, with what it knows today.
+- So there are two jobs. **Reading** the list happens for every parcel. **Writing** it happens when something has changed.
+
+## Build it yourself
+
+Each idea fails, and its failure gives the next one.
+
+1. **The sender plans the whole way.** *Fails:* it cannot know what broke a second ago at the other end of the world.
+2. **Every router gets a table, typed by a person.** Now a packet needs only its destination. *Fails:* one cable breaks at night, and a hundred tables are wrong until somebody
+   wakes up.
+3. **The routers talk to each other.** They tell their neighbours what they can reach, and write their tables themselves. When a cable breaks, they talk again.
+
+Step 3 has a name: it is **routing**. Using the finished table for a packet is called **forwarding**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Signposts at crossings. A driver reads one sign at each crossing and turns: forwarding. The road workers who put up the signs and change them when a road is
+closed do the routing. The driver never meets them.
+:::
+
+:::world{#world}
+- **Your laptop:** It has a table too. `route print` on Windows or `ip route` on Linux shows it.
+- **The way to a site:** `tracert nexoraguru.in` lists the routers on the way, one line for each hop.
+- **The router at home:** Its table is tiny: your own network, and one row for everything else, which goes to the provider.
+- **Not like your map app:** The app plans the whole trip first. A packet carries no plan. It is told the next step at every router.
+:::
+
+## How this chapter goes
+
+1. [Shortest paths](lesson:shortest-paths): what should a good table say?
+2. [Flooding](lesson:flooding): how does news reach everybody while there is no table yet?
+3. [Distance vector](lesson:distance-vector): routers believe what their neighbours tell them.
+4. [Counting to infinity](lesson:count-to-infinity): what happens when that is an old rumour.
+5. [Link state](lesson:link-state): everybody gets the same map and plans alone.
+6. [RIP, OSPF and BGP](lesson:routing-protocols): what real networks use.
+
+All of it is one story. Play it once now, and do not worry about the numbers. You will meet each act again, slowly.
 
 :::machine{#fig-routing spec="cn-08-routing" depth="quick"}
 :::
 
 ## Who does what: routing or forwarding?
 
-**Routing** writes the tables. Routers exchange messages and work out the ways, in seconds or minutes.
-**Forwarding** reads the table. It takes one packet, looks up its destination and moves it to one link, in microseconds.
+**Picture it:** a sorting office at night. At the belt somebody reads a label and pushes the parcel to the left or to the right, a hundred times a minute.
+
+In a quiet room next door somebody hears that a road is closed, and changes the list at the belt. Two people, two speeds.
+
+- **Forwarding** is the belt. It takes one packet, looks up its destination and moves it to one link, in microseconds.
+- **Routing** is the quiet room. Routers exchange messages and work out the ways, in seconds or minutes. It writes the tables.
 
 :::machine{#fig-forward spec="cn-08-forward" depth="quick"}
 :::
 
 **Rule:** routing is done by all routers together, forwarding by one router alone. Forwarding never asks where the entry came from.
+
+So a wrong entry is followed as faithfully as a right one. And a router that has stopped talking to the others still forwards, with the table it has.
 
 ::::example{#ex-who level="easy" title="No routing protocol at all" depth="quick"}
 A small office has one router. The owner types its two entries by hand. Does it still route? Does it still forward?
@@ -115,13 +182,20 @@ B sends it back to A.
 
 ## Follow the packet through the tables
 
-A table entry names the **next** router, never the whole way. So open one table, make one step, and open the table of the
-router where you now are.
+Now you know who writes the tables. The next question is what a packet does with them, when there is one table in **every** router.
+
+**Picture it:** you ask for the way in a strange town. The first person says “down to the bakery, then ask again”. At the bakery somebody else sends you on. Nobody tells you the whole way, and you cannot check it.
+
+- A table entry works like this person. It names the **next** router, never the whole way.
+- So open one table, make one step, and open the table of the router where you now are.
+- If the baker sends you back to the first person, you will walk between them all day.
 
 :::machine{#fig-trace spec="cn-08-trace" depth="quick"}
 :::
 
 **Rule:** the way is a chain of lookups. If the packet comes to a router it has already visited, it circles until its TTL is 0.
+
+Why for sure? The table has not changed, so the same question gets the same answer, and the same steps follow again.
 
 ::::example{#ex-trace level="medium" title="Read, step, read" depth="quick"}
 For destination D: A says C, C says B, B says D. Links cost 1. How many links does a packet from A cross?

@@ -13,20 +13,70 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every table and count is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "Facts checked against RFC 2328 and Kurose and Ross, Computer Networking, sections 5.2 and 5.3."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Distance vector believes what neighbours **conclude**. Link state passes on only what each router **sees**: its own links.
-From these small facts every router draws the same map and plans on it alone. You will build the map, count what it costs, and
-compare the two methods.
+In the last lesson honest routers fooled each other. They passed on **conclusions**: “I reach it at cost 2.” What if everyone told only what it has **seen
+with its own eyes**, and did the thinking alone?
+
+You have both tools for it already: [flooding](lesson:flooding) carries news to everybody, and [Dijkstra](lesson:shortest-paths) plans on a map.
 
 Scope: **GATE 2027**, named in the syllabus.
 
+:::why{#why}
+- **The problem:** After a break, all routers should know the new ways within a second, and never count up a false number.
+- **The obvious way:** Pass on distances, as [distance vector](lesson:distance-vector) does.
+- **Where it hurts:** A distance is built on the words of others. When one of them is out of date, all that is built on it is wrong, and nobody can tell which part.
+- **The idea:** Pass on only facts: “I have a link to B, cost 2.” Send them unchanged to everybody. Then each router has the same map and works out its own ways.
+:::
+
+:::terms{#terms}
+- **Link state:** What a router can see itself: is this link up, and what does it cost?
+- **Link state packet:** A note with my name, my links and their costs, and a number.
+- **Sequence number:** The number on the note. A higher one is newer.
+- **Database:** All notes that a router holds. Together they are the map.
+:::
+
+## Three notes make a map
+
+A new campus, three crossings, no map. Each friend can measure only the roads at their own feet.
+
+:::machine{#fig-notes spec="cn-08-story-notes" depth="quick"}
+:::
+
+- A note says little, but what it says is **seen**, not heard.
+- Copied word for word, it cannot go wrong on the way.
+- With all notes on the table, everybody has the **same** map, and plans on it without asking anyone.
+
+## Build it yourself
+
+1. **Tell the neighbours your distances.** *Fails:* old numbers come back as an echo.
+2. **Tell the neighbours only your own links.** *Fails:* a map needs the links of all routers, not only those next door.
+3. **Flood your links to everybody.** *Fails:* a link changes, two notes of the same router are about, and nobody knows which one is right.
+4. **Number the notes.** The higher number wins. *Fails:* everybody has the map now, but no table yet.
+5. **Run Dijkstra on the map**, with yourself as the start. Now every router has its table.
+
+That is **link state routing**: each router tells everybody about its neighbours.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A jigsaw puzzle. Each router owns one piece, its own crossing, and gives a copy of it to everyone. Then all sit alone over the same finished picture, and each one looks for
+the way from their own place.
+:::
+
+:::world{#world}
+- **[OSPF](lesson:routing-protocols):** The usual choice inside a company or a campus. It floods notes and runs Dijkstra in each router.
+- **IS-IS:** The same method in another protocol, used in the networks of many large providers.
+- **Your map app:** It works on a whole map too. A road is closed, the map changes, and the way is planned anew. It never asks the next village.
+- **The price:** Every router stores everything and hears everything. For the whole Internet that is too much.
+:::
+
 ## From packets to forwarding table
 
-Each router does four things.
+**Picture it:** a router is switched on. It knows nothing: not even who is at the other end of its cables. A minute later it has a full table. What did it do in this minute?
 
-1. Find the neighbours and the cost to each.
+It did four things.
+
+1. Find the neighbours and the cost to each. It says “hello” on every cable and listens for answers.
 2. Write them into a **link state packet**, with its own name and a sequence number.
 3. Flood it. The others pass it on **unchanged**.
 4. When all packets are there, run Dijkstra on the map, with itself as the start.
@@ -35,6 +85,8 @@ Each router does four things.
 :::
 
 **Rule:** $N$ routers write $N$ packets with $2E$ entries in all. Flooding them costs $N(2E - N + 1)$ copies.
+
+Where the numbers come from: each link stands in two packets, one from each end, so $2E$ entries. One flood costs $2E - N + 1$ copies, and there are $N$ floods.
 
 A higher sequence number means newer news. A router keeps the newest packet of each source and drops the rest.
 
@@ -123,6 +175,12 @@ It circles, but only until B's link state packet arrives at A. The loop does not
 
 ## Link state or distance vector?
 
+Two methods, and both find the shortest ways. So which one do you take?
+
+**Picture it:** two ways to learn about a town. You ask the people next door, who asked the people next to them. It is quick to ask, and sometimes it is gossip.
+
+Or you collect a piece of the map from everybody. That is much paper, and you can rely on it.
+
 | | Distance vector | Link state |
 |---|---|---|
 | It tells | its costs to **everybody** | its links to **neighbours** |
@@ -136,6 +194,8 @@ It circles, but only until B's link state packet arrives at A. The loop does not
 :::
 
 **Rule:** link state costs more messages, memory and computing. It pays with fast news and no lasting loops.
+
+In a small, quiet network you hardly notice the difference. The larger the network and the more often cables break, the more the second method is worth its price.
 
 ::::example{#ex-compare level="medium" title="True or false?" depth="quick"}
 (i) A link state router tells its neighbours its cost to every destination. (ii) A distance vector router cannot draw the network. (iii) One chosen router runs Dijkstra for all.

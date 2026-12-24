@@ -110,7 +110,8 @@ const DRAWN = { lan: ['lan'], best: ['best'], levels: ['levels'], trace: ['trace
 
 test('every routing figure keeps the contract: steps, reasons, one thing now, packets on real links', async () => {
   const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
-  const [{ views }, V] = await Promise.all([load('network/views/routing.ts'), load('compiler/view.ts')]);
+  const [{ views }, story, V] = await Promise.all([load('network/views/routing.ts'), load('network/views/story.ts'), load('compiler/view.ts')]);
+  const all = { ...views, ...story.views };
   const dir = path.join(root, 'content/gate-notes/cn/machines');
   const files = (fs.existsSync(dir) ? fs.readdirSync(dir) : []).filter((f) => f.startsWith('cn-08-')).map((f) => [f, JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]);
   const cases = [
@@ -119,8 +120,8 @@ test('every routing figure keeps the contract: steps, reasons, one thing now, pa
   ];
   for (const [f, s] of files) for (const a of s.acts ?? []) assert.ok(fs.existsSync(path.join(dir, `${a}.json`)), `${f}: no act ${a}`);
   for (const [name, v, data] of cases)
-    for (const input of V.offered(views[v].controls?.(data) ?? [])) {
-      const l = views[v].make(data, input);
+    for (const input of V.offered(all[v].controls?.(data) ?? [])) {
+      const l = all[v].make(data, input);
       const at = `${name} with ${JSON.stringify(input)}`;
       assert.ok(l.frames.length <= 14, `${at}: ${l.frames.length} steps`);
       assert.equal(l.frames.length, l.panels.length, at);
