@@ -10,15 +10,80 @@ export const message: Page = {
   title: 'Read the message',
   summary: 'An error message says what happened and where. The reason may be somewhere else.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you read the message first',
+      scene: 'A teacher looks up the marks of three students. The second name is not on the list, and everything stops. The third student gets no answer.',
+      before: 'Without reading the message, you change a line here and a line there, and hope.',
+      trouble: 'Every change can add a new mistake, and the first one is still there.',
+      idea: {
+        any: 'The message says **what** happened and **where** it stopped. Read both, then ask how it came to that.',
+        c: 'The message says **what** happened, but not where. The last thing printed tells you how far it came.',
+        cpp: 'The message says **what** happened, but not where. The last thing printed tells you how far it came.',
+      },
+      like: [
+        ['cross', 'The answers stop', 'the program **stops**'],
+        ['search', 'Which name was asked last?', { any: 'the **line** in the message', c: 'the last thing **printed**', cpp: 'the last thing **printed**' }],
+        ['list', 'Was it ever on the list?', 'the **reason**, often some lines earlier'],
+      ],
+      terms: [
+        ['Bug', 'A mistake in a program. Finding and repairing it is called **debugging**.'],
+        ['Crash', 'The program stops in the middle of its work.'],
+        [{ any: '`null`', python: '`None`', js: '`undefined`', c: '`NULL`', cpp: '`nullptr`', go: '`nil`', rust: '`None`' }, 'It stands for “there is nothing here”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-crash', caption: 'Move 1, **read**. The program stops where it can’t go on, not where the mistake was made.' },
     { t: 'syntax', id: 'message', title: 'A real message, part by part' },
+    {
+      t: 'recipe',
+      title: 'Move 1, read: how and why',
+      steps: [
+        ['Read what happened.', 'The words tell you what kind of mistake to look for.'],
+        [{ any: 'Go to the line it names.', c: 'Find the place: look at the last thing printed.', cpp: 'Find the place: look at the last thing printed.' }, { any: 'There the program could not go on.', c: 'The program stopped soon after that.', cpp: 'The program stopped soon after that.' }],
+        ['Ask which value there is not what the line needs.', 'A line fails because of what it was given.'],
+        ['Walk back to where that value came from.', 'The mistake is often there, and not where it stopped.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'message',
       title: 'A program that asks first',
       ask: { q: 'Ravi has 74 and Zoya is not in the list. What is the second line?', options: ['74', 'an error', 'no Zoya', '0'], answer: 2, miss: ['That is Ravi, on the first line.', 'This version checks before it reads the mark.', '', 'Nobody wrote a 0 for a missing name.'], why: 'This version checks what find handed back before it reads the mark.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, name by name',
+      goal: 'Follow what `find` hands back, and who looks at it.',
+      lab: 'message',
+      rows: [
+        { do: 'The first name is Ravi. `find` hands back a record.', now: { s: 'the record of Ravi' } },
+        { do: 'There is a record, so its mark can be read.', now: { s: 'the record of Ravi' }, out: '74' },
+        { do: 'The next name is Zoya. `find` hands back nothing, and there is still no error.', now: { s: 'nothing' } },
+        { do: 'Reading a mark now would stop the program. This one looks at `s` first.', now: { s: 'nothing' }, out: 'no Zoya' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A program stops', 'Read the message before you touch the code.'],
+        [{ any: 'The compiler finds ten errors', python: 'A long list of calls', js: 'A long list of calls' }, { any: 'Start with the first. The others may only follow from it.', python: 'Look for the newest call that is a line of your own.', js: 'Look for the newest call that is a line of your own.' }],
+        ['Someone says “it doesn’t work”', 'Ask for the exact message. It saves both of you an hour.'],
+      ],
+      avoid: ['There is no message, only a wrong answer. The next pages are for that.'],
+    },
     { t: 'breakit', id: 'message', title: 'Three reports', say: 'Three names are looked up, and each should get an answer.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the line that stopped until it is quiet.', 'The wrong value is still there and does harm later.', 'Go back to where the value came from.'],
+        ['Repairing five things and then running once.', 'You don’t know which repair helped, or which one hurt.', 'Repair one, then run again.'],
+      ],
+      points: [
+        'The message says what happened.',
+        { any: 'The line it names is where the program stopped.', c: 'It may not say where. What was printed last is your clue.', cpp: 'It may not say where. What was printed last is your clue.' },
+        'The reason is often some lines earlier.',
+      ],
+    },
     {
       t: 'make',
       id: 'message',
@@ -48,6 +113,7 @@ export const message: Page = {
         { id: 'before', name: 'Caught before running?' },
       ],
     },
+    { t: 'check', ids: ['dbg-where', 'dbg-first', 'dbg-silent', 'dbg-calls'] },
     {
       t: 'deeper',
       title: 'How to read a long one',
@@ -60,7 +126,6 @@ export const message: Page = {
         { t: 'md', md: 'Searching for a message? Leave out your own names and paths, keep the words that everybody gets.\n\n**Sources.** Agans, *Debugging*, rule 3; Zeller, *Why Programs Fail*, ch. 1; Becker and others, *Compiler Error Messages Considered Unhelpful* (2019); the documentation of each compiler.' },
       ],
     },
-    { t: 'check', ids: ['dbg-where', 'dbg-first', 'dbg-silent', 'dbg-calls'] },
   ],
 }
 
@@ -69,15 +134,69 @@ export const repeat: Page = {
   title: 'Make it happen again, smaller',
   summary: 'A mistake you can repeat with two numbers is nearly found.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a small case helps',
+      scene: 'A shop asks for the price of its cheapest phone. The answer is 0 rupees, and no phone costs that.',
+      before: 'With the full list of 200 prices, you go through it line after line.',
+      trouble: 'Nobody can follow 200 numbers by hand. You are tired before you find anything.',
+      idea: 'Look for the **smallest input** that still goes wrong. With one or two numbers, you can follow every step.',
+      like: [
+        ['pages', 'The full price list', 'the **input** that fails'],
+        ['scissors', 'Cutting it in half', '**throwing away** what isn’t needed'],
+        ['note', 'Two prices on a slip', 'the **smallest case**'],
+      ],
+      terms: [
+        ['Case', 'One input, together with the answer you want.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-shrink', caption: 'Move 2, **repeat**. Throw away half. Still wrong? Then that half was not needed.' },
     { t: 'syntax', id: 'repeat', title: 'Write the failing case down' },
+    {
+      t: 'recipe',
+      title: 'Move 2, repeat: how and why',
+      steps: [
+        ['Write down an input that fails, and the answer you want.', 'Now you can run it as often as you like.'],
+        ['Throw away half of it, and run again.', 'Still wrong? Then that half did not matter.'],
+        ['Right now? Then try the other half.', 'What makes it fail was in the part you threw away.'],
+        ['Stop when you need every number that is left.', 'So few numbers nearly point at the mistake.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Four numbers this time',
+      goal: 'The largest is 12, but the program says 8. Make the list shorter.',
+      algo: 'pl-dbg-shrink',
+      input: { xs: '3 8 5 12' },
+    },
     {
       t: 'lab',
       id: 'repeat',
       title: 'Two short lists',
       ask: { q: 'Both lines should be 9. What does the second one print?', options: ['4', '9', '0', 'an error'], answer: 0, miss: ['', 'That needs the last number to be looked at.', 'best starts with the first number, not with 0.', 'No place outside the list is read.'], why: 'The loop ends one too early, so the last number is never looked at. In [9, 4] that does no harm.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['A file with a thousand lines fails', 'Halve it ten times, and one line is left.'],
+        ['Asking for help', 'Two numbers and the answer you want: people can see it at once.'],
+        ['After the repair', 'The small case stays as a test.'],
+      ],
+      avoid: ['The message already names the line and the reason. Then go straight there.'],
+    },
     { t: 'breakit', id: 'repeat', title: 'Counting the even numbers', say: 'The list is 4, 7, 8, 10. It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the code while you make the input smaller.', 'You can’t tell which of the two made the difference.', 'First the small case, then the code.'],
+        ['Not writing down the answer you want.', 'You look at the output and can’t say if it is wrong.', 'Work it out by hand first.'],
+      ],
+      points: [
+        'A mistake you can repeat is half found.',
+        'Throw away what isn’t needed, half at a time.',
+        'A case is an input and the right answer.',
+      ],
+    },
     { t: 'arrange', id: 'case', title: 'A case that speaks up', goal: 'Run `largest` on 4 and 9, compare with what you want, and report the difference.' },
     {
       t: 'make',
@@ -107,6 +226,7 @@ export const repeat: Page = {
         { id: 'always', name: 'Always checked?' },
       ],
     },
+    { t: 'check', ids: ['dbg-small', 'dbg-which', 'dbg-half', 'dbg-random'] },
     {
       t: 'deeper',
       title: 'When it won’t happen again',
@@ -115,7 +235,6 @@ export const repeat: Page = {
         { t: 'md', md: 'Making a failing input smaller step by step can be done by a program. The method is called **delta debugging**.\n\n**Sources.** Zeller & Hildebrandt, *Simplifying and Isolating Failure-Inducing Input* (2002); Zeller, *Why Programs Fail*, ch. 4 and 5; Agans, *Debugging*, rule 2.' },
       ],
     },
-    { t: 'check', ids: ['dbg-small', 'dbg-which', 'dbg-half', 'dbg-random'] },
   ],
 }
 
@@ -124,15 +243,75 @@ export const look: Page = {
   title: 'Guess, then look',
   summary: 'Say what it should be, freeze, compare.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you guess before you look',
+      scene: 'Six exams: passed, passed, failed, passed, passed, passed. The longest row without a fail is 3. The program says 5.',
+      before: 'Without looking inside, you read the code again and again, and it seems fine.',
+      trouble: 'You see what you wanted to write, not what is there.',
+      idea: 'Say what a variable **should** hold at one moment. Then freeze the program there, and look.',
+      like: [
+        ['pencil', 'Counting along on paper', 'what you **expect**'],
+        ['stamp', 'One still picture of a film', 'the **frozen** program'],
+        ['eye', 'Comparing the two', 'the **first difference**'],
+      ],
+      terms: [
+        ['Freeze', 'Stop the program for a moment, without ending it.'],
+        ['Debugger', 'A tool that freezes a program and shows its variables.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-freeze', caption: 'Moves 3 and 4, **guess** and **look**. The first difference is where the mistake happens.' },
     { t: 'syntax', id: 'look', title: 'A line that shows you' },
+    {
+      t: 'recipe',
+      title: 'Moves 3 and 4, guess and look: how and why',
+      steps: [
+        ['Choose a moment, such as the end of each round.', 'It comes back every time, so you can count along.'],
+        ['Say what each variable should hold there.', 'Say it first. Afterwards, every value looks right.'],
+        ['Print the variables, or freeze the program.', 'Now you see what is there.'],
+        ['Look for the first round that differs.', 'All later ones may only pass the mistake on.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'look',
       title: 'Look inside the loop',
       ask: { q: 'The marks are 70, 80 and 60, and total should add them up. Which line is the first with a wrong total?', options: ['the first', 'the second', 'the third', 'none'], answer: 1, miss: ['After one mark, 70 is right.', '', 'It is wrong there too, but not for the first time.', '70 + 80 is 150. Is that what it shows?'], why: 'After the first mark, 70 is right. After the second it should be 150, but total shows 80.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, round by round',
+      goal: 'Work out each total by hand, then compare it with the line it prints.',
+      lab: 'look',
+      rows: [
+        { do: 'Round 1 by hand: 0 + 70 = 70. The program agrees.', now: { total: '70' }, out: 'mark 70 total 70' },
+        { do: 'Round 2 by hand: 70 + 80 = 150. The program has 80. This is the first difference.', now: { total: '80' }, out: 'mark 80 total 80' },
+        { do: 'Round 3 is wrong as well, but that only follows from round 2.', now: { total: '60' }, out: 'mark 60 total 60' },
+        { do: 'So look at the line that changes `total`. It replaces the old value and doesn’t add to it.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A wrong answer without a message', 'Only a comparison shows where it goes wrong.'],
+        ['Many rounds', 'Print one line for each, and the wrong one stands out.'],
+        ['One strange moment', 'Freeze there, and look at all variables at once.'],
+      ],
+      avoid: ['A million rounds would print a million lines. Make the case small first.'],
+    },
     { t: 'breakit', id: 'look', title: 'How many passed?', say: 'The marks are 70, 30 and 90. It should say 2 passed.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Printing values without their names.', 'It says `80 3 60`, and you don’t know which is which.', 'Print the name beside each value.'],
+        ['Leaving the extra prints in.', 'They mix with the real output, and the tests fail.', 'Take them out before you test.'],
+      ],
+      points: [
+        'Guess first, then look.',
+        'The first difference shows where the mistake happens.',
+        'Printing shows many rounds, freezing shows one moment.',
+      ],
+    },
     {
       t: 'make',
       id: 'look',
@@ -161,6 +340,7 @@ export const look: Page = {
         { id: 'tool', name: 'The debugger' },
       ],
     },
+    { t: 'check', ids: ['dbg-guess', 'dbg-diff', 'dbg-freeze', 'dbg-stream'] },
     {
       t: 'deeper',
       title: 'Breakpoints',
@@ -169,7 +349,6 @@ export const look: Page = {
         { t: 'md', md: 'Printing or a debugger? Print when you want to see many rounds at once. Freeze when you want to look around in one moment.\n\n**Sources.** Kernighan & Pike, *The Practice of Programming*, ch. 5; Agans, *Debugging*, rule 3, "Quit thinking and look"; the documentation of gdb, pdb, Delve and Node’s inspector.' },
       ],
     },
-    { t: 'check', ids: ['dbg-guess', 'dbg-diff', 'dbg-freeze', 'dbg-stream'] },
   ],
 }
 
@@ -178,15 +357,69 @@ export const halve: Page = {
   title: 'Halve the search',
   summary: 'Look in the middle. Right there? Then the mistake comes later.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you look in the middle',
+      scene: 'A bill of 200 rupees: first 10% off, then 40 for delivery, then 10% tax. The total is wrong. Which step did it?',
+      before: 'Without a plan, you check one step after another, from the first.',
+      trouble: 'With a hundred steps, that can take a hundred looks.',
+      idea: 'Look at the value **in the middle**. Right there? The mistake comes later. Wrong? It has already happened.',
+      like: [
+        ['book', 'Opening a dictionary in the middle', 'looking after the **middle** step'],
+        ['question', 'Is my word before or after?', 'is the value **right** here?'],
+        ['bin', 'Forgetting the other half', 'half of the steps are **out**'],
+      ],
+      terms: [
+        ['Step', 'A part of the program that takes a value and hands on a new one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-halves', caption: 'Still **guess** and **look**, but each look throws away half of the program.' },
     { t: 'syntax', id: 'halve', title: 'The middle of what is left' },
+    {
+      t: 'recipe',
+      title: 'How to halve, and why it is quick',
+      steps: [
+        ['Write down the steps between the input and the output.', 'The mistake is in one of them.'],
+        ['Work out by hand what the value should be in the middle.', 'Without it, you can’t say right or wrong.'],
+        ['Look. Right? Go on in the second half. Wrong? In the first.', 'One look settles half of the steps.'],
+        ['Do it again until one step is left.', '8 steps need 3 looks, and 1000 need about 10.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another broken step',
+      goal: 'Again eight steps, and this time step 3 is broken. Count the looks.',
+      algo: 'pl-dbg-halves',
+      input: { bad: '3' },
+    },
     {
       t: 'lab',
       id: 'halve',
       title: 'A bill in three steps',
       ask: { q: 'The price is 200. First 10% off, then 40 for delivery, then 10% tax. It prints the value after each step. Which step is broken?', options: ['the tax', 'the delivery', 'none', 'the discount'], answer: 3, miss: ['It gets a wrong value already.', 'It adds 40, as it should.', '200 less 10% is not 220.', ''], why: 'After the first step it should be 180. It is 220, so the steps after it only pass the mistake on.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['A long chain of steps', 'Read, clean, sort, count, print: look after “sort” first.'],
+        ['It worked last month', '`git bisect` halves the changes since then in the same way.'],
+        ['A web page looks wrong', 'Take half of it out. Still wrong? Then it is in the rest.'],
+      ],
+      avoid: ['With two or three steps, looking at each one is just as quick.'],
+    },
     { t: 'breakit', id: 'halve', title: '3725 seconds', say: 'It should say 1 h 2 min 5 s.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Looking without knowing the right value.', 'You see 220 and can’t say if that is good.', '200 less 10% is 180. Work it out first.'],
+        ['Going back to step 1 after every look.', 'You check the same steps again.', 'Remember two places: right up to here, wrong from there.'],
+      ],
+      points: [
+        'Right in the middle: the mistake comes later.',
+        'Wrong in the middle: it has already happened.',
+        'Twice as many steps cost only one more look.',
+      ],
+    },
     {
       t: 'make',
       id: 'halve',
@@ -216,6 +449,7 @@ export const halve: Page = {
         { id: 'early', name: 'Stop the program here' },
       ],
     },
+    { t: 'check', ids: ['dbg-mid', 'dbg-looks', 'dbg-pass', 'dbg-bisect'] },
     {
       t: 'deeper',
       title: 'Halving the past',
@@ -224,7 +458,6 @@ export const halve: Page = {
         { t: 'md', md: 'Why 9? Each answer halves what is left: 500, 250, 125 and so on until 1. Doubling the number of changes costs only one more question.\n\n**Sources.** *Pro Git*, §7.10; Zeller, *Why Programs Fail*, ch. 13; Agans, *Debugging*, rule 4, "Divide and conquer".' },
       ],
     },
-    { t: 'check', ids: ['dbg-mid', 'dbg-looks', 'dbg-pass', 'dbg-bisect'] },
   ],
 }
 
@@ -233,15 +466,76 @@ export const tests: Page = {
   title: 'One change, all tests',
   summary: 'A repair can break what worked.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you run every test again',
+      scene: 'Tickets are free under 5, cost 50 up to 17, 100 up to 64, and 70 from 65. Someone of 17 pays 100. Is that the only wrong price?',
+      before: 'Without tests, you try the one age that was wrong, and stop when it works.',
+      trouble: 'The repair may have broken another age, and nobody looks.',
+      idea: 'Make **one change**, then run **every test**, the old ones too.',
+      like: [
+        ['ticket', 'One age and its right price', 'one **test**'],
+        ['checklist', 'The list of all ages to try', 'the **table** of tests'],
+        ['repeat', 'Going through it after each repair', '**running all** of them'],
+      ],
+      terms: [
+        ['Test', 'An input and the right answer, compared by the program itself.'],
+        ['Edge', 'Where a rule changes, such as between 17 and 18.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dbg-table', caption: 'Moves 5 and 6, **fix** and **test all**. One change, then every test, old ones too.' },
     { t: 'syntax', id: 'tests', title: 'Tests in a table' },
+    {
+      t: 'recipe',
+      title: 'Moves 5 and 6, fix and test all: how and why',
+      steps: [
+        ['Write the tests first, with answers from your own head.', 'Copied from the program, they would only repeat its mistake.'],
+        ['Choose values on both sides of every edge.', 'Mistakes like to sit there.'],
+        ['Change one thing.', 'If it helps, you know what it was.'],
+        ['Run every test, not only the one that failed.', 'A repair can break what worked before.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'tests',
       title: 'The second version',
       ask: { q: 'This version says: divisible by 4, but not by 100. Which year gets the wrong answer?', options: ['2023', '1900', '2000', 'none'], answer: 2, miss: ['2023 is not divisible by 4: no leap year, and it says so.', 'Divisible by 100, so no leap year. That is right.', '', 'One of them breaks a rule this version does not know.'], why: '2000 is divisible by 400, and such years are leap years after all.' },
     },
+    {
+      t: 'worked',
+      title: 'The same program, test by test',
+      goal: 'Its rule: divisible by 4, but not by 100. Check it against the real calendar.',
+      lab: 'tests',
+      rows: [
+        { do: '2023 is not divisible by 4, so it says no. That is what we want.', out: '2023 ok' },
+        { do: '1900 is divisible by 4, and by 100 too, so it says no. Right again.', out: '1900 ok' },
+        { do: '2000 is divisible by 100, so it says no. But 2000 was a leap year.', out: '2000 wrong' },
+        { do: 'The missing rule: every 400 years, a full hundred is a leap year after all.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['After every repair', 'The case that failed joins the table and stays there.'],
+        ['Before you tidy up code', 'The tests pass before and after, so what they check still works.'],
+        ['Working with others', 'Your tests tell them what has to stay true.'],
+      ],
+      avoid: ['A try-out that you throw away today. Looking at the output is enough.'],
+    },
     { t: 'breakit', id: 'tests', title: 'Three tests for area', say: 'All three should say ok.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing only ages in the middle, such as 10, 30 and 70.', 'All of them say ok, and at 17 the price is still wrong.', 'Test both sides of every edge.'],
+        ['Changing three things and then testing.', 'It works, and you don’t know why.', 'Change one, test all, then the next.'],
+      ],
+      points: [
+        'One change, then all tests.',
+        'The answers come from you, not from the program.',
+        'Edges find more mistakes than the middle.',
+        'A case that once failed stays in the table.',
+      ],
+    },
     { t: 'arrange', id: 'table', title: 'Count the failures', goal: 'Run `leap` on 2024, 2023 and 1900 and print how many answers are wrong.' },
     {
       t: 'make',
@@ -273,6 +567,7 @@ export const tests: Page = {
         { id: 'run', name: 'Run every test' },
       ],
     },
+    { t: 'check', ids: ['dbg-one', 'dbg-old', 'dbg-edge', 'dbg-order'] },
     {
       t: 'deeper',
       title: 'Keep the test',
@@ -281,6 +576,5 @@ export const tests: Page = {
         { t: 'md', md: 'Before you leave: where else did you write the same thing? A mistake made once was often made twice.\n\n**Sources.** Kernighan & Pike, *The Practice of Programming*, ch. 6; Agans, *Debugging*, rules 5 and 9; Zeller, *Why Programs Fail*, ch. 3 and 15; Michaeli & Romeike (2019) on teaching a fixed way to debug.' },
       ],
     },
-    { t: 'check', ids: ['dbg-one', 'dbg-old', 'dbg-edge', 'dbg-order'] },
   ],
 }
