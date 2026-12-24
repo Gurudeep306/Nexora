@@ -320,14 +320,17 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       )
     case 'steps':
       return (
-        <ol className="nx-steps">
-          {b.items.map((s, i) => (
-            <li key={i}>
-              <p className="lbi-step-title">{s.title}</p>
-              <Markdown md={s.md} />
-            </li>
-          ))}
-        </ol>
+        <>
+          {b.title && <p className="lbi-steps-head">{b.title}</p>}
+          <ol className="nx-steps" aria-label={b.title}>
+            {b.items.map((s, i) => (
+              <li key={i}>
+                <p className="lbi-step-title">{s.title}</p>
+                <Markdown md={s.md} />
+              </li>
+            ))}
+          </ol>
+        </>
       )
   }
 }
