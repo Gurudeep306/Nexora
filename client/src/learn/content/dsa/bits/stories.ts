@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { num, story, whole } from '../story'
 
 /* Bit manipulation — animations of where the idea is used. */
 
@@ -172,4 +173,256 @@ int green(int x) {                     // @start
     }),
 }
 
-export const stories: Algorithm[] = [bitRaid, bitRgb]
+/* ───────────────────────── The other lessons ───────────────────────── */
+
+const scale = story({
+  id: 'bit-weights',
+  title: 'Five weights for every load up to 31 kg',
+  blurb: 'A shop has one weight each of 16, 8, 4, 2 and 1 kg. Which ones go on the scale?',
+  inputs: [num('n', 'Load in kg', 21, 0, 31)],
+  random: () => ({ n: String(rint(1, 31)) }),
+  legend: { active: 'tried now', window: 'on the scale' },
+  plain: [
+    ['start', 'begin with the heaviest weight'],
+    ['on', 'it fits: put it on, write 1'],
+    ['off', 'too heavy: leave it, write 0'],
+    ['done', 'read the row of 0s and 1s'],
+  ],
+  play: (t, { n }) => {
+    const N = whole(n, 0, 31, 'a load')
+    const W = [16, 8, 4, 2, 1]
+    const G = t.grid('g', [W.map(() => null)], { label: 'on the scale?', colLabels: W.map((w) => `${w}`) })
+    t.step('start', `A sack of ${N} kg. There is only one weight of each kind. Start with the heaviest.`, { left: N })
+    let left = N
+    const on: number[] = []
+    W.forEach((w, i) => {
+      const yes = w <= left
+      if (yes) {
+        left -= w
+        on.push(i)
+      }
+      G.clear().set(0, i, yes ? 1 : 0)
+      for (const k of on) if (k !== i) G.role(0, k, 'window')
+      G.role(0, i, 'active')
+      t.step(yes ? 'on' : 'off', yes ? `${w} kg fits. Still to balance: ${left} kg.` : `${w} kg is more than the ${left} kg that are left. Leave it.`, { left })
+    })
+    G.clear()
+    for (const k of on) G.role(0, k, 'window')
+    t.step('done', `${N} = ${on.length ? on.map((i) => W[i]).join(' + ') : '0'}, written ${G.rows[0].join('')}. Each load has exactly one such row. That row is the number in binary.`, { binary: G.rows[0].join('') })
+  },
+})
+
+const survey = story({
+  id: 'bit-survey',
+  title: 'Two questions, eight people',
+  blurb: 'Who said yes to both? Who to at least one? Who changed the answer? Look down each column.',
+  inputs: [
+    { name: 'a', label: 'Do you drink tea? (8 × 0 or 1)', type: 'string', default: '11010010' },
+    { name: 'b', label: 'Do you drink coffee?', type: 'string', default: '10011010' },
+  ],
+  random: () => {
+    const f = () => Array.from({ length: 8 }, () => rint(0, 1)).join('')
+    return { a: f(), b: f() }
+  },
+  legend: { window: 'yes' },
+  plain: [
+    ['start', 'one column for each person'],
+    ['and', 'AND: both said yes'],
+    ['or', 'OR: at least one yes'],
+    ['xor', 'XOR: exactly one yes'],
+  ],
+  play: (t, { a, b }) => {
+    const p = (x: unknown) => {
+      const s = String(x).replace(/\s/g, '')
+      if (!/^[01]{8}$/.test(s)) throw new Error('Use exactly eight digits, each 0 or 1.')
+      return [...s].map(Number)
+    }
+    const A = p(a)
+    const B = p(b)
+    const none = () => Array(8).fill(null)
+    const G = t.grid('g', [A, B, none(), none(), none()], { label: 'one column for each person', rowLabels: ['tea', 'coffee', 'both', 'any', 'one only'], colLabels: [...'ABCDEFGH'] })
+    t.step('start', 'Each row is one number for the computer, with 8 bits. It handles all eight people at once.', {})
+    const rows: ['and' | 'or' | 'xor', string, (x: number, y: number) => number][] = [
+      ['and', 'drink both. A 1 needs a 1 above it in both rows', (x, y) => x & y],
+      ['or', 'drink at least one of them. A single 1 is enough', (x, y) => x | y],
+      ['xor', 'drink exactly one. The two rows differ there', (x, y) => x ^ y],
+    ]
+    rows.forEach(([k, why, f], r) => {
+      G.clear()
+      const v = A.map((x, i) => f(x, B[i]))
+      v.forEach((x, i) => {
+        G.set(r + 2, i, x)
+        if (x) G.role(r + 2, i, 'window')
+      })
+      const c = v.filter(Boolean).length
+      t.step(k, `${k.toUpperCase()}: ${c} ${c === 1 ? 'person' : 'people'} ${why}.`, { yes: c })
+    })
+  },
+})
+
+const switches = story({
+  id: 'bit-switch-panel',
+  title: 'One switch on the panel',
+  blurb: 'A card with one hole lies over the panel. Through the hole you reach one switch, and no other.',
+  inputs: [num('i', 'Lamp number', 2, 0, 7), { name: 'p', label: 'Lamps now, 7 … 0', type: 'string', default: '10010001' }],
+  random: () => ({ i: String(rint(0, 7)), p: Array.from({ length: 8 }, () => rint(0, 1)).join('') }),
+  legend: { active: 'the hole', write: 'result' },
+  plain: [
+    ['start', 'eight lamps, one number'],
+    ['card', 'card ← 1 moved to place i'],
+    ['on', 'switch on: lamps OR card'],
+    ['flip', 'press the button: lamps XOR card'],
+    ['off', 'switch off: lamps AND the turned card'],
+  ],
+  play: (t, { i, p }) => {
+    const k = whole(i, 0, 7, 'a lamp')
+    const s = String(p).replace(/\s/g, '')
+    if (!/^[01]{8}$/.test(s)) throw new Error('Use exactly eight digits, each 0 or 1.')
+    const x = parseInt(s, 2)
+    const m = 1 << k
+    const c = 7 - k
+    const none = () => Array(8).fill(null) as (number | null)[]
+    const G = t.grid('g', [bitsOf(x, 8), none(), none()], { label: 'lamps and card', rowLabels: ['lamps', 'card', 'after'], colLabels: ['7', '6', '5', '4', '3', '2', '1', '0'] })
+    const put = (r: number, v: number) => bitsOf(v, 8).forEach((b, j) => G.set(r, j, b))
+    t.step('start', `Eight lamps are the bits of one number: ${x}. Lamp ${k} is ${x & m ? 'on' : 'off'}. We want to reach it alone.`, { lamps: x })
+    put(1, m)
+    G.role(1, c, 'active')
+    t.step('card', `The card has a single 1, at place ${k}: 1 << ${k} = ${m}.`, { lamps: x, card: m })
+    const show = (step: 'on' | 'flip' | 'off', v: number, text: string) => {
+      put(2, v)
+      G.clear()
+      G.role(2, c, 'write')
+      t.step(step, text, { after: v })
+    }
+    show('on', x | m, `OR: under the 1 the lamp is on, whatever it was. Under each 0 nothing changes.`)
+    show('flip', x ^ m, `XOR: under the 1 the lamp changes, from ${x & m ? 'on to off' : 'off to on'}. The others stay.`)
+    put(1, 255 ^ m)
+    show('off', x & ~m, `Turn the card over: 1s everywhere, a 0 at place ${k}. AND lets all lamps through but this one, so it is off.`)
+  },
+})
+
+const photos = story({
+  id: 'bit-photo-twins',
+  title: 'Are these two photos nearly the same?',
+  blurb: 'Each photo has a short fingerprint of bits. Count the places where two fingerprints differ.',
+  inputs: [num('a', 'Fingerprint 1', 180, 0, 255), num('b', 'Fingerprint 2', 150, 0, 255)],
+  random: () => ({ a: String(rint(0, 255)), b: String(rint(0, 255)) }),
+  legend: { window: 'they differ', active: 'counted and wiped' },
+  plain: [
+    ['start', 'two fingerprints'],
+    ['xor', 'XOR: a 1 wherever they differ'],
+    ['wipe', 'wipe the last 1, count one'],
+    ['done', 'few differences: nearly the same'],
+  ],
+  play: (t, { a, b }) => {
+    const A = whole(a, 0, 255, 'a fingerprint')
+    const B = whole(b, 0, 255, 'a fingerprint')
+    const G = t.grid('g', [bitsOf(A, 8), bitsOf(B, 8), Array(8).fill(null)], { label: 'fingerprints', rowLabels: ['photo 1', 'photo 2', 'differ'] })
+    t.step('start', 'Comparing whole photos dot by dot is slow. A program makes a short row of bits from each photo, so that similar photos get similar rows.', {})
+    let x = A ^ B
+    bitsOf(x, 8).forEach((v, i) => {
+      G.set(2, i, v)
+      if (v) G.role(2, i, 'window')
+    })
+    t.step('xor', `XOR puts a 1 where the rows differ. Now count these 1s.`, { count: 0 })
+    let c = 0
+    while (x) {
+      const low = x & -x
+      x &= x - 1
+      c++
+      G.clear()
+      bitsOf(x, 8).forEach((v, i) => {
+        G.set(2, i, v)
+        if (v) G.role(2, i, 'window')
+      })
+      G.role(2, 7 - Math.log2(low), 'active')
+      t.step('wipe', `Wipe the last 1. That is number ${c}. No step is spent on the zeros.`, { count: c })
+    }
+    G.clear()
+    t.step('done', `They differ in ${c} of 8 places. ${c <= 2 ? 'Probably the same picture, only smaller or a little brighter.' : 'Probably different pictures.'} The steps were ${c}, one for each 1.`, { count: c })
+  },
+})
+
+const pizza = story({
+  id: 'bit-pizza',
+  title: 'Every pizza on one list',
+  blurb: 'Each topping is a yes or a no. Count from 0 upwards, and the digits write the menu for you.',
+  inputs: [num('n', 'Toppings', 3, 1, 3)],
+  legend: { window: 'on this pizza' },
+  plain: [
+    ['start', 'one column for each topping'],
+    ['next', 'write the next number in binary: 1 means yes'],
+    ['done', 'every choice came once'],
+  ],
+  play: (t, { n }) => {
+    const N = whole(n, 1, 3, 'a number of toppings')
+    const T = ['corn', 'onion', 'olive'].slice(0, N).reverse()
+    const M = 1 << N
+    const G = t.grid('g', Array.from({ length: M }, () => T.map(() => null)), { label: 'the menu', rowLabels: Array.from({ length: M }, (_, i) => `${i}`), colLabels: T })
+    t.step('start', `${N} topping${N > 1 ? 's' : ''}, each yes or no. You could write ${N} loops, one inside the other. Or simply count.`, { pizzas: 0 })
+    for (let m = 0; m < M; m++) {
+      const b = bitsOf(m, N)
+      G.clear()
+      b.forEach((v, i) => {
+        G.set(m, i, v)
+        if (v) G.role(m, i, 'window')
+      })
+      const on = T.filter((_, i) => b[i]).reverse()
+      t.step('next', `${m} is ${b.join('')}: ${on.length ? on.join(' and ') : 'plain'}.`, { pizzas: m + 1 })
+    }
+    G.clear()
+    t.step('done', `${M} pizzas = 2^${N}. None is missing and none comes twice, because no two numbers have the same digits. One more topping doubles the menu.`, { pizzas: M })
+  },
+})
+
+const carry = story({
+  id: 'bit-school-carry',
+  title: 'Adding in two separate jobs',
+  blurb: 'One person writes the digits and forgets the carries. A second writes only the carries. Then they repeat.',
+  inputs: [num('a', 'First number', 478, 0, 999), num('b', 'Second number', 256, 0, 999)],
+  random: () => ({ a: String(rint(100, 999)), b: String(rint(100, 999)) }),
+  legend: { window: 'carries' },
+  plain: [
+    ['start', 'write the numbers one under the other'],
+    ['digits', 'job 1: add each column, drop the carry'],
+    ['carry', 'job 2: write the carries, one place to the left'],
+    ['done', 'no carry left: job 1 has the answer'],
+  ],
+  play: (t, { a, b }) => {
+    let A = whole(a, 0, 999, 'a number')
+    let B = whole(b, 0, 999, 'a number')
+    const sum = A + B
+    const dig = (x: number) => [1000, 100, 10, 1].map((p) => Math.floor(x / p) % 10)
+    const G = t.grid('g', [dig(A), dig(B), Array(4).fill(null), Array(4).fill(null)], { label: 'on paper', rowLabels: ['a', 'b', 'digits', 'carries'] })
+    let r = 0
+    t.step('start', `${A} + ${B}. In school you do two things at once: the digit, and the carry. Let two people do them.`, { round: 0 })
+    while (B) {
+      r++
+      const x = dig(A)
+      const y = dig(B)
+      const d = x.map((v, i) => (v + y[i]) % 10)
+      const c = x.map((v, i) => (v + y[i] >= 10 ? 1 : 0))
+      G.clear()
+      x.forEach((v, i) => {
+        G.set(0, i, v)
+        G.set(1, i, y[i])
+        G.set(2, i, d[i])
+        G.set(3, i, null)
+      })
+      const dn = Number(d.join(''))
+      t.step('digits', `Round ${r}, job 1: each column by itself. ${x.map((v, i) => (v + y[i] >= 10 ? `${v} + ${y[i]} = ${v + y[i]}, write ${d[i]}` : '')).filter(Boolean).join('; ') || 'No column reaches 10'}.`, { round: r })
+      const cn = Number(c.join('')) * 10
+      dig(cn).forEach((v, i) => {
+        G.set(3, i, v)
+        if (v) G.role(3, i, 'window')
+      })
+      t.step('carry', `Job 2: ${cn ? `the carries, one place to the left, are ${cn}. Now add ${dn} and ${cn} in the same way.` : 'there is no carry.'}`, { round: r })
+      A = dn
+      B = cn
+    }
+    G.clear()
+    t.step('done', `${sum}. In binary job 1 is XOR, and job 2 is AND, moved one place to the left. That is how a chip adds.`, { round: r, sum: A })
+  },
+})
+
+export const stories: Algorithm[] = [bitRaid, bitRgb, scale, survey, switches, photos, pizza, carry]

@@ -45,11 +45,15 @@ function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: I
   return { inputs: out }
 }
 
+/** A story animation whose only "code" is its method in everyday words. */
+const isPlain = (algo: Algorithm) => !!algo.story && Object.keys(algo.code).length === 1
+
 export function CodePanel({ algo, lang, step }: { algo: Algorithm; lang: Lang; step: string }) {
   const src = algo.code[lang] ?? algo.code.pseudo ?? ''
   const { lines, steps } = parsed(src)
+  const plain = isPlain(algo)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
-  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} />
+  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} lang={lang} layoutKey={algo.id} label={`${plain ? 'Steps' : 'Code'}: ${algo.title}`} plain={plain} />
 }
 
 /**
@@ -169,7 +173,7 @@ export function VizPlayer({
           aria-pressed={codeLang === l.id}
           className="vzi-tab"
         >
-          {l.label}
+          {isPlain(algo) ? 'In words' : l.label}
         </button>
       ))}
     </div>

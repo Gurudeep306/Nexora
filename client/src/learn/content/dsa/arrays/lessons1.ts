@@ -54,6 +54,16 @@ export const whatIsAnArray: Page = {
         { term: 'Contiguous', md: 'Side by side, with no gaps.' },
       ],
     },
+    { t: 'viz', algo: 'arr-train', caption: 'One multiplication replaces 40 looks. Try seat 59 and seat 0.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I want to say to the computer?', md: '"Give me mark number k", where k is known only while the program runs. So the position has to be a **number**, not part of a name.' },
+        { ask: 'How could it find number k without reading the others?', md: 'If all of them take the same room and lie side by side, the place can be calculated: start + k · size.' },
+        { ask: 'What does this cost me?', md: 'Two promises. All elements have one size, and no gaps are allowed. That is why inserting in the middle will be hard later.' },
+        { ask: 'Why does counting start at 0?', md: 'The number says how many elements to **jump over**. Before the first one there are none. Now you have built an **array**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'arr-address',
@@ -88,6 +98,29 @@ export const whatIsAnArray: Page = {
         { op: 'Search for a value', time: 'O(n)' },
         { op: 'Insert or delete in the middle', time: 'O(n)', note: 'everything after it moves' },
         { op: 'Add at the end (dynamic array)', time: 'O(1) amortised' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'An address',
+          ask: 'The array starts at 2000, each number takes 8 bytes. Where is element 6?',
+          work: ['Jump over 6 elements: 6 · 8 = 48.', '2000 + 48.'],
+          answer: 'at 2048',
+        },
+        {
+          title: 'The last one',
+          ask: 'An array has 25 elements. What is the index of the last?',
+          work: ['The first is 0, so one is always "used up" by 0.', '25 − 1.'],
+          answer: '24; index 25 is outside',
+        },
+        {
+          title: 'Middle',
+          ask: 'Which index is in the middle of an array with 9 elements? And with 8?',
+          work: ['9: indices 0 to 8, the middle is 4.', '8: 0 to 7, there are two: 3 and 4. Rounding down gives 3.'],
+          answer: '4, and 3 with (0 + 7) / 2 rounded down',
+        },
       ],
     },
     {
@@ -134,6 +167,16 @@ export const traversal: Page = {
         { term: 'Pass', md: 'One complete walk through the array.' },
       ],
     },
+    { t: 'viz', algo: 'arr-three-walks', caption: 'One note with three boxes saves two walks.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I have to know at the end?', md: 'Write it down first: total, biggest, count above ₹500. These are exactly the boxes I will need.' },
+        { ask: 'Standing at one bill, what do I need from the earlier ones?', md: 'Not the bills themselves. Only the three answers **so far**.' },
+        { ask: 'How does each answer change with one new bill?', md: 'Total: add it. Biggest: take it if it is larger. Count: plus 1 if it is above 500. Each is one small step.' },
+        { ask: 'What do I start with?', md: 'What is true before any bill: total 0, count 0. For the biggest there is no such number, so take the first bill. This is a **one-pass traversal**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'arr-traverse',
@@ -160,6 +203,29 @@ export const traversal: Page = {
       points: ['Initialise from the first element, not from 0', 'Use a 64-bit sum when values or n are large', 'Need two answers? Carry both in the same pass'],
     },
     onePassCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The second biggest',
+          ask: 'Bills 40, 90, 70, 95, 60. Keep the two biggest in one walk.',
+          work: ['40, then 90 and 40.', '70 beats 40: 90 and 70.', '95 beats 90: 95 and 90. 60 changes nothing.'],
+          answer: '95 and 90',
+        },
+        {
+          title: 'Is it sorted?',
+          ask: 'How do you see in one walk if 3, 7, 7, 12, 11 is in order?',
+          work: ['Compare each one with the one before it.', '3 ≤ 7, 7 ≤ 7, 7 ≤ 12, but 12 > 11.'],
+          answer: 'not sorted; stop at the first pair that falls',
+        },
+        {
+          title: 'The longest dry time',
+          ask: 'Rain or not: R – – R – – – R. The longest run without rain?',
+          work: ['Keep the run so far and the best.', '1, 2, back to 0 at R, 1, 2, 3, back to 0.'],
+          answer: '3 days',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -198,6 +264,17 @@ export const insertDelete: Page = {
         { term: 'Shift', md: 'Move an element to the slot next to it.' },
         { term: 'Gap', md: 'The slot that becomes free, or that has to be closed.' },
         { term: 'Overwrite', md: 'Write into a slot that still holds a value. The old value is lost.' },
+      ],
+    },
+    { t: 'viz', algo: 'arr-bench', caption: 'The person next to the free place has to move first.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does the new element go?', md: 'Between two neighbours. But an array has no space between neighbours, so I must make a gap.' },
+        { ask: 'Where is there free room at all?', md: 'Only behind the last element. So the gap has to travel from the end to my place.' },
+        { ask: 'Who moves first?', md: 'The last one, into the free room. That frees its own place for the next. The other way round, each one would overwrite its neighbour.' },
+        { ask: 'And when I delete?', md: 'Now a gap is there, and must travel **to the end**. So the neighbour on the right moves first.' },
+        { ask: 'What decides the cost?', md: 'How many stand behind the place. At the front all n, at the end none.' },
       ],
     },
     {
@@ -284,6 +361,29 @@ int delete_at(int *a, int n, int k) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many moves?',
+          ask: 'A list of 10. Insert at index 7. How many elements move? And at index 0?',
+          work: ['Indices 7, 8 and 9 stand behind the place.', 'At index 0 all of them do.'],
+          answer: '3 and 10',
+        },
+        {
+          title: 'Delete',
+          ask: 'Delete index 1 from 5 8 2 9. Show the moves.',
+          work: ['2 moves to index 1: 5 2 _ 9.', '9 moves to index 2: 5 2 9.'],
+          answer: '5 2 9 after 2 moves',
+        },
+        {
+          title: 'When order does not matter',
+          ask: 'Delete index 1 from 5 8 2 9 with a single move.',
+          work: ['Put the last element into the gap: 5 9 2.', 'Make the list one shorter.'],
+          answer: '5 9 2: O(1), but the order has changed',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'A queue with a pushed-in friend', md: 'Everyone behind takes one step back.' },
@@ -322,6 +422,17 @@ export const searching: Page = {
         { term: 'Match', md: 'An element equal to the target.' },
         { term: '−1', md: 'The usual answer for "not here", because no index is negative.' },
         { term: 'Sorted', md: 'In increasing order. Only then does one look tell you something about many elements.' },
+      ],
+    },
+    { t: 'viz', algo: 'arr-keys', caption: 'Set the pocket to 8: the key is not there. How many looks does a sure "no" take?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Does one look tell me anything about the other places?', md: 'In an unordered row, no. So each place has to be looked at for itself.' },
+        { ask: 'How do I make sure that none is left out and none is seen twice?', md: 'Go in order: 0, 1, 2, … Then one number says it all: everything before i has been checked.' },
+        { ask: 'When may I stop?', md: 'At the first match. For a "no" only at the very end, because the last place could be the one.' },
+        { ask: 'Could anything be faster?', md: 'Not without knowing more. If a method skips one place, I can hide the target there. **Linear search** is the best for a row without order.' },
+        { ask: 'And if the row were sorted?', md: 'Then one look **would** tell me about the others. Keep that thought for binary search.' },
       ],
     },
     {
@@ -382,6 +493,29 @@ export const searching: Page = {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Last place',
+          ask: 'Find the last 7 in 7 2 7 5 7 1. From which side do you walk?',
+          work: ['From the left you must go to the end to be sure.', 'From the right: 1, then 7. Stop.'],
+          answer: 'from the right: index 4 after 2 looks',
+        },
+        {
+          title: 'Closest price',
+          ask: 'You have ₹50. Prices 62, 44, 53, 71, 48. Which is closest to 50?',
+          work: ['Distances: 12, 6, 3, 21, 2.', 'Keep the smallest distance while walking.'],
+          answer: '48',
+        },
+        {
+          title: 'Many searches',
+          ask: 'You search the same 1,000 names 1,000 times. The cost, and a better idea?',
+          work: ['Up to 1,000 · 1,000 = 10 lakh looks.', 'Sort once, then halve: about 10 looks each.'],
+          answer: 'sorting pays off when you search often',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Lost keys', md: 'You check each pocket once, in some order. There is no hint.' },
@@ -421,6 +555,17 @@ export const reverseRotate: Page = {
         { term: 'Rotate right by k', md: 'The last k elements come to the front, and the order inside each block is kept.' },
         { term: 'In place', md: 'Without a second array. Only a few extra variables are used.' },
         { term: 'k mod n', md: 'What is left of k after full turns. Seven people turned 10 times stand as if turned 3 times.' },
+      ],
+    },
+    { t: 'viz', algo: 'arr-roster', caption: 'Two blocks change places with three turns.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does "rotate" really do?', md: 'Look at 1 2 3 4 | 5 6 7. Nobody inside a block changes order. **Two blocks change places**, and that is all.' },
+        { ask: 'Which simple tool moves the right part to the front?', md: 'Turning the whole row round: 7 6 5 | 4 3 2 1. The right block is in front.' },
+        { ask: 'What is wrong now?', md: 'Only that each block is back to front.' },
+        { ask: 'Which tool repairs that?', md: 'The same one again, used on each block: 5 6 7 | 1 2 3 4. Three reversals, and one box for swapping.' },
+        { ask: 'What if k is larger than n?', md: 'After n steps everything is where it was. So only k mod n counts.' },
       ],
     },
     { t: 'viz', algo: 'arr-reverse', caption: 'Reversing: swap the two ends, step both inwards, stop when they meet.' },
@@ -514,6 +659,29 @@ void rotate_right(int *a, int n, int k) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'To the left',
+          ask: 'Rotate A B C D E to the left by 2. Which blocks change places?',
+          work: ['A B | C D E.', 'C D E goes to the front.'],
+          answer: 'C D E A B; the same as right by 3',
+        },
+        {
+          title: 'A large k',
+          ask: 'Rotate 5 people by 12 places. What do you really do?',
+          work: ['12 = 2 · 5 + 2.', 'Two full rounds change nothing.'],
+          answer: 'rotate by 2',
+        },
+        {
+          title: 'Words',
+          ask: 'Turn "sun is hot" into "hot is sun", with reversals only.',
+          work: ['Turn all letters: "toh si nus".', 'Turn each word: "hot is sun".'],
+          answer: 'the same trick: all, then each block',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Duty and cleaning rosters', md: 'The same list, turned a little each week.' },
@@ -552,6 +720,16 @@ export const dynamicArrays: Page = {
         { term: 'Capacity', md: 'How many values the present block can hold.' },
         { term: 'Allocate', md: 'Ask the system for a block of memory.' },
         { term: 'Amortised O(1)', md: 'Now and then one push is slow, but the total divided by the number of pushes stays constant.' },
+      ],
+    },
+    { t: 'viz', algo: 'arr-party', caption: 'Change the number of guests and see how few moves there are.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The array is full. Can I just use the memory behind it?', md: 'Something else may live there. So I have to take a new, larger block and copy everything over.' },
+        { ask: 'How much larger?', md: 'One more: the very next push copies everything again. Let me count: 1 + 2 + 3 + … is about n²/2.' },
+        { ask: 'What if I take twice as much?', md: 'Then n more pushes are free after each move. Copies: 1 + 2 + 4 + … is less than 2n in all.' },
+        { ask: 'What do I pay for that?', md: 'Room that is not used yet, but never more than about half. Memory is traded for time. That is a **dynamic array**.' },
       ],
     },
     {
@@ -610,6 +788,29 @@ if (size == cap) {                         /* full: double */
 v[size++] = 7;                             /* O(1) amortised */
 free(v);`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Count the copies',
+          ask: 'Start with room for 1, double when full, push 10 values. How many copies?',
+          work: ['Moves happen with 1, 2, 4 and 8 values inside.', '1 + 2 + 4 + 8.'],
+          answer: '15 copies, room for 16',
+        },
+        {
+          title: 'Three times as large',
+          ask: 'Room 1, then 3, 9, 27. How many copies for 20 pushes?',
+          work: ['Moves with 1, 3 and 9 values inside.', '1 + 3 + 9 = 13.'],
+          answer: '13 copies, but 7 of 27 places stay empty',
+        },
+        {
+          title: 'You know the number',
+          ask: 'You will store exactly 5,000 marks. What do you do?',
+          work: ['Ask for room for 5,000 at once (`reserve`).', 'No move will ever be needed.'],
+          answer: 'reserve first, then push',
+        },
+      ],
     },
     {
       t: 'world',

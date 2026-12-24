@@ -56,6 +56,17 @@ export const divisibility: Page = {
         { term: 'mod', md: 'Take the remainder: 23 mod 4 = 3. In code, `23 % 4`.' },
       ],
     },
+    { t: 'viz', algo: 'math-buses', caption: 'Make the hour longer: the number of divisions stays the same.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I could test every number from 7 to 23. What is wrong with that?', md: 'Nothing, for 17 numbers. For a range up to a billion I would do the same boring step a billion times. Boring steps have a **pattern**.' },
+        { ask: 'What is the pattern?', md: 'The multiples stand at equal distances: 4, 8, 12, … So how many fit up to 23 is one division.' },
+        { ask: 'But my range does not begin at 1.', md: 'Then count too many on purpose: all up to R. Afterwards take away those before L.' },
+        { ask: 'Is L itself still wanted?', md: 'Yes. So take away only the ones up to L − 1. Off-by-one errors begin here, so ask this each time.' },
+        { ask: 'Where else does this help?', md: 'Whenever "from L to R" is hard and "up to X" is easy. Prefix sums use the same thought.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-div-count',
@@ -89,6 +100,29 @@ export const divisibility: Page = {
         { op: 'Count multiples in [L, R]', time: 'O(1)' },
         { op: 'Digits of n, digit sum', time: 'O(log₁₀ n)' },
         { op: 'A huge decimal string mod m', time: 'O(length)' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A range',
+          ask: 'How many numbers from 10 to 50 are divisible by 6?',
+          work: ['50 ÷ 6 = 8, rounded down.', 'Before 10: 9 ÷ 6 = 1.', '8 − 1.'],
+          answer: '7: from 12 to 48',
+        },
+        {
+          title: 'Digits',
+          ask: 'Add the digits of 5,283 with % and /.',
+          work: ['5283 % 10 = 3, go on with 528.', '8, then 52. 2, then 5. 5, then 0.', '3 + 8 + 2 + 5.'],
+          answer: '18, and so 5,283 is divisible by 9',
+        },
+        {
+          title: 'A very long number',
+          ask: 'Is the remainder of 123456 after 7 reachable while reading one digit at a time?',
+          work: ['r = 1; 12 → 5; 53 → 4; 44 → 2; 25 → 4; 46 → 4.', 'Each time: 10 · r + next digit, then mod 7.'],
+          answer: 'yes, it is 4',
+        },
       ],
     },
     {
@@ -147,6 +181,16 @@ export const gcdLcm: Page = {
     },
     { t: 'viz', algo: 'math-gcd-tiles', caption: 'Each strip that is left is a smaller floor with the same answer.' },
     {
+      t: 'think',
+      items: [
+        { ask: 'What would I try first?', md: 'Every tile size from 462 down to 1, until one fits both sides. It works, and may take 462 tries.' },
+        { ask: 'Can I make the problem smaller, with the same answer?', md: 'Lay full squares of 462 along the floor. A tile that fits the whole floor also fits the strip that is left.' },
+        { ask: 'And the other way round?', md: 'A tile that fits the strip and the 462 also fits the whole floor. So **no answer is lost and none is added**.' },
+        { ask: 'So what do I do with the strip?', md: 'Ask the same question again: 462 by 147. The sizes fall fast.' },
+        { ask: 'When do I stop?', md: 'When nothing is left over. Then the short side itself is the tile. Look for this step elsewhere: a smaller problem with the same answer.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'math-gcd-euclid',
       caption: 'Replace (a, b) by (b, a mod b) until b is 0.',
@@ -174,6 +218,29 @@ export const gcdLcm: Page = {
     euclidCode,
     lcmCode,
     blockOf(oldGcd, 'complexity', 'GCD and LCM'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two numbers',
+          ask: 'gcd(84, 30) by Euclid.',
+          work: ['84 mod 30 = 24.', '30 mod 24 = 6.', '24 mod 6 = 0.'],
+          answer: '6',
+        },
+        {
+          title: 'Two buses',
+          ask: 'One bus comes every 12 minutes, one every 18. Both are here now. When are they together again?',
+          work: ['That is the lcm. gcd(12, 18) = 6.', '12 / 6 · 18 = 36.'],
+          answer: 'in 36 minutes',
+        },
+        {
+          title: 'Shorten a fraction',
+          ask: 'Write 91/156 as simply as possible.',
+          work: ['156 mod 91 = 65. 91 mod 65 = 26.', '65 mod 26 = 13. 26 mod 13 = 0.', 'Divide both by 13.'],
+          answer: '7/12',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -219,6 +286,17 @@ export const primes: Page = {
         { term: 'Sieve', md: 'A net that lets composites fall through and keeps the primes.' },
       ],
     },
+    { t: 'viz', algo: 'math-chairs', caption: 'Try 12, 13, 25 and 29. When can you stop?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I show that 97 is prime?', md: 'I must show that **no** number divides it. At first sight that means trying 2 to 96.' },
+        { ask: 'Do I really need the large ones?', md: 'If 97 = a · b, one of the two is small. Both can’t be above √97, or the product would be too large.' },
+        { ask: 'So which ones do I try?', md: 'Those with d · d ≤ 97: up to 9. If no small partner exists, no large one does either.' },
+        { ask: 'Now I need all primes up to a million. The same for each?', md: 'Then I would divide by 2 half a million times, and learn little. Turn it round: let 2 cross out **its** multiples.' },
+        { ask: 'What does that save?', md: 'No division at all, and each number is touched only a few times. Don’t ask each number for its divisors. Ask each divisor for its numbers.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-sieve-eratosthenes',
@@ -247,6 +325,29 @@ export const primes: Page = {
     },
     trialCode,
     sieveCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Is it prime?',
+          ask: 'Is 91 prime?',
+          work: ['Try 2, 3, 5: no.', '7 · 13 = 91.'],
+          answer: 'no; it only looks like one',
+        },
+        {
+          title: 'How far?',
+          ask: 'Up to which number must you try, to show that 211 is prime?',
+          work: ['14 · 14 = 196, and 15 · 15 = 225.', 'So the primes 2, 3, 5, 7, 11, 13.'],
+          answer: 'up to 14, and 211 is prime',
+        },
+        {
+          title: 'In the sieve',
+          ask: 'Which numbers up to 50 are crossed out **first** by 5?',
+          work: ['Start at 25. Then 30, 35, 40, 45, 50.', '30, 40, 50 went with 2, and 45 with 3.'],
+          answer: 'only 25 and 35',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -300,6 +401,17 @@ export const divisorFunctions: Page = {
         { term: 'φ(n)', md: 'How many numbers from 1 to n share no factor with n.' },
       ],
     },
+    { t: 'viz', algo: 'math-lockers', caption: 'Which lockers stay open? Try 24 and look for a pattern.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I count the divisors of 60?', md: 'Try them in pairs: 1 · 60, 2 · 30, 3 · 20, … up to √60. That is fine for one number.' },
+        { ask: 'And for a million numbers?', md: 'Then it is too slow. What do I need to know about each number? Only its **primes**. All else follows from them.' },
+        { ask: 'Do I need all primes at once?', md: 'No. One is enough: divide by it, and a smaller number is left. For that one the same question is answered already.' },
+        { ask: 'Who can tell me one prime of each number?', md: 'The sieve. When it crosses out x it knows by whom. So don’t write only "crossed out", write **who did it**.' },
+        { ask: 'And the divisors?', md: 'A divisor takes some of each prime: 2 zero to two times, 3 zero to one time. Independent choices are multiplied.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-sieve-spf',
@@ -327,6 +439,29 @@ export const divisorFunctions: Page = {
     },
     spfCode,
     blockOf(oldDivisor, 'complexity', 'Divisor functions at a glance'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many divisors?',
+          ask: 'How many divisors has 72?',
+          work: ['72 = 2³ · 3².', '(3 + 1) · (2 + 1).'],
+          answer: '12',
+        },
+        {
+          title: 'Jump with the table',
+          ask: 'spf[84] = 2, spf[42] = 2, spf[21] = 3, spf[7] = 7. Factorise 84.',
+          work: ['84 → 42 → 21 → 7 → 1.'],
+          answer: '2² · 3 · 7 in 4 jumps',
+        },
+        {
+          title: 'Three divisors',
+          ask: 'Which numbers up to 50 have exactly 3 divisors?',
+          work: ['3 = 2 + 1, so there is one prime, with exponent 2.', '4, 9, 25, 49.'],
+          answer: 'the squares of primes: 4, 9, 25, 49',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -377,6 +512,15 @@ export const modularArithmetic: Page = {
     },
     { t: 'viz', algo: 'math-mod-week', caption: 'Whole weeks change nothing; only the remainder moves you.' },
     {
+      t: 'think',
+      items: [
+        { ask: 'What day is it in 1,000 days?', md: 'Nobody counts 1,000 days. Whole weeks bring me back to the same day, so I throw them away.' },
+        { ask: 'May I throw them away **before** I calculate?', md: 'Say a number is some weeks plus a rest. If I add or multiply, the weeks only make more whole weeks. The rest alone decides.' },
+        { ask: 'What does that give me?', md: 'I never need the huge number. After each step I keep the rest, and it stays below m.' },
+        { ask: 'Does this work for every operation?', md: 'Test it. Plus, minus, times: yes. Division: 8 / 2 = 4, but 8 mod 6 = 2, and 2 / 2 = 1. No. So division needs its own idea.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'math-mod-fermat',
       caption: 'Multiplying 1…6 by 3 mod 7 only reshuffles them. That is Fermat’s little theorem.',
@@ -403,6 +547,29 @@ export const modularArithmetic: Page = {
     },
     safeCode,
     blockOf(oldModular, 'complexity', 'Costs of modular operations'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The last digit',
+          ask: 'What is the last digit of 1234 · 5678?',
+          work: ['The last digit is mod 10.', '4 · 8 = 32.'],
+          answer: '2',
+        },
+        {
+          title: 'The clock',
+          ask: 'It is 10 o’clock. What does a 12-hour clock show after 100 hours?',
+          work: ['100 mod 12 = 4.', '10 + 4 = 14, and 14 mod 12 = 2.'],
+          answer: '2 o’clock',
+        },
+        {
+          title: 'Below zero',
+          ask: 'What is (3 − 8) mod 7, as a number from 0 to 6?',
+          work: ['−5 is not allowed as an answer.', '−5 + 7.'],
+          answer: '2',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -445,6 +612,17 @@ export const fastPower: Page = {
         { term: 'Binary', md: 'A number as a sum of 1, 2, 4, 8, …: 13 = 8 + 4 + 1.' },
       ],
     },
+    { t: 'viz', algo: 'math-doubling', caption: 'Change 13 to 31 and to 16. How many rows are needed?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Must I really multiply by 3 again and again?', md: 'That uses each result only once. I have 3⁴ on my paper. What can I make from it with **one** step?' },
+        { ask: 'What is the largest jump?', md: 'Multiply it by itself: 3⁸. The exponent has doubled. After 60 jumps it is above 10¹⁸.' },
+        { ask: 'But I need 3¹³, and 13 is not on my way.', md: 'I pass 1, 2, 4, 8. And 13 = 8 + 4 + 1. So I pick up these three on the way and multiply them.' },
+        { ask: 'How do I know which ones to pick?', md: 'Every number is a sum of different powers of two, in one way. That is its **binary** form: 1101.' },
+        { ask: 'What is the thought behind it?', md: 'Reuse what you have. Doubling reaches far in few steps: the same is behind binary search and merge sort.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-pow-binary',
@@ -472,6 +650,29 @@ export const fastPower: Page = {
     },
     powCode,
     blockOf(oldFastPower, 'complexity', 'Fast power at a glance'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which powers?',
+          ask: 'Which squares do you multiply for a²¹?',
+          work: ['21 = 16 + 4 + 1.'],
+          answer: 'a¹⁶ · a⁴ · a',
+        },
+        {
+          title: 'With a remainder',
+          ask: 'Work out 2¹⁰ mod 7 with few steps.',
+          work: ['2² = 4, 2⁴ = 16 → 2, 2⁸ = 4.', '2¹⁰ = 2⁸ · 2² → 4 · 4 = 16.'],
+          answer: '2',
+        },
+        {
+          title: 'How many steps?',
+          ask: 'About how many squarings does an exponent of one million need?',
+          work: ['2²⁰ is a little more than one million.'],
+          answer: '19, and not a million',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -516,6 +717,17 @@ export const modularInverse: Page = {
         { term: 'P · Q⁻¹', md: 'What a problem means by "print P/Q modulo m".' },
       ],
     },
+    { t: 'viz', algo: 'math-undo-lock', caption: 'Change the lock. Which key does it need?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why can’t I simply divide the remainders?', md: '20 / 4 = 5. After mod 11 I have 9 and 4, and 9 / 4 is no whole number. The information is not lost, but division can’t find it.' },
+        { ask: 'What does dividing by 4 really do?', md: 'It **undoes** multiplying by 4. So I look for anything that undoes it.' },
+        { ask: 'Can another multiplication do that?', md: 'If 4 · x leaves 1, then multiplying by 4 and by x changes nothing in the end. 4 · 3 = 12, and that leaves 1. So 9 · 3 = 27 leaves 5. Correct!' },
+        { ask: 'Is there always such a number?', md: 'Mod 6, the multiples of 2 leave only 0, 2, 4. Never 1. A common factor stands in the way.' },
+        { ask: 'How do I find it without trying all?', md: 'With a prime modulus Fermat says it: a · a^(m−2) leaves 1. And fast power is something I can do already.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-inv-ext-euclid',
@@ -544,6 +756,29 @@ export const modularInverse: Page = {
     fermatInvCode,
     extInvCode,
     blockOf(oldInverse, 'complexity', 'Inverses at a glance'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Find one',
+          ask: 'What is the inverse of 5 mod 7?',
+          work: ['5, 10 → 3, 15 → 1.'],
+          answer: '3',
+        },
+        {
+          title: 'Use one',
+          ask: '20 / 5 mod 7, only with remainders.',
+          work: ['20 mod 7 = 6. The inverse of 5 is 3.', '6 · 3 = 18, and 18 mod 7 = 4.'],
+          answer: '4, and 20 / 5 = 4',
+        },
+        {
+          title: 'Is there one?',
+          ask: 'Which of 1 to 9 have an inverse mod 10?',
+          work: ['They may not share 2 or 5 with 10.'],
+          answer: '1, 3, 7, 9',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [

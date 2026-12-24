@@ -74,7 +74,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lines: string[]; hot: Set<number>; lang: Lang; layoutKey: string; label?: string }) {
+export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code', plain }: { lines: string[]; hot: Set<number>; lang: Lang; layoutKey: string; label?: string; /** Everyday sentences, not code: they wrap and are not coloured. */ plain?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -95,13 +95,17 @@ export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code' }: { lin
               <span className="viz-code-bar absolute inset-y-0 left-0 w-full" />
             ))}
           <span className="viz-code-no relative w-9 shrink-0 pr-3 text-right select-none">{hot.has(i) ? '▸' : i + 1}</span>
-          <span className="relative whitespace-pre">
-            {tokenize(line, lang).map((t, k) => (
-              <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
-                {t.t}
-              </span>
-            ))}
-          </span>
+          {plain ? (
+            <span className="relative min-w-0 flex-1 font-sans">{line.trim()}</span>
+          ) : (
+            <span className="relative whitespace-pre">
+              {tokenize(line, lang).map((t, k) => (
+                <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
+                  {t.t}
+                </span>
+              ))}
+            </span>
+          )}
         </div>
       ))}
     </div>

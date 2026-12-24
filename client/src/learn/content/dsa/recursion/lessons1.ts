@@ -35,6 +35,16 @@ export const callStack: Page = {
     },
     { t: 'viz', algo: 'rec-queue', caption: 'The question travels forward, the answers travel back.' },
     {
+      t: 'think',
+      items: [
+        { ask: 'I can’t see the whole queue. What can I see?', md: 'Only the one in front of me. So ask what I could do **if that person knew the answer**.' },
+        { ask: 'What would I do with it?', md: 'Add 1. That is my whole work. The hard part has moved to somebody with a shorter queue.' },
+        { ask: 'And how does that person know?', md: 'In the same way. The question is the same, only smaller. So one function is enough for everybody.' },
+        { ask: 'Does it ever stop?', md: 'The first person in the queue has nobody in front, and says 0 without asking.' },
+        { ask: 'What happens to those who asked?', md: 'They wait, each with an own small note. The last who asked gets the first answer. This pile is the **call stack**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'rec-fact-stack',
       caption: 'Each call waits on the stack until the call above it returns.',
@@ -138,6 +148,29 @@ void down_up(int n) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Follow the pile',
+          ask: '`f(n)`: if n = 0 return 0, else return n + f(n − 1). What is f(4), and how many frames are open at most?',
+          work: ['4 + 3 + 2 + 1 + 0 = 10.', 'f(4), f(3), f(2), f(1), f(0) are open together.'],
+          answer: '10, with 5 frames',
+        },
+        {
+          title: 'Before or after',
+          ask: '`g(n)`: if n = 0 stop; g(n − 1); print n. What does g(3) print?',
+          work: ['g(3) first calls g(2), which calls g(1).', 'Printing happens on the way back.'],
+          answer: '1 2 3',
+        },
+        {
+          title: 'Folder size',
+          ask: 'A folder has files of 5 and 3 MB, and a folder with one file of 4 MB. How does size() find the total?',
+          work: ['Own files: 8.', 'Ask size() of the inner folder: 4.'],
+          answer: '12 MB',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Folders on a computer', md: 'The size of a folder is its files plus the size of each folder inside it.' },
@@ -194,6 +227,17 @@ export const baseCase: Page = {
         { term: 'Step', md: 'How to get the answer from the answer of a smaller input.' },
         { term: 'Progress', md: 'Every call must be closer to the base case than the one before.' },
         { term: 'Induction', md: 'The proof with the dominoes: the first one falls, and each one knocks over the next.' },
+      ],
+    },
+    { t: 'viz', algo: 'rec-dominoes', caption: 'Set the gap to 4 and see what one broken step does.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I get lost when I trace?', md: 'Because I try to see all calls at once. Nobody can do that, and nobody has to.' },
+        { ask: 'What would be enough to be sure?', md: 'That the smallest case is right. And that a case is right **whenever the smaller one is**. Dominoes need no more.' },
+        { ask: 'How do I use that while writing?', md: 'Say in one sentence what the function returns. Then use the inner call as if that sentence were already true.' },
+        { ask: 'What can still go wrong?', md: 'The calls might not get smaller, or jump over the base case. So check that each call comes closer to it.' },
+        { ask: 'The recipe?', md: 'Sentence, base case, step, progress. This is the **leap of faith**, and it rests on a real proof: induction.' },
       ],
     },
     {
@@ -292,6 +336,29 @@ void hanoi(int n, char from, char via, char to) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'The largest',
+          ask: 'Write max of a list by recursion, in words.',
+          work: ['Sentence: big(i) is the largest from place i to the end.', 'Base: at the last place it is that element.', 'Step: the larger of a[i] and big(i + 1).'],
+          answer: 'three lines, and nothing had to be traced',
+        },
+        {
+          title: 'What is wrong?',
+          ask: '`f(n)`: if n = 0 return 1, else return n · f(n − 2). Try n = 5.',
+          work: ['5, 3, 1, −1, −3, …', 'It jumps over 0.'],
+          answer: 'it never stops for odd n; use n ≤ 0 or a second base case',
+        },
+        {
+          title: 'Hanoi',
+          ask: 'Move 3 disks from A to C. How many moves, if 2 disks take 3 moves?',
+          work: ['Two disks to B: 3. The large one to C: 1.', 'Two disks from B to C: 3.'],
+          answer: '7',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Delegating work', md: 'A manager gives most of the job away, trusts the result, and adds the last part.' },
@@ -351,6 +418,16 @@ export const recursionTree: Page = {
       ],
     },
     { t: 'viz', algo: 'rec-secret', caption: 'Each round is one level of the tree, and holds more people than all the rounds before it.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The function has two lines. Why does it take so long?', md: 'Lines don’t cost time, **calls** do. So count the calls.' },
+        { ask: 'How do I count calls that make calls?', md: 'Draw them. One circle for each call, a line to each call it makes. Now I can count circles.' },
+        { ask: 'Is there a pattern in the rows?', md: 'With two calls each, the rows have 1, 2, 4, 8 circles. The last row has more than all others together.' },
+        { ask: 'Does all of it need memory at the same time?', md: 'No. At any moment only one path from the top is open. So memory is the **height**, and time is the **number of circles**.' },
+        { ask: 'Do I see the same circle twice?', md: 'If so, work is repeated, and it can be saved. Remember this for memoisation.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'rec-fib-tree',
@@ -481,6 +558,29 @@ void orders(const char *s, int n, int *used, char *cur, int len) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Yes or no',
+          ask: 'A function makes 2 calls and goes 10 levels deep. How many calls are in the last row? How many are open at once?',
+          work: ['2¹⁰ = 1,024.', 'One path: 11 with the top.'],
+          answer: '1,024 and 11',
+        },
+        {
+          title: 'Outfits',
+          ask: '3 shirts, 2 trousers, 2 pairs of shoes. Draw it as a tree: how many leaves?',
+          work: ['First row 3 branches, each with 2, each with 2.', '3 · 2 · 2.'],
+          answer: '12',
+        },
+        {
+          title: 'Subsets by hand',
+          ask: 'All subsets of {a, b, c}: how many, and which contain a?',
+          work: ['Each item in or out: 2 · 2 · 2 = 8.', 'With a: a, ab, ac, abc.'],
+          answer: '8 in all, 4 with a',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Family trees', md: 'Two parents, four grandparents, eight great-grandparents: doubling with each level.' },
@@ -532,6 +632,16 @@ export const arraysStrings: Page = {
         { term: 'Range [lo, hi]', md: 'The part of the array this call looks after, both ends included.' },
         { term: 'Slice', md: 'A new array made from a part of the old one. It costs a copy.' },
         { term: 'Halving', md: 'Keeping only one half of the range in the next call.' },
+      ],
+    },
+    { t: 'viz', algo: 'rec-onion', caption: 'Only lo and hi change. The word itself is never touched.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'A number gets smaller by subtracting 1. How does a list get smaller?', md: 'I look at a part of it: all but the first, all but both ends, or one half.' },
+        { ask: 'Do I have to cut the part out?', md: 'That would copy it, in every call. But a part can be **named** by two positions: from lo to hi.' },
+        { ask: 'Which part should I hand on?', md: 'The one that leaves me with a small job. For a palindrome: I check the two ends, the rest is a smaller word.' },
+        { ask: 'When is the part so small that I know the answer?', md: 'One element or none: lo ≥ hi. Always ask whether the **empty** part is handled.' },
       ],
     },
     {
@@ -642,6 +752,29 @@ int find(const int *a, int lo, int hi, int x) {
         { op: 'Both ends (reverse, palindrome)', time: 'O(n)', space: 'O(n/2) stack' },
         { op: 'Halving (binary search)', time: 'O(log n)', space: 'O(log n) stack' },
         { op: 'Slicing a copy at every call', time: 'O(n²)', note: 'avoid it' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Sum of a part',
+          ask: 'Write the sum of a[lo … hi] by recursion, in words.',
+          work: ['If lo > hi: 0.', 'Else a[lo] + the sum of lo + 1 to hi.'],
+          answer: 'the array stays, only lo moves',
+        },
+        {
+          title: 'Halving',
+          ask: 'Search 23 in 4 9 15 23 30 42 57 with lo and hi.',
+          work: ['lo 0, hi 6: the middle is 23.', 'Found at the first look.'],
+          answer: 'index 3 after 1 look',
+        },
+        {
+          title: 'What does a copy cost?',
+          ask: 'A list of 1,000. Each call copies all but the first element. How many copies in all?',
+          work: ['999 + 998 + … + 1.', '999 · 1000 / 2.'],
+          answer: '4,99,500 for a job of 1,000 steps',
+        },
       ],
     },
     {
