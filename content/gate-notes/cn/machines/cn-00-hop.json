@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "example/hop",
+  "title": "One field at each router",
+  "wide": true
+}

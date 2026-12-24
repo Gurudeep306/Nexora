@@ -93,8 +93,8 @@ export interface Lane {
   id: string
   name: string
   x: number
-  /** What it is doing at this step: "SYN-SENT", "cwnd 4". */
-  note?: string
+  /** What it is doing: "SYN-SENT", "cwnd 4". One text holds from this step's `now`; a list says when each begins. */
+  note?: string | { at: number; text: string }[]
   tone?: Tone
 }
 /** A frame sent from one lane towards another: a slanted band, `tt` thick, that arrives `tp` later. */
@@ -141,7 +141,9 @@ export interface TimePanel extends Base {
   sends: Send[]
   braces?: Brace[]
   moments?: Moment[]
-  /** A line across: the present moment. Nothing below it has happened. */
+  /** One cable everybody hears: where frames of different senders overlap, the panel hatches a collision by itself. */
+  shared?: boolean
+  /** A line across: the present moment. Nothing below it has happened, so it is not drawn yet: give all sends at once and move `now`. */
   now?: number
 }
 
@@ -230,6 +232,35 @@ export interface TablePanel extends Base {
   rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[] }[]
 }
 
+/** A stretch of numbers, `to` not included. `out`: outside the window, drawn dashed. */
+export interface RulerCell {
+  id: string
+  from: number
+  to: number
+  name?: string
+  /** seen: on its way, or kept behind a hole. done: acknowledged. bad: lost. now: this step's. */
+  tone?: Tone
+  out?: boolean
+}
+/** Data along its own numbers, with windows and edges that slide over it. Write it with `sender()` and `receiver()` of panels/ruler.ts. */
+export interface RulerPanel extends Base {
+  kind: 'ruler'
+  /** The same on every step of a run. */
+  from: number
+  to: number
+  /** Numbers in a cell: 1000 bytes in a segment. The whole range for stretches of uneven length: one row, to scale. */
+  step?: number
+  /** The numbers come round: 8 for 3 bits. Go on counting (8, 9, …); the ruler writes 0, 1, … */
+  mod?: number
+  /** false when the cells hold the numbers themselves. */
+  numbers?: boolean
+  cells: RulerCell[]
+  /** Bars over the cells; from = to is a closed window. */
+  windows?: { id: string; from: number; to: number; label: string; tone?: Tone }[]
+  /** side 'end' keeps the far edge of a window at the end of a row. */
+  edges?: { id: string; name: string; at: number; side?: 'start' | 'end'; tone?: Tone }[]
+}
+
 /* ------------------------------------------------------ formula and curve */
 
 /** KaTeX lines. `\now{…}` lights the term this step is about. A line that changes keeps its id. */
@@ -261,7 +292,7 @@ export interface PlotPanel extends Base {
   marks?: { id: string; axis: 'x' | 'y'; at: number; label: string; tone?: Tone }[]
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | TablePanel | FormulaPanel | PlotPanel
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
