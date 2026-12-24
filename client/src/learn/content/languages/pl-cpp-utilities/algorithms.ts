@@ -178,8 +178,8 @@ export const lazy: Algorithm = {
     const a = list(inp.a, [3, 4, 7, 6, 8, 5, 2], 8)
     const n = num(inp.n, 2, 1, 4)
     return trace((t) => {
-      const A = t.array('v', a, { label: 'v', index: false })
-      const O = t.array('out', [], { label: 'the loop has seen', capacity: n, index: false })
+      const A = t.array('v', a, { label: 'v', index: false, dense: true })
+      const O = t.array('out', [], { label: 'the loop has seen', capacity: n, index: false, dense: true })
       const M = t.meter('m', 'items fetched', [{ label: 'all', value: a.length }])
       M.role = 'done'
       t.step('build', 'The pipe: even ones, squared. Nothing has run yet.')

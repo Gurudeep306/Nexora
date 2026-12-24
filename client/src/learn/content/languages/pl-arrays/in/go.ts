@@ -372,5 +372,10 @@ func main() {
     undo: { idiom: '`kept = kept[:len(kept)-1]` is the usual way: Go has no pop.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n\n\t// your code here\n}\n' },
     room: { idiom: '`cap(xs)` shows the capacity. `make([]int, 0, n)` gets the room at once.', starter: 'package main\n\nimport "fmt"\n\nfunc main() {\n\tvar n int\n\tfmt.Scan(&n)\n\n\t// your code here\n}\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'a := [3]int{3, 1, 4}\nb := a\nb[0] = 99\nfmt.Println(a[0])', answer: 0, miss: ['', 'b has a row of its own. a does not notice the change.', 'Nothing is wrong with the second line. It is allowed.'], explain: 'An array is copied item by item. Watch out with a slice, `[]int{3, 1, 4}`: there both names share one row.' },
+    'ar-bnd-three': { explain: 'Go stops with a panic: index out of range. The positions are 0, 1 and 2.' },
+    'ar-lst-add': { options: ['append(xs, 40)', 'xs.append(40)', 'xs = append(xs, 40)'], answer: 2, miss: ['append hands back the longer list. Drop it, and Go refuses to compile.', 'append is a function of its own. A slice has no such method.', ''], explain: '`append` may move the list to a new block, so keep what it hands back.' },
+  },
 }
 export default pack

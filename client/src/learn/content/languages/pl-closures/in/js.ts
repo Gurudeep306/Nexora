@@ -432,7 +432,9 @@ function makeCounter() {
 }` },
     'cl-bind-py': { explain: 'let gives every round a k of its own, and its function keeps that one.', code: prog`
 const fs = [];
-for (let k = 0; k < 4; k++) fs.push(() => k);
+for (let k = 0; k < 4; k++) {
+  fs.push(() => k);
+}
 console.log(fs[0](), fs[3]());` },
     'cl-bind-cpp': { code: prog`
 let n = 10;

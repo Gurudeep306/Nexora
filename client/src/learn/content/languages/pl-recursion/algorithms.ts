@@ -132,7 +132,7 @@ export const order: Algorithm = {
 export const fib: Algorithm = {
   id: 'pl-rec-fib',
   title: 'Two calls make a tree',
-  legend: { active: 'running now', done: 'answered', compare: 'worked out before' },
+  legend: { active: 'running now', done: 'answered', compare: 'worked out before', dim: 'still to come' },
   inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 4, hint: '1 to 4' }],
   random: () => ({ n: String(rint(2, 4)) }),
   code: {},

@@ -69,10 +69,10 @@ print(*walk(root))       # @after
       ['lines', 'a file gives line after line'],
       ' = open("log.txt")\nrows = ',
       ['(x.split() for x in lines)', 'pulls from lines'],
-      '\nbad = ',
-      ['(r for r in rows if r[0] == "ERR")', 'pulls from rows'],
+      '\nfull = ',
+      ['(r for r in rows if r)', 'pulls from rows'],
       '\n',
-      ['for r in bad:', 'here the work begins'],
+      ['for r in full:', 'here the work begins'],
       ' ...',
     ],
     from: [
@@ -136,9 +136,10 @@ def numbers():
         yield n
         n += 1
 
-print(next(numbers()), next(numbers()))
+print(next(numbers()),
+      next(numbers()))
 `,
-      line: 7,
+      line: [7, 8],
       kind: 'wrong',
       shows: '1 1\n',
       why: 'Each numbers() makes a new generator that begins at 1. Keep one in a variable and ask it twice.',
@@ -156,17 +157,19 @@ print(next(g), next(g))
     },
     'two-uses': {
       code: prog`
-squares = (x * x for x in [1, 2, 3])
+squares = (x * x
+           for x in [1, 2, 3])
 print(sum(squares))
 print(max(squares))
 `,
-      line: [3, 1],
+      line: [4, 1],
       kind: 'runtime',
-      shows: '14\nTraceback (most recent call last):\n  File "main.py", line 3, in <module>\n    print(max(squares))\n          ~~~^^^^^^^^^\nValueError: max() iterable argument is empty',
+      shows: '14\nTraceback (most recent call last):\n  File "main.py", line 4, in <module>\n    print(max(squares))\n          ~~~^^^^^^^^^\nValueError: max() iterable argument is empty',
       match: 'ValueError: max() iterable argument is empty',
       why: 'sum has used it up. For two uses, make a list: square brackets.',
       fix: prog`
-squares = [x * x for x in [1, 2, 3]]
+squares = [x * x
+           for x in [1, 2, 3]]
 print(sum(squares))
 print(max(squares))
 `,
@@ -175,17 +178,19 @@ print(max(squares))
     late: {
       code: prog`
 factor = 2
-scaled = (x * factor for x in [1, 2])
+scaled = (x * factor
+          for x in [1, 2])
 factor = 10
 print(list(scaled))
 `,
-      line: [3, 2],
+      line: [4, 2],
       kind: 'wrong',
       shows: '[10, 20]\n',
       why: 'The generator reads factor when it runs, at list, and there it is 10 already. Use another name, or a list at once.',
       fix: prog`
 factor = 2
-scaled = [x * factor for x in [1, 2]]
+scaled = [x * factor
+          for x in [1, 2]]
 factor = 10
 print(scaled)
 `,
@@ -223,7 +228,7 @@ print(*down(3))
       out: '0 2 4\n',
     },
     errors: {
-      before: 'log = ["INFO start", "ERROR disk full", "INFO stop"]\n',
+      before: 'log = ["INFO start",\n       "ERROR disk full",\n       "INFO stop"]\n',
       lines: ['rows = (line.split(" ", 1) for line in {{log|rows}})', 'errors = (text for kind, text in rows {{if|for}} kind == "ERROR")', 'big = (text.upper() for text in {{errors|log}})', 'print(*big)'],
       out: 'DISK FULL\n',
     },

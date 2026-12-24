@@ -36,7 +36,23 @@ const pack: LangPack = {
   animations: {
     'pl-mod-split': {
       code: prog`
-// main.go                              @start
+// main.go, all in one file    @start
+func tax(amount int) int {
+	return amount * 5 / 100
+}
+func Total(price, n int) int {
+	amount := price * n
+	return amount + tax(amount)
+}
+func Show(amount int) {
+	fmt.Println("to pay:", amount)
+}
+func main() {
+	amount := Total({=price}, 3)
+	Show(amount)
+}
+@@ total
+// main.go
 import "shop/prices"                 // @join
 import "shop/report"
 amount := prices.Total({=price}, 3)  // @call
@@ -61,7 +77,7 @@ func Show(amount int) {              // @show
     'pl-mod-door': {
       code: prog`
 // prices/prices.go                     @start
-func tax(amount int) int {           // @inner,free
+func tax(amount int) int {           // @inner
 	return amount * 5 / 100
 }
 func Total(amount int) int {
@@ -72,6 +88,18 @@ func Total(amount int) int {
 import "shop/prices"                 // @open
 fmt.Println(prices.Total({=price}))  // @back
 fmt.Println(prices.tax({=price}))    // @closed
+@@ free
+// prices/prices.go
+func vat(amount int) int {  // @free
+	return amount * 5 / 100
+}
+func Total(amount int) int {
+	return amount + vat(amount)
+}
+
+// main.go
+import "shop/prices"
+fmt.Println(prices.Total({=price}))
 `,
       words: { main: 'main.go', prices: 'prices/prices.go', start: 'main', total: 'Total', tax: 'tax', newTax: 'vat' },
     },
@@ -89,24 +117,41 @@ go build                          // @again
     'pl-mod-circle': {
       code: prog`
 // main.go
-import "shop/cart"               // @start
+import "shop/cart"    // @start
 
 // cart/cart.go
-import "shop/offers"             // @there
-func Price() int { return 200 }  // @look
+import "shop/offers"  // @there
+func Price() int { return 200 }
 func Pay() int {
 	return Price() -
 		offers.Offer()
 }
-
+@@ back
 // offers/offers.go
 import "shop/cart"               // @back,stuck
 func Offer() int {
 	return cart.Price() / 10
 }
 
+// cart/cart.go
+func Price() int { return 200 }  // @look
+@@ move
 // prices/prices.go
 func Price() int { return 200 }  // @move,done
+
+// cart/cart.go
+import "shop/offers"
+import "shop/prices"
+func Pay() int {
+	return prices.Price() -
+		offers.Offer()
+}
+
+// offers/offers.go
+import "shop/prices"
+func Offer() int {
+	return prices.Price() / 10
+}
 `,
       words: { main: 'main.go', cart: 'cart/cart.go', offers: 'offers/offers.go', prices: 'prices/prices.go', sum: 'Pay', offer: 'Offer', price: 'Price', stuck: 'Each waits for the other. Go refuses: import cycle not allowed.' },
     },

@@ -106,13 +106,15 @@ class Bag(Sequence):
     def __len__(self):
         return len(self.items)
 
-print(Bag("tea", "bun", "tea").count("tea"))
+b = Bag("tea", "bun", "tea")
+print(b.count("tea"))
 `,
       out: '2\n',
     },
     'no-parent': {
       code: prog`
-from typing import Protocol, runtime_checkable
+from typing import (
+    Protocol, runtime_checkable)
 
 @runtime_checkable
 class Speaks(Protocol):
@@ -122,7 +124,8 @@ class Dog:
     def speak(self) -> str:
         return "woof"
 
-print(isinstance(Dog(), Speaks), isinstance(5, Speaks))
+print(isinstance(Dog(), Speaks),
+      isinstance(5, Speaks))
 `,
       out: 'True False\n',
     },
@@ -130,10 +133,10 @@ print(isinstance(Dog(), Speaks), isinstance(5, Speaks))
   breaks: {
     'too-strict': {
       code: prog`
-def total(numbers):
-    if type(numbers) is not list:
+def total(nums):
+    if type(nums) is not list:
         return 0
-    return sum(numbers)
+    return sum(nums)
 
 print(total((1, 2, 3)))
 `,
@@ -142,8 +145,8 @@ print(total((1, 2, 3)))
       shows: '0\n',
       why: 'sum works with every kind of collection. The test shuts out a tuple for no reason, and hides it behind a 0.',
       fix: prog`
-def total(numbers):
-    return sum(numbers)
+def total(nums):
+    return sum(nums)
 
 print(total((1, 2, 3)))
 `,
@@ -194,15 +197,17 @@ class Door:
     def close(self) -> None:
         pass
 
-print(isinstance(Door(), Closes))
+d = Door()
+print(isinstance(d, Closes))
 `,
-      line: [3, 10],
+      line: [3, 11],
       kind: 'compile',
-      shows: 'Traceback (most recent call last):\n  File "main.py", line 10, in <module>\n    print(isinstance(Door(), Closes))\n          ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  …\nTypeError: Instance and class checks can only be used with @runtime_checkable protocols',
+      shows: 'Traceback (most recent call last):\n  File "main.py", line 11, in <module>\n    print(isinstance(d, Closes))\n          ~~~~~~~~~~^^^^^^^^^^^\n  …\nTypeError: Instance and class checks can only be used with @runtime_checkable protocols',
       match: 'Instance and class checks can only be used with @runtime_checkable protocols',
       why: 'A Protocol is meant for the type checker. If the running program should ask it, too, it needs @runtime_checkable.',
       fix: prog`
-from typing import Protocol, runtime_checkable
+from typing import (
+    Protocol, runtime_checkable)
 
 @runtime_checkable
 class Closes(Protocol):
@@ -212,7 +217,8 @@ class Door:
     def close(self) -> None:
         pass
 
-print(isinstance(Door(), Closes))
+d = Door()
+print(isinstance(d, Closes))
 `,
       out: 'True\n',
     },
@@ -227,7 +233,7 @@ print(isinstance(Door(), Closes))
     animal: {
       before: 'from abc import ABC, abstractmethod\n',
       lines: ['class Pet({{ABC|abc}}):', '    @{{abstractmethod|property}}', '    def sound(self): ...', 'class Dog({{Pet|ABC}}):', '    def sound(self):', '        return "Woof"'],
-      after: '\nprint(Dog().sound(), isinstance(Dog(), Pet))\ntry:\n    Pet()\nexcept TypeError:\n    print("no plain Pet")',
+      after: '\nd = Dog()\nprint(d.sound(), isinstance(d, Pet))\ntry:\n    Pet()\nexcept TypeError:\n    print("no plain Pet")',
       out: 'Woof True\nno plain Pet\n',
     },
   },

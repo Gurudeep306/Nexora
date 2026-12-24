@@ -338,5 +338,11 @@ System.out.println(n);                // @after
     squeeze: { idiom: 'Build with `StringBuilder`. In a loop, `+=` makes a new text each time.', starter },
     double: { idiom: '`parseInt` and the exception it throws are the normal way in Java.', starter },
   },
+  questions: {
+    'st-sea-none': { code: 's.indexOf("dog")', options: ['-1', '0', 'null'], answer: 0, miss: ['', '0 is a real position: the text would begin with dog.', 'indexOf gives a number, and a number can’t be null here.'], explain: '−1 is no position, so it can say “not there”. If you only want yes or no, write `s.contains("dog")`.' },
+    'st-spl-end': { code: '"a,b,".split(",").length', answer: 2, explain: 'Java drops empty fields at the end, without a word. With `split(",", -1)` you get all 3.' },
+    'st-bld-place': { code: 'String s = "jo";\ns.charAt(0) = \'J\';', explain: 'It does not compile: a String never changes. Make a new one: `"J" + s.substring(1)`.' },
+    'st-prs-abc': { code: 'Integer.parseInt("abc")', options: ['It gives 0', 'It throws a NumberFormatException', 'It gives null'], answer: 1, miss: ['Then you could not tell it from the text “0”.', '', 'parseInt gives an int, and an int is never null.'], explain: 'Catch it when a person typed the text.' },
+  },
 }
 export default pack

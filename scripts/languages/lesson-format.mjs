@@ -117,7 +117,7 @@ export function stopFaults(s, langs) {
 }
 
 export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, faultOf, defaultsOf, FOREVER }) {
-  const { isNotHere, animationOf, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
+  const { isNotHere, animationOf, codeAt, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   // The rules of the first review came after some stops had joined. A stop that has not started on them gets one
   // warning with the count; one that has, and every stop under --strict (the launch), gets each as an error.
   const asks = topic.pages.flatMap((p) => [...walk(p.blocks, Object.keys(packs))]).map(({ b }) => b.ask)
@@ -234,7 +234,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         continue
       }
       const { code, words: w } = animationOf(own)
-      const tags = new Set([...code.matchAll(/@([\w,.!-]+)\s*$/gm)].flatMap((m) => m[1].split(',')))
+      const tagsOf = (text) => new Set([...text.matchAll(/@([\w,.!-]+)\s*$/gm)].flatMap((m) => m[1].split(',')))
       for (const text of [code, ...Object.values(w)]) for (const [all, k] of text.matchAll(/\{=(\w+)\}/g)) if (!a.inputs.some((f) => f.name === k)) err(where, `${all}: there is no input "${k}"`)
       if (second)
         for (const f of a.inputs) {
@@ -249,7 +249,10 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
         const frames = a.run(defaultsOf(a), l, filled(w, defaultsOf(a)))
         if (!frames.length) err(where, 'records no frames')
         for (const f of frames) if (!f.note) err(where, `a frame with no note (step ${f.step})`)
-        for (const s of new Set(frames.map((f) => f.step))) if (!tags.has(s)) err(where, `no line is tagged @${s}`)
+        // The line is looked for in the version of the code that is on screen at that step.
+        const steps = frames.map((f) => f.step)
+        const lost = steps.filter((s, i) => !tagsOf(codeAt(code, steps.slice(0, i + 1))).has(s))
+        for (const s of new Set(lost)) err(where, `no line is tagged @${s}`)
       } catch (e) {
         err(where, `throws: ${e.message}`)
       }

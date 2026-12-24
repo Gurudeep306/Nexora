@@ -561,21 +561,31 @@ public class Main {
   },
   questions: {
     'cl-val-out': { code: prog`
-static int doubled(int n) { return n * 2; }
+static int doubled(int n) {
+    return n * 2;
+}
 
-static int apply(IntUnaryOperator f, int x) {
+static int apply(
+    IntUnaryOperator f, int x
+) {
     return f.applyAsInt(x) + 1;
 }
 
-System.out.println(apply(Main::doubled, 6));` },
+System.out.println(
+    apply(Main::doubled, 6));` },
     'cl-cap-out': { code: prog`
-static IntUnaryOperator makeAdder(int n) {
+static IntUnaryOperator
+makeAdder(int n) {
     return x -> x + n;
 }
 
-IntUnaryOperator a = makeAdder(7);
-IntUnaryOperator b = makeAdder(1);
-System.out.println(a.applyAsInt(10) + b.applyAsInt(10));` },
+IntUnaryOperator a =
+    makeAdder(7);
+IntUnaryOperator b =
+    makeAdder(1);
+System.out.println(
+    a.applyAsInt(10)
+    + b.applyAsInt(10));` },
     'cl-lam-js': { answer: 0, explain: 'Without braces the value is handed back by itself.' },
     'cl-bind-js': { answer: 0, explain: 'Java copies the value. It would not even let you change a variable the lambda uses.' },
     'cl-hof-lazy': { answer: 0, explain: 'A stream does nothing until a last step, like sum() or toList(), asks for results.' },
@@ -585,7 +595,8 @@ System.out.println(a.applyAsInt(10) + b.applyAsInt(10));` },
     'cl-lam-fill': { prompt: '`xs` holds 3, 8, 5 and 10. `countIf` counts the numbers that get a yes from the small function. What comes back?', code: prog`
 countIf(xs, k -> k > 4);` },
     'cl-cap-nonlocal': { code: prog`
-static IntSupplier makeCounter() {
+static IntSupplier
+makeCounter() {
     return () -> {
         int count = 0;
         return ++count;
@@ -593,19 +604,26 @@ static IntSupplier makeCounter() {
 }` },
     'cl-cap-java': { explain: 'The lambda holds on to the array of one, and the count is in that array.' },
     'cl-bind-py': { explain: 'kept is a new variable in every round, and the lambda copies its number.', code: prog`
-List<IntSupplier> fs = new ArrayList<>();
+List<IntSupplier> fs =
+    new ArrayList<>();
 for (int k = 0; k < 4; k++) {
     int kept = k;
     fs.add(() -> kept);
 }
-System.out.println(fs.get(0).getAsInt() + " " + fs.get(3).getAsInt());` },
+System.out.println(
+    fs.get(0).getAsInt()
+    + " "
+    + fs.get(3).getAsInt());` },
     'cl-bind-cpp': { accept: ['10 20'], explain: 'kept is a copy from before the change. The array is shared, and 20 is in it by then.', code: prog`
 int[] n = {10};
 int kept = n[0];
 IntSupplier a = () -> kept;
 IntSupplier b = () -> n[0];
 n[0] = 20;
-System.out.println(a.getAsInt() + " " + b.getAsInt());` },
+System.out.println(
+    a.getAsInt()
+    + " "
+    + b.getAsInt());` },
   },
 }
 export default pack

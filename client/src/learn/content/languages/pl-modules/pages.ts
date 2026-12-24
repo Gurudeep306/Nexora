@@ -39,6 +39,8 @@ const split: Page = {
       ],
       hints: ['Only `total` changes. The main part is finished.', 'Work out price times quantity first and keep it in a variable.', 'If the quantity is 5 or more, take 10 away before handing it back.'],
       slips: [
+        { id: 'plain', out: ['120\n', '100\n', '80\n', '70\n'], say: 'Price times quantity is right. Five or more should cost less, and nothing asks about that yet.' },
+        { id: 'percent', out: ['120\n', '90\n', '80\n', '63\n'], say: 'A tenth was taken off. In the second test that happens to be 10 too. The task takes off the same 10 every time.' },
         { id: 'strict', out: ['120\n', '100\n', '80\n', '60\n'], say: 'Five of them should already be cheaper. Look at the comparison: is 5 itself in or out?' },
         { id: 'each', out: ['120\n', '50\n', '80\n', '-30\n'], say: 'The discount came off every single piece. It should come off once, from the whole amount.' },
       ],
@@ -104,6 +106,7 @@ const names: Page = {
       ],
       hints: ['Two cases: the amount is larger than the balance, or it is not.', 'In the first case, hand back -1 and change nothing.', 'Otherwise take the amount off the balance, then hand the balance back.'],
       slips: [
+        { id: 'fresh', out: ['70\n50\n60\n', '0\n99\n', '-1\n40\n'], say: 'Every amount is taken from the full 100. Does the module remember what is left after the first one?' },
         { id: 'strict', out: ['70\n20\n-1\n', '-1\n99\n', '-1\n40\n'], say: '100 out of 100 should be allowed. What does your comparison say when both are equal?' },
         { id: 'gone', out: ['70\n20\n-1\n', '0\n-1\n', '-1\n-1\n'], say: 'The first −1 is right, but the money left anyway, and the next answer shows it. Check before you change anything.' },
       ],
@@ -170,6 +173,8 @@ const build: Page = {
       ],
       hints: ['Remember every name you have loaded, in a set or a list.', 'For each name, ask first: is it already remembered?', 'If yes, print keep. If no, print load and remember it.'],
       slips: [
+        { id: 'neighbour', out: ['load report\nload prices\nkeep prices\n', 'load a\nload b\nload a\nload b\n', 'load math\n'], say: 'The first test passes, but in the second `a` is loaded twice. Do you look further back than the name just before?' },
+        { id: 'silent', out: ['load report\nload prices\n', 'load a\nload b\n', 'load math\n'], say: 'Lines are missing. A name that is known already gets a line too.' },
         { id: 'forgets', out: ['load report\nload prices\nload prices\n', 'load a\nload b\nload a\nload b\n', 'load math\n'], say: 'Nothing is ever kept. After loading a name, does your program write it down somewhere?' },
         { id: 'early', out: ['keep report\nkeep prices\nkeep prices\n', 'keep a\nkeep b\nkeep a\nkeep b\n', 'keep math\n'], say: 'Even the first name counts as known. What happens first in your loop: asking, or remembering?' },
       ],
@@ -232,13 +237,16 @@ const layout: Page = {
       tests: [
         { input: 'main cart cart offers offers cart\n', output: 'circle\n' },
         { input: 'main cart cart prices\n', output: 'fine\n' },
-        { input: 'a b b c c d d c\n', output: 'circle\n' },
+        { input: 'a b c d b a d e\n', output: 'circle\n' },
+        { input: 'a b b c c a\n', output: 'fine\n' },
         { input: 'a c b c\n', output: 'fine\n' },
       ],
       hints: ['Compare every pair with every other pair: a loop in a loop.', 'Pair i goes from A to B. You are looking for a pair that goes from B to A.', 'Remember a hit in a variable, and print once, after both loops.'],
       slips: [
-        { id: 'half', out: ['circle\n', 'circle\n', 'circle\n', 'fine\n'], say: 'main uses cart and cart uses prices: a chain, not a circle. The way back has to lead to the same file.' },
-        { id: 'last', out: ['fine\n', 'fine\n', 'fine\n', 'fine\n'], say: 'It says fine every time. Can a later pair wipe out a circle you already found?' },
+        { id: 'half', out: ['circle\n', 'circle\n', 'circle\n', 'circle\n', 'fine\n'], say: 'main uses cart and cart uses prices: a chain, not a circle. The way back has to lead to the same file.' },
+        { id: 'last', out: ['fine\n', 'fine\n', 'fine\n', 'fine\n', 'fine\n'], say: 'It says fine every time. Can a later pair wipe out a circle you already found?' },
+        { id: 'next', out: ['circle\n', 'fine\n', 'fine\n', 'fine\n', 'fine\n'], say: 'In the third test, `a b` and `b a` have another pair between them. Which pairs does yours compare?' },
+        { id: 'round', out: ['circle\n', 'fine\n', 'circle\n', 'circle\n', 'fine\n'], say: 'In the fourth test a, b and c go round, but no two of them use each other. One single pair must lead back.' },
       ],
     },
     {
