@@ -17,14 +17,65 @@ sources:
 updated: "2026-12-23"
 ---
 
-Stop-and-Wait leaves a long link empty: one frame out, then silence. The cure is to send on while the first ACK is still on its way. The
-sender may have at most $W$ frames out without an ACK. That $W$ is its **window**. Each ACK lets the window slide on by one. GATE asked
-nine questions about it, four of them only about the size of the window.
+You download a film of 1.5 GB from a server on another continent. Your line can carry 100 Mbps, so it should take two minutes. With the
+[Stop-and-Wait](lesson:stop-and-wait) you just learned it would take more than a day. Where does all that time go?
+
+:::why{#why}
+- **The problem:** Frames of 1500 bytes cross a long link. A frame and its ACK need 100 ms for the way there and back.
+- **The obvious way:** Send one frame, wait for its ACK, send the next. It is safe, and it worked well on a short cable.
+- **Where it hurts:** One frame in 100 ms is 10 frames, or 15 kB, in a second. The film takes 100,000 seconds, about 28 hours. The link is empty almost all
+  the time.
+- **The idea:** Do not wait after every frame. Let a fixed number of frames be on their way at once, and let each ACK allow one more.
+:::
+
+:::terms{#terms}
+- **Window $W$:** How many frames the sender may have out without an ACK.
+- **Cycle:** The time from the first bit of a frame until its ACK is back. Without a time for the ACK it is $T_t + 2T_p$.
+- **$a$:** The way in frame times, $a = T_p/T_t$. It says how many frames fit on the link in one direction.
+- **Efficiency $\eta$:** The share of the time in which the sender is really sending.
+- **Sequence number:** The number in the header of a frame. It tells the frames apart.
+:::
+
+## The film, frame by frame
+
+:::machine{#fig-film spec="cn-03-story-film" depth="quick"}
+:::
+
+- One frame at a time: the link carries one small frame and is empty for the rest of its length.
+- No limit at all: the link is full, but the receiver is **flooded**.
+- A limit in between: the link stays filled, and never more is out than the receiver can take.
+
+## From “one at a time” to a window
+
+1. **Send one, wait.** *Fails:* on a long link the sender stands still nearly always.
+2. **Never wait.** *Fails:* the receiver may be too slow. And if a frame is lost, the sender no longer has it.
+3. **Allow $W$ frames out, and keep a copy of each until its ACK comes.** *Fails:* several frames are out now. Which one does an ACK mean?
+4. **Number frames and ACKs.** When the ACK of the oldest frame comes, its copy is dropped and one new frame may go.
+
+The allowed numbers are a range: 2, 3, 4, then 3, 4, 5, then 4, 5, 6. The range slides over the row of frames. That is the **sliding window**, and
+Stop-and-Wait is the case $W = 1$.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Many trucks on the mountain road now, but only $W$ of them. Each driver who comes back with a receipt sends one more truck off. With enough trucks the
+loading ramp never stands empty.
+:::
+
+:::world{#world}
+- **TCP:** Every web page comes through a sliding window. A packet viewer such as Wireshark shows it as “Win” in each segment.
+- **Far servers:** Type `ping` and the name of a server abroad. The time it prints is the wait that a window has to fill.
+- **HDLC links:** Three bits for the number, so at most 7 frames are out. On long links seven bits are used, for up to 127.
+- **Not needed on a short cable:** If the ACK is back almost at once, a window of 1 is enough.
+:::
+
+Three questions remain, and they are the rest of this lesson: how fast is a given $W$, which $W$ is enough, and how many different numbers do the frames need?
 
 ## Throughput with a given window
 
-The cycle is the same as in [Stop-and-Wait](lesson:stop-and-wait): $T_t + 2T_p$, from the first bit of a frame until its ACK is back. But now
-$W$ frames go out in it:
+**Picture it:** the window is given, perhaps by the memory of the receiver. What does it bring?
+
+- The clock runs as in Stop-and-Wait: the first ACK is back after one cycle.
+- But in this cycle the sender may send $W$ frames, not one. So it does $W$ times as much in the same time.
+- When the window is used up before the ACK is back, the sender stands still for the rest.
 
 :::machine{#fig-fill spec="cn-03-fill" depth="quick"}
 :::
@@ -34,6 +85,9 @@ $$\eta = \min\left(1,\ \dfrac{W}{1 + 2a}\right) \qquad\qquad \text{throughput} =
 
 The 1 matters: a link cannot be more than busy. If an ACK takes time $T_{ack}$, the cycle is $T_t + 2T_p + T_{ack}$.
 :::
+
+In words: the frames you may send, divided by the frames that would fit in a cycle. A window of 1 gives back $1/(1+2a)$. Doubling the window
+doubles the rate, until the link is full. After that it changes nothing.
 
 ::::example{#ex-four-frames level="medium" title="A window of four" depth="quick"}
 A frame takes 2 ms at 1 Mbps, one way takes 9 ms. The window is 4. Throughput?
@@ -191,7 +245,11 @@ $30/50 = $ **60%**. As time goes on it approaches 100%.
 
 ## The window that fills the pipe
 
-The sender must still be sending when the first ACK lands. Count what fits in that time, in frames:
+**Picture it:** a garden hose. Water leaves the far end only when the whole hose is full. You must pour in as much as the hose holds before the first
+drop comes out. For a link:
+
+- The sender must still be sending when the first ACK lands.
+- So the window must hold all that can be sent in one cycle: the way there, the way back, and the first frame itself.
 
 :::machine{#fig-pipe spec="cn-03-pipe" depth="quick"}
 :::
@@ -201,6 +259,8 @@ $$W \ge 1 + 2a = \dfrac{T_t + 2T_p}{T_t}$$
 
 The 1 is the first frame itself. Forgetting it is the usual mistake. In bits: $W \cdot L \ge R \cdot (T_t + 2T_p)$, the bits that fit in the cycle.
 :::
+
+In words: $2a$ frames fill the way there and back, and one more is the frame you begin with. A faster or longer link needs a larger window. A larger frame needs a smaller one.
 
 ::::example{#ex-sixteen level="medium" title="Fill the link" depth="quick"}
 A frame takes 4 ms, one way takes 30 ms. The smallest window for 100%?
@@ -315,7 +375,11 @@ $1 + 50 = 51$
 
 ## Bits for the sequence number
 
-A field of $k$ bits has $2^k$ numbers. Then it starts again at 0. A number may come back only when nobody can mistake it:
+**Picture it:** a cloakroom with 100 tags. Guest 101 gets the tag of guest 1 again. That is fine if guest 1 has gone home, and a disaster if both
+coats hang there. Frames have the same trouble:
+
+- The field for the number has a fixed size. $k$ bits give $2^k$ numbers, then it starts again at 0.
+- A number may come back only when nobody can mistake the new frame for the old one.
 
 :::machine{#fig-ring spec="cn-03-ring" depth="quick"}
 :::
@@ -327,6 +391,8 @@ $$k \ge \lceil \log_2 N \rceil$$
 - [Go-Back-N](lesson:go-back-n): $N = W + 1$. [Selective Repeat](lesson:selective-repeat): $N = 2W$.
 - “No number comes back within $T$ seconds”: $N = $ what is numbered in $T$ seconds.
 :::
+
+In words: first count how many frames must be told apart, then find the power of two that holds them. One more bit doubles the numbers.
 
 ::::example{#ex-twenty-one level="medium" title="Numbers for a window" depth="quick"}
 The window must be $1 + 2a = 20.2$. How many bits give all its frames different numbers?
@@ -448,7 +514,11 @@ The larger one: **32**.
 
 ## Data both ways: piggybacking
 
-A lone ACK costs a whole frame to carry one number. So the receiver writes the number into the header of its own next data frame:
+**Picture it:** in a chat both sides write. A lone ACK costs a whole frame, with header and check bits, to carry one small number. Meanwhile a data
+frame leaves in the same direction, half a moment later.
+
+- So the receiver writes the number into the header of its own next data frame. The ACK rides along for free.
+- The price: the ACK arrives later, because the whole data frame must arrive first.
 
 :::machine{#fig-piggy spec="cn-03-piggy" depth="quick"}
 :::
@@ -458,6 +528,8 @@ $$\text{cycle} = 2T_t + 2T_p \qquad\qquad W \ge 2 + 2a$$
 
 The ACK arrives with the last bit of the data frame that carries it, so a second $T_t$ joins the cycle. Any wait for data is added too.
 :::
+
+In words: two frames and two ways. On a short link this doubles the cycle. On a long one, with a large $a$, you hardly notice it.
 
 ::::example{#ex-both-busy level="medium" title="Both sides send" depth="quick"}
 Frames take 2 ms, one way 9 ms. ACKs ride on data frames that start at once. Which window keeps the link busy?
