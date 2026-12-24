@@ -504,7 +504,7 @@ const build: Page = {
       t: 'start',
       title: 'Why adding letters can be slow',
       scene: 'You copy a long letter by hand. For each new word you take a fresh sheet and copy everything again. How long does page three take?',
-      before: 'You could begin with an empty text and add one piece after another with `+`.',
+      before: { any: 'You could begin with an empty text and add one piece after another with `+`.', c: 'You could begin with an empty text and add one piece after another with `strcat`.' },
       trouble: { any: 'A text never changes, so each `+` may copy all the letters so far. 1,000 letters can mean about 500,000 copies.', c: '`strcat` walks from the start to the end every time. For 1,000 letters that is about 500,000 steps.', cpp: 'Written as `s = s + "x"` it may copy all the letters so far, each time.', rust: 'Written as `s = s + "x"` it may copy all the letters so far, each time.' },
       idea: { any: 'Collect the pieces first, in something that **can grow**. Make the text once, at the end.', c: '**Remember where the end is**, and write the next piece right there.', cpp: 'Add **in place**: the text has room to grow, just as a list has.', rust: 'Add **in place**: the text has room to grow, just as a list has.' },
       like: [
@@ -564,7 +564,7 @@ const build: Page = {
         { any: 'Each `+` may copy the whole text.', c: '`strcat` looks for the end every time.', cpp: '`s = s + x` may copy the whole text. Adding in place doesn’t.', rust: '`s = s + x` may copy the whole text. Adding in place doesn’t.' },
         'Twice the length, four times the copying.',
         { any: 'Collect first, join once.', java: 'Collect in a builder, take the text once.', go: 'Collect in a builder, take the text once.', c: 'Keep the place of the end.', cpp: 'Add at the end, in place.', rust: 'Add at the end, in place.' },
-        'For a few pieces, `+` is fine.',
+        { any: 'For a few pieces, `+` is fine.', c: 'For a few pieces, `strcat` is fine.' },
       ],
     },
     { t: 'arrange', id: 'backwards', title: 'Backwards', goal: 'Build “stressed” backwards, letter by letter: desserts.' },

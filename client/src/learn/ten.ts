@@ -30,8 +30,8 @@ export function sentencesOf(b: StepBlock): Said[] {
   }
 }
 
-/** The sentences that speak of everyday things only: a course word in them has its ordinary meaning. */
-export const everydayOf = (b: StepBlock): Said[] => (b.t === 'start' ? [b.scene, ...b.like.map(([, thing]) => thing)] : [])
+/** Speaks of everyday things: there "the key" is a drawer's and "a list" is paper, so no course word is marked. */
+export const isEveryday = (b: StepBlock) => b.t === 'start' || b.t === 'use'
 
 export interface ShownRow {
   text: string
