@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "framing/balls",
+  "title": "Every bit five times",
+  "data": {
+    "codes": [
+      {
+        "name": "five times",
+        "words": [
+          "00000",
+          "11111"
+        ]
+      }
+    ]
+  }
+}

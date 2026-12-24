@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/harmonics",
+  "title": "1 0 1 0 at 2 Mbps",
+  "data": {
+    "rate": 2000000,
+    "bits": "101010",
+    "hz": 1000000
+  }
+}

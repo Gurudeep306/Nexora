@@ -1177,6 +1177,7 @@
       "shortcut": "Strike out every name with LR in it: C and D. Operator precedence shifts and reduces, so it is bottom-up too. **A** is left.\n\n- **Works when:** the options are names of parsers.\n- **Fails when:** you take the first letter for the kind of parser. LR and LL both begin with L, and that L is only the reading direction."
     },
     "cse-2007-cs-19": {
+      "shortcut": "Think of 10 Mbps Ethernet: 20 million signals per second. So the bit rate is half the baud rate.\n\n- **Works when:** every bit has an edge in its middle, as in Manchester and differential Manchester.\n- **Fails when:** the code sends one signal for each bit, as NRZ or NRZ-I. Then both rates are the same. With four levels the bit rate is even twice the baud.",
       "approach": "Manchester encoding has a transition in the middle of every bit, so each bit uses two signal elements.",
       "concepts": [
         "Manchester encoding",
@@ -4549,6 +4550,7 @@
       "verification": "Reordered $S_2$ by swapping non-conflicting adjacent operations into $r_2(X)r_2(Y)w_2(Y)r_1(X)r_1(Y)w_1(X)$ — a serial $T_2T_1$ schedule."
     },
     "cse-2007-cs-65": {
+      "shortcut": "Test the options with $n = 1$. A lone station succeeds with chance $p$. Only (A) and (C) give $p$. With $n = 2$ there are two ways to be the only one, so the factor $n$ is needed: (A).\n\n- **Works when:** some station, no matter which, is the only sender.\n- **Fails when:** the question names one station. Then (C) is right.",
       "approach": "Exactly one transmitter: choose which station ($n$ ways), it transmits ($p$), the other $n-1$ stay silent ($(1-p)^{n-1}$).",
       "concepts": [
         "Slotted ALOHA",
@@ -4709,6 +4711,7 @@
       "verification": "$62$ subnets × $1024$ addresses each $=63488\\le 65536$, consistent with the class B space."
     },
     "cse-2007-cs-68": {
+      "shortcut": "$x^3 + 1$: cut the message into groups of 3 from the end and XOR them. `011` ⊕ `001` ⊕ `001` = `011`. So `11001001011`.\n\n- **Works when:** the generator has only its first and its last term. Then $x^3$ leaves 1, and moving by 3 places changes nothing.\n- **Fails when:** the generator is $x^3 + x + 1$. Folding still gives `011`, but the remainder is another one.",
       "approach": "The generator $x^3+1$ is $1001$ (degree 3), so append three 0s to the message, divide by $1001$ using XOR (mod-2) long division, and append the 3-bit remainder.",
       "concepts": [
         "CRC",

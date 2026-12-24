@@ -1619,7 +1619,8 @@
           "reason": "Anarkali’s private key is secret — only she has it, and it is used to sign."
         }
       ],
-      "verification": "Signature verification must be possible for anyone, so it can only need a public key — the sender’s."
+      "verification": "Signature verification must be possible for anyone, so it can only need a public key — the sender’s.",
+      "shortcut": "Who must be able to check? Everybody. So it needs a public key, and only the signer's fits: Anarkali's public key, A.\n\n- **Works when:** the message is only signed.\n- **Fails when:** it is also encrypted. Then Salim's private key comes first."
     },
     "cse-2016-2-cs-24": {
       "approach": "Check each statement against CSMA/CD as used in classic Ethernet.",
@@ -1741,7 +1742,8 @@
       "pitfalls": [
         "ARP for the gateway also happens, but it is not among the listed packets."
       ],
-      "verification": "Each step depends on the previous one’s result (IP address, then connection)."
+      "verification": "Each step depends on the previous one’s result (IP address, then connection).",
+      "shortcut": "What does GET need? A connection. What does SYN need? An address. So DNS, SYN, GET: C.\n\n- **Works when:** you ask what each packet must know.\n- **Fails when:** ARP or DHCP packets are listed too. After a restart they come before DNS."
     },
     "cse-2016-2-cs-26": {
       "approach": "Reflexivity is immediate ($a\\le a$); for transitivity find a chain where the \"or\" is satisfied by different coordinates in each link.",

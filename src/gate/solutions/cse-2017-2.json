@@ -1720,6 +1720,7 @@
         "number": 9,
         "matchesKey": true
       },
+      "shortcut": "15 words of 4 bytes are 60. Minus 20 fixed and 3 for the option itself: 37. $\\lfloor 37/4 \\rfloor = 9$.\n\n- **Works when:** Record Route is the only option.\n- **Fails when:** each router also writes its time (the timestamp option). Then a slot has 8 bytes and there are 4 bytes in front: $\\lfloor 36/8 \\rfloor = 4$.",
       "pitfalls": [
         "Dividing 40 by 4 and answering 10, forgetting the 3-byte option header."
       ],
@@ -2614,6 +2615,7 @@
       "verification": "Available after each step: $2 \\to 5 \\to 8 \\to 9$ = total drives ✓."
     },
     "cse-2017-2-cs-34": {
+      "shortcut": "`00000` and `01011` are 3 apart, so $p \\le 3$ and no option with 4 is left. Then $q = \\lfloor (3 - 1)/2 \\rfloor = 1$.\n\n- **Works when:** the options offer only two values for $p$. One close pair settles it.\n- **Fails when:** you use $p - 1 = 2$ for $q$. That is the number of detected errors, option B.",
       "approach": "Compute all $\\binom42 = 6$ pairwise Hamming distances (count of 1s in the XOR); then $q = \\lfloor (p-1)/2 \\rfloor$.",
       "concepts": [
         "Hamming distance",

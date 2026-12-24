@@ -1939,6 +1939,7 @@
         "number": 26,
         "matchesKey": true
       },
+      "shortcut": "Count what opens the IP header: 5 routers, and R itself as the question counts it. $32 - 5 - 1 = 26$.\n\n- **Works when:** the key counts the receiver as well, as here.\n- **Fails when:** the question asks for TTL **on the last link**, or says that a host does not lower it. Then it is $32 - 5 = 27$.",
       "pitfalls": [
         "Decrementing TTL at LAN bridges/switches or token-ring stations — they are not network-layer devices.",
         "The answer 27 (routers only) is a common alternative reading; the official key is 26."
@@ -2277,7 +2278,8 @@
       "pitfalls": [
         "Assuming link-layer addresses are end-to-end like IP addresses."
       ],
-      "verification": "Traced encapsulation: encryption at session layer, TCP/IP headers added afterwards, MAC header replaced at each router."
+      "verification": "Traced encapsulation: encryption at session layer, TCP/IP headers added afterwards, MAC header replaced at each router.",
+      "shortcut": "R2 is not next to Q or H, so their link addresses never reach it: I4 is out, and D with it. The URL is encrypted: I1 is out, and A and B with it. C is left.\n\n- **Works when:** encryption sits above TCP.\n- **Fails when:** IPsec is used. Then the ports are hidden as well."
     },
     "cse-2014-2-cs-28": {
       "approach": "Each object (the HTML page and the embedded image) is fetched by its own HTTP GET, so at least 2 requests are needed. With persistent HTTP (HTTP/1.1 default), both can go over one TCP connection.",

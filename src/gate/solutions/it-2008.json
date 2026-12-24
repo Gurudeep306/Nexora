@@ -1059,6 +1059,7 @@
       "verification": "Consistent with standard testing texts: loop testing is a separate technique beyond basis-path testing."
     },
     "it-2008-it-18": {
+      "shortcut": "$15 \\times 9600 = 144000$ bits, and each byte needs $1 + 8 + 1 + 2 = 12$. So 12,000 bytes.\n\n- **Works when:** the time and the rate are given, and every byte is sent as one character.\n- **Fails when:** the start bit is left out: 11 bits give about 13,091, and no option fits. That is a sign that a bit is missing.",
       "approach": "Count bits per character frame in asynchronous mode (start + data + parity + stop) and divide the total bits sent.",
       "concepts": [
         "Asynchronous framing",
@@ -4325,6 +4326,7 @@
       "verification": "Units: $\\mu s\\times$ Gbps $=10^{-6}\\times10^9 = 10^3$ bits per µs; 2 µs → 2000 bits."
     },
     "it-2008-it-66": {
+      "shortcut": "Count odd rows and odd columns: 1 and 3. The larger number is the answer: 3.\n\n- **Works when:** the block has parity for rows and columns, and the minimum is asked. Count the parity row and column too.\n- **Fails when:** you add the two counts and get 4. One flip mends a row and a column at the same time.",
       "approach": "Recompute every row and column parity of the received 5×8 block. Each corrupted bit flips exactly one row check and one column check, so the minimum number of errors is at least the number of failing columns (and rows); then show that many flips suffice.",
       "concepts": [
         "2D parity",
@@ -4731,7 +4733,8 @@
           "reason": "Counts only public keys; the $n$ private keys are also keys."
         }
       ],
-      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$)."
+      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$).",
+      "shortcut": "Try n = 3: three pairs, so 3 secret keys; three people with 2 keys each, so 6. A gives 6 and 6, B gives 6 and 3, C gives 3 and 6, D gives 3 and 3.\n\n- **Works when:** public and private keys are both counted.\n- **Fails when:** only the published keys are asked. Then it is n."
     },
     "it-2008-it-71": {
       "approach": "A valid search path for 273 keeps a shrinking interval (low, high): after each node the next key must lie strictly inside the interval, which is updated on the right (node < 273) or left (node > 273).",

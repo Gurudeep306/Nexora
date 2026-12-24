@@ -1,0 +1,175 @@
+[
+ {
+  "id": "nx-cn-13-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A laptop is switched on, joins a network that uses DHCP, and its user opens a page on a remote server. All caches are empty. In which order does the laptop send these for the first time: (P) ARP request for the gateway, (Q) DNS query, (R) DHCP Discover, (S) TCP SYN to the web server?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P, R, Q, S"
+   },
+   {
+    "l": "B",
+    "t": "R, P, Q, S"
+   },
+   {
+    "l": "C",
+    "t": "R, Q, P, S"
+   },
+   {
+    "l": "D",
+    "t": "Q, R, P, S"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "DHCP first: without an address nothing else can be sent, and it names the gateway.",
+   "The DNS query goes to a server outside, so the gateway's MAC address is needed: ARP.",
+   "Then the query, then SYN to the address it brought: R, P, Q, S."
+  ],
+  "concept": "Each packet needs a fact that the one before brings.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "ARP asks for the gateway, but its address comes with DHCP."
+   },
+   {
+    "answer": "C",
+    "why": "The query travels in a frame to the gateway, whose MAC address is not known yet."
+   }
+  ],
+  "blocks": [
+   "fig-ex-order-restart",
+   "trick-needs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A browser opens a page of www.a.example over HTTP with empty caches. The HTML file names one image on img.b.example. Which of these packets can the host send only after the HTML file has arrived?",
+  "options": [
+   {
+    "l": "A",
+    "t": "DNS query for img.b.example"
+   },
+   {
+    "l": "B",
+    "t": "DNS query for www.a.example"
+   },
+   {
+    "l": "C",
+    "t": "TCP SYN to the server of img.b.example"
+   },
+   {
+    "l": "D",
+    "t": "The ACK that ends the handshake with www.a.example"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The name img.b.example stands in the HTML. So its query and everything that needs its address wait for the HTML: A and C.",
+   "B and D serve to get the HTML itself."
+  ],
+  "concept": "The browser learns about objects from the HTML.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This query is needed to fetch the HTML."
+   },
+   {
+    "answer": "D",
+    "why": "The handshake ends before the page is asked for."
+   }
+  ],
+  "blocks": [
+   "fig-ex-order-other"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The address of a server is found by asking 3 DNS servers one after the other, one RTT each. The page names 7 small images on the same server. HTTP is non-persistent, with at most 4 connections at a time. The web server is also one RTT away. How many RTTs pass until everything has arrived?",
+  "answer": 9,
+  "solution": [
+   "DNS: 3. Page: 2.",
+   "7 images, 4 at a time: 2 batches of 2 RTT: 4.",
+   "3 + 2 + 4 = **9**."
+  ],
+  "concept": "T = D + 2 + 2⌈N/k⌉.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "Each batch needs a connection and a request: 2 RTT, not 1."
+   },
+   {
+    "answer": 19,
+    "why": "This fetches the images one after the other."
+   }
+  ],
+  "blocks": [
+   "fig-trips",
+   "trick-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The three DNS servers that must be asked have round trip times of 4, 26 and 50 ms. The web server has 80 ms. The page of 100 kB (1 kB = 1000 bytes) comes over HTTPS with TLS 1.3 on a link of 8 Mbps. How many milliseconds after the click has the page arrived completely?",
+  "answer": 420,
+  "solution": [
+   "DNS: 4 + 26 + 50 = 80.",
+   "TCP, TLS and request: 3 · 80 = 240.",
+   "Sending: 800 kbit / 8 Mbps = 100.",
+   "80 + 240 + 100 = **420**."
+  ],
+  "concept": "Add the pieces: each with its own round trip time.",
+  "common_wrong": [
+   {
+    "answer": 340,
+    "why": "The round trip of TLS is missing."
+   },
+   {
+    "answer": 332.5,
+    "why": "The page was counted in bits instead of bytes."
+   }
+  ],
+  "blocks": [
+   "fig-ex-trips-ms",
+   "ex-trips-ms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-13-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Finding an address takes 90 ms, and a web server has an RTT of 50 ms. A user opens a small page of this server and then a second small page of it over the connection that is still open. How many milliseconds sooner does the second page appear after its click than the first after its own?",
+  "answer": 140,
+  "solution": [
+   "First page: 90 + 2 · 50 = 190.",
+   "Second page: 50.",
+   "190 − 50 = **140**."
+  ],
+  "concept": "What is known is not asked for again.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "The connection is open too, so its round trip is saved as well."
+   }
+  ],
+  "blocks": [
+   "ex-trips-again"
+  ],
+  "source": "nexora"
+ }
+]

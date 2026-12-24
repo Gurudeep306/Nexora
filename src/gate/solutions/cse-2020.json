@@ -1757,6 +1757,7 @@
           "reason": "Only II holds: static routing needs no routing protocol."
         }
       ],
+      "shortcut": "I falls at once, because TTL changes. That removes (A) and (B). III falls, because only the target joins fragments. (D) is left.\n\n- **Works when:** one false statement strikes out several options.\n- **Fails when:** statement I says “does not modify the **data**”. That would be true for a router without NAT.",
       "pitfalls": [
         "Thinking a router forwards packets untouched (it always changes TTL)."
       ],

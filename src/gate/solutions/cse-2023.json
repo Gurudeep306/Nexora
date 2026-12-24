@@ -7570,7 +7570,7 @@
           "reason": "$3$ (DNS) $+ 2$ (HTML) $+ 1$ (all 10 objects pipelined) $= 6$ RTT."
         }
       ],
-      "shortcut": "Common part = 3 (DNS) + 2 (HTML) = 5 RTT. Then add $2\\lceil 10/5 \\rceil = 4$ for non-persistent parallel, or $1$ for persistent pipelined.",
+      "shortcut": "Three tiers: 3 RTT. Page: 2. Both ways begin with 5. Pipelining adds 1: 6. Five connections at a time for 10 objects: 2 batches of 2: 9. So C and D.\n\n- **Works when:** all files are small and all RTTs are equal.\n- **Fails when:** connections stay open and run in parallel. Then the later batches cost 1 each.",
       "pitfalls": [
         "Counting DNS as 1 RTT: an iterative lookup over 3 tiers with empty caches needs 3 round trips.",
         "Forgetting the TCP handshake before the first GET.",

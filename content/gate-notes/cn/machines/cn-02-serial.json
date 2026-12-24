@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/serial",
+  "title": "One character on its way out of the port",
+  "hint": "Change parity, stop bits and baud. Say the characters per second before the last step.",
+  "data": {
+    "data": "01101011",
+    "parity": "odd",
+    "start": 1,
+    "stop": 2,
+    "baud": 3600
+  }
+}

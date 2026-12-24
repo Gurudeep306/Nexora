@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "One level for each bit: NRZ, NRZ-I and AMI",
+  "hint": "Type a long run of 0s, then a long run of 1s. Which code goes flat?",
+  "data": {
+    "bits": [
+      "10110001",
+      "00000000",
+      "11111111"
+    ],
+    "codes": [
+      "nrz",
+      "nrzi",
+      "ami"
+    ]
+  }
+}

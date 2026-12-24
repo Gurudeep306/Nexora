@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/hamming",
+  "title": "The checks name a place that is not there",
+  "data": {
+    "data": [
+      "10110101"
+    ],
+    "wrong": [
+      "5, 8"
+    ]
+  }
+}

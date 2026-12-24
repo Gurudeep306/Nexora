@@ -1377,7 +1377,8 @@
       "pitfalls": [
         "Mixing up the signing direction (sender's private key) with the secrecy direction (receiver's public key)."
       ],
-      "verification": "Secrecy requires that only the receiver can decrypt; only the receiver's private key is secret to him, so encryption must use the matching public key."
+      "verification": "Secrecy requires that only the receiver can decrypt; only the receiver's private key is secret to him, so encryption must use the matching public key.",
+      "shortcut": "Only the receiver may read. So the opening key is the receiver's private key, and the locking key is its partner, the receiver's public key: A.\n\n- **Works when:** the message must stay secret.\n- **Fails when:** the message must prove its sender. Then the sender's private key locks it."
     },
     "it-2004-it-26": {
       "approach": "Count the zero bits in the mask to get the host bits $h$; usable hosts $=2^h-2$.",
@@ -2625,6 +2626,7 @@
       }
     },
     "it-2004-it-45": {
+      "shortcut": "T1: divide by the bits of one character, $1200/12 = 100$. T2: $1200/8 = 150$ characters in all, times the useful share $30/33$, gives 136.\n\n- **Works when:** the overhead of T2 belongs to the block. The two answers alone point to one option.\n- **Fails when:** a synchronous frame also has bits that do not fill whole characters. Then count the bits of the whole frame.",
       "approach": "Divide the bit rate by the bits needed per information character, including overhead.",
       "concepts": [
         "Asynchronous vs synchronous framing",
@@ -4873,6 +4875,7 @@
       "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$."
     },
     "it-2004-it-80": {
+      "shortcut": "The flag has three 1s, so a 0 goes in after every two. Put it in even when the next bit is a 0: `011 0 1 011 0 0`.\n\n- **Works when:** the flag is a 0 with a run of 1s. The limit is one fewer than the run.\n- **Fails when:** you use the five of `01111110` here. No run in the data is that long, and nothing would be stuffed.",
       "approach": "With flag 0111, the data must never contain 0111, so the transmitter stuffs a 0 after every '011' in the data stream.",
       "concepts": [
         "Bit stuffing",
@@ -5150,6 +5153,7 @@
       "verification": "Efficiency $=10\\cdot40/840=0.476$; $0.476\\times20=9.52$ Kbps."
     },
     "it-2004-it-84": {
+      "shortcut": "XOR the given words in pairs and all three together. `0101011` ⊕ `1110001` = `1011010`, and all three give `0010111`.\n\n- **Works when:** every check asks for an even number of 1s. Then sums of codewords are codewords.\n- **Fails when:** a word is not among the 8 sums. It is out only because 3 data bits give just $2^3 = 8$ words; with more data bits other words could exist.",
       "approach": "A parity-check code is linear: the XOR of any codewords is a codeword. With 3 data bits there are exactly $2^3=8$ codewords, all generated from the three given ones.",
       "concepts": [
         "Linear block codes",
@@ -5200,6 +5204,7 @@
       "verification": "The 8 words listed are distinct, so they are exactly the $2^3$ codewords; 0110110 and 0111010 differ from all of them."
     },
     "it-2004-it-85": {
+      "shortcut": "Read “each host”: no factor $n$. One host gets $0.2 \\cdot 0.8^{n - 1}$. Alone it gets 0.2. One neighbour makes it $0.2 \\cdot 0.8 = 0.16$, exactly the limit. So 2 hosts. (“0.2m” is a misprint for 0.2.)\n\n- **Works when:** each host must reach the minimum.\n- **Fails when:** the channel as a whole must reach it. The channel carries $n$ times as much.",
       "approach": "A host succeeds in a slot only if it transmits and every other host stays silent: $p(1-p)^{n-1}$. Find the largest n keeping this ≥ 0.16 with $p=0.2$.",
       "concepts": [
         "Slotted access",
@@ -5298,6 +5303,7 @@
           "reason": "Ports belong to the transport-layer header."
         }
       ],
+      "shortcut": "Ports tell programs apart, and programs belong to TCP and UDP. The IP header knows only hosts: option (D).\n\n- **Works when:** the question asks which field is **not** in the IP header.\n- **Fails when:** the option is “protocol”. That one is in the IP header: it names TCP or UDP, not the program.",
       "verification": "The IPv4 header layout (RFC 791) has no port field."
     },
     "it-2004-it-87": {
@@ -5349,6 +5355,7 @@
           "reason": "160 bytes = 8 packets, more than either count."
         }
       ],
+      "shortcut": "Data alone counts here. 2,100 = 1,200 + 900. With 400: 3 + 3 = 6 pieces, $6 \\times 20 = 120$ bytes: option (C).\n\n- **Works when:** “payload excluding overhead” is given, as here.\n- **Fails when:** the sizes are MTUs with the header inside. Then it is 7 pieces and 140 bytes, which is not among the options.",
       "pitfalls": [
         "Each fragment carries its own 20-byte IP header."
       ],

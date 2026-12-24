@@ -83,6 +83,7 @@
       }
     },
     "cse-1992-a-1-ii": {
+      "shortcut": "4 data bits need 3 check bits, since $2^3 = 4 + 3 + 1$. One more parity bit over the whole word makes $d = 4$. So 4 and 4.\n\n- **Works when:** the code is a Hamming code with one added parity bit. Its distance goes from 3 to 4.\n- **Fails when:** both jobs are wanted in the same moment. To correct 1 and detect 3 at once needs $d = 1 + 3 + 1 = 5$.",
       "approach": "Count Hamming check bits for single-error correction on 4 data bits, then add the overall parity bit that raises the minimum distance to 4, since detecting $t$ errors needs $d_{min}\\ge t+1$.",
       "concepts": [
         "Hamming code",
@@ -665,6 +666,7 @@
       "verification": "CLRS: $n$ keys of $b$ bits sort in $O((b/\\log n)\\,n)$; here $b=3\\log n$ gives $O(n)$."
     },
     "cse-1992-a-2-v": {
+      "shortcut": "Ask what a start bit can tell: only when. So the answer is synchronization.\n\n- **Works when:** the question is about start and stop bits.\n- **Fails when:** it asks about the parity bit. That one does detect errors, any odd number of them.",
       "approach": "In asynchronous serial framing the start bit tells the receiver when a character begins and the stop bit marks its end.",
       "concepts": [
         "Asynchronous serial communication",
