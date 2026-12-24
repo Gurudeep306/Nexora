@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "framing/hamming",
+  "title": "The failed checks add up to the place",
+  "hint": "Flip another place and find it from the checks alone.",
+  "data": {
+    "data": [
+      "1011",
+      "0110"
+    ],
+    "wrong": [
+      "5",
+      "4",
+      "7"
+    ]
+  }
+}

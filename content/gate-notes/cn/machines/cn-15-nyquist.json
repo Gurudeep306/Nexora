@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "physical/nyquist",
+  "title": "The limit without noise",
+  "hint": "Red dashed: a slower wave through the same points.",
+  "data": {
+    "hz": 3000,
+    "levels": 4,
+    "tries": [
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "wide": true
+}

@@ -2025,7 +2025,8 @@
           "reason": "DES is a block cipher."
         }
       ],
-      "verification": "Digest lengths: SHA-1 = 160 bits, MD5 = 128 bits."
+      "verification": "Digest lengths: SHA-1 = 160 bits, MD5 = 128 bits.",
+      "shortcut": "Which of them needs a key? RSA and DES do, so they encrypt. SHA-1 and MD5 need none: digests. C.\n\n- **Works when:** you know who has a key.\n- **Fails when:** a digest is keyed on purpose (HMAC). It is still built from a hash."
     },
     "cse-2014-1-cs-25": {
       "approach": "Follow the dependencies: an IP address is needed for a TCP connection, a TCP connection is needed for the HTTP request, and the response comes last.",
@@ -2081,7 +2082,8 @@
           "reason": "TCP needs the IP address that DNS provides."
         }
       ],
-      "verification": "Each step uses what the previous one produced (IP → connection → request → response)."
+      "verification": "Each step uses what the previous one produced (IP → connection → request → response).",
+      "shortcut": "Page before connection? No: 2 before 1. Connection before address? No: 4 before 2. So 4, 2, 1, 3: A. The start 4, 2 alone leaves only A.\n\n- **Works when:** the name is not cached.\n- **Fails when:** the address is typed in or cached. Then step 4 is missing."
     },
     "cse-2014-1-cs-26": {
       "shortcut": "All ten hold the token for 2 µs, and it travels 2 km: $20 + 10 = 30$ µs.\n\n- **Works when:** the monitor holds the token like the others.\n- **Fails when:** the monitor itself does not send: nine holds and 28 µs. The key accepts 28 to 30.",

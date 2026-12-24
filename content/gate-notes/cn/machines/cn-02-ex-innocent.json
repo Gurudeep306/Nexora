@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/hamming",
+  "title": "Two wrong bits, one innocent bit flipped",
+  "data": {
+    "data": [
+      "1011"
+    ],
+    "wrong": [
+      "3, 5"
+    ]
+  }
+}

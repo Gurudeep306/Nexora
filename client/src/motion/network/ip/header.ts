@@ -168,11 +168,11 @@ export function promiseLesson(): NetLesson {
   const map = (...ps: P[]) => world({ only, packets: ps.filter((p) => p[1]).map(([id, at, via, tone, from]) => ({ id, at: at!, via, name: id[0], tone, from })) })
   const list = (rows: [string, string, string][]): Panel => ({ id: 'list', kind: 'table', cols: ['What can happen', 'IP', 'Repaired by'], rows: rows.map((cells, i) => ({ id: `${i}`, cells, tone: i === rows.length - 1 ? 'now' : undefined })) })
   const R: [string, string, string][] = [['Other order', 'does not notice', 'TCP, sequence numbers'], ['Lost', 'does not notice', 'TCP, timer'], ['Twice', 'does not notice', 'TCP, sequence numbers']]
-  l.step('Three packets for one server', 'IP treats each one alone. It keeps no list of what it has sent.', [map(['1', 'home', ['switch'], 'seen'], ['2', 'home', ['switch'], 'seen'], ['3', 'home', ['switch'], 'seen']), list([])])
-  l.step('They take two ways', 'R1 may choose a new way at any moment. Packet 1 goes by R3, packet 2 goes straight to R2.', [map(['1', 'r3', ['r1'], 'now'], ['2', 'r2', ['r1'], 'seen'], ['3', 'r1', undefined, 'seen']), list([])])
+  l.step('Three packets for one server', 'IP treats each one alone. It keeps no list of what it has sent.', [map(['1', 'home', undefined, 'seen'], ['2', 'switch', undefined, 'seen'], ['3', 'laptop', undefined, 'seen']), list([])])
+  l.step('They take two ways', 'R1 may choose a new way at any moment. Packet 1 goes by R3, packet 2 goes straight to R2.', [map(['1', 'r3', ['r1'], 'now'], ['2', 'r2', ['home', 'r1'], 'seen'], ['3', 'r1', ['switch', 'home'], 'seen']), list([])])
   l.step('2 arrives before 1', 'The long way took more time. IP gives the data up in the order it comes.', [map(['1', 'r2', undefined, 'seen'], ['2', 'server', undefined, 'now'], ['3', 'r1', undefined, 'seen']), list(R.slice(0, 1))])
   l.step('3 is thrown away', 'The queue of R1 was full. R1 tells nobody, and IP does not send it again.', [map(['1', 'server', undefined, 'seen'], ['2', 'server', undefined, 'seen'], ['3', 'r1', undefined, 'bad']), list(R.slice(0, 2))])
-  l.step('3 is sent again by TCP', 'TCP at the laptop got no acknowledgement. If only the acknowledgement was lost, the server gets the same data twice.', [map(['1', 'server', undefined, 'seen'], ['2', 'server', undefined, 'seen'], ['3 again', 'home', ['switch'], 'now']), list(R)])
-  l.step('One promise: best effort', 'Because routers remember nothing, they stay simple and fast. Order and safety are made at the two ends.', [map(['1', 'server', undefined, 'done'], ['2', 'server', undefined, 'done'], ['3 again', 'server', ['r1', 'r2'], 'done']), list(R)], { result: 'best effort' })
+  l.step('3 is sent again by TCP', '1 and 2 have gone up to TCP. For 3, TCP at the laptop got no acknowledgement. If only the acknowledgement was lost, the server gets the same data twice.', [map(['3 again', 'home', ['laptop', 'switch'], 'now']), list(R)])
+  l.step('One promise: best effort', 'Because routers remember nothing, they stay simple and fast. Order and safety are made at the two ends.', [map(['3 again', 'server', ['r1', 'r2'], 'done']), list(R)], { result: 'best effort' })
   return l.done()
 }

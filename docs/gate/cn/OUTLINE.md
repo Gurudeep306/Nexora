@@ -603,6 +603,7 @@ The big scene `cn-06-life` stands here: six acts, from 32 bits to a laptop that 
 | Category | The animation | PYQs |
 |---|---|---|
 | How a host gets its address | Discover, offer, request, acknowledge between a new laptop and two servers | **`cse-2026-2-cs-12`** |
+| How long is the address mine? | A lease as a line of time with two alarms, at one half and at seven eighths | — |
 
 ### cn-07-05-icmp · ICMP, ping and traceroute
 

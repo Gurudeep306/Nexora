@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "The receiver divides what arrived",
+  "hint": "Flip nothing, or another bit, and look at the remainder.",
+  "data": {
+    "messages": [
+      "1101"
+    ],
+    "generators": [
+      "1011"
+    ],
+    "wrong": [
+      "6"
+    ]
+  }
+}

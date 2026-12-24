@@ -1,0 +1,22 @@
+[
+  {
+    "id": "handshake-ack",
+    "name": "The answer to a SYN",
+    "tex": "\\text{ack} = x + 1",
+    "when": "the SYN carries no data and its number is x",
+    "wrong": "ack = x: the SYN itself uses up one number",
+    "lesson": "tcp-connection",
+    "derive": "fig-handshake",
+    "example": "ex-fill"
+  },
+  {
+    "id": "time-wait",
+    "name": "Length of TIME-WAIT",
+    "tex": "T_{\\text{wait}} = 2 \\times \\text{MSL}",
+    "when": "counted from the last ACK sent by the side that closed first",
+    "wrong": "MSL: covers the lost ACK, but not the FIN that comes again",
+    "lesson": "tcp-connection",
+    "derive": "fig-two-msl",
+    "example": "ex-two-msl"
+  }
+]

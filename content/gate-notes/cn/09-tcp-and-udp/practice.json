@@ -1,0 +1,310 @@
+[
+  {
+    "id": "nx-cn-09-04-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A client opens a TCP connection to a listening server. No segment is lost. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The client can put data into its third segment."
+      },
+      {
+        "l": "B",
+        "t": "The ACK bit is 1 in exactly one of the three segments."
+      },
+      {
+        "l": "C",
+        "t": "The server's first sequence number is the client's first number plus 1."
+      },
+      {
+        "l": "D",
+        "t": "Each side sets SYN in exactly one segment."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "The third segment is an ordinary segment, so data may ride on it: (A) is true.",
+      "Only the first segment has no ACK. Two segments have ACK = 1, so (B) is false.",
+      "The server picks its first number by itself; the client's number plus 1 stands in the **ACK** field. (C) is false.",
+      "SYN shows a side's first number, once for each side: (D) is true."
+    ],
+    "concept": "SYN once for each side; ACK everywhere except in the first segment.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "It mixes the server's sequence number with its ACK number."
+      }
+    ],
+    "blocks": [
+      "fig-handshake",
+      "trick-flags"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A client opens a connection with first sequence number 25000; the server starts at 61000. The client sends 1460 bytes and then 540 bytes, and nothing is lost. What is the ACK number in the server's answer to the second of these data segments?",
+    "answer": 27001,
+    "solution": [
+      "SYN uses up 25000, so data starts at 25001.",
+      "1460 + 540 = 2000 bytes have the numbers 25001 to 27000.",
+      "The next number wanted is 27001."
+    ],
+    "concept": "ACK = first number + 1 for SYN + all bytes so far.",
+    "common_wrong": [
+      {
+        "answer": "27000",
+        "why": "It forgets that the SYN has a number of its own."
+      },
+      {
+        "answer": "63001",
+        "why": "That counts from the first number of the server. An ACK counts the other side's bytes."
+      }
+    ],
+    "blocks": [
+      "trick-plus-one",
+      "ex-hs-data"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The third segment of a TCP handshake is lost. Before any timer runs out and before any data is sent, in which states are the client and the server?",
+    "options": [
+      {
+        "l": "A",
+        "t": "SYN-SENT and SYN-RECEIVED"
+      },
+      {
+        "l": "B",
+        "t": "ESTABLISHED and SYN-RECEIVED"
+      },
+      {
+        "l": "C",
+        "t": "ESTABLISHED and LISTEN"
+      },
+      {
+        "l": "D",
+        "t": "SYN-SENT and ESTABLISHED"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The client's SYN was acknowledged by the SYN+ACK, so the client is ESTABLISHED.",
+      "The server's SYN was acknowledged only by the lost segment, so the server is still in SYN-RECEIVED."
+    ],
+    "concept": "A side is ESTABLISHED when its own SYN is acknowledged.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The client does not wait for the fate of its ACK. Nothing would tell it."
+      },
+      {
+        "answer": "C",
+        "why": "The server left LISTEN when the SYN arrived."
+      }
+    ],
+    "blocks": [
+      "fig-lost",
+      "trick-own-syn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Match each event in an open TCP connection with the state that follows it.\n\n| Event | State |\n|---|---|\n| P. The program calls close | 1. CLOSING |\n| Q. A FIN arrives, and this side has not closed yet | 2. FIN-WAIT-1 |\n| R. In FIN-WAIT-1, a FIN without the awaited ACK arrives | 3. LAST-ACK |\n| S. In CLOSE-WAIT, the program calls close | 4. CLOSE-WAIT |",
+    "options": [
+      {
+        "l": "A",
+        "t": "P-2, Q-4, R-1, S-3"
+      },
+      {
+        "l": "B",
+        "t": "P-4, Q-2, R-3, S-1"
+      },
+      {
+        "l": "C",
+        "t": "P-2, Q-4, R-3, S-1"
+      },
+      {
+        "l": "D",
+        "t": "P-2, Q-1, R-4, S-3"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "P: close sends the first FIN: FIN-WAIT-1.",
+      "Q: the other side closed first, and now our program must close: CLOSE-WAIT.",
+      "R: the FINs crossed: CLOSING.",
+      "S: our FIN is the second one, only its ACK is missing: LAST-ACK."
+    ],
+    "concept": "WAIT with a number for the first closer; CLOSE-WAIT and LAST-ACK for the second.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "LAST-ACK belongs to the side that closes second. In FIN-WAIT-1 this side has closed first."
+      }
+    ],
+    "blocks": [
+      "fig-close",
+      "trick-first-closer"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A client whose next sequence number is 8000 closes its direction. The server, whose next number is 2000, first acknowledges the FIN, then sends 700 bytes in one segment, then closes. Nothing is lost, and the client acknowledges each of these two segments separately. What is the ACK number in the last segment of the connection?",
+    "answer": 2701,
+    "solution": [
+      "The server's 700 bytes have the numbers 2000 to 2699.",
+      "Its FIN has the number 2700 and uses it up.",
+      "The client answers the FIN with ack 2701. That is the last segment."
+    ],
+    "concept": "A FIN stands behind the last byte and costs one number.",
+    "common_wrong": [
+      {
+        "answer": "2700",
+        "why": "It confirms the data, but not the FIN."
+      },
+      {
+        "answer": "8001",
+        "why": "That is what the server acknowledges, in its answers to the client's FIN."
+      }
+    ],
+    "blocks": [
+      "ex-fin-data",
+      "trick-plus-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A client closes a TCP connection first. It sends its FIN at time 0, and the server answers at once with ACK and FIN in one segment. The round trip time is 0.4 s and the maximum segment lifetime is 45 s. Nothing is lost. After how many seconds may the client use the same pair of ports again? (one decimal place)",
+    "answer": 90.4,
+    "solution": [
+      "The server's FIN arrives after one round trip, at 0.4 s. The last ACK leaves then.",
+      "TIME-WAIT lasts 2 × 45 = 90 s from there.",
+      "0.4 + 90 = 90.4 s."
+    ],
+    "concept": "TIME-WAIT begins with the last ACK and lasts 2 MSL.",
+    "common_wrong": [
+      {
+        "answer": "45.4",
+        "why": "One lifetime covers the lost ACK, but not the FIN that comes again."
+      },
+      {
+        "answer": "90",
+        "why": "It counts from the first FIN. The wait begins with the last ACK."
+      }
+    ],
+    "blocks": [
+      "fig-two-msl",
+      "trick-who-waits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A TCP connection is open and quiet. The server machine loses power and is **still off**. The client has no keepalive timer. Which behaviours are possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A client that sends data gets an RST from the server."
+      },
+      {
+        "l": "B",
+        "t": "A client that sends data sends it again and again, and gives up in the end."
+      },
+      {
+        "l": "C",
+        "t": "A client that only waits stays in ESTABLISHED."
+      },
+      {
+        "l": "D",
+        "t": "A client that only waits gets a FIN when the power fails."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A machine without power sends nothing: neither RST nor FIN. (A) and (D) are out.",
+      "Without an ACK the client's timer sends the data again, several times, and then the connection is given up: (B).",
+      "A client that sends nothing has nothing to wonder about: (C)."
+    ],
+    "concept": "RST needs a machine that is running again.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would be right after the restart. Here the machine is still off."
+      }
+    ],
+    "blocks": [
+      "fig-crash",
+      "trick-who-speaks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-09-04-q08",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which segment does a running host send when data arrives for a TCP connection that it does not know?",
+    "options": [
+      {
+        "l": "A",
+        "t": "FIN, because it wants to close the connection"
+      },
+      {
+        "l": "B",
+        "t": "ACK with number 0"
+      },
+      {
+        "l": "C",
+        "t": "RST"
+      },
+      {
+        "l": "D",
+        "t": "None: it drops the segment silently"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "It has no state, so it cannot close anything in order.",
+      "RST tells the sender that this connection does not exist."
+    ],
+    "concept": "Unknown connection: RST.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "FIN is part of a connection: it has a number and is acknowledged. Here there is no connection."
+      },
+      {
+        "answer": "D",
+        "why": "Silence would let the sender try for minutes. That happens only if the host is off."
+      }
+    ],
+    "blocks": [
+      "fig-crash",
+      "ex-crash"
+    ],
+    "source": "nexora"
+  }
+]

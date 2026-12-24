@@ -1,0 +1,41 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The server forgets everything",
+  "hint": "Let the client send, or only wait.",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "server",
+        "do": "crash"
+      },
+      {
+        "at": 300,
+        "who": "server",
+        "do": "listen"
+      }
+    ],
+    "set": [
+      "after"
+    ],
+    "show": [
+      "numbers"
+    ],
+    "from": 170,
+    "start": {
+      "title": "A quiet, open connection",
+      "text": "Both sides are ESTABLISHED and nothing is on the way. There are no keepalive probes."
+    }
+  }
+}

@@ -2297,7 +2297,7 @@
           "reason": "HTTP runs over a TCP connection to the web server's address — unicast only."
         }
       ],
-      "shortcut": "Broadcast is needed when a host does not yet know whom to ask — DHCP (and ARP); TCP-based protocols can never broadcast.",
+      "shortcut": "SMTP, FTP and HTTP use TCP, and a TCP connection has exactly two ends. So none of them can broadcast. DHCP uses UDP: option (C).\n\n- **Works when:** the other protocols run over TCP.\n- **Fails when:** another protocol over UDP is in the list. DNS uses UDP too, but it asks one known server and need not broadcast.",
       "pitfalls": [
         "Thinking SMTP \"broadcasts\" a mail to many recipients — it delivers separate copies over unicast TCP connections."
       ],
@@ -5159,7 +5159,7 @@
           "reason": "$110001011000 \\bmod 1001 = 100$."
         }
       ],
-      "shortcut": "$G = x^3 + 1$ means $x^3 \\equiv 1 \\pmod G$, so bits three places apart fold onto each other. Split $110001011000$ into 3-bit chunks from the right and XOR them: $110 \\oplus 001 \\oplus 011 \\oplus 000 = 111 \\oplus 011 = 100$.",
+      "shortcut": "The generator `1001` has only two terms. Cut the data into groups of 3 and XOR them: `110` ⊕ `001` ⊕ `011` = `100`.\n\n- **Works when:** the generator is $x^r + 1$, and the groups have $r$ bits, counted from the end.\n- **Fails when:** there is a 1 in the middle of the generator. With `1011` the remainder must be divided out.",
       "pitfalls": [
         "Forgetting to append $r = 3$ zeros before dividing.",
         "Appending 4 zeros (the generator *length*) instead of 3 (its degree).",

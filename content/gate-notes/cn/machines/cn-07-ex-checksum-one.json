@@ -1,9 +1,0 @@
-{
-  "kind": "network",
-  "view": "packets/checksum",
-  "title": "The same header with TTL 2",
-  "data": {
-    "ttl": 2,
-    "total": 84
-  }
-}

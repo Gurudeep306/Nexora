@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "framing/checkBits",
+  "title": "A byte needs four checks",
+  "data": {
+    "data": 8
+  }
+}

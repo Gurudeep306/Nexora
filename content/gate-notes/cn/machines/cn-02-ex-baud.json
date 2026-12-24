@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "Two signals for each bit",
+  "data": {
+    "bits": [
+      "1100",
+      "1010"
+    ],
+    "codes": [
+      "nrz",
+      "manchester"
+    ]
+  }
+}

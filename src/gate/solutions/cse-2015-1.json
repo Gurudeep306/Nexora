@@ -1659,7 +1659,8 @@
           "reason": "$(N-1)^2$ has no counting meaning here."
         }
       ],
-      "verification": "$N = 3$ people (A, B, C) need keys AB, AC and BC, which is 3 keys, and $3 \\cdot 2/2 = 3$ ✓"
+      "verification": "$N = 3$ people (A, B, C) need keys AB, AC and BC, which is 3 keys, and $3 \\cdot 2/2 = 3$ ✓",
+      "shortcut": "Try N = 2: one key, so A (4) and B (2) are out. Try N = 3: three keys. C gives 3, D gives 4. So C.\n\n- **Works when:** each two people need a key of their own.\n- **Fails when:** a central server hands out the keys. Then one key for each person is enough."
     },
     "cse-2015-1-cs-22": {
       "approach": "A router decrements TTL, which forces a checksum recalculation, and fragmentation changes the length. It never rewrites the source address (NAT is not typical routing).",
@@ -1718,6 +1719,7 @@
           "reason": "Changes when the router fragments the datagram."
         }
       ],
+      "shortcut": "Without its source address no answer could come back, so a normal router leaves it alone: option (B). Length changes in a cut, TTL and checksum always.\n\n- **Works when:** the router is “typical”, so without NAT.\n- **Fails when:** the box does NAT. Then the source address is exactly what changes.",
       "verification": "Matches RFC 791 forwarding behaviour and the official GATE key B."
     },
     "cse-2015-1-cs-23": {

@@ -1,0 +1,32 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The third segment brings the request",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "send",
+        "bytes": 400
+      }
+    ],
+    "first": {
+      "client": 3000,
+      "server": 8000
+    },
+    "show": [
+      "segments"
+    ]
+  }
+}

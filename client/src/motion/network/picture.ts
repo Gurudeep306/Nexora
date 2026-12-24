@@ -300,6 +300,8 @@ export interface PlotPanel extends Base {
   kind: 'plot'
   x: Axis
   y: Axis
+  /** The same length for one unit on both axes, so that a circle is round and an angle is true. */
+  square?: boolean
   lines: { id: string; name?: string; points: [number, number][]; tone?: Tone; dash?: boolean }[]
   /** `drag`: the key of a `number` control; the reader pulls the point along x to change it. */
   points?: { id: string; x: number; y: number; label?: string; tone?: Tone; drag?: string }[]

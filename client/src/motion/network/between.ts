@@ -108,10 +108,13 @@ export function change(prev: Item[], next: Item[]): Change {
   const go = far || clock ? Math.max(clock ? 1000 : 520, Math.min(1700, 460 + far * 2.1)) : 0
   const start = gone.some((it) => !after.has(it.id)) && (far || clock) ? 100 : 0
   const land = go ? start + go * 0.86 : 0
+  // What glides a long way takes a little longer, all together.
+  const hop = Math.max(0, ...next.map((it) => { const a = before.get(it.id); return a && !ways.has(it.id) && same(a, it) && it.k !== 'path' ? Math.hypot(pose(a).x - pose(it).x, pose(a).y - pose(it).y) : 0 }))
+  const glide = Math.min(GLIDE * 1.8, GLIDE + Math.max(0, hop - 250) * 1.1)
   const glides = next.some((it) => { const a = before.get(it.id); return a && !ways.has(it.id) && same(a, it) && JSON.stringify(pose(a)) !== JSON.stringify(pose(it)) })
-  const enter = go ? land : glides ? GLIDE * 0.55 : gone.length ? 90 : 0
+  const enter = go ? land : glides ? glide * 0.55 : gone.length ? 90 : 0
   const news = next.some((it) => { const a = before.get(it.id); return !a || !same(a, it) })
-  const ms = Math.max(news ? enter + ENTER : 0, go ? start + go : 0, glides ? GLIDE : 0, gone.length ? LEAVE : 0, go ? land + 160 : 0)
+  const ms = Math.max(news ? enter + ENTER : 0, go ? start + go : 0, glides ? glide : 0, gone.length ? LEAVE : 0, go ? land + 160 : 0)
 
   return {
     ms, land,
@@ -136,7 +139,7 @@ export function change(prev: Item[], next: Item[]): Change {
         }
         if (a && same(a, it)) {
           // The line of the clock goes with the window it uncovers.
-          const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : ease(clamp(now / GLIDE))
+          const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : ease(clamp(now / glide))
           if (it.k === 'path' && a.k === 'path') {
             if (shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t) })
             else out.set(it.id, { ...end, drawn: mix(lengthOf(a.d) / (lengthOf(it.d) || 1), 1, t) })
