@@ -3,6 +3,7 @@
   tests/network-transport.test.js compares it with content/gate-notes/_checks/cn/_lib_transport.py.
 
   transfer                                          one whole download, event by event: open, windows, losses, timer, close
+  demux                                             which socket gets a segment, by the rule of UDP and the rule of TCP
   rounds roundOfSegment                             the congestion window, one value for each round trip
   rto                                               average, deviation and timeout from samples of the round trip time
   Receiver sackBlocks repairs                       cumulative ACKs, selective ones, and what each costs after several losses
@@ -12,6 +13,28 @@
   wrapSeconds fieldBits scaleFor                    sequence numbers that come round, the window scale
   tokenBucket                                       a burst at the peak rate, then the fill rate
 */
+
+/* --------------------------------------------------------- the right socket */
+
+export interface Socket {
+  id: string
+  proto: 'TCP' | 'UDP'
+  port: number
+  /** Its own address; every address of the machine when left out. */
+  ip?: string
+  /** The other end, once it is connected. */
+  peer?: { ip: string; port: number }
+}
+export interface Ends {
+  proto: 'TCP' | 'UDP'
+  from: { ip: string; port: number }
+  to: { ip: string; port: number }
+}
+/** The socket whose values all agree with the segment; a connected one before one that takes anybody. */
+export function demux(sockets: Socket[], s: Ends): Socket | undefined {
+  const fits = sockets.filter((k) => k.proto === s.proto && k.port === s.to.port && (!k.ip || k.ip === s.to.ip) && (!k.peer || (k.peer.ip === s.from.ip && k.peer.port === s.from.port)))
+  return fits.find((k) => k.peer) ?? fits.find((k) => k.ip) ?? fits[0]
+}
 
 /* ------------------------------------------------------ the whole transfer */
 

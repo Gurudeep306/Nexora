@@ -66,7 +66,7 @@ test('a whole transfer agrees segment by segment, and every state of it is possi
     for (const w of run.wires.filter((x) => x.segment)) {
       const row = rows.find((x) => x.t === w.leaves && x.segment === w.segment);
       const state = run.states.find((x) => x.event === 'send' && x.wire === w.id);
-      near(Math.round(state.cwnd * 100) / 100, row.cwnd, what);
+      assert.ok(Math.abs(state.cwnd - row.cwnd) <= 0.005001, `${what}: ${state.cwnd}, not ${row.cwnd}`);
       near(state.ssthresh, row.ssthresh, what);
     }
     let last = 0;
@@ -110,4 +110,61 @@ test('states, checksum, tiny segments, wrap time and buckets agree with the proo
     near(got.burst, burst);
     near(got.total, total);
   }
+});
+
+test('every transport figure tells its steps within the limits, and its rulers fit the stage', async () => {
+  const fs = require('node:fs');
+  const [tcp, congestion, V, R, P] = await Promise.all(['network/views/tcp.ts', 'network/views/congestion.ts', 'compiler/view.ts', 'network/panels/ruler.ts', 'network/picture.ts'].map((f) => import(`../client/src/motion/${f}`)));
+  const views = { tcp: tcp.views, congestion: congestion.views };
+  const dir = path.join(ROOT, 'content/gate-notes/cn/machines');
+  const files = fs.readdirSync(dir).filter((f) => /^cn-(09|10)-/.test(f));
+  const used = new Set();
+  for (const f of files) {
+    const spec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (spec.acts) {
+      for (const a of spec.acts) assert.ok(fs.existsSync(path.join(dir, `${a}.json`)), `${f}: no act ${a}`);
+      continue;
+    }
+    const [file, name] = spec.view.split('/');
+    const v = views[file]?.[name];
+    assert.ok(v, `${f}: no view ${spec.view}`);
+    used.add(spec.view);
+    const d = spec.data ?? {};
+    assert.deepEqual(v.problems?.(d) ?? [], [], f);
+    if (v.task) {
+      const t = v.task(d);
+      assert.ok(t.check(t.answer).ok, `${f}: refuses its own answer`);
+      continue;
+    }
+    for (const input of V.offered(v.controls?.(d) ?? [])) {
+      const where = `${f} ${JSON.stringify(input)}`;
+      const run = v.make(d, input);
+      if (!P.isNet(run)) continue;
+      assert.ok(run.panels.length >= 2 && run.panels.length <= 14, `${where}: ${run.panels.length} steps`);
+      const kinds = run.panels[0].map((p) => `${p.kind} ${p.id}`);
+      run.panels.forEach((panels, i) => {
+        const { title, text: why = '' } = run.frames[i].note;
+        const at = `${where}, step ${i + 1} (${title})`;
+        assert.ok(title.length <= 60 && why.length > 0 && why.length <= 260, `${at}: ${title.length} and ${why.length} characters`);
+        assert.ok(panels.length <= 3, `${at}: ${panels.length} panels`);
+        assert.deepEqual(panels.map((p) => `${p.kind} ${p.id}`).filter((k) => !kinds.includes(k)).filter(() => panels.length < kinds.length), [], `${at}: a panel changes`);
+        for (const p of panels) {
+          assert.ok(!/undefined|NaN|Infinity/.test(JSON.stringify(p) + title + why), `${at}: ${p.id} shows a missing value`);
+          const parts = p.nodes ?? p.rows ?? p.sends ?? p.fields ?? p.cells ?? p.lines;
+          assert.equal(new Set(parts.map((x) => x.id)).size, parts.length, `${at}: ${p.id} has an id twice`);
+          if (p.kind === 'ruler') assert.deepEqual(R.rulerProblems(p), [], at);
+          if (p.kind === 'time') assert.ok(p.now >= 0 && p.now <= p.span && p.sends.every((s) => s.at >= 0), `${at}: time`);
+          if (p.kind === 'plot') for (const l of p.lines) for (const [x, y] of l.points) assert.ok(x >= p.x.min - 1e-9 && x <= p.x.max + 1e-9 && y >= p.y.min - 1e-9 && y <= p.y.max + 1e-9, `${at}: ${l.id} leaves the axes at ${x}, ${y}`);
+        }
+      });
+      kinds.forEach((_, k) => {
+        const p = run.panels.map((s) => s[k]);
+        if (p.every((x) => x?.kind === 'ruler')) for (const w of [238, 292, 640]) {
+          const lay = R.layout(p, w);
+          assert.ok(lay.need <= (spec.wide && w < 328 ? 328 : w) && !lay.cut, `${where}: the ruler needs ${lay.need}`);
+        }
+      });
+    }
+  }
+  for (const [file, table] of Object.entries(views)) for (const name of Object.keys(table)) assert.ok(used.has(`${file}/${name}`), `${file}/${name} has no figure`);
 });
