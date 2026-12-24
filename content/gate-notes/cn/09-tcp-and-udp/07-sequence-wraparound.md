@@ -24,8 +24,6 @@ By the end you can compute how long one lap takes, how many bits a protocol need
 
 ## When does a number come again?
 
-**Spot it:** “wrap around”, “the next segment with the same sequence number”, a speed and a 32-bit field.
-
 A copy of a segment can get stuck in the network and arrive late. That is dangerous if its number is in use again.
 
 :::machine{#fig-lap spec="cn-09-lap" depth="quick"}
@@ -50,6 +48,8 @@ A sender uses a 200 Mbps link without a break. After how many seconds does TCP u
 34 359 738 368 / 200 000 000 = **171.8 s**.
 :::
 ::::
+
+**Spot it:** “wrap around”, “the next segment with the same sequence number”, a speed and a 32-bit field.
 
 :::trick{#trick-34 title="34 seconds at 1 Gbps" depth="quick"}
 Remember one number: 32 bits last **34.4 s at 1 Gbps**. Divide by the speed in Gbps. The first number of the connection does not matter.
@@ -118,8 +118,6 @@ A protocol numbers its **packets** with 16 bits. Each packet has 1000 bytes, the
 
 ## How many bits are needed?
 
-**Spot it:** “minimum number of bits for the sequence number field”, with a speed and a lifetime (MSL).
-
 Turn the question round. All bytes that leave during one lifetime need different numbers.
 
 :::machine{#fig-bits spec="cn-09-bits-for" depth="quick"}
@@ -142,6 +140,8 @@ A protocol numbers bytes. The link has 400 Mbps, and a segment lives for at most
 **33 bits**. Check: with 33 bits a lap takes 171.8 s, with 32 only 85.9 s.
 :::
 ::::
+
+**Spot it:** “minimum number of bits for the sequence number field”, with a speed and a lifetime (MSL).
 
 :::trick{#trick-billion title="A billion is 30 bits" depth="quick"}
 Write the count as x × 10⁹. Then n = 30 + the bits for x: 2 → 1, 4 → 2, 8 → 3, 16 → 4.
@@ -212,8 +212,6 @@ R = 8 × 2³² / 120.
 
 ## Where does a connection begin to count?
 
-**Spot it:** “initial sequence number”, “time-of-day clock”, “after a crash”.
-
 A host that crashes forgets its numbers, but its old segments still travel. If it always began at 0, old and new would mix.
 
 :::machine{#fig-first spec="cn-09-first-number" depth="quick"}
@@ -233,6 +231,8 @@ A segment lives for at most 120 s. Two different segments of a connection may no
 **0.0083 per second**. GATE 2009 asks this with 64 s.
 :::
 ::::
+
+**Spot it:** “initial sequence number”, “time-of-day clock”, “after a crash”.
 
 :::trick{#trick-one-per-life title="One number per lifetime" depth="quick"}
 The slowest rate is 1 / T. The speed of the clock is not needed: it limits how **fast** the numbers may grow, not how slowly.

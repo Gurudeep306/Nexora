@@ -23,8 +23,6 @@ Scope: **GATE support**. The syllabus names no signals, but the data link, delay
 
 ## By frequency and by colour: FDM and WDM
 
-**Spot it:** “guard band”, “channels of … kHz”, several colours on one fibre.
-
 Each signal moves to its own band, and all travel at the same time. With light the bands are colours, and it is called **WDM**.
 
 :::machine{#fig-fdm spec="cn-15-fdm" depth="quick"}
@@ -47,6 +45,8 @@ Five channels of 100 kHz share a line, with guard bands of 10 kHz between them. 
 **540 kHz.**
 :::
 ::::
+
+**Spot it:** “guard band”, “channels of … kHz”, several colours on one fibre.
 
 :::trick{#trick-lend-guard title="Lend one guard, then divide" depth="quick"}
 How many channels fit? Add one guard to the line. Now each channel has exactly one: $n = \lfloor (W + G) / (B + G) \rfloor$.
@@ -114,8 +114,6 @@ How many channels of 30 kHz with guards of 5 kHz between them fit into 1 MHz?
 
 ## By time: synchronous TDM
 
-**Spot it:** “time slots”, “each source sends … kbps”, “output frame”.
-
 Now each signal gets the whole line, but only for a moment, again and again. One round is a **frame**.
 
 :::machine{#fig-tdm spec="cn-15-tdm" depth="quick"}
@@ -140,6 +138,8 @@ A frame has 10 bits.
 **1 Mbps, 10 bits, 1 µs.** A frame lasts 10 µs, as long as one bit at a source.
 :::
 ::::
+
+**Spot it:** “time slots”, “each source sends … kbps”, “output frame”.
 
 :::trick{#trick-unit-is-frame title="One unit in, one frame out" depth="quick"}
 A frame lasts exactly as long as a source needs for one slot of data. So the frames in a second are the source rate over the bits of a slot.
@@ -204,8 +204,6 @@ Sources of 100, 200 and 300 kbps share a line. Slots have 8 bits. How are the sl
 
 ## A frame with its framing bits: T1
 
-**Spot it:** “framing bit”, “synchronisation bit”, “T1”, “E1”.
-
 The receiver must know where a frame begins, so frames carry extra bits.
 
 :::machine{#fig-t1 spec="cn-15-t1" depth="quick"}
@@ -228,6 +226,8 @@ The receiver must know where a frame begins, so frames carry extra bits.
 **1.544 Mbps.** The voices alone are 1.536 Mbps.
 :::
 ::::
+
+**Spot it:** “framing bit”, “synchronisation bit”, “T1”, “E1”.
 
 :::trick{#trick-eight-kbps title="Every bit of a voice frame is 8 kbps" depth="quick"}
 Telephone frames leave 8000 times a second, one in 125 µs. So count the bits of a frame and multiply by 8 kbps.

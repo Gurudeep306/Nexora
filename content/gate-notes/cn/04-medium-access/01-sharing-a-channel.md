@@ -40,8 +40,6 @@ There are three ways out:
 
 ## Fixed slots (TDM)
 
-**Spot it:** “each station is assigned one time slot per cycle”, “TDM”, “throughput of each station”.
-
 Time is cut into slots, and each host owns one slot in every cycle. How long must a slot be? Watch the last bit.
 
 :::machine{#fig-slots spec="cn-04-slots" depth="quick"}
@@ -72,6 +70,8 @@ $\frac{200 \text{ bits}}{8 \cdot 25 \text{ µs}} = \frac{200}{200} = 1$ bit in a
 **1 Mbps.** Check: without the tails each would get $\frac{10}{8} = 1.25$ Mbps, so a little less is right.
 :::
 ::::
+
+**Spot it:** “each station is assigned one time slot per cycle”, “TDM”, “throughput of each station”.
 
 :::trick{#trick-slot-share title="Fair share times 1/(1 + a)" depth="quick"}
 Let $a = \frac{T_p}{T_t}$, where $T_t = \frac{L}{R}$. The used part of every slot is $\frac{1}{1 + a}$. So one host gets $\frac{R}{N} \cdot \frac{1}{1 + a}$.
@@ -140,8 +140,6 @@ Without the tail, the question below seems to give 15 stations. The options do n
 
 ## Frequency bands (FDM)
 
-**Spot it:** “the bandwidth is divided into channels”, “FDM”, “guard band”.
-
 Now all hosts send at once, each in its own band. A band is a thinner pipe: with $N$ equal bands, each host has $\frac{R}{N}$, all the time. Set the number of frames
 that wait at each host.
 
@@ -163,6 +161,8 @@ $8000$ bits, and $\frac{10}{5} = 2$ Mbps
 $\frac{8000}{2} =$ **4000 µs = 4 ms**. The whole channel would need only 0.8 ms. Check: 5 bands, 5 times as long.
 :::
 ::::
+
+**Spot it:** “the bandwidth is divided into channels”, “FDM”, “guard band”.
 
 :::trick{#trick-band-mean title="Slots finish earlier on average" depth="quick"}
 Let $N$ hosts have one frame each. In bands all finish at $N \cdot T_t$. In slots they finish one after another, on average at $\frac{N + 1}{2} \cdot T_t$.
@@ -223,8 +223,6 @@ $\frac{3640}{10} =$ **364 kHz**. With ten gaps you would find 360 kHz, the usual
 
 ## Codes (CDMA)
 
-**Spot it:** “chip sequence”, “orthogonal codes”, “the received signal is”.
-
 All hosts may send at once and in the same band. Each one has its own **chip pattern** of +1 and −1. It sends its pattern for a 1 and the opposite for a 0. The signals
 add up in the air.
 
@@ -246,6 +244,8 @@ A: $1 - 1 - 1 - 3 = -4$. B: $1 + 1 - 1 + 3 = 4$. C: $1 - 1 + 1 + 3 = 4$. D: $1 +
 Divide by 4: **A sent 0, B sent 1, C sent 1, D was silent.** Check the first chip: $-1 + 1 + 1 = +1$, as received.
 :::
 ::::
+
+**Spot it:** “chip sequence”, “orthogonal codes”, “the received signal is”.
 
 :::trick{#trick-ortho title="Count the places that agree" depth="quick"}
 Do not multiply. Two patterns are orthogonal exactly when they agree in **half** of their places.

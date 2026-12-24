@@ -24,8 +24,6 @@ By the end you can give every sequence and ACK number, say how much data fits in
 
 ## What can the application hand over?
 
-**Spot it:** “maximum size of data”, “MSS”, “byte stream”, “message boundaries”.
-
 A program writes into a stream, as into a file. TCP decides where to cut it.
 
 :::machine{#fig-pieces spec="cn-09-pieces" depth="quick"}
@@ -53,6 +51,8 @@ MSS = 1500 − 20 − 20 = 1460 bytes.
 **4 segments**, the last with **620 bytes**. Check: 3 × 1460 + 620 = 5000.
 :::
 ::::
+
+**Spot it:** “maximum size of data”, “MSS”, “byte stream”, “message boundaries”.
 
 :::trick{#trick-any-size title="Whose limit is it?" depth="quick"}
 Name the layer that the question asks about. 1500 belongs to Ethernet, 65535 to an IP packet, MSS to a segment. The program has **no** limit.
@@ -122,8 +122,6 @@ data, for full segments and for segments with 1 byte of data?
 
 ## Numbers count bytes
 
-**Spot it:** a sequence number with a size, or two sequence numbers in a row.
-
 Every **byte** has a number, not every segment. The header names only the number of its first byte.
 
 :::machine{#fig-count spec="cn-09-count" depth="quick"}
@@ -149,6 +147,8 @@ data = 3250 − 3000 = 250 bytes.
 **ACK 3000**; **250 bytes**. Check: the ACK is the SEQ of the next segment.
 :::
 ::::
+
+**Spot it:** a sequence number with a size, or two sequence numbers in a row.
 
 :::trick{#trick-subtract title="Subtract two SEQ numbers" depth="quick"}
 The data of a segment is the SEQ after it minus its own SEQ. Do not add or take away 1.
@@ -215,8 +215,6 @@ B: **4000, 920**. A: **920, 4050**. The ACK of one side is the SEQ of the other.
 
 ## What does the ACK say after a hole?
 
-**Spot it:** “the first segment was lost, the second one received”, or segments out of order.
-
 ACK n is a promise: **everything** before n is here. So it cannot move past a hole, even when later bytes have arrived.
 
 :::machine{#fig-hole spec="cn-09-hole" depth="quick"}
@@ -243,6 +241,8 @@ ACK 3001.
 **1501, 1501, 1501, 3001**.
 :::
 ::::
+
+**Spot it:** “the first segment was lost, the second one received”, or segments out of order.
 
 :::trick{#trick-hole title="Point at the first empty place" depth="quick"}
 Draw the segments that arrived as boxes on a line. Put a finger on the first empty place: its number is the ACK.
@@ -316,8 +316,6 @@ Six segments of 100 bytes start at 0. Numbers 2 and 5 are lost, and come again i
 
 ## Reading a header
 
-**Spot it:** a row of hex digits, “header length field”, or a question about flags.
-
 The header has 20 bytes and up to 40 bytes of options. Each field has a fixed place, so you count bytes.
 
 :::machine{#fig-dump spec="cn-09-dump" depth="quick"}
@@ -344,6 +342,8 @@ Only ACK.
 **32 bytes**, **12** of them options, flag **ACK**. The data begins at byte 32.
 :::
 ::::
+
+**Spot it:** a row of hex digits, “header length field”, or a question about flags.
 
 :::trick{#trick-byte-13 title="Byte 13 in one look" depth="quick"}
 Learn four values: 02 is SYN, 12 is SYN+ACK, 10 is ACK, 11 is FIN+ACK. PSH adds 8, RST is 04.

@@ -24,8 +24,6 @@ stop at once. This works only if the frame is long enough. By the end you can de
 
 ## Minimum frame size
 
-**Spot it:** “minimum frame size”, “CSMA/CD”, “required for collision detection”.
-
 A host listens only **while it sends**. So the news of a collision must be back before its frame ends. Look for the latest moment at which it can come.
 
 :::machine{#fig-least spec="cn-04-least" depth="quick"}
@@ -50,6 +48,8 @@ $8 \cdot 100 = 800$ bits
 **100 bytes.** Check: 800 bits take 8 µs to send, exactly one round trip.
 :::
 ::::
+
+**Spot it:** “minimum frame size”, “CSMA/CD”, “required for collision detection”.
 
 :::trick{#trick-per-hundred title="Rate times length, over 100" depth="quick"}
 With $v = 2 \times 10^8$ m/s, the smallest frame in bits is $\frac{R \cdot d}{100}$, with $R$ in Mbps and $d$ in metres.
@@ -133,8 +133,6 @@ It is also needed. Take the farthest host, $x = T_p$, and let it start just befo
 
 ## Solve for the other unknown
 
-**Spot it:** the frame size is **given**, and the length, the rate or the signal speed is asked.
-
 It is the same rule with another letter alone on its side. Choose what is missing.
 
 :::machine{#fig-unknown spec="cn-04-unknown" depth="quick"}
@@ -153,6 +151,8 @@ $\frac{512}{100} = 5.12$ µs for the round trip, so 2.56 µs for one way.
 $2.56 \cdot 200 =$ **512 m**. Check with the rule above: $\frac{100 \cdot 512}{100} = 512$ bits.
 :::
 ::::
+
+**Spot it:** the frame size is **given**, and the length, the rate or the signal speed is asked.
 
 :::trick{#trick-scale title="Change without computing" depth="quick"}
 The four numbers are tied by $L \cdot v = 2 \cdot R \cdot d$. If one side grows by a factor, the other must grow by the same.
@@ -213,8 +213,6 @@ It shrinks to **one fifth**.
 
 ## With repeaters and a jam
 
-**Spot it:** “repeaters, each with a delay of”, “48-bit jamming signal”.
-
 A repeater reads the signal and sends it on fresh. That costs time, and the news of a collision must pass it again.
 
 :::machine{#fig-relay spec="cn-04-relay" depth="quick"}
@@ -233,6 +231,8 @@ $T_p = 4 + 2 \cdot 1 = 6$ µs
 $2 \cdot 6 \cdot 100 = 1200$ bits = **150 bytes**. Without the repeaters it was 100.
 :::
 ::::
+
+**Spot it:** “repeaters, each with a delay of”, “48-bit jamming signal”.
 
 :::trick{#trick-jam title="A jam with a length counts once" depth="quick"}
 If the question states how many bits the jam has, add them once to $2 \, T_p \, R$.
@@ -291,8 +291,6 @@ $40 \cdot 10 = 400$ bits, and 32 more.
 
 ## What a station does
 
-**Spot it:** “which statement about CSMA/CD is true”, or two start times and the question when a host notices.
-
 
 :::machine{#fig-station spec="cn-04-station" depth="quick"}
 :::
@@ -315,6 +313,8 @@ B notices at $0 + 4 = 4$ µs, and A at $3 + 4 = 7$ µs.
 **4 µs and 7 µs.** A has sent 70 bits. Check: 7 is below $2 \, T_p = 8$.
 :::
 ::::
+
+**Spot it:** “which statement about CSMA/CD is true”, or two start times and the question when a host notices.
 
 :::trick{#trick-notice title="The other start, plus one way" depth="quick"}
 A hears B's first bit at B's start plus $T_p$.

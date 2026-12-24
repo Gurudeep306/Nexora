@@ -23,8 +23,6 @@ there again. GATE asks how many sendings that costs, and how large the window ma
 
 ## What is sent again?
 
-**Spot it:** “go-back-n”, some sendings are lost, and the total number of transmissions is asked.
-
 The receiver has a window of 1. Its ACK is **cumulative**: ACK 5 says “everything before 5 is here, I wait for 5”.
 
 :::machine{#fig-gbn spec="cn-03-gbn" depth="quick"}
@@ -55,6 +53,8 @@ $6 + 4 + 4$
 **14**, which is 10 + one window.
 :::
 ::::
+
+**Spot it:** “go-back-n”, some sendings are lost, and the total number of transmissions is asked.
 
 :::trick{#trick-new-row title="Write a new row after each loss" depth="quick"}
 Write the sendings in a row and count along. At a lost one, finish the window that starts with it. Begin a new row at the lost frame.
@@ -143,8 +143,6 @@ $6 + 3 + 2 = $ **11**.
 
 ## Rate with Go-Back-N
 
-**Spot it:** a link, often over a satellite, with a window or “go-back-127”.
-
 Without losses Go-Back-N is any sliding window. Compare the window with the cycle:
 
 :::machine{#fig-rate spec="cn-03-rate" depth="quick"}
@@ -176,6 +174,8 @@ $7000 / 0.51$
 **13.7 kbps** of 100.
 :::
 ::::
+
+**Spot it:** a link, often over a satellite, with a window or “go-back-127”.
 
 :::trick{#trick-hops title="Count the ways to the satellite" depth="quick"}
 The signal goes up, down, and the ACK up, down: $2T_p$ is **four** heights divided by $v$.
@@ -277,8 +277,6 @@ $1 + 4 \times 0.1 = 1.4$
 
 ## Design the field
 
-**Spot it:** distance, rate and frame size are given, “full capacity” is wanted, and the bits are asked.
-
 May the window use all $2^k$ numbers? Lose all ACKs and see:
 
 :::machine{#fig-largest spec="cn-03-largest" depth="quick"}
@@ -315,6 +313,8 @@ $42 \le 64 = 2^6$
 **6** bits.
 :::
 ::::
+
+**Spot it:** distance, rate and frame size are given, “full capacity” is wanted, and the bits are asked.
 
 :::trick{#trick-one-more title="Round, add one, take the power" depth="quick"}
 Window up to a whole number, then $+1$, then the next power of two. In this order.

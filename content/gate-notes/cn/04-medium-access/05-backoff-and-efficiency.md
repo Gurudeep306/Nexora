@@ -24,8 +24,6 @@ backoff**. By the end you can find the chance that a host wins, and the share of
 
 ## Who wins the backoff race?
 
-**Spot it:** “binary exponential backoff”, “after the third collision”, “probability that A wins”.
-
 After $k$ collisions of **this frame**, a host picks a slot from $0$ to $2^k - 1$. The smaller pick goes first. So write all pairs of picks into a grid, and count.
 
 :::machine{#fig-race spec="cn-04-race" depth="quick"}
@@ -48,6 +46,8 @@ $7 + 6 = 13$ good pairs
 $\frac{13}{16} =$ **0.8125**. Check: 2 pairs are equal and 1 is good for B. $13 + 2 + 1 = 16$.
 :::
 ::::
+
+**Spot it:** “binary exponential backoff”, “after the third collision”, “probability that A wins”.
 
 :::trick{#trick-race title="The race without a grid" depth="quick"}
 A picks from $m$ slots and B from $n$, with $m \le n$. Then A is first with $1 - \frac{m + 1}{2n}$, and they tie with $\frac{1}{n}$.
@@ -113,8 +113,6 @@ Every pick of A is met by exactly one equal pick of B. So a tie has the chance $
 
 ## The winner keeps winning
 
-**Spot it:** “each has a steady queue of frames”, “A wins the first backoff race”, “the second race”.
-
 A has sent its frame and takes a **new** one, which has had no collision yet. B still holds its old frame with the old count.
 
 :::machine{#fig-capture spec="cn-04-capture" depth="quick"}
@@ -133,6 +131,8 @@ B picks from $2^3 = 8$ slots, A from 2.
 $1 - \frac{3}{16} =$ **0.8125**. The fair chance would have been 0.25.
 :::
 ::::
+
+**Spot it:** “each has a steady queue of frames”, “A wins the first backoff race”, “the second race”.
 
 :::trick{#trick-new-frame title="Who has a new frame?" depth="quick"}
 Before each race write one number beside each host: the collisions of the frame it holds **now**, this one included.
@@ -195,8 +195,6 @@ Collisions are counted for a **frame**. Counting them for the host gives both th
 
 ## Efficiency
 
-**Spot it:** “efficiency of CSMA/CD”, “channel utilisation”, with a length, a rate and a frame size.
-
 Between two frames, time goes by with collisions. Look at one cycle: contention, frame, last bit.
 
 :::machine{#fig-cost spec="cn-04-cost" depth="quick"}
@@ -215,6 +213,8 @@ $T_p = 10$ µs, $T_t = 100$ µs, so $a = 0.1$.
 $\frac{1}{1 + 0.644} =$ **0.608**. Of 10 Mbps, about 6.1 Mbps are left for frames.
 :::
 ::::
+
+**Spot it:** “efficiency of CSMA/CD”, “channel utilisation”, with a length, a rate and a frame size.
 
 :::trick{#trick-only-a title="Only a matters" depth="quick"}
 Twice the rate, twice the cable or half the frame: all three double $a$, and give the same efficiency.

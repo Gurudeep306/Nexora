@@ -24,8 +24,6 @@ By the end you can say which of the two repairs a loss, compute the timeout from
 
 ## Timer or three duplicates?
 
-**Spot it:** “duplicate ACK”, “fast retransmit”, “which segment is sent again, and when”.
-
 Every segment that arrives behind a hole brings the same ACK again. Choose what is lost and watch the right column.
 
 :::machine{#fig-repair spec="cn-09-repair" depth="quick"}
@@ -49,6 +47,8 @@ Segments 5 to 10: 6 duplicates.
 **6 duplicates** of ACK **1501**. At the third one, segment 4 leaves again. Its ACK is 5001.
 :::
 ::::
+
+**Spot it:** “duplicate ACK”, “fast retransmit”, “which segment is sent again, and when”.
 
 :::trick{#trick-behind title="Count what arrives behind the hole" depth="quick"}
 Duplicates = segments that arrive **after** the lost one. Three or more: fast retransmit. Fewer: the timer. A lost **ACK**: usually nothing happens.
@@ -115,8 +115,6 @@ without the timer? And if its fourth is lost?
 
 ## Which statement about TCP is false?
 
-**Spot it:** a list of statements with “always”, “never” or “entire duration”.
-
 Such a word is a claim about every moment of every connection. One number against it is enough.
 
 :::machine{#fig-claims spec="cn-09-claims" depth="quick"}
@@ -143,6 +141,8 @@ R is true.
 **Q and R**.
 :::
 ::::
+
+**Spot it:** a list of statements with “always”, “never” or “entire duration”.
 
 :::trick{#trick-always title="Attack the word “always”" depth="quick"}
 Try to break the statement with one small case: 1000 bytes of data, a full buffer, a slow round trip. If nothing breaks it, look for the rule that forbids it.
@@ -205,8 +205,6 @@ It repeats 2 only.
 
 ## How long is the timeout?
 
-**Spot it:** “SRTT”, “estimated RTT”, “α = 0.125”, “retransmission timeout”.
-
 Too short, and good segments are sent twice. Too long, and every loss costs seconds. So TCP measures, and keeps two numbers: the average and the spread.
 
 :::machine{#fig-timer spec="cn-09-timer" depth="quick"}
@@ -254,6 +252,8 @@ has 1/8 × 7/8 × 7/8, and so on.
 Each older sample counts 7/8 of the next one. After 5 more samples a value has lost about half of its weight, because 0.875⁵ = 0.51. So TCP needs to store one
 number only, and still old samples fade away.
 :::
+
+**Spot it:** “SRTT”, “estimated RTT”, “α = 0.125”, “retransmission timeout”.
 
 :::trick{#trick-move title="Move a part of the way" depth="quick"}
 Do not multiply by 7/8. New SRTT = old SRTT + (R − old SRTT) / 8. For RTTVAR: go a quarter of the way to the new deviation.
@@ -327,8 +327,6 @@ and what is true?
 
 ## What does SACK add?
 
-**Spot it:** “selective acknowledgment”, “SACK blocks”, several losses in one window.
-
 A plain ACK names the first hole and is silent about the rest. The SACK option lists the blocks that are already here.
 
 :::machine{#fig-sack spec="cn-09-sack" depth="quick"}
@@ -356,6 +354,8 @@ An ACK says 2001, with SACK blocks 3001–5001 and 6001–7001. All segments hav
 **Two segments**: those with SEQ 2001 and 5001.
 :::
 ::::
+
+**Spot it:** “selective acknowledgment”, “SACK blocks”, several losses in one window.
 
 :::trick{#trick-gaps title="Write the borders in one row" depth="quick"}
 Write the ACK, then all block borders in order: a, b, c, d, e. Holes are a–b, c–d. Blocks are b–c, d–e. Each hole is repeated once.

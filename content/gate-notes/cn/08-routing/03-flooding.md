@@ -31,8 +31,6 @@ number, and a router drops what it has seen. Or a **hop limit**: each copy may c
 
 ## How many copies, if everyone sends once?
 
-**Spot it:** sequence numbers, “each router forwards the packet only once”, or a flooded link state packet.
-
 Count the copies where they **leave** a router.
 
 :::machine{#fig-copies spec="cn-08-copies" depth="quick"}
@@ -58,6 +56,8 @@ $14 - 4$.
 **10 copies**. Check: a tree needs 4 links and 4 copies; 3 links more add $3 \cdot 2 = 6$.
 :::
 ::::
+
+**Spot it:** sequence numbers, “each router forwards the packet only once”, or a flooded link state packet.
 
 :::trick{#trick-tree-plus title="Tree first, then two per extra link" depth="quick"}
 A network without circles needs $N-1$ links and carries $N-1$ copies. Every link more adds **two** copies, one from each end.
@@ -127,8 +127,6 @@ $4 \cdot 9$.
 
 ## How far does a hop limit let it go?
 
-**Spot it:** a hop limit or TTL, and no word about sequence numbers.
-
 Nobody remembers anything, so a router sends on **every** copy it gets, also the tenth. Watch the copies multiply.
 
 :::machine{#fig-flood-limit spec="cn-08-flood-limit" depth="quick"}
@@ -154,6 +152,8 @@ Hop 2: 6. Hop 3: 12.
 $3 + 6 + 12 =$ **21**, however few routers there are. Check with the rule: hop 3 sends $3 \cdot 2^2 = 12$.
 :::
 ::::
+
+**Spot it:** a hop limit or TTL, and no word about sequence numbers.
 
 :::trick{#trick-multiply title="Multiply hop by hop" depth="quick"}
 If every router has $g$ links, hop 1 sends $g$ copies and each later hop $g-1$ times as many. Add the hops.

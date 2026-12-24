@@ -84,6 +84,47 @@ const ART: Record<Part, ReactElement> = {
     </>
   ),
   cloud: <path className="nt-face" d="M-14 14C-23 14 -26 6 -21 1C-22 -6 -14 -10 -9 -7C-6 -16 9 -17 12 -8C20 -10 26 -2 22 4C25 10 20 14 14 14Z" />,
+  // From outside the network, for the stories a lesson opens with (views/story.ts).
+  person: (
+    <>
+      <circle className="nt-face" cy={-10} r={8.5} />
+      <path className="nt-face" d="M-16 18V14C-16 6 -9 2.5 0 2.5S16 6 16 14V18A1 1 0 0 1 15 19H-15A1 1 0 0 1 -16 18Z" />
+    </>
+  ),
+  house: (
+    <>
+      <path className="nt-face" d="M-16 -3V16A2.5 2.5 0 0 0 -13.5 18.5H13.5A2.5 2.5 0 0 0 16 16V-3" />
+      <path className="nt-face" d="M-21 -1.5 0 -19 21 -1.5" />
+      <path className="nt-line" d="M-5 18.5V6.5H5V18.5" />
+    </>
+  ),
+  post: (
+    <>
+      {box(-20, -14, 40, 28, 3.5)}
+      <path className="nt-mark" d="M-19 -12 0 3 19 -12M-19 12.5 -6.5 -2M19 12.5 6.5 -2" />
+    </>
+  ),
+  shop: (
+    <>
+      {box(-18, -6, 36, 24.5, 2.5)}
+      <path className="nt-face" d="M-18 -17H18L22 -6A5.5 5.5 0 0 1 11 -6A5.5 5.5 0 0 1 0 -6A5.5 5.5 0 0 1 -11 -6A5.5 5.5 0 0 1 -22 -6Z" />
+      <path className="nt-line" d="M-12 18.5V5H-2V18.5M4 5H12V12H4Z" />
+    </>
+  ),
+  tower: (
+    <>
+      <path className="nt-mark" d="M-10 18.5 0 -8 10 18.5M-6.6 9.5H6.6M-3.8 2H3.8M-8 -13a11 11 0 0 0 0 11M8 -13a11 11 0 0 1 0 11M-13 -16.5a18 18 0 0 0 0 18M13 -16.5a18 18 0 0 1 0 18" />
+      <circle className="nt-on" cy={-8} r={2.4} />
+    </>
+  ),
+  satellite: (
+    <>
+      {box(-7, -9, 14, 18, 2.5)}
+      {box(-25, -6, 14, 12, 1.5)}
+      {box(11, -6, 14, 12, 1.5)}
+      <path className="nt-line" d="M-11 0H-7M7 0H11M-18 -6V6M18 -6V6M0 9V13M-5 17a6 6 0 0 1 10 0" />
+    </>
+  ),
 }
 
 export const Machine = ({ part }: { part: Part }) => ART[part]

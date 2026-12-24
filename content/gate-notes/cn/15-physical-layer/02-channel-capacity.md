@@ -23,8 +23,6 @@ Scope: **GATE support**. The syllabus names no signals, but the data link, delay
 
 ## No noise: Nyquist
 
-**Spot it:** “noiseless channel”, a bandwidth and a number of levels.
-
 A channel of $B$ hertz carries nothing that turns faster than $B$ times a second. How often must you look to see all of it?
 
 :::machine{#fig-nyquist spec="cn-15-nyquist" depth="quick"}
@@ -49,6 +47,8 @@ Two symbols fit into each turn of the fastest wave, and each symbol holds $\log_
 **12 kbps.**
 :::
 ::::
+
+**Spot it:** “noiseless channel”, a bandwidth and a number of levels.
 
 :::trick{#trick-two-a-hertz title="Two symbols for each hertz" depth="quick"}
 Forget the formula. Double the bandwidth: that is the baud. Then multiply by the bits in a symbol.
@@ -109,8 +109,6 @@ A noiseless channel must carry 56 kbps with 128 levels. How much bandwidth does 
 
 ## Noise: Shannon
 
-**Spot it:** “signal-to-noise ratio”, “SNR”, “dB”, “maximum capacity”.
-
 Without noise you could take a million levels. Noise ends that: two levels closer than the noise cannot be told apart.
 
 :::machine{#fig-shannon spec="cn-15-shannon" depth="quick"}
@@ -135,6 +133,8 @@ $10^{30/10}$ = 1000.
 About **29.9 kbps.**
 :::
 ::::
+
+**Spot it:** “signal-to-noise ratio”, “SNR”, “dB”, “maximum capacity”.
 
 :::trick{#trick-third-db title="A third of the decibels" depth="quick"}
 Each 3 dB is one doubling, so one bit for every hertz: $C \approx B \times \text{dB} / 3$.
@@ -210,8 +210,6 @@ $10 \log_{10} 15$ = 11.8.
 
 ## Both at once: how many levels are worth it?
 
-**Spot it:** a bandwidth, a noise ratio **and** a number of levels in one question.
-
 Nyquist grows with the levels, Shannon does not. They cross, and beyond the crossing more levels bring only errors.
 
 :::machine{#fig-limits spec="cn-15-limits" depth="quick"}
@@ -238,6 +236,8 @@ C = 8.97 Mbps.
 Limit **8.97 Mbps**. With **16 levels** the line runs at 8 Mbps.
 :::
 ::::
+
+**Spot it:** a bandwidth, a noise ratio **and** a number of levels in one question.
 
 :::trick{#trick-root-levels title="The root of the ratio is the number of levels" depth="quick"}
 Set both limits equal: $M = \sqrt{1 + S/N}$. Round down to a power of two.

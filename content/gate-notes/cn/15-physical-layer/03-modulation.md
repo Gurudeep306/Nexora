@@ -23,8 +23,6 @@ Scope: **GATE support**. The syllabus names no signals, but the data link, delay
 
 ## Amplitude, frequency or phase?
 
-**Spot it:** “ASK”, “FSK”, “PSK”, or a picture of a wave with bits over it.
-
 A wave has three things you can change: its height, its speed and its starting point.
 
 :::machine{#fig-keys spec="cn-15-keys" depth="quick"}
@@ -49,6 +47,8 @@ QPSK.
 **QPSK, 2400 bps.**
 :::
 ::::
+
+**Spot it:** “ASK”, “FSK”, “PSK”, or a picture of a wave with bits over it.
 
 :::trick{#trick-at-the-join title="Look at the join" depth="quick"}
 Look where two bits meet. A new height is ASK, a new crowding of the turns is FSK, a break in the curve at equal height and speed is PSK.
@@ -113,8 +113,6 @@ FSK and PSK are not touched.
 
 ## QAM and the constellation
 
-**Spot it:** “constellation”, “16-QAM”, a picture of points around a cross.
-
 Change height **and** phase together, and each wave becomes a point: its distance from the middle is the height, its angle is the phase.
 
 :::machine{#fig-points spec="cn-15-points" depth="quick"}
@@ -135,6 +133,8 @@ More points stand closer together. The noise that 16 points survive throws a sym
 **9600 bps.**
 :::
 ::::
+
+**Spot it:** “constellation”, “16-QAM”, a picture of points around a cross.
 
 :::trick{#trick-shape-name title="Read the shape" depth="quick"}
 All points on one circle: PSK, only the phase differs. All on one line from the middle: ASK. A grid: QAM. Then count the points and take the logarithm.
@@ -213,8 +213,6 @@ A modem uses 4 amplitudes and 8 phases in all combinations, at 4000 baud. Which 
 
 ## From sound to bits: PCM
 
-**Spot it:** “samples per second”, “quantisation levels”, “digitise a voice”.
-
 Here the source is a smooth curve and the line carries bits. **Pulse code modulation** looks, rounds and writes.
 
 :::machine{#fig-pcm spec="cn-15-pcm" depth="quick"}
@@ -237,6 +235,8 @@ A voice reaches up to 4000 Hz, and a sample has 8 bits. Which bit rate?
 **64 kbps.** This number returns in every telephone line.
 :::
 ::::
+
+**Spot it:** “samples per second”, “quantisation levels”, “digitise a voice”.
 
 :::trick{#trick-levels-up title="Levels round up to bits" depth="quick"}
 Given the number of levels, take the next power of two. Its exponent is $n$.

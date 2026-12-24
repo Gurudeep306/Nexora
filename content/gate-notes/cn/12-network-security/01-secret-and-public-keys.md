@@ -23,8 +23,6 @@ two famous methods with numbers small enough for paper.
 
 ## Whose key, and how many?
 
-**Spot it:** “sender's private key”, “symmetric”, “number of keys required”.
-
 With **secret key** (symmetric) cryptography one key locks and opens. With **public key** cryptography everybody owns a
 pair: what one key locks, only the other opens.
 
@@ -48,6 +46,8 @@ Secret keys: 10 · 9 / 2 = 45.
 **45 secret keys**, or **20** keys in 10 pairs.
 :::
 ::::
+
+**Spot it:** “sender's private key”, “symmetric”, “number of keys required”.
 
 :::trick{#trick-owner title="Who must be the only one?" depth="quick"}
 Ask who alone may do the step, reading or writing. The step needs **their private** key; the other step its partner.
@@ -111,8 +111,6 @@ if it only locks a new 256-bit secret key?
 
 ## RSA by hand
 
-**Spot it:** two primes, “totient”, “public key e, private key d”.
-
 RSA gets a pair of keys from two primes. Multiplying them is easy; finding them again from a long product is not.
 
 :::machine{#fig-rsa spec="cn-12-rsa" depth="quick"}
@@ -138,6 +136,8 @@ c = 64 mod 33 = 31.
 **d = 7, c = 31.**
 :::
 ::::
+
+**Spot it:** two primes, “totient”, “public key e, private key d”.
 
 :::trick{#trick-rest title="Add φ until e divides" depth="quick"}
 Go through φ + 1, 2φ + 1, 3φ + 1 … The first multiple of e, divided by e, is d.
@@ -223,8 +223,6 @@ p + q = n − φ + 1. Then find two primes with this sum and the last digit of n
 
 ## Diffie-Hellman by hand
 
-**Spot it:** “primitive root”, “common secret key”, “agree on a modulus”.
-
 Two strangers need the same secret key, but every word they say is heard. Each one keeps a number and sends only a power of g.
 
 :::machine{#fig-dh spec="cn-12-dh" depth="quick"}
@@ -247,6 +245,8 @@ A = 8, B = 11.
 **K = 9.**
 :::
 ::::
+
+**Spot it:** “primitive root”, “common secret key”, “agree on a modulus”.
 
 :::trick{#trick-ab title="Shorten the exponent" depth="quick"}
 Multiply the secrets, take the rest modulo **p − 1**, and raise g once.

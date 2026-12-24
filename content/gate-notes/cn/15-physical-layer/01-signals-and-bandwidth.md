@@ -30,8 +30,6 @@ Follow the byte 10110010 through the whole chapter first. The parts are explaine
 
 ## Period, frequency and phase
 
-**Spot it:** a time for one repetition, a number of repetitions in a second, or two waves that are shifted.
-
 The simplest signal is a **sine wave**. A turning wheel draws it.
 
 :::machine{#fig-wave spec="cn-15-wave" depth="quick"}
@@ -56,6 +54,8 @@ $f$ = 1 / 0.002 = 500 Hz.
 **500 Hz, shifted by 0.5 ms.**
 :::
 ::::
+
+**Spot it:** a time for one repetition, a number of repetitions in a second, or two waves that are shifted.
 
 :::trick{#trick-ms-khz title="Milliseconds give kilohertz" depth="quick"}
 One over ms is kHz, one over µs is MHz, one over ns is GHz. No powers of ten are needed.
@@ -120,8 +120,6 @@ $3 \times 10^8 \times 10^{-8}$.
 
 ## A square wave is made of sine waves
 
-**Spot it:** “harmonics”, or bits that must pass a channel of a given bandwidth.
-
 Every signal that repeats is a sum of sines. Each medium lets only some of them pass: the width of that range is its **bandwidth** $B$, in Hz.
 
 :::machine{#fig-harmonics spec="cn-15-harmonics" depth="quick"}
@@ -146,6 +144,8 @@ $f_1$ = 1000 / 2 = 500 Hz.
 **500 and 1500 Hz.** The bits arrive with round corners, and can be read.
 :::
 ::::
+
+**Spot it:** “harmonics”, or bits that must pass a channel of a given bandwidth.
 
 :::trick{#trick-worst-pattern title="The hardest pattern is 1010" depth="quick"}
 No pattern of two levels changes faster. If its slowest sine passes, ones and zeros can still be told apart: $B \ge R / 2$.
@@ -216,8 +216,6 @@ That is above 4 kHz, so not even the slowest sine passes.
 
 ## Bandwidth, bit rate and baud
 
-**Spot it:** “baud”, “signal elements”, “levels”, “symbols per second”.
-
 A **symbol** is one state of the line. The **baud rate** $S$ counts symbols in a second, the **bit rate** $R$ counts bits.
 
 :::machine{#fig-baud spec="cn-15-baud" depth="quick"}
@@ -240,6 +238,8 @@ A line changes 2400 times a second and uses 16 levels. What is the bit rate?
 **9600 bps**, at 2400 baud.
 :::
 ::::
+
+**Spot it:** “baud”, “signal elements”, “levels”, “symbols per second”.
 
 :::trick{#trick-double-levels title="Twice the levels, one bit more" depth="quick"}
 Never multiply the baud by M. Each doubling of the levels adds one bit to a symbol, not a factor of two to the rate.
@@ -308,8 +308,6 @@ $2^9$.
 
 ## Loss, distortion and noise
 
-**Spot it:** “attenuation”, “dB”, “amplifier gain”, powers in mW.
-
 Three things spoil a signal. **Attenuation** makes it weaker, **distortion** smears its edges, **noise** adds a voltage nobody sent.
 
 :::machine{#fig-wear spec="cn-15-wear" depth="quick"}
@@ -337,6 +335,8 @@ Loss is a factor, and factors multiply. Decibels turn them into a sum.
 **10 mW.**
 :::
 ::::
+
+**Spot it:** “attenuation”, “dB”, “amplifier gain”, powers in mW.
 
 :::trick{#trick-three-ten title="Three is double, ten is ten times" depth="quick"}
 Build the number from 10s and 3s. Each 10 dB is a factor of 10, each 3 dB a factor of 2. Minus divides.

@@ -22,8 +22,6 @@ buffer, and only the missing one is sent again. The price is a buffer and more s
 
 ## Why half the numbers?
 
-**Spot it:** “selective repeat” or “selective reject”, with bits or windows.
-
 Each frame has its own timer and its own ACK. Here the 3rd sending is lost:
 
 :::machine{#fig-sr spec="cn-03-sr" depth="quick"}
@@ -56,6 +54,8 @@ $32 = 2^5$
 **20** numbers, **5** bits.
 :::
 ::::
+
+**Spot it:** “selective repeat” or “selective reject”, with bits or windows.
 
 :::trick{#trick-add-windows title="Add the two windows" depth="quick"}
 Numbers needed = sender's window + receiver's window. It holds for every protocol.
@@ -129,8 +129,6 @@ The old frame 0 is **stored as the fifth frame**. The CRC is right and nobody no
 
 ## Bits for a given use of the link
 
-**Spot it:** rate, delay, frame size and a utilization, with “selective repeat” and “bits”.
-
 :::machine{#fig-bits spec="cn-03-bits" depth="quick"}
 :::
 
@@ -156,6 +154,8 @@ $12 \le 16 = 2^4$
 **4** bits.
 :::
 ::::
+
+**Spot it:** rate, delay, frame size and a utilization, with “selective repeat” and “bits”.
 
 :::trick{#trick-bits-plus-one title="Bits of the window, plus one" depth="quick"}
 Find the bits that count to $W$, then add 1.
@@ -242,8 +242,6 @@ $1 + 24 = 25$ frames
 
 ## Three protocols on the same losses
 
-**Spot it:** “which protocol”, or a comparison of sendings, buffers or numbers.
-
 The same sending is lost in all three:
 
 :::machine{#fig-three spec="cn-03-three" depth="quick"}
@@ -283,6 +281,8 @@ $1 + 0.9 = 1.9$: 47.4%
 **9%, 47.4%, 90%**.
 :::
 ::::
+
+**Spot it:** “which protocol”, or a comparison of sendings, buffers or numbers.
 
 :::trick{#trick-same-speed title="No losses, same speed" depth="quick"}
 Without losses Go-Back-N and Selective Repeat with the same window are equally fast.

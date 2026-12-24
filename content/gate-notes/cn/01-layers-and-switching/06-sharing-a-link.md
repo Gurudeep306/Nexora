@@ -39,8 +39,6 @@ The whole chapter, from the first header to this queue, is one journey. Play it 
 
 ## Peak or average: how many users?
 
-**Spot it:** sources that are on and off, a link capacity, and the words “no buffer” or “large buffer”.
-
 :::machine{#fig-peak spec="cn-01-peak" depth="quick"}
 :::
 
@@ -65,6 +63,8 @@ Average 6 × 1/4 = 1.5 Mbps, and 60 / 1.5 = 40.
 :::trap{#trap-ratio title="1:2 is a third, not a half"}
 On **to** off is 1:2. The whole cycle has 3 parts, so the source is on for 1/3 of the time.
 :::
+
+**Spot it:** sources that are on and off, a link capacity, and the words “no buffer” or “large buffer”.
 
 :::trick{#trick-cycle-factor title="Multiply by the whole cycle over on" depth="quick"}
 Count the sources by their peak. A large buffer multiplies that number by (on + off) / on.
@@ -127,8 +127,6 @@ In 2 ms the link sends 200,000 bits.
 
 ## How long does the queue get?
 
-**Spot it:** a list of arrivals per time unit, a fixed number that leaves, and “backlog”.
-
 Go tick by tick. What waits now is what waited before, plus what came, minus what the link can send.
 
 :::machine{#fig-queue spec="cn-01-queue" depth="quick"}
@@ -155,6 +153,8 @@ Arrivals 4, 6, 1, 0, 3, and 3 leave in each tick. What is the average backlog?
 :::trap{#trap-below-zero title="No credit for a quiet tick"}
 In the fourth tick one more packet could have left. That chance is lost. A negative queue would wrongly help the next tick.
 :::
+
+**Spot it:** a list of arrivals per time unit, a fixed number that leaves, and “backlog”.
 
 :::trick{#trick-differences title="Write in − out first" depth="quick"}
 Subtract the capacity from each arrival. Then run through these small numbers with a sum that is not allowed below zero.
@@ -223,8 +223,6 @@ No further loss.
 
 ## Reserve or share?
 
-**Spot it:** each user is active with a probability p, and the question asks how many are supported.
-
 Reserved places must be enough for all. Shared places must be enough for those who talk **now**.
 
 :::machine{#fig-places spec="cn-01-places" depth="quick"}
@@ -243,6 +241,8 @@ A link serves 2 users at a time. 3 users each talk half of the time, independent
 **12.5%** of the time. Reserved, the third user would never get in.
 :::
 ::::
+
+**Spot it:** each user is active with a probability p, and the question asks how many are supported.
 
 :::trick{#trick-complement title="Count the smaller side" depth="quick"}
 “More than k” or “at most k”: add up the side with fewer terms, and subtract from 1 if it was the other one.

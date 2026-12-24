@@ -38,8 +38,6 @@ Every question in this lesson uses these two facts.
 
 ## One prefix for a range
 
-**Spot it:** “which prefix exactly represents the range from … to …”.
-
 A block is all addresses with one front. So write both ends in bits and look for the front they share.
 
 :::machine{#fig-front spec="cn-06-front" depth="quick"}
@@ -62,6 +60,8 @@ Write the range as one prefix, if that is possible.
 **172.20.48.0/20.**
 :::
 ::::
+
+**Spot it:** “which prefix exactly represents the range from … to …”.
 
 :::trick{#trick-size-start title="Size first, then start" depth="quick"}
 Count the addresses: last minus first plus one. Is it a power of two? Then the prefix length is fixed. Is the start a multiple of that size? Then the prefix is right.
@@ -129,8 +129,6 @@ How many prefixes describe 198.51.100.32 to 198.51.100.159 exactly?
 
 ## Cut a block for a customer
 
-**Spot it:** “an ISP has the block … and gives half of it to A”, “which of these can be assigned?”.
-
 Three tests, in this order: is it **large enough**, does it **start at a multiple of its size**, does it lie **inside** the
 provider's block?
 
@@ -154,6 +152,8 @@ The other half is 72 to 79.
 **198.51.72.0/22 or 198.51.76.0/22.** The provider keeps the other one.
 :::
 ::::
+
+**Spot it:** “an ISP has the block … and gives half of it to A”, “which of these can be assigned?”.
 
 :::trick{#trick-divide-octet title="Divide one octet" depth="quick"}
 Find the step: $2^{8-r}$, where $r$ is the number of prefix bits in that octet. Divide the octet by the step. A rest means that the block does not exist.
@@ -222,8 +222,6 @@ Only **172.16.96.0/20**.
 
 ## Join routes into one
 
-**Spot it:** “aggregate”, “supernet”, “summarise the routing table”.
-
 Cutting, backwards. Two neighbours of the same size join when the pair is a real block.
 
 :::machine{#fig-join spec="cn-06-join" depth="quick"}
@@ -249,6 +247,8 @@ Join 10.4.8.0/22, 10.4.12.0/23, 10.4.14.0/24 and 10.4.15.0/24.
 8 is a multiple of 8, so 8/22 and 12/22 make **10.4.8.0/21**.
 :::
 ::::
+
+**Spot it:** “aggregate”, “supernet”, “summarise the routing table”.
 
 :::trick{#trick-smallest-unit title="Count in the smallest unit" depth="quick"}
 Write every block as a list of its smallest pieces: 8, 9, 10, … Is the list without holes, its length a power of two, and its start a multiple of that length? Then all are one prefix.

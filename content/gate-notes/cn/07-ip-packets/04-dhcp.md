@@ -24,8 +24,6 @@ Scope: **GATE support** (application and network layer). Asked in 2026.
 
 ## How a host gets its address
 
-**Spot it:** Discover, Offer, Request, Ack; or “which protocol must broadcast?”
-
 The difficulty: every packet needs a source and a target address, and the laptop knows neither.
 
 :::machine{#fig-dhcp spec="cn-07-dhcp" depth="quick"}
@@ -53,6 +51,8 @@ UDP: from 68 to 67.
 **0.0.0.0:68 → 255.255.255.255:67**, in a broadcast frame.
 :::
 ::::
+
+**Spot it:** Discover, Offer, Request, Ack; or “which protocol must broadcast?”
 
 :::trick{#trick-why-broadcast title="Does the sender know an address?" depth="quick"}
 Ask at each message what the sender knows. No server known, or more than one to tell: broadcast.
@@ -120,8 +120,6 @@ The flag asks for broadcast.
 
 ## How long is the address mine?
 
-**Spot it:** a lease time, and “when does the client …?”
-
 An address is lent. If a laptop leaves without a word, its address must come back.
 
 :::machine{#fig-lease spec="cn-07-lease" depth="quick"}
@@ -146,6 +144,8 @@ A client gets a lease of 24 hours at 08:00. When does it first ask for more time
 **20:00, 05:00, and 08:00 the next day.** Check: 12 < 21 < 24.
 :::
 ::::
+
+**Spot it:** a lease time, and “when does the client …?”
 
 :::trick{#trick-eighths title="Think in eighths" depth="quick"}
 Divide the lease by 8. The alarms are at 4 and at 7 of these parts.

@@ -39,8 +39,6 @@ neighbours already. The shared cable of act 7 is the old Ethernet that GATE asks
 
 ## What changes at each hop?
 
-**Spot it:** “source MAC address in the frame”, “which fields does a router change”, “when it reaches the server”.
-
 :::machine{#fig-hops spec="cn-13-hops" depth="quick"}
 :::
 
@@ -71,6 +69,8 @@ From 203.0.113.5, to 198.51.100.80.
 **MAC: R1 → R2. IP: 203.0.113.5 → 198.51.100.80.**
 :::
 ::::
+
+**Spot it:** “source MAC address in the frame”, “which fields does a router change”, “when it reaches the server”.
 
 :::trick{#trick-ends title="Ends of the link, ends of the trip" depth="quick"}
 Draw the way as a row of boxes. The boxes beside the link give the MAC addresses. The first and last box give the IP addresses.
@@ -155,8 +155,6 @@ Each one starts from something it has and brings something the next one needs.
 
 ## Which one is missing?
 
-**Spot it:** “can ping, but cannot open the page”, “which protocol fails”, “match the protocol with its purpose”.
-
 The quickest way to see what a protocol gives is to take it away.
 
 :::machine{#fig-missing spec="cn-13-missing" depth="quick"}
@@ -179,6 +177,8 @@ DNS.
 **DNS.**
 :::
 ::::
+
+**Spot it:** “can ping, but cannot open the page”, “which protocol fails”, “match the protocol with its purpose”.
 
 :::trick{#trick-first title="The last that works, the first that fails" depth="quick"}
 Write what the last good test needs and what the first bad one needs. The fault is in the difference.

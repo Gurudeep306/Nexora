@@ -23,8 +23,6 @@ nine questions about it, four of them only about the size of the window.
 
 ## Throughput with a given window
 
-**Spot it:** a window size is given, and the efficiency, the throughput or the idle time is asked.
-
 The cycle is the same as in [Stop-and-Wait](lesson:stop-and-wait): $T_t + 2T_p$, from the first bit of a frame until its ACK is back. But now
 $W$ frames go out in it:
 
@@ -57,6 +55,8 @@ $\eta = 8/20 = 40\%$
 **400 kbps**. After 8 ms the sender stands still for 12.
 :::
 ::::
+
+**Spot it:** a window size is given, and the efficiency, the throughput or the idle time is asked.
 
 :::trick{#trick-window-over-cycle title="Bits of a window ÷ cycle" depth="quick"}
 Throughput = $W \times L \div (T_t + 2T_p)$. No $a$, no efficiency.
@@ -191,8 +191,6 @@ $30/50 = $ **60%**. As time goes on it approaches 100%.
 
 ## The window that fills the pipe
 
-**Spot it:** “maximum utilization”, “100%”, “optimal window”.
-
 The sender must still be sending when the first ACK lands. Count what fits in that time, in frames:
 
 :::machine{#fig-pipe spec="cn-03-pipe" depth="quick"}
@@ -220,6 +218,8 @@ $1 + 15$
 **16** frames.
 :::
 ::::
+
+**Spot it:** “maximum utilization”, “100%”, “optimal window”.
 
 :::trick{#trick-round-trip title="Is the round trip measured from the first bit?" depth="quick"}
 “Round trip delay 80 ms” may already hold $T_t$. Then $W = R \times \text{RTT} \div L$, with no 2 and no $+1$.
@@ -315,8 +315,6 @@ $1 + 50 = 51$
 
 ## Bits for the sequence number
 
-**Spot it:** “minimum number of bits for the sequence number field”.
-
 A field of $k$ bits has $2^k$ numbers. Then it starts again at 0. A number may come back only when nobody can mistake it:
 
 :::machine{#fig-ring spec="cn-03-ring" depth="quick"}
@@ -346,6 +344,8 @@ $16 < 21 \le 32$
 **5** bits.
 :::
 ::::
+
+**Spot it:** “minimum number of bits for the sequence number field”.
 
 :::trick{#trick-between title="Between two powers" depth="quick"}
 Write the powers of two on both sides of $N$. The upper one gives $k$.
@@ -448,8 +448,6 @@ The larger one: **32**.
 
 ## Data both ways: piggybacking
 
-**Spot it:** “piggybacked”, or both sides send data.
-
 A lone ACK costs a whole frame to carry one number. So the receiver writes the number into the header of its own next data frame:
 
 :::machine{#fig-piggy spec="cn-03-piggy" depth="quick"}
@@ -477,6 +475,8 @@ $22/2$
 **11**. With a separate short ACK it would be 10.
 :::
 ::::
+
+**Spot it:** “piggybacked”, or both sides send data.
 
 :::trick{#trick-ack-as-frame title="Treat the ACK as a frame" depth="quick"}
 Put $T_{ack} = T_t$ into the formula for the cycle.

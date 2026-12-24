@@ -22,8 +22,6 @@ Scope: **GATE support**. The syllabus names no signals, but the data link, delay
 
 ## Twisted pair, coaxial cable, fibre
 
-**Spot it:** “which medium”, “interference”, “refractive index”, “critical angle”.
-
 Copper cable is a **twisted pair** for a reason.
 
 :::machine{#fig-pair spec="cn-15-pair" depth="quick"}
@@ -54,6 +52,8 @@ $2 \times 10^8$ m/s, so 0.5 ms.
 **75.2° and 0.5 ms.**
 :::
 ::::
+
+**Spot it:** “which medium”, “interference”, “refractive index”, “critical angle”.
 
 :::trick{#trick-dense-inside title="The larger index is inside" depth="quick"}
 Light can be held only where it is slower. Check first that the core has the larger index. If not, no angle works.
@@ -125,8 +125,6 @@ Fibre also has the rate.
 
 ## Through the air
 
-**Spot it:** “satellite”, “geostationary”, “microwave link”.
-
 **Radio** of low frequency goes round corners and through walls. **Microwaves** go straight, so towers must see each other. A **satellite** is a tower at a great height.
 
 :::machine{#fig-sky spec="cn-15-sky" depth="quick"}
@@ -149,6 +147,8 @@ A geostationary satellite flies about 36,000 km high. How long until the answer 
 **480 ms**, before any machine has done any work.
 :::
 ::::
+
+**Spot it:** “satellite”, “geostationary”, “microwave link”.
 
 :::trick{#trick-four-crossings title="Four crossings, not two" depth="quick"}
 One way through a satellite is already up and down. A round trip between two ground stations is four crossings.
@@ -209,8 +209,6 @@ About **0.2%.** [Sliding windows](lesson:stop-and-wait) cure this.
 
 ## Repeater or amplifier?
 
-**Spot it:** “regenerates”, “amplifies”, “maximum segment length”.
-
 Every medium ends somewhere. Then a box must help the signal on. There are two kinds.
 
 :::machine{#fig-repair spec="cn-15-repair" depth="quick"}
@@ -235,6 +233,8 @@ One part of noise only.
 **25 with amplifiers, 100 at each repeater.**
 :::
 ::::
+
+**Spot it:** “regenerates”, “amplifies”, “maximum segment length”.
 
 :::trick{#trick-one-box-less title="One box less than stretches" depth="quick"}
 Divide the distance by the longest stretch and round up: these are the stretches. Boxes stand only between them, so take one away.

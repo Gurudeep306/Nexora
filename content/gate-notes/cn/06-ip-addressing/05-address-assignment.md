@@ -31,8 +31,6 @@ From 32 empty bits to a laptop that can send. Play it once, then open any act ag
 
 ## How large must the block be?
 
-**Spot it:** “a company needs 2000 addresses”, “the smallest prefix that is enough”.
-
 Two addresses come on top of the hosts. Then look for the first power of two that is enough.
 
 :::machine{#fig-need spec="cn-06-need" depth="quick"}
@@ -57,6 +55,8 @@ Which prefix does it need, and how many addresses are left over?
 **/22**, with room for **322** more devices.
 :::
 ::::
+
+**Spot it:** “a company needs 2000 addresses”, “the smallest prefix that is enough”.
 
 :::trick{#trick-bits-ladder title="A ladder from /24" depth="quick"}
 /24 has 254 hosts. One step shorter doubles the block, one step longer halves it: /23 has 510, /22 has 1022, /21 has 2046; /25 has 126, /26 has 62.
@@ -117,8 +117,6 @@ A subnet has 126 computers and one router port on it. Is a /25 enough?
 
 ## Who fixes which bits?
 
-**Spot it:** a provider, its customers and their subnets, each with a prefix; “how many customers”, “how many hosts in each”.
-
 Addresses are handed down like land. Each hand fixes some more bits and passes the rest on.
 
 :::machine{#fig-hands spec="cn-06-hands" depth="quick"}
@@ -148,6 +146,8 @@ $2^6 - 2 = 62$ hosts.
 **64 customers with 62 hosts each.**
 :::
 ::::
+
+**Spot it:** a provider, its customers and their subnets, each with a prefix; “how many customers”, “how many hosts in each”.
 
 :::trick{#trick-middle-bits title="The number between two borders" depth="quick"}
 Which customer is it? Read the bits between the provider's border and the customer's border as a number. Number × size gives the start of the block.
@@ -206,8 +206,6 @@ One route for the /20 is enough.
 
 ## How one device gets its address
 
-**Spot it:** “configured with IP address … and netmask …”, “default gateway”, a host that reaches some hosts but not others.
-
 A host needs four values: **address, mask, gateway, DNS server**. Somebody types them in, or a DHCP server sends them.
 
 :::machine{#fig-device spec="cn-06-device" depth="quick"}
@@ -230,6 +228,8 @@ Hosts are .65 to .94.
 Address **198.51.100.94**, mask **255.255.255.224**, gateway **198.51.100.65**, and the DNS server of the provider.
 :::
 ::::
+
+**Spot it:** “configured with IP address … and netmask …”, “default gateway”, a host that reaches some hosts but not others.
 
 :::trick{#trick-which-setting title="What still works tells you what is wrong" depth="quick"}
 Names fail but addresses work: DNS server. Near works and far does not: gateway. Only some hosts fail: mask. It works now and then: the address is used twice.

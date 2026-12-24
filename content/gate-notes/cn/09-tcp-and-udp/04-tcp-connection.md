@@ -24,8 +24,6 @@ end you can write the flags and numbers of every segment, and name the state of 
 
 ## The three segments
 
-**Spot it:** “three-way handshake”, with flags, SEQ or ACK numbers in the options.
-
 Each side picks a first number at random and must know that the other side has it. That needs a number and an ACK in each
 direction. The server puts its ACK and its own number into one segment, so three are enough.
 
@@ -58,6 +56,8 @@ P → Q: ACK, seq 4201, ack 901.
 SYN 4200; SYN+ACK 900, ack 4201; ACK, seq **4201**, ack **901**. Check: each SYN number comes back once, plus one.
 :::
 ::::
+
+**Spot it:** “three-way handshake”, with flags, SEQ or ACK numbers in the options.
 
 :::trick{#trick-flags title="One SYN each, no ACK at the start" depth="quick"}
 Write SYN once for each side and ACK on everything except the very first segment. The flags are 10, 11, 01 (SYN, ACK).
@@ -156,8 +156,6 @@ The request leaves after one RTT: 80 ms.
 
 ## One of the three is lost
 
-**Spot it:** “loss of the SYN+ACK”, “the final ACK is lost”, or a server with many half-open connections.
-
 Nobody is told about a loss. Whoever waits for an answer sends the same segment again when its timer runs out.
 The third segment is special: nothing answers it.
 
@@ -181,6 +179,8 @@ Server: SYN-RECEIVED.
 **Both** wait with a timer, because both have sent a SYN without an answer. The first timer to run out decides.
 :::
 ::::
+
+**Spot it:** “loss of the SYN+ACK”, “the final ACK is lost”, or a server with many half-open connections.
 
 :::trick{#trick-own-syn title="Ask: has my SYN come back?" depth="quick"}
 For each side, look for an ACK of its own SYN that **arrived**. Yes: ESTABLISHED. No: not yet.
@@ -261,8 +261,6 @@ is settled by the next data segment or by a timer.
 
 ## Which state is it in?
 
-**Spot it:** a state name such as FIN-WAIT-2 or CLOSE-WAIT, or “who may close first?”
-
 Each direction ends by itself. FIN means: I send nothing more, but I still listen. So closing takes two FINs and two ACKs, and
 either side may begin.
 
@@ -290,6 +288,8 @@ TIME-WAIT.
 **FIN-WAIT-1, FIN-WAIT-2, FIN-WAIT-2, TIME-WAIT**.
 :::
 ::::
+
+**Spot it:** a state name such as FIN-WAIT-2 or CLOSE-WAIT, or “who may close first?”
 
 :::trick{#trick-first-closer title="First to close, first to wait" depth="quick"}
 Do not ask who is the client. Ask who sent the first FIN. That side has the states with **WAIT and a number**, then TIME-WAIT.
@@ -390,8 +390,6 @@ Two FINs and two ACKs. Then both are in TIME-WAIT.
 
 ## How long does TIME-WAIT last?
 
-**Spot it:** “maximum segment lifetime”, or “when may the same ports be used again?”
-
 The last ACK can be lost, and nobody confirms an ACK. So the side that sent it must stay long enough to answer once more.
 
 :::machine{#fig-two-msl spec="cn-09-two-msl" depth="quick"}
@@ -414,6 +412,8 @@ $2 \times 60 = 120$ s.
 At **120.1 s**. The wait is over a thousand round trips long: it is measured in lifetimes, not in RTT.
 :::
 ::::
+
+**Spot it:** “maximum segment lifetime”, or “when may the same ports be used again?”
 
 :::trick{#trick-who-waits title="One side waits, the other is gone" depth="quick"}
 Add 2 MSL only for the side that closed first. The other side is CLOSED as soon as the last ACK arrives.
@@ -484,8 +484,6 @@ A port is blocked for 2 × 30 = 60 s after each use.
 
 ## Crash, reset, half-open
 
-**Spot it:** “the server crashed and rebooted”, “no keepalive”, RST against FIN.
-
 A connection is two memories. If one side loses its memory, no message says so. The other side finds out only when it sends.
 
 :::machine{#fig-crash spec="cn-09-crash" depth="quick"}
@@ -508,6 +506,8 @@ B gets RST and closes.
 A stays **ESTABLISHED**, B is **CLOSED**. Nobody gets a FIN.
 :::
 ::::
+
+**Spot it:** “the server crashed and rebooted”, “no keepalive”, RST against FIN.
 
 :::trick{#trick-who-speaks title="Who sends, learns" depth="quick"}
 After a crash, ask only: does the living side send anything? Yes: RST comes back. No: it waits without end.

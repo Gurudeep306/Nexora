@@ -32,8 +32,6 @@ A router checks a packet before it passes it on, so it must have the last bit be
 
 ## N packets, equal links
 
-**Spot it:** a file or many packets, “via two routers”, the same rate on every link.
-
 The first packet pays a transmission on **every** link. The others are close behind it: while P1 is on link 2, P2 is on link 1.
 
 :::machine{#fig-stairs spec="cn-01-stairs" depth="quick"}
@@ -60,6 +58,8 @@ The first packet pays a transmission on **every** link. The others are close beh
 :::trap{#trap-wire-once title="Not N times the wire"}
 All packets travel at the same time, one behind the other. Propagation is paid once per **link**, not once per packet.
 :::
+
+**Spot it:** a file or many packets, “via two routers”, the same rate on every link.
 
 :::trick{#trick-file-plus-hops title="The file once, plus one packet per extra link" depth="quick"}
 Send the whole file over one link in your head, then add one packet for each further link: $N T_t + (h - 1) T_t$.
@@ -131,8 +131,6 @@ All bits once: 2.5 s. The **largest** packet once more on each further link: 2 �
 
 ## One packet, ten or twenty?
 
-**Spot it:** the same file sent as one packet, then in pieces, with a header on each.
-
 Cutting lets the links work at the same time. But every piece brings its own header.
 
 :::machine{#fig-race spec="cn-01-race" depth="quick"}
@@ -155,6 +153,8 @@ Cutting lets the links work at the same time. But every piece brings its own hea
 **Four packets**, although they carry 150 bytes more.
 :::
 ::::
+
+**Spot it:** the same file sent as one packet, then in pieces, with a header on each.
 
 :::trick{#trick-byte-times title="Leave the rate out" depth="quick"}
 If all links have the same rate, compare numbers of byte times: $(N + h - 1) \times$ packet size. Divide by the rate only if a time is asked.
@@ -213,8 +213,6 @@ A file of 900 bytes crosses 3 links with 100 bytes of header per packet. Which t
 
 ## The best packet size
 
-**Spot it:** “optimum packet size”, a message of M bytes, a header of H bytes, a number of nodes on the way.
-
 Small packets waste headers, large ones wait too long at each router. Somewhere between, the sum is lowest.
 
 :::machine{#fig-best spec="cn-01-best" depth="quick"}
@@ -237,6 +235,8 @@ x = √(200 × 4 / 2) = 20.
 **24 bytes** (10 packets).
 :::
 ::::
+
+**Spot it:** “optimum packet size”, a message of M bytes, a header of H bytes, a number of nodes on the way.
 
 :::trick{#trick-root title="Root first, then the header" depth="quick"}
 Take $\sqrt{MH / (\text{routers})}$, because $h - 1$ is the number of routers. Add H at the end.
@@ -303,8 +303,6 @@ x = 5: 15 × 7 = 105. x = 6: 13 × 8 = 104. x = 10: 9 × 12 = 108.
 
 ## Links of different speed
 
-**Spot it:** links with different rates, “throughput of the path”, “bottleneck”.
-
 Behind the slowest link packets come out one slow transmission apart. No fast link after it can close the gaps.
 
 :::machine{#fig-slow spec="cn-01-slow" depth="quick"}
@@ -327,6 +325,8 @@ Behind the slowest link packets come out one slow transmission apart. No fast li
 **32 ms.**
 :::
 ::::
+
+**Spot it:** links with different rates, “throughput of the path”, “bottleneck”.
 
 :::trick{#trick-slowest title="File over the slowest rate" depth="quick"}
 For a large file only the smallest rate counts: time = file / $R_{min}$. The order of the links does not matter.

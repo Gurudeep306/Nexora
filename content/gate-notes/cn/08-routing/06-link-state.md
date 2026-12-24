@@ -24,8 +24,6 @@ Scope: **GATE 2027**, named in the syllabus.
 
 ## From packets to forwarding table
 
-**Spot it:** a list of link state packets, “the database of a router”, or “build the table of A”.
-
 Each router does four things.
 
 1. Find the neighbours and the cost to each.
@@ -55,6 +53,8 @@ B is final at 2. C is $\min(5,\ 2+1)=3$.
 To B: next hop B, cost 2. To C: next hop **B**, cost 3.
 :::
 ::::
+
+**Spot it:** a list of link state packets, “the database of a router”, or “build the table of A”.
 
 :::trick{#trick-link-twice title="Every link stands there twice" depth="quick"}
 Check a list of packets by pairs: if A names B, then B must name A. So the number of links is the number of entries divided by 2.
@@ -123,8 +123,6 @@ It circles, but only until B's link state packet arrives at A. The loop does not
 
 ## Link state or distance vector?
 
-**Spot it:** statements about both methods, or “which algorithm belongs to…”.
-
 | | Distance vector | Link state |
 |---|---|---|
 | It tells | its costs to **everybody** | its links to **neighbours** |
@@ -158,6 +156,8 @@ It circles, but only until B's link state packet arrives at A. The loop does not
 Only **(ii)**.
 :::
 ::::
+
+**Spot it:** statements about both methods, or “which algorithm belongs to…”.
 
 :::trick{#trick-what-to-whom title="Everybody and neighbours, swapped" depth="quick"}
 Distance vector: about **everybody**, to the **neighbours**. Link state: about the **neighbours**, to **everybody**. Most statements fall by this one line.

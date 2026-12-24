@@ -10,6 +10,7 @@ import { layoutNet, panelProblems } from './panels/index.ts'
 import { isNet } from './picture.ts'
 import { isScene, type NetworkFigure, type NetworkSpec } from './view.ts'
 import { views as example } from './views/example.ts'
+import { views as story } from './views/story.ts'
 import { views as layers } from './views/layers.ts'
 import { views as framing } from './views/framing.ts'
 import { views as window } from './views/window.ts'
@@ -27,7 +28,7 @@ import { views as physical } from './views/physical.ts'
 import { views as revision } from './views/revision.ts'
 
 /** One file per chapter; NetworkFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { example, layers, framing, window, access, ethernet, addressing, packets, routing, tcp, congestion, apps, security, journey, revision, physical }
+export const MODULES: Record<string, Views> = { example, story, layers, framing, window, access, ethernet, addressing, packets, routing, tcp, congestion, apps, security, journey, revision, physical }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

@@ -23,8 +23,6 @@ lesson asks two questions: what leaves the computer first, and how long does it 
 
 ## In which order do they leave?
 
-**Spot it:** “chronological order”, “sequence of packets”, “caches are initially empty”.
-
 No packet can leave before the host knows what goes into it.
 
 :::machine{#fig-order spec="cn-13-order" depth="quick"}
@@ -47,6 +45,8 @@ GET page, then GET image, GET image.
 **DNS, SYN, GET page, GET image, GET image.**
 :::
 ::::
+
+**Spot it:** “chronological order”, “sequence of packets”, “caches are initially empty”.
 
 :::trick{#trick-needs title="What must it know?" depth="quick"}
 For each packet name the one fact it needs. The packet that brings the fact comes before it.
@@ -115,8 +115,6 @@ The proxy sends the DNS query.
 
 ## How many round trips to the page?
 
-**Spot it:** “minimum elapsed time”, “RTTs”, “DNS hierarchy”.
-
 The time is three blocks on one line: the name, the page, its objects.
 
 :::machine{#fig-trips spec="cn-13-trips" depth="quick"}
@@ -139,6 +137,8 @@ Three DNS servers are asked. One connection stays open, no pipelining.
 **10 RTT.**
 :::
 ::::
+
+**Spot it:** “minimum elapsed time”, “RTTs”, “DNS hierarchy”.
 
 :::trick{#trick-blocks title="Only the last block changes" depth="quick"}
 Write D + 2 once. Then compare the options by the objects alone.

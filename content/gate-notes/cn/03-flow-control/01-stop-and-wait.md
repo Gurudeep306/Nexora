@@ -17,19 +17,66 @@ sources:
 updated: "2026-12-23"
 ---
 
-A checksum or a CRC tells the receiver that a frame is damaged. It does not bring the frame back. So the receiver answers every good frame
-with a short **ACK**, and the sender repeats what stays unanswered. In **Stop-and-Wait** the sender sends one frame, stops, and waits for
-its ACK. That is safe and slow. This lesson measures how slow. GATE asked it eight times, last in 2025.
+Your phone shows a message as “delivered”. How can it know? It never saw the other phone. This lesson builds the simplest answer that works,
+finds out why it is slow, and measures how slow.
+
+## A phone call over a bad line
+
+You dictate a phone number to a friend. The line crackles.
+
+:::machine{#fig-call spec="cn-03-story-call" depth="quick"}
+:::
+
+- If you read everything at once, a part can get lost and **neither of you notices**.
+- If you stop after each part and wait for “OK”, a loss shows itself: the OK does not come.
+- The price is time. You stand still while the words travel there and the OK travels back.
+
+Networks have the same trouble. A cable or a radio link damages a bit now and then. The receiver finds the damage with a
+[CRC](lesson:crc) and throws the frame away.
+
+But that does not bring the frame back. And the sender is far away and has seen nothing.
+
+## From “just send it” to a protocol
+
+Build it yourself, one repair at a time. Each idea fails, and its failure gives the next one.
+
+1. **Just send.** All frames go out one after another. *Fails:* a lost frame is never noticed.
+2. **Let the receiver answer.** It returns a short frame for each good one, the **acknowledgement** or **ACK**. The sender waits for it before it sends the
+   next. *Fails:* if the frame is lost, no ACK ever comes, and the sender waits for ever.
+3. **Add a timer.** No ACK in time? Send the same frame again. *Fails:* if only the ACK was lost, the receiver now has the frame twice and
+   would hand on the same data twice.
+4. **Number the frames.** A frame with the same number is a copy: throw it away, but send the ACK again. Nothing fails any more.
+
+That is **Stop-and-Wait**: send one frame, stop, wait for its ACK, go on. The answers do a second job too. A slow receiver can hold its ACK back,
+and the sender cannot flood it. This is why the topic is called **flow control**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+One truck carries goods over a mountain. The next truck may leave only when the driver of the first has come back with a signed receipt. Nothing gets lost
+unseen, and most of the time the loading ramp stands empty.
+:::
+
+## Where you meet it
+
+- **Wi-Fi**: a station sends one frame and waits for the ACK of the access point before it goes on. If none comes, it sends again.
+- **DNS**: your laptop sends one question, starts a timer, and asks again when no answer comes. The answer itself is the ACK.
+- **File copies when a computer starts over the network** (TFTP): one block of 512 bytes, one ACK, the next block.
+
+All three send little at a time or have a short way. On a long, fast link the waiting is a disaster. How bad is it? For that we need two words:
+
+- **Transmission delay** $T_t$: the time to push the whole frame onto the link. Loading the truck. For $L$ bits at $R$ bits per second it is $T_t = L/R$.
+- **Propagation delay** $T_p$: the time one bit is on the way. The drive. For a distance $d$ at speed $v$ it is $T_p = d/v$.
+
+Both are built up in [The four delays](lesson:delay).
 
 ## Efficiency and throughput
 
-**Spot it:** “Stop-and-Wait”, a frame size, a rate and a delay. Asked for: efficiency, utilization or throughput.
+A link costs money every second, whether bits flow or not. So the first question is: **which share of the time is the sender really sending?** That
+share is the **efficiency** $\eta$ (also called utilization).
 
-**Transmission delay** $T_t = L/R$: the time to push out all $L$ bits. **Propagation delay** $T_p = d/v$: the
-time one bit needs for the distance $d$.
+- Useful time: the sender pushes out a frame, $T_t$.
+- Lost time: the last bit travels there, and the ACK travels back.
 
-Both are built up in [The four delays](lesson:delay). 
-Watch one cycle, from the first bit of a frame to the first bit of the next:
+Then everything repeats. So one cycle tells the whole story:
 
 :::machine{#fig-one spec="cn-03-one" depth="quick"}
 :::
@@ -39,6 +86,9 @@ $$\eta = \dfrac{T_t}{T_t + 2T_p} = \dfrac{1}{1 + 2a}, \quad a = \dfrac{T_p}{T_t}
 
 The bits cross, then the ACK crosses: **two** $T_p$, not one. If the question gives a time for the ACK or for handling, add it to the cycle.
 :::
+
+Read $a$ as “how many frames would fit on the way”. With $a = 0.01$ the link is short and you hardly wait. With $a = 10$ ten frames would
+fit, but only one is allowed, so the link is empty almost all the time.
 
 ::::example{#ex-with-ack level="medium" title="A cycle with an ACK that takes time" depth="quick"}
 Frames of 8000 bits, ACKs of 1000 bits, both at 1 Mbps. One way takes 3 ms. Efficiency and throughput?
@@ -63,6 +113,8 @@ $\eta = $ **53.3%**, and 8000 bits in 15 ms are **533 kbps**.
 
 :::machine{#fig-parts spec="cn-03-parts" depth="quick"}
 :::
+
+**Spot it:** “Stop-and-Wait”, a frame size, a rate and a delay. Asked for: efficiency, utilization or throughput.
 
 :::trick{#trick-length-over-cycle title="One frame for each cycle" depth="quick"}
 For the throughput skip the efficiency: bits (or bytes) of one frame ÷ time of one cycle.
@@ -161,9 +213,11 @@ $500 / 0.2$
 
 ## Find the frame size or the delay
 
-**Spot it:** an efficiency is given, “at least 50%”, and the frame or the delay is missing.
+Now turn the question round. You build the link and may choose the frame. How large must it be, so that the line is not empty half of the time?
 
-The wait of $2T_p$ stays the same for every frame. Only a longer frame can fill more of the cycle:
+- The wait of $2T_p$ is fixed by the distance. It costs the same after a small frame and after a large one.
+- So send more in each turn: a longer frame fills more of the cycle. One big truck in place of a small one.
+- It cannot grow for ever. A long frame is hit by an error more often, and then all of it goes again.
 
 :::machine{#fig-size spec="cn-03-size" depth="quick"}
 :::
@@ -190,6 +244,8 @@ $30 \times 1000$
 **30,000 bits**, or 3750 bytes.
 :::
 ::::
+
+**Spot it:** an efficiency is given, “at least 50%”, and the frame or the delay is missing.
 
 :::trick{#trick-wait-in-frames title="Count the wait in frames" depth="quick"}
 For $\eta = 1/n$ the wait is $n - 1$ frames long: $2T_p = (n-1)\,T_t$.
@@ -294,9 +350,13 @@ $2 \times 10^8 \times 0.0015 = $ **300 km**.
 
 ## What makes it better or worse?
 
-**Spot it:** no numbers, or one of them changes: longer, faster, larger.
+A company replaces its 1 Mbps line by a 10 Mbps line and pays ten times as much. The files hardly come faster. Why?
 
-Only $a$ decides. It is the length of the link, measured in frames:
+- A faster line shortens only the **sending**. The bits still need the same time for the way.
+- So the sender is done sooner and then waits just as long as before.
+- A longer way makes the wait longer. A longer frame gives it more to do in each turn.
+
+All of this is in one number, $a$: the length of the link, measured in frames.
 
 $$a = \dfrac{T_p}{T_t} = \dfrac{d \cdot R}{v \cdot L}$$
 
@@ -319,6 +379,8 @@ $a = 0.5 \times 4 / 2 = 1$
 After: $1/3 = $ **33.3%**.
 :::
 ::::
+
+**Spot it:** no numbers, or one of them changes: longer, faster, larger.
 
 :::trick{#trick-product title="Compare d × R ÷ L" depth="quick"}
 The link with the smaller $d \times R \div L$ is used better. Do not work out any time.
@@ -395,14 +457,15 @@ The efficiency falls to about a **ninth**, and the throughput grows by only **9%
 
 ## Lost frames and lost ACKs
 
-**Spot it:** a loss probability and “average number of transmissions”, or a question on why frames carry a number.
+So far everything arrived. On a real link two things can go wrong, and the sender sees the same in both cases: **no ACK**.
 
-A lost frame brings no ACK. So the sender starts a **timer** and sends the frame again when it runs out.
+- **The frame is lost.** The receiver knows nothing about it. The sender's **timer** runs out, and it sends the frame again.
 
 :::machine{#fig-lose-frame spec="cn-03-lose-frame" depth="quick"}
 :::
 
-If only the ACK is lost, the receiver gets the frame twice. A **number** on each frame tells it so:
+- **Only the ACK is lost.** The receiver has the frame, and now gets it a second time. Think of a bank that books a payment twice. The
+**number** on each frame shows that it is a copy:
 
 :::machine{#fig-lose-ack spec="cn-03-lose-ack" depth="quick"}
 :::
@@ -431,6 +494,8 @@ $n = 90/0.9$
 **100**. The usual mistake, $90 \times 1.1 = 99$, forgets that repeats get lost too.
 :::
 ::::
+
+**Spot it:** a loss probability and “average number of transmissions”, or a question on why frames carry a number.
 
 :::trick{#trick-arrivals title="Frames ÷ share that arrives" depth="quick"}
 Average sendings = frames ÷ $(1 - p)$.

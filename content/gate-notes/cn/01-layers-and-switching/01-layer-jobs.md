@@ -35,8 +35,6 @@ Transport reaches one process on that host.
 
 ## Which layer does this job?
 
-**Spot it:** a list of jobs beside a list of layers, or “which pair is incorrect?”.
-
 Do not learn the list by heart. Ask: **between whom** is this job done?
 
 :::machine{#fig-between spec="cn-01-between" depth="quick"}
@@ -68,6 +66,8 @@ Network, data link, transport.
 :::trap{#trap-bit-frame title="Bits or frames?"}
 Knowing where a **bit** begins is physical. Knowing where a **frame** begins is data link. Questions put the two words side by side.
 :::
+
+**Spot it:** a list of jobs beside a list of layers, or “which pair is incorrect?”.
 
 :::trick{#trick-certain-first title="Match the certain pair first" depth="quick"}
 In a matching question fix the pair that can mean only one thing, strike the options without it, and read only what is left.
@@ -141,8 +141,6 @@ Q describes the reach of the **data link** layer. Network goes from host to host
 
 ## Put a protocol in its layer
 
-**Spot it:** names such as SMTP, BGP, PPP beside layer names.
-
 A protocol is wrapped by the layers under it. Look at **what carries it**, then at its job.
 
 :::machine{#fig-rack spec="cn-01-rack" depth="quick"}
@@ -175,6 +173,8 @@ Now place these yourself:
 
 :::machine{#fig-place spec="cn-01-place" depth="quick"}
 :::
+
+**Spot it:** names such as SMTP, BGP, PPP beside layer names.
 
 :::trick{#trick-job-not-carrier title="A routing protocol belongs to network" depth="quick"}
 If the protocol's job is to find ways, file it under network, whatever carries it: RIP rides in UDP, OSPF in IP, BGP in TCP.
@@ -238,8 +238,6 @@ S-1 strikes B and D.
 
 ## Seven layers or five?
 
-**Spot it:** “OSI”, “session layer”, “presentation layer”, or a layer called by its number.
-
 OSI is a model with seven layers. The Internet runs with five (some books join the lowest two and say four).
 
 :::machine{#fig-osi spec="cn-01-osi" depth="quick"}
@@ -262,6 +260,8 @@ A layer 3 switch reads **IP addresses** too, so it can route.
 MAC addresses; MAC and IP addresses.
 :::
 ::::
+
+**Spot it:** “OSI”, “session layer”, “presentation layer”, or a layer called by its number.
 
 :::trick{#trick-please title="One sentence for seven names" depth="quick"}
 From layer 1 up: **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way: physical, data link, network, transport, session, presentation, application.

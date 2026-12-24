@@ -28,8 +28,6 @@ A **distance vector** is that list: “I reach T at cost 5, U at cost 3, …”.
 
 ## One update from the neighbours
 
-**Spot it:** the vectors of the neighbours, the cost of the link to each, and “the new table of R”.
-
 :::machine{#fig-update spec="cn-08-update" depth="quick"}
 :::
 
@@ -57,6 +55,8 @@ X and Y are destinations too: with no better report, X 4 by X and Y 1 by Y.
 T 6 by X, U 4 by Y, X 4 by X, Y 1 by Y, and 0 to itself. Check: no entry is above its direct link.
 :::
 ::::
+
+**Spot it:** the vectors of the neighbours, the cost of the link to each, and “the new table of R”.
 
 :::trick{#trick-bound-entry title="Refuse options by bounds" depth="quick"}
 An entry is 0 to the router itself, never above the direct link, and never below cheapest link + smallest report. Options that break a bound fall without a full table.
@@ -127,8 +127,6 @@ $3 + D_Z(T) > 8$, so $D_Z(T) > 5$.
 
 ## Round after round
 
-**Spot it:** “all nodes exchange their vectors”, “after the tables have stabilized”, “after how many rounds”.
-
 In one **round** everybody sends its vector and everybody updates, all with the vectors from **before** the round.
 
 :::machine{#fig-rounds spec="cn-08-rounds" depth="quick"}
@@ -158,6 +156,8 @@ $1 + 2 = 3$.
 9, 9, **3**. Check: the path has 3 links, so $3 - 1 = 2$ rounds, and $N - 2 = 2$ as well.
 :::
 ::::
+
+**Spot it:** “all nodes exchange their vectors”, “after the tables have stabilized”, “after how many rounds”.
 
 :::trick{#trick-links-minus-one title="Links of the slowest path, minus one" depth="quick"}
 Look at the best path of each pair and count its links. The largest count, minus 1, is the number of rounds until all tables are final.
@@ -222,8 +222,6 @@ $1 + 9 = 10$.
 
 ## A link gets cheaper
 
-**Spot it:** stable tables are given, then “the cost of the link … reduces to …”.
-
 A smaller number is taken by everyone who hears it. So good news runs one link in each round and never comes back.
 
 :::machine{#fig-change spec="cn-08-change" depth="quick"}
@@ -246,6 +244,8 @@ R: 3 after round 1. S: 4 after round 2.
 **2 rounds** until all are right.
 :::
 ::::
+
+**Spot it:** stable tables are given, then “the cost of the link … reduces to …”.
 
 :::trick{#trick-two-entries title="Work out only what differs" depth="quick"}
 Compare the options first. Often they differ in one or two entries. Work out those with the vectors from before the round, and stop.
