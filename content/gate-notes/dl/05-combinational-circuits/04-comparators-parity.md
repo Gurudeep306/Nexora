@@ -18,17 +18,35 @@ sources:
 updated: "2026-10-19"
 ---
 
-Two circuits in this lesson answer two of the most common questions a computer asks about bits. A
-**magnitude comparator** answers "which of these two numbers is bigger?", and a **parity
-circuit** answers "has any bit of this word been flipped?".
+You compare two house rents, 11,900 and 11,400. You do not subtract. Your eye runs from the left, skips
+"11", and stops at 9 against 4. Decided. Then the agent sends you a number by phone, and the line
+crackles. Is that still the number that was sent?
 
-Both look like simple gate puzzles, and both rest on one clean idea each. For the comparator the
-idea is that numbers compare like words in a dictionary: the first place they differ settles
-everything.
+Those are the two questions of this lesson: **which one is bigger**, and **is it unharmed**?
 
-For parity it is that an XOR of many bits only cares whether the number of 1s is odd. We prove
-both ideas, build the circuits, count their gates, chain small comparators into big ones, and see
-exactly which errors parity can and cannot catch.
+:::why{#why-compare title="Why these two circuits exist" depth="quick"}
+- **The problem:** A sort of a million names asks "which is smaller?" about twenty million times. Every byte that crosses a wire may arrive with a flipped bit.
+- **The obvious way:** Make a truth table for the comparison. Send every message twice to check it.
+- **Where it hurts:** Two 8-bit numbers are 16 inputs, which means 65,536 rows. And sending twice halves the speed of the line.
+- **The idea:** To compare, look for the **first place** from the left where the bits differ. To check, send **one extra bit** that makes the number of 1s even. A single flip makes it odd.
+:::
+
+:::viz{#world-bigger spec="world-which-number-is-bigger" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-compare depth="quick"}
+- **Magnitude comparator:** a circuit with three outputs: greater, equal and less.
+- **Most significant bit:** the leftmost bit, which is worth the most.
+- **Cascade:** small comparators in a chain, where each one takes over the result of its neighbour.
+- **Parity bit:** the extra bit that makes the count of 1s even, or odd, as both sides have agreed.
+- **Even and odd parity:** the two possible agreements about that count.
+:::
+
+By the end of this lesson you can:
+
+- build an $n$-bit comparator, count its gates, and chain small ones into a big one;
+- compare **signed** numbers, which need one extra twist;
+- say exactly which errors a parity bit catches, and which ones pass unseen.
 
 ## Where this fits
 
@@ -357,6 +375,13 @@ The first differing bit from the MSB decides, because it outweighs all lower bit
 $G$ and $L$ have $(4^n - 2^n)/2$ each. Equality factors come only from higher bits.
 :::
 
+:::world{#world-compare depth="quick"}
+- **Is it in the cache?** Each access compares part of the address with a stored tag, bit by bit. "All equal" means that the data is already here.
+- **Alarm clocks and timers:** a counter runs, and an equality comparator watches it. When both numbers agree, the bell rings.
+- **Serial lines:** many simple links between boards and sensors can add one parity bit to each character.
+- **What parity cannot do:** two flips cancel out, and one flip is noticed but not located. Memory in servers uses several check bits, so that one flip can be **repaired**.
+:::
+
 ## Cascading comparators and counting their gates
 
 :::intuition{#cascade-intuition title="Ask the senior chip first, and let it defer" depth="standard"}
@@ -414,7 +439,6 @@ by the two-part case.
 :::derivation{#comparator-cost of="the gate count of the MSB-first comparator" depth="standard"}
 This counts the MSB-first construction of this lesson (the expressions for $G$, $E$, $L$ above); it is not
 claimed to be minimal.
-
 
 **Gate model:** complemented inputs are free, AND and OR gates of any fan-in, and we count gates.
 Build each bit as the 1-bit comparator: $P_k = A_kB_k'$ and $Q_k = A_k'B_k$ (two ANDs) and

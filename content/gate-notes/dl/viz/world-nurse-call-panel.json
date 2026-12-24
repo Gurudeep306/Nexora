@@ -1,0 +1,436 @@
+{
+ "version": 1,
+ "title": "The nurse call panel",
+ "width": 640,
+ "height": 352,
+ "narrow": {
+  "width": 360,
+  "height": 352
+ },
+ "intro": "Each bed in a small ward has a call button. Long wires cost money, so only two run to the nurses' desk.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four beds, two wires to the nurses' desk",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Four beds, two wires",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "b0",
+   "type": "icon",
+   "cx": 150,
+   "cy": 74,
+   "r": 20,
+   "icon": "bed",
+   "tone": "muted",
+   "label": "bed 0",
+   "size": 14,
+   "narrow": {
+    "cx": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "l0",
+   "type": "icon",
+   "cx": 150,
+   "cy": 290,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 54
+   }
+  },
+  {
+   "id": "b1",
+   "type": "icon",
+   "cx": 262,
+   "cy": 74,
+   "r": 20,
+   "icon": "bed",
+   "tone": "muted",
+   "label": "bed 1",
+   "size": 14,
+   "narrow": {
+    "cx": 138,
+    "size": 13
+   }
+  },
+  {
+   "id": "l1",
+   "type": "icon",
+   "cx": 262,
+   "cy": 290,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 138
+   }
+  },
+  {
+   "id": "b2",
+   "type": "icon",
+   "cx": 374,
+   "cy": 74,
+   "r": 20,
+   "icon": "bed",
+   "tone": "muted",
+   "label": "bed 2",
+   "size": 14,
+   "narrow": {
+    "cx": 222,
+    "size": 13
+   }
+  },
+  {
+   "id": "l2",
+   "type": "icon",
+   "cx": 374,
+   "cy": 290,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 222
+   }
+  },
+  {
+   "id": "b3",
+   "type": "icon",
+   "cx": 486,
+   "cy": 74,
+   "r": 20,
+   "icon": "bed",
+   "tone": "muted",
+   "label": "bed 3",
+   "size": 14,
+   "narrow": {
+    "cx": 306,
+    "size": 13
+   }
+  },
+  {
+   "id": "l3",
+   "type": "icon",
+   "cx": 486,
+   "cy": 290,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "cx": 306
+   }
+  },
+  {
+   "id": "enc",
+   "type": "box",
+   "x": 110,
+   "y": 138,
+   "w": 420,
+   "h": 40,
+   "label": "call buttons to a number",
+   "size": 15,
+   "narrow": {
+    "x": 20,
+    "w": 320,
+    "size": 13
+   }
+  },
+  {
+   "id": "num",
+   "type": "box",
+   "x": 280,
+   "y": 194,
+   "w": 80,
+   "h": 34,
+   "mono": true,
+   "label": "––",
+   "size": 18,
+   "narrow": {
+    "x": 140
+   }
+  },
+  {
+   "id": "dec",
+   "type": "box",
+   "x": 110,
+   "y": 238,
+   "w": 420,
+   "h": 28,
+   "hidden": true,
+   "label": "a number to one lamp",
+   "size": 15,
+   "narrow": {
+    "x": 20,
+    "w": 320,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 334,
+   "text": "One wire per bed would need four wires",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Bed 2 calls. Instead of its own long wire, it sends its number, 10. Two wires are enough for four beds.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "num",
+     "set": {
+      "label": "10",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One button in, its number out: an encoder"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The nurse answers. The number 10 goes back the other way, and exactly one lamp lights, above bed 2.",
+   "patches": [
+    {
+     "id": "dec",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "hidden": false,
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A number in, one lamp on: a decoder"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now beds 1 and 2 call together. The simple circuit mixes 01 and 10 into 11, and the desk shows bed 3!",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "num",
+     "set": {
+      "label": "11",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "01 or 10 gives 11: nobody in bed 3 called",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So give the beds an order. The highest number wins, and the others wait. The desk shows bed 2.",
+   "patches": [
+    {
+     "id": "num",
+     "set": {
+      "label": "10",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "This one is a priority encoder",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When bed 2 has been helped, its button is off, and bed 1 comes through. Nobody is lost.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "num",
+     "set": {
+      "label": "01",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Then the next one in order"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -18,18 +18,43 @@ sources:
 updated: "2026-10-19"
 ---
 
-Until now we have been given functions: a minterm list, a map, an expression, a circuit to
-analyse. Real design starts one step earlier, with a sentence: "light the lamp when at least two
-of the three judges press their buttons", "convert a decimal digit to its excess-3 code", "output
-the digit modulo six".
+A hospital has two counters and one sentence on the wall: "Tokens that end in 5 or more go to counter 2."
+Everybody understands it. Now a machine at the door has to obey it. It has no words, only four wires
+that carry the last digit. How do you turn a **sentence** into **gates**, without guessing?
 
-This lesson turns such sentences into circuits by one fixed procedure (name the signals, write
-the truth table, mark the rows that cannot happen as don't-cares, minimise each output, draw the
-gates, check).
+Chapter 4 built circuits that calculate. This chapter builds the parts that sit around them and
+**choose, find, compare and look up**:
 
-We then count gates honestly and prove when a count is the minimum, and finish with the most
-common family of design questions in GATE: **code converters**, circuits whose input is a word in
-one code and whose output is the same value in another code.
+1. **The design procedure** (this lesson): from any sentence to a checked circuit.
+2. **Multiplexers:** choose one of many inputs.
+3. **Decoders and encoders:** from a number to one wire, and back.
+4. **Comparators and parity:** which is bigger, and was anything damaged?
+5. **ROM, PLA and PAL:** store the answers, or print the gates in a grid.
+6. **Faults and testing:** find the broken wire without opening the chip.
+
+:::why{#why-design title="Why there is a fixed procedure" depth="quick"}
+- **The problem:** A rule arrives in words, and somebody has to deliver a circuit that obeys it in **every** case.
+- **The obvious way:** Read the sentence, draw gates that feel right, and try two or three examples.
+- **Where it hurts:** The case you did not try is the one that fails. And the token machine has 16 input patterns but only 10 digits: did you even ask what happens for the other six?
+- **The idea:** Always make the same moves. Name the wires, list the rows, mark the rows that never come, minimise, draw, check. Each move is small, and none needs a clever idea.
+:::
+
+:::viz{#world-token spec="world-token-to-counter" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-design depth="quick"}
+- **Specification:** the sentence that says what the circuit must do.
+- **Combinational:** the output depends only on the inputs **now**. The past does not matter.
+- **Don't-care:** an input that never arrives, so its output is free to choose.
+- **Code converter:** a circuit that takes a value in one code and gives the same value in another.
+- **BCD, excess-3, Gray:** three ways of writing digits in bits, from Chapter 1.
+:::
+
+By the end of this lesson you can:
+
+- take a sentence from an exam paper and turn it into a minimal, checked circuit;
+- count gates under any stated rules, and prove when no smaller count is possible;
+- design the converters that GATE likes: BCD, excess-3, Gray and "digit modulo $n$".
 
 ## Where this fits
 
@@ -131,13 +156,22 @@ it. The proof is the topological order: evaluate gate by gate. Loops create memo
 this chapter.
 :::
 
+:::world{#world-design depth="quick"}
+- **Digit displays:** a chip such as the 7447 takes one BCD digit and drives the seven bars. It was designed with these steps: seven outputs, and six unused codes.
+- **Lift doors:** "close only if nobody is in the doorway, the cabin is level and no one holds the button" is one row-by-row table. The rows that worry the engineer are the rare ones.
+- **Design by description:** engineers now write the rule in a language such as Verilog, and a program does the minimising. The first moves, naming the wires and thinking of every row, are still done by people.
+- **When it is not enough:** "ring if the door was opened **twice**" needs memory. No combinational circuit can do it. That is Chapter 6.
+:::
+
 ## The design procedure
 
 :::intuition{#design-intuition title="From a sentence to a circuit in a fixed number of moves" depth="standard"}
-Designing a combinational circuit is like translating a paragraph: you do not translate it all at
-once, you fix the vocabulary first (what are the inputs, what are the outputs, which bit is worth
-what), then translate sentence by sentence into rows of a table, then polish (minimise), and
-finally read your translation back to make sure it says what the original said.
+Designing a combinational circuit is like translating a paragraph. You do not do it all at once:
+
+- First fix the **vocabulary**: what are the inputs, what are the outputs, which bit is worth what?
+- Then **translate** sentence by sentence, into rows of a table.
+- Then **polish**, which here means minimise.
+- Finally **read it back**, to make sure it says what the original said.
 
 Every GATE design question, from a majority voter to a BCD converter, follows the same eight
 moves. Skipping the first move, naming and ordering the bits, is the most common reason for a
@@ -808,11 +842,13 @@ $E_0 = 1$: 1001 = 9 = 6 + 3 ✓. Digit 0: $E_3 = 0$, $E_2 = 0 \oplus 0 = 0$, $E_
 :::viz{#converter-kmaps-viz spec="converter-kmaps" mode="animate" depth="standard"}
 :::
 
-The animation draws the four maps side by side over the inputs $B_3 B_2 B_1 B_0$ (the same names
-as the table), with the Xs on cells 10–15, and loops one output per step from the MSB down:
-$E_3$'s octet $B_3$ with the two quads $B_2B_1$ and $B_2B_0$; $E_2$'s two quads and one pair;
-$E_1$'s left-column quad $B_1'B_0'$ and third-column quad $B_1B_0$; and $E_0$'s octet $B_0'$ (the
-two outer columns).
+The animation draws the four maps side by side over the inputs $B_3 B_2 B_1 B_0$, with the Xs on
+cells 10–15. It loops one output per step, from the MSB down:
+
+- $E_3$: the octet $B_3$, with the two quads $B_2B_1$ and $B_2B_0$.
+- $E_2$: two quads and one pair.
+- $E_1$: the left-column quad $B_1'B_0'$ and the third-column quad $B_1B_0$.
+- $E_0$: the octet $B_0'$, which is the two outer columns.
 
 The maps give the two-level forms; $E_2$ and $E_1$ are then factored into the XOR and XNOR forms
 above. Notice how every big loop reaches into the X cells; remove the Xs and each output costs

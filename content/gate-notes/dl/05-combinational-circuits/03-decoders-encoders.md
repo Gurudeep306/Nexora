@@ -18,20 +18,33 @@ sources:
 updated: "2026-10-19"
 ---
 
-A multiplexer picks **one of many inputs** and sends it to a single output. This lesson is about
-the blocks that go the other way, and about their mirror images.
+A small ward has four beds, and each bed has a call button. The nurses' desk is far away, so only two
+wires run to it. When bed 2 calls, the desk must show "2". When the nurse answers, a lamp must light above
+bed 2 and above no other. And what if two patients press **at the same moment**?
 
-A **decoder** takes an $n$-bit number and turns on exactly **one of $2^n$ output lines**: the one
-whose index is that number. A **demultiplexer** takes one data bit and steers it onto one of
-$2^n$ output lines.
+:::why{#why-decoders title="Why decoders and encoders exist" depth="quick"}
+- **The problem:** Machines like to **send numbers**, because $n$ wires can name $2^n$ things. But in the end one particular lamp, door or memory row must be switched on.
+- **The obvious way:** Run one wire to every single thing.
+- **Where it hurts:** Four beds need four wires, which is fine. A memory with a million rows would need a million wires into the chip.
+- **The idea:** Send only the number. At the far end a **decoder** turns it into one lit wire. In the other direction an **encoder** turns one lit wire back into its number.
+:::
 
-An **encoder** does the reverse of a decoder: it looks at $2^n$ lines, one of which is on, and
-reports the index of that line as an $n$-bit code. A **priority encoder** is an encoder that
-still behaves sensibly when several lines are on at once: it reports the most important one.
+:::viz{#world-ward spec="world-nurse-call-panel" mode="animate" depth="standard"}
+:::
 
-Along the way we will see that a decoder is a complete minterm generator (so a decoder and one OR
-gate can build any function), how to build a big decoder out of small ones, and how decoders
-select one word of a memory, which is where GATE most often meets them.
+:::terms{#terms-decoders depth="quick"}
+- **Decoder:** a number goes in, and exactly one output line is on.
+- **Encoder:** one input line is on, and its number comes out.
+- **Priority encoder:** an encoder with an order. If several lines are on, it reports the most important one.
+- **Demultiplexer (DEMUX):** one data bit goes in, and a number decides on which output it leaves.
+- **Active-low:** the chosen line goes to 0 while all the others stay at 1.
+:::
+
+By the end of this lesson you can:
+
+- build any function from a decoder and **one** OR gate, because a decoder makes every minterm;
+- build big decoders from small ones, and count the chips;
+- follow an address into a memory, down to the one row that it switches on.
 
 ## Where this fits
 
@@ -184,6 +197,13 @@ AND-on-decoder question, say which reading you used.
 An $n:2^n$ decoder turns on output $i$ when the address is $i$: $D_i = E\,m_i$. Disabled, every output is
 0. Active-low outputs are inverted: they are maxterms, the selected one is 0, and NAND (or AND of the
 0-rows) replaces OR.
+:::
+
+:::world{#world-decoders depth="quick"}
+- **Memory chips:** the address goes through a decoder, and one row of cells is connected. It happens every time a program reads or writes.
+- **Instructions:** the first bits of an instruction are a number that says what to do. A decoder turns it into the control wires for "add", "load" or "jump".
+- **Interrupts:** a key, a disk and the network may ask for the processor together. A priority encoder picks the most urgent one and gives its number.
+- **When not to use one big block:** a full decoder doubles with each extra input. So large ones are split into rows and columns, as you will see below.
 :::
 
 ## Building functions from a decoder
@@ -1104,10 +1124,11 @@ For a memory with $L$ addressable locations:
 
 **A system of blocks.**
 
-When a code word holds a mode bit and two address fields (one for a memory of $2^a$ words and one
-for a register file of $2^b$ registers), each address field drives its own $a:2^a$ and $b:2^b$
-decoder (which picks the word or register), and the mode bit drives the select of a 2:1
-multiplexer that passes one of the two words on.
+A code word may hold a mode bit and two address fields, one for a memory of $2^a$ words and one for
+a register file of $2^b$ registers.
+
+- Each address field drives its own decoder, $a:2^a$ or $b:2^b$, which picks the word or register.
+- The mode bit drives the select of a 2:1 multiplexer, which passes one of the two words on.
 
 The decoders turn a code into a one-hot choice; the MUX picks between two whole words.
 :::
@@ -1394,10 +1415,12 @@ jointly. Decoder outputs on the selects are one-hot, so some select values never
 
 ## Try it
 
-Use the decoder tab of the Combinational Workbench: set a 2:4 or 3:8 decoder's address and enable
-and watch one output light (switch the outputs to active-low and watch it go dark instead), put a
-data bit on the enable to turn it into a DEMUX, and feed several active inputs to the priority
-encoder to see which one wins and when $V$ drops.
+Use the decoder tab of the Combinational Workbench:
+
+- Set the address and enable of a 2:4 or 3:8 decoder, and watch one output light. Switch the outputs
+  to active-low, and watch it go dark instead.
+- Put a data bit on the enable, and it becomes a DEMUX.
+- Feed several active inputs to the priority encoder. See which one wins, and when $V$ drops.
 
 To realise a function on a decoder, switch to the **implement** tab and choose the decoder + OR
 target. Its **IT 2008** preset (address $z\,y\,x$, with $z$ the MSB) draws $f$ as

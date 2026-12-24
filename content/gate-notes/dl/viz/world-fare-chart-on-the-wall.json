@@ -1,0 +1,703 @@
+{
+ "version": 1,
+ "title": "A table instead of a formula",
+ "width": 640,
+ "height": 364,
+ "narrow": {
+  "width": 360,
+  "height": 364
+ },
+ "intro": "A ticket machine must show the fare. The chart lists it for a ride of 0 to 7 stops.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The metro fare for each number of stops",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "The metro fare chart",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 145.0,
+   "y": 54,
+   "text": "stops",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 105.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 267.0,
+   "y": 54,
+   "text": "fare",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 207.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "a0",
+   "type": "box",
+   "x": 90,
+   "y": 68,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f0",
+   "type": "box",
+   "x": 212,
+   "y": 68,
+   "w": 110,
+   "h": 27,
+   "label": "₹10",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a1",
+   "type": "box",
+   "x": 90,
+   "y": 100,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f1",
+   "type": "box",
+   "x": 212,
+   "y": 100,
+   "w": 110,
+   "h": 27,
+   "label": "₹10",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a2",
+   "type": "box",
+   "x": 90,
+   "y": 132,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "2",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f2",
+   "type": "box",
+   "x": 212,
+   "y": 132,
+   "w": 110,
+   "h": 27,
+   "label": "₹20",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a3",
+   "type": "box",
+   "x": 90,
+   "y": 164,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "3",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f3",
+   "type": "box",
+   "x": 212,
+   "y": 164,
+   "w": 110,
+   "h": 27,
+   "label": "₹20",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a4",
+   "type": "box",
+   "x": 90,
+   "y": 196,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "4",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f4",
+   "type": "box",
+   "x": 212,
+   "y": 196,
+   "w": 110,
+   "h": 27,
+   "label": "₹30",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a5",
+   "type": "box",
+   "x": 90,
+   "y": 228,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "5",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f5",
+   "type": "box",
+   "x": 212,
+   "y": 228,
+   "w": 110,
+   "h": 27,
+   "label": "₹40",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a6",
+   "type": "box",
+   "x": 90,
+   "y": 260,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "6",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f6",
+   "type": "box",
+   "x": 212,
+   "y": 260,
+   "w": 110,
+   "h": 27,
+   "label": "₹40",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "a7",
+   "type": "box",
+   "x": 90,
+   "y": 292,
+   "w": 110,
+   "h": 27,
+   "mono": true,
+   "label": "7",
+   "size": 15,
+   "narrow": {
+    "x": 60,
+    "w": 90
+   }
+  },
+  {
+   "id": "f7",
+   "type": "box",
+   "x": 212,
+   "y": 292,
+   "w": 110,
+   "h": 27,
+   "label": "₹50",
+   "size": 15,
+   "narrow": {
+    "x": 162,
+    "w": 90
+   }
+  },
+  {
+   "id": "tr",
+   "type": "icon",
+   "cx": 480,
+   "cy": 110,
+   "r": 30,
+   "icon": "train",
+   "tone": "muted",
+   "narrow": {
+    "cx": 306,
+    "r": 20
+   }
+  },
+  {
+   "id": "side",
+   "type": "text",
+   "x": 480,
+   "y": 164,
+   "text": "",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 306,
+    "y": 152,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 346,
+   "text": "No formula fits these fares",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The steps are uneven, so no simple formula gives the fare. A clerk does not calculate. The clerk looks it up.",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f6",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f7",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You travel 5 stops. Put a finger on row 5, read across, and there is the answer: ₹40.",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "side",
+     "set": {
+      "text": "5 → ₹40"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Find the row, read the answer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a chip the number of stops arrives as bits. 5 is 101. This is the address, and it switches on one row.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "label": "000"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "label": "001"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "label": "010"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "label": "011"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "label": "100"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "label": "101"
+     }
+    },
+    {
+     "id": "a6",
+     "set": {
+      "label": "110"
+     }
+    },
+    {
+     "id": "a7",
+     "set": {
+      "label": "111"
+     }
+    },
+    {
+     "id": "side",
+     "set": {
+      "text": "101"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "text": "address"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "3 address bits: 2³ = 8 rows"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The answers are stored as bits as well. Every fare is some tens, and 3 bits hold the numbers up to 7.",
+   "patches": [
+    {
+     "id": "f0",
+     "set": {
+      "label": "001"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "001"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "010"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "label": "010"
+     }
+    },
+    {
+     "id": "f4",
+     "set": {
+      "label": "011"
+     }
+    },
+    {
+     "id": "f5",
+     "set": {
+      "label": "100"
+     }
+    },
+    {
+     "id": "f6",
+     "set": {
+      "label": "100"
+     }
+    },
+    {
+     "id": "f7",
+     "set": {
+      "label": "101"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "text": "tens"
+     }
+    },
+    {
+     "id": "side",
+     "set": {
+      "text": "100: 4 tens"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 rows × 3 bits = 24 stored bits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When the fares change next year, only the stored bits change. The circuit around them stays as it is.",
+   "patches": [
+    {
+     "id": "a5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "f7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "side",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A stored table: this is a ROM",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -18,19 +18,35 @@ sources:
 updated: "2026-10-19"
 ---
 
-Every circuit so far was designed for one function: you minimised it, then wired gates (or a MUX,
-or a decoder) to match. This lesson meets three chips that are built **before** anyone knows the
-function.
+A metro ticket costs ₹10 for one stop, ₹20 for two, still ₹20 for three, and ₹40 for five. There is no neat
+formula. The clerk does not calculate. The clerk runs a finger down a printed chart and reads the
+answer. Could a circuit do the same: **stop calculating, and look it up**?
 
-A **ROM** stores the whole truth table and looks the answer up. A **PLA** builds only the product
-terms you ask for and lets several outputs share them.
+Then the fares change next year. Must the whole circuit be designed again?
 
-A **PAL** builds product terms too, but each output has its own private set. GATE asks one thing
-about them again and again: how big must the ROM be to hold a given table (four questions, all
-about multipliers).
+:::why{#why-rom title="Why programmable tables exist" depth="quick"}
+- **The problem:** Each new function so far needed a new design: a map, a minimal form, and new wiring.
+- **The obvious way:** Do that work again for every product and every change of the rules.
+- **Where it hurts:** Making a new chip costs months and a great deal of money, and a change of one fare would mean a new chip.
+- **The idea:** Build one regular grid before anybody knows the function. Then **store** the answers in it (ROM), or connect only the product terms you need (PLA and PAL). A change is new contents, not a new circuit.
+:::
 
-Behind that one question sit two ideas worth learning properly: a ROM is a decoder plus an OR
-array, and the product of two $n$-bit numbers needs exactly $2n$ bits.
+:::viz{#world-fares spec="world-fare-chart-on-the-wall" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-rom depth="quick"}
+- **ROM:** read-only memory. It holds one stored answer for every input pattern.
+- **Address and word:** the input picks the row, and the word is the answer stored there.
+- **AND plane, OR plane:** the two grids of a two-level circuit. The first makes product terms, the second collects them.
+- **PLA:** both planes can be programmed, and outputs may share terms.
+- **PAL:** only the AND plane can be programmed. Each output has its own fixed group of terms.
+:::
+
+By the end of this lesson you can:
+
+- say how big a ROM must be for any table, which is **the** GATE question here;
+- show why the product of two $n$-bit numbers needs exactly $2n$ bits;
+- read and write a PLA table, and choose between ROM, PLA and PAL for a job.
 
 ## Where this fits
 
@@ -181,6 +197,13 @@ holds $2^n \times m$ bits.
 A $2^n \times m$ ROM is an $n$:$2^n$ decoder (fixed AND plane: every minterm) and $m$ OR gates
 (programmable OR plane). Its contents are the truth table, so it realises any $m$ functions of $n$
 inputs with no minimisation at all.
+:::
+
+:::world{#world-rom depth="quick"}
+- **Switching a device on:** a processor starts with empty memory. Its first instructions come from a ROM or flash chip that keeps its contents without power.
+- **Sine tables:** small music and motor controllers read $\sin x$ from a stored table, because reading is much quicker than calculating it.
+- **Characters on simple displays:** the shape of each letter is a small block of stored dots. The letter's code is the address.
+- **When a ROM is the wrong choice:** each extra input bit doubles it. An adder for two 32-bit numbers would need $2^{64}$ rows, while the gates of Chapter 4 do the job with a few hundred.
 :::
 
 ## Sizing a ROM

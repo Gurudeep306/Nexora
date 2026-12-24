@@ -18,18 +18,33 @@ sources:
 updated: "2026-10-19"
 ---
 
-A **multiplexer** (MUX) is a switch controlled by numbers: several data wires come in, one wire
-goes out, and a small binary number on the **select lines** decides which input is connected to
-the output. That is all it does, and yet it is the most examined block in GATE's combinational
-questions.
+A TV has one screen. Behind it are an aerial, a game box, a laptop and a pen drive, and all four are
+sending pictures at the same time. You press a button, one picture appears, and the other three do not
+disturb it. What sits between the four wires and the screen?
 
-The reason is that a switch which picks "input number $s$" is secretly a lookup table: put the
-right constants or variables on its data lines and it computes any Boolean function you like.
+:::why{#why-mux title="Why multiplexers exist" depth="quick"}
+- **The problem:** Four sources share one screen. At any moment exactly one of them may reach it.
+- **The obvious way:** Pull out one cable and plug in another.
+- **Where it hurts:** A processor makes such a choice billions of times a second, among dozens of sources. And joining all the wires together would mix the signals.
+- **The idea:** Give each source a number. Send that number to a block which opens one path and closes all the others. Two bits are enough to number four sources, and ten bits are enough for 1,024.
+:::
 
-This lesson builds the MUX from its equation, learns to read any MUX circuit (single, enabled,
-cascaded), then turns the idea around and uses a MUX to **implement** functions with the
-implementation table, builds big MUXes out of small ones, shows that a 2:1 MUX on its own is a
-complete set of gates, and ends with the places where real hardware uses MUXes.
+:::viz{#world-tv spec="world-one-screen-four-sources" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-mux depth="quick"}
+- **Multiplexer (MUX):** a block with many data inputs and one output, which a number steers.
+- **Data inputs ($I_0, I_1, \dots$):** the wires that wait to be chosen.
+- **Select lines:** the bits of the number that chooses. A MUX with $n$ of them has $2^n$ data inputs.
+- **Enable:** a master switch. When it is off, nothing gets through.
+- **Lookup table:** a stored list of answers. A MUX with fixed 0s and 1s on its inputs is one.
+:::
+
+By the end of this lesson you can:
+
+- write the equation of any MUX, and read a circuit of several MUXes by asking the select lines first;
+- build **any** function on a MUX without a K-map, which is why GATE asks about this block so often;
+- count how many small MUXes make a big one, and show that a 2:1 MUX can replace every gate.
 
 ## Where this fits
 
@@ -338,6 +353,13 @@ rule is a ceiling, never a rounding: $\log_2 6 \approx 2.58$ still needs 3 lines
 :::note{#recap-mux-basics title="Recap" depth="quick"}
 A $2^n$:1 MUX passes $I_s$ where $s$ is the number on the selects ($S_{n-1}$ = MSB); $Y = \sum m_i(S) I_i$.
 Select lines $= \lceil \log_2 N \rceil$. A disabled MUX outputs 0, so enable-off rows are 0s of $f$.
+:::
+
+:::world{#world-mux depth="quick"}
+- **Inside a processor:** one MUX chooses which register is read, another whether the adder gets a register or a constant, a third what is written back.
+- **FPGA chips:** each logic cell is a small table read by a MUX. Fill in other bits, and the same cell becomes another gate.
+- **A phone with few pins:** one physical pin can serve as a button input or as a serial line. A MUX inside the chip decides which.
+- **When not to use one:** a very wide MUX is slow and full of wires. For hundreds of sources, designers use a tree of small ones, or a memory.
 :::
 
 ## Reading MUX circuits

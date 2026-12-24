@@ -1,0 +1,644 @@
+{
+ "version": 1,
+ "title": "From a sentence to a circuit",
+ "width": 640,
+ "height": 304,
+ "narrow": {
+  "width": 360,
+  "height": 390
+ },
+ "intro": "A hospital has two counters and one sentence for a rule. The boxes are the digits 0 to 9, as the machine sees them.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "“Tokens that end in 5 or more go to counter 2”",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Token ends in 5 or more?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "n0",
+   "type": "box",
+   "x": 28,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0000",
+   "size": 15,
+   "narrow": {
+    "x": 18,
+    "w": 60
+   }
+  },
+  {
+   "id": "n1",
+   "type": "box",
+   "x": 102,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0001",
+   "size": 15,
+   "narrow": {
+    "x": 84,
+    "w": 60
+   }
+  },
+  {
+   "id": "n2",
+   "type": "box",
+   "x": 176,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0010",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "w": 60
+   }
+  },
+  {
+   "id": "n3",
+   "type": "box",
+   "x": 250,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0011",
+   "size": 15,
+   "narrow": {
+    "x": 216,
+    "w": 60
+   }
+  },
+  {
+   "id": "n4",
+   "type": "box",
+   "x": 324,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0100",
+   "size": 15,
+   "narrow": {
+    "x": 282,
+    "w": 60
+   }
+  },
+  {
+   "id": "n5",
+   "type": "box",
+   "x": 398,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0101",
+   "size": 15,
+   "narrow": {
+    "x": 18,
+    "y": 96,
+    "w": 60
+   }
+  },
+  {
+   "id": "n6",
+   "type": "box",
+   "x": 472,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0110",
+   "size": 15,
+   "narrow": {
+    "x": 84,
+    "y": 96,
+    "w": 60
+   }
+  },
+  {
+   "id": "n7",
+   "type": "box",
+   "x": 546,
+   "y": 52,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "0111",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 96,
+    "w": 60
+   }
+  },
+  {
+   "id": "n8",
+   "type": "box",
+   "x": 28,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "1000",
+   "size": 15,
+   "narrow": {
+    "x": 216,
+    "w": 60
+   }
+  },
+  {
+   "id": "n9",
+   "type": "box",
+   "x": 102,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": false,
+   "label": "1001",
+   "size": 15,
+   "narrow": {
+    "x": 282,
+    "w": 60
+   }
+  },
+  {
+   "id": "n10",
+   "type": "box",
+   "x": 176,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1010",
+   "size": 15,
+   "narrow": {
+    "x": 18,
+    "y": 140,
+    "w": 60
+   }
+  },
+  {
+   "id": "n11",
+   "type": "box",
+   "x": 250,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1011",
+   "size": 15,
+   "narrow": {
+    "x": 84,
+    "y": 140,
+    "w": 60
+   }
+  },
+  {
+   "id": "n12",
+   "type": "box",
+   "x": 324,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1100",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 140,
+    "w": 60
+   }
+  },
+  {
+   "id": "n13",
+   "type": "box",
+   "x": 398,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1101",
+   "size": 15,
+   "narrow": {
+    "x": 216,
+    "y": 140,
+    "w": 60
+   }
+  },
+  {
+   "id": "n14",
+   "type": "box",
+   "x": 472,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1110",
+   "size": 15,
+   "narrow": {
+    "x": 282,
+    "y": 140,
+    "w": 60
+   }
+  },
+  {
+   "id": "n15",
+   "type": "box",
+   "x": 546,
+   "y": 96,
+   "w": 68,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "1111",
+   "size": 15,
+   "narrow": {
+    "x": 18,
+    "y": 184,
+    "w": 60
+   }
+  },
+  {
+   "id": "eq",
+   "type": "text",
+   "x": 320,
+   "y": 164,
+   "text": "",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 250,
+    "size": 15
+   }
+  },
+  {
+   "id": "tk",
+   "type": "icon",
+   "cx": 180,
+   "cy": 216,
+   "r": 20,
+   "icon": "ticket",
+   "tone": "muted",
+   "narrow": {
+    "cx": 60,
+    "cy": 302
+   }
+  },
+  {
+   "id": "tv",
+   "type": "text",
+   "x": 180,
+   "y": 254,
+   "text": "token",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 60,
+    "y": 340,
+    "size": 13
+   }
+  },
+  {
+   "id": "out",
+   "type": "box",
+   "x": 340,
+   "y": 198,
+   "w": 180,
+   "h": 40,
+   "label": "?",
+   "size": 16,
+   "narrow": {
+    "x": 170,
+    "y": 284,
+    "w": 160,
+    "size": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 286,
+   "text": "Ten digits, four wires each",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 372,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The last digit arrives on four wires. Go through the ten digits, and mark each one that must go to counter 2.",
+   "patches": [
+    {
+     "id": "n5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n9",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5, 6, 7, 8 and 9 give 1; the others give 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Four wires can make 16 patterns, but the last six are no digit. They never arrive, so we may choose their answer.",
+   "patches": [
+    {
+     "id": "n10",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "n11",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "n12",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "n13",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "n14",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "n15",
+     "set": {
+      "hidden": false,
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Six patterns that never come: don't care"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now find the short rule. If the first bit is 1, the answer is yes. That covers 8, 9 and the free ones.",
+   "patches": [
+    {
+     "id": "n8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "D + …"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "D = 1: eight or more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the second bit is 1, any later 1 makes it 5, 6 or 7. That finishes the rule.",
+   "patches": [
+    {
+     "id": "n8",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n9",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "D + C(B + A)"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Three small gates, no list needed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Check it with a real token. 7 is 0111: C is 1 and B is 1, so the light says counter 2.",
+   "patches": [
+    {
+     "id": "n5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "token 7",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "counter 2",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0111 gives 0 + 1·(1 + 1) = 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4 is 0100: C is 1, but B and A are 0. The light says counter 1. The sentence has become a circuit.",
+   "patches": [
+    {
+     "id": "n7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "text": "token 4"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "counter 1",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0100 gives 0 + 1·(0 + 0) = 0"
+     }
+    }
+   ]
+  }
+ ]
+}

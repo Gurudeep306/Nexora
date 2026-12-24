@@ -18,18 +18,35 @@ sources:
 updated: "2026-10-19"
 ---
 
-A circuit that has been designed correctly can still be built wrongly. A wire can be broken, a
-transistor can be shorted, a gate output can be welded to the supply rail.
+A fire alarm has been quiet for a whole year. Is that good news? Perhaps there was no fire. Or perhaps the
+wire from the smoke sensor broke in January. **From outside, both look the same.** An inspector comes,
+presses the test button, hears the bell and goes home happy, and the broken wire is still broken.
 
-When a chip comes off the production line, nobody can open it and look; all a tester can do is
-apply input patterns and watch the outputs.
+A chip has the same trouble, with millions of wires and nobody who can look inside.
 
-This lesson asks the testing questions GATE asks: what does a broken wire do to the logic, how
-many different breakages are possible, which input pattern exposes a given breakage, and why some
-breakages can never be seen at all.
+:::why{#why-testing title="Why testing needs a plan" depth="quick"}
+- **The problem:** A chip leaves the factory. You can only put values on its inputs and watch its outputs.
+- **The obvious way:** Try every input pattern and compare it with the right answer.
+- **Where it hurts:** With 64 inputs that is $2^{64}$ patterns. At a billion a second it takes more than 500 years.
+- **The idea:** Think of one broken wire at a time. Choose an input that **tries to change** that wire, and that **lets the difference reach** the output. A few well-chosen patterns then find almost every fault.
+:::
 
-The answers rest on one simple model, the **stuck-at fault**, and one simple idea: a fault is
-visible only if an input **excites** it and the circuit **carries** the damage to the output.
+:::viz{#world-alarm spec="world-silent-fire-alarm" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-testing depth="quick"}
+- **Stuck-at-0, stuck-at-1:** a wire that always shows 0, or always 1, whatever is put on it.
+- **Test vector:** one input pattern, together with the output that a good circuit gives.
+- **Activation:** trying to put the opposite value on the broken wire.
+- **Propagation:** keeping the other inputs out of the way, so that the difference reaches the output.
+- **Undetectable fault:** a fault that no input can show. It means that the wire was not needed.
+:::
+
+By the end of this lesson you can:
+
+- count all possible stuck-at faults of a circuit, single and multiple;
+- find a test for a given wire, and prove when none exists;
+- choose a small set of tests that covers every fault.
 
 ## Where this fits
 
@@ -260,6 +277,13 @@ these always go together.
 :::note{#recap-count title="Recap" depth="quick"}
 Count lines carefully (stems and branches separately). Single faults: $2N$. Multiple faults: three states
 per line, minus the good circuit: $3^N - 1$; exactly $k$ faulty lines: $\binom{N}{k} 2^k$.
+:::
+
+:::world{#world-testing depth="quick"}
+- **Chip factories:** every chip is run through a long list of such patterns on a test machine before it is sold. Programs work out the list from the circuit drawing.
+- **Your computer at power-on:** it writes and reads patterns in memory. A cell that always answers 0 shows up when a 1 was written.
+- **Testing software:** it is the same two steps. A test must **reach** the faulty line, and the wrong value must **show** in a result that you check.
+- **What the model leaves out:** real faults can also be slow gates, or two wires touching. Stuck-at tests happen to catch many of those as well, but not all.
 :::
 
 ## Detecting a fault: activation and propagation
