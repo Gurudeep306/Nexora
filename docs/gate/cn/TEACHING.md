@@ -8,6 +8,8 @@
 
 ## 1. The way to the idea
 
+The page shows `:::why`, `:::terms` and `:::world` as two columns, so the text after each bold label starts with a capital letter.
+
 Between the opening blocks and the first category stand at least **two `##` sections** with a list and a figure (M). Their titles say the content
 ("A phone call over a bad line"), never "Introduction". They hold:
 

@@ -21,20 +21,20 @@ Your phone shows a message as “delivered”. How can it know? It never saw the
 [CRC](lesson:crc) by now. But finding it does not bring it back, and the sender is far away and has seen nothing.
 
 :::why{#why}
-- **The problem:** a photo of 2 MB leaves in about 1,400 frames. Noise on a cable or a radio link destroys one of them now and then. The photo is useless
+- **The problem:** A photo of 2 MB leaves in about 1,400 frames. Noise on a cable or a radio link destroys one of them now and then. The photo is useless
   if a single one is missing.
-- **The obvious way:** send all 1,400 one after another and hope.
-- **Where it hurts:** the receiver throws a damaged frame away, and the sender never hears of it. A slow receiver has a second trouble: frames come faster than
+- **The obvious way:** Send all 1,400 one after another and hope.
+- **Where it hurts:** The receiver throws a damaged frame away, and the sender never hears of it. A slow receiver has a second trouble: frames come faster than
   it can store them, and good ones are lost too.
-- **The idea:** send one frame, stop, and wait until the other side says “I have it”. Silence means: send it again.
+- **The idea:** Send one frame, stop, and wait until the other side says “I have it”. Silence means: send it again.
 :::
 
 :::terms{#terms}
-- **Frame:** the piece of data that crosses one link in one go.
-- **ACK (acknowledgement):** a very short frame that comes back and says “arrived whole”.
-- **Transmission delay $T_t$:** the time to push the whole frame onto the link. For $L$ bits at $R$ bits per second it is $T_t = L/R$.
-- **Propagation delay $T_p$:** the time one bit is on the way. For a distance $d$ at speed $v$ it is $T_p = d/v$.
-- **Flow control:** the receiver decides how fast the sender may go on.
+- **Frame:** The piece of data that crosses one link in one go.
+- **ACK (acknowledgement):** A very short frame that comes back and says “arrived whole”.
+- **Transmission delay $T_t$:** The time to push the whole frame onto the link. For $L$ bits at $R$ bits per second it is $T_t = L/R$.
+- **Propagation delay $T_p$:** The time one bit is on the way. For a distance $d$ at speed $v$ it is $T_p = d/v$.
+- **Flow control:** The receiver decides how fast the sender may go on.
 :::
 
 ## A phone call over a bad line
@@ -67,10 +67,10 @@ unseen, and most of the time the loading ramp stands empty.
 :::
 
 :::world{#world}
-- **Wi-Fi:** a station sends a frame and waits for the ACK of the access point. If none comes, it sends the frame again.
-- **DNS:** your laptop asks one question, starts a timer, and asks again when no answer comes. The answer itself is the ACK.
-- **TFTP:** a computer that starts over the network loads its first program in blocks of 512 bytes: a block, an ACK, the next block.
-- **Not on long fast links:** there the waiting is a disaster. The rest of this lesson measures it, and [the next one](lesson:sliding-window) repairs it.
+- **Wi-Fi:** A station sends a frame and waits for the ACK of the access point. If none comes, it sends the frame again.
+- **DNS:** Your laptop asks one question, starts a timer, and asks again when no answer comes. The answer itself is the ACK.
+- **TFTP:** A computer that starts over the network loads its first program in blocks of 512 bytes: a block, an ACK, the next block.
+- **Not on long fast links:** There the waiting is a disaster. The rest of this lesson measures it, and [the next one](lesson:sliding-window) repairs it.
 :::
 
 ## Efficiency and throughput
