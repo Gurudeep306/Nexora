@@ -6,7 +6,7 @@ title: How an address is given out
 order: 5
 prerequisites: [cidr]
 pyq_topics: [cn/ip]
-est_minutes: 35
+est_minutes: 45
 difficulty: core
 status: published
 needs_review: false
@@ -14,24 +14,79 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch06_lessons.py and ch06_practice.py."
   - "Who gives out addresses: IANA IPv4 address space registry (https://www.iana.org/assignments/ipv4-address-space/), IRINN (https://irinn.in/about, https://irinn.in/faq), RIPE NCC, February 2011, on the last free blocks."
   - "Settings of a host and DHCP: RFC 1122 and RFC 2131."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-No two hosts on the Internet may have the same public address. So somebody must give them out, and in an order. Follow one
-address from the world registry to a router at home, and then to a laptop, by hand and by a server.
+You connect your phone to the Wi-Fi of the college, and a second later it has the address 10.20.3.77. You typed nothing. Who chose this number? Who made sure that nobody else has it?
+And who gave the college its numbers?
+
+You can build an address, [cut a network](lesson:subnetting) and [fit a block](lesson:cidr) by now. Here all of it comes together: follow the 32 bits from an empty form to a laptop.
+
+:::why{#why}
+- **The problem:** An address must be unique. If two machines use the same one, answers go to the wrong machine.
+- **The obvious way:** Each machine picks a number and hopes.
+- **Where it hurts:** Let 20 phones pick from the 254 numbers of a /24. The chance that two of them pick the same is already 54%.
+- **The idea:** One place keeps the list. For the whole world one list would be too long, so the work is shared: each level hands a **block** down to the next, and the last one
+  hands out single addresses.
+:::
+
+:::terms{#terms}
+- **IANA:** The place that holds the list for the whole world.
+- **Regional registry:** Hands out blocks in one part of the world. For Asia and the Pacific it is APNIC.
+- **IRINN:** The registry for India, under APNIC.
+- **Provider (ISP):** Gets a block and cuts it for its customers.
+- **DHCP server:** A program that lends addresses to machines in one network. In a home it runs in the router.
+- **Static address:** One that a person types in and that stays.
+- **Gateway:** The router port in your network, the door to all others.
+:::
 
 Scope: **GATE 2027** (IP addressing, CIDR). This lesson puts the tools of the chapter to work.
 
+## Everybody picks a number
+
+:::machine{#fig-twice spec="cn-06-story-twice" depth="quick"}
+:::
+
+- Two machines with one number do not notice it at once. They only wonder why pages sometimes do not come.
+- One list, kept in **one** place, makes doubles impossible.
+
+## From one list to a chain of lists
+
+1. **One list for the whole world.** *Fails:* every new phone in every home would have to ask there. And nearby phones would get numbers that have nothing in common, so routers would need
+   a row for each.
+2. **Hand out large blocks, not single numbers.** The world list gives a /8 to a region, and need not know what happens inside.
+3. **Do the same again below.** The region gives a provider a part of its block, the provider gives the college a part of that, the college cuts it for its labs.
+4. **At the very end, one machine asks for one address.** Its own network answers, in a second.
+
+Each level fixes some more bits from the front and must not touch those before. So no two hands can ever give out the same number, although they never talk to each other.
+
 ## The whole story in one animation
 
-From 32 empty bits to a laptop that can send. Play it once, then open any act again.
+Here is the chain with real steps, from 32 empty bits to a laptop that can send. Play it once, then open any act again.
 
 :::machine{#fig-life spec="cn-06-life" depth="quick"}
 :::
 
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Think of the number plate of a car. First the state is fixed, then the district office, then a number at the counter. Each counter works without calling the
+others, and still no two cars in the country have the same plate.
+:::
+
+:::world{#world}
+- **`ipconfig /all`:** Shows your address, mask, gateway, DNS server, and which DHCP server lent you the address and until when.
+- **Settings page of your home router:** Its DHCP list names all devices with their addresses. Here you can also keep one address for your printer.
+- **Whois:** Ask a whois page for the IP address of your college. You see the block and the registry it came from.
+- **New addresses:** The world list has been empty since 2011. Today old blocks are bought and sold, homes share one address ([NAT](lesson:nat)), and [IPv6](lesson:ipv6) brings longer ones.
+:::
+
 ## How large must the block be?
 
-Two addresses come on top of the hosts. Then look for the first power of two that is enough.
+**Picture it:** a school asks you for addresses. It has 700 devices. You cannot give it exactly 700, because blocks come only in sizes 1, 2, 4, 8, … So the question is always: which is
+the **smallest** size that is enough?
+
+- Add 2 to the devices, for the first and the last address, which no host gets. 702.
+- Go up the ladder: 256, 512, 1024. The first one that holds 702 is 1024.
+- 1024 = $2^{10}$, so 10 host bits. The other 22 bits are the prefix: /22.
 
 :::machine{#fig-need spec="cn-06-need" depth="quick"}
 :::
@@ -39,6 +94,8 @@ Two addresses come on top of the hosts. Then look for the first power of two tha
 :::theorem{#rule-need name="The prefix for a need"}
 $h = \lceil \log_2(N + 2) \rceil$ host bits for $N$ hosts, and the prefix is $/(32 - h)$. It follows from $2^{h-1} < N + 2 \le 2^h$.
 :::
+
+In words: the logarithm asks “how often must I double 1 until it is enough?”. The brackets round up, because half a bit does not exist.
 
 ::::example{#ex-need level="easy" title="A school with 700 devices" depth="quick"}
 Which prefix does it need, and how many addresses are left over?
@@ -117,7 +174,12 @@ A subnet has 126 computers and one router port on it. Is a /25 enough?
 
 ## Who fixes which bits?
 
-Addresses are handed down like land. Each hand fixes some more bits and passes the rest on.
+**Picture it:** a farmer has land and divides it among the children. Each child divides the own piece again. Nobody has to ask the neighbours, because nobody touches the outer
+fence. Addresses go down the same way, and the fence is the prefix:
+
+- The region gets 8 fixed bits. Its fence is /8.
+- The provider keeps these 8 and adds 12 of its own: /20.
+- The home router gets the last ones. Now all 32 bits are fixed: this is one address.
 
 :::machine{#fig-hands spec="cn-06-hands" depth="quick"}
 :::
@@ -130,6 +192,8 @@ Addresses are handed down like land. Each hand fixes some more bits and passes t
 | **Provider** | cuts its block for customers |
 
 **Rule:** from a $/p$ come $2^{q-p}$ blocks $/q$. The blocks in our figures are examples; 203.0.113.0/24 is really kept for books.
+
+In words: between the two borders lie $q - p$ bits. They are the number of the customer. Write all their patterns, and each one is one block.
 
 ::::example{#ex-hands level="medium" title="A provider and its customers" depth="quick"}
 A provider holds a /20. Every customer gets a /26. How many customers, and how many hosts each?
@@ -206,12 +270,25 @@ One route for the /20 is enough.
 
 ## How one device gets its address
 
-A host needs four values: **address, mask, gateway, DNS server**. Somebody types them in, or a DHCP server sends them.
+**Picture it:** a new student comes to the hostel. To live there, four things must be known: the room, which rooms belong to the same floor, where the door is, and whom to
+ask for a phone number. A machine needs the same four things:
+
+- **Address:** who am I here?
+- **Mask:** who is near, so that I can reach them directly?
+- **Gateway:** where is the door to all the others?
+- **DNS server:** whom do I ask for the address behind a name?
+
+If one is wrong, something very specific stops working. That is how you find out which.
+
+Somebody types the four values in, or a [DHCP server](lesson:dhcp) sends them.
 
 :::machine{#fig-device spec="cn-06-device" depth="quick"}
 :::
 
 **Rule:** by hand for machines that others must find: servers, printers, routers. By DHCP for everything that comes and goes.
+
+Why not all by hand? 300 phones a day would need 300 visits and a list without mistakes. Why not all by DHCP? A printer whose number changes is lost for everybody who saved the
+old one.
 
 ::::example{#ex-device level="medium" title="Fill in the four values" depth="quick"}
 A printer joins the network 198.51.100.64/27, whose router has the first host address. The printer takes the last one.
