@@ -28,5 +28,25 @@
     "lesson": "ethernet-frame",
     "derive": "fig-rate",
     "example": "ex-rate"
+  },
+  {
+    "id": "switch-ports",
+    "name": "Free ports of joined switches",
+    "tex": "np - 2(n - 1)",
+    "when": "n switches with p ports, joined as a tree by ordinary ports",
+    "wrong": "taking one port for each cable: it has two ends",
+    "lesson": "hubs-and-switches",
+    "derive": "fig-counting",
+    "example": "ex-count"
+  },
+  {
+    "id": "spanning-tree-closed",
+    "name": "Cables that the spanning tree closes",
+    "tex": "\\text{cables} - (n - 1)",
+    "when": "n switches, all connected, each cable joins two of them",
+    "wrong": "keeping n cables: the root needs no cable upwards",
+    "lesson": "spanning-tree",
+    "derive": "fig-build",
+    "example": "ex-build-diagonal"
   }
 ]

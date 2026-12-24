@@ -5816,6 +5816,7 @@
       "verification": "A column needs 512 blocks but only 8 lines are available to it, so no reuse survives."
     },
     "cse-2006-cs-82": {
+      "shortcut": "Distances: B1 0, B5 and B3 1, B4 and B2 2. B4 and B2 both hang on LANs that B3 serves, because 3 is smaller than 5. So B5 has no children, and B3 has B4 and B2: B1, B5, B3, B4, B2.\n\n- **Works when:** you give each LAN to the nearest bridge first, then to the smaller number.\n- **Fails when:** you draw a parent over a LAN that another bridge serves.",
       "approach": "Build the shortest-path spanning tree from the root B1: pick each bridge's root port (lowest cost, ties to the lower port index), then one designated bridge per LAN (closest to root, ties to lower serial). Read the DFS order off the resulting bridge tree.",
       "concepts": [
         "Spanning tree protocol",
@@ -6086,6 +6087,7 @@
       "verification": "Each LAN has exactly one designated bridge and each non-root bridge exactly one root port, so the result is a tree on all 5 bridges."
     },
     "cse-2006-cs-83": {
+      "shortcut": "B3's port 4 is blocked, because its root port is 3. So no host may stand behind port 4, and options with port 4 are out. H1 to H4 lie towards the root, behind port 3.\n\n- **Works when:** the table is asked after the tree is built.\n- **Fails when:** two options are free of blocked ports. Then cut the tree at one open port, and see who falls off.",
       "approach": "In the Q82 tree, B3 uses only its unblocked ports: root port 3 (toward B1), port 1 (LAN H5,H6 and B4 behind it), port 2 (LAN H7,H8 and B2 behind it). Port 4 is blocked. Map each host to the active port on its path from B3.",
       "concepts": [
         "Learning bridges",

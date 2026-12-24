@@ -952,6 +952,7 @@
       "shortcut": "Fix the layer that owns one word. **Processes** belongs to the transport layer, so R is 3. Only (A) has R-3.\n\n- **Works when:** an option gives each layer one job, and one job names processes, nodes or a physical link.\n- **Fails when:** two options agree on that layer. Then use \"node to next node\" for the network layer."
     },
     "cse-2004-cs-16": {
+      "shortcut": "Bridge: layer 2, so MAC addresses. Router: layer 3, so IP addresses. The option that swaps the two is the false one.\n\n- **Works when:** the question compares what the two boxes read.\n- **Fails when:** it is about how the tables arise. Both have one, but a bridge learns from the senders, a router from routes.",
       "approach": "A bridge is a layer-2 device working with MAC addresses; a router is a layer-3 device working with IP addresses. Option B states the reverse.",
       "concepts": [
         "Transparent bridge",
