@@ -12,8 +12,8 @@ export const mathGcdTiles: Algorithm = {
   blurb: 'Lay the largest squares that fit. What is left is a smaller floor with the same answer.',
   legend: { active: 'the corner of the new square', window: 'the new square', done: 'covered' },
   inputs: [
-    { name: 'w', label: 'Width (2 to 15)', type: 'number', default: '15', min: 2, max: 15 },
-    { name: 'h', label: 'Height (2 to 10)', type: 'number', default: '6', min: 2, max: 10 },
+    { name: 'w', label: 'Width (2 to 15)', type: 'number', default: '10', min: 2, max: 15 },
+    { name: 'h', label: 'Height (2 to 10)', type: 'number', default: '4', min: 2, max: 10 },
   ],
   random: () => {
     const g = rint(1, 3)
@@ -120,7 +120,7 @@ export const mathModWeek: Algorithm = {
   id: 'math-mod-week',
   title: 'Which day is it after k days?',
   blurb: 'The week goes round in a circle of 7. Whole weeks bring you back to the same day, so only the remainder counts.',
-  legend: { active: 'the day you are on', found: 'the answer' },
+  legend: { active: 'the day you are on' },
   inputs: [
     { name: 'd', label: 'Today (1 = Monday … 7 = Sunday)', type: 'number', default: '4', min: 1, max: 7 },
     { name: 'k', label: 'Days from now (0 to 1000)', type: 'number', default: '100', min: 0, max: 1000 },
@@ -181,7 +181,7 @@ int dayAfter(int day, int k) {         // @start
         a.clear().ptr('day', cur).role(cur, 'active')
         t.step('move', from === 6 ? `Step ${i}: after Sun the week starts again at Mon. That turn back is what mod does.` : `Step ${i}: ${DAYS[from]} → ${DAYS[cur]}.`, { r, step: i })
       }
-      a.clear().ptr('day', cur).role(cur, 'found')
+      a.clear().ptr('day', cur).role(cur, 'active')
       t.step('done', `In ${K} days it is ${DAYS[cur]}. ${r} step${r === 1 ? '' : 's'} were enough, and not ${K}.`, { answer: DAYS[cur] })
     }),
 }
@@ -192,7 +192,7 @@ export const mathProbDeals: Algorithm = {
   id: 'math-prob-deals',
   title: 'Handing back answer books at random',
   blurb: 'Each round is one random hand-out. Single rounds jump about, while the average settles near 1.',
-  legend: { done: 'got the own book' },
+  legend: { window: 'got their own book' },
   inputs: [
     { name: 'n', label: 'Students (3 to 6)', type: 'number', default: '5', min: 3, max: 6 },
     { name: 'seed', label: 'Shuffle number (1 to 999)', type: 'number', default: '7', min: 1, max: 999 },
@@ -293,7 +293,7 @@ double average(int n, int rounds) {    // @start
         const own = p.filter((v, i) => v === i).length
         p.forEach((v, i) => {
           G.set(r, i, name(v))
-          if (v === i) G.role(r, i, 'done')
+          if (v === i) G.role(r, i, 'window')
         })
         G.set(r, N, own)
         total += own

@@ -12,7 +12,7 @@ export const bitRaid: Algorithm = {
   id: 'bit-raid',
   title: 'A disk dies, and XOR brings its data back',
   blurb: 'A spare disk stores the XOR of the others. When one disk is lost, XOR of all that is left is exactly what it held.',
-  legend: { write: 'just worked out', removed: 'lost', done: 'back again' },
+  legend: { write: 'just worked out', removed: 'lost', window: 'back again' },
   inputs: [
     { name: 'a', label: 'Disk A (0 to 15)', type: 'number', default: '13', min: 0, max: 15 },
     { name: 'b', label: 'Disk B (0 to 15)', type: 'number', default: '6', min: 0, max: 15 },
@@ -92,7 +92,7 @@ int rebuild(int A, int B, int C) {     // @start
         t.step('rebuild', `Column ${2 ** (3 - i)}: ${bitsOf(v[0], 4)[i]} ^ ${bitsOf(v[2], 4)[i]} ^ ${p[i]} = ${bb[i]}. Only a ${bb[i]} makes the number of 1s even again.`, { A: v[0], C: v[2], spare })
       }
       G.clear()
-      for (let i = 0; i < 4; i++) G.role(1, i, 'done')
+      for (let i = 0; i < 4; i++) G.role(1, i, 'window')
       t.step('done', `Disk B holds ${v[1]} again. A and C each came twice, once by themselves and once inside the spare, so they cancelled.`, { B: v[1] })
     }),
 }
@@ -103,7 +103,7 @@ export const bitRgb: Algorithm = {
   id: 'bit-rgb',
   title: 'Take the green out of a colour',
   blurb: 'Red, green and blue share one number. Slide green to the right end, then cut off everything above it.',
-  legend: { window: 'the green part', removed: 'cut off', done: 'the green value' },
+  legend: { window: 'the green part' },
   inputs: [
     { name: 'r', label: 'Red (0 to 15)', type: 'number', default: '15', min: 0, max: 15 },
     { name: 'g', label: 'Green (0 to 15)', type: 'number', default: '9', min: 0, max: 15 },
@@ -165,7 +165,7 @@ int green(int x) {                     // @start
       t.step('mask', '15 is 1111. Under an AND, its zeros cut off the red, and its four ones let the green through.', { y: x >> 4, mask: 15 })
       row(Gn).forEach((v, i) => G.set(3, i, v))
       G.clear()
-      for (let i = 8; i < 12; i++) G.role(3, i, 'done')
+      for (let i = 8; i < 12; i++) G.role(3, i, 'window')
       t.step('done', `What is left is ${Gn}, the green. Full colours do the same with 8 bits each: (x >> 8) & 255.`, { green: Gn })
     }),
 }
