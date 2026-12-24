@@ -347,7 +347,10 @@ A counting semaphore initialised to k used as `P(s); resource; V(s)` lets **exac
 
 ## Using a semaphore for ordering
 
-Second use: **order**. You may reply "ok" only after you have read the message. Before the message is sent, there is nothing to take. So the semaphore starts at **0**: the one who waits does P, and the one who has finished does V. Notice that here one process does the P and a *different* one the V. A lock cannot do that.
+Second use: **order**. You may reply "ok" only after you have read the message. Before it is sent, there is nothing to take, so the semaphore starts at **0**.
+
+- The one who waits does P. The one who has finished does V.
+- So here one process does the P and a *different* one the V. A mutex, which must be unlocked by its owner, cannot do that.
 
 :::definition{#sem-ordering term="The ordering pattern" depth="standard"}
 To force statement/event **A before B** in another process: initialise semaphore s to **0**; the process that must wait executes **P(s)** before B; the process that produces the event executes **V(s)** after A. Since s = 0, the first P(s) blocks until the V(s) arrives.

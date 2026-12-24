@@ -494,7 +494,9 @@ P1 enters — which shows the method's behaviour depends on the random initial v
 :::
 
 :::intuition{#bw-intuition title="The queue at the booth" depth="standard"}
-The third requirement is about fairness. Even if the bridge is never blocked, one driver could stand there all day while others keep squeezing past. Bounded waiting promises a limit: once you have said that you want to cross, only a fixed number of crossings by others can come before yours. In a fair queue of n that is at most n − 1.
+The third requirement is about fairness. The bridge may never be blocked, and still one driver could stand there all day while others squeeze past.
+
+Bounded waiting promises a limit: once you have said that you want to cross, only a fixed number of others can cross before you. In a fair queue of n that is at most n − 1.
 :::
 
 :::definition{#bwait-detail term="Bounded waiting, formally" depth="standard"}

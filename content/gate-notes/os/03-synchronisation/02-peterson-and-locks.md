@@ -1246,12 +1246,11 @@ Both facts (ME violated, deadlock possible) come from the same check-then-set ga
 :::
 
 :::answer
-No — the interleaving above has both using R1 and R2 simultaneously. The full enumeration (all
-C(14,7) = 3432 interleavings, in `oslib_c3_02.py`) finds ME violations and also deadlock
-(e.g. S1, Q1, S2, Q2 leaves both spinning). Note: the bank's stored answer for part (a) says
-"guaranteed" — that is wrong; see `_errata/os.md`. After exchanging Q1↔Q3 and Q2↔Q4 (part c), both
-processes take the resources in the same order R1→R2, so ME is still not guaranteed (same race) but
-deadlock becomes impossible.
+**No.** The interleaving above has both using R1 and R2 at the same time.
+
+- All C(14,7) = 3432 interleavings were tried (`oslib_c3_02.py`). Some violate mutual exclusion, and some deadlock: S1, Q1, S2, Q2 leaves both spinning.
+- The question bank's stored answer for part (a) says "guaranteed". That is wrong; see `_errata/os.md`.
+- After exchanging Q1↔Q3 and Q2↔Q4 (part c), both take the resources in the same order R1→R2. Mutual exclusion is still not guaranteed (the same race), but deadlock becomes impossible.
 :::
 ::::
 
