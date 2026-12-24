@@ -66,7 +66,7 @@ export function PracticeSet({ topic }: { topic: string }) {
       {failed ? (
         <ErrorRow message="Couldn't load the practice set." onRetry={() => setTries((n) => n + 1)} />
       ) : !set || !pack ? (
-        <div className="ps-box ps-wait" aria-busy="true" aria-label="Loading the practice set" />
+        <div className="ps-box ps-wait" role="status" aria-busy="true" aria-label="Loading the practice set" />
       ) : (
         <PackProvider topic={topic} page={PRACTICE_PAGE}>
           <Problems key={pack.lang} set={set} pack={pack} done={done} />
