@@ -24,7 +24,7 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
       rows.set(r.id, m)
       cols = Math.max(cols, (r.shift ?? 0) + r.cells.length)
       for (const c of r.cells) chars = Math.max(chars, c.v.length)
-      names = Math.max(names, r.name ? small(r.name) + 12 : 0)
+      names = Math.max(names, r.name ? textWidth(r.name, 12, false) * 1.04 + 14 : 0)
     }
   }
   const group = steps.find((s) => s.group)?.group

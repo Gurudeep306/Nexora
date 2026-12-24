@@ -24,13 +24,18 @@ export const layout: Layout<LinePanel> = (steps, width) => {
   const cut = new Set<string>()
 
   /** Where the words of the bars of one row stand: in the bar, under it, or nowhere. */
-  const say = (bars: Bar[], max: number) => {
+  const say = (bars: Bar[], max: number, pointer?: number) => {
     let last = -Infinity
     return bars.map((b) => {
       if (!b.label) return undefined
       const t = [b.label, b.tag].find((x) => x && fits(b, max, x))
       const mid = (X(b.from, max) + X(b.to, max)) / 2
-      if (t) return { t, x: mid, under: false }
+      if (t) {
+        // The pointer does not run through the words when one side of it has room for them.
+        const [a, z, half] = [X(b.from, max), X(b.to, max), words(t) / 2 + 4]
+        const side = pointer === undefined || Math.abs(pointer - mid) >= half ? mid : [[a, pointer], [pointer, z]].filter(([l, r]) => r - l >= half * 2).map(([l, r]) => (l + r) / 2).sort((p, q) => Math.abs(p - mid) - Math.abs(q - mid))[0]
+        return { t, x: side ?? mid, under: false }
+      }
       const short = b.tag ?? b.label
       if (!short) return undefined
       const half = words(short) / 2
@@ -43,7 +48,7 @@ export const layout: Layout<LinePanel> = (steps, width) => {
       return { t: short, x, under: true }
     })
   }
-  const said = steps.map((s) => s.rows.map((r) => say(r.bars, s.max)))
+  const said = steps.map((s) => s.rows.map((r) => say(r.bars, s.max, s.pointer && X(s.pointer.at, s.max))))
   const order = [...new Set(steps.flatMap((s) => s.rows.map((r) => r.id)))]
   const under = new Set(steps.flatMap((s, i) => s.rows.filter((_, n) => said[i][n].some((w) => w?.under)).map((r) => r.id)))
   const top = steps.some((s) => s.pointer) ? 22 : 0
