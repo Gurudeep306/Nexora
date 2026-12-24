@@ -18,11 +18,11 @@ export const lines: Views = {
       const what = d.what ?? 'voice'
       const each = n <= 5
       const own = (i: number, k: number): Bar[] => { const [a, b] = k === 0 || (k === 3 && i === 1) ? [0, d.width] : bands[i]; return [{ id: `c${i}`, from: a, to: b, label: letter(i), tone: k === 3 ? (i === 1 ? 'now' : 'gone') : k === 0 ? undefined : 'now' }] }
-      const panel = (k: number): LinePanel => ({
-        kind: 'line', id: 'band', max: +(total * 1.55).toFixed(3), // the cable has room left
+      const panel = (k: number, bare = false): LinePanel => ({
+        kind: 'line', id: 'band', max: +(total * 1.15).toFixed(3), // the cable has room left
         rows: [
           ...(each ? bands.map((_, i) => ({ id: `r${i}`, name: letter(i), bars: k === 2 ? [{ id: `c${i}`, from: bands[i][0], to: bands[i][1], label: letter(i), tone: 'seen' as const }] : own(i, k) })) : []),
-          { id: 'all', name: 'Cable', bars: k >= 2 || !each ? bands.flatMap(([a, b], i): Bar[] => [{ id: `l${i}`, from: a, to: b, label: letter(i), tag: '', tone: k === 3 && i === 1 ? 'now' : k === 2 ? 'done' : undefined }, ...(i < n - 1 && d.guard ? [{ id: `g${i}`, from: b, to: b + d.guard, label: '', tone: k === 2 ? ('now' as const) : ('gone' as const) }] : [])]) : [] },
+          { id: 'all', name: 'Cable', bars: k >= 2 || !each ? bands.flatMap(([a, b], i): Bar[] => [{ id: `l${i}`, from: a, to: b, label: each ? letter(i) : '', tag: '', tone: k === 3 && i === 1 ? 'now' : k === 2 ? 'done' : undefined }, ...(i < n - 1 && d.guard && !bare ? [{ id: `g${i}`, from: b, to: b + d.guard, label: '', tone: k === 2 ? ('now' as const) : ('gone' as const) }] : [])]) : [] },
         ],
         ticks: [{ at: 0, label: '0' }, { at: d.width, label: num(d.width) }, { at: total, label: `${num(total)} ${d.unit}` }],
       })
@@ -33,6 +33,7 @@ export const lines: Views = {
         run.step('All want the same place', `Each ${what} needs ${num(d.width)} ${d.unit}, and all begin at 0. Put together on one cable they would be one mixed noise.`, [panel(0)])
         run.step('Move each one up', `Each ${what} is put on its own carrier. Its shape stays the same, only its place among the frequencies is new.`, [panel(1)])
       }
+      else run.step(`${n} bands`, `Each ${what} has its own ${num(d.width)} ${d.unit}. All travel at the same time.`, [panel(2, true), formula([['t', T`${n} \times ${num(d.width)} = ${num(n * d.width)}`]])])
       run.step(G ? 'One cable, with guards' : 'One cable, side by side', G ? `Filters are not perfect. Between two bands stays a guard of ${num(d.guard)} ${d.unit}. ${many(n, 'band')} have only ${many(n - 1, 'gap')}.` : 'All bands stand side by side and travel at the same time.', [panel(2), sum], { result: `${num(total)} ${d.unit}` })
       if (each) run.step('Take one out again', `At the far end a filter lets only band B pass and moves it back down. The others are not disturbed.`, [panel(3), formula([['t', T`W = \now{nB + (n-1)G}`]])])
       return run.done()

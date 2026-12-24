@@ -5,6 +5,7 @@
   "data": {
     "volts": 2.5,
     "noise": 1,
-    "far": 0.2
+    "far": 0.2,
+    "source": "a neighbour"
   }
 }
