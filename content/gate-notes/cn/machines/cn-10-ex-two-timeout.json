@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/two",
+  "title": "A timeout for both",
+  "data": {
+    "loss": "timeout",
+    "at": 6,
+    "n": 12,
+    "fixed": true
+  }
+}

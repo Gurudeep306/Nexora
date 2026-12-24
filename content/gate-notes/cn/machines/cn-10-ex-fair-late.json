@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/fair",
+  "title": "A newcomer",
+  "data": {
+    "total": 80,
+    "x": 0,
+    "y": 64,
+    "fixed": true
+  }
+}

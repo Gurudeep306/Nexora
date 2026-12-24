@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/burst",
+  "title": "How long can the peak last?",
+  "hint": "Change the bucket and the token rate.",
+  "data": {
+    "capacity": 16,
+    "fill": 2,
+    "peak": 10
+  }
+}
