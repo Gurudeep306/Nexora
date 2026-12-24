@@ -43,7 +43,7 @@ export const table: Algorithm = {
         t.step('call', `The table leads to the speak of ${d.name}. It says ${d.says}.`)
       })
       F.clear()
-      t.step('after', 'The choice falls while the program runs. This is dynamic dispatch, hence the word dyn.')
+      t.step('after', 'The choice is made while the program runs. This is dynamic dispatch, hence the word dyn.')
     }, { snug: true })
   },
 }

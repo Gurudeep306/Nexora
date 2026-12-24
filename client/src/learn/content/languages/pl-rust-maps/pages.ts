@@ -7,8 +7,36 @@ const insert: Page = {
   title: 'What do they hand back?',
   summary: 'insert and get answer with Some or None.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The cloakroom answers',
+      scene: 'You hand in ticket 27 at a cloakroom. Either you get your coat, or you hear: nothing under this number. Both are clear answers.',
+      before: 'Other languages return a special empty value, or quietly make an entry, when the name isn’t there.',
+      trouble: 'You notice it much later, at a place that has nothing to do with it.',
+      idea: 'Each question to a `HashMap` is answered with **`Some` or `None`**. You see at once whether something was there.',
+      like: [
+        ['ticket', 'The ticket', 'the **key**'],
+        ['umbrella', 'What hangs under it', 'the **value**'],
+        ['question', '“Was there something?”', '`Some(…)` or `None`'],
+      ],
+      terms: [
+        ['Key', 'What you search by, such as a name.'],
+        ['Value', 'What is stored under it, such as a mark.'],
+        ['Hash', 'A number worked out from the key. It says where to look, so the search is quick.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-insert' },
     { t: 'syntax', id: 'ask', title: 'Putting in and asking' },
+    {
+      t: 'recipe',
+      title: 'How to use a map',
+      steps: [
+        ['Bring it in: `use std::collections::HashMap;`.', 'It isn’t there by itself, unlike `Vec`.'],
+        ['Put in with `insert(key, value)`.', 'The answer is the old value, if there was one.'],
+        ['Ask with `get(&key)`.', 'You get `Some(&value)` or `None`, and never a crash.'],
+        ['Say what to do for `None`: `unwrap_or(&0)`, or a `match`.', 'A missing name is normal, not a mistake.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'twice',
@@ -21,7 +49,38 @@ const insert: Page = {
         why: 'The 7 took the place of the 5. If you do not look at what comes back, the 5 is lost without a word.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another name, step by step',
+      goal: 'zoya gets a mark, and then a new one. What does each call answer?',
+      algo: 'pl-rust-map-insert',
+      input: { k: 'zoya', m: '77' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Looking up by name', 'A phone book, prices, settings.'],
+        ['Remembering what you have seen', 'A `HashSet` is a map with keys only.'],
+        ['Not computing twice', 'Store each result under its input, and look there first.'],
+      ],
+      avoid: [
+        'Keys that run 0, 1, 2 and so on. A `Vec` is simpler and faster.',
+        'You need the entries in order. The last page has the map for that.',
+      ],
+    },
     { t: 'breakit', id: 'missing', title: 'How many mangoes?', say: 'It should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the order in which you put them in.', 'Another order in each run.', 'Use a `BTreeMap`, or sort the keys before printing.'],
+        ['Overwriting without noticing: `insert` twice with the same key.', 'The first value is gone.', 'Look at the answer of `insert`, or use `entry`, on the next page.'],
+      ],
+      points: [
+        '`insert` answers with the old value, if there was one.',
+        '`get` answers `Some` or `None`. `m[key]` stops the program when it’s missing.',
+        'One key, one value.',
+      ],
+    },
     {
       t: 'make',
       id: 'book',
@@ -63,8 +122,35 @@ const entry: Page = {
   title: 'Counting',
   summary: 'entry finds the place, or_insert fills it once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The tally sheet',
+      scene: 'You count which drinks were ordered. New drink: write its name, with zero strokes. Then add a stroke. Known drink: just the stroke.',
+      before: 'You look whether the word is there. If not, you put in 0. Then you look it up again, to add one.',
+      trouble: 'Three searches for a single stroke, and four lines in which something can be forgotten.',
+      idea: '`entry` finds the **line on the sheet** once. `or_insert(0)` fills it if it’s new, and hands you the number to change.',
+      like: [
+        ['list', 'Find the line of this drink', '`entry(w)`'],
+        ['pencil', 'New? Write a zero', '`or_insert`'],
+        ['plus', 'Add a stroke', '`*… += 1`'],
+      ],
+      terms: [
+        ['Entry', 'The place of a key in the map, whether filled or still empty.'],
+        ['Dereference', 'The star `*`: go along the arrow, to the value itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-entry' },
     { t: 'syntax', id: 'line', title: 'One line for both cases' },
+    {
+      t: 'recipe',
+      title: 'The counting line, piece by piece',
+      steps: [
+        ['`counts.entry(w)` finds the place.', 'One search, for both cases.'],
+        ['`.or_insert(0)` fills it if it’s empty.', 'An existing number stays as it is.'],
+        ['The answer is a `&mut` to the number.', 'It leads right into the map.'],
+        ['`*… += 1` counts one up.', 'The star is needed to change the number, not the arrow.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'fill',
@@ -77,7 +163,37 @@ const entry: Page = {
         why: 'For a, nothing happens. For b a 0 goes in first, and += 1 works on it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Four other words, step by step',
+      goal: 'How often does each one come?',
+      algo: 'pl-rust-map-entry',
+      input: { w: 'tea om tea milk' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting', 'Words in a text, votes, visits per page.'],
+        ['Adding up', 'Expenses by month: `*sum.entry(month).or_insert(0) += price`.'],
+        ['Starting values', 'A new player begins with 100 points, an old one keeps theirs.'],
+      ],
+      avoid: [
+        'You only want to look. `entry` with `or_insert` puts a new key into the map; `get` doesn’t.',
+      ],
+    },
     { t: 'breakit', id: 'star', title: 'One visitor', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking `or_insert(0)` sets it back to 0.', 'You look for a mistake that isn’t there.', 'It writes only when the place is empty.'],
+        ['Working out something costly: `or_insert(load())`.', '`load` runs each time, even when the entry exists.', '`or_insert_with(load)` runs it only when needed.'],
+      ],
+      points: [
+        'One line counts: `*m.entry(k).or_insert(0) += 1;`',
+        '`or_insert` never overwrites.',
+        'You get a `&mut` into the map.',
+      ],
+    },
     { t: 'arrange', id: 'count', title: 'How often is each word there?', goal: 'count hands back a map from words to counts. It prints 2.' },
     {
       t: 'make',
@@ -123,8 +239,35 @@ const group: Page = {
   title: 'Grouping',
   summary: 'A map of lists, filled in one line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Pigeonholes',
+      scene: 'Letters are sorted into pigeonholes, one for each street. When a street comes up for the first time, you put up a new, empty hole.',
+      before: 'Before each letter you ask: is there a hole already? If not, make one, then put the letter in.',
+      trouble: 'The question stands in front of every push. Forget it once, and the program stops at the first new street.',
+      idea: 'A map whose values are **lists**. `or_default` makes the empty list by itself.',
+      like: [
+        ['tag', 'The street on the hole', 'the key'],
+        ['inbox', 'The hole', 'a `Vec`'],
+        ['mail', 'Put the letter in', '`.push(w)`'],
+      ],
+      terms: [
+        ['Group key', 'What the things in a group have in common, such as the first letter.'],
+        ['Default', 'The usual empty value of a type: `[]`, `""` or 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-group' },
     { t: 'syntax', id: 'lists', title: 'A list for each key' },
+    {
+      t: 'recipe',
+      title: 'How to group',
+      steps: [
+        ['Decide what a group has in common.', 'That is the key. Work it out from each item.'],
+        ['Make a map from the key to a `Vec`.', 'Each key has one value, and that value is a whole list.'],
+        ['Find the list: `entry(key).or_default()`.', 'A new key gets an empty list.'],
+        ['Push the item into it.', 'You hold a `&mut` to the list, so it lands in the map.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'default',
@@ -137,7 +280,38 @@ const group: Page = {
         why: 'The first line makes the list, the second finds it. Both add to the same one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other words, step by step',
+      goal: 'Four words by their first letter. How many groups are there?',
+      algo: 'pl-rust-map-group',
+      input: { w: 'om oil rice red' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reports', 'Orders by city, marks by class.'],
+        ['Words made of the same letters', 'tea and eat: sort the letters, and take that as the key.'],
+        ['Finding doubles', 'Files with the same size could be the same file.'],
+      ],
+      avoid: [
+        'You only need the number in each group. Count then; the lists cost memory.',
+        'The data is already sorted by key. `chunk_by` cuts such a list into groups without a map.',
+      ],
+    },
     { t: 'breakit', id: 'reach', title: 'One more under t', say: 'It should print ["tulsi", "tea"].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `insert(key, vec![w])` for each word.', 'In every group only the last word is left.', '`insert` replaces the list. Use `entry` and `push`.'],
+        ['Printing the groups and expecting the same order each time.', 'The order differs from run to run.', 'Take a `BTreeMap`, or sort the keys.'],
+      ],
+      points: [
+        'Key: what they share. Value: a list.',
+        '`entry(k).or_default().push(x)` does it all.',
+        'The order of the groups is open in a `HashMap`.',
+      ],
+    },
     {
       t: 'make',
       id: 'anagrams',
@@ -179,8 +353,35 @@ const order: Page = {
   title: 'A map in order',
   summary: 'BTreeMap keeps keys sorted and answers ranges.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The next bus',
+      scene: 'It’s 12 o’clock at the bus stop. You don’t ask for the bus at 12 exactly. You ask for the first one from now on.',
+      before: 'A `HashMap` finds only exact keys. For the next time you would go through all of them.',
+      trouble: 'With each question you look at the whole timetable, or sort it again.',
+      idea: 'A `BTreeMap` keeps its keys **in order**. So it can answer: the first, the last, and everything from here on.',
+      like: [
+        ['ordered', 'The timetable, early to late', '`BTreeMap`'],
+        ['clock', 'From now on', '`range(12..)`'],
+        ['bus', 'The first one there', '`.next()`'],
+      ],
+      terms: [
+        ['BTreeMap', 'A map with sorted keys. It keeps them in small sorted blocks.'],
+        ['Range', 'All keys from one value to another, such as `9..12`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-order' },
     { t: 'syntax', id: 'btree', title: 'What only this one can do' },
+    {
+      t: 'recipe',
+      title: 'How to ask for the next one',
+      steps: [
+        ['Take `BTreeMap` and fill it with `insert`, as before.', 'It puts each key in its place.'],
+        ['Ask for a part: `m.range(12..)`.', 'It begins at the first key that isn’t smaller.'],
+        ['Take the first of it: `.next()`.', 'You get `Some((key, value))`, or `None` when nothing follows.'],
+        ['For the last one before, use `m.range(..12).next_back()`.', 'The same part, read from its end.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'keys',
@@ -193,7 +394,37 @@ const order: Page = {
         why: 'A BTreeMap keeps its keys sorted, so the output is the same every time.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another day, step by step',
+      goal: 'Buses at 16, 7 and 10. Now it is 9.',
+      algo: 'pl-rust-map-order',
+      input: { a: '16 7 10', x: '9' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Timetables and calendars', 'Which appointment is next?'],
+        ['Ranges', 'Which tax rate belongs to this income? The last limit that is not above it.'],
+        ['Tidy output', '`for (k, v) in &m` goes from the smallest key to the largest.'],
+      ],
+      avoid: [
+        'You only look up exact keys. A `HashMap` is usually faster there.',
+      ],
+    },
     { t: 'breakit', id: 'sold', title: 'What is still there?', say: 'It should print {"rice": 4, "tea": 2}.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `range(12)` instead of `range(12..)`.', '`the trait bound … RangeBounds … is not satisfied`', 'A part has a beginning and an end: `12..` or `9..12`.'],
+        ['Expecting that times as text are in order: "9" and "10".', '"10" stands before "9".', 'Text is sorted letter by letter. Use numbers as keys.'],
+      ],
+      points: [
+        '`HashMap`: exact and quick. `BTreeMap`: in order.',
+        '`range(x..).next()` is the first key from x on.',
+        'Going through it always starts at the smallest key.',
+      ],
+    },
     { t: 'arrange', id: 'next', title: 'The next bus', goal: 'next finds the first bus from now on. It prints 5B at 11.' },
     {
       t: 'make',

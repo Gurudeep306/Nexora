@@ -7,8 +7,36 @@ const data: Page = {
   title: 'One of several',
   summary: 'Each variant carries its own data.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Card, cash or voucher?',
+      scene: 'At the till you pay by card, in cash or with a voucher. A card has a number, a voucher a code, cash neither. Never two at once.',
+      before: 'One record with all the fields: card number, code, amount, and a note saying which counts.',
+      trouble: 'Most fields are empty. Nothing prevents a cash payment with a card number.',
+      idea: 'An **enum** is exactly one of several kinds, and each kind brings **its own data**.',
+      like: [
+        ['card', 'By card, with a number', '`Card(String)`'],
+        ['ticket', 'With a voucher and its code', '`Voucher { code }`'],
+        ['coins', 'In cash, nothing more to say', '`Cash`'],
+      ],
+      terms: [
+        ['Enum', 'A type that is one of several kinds, which you list.'],
+        ['Variant', 'One of these kinds, such as `Shape::Circle`.'],
+        ['`match`', 'Looks which variant it is and takes out its data.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-data' },
     { t: 'syntax', id: 'variants', title: 'Three kinds of variants' },
+    {
+      t: 'recipe',
+      title: 'How to describe a choice',
+      steps: [
+        ['List the kinds.', 'If it’s always exactly one of them, an enum fits.'],
+        ['Give each kind only the data it needs.', 'So an impossible mixture can’t be written.'],
+        ['Make a value with `Shape::Circle(2)`.', 'The name of the enum stands in front.'],
+        ['Get at the data with `match`.', 'You get a radius only where there is one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'lend',
@@ -21,7 +49,37 @@ const data: Page = {
         why: 'With &m the arm gets a & to the text. Without it, the text would move out of m.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other shapes, step by step',
+      goal: 'A circle with 1, and a rectangle of 5 by 6. Which arm does each take?',
+      algo: 'pl-rust-enm-data',
+      input: { r: '1', w: '5', h: '6' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Messages', 'Text, picture, or “has left the chat”.'],
+        ['Option and Result', 'They’re ordinary enums: Some or None, Ok or Err.'],
+        ['Commands', 'Go to, turn, stop: each with its own numbers.'],
+      ],
+      avoid: [
+        'All kinds have the same fields and differ only in a number. Take a struct.',
+      ],
+    },
     { t: 'breakit', id: 'field', title: 'How large is it?', say: 'It should print 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making a value without the enum’s name: `Circle(2)`.', '`cannot find … \'Circle\' in this scope`', '`Shape::Circle(2)`, or `use Shape::*;` above.'],
+        ['Taking the text out in a `match m`, and using m again.', '`borrow of partially moved value`', 'Look only: `match &m`.'],
+      ],
+      points: [
+        'Exactly one variant at a time.',
+        'Each brings its own data.',
+        'You reach the data only through a pattern.',
+      ],
+    },
     {
       t: 'make',
       id: 'area',
@@ -63,8 +121,35 @@ const cases: Page = {
   title: 'No case is left out',
   summary: 'match wants an answer for every variant.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A new colour at the traffic light',
+      scene: 'Suppose traffic lights get a new colour tomorrow. Every driver must know what it means, before the first one shows it.',
+      before: 'A `switch` in C takes a new value without a word, and simply does nothing with it.',
+      trouble: 'You add a kind and forget one of twenty places. It shows up when a customer uses it.',
+      idea: '`match` wants an answer for **every** variant. If one is missing, the program isn’t built, and the message names it.',
+      like: [
+        ['list', 'All the colours', 'the variants of the enum'],
+        ['checklist', 'An answer for each', 'the arms of `match`'],
+        ['bell', '“Blue is missing!”', '`non-exhaustive patterns`'],
+      ],
+      terms: [
+        ['Arm', 'One line of a match: a pattern, `=>`, and what to do.'],
+        ['Exhaustive', 'Complete: no value is left without an arm.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-cases' },
     { t: 'syntax', id: 'match', title: 'match gives a value' },
+    {
+      t: 'recipe',
+      title: 'How to write a match',
+      steps: [
+        ['Write `match lamp { }` and one arm for each variant.', 'Reading the list, you think of each case.'],
+        ['Give each arm a value.', 'The whole match then has this value: `let say = match …`.'],
+        ['Leave out `_` for your own enums.', 'Otherwise a new variant falls in there unseen.'],
+        ['Added a variant? Follow the messages.', 'They lead you to every place that needs an answer.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'count',
@@ -77,7 +162,37 @@ const cases: Page = {
         why: 'Only the two gold coins fit the pattern, and their numbers are 5 and 2.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another colour, step by step',
+      goal: 'This time White is added. Who notices, and when?',
+      algo: 'pl-rust-enm-cases',
+      input: { c: 'White' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Growing programs', 'A new kind of payment: the compiler makes your to-do list.'],
+        ['Results', 'With `Ok` and `Err` you can’t forget the error.'],
+        ['Instead of long ifs', 'Each case on its own line, in any order.'],
+      ],
+      avoid: [
+        'You care about one variant only. `if let` is shorter there.',
+      ],
+    },
     { t: 'breakit', id: 'missing', title: 'What should I do?', say: 'It should print go.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the comma after a short arm.', 'The compiler asks for a comma after the arm.', 'End each arm with a comma. After `{ … }` it isn’t needed.'],
+        ['Arms with different types: one gives text, another a number.', '`\'match\' arms have incompatible types`', 'All arms give the same type.'],
+      ],
+      points: [
+        'One arm for each variant.',
+        'A `match` is a value.',
+        '`_` means “all the rest”, and hides new cases.',
+      ],
+    },
     { t: 'arrange', id: 'light', title: 'Two steps on', goal: 'Go two colours on and print each. It prints Green, then Yellow.' },
     {
       t: 'make',
@@ -121,8 +236,37 @@ const patterns: Page = {
   title: 'What a pattern can say',
   summary: 'Values, ranges, guards, pairs and slices.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Sorting post',
+      scene: 'At the post office, parcels are sorted: this size here, up to 5 kilos there, the odd ones aside, all others onto the last pile.',
+      before: 'A long row of `if` and `else if`, each with its own comparison.',
+      trouble: 'Is a number between 9 and 10 missing? Is one asked twice? You have to work it out yourself.',
+      idea: 'A **pattern** describes the form of a value. The arms are tried from the top, and the **first that fits** counts.',
+      like: [
+        ['ruler', 'From 3 to 9', '`3..=9`'],
+        ['question', 'Only the even ones', '`x if x % 2 == 0`'],
+        ['boxes', 'All the rest', '`_`'],
+      ],
+      terms: [
+        ['Pattern', 'The form a value may have: a number, a range, a pair, a variant.'],
+        ['Guard', 'An extra question after the pattern: `if x > 10`.'],
+        ['Binding', 'A name in a pattern that takes on the value: `x`, `first`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-patterns' },
     { t: 'syntax', id: 'kinds', title: 'Patterns for all kinds of values' },
+    {
+      t: 'recipe',
+      title: 'How to choose the patterns',
+      steps: [
+        ['Begin with the narrowest.', 'Only the first arm that fits runs.'],
+        ['Several values, one answer: `1 | 2`.', 'The bar means “or”.'],
+        ['A whole part: `3..=9`.', 'With the `=`, the 9 belongs to it.'],
+        ['Need the value itself? Give it a name.', 'x then stands for it in the arm.'],
+        ['Close with `_`, if anything can be left over.', 'For numbers there’s always a rest.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ends',
@@ -135,7 +279,37 @@ const patterns: Page = {
         why: 'The .. may stand for nothing at all, but first and last each need a number of their own.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'Which arm takes the 7, and which are never asked?',
+      algo: 'pl-rust-enm-patterns',
+      input: { n: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Marks and price bands', 'A range for each grade.'],
+        ['Two values at once', '`match (a, b)` compares both in one table.'],
+        ['Lists', '`[first, .., last]` takes the two ends.'],
+      ],
+      avoid: [
+        'A single yes or no. `if` says that more simply.',
+      ],
+    },
     { t: 'breakit', id: 'great', title: 'A great mark', say: 'It should print great.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using a variable to compare: `limit => …`.', 'It fits always; a warning says `unreachable pattern` for the arms below.', 'A name catches everything. Write `x if x == limit`.'],
+        ['Writing `3..9` and expecting the 9.', 'The 9 falls into the last arm.', '`3..=9` includes it.'],
+      ],
+      points: [
+        'From top to bottom, the first match wins.',
+        'Narrow ones first, `_` last.',
+        'A name in a pattern catches, it doesn’t compare.',
+      ],
+    },
     { t: 'arrange', id: 'grade', title: 'The strict one first', goal: 'Marks from 80 are great, from 40 pass. It prints great, pass, again.' },
     {
       t: 'make',
@@ -179,8 +353,36 @@ const state: Page = {
   title: 'One state at a time',
   summary: 'An enum for the state, a match for the moves.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Where is my parcel?',
+      scene: 'An order is new, paid, sent or cancelled. A parcel that is on its way can’t be cancelled any more. And it’s never paid and unpaid at once.',
+      before: 'Three switches: `paid`, `sent`, `cancelled`, each true or false.',
+      trouble: 'Three switches make eight mixtures, but only four make sense. Sent, but not paid? Nobody stops it.',
+      idea: 'One enum for the **state**: exactly one at a time. And one `match` that says which **event** leads where.',
+      like: [
+        ['place', 'Where the parcel is', 'the **state**'],
+        ['bell', 'Something happens', 'the **event**'],
+        ['route', 'Which way leads on', '`(Paid, "send") => Sent`'],
+      ],
+      terms: [
+        ['State', 'What is the case now, such as New or Paid.'],
+        ['Event', 'What happens from outside, such as a payment.'],
+        ['State machine', 'States, events, and a table of which leads where.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-state' },
     { t: 'syntax', id: 'pair', title: 'State and event, matched together' },
+    {
+      t: 'recipe',
+      title: 'How to build it',
+      steps: [
+        ['Write down the states.', 'Each is one variant, so there is always exactly one.'],
+        ['Write down the events.', 'They’re the only thing that changes the state.'],
+        ['Draw the arrows that are allowed.', 'Each arrow becomes one arm: `(state, event) => new`.'],
+        ['What about all other pairs? One last arm.', 'Stay as it is, or report a mistake: that is your choice.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'gate',
@@ -193,7 +395,37 @@ const state: Page = {
         why: 'Only the first p comes while the gate is open. The last coin opens it for nobody.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another day, step by step',
+      goal: 'First send, then cancel, then pay. What becomes of the order?',
+      algo: 'pl-rust-enm-state',
+      input: { e: 'send cancel pay' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Orders and tickets', 'What may still happen now?'],
+        ['Games', 'Menu, playing, pause, over.'],
+        ['Connections', 'A TCP connection goes through named states, such as LISTEN and ESTABLISHED.'],
+      ],
+      avoid: [
+        'Two things that change independently, such as sound on and full screen. Use two values.',
+      ],
+    },
     { t: 'breakit', id: 'take', title: 'Finish a draft', say: 'It should print done: hello.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Matching the state and forgetting to store the new one.', 'Nothing ever changes.', '`s = match (s, event) { … };`'],
+        ['Hiding a wrong event in `(same, _) => same` when it matters.', 'The customer clicks and hears nothing.', 'Give back an `Option` or a `Result`.'],
+      ],
+      points: [
+        'Always in exactly one state.',
+        'State and event together decide.',
+        'What has no arrow can’t happen.',
+      ],
+    },
     {
       t: 'make',
       id: 'order',

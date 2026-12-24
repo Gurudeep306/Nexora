@@ -7,8 +7,35 @@ const outlive: Page = {
   title: 'No arrow into nothing',
   summary: 'A & may not live longer than its value.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A note about a house that is gone',
+      scene: 'A note says: the key is under the mat at number 12. But number 12 was torn down last week. The note is still there, and leads nowhere.',
+      before: 'In C, a pointer may stay around after its value is gone, and the program still compiles.',
+      trouble: 'Reading through it gives garbage, or someone else’s data, and often only now and then.',
+      idea: 'A reference may never live **longer than its value**. The compiler compares the two times, and refuses the program if they don’t fit.',
+      like: [
+        ['note', 'The note', 'the reference `r`'],
+        ['house', 'The house', 'the value `s`'],
+        ['calendar', 'How long each one stands', 'their **lifetimes**'],
+      ],
+      terms: [
+        ['Lifetime', 'The part of the program in which something is there: from its making to its end.'],
+        ['Dangling reference', 'An arrow to a value that no longer exists. Rust doesn’t let one arise.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-outlive' },
     { t: 'syntax', id: 'times', title: 'Two times to compare' },
+    {
+      t: 'recipe',
+      title: 'How to check it yourself',
+      steps: [
+        ['Find the owner of the value.', 'A reference leads to a value, and only an owner keeps it alive.'],
+        ['Mark where that owner ends.', 'It is the closing brace of its block.'],
+        ['Mark the last use of the reference.', 'It has to come before that brace.'],
+        ['Doesn’t it fit? Move the owner further out, or keep a copy.', 'The reference itself can’t make anything live longer.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'inner',
@@ -21,7 +48,37 @@ const outlive: Page = {
         why: 'What counts is where the arrow leads. x is still alive after the block, so r is good.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another word, step by step',
+      goal: 'The same block, with snow. Where may r still be read?',
+      algo: 'pl-rust-lif-outlive',
+      input: { w: 'snow' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Searching without copying', 'Keep an arrow to the best item so far, as long as the list is there.'],
+        ['Reading a large text', 'Hand out pieces of it as `&str`, without copying a letter.'],
+        ['Safety', 'About half of the serious memory bugs in Chrome came from using memory after it was freed. This check is made for them.'],
+      ],
+      avoid: [
+        'Don’t keep a reference to something made inside a loop’s pass. Keep the value itself.',
+      ],
+    },
     { t: 'breakit', id: 'late', title: 'The best score', say: 'It should print best 82.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Making `r` inside and wanting to read it outside.', '`cannot find value \'r\' in this scope`', 'Declare r outside. Then the lifetime of its value is checked as well.'],
+        ['Hoping that `r` keeps its value alive.', '`borrowed value does not live long enough`', 'Only an owner does that. Make the value outside, or copy it.'],
+      ],
+      points: [
+        'The value must last longer than every arrow to it.',
+        'The compiler compares two times. Nothing is measured while the program runs.',
+        'Declared outside is fine, as long as the value is outside as well.',
+      ],
+    },
     {
       t: 'make',
       id: 'starts',
@@ -61,8 +118,35 @@ const write: Page = {
   title: "Writing 'a",
   summary: 'Say which input the result leads to.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which of the two does it come from?',
+      scene: 'Two friends lend you a book each. You pass one on and say: give it back when its owner leaves. But whose is it?',
+      before: 'In C, only the manual says whether a result points into the first argument or the second.',
+      trouble: 'Whoever doesn’t read it may free the wrong one, and the result points to nothing.',
+      idea: 'You **name the time**. The same `\'a` at the inputs and at the result says: the result is good while these inputs are.',
+      like: [
+        ['library', 'Two books on loan', '`a` and `b`'],
+        ['tag', 'The same tag on both', '`\'a`'],
+        ['book', 'The one passed on', 'the result, `&\'a str`'],
+      ],
+      but: 'The tag changes nothing about how long the books stay. It only says what belongs together.',
+      terms: [
+        ['Lifetime parameter', 'A name for a time, such as `\'a`, said “tick a”. It stands in `<…>`, right after the name.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-shorter' },
     { t: 'syntax', id: 'tick', title: 'A name for a time' },
+    {
+      t: 'recipe',
+      title: 'How to write the lifetimes of a function',
+      steps: [
+        ['Does the result contain a reference? If not, you need no name.', 'A value of its own depends on nobody.'],
+        ['Look into the body: from which inputs can the result come?', 'Only these have to last.'],
+        ['Give these inputs and the result the same name, `\'a`.', 'This is the promise the compiler checks.'],
+        ['Leave the other inputs without it.', 'So the caller may let them end earlier.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'only-a',
@@ -75,7 +159,37 @@ const write: Page = {
         why: "The result shares its lifetime with a only. So it is good as long as x is, whatever happens to y.",
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other words, step by step',
+      goal: 'sun and cloud: which one is longer, and until when may r be read?',
+      algo: 'pl-rust-lif-shorter',
+      input: { x: 'sun', y: 'cloud' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Choosing between two values', 'The longer word, the first that isn’t empty, the best offer.'],
+        ['Libraries', 'The signature tells callers what they have to keep alive, without reading the code.'],
+      ],
+      avoid: [
+        'The result is newly built. Hand back a `String`.',
+        'Don’t put `\'a` on every input to be safe. Callers then have to keep more alive than necessary.',
+      ],
+    },
     { t: 'breakit', id: 'which', title: 'The longer word', say: 'It should print coffee.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Believing that `\'a` lengthens a life.', '`does not live long enough`, still', 'It only describes. To make a value live longer, move its owner.'],
+        ['Leaving out the `<\'a>` after the function’s name.', '`use of undeclared lifetime name`', 'A name must be declared first: `fn longer<\'a>(…)`.'],
+      ],
+      points: [
+        '`\'a` connects the result with its inputs.',
+        'The result is good while the shortest-lived of them is.',
+        'Writing it changes no program, only what the compiler can check.',
+      ],
+    },
     { t: 'arrange', id: 'pick', title: 'The first, unless it is empty', goal: 'or_else hands back a, or b if a is empty. It prints guest, then Om.' },
     {
       t: 'make',
@@ -119,8 +233,35 @@ const rules: Page = {
   title: 'What you need not write',
   summary: 'Three rules fill most lifetimes in for you.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The form with the usual answers',
+      scene: 'On a form, the usual answer is already printed: country, India. You write only when it’s different. Most people write nothing.',
+      before: 'Early Rust wanted every lifetime written out, in every function with a reference.',
+      trouble: 'The same few patterns stood everywhere. Much to type, and nothing new to read.',
+      idea: 'Three **rules** fill in the usual cases. You write `\'a` only when they don’t lead to an answer.',
+      like: [
+        ['form', 'The printed answers', 'the three rules'],
+        ['pencil', 'You write only the exception', '`\'a`'],
+        ['question', 'Two answers are possible', 'the compiler asks'],
+      ],
+      terms: [
+        ['Elision', 'Leaving something out because it is clear. Here: lifetimes in a signature.'],
+        ['Method', 'A function called with a dot. Its first input is `&self`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-rules' },
     { t: 'syntax', id: 'filled', title: 'Short, and what it means' },
+    {
+      t: 'recipe',
+      title: 'The three rules, in order',
+      steps: [
+        ['Give each input reference a time of its own.', 'At first nobody knows whether they belong together.'],
+        ['Is there just one? The result gets the same time.', 'It can’t come from anywhere else.'],
+        ['Is there a `&self`? The result gets its time.', 'A method usually hands out a part of its own value.'],
+        ['Is the result still open? Now write `\'a` yourself.', 'Only you know which input it comes from.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'trim',
@@ -133,7 +274,37 @@ const rules: Page = {
         why: 'The result is an arrow into t, with a shorter length. t itself keeps its five characters.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same rules, another name',
+      goal: 'The first function is now called start. Follow the rules line by line.',
+      algo: 'pl-rust-lif-rules',
+      input: { f: 'start' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Text helpers', '`fn clean(text: &str) -> &str` needs nothing more, because there is one input.'],
+        ['Methods', '`fn name(&self) -> &str` hands out a part of the value itself.'],
+        ['Reading messages', '“Expected named lifetime parameter” means: the rules found no answer.'],
+      ],
+      avoid: [
+        'Two references go in and one comes out. The rules stop there, so write it.',
+      ],
+    },
     { t: 'breakit', id: 'second', title: 'A name or a stand-in', say: 'It should print guest.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking no `\'a` means no lifetime.', 'You are surprised by `borrowed value does not live long enough`.', 'It’s there, only filled in for you.'],
+        ['A method hands back a part of its other input, not of self.', '`lifetime may not live long enough`', 'The rules chose self. Write `\'a` at the right input and at the result.'],
+      ],
+      points: [
+        'One reference in: the result comes from it.',
+        '`&self` there: the result comes from self.',
+        'Otherwise you say it, with `\'a`.',
+      ],
+    },
     {
       t: 'make',
       id: 'value',
@@ -179,8 +350,35 @@ const records: Page = {
   title: 'A record that looks',
   summary: 'A field with a & ties the record to its owner.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A bookmark needs its book',
+      scene: 'Bookmarks in a thick book save you from copying pages. But once the book is given away, the bookmarks are no use to anyone.',
+      before: 'In C, a struct can hold a pointer into a text that someone else frees.',
+      trouble: 'The struct looks whole. Only reading its name shows that the text is long gone.',
+      idea: 'A struct with a `&` in it is a **bookmark**. It carries `\'a` in its type, and may not outlive its text.',
+      like: [
+        ['book', 'The book', '`text`, the owner'],
+        ['pin', 'A bookmark in it', '`Card { name: &text[..4] }`'],
+        ['tag', '“Belongs to this book”', '`Card<\'a>`'],
+      ],
+      terms: [
+        ['Struct', 'Several values under one name, each with a field name.'],
+        ['Field', 'One of these values, read with a dot: `card.name`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-record' },
     { t: 'syntax', id: 'field', title: "'a in a type" },
+    {
+      t: 'recipe',
+      title: 'How to build a struct that looks',
+      steps: [
+        ['Ask first: could it own the text? Then take `String`.', 'That is simpler, and has no lifetime at all.'],
+        ['Otherwise write `<\'a>` after the name.', 'Everyone who uses the type sees that it only borrows.'],
+        ['Write `&\'a str` at the field.', 'This connects the field to that time.'],
+        ['Keep the owner of the text further out than the struct.', 'The text must be the last to go.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-cards',
@@ -193,7 +391,37 @@ const records: Page = {
         why: 'The looker may end before the owner. Only the other way round is refused.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another name, step by step',
+      goal: 'Tara’s card points into the line. What may not happen while it’s used?',
+      algo: 'pl-rust-lif-record',
+      input: { w: 'Tara' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Taking a line apart', 'Name and mark point into the line, and nothing is copied.'],
+        ['Iterators', '`v.iter()` gives back a struct that points into v: `Iter<\'a, T>`.'],
+      ],
+      avoid: [
+        'Data that stays for the whole program, such as members or orders. Let it own its text.',
+        'Your first version. Start with `String`, and borrow later if copying is too slow.',
+      ],
+    },
     { t: 'breakit', id: 'temp', title: 'A card for Asha', say: 'It should print asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the lifetime: `name: &str`.', '`missing lifetime specifier`', 'Write `struct Card<\'a>` and `name: &\'a str`.'],
+        ['Pushing to `text` while a card still points into it.', '`cannot borrow \'text\' as mutable`', 'The card is an open loan. Finish with the card first.'],
+      ],
+      points: [
+        'A `&` in a struct means `<\'a>` in its type.',
+        'The struct goes first, its text after it.',
+        'When in doubt, own it.',
+      ],
+    },
     {
       t: 'make',
       id: 'best',
@@ -235,8 +463,35 @@ const back: Page = {
   title: 'What can a function hand back?',
   summary: 'An arrow to what stays, or a value of its own.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The dish, not the kitchen table',
+      scene: 'You order soup. The cook can hand you a bowl. But pointing at the pot in the kitchen doesn’t help: it’s washed when the kitchen closes.',
+      before: 'A C function can return the address of its own local array.',
+      trouble: 'At the end of the call that place is used again. The caller reads whatever stands there now.',
+      idea: 'A function can hand back **what came in**, what is **in the program itself**, or something **new** that the caller then owns.',
+      like: [
+        ['undo', 'What you brought along', 'a `&` to an input'],
+        ['stamp', 'Printed on the menu', '`&\'static str`'],
+        ['gift', 'A new bowl for you', '`String`'],
+      ],
+      terms: [
+        ['`\'static`', 'A lifetime as long as the whole program. Text in quotes has it.'],
+        ['Local variable', 'A variable made inside a function. It ends with the call.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-back' },
     { t: 'syntax', id: 'static', title: 'From start to end' },
+    {
+      t: 'recipe',
+      title: 'What should this function hand back?',
+      steps: [
+        ['Is the result a part of an input? Hand back a reference.', 'It costs nothing, and the input is still there.'],
+        ['Is it one of a few fixed texts? Hand back `&\'static str`.', 'They are in the program and never go away.'],
+        ['Was it built in here? Hand back the value itself.', 'Otherwise it ends with the call.'],
+        ['Never hand back `&` to a local variable.', 'Its owner is gone when the caller reads it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'units',
@@ -249,7 +504,37 @@ const back: Page = {
         why: 'Texts in quotes live as long as the program, so an arrow to them is always good.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'n is 7 now. Which text is fixed, and which one is built?',
+      algo: 'pl-rust-lif-back',
+      input: { n: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Names and units', 'A function from a number to `"small"` or `"large"` copies nothing.'],
+        ['Messages with numbers in them', '`format!` builds a new text, and the caller owns it.'],
+        ['Trimming and cutting', '`trim` hands back a piece of what came in.'],
+      ],
+      avoid: [
+        'Don’t write `\'static` to quiet an error. It promises that the value stays forever, which is rarely true.',
+      ],
+    },
     { t: 'breakit', id: 'local', title: 'A friendly greeting', say: 'It should print Hello, Om!' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Handing back `&format!("no {n}")`.', '`cannot return reference to temporary value`', 'Leave out the `&`, and give the type as `String`.'],
+        ['Writing `-> &str` in a function without any reference as input.', '`missing lifetime specifier`', 'It has nothing to point to. Use `&\'static str` or `String`.'],
+      ],
+      points: [
+        'What was made inside must go out as a value.',
+        'Text in quotes lives as long as the program.',
+        'A reference in the result leads to an input, or to something `\'static`.',
+      ],
+    },
     { t: 'arrange', id: 'owned', title: 'Build it and give it', goal: 'badge builds a new text for its caller. It prints #7.' },
     {
       t: 'make',

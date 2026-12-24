@@ -7,8 +7,35 @@ const owned: Page = {
   title: 'Who has the letters?',
   summary: 'String owns a text, &str looks at one.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Your notebook, or a finger on one word',
+      scene: 'You read out one word from a friend’s notebook. For that you don’t copy the page. You put a finger on the word.',
+      before: 'In C a text runs up to a zero byte. For one word out of the middle, you make a copy.',
+      trouble: 'Every word is a new piece of memory to free. Leave out the zero byte, and reading runs on into other data.',
+      idea: '`String` **owns** the letters. `&str` only **points** at some of them: where it begins, and how long it is.',
+      like: [
+        ['book', 'The notebook', '`String`'],
+        ['hand', 'A finger on one word', '`&str`'],
+        ['printer', 'A word printed in the program', '`"tea"`, also a `&str`'],
+      ],
+      terms: [
+        ['String', 'A text that you own. It lies on the heap and can grow.'],
+        ['`&str`', 'A view of a text that lies somewhere else, said “string slice”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-str-owned' },
     { t: 'syntax', id: 'two', title: 'Two types, and the ways between' },
+    {
+      t: 'recipe',
+      title: 'Which of the two do I need?',
+      steps: [
+        ['Does a function only read the text? Take `&str`.', 'It accepts both: a `String` you lend, and text in quotes.'],
+        ['Will the text grow, or be stored? Take `String`.', 'Only an owner can do that.'],
+        ['From `String` to `&str`: write `&s`.', 'That costs nothing.'],
+        ['From `&str` to `String`: write `.to_string()`.', 'That copies the letters, so do it only when needed.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'copy',
@@ -21,7 +48,37 @@ const owned: Page = {
         why: 'to_string copies the letters into a new block. After that the two have nothing in common.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other words, step by step',
+      goal: 'red and kite: who owns the letters, and who only points?',
+      algo: 'pl-rust-str-owned',
+      input: { a: 'red', b: 'kite' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Parameters', 'A function with `&str` works with every text.'],
+        ['Fields of a struct', 'A name that belongs to a person is a `String`.'],
+        ['Cutting', '`split` and `trim` give views. Not one letter is copied.'],
+      ],
+      avoid: [
+        '`&String` as a parameter. It accepts less than `&str` and does nothing more.',
+      ],
+    },
     { t: 'breakit', id: 'borrow', title: 'In capitals', say: 'It should print HI ASHA.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Adding to a text in quotes: `"tea".push(\'s\')`.', '`no method named \'push\' found`', 'Make a `String` of it first.'],
+        ['Keeping a view and changing the text under it.', '`cannot borrow \'s\' as mutable`', 'A view is a loan. Finish with it first, or copy the word.'],
+      ],
+      points: [
+        '`String` owns, `&str` looks.',
+        'Text in quotes is a `&str` into the program itself.',
+        'Parameters: `&str`. Keeping and growing: `String`.',
+      ],
+    },
     {
       t: 'make',
       id: 'longest',
@@ -63,8 +120,37 @@ const utf8: Page = {
   title: 'Letters and bytes',
   summary: 'len counts bytes. chars goes letter by letter.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Small letters, big letters',
+      scene: 'A text message allows 160 characters. You type one emoji, and suddenly far fewer are left. Do some characters take more room than others?',
+      before: 'Once, a letter was one byte, so only 256 different ones were possible. Each region had its own table.',
+      trouble: 'The same byte meant é in one country and another letter elsewhere. For Hindi, Chinese and ₹ there was no room.',
+      idea: '**UTF-8** gives each character 1 to 4 bytes. English letters stay small, and all scripts fit in one text.',
+      like: [
+        ['letters', 'One character', '`char`'],
+        ['boxes', 'The boxes it needs, 1 to 4', 'bytes'],
+        ['ruler', 'Counting the boxes', '`len()`'],
+      ],
+      but: 'SMS doesn’t use UTF-8 itself. What it shares is the idea: rarer characters take more room.',
+      terms: [
+        ['Byte', 'A number from 0 to 255. Memory consists of bytes.'],
+        ['UTF-8', 'The rule for how characters become bytes. Most of the web uses it.'],
+        ['`char`', 'One character in Rust, such as `\'a\'` or `\'₹\'`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-str-utf8' },
     { t: 'syntax', id: 'letters', title: 'Going through a text' },
+    {
+      t: 'recipe',
+      title: 'Bytes or characters?',
+      steps: [
+        ['Is it about memory, files or the network? Use `len()`.', 'They count in bytes.'],
+        ['Is it about what people see? Use `chars()`.', 'It puts the bytes together again.'],
+        ['You need the third character? Write `s.chars().nth(2)`.', 'It must count from the start, since widths differ.'],
+        ['You cut with `&s[a..b]`? Take a and b from `find`.', 'Then a cut never falls inside a character.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'rupee',
@@ -77,7 +163,37 @@ const utf8: Page = {
         why: 'The ₹ takes three bytes, the 5 and the 0 one each.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another text, step by step',
+      goal: 'no₹ has three characters. How many bytes?',
+      algo: 'pl-rust-str-utf8',
+      input: { s: 'no₹' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Names', 'Zoë and José count right with `chars()`.'],
+        ['Limits', '“At most 20 letters” is `chars().count()`, not `len()`.'],
+        ['Plain data', 'For digits and English letters, `s.as_bytes()[i]` is quick and right.'],
+      ],
+      avoid: [
+        'Don’t take `chars()` for what people call a letter in every script. In Hindi, a vowel sign is a `char` of its own.',
+      ],
+    },
     { t: 'breakit', id: 'index', title: 'The first letter', say: 'It should print m.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Cutting at a fixed place: `&s[0..1]` with “é” in front.', 'The program stops: `byte index 1 is not a char boundary`', 'Cut where `find` or `char_indices` tells you.'],
+        ['Reversing a text by its bytes.', 'The bytes of é stand the wrong way round, and it’s no longer a text.', '`s.chars().rev().collect::<String>()`'],
+      ],
+      points: [
+        '`len()` counts bytes, `chars().count()` counts characters.',
+        'There is no `s[0]`.',
+        'A `String` is always correct UTF-8.',
+      ],
+    },
     {
       t: 'make',
       id: 'hide',
@@ -119,8 +235,35 @@ const build: Page = {
   title: 'Building a text',
   summary: 'push_str adds in place, format! makes a new one.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Add to the letter, or write a new one',
+      scene: 'You write a shopping list and three more things come to mind. You add them below. You don’t copy the whole list each time.',
+      before: 'In many languages a text can’t be changed. Joining makes a new one each time.',
+      trouble: 'In a loop, all the old letters are copied again in every pass. A long text gets slow.',
+      idea: 'A `String` **grows in place**. Add with `push_str`, and use `format!` when several parts become one new text.',
+      like: [
+        ['pencil', 'Add a line below', '`push_str`'],
+        ['form', 'Fill in a form', '`format!("{n} cups")`'],
+        ['hand', 'Give your list away, get it back longer', '`s + "!"`'],
+      ],
+      terms: [
+        ['Append', 'To add at the end.'],
+        ['Macro', 'Something with a `!`, such as `format!`. It writes code for you while compiling.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-str-build' },
     { t: 'syntax', id: 'add', title: 'Four ways to add' },
+    {
+      t: 'recipe',
+      title: 'How to build a text',
+      steps: [
+        ['Start with `let mut s = String::new()`.', 'It has to be `mut`, since it will grow.'],
+        ['Add letters with `push`, texts with `push_str`.', 'Both write behind the end.'],
+        ['Mixing in numbers? Use `format!`.', 'It turns every value into text.'],
+        ['Joining a list? Use `words.join(", ")`.', 'It puts the sign only between, not after the last one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'dashes',
@@ -133,7 +276,37 @@ const build: Page = {
         why: 'pop removes the last letter. join("-") would have done the whole thing in one call.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another word, step by step',
+      goal: 'Follow pie until it becomes a whole order.',
+      algo: 'pl-rust-str-build',
+      input: { w: 'pie' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reports', 'Add line after line, and print everything at the end.'],
+        ['Messages', '`format!("{name}, you have {n} points")`'],
+        ['Lists for people', '`join(", ")` makes “tea, milk, rice”.'],
+      ],
+      avoid: [
+        'Don’t use `format!` in a loop to add one letter. It builds a whole new text each time.',
+      ],
+    },
     { t: 'breakit', id: 'plus', title: 'Two texts in quotes', say: 'It should print green tea.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using s after `let t = s + "!"`.', '`borrow of moved value`', '`+` takes the left text. Write `format!("{s}!")` to keep it.'],
+        ['Writing `push("ab")`.', '`mismatched types`: expected `char`', 'One character in `\'…\'` with `push`, a text with `push_str`.'],
+      ],
+      points: [
+        '`push_str` adds in place, `format!` makes a new text.',
+        '`+` uses up its left side.',
+        '`join` puts a sign between the parts.',
+      ],
+    },
     { t: 'arrange', id: 'shout', title: 'Each with a mark', goal: 'shout puts a ! after each word. It prints hi!om!.' },
     {
       t: 'make',
@@ -178,8 +351,35 @@ const apart: Page = {
   title: 'Taking a line apart',
   summary: 'split, trim, then parse, which may fail.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One line, three facts',
+      scene: 'A sheet says “8, x7, 40”. You want the sum. Your eye splits it at the commas, skips the spaces, and stumbles over x7.',
+      before: 'C has `atoi` to make a number of a text. For “abc” it answers 0.',
+      trouble: 'It also answers 0 for “0”. You can’t tell a mistake from a real zero.',
+      idea: 'Three small steps: **split**, **trim**, **parse**. Only the last can fail, and it says so.',
+      like: [
+        ['scissors', 'Cut at each comma', '`split(\',\')`'],
+        ['bin', 'Brush off the spaces', '`trim()`'],
+        ['calculator', 'Read it as a number', '`parse::<i32>()`'],
+      ],
+      terms: [
+        ['Parse', 'To turn text into a value, such as `"40"` into 40.'],
+        ['Separator', 'The sign at which you cut, for example a comma.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-str-apart' },
     { t: 'syntax', id: 'cut', title: 'Cut, clean, read' },
+    {
+      t: 'recipe',
+      title: 'How to read a line',
+      steps: [
+        ['Cut it with `split` at the separator.', 'You get views of the parts, without copying.'],
+        ['Use `split_whitespace` for words.', 'It takes several spaces as one.'],
+        ['Call `trim` on each part.', 'A space or a line end is no digit, and `parse` would refuse it.'],
+        ['Call `parse`, and look at the answer.', 'It’s `Ok` with a number, or `Err` with the reason.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'spaces',
@@ -192,7 +392,37 @@ const apart: Page = {
         why: "split(' ') finds an empty text between the two spaces. For words, split_whitespace is what you want.",
       },
     },
+    {
+      t: 'worked',
+      title: 'Another line, step by step',
+      goal: 'Two numbers and a typing mistake: what does the sum say?',
+      algo: 'pl-rust-str-apart',
+      input: { l: '5, 12, b' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Input for programs', '“3 5 8” becomes three numbers.'],
+        ['Settings', '`name=Asha`: `split_once(\'=\')` gives name and value.'],
+        ['Small data files', 'One line per person, with commas between.'],
+      ],
+      avoid: [
+        'Real CSV files, where a comma can stand inside quotes. Take the `csv` crate.',
+      ],
+    },
     { t: 'breakit', id: 'newline', title: 'One more than you typed', say: 'It should print 43.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Parsing a line as it was read.', '`ParseIntError { kind: InvalidDigit }`', 'The line end is still there. Call `trim` first.'],
+        ['Leaving out the type: `let n = p.parse().unwrap();`', '`type annotations needed`', 'Say what it should be: `p.parse::<i32>()`.'],
+      ],
+      points: [
+        'Split, trim, parse, in this order.',
+        '`split(\' \')` gives empty parts at double spaces, `split_whitespace` doesn’t.',
+        'Only `parse` can fail, and its answer says so.',
+      ],
+    },
     { t: 'arrange', id: 'sum', title: 'Only the numbers', goal: 'sum adds up what is a number, and passes over the rest. It prints 10.' },
     {
       t: 'make',
