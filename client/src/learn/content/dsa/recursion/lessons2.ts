@@ -15,22 +15,6 @@ export const divideConquer: Page = {
       md: 'Sorting a million numbers is hard. Merging two sorted lists is easy: keep taking the smaller front. So split the list in half, sort the halves, and merge. Recursion handles the “sort the halves” part.',
     },
     {
-      t: 'why',
-      problem: 'A lakh of answer sheets must be put in order of roll number.',
-      first: 'Take each sheet and find its place among the sorted ones.',
-      hurts: 'On average you pass half of the sorted pile each time. That is about 250 crore steps.',
-      idea: 'Putting **two sorted piles** together is easy: take the smaller top sheet again and again. So split, let each half be sorted in the same way, and merge.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Divide', md: 'Cut the problem into smaller problems of the same kind.' },
-        { term: 'Conquer', md: 'Solve each part, by recursion.' },
-        { term: 'Combine', md: 'Make one answer from the answers of the parts.' },
-        { term: 'Merge', md: 'Join two sorted lists into one sorted list.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'rec-merge-sort',
       caption: 'Split until one element is left, then merge back up.',
@@ -44,16 +28,6 @@ export const divideConquer: Page = {
       t: 'idea',
       md: '**Divide, solve the parts recursively, combine.**',
       points: ['Two halves + linear combine: O(n log n)', 'One half + O(1) combine: O(log n)', 'Call a repeated half once and reuse its result'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: sort 6 2 9 4',
-      items: [
-        { title: 'Divide', md: '`6 2` and `9 4`, then `6`, `2`, `9`, `4`. One number is already sorted.' },
-        { title: 'Merge the pairs', md: '6 and 2 become `2 6`. 9 and 4 become `4 9`.' },
-        { title: 'Merge the halves', md: 'The tops are 2 and 4: take 2. Then 6 and 4: take 4. Then 6 and 9: take 6. Then 9.' },
-        { title: 'Result', md: '`2 4 6 9`. Each of the 2 levels moved 4 numbers: 4 × log₂ 4 = 8 moves.' },
-      ],
     },
     {
       t: 'viz',
@@ -170,14 +144,6 @@ long long pw(long long x, long long n, long long m) {
         { op: 'Best run, split at the middle', time: 'O(n log n)', note: 'Kadane: O(n)' },
       ],
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'Counting votes', md: 'Each booth counts its own, then districts add up the booths, and states the districts.' },
-        { place: 'Sorting files too big for memory', md: 'Sort pieces that fit, write them to disk, then merge.' },
-        { place: 'Many computers together', md: 'Each machine works on a part, and the partial answers are combined.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['rec-q-dc-steps', 'rec-q-dc-cost', 'rec-q-dc-twice', 'rec-q-dc-inv', 'rec-q-dc-levels'] },
     {
       t: 'deeper',
@@ -213,21 +179,6 @@ export const tailCalls: Page = {
       md: '`return n * fact(n − 1)` must wait for the call, then multiply. What if the multiplication happened before the call? Then nothing would wait, and one frame could do all the work.',
     },
     {
-      t: 'why',
-      problem: 'fact(100000) is a correct recursion, and it crashes. A hundred thousand frames are waiting, each just to do one multiplication.',
-      first: 'Ask for a bigger stack.',
-      hurts: 'It moves the limit and does not remove it. The next input is larger again.',
-      idea: 'Do the multiplication **before** the call and hand the result along. Then no frame has anything left to do, and one frame, or a plain loop, is enough.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Tail call', md: 'A call that is the very last thing a function does.' },
-        { term: 'Pending work', md: 'What is still to be done after the call comes back, such as "times n".' },
-        { term: 'Accumulator', md: 'An extra argument that carries the answer so far.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'rec-tail-fact',
       caption: 'The accumulator carries the answer, so the frame is simply overwritten.',
@@ -241,17 +192,6 @@ export const tailCalls: Page = {
       t: 'idea',
       md: '**A tail call is a loop: overwrite the arguments and jump back to the top.**',
       points: ['`return f(...)` with nothing after it is a tail call', '`n * f(...)` or `f(...) + 1` is not', 'Move the pending work into an accumulator'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: fact(4) with an accumulator',
-      items: [
-        { title: 'Start', md: 'n = 4, acc = 1.' },
-        { title: 'Multiply first, then call', md: 'n = 3, acc = 1 × 4 = 4.' },
-        { title: 'Again', md: 'n = 2, acc = 12. Then n = 1, acc = 24.' },
-        { title: 'Finish', md: 'n is 1, so the answer is acc = 24. Nothing had to come back up.' },
-        { title: 'See the loop', md: 'Only two boxes changed, n and acc. That is a loop with two variables.' },
-      ],
     },
     {
       t: 'code',
@@ -334,14 +274,6 @@ long long fact_loop(int n) {              /* the same, as a loop */
         { op: 'The loop', time: 'O(n)', space: 'O(1)' },
       ],
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'A relay race', md: 'Hand over the baton and you are finished. You do not wait at the track for the end.' },
-        { place: 'A running bill', md: 'The waiter carries the total so far from table to table, and does not add up at the end.' },
-        { place: 'Functional languages', md: 'Scheme has no need for loops, since it promises that tail calls use no extra frames.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['rec-q-tail-which', 'rec-q-tail-lang', 'rec-q-tail-sum', 'rec-q-tail-loop', 'rec-q-tail-python'] },
     {
       t: 'deeper',
@@ -370,23 +302,7 @@ export const memoisation: Page = {
   blocks: [
     {
       t: 'md',
-      md: 'Your little brother asks: "What is 17 × 23?" You work it out: 391. A minute later he asks again. **Do you calculate it a second time?** Your fib function does, crores of times.',
-    },
-    {
-      t: 'why',
-      problem: 'The tree of fib(50) has about 4,000 crore calls. But it asks only 51 different questions, fib(0) to fib(50).',
-      first: 'Let it run, or buy a faster computer.',
-      hurts: 'Even at 10 crore calls a second it takes several minutes. And each further step makes it about 1.6 times slower.',
-      idea: 'Keep a **notebook**. Before working something out, look whether it is there. After working it out, write it down. Each question is then answered once.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Memo', md: 'The notebook: a table from a question to its answer.' },
-        { term: 'Subproblem', md: 'One smaller question that the recursion asks.' },
-        { term: 'Overlapping', md: 'The same subproblem comes up in several places of the tree.' },
-        { term: 'State', md: 'The arguments that fully describe a subproblem.' },
-      ],
+      md: 'The tree of fib(50) has billions of nodes but only 51 different labels. Write each answer down the first time, and every repeat becomes a lookup.',
     },
     {
       t: 'viz',
@@ -402,17 +318,6 @@ export const memoisation: Page = {
       t: 'idea',
       md: '**Same question twice? Answer it once and look it up after that.**',
       points: ['Key the memo by every argument that changes the answer', 'Time = distinct states × work per state', 'Useless when nothing repeats (merge sort)'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: fib(5) with a notebook',
-      items: [
-        { title: 'Go down the left side', md: 'fib(5) asks fib(4), which asks fib(3), which asks fib(2). fib(2) = 1 + 0 = 1. Write it down.' },
-        { title: 'fib(3)', md: '1 + fib(1) = 2. Write it down.' },
-        { title: 'fib(4)', md: 'Needs fib(3) + fib(2). Both are known now: 2 + 1 = 3. No new tree below fib(2).' },
-        { title: 'fib(5)', md: 'fib(4) + fib(3) = 3 + 2 = 5. Look up, add, finished.' },
-        { title: 'Count', md: '9 calls instead of 15. For fib(50): 99 instead of 4,000 crore.' },
-      ],
     },
     {
       t: 'code',
@@ -518,14 +423,6 @@ long long paths(int i, int j) {                 /* moves: right or down */
         { op: 'C(n, k) by Pascal’s rule', time: 'C(n, k) calls → O(n·k)', space: 'O(n·k)' },
       ],
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'Browser cache', md: 'A picture that was loaded once is not fetched again.' },
-        { place: 'Route planning', md: 'The best way from a junction is worked out once and used by every route through it.' },
-        { place: 'When it does not help', md: 'In merge sort no two calls get the same part, so the notebook would never be read.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['rec-q-memo-10', 'rec-q-memo-when', 'rec-q-memo-msort', 'rec-q-memo-states', 'rec-q-memo-key'] },
     {
       t: 'deeper',
@@ -561,23 +458,6 @@ export const toIteration: Page = {
       md: 'A recursive parser handles `[1,[2,[3]]]` beautifully, then crashes on a list nested 100,000 deep. The code is right; the call stack is just too small. Keep the stack yourself.',
     },
     {
-      t: 'why',
-      problem: 'Your recursion is right for every small test. On the last one, nested 1,00,000 deep, it dies with "stack overflow".',
-      first: 'Rewrite everything from scratch as some clever loop.',
-      hurts: 'That is hard, and it is easy to break what already worked.',
-      idea: 'Recursion only needs a **pile of unfinished work**. The computer kept that pile for you in a small place. Keep it yourself, in ordinary memory, where there is room for millions.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Stack', md: 'A pile: the last thing put on is the first one taken off.' },
-        { term: 'Push and pop', md: 'Put on top, take from the top.' },
-        { term: 'Heap memory', md: 'The large part of memory where ordinary lists live.' },
-        { term: 'Prefix notation', md: 'The sign comes first: `+ 2 3` means 2 + 3.' },
-        { term: 'Bottom-up', md: 'Begin with the smallest answer and build up to the one you want.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'rec-explicit-stack',
       caption: 'Read from the right: numbers wait on the stack until an operator uses them.',
@@ -591,16 +471,6 @@ export const toIteration: Page = {
       t: 'idea',
       md: '**Depth set by the input? Use a loop, a bottom-up order, or your own stack.**',
       points: ['Tail call: overwrite the arguments', 'f(m) needs only f(m − 1): loop upward', 'Otherwise: push pending work, pop to return'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: * + 2 3 4, read from the right',
-      items: [
-        { title: '4, then 3, then 2', md: 'Numbers wait on the pile. From the top: 2, 3, 4.' },
-        { title: 'The sign +', md: 'Take the two on top, 2 and 3. Put back 5. The pile is 5, 4.' },
-        { title: 'The sign *', md: 'Take 5 and 4. Put back 20.' },
-        { title: 'The end', md: 'One number is left: 20, which is (2 + 3) × 4. No function called itself.' },
-      ],
     },
     {
       t: 'code',
@@ -699,14 +569,6 @@ long long eval_prefix(char **t, int n, long long *st) {   /* st: room for n valu
         { op: 'Recursion, depth d', time: 'same', space: 'd frames on the call stack' },
         { op: 'Loop or bottom-up', time: 'same', space: 'O(1) or the table' },
         { op: 'Explicit stack', time: 'same', space: 'd entries in heap memory' },
-      ],
-    },
-    {
-      t: 'world',
-      items: [
-        { place: 'Undo', md: 'An editor keeps its own pile of changes. The last one is undone first.' },
-        { place: 'Web crawlers', md: 'Links still to be visited wait in a list, not in a million nested calls.' },
-        { place: 'When recursion is fine', md: 'If the depth is small for sure, as with halving, recursion is shorter and clearer.' },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['rec-q-it-why', 'rec-q-it-limit', 'rec-q-it-bottom-up', 'rec-q-it-eval', 'rec-q-it-stack'] },

@@ -15,23 +15,6 @@ export const binary: Page = {
       md: 'Your computer stores 77 as eight switches: off, on, off, off, on, on, off, on. Each switch is a **bit**. Once you can read that row, a whole family of tricks opens up that are faster than any loop.',
     },
     {
-      t: 'why',
-      problem: 'A machine has to store the number 77 with electricity.',
-      first: 'Use ten different voltages for the digits 0 to 9.',
-      hurts: 'A little noise or heat, and a 7 is read as a 6. Early machines tried ten steps, and it made them complicated.',
-      idea: 'Use only **on and off**. Two states are easy to tell apart, even with noise. Then give each switch its own value, and enough switches make any number.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Bit', md: 'One switch: 0 or 1.' },
-        { term: 'Byte', md: '8 bits. It has 256 different patterns.' },
-        { term: 'Place value', md: 'What a 1 at this place is worth: 1, 2, 4, 8, … from the right.' },
-        { term: 'Signed', md: 'Able to hold negative numbers as well.' },
-        { term: 'Two’s complement', md: 'The way computers write negative numbers.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'bit-place-value',
       caption: 'Take the biggest place that fits, write 1, carry on with what is left.',
@@ -55,17 +38,6 @@ export const binary: Page = {
     {
       t: 'md',
       md: 'Negative numbers use **two’s complement**: in a w-bit int the top bit is worth −2^(w−1). So in a byte, 11111111 is −128 + 127 = −1, and 10000000 is −128. Flipping every bit of x gives −x − 1, which is why “flip, then add 1” negates. One adder works for both signs.',
-    },
-    {
-      t: 'steps',
-      title: 'By hand: 13 and then −13 in a byte',
-      items: [
-        { title: 'Take the biggest place that fits', md: '8 fits into 13, and 5 is left.' },
-        { title: 'Carry on', md: '4 fits, 1 is left. 2 does not fit. 1 fits. So 13 = 1101.' },
-        { title: 'Fill up to 8 bits', md: '0000 1101.' },
-        { title: 'Flip every bit', md: '1111 0010.' },
-        { title: 'Add 1', md: '1111 0011. Check: −128 + 64 + 32 + 16 + 2 + 1 = −13.' },
-      ],
     },
     {
       t: 'code',
@@ -136,14 +108,6 @@ void bits32(int x, char out[33]) {
         { op: 'Read one bit', time: 'O(1)' },
       ],
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'Colours', md: 'Red, green and blue get one byte each, so each runs from 0 to 255.' },
-        { place: 'Counting too far', md: 'A signed 32-bit counter of seconds since 1970 runs out in January 2038 and jumps to a negative time.' },
-        { place: 'Phone storage', md: '64, 128 and 256 GB are powers of two, because places are numbered with bits.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-bin-read', 'bit-q-bin-write', 'bit-q-bin-neg1', 'bit-q-bin-range', 'bit-q-bin-flip'] },
     {
       t: 'deeper',
@@ -179,23 +143,6 @@ export const operators: Page = {
       md: 'Addition passes carries along the row. The bitwise operators never do. Each column of the answer looks only at the bits straight above it, so all 64 columns are worked out at once in a single instruction.',
     },
     {
-      t: 'why',
-      problem: 'You have two rows of yes/no answers from the same 64 people. Who said yes to both questions?',
-      first: 'Loop over the people and compare the two answers.',
-      hurts: 'That is 64 steps, each with a test, for something very simple.',
-      idea: 'Put each row into **one number**. The processor has an operation that compares all 64 columns at the same moment.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Bitwise', md: 'Column by column, with no carry to the neighbour.' },
-        { term: 'AND `&`', md: '1 if both are 1.' },
-        { term: 'OR `|`', md: '1 if at least one is 1.' },
-        { term: 'XOR `^`', md: '1 if exactly one is 1, so if the two differ.' },
-        { term: 'NOT `~`', md: 'Turns every bit over.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'bit-ops',
       caption: 'Line the numbers up and decide each column on its own.',
@@ -209,17 +156,6 @@ export const operators: Page = {
       t: 'idea',
       md: '**AND keeps, OR adds, XOR flips, NOT inverts. No column ever looks at its neighbour.**',
       points: ['x & 0 = 0, x & x = x', 'x | 0 = x, x | x = x', 'x ^ 0 = x, x ^ x = 0, and XOR is its own undo', '~x = −x − 1'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: 12 and 10',
-      items: [
-        { title: 'Write them in line', md: '12 = 1100 and 10 = 1010.' },
-        { title: 'AND', md: 'Only the first column has two 1s: 1000 = 8.' },
-        { title: 'OR', md: 'The first three columns have at least one: 1110 = 14.' },
-        { title: 'XOR', md: 'The second and third column differ: 0110 = 6.' },
-        { title: 'A check', md: 'AND + OR = 8 + 14 = 22 = 12 + 10. That always holds.' },
-      ],
     },
     {
       t: 'viz',
@@ -299,14 +235,6 @@ long long range_and(long long l, long long r) {
         { op: 'XOR of 1 … n', time: 'O(1)', note: 'the pattern n, 1, n + 1, 0' },
       ],
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'Finding your network', md: 'A computer ANDs an IP address with the subnet mask to see if the other one is close by.' },
-        { place: 'File permissions', md: 'Read 4, write 2, run 1. Read OR write is 6, as in `chmod 644`.' },
-        { place: 'Simple encryption', md: 'XOR with a key locks a message. XOR with the same key opens it.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-op-or', 'bit-q-op-xor', 'bit-q-op-not', 'bit-q-op-prec', 'bit-q-op-xor-n'] },
     {
       t: 'deeper',
@@ -338,22 +266,6 @@ export const shifts: Page = {
       md: 'Write a 0 after a decimal number and it is ten times bigger. Do the same in binary and it doubles. Shifting is how you multiply and divide by powers of two, and how you reach bit i at all.',
     },
     {
-      t: 'why',
-      problem: 'A colour is packed into one number: 8 bits of red, 8 of green, 8 of blue. You want only the green part.',
-      first: 'Divide by 256 and take remainders.',
-      hurts: 'It works, but you need the right power for each place, and a loop to make it.',
-      idea: 'Just **slide the row** until the part you want stands at the right end. One place to the left doubles the number, one place to the right halves it.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: '`x << k`', md: 'Slide k places left and fill with zeros. Times 2^k.' },
-        { term: '`x >> k`', md: 'Slide k places right and drop what falls off. Divide by 2^k and round down.' },
-        { term: '`1 << i`', md: 'The number with a single 1, at place i.' },
-        { term: 'Sign bit', md: 'The top bit. In a negative number it is 1.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'bit-shift',
       caption: 'A left shift adds a 0 at the bottom: the number doubles.',
@@ -367,16 +279,6 @@ export const shifts: Page = {
       t: 'idea',
       md: '**x << k = x · 2^k and x >> k = ⌊x / 2^k⌋. `1 << i` is the mask for bit i.**',
       points: ['Shift a 64-bit 1 for big i: 1LL << 40, 1L << 40', 'A right shift of a negative number copies the sign bit', 'Shifting by the width or more is undefined in C and C++'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: shifting 13',
-      items: [
-        { title: 'Start', md: '13 = 1101.' },
-        { title: '13 << 2', md: '110100 = 32 + 16 + 4 = 52, which is 13 · 4.' },
-        { title: '13 >> 1', md: '110 = 6. The last 1 fell off: 13 / 2 is 6.5, rounded down to 6.' },
-        { title: 'Read bit 2 of 13', md: '13 >> 2 = 11, and 11 & 1 = 1. So bit 2 is on.' },
-      ],
     },
     {
       t: 'viz',
@@ -459,15 +361,6 @@ unsigned rotl(unsigned x, int k) {      /* 0 <= k < 32 */
         { op: 'Gray code of i', time: 'O(1)', note: 'i ^ (i >> 1)' },
       ],
     },
-    { t: 'viz', algo: 'bit-rgb', caption: 'In real use: shift, then mask, to read one part of a packed number.' },
-    {
-      t: 'world',
-      items: [
-        { place: 'Colours', md: '`(rgb >> 8) & 255` slides the green part down and cuts off the rest.' },
-        { place: 'Binary search', md: 'The middle is often written `(lo + hi) >> 1`: halve and round down.' },
-        { place: 'Sizes', md: '`1 << 10` is 1,024, one kibibyte, and `1 << 20` is a mebibyte.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-sh-mul', 'bit-q-sh-div', 'bit-q-sh-overflow', 'bit-q-sh-neg', 'bit-q-sh-gray'] },
     {
       t: 'deeper',
@@ -499,23 +392,6 @@ export const masks: Page = {
       md: 'Thirty-two light switches fit in one int. To turn on switch 3 without touching the others you do not loop: you build a number with a single 1 at place 3, a **mask**, and combine it with one operator.',
     },
     {
-      t: 'why',
-      problem: 'A game remembers 32 yes/no settings: sound on, music off, and so on. You want to change one of them.',
-      first: 'Keep 32 separate variables, or an array of 32 booleans.',
-      hurts: 'Now each save, copy and comparison has to handle 32 things.',
-      idea: 'Keep all of them in **one number** and make a stencil with a hole at the place you want. Through that hole, one operator changes that switch and no other.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Mask', md: 'A number whose 1s mark the places you mean.' },
-        { term: 'Set', md: 'Make the bit 1, whatever it was.' },
-        { term: 'Clear', md: 'Make the bit 0.' },
-        { term: 'Toggle', md: 'Turn it over.' },
-        { term: 'Flag', md: 'One bit that stands for a yes or no.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'bit-masks',
       caption: 'Build 1 << i, then OR sets, AND with ~mask clears, XOR toggles, AND tests.',
@@ -529,17 +405,6 @@ export const masks: Page = {
       t: 'idea',
       md: '**OR with a mask sets, AND with its inverse clears, XOR toggles, AND tests.**',
       points: ['(1 << k) − 1: k ones at the bottom', 'x & (x − 1): x without its lowest 1 bit', 'x & −x: only the lowest 1 bit of x', 'x > 0 and x & (x − 1) = 0: x is a power of two'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: x = 10, which is 1010',
-      items: [
-        { title: 'The mask for bit 2', md: '`1 << 2` = 0100.' },
-        { title: 'Set', md: '1010 | 0100 = 1110 = 14. The others did not move.' },
-        { title: 'Test', md: '1110 & 0100 = 0100. Not zero, so the bit is on.' },
-        { title: 'Clear', md: '1110 & 1011 = 1010 = 10. Back at the start.' },
-        { title: 'Wipe the lowest 1', md: '10 & 9 = 1010 & 1001 = 1000 = 8.' },
-      ],
     },
     {
       t: 'viz',
@@ -607,14 +472,6 @@ long long block(long long n, int i, int j) { return (n >> i) & ((1LL << (j - i +
         { op: 'Power of two?', time: 'O(1)', note: 'n & (n − 1)' },
         { op: 'Lowest set bit', time: 'O(1)', note: 'n & −n' },
         { op: 'Read or replace a block of bits', time: 'O(1)', note: 'shift plus a mask' },
-      ],
-    },
-    {
-      t: 'world',
-      items: [
-        { place: 'File permissions', md: '`rwxr-xr--` is nine flags in one small number.' },
-        { place: 'Chess programs', md: 'One 64-bit number says where all white pawns stand, one bit for each square.' },
-        { place: 'Small devices', md: 'One bit in a register switches on one lamp or one motor.' },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-mk-clear', 'bit-q-mk-toggle', 'bit-q-mk-low', 'bit-q-mk-pow2', 'bit-q-mk-block'] },

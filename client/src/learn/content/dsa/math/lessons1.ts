@@ -39,24 +39,6 @@ export const divisibility: Page = {
       md: 'How many numbers between 7 and 23 are divisible by 4? You could test all 17. One division answers it for 7 to 23, and just as fast for 7 to 7 billion.',
     },
     {
-      t: 'why',
-      problem: 'A bus leaves every 4 minutes. How many buses leave between minute 7 and minute 23?',
-      first: 'Go through the minutes one by one and test each.',
-      hurts: 'That is 17 tests here. For a range up to 7 billion it is 7 billion tests, for one small question.',
-      idea: 'Multiples are **evenly spaced**. Up to minute 23 there are 23 ÷ 4 = 5 of them, rounded down. One division counts them all.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Divisible', md: '20 is divisible by 4, since nothing is left over.' },
-        { term: 'Multiple', md: '4, 8, 12, … are the multiples of 4.' },
-        { term: 'Quotient', md: 'How many whole times it fits: 23 = **5** · 4 + 3.' },
-        { term: 'Remainder', md: 'What is left over: the 3 in that line.' },
-        { term: '⌊x⌋', md: 'Round down: ⌊5.75⌋ = 5.' },
-        { term: 'mod', md: 'Take the remainder: 23 mod 4 = 3. In code, `23 % 4`.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'math-div-count',
       caption: 'Count the multiples up to R, then take away the ones below L.',
@@ -65,16 +47,6 @@ export const divisibility: Page = {
     {
       t: 'md',
       md: 'Every integer a splits as `a = q·b + r` with `0 ≤ r < b`. Up to R there are `⌊R/k⌋` multiples of k, so a range [L, R] holds `⌊R/k⌋ − ⌊(L−1)/k⌋`. Careful with negatives: C++, Java, JS and C round `/` toward zero, so `-7 % 3` is `-1` there but `2` in Python. Write `((a % m) + m) % m` to get the usual remainder.',
-    },
-    {
-      t: 'steps',
-      title: 'By hand: multiples of 4 from 7 to 23',
-      items: [
-        { title: 'Up to 23', md: '⌊23 / 4⌋ = 5. They are 4, 8, 12, 16, 20.' },
-        { title: 'Which are too early?', md: 'Those up to 6, because 7 itself still belongs to the range.' },
-        { title: 'Up to 6', md: '⌊6 / 4⌋ = 1. That is the 4.' },
-        { title: 'Take away', md: '5 − 1 = 4: the numbers 8, 12, 16, 20.' },
-      ],
     },
     {
       t: 'idea',
@@ -89,14 +61,6 @@ export const divisibility: Page = {
         { op: 'Count multiples in [L, R]', time: 'O(1)' },
         { op: 'Digits of n, digit sum', time: 'O(log₁₀ n)' },
         { op: 'A huge decimal string mod m', time: 'O(length)' },
-      ],
-    },
-    {
-      t: 'world',
-      items: [
-        { place: 'Clocks', md: '50 hours from now is 2 hours later on the clock, because 50 mod 24 = 2.' },
-        { place: 'Pages', md: '95 results with 10 on each page need 9 full pages and one more for the remainder.' },
-        { place: 'Check digits', md: 'Card numbers carry a last digit chosen so that a certain sum is divisible by 10. A typing mistake shows at once.' },
       ],
     },
     {
@@ -130,23 +94,6 @@ export const gcdLcm: Page = {
       md: 'Tiles of size 1071 by 462: what is the largest square that fits both sides exactly? Listing divisors is slow. A 2,300-year-old trick needs three divisions.',
     },
     {
-      t: 'why',
-      problem: 'A floor of 1071 by 462 cm has to be covered with equal square tiles, without cutting any. How large can a tile be?',
-      first: 'Try each size from 462 downwards until one divides both sides.',
-      hurts: 'Here it takes 442 tries. With sides of 18 digits you would never finish.',
-      idea: 'Lay the largest squares you can, 462 by 462. A strip is left over. A tile that fits the whole floor also fits **that strip**, so the problem has become smaller.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Divisor', md: 'A number that divides another without a remainder.' },
-        { term: 'GCD', md: 'The greatest common divisor: the largest number that divides both.' },
-        { term: 'LCM', md: 'The least common multiple: the smallest number that both divide.' },
-        { term: 'Coprime', md: 'Two numbers whose GCD is 1, such as 8 and 15.' },
-      ],
-    },
-    { t: 'viz', algo: 'math-gcd-tiles', caption: 'Each strip that is left is a smaller floor with the same answer.' },
-    {
       t: 'viz',
       algo: 'math-gcd-euclid',
       caption: 'Replace (a, b) by (b, a mod b) until b is 0.',
@@ -157,16 +104,6 @@ export const gcdLcm: Page = {
       md: 'Any number dividing a and b also divides `a mod b = a − q·b`, and back again. So `gcd(a, b) = gcd(b, a mod b)`, and `gcd(a, 0) = a`. The remainder at least halves every two steps, so Euclid takes O(log min(a, b)) steps. The LCM follows: `lcm(a, b) = a / gcd(a, b) × b`. Divide first, or the product can overflow.',
     },
     {
-      t: 'steps',
-      title: 'By hand: gcd(1071, 462)',
-      items: [
-        { title: '1071 mod 462', md: 'Two squares fit, and 147 is left. The pair is now (462, 147).' },
-        { title: '462 mod 147', md: '3 · 147 = 441, and 21 is left. The pair is (147, 21).' },
-        { title: '147 mod 21', md: '7 · 21 = 147, and 0 is left. The pair is (21, 0).' },
-        { title: 'Read the answer', md: 'The tile is 21 cm. Check: 1071 = 51 · 21 and 462 = 22 · 21.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**gcd(a, b) = gcd(b, a mod b): the pair shrinks fast and the answer never changes.**',
       points: ['Stop when b = 0; the answer is a', 'lcm = a / gcd × b, dividing first', 'gcd of many numbers: fold it, gcd(gcd(a, b), c)'],
@@ -174,15 +111,6 @@ export const gcdLcm: Page = {
     euclidCode,
     lcmCode,
     blockOf(oldGcd, 'complexity', 'GCD and LCM'),
-    {
-      t: 'world',
-      items: [
-        { place: 'Making fractions simple', md: '462/1071 becomes 22/51 when both are divided by the GCD.' },
-        { place: 'Two bells', md: 'One rings every 12 minutes, one every 18. They ring together every LCM = 36 minutes.' },
-        { place: 'Screen sizes', md: '1920 × 1080 is called 16:9, because the GCD is 120.' },
-        { place: 'Secure websites', md: 'Making RSA keys needs numbers that are coprime, and this method tests it.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['math-q-gcd-trace', 'math-q-gcd-lcm', 'math-q-gcd-overflow', 'math-q-gcd-worst', 'math-q-gcd-identities', 'math-q-gcd-fold', 'math-q-gcd-binary-order', 'math-q-gcd-steps'] },
     fold('Euclid’s algorithm, in full: proofs, identities and binary GCD', oldGcd, [euclidCode, lcmCode, blockOf(oldGcd, 'complexity', 'GCD and LCM')]),
   ],
@@ -204,22 +132,6 @@ export const primes: Page = {
       md: 'Is 97 prime? You only need to try divisors up to 9. Which numbers up to a million are prime? Testing each would be slow; crossing out multiples finds them all at once.',
     },
     {
-      t: 'why',
-      problem: 'You need all prime numbers up to ten lakh, for many questions that will follow.',
-      first: 'Take each number and test whether something divides it.',
-      hurts: 'Even when you stop at the square root, that is up to 1,000 divisions for each of ten lakh numbers.',
-      idea: `Turn it around. Don't ask each number who divides it. Let **each prime cross out its multiples**. What nobody crosses out is prime.`,
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Prime', md: 'A number above 1 that only 1 and itself divide: 2, 3, 5, 7, …' },
-        { term: 'Composite', md: 'A number that splits into smaller ones: 12 = 3 · 4.' },
-        { term: '√n', md: 'The square root: the number that times itself gives n. √100 = 10.' },
-        { term: 'Sieve', md: 'A net that lets composites fall through and keeps the primes.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'math-sieve-eratosthenes',
       caption: 'Each prime crosses out its multiples, starting from its square.',
@@ -230,31 +142,12 @@ export const primes: Page = {
       md: 'If n = a·b with a ≤ b, then a ≤ √n. So **trial division** tries d = 2, 3, … while `d·d ≤ n`: O(√n). For many numbers, the **sieve** starts with all of 2…n marked prime. Each number still marked when we reach it is prime, and it crosses out p², p² + p, …; smaller multiples were crossed by a smaller prime. Total work: O(n log log n), almost linear.',
     },
     {
-      t: 'steps',
-      title: 'By hand: all primes up to 30',
-      items: [
-        { title: '2 is prime', md: 'Cross out 4, 6, 8, …, 30.' },
-        { title: '3 is prime', md: 'Start at 9, since 6 has gone already: 9, 15, 21, 27.' },
-        { title: '5 is prime', md: 'Start at 25. That is the only new one.' },
-        { title: '7 · 7 = 49', md: 'It is above 30, so stop crossing out.' },
-        { title: 'What is left', md: '2, 3, 5, 7, 11, 13, 17, 19, 23, 29: ten primes, and not one division.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**A composite n has a prime factor ≤ √n.**',
       points: ['One number: trial division, O(√n)', 'All numbers up to n: the sieve, O(n log log n)', '1 is not prime; 2 is the only even prime'],
     },
     trialCode,
     sieveCode,
-    {
-      t: 'world',
-      items: [
-        { place: 'The lock in the browser', md: 'RSA keys are built from two huge primes. Multiplying them is easy, splitting the result is not.' },
-        { place: 'Hash tables', md: 'Table sizes are often prime, so that patterns in the keys spread out better.' },
-        { place: 'Cicadas', md: 'Some of these insects come out every 13 or 17 years. One idea is that primes rarely meet the cycles of their enemies.' },
-      ],
-    },
     {
       t: 'check',
       title: 'Check yourself',
@@ -285,22 +178,6 @@ export const divisorFunctions: Page = {
       md: 'You must factorise a million numbers, each below a million. Trial division costs up to 1,000 steps each. One extra table makes each factorisation take about 20.',
     },
     {
-      t: 'why',
-      problem: 'You must split a million numbers into primes, one after the other.',
-      first: 'For each number, try 2, 3, 5 and so on until it is split.',
-      hurts: 'Up to 1,000 tries for each number is about 100 crore steps, and you find the same small primes again and again.',
-      idea: 'The sieve already knows who crossed out each number. **Write that name down.** Then splitting a number is only reading: take its smallest prime, divide, and look again.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Prime factorisation', md: 'A number written as primes multiplied: 60 = 2 · 2 · 3 · 5.' },
-        { term: 'spf[x]', md: 'The smallest prime factor of x. spf[60] = 2 and spf[15] = 3.' },
-        { term: 'Exponent', md: 'How often a prime occurs: 60 = 2² · 3 · 5, so 2 has exponent 2.' },
-        { term: 'φ(n)', md: 'How many numbers from 1 to n share no factor with n.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'math-sieve-spf',
       caption: 'Build spf[] once, then factorise by jumping x → x / spf[x].',
@@ -311,30 +188,12 @@ export const divisorFunctions: Page = {
       md: 'Run the sieve, but let each prime write itself into the empty cells it reaches: `spf[x]` is then the **smallest prime factor** of x. To factorise x, output `spf[x]` and jump to `x / spf[x]`. x at least halves each time, so it takes O(log x) steps. From `n = p₁^e₁ · … · pₖ^eₖ` you get the number of divisors `(e₁+1)…(eₖ+1)` and Euler’s φ.',
     },
     {
-      t: 'steps',
-      title: 'By hand: everything about 60',
-      items: [
-        { title: 'Jump', md: 'spf[60] = 2, go to 30. spf[30] = 2, go to 15. spf[15] = 3, go to 5. spf[5] = 5, go to 1.' },
-        { title: 'Factorisation', md: '60 = 2² · 3¹ · 5¹, after 4 jumps.' },
-        { title: 'Number of divisors', md: 'Take 2 zero, one or two times; 3 none or once; 5 none or once: 3 · 2 · 2 = 12.' },
-        { title: 'Euler’s φ', md: '60 · ½ · ⅔ · ⅘ = 16 numbers up to 60 share no factor with it.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**Build spf[] once in O(n log log n); then every factorisation is O(log x).**',
       points: ['d(n) = product of (exponent + 1)', 'φ(n) = n · product of (1 − 1/p)', 'Divisors come in pairs d and n/d, so list them up to √n'],
     },
     spfCode,
     blockOf(oldDivisor, 'complexity', 'Divisor functions at a glance'),
-    {
-      t: 'world',
-      items: [
-        { place: 'Arranging chairs', md: '60 chairs can stand in equal rows in 12 ways, one for each divisor.' },
-        { place: 'Why an hour has 60 minutes', md: '60 has many divisors, so halves, thirds, quarters and fifths all come out whole.' },
-        { place: 'Cryptography', md: 'RSA uses φ(n) to make the secret key from the public one.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['math-q-sieve-spf-array', 'math-q-phi-dcount', 'math-q-phi-totient', 'math-q-phi-sigma', 'math-q-phi-three-divisors', 'math-q-phi-maxdiv', 'math-q-sieve-linear-pair'] },
     fold('Divisor counts, sums and Euler’s φ, in full', oldDivisor, [blockOf(oldDivisor, 'complexity', 'Divisor functions at a glance')]),
     {
@@ -360,23 +219,6 @@ export const modularArithmetic: Page = {
       md: 'The number of paths in a large grid has hundreds of digits, so problems ask for it “mod 10⁹ + 7”. You cannot compute the huge number first. You take the remainder at every step, and that is allowed.',
     },
     {
-      t: 'why',
-      problem: 'The number of paths through a large grid has hundreds of digits. The problem asks only for the remainder after dividing by 10⁹ + 7.',
-      first: 'Compute the whole number, and take the remainder at the end.',
-      hurts: 'It does not fit in 64 bits. It overflows, and the remainder of a broken number is worthless.',
-      idea: 'A clock never shows hour 1,000. It turns back to the start each time, and still shows the right hour. So take the remainder **at every step**.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Modulus', md: 'The number you divide by, m. For a clock it is 12 or 24.' },
-        { term: 'a ≡ b (mod m)', md: 'a and b leave the same remainder: 17 ≡ 5 (mod 12).' },
-        { term: '10⁹ + 7', md: 'A prime that is popular in problems. Two remainders below it multiply safely in 64 bits.' },
-        { term: 'Overflow', md: 'A result too large for its box in memory. It comes out wrong, often with no warning.' },
-      ],
-    },
-    { t: 'viz', algo: 'math-mod-week', caption: 'Whole weeks change nothing; only the remainder moves you.' },
-    {
       t: 'viz',
       algo: 'math-mod-fermat',
       caption: 'Multiplying 1…6 by 3 mod 7 only reshuffles them. That is Fermat’s little theorem.',
@@ -387,30 +229,12 @@ export const modularArithmetic: Page = {
       md: 'Adding, subtracting and multiplying all respect remainders: `(a·b) mod m = ((a mod m)·(b mod m)) mod m`. So reduce after every operation. Two traps: after subtracting, add m before taking mod, so the result is never negative; and multiply in 64 bits, since two numbers below 10⁹ + 7 give a product near 10¹⁸. Division is different: you need an inverse (lesson 7).',
     },
     {
-      t: 'steps',
-      title: 'By hand: 48 · 37 mod 7, in two ways',
-      items: [
-        { title: 'The long way', md: '48 · 37 = 1776. Then 1776 = 253 · 7 + 5, so the answer is 5.' },
-        { title: 'Reduce first', md: '48 mod 7 = 6 and 37 mod 7 = 2.' },
-        { title: 'Multiply the small ones', md: '6 · 2 = 12, and 12 mod 7 = 5. The same answer, with small numbers.' },
-        { title: 'Subtracting: 2 − 6', md: 'That is −4. Add 7 and get 3, a proper remainder.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**Add, subtract, multiply: reduce at every step. Never divide directly.**',
       points: ['(a − b + m) % m keeps it non-negative', 'Multiply in 64-bit (long long, long, BigInt)', 'Fermat: aᵖ⁻¹ ≡ 1 (mod p) when p is prime and p ∤ a'],
     },
     safeCode,
     blockOf(oldModular, 'complexity', 'Costs of modular operations'),
-    {
-      t: 'world',
-      items: [
-        { place: 'Days of the week', md: '100 days after a Thursday: 100 mod 7 = 2, so it is a Saturday.' },
-        { place: 'Hash tables', md: 'A huge hash becomes a place in the table by `hash % size`.' },
-        { place: 'Turn by turn', md: '`(player + 1) % 4` moves on to the next of four players, and from the last to the first.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['math-q-mod-neg', 'math-q-mod-overflow', 'math-q-mod-cancel', 'math-q-mod-last-digit', 'math-q-mod-fermat', 'math-q-mod-why-prime', 'math-q-mod-carmichael', 'math-q-mod-fill-norm'] },
     fold('Modular arithmetic in full: overflow, 10⁹ + 7, Fermat and Euler', oldModular, [safeCode, blockOf(oldModular, 'complexity', 'Costs of modular operations')]),
   ],
@@ -428,22 +252,7 @@ export const fastPower: Page = {
   blocks: [
     {
       t: 'md',
-      md: 'Compute 3¹⁰¹⁸ mod 10⁹ + 7. Multiplying by 3 a quintillion times would take decades. Squaring does it in about 60 steps.',
-    },
-    {
-      t: 'why',
-      problem: 'You need 3 to the power 10¹⁸, as a remainder.',
-      first: 'Multiply by 3 again and again.',
-      hurts: 'At a hundred crore multiplications each second, it takes more than 30 years.',
-      idea: 'From 3⁸ you get 3¹⁶ with **one** multiplication: square it. Each squaring doubles the exponent, so 60 squarings reach beyond 10¹⁸.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Base and exponent', md: 'In 3¹³ the base is 3 and the exponent is 13.' },
-        { term: 'Squaring', md: 'Multiplying a number by itself: (a⁴)² = a⁸.' },
-        { term: 'Binary', md: 'A number as a sum of 1, 2, 4, 8, …: 13 = 8 + 4 + 1.' },
-      ],
+      md: 'Compute 3¹⁰¹⁸ mod 10⁹ + 7. Multiplying by 3 a quintillion times would take centuries. Squaring does it in about 60 steps.',
     },
     {
       t: 'viz',
@@ -456,30 +265,12 @@ export const fastPower: Page = {
       md: 'Write b in binary: 13 = 8 + 4 + 1, so a¹³ = a⁸ · a⁴ · a¹. Keep `base` = a, a², a⁴, a⁸, … by squaring each round. When the current bit of b is 1, multiply `base` into the result. A b of 60 bits takes 60 rounds: O(log b). The same loop works for anything you can multiply, such as matrices, which gives the n-th Fibonacci number in O(log n).',
     },
     {
-      t: 'steps',
-      title: 'By hand: 3¹³',
-      items: [
-        { title: 'Split the exponent', md: '13 = 8 + 4 + 1, so 3¹³ = 3⁸ · 3⁴ · 3¹.' },
-        { title: 'Square', md: '3¹ = 3, 3² = 9, 3⁴ = 81, 3⁸ = 6561. Three squarings.' },
-        { title: 'Multiply the ones you need', md: '3 · 81 = 243, and 243 · 6561 = 15,94,323.' },
-        { title: 'Compare', md: '5 multiplications instead of 12. For 10¹⁸, fewer than 120.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**aᵇ = product of a^(2^i) over the 1 bits of b.**',
       points: ['Square the base every round, shift b right', 'Multiply into the result only on a 1 bit', 'Works for any associative multiply: matrices too'],
     },
     powCode,
     blockOf(oldFastPower, 'complexity', 'Fast power at a glance'),
-    {
-      t: 'world',
-      items: [
-        { place: 'Every https page', md: 'Setting up a secure connection often raises numbers of hundreds of digits to huge powers.' },
-        { place: 'Growth', md: 'Money at 1% a month for 120 months is 1.01¹²⁰, found with a handful of squarings.' },
-        { place: 'Folding paper', md: 'Each fold doubles the layers: 10 folds give 1,024. That is the strength of doubling.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['math-q-pow-rounds', 'math-q-pow-trace', 'math-q-pow-matrix', 'math-q-pow-order', 'math-q-pow-euler-trap', 'math-q-pow-tower', 'math-q-pow-doubling', 'math-q-pow-match'] },
     fold('Fast power in full: recursion, matrices and fast doubling', oldFastPower, [powCode, blockOf(oldFastPower, 'complexity', 'Fast power at a glance')]),
   ],
@@ -501,22 +292,6 @@ export const modularInverse: Page = {
       md: 'An answer is P / Q, printed “mod 10⁹ + 7”. You cannot divide remainders: (P mod m) / (Q mod m) is usually not even a whole number. Instead you multiply by Q’s inverse.',
     },
     {
-      t: 'why',
-      problem: 'An answer is 10 / 2, but you hold only remainders mod 7.',
-      first: 'Divide the remainders: 10 mod 7 is 3, so 3 / 2.',
-      hurts: 'That gives 1.5, and there is no remainder 1.5. The true answer is 5.',
-      idea: 'Dividing by 2 means multiplying by a half. So find the number that **behaves like a half** mod 7. It is 4, because 2 · 4 = 8 ≡ 1. And 3 · 4 = 12 ≡ 5 is right.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Inverse', md: 'The partner that multiplies with a to give 1. Mod 7, the inverse of 2 is 4.' },
-        { term: 'a⁻¹', md: 'How the inverse of a is written.' },
-        { term: 'Coprime', md: 'Sharing no factor above 1. Only then is there an inverse.' },
-        { term: 'P · Q⁻¹', md: 'What a problem means by "print P/Q modulo m".' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'math-inv-ext-euclid',
       caption: 'Extended Euclid keeps rows r ≡ t·a; when r reaches 1, t is the inverse.',
@@ -527,16 +302,6 @@ export const modularInverse: Page = {
       md: 'The **inverse** of a mod m is the x with `a·x ≡ 1 (mod m)`. It exists exactly when `gcd(a, m) = 1`. When m is prime, Fermat gives it directly: `x = a^(m−2) mod m`, one fast power. For any m, extended Euclid finds x and y with `a·x + m·y = 1`, so `a·x ≡ 1`. Then `P / Q` becomes `P · Q⁻¹ mod m`.',
     },
     {
-      t: 'steps',
-      title: 'By hand: the inverse of 3 mod 11',
-      items: [
-        { title: 'Search', md: '3 · 1 = 3, 3 · 2 = 6, 3 · 3 = 9, 3 · 4 = 12 ≡ 1. So it is 4.' },
-        { title: 'With Fermat', md: '3⁹ = 19683, and 19683 = 1789 · 11 + 4. Again 4, and fast for a huge prime.' },
-        { title: 'Use it: 27 / 3', md: '27 mod 11 = 5, and 5 · 4 = 20 ≡ 9. Correct, 27 / 3 = 9.' },
-        { title: 'When there is none', md: '2 mod 6: its multiples leave 2, 4 or 0, never 1. They share the factor 2.' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**Divide by Q under a modulus by multiplying by Q⁻¹, which exists only when gcd(Q, m) = 1.**',
       points: ['m prime: Q⁻¹ = Q^(m−2) mod m', 'Any m: extended Euclid, a·x + m·y = 1', 'Every inverse from 1 to n in O(n) with one table'],
@@ -544,14 +309,6 @@ export const modularInverse: Page = {
     fermatInvCode,
     extInvCode,
     blockOf(oldInverse, 'complexity', 'Inverses at a glance'),
-    {
-      t: 'world',
-      items: [
-        { place: 'Undoing a secret code', md: 'If the lock multiplies by 3 mod 11, the key multiplies by 4.' },
-        { place: 'Counting problems', md: 'nCr divides by factorials, so each such answer mod a prime needs inverses.' },
-        { place: 'QR codes', md: 'Repairing a scratched code solves equations in a small number system, with division done by inverses.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['math-q-inv-exists', 'math-q-inv-compute', 'math-q-inv-wrong-div', 'math-q-inv-fermat', 'math-q-inv-composite', 'math-q-inv-table', 'math-q-inv-fill', 'math-q-inv-match'] },
     fold('Inverses in full: three methods, batches and factorial tables', oldInverse, [fermatInvCode, extInvCode, blockOf(oldInverse, 'complexity', 'Inverses at a glance')]),
     fold('Extended Euclid and equations ax + by = c', extendedEuclid),

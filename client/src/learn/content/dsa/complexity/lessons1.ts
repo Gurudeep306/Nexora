@@ -30,23 +30,6 @@ export const whyMeasure: Page = {
       md: 'Riya’s program takes 2 seconds and Arjun’s takes 5. Is Riya’s algorithm better? Not necessarily: Arjun used an old phone, Python and a bigger input. We need a measure that ignores the machine.',
     },
     {
-      t: 'why',
-      title: 'Why this chapter exists',
-      problem: 'A bus company must find a passenger by ticket number. Riya and Arjun each write a program. Someone has to say which one to use when a hundred passengers become ten lakh.',
-      first: 'Run both and hold a stopwatch.',
-      hurts: 'The stopwatch measures the laptop, the language and what else was running. Next year on a new machine the times change, and they say nothing about ten lakh passengers.',
-      idea: 'Count the **steps** the method takes, not the seconds. Then ask how that count grows when the input grows. This belongs to the algorithm alone.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Input size, n', md: 'How much data there is: the length of a list, the number of passengers.' },
-        { term: 'Basic step', md: 'One small action: read a value, add, compare, store. We charge 1 for each.' },
-        { term: 'Step count', md: 'The total number of basic steps for an input of size n, written as a formula in n.' },
-        { term: 'Running time', md: 'In this course: the step count, and above all the way it grows.' },
-      ],
-    },
-    {
       t: 'viz',
       algo: 'cx-count-ops',
       caption: 'Every basic operation adds 1 to the meter. Watch where the total lands.',
@@ -60,17 +43,6 @@ export const whyMeasure: Page = {
       t: 'idea',
       md: '**Judge an algorithm by how its step count grows with the input size n**, not by seconds.',
       points: ['Each basic operation costs 1 step', 'n is the size of the input: a length, a number of digits, rows × columns', 'Double n and see what the count does'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: count the steps for the bill 40, 25, 60',
-      items: [
-        { title: 'Before the loop', md: '`s = 0` is 1 step.' },
-        { title: 'Each item', md: 'Move to the next item, read its price, add it. That is 3 steps, for 3 items: 9 steps.' },
-        { title: 'After the loop', md: 'One last look finds nothing left, and the total 125 is handed back: 2 steps.' },
-        { title: 'The total', md: '1 + 9 + 2 = 12 steps, which is 3·3 + 3.' },
-        { title: 'For any n', md: 'The loop part grows with the bill and the rest does not: **3n + 3**. A bill of 1,000 items takes 3,003 steps on every machine.' },
-      ],
     },
     {
       t: 'code',
@@ -112,14 +84,6 @@ export const whyMeasure: Page = {
       kind: 'interview',
       md: 'After every solution you will be asked for its time and space. Name the variable: “O(n) time, where n is the length of the array.”',
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'Choosing a library', md: 'Its documentation states the growth of each operation, not the seconds.' },
-        { place: 'Planning for a sale day', md: 'If the work grows with the square of the orders, ten times the orders means a hundred times the work.' },
-        { place: 'Interviews', md: 'The question after every solution is: "What is its time and space?"' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['cx-q-why-not-time', 'cx-q-count-test', 'cx-q-fill-count', 'cx-q-input-size', 'cx-q-two-sizes'] },
     fold('Counting in detail: what n is, and the four-step recipe', oldWhy),
     fold('The RAM model: what really costs one step', ramModel),
@@ -137,24 +101,6 @@ export const growthClasses: Page = {
     {
       t: 'md',
       md: 'Six programs do the same job. At n = 8 they all finish at once. At n = 64 one still needs a single step, and another would run for over 5,000 years. Which is which?',
-    },
-    {
-      t: 'why',
-      problem: 'Your program is instant with 8 users in testing. On launch day there are a million. Will it be a little slower, or will it never finish?',
-      first: 'Assume twice the users means twice the time.',
-      hurts: 'That holds for some methods only. With others, twice the users costs four times the work. With the worst ones, a single extra user doubles it.',
-      idea: 'Methods fall into a few families by how they grow. Know the family, and you can tell what happens at a million without running anything.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Growth', md: 'How the step count changes when n gets bigger.' },
-        { term: 'Constant, O(1)', md: 'The same work for any n, like reading the first page of a book.' },
-        { term: 'Logarithmic, O(log n)', md: 'One more step each time n doubles, like opening a dictionary in the middle again and again.' },
-        { term: 'Linear, O(n)', md: 'Twice the data, twice the work: reading every page.' },
-        { term: 'Quadratic, O(n²)', md: 'Everyone with everyone: each guest shakes hands with every other guest.' },
-        { term: 'Exponential, O(2ⁿ)', md: 'One more item doubles the work: trying every on/off setting of n switches.' },
-      ],
     },
     {
       t: 'viz',
@@ -183,17 +129,6 @@ export const growthClasses: Page = {
       t: 'idea',
       md: '**How fast the count grows decides what is possible.** A faster computer only multiplies by a constant.',
       points: ['O(n log n) handles a million items in a blink', 'O(n²) is fine up to a few thousand', 'O(2ⁿ) stops being usable near n = 30'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: a party grows from 8 guests to 16',
-      items: [
-        { title: 'Open the door once', md: '1 step before, 1 step after. That is O(1).' },
-        { title: 'Find a name in a sorted list by halving', md: '3 halvings for 8 names, 4 for 16. O(log n) adds one.' },
-        { title: 'Greet every guest', md: '8, then 16. O(n) doubles.' },
-        { title: 'Everyone shakes hands', md: '8·7/2 = 28 handshakes, then 16·15/2 = 120. O(n²) grows about four times.' },
-        { title: 'Try every possible group photo', md: '2⁸ = 256 groups, then 2¹⁶ = 65,536. O(2ⁿ) is squared.' },
-      ],
     },
     {
       t: 'code',
@@ -243,15 +178,6 @@ for (int i = 0; i < n; i++)
 for (int mask = 0; mask < (1 << n); mask++) steps++;   // O(2ⁿ)`,
       },
     },
-    {
-      t: 'world',
-      items: [
-        { place: 'A key in a hash table', md: 'About constant: the size of the table hardly matters.' },
-        { place: 'A database index', md: 'Logarithmic: a few steps reach one row among crores.' },
-        { place: 'Comparing every photo with every other', md: 'Quadratic: fine for an album, hopeless for a whole site.' },
-        { place: 'Trying every password', md: 'Exponential in the length. This is why longer passwords are safer.' },
-      ],
-    },
     { t: 'check', title: 'Check yourself', ids: ['cx-q-ladder', 'cx-q-double-speed', 'cx-q-ops-estimate', 'cx-q-hp-double', 'cx-q-sqrt-why'] },
     fold('The full ladder, with the table of growth rates', oldGrowth),
     fold('When nothing fast is known: exponential time and NP', hardProblems),
@@ -269,23 +195,6 @@ export const bigO: Page = {
     {
       t: 'md',
       md: 'Is $3n + 5$ “about n”? Your instinct says yes. Big-O turns that instinct into a promise you can check: from some point on, $3n + 5$ never goes above $4n$.',
-    },
-    {
-      t: 'why',
-      problem: 'One method takes 3n + 5 steps, another 2n + 90. A third takes n² / 100. Which is best for large inputs? Exact formulas hide the answer in details.',
-      first: 'Keep every number in the formula and compare them in full.',
-      hurts: 'The 5, the 90 and even the 3 depend on what you chose to call one step. Count a little differently and they change. The arguing never ends.',
-      idea: 'Keep only what decides for large n: the fastest-growing term, without its constant. Then state it as a promise: "from some size on, it never costs more than this."',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Term', md: 'One piece of a sum. In 3n² + 100n + 7 the terms are 3n², 100n and 7.' },
-        { term: 'Constant factor', md: 'A fixed multiplier, such as the 3 in 3n².' },
-        { term: 'Ceiling, O', md: '"It grows no faster than this."' },
-        { term: 'Floor, Ω', md: '"It grows at least this fast."' },
-        { term: 'Both, Θ', md: '"It grows just like this." O and Ω together.' },
-      ],
     },
     {
       t: 'viz',
@@ -311,17 +220,6 @@ export const bigO: Page = {
       md: 'To simplify, **keep the fastest-growing term and drop its constant**: $3n^2 + 100n + 7 = \\Theta(n^2)$. Log bases do not matter either: $\\log_2 n$ and $\\log_{10} n$ differ only by a constant factor.',
     },
     {
-      t: 'steps',
-      title: 'By hand: is 3n + 5 really O(n)?',
-      items: [
-        { title: 'Pick a ceiling', md: 'Try 4n. The multiplier 4 is our choice; a little above 3 leaves room for the 5.' },
-        { title: 'Test small n', md: 'n = 1: 8 against 4. The ceiling is broken. n = 4: 17 against 16. Still broken.' },
-        { title: 'Find the turning point', md: 'n = 5: 20 against 20. It holds.' },
-        { title: 'Go on', md: 'n = 6: 23 against 24. Each further n adds 3 on the left and 4 on the right, so it holds for ever.' },
-        { title: 'Say it', md: 'With c = 4 and n₀ = 5 the promise is kept. So 3n + 5 = O(n).' },
-      ],
-    },
-    {
       t: 'idea',
       md: '**O is a ceiling, Ω a floor, Θ both.** Simplify by keeping the biggest term without its constant.',
       points: ['A bound only has to hold from some n₀ on', 'Quote the tight bound: O(n) is also O(n²), but that tells nobody anything'],
@@ -330,14 +228,6 @@ export const bigO: Page = {
       t: 'callout',
       kind: 'pitfall',
       md: 'Exponent bases do matter: $3^n$ is not $O(2^n)$, because $3^n / 2^n = 1.5^n$ grows without limit.',
-    },
-    {
-      t: 'world',
-      items: [
-        { place: 'Taxi fares', md: '₹50 to start plus ₹20 a kilometre. On a long trip only the ₹20 a kilometre matters.' },
-        { place: 'Library documentation', md: '"Sorting takes O(n log n) comparisons" is this promise in writing.' },
-        { place: 'Comparing two designs', md: 'Different families: take the better one. Same family: now the constants matter, so measure.' },
-      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['cx-q-bigo-def', 'cx-q-bigo-c', 'cx-q-simplify', 'cx-q-theta', 'cx-q-match-notation', 'cx-q-exp-base'] },
     fold('Big-O, Ω and Θ in full, with the simplification rules', oldBigO),
@@ -357,21 +247,6 @@ export const loops: Page = {
     {
       t: 'md',
       md: 'One loop counts 1, 2, 3, … up to a billion. Another doubles: 1, 2, 4, 8, … up to a billion. The first runs a billion times. Guess how many times the second one runs.',
-    },
-    {
-      t: 'why',
-      problem: 'You have written a program with three loops. Some stand one after another, some sit inside each other, and one halves its counter. How many steps is that?',
-      first: 'Count the loops: "three loops, so n³".',
-      hurts: 'Loops in a row do not multiply, and a loop that halves is nearly free. Counting loops gives wrong answers in both directions.',
-      idea: 'Ask one question instead: **how many times does the innermost line run?** In a row, add. Inside each other, multiply. Halving, take the logarithm.',
-    },
-    {
-      t: 'terms',
-      items: [
-        { term: 'Nested loops', md: 'One loop inside another. The inner one starts again for every pass of the outer one.' },
-        { term: 'log₂ n', md: 'How many times you can halve n before you reach 1. For 1,000 it is just under 10.' },
-        { term: 'Hidden loop', md: 'A single line that loops inside, such as `x in list` or copying a string.' },
-      ],
     },
     {
       t: 'viz',
@@ -403,17 +278,6 @@ export const loops: Page = {
       t: 'idea',
       md: '**Count how often the innermost line runs.**',
       points: ['Loops in a row add; loops inside loops multiply', 'A counter that is multiplied or divided gives log n', 'Watch for hidden loops: `in` on a list, `substr`, copying'],
-    },
-    {
-      t: 'steps',
-      title: 'By hand: fold a strip of 16 stamps',
-      items: [
-        { title: 'Count them one by one', md: '16 looks. For n stamps, n looks: O(n).' },
-        { title: 'Fold it in half until one is left', md: '16 → 8 → 4 → 2 → 1. Four folds, because 2⁴ = 16: O(log n).' },
-        { title: 'Compare each stamp with each stamp', md: 'For each of 16, look at 16: 256 looks, O(n²).' },
-        { title: 'Do the folding, then the counting', md: '4 + 16 = 20 looks. The bigger part decides: O(n).' },
-        { title: 'Fold once for every stamp', md: '16 × 4 = 64 looks: O(n log n).' },
-      ],
     },
     {
       t: 'code',
@@ -458,14 +322,6 @@ export const loops: Page = {
     return steps;
 }`,
       },
-    },
-    {
-      t: 'world',
-      items: [
-        { place: 'A knockout tournament', md: '64 teams need only 6 rounds, because half go home each time.' },
-        { place: 'A timetable check', md: 'Every class against every class: a loop in a loop.' },
-        { place: 'Code review', md: 'An innocent `in list` inside a loop is a common reason for a slow page.' },
-      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['cx-q-seq-loops', 'cx-q-nested-count', 'cx-q-triangle-count', 'cx-q-log-values', 'cx-q-log-nested', 'cx-q-hidden-in'] },
     fold('Analysing loops: single, nested and dependent', oldLoops),
