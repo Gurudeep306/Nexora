@@ -1,0 +1,508 @@
+{
+ "version": 1,
+ "title": "One box on a form, one question",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 250,
+  "below": 560
+ },
+ "intro": "A sign-up page asks for a mobile number: ten digits, and the first one is 6, 7, 8 or 9. Every visitor types something. The page must say yes or no.",
+ "elements": [
+  {
+   "id": "u",
+   "type": "icon",
+   "icon": "user",
+   "label": "Visitor",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "f",
+   "type": "icon",
+   "icon": "phone",
+   "label": "Sign-up form",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "k",
+   "type": "icon",
+   "icon": "shield",
+   "label": "Checker",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "link0",
+   "type": "arrow",
+   "from": "u",
+   "to": "f",
+   "tone": "ink"
+  },
+  {
+   "id": "link1",
+   "type": "arrow",
+   "from": "f",
+   "to": "k",
+   "tone": "ink"
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 113,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "9",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 155,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "8",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 197,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "7",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "6",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "5",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 116
+   }
+  },
+  {
+   "id": "c5",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "4",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 160
+   }
+  },
+  {
+   "id": "c6",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "3",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 160
+   }
+  },
+  {
+   "id": "c7",
+   "type": "box",
+   "x": 407,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "2",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 160
+   }
+  },
+  {
+   "id": "c8",
+   "type": "box",
+   "x": 449,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 160
+   }
+  },
+  {
+   "id": "c9",
+   "type": "box",
+   "x": 491,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 160
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 232
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Someone types 9876543210. The checker looks only at the symbols and their order. Ten digits, and the first is 9.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c9",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Yes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next visitor stops after five digits. Each digit is fine, yet the string as a whole is not a mobile number.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c9",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No: too short"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another one starts with 1. The length is right and the first symbol is wrong.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "label": "4"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "c7",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "c8",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "c9",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No: wrong start"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The checker needs no idea who the person is. It only has to know which strings are good. That collection of good strings is called a language.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "9"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A language: the good strings"
+     }
+    }
+   ]
+  }
+ ]
+}

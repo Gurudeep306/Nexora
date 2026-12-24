@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "title": "A shortcut that looks right",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "A factory packs a (an apple juice) and b (a berry juice). Machine 1 repeats the pair ab. Machine 2 makes any number of a, then any number of b. A worker says: that is the same thing.",
+ "elements": [
+  {
+   "id": "m1",
+   "type": "icon",
+   "icon": "factory",
+   "label": "(ab)*",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "w",
+   "type": "icon",
+   "icon": "user",
+   "label": "“The same!”",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "m2",
+   "type": "icon",
+   "icon": "factory",
+   "label": "a*b*",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "a",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "b",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 215,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Test the claim with a small box: ab. Machine 1 makes it with one pair. Machine 2 makes it with one a and one b.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both can. Nothing is decided"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now ask for abab. Machine 1 repeats its pair twice. Machine 2 has to go back to a after a b, and it never can.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "a"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only machine 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And aabb? Machine 2 makes it easily. Machine 1 would need two a side by side, and its pair does not allow that.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "a"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only machine 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One box on one side only is enough. The claim was wrong, and no long argument was needed. In this lesson you test every law this way.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One example breaks a claim"
+     }
+    }
+   ]
+  }
+ ]
+}
