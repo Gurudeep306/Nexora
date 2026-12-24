@@ -10,8 +10,36 @@ const integers: Page = {
   title: 'Numbers have a limit',
   summary: 'What happens when the room runs out?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a number can run out of room',
+      scene: 'A counter on a machine has four wheels. It shows 9999, and one more person walks in. What does it show now?',
+      before: 'On paper a number simply gets longer. A computer keeps most whole numbers in a fixed number of switches, because that is fast.',
+      trouble: 'Fixed room means a largest number. In 2014 a video passed 2,147,483,647 views, and YouTube had to give its counter more room.',
+      idea: { any: 'A whole-number type has a **fixed size**, so there is a largest value. Pick a type with room for your largest result.', python: 'Python gives a whole number as much room as it needs. Most other languages don’t, so know the limits.', js: 'A JavaScript number is exact only up to about 9 quadrillion. Beyond that, neighbours fall together.' },
+      like: [
+        ['gauge', 'The wheels of the counter', 'the **bits** of the type'],
+        ['warehouse', '9999, all wheels at 9', 'the **largest value**'],
+        ['again', 'One more: 0000', { any: '**overflow**', python: 'never in Python: another wheel is added', js: 'rounding, in JavaScript' }],
+      ],
+      terms: [
+        ['Bit', 'A switch in memory that is 0 or 1.'],
+        ['Integer', 'A whole number, with no fraction.'],
+        ['Overflow', 'A result too large for its type.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-limit', caption: 'Most languages give a whole number a fixed number of bits, so there is a largest one.' },
     { t: 'syntax', id: 'big', title: 'A number that needs more room' },
+    {
+      t: 'recipe',
+      title: 'Before you choose a type for a whole number',
+      steps: [
+        ['Ask for the largest value it could ever hold.', 'Today’s value fits everywhere. The one in ten years may not.'],
+        ['Look at sums and products on the way, too.', 'The answer may be small while a step before it is not.'],
+        ['Compare with the limit: 32 bits hold about 2 billion, 64 bits about 9 quintillion.', 'These two sizes are the usual choice.'],
+        ['When in doubt, take the larger one.', 'Four more bytes cost little. A wrong total costs a lot.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'limit',
@@ -23,7 +51,41 @@ const integers: Page = {
         why: 'There is no room for a larger number, so the counter rolls over to the smallest one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One more than the largest',
+      goal: { any: 'Fill the type to its limit, then add 1.', python: 'Go to the number where many languages stop, then add 1.' },
+      lab: 'limit',
+      rows: [
+        { do: { any: 'n holds the largest number of its type.', js: 'n holds the largest number JavaScript counts exactly.', python: 'n holds the largest 32-bit number.' } },
+        { do: { any: 'Add 1. There is no room for a larger number, so the count starts again at the other end.', c: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', cpp: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', js: 'Add 1. This number is still right; the next one would not be.', python: 'Add 1. Python takes more room, and the answer is right.' } },
+        { do: { any: 'Print it. No error, no warning.', python: 'Print it.' }, out: { any: '-2147483648', c: '0', cpp: '0', js: '9007199254740992', python: '2147483648' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting views, money or people', 'Ask how large it may get before you pick the type.'],
+        ['Clocks', 'Old systems count the seconds since 1970 in 32 bits. They run out in January 2038.'],
+      ],
+      avoid: [
+        { any: 'Numbers with hundreds of digits, as in secret codes. They need a special type for large numbers.', python: 'A size limit you can’t avoid: a file format that gives a number four bytes. Check the range yourself.' },
+      ],
+    },
     { t: 'breakit', id: 'too-big', title: 'A large product', say: 'Multiply it on paper, or trust the program?' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Trusting a program because small tests were right.', { any: 'A large input gives a negative or tiny answer.', python: 'Nothing in Python. The same sum in C or Java goes wrong.', js: 'The last digits of a large number are wrong.' }, 'Test with the largest input too.'],
+        ['Making the result large, but not the sum.', { any: 'The answer is wrong although its type has room.', python: 'Not a problem here, but it is in Java, C and Go.', js: 'Not a problem here, but it is in Java, C and Go.' }, { any: 'Make one of the numbers large before you multiply.', python: 'Remember it when you change language.', js: 'Remember it when you change language.' }],
+      ],
+      points: [
+        'Fixed room means a largest value.',
+        '32 bits: about 2 billion. 64 bits: about 9 quintillion.',
+        { any: 'Going over it gives a wrong number, often without a word.', python: 'Python’s whole numbers grow; other languages’ don’t.', js: 'Above 2 to the power 53, use BigInt.' },
+        'Check the largest value, not the usual one.',
+      ],
+    },
     {
       t: 'only',
       langs: ['c', 'cpp', 'java', 'go', 'rust'],
@@ -93,9 +155,31 @@ const division: Page = {
   title: 'Division and remainders',
   summary: 'How many whole times, and what is left over.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Shares and leftovers',
+      scene: '17 sweets go into bags of 5. Nobody wants 3.4 bags. You want to know two things: how many full bags, and how many sweets are left over.',
+      before: 'You could divide as usual, and get 3.4.',
+      trouble: 'There is no 0.4 of a bag. And you still don’t know that 2 sweets are left.',
+      idea: 'Whole numbers give **two answers** when you divide: how many whole times it fits, and what is left.',
+      like: [
+        ['parcel', 'Full bags: 3', { any: '`17 / 5`', python: '`17 // 5`' }],
+        ['hand', 'Sweets left in your hand: 2', '`17 % 5`, the **remainder**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-share', caption: 'Whole division counts the full bags. The remainder is what doesn\'t fill one.' },
     { t: 'md', md: 'The remainder sign is `%`. It has nothing to do with percent.' },
     { t: 'syntax', id: 'divide', title: 'Both answers' },
+    {
+      t: 'recipe',
+      title: 'How to use the pair',
+      steps: [
+        ['Divide to count full groups.', { any: 'Two whole numbers give a whole answer; the rest is dropped.', python: '`//` drops the rest; `/` keeps the fraction.', js: 'JavaScript keeps the fraction, so cut it off yourself.' }],
+        ['Take the remainder for what is left.', 'It is always smaller than the number you divide by.'],
+        ['Check: groups × size + left over is the number you began with.', 'If it is not, one of the two is wrong.'],
+        ['Never divide by 0.', 'No number of empty bags uses up the sweets.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'share',
@@ -107,7 +191,42 @@ const division: Page = {
         why: '4 fits into 23 five times, which makes 20. 3 are left.',
       },
     },
+    {
+      t: 'worked',
+      title: '23 shared by 4',
+      goal: 'Full groups first, then what is left.',
+      lab: 'share',
+      rows: [
+        { do: '4 fits into 23 five times: 5 × 4 is 20.', out: '5' },
+        { do: '23 − 20 leaves 3.', out: '3' },
+        { do: 'Check: 5 × 4 + 3 is 23.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Time', '500 minutes are 8 hours and 20 minutes: divide by 60, and take the remainder.'],
+        ['Even or odd, every third row', 'A remainder of 0 means it divides exactly.'],
+        ['Sorting things into boxes', 'A hash table uses a remainder to choose a box for each item.'],
+      ],
+      avoid: [
+        'You want the exact average or price for each. That needs a decimal number.',
+      ],
+    },
     { t: 'breakit', id: 'half', title: 'Half of seven', say: 'Did you want 3.5 or 3? This program gives the other one.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `%` to work out a percentage.', '`50 % 200` gives 50.', '`%` is the remainder. Percent is `part * 100 / whole`.'],
+        ['Dividing first and multiplying afterwards.', { any: '45 / 60 * 100 gives 0.', python: '`45 // 60 * 100` gives 0.', js: '`Math.trunc(45 / 60) * 100` gives 0.' }, 'Multiply first, then divide.'],
+      ],
+      points: [
+        'Two answers: whole groups and what is left.',
+        'The remainder is smaller than the divisor.',
+        'Remainder 0: it divides exactly.',
+        'Dividing by 0 is never right.',
+      ],
+    },
     { t: 'arrange', id: 'digits', title: 'Take off the last digit', goal: 'Split 472 into 47 and 2.' },
     {
       t: 'make',
@@ -149,9 +268,35 @@ const floats: Page = {
   title: 'Numbers with a fraction',
   summary: 'Why 0.1 + 0.2 is not quite 0.3.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the computer is a tiny bit off',
+      scene: 'Write one third as a decimal: 0.3333… You must stop somewhere, so the number on paper is a little too small. Three of them make 0.9999, not 1.',
+      before: 'You could trust the screen, and ask whether 0.1 + 0.2 is 0.3.',
+      trouble: 'The computer says no. The sum looks right, and the test still fails.',
+      idea: 'Inside the computer **0.1** never ends either, so it is cut off. The error is tiny, and it is always there.',
+      like: [
+        ['pencil', '0.3333, cut off on paper', '0.1, cut off in **binary**'],
+        ['ruler', 'How many digits fit on the line', 'about 15 to 17 digits'],
+        ['scale', '“Close enough” on a scale', 'comparing with a small **tolerance**'],
+      ],
+      terms: [
+        ['Binary', 'Numbers written with only 0 and 1.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-stored', caption: 'Decimals are stored in binary with limited room, so most are a tiny bit off.' },
     { t: 'md', md: 'The value stays a little off. You choose how many digits to show. `==` asks: are both sides the same?' },
     { t: 'syntax', id: 'round-print', title: 'Show two digits' },
+    {
+      t: 'recipe',
+      title: 'How to work with decimals safely',
+      steps: [
+        ['Calculate as usual.', 'The error is far smaller than one in a billion.'],
+        ['Round only when you show the result.', 'Rounding on the way adds errors of its own.'],
+        ['Don’t ask whether two decimals are equal. Ask whether they are close.', 'Two ways to the same answer may end a tiny bit apart.'],
+        ['For money, count paise as whole numbers.', 'Whole numbers are exact, and people check their bills.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'equal',
@@ -163,7 +308,42 @@ const floats: Page = {
         why: 'Both sides are stored a tiny bit off, and not by the same amount.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Is it 0.3?',
+      goal: 'Add 0.1 and 0.2, and compare the sum with 0.3.',
+      lab: 'equal',
+      rows: [
+        { do: 'a is stored a tiny bit too large.', now: { a: '0.1' } },
+        { do: 'So is b.', now: { a: '0.1', b: '0.2' } },
+        { do: 'The sum is 0.30000000000000004. The stored 0.3 is a little smaller.' },
+        { do: 'They differ, so the answer is no.', out: { any: 'false', python: 'False', c: '0', cpp: '0' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Weights, distances, temperatures', 'The scale itself is less exact than the computer.'],
+        ['Averages and percentages', 'Work them out as decimals, and show one or two digits.'],
+      ],
+      avoid: [
+        'Money, votes and anything people count. Use whole numbers, so that nothing is ever a tiny bit off.',
+      ],
+    },
     { t: 'breakit', id: 'money', title: 'Three tickets at 1.10', say: 'It should cost 3.30.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing decimals with `==`.', 'A test that should be true is false.', 'Check that the difference is very small.'],
+        ['Rounding after every step.', 'The last total is off by a few paise.', 'Keep all digits, and round once, when you print.'],
+      ],
+      points: [
+        'Most decimals are stored a tiny bit off.',
+        'Round when you show, not while you count.',
+        'Compare with a tolerance.',
+        'Money is counted in whole paise.',
+      ],
+    },
     {
       t: 'make',
       id: 'average',
@@ -207,8 +387,34 @@ const operators: Page = {
   title: 'What goes first',
   summary: 'The order of operations, powers and roots.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One line, two readings',
+      scene: '“Two books at 40 and one delivery at 25.” Is that 105 or 130? Read from left to right, or books first? People ask. A computer needs a rule.',
+      before: 'You could work out one piece on each line and never mix two signs.',
+      trouble: 'That is safe, but long. And other people’s programs do mix them, so you must know who goes first.',
+      idea: 'Every sign has a **rank**. `*` and `/` go before `+` and `-`. Brackets go before everything.',
+      like: [
+        ['ordered', 'Who is served first', 'the **rank** of a sign'],
+        ['people', 'Two of the same rank', 'from **left to right**'],
+        ['hand', '“This one first, please”', '**brackets**'],
+      ],
+      terms: [
+        ['Operator', 'A sign that does something with values, such as `+`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-order', caption: 'As in maths: brackets, then * and /, then + and -.' },
     { t: 'syntax', id: 'order', title: 'Read it in the right order' },
+    {
+      t: 'recipe',
+      title: 'How to read a long sum',
+      steps: [
+        ['Work out what is in brackets.', 'They are there to go first.'],
+        ['Then every `*`, `/` and `%`, from the left.', 'These three share one rank.'],
+        ['Then every `+` and `-`, from the left.', '10 − 4 − 3 is 3, not 9.'],
+        ['Had to think? Add brackets.', 'They cost nothing, and the next reader need not think.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'left-to-right',
@@ -220,7 +426,41 @@ const operators: Page = {
         why: 'Equal signs go from left to right: 10 - 4 is 6, minus 3 is 3. In the second sum, * goes before +.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two sums',
+      goal: 'Find what goes first, then the rest.',
+      lab: 'left-to-right',
+      rows: [
+        { do: '10 − 4 − 3: the same rank, so from the left. 10 − 4 is 6, and 6 − 3 is 3.', out: '3' },
+        { do: '2 + 6 × 5: `*` goes first, and gives 30.' },
+        { do: 'Then 2 + 30.', out: '32' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Prices, areas, averages', 'Most of them mix `+` with `*` or `/`.'],
+        ['Spreadsheets', '`*` and `/` before `+` and `-`: the same rule holds in every cell.'],
+      ],
+      avoid: [
+        'The sum fills a whole line. Give the parts names of their own, one line each.',
+      ],
+    },
     { t: 'breakit', id: 'caret', title: 'Five squared', say: 'It should print 25.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting brackets around a sum that is divided.', '`70 + 80 / 2` gives 110, not 75.', '`(70 + 80) / 2`'],
+        ['Writing 2(3 + 4), as on paper.', 'An error.', 'The computer needs every sign: `2 * (3 + 4)`.'],
+      ],
+      points: [
+        'Brackets, then `*` `/` `%`, then `+` `-`.',
+        'The same rank goes from left to right.',
+        '`^` is not a power sign.',
+        'Brackets for the reader are never wrong.',
+      ],
+    },
     {
       t: 'make',
       id: 'two-orders',
@@ -259,8 +499,34 @@ const conversions: Page = {
   title: 'From one kind to another',
   summary: 'Cut, round, or read it from text.',
   blocks: [
+    {
+      t: 'start',
+      title: 'From one kind to another',
+      scene: 'A form gives you “72.5” as text, and the bill needs a whole number of rupees. Between the form and the bill, the value must change its kind twice.',
+      before: 'You could use the text just as it came from the form.',
+      trouble: { any: 'Then + puts texts side by side: “72.5” and “1” give “72.51”.', c: 'Then there is nothing to multiply: a text in C is only a place in memory.', rust: 'Then the compiler stops you: a text can’t be multiplied.' },
+      idea: 'Changing the type makes a **new value**. Sometimes it can’t hold everything, and you decide what is lost: cut or round.',
+      like: [
+        ['scissors', 'Cutting off the paise', { any: 'converting to a whole number', python: '`int(x)`', js: '`Math.trunc(x)`' }],
+        ['target', 'To the nearest rupee', '**rounding**'],
+        ['book', 'Reading “72.5” aloud as a number', '**parsing** a text'],
+      ],
+      terms: [
+        ['Convert', 'Make a value of another type from a value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },
+    {
+      t: 'recipe',
+      title: 'How to convert without surprises',
+      steps: [
+        ['Say what you have and what you need.', 'Text to number, or decimal to whole? The tools differ.'],
+        ['Decide: cut or round.', '3.99 becomes 3 when cut, and 4 when rounded.'],
+        ['Convert as late as you can.', 'What was cut off never comes back.'],
+        ['Text from a person may not be a number at all.', '“abc” has no value, so the conversion fails.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'cut',
@@ -272,7 +538,41 @@ const conversions: Page = {
         why: 'The fraction is cut off on both sides of zero, so both move towards 0.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Above and below zero',
+      goal: 'Cut 3.99 and −3.99 to whole numbers.',
+      lab: 'cut',
+      rows: [
+        { do: 'Two decimal numbers, one on each side of zero.', now: { x: '3.99', y: '-3.99' } },
+        { do: 'Cut .99 off x: 3. It got smaller.' },
+        { do: 'Cut .99 off y: −3. It got larger. Both moved towards 0.', out: '3 -3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Everything a person types', 'It comes in as text and becomes a number before any sum.'],
+        ['Showing a percentage', 'Calculate with decimals, show a whole number.'],
+      ],
+      avoid: [
+        'Both values can stay decimals until the end. Then don’t convert at all.',
+      ],
+    },
     { t: 'breakit', id: 'late', title: 'Seventy-two and a half', say: 'It should print 72.5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Cutting when you wanted to round.', '9.99 becomes 9.', 'Use the rounding tool of your language.'],
+        ['Converting after a whole division.', { any: 'The half of 7 / 2 is already lost: you get 3.0.', python: '`float(7 // 2)` is 3.0.', js: '`Math.trunc(7 / 2)` is 3, whatever follows.' }, 'Convert first, then divide.'],
+      ],
+      points: [
+        'A conversion makes a new value.',
+        'Cutting goes towards 0.',
+        'Rounding goes to the nearest.',
+        'Convert before you divide, round at the end.',
+      ],
+    },
     { t: 'arrange', id: 'average', title: 'Keep the half', goal: 'Print the average of 70 and 85. The answer is 77.5.' },
     {
       t: 'make',
