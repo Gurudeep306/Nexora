@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "title": "A bus stop is closed",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "Buses go from Home to Market on road a, may circle the Market on road b, and go on to School on road c. The Market stop is about to close.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Home",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "shop",
+   "label": "Market",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "book",
+   "label": "School",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "a",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "b",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "b",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "c",
+   "size": 15,
+   "narrow": {
+    "x": 215,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The straight way from Home to School uses the roads a and c.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "a c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A bus that circles the Market once uses b in between. One that circles twice uses b two times.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "a b c, a b b c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the Market closes. All these ways must stay possible. So one direct line gets a sign that says: road a, then b any number of times, then c.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "label": "Closed"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One new line: a b* c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nobody lost a journey, and the map has one stop less. Do this with every stop between the first and the last. The sign on the last line is the answer.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": true
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "in, then loop*, then out"
+     }
+    }
+   ]
+  }
+ ]
+}

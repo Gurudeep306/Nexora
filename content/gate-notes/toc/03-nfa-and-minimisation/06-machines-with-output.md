@@ -17,16 +17,47 @@ sources:
 updated: "2026-12-22"
 ---
 
-These machines do not accept or reject. They write a symbol at every move. GATE now asks them mostly under
-Digital Logic, as in 2021 and 2025, so those questions are here too. By the end you can say what such a machine
-does, and convert one kind into the other.
+You open the fridge and a lamp is on for as long as the door is open. You close it, and at that moment it clicks. The lamp belongs to a **situation**, the click to a
+**change**. A machine can speak in both ways.
+
+:::why{#why-machines-with-output}
+- **The problem:** so far a machine only says yes or no, at the end. Most machines around us do something all the time: a display counts, a robot turns, an adder writes digits.
+- **The obvious way:** run a yes-or-no machine again after every symbol, and write down its answer.
+- **Where it hurts:** two different answers are all you get, and most outputs are more than that: a digit, a colour, a command.
+- **The idea:** let the machine **write a symbol while it works**. Either on the way from one state to the next, or as a fixed sign on each state.
+:::
+
+:::viz{#story-fridge-viz spec="toc-03-story-fridge" mode="animate"}
+:::
+
+:::terms{#terms-machines-with-output}
+- **Output:** the symbol the machine writes.
+- **Label 1/0 on an arrow:** read 1, write 0. The part before the stroke is the input.
+- **Label q/1 in a circle:** the state q, which writes 1.
+- **Carry:** what goes over to the next place when you add. In $7 + 5$ you write 2 and carry 1.
+- **Least significant bit:** the last digit of a binary number, the one worth 1.
+:::
+
+:::world{#world-machines-with-output}
+- **Traffic lights:** the lamps depend only on the state. That is Moore.
+- **Serial adder:** two numbers arrive bit by bit, and one memory cell keeps the carry.
+- **Decoders:** a remote control sends pulses, and a small machine turns them into commands.
+- **Digital Logic:** these machines are built there with flip-flops and gates.
+:::
 
 :::definition{#out-def term="Mealy and Moore machines" depth="quick"}
 A **Mealy** machine writes on the arrow: the output depends on the state and the symbol read. A **Moore**
 machine writes in the state: the output depends on the state alone.
 :::
 
+**The same job in both ways:** write 1 whenever the last symbol was 1. The Mealy machine needs one state, with 0/0 and 1/1 on its loops. The Moore machine needs two states, one
+that says 0 and one that says 1, because one circle carries one sign.
+
+Both can do the same jobs. Mealy is often smaller. Moore is calmer, because its output changes only when the state does.
+
 ## What does this machine do?
+
+**Picture it:** you watch somebody at work through a window. After a short while you do not note single movements any more. You say “they are sorting letters”.
 
 **Spot it:** a diagram with labels like 1/0, and options that name a job: “complements”, “increments”,
 “detects”.
@@ -135,6 +166,9 @@ $\lfloor 17 / 2 \rfloor = 8$. The machine writes 1 at every second 1.
 
 ## Can a finite machine do this job?
 
+**Picture it:** adding two long numbers on paper. You look at one column, write one digit, and keep one small number in mind. The numbers may fill the whole page. What you
+keep in mind stays small.
+
 **Spot it:** “an FSM can be designed to add two integers of any length”. True or false?
 
 Ask what must be remembered from one digit to the next. If that is one of a **fixed number** of things, a
@@ -236,6 +270,9 @@ The remainder is 0, 1 or 2: 3 states.
 
 ## The shortest input that forces a state
 
+**Picture it:** a cellar lamp whose chain switches between bright, dim and off. Upstairs you do not know how it is set. Can you pull so that it is surely off?
+With an ordinary chain you cannot. With a reset button you can.
+
 **Spot it:** “the initial state is unknown”, and “the shortest input sequence to reach state C”.
 
 Put a token on **every** state. Each input moves all the tokens. Tokens that meet never part again, so
@@ -334,10 +371,16 @@ First symbol 1: $\{A, B\}$ is left.
 
 ## Moore to Mealy and back
 
+**Picture it:** a museum changes its audio guide. Before, each room had a loudspeaker. Now you hear the text at the door, when you walk in. The visitor hears the same words
+in the same order.
+
 **Spot it:** “convert the Mealy machine to an equivalent Moore machine”, or a count of its states.
 
 Moore to Mealy: write each state's output on every arrow that enters it. Back again, a state entered with two
 different outputs must **split** in two.
+
+**Why must a state split?** One door into room A says 0, another door into room A says 1. A loudspeaker inside the room can say only one of them. So you need two
+rooms: A that says 0, and A that says 1.
 
 :::machine{#fig-convert spec="toc-03-convert" depth="quick"}
 :::
@@ -438,6 +481,8 @@ No new start is needed.
 :::
 
 ## Now build one
+
+Decide first what each state remembers, then what it writes. Never the other way round.
 
 :::machine{#try-writer spec="toc-03-try-writer" depth="quick"}
 :::

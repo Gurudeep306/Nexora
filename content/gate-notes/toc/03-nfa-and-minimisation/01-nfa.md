@@ -17,14 +17,51 @@ sources:
 updated: "2026-12-22"
 ---
 
-A DFA has one finger on the page. An NFA has as many as it needs. By the end of this lesson you can
-run an NFA without drawing a tree, design one in three moves, and avoid the one swap that costs
-students a mark every few years.
+Three friends look for a railway station with half a description: “go straight, and at some corner turn left, then right”. Which corner? Nobody
+knows. So at every corner one of them turns, and the others walk on. If one of them reaches the station, the description was good enough.
+
+:::why{#why-nfa}
+- **The problem:** many rules contain a “somewhere”. *Somewhere* in this text stands the word `error`. *Some* symbol, two places before the end, is an a.
+- **The obvious way:** build a DFA. It has one arrow per symbol, so it must know at every moment what to do.
+- **Where it hurts:** the DFA cannot know if this is the right place. It has to plan for every wrong turn, and its picture gets big and hard to find.
+- **The idea:** let the machine **try all possibilities at the same time**. Then you draw only the right way, and wrong tries simply die out. Later a program can turn this drawing into a DFA for you.
+:::
+
+:::viz{#story-corner-viz spec="toc-03-story-corner" mode="animate"}
+:::
+
+:::terms{#terms-nfa}
+- **Deterministic:** there is exactly one next step.
+- **Nondeterministic:** there may be several next steps, or none.
+- **Run:** one way through the machine for a given string. An NFA can have many runs for one string.
+- **Stuck:** the next symbol has no arrow. This run is over and has failed.
+- **Live state:** a state where some run stands at this moment.
+- **Reachable:** some string leads there.
+:::
+
+:::world{#world-nfa}
+- **Text search:** several well-known search tools turn a pattern into an NFA and carry the set of live states through the text.
+- **Not a real gadget:** nobody builds a chip that guesses. The NFA is a way to **describe** a language, and a program then works through all runs or converts it.
+- **Same way of thinking:** in the last chapter you meet “guess an answer and check it” again, for much stronger machines.
+:::
+
+**What you can do already:** design a DFA by asking what must be remembered. **What was hard:** rules about a place you cannot recognise when you are there.
 
 ## Every run at once
 
+**Look at “ends with 01”.** The plan for a human: wait, and when the last two symbols come, check that they are 0 and 1. The machine has three
+circles for that:
+
+- **p** waits. It has a loop for 0 and for 1.
+- On a 0 it may *also* step to **q**: “I bet this 0 is the second last symbol”.
+- From q a 1 leads to **r**, the double ring. From r nothing leads on.
+
+So for a 0 in state p there are two arrows. And if the bet was wrong, the run is stuck in q or r and disappears.
+
 In an NFA a state may have two arrows for one symbol, or none. The machine does not choose. It follows
 **every** run at the same time.
+
+Try `1001` and count the runs. The bet on the first 0 dies at once, as a 0 follows. The bet on the second 0 wins.
 
 :::machine{#fig-runs spec="toc-03-runs" depth="quick"}
 :::
@@ -42,6 +79,9 @@ that is stuck before the end has failed, even if it is standing on a double ring
 :::
 
 ## Which states are reachable?
+
+**Picture it:** instead of phoning every friend, you hang up a map and put a pin wherever somebody is. Two friends at the same corner need one pin only,
+because from there they can do the same things.
 
 **Spot it:** a figure, one string, and “the set of reachable states”.
 
@@ -136,10 +176,20 @@ Only $\{p, q\}$ and $\{p, r\}$.
 
 ## Design by guessing
 
+**Picture it:** you describe a way to a visitor. You say “turn at the church”, not what to do at each of the 40 other houses. Wrong tries need no words.
+
 **Spot it:** “give an NFA for…”, with *ends with*, *contains*, or *k-th from the end*.
 
 A DFA must be ready for every wrong turn. An NFA only has to describe the right one: **wait, guess,
 check**.
+
+For “ends with `011`” that is a story in three parts:
+
+- **Wait:** one state with loops on everything.
+- **Guess:** on some 0, say “now it begins”.
+- **Check:** two more arrows, 1 and 1, one state after each.
+
+That is 4 states. No arrow for a wrong symbol is needed, since a wrong guess just stops.
 
 :::machine{#fig-guess spec="toc-03-guess" depth="quick"}
 :::
@@ -242,6 +292,8 @@ s loops on a and b, and accepts.
 :::
 
 ## Say or compare what it accepts
+
+**Picture it:** you see the friend who arrived, and ask: “what must the road have looked like, for you to get here?” The answer is the language.
 
 **Spot it:** “which language does the NFA accept?”, or two machines and a claim about $L_1$ and $L_2$.
 
@@ -353,6 +405,9 @@ Equal over $\{a, b\}$, different over $\{a, b, c\}$. Always read the alphabet.
 
 ## All states accepting, or the rings swapped
 
+**Picture it:** three friends search. One finds the station, two do not. Is the answer “found” or “not found”? Found, of course. Now ask for the opposite
+by swapping the words: the two who failed would report success. But the station **was** found.
+
 **Spot it:** “accepting and non-accepting states are interchanged”, or “all states are accepting”.
 
 In an NFA one string can have a run that ends well **and** one that ends badly. Swap the rings: still one of each.
@@ -462,6 +517,9 @@ $\varepsilon$ and `a`.
 
 ## The fewest states an NFA can have
 
+**Picture it:** you walk along a line of rooms, one step per symbol. In a line of 3 steps you see 4 rooms, the first one included. If you see a room twice,
+you walked in a circle, and you could walk it again and again.
+
 **Spot it:** “minimum number of states in a *nondeterministic* finite automaton”, often for a finite set
 of strings.
 
@@ -565,6 +623,8 @@ No. Four cuts that cannot share a state force 4 states.
 :::
 
 ## Now build one
+
+Remember the three moves: wait, guess, check. If you catch yourself drawing an arrow for a wrong symbol, leave it out.
 
 Pick any set of targets in each cell. If the machine is wrong, you get the shortest string it gets
 wrong.

@@ -17,11 +17,41 @@ sources:
 updated: "2026-12-22"
 ---
 
-An ε-arrow lets the machine move without reading a symbol. That small freedom is what makes it easy to
-join machines. By the end of this lesson you can compute $\hat\delta$ without a slip and snap two
-machines together.
+In a museum some doors need a ticket, and some stand open. A visitor has used exactly one ticket. In which rooms may they be now? You must think of
+the open doors twice: before the ticket was used, and after.
+
+:::why{#why-epsilon-nfa}
+- **The problem:** you have a good machine for part one of a rule and another for part two, and you want one machine for “first this, then that”.
+- **The obvious way:** redraw everything. Bend the last arrows of the first machine to the right places in the second.
+- **Where it hurts:** with five arrows it is annoying, with fifty it goes wrong. And a program should be able to do it without thinking.
+- **The idea:** leave both machines as they are and connect them with an **open door**: an arrow that costs no symbol. It is written ε, like the empty string, as nothing is read.
+:::
+
+:::viz{#story-museum-viz spec="toc-03-story-museum" mode="animate"}
+:::
+
+:::terms{#terms-epsilon-nfa}
+- **ε-arrow (ε-move):** a move that reads no symbol. You may take it, and you need not.
+- **ε-NFA:** an NFA that may have such arrows.
+- **ε-closure of a room:** the room itself, and all rooms you can reach through open doors only.
+- **Closing a set:** adding everything that is free from any state in it.
+:::
+
+:::world{#world-epsilon-nfa}
+- **Search patterns:** a widely used method builds one small machine for each part of the pattern and glues them with ε-arrows. That is the next chapter.
+- **Optional parts:** “the area code may be missing” is one ε-arrow past the area code.
+- **Repeats:** “and again from the start” is one ε-arrow back.
+:::
 
 ## An arrow that reads nothing
+
+Three states in a row: p loops on a, q loops on b, r loops on a. Between them stand open doors, p to q and q to r.
+
+- Before any symbol is read, the machine can be in p, or slip to q, or on to r. So $\{p, q, r\}$ are all live.
+- It reads b. Only q has a b-arrow, so all others die. From q it may slip to r again: $\{q, r\}$.
+- It reads a. Only r can do that: $\{r\}$.
+
+So `ba` is accepted: no a's, one b, one a.
 
 :::machine{#fig-free spec="toc-03-free-moves" depth="quick"}
 :::
@@ -38,6 +68,9 @@ $\hat\delta(q, w)$ is the set of live states after the whole string $w$, startin
 ε-moves add comfort, not power. Every ε-NFA has an NFA without ε and a DFA for the same language.
 
 ## The live set, with ε-arrows
+
+**Picture it:** the museum guard writes the list of possible rooms. After each ticket the guard moves everybody who had the right ticket, and then checks which
+doors stand open from there.
 
 **Spot it:** a transition table with an ε column, and “$\hat\delta(q, w)$ is…”.
 
@@ -152,6 +185,8 @@ Choose how many a’s: 0, 1, 2, 3 or 4.
 
 ## The language of a small ε-NFA
 
+**Picture it:** a small machine is like a short riddle. Try the few shortest answers, and most of the time the pattern jumps out after five or six.
+
 **Spot it:** a machine with two to four states, and “the language” or “the complement of the language”.
 
 Walk each ε-arrow once to see what is free. Then test the shortest strings in order, until the pattern
@@ -250,10 +285,16 @@ The complement is $\{a\}$, a single string.
 
 ## Remove the ε-arrows
 
+**Picture it:** a town closes its free ferries. To keep all journeys possible, it gives every old trip “ferry, then bus” its own direct bus line. The stops stay the
+same, and only the lines are new.
+
 **Spot it:** “an equivalent NFA **without** ε-transitions”, or a table to complete.
 
 Keep every state. For each state and symbol ask: where can I be if I may slide, read this one symbol, and
 slide again?
+
+**One line by hand:** p slips to q for free, and q reads a into r. So from p you could always read an a and be in r. Draw that arrow p to r on a, and
+nobody misses the ε-arrow.
 
 :::machine{#fig-remove spec="toc-03-remove-eps" depth="quick"}
 :::
@@ -352,6 +393,8 @@ p: $\{q, r\}$. q: $\{q, r\}$. r: none. That is 4.
 
 ## Join machines with ε-arrows
 
+**Picture it:** two model railways. To run them one after the other, you put one piece of track from the last station of the first to the first station of the second.
+
 **Spot it:** “a machine for $L_1 \cup L_2$, $L_1L_2$ or $L^*$ by adding only ε-transitions”.
 
 Keep the old arrows. Add ε-arrows and move the rings.
@@ -360,6 +403,9 @@ Keep the old arrows. Add ε-arrows and move the rings.
 :::
 
 **Rule:** each join adds this.
+
+Why do the first rings disappear? Reaching the end of part one is no longer the end of the journey. The open door still allows an empty second part, if the second
+machine accepts ε by itself.
 
 - **Union:** a new start with ε to both old starts. All rings stay.
 - **Concatenation:** no new state. ε from each ring of the first machine to the start of the second. Only the
@@ -456,6 +502,8 @@ $L^+$: 1 arrow and no state. $L^*$: 1 state and 2 arrows.
 :::
 
 ## Now build one
+
+Use at least one open door. It should save you arrows, not add them.
 
 :::machine{#try-eps spec="toc-03-try-eps" depth="quick"}
 :::

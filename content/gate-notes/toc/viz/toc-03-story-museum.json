@@ -1,0 +1,231 @@
+{
+ "version": 1,
+ "title": "Open doors and ticket doors",
+ "width": 640,
+ "height": 212,
+ "narrow": {
+  "width": 340,
+  "height": 284,
+  "below": 560
+ },
+ "intro": "From the hall an open door leads to the garden, and a ticket door to the gallery. From the gallery an open door leads to the café. Where can a visitor be?",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Hall",
+   "cx": 95,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "g",
+   "type": "icon",
+   "icon": "map",
+   "label": "Garden",
+   "cx": 245,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "y",
+   "type": "icon",
+   "icon": "photo",
+   "label": "Gallery",
+   "cx": 395,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "Café",
+   "cx": 545,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 158,
+   "narrow": {
+    "x": 170,
+    "y": 232
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 194,
+   "narrow": {
+    "x": 170,
+    "y": 266
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The visitor has just come in and has used no ticket. They are in the hall, or have already walked through the open door into the garden.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "0 tickets"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Before any ticket: two rooms"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now one ticket is used. Only the hall has a ticket door, so the visitor went from the hall to the gallery. From the garden no ticket door leads on.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 ticket"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The ticket leads to the gallery"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But the gallery has an open door too. So they may already sit in the café. Whoever forgets this door gives the wrong answer.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 ticket, then open doors"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Gallery or café"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So look at the open doors at the beginning and again after every ticket: close, move, close.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Close, move, close"
+     }
+    }
+   ]
+  }
+ ]
+}
