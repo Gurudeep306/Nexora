@@ -4,23 +4,24 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 
 | File | Covers | Read at |
 |---|---|---|
-| [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e`, `c5d0c10c`, `75afb82d` and, with the ten steps, PR 804, `c38c9ab1a` |
+| [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e`, `c5d0c10c`, `75afb82d` and, with the ten steps, PR 804, `c38c9ab1a`, `65cee14a` |
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
-| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8` |
-| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9` |
+| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8`; with the ten steps, PR 815, `0ab56348`, and `e5446efd` |
+| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9`; with the ten steps, PR 817, `e5446efd` |
 | [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d`; again at PR 791, `23d87c43`, and PR 797, `b62b7385` |
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f`, and PR 802, `177c6a5d` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
 | [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c` |
+| [10.md](10.md) | the Python track: the ten steps only | launch branch, `c46d7ebfd` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
+| [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
 | [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b`; again at `17c5b5f2` |
 
 What comes next, in this order:
 
-1. The shared lessons once more, as "Deepen every programming lesson" adds the ten steps. Loops first, before the others copy its shape.
-2. Syntax atlas B.
-3. The language tracks are reviewed separately, once they are written.
+1. The shared lessons once more, as "Deepen every programming lesson" adds the ten steps. Collections is next.
+2. The language tracks, once each has its ten steps. C is ready.
 
 ## The ten steps and the thirteenth line (2026-12-24)
 
@@ -43,11 +44,21 @@ The steps are judged for a stop as a whole, the question for every page. A yes f
 **Line 13:** the reviewer reads only the page, as a beginner, and points at one sentence each for *what*, *why*, *how* and *when*. One missing means no.
 
 **Style:** points, no block over three lines at 390 px, no picture that explains nothing. Every old animation, exercise, id and link is still there.
-Limits agreed with the authors: the old blocks keep about 150 words a page; the new parts have 80 to 380 words, and a point has at most 24 (30 for the scene).
+Limits agreed with the authors: the old blocks keep about 150 words a page; the new parts have 80 to 420 words, and a point has at most 24 (30 for the scene).
 
 ## Where it stands (2026-12-24)
 
-**All twenty-nine stops of the shared path have the twelve yeses.** Line 13 and the ten steps have been read in Loops only: they are not a yes yet (T1 to T8 in [01.md](01.md)). The shared faults
+**All twenty-nine stops of the shared path have the twelve yeses.** Line 13 and the ten steps come lesson by lesson:
+
+| Lessons | Line 13 and the ten steps | Still open |
+|---|---|---|
+| Loops ([01.md](01.md)) | yes | |
+| Start and Values, six stops ([03.md](03.md)) | yes | |
+| Conditions, if and patterns ([04.md](04.md)) | yes, but for `truthiness` | D1 to D4 |
+| The Python track ([10.md](10.md)) | yes, but for two pages | P1 to P7 |
+| The other nineteen shared stops | not there yet | |
+
+The shared faults
 E1 to E10, E12 and E13 ([01.md](01.md)) are fixed in the format. Numbers in the tables are the lines of the quality bar, PLAN §9.
 
 | Stop | Yes | Not yet | Not judged |
@@ -94,6 +105,7 @@ An atlas page is a reference, one program and one line for each stop, so lines 2
 | | Yes | Not yet |
 |---|---|---|
 | Syntax atlas A ([20.md](20.md)) | 1, 4, 6 to 12: all that apply | |
+| Syntax atlas B ([21.md](21.md)) | 1, 4, 6 to 12: all that apply | |
 
 ## What was done, and what was not
 
