@@ -265,9 +265,9 @@ export function routeLesson(routes: Route[], address: string): NetLesson {
   const spot = (x: number) => borders.indexOf(x)
   const max = borders.length - 1
   const inside = borders.slice(1).findIndex((b, i) => a >= borders[i] && a < b)
-  const pointer = { at: inside >= 0 ? inside + 0.5 : a < borders[0] ? 0.25 : max - 0.25, label: address }
+  const pointer = { at: inside >= 0 ? inside + 0.14 : a < borders[0] ? 0.25 : max - 0.25, label: address }
   const name = (r: Route) => (r.block.length ? showBlock(r.block) : 'default')
-  const bar = (r: Route, i: number, tone: Tone | undefined): { name: string; bars: Bar[] } => ({ name: r.hop, bars: [{ id: `r${i}`, from: r.block.length ? spot(r.block.first) : 0, to: r.block.length ? spot(at(r.block).to) : max, label: `/${r.block.length}`, tag: '', tone }] })
+  const bar = (r: Route, i: number, tone: Tone | undefined): { name: string; bars: Bar[] } => ({ name: `${r.hop} /${r.block.length}`, bars: [{ id: `r${i}`, from: r.block.length ? spot(r.block.first) : 0, to: r.block.length ? spot(at(r.block).to) : max, label: '', tag: '', tone }] })
   const owner = borders.slice(1).map((_, i) => lookUp(long, borders[i]).winner)
   const own = long.map((r, i) => (r.block.length ? borders.slice(1).reduce((s, b, j) => s + (owner[j] === i ? b - borders[j] : 0), 0) : null))
   const seen: Bar[] = []
