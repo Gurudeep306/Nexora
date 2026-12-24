@@ -163,9 +163,7 @@ for row in 1..3 do
 
 printfn "%d" (total [ 10; 20 ])
 printfn "%d" (total [ 10; "20" ])`,
-      err: `
-
-main.fsx(4,27): error FS0001: All elements of a list must be implicitly convertible to the type of the first element, which here is 'int'. This element has type 'string'.`,
+      err: `main.fsx(4,27): error FS0001: All elements of a list must be implicitly convertible to the type of the first element, which here is 'int'. This element has type 'string'.`,
     },
     'pl-errors': {
       note: '`failwith` throws, `with` catches. Often a `Result` or `Option` says it without an exception.',
