@@ -10,8 +10,38 @@ const search: Page = {
   title: 'Where is it?',
   summary: 'Find a piece of text, or learn it isn’t there.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Is it in there, and where?',
+      scene: 'Which mails are about the trip? Nobody reads them all. You type “trip”, and the machine shows where the word stands in each of them.',
+      before: 'You could compare letter by letter with loops of your own.',
+      trouble: 'It is a loop in a loop with many edges: at the end of the text, or after half a match.',
+      idea: 'Slide the word along the text and compare at **each place**. The answer is the first place that fits, or “not there”.',
+      like: [
+        ['ruler', 'Sliding a paper strip along a line', '**trying** each position'],
+        ['pin', '“Here it is”', 'the **position** of the first letter'],
+        ['cross', 'Nothing found', { any: '**−1**, a position that can’t exist', rust: '`None`', c: '`NULL`', cpp: '`npos`, a position that can’t exist' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-find', caption: 'Then look for something that isn’t there.' },
     { t: 'syntax', id: 'search', title: 'Asking where, asking whether' },
+    {
+      t: 'recipe',
+      title: 'How to search',
+      steps: [
+        ['Do you need the place, or only yes or no?', 'There is a tool for each, and yes-or-no is easier to read.'],
+        ['Search, and store the answer.', 'You need it twice: for the test and for the work.'],
+        ['First test whether anything was found.', { any: '“Not there” is an answer too, and using it as a place goes wrong.', rust: '`None` holds no place, and Rust makes you deal with it.' }],
+        ['For the next match, go on behind this one.', 'Otherwise you find the same one again, for ever.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'One that comes late',
+      goal: 'Slide “sat” along the text.',
+      algo: 'pl-str-find',
+      input: { text: 'a sat', pat: 'sat' },
+    },
     {
       t: 'lab',
       id: 'where',
@@ -23,7 +53,30 @@ const search: Page = {
         why: 'Count from 0, and count the space: t 0, h 1, e 2, space 3, c 4, a 5.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Find in a page', 'Every browser does it: all places, one after the other.'],
+        ['Looking for a sign', 'Where is the `@` in the address, where is the last dot?'],
+      ],
+      avoid: [
+        'You look for a kind of text, such as “any date”. That needs a pattern, a so-called regular expression.',
+      ],
+    },
     { t: 'breakit', id: 'at-zero', title: 'Is “the” in there?', say: 'The text is “the cat sat”. It should say that “the” is found.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Searching for `Trip` when the text says `trip`.', 'Nothing is found.', 'Make both small first.'],
+        ['Finding “art” in “party”.', 'The search looks for letters, not for words.', 'Look at what stands before and behind it.'],
+      ],
+      points: [
+        'The answer is the position of the first match.',
+        'Position 0 is a match, too.',
+        { any: '−1 means: not there.', rust: '`None` means: not there.', c: '`NULL` means: not there.', cpp: '`npos` means: not there.' },
+        'Test first, then use the position.',
+      ],
+    },
     { t: 'arrange', id: 'count-all', title: 'Count them all', goal: 'Count “aa” in “aaaa”, using each letter only once: 2.' },
     {
       t: 'make',
@@ -113,8 +166,38 @@ const slice: Page = {
   title: 'Cutting out a piece',
   summary: 'Two cuts: before the start, before the end.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A piece out of the middle',
+      scene: '“2026-12-11” stands on a form, and you need only the month. You take the scissors: one cut before the 12, one after it.',
+      before: 'You could copy the letters you need, one by one, in a loop.',
+      trouble: 'Four lines for one piece, and each time the question: up to which place, exactly?',
+      idea: { any: 'Name **two cuts**. The piece begins at the first number and ends just **before** the second.', c: 'Name the **start** and the **length**: where to begin, and how many characters to take.', cpp: 'Name the **start** and the **length**: where to begin, and how many characters to take.' },
+      like: [
+        ['scissors', 'The first cut, before the 12', 'the **start**: 5'],
+        ['ruler', { any: 'The second cut, after the 12', c: 'Two characters wide', cpp: 'Two characters wide' }, { any: 'the **end**: 7, not included', c: 'the **length**: 2', cpp: 'the **length**: 2' }],
+        ['note', 'The strip you hold', { any: 'a new, shorter **text**', c: 'a **part** of the old text, printed or copied', rust: 'a **view** into the old text', go: 'a **view** into the old text' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-slice', caption: 'Try 0 and 6. Then put the start after the end.' },
     { t: 'syntax', id: 'slice', title: 'From here to there' },
+    {
+      t: 'recipe',
+      title: 'How to cut the right piece',
+      steps: [
+        ['Count from 0 to the first character you want.', 'That is the start.'],
+        [{ any: 'Count on to the first one you don’t want.', c: 'Count how many you want.', cpp: 'Count how many you want.' }, { any: 'That is the end. It stays outside.', c: 'That is the length, not the end.', cpp: 'That is the length, not the end.' }],
+        [{ any: 'Check: end minus start is the length.', c: 'Check: start plus length is the first one you leave.', cpp: 'Check: start plus length is the first one you leave.' }, 'For the month, 7 − 5 is 2 characters.'],
+        ['Is the place not fixed? Search for a sign first.', 'The cut then moves with the text.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The month',
+      goal: 'Cut at 5 and at 7.',
+      algo: 'pl-str-slice',
+      input: { a: '5', b: '7' },
+    },
     {
       t: 'lab',
       id: 'date',
@@ -126,7 +209,30 @@ const slice: Page = {
         why: 'Positions 0 to 3 are the year and 4 is the dash. So 5 and 6 are the month.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['File names', 'What stands after the last dot tells the kind of file.'],
+        ['Codes with fixed places', 'In a date, a PIN code or a number plate, every place has a meaning.'],
+      ],
+      avoid: [
+        'The pieces have different lengths, with a sign between them. Splitting at the sign is safer.',
+      ],
+    },
     { t: 'breakit', id: 'month', title: 'The month', say: 'The date is 2026-12-11. It should print 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Giving the length as the second number.', c: 'Giving the end as the second number.', cpp: 'Giving the end as the second number.' }, { any: 'An error.', python: 'The piece comes out empty or wrong.', js: 'The piece comes out empty or wrong.', c: 'The piece comes out too long.', cpp: 'The piece comes out too long.' }, { any: 'It is the place where you stop.', c: 'It says how many to take.', cpp: 'It says how many to take.' }],
+        ['Cutting a text that is shorter than you think.', { any: 'The program stops.', python: 'You get less, or nothing, and no error.', js: 'You get less, or nothing, and no error.', c: 'You read behind the end of the text.', cpp: 'You get less. If even the start lies behind the end, the program stops.' }, 'Look at the length first.'],
+      ],
+      points: [
+        { any: 'The start is in, the end is out.', c: 'A start, and how many.', cpp: 'A start, and how many.' },
+        { any: 'Length = end minus start.', c: 'End = start plus length.', cpp: 'End = start plus length.' },
+        'Counting begins at 0.',
+        'The old text stays as it is.',
+      ],
+    },
     { t: 'arrange', id: 'last-dot', title: 'Name and ending', goal: 'Cut “report.final.pdf” at its last dot. Print the name, then the ending.' },
     {
       t: 'make',
@@ -248,8 +354,42 @@ const split: Page = {
   title: 'Splitting and joining',
   summary: 'One line becomes many fields, and back.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One line, many fields',
+      scene: '`ravi,19,,Pune`: that is how a table arrives when it is sent as text. You want the name, the age and the town, each on its own.',
+      before: 'You could look for each comma and cut out the piece between two of them.',
+      trouble: 'The first piece has no comma in front, and the last has none behind. Two extra cases, and two chances to slip.',
+      idea: 'Name the **sign between the pieces**. The text is cut at each one, and you get the pieces as a list.',
+      like: [
+        ['scissors', 'Cutting at every comma', '**split**'],
+        ['boxes', 'The strips on the table', 'a **list** of texts'],
+        ['link', 'Gluing them together again', '**join**'],
+      ],
+      but: 'Between two commas lies a strip with nothing on it. It is there, and it counts.',
+      terms: [
+        ['Field', 'One piece between two of the signs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-split', caption: 'Two commas side by side: is there anything between them?' },
     { t: 'syntax', id: 'split', title: 'Apart and together' },
+    {
+      t: 'recipe',
+      title: 'How to take a line apart',
+      steps: [
+        ['Find the sign that stands between the pieces.', 'A comma, a tab, or spaces.'],
+        ['Split there.', 'The signs are gone, the pieces are in a list, in order.'],
+        ['Check how many pieces came.', 'A line with a mistake has too few or too many.'],
+        ['Turn numbers into numbers.', '`19` is a text until you convert it.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'An empty field in the middle',
+      goal: 'Two commas, so how many fields?',
+      algo: 'pl-str-split',
+      input: { s: 'red,,blue' },
+    },
     {
       t: 'lab',
       id: 'fields',
@@ -261,7 +401,30 @@ const split: Page = {
         why: 'Three commas, four fields. The third is empty, and Pune keeps its place as the fourth.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Tables as text', 'CSV files keep one row on a line, with commas between the fields.'],
+        ['Words of a sentence', 'Cut at spaces, however many stand there.'],
+      ],
+      avoid: [
+        'A field may have a comma of its own, as in "Rao, Asha". Use a CSV tool, which knows about quotes.',
+      ],
+    },
     { t: 'breakit', id: 'two-spaces', title: 'How many words?', say: '“red  blue” is two words, with two spaces between them. It should print 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting one field less for an empty one.', { any: 'The town is suddenly the fourth and not the third.', c: '`strtok` skips the empty field, and the town moves up.' }, { any: 'An empty field counts.', c: 'Look for the commas yourself when fields may be empty.' }],
+        ['Printing a comma after every piece.', 'One too many stands at the end.', 'Put it between the pieces: join does that.'],
+      ],
+      points: [
+        'One sign more, one field more.',
+        'Empty fields count.',
+        'The pieces are texts, also when they look like numbers.',
+        'Join puts the sign only between them.',
+      ],
+    },
     { t: 'arrange', id: 'join', title: 'Commas only between', goal: 'Join red, green and blue, with a comma and a space between them: red, green, blue.' },
     {
       t: 'make',
@@ -337,8 +500,38 @@ const build: Page = {
   title: 'Building a long text',
   summary: 'Adding letters can copy the text every time.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why adding letters can be slow',
+      scene: 'You copy a long letter by hand. For each new word you take a fresh sheet and copy everything again. How long does page three take?',
+      before: 'You could begin with an empty text and add one piece after another with `+`.',
+      trouble: { any: 'A text never changes, so each `+` may copy all the letters so far. 1,000 letters can mean about 500,000 copies.', c: '`strcat` walks from the start to the end every time. For 1,000 letters that is about 500,000 steps.', cpp: 'Written as `s = s + "x"` it may copy all the letters so far, each time.', rust: 'Written as `s = s + "x"` it may copy all the letters so far, each time.' },
+      idea: { any: 'Collect the pieces first, in something that **can grow**. Make the text once, at the end.', c: '**Remember where the end is**, and write the next piece right there.', cpp: 'Add **in place**: the text has room to grow, just as a list has.', rust: 'Add **in place**: the text has room to grow, just as a list has.' },
+      like: [
+        ['pages', 'A fresh sheet for each word', 'a **new text** each time'],
+        ['clipboard', 'Notes on one pad', { any: 'a **list** of pieces', java: 'a **builder**', go: 'a **builder**', c: 'an array, and the place of its **end**', cpp: 'a text that **grows**', rust: 'a text that **grows**' }],
+        ['printer', 'The clean copy, once', 'the finished **text**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-build', caption: 'Look at the triangle. Those are the letters handled again.' },
     { t: 'syntax', id: 'build', title: 'Room to grow' },
+    {
+      t: 'recipe',
+      title: 'How to build a long text',
+      steps: [
+        [{ any: 'Begin with an empty list.', java: 'Begin with an empty builder.', go: 'Begin with an empty builder.', c: 'Take an array that is large enough, and set the end to 0.', cpp: 'Begin with an empty text.', rust: 'Begin with an empty text.' }, 'Adding there is cheap.'],
+        ['Add each piece at the end.', 'Nothing that is there already gets copied.'],
+        [{ any: 'Join them all in one go.', java: 'Ask for the text once.', go: 'Ask for the text once.', c: 'Move the end after each piece.', cpp: 'Do you know the length? Reserve the room.', rust: 'Do you know the length? Reserve the room.' }, { any: 'One copy, not hundreds.', c: 'So nobody has to look for it again.', cpp: 'Then it needn’t move while it grows.', rust: 'Then it needn’t move while it grows.' }],
+        ['For three or four pieces, take the simple way.', 'The difference shows only with hundreds.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Three letters',
+      goal: 'Count the letters that are handled again.',
+      algo: 'pl-str-build',
+      input: { word: 'cat' },
+    },
     {
       t: 'lab',
       id: 'cost',
@@ -350,7 +543,30 @@ const build: Page = {
         why: '0 + 1 + 2 + … + 999 is 499,500. Double the length, and it is four times as much.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Long reports', 'Thousands of lines become one text, and it is written once.'],
+        ['Turning a text round', 'Take the letters from the end, and collect them.'],
+      ],
+      avoid: [
+        'You only print the pieces. Print them one after another, and never build the text.',
+      ],
+    },
     { t: 'breakit', id: 'capital', title: 'A capital J', say: 'The name is jo. It should print Jo.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling it slow with ten pieces.', 'You can’t measure any difference.', 'Think of it when a loop adds many.'],
+        ['Adding in front each time.', 'The order is right, and every letter moves again.', 'Add at the end, and turn it round once.'],
+      ],
+      points: [
+        { any: 'Each `+` may copy the whole text.', c: '`strcat` looks for the end every time.', cpp: '`s = s + x` may copy the whole text. Adding in place doesn’t.', rust: '`s = s + x` may copy the whole text. Adding in place doesn’t.' },
+        'Twice the length, four times the copying.',
+        { any: 'Collect first, join once.', java: 'Collect in a builder, take the text once.', go: 'Collect in a builder, take the text once.', c: 'Keep the place of the end.', cpp: 'Add at the end, in place.', rust: 'Add at the end, in place.' },
+        'For a few pieces, `+` is fine.',
+      ],
+    },
     { t: 'arrange', id: 'backwards', title: 'Backwards', goal: 'Build “stressed” backwards, letter by letter: desserts.' },
     {
       t: 'make',
@@ -448,8 +664,41 @@ const parse: Page = {
   title: 'From text to number',
   summary: 'Clean it, check it, then count with it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Don’t trust what is typed',
+      scene: 'A form asks for the age. People write “19”, “ 19 ”, “nineteen” and nothing at all. Which of these can you count with?',
+      before: 'You could turn the text into a number at once.',
+      trouble: { any: 'The first “nineteen” stops the program.', js: '“nineteen” becomes `NaN`, and nothing at all becomes 0.', c: 'With `atoi`, “nineteen” becomes 0, and nobody notices.' },
+      idea: 'Three steps, always in this order: **clean** it, **check** it, then **calculate**.',
+      like: [
+        ['scissors', 'Cutting off the empty edges', '**trimming** the spaces'],
+        ['shield', '“Is this a number at all?”', 'the **check** on converting'],
+        ['calculator', 'Now you may count', 'the **number**'],
+      ],
+      terms: [
+        ['Parse', 'Read a text and turn it into a value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-str-parse', caption: 'Then type 12x.' },
     { t: 'syntax', id: 'parse', title: 'Clean, then turn into a number' },
+    {
+      t: 'recipe',
+      title: 'From text to number',
+      steps: [
+        ['Take the spaces off both ends.', 'Nobody sees them, yet some tools stumble over them.'],
+        ['Convert, and look at whether it worked.', { any: 'The tool tells you: with an error or a special answer.', c: '`strtol` tells where it stopped. Was anything left over?' }],
+        ['Say clearly what was wrong.', '“Please type a number” helps. A crash doesn’t.'],
+        ['Check the range, too.', '407 is a number, but it isn’t an age.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'How 85 is made',
+      goal: 'Each digit pushes the number one place to the left.',
+      algo: 'pl-str-parse',
+      input: { s: '85' },
+    },
     {
       t: 'lab',
       id: 'clean',
@@ -461,7 +710,30 @@ const parse: Page = {
         why: 'Trimming goes first, so only the space in the middle is left to become a dash.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Every form and every file', 'Data from outside is text, and some of it is wrong.'],
+        ['Names in web addresses', 'Trim, make small, put dashes for the spaces: `asha-rao`.'],
+      ],
+      avoid: [
+        'The value never was a number, like a phone number. Clean it, check its length, and keep it as text.',
+      ],
+    },
     { t: 'breakit', id: 'text-sum', title: '5 and 3', say: 'It reads two numbers, 5 and 3, and should print their sum: 8.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Checking only the first character.', '“12x” begins with a digit, and gets through.', 'The whole text has to be a number.'],
+        ['Turning a mistake into 0.', 'Nobody can tell “0” from “nothing typed”.', 'Keep “no number” apart from 0.'],
+      ],
+      points: [
+        'Clean, check, then calculate.',
+        'Digits: the old number × 10, plus the new digit.',
+        'Wrong input is normal. Plan for it.',
+        'The whole text must be a number.',
+      ],
+    },
     { t: 'arrange', id: 'digits', title: 'One digit at a time', goal: 'Turn “407” into a number without any help, then add 1: 408.' },
     {
       t: 'make',

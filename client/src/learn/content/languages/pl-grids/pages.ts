@@ -10,8 +10,38 @@ const cells: Page = {
   title: 'Rows and columns',
   summary: 'Two positions find one item.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When one number is not enough',
+      scene: 'Your cinema ticket says row 2, seat 1. With the row alone, or the seat alone, you would never find your place.',
+      before: 'You could keep a list for each row: `row0`, `row1`, `row2`.',
+      trouble: 'Then no loop can go down the rows, and “the seat behind mine” is in another variable.',
+      idea: 'Put the rows themselves into a list. The first number picks **the row**, the second **the item in it**.',
+      like: [
+        ['grid', 'The seats of the cinema', 'the **grid** `g`'],
+        ['people', 'Row 2', '`g[2]`, a whole row'],
+        ['ticket', 'Row 2, seat 1', '`g[2][1]`, one item'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-cell', caption: 'The row first, then the column.' },
     { t: 'syntax', id: 'cells', title: 'A row of rows' },
+    {
+      t: 'recipe',
+      title: 'How to work with a grid',
+      steps: [
+        ['Decide what a row is, and stay with it.', '`g[2][1]` and `g[1][2]` are two different seats.'],
+        ['Write the row first, then the column.', 'The first bracket gives a whole row. The second looks into it.'],
+        ['Get the number of rows and of columns separately.', 'They are seldom equal.'],
+        ['To visit all, put the column loop into the row loop.', 'The same two loops as for printing a rectangle.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another seat',
+      goal: 'Find row 2, column 0.',
+      algo: 'pl-grid-cell',
+      input: { r: '2', c: '0' },
+    },
     {
       t: 'lab',
       id: 'table',
@@ -24,11 +54,34 @@ const cells: Page = {
       },
     },
     {
+      t: 'use',
+      good: [
+        ['Tables', 'A spreadsheet names a cell by both: column C, row 7.'],
+        ['Maps in games', 'What stands on this square: a wall, a door, the player?'],
+      ],
+      avoid: [
+        'Only a few squares of a huge board are used. Keep just those in a map, with the place as the key.',
+      ],
+    },
+    {
       t: 'only',
       langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'],
       blocks: [{ t: 'breakit', id: 'first-grid', title: 'A grid with one 7', say: 'It should make 2 rows of 3 zeros, and then change one single item to 7.' }],
     },
     { t: 'only', langs: ['c'], blocks: [{ t: 'breakit', id: 'corner', title: 'The top right corner', say: 'The grid has 2 rows of 2 zeros. It should put a 7 in the top right corner, and print the grid.' }] },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing the column first.', 'You read another cell, or one that isn’t there.', 'Row first: `g[r][c]`.'],
+        ['Taking the number of rows for the width.', 'It works for a square, and fails for any other shape.', 'Ask a row for its length.'],
+      ],
+      points: [
+        'A grid is a list of rows.',
+        'Row first, then column.',
+        'Both count from 0.',
+        'A loop in a loop visits every cell.',
+      ],
+    },
     { t: 'arrange', id: 'row-sums', title: 'A total for each row', goal: 'The rows are 1, 2, 3 and 4, 5, 6. Print each row’s total: 6, then 15.' },
     {
       t: 'make',
@@ -80,8 +133,34 @@ const memory: Page = {
   title: 'A grid in one line',
   summary: 'Memory is one line. How does a grid fit in?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Folding a line into rows',
+      scene: 'A wall calendar has weeks of 7 days, yet the days simply follow each other. In week 2, day 3, counting both from 0: how many days came before?',
+      before: 'You could keep every row as a list of its own, as on the last page.',
+      trouble: 'That is fine for small grids. With a million rows, the program jumps to another place in memory for each one.',
+      idea: 'Lay the rows **end to end** in one long list. To find row `r`, skip `r` full rows; then go `c` further.',
+      like: [
+        ['calendar', 'Days in one long line', 'the **flat** list'],
+        ['skip', 'Skipping two full weeks', '`r * cols`'],
+        ['steps', 'Three days more', '`+ c`'],
+      ],
+      terms: [
+        ['Flat', 'Kept in one line, without rows.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-line', caption: 'Rows and columns are your idea. Memory only knows positions.' },
     { t: 'syntax', id: 'flat', title: 'One sum: row and column to position' },
+    {
+      t: 'recipe',
+      title: 'How to go there and back',
+      steps: [
+        ['Know the width: how many columns.', 'It is the only thing you need for finding a place.'],
+        ['Place = row × width + column.', 'You skip the full rows, then the rest.'],
+        ['Row = place divided by width, without the fraction.', 'That many full rows lie in front.'],
+        ['Column = the remainder.', 'That many are left over in the last row.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'flat',
@@ -93,7 +172,40 @@ const memory: Page = {
         why: 'Skip two full rows of 4, then one more: 2 × 4 + 1 = 9.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Row 2, column 1, in rows of 4',
+      goal: 'The list holds 1 to 12.',
+      lab: 'flat',
+      rows: [
+        { do: 'The width is 4, the row 2, the column 1.', now: { cols: '4', r: '2', c: '1' } },
+        { do: 'Two full rows are 2 × 4 = 8 places. One more makes 9.', now: { cols: '4', r: '2', c: '1', p: '9' }, out: 'position 9' },
+        { do: 'At position 9 stands the tenth number.', now: { cols: '4', r: '2', c: '1', p: '9' }, out: 'item 10' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Pictures', 'An image file holds its dots row after row, in one line.'],
+        ['Boards', 'Chess programs number the 64 squares from 0 to 63.'],
+      ],
+      avoid: [
+        'The rows differ in length. Then no single width fits, and a list of rows is right.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-width', title: 'Row 2, column 1', say: 'The numbers 1 to 12 lie in 3 rows of 4, and it looks up one of them. It should print 10.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Multiplying by the number of rows.', 'Right in a square, wrong everywhere else.', 'Multiply by the width.'],
+        ['Counting rows from 1 in the sum.', 'You land one row too far down.', 'In the sum, both begin at 0.'],
+      ],
+      points: [
+        'place = row × width + column.',
+        'row = place ÷ width, column = the remainder.',
+        'The width is all you need.',
+      ],
+    },
     { t: 'arrange', id: 'back', title: 'And back again', goal: 'For positions 0 to 5 in rows of 3, print the row and the column.' },
     {
       t: 'make',
@@ -144,8 +256,31 @@ const walks: Page = {
   title: 'Which way to walk?',
   summary: 'By rows or by columns: not the same speed.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which way round the shelves?',
+      scene: 'You look for prices in a shop with long shelves. Walk along one shelf, then the next? Or take one item here, run to the next shelf, and so on?',
+      before: 'You could go in any order: each cell is visited once, either way.',
+      trouble: 'The answer is the same, the time is not. In a large grid the running to and fro can cost more than the work.',
+      idea: 'Go **row by row**. Neighbours in a row lie side by side in memory, and the computer fetches them together.',
+      like: [
+        ['shop', 'Along one shelf', 'the column loop **inside**'],
+        ['route', 'On to the next shelf', 'the row loop **outside**'],
+        ['bag', 'What you grab in one go', 'neighbours come **together**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-grid-walk', caption: 'Watch “row changes” in the second walk.' },
     { t: 'syntax', id: 'walk', title: 'Two loops, one inside the other' },
+    {
+      t: 'recipe',
+      title: 'How to walk over a grid',
+      steps: [
+        ['Put the row loop outside, the column loop inside.', 'The inner one changes faster, so you stay in the row.'],
+        ['Need columns? Swap the two loops.', 'A total for each column needs all its rows together.'],
+        ['Need only the diagonal? One loop is enough.', 'Row and column are the same number there.'],
+        ['Take the limits from the grid.', 'Rows for one loop, columns for the other: they often differ.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'diagonal',
@@ -157,7 +292,41 @@ const walks: Page = {
         why: 'Row and column are the same number: 1 + 5 + 9. One loop is enough.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Corner to corner',
+      goal: 'Add up the diagonal of a grid with 1 to 9.',
+      lab: 'diagonal',
+      rows: [
+        { do: 'The first cell: row 0, column 0. That is 1.' },
+        { do: 'Row 1, column 1: add 5, which makes 6.' },
+        { do: 'Row 2, column 2: add 9, which makes 15.', out: '15' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Totals', 'Along the rows: each student. Down the columns: each subject.'],
+        ['Changing a picture', 'Every dot is visited once, row by row.'],
+      ],
+      avoid: [
+        'You need three cells and not all of them. Go straight there with their two numbers.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-end', title: 'Add them all', say: 'The rows are 1, 2, 3 and 4, 5, 6. It should print 21.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the row limit in both loops.', 'Columns are missing, or you leave the grid.', 'Two loops, two limits.'],
+        ['Setting the row total to 0 above both loops.', 'The second row begins with the total of the first.', 'Set it to 0 at the start of each row.'],
+      ],
+      points: [
+        'Row by row is the usual way, and the fast one.',
+        'Column by column: swap the loops.',
+        'Diagonal: one loop, `g[i][i]`.',
+        'Two loops, two limits.',
+      ],
+    },
     { t: 'arrange', id: 'turned', title: 'Down, then across', goal: 'The rows are 1, 2, 3 and 4, 5, 6. Print them column by column: 1, 4, 2, 5, 3, 6.' },
     {
       t: 'make',

@@ -10,15 +10,71 @@ const protocol: Page = {
   title: 'What a for-each loop does',
   summary: 'It asks “next?” until nothing is left.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What does “for each” do?',
+      scene: 'A waiter brings the plates one at a time. After each you say “next, please”. Some time the waiter says “that was all”, and you stop asking.',
+      before: 'You could count positions: 0, 1, 2, up to the length.',
+      trouble: 'Not everything has positions. A set has none, and for a file you don’t know the length.',
+      idea: 'Ask for **the next one**, again and again, until the answer is “nothing left”. You needn’t know how the things are kept.',
+      like: [
+        ['person', 'The waiter', 'the **iterator**: it knows where it is'],
+        ['question', '“Next, please”', { any: 'asking for the **next** item', c: '`it++`, one step further' }],
+        ['flag', '“That was all”', { any: 'the **end**', c: '`it` has reached `end`' }],
+      ],
+      terms: [
+        ['Iterator', 'Something that hands out items one by one and remembers where it is.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-next', caption: 'Three items. Count the questions.' },
     { t: 'syntax', id: 'next', title: 'The loop, by hand' },
+    {
+      t: 'recipe',
+      title: 'What the loop does for you',
+      steps: [
+        ['Get an iterator.', 'It stands before the first item, and nothing is handed out yet.'],
+        ['Ask for the next item.', 'The iterator moves on by itself.'],
+        ['Is there none left? Stop.', 'So there is always one question more than items.'],
+        ['Otherwise do your work, and ask again.', 'The list itself stays as it was.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two items, three questions',
+      goal: 'Count how often “next?” is asked.',
+      algo: 'pl-it-next',
+      input: { xs: '7 4' },
+    },
     {
       t: 'lab',
       id: 'by-hand',
       title: 'Count the questions',
       ask: { q: 'The list holds 10, 20, 30. How often does the loop have to ask?', options: ['2 times', '3 times', '4 times'], answer: 2, miss: ['Three items need at least three questions.', 'After 30, the loop doesn’t know yet that it is over.', ''], why: 'Three questions bring the three items. The fourth finds out that it is over.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Every for-each loop', 'It asks these questions behind the scenes.'],
+        ['Reading a file', 'Line after line, without knowing how many there are.'],
+      ],
+      avoid: [
+        'You need the position, or want to go backwards. Then count positions yourself.',
+      ],
+    },
     { t: 'breakit', id: 'while-walking', title: 'Two evens to drop', say: 'The list is 1, 2, 4, 5. It should drop 2 and 4, and print 1 and 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using the same iterator for a second walk.', 'Nothing comes: it stands at the end.', 'Get a new one for each walk.'],
+        ['Asking twice in one round.', 'Every second item is missing from your work.', 'Ask once, and keep the item in a variable.'],
+      ],
+      points: [
+        'Ask, use, ask again, until nothing is left.',
+        'One more question than items.',
+        'An iterator is used up after one walk.',
+        'Don’t change the list while you walk.',
+      ],
+    },
     { t: 'arrange', id: 'skip-first', title: 'Skip the first one', goal: 'The list is 99, 5, 8. Take the first item off by hand, and print the rest: 5, 8.' },
     {
       t: 'make',
@@ -71,15 +127,68 @@ const combine: Page = {
   title: 'Side by side',
   summary: 'Two lists, one walk, and sorting whole pairs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Names here, marks there',
+      scene: 'One sheet has the names, another the marks, both in the same order. You lay them side by side and read across: Asha, 91.',
+      before: 'You could walk over the names, then over the marks.',
+      trouble: 'Then you have the names, and later the marks, and nothing that says who has which.',
+      idea: 'Walk over **both at once**. Each step gives a pair, and the pair stays together from then on.',
+      like: [
+        ['pages', 'Two sheets side by side', 'the **two lists**'],
+        ['link', 'Name and mark on one line', 'a **pair**'],
+        ['flag', 'The shorter sheet ends', 'the walk **stops** there'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-zip', caption: 'Three names, four marks. What happens to the 60?' },
     { t: 'syntax', id: 'pairs', title: 'The position, and the partner' },
+    {
+      t: 'recipe',
+      title: 'How to combine two lists',
+      steps: [
+        ['Check that both have the same order.', 'The position is all that joins them.'],
+        ['Walk with one position for both.', { any: 'Your language has a tool that hands you the pairs.', c: '`names[i]` and `marks[i]` belong together.', cpp: '`names[i]` and `marks[i]` belong together.', java: '`names[i]` and `marks[i]` belong together.', go: '`names[i]` and `marks[i]` belong together.', js: '`names[i]` and `marks[i]` belong together.' }],
+        ['Decide what happens when one is longer.', 'The rest has no partner. Usually you stop.'],
+        ['Want to sort? Sort the pairs.', 'If you sort only the marks, every name gets somebody else’s.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two names, three marks',
+      goal: 'Who gets the third mark?',
+      algo: 'pl-it-zip',
+      input: { a: 'pen cup', b: '5 9 2' },
+    },
     {
       t: 'lab',
       id: 'ranked',
       title: 'Best mark first',
       ask: { q: 'ravi has 78, asha 91 and meena 85. Which is the second line?', options: ['2. asha 91', '2. meena 85', '2. ravi 78', '2. meena 91'], answer: 1, miss: ['91 is the best mark, so asha is on line 1.', '', '78 is the lowest, so ravi is last.', 'A pair moves as a whole. meena keeps her own 85.'], why: 'Whole pairs are sorted, so meena keeps her 85. The number in front is counted while printing.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Rankings', 'Sort the pairs by marks, then number them.'],
+        ['Bills', 'Price times amount, line by line, then the total.'],
+      ],
+      avoid: [
+        'Name and mark come from the same place. Keep them together from the start, as one thing with two parts.',
+      ],
+    },
     { t: 'breakit', id: 'lost-pair', title: 'Who is best?', say: 'ravi has 78 and asha has 91. It should print asha 91.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking the longer list as the limit.', { any: 'The program asks for a partner that isn’t there.', js: 'The last ones get `undefined` as a partner.', python: 'With positions: an error. `zip` stops by itself.' }, 'Stop at the shorter one.'],
+        ['Losing the places after a filter.', 'You drop one name, and all the marks behind belong to the wrong one.', 'Pair first, filter afterwards.'],
+      ],
+      points: [
+        'One position for both lists.',
+        'The shorter list ends the walk.',
+        'Sort pairs, never one list alone.',
+        'Pair first, then sort or filter.',
+      ],
+    },
     { t: 'arrange', id: 'bill', title: 'What does it cost?', goal: 'The prices are 2 and 5, the amounts 3 and 4. Print the whole bill: 26.' },
     {
       t: 'make',
@@ -120,15 +229,68 @@ const comprehensions: Page = {
   title: 'Filter, map, reduce',
   summary: 'Keep some, change each, add them up.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Three jobs that always come back',
+      scene: 'Mangoes run along a belt. One worker takes out the bad ones, the next puts a label on each, the last counts the money.',
+      before: 'You could write a loop, with an `if` and a variable for the total in it.',
+      trouble: 'It works, but a reader has to follow all of it to see what it does: pick, change or add up?',
+      idea: 'Name the three jobs: **filter** picks, **map** changes, **reduce** makes one value of many. Put them one behind the other.',
+      like: [
+        ['filter', 'Taking out the bad ones', '**filter**: fewer, unchanged'],
+        ['tag', 'A label on each', '**map**: just as many, changed'],
+        ['coins', 'Counting the money', '**reduce**: one value'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-ride', caption: 'Follow the 4. Then follow the 5.' },
     { t: 'syntax', id: 'chain', title: 'Three stations in a line' },
+    {
+      t: 'recipe',
+      title: 'How to build such a chain',
+      steps: [
+        ['Say in words what should come out.', '“The sum of the squares of the odd numbers” names all three jobs.'],
+        ['Filter first.', 'What is gone needs no more work. And after a change the question may mean something else.'],
+        ['Then change each item.', 'One goes in, one comes out.'],
+        ['Add up last.', 'Start with a value that changes nothing: 0 for a sum.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two, five and three',
+      goal: 'Keep the odd ones, square them, add them up.',
+      algo: 'pl-it-ride',
+      input: { xs: '2 5 3' },
+    },
     {
       t: 'lab',
       id: 'odd-squares',
       title: 'The odd ones, squared',
       ask: { q: 'The numbers are 1 to 5. Keep the odd ones, square them, add them up. What comes out?', options: ['9', '35', '55', '81'], answer: 1, miss: ['That is 1 + 3 + 5, without the squares.', '', 'That adds the squares of 2 and 4 too.', '9 × 9 adds first and squares last.'], why: '1, 3 and 5 pass. Their squares are 1, 9 and 25, together 35.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Reports', 'Only paid bills, only their amounts, then the total.'],
+        ['Very large data', 'Google’s MapReduce shared the same steps among thousands of machines.'],
+      ],
+      avoid: [
+        'The work does something for each item, such as printing or saving, or it stops halfway. A plain loop shows that better.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-order', title: 'Odd ones, doubled', say: 'From 1 to 5, keep the odd numbers, double them and add them up. It should print 18.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Filtering after the change.', 'Once doubled, every number is even, and nothing gets through.', 'Filter first.'],
+        ['Putting everything on one line.', 'Nobody sees where one job ends.', 'One job on each line, or a loop.'],
+      ],
+      points: [
+        'filter: fewer items. map: as many, but changed. reduce: one value.',
+        'The order of the jobs matters.',
+        'The list you began with stays.',
+        'The best way is the one you can read aloud.',
+      ],
+    },
     { t: 'arrange', id: 'letters', title: 'Only the long words', goal: 'The words are go, rust, c and java. Count the letters of those longer than 2. Print 8.' },
     {
       t: 'make',
@@ -181,15 +343,71 @@ const pipelines: Page = {
   title: 'Just enough work',
   summary: 'Stop at the answer, even in an endless list.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Work only when someone asks',
+      scene: 'You want the first red card in a pile. Do you sort the whole pile by colour first, or turn cards over until a red one comes?',
+      before: 'You could work out all the values, put them into a list, and look for the first that fits.',
+      trouble: 'Most of that work is thrown away. And with numbers that never end, the list is never finished.',
+      idea: 'Take **one item at a time** all the way through. Fetch the next only when it is needed, and stop at the answer.',
+      like: [
+        ['card', 'Turning over one card', 'one item, **on demand**'],
+        ['question', '“Is it red?”', 'the **test** at the end'],
+        ['box', 'The cards never touched', 'work that is **never done**'],
+      ],
+      terms: [
+        ['Lazy', 'Works something out only when someone asks for it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-lazy', caption: 'Now type eager and run it again. Compare the work.' },
     { t: 'syntax', id: 'lazy', title: 'An endless line' },
+    {
+      t: 'recipe',
+      title: 'How to do just enough',
+      steps: [
+        ['Describe where the items come from.', 'They may go on for ever, because nobody fetches them all.'],
+        [{ any: 'Add the steps: filter, change.', c: 'In a loop, test and change one item.', go: 'In a loop, test and change one item.' }, { any: 'So far nothing runs. You only say what should happen.', c: 'Skip what doesn’t fit with `continue`.', go: 'Skip what doesn’t fit with `continue`.' }],
+        ['Ask for what you need: the first one, or the first ten.', { any: 'Only this sets it all in motion.', c: 'Leave with `break` as soon as you have it.', go: 'Leave with `break` as soon as you have it.' }],
+        ['Make sure there is an answer.', 'If nothing ever fits, an endless search never ends.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The limit is 20',
+      goal: 'The first odd square above 20, one number at a time.',
+      algo: 'pl-it-lazy',
+      input: { limit: '20' },
+    },
     {
       t: 'lab',
       id: 'first-over',
       title: 'The first odd square above 50',
       ask: { q: 'The numbers 1, 2, 3, … never end. How many of them does the program look at?', options: ['All of them: it never ends', '50', '9', '5'], answer: 2, miss: ['The source never ends, but the asking does.', '50 is the limit for the square, not a count.', '', '5 × 5 is 25, still below 50.'], why: '9 × 9 = 81 is the first odd square above 50. Nobody asks for the 10.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['The start of a long file', '`head -n 5` shows five lines and leaves the rest alone.'],
+        ['The first free seat', 'Stop at the first, and don’t list them all.'],
+      ],
+      avoid: [
+        'You need all of them, and more than once. Then work them out once, and keep them in a list.',
+      ],
+    },
     { t: 'breakit', id: 'never-runs', title: 'One, two, three, done', say: 'It should print 1, 2, 3 and then done.' },
+    {
+      t: 'recap',
+      mistakes: [
+        [{ any: 'Building the chain and never asking for a result.', c: 'Collecting everything first, and then looking for one.', go: 'Collecting everything first, and then looking for one.' }, { any: 'Nothing happens, and no error comes.', c: 'It works, but does far more than it has to.', go: 'It works, but does far more than it has to.' }, { any: 'End with a step that asks: a loop, a sum, “the first”.', c: 'Test inside the loop, and leave with `break`.', go: 'Test inside the loop, and leave with `break`.' }],
+        ['Asking an endless row for its sum or its length.', 'The program never ends.', 'First say how many you want.'],
+      ],
+      points: [
+        'One item goes all the way, then the next.',
+        { any: 'Nothing runs until someone asks.', c: 'The loop stops as soon as the answer is there.', go: 'The loop stops as soon as the answer is there.' },
+        'Endless is fine, as long as you stop.',
+        'What you don’t need is never worked out.',
+      ],
+    },
     { t: 'arrange', id: 'sevens', title: 'The first three', goal: 'Start with all numbers from 1. Print the first three that 7 divides: 7, 14, 21.' },
     {
       t: 'make',
@@ -243,15 +461,68 @@ const generators: Page = {
   title: 'A function that pauses',
   summary: 'It hands out one value and waits.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A pause in the middle',
+      scene: 'A storyteller tells one chapter each evening. The next night they go on exactly where they stopped. Nobody asks them to start again.',
+      before: 'You could write a function that works out all the numbers and returns them in a list.',
+      trouble: 'How many? Ten are too few for one, a million are too many for another. And the first is needed now.',
+      idea: { any: 'Let the function hand out one value and **pause**. At the next question it goes on from there.', c: 'Hand out one value for each call, and **remember** where you are. The next call goes on from there.', cpp: 'Hand out one value for each call, and **remember** where you are. The next call goes on from there.', java: 'Hand out one value for each call, and **remember** where you are. The next call goes on from there.', rust: 'Hand out one value for each call, and **remember** where you are. The next call goes on from there.' },
+      like: [
+        ['book', 'One chapter a night', 'one **value** for each question'],
+        ['flag', 'The bookmark', 'the **variables** it remembers'],
+        ['clock', 'Nobody asks: nothing happens', 'it **waits**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-it-gen', caption: 'Each number is the sum of the two before. When is it worked out?' },
     { t: 'syntax', id: 'gen', title: 'One value at a time' },
+    {
+      t: 'recipe',
+      title: 'How to write such a sequence',
+      steps: [
+        ['Write down what it must remember.', 'For “the sum of the two before”, those are the last two numbers.'],
+        [{ any: 'Write a loop that may run for ever.', c: 'Write a function that gives one value.', cpp: 'Write a function that gives one value.', java: 'Write a function that gives one value.', rust: 'Write a function that gives one value.' }, { any: 'It pauses at each value, so endless does no harm.', c: 'The one who asks decides how often.', cpp: 'The one who asks decides how often.', java: 'The one who asks decides how often.', rust: 'The one who asks decides how often.' }],
+        [{ any: 'Hand out a value where it is ready.', c: 'Keep the value of now, and get the next one ready.', cpp: 'Keep the value of now, and get the next one ready.', java: 'Keep the value of now, and get the next one ready.', rust: 'Keep the value of now, and get the next one ready.' }, { any: 'The function stops there, and all its variables stay.', c: 'What it remembers has to live longer than the call.', cpp: 'What it remembers has to live longer than the call.', java: 'What it remembers has to live longer than the call.', rust: 'What it remembers has to live longer than the call.' }],
+        ['Start it once, and ask that one again and again.', 'A new start begins at the first value.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Three questions',
+      goal: 'Each number is the sum of the two before.',
+      algo: 'pl-it-gen',
+      input: { k: '3' },
+    },
     {
       t: 'lab',
       id: 'fib',
       title: 'A loop without an end',
       ask: { q: 'The sequence inside never ends. What does the program do?', options: ['It runs for ever', 'It takes what it needs and ends', 'It stops with an error'], answer: 1, miss: ['It would, if someone asked for ever. The program stops asking.', '', 'Stopping early is normal. Nothing has gone wrong.'], why: 'A value is worked out only when someone asks. After the last question, nothing runs any more.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Huge files', 'One line in memory at a time, however long the file is.'],
+        ['New numbers', 'Ticket 101, 102, 103: each question gives the next.'],
+      ],
+      avoid: [
+        'There are few values, and you need them all. A plain list is easier to look at and to test.',
+      ],
+    },
     { t: 'breakit', id: 'ask-twice', title: 'Ask twice', say: 'It takes two numbers from the sequence 0, 1, 1, 2, … and should print 0, then 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the first line to run at once.', { any: 'Nothing is printed until someone asks.', c: 'Nothing comes until the first call.', cpp: 'Nothing comes until the first call.', java: 'Nothing comes until the first call.', rust: 'Nothing comes until the first call.' }, 'Ask for the first value.'],
+        ['Walking over it a second time.', 'It goes on where it was, or has nothing left.', 'Start a new one.'],
+      ],
+      points: [
+        'One question, one value, then a pause.',
+        'It remembers its variables.',
+        'A new start begins at the beginning.',
+        'The one who asks decides how many.',
+      ],
+    },
     { t: 'arrange', id: 'down', title: 'Counting down', goal: 'Write a sequence that counts down to 1. Started at 3, it prints 3, 2, 1.' },
     {
       t: 'make',

@@ -10,8 +10,42 @@ const maps: Page = {
   title: 'Finding by name',
   summary: 'A map finds a value by its key, in one step.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Looking up by name',
+      scene: 'You want Meena’s phone number. You don’t think “she is number 37 in my phone”. You think of her name, and the phone finds it.',
+      before: 'You could keep two lists, one with names and one with numbers, and look through the names.',
+      trouble: 'With 50,000 names you look at half of them each time, on average. And both lists must always stay in step.',
+      idea: 'Store each value **under its key**. From the key itself the computer works out where to look.',
+      like: [
+        ['person', 'The name Meena', 'the **key**'],
+        ['phone', 'Her number', 'the **value**'],
+        ['inbox', 'Shelves with a letter on each', 'the **bucket** a key belongs in'],
+      ],
+      terms: [
+        ['Key', 'What you look something up by.'],
+        ['Bucket', 'One of the places where a map keeps its pairs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-put', caption: 'Two names have four letters. Watch them meet.' },
     { t: 'syntax', id: 'maps', title: 'A key and its value' },
+    {
+      t: 'recipe',
+      title: 'How to use a map',
+      steps: [
+        ['Choose the key: what will you look it up by?', 'Each key exists once, so it must be clear. Two people can share a name.'],
+        ['Store the value under the key.', 'Is the key there already? Then the new value replaces the old one.'],
+        ['Before you read, think of a key that is missing.', { any: 'Asking for it can stop the program.', go: 'You get 0, and it looks like a real answer.', js: 'You get `undefined`, and the next sum is wrong.', cpp: 'Square brackets quietly add it.', java: 'You get `null`, and the next sum stops the program.', c: 'Your search runs to the end, and there is nothing to read.' }],
+        ['Never count on the order.', { any: 'A map puts its keys where they are quickly found, not from a to z.', python: 'They come in the order you added them, not from a to z.', js: 'They come in the order you added them, not from a to z.' }],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Three names find their places',
+      goal: 'The bucket is the number of letters.',
+      algo: 'pl-map-put',
+      input: { ws: 'tom asha ravi' },
+    },
     {
       t: 'lab',
       id: 'marks',
@@ -23,7 +57,30 @@ const maps: Page = {
         why: 'A key is kept only once. The second ravi replaces 78 with 80.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Signing in', 'The user name is the key; everything about the account is the value.'],
+        ['Words and their meanings', 'A dictionary: one word in, one text out.'],
+      ],
+      avoid: [
+        'The keys would be 0, 1, 2, 3. That is a list, and a list is simpler.',
+      ],
+    },
     { t: 'breakit', id: 'missing', title: 'Looking up John', say: 'asha is in the map and john is not. It should say so.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Storing two values under one key.', 'The first one is gone, without a word.', 'Make the value a list.'],
+        ['Searching through all pairs for a key.', 'Right, but as slow as a list.', { any: 'Ask the map for the key.', c: 'For many keys, build buckets as in the drawing.' }],
+      ],
+      points: [
+        'A key leads straight to its value.',
+        'Each key exists once; storing again replaces.',
+        'Always ask: what if it is missing?',
+        { any: 'C has no map of its own.', python: 'Finding takes one step, on average, however many there are.', java: 'Finding takes one step, on average, however many there are.', js: 'Finding takes one step, on average, however many there are.', go: 'Finding takes one step, on average, however many there are.', rust: 'Finding takes one step, on average, however many there are.', cpp: 'Finding takes one step, on average, however many there are.' },
+      ],
+    },
     { t: 'arrange', id: 'stock', title: 'Three more apples', goal: 'There are 5 apples. Add 3 more, using the old number. Print 8.' },
     {
       t: 'make',
@@ -92,15 +149,71 @@ const sets: Page = {
   title: 'One of each',
   summary: 'A set answers one question fast: is it in there?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Have I seen this before?',
+      scene: 'At the door of a wedding hall you tick off the guests. Someone comes in again after a phone call. You don’t want to count them twice.',
+      before: 'You could keep a list of all who came, and look through it for each new one.',
+      trouble: 'The 1,000th guest is compared with 999 names. Everyone behind waits longer and longer.',
+      idea: 'Keep a **set**. It holds each thing once and answers one question fast: is this in there?',
+      like: [
+        ['checklist', 'The list at the door', 'the **set**'],
+        ['tick', 'A new guest: one more', '**add**'],
+        ['people', 'Back from a phone call', 'adding again: **nothing changes**'],
+      ],
+      terms: [
+        ['Set', 'Things without an order, each at most once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-set-add', caption: 'What happens to the second 3?' },
     { t: 'syntax', id: 'sets', title: 'Keys without values' },
+    {
+      t: 'recipe',
+      title: 'How to use a set',
+      steps: [
+        ['Begin with an empty one.', 'So far you have seen nothing.'],
+        ['For each thing, ask whether it is in there.', 'The answer comes at once, also with a million inside.'],
+        ['If not, add it.', 'Adding something twice does no harm.'],
+        ['In the end, the size says how many different ones there were.', 'Repeats were never counted.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'The same number twice in a row',
+      goal: 'What does the second 5 change?',
+      algo: 'pl-set-add',
+      input: { xs: '5 5 2' },
+    },
     {
       t: 'lab',
       id: 'different',
       title: 'How many are different?',
       ask: { q: 'The numbers are 3, 1, 3, 2, 1. How many go into the set and stay?', options: ['5', '4', '3', '2'], answer: 2, miss: ['That counts every number, repeats too.', 'Two of the five are repeats, not one.', '', 'That is how many repeats there are.'], why: '1, 2 and 3. The second 3 and the second 1 change nothing.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Different visitors', '900 visits, but how many different people?'],
+        ['Spelling', 'Is this word in the list of all words? A yes or no is enough.'],
+      ],
+      avoid: [
+        'You need to know how often something came, or in which order. Count with a map, or keep a list.',
+      ],
+    },
     { t: 'breakit', id: 'first-set', title: '3 and 3 again', say: 'It puts 3 in twice. The size should be 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Counting on the order.', { any: 'The things come out in another order than they went in.', js: 'Fine in JavaScript, but not in most other languages.', c: 'They come out by size, not in the order they came.' }, 'For an order, keep a list beside the set.'],
+        ['Trying to fetch thing number 3.', 'A set has no positions.', 'Ask whether something is in it, or walk over all.'],
+      ],
+      points: [
+        'Each thing at most once.',
+        'Adding again changes nothing.',
+        '“Is it in there?” is answered at once.',
+        'No positions, no counts.',
+      ],
+    },
     { t: 'arrange', id: 'first-repeat', title: 'Seen it before', goal: 'In 3, 1, 2, 1, 3, find the first number that has come before: 1.' },
     {
       t: 'make',
@@ -154,15 +267,68 @@ const counting: Page = {
   title: 'Counting things',
   summary: 'One walk tells you how often each one comes.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How often does each one come?',
+      scene: 'The class votes for a trip: Goa, Pune, Goa, Goa, Agra, Pune. You write each name once and make a stroke behind it for every vote.',
+      before: 'You could go through all the votes once for Goa, once for Pune, once for Agra.',
+      trouble: 'Twenty places mean twenty walks. And you must know the places before you begin.',
+      idea: 'One walk is enough. For each thing, add **one to its own count**. A new one begins at 0.',
+      like: [
+        ['note', 'The name on the sheet', 'the **key**'],
+        ['pencil', 'The strokes behind it', 'the **count**'],
+        ['plus', 'A name not there yet', 'a new key, starting at **0**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-count', caption: 'Three a’s, but only one place for a.' },
     { t: 'syntax', id: 'count', title: 'One more, or the first one' },
+    {
+      t: 'recipe',
+      title: 'How to count',
+      steps: [
+        ['Begin with an empty map.', { any: 'You needn’t know which keys will come.', c: 'In C, an array with a place for each letter does it.' }],
+        ['Take the things one by one.', 'Each is looked at once, however many kinds there are.'],
+        ['Get the old count, or 0 for a new key.', 'This is where beginners slip: at first there is no old count.'],
+        ['Store the count plus 1.', 'The key stays the same, the value goes up.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another word',
+      goal: 'Count the letters of “noon”.',
+      algo: 'pl-map-count',
+      input: { word: 'noon' },
+    },
     {
       t: 'lab',
       id: 'letters',
       title: 'Letters of a word',
       ask: { q: 'The word is mississippi. How often does s come?', options: ['2', '3', '4', '5'], answer: 2, miss: ['Two come in “miss”, but “issi” brings more.', 'There are two pairs of s.', '', 'Count again: mi-ss-i-ss-ippi.'], why: 'Two in “miss” and two in “issi”. The map counts 4 for s, 4 for i, 2 for p and 1 for m.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Words in a text', 'Which words come most often?'],
+        ['Finding the odd one', 'Whose count is 1? Whose is above 100?'],
+      ],
+      avoid: [
+        'The things are small whole numbers, 0 to 9. A list with ten counters does it, with the number as position.',
+      ],
+    },
     { t: 'breakit', id: 'first-time', title: 'Counting banana', say: 'It should count three a’s.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading the old count without thinking of the first time.', { any: 'An error at the very first one.', js: 'Every count becomes `NaN`.', go: 'Fine here, because a new count is 0. In Python or Java it is an error.', cpp: 'Fine here, because a new count is 0. In Python or Java it is an error.', c: 'Fine here, because a new count is 0. In Python or Java it is an error.' }, 'Take 0 when there is none.'],
+        ['Looking for the winner while still counting.', 'Whoever leads halfway may lose.', 'Count first, then look for the largest.'],
+      ],
+      points: [
+        'One walk, whatever the number of kinds.',
+        'The thing is the key, the count is the value.',
+        'A new key starts at 0.',
+        'All counts together make the number of things.',
+      ],
+    },
     { t: 'arrange', id: 'most', title: 'Which one leads?', goal: 'The counts of a, b and n in banana are ready. Find the letter with the biggest count: a.' },
     {
       t: 'make',
@@ -214,15 +380,68 @@ const orderedPage: Page = {
   title: 'Keys in order',
   summary: 'A hash map does not sort its keys. What if you want them from a to z?',
   blocks: [
+    {
+      t: 'start',
+      title: 'From a to z',
+      scene: 'A phone finds a name at once. Yet when you scroll, you want the names from a to z. Finding and listing are two different jobs.',
+      before: 'You could print the map just as it is.',
+      trouble: { any: 'The names come in an order nobody can use, and it may differ next time.', python: 'The names come in the order they were added. For a reader that looks like chance.', js: 'The names come in the order they were added. For a reader that looks like chance.', c: 'The pairs come in the order they were added. For a reader that looks like chance.' },
+      idea: { any: 'Take the keys out and **sort them**. Then look each one up.', java: 'Use a map that **keeps its keys sorted**. Adding costs a little more; walking gives them in order.', cpp: 'Use a map that **keeps its keys sorted**. Adding costs a little more; walking gives them in order.', rust: 'Use a map that **keeps its keys sorted**. Adding costs a little more; walking gives them in order.', c: '**Sort the pairs** by their key, then walk over them.' },
+      like: [
+        ['shuffle', 'Names on loose cards', 'the **hash map**'],
+        ['ordered', 'The cards put in order', { any: 'the **sorted keys**', java: 'a `TreeMap`', cpp: 'a `std::map`', rust: 'a `BTreeMap`', c: 'the pairs after `qsort`' }],
+        ['book', 'Reading them out', 'the **walk**, from a to z'],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-tree', caption: 'In at random, out in order. Now look at another language.' },
     { t: 'syntax', id: 'ordered', title: 'Out in order' },
+    {
+      t: 'recipe',
+      title: 'How to get an order',
+      steps: [
+        ['Do you need the order once, or all the time?', 'Once: sort at the end. All the time: keep it sorted.'],
+        [{ any: 'Collect the keys in a list and sort it.', java: 'Choose the sorted kind of map from the start.', cpp: 'Choose the sorted kind of map from the start.', rust: 'Choose the sorted kind of map from the start.', c: 'Write a function that compares two keys, and sort the pairs.' }, { any: 'Only the keys have to be sorted. The map stays as it is.', java: 'It puts each new key in its place at once.', cpp: 'It puts each new key in its place at once.', rust: 'It puts each new key in its place at once.' }],
+        ['Walk over them in that order.', 'Key and value stay together all the way.'],
+        ['Are the keys numbers? Keep them as numbers.', 'As texts, “10” comes before “9”.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Three fruits',
+      goal: 'They go in as pear, kiwi, fig.',
+      algo: 'pl-map-tree',
+      input: { ws: 'pear kiwi fig' },
+    },
     {
       t: 'lab',
       id: 'names',
       title: 'In order of name',
       ask: { q: 'It stores ravi 2, asha 5 and meena 1, then prints them in order of name. Which is first?', options: ['ravi, the first one stored', 'asha, the first in the alphabet', 'meena, the lowest value'], answer: 1, miss: ['The program sorts by name, so the order of storing is lost.', '', 'The order goes by the key. The value plays no part.'], why: 'The order goes by key: asha, meena, ravi. The values play no part.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Lists for people', 'Contacts, countries, courses: a reader looks for a letter.'],
+        ['“The next one after…”', 'Which bus comes after 14:30? Only sorted keys can answer that quickly.'],
+      ],
+      avoid: [
+        'Nobody will ever see the order. Then a plain map is faster.',
+      ],
+    },
     { t: 'breakit', id: 'ten-nine', title: 'Floors in order', say: 'It should print 9, then 10.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the values to be sorted.', 'asha 5, meena 1, ravi 2: the order goes by name.', 'To sort by value, sort the pairs.'],
+        ['Trusting an order you saw once.', { any: 'Another day, or another version, it is different.', python: 'It holds in this language, and not in most others.', js: 'It holds in this language, and not in most others.' }, 'If you need an order, ask for it.'],
+      ],
+      points: [
+        'A hash map finds, it doesn’t sort.',
+        'The order goes by key.',
+        { any: 'Sort the keys, then look up.', java: 'A sorted map costs a little more for each key.', cpp: 'A sorted map costs a little more for each key.', rust: 'A sorted map costs a little more for each key.', c: 'Sort the pairs with your own rule.' },
+        'Numbers as keys: keep them numbers.',
+      ],
+    },
     { t: 'arrange', id: 'in-order', title: 'From a to z', goal: 'Store pear 3, apple 7 and fig 5. Print the names in order: apple, fig, pear.' },
     {
       t: 'make',
@@ -276,15 +495,68 @@ const keys: Page = {
   title: 'What makes a good key?',
   summary: 'A key stays the same, and equal keys meet.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What can be a key?',
+      scene: 'On a game board one square is “row 0, column 1”. One number is not enough to name it. Can two numbers together be a key?',
+      before: 'You could keep a grid with a place for every square.',
+      trouble: 'A board of a million by a million squares fits into no memory, even with three pieces on it.',
+      idea: { any: 'Use the **pair** as one key. It has to stay the same, and equal pairs must count as the same key.', js: 'Make **one text** of the two numbers, such as `"0,1"`. Equal texts are the same key.', c: 'Say yourself when two pairs are **equal**, or make one number of them.' },
+      like: [
+        ['pin', '“Row 0, column 1”', 'the **key**: a pair'],
+        ['stamp', 'A seal nobody may change', 'a key must **stay the same**'],
+        ['people', 'Two tickets for the same seat', '**equal** keys find the same place'],
+      ],
+    },
     { t: 'viz', algo: 'pl-map-get', caption: 'Then look up john. He isn’t there.' },
     { t: 'syntax', id: 'keys', title: 'Two numbers, one key' },
+    {
+      t: 'recipe',
+      title: 'How to choose a key',
+      steps: [
+        ['Take all that makes it one of a kind, and nothing more.', 'Row and column. Not the colour of the piece.'],
+        ['Take something that doesn’t change.', 'A changed key lies in the wrong bucket, and is never found again.'],
+        ['Make sure that equal keys count as equal.', { any: 'Pairs are compared by what is inside.', java: 'An array is not; a `record` compares what is inside.', js: 'Two arrays that look alike are not equal. Two texts are.', c: 'C doesn’t compare structs, so you write that function.', rust: 'A tuple can do it; for your own type, ask for `Eq` and `Hash`.' }],
+        ['Keep the order inside the pair.', '(0, 1) and (1, 0) are two squares.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Someone who isn’t there',
+      goal: 'Look up john among four names.',
+      algo: 'pl-map-get',
+      input: { q: 'john' },
+    },
     {
       t: 'lab',
       id: 'board',
       title: 'A board with few pieces',
       ask: { q: 'There is an X at row 0, column 1. The program asks for row 1, column 0. What does it say?', options: ['X', 'empty', 'an error'], answer: 1, miss: ['The X is at (0, 1). Row 1, column 0 is another place.', '', 'The program asks first whether the key is there.'], why: '(0, 1) and (1, 0) are two different keys. In a pair, the order counts.' },
     },
+    {
+      t: 'use',
+      good: [
+        ['Boards and maps', 'Only the squares with something on them take up room.'],
+        ['Results you worked out before', 'The inputs are the key, the result is the value.'],
+      ],
+      avoid: [
+        'The place is a small whole number. Then a list with that position is simpler and faster.',
+      ],
+    },
     { t: 'breakit', id: 'same-place', title: 'The same place, twice', say: 'One place goes in two times. There should be 1 in the set.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Gluing numbers together without a sign between them.', '1 and 11 give “111”, and so do 11 and 1.', 'Put a comma between them.'],
+        ['Using something unsure as a key, such as a name.', 'Two people called Ravi share one entry.', 'Take an ID number.'],
+      ],
+      points: [
+        'A key stays the same.',
+        'Equal keys lead to the same place.',
+        'First the bucket, then the comparison.',
+        'In a pair, the order counts.',
+      ],
+    },
     { t: 'arrange', id: 'places', title: 'Different places', goal: 'The places are (1, 2), (2, 1) and (1, 2) again. Count the different ones: 2.' },
     {
       t: 'make',

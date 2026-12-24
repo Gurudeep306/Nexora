@@ -10,8 +10,43 @@ const fixed: Page = {
   title: 'A row of numbered places',
   summary: 'One name, many values. Positions start at 0.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Many values, one name',
+      scene: 'Thirty students have marks. You want the total, the best one, and the marks of student 12. Would you write down thirty names for that?',
+      before: 'You could make a variable for each: `mark1`, `mark2`, `mark3`, and so on.',
+      trouble: 'A loop can’t walk over thirty names. And with 31 students the program has to be rewritten.',
+      idea: 'Keep them side by side under **one name**, and number the places. The number finds any item at once.',
+      like: [
+        ['train', 'A train with numbered coaches', 'the **list**'],
+        ['number', 'The number on a coach', 'the **position**, from 0'],
+        ['people', 'Whoever sits in it', 'the **item**, `a[3]`'],
+      ],
+      but: 'The first coach of a train is usually 1. The first position in a list is 0.',
+      terms: [
+        ['Item', 'One of the values in the list.'],
+        ['Position', 'The number of a place, also called the index. It says how many items come before.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-arr-index', caption: 'Side by side, all the same size. One sum finds any item.' },
     { t: 'syntax', id: 'fixed', title: 'Make it, change it, read it' },
+    {
+      t: 'recipe',
+      title: 'How to work with positions',
+      steps: [
+        ['Put the values in, in order.', 'Each gets a place, and keeps it.'],
+        ['To read one, write its position in square brackets.', 'The computer works out the place with one sum. It doesn’t search.'],
+        ['Remember that counting starts at 0.', 'The position says how many places to skip. For the first one, none.'],
+        ['The last position is the length minus 1.', 'Five items stand at 0, 1, 2, 3 and 4.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another row, another position',
+      goal: 'Where is `a[2]`?',
+      algo: 'pl-arr-index',
+      input: { a: '8 6 7', i: '2' },
+    },
     {
       t: 'lab',
       id: 'change',
@@ -23,7 +58,30 @@ const fixed: Page = {
         why: 'Position 2 is the third place, because counting starts at 0. The 4 is replaced and nothing moves.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Sound', 'One second of music on a CD is 44,100 numbers in a row, for each ear.'],
+        ['Marks, prices, temperatures', 'Many values of one kind, looked up by number or walked over.'],
+      ],
+      avoid: [
+        'You want to find something by its name, not by its number. A map does that; it comes later in this part.',
+      ],
+    },
     { t: 'breakit', id: 'from-one', title: 'The sum of a list', say: 'The numbers are 3, 1, 4, 1, 5. It should print 14.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Taking `a[1]` for the first item.', 'You get the second one, and no error.', 'The first is `a[0]`.'],
+        ['Taking the length for the last position.', '`a[5]` in a list of five: there is no such place.', 'The last one is the length minus 1.'],
+      ],
+      points: [
+        'One name, many places, numbered from 0.',
+        'Any position is found with one sum.',
+        'Changing an item moves nothing.',
+        'Last position: length minus 1.',
+      ],
+    },
     { t: 'arrange', id: 'swap', title: 'Trade places', goal: 'Swap the first and the last item, then print both: 5, then 3.' },
     {
       t: 'make',
@@ -90,8 +148,41 @@ const boundsPage: Page = {
   title: 'One step past the end',
   summary: 'Five items: 0 to 4. What happens at 5?',
   blocks: [
+    {
+      t: 'start',
+      title: 'The door that isn’t there',
+      scene: 'A street has five houses. You are to deliver a letter to number 6. Do you ring at whatever stands there, or ask first whether it exists?',
+      before: 'You could simply read the position and hope that it exists.',
+      trouble: { any: 'The program stops in the middle of its work.', c: 'C and C++ read whatever lies there, without a word. In 2014 a mistake of this kind, Heartbleed, gave away secrets of web servers.', cpp: 'C and C++ read whatever lies there, without a word. In 2014 a mistake of this kind, Heartbleed, gave away secrets of web servers.', js: 'JavaScript gives `undefined`, and the next sum with it is wrong.', python: 'The program stops in the middle of its work. Only −1 is allowed: it means the last item.' },
+      idea: 'Compare the position with **both ends** before you use it: not below 0, and below the length.',
+      like: [
+        ['house', 'The five houses', 'positions **0 to 4**'],
+        ['question', '“Is there a number 6?”', 'the **test** before reading'],
+        ['flag', 'Where the street ends', 'the **length**'],
+      ],
+      terms: [
+        ['Bounds', 'The first and the last position that exist.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-arr-bounds', caption: 'Try 4, then −1.' },
     { t: 'syntax', id: 'safe', title: 'Look before you read' },
+    {
+      t: 'recipe',
+      title: 'How to read safely',
+      steps: [
+        ['Ask where the position comes from.', 'Typed by a person, or worked out? Then it may be wrong.'],
+        ['Test the lower end: `i >= 0`.', 'A step back from the first item gives −1.'],
+        ['Test the upper end: `i` below the length.', '“Below”, not “up to”: the length itself is already outside.'],
+        ['Say what happens on a no.', 'A clear message helps more than a crash.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'One step before the start',
+      goal: 'What does position −1 do?',
+      algo: 'pl-arr-bounds',
+      input: { i: '-1' },
+    },
     {
       t: 'lab',
       id: 'safe',
@@ -104,7 +195,30 @@ const boundsPage: Page = {
         why: '5 is not below 5, so the program never tries to read. The last item is at position 4.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Choices in a menu', 'Someone types 9, and the menu has 4 lines.'],
+        ['Neighbours', 'The item before the first and after the last don’t exist, so test before you compare.'],
+      ],
+      avoid: [
+        'You walk over all the items anyway. A for-each loop never leaves the list, so there is nothing to test.',
+      ],
+    },
     { t: 'breakit', id: 'too-far', title: 'All five', say: 'It should print the five items, 3, 1, 4, 1, 5, and nothing else.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `i <= length` in the loop.', 'Every item is right, and then one step too many.', 'Write `i < length`.'],
+        ['Testing only the upper end.', '−1 is below the length, so it gets through.', 'Test both ends.'],
+      ],
+      points: [
+        'Positions go from 0 to the length minus 1.',
+        'The length itself is outside.',
+        { any: 'Outside, the program stops.', c: 'Outside, C and C++ don’t warn you.', cpp: 'Outside, C and C++ don’t warn you.', js: 'Outside, you get `undefined`.', python: 'Outside, the program stops, but −1 is the last item.' },
+        'Test first, then read.',
+      ],
+    },
     { t: 'arrange', id: 'steps', title: 'From one to the next', goal: 'For 5, 9, 2, 8, print how much each item is above the one before it: 4, −7, 6.' },
     {
       t: 'make',
@@ -163,8 +277,38 @@ const lists: Page = {
   title: 'Lists that grow',
   summary: 'The end is cheap, the front is not.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When you don’t know how many will come',
+      scene: 'You write a shopping list. Bread, milk; then eggs come to mind, and rice should stand first. Milk is there already, so you cross it out.',
+      before: 'You could take a row of exactly three places, one for each thing.',
+      trouble: 'The fourth thing doesn’t fit. And a crossed-out place in the middle stays empty.',
+      idea: { any: 'Use a list that can **grow and shrink**. It knows how many items it has, and closes every gap.', c: 'An array in C can’t grow. Take one with **room to spare**, and count in `n` how many places are in use.' },
+      like: [
+        ['pencil', 'Writing below the last line', '**adding** at the end: cheap'],
+        ['people', 'Letting someone into the middle of a queue', '**inserting**: all behind move'],
+        ['cross', 'Someone leaves the queue', '**removing**: all behind move up'],
+      ],
+    },
     { t: 'viz', algo: 'pl-arr-insert', caption: 'Everything after the new item makes room. Try inserting at 4.' },
     { t: 'syntax', id: 'ops', title: 'Five things to do with a list' },
+    {
+      t: 'recipe',
+      title: 'How to choose where to add and remove',
+      steps: [
+        ['Begin with an empty list.', { any: 'Nothing is in it yet, and it can take any number of items.', c: '`n` is 0: no place is in use yet.' }],
+        ['Add at the end whenever the order allows it.', 'Nobody has to move.'],
+        ['Insert at the front only if you must.', 'Every item behind moves one place, each time.'],
+        ['Take from the end, too, if you can.', 'The last one leaves no gap.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'A new first item',
+      goal: 'Insert 15 at the very front, and count the moves.',
+      algo: 'pl-arr-insert',
+      input: { a: '10 20 30', at: '0' },
+    },
     {
       t: 'lab',
       id: 'follow',
@@ -176,7 +320,30 @@ const lists: Page = {
         why: '10 15 20 30, then 15 20 30, then 15 20 30 40.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Undo', 'Each step is added at the end, and undo takes the last one off.'],
+        ['Results of a search', 'Nobody knows beforehand how many there will be.'],
+      ],
+      avoid: [
+        'You take from the front all day, as in a waiting line. Every item moves each time. A queue does that better.',
+      ],
+    },
     { t: 'breakit', id: 'slip', title: 'A small change', say: 'Every language has its own classic. Read what the program wants to do, then look for the line that does something else.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Removing while you count up over the same list.', 'The next item slides into the gap, and you skip it.', 'Build a new list with the ones you keep.'],
+        ['Inserting at a position far behind the end.', { any: 'An error.', python: 'It lands at the end, without a word.', js: 'With `splice` it lands at the end, without a word.', c: 'You write into memory that isn’t yours.', cpp: 'Anything may happen: C++ doesn’t check.' }, 'Look at the length first.'],
+      ],
+      points: [
+        'The end is cheap: nothing moves.',
+        'In front and in the middle, all the items behind move.',
+        'The length changes with every add and remove.',
+        { any: 'A list is empty at first, and that is fine.', c: '`n` tells how much of the array is in use.' },
+      ],
+    },
     { t: 'arrange', id: 'pile', title: 'Add, add, take, add', goal: 'Add 4, then 8. Take the last one out, then add 6. Print what is left: 4 and 6.' },
     {
       t: 'make',
@@ -240,8 +407,42 @@ const growth: Page = {
   title: 'A full list moves house',
   summary: 'When a list runs out of room, it moves.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Where does the room come from?',
+      scene: 'A family of four lives in a small flat. A fifth comes, then a sixth. Do they move house each time, or once into a larger one?',
+      before: 'The list could get a new place exactly when an item comes.',
+      trouble: 'The memory behind it often belongs to something else. So all items move, for every single new one.',
+      idea: 'When it is full, take **twice the room** and move once. Then many new items fit before the next move.',
+      like: [
+        ['house', 'The rooms in the flat', 'the **capacity**'],
+        ['people', 'The people in it', 'the **length**'],
+        ['truck', 'Moving into a larger flat', '**copying** all items'],
+      ],
+      terms: [
+        ['Length', 'How many items there are.'],
+        ['Capacity', 'How many would fit before it has to move.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-arr-grow', caption: '**Length** is how many items there are. **Capacity** is how many fit.' },
     { t: 'syntax', id: 'reserve', title: 'Ask for the room first' },
+    {
+      t: 'recipe',
+      title: 'What a list does when you add',
+      steps: [
+        ['Is there a free place? Put the item there.', 'That is the usual case, and one step.'],
+        ['No room? Get a new block, about twice as large.', 'Doubling means the next move is far away.'],
+        ['Copy all the items over.', 'They have to lie side by side, or `a[i]` couldn’t find them.'],
+        [{ any: 'Do you know the number beforehand? Ask for the room at once.', python: 'Do you know the number beforehand? Then make a list of that length at once.', js: 'Do you know the number beforehand? Then make an array of that length at once.' }, 'Then it never moves.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Five items, one move',
+      goal: 'The list starts with room for 4.',
+      algo: 'pl-arr-grow',
+      input: { n: '5' },
+    },
     {
       t: 'lab',
       id: 'copies',
@@ -253,7 +454,30 @@ const growth: Page = {
         why: '1 + 2 + 4 + 8 = 15. Fewer than two for each item added.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Reading a file of unknown length', 'A million lines mean about twenty moves, not a million.'],
+        ['Knowing the size', '10,000 results are coming? Ask for the room first, and save every move.'],
+      ],
+      avoid: [
+        'The number is small, or known and fixed. Don’t think about capacity; the list looks after itself.',
+      ],
+    },
     { t: 'breakit', id: 'one-more', title: 'A hundred items', say: 'It adds 100 items to a list. With the rule from above, it should copy only 127 along the way.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Mixing up length and capacity.', 'You read a place that has room but no item.', 'Only positions below the length hold an item.'],
+        ['Making the room one larger each time.', '100 items need 4,950 copies, and not 127.', 'Double it.'],
+      ],
+      points: [
+        'Length counts items, capacity counts room.',
+        'A full list moves to a larger place.',
+        'Doubling makes moves rare.',
+        'Fewer than two copies for each item, on average.',
+      ],
+    },
     { t: 'arrange', id: 'rule', title: 'The growing rule', goal: 'Start with room for 1. Add 5 items, doubling the room whenever it is full. Print the capacity: 8.' },
     {
       t: 'make',
