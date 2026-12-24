@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * itertools and functools: numbers made on demand, every pair once, runs of
@@ -171,4 +172,4 @@ export const cached: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [demand, pairs, runs, cached]
+export const algorithms: Algorithm[] = [...stories, demand, pairs, runs, cached]
