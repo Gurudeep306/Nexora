@@ -377,13 +377,13 @@ for (int i = 0; i < k; i++)
     turns: { idiom: 'An `Iterator` with `hasNext` and `next` is the full form. A supplier is the short one.', starter: main(['util.Scanner', 'util.function.IntSupplier'], '        Scanner in = new Scanner(System.in);\n        int a = in.nextInt();\n        int b = in.nextInt();\n        IntSupplier first = steps(a);\n\n        // your code here\n        System.out.println(first.getAsInt());\n', '    // Each call hands out one number. 0 can mean: it is over.\n    static IntSupplier steps(int start) {\n        int[] x = {start};\n        return () -> x[0];\n    }\n\n') },
   },
   questions: {
-    'it-pro-used': { code: 'var it = List.of(1, 2, 3).iterator();\nint a = 0, b = 0;\nwhile (it.hasNext()) a += it.next();\nwhile (it.hasNext()) b += it.next();\nSystem.out.println(a + " " + b);' },
+    'it-pro-used': { code: 'var xs = List.of(1, 2, 3);\nvar it = xs.iterator();\nint a = 0, b = 0;\nwhile (it.hasNext())\n    a += it.next();\nwhile (it.hasNext())\n    b += it.next();\nSystem.out.print(a + " " + b);' },
     'it-pro-over': { options: ['hasNext() gives false', 'next() gives null', 'next() gives 0'], answer: 0, miss: ['', 'null could be a real item. At the end, next throws an exception.', 'A 0 could be a real item of the list.'], explain: 'Ask with hasNext() before each next().' },
-    'it-com-read': { code: 'IntStream.range(0, 5)\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * 10)\n    .forEach(x -> System.out.print(x + " "));', explain: 'range(0, 5) is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
-    'it-pip-first': { code: 'List.of(1, 2, 3, 4).stream()\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * x)\n    .forEach(x -> System.out.println(x));', explain: 'A stream is lazy: it takes one number all the way before it takes the next.' },
-    'it-pip-asks': { code: 'var line = Stream.of(1, 2, 3).map(x -> {\n    System.out.println(x);\n    return x;\n});', explain: 'A stream runs only when a last step asks for the values. `line.toList()` would print 1, 2 and 3.' },
+    'it-com-read': { code: 'IntStream.range(0, 5)\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * 10)\n    .forEach(\n        System.out::println);', explain: 'range(0, 5) is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
+    'it-pip-first': { code: 'IntStream.rangeClosed(1, 4)\n    .filter(x -> x % 2 == 1)\n    .map(x -> x * x)\n    .forEach(\n        System.out::println);', explain: 'A stream is lazy: it takes one number all the way before it takes the next.' },
+    'it-pip-asks': { code: 'var xs = Stream.of(1, 2, 3);\nvar line = xs.map(x -> {\n    System.out.println(x);\n    return x;\n});', explain: 'A stream runs only when a last step asks for the values. `line.toList()` would print 1, 2 and 3.' },
     'it-gen-call': { code: 'IntSupplier x = () -> {\n    System.out.println("hi");\n    return 1;\n};', explain: 'x holds the function, and nobody has called it. `x.getAsInt()` would print hi.' },
-    'it-gen-take': { code: 'IntStream.iterate(1, x -> x + 1)\n    .limit(3)\n    .forEach(x -> System.out.print(x + " "));' },
+    'it-gen-take': { code: 'IntStream.iterate(1, x -> x + 1)\n    .limit(3)\n    .forEach(\n        System.out::println);' },
   },
 }
 export default pack

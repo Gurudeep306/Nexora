@@ -235,7 +235,7 @@ console.log(sum);
     peak: { idiom: '`for (const [r, row] of g.entries())` gives the number and the row together.', starter: `${read}\n// your code here\n` },
   },
   questions: {
-    'gr-mem-lies': { code: 'const g = [[1, 2, 3], [4, 5, 6]];' },
+    'gr-mem-lies': { code: 'const g = [\n  [1, 2, 3],\n  [4, 5, 6],\n];' },
   },
 }
 export default pack

@@ -48,7 +48,7 @@ for _, name := range names { // @after
 `,
     'pl-map-get': prog`
 // key picks a bucket     @start,hash
-// then == inside it      @equal
+// then == inside it      @equal,found
 if _, ok := m[key]; ok {
 	fmt.Println("yes")
 } else {

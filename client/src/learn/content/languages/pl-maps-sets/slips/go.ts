@@ -31,6 +31,7 @@ const slips: PackSlips = {
     'counts-moves': right.walk.replace('len(seen)', 'len(moves)+1'),
     'moves-only': swap(right.walk, ['Println(len(seen))', 'Println(len(moves))']),
     'sum-as-key': swap(right.walk, ['map[[2]int]bool{at: true}', 'map[int]bool{0: true}'], ['seen[at] = true', 'seen[at[0]+at[1]] = true']),
+    glued: swap(right.walk, ['map[[2]int]bool{at: true}', 'map[string]bool{"00": true}'], ['seen[at] = true', 'seen[fmt.Sprintf("%d%d", at[0], at[1])] = true']),
   },
 }
 export default slips
