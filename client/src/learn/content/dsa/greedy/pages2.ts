@@ -50,10 +50,6 @@ export const huffman: Page = {
       ask: [{ at: 'merge', nth: 1, q: 'gr-q-huffman-next' }],
     },
     {
-      t: 'md',
-      md: 'Each letter\'s code is its path from the root: left is 0, right is 1. No code is the start of another (a **prefix code**), so a bit string decodes in only one way. Every join adds one bit to every letter below it, so the total bits are the sum of all the join weights.',
-    },
-    {
       t: 'think',
       items: [
         { ask: 'Which letters should pay with long codes?', md: 'The rare ones, because their long code is used least often.' },
@@ -61,6 +57,10 @@ export const huffman: Page = {
         { ask: 'Can I settle those two now?', md: 'Yes. Join them. From now on they always move together, like one letter with their total count.' },
         { ask: 'So what is the method?', md: 'The question comes back with one letter fewer. Join the two rarest until one tree is left. That is **Huffman coding**.' },
       ],
+    },
+    {
+      t: 'md',
+      md: 'Each letter\'s code is its path from the root: left is 0, right is 1. No code is the start of another (a **prefix code**), so a bit string decodes in only one way. Every join adds one bit to every letter below it, so the total bits are the sum of all the join weights.',
     },
     {
       t: 'idea',
@@ -449,10 +449,6 @@ export const greedyFails: Page = {
       ask: [{ at: 'init', q: 'gr-q-coins-best' }],
     },
     {
-      t: 'md',
-      md: 'Greedy fails when today\'s best choice can **block** a better future. Taking the 4 leaves 2, which only 1 + 1 can pay. The table that tries every last coin is **dynamic programming** (chapters DP I to III).',
-    },
-    {
       t: 'think',
       title: 'How to doubt a rule before you trust it',
       items: [
@@ -461,6 +457,10 @@ export const greedyFails: Page = {
         { ask: 'Can I build a small trap?', md: 'I want an amount where two middle coins do the job neatly. 3 + 3 = 6 is one.' },
         { ask: 'So what do I do with any greedy idea?', md: 'Hunt for a **counterexample** first. One trap kills the rule. If none turns up, look for a swap proof before trusting it.' },
       ],
+    },
+    {
+      t: 'md',
+      md: 'Greedy fails when today\'s best choice can **block** a better future. Taking the 4 leaves 2, which only 1 + 1 can pay. The table that tries every last coin is **dynamic programming** (chapters DP I to III).',
     },
     {
       t: 'idea',

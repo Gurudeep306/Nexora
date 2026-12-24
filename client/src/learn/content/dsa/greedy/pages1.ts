@@ -55,10 +55,6 @@ export const greedyChoice: Page = {
       ask: [{ at: 'skip', nth: 1, q: 'gr-q-next-note' }],
     },
     {
-      t: 'md',
-      md: 'That is a **greedy algorithm**: at every step it makes the choice that looks best right now, and it never undoes a choice. It is usually very fast, often just a sort and one pass.\n\nThe catch: "looks best now" is not always best overall. With Indian notes the shopkeeper is right. With notes of ₹1, ₹3 and ₹4, paying ₹6 greedily gives 4 + 1 + 1, but 3 + 3 uses fewer.',
-    },
-    {
       t: 'think',
       items: [
         { ask: 'What makes listing slow?', md: 'Every note is a new question, and the answers multiply. We want to answer one question for good.' },
@@ -66,6 +62,10 @@ export const greedyChoice: Page = {
         { ask: 'What if I refuse the ₹50?', md: 'Without the ₹50, you need ₹20s and ₹10s to cover those 50 rupees. That is at least three notes instead of one.' },
         { ask: 'So what is the method?', md: 'Take the biggest note that fits, never take it back, and ask the same question about the rest. Choosing like this is called **greedy**.' },
       ],
+    },
+    {
+      t: 'md',
+      md: 'That is a **greedy algorithm**: at every step it makes the choice that looks best right now, and it never undoes a choice. It is usually very fast, often just a sort and one pass.\n\nThe catch: "looks best now" is not always best overall. With Indian notes the shopkeeper is right. With notes of ₹1, ₹3 and ₹4, paying ₹6 greedily gives 4 + 1 + 1, but 3 + 3 uses fewer.',
     },
     {
       t: 'idea',
@@ -252,10 +252,6 @@ export const exchangeArguments: Page = {
       ask: [{ at: 'find', nth: 2, q: 'gr-q-swap-gain' }],
     },
     {
-      t: 'md',
-      md: 'Swapping neighbours a then b (with a > b) changes only those two: b starts a minutes earlier and a starts b minutes later. The total drops by a − b. So **any order with a long job before a short one can be improved**, and the only order that cannot is shortest first.',
-    },
-    {
       t: 'think',
       items: [
         { ask: 'Must I compare whole queues?', md: 'There are too many. A smaller question is easier: what does one small change do?' },
@@ -263,6 +259,10 @@ export const exchangeArguments: Page = {
         { ask: 'Does the swap help?', md: 'With a 6 before a 2, it saves 4 minutes. A long job before a short one always loses time.' },
         { ask: 'What does that say about the best queue?', md: 'It cannot contain a long job right before a short one. Only the sorted queue is like that. Proving a rule by such a swap is an **exchange argument**.' },
       ],
+    },
+    {
+      t: 'md',
+      md: 'Swapping neighbours a then b (with a > b) changes only those two: b starts a minutes earlier and a starts b minutes later. The total drops by a − b. So **any order with a long job before a short one can be improved**, and the only order that cannot is shortest first.',
     },
     {
       t: 'idea',

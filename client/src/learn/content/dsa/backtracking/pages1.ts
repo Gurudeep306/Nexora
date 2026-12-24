@@ -6,7 +6,7 @@ export const chooseExplore: Page = {
   id: 'choose-explore-unchoose',
   title: 'Choose, explore, un-choose',
   summary: 'The one template behind every backtracking search, and the tree it walks.',
-  minutes: 16,
+  minutes: 20,
   blocks: [
     {
       t: 'md',
@@ -49,6 +49,16 @@ export const chooseExplore: Page = {
       algo: 'bk-binary',
       caption: 'Each node is a call. Going down makes a choice; coming back up undoes it.',
       ask: [{ at: 'leaf', nth: 1, q: 'bk-q-binary-next' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I make sure nothing is missed?', md: 'Work in a fixed order. Decide switch 1 first, then 2, then 3, and for each one try 0 before 1.' },
+        { ask: 'What do 000 and 001 share?', md: 'The first two decisions. It would be a waste to make them again.' },
+        { ask: 'So what should I undo?', md: 'Only the last decision. Everything before it still stands, and I continue from there.' },
+        { ask: 'How do I know where to continue?', md: 'Each level remembers which options it has tried. A function call does exactly that by itself.' },
+        { ask: 'So what is the method?', md: 'Make a choice, call yourself for the rest, undo the choice, try the next. This is **backtracking**.' },
+      ],
     },
     {
       t: 'md',
@@ -115,6 +125,16 @@ export const chooseExplore: Page = {
       md: 'Rules make it powerful. Here no two 1s may touch. The search simply never tries a 1 after a 1, so every string below that point is never built.',
     },
     {
+      t: 'steps',
+      title: 'Three 0/1 places, and no two 1s may touch',
+      items: [
+        { title: 'Begin with 0, then 0', md: 'Both endings are fine: 000 and 001.' },
+        { title: 'Back to 0, then 1', md: 'Now the third place may not be 1. Only 010.' },
+        { title: 'Back to the first place: 1', md: 'The second place may not be 1, so it is 0. Then 100 and 101.' },
+        { title: 'Never touched', md: '110, 111 and 011 were not built and then thrown away. They were never built.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bk-no-adjacent',
       caption: 'Faded nodes are choices refused by the rule. Their whole subtree is skipped.',
@@ -124,6 +144,13 @@ export const chooseExplore: Page = {
       t: 'callout',
       kind: 'pitfall',
       md: 'Forgetting the **un-choose** step is the classic bug: the path keeps old choices and later answers come out wrong. If you record an answer, record a **copy**, because the path keeps changing.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Getting dressed', ask: 'You have 2 shirts, 3 trousers and 2 pairs of shoes. How many outfits are there, and how many nodes does the search tree have?', work: ['One level per decision: 2 shirts, then 2 × 3 = 6, then 6 × 2 = 12 outfits.', 'Count every level, with the empty start: 1 + 2 + 6 + 12.'], answer: '12 outfits, 21 nodes' },
+        { title: 'A two-wheel lock', ask: 'Each wheel shows 1, 2 or 3. You remember that the two digits add up to 4. Which settings are left?', work: ['Choose 1: the second wheel must be 3.', 'Undo, choose 2: it must be 2.', 'Undo, choose 3: it must be 1.'], answer: '13, 22 and 31' },
+      ],
     },
     {
       t: 'world',
@@ -162,7 +189,7 @@ export const subsets: Page = {
   id: 'subsets',
   title: 'Subsets',
   summary: 'Two ways to list all 2ⁿ subsets, and how to skip repeats when values repeat.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -184,6 +211,15 @@ export const subsets: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-pizza-menu',
+      caption: 'Watch the menu double. Which pizzas are copied each time?',
+    },
+    {
+      t: 'md',
+      md: 'The menu grew by one question per topping. Ask those questions yourself.',
+    },
+    {
       t: 'steps',
       title: 'Order the pizza yourself',
       items: [
@@ -198,6 +234,15 @@ export const subsets: Page = {
       algo: 'bk-subsets',
       caption: 'One level per topping. Left: leave it out. Right: put it in. Each leaf is one subset.',
       ask: [{ at: 'leaf', nth: 2, q: 'bk-q-subsets-next' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I lose track when I write pizzas as they come?', md: 'I look at whole pizzas. There is no order in which one follows another.' },
+        { ask: 'What is the smallest decision?', md: 'One topping: in or out. It has only two answers.' },
+        { ask: 'What is left after deciding onion?', md: 'The same question for corn and olives. It is the same whether onion is in or out.' },
+        { ask: 'So what is the method?', md: 'Go through the items one by one. Try "out", then "in", and leave the rest to the next level. That lists all **subsets**.' },
+      ],
     },
     {
       t: 'md',
@@ -262,6 +307,16 @@ export const subsets: Page = {
       md: 'With repeated values, say 1 2 2, both 2s would give {1, 2}. **Sort first**, then in one loop skip a value equal to the one just tried at that level.',
     },
     {
+      t: 'steps',
+      title: 'Handfuls from 1 2 2',
+      items: [
+        { title: 'Start with 1', md: 'Then add a 2: {1}, {1, 2}.' },
+        { title: 'Use the other 2 instead?', md: 'It gives {1, 2} again. At this level the second 2 is skipped.' },
+        { title: 'Go deeper from {1, 2}', md: 'Here the second 2 is a new choice: {1, 2, 2}.' },
+        { title: 'Start with 2', md: '{2} and {2, 2}. With the empty one, that is 6 and not 8.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bk-subsets-dup',
       caption: 'A faded node is the second 2 tried at the same level: it would repeat a whole subtree.',
@@ -271,6 +326,13 @@ export const subsets: Page = {
       t: 'callout',
       kind: 'tip',
       md: 'The skip rule is `i > start and a[i] == a[i − 1]`. It is `i > start`, not `i > 0`: deeper calls may still take the second 2 **after** the first, which is how {2, 2} is made.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Sandwich bar', ask: 'There are 4 fillings, and a sandwich needs at least one. How many sandwiches are possible?', work: ['Each filling is in or out: 2 × 2 × 2 × 2 = 16.', 'One of these has nothing in it, and it does not count.'], answer: '15' },
+        { title: 'Coins in a pocket', ask: 'You hold two ₹5 coins and one ₹10 coin. How many different handfuls can you take out, counting the empty one?', work: ['₹5 coins look alike, so only their number matters: 0, 1 or 2.', 'The ₹10 coin is in or out.', '3 × 2 = 6.'], answer: '6' },
+      ],
     },
     {
       t: 'world',
@@ -309,7 +371,7 @@ export const permutations: Page = {
   id: 'permutations',
   title: 'Permutations',
   summary: 'Every order of n items: with a used[] array, by swapping in place, and without repeats.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -331,6 +393,15 @@ export const permutations: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-photo-line',
+      caption: 'Each new friend looks for gaps. Count the gaps, and you count the lines.',
+    },
+    {
+      t: 'md',
+      md: 'That picture adds friends one at a time. A program finds it easier to fill the places one at a time.',
+    },
+    {
       t: 'steps',
       title: 'Asha, Ravi and Meena line up',
       items: [
@@ -346,6 +417,16 @@ export const permutations: Page = {
       algo: 'bk-perm',
       caption: 'Each level fills one position with an element not used yet.',
       ask: [{ at: 'leaf', nth: 1, q: 'bk-q-perm-next' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I decide first?', md: 'Not "which line", but "who stands in place 1". There are only 3 answers.' },
+        { ask: 'What changes for place 2?', md: 'One friend is gone. The question is the same, with fewer people.' },
+        { ask: 'What must I remember, then?', md: 'Only who is already placed. One tick per person is enough.' },
+        { ask: 'What happens when I come back?', md: 'I must remove the tick, or the next line would miss that person.' },
+        { ask: 'So what is the method?', md: 'Fill place after place with anyone not ticked, and untick on the way back. That lists all **permutations**.' },
+      ],
     },
     {
       t: 'md',
@@ -418,10 +499,27 @@ export const permutations: Page = {
       md: 'With 1 1 2, swapping the two 1s gives the same order twice. Sort, then place a copy only if the copy before it is **already used**: copies always go down in their original order.',
     },
     {
+      t: 'steps',
+      title: 'Orders of 1 1 2',
+      items: [
+        { title: 'Call the twins 1a and 1b', md: '1a 1b 2 and 1b 1a 2 look the same on paper.' },
+        { title: 'Make a rule for twins', md: '1b may be used only after 1a.' },
+        { title: 'Now list', md: '1 1 2, then 1 2 1, then 2 1 1.' },
+        { title: 'Count', md: '3 orders. Without the rule there would be 6, each one twice.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bk-perm-dup',
       caption: 'A faded node is a copy placed before its twin: it would repeat orders already made.',
       ask: [{ at: 'skip', nth: 1, q: 'bk-q-perm-dup' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Bookshelf', ask: 'Four different books go on a shelf, and the maths book must be first. How many orders are there?', work: ['Place 1 is fixed: one way.', 'The other three books fill three places: 3 × 2 × 1.'], answer: '6' },
+        { title: 'Letters of SEE', ask: 'How many different words, with or without a meaning, can you make from S, E and E?', work: ['Only the place of S matters, because the two Es look alike.', 'S can stand 1st, 2nd or 3rd: SEE, ESE, EES.'], answer: '3' },
+      ],
     },
     {
       t: 'world',
@@ -461,7 +559,7 @@ export const combinations: Page = {
   id: 'combinations',
   title: 'Combinations and target sums',
   summary: 'Choose k of n, and pick numbers that add up to a target, with or without reuse.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -483,6 +581,15 @@ export const combinations: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-team-twice',
+      caption: 'Look at which half of the table is new, and what the new pairs have in common.',
+    },
+    {
+      t: 'md',
+      md: 'The new half has a simple pattern: the second number is always larger. Use it as a rule.',
+    },
+    {
       t: 'steps',
       title: 'Pick 2 of 4 players, by hand',
       items: [
@@ -500,8 +607,28 @@ export const combinations: Page = {
       ask: [{ at: 'cut', nth: 1, q: 'bk-q-comb-count' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Why does every team appear several times?', md: 'Because 1 2 and 2 1 are different orders of the same team.' },
+        { ask: 'Can I remove repeats at the end?', md: 'Yes, but then I have already paid for writing them.' },
+        { ask: 'Can I make a repeat impossible?', md: 'Yes: agree on one way to write each team, smallest number first.' },
+        { ask: 'What does each step need to know?', md: 'Only the last number picked. The next pick must be larger.' },
+        { ask: 'So what is the method?', md: 'Pick in increasing order, starting each time after the last pick. That lists all **combinations**, each once.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'Picking in **increasing order** builds each set once. A **bound** cuts dead branches: with `need` places left, the next pick can be at most `n − need + 1`, or the numbers run out. A target sum works the same way. Sorted candidates let the loop **break** as soon as one is too big.',
+    },
+    {
+      t: 'steps',
+      title: 'Make 6 from 2, 3 and 4, each as often as you like',
+      items: [
+        { title: 'Start with 2', md: '4 is left. 2 again leaves 2, and one more 2 finishes: 2 + 2 + 2.' },
+        { title: 'Back to 2, now try 4', md: '2 + 4 = 6. Done.' },
+        { title: 'Start with 3', md: '3 is left: 3 + 3. We do not go back to 2, because 3 + 2 was covered from 2.' },
+        { title: 'Start with 4', md: '2 is left, but only 4 or larger may follow. Too big, so stop. Three ways.' },
+      ],
     },
     {
       t: 'viz',
@@ -564,6 +691,13 @@ export const combinations: Page = {
       t: 'callout',
       kind: 'pitfall',
       md: 'Looping from 0 instead of `start` lists 2 + 2 + 3 and 3 + 2 + 2 as different answers. The start index is what turns orders into sets.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Fruit salad', ask: 'You choose 2 of 5 fruits. How many salads are there?', work: ['With fruit 1, there are 4 later partners.', 'With fruit 2 there are 3, then 2, then 1.', '4 + 3 + 2 + 1 = 10.'], answer: '10' },
+        { title: 'Stamps', ask: 'Stamps cost ₹2, ₹3 and ₹5. In how many ways can you put exactly ₹8 on a letter?', work: ['Start with 2: 2 + 2 + 2 + 2 and 2 + 3 + 3.', 'Start with 3, never going back to 2: 3 + 5.', 'Start with 5: 3 is left, but only 5 may follow.'], answer: '3 ways' },
+      ],
     },
     {
       t: 'world',

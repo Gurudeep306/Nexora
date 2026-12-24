@@ -6,7 +6,7 @@ export const nQueens: Page = {
   id: 'n-queens',
   title: 'N-queens',
   summary: 'Place n queens so none attacks another: one per row, and O(1) attack checks.',
-  minutes: 18,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
@@ -49,6 +49,16 @@ export const nQueens: Page = {
       ask: [{ at: 'remove', nth: 1, q: 'bk-q-queens-why-back' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Where do most of the 1,820 boards go wrong?', md: 'Two queens share a row. I could rule all of those out before I start.' },
+        { ask: 'How?', md: 'Give each row exactly one queen. Now I only choose a column, 4 × 4 × 4 × 4 = 256 boards.' },
+        { ask: 'Must I finish a board to see that it is bad?', md: 'No. Two queens that attack each other stay that way, whatever comes later.' },
+        { ask: 'What if a row has no safe square?', md: 'Then an earlier queen is wrong. The nearest one is the first to move.' },
+        { ask: 'So what is the method?', md: 'Place row by row, refuse attacked squares at once, and step back when stuck. This is backtracking for **N-queens**.' },
+      ],
+    },
+    {
       t: 'md',
       md: 'Two queens can never share a row, so give **each row one queen** and only choose its column. A square is safe when no earlier queen is in the same column or diagonal: same diagonal means `|row − r| = |col − c|`. When a row has no safe square, the queen above it was wrong: go back and move it.',
     },
@@ -60,6 +70,16 @@ export const nQueens: Page = {
     {
       t: 'md',
       md: 'Checking every earlier queen costs O(row). Three flag arrays make it O(1): one per **column**, one per **"/" diagonal** (`row + col` is constant on it) and one per **"\\" diagonal** (`row − col` is constant).',
+    },
+    {
+      t: 'steps',
+      title: 'Name the lines through square (2, 1)',
+      items: [
+        { title: 'Its column', md: 'Column 1. One flag for the whole column.' },
+        { title: 'Its "/" diagonal', md: 'Row + column = 3. The squares (0, 3), (1, 2) and (3, 0) also give 3.' },
+        { title: 'Its "\\" diagonal', md: 'Row − column = 1. The squares (1, 0) and (3, 2) also give 1.' },
+        { title: 'Three quick looks', md: 'If any of the three flags is up, the square is attacked. No need to look at the queens themselves.' },
+      ],
     },
     {
       t: 'viz',
@@ -137,6 +157,13 @@ int place(int r) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'A 3 × 3 board', ask: 'Can 3 queens stand on a 3 × 3 board without attacking each other?', work: ['First queen in a corner, column 0: row 1 allows only column 2. Then row 2 has no safe square.', 'First queen in the middle: she attacks all of row 1.', 'The other corner is the mirror image of the first.'], answer: 'no' },
+        { title: 'Rooks instead', ask: 'Rooks attack only along rows and columns. In how many ways can 4 of them stand on a 4 × 4 board in peace?', work: ['One rook per row. Row 0 has 4 columns to choose from.', 'Each next row has one column fewer: 4 × 3 × 2 × 1.'], answer: '24' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Exam timetables', md: 'Two exams with a common student cannot share a slot. Each exam placed forbids slots for others.' },
@@ -173,7 +200,7 @@ export const sudoku: Page = {
   id: 'sudoku',
   title: 'Sudoku and constraint search',
   summary: 'Fill a grid one cell at a time, refuse digits that break a rule, and back up from dead ends.',
-  minutes: 17,
+  minutes: 21,
   blocks: [
     {
       t: 'md',
@@ -195,6 +222,15 @@ export const sudoku: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-cross-out',
+      caption: 'Watch the digits disappear. The second square does not end as nicely as the first.',
+    },
+    {
+      t: 'md',
+      md: 'Now say the same thing in words, step by step.',
+    },
+    {
       t: 'steps',
       title: 'One cell of a 4 × 4 sudoku, by hand',
       items: [
@@ -210,6 +246,16 @@ export const sudoku: Page = {
       algo: 'bk-sudoku',
       caption: 'A 4 × 4 sudoku: digits 1 to 4, boxes of 2 × 2. Watch a dead end send the search back.',
       ask: [{ at: 'dead', nth: 1, q: 'bk-q-sudoku-dead' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When do I find out that a filling is wrong?', md: 'If I check at the end, after 50 digits. But the mistake may be in the first one.' },
+        { ask: 'Can I see it earlier?', md: 'Yes. A digit breaks a rule the moment it meets the same digit in its row, column or box.' },
+        { ask: 'What if two digits are allowed?', md: 'I cannot know yet. I try one, and keep the other for later.' },
+        { ask: 'How do I learn that the try was wrong?', md: 'Some later square has no digit left. Then the last try has to change.' },
+        { ask: 'So what is the method?', md: 'Write only allowed digits, and go back when a square has none. This is **constraint search**.' },
+      ],
     },
     {
       t: 'md',
@@ -299,6 +345,13 @@ int solve(int pos) {
       md: 'Fill the three flag tables from the **given** digits before searching. Forgetting one table, or the box index `r / 3 * 3 + c / 3`, gives a "solution" that breaks the rules.',
     },
     {
+      t: 'examples',
+      items: [
+        { title: 'Two colours, three states', ask: 'Three states all touch each other. Can you colour them with 2 colours so that neighbours differ?', work: ['Paint the first red. The second must be blue.', 'The third touches both, so no colour is left.', 'Going back and swapping red and blue gives the same dead end.'], answer: 'no, 3 colours are needed' },
+        { title: 'One square of a real sudoku', ask: 'Its row holds 1, 4 and 6. Its column holds 2, 6 and 9. Its box holds 3, 4 and 7. What can go there?', work: ['Cross out 1, 4 and 6, then 2 and 9, then 3 and 7.', 'From 1 to 9, only 5 and 8 are left.'], answer: '5 or 8' },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Timetables', md: 'Each class is a blank, each free slot a candidate, and every clash rule a constraint.' },
@@ -335,7 +388,7 @@ export const gridsAndStrings: Page = {
   id: 'word-search',
   title: 'Word search and string building',
   summary: 'Walk a grid without reusing cells, and build strings where counters decide each choice.',
-  minutes: 17,
+  minutes: 21,
   blocks: [
     {
       t: 'md',
@@ -357,6 +410,15 @@ export const gridsAndStrings: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-word-starts',
+      caption: 'First we walk without reading. Then we read before each step.',
+    },
+    {
+      t: 'md',
+      md: 'Reading before stepping removes nearly all the work. Do it once with your finger.',
+    },
+    {
       t: 'steps',
       title: 'Find CAT with your finger. Row 0 is C A S, row 1 is A T O',
       items: [
@@ -371,6 +433,16 @@ export const gridsAndStrings: Page = {
       algo: 'bk-word-search',
       caption: 'Path cells are marked while in use and un-marked when the search backs out.',
       ask: [{ at: 'back', nth: 1, q: 'bk-q-word-next' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why not list all paths and read them?', md: 'A path has up to 3 ways on at every square, so long words mean far too many paths.' },
+        { ask: 'When is a path hopeless?', md: 'As soon as one letter is wrong. So compare each letter before taking the next step.' },
+        { ask: 'What can still go wrong?', md: 'The path could step back onto its own square and use a letter twice. So I mark the squares I stand on.' },
+        { ask: 'Why remove the marks later?', md: 'Another path may need that square. The mark belongs to this path, not to the grid.' },
+        { ask: 'So what is the method?', md: 'Match, mark, try the neighbours, un-mark. It is **depth-first search with an undo**.' },
+      ],
     },
     {
       t: 'md',
@@ -438,10 +510,27 @@ export const gridsAndStrings: Page = {
       md: 'Strings follow the same pattern. For n pairs of brackets, two counters decide every choice: add "(" while fewer than n are open, and ")" only while one is unclosed. No bad string is ever built.',
     },
     {
+      t: 'steps',
+      title: 'Two pairs of brackets',
+      items: [
+        { title: 'The first can only be (', md: 'Nothing is open, so ) is refused.' },
+        { title: 'Second: open again', md: '(( uses both openings. The rest is forced: (()).' },
+        { title: 'Back to the second place: close', md: '() and nothing is open. The next must be (, then ): ()().' },
+        { title: 'Count', md: '2 answers. We never wrote something like ())( and checked it later.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bk-parens',
       caption: 'Faded nodes are refused by a counter. Every leaf is balanced.',
       ask: [{ at: 'leaf', nth: 1, q: 'bk-q-parens-count' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Use a square once', ask: 'The grid is a single row: T O. Can you trace the word TOT?', work: ['T, then O to its right. Now a T is needed.', 'The only neighbour is the T under your trail, and it is marked.'], answer: 'no' },
+        { title: 'Old phone keys', ask: 'Key 2 has the letters A, B, C and key 3 has D, E, F. How many two-letter strings can 2 then 3 mean?', work: ['Choose a letter for the first key: 3 ways.', 'For each, choose one for the second key: 3 ways.'], answer: '9' },
+      ],
     },
     {
       t: 'world',
@@ -481,7 +570,7 @@ export const pruning: Page = {
   id: 'pruning',
   title: 'Pruning: cut the tree early',
   summary: 'Check partial answers, order choices well and break symmetry, so most of the tree is never built.',
-  minutes: 19,
+  minutes: 23,
   blocks: [
     {
       t: 'md',
@@ -504,6 +593,15 @@ export const pruning: Page = {
       ],
     },
     {
+      t: 'viz',
+      algo: 'bk-cut-tree',
+      caption: 'One cut in three places. Compare how many nodes disappear.',
+    },
+    {
+      t: 'md',
+      md: 'The tree above has 15 nodes. In a real search the difference is far larger.',
+    },
+    {
       t: 'steps',
       title: 'How much one cut saves (3 options, 15 steps)',
       items: [
@@ -520,8 +618,28 @@ export const pruning: Page = {
       ask: [{ at: 'skip', nth: 1, q: 'bk-q-pal-count' }],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'Where does the time go?', md: 'Almost all nodes sit at the bottom of the tree. So the work is there, and I must stop before reaching it.' },
+        { ask: 'What could I know earlier?', md: 'If the first piece is "ab", it is not a palindrome. No way of cutting the rest can repair that.' },
+        { ask: 'Which other branches are useless?', md: 'Those where what is left cannot fit, and those that repeat a branch I have already tried.' },
+        { ask: 'What if no test says no early?', md: 'Change the order. Decide first the thing with the fewest options.' },
+        { ask: 'So what is the method?', md: 'Before going down, ask: can this still work, and is it new? If not, skip it. That is **pruning**.' },
+      ],
+    },
+    {
       t: 'md',
       md: '**Pruning** means refusing a branch as soon as it cannot lead to an answer. Three common tests: the partial answer already **breaks a rule**; what is left **cannot fit** (a sum too big, too few items); or the branch is a **mirror** of one already tried.',
+    },
+    {
+      t: 'steps',
+      title: 'Share 4, 3, 2 and 1 between two bags of 5',
+      items: [
+        { title: '4 goes into the first bag', md: 'Both bags are empty and alike, so trying the second as well would repeat everything.' },
+        { title: '3', md: '4 + 3 is too much. It goes into the second bag.' },
+        { title: '2', md: '4 + 2 is too much. The second bag becomes 5: full.' },
+        { title: '1', md: 'It fits the first bag: 5. Done without one step back, because the big numbers went first.' },
+      ],
     },
     {
       t: 'viz',
@@ -595,6 +713,13 @@ export const pruning: Page = {
     }
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Three boxes, two vans', ask: 'Boxes weigh 6, 5 and 4. Each van carries 8. Can they all go?', work: ['6 into the first van. 5 does not fit with it, so it goes into the second.', '4 fits with neither: 10 and 9 are both too much.', 'The vans are alike, so there is nothing else to try. Without pruning there are 2 × 2 × 2 = 8 loadings.'], answer: 'no' },
+        { title: 'Shopping for exactly ₹10', ask: 'Prices, sorted, are 3, 4, 8 and 9. Buy each at most once. Is ₹10 possible?', work: ['Take 3: 7 is left. 4 leaves 3, and 8 is too big. Stop, since all later prices are bigger.', '3 with 8 is already too much, so the loop breaks.', 'Start with 4: 6 is left, and 8 is too big. 8 and 9 alone leave 2 and 1.'], answer: 'no' },
+      ],
     },
     {
       t: 'world',
