@@ -12,7 +12,7 @@ const powershell: AtlasLanguage = {
   docs: [
     { label: 'PowerShell documentation', href: 'https://learn.microsoft.com/en-us/powershell/scripting/' },
     { label: 'PowerShell practice and style', href: 'https://poshcode.gitbook.io/powershell-practice-and-style' },
-    { label: 'Where PowerShell came from', href: 'https://mail.jsnover.com/Docs/MonadManifesto.pdf' },
+    { label: 'Where PowerShell came from', href: 'https://learn.microsoft.com/en-us/powershell/scripting/overview' },
   ],
   stops: {
     'pl-arrays': {
