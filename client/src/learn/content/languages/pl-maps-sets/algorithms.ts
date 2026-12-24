@@ -1,204 +1,240 @@
 import { trace } from '../../../engine/tracer'
+import type { TGrid, Tracer } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 
 /*
- * Maps and sets — counting words with a hash map (hash, then bucket), looking
- * a key up (hash first, then == along the bucket), and an ordered map kept as
- * a search tree so its keys come out sorted.
+ * Maps and sets: a key is hashed to its bucket and two keys collide, a set
+ * drops repeats, counting with a map, keys in order (a search tree in some
+ * languages, sorting the keys in others), and hash first, == second. The
+ * code is in in/<language>.ts.
  */
 
+/** A toy hash that can be checked by eye: how many letters the key has. */
 const M = 5
 const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
-const words = (v: unknown, d: string[], max: number, len = 6) => {
-  const raw = typeof v === 'string' ? v : Array.isArray(v) ? v.join(' ') : ''
-  const ws = raw.split(/[\s,]+/).map((w) => w.toLowerCase().replace(/[^a-z]/g, '').slice(0, len)).filter(Boolean).slice(0, max)
-  return ws.length ? ws : d
+/** The words as they were typed. What the picture can't show gets a sentence, never a quiet change. */
+const words = (v: unknown, max: number, long = 6) => {
+  const ws = String(v ?? '').split(/[\s,]+/).filter(Boolean)
+  if (!ws.length) throw new Error(max === 1 ? 'Type a word first.' : 'Type a few words first.')
+  if (ws.length > max) throw new Error(max === 1 ? 'Type one word only.' : `Type at most ${max} words.`)
+  if (ws.some((w) => !/^[A-Za-z]+$/.test(w) || w.length > long)) throw new Error(`Use words of 1 to ${long} English letters.`)
+  return ws
 }
-const codeSum = (w: string) => [...w].reduce((s, c) => s + c.charCodeAt(0), 0)
-const hashOf = (w: string) => codeSum(w) % M
-const sumText = (w: string) => ([...w].length > 1 ? `${[...w].map((c) => c.charCodeAt(0)).join(' + ')} = ${codeSum(w)}` : String(codeSum(w)))
-const codesAre = (w: string) => ([...w].length > 1 ? 'its letter codes add up to' : 'its letter code is')
+const bucketOf = (w: string) => w.length % M
+/** More than three in one bucket, and the picture is too small to read on a phone. */
+const spread = (ws: string[]) => {
+  const n = Array(M).fill(0) as number[]
+  for (const w of new Set(ws)) if (++n[bucketOf(w)] > 3) throw new Error(`Bucket ${bucketOf(w)} would get more than 3 keys. Use words of different lengths.`)
+  return ws
+}
+const why = (w: string) => `"${w}" has ${w.length} letter${w.length === 1 ? '' : 's'}${w.length >= M ? `, and ${w.length} mod ${M} is ${bucketOf(w)}` : ''}`
 
-/* ───────────── Counting with a hash map ───────────── */
+/** The five buckets as five rows: the keys of a bucket stand side by side, and a free place is empty. */
+class Buckets {
+  keys: string[][] = Array.from({ length: M }, () => [])
+  g: TGrid
+  constructor(t: Tracer, id: string, all: string[]) {
+    const wide = Math.max(2, ...Array.from({ length: M }, (_, b) => new Set(all.filter((w) => bucketOf(w) === b)).size))
+    this.g = t.grid(id, Array.from({ length: M }, () => Array.from({ length: wide }, () => '')), { label: 'five buckets', rowLabels: Array.from({ length: M }, (_, b) => String(b)), dense: true })
+    this.clear()
+  }
+  /** Every free place is drawn dimmed. */
+  clear() {
+    this.g.clear()
+    this.g.rows.forEach((row, b) => row.forEach((v, i) => this.g.role(b, i, v === '' ? 'dim' : null)))
+  }
+  open(b: number) {
+    this.clear()
+    this.g.rows[b].forEach((_, i) => this.g.role(b, i, 'window'))
+  }
+  put(w: string, shown = w) {
+    const b = bucketOf(w)
+    let i = this.keys[b].indexOf(w)
+    if (i < 0) i = this.keys[b].push(w) - 1
+    this.g.set(b, i, shown)
+    return i
+  }
+}
 
-export const mapCount: Algorithm = {
-  id: 'pl-map-count',
-  title: 'Counting words with a hash map',
-  blurb: 'Each word is hashed to a number that picks its bucket. A new word is added there with count 1; a word seen before has its count raised.',
-  legend: { active: 'the bucket the hash picks', new: 'a new key', write: 'a count raised' },
-  inputs: [{ name: 'ws', label: 'Words (up to 8)', type: 'string', default: 'cat dog cat ant cow dog cat' }],
-  random: () => ({ ws: pick(['cat dog cat ant cow dog cat', 'red blue red green blue red', 'a b a c b a d', 'tea sea tea pea sea', 'one two one three two one']) }),
-  code: {
-    pseudo: `
-counts ← an empty map                      // @start
-b ← hash(word) mod buckets                 // @hash
-word in bucket b? count + 1                // @update
-else add word: 1 to bucket b               // @add
-every word counted                         // @done`,
-    python: `
-counts = {}                                # @start
-for w in words:  # hash(w) picks a bucket  # @hash
-    counts[w] = counts.get(w, 0) + 1       # @update,add
-print(counts)                              # @done`,
-    java: `
-Map<String, Integer> counts = new HashMap<>();  // @start
-for (String w : words)  // w.hashCode() picks a bucket  @hash
-    counts.merge(w, 1, Integer::sum);           // @update,add
-System.out.println(counts);                     // @done`,
-    cpp: `
-std::unordered_map<std::string, int> counts;  // @start
-for (auto &w : words)  // std::hash picks a bucket  @hash
-    counts[w]++;  // a missing key starts at 0  // @update,add
-// print each word and its count              @done`,
-  },
+/* ───────────── A key goes to its bucket ───────────── */
+
+export const put: Algorithm = {
+  id: 'pl-map-put',
+  title: 'Every key has its bucket',
+  blurb: 'A sum on the key itself says where it lives. Here: count its letters.',
+  legend: { window: 'the bucket', new: 'a new key', write: 'a new value', dim: 'free' },
+  inputs: [{ name: 'ws', label: 'keys (up to 6)', type: 'string', default: 'tom ravi meena asha ravi' }],
+  random: () => ({ ws: pick(['tom ravi meena asha ravi', 'red blue green pink', 'a bb ccc dd a', 'tea milk tea cocoa']) }),
+  code: {},
   run: (inp) => {
-    const ws = words(inp.ws, ['cat', 'dog', 'cat', 'ant', 'cow', 'dog', 'cat'], 8)
+    const ws = spread(words(inp.ws, 6, 5))
     return trace((t) => {
-      const H = t.hash('counts', M, { label: `counts (${M} buckets; hash = sum of the letter codes mod ${M})` })
-      const count = new Map<string, number>()
-      t.step('start', `An empty map with ${M} buckets. Real maps use a better hash and more buckets, but the idea is the same.`, { words: ws.length, keys: 0 })
+      const H = new Buckets(t, 'm', ws)
+      t.step('start', 'An empty map. Count a key’s letters: that is its bucket.')
+      const seen = new Set<string>()
       ws.forEach((w, k) => {
-        const b = hashOf(w)
-        H.clear()
-        H.role(b, null, 'active')
-        t.step('hash', `Word ${k + 1}, "${w}": ${codesAre(w)} ${sumText(w)}, and ${codeSum(w)} mod ${M} = ${b}. So "${w}" can only ever be in bucket ${b}.`, { word: w, hash: codeSum(w), bucket: b, keys: count.size })
-        const at = H.buckets[b].findIndex((c) => String(c.v).startsWith(`${w}:`))
-        const n = (count.get(w) ?? 0) + 1
-        count.set(w, n)
-        if (at >= 0) {
-          H.set(b, at, `${w}: ${n}`)
-          H.role(b, at, 'write')
-          t.step('update', `"${w}" is already in bucket ${b}: raise its count to ${n}. Nothing else in the map was looked at.`, { word: w, bucket: b, count: n, keys: count.size })
-        } else {
-          const i = H.insert(b, `${w}: 1`)
-          H.role(b, i, 'new')
-          const others = H.buckets[b].length - 1
-          t.step('add', `"${w}" is not in bucket ${b}${others ? ` (${others === 1 ? 'the key already there is a different word' : `the ${others} keys already there are different words`} with the same bucket: a collision)` : ''}. Add "${w}: 1" to it.`, { word: w, bucket: b, count: 1, keys: count.size })
+        const b = bucketOf(w)
+        const value = (k + 1) * 10
+        H.open(b)
+        t.step('hash', `${why(w)}. Go straight to bucket ${b}.`, { key: w, bucket: b })
+        if (k === ws.length - 1) {
+          const keys = new Set(ws).size
+          t.ask({ q: `How many keys, once "${w}" is in?`, answer: String(keys), wrong: [String(keys === seen.size ? keys + 1 : keys - 1), String(keys + 2)] })
         }
-      })
-      H.clear()
-      const top = [...count.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]
-      t.print([...count.entries()].map(([w, n]) => `${w}: ${n}`).join(', '))
-      t.step('done', `${ws.length} word${ws.length === 1 ? '' : 's'}, ${count.size} different. The most common is "${top[0]}" (${top[1]}). Each word cost one hash and a look at one short bucket, so counting n words takes about n steps.`, { words: ws.length, keys: count.size })
-    })
-  },
-}
-
-/* ───────────── Looking a key up: hash, then == ───────────── */
-
-export const mapGet: Algorithm = {
-  id: 'pl-map-get',
-  title: 'Looking up a key',
-  blurb: 'To find a key, hash it to get its bucket, then compare it with == against the few keys in that bucket only.',
-  legend: { active: 'the bucket the hash picks', compare: 'compared, not equal', found: 'the key found' },
-  inputs: [
-    { name: 'ws', label: 'Keys in the map (up to 8)', type: 'string', default: 'cat dog ant cow tea pen' },
-    { name: 'q', label: 'Key to look up', type: 'string', default: 'pen' },
-  ],
-  random: () => pick([
-    { ws: 'cat dog ant cow tea pen', q: 'pen' },
-    { ws: 'cat dog ant cow tea pen', q: 'owl' },
-    { ws: 'red blue green pink', q: 'green' },
-    { ws: 'asha ravi meena john', q: 'john' },
-  ]),
-  code: {
-    pseudo: `
-the map holds some keys                    // @start
-b ← hash(key) mod buckets                  // @hash
-compare key with each key in bucket b      // @cmp
-equal: found it                            // @found
-end of the bucket: not in the map          // @missing`,
-    python: `
-ages = {...}                               # @start
-# hash(key) picks the bucket               # @hash
-# then == against the keys there          @cmp
-print(ages.get(key))  # None if missing    # @found,missing`,
-    java: `
-Map<String, Integer> ages = new HashMap<>(); // @start
-// key.hashCode() picks the bucket          // @hash
-// then key.equals() on the keys there       @cmp
-System.out.println(ages.get(key)); // null   // @found,missing`,
-    js: `
-const ages = new Map([...]);               // @start
-// the engine hashes key to a bucket       // @hash
-// then compares with the keys there        @cmp
-console.log(ages.get(key)); // undefined   // @found,missing`,
-  },
-  run: (inp) => {
-    const ws = [...new Set(words(inp.ws, ['cat', 'dog', 'ant', 'cow', 'tea', 'pen'], 8))]
-    const q = words(inp.q, ['pen'], 1)[0]
-    return trace((t) => {
-      const H = t.hash('map', M, { label: `the map (${M} buckets; hash = sum of the letter codes mod ${M})` })
-      for (const w of ws) H.insert(hashOf(w), w)
-      t.step('start', `The map holds ${ws.length} keys spread over ${M} buckets. Look up "${q}".`, { keys: ws.length, key: q })
-      const b = hashOf(q)
-      H.role(b, null, 'active')
-      t.step('hash', `hash("${q}") = ${sumText(q)}, and ${codeSum(q)} mod ${M} = ${b}. If "${q}" is in the map at all, it is in bucket ${b}: the other ${M - 1} buckets are never looked at.`, { key: q, bucket: b })
-      let compares = 0
-      for (let i = 0; i < H.buckets[b].length; i++) {
-        const k = String(H.buckets[b][i].v)
-        compares++
-        if (k === q) {
-          H.role(b, i, 'found')
-          t.print('found')
-          t.step('found', `"${k}" == "${q}": found, after ${compares} comparison${compares === 1 ? '' : 's'}. That is why a map lookup takes about the same time however many keys there are.`, { key: q, bucket: b, compares })
+        const i = H.put(w, `${w}: ${value}`)
+        H.clear()
+        if (seen.has(w)) {
+          H.g.role(b, i, 'write')
+          t.step('put', `"${w}" is already here. A key is kept once, so only its value changes.`, { key: w, bucket: b, keys: seen.size })
           return
         }
-        H.role(b, i, 'compare')
-        t.step('cmp', `"${k}" is in the same bucket but is not "${q}": same bucket, different key. Keep going along the bucket.`, { key: q, bucket: b, compares })
-      }
-      t.print('not found')
-      t.step('missing', `${H.buckets[b].length ? 'No key in bucket' : 'Bucket'} ${b}${H.buckets[b].length ? ' is equal' : ' is empty'}, so "${q}" is not in the map. Python's m[key] raises KeyError (get gives None), Java gives null, JavaScript undefined, Go the zero value, Rust None, and C++'s m[key] quietly adds the key with value 0.`, { key: q, bucket: b, compares })
+        seen.add(w)
+        H.g.role(b, i, 'new')
+        t.step('put', i ? `Another key lives here already: a collision. "${w}" goes in beside it.` : `The bucket is empty. "${w}" moves in with its value.`, { key: w, bucket: b, keys: seen.size })
+      })
+      H.clear()
+      t.print(String(seen.size))
+      t.step('after', `${seen.size} key${seen.size === 1 ? '' : 's'}. Nobody ever searched the whole map. Real maps mix all the letters, so the keys spread out better.`, { keys: seen.size })
     })
   },
 }
 
-/* ───────────── An ordered map is a search tree ───────────── */
+/* ───────────── A set drops repeats ───────────── */
 
-export const mapTree: Algorithm = {
-  id: 'pl-map-tree',
-  title: 'An ordered map',
-  blurb: 'TreeMap, std::map and BTreeMap keep their keys in a search tree: smaller keys to the left, larger to the right. Walking it left to right gives the keys in order.',
-  legend: { active: 'the path the new key takes', new: 'the new key', done: 'visited in order' },
-  inputs: [{ name: 'ws', label: 'Keys, in the order they are added (up to 7)', type: 'string', default: 'meena asha ravi divya bina tara' }],
-  random: () => ({ ws: pick(['meena asha ravi divya bina tara', 'mango apple pear kiwi banana', 'dog cat emu ant fox', 'm d s b f p']) }),
-  code: {
-    pseudo: `
-start with an empty tree                   // @start
-smaller: go left; larger: go right         // @walk
-put the key where the path ends            // @add
-read the tree left to right: sorted        // @inorder,done`,
-    java: `
-TreeMap<String, Integer> m = new TreeMap<>(); // @start
-m.put(key, value);  // walks the tree          @walk,add
-for (var e : m.entrySet())  // in key order   // @inorder
-    System.out.println(e.getKey());          // @done`,
-    cpp: `
-std::map<std::string, int> m;              // @start
-m[key] = value;  // walks the tree          // @walk,add
-for (auto &[k, v] : m)  // in key order     // @inorder
-    std::cout << k << "\\n";                  // @done`,
-    python: `
-m = {}  # a dict keeps the order added     # @start
-m[key] = value                             # @walk,add
-for k in sorted(m):  # sort for key order  # @inorder
-    print(k)                               # @done`,
-  },
+export const setAdd: Algorithm = {
+  id: 'pl-set-add',
+  title: 'One of each',
+  blurb: 'Put everything in. What is there already stays out.',
+  legend: { active: 'going in', compare: 'already there', new: 'new' },
+  inputs: [{ name: 'xs', label: 'numbers (up to 7)', type: 'array', default: '3, 1, 3, 2, 1', maxLen: 7, min: 0, max: 99 }],
+  random: () => ({ xs: pick(['3, 1, 3, 2, 1', '5, 5, 5', '1, 2, 3, 4', '7, 2, 7, 2, 9, 7']) }),
+  code: {},
   run: (inp) => {
-    const ws = [...new Set(words(inp.ws, ['meena', 'asha', 'ravi', 'divya', 'bina', 'tara'], 7, 7))]
+    const raw = Array.isArray(inp.xs) ? inp.xs : [3, 1, 3, 2, 1]
+    const xs = raw.map(Number).filter(Number.isFinite).map((x) => Math.trunc(Math.max(0, Math.min(99, x)))).slice(0, 7)
+    if (!xs.length) xs.push(3, 1, 3, 2, 1)
     return trace((t) => {
-      const T = t.tree('m', { label: 'the keys as a search tree', binary: true })
-      t.step('start', `Add ${ws.length} keys in this order: ${ws.join(', ')}. Each one finds its place by comparing, so the tree stays sorted.`, { keys: 0 })
-      let size = 0
+      const X = t.array('xs', xs, { label: 'xs', index: false, dense: true })
+      const S = t.array('seen', [], { label: 'the set', index: false, dense: true })
+      t.step('start', 'Some numbers, and an empty set.', { size: 0 })
+      const seen: number[] = []
+      const repeat = xs.findIndex((x, i) => xs.indexOf(x) < i)
+      const askAt = repeat < 0 ? xs.length - 1 : repeat
+      xs.forEach((x, i) => {
+        X.clear()
+        S.clear()
+        const at = seen.indexOf(x)
+        if (i === askAt) {
+          const size = seen.length + (at >= 0 ? 0 : 1)
+          t.ask({ q: `${x} goes in next. How large is the set then?`, answer: String(size), wrong: [String(size + 1), String(size - 1)] })
+        }
+        X.role(i, 'active')
+        if (at >= 0) {
+          S.role(at, 'compare')
+          t.step('add', `${x} is in there. Nothing changes.`, { x, size: seen.length })
+          return
+        }
+        seen.push(x)
+        S.push(x)
+        t.step('add', `${x} is new. In it goes.`, { x, size: seen.length })
+      })
+      X.clear()
+      S.clear()
+      t.print(String(seen.length))
+      t.step('after', `${xs.length} number${xs.length === 1 ? '' : 's'}, ${seen.length} different. A real set uses buckets, so each question takes one step, however big it is.`, { size: seen.length })
+    })
+  },
+}
+
+/* ───────────── Counting ───────────── */
+
+export const count: Algorithm = {
+  id: 'pl-map-count',
+  title: 'Counting with a map',
+  blurb: 'The letter is the key. How often it came is the value.',
+  legend: { active: 'this letter', compare: 'one more', new: 'first time' },
+  inputs: [{ name: 'word', label: 'word (up to 6 letters)', type: 'string', default: 'banana' }],
+  random: () => ({ word: pick(['banana', 'level', 'coffee', 'abc', 'zzz']) }),
+  code: {},
+  run: (inp) => {
+    const typed = (typeof inp.word === 'string' ? inp.word : '').trim()
+    if (!typed) throw new Error('Type a word first.')
+    if (!/^[A-Za-z]{1,6}$/.test(typed)) throw new Error('Type one word of 1 to 6 English letters.')
+    const word = [...typed]
+    return trace((t) => {
+      const W = t.array('word', word, { label: 'word', index: false, dense: true })
+      const K = t.array('count', [], { label: 'count', index: false, dense: true })
+      t.step('start', 'No key yet. Take the letters one by one.')
+      const n = new Map<string, number>()
+      word.forEach((c, i) => {
+        W.clear()
+        K.clear()
+        W.role(i, 'active')
+        const old = n.get(c)
+        n.set(c, (old ?? 0) + 1)
+        if (i === word.length - 1) t.ask({ q: `What will the count of '${c}' be?`, answer: String((old ?? 0) + 1), wrong: [String(old ?? 0), String((old ?? 0) + 2)] })
+        if (old === undefined) {
+          K.push(`${c}: 1`)
+          t.step('count', `'${c}' has no count yet. It starts at 0, and one more makes 1.`, { c, count: 1 })
+        } else {
+          const at = [...n.keys()].indexOf(c)
+          K.set(at, `${c}: ${old + 1}`)
+          K.role(at, 'compare')
+          t.step('count', `'${c}' again: ${old} and one more is ${old + 1}.`, { c, count: old + 1 })
+        }
+      })
+      W.clear()
+      K.clear()
+      t.step('after', `${word.length} letter${word.length === 1 ? '' : 's'}, ${n.size} key${n.size === 1 ? '' : 's'}. One walk was enough.`)
+    })
+  },
+}
+
+/* ───────────── Keys in order ───────────── */
+
+export const ordered: Algorithm = {
+  id: 'pl-map-tree',
+  title: 'Keys in order',
+  blurb: 'The names arrive in any order and come out sorted.',
+  legend: { active: 'printed now', new: 'the new key', done: 'already printed', compare: 'the smallest left', dim: 'taken already' },
+  inputs: [{ name: 'ws', label: 'keys (up to 4, each up to 4 letters)', type: 'string', default: 'mina asha ravi dev' }],
+  random: () => ({ ws: pick(['mina asha ravi dev', 'lime fig pear kiwi', 'dog cat emu ant', 'd b e a']) }),
+  code: {},
+  run: (inp, lang) => {
+    const ws = [...new Set(words(inp.ws, 4, 4))]
+    const tree = lang === 'java' || lang === 'cpp' || lang === 'rust'
+    return trace((t) => {
+      const first = () => {
+        const low = [...ws].sort((a, b) => (a < b ? -1 : 1))[0]
+        t.ask({ q: 'Which key will come out first?', answer: low, wrong: [...ws.filter((w) => w !== low).slice(0, 2), ...(ws.length === 1 ? ['None'] : [])] })
+      }
+      if (!tree) {
+        const A = t.array('keys', ws, { label: 'the keys, as they came', index: false, dense: true })
+        const S = t.array('sorted', [], { label: 'sorted', index: false, dense: true })
+        t.step('start', lang === 'c' || lang === 'go' ? 'The map gives no order you can use. So take its keys and sort them.' : 'The map keeps the order of arrival. So sort the keys.')
+        first()
+        const left = ws.map((w, i) => ({ w, i })).sort((a, b) => (a.w < b.w ? -1 : 1))
+        left.forEach(({ w, i }, k) => {
+          if (k) A.role(left[k - 1].i, 'dim')
+          A.role(i, 'compare')
+          S.push(w)
+          t.step('sort', k ? `Of those that are left, "${w}" is the smallest.` : `"${w}" is the smallest. It goes first.`)
+        })
+        A.clear()
+        for (const { w } of left) t.print(w)
+        t.step('after', 'Now walk the sorted keys, one on each line. The map itself has not changed.')
+        return
+      }
+      const T = t.tree('m', { binary: true })
+      t.step('start', 'An empty tree. Small keys will go left, large keys right.')
       for (const w of ws) {
         for (const id of T.nodes.keys()) T.role(id, null)
         const node = T.node(w)
+        T.role(node, 'new')
         if (!T.root) {
           T.setRoot(node)
-          T.role(node, 'new')
-          size++
-          t.step('add', `"${w}" is the first key: it becomes the root.`, { key: w, keys: size })
+          t.step('put', `"${w}" is the first key: it stands on top.`, { key: w })
           continue
         }
         let cur: string = T.root
@@ -207,7 +243,6 @@ for k in sorted(m):  # sort for key order  # @inorder
           const v = String(T.v(cur))
           const left = w < v
           path.push(`${left ? 'before' : 'after'} "${v}"`)
-          T.role(cur, 'active')
           const next = left ? T.left(cur) : T.right(cur)
           if (!next) {
             T.setChild(cur, left ? 0 : 1, node)
@@ -215,9 +250,7 @@ for k in sorted(m):  # sort for key order  # @inorder
           }
           cur = next
         }
-        T.role(node, 'new')
-        size++
-        t.step('walk', `"${w}" comes ${path.join(', then ')}. It goes where that path ends, as the ${String(T.v(cur)) > w ? 'left' : 'right'} child of "${String(T.v(cur))}".`, { key: w, compares: path.length, keys: size })
+        t.step('put', `"${w}" comes ${path.join(' and ')}. ${path.length === 1 ? 'One comparison' : `${path.length} comparisons`}, and it has its place.`, { key: w })
       }
       for (const id of T.nodes.keys()) T.role(id, null)
       const order: string[] = []
@@ -225,15 +258,68 @@ for k in sorted(m):  # sort for key order  # @inorder
         if (!id) return
         visit(T.left(id))
         order.push(String(T.v(id)))
+        T.role(id, 'active')
+        t.print(String(T.v(id)))
+        t.step('walk', `Everything smaller is done. Next is "${String(T.v(id))}".`, { printed: order.length })
         T.role(id, 'done')
-        t.step('inorder', `Left part first, then the key, then the right part: "${String(T.v(id))}" is number ${order.length} in order.`, { key: String(T.v(id)), position: order.length })
         visit(T.right(id))
       }
+      first()
       visit(T.root)
-      t.print(order.join(' '))
-      t.step('done', `The keys come out sorted, ${order.join(', ')}, although they were added as ${ws.join(', ')}. A hash map has no such order. Each step in the tree halves what is left (the library keeps it balanced), so adding or finding a key takes about log₂ n comparisons.`, { keys: size })
+      t.step('after', lang === 'rust' ? 'Left to right, the keys are sorted. A BTreeMap keeps several keys in each place, but the idea is this one.' : 'Left to right, the keys are sorted. The library also keeps the tree flat, so no path gets long.')
     })
   },
 }
 
-export const algorithms: Algorithm[] = [mapCount, mapGet, mapTree]
+/* ───────────── Hash first, == second ───────────── */
+
+export const get: Algorithm = {
+  id: 'pl-map-get',
+  title: 'Two questions for every key',
+  blurb: 'Which bucket? And then: is it really you?',
+  legend: { active: 'equal: this is it', window: 'the bucket', compare: 'another key', dim: 'free' },
+  inputs: [
+    { name: 'ws', label: 'keys in the map (up to 6)', type: 'string', default: 'tom ravi meena asha' },
+    { name: 'q', label: 'look up', type: 'string', default: 'asha' },
+  ],
+  random: () => pick([
+    { ws: 'tom ravi meena asha', q: 'asha' },
+    { ws: 'tom ravi meena asha', q: 'john' },
+    { ws: 'red blue green pink', q: 'gold' },
+    { ws: 'tea milk cocoa', q: 'juicy' },
+  ]),
+  code: {},
+  run: (inp) => {
+    const ws = [...new Set(spread(words(inp.ws, 6, 5)))]
+    const q = words(inp.q, 1, 5)[0]
+    return trace((t) => {
+      const H = new Buckets(t, 'm', ws)
+      for (const w of ws) H.put(w)
+      H.clear()
+      t.step('start', `Is "${q}" in this map?`)
+      const b = bucketOf(q)
+      H.open(b)
+      t.step('hash', `First question: which bucket? ${why(q)}. The other four are never opened.`, { bucket: b })
+      const here = H.keys[b]
+      const asked = here.includes(q) ? here.indexOf(q) + 1 : here.length
+      t.ask({ q: `How many keys will it compare?`, answer: String(asked), wrong: [...new Set([ws.length, asked + 1, 0])].filter((x) => x !== asked).slice(0, 2).map(String) })
+      for (let i = 0; i < here.length; i++) {
+        H.clear()
+        const k = here[i]
+        if (k === q) {
+          H.g.role(b, i, 'active')
+          t.print('yes')
+          t.step('found', `Second question: is "${k}" equal to "${q}"? Yes. Found.`, { bucket: b })
+          return
+        }
+        H.g.role(b, i, 'compare')
+        t.step('equal', `Second question: is "${k}" equal to "${q}"? No. Same bucket, another key.`, { bucket: b })
+      }
+      H.clear()
+      t.print('no')
+      t.step('missing', `Nothing${here.length ? ' more' : ''} in bucket ${b}. So "${q}" is not in the map at all.`, { bucket: b })
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [put, setAdd, count, ordered, get]

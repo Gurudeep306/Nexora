@@ -818,13 +818,38 @@ the model farm.
   lessons. The blueprint, defaults and phases are in `docs/voice/BLUEPRINT.md`,
   with the research in `docs/voice/research/`. Training data must not come
   from closed models' outputs (their terms forbid it).
-- **Programming languages course (being written):** `/learn/languages`, one
-  course for C, C++, Java, Python, JavaScript, Go and Rust (spec
-  `docs/languages/README.md`, order and status `docs/languages/CURRICULUM.md`,
-  41 topics in `curriculum.ts`). Every lab is compiled, run and compared byte
+- **Programming languages course (being rebuilt):** the plan and the quality
+  bar are `docs/languages/PLAN.md`, the split into parts `docs/languages/PARTS.md`;
+  take a part from there. `/learn/languages`, one
+  course for C, C++, Java, Python, JavaScript, Go and Rust: a shared path, then
+  a track per language (OOP and the library live there). **How to write a stop:
+  `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
+  example**: shared pages name things by id, `in/<language>.ts` holds
+  everything in one language, and the blocks are watch, syntax,
+  predict, break it, arrange, make, bridge. At most 150 words a page. The second format (`format: 2` in `meta.ts`; animations ask once, tap the wrong line, known mistakes get a reply) is what every topic is brought to. Folders are
+  found by name; the order is in `path/` and `tracks/`. Topics without an
+  `in/` folder are in the old format and keep working (old spec
+  `docs/languages/README.md`). Every lab is compiled, run and compared byte
   for byte by `node scripts/languages/verify.mjs <topic>` (CI job "Languages
-  course labs"; a lab that compiles with warnings fails). Written so far:
-  `pl-first-program`, `pl-variables`, `pl-numbers`, `pl-text`, `pl-input-output`, `pl-conditions`, `pl-if`, `pl-loops`, `pl-functions`, `pl-scope`, `pl-passing`, `pl-recursion`, `pl-closures`, `pl-arrays`, `pl-strings`, `pl-maps-sets`, `pl-iteration`, `pl-memory`, `pl-pointers`, `pl-dynamic-memory` (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  course labs"; a lab that compiles with warnings fails). `scripts/languages/first-screen.cjs <topic>`
+  opens every page: picture, sentence and buttons on the first screen, text in pictures never under 11 px. Every folder with
+  an `in/` is in the new format (a lab's `stdin` is fed to every language); labs share `prog` from `languages/prog.ts` (write a backtick inside one as `${BT}`); `t.array(…, { dense: true })` gives narrow cells for bits and digits. One topic per pull request.
+  Its home (`pages/learn-ink/InkLanguages.tsx`, a page per language beside it)
+  reads the path from the registry. "Your next language" compares 44 small jobs
+  (`pages/learn-ink/languages/compare-data.ts`): never type a result there
+  unless it ran; `node --experimental-strip-types scripts/languages/compare/verify.mjs`
+  runs them all and writes the fixture its test reads.
+  A language's cheat sheet (`?view=sheet`) is made from the lessons' syntax cards; never write one by hand.
+  Checkpoints show on the home when their files exist (`languages/parts.ts`). **Keep it** (`src/learn/keep.js`, card
+  `languages/keep/`) brings back up to five missed things a day; **Lesson health** (Admin, `src/learn/health.js`) shows
+  staff where students go wrong, as counts, never names, and only from ten students on. Both read `learn_answers`: a
+  block that asks something reports it with `useAnswered()` (`learn/ui/pl/packs.tsx`).
+  **A practice set** (`languages/practice/<topic>/`, its `README.md` says how to write one) is four judged programs under a
+  stop's last page: two like the lesson, one mixed with an earlier stop, one hard. The reader, Lesson health and
+  `verify.mjs practice/<topic>` find it by its folder.
+  **A stage's checkpoint** (`languages/checkpoints/<stage>/`, its `README.md` says how to write one) is one program
+  built in four judged steps and *Prove it*, ten questions in two forms and two programs. No answer is typed in on trust:
+  `verify.mjs checkpoint/<stage>` runs every question, step and known mistake in every language.
 - **Jobs (phase 1 being built, pull request 660):** `/jobs` (one centred
   column, filter pills with counts, rows with highlights), each opening on
   its own page (the description in reading order, Apply in a side panel),

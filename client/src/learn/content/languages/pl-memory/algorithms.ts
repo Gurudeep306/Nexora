@@ -1,286 +1,281 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import type { PlLang } from '../langs'
 
 /*
- * Stack and heap — frames pushed and wiped as calls start and return, a list
- * made on the heap that outlives the function that made it, and a struct
- * copied by value against an object shared through two references.
+ * Stack and heap: the same stack slots used again by the next call, a block
+ * that outlives the call that made it, b = a for a list, who gives a block
+ * back, and a stack that fills up. The code is in in/<language>.ts; the steps
+ * differ where the languages do.
  */
 
 const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : d)))
+  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
+/** What the bottom frame is called: Python and JavaScript run the file itself. */
+const home = (lang: PlLang) => (lang === 'python' || lang === 'js' ? 'program' : 'main')
 
-/* ───────────── The call stack: a frame per call ───────────── */
+/* ───────────── The same slots, used twice ───────────── */
 
 export const memStack: Algorithm = {
   id: 'pl-mem-stack',
-  title: 'Frames on the stack',
-  blurb: 'Every call gets a frame on top of the stack, holding its parameters and locals. When the call returns, its frame is wiped and the one below carries on.',
-  legend: { new: 'the call running now', dim: 'waiting for a call to return', removed: 'returning: about to be wiped', found: 'the result' },
-  inputs: [
-    { name: 'w', label: 'width (1 to 20)', type: 'number', default: '3', min: 1, max: 20 },
-    { name: 'h', label: 'height (1 to 20)', type: 'number', default: '4', min: 1, max: 20 },
-  ],
-  random: () => ({ w: String(rint(2, 12)), h: String(rint(2, 12)) }),
-  code: {
-    pseudo: `
-function mul(a, b):
-    return a × b                  // @ret
-function area(w, h):
-    s ← mul(w, h)                 // @call2
-    return s                      // @ret2
-main starts                       // @start
-x ← area(w, h)                    // @call
-print x                           // @done`,
-    c: `
-int mul(int a, int b) {
-    return a * b;                 // @ret
-}
-int area(int w, int h) {
-    int s = mul(w, h);            // @call2
-    return s;                     // @ret2
-}
-int main(void) {                  // @start
-    int x = area(3, 4);           // @call
-    printf("%d\\n", x);            // @done
-}`,
-    java: `
-static int mul(int a, int b) {
-    return a * b;                 // @ret
-}
-static int area(int w, int h) {
-    int s = mul(w, h);            // @call2
-    return s;                     // @ret2
-}
-public static void main(String[] args) {  // @start
-    int x = area(3, 4);           // @call
-    System.out.println(x);        // @done
-}`,
-    python: `
-def mul(a, b):
-    return a * b                  # @ret
-def area(w, h):
-    s = mul(w, h)                 # @call2
-    return s                      # @ret2
-# the program starts here         # @start
-x = area(3, 4)                    # @call
-print(x)                          # @done`,
-  },
-  run: (inp) => {
-    const w = num(inp.w, 3, 1, 20)
-    const h = num(inp.h, 4, 1, 20)
-    const p = w * h
+  title: 'Two calls, one place',
+  legend: { active: 'written now', dim: 'free again' },
+  inputs: [{ name: 'a', label: 'a', type: 'number', default: '3', min: 1, max: 9 }],
+  random: () => ({ a: String(rint(2, 9)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const a = num(inp.a, 3, 1, 9)
+    const base = home(lang)
     return trace((t) => {
-      const S = t.stack('stack', 'call stack, newest on top')
-      S.push('main: x = ?')
-      S.role(0, 'new')
-      t.step('start', 'The program starts with one frame, for main. It has room for its local x, which has no value yet.', { frames: 1 })
-      S.push(`area: w = ${w}, h = ${h}, s = ?`)
-      S.clear()
-      S.role(0, 'dim')
-      S.role(1, 'new')
-      t.step('call', `area(${w}, ${h}) is called. A new frame goes on top, with the parameters w = ${w} and h = ${h} and room for s. main waits underneath.`, { frames: 2, w, h })
-      S.push(`mul: a = ${w}, b = ${h}`)
-      S.clear()
-      S.role(0, 'dim')
-      S.role(1, 'dim')
-      S.role(2, 'new')
-      t.step('call2', `area calls mul(w, h): a third frame, with its own a = ${w} and b = ${h}. Three calls are now running, but only the top one is doing anything.`, { frames: 3, a: w, b: h })
-      S.set(2, `mul: a = ${w}, b = ${h} → ${p}`)
-      S.clear()
-      S.role(0, 'dim')
-      S.role(1, 'dim')
-      S.role(2, 'removed')
-      t.step('ret', `mul returns ${w} × ${h} = ${p}. The value is handed down to area, and mul's frame, with a and b, is wiped.`, { frames: 3, result: p })
-      S.pop()
-      S.set(1, `area: w = ${w}, h = ${h}, s = ${p}`)
-      S.clear()
-      S.role(0, 'dim')
-      S.role(1, 'removed')
-      t.step('ret2', `Back in area: s = ${p}. area returns s, and its frame goes too. Wiping a frame costs nothing: the top of the stack simply moves down.`, { frames: 2, s: p })
-      S.pop()
-      S.set(0, `main: x = ${p}`)
-      S.clear()
-      S.role(0, 'found')
-      t.print(String(p))
-      t.step('done', `Only main's frame is left, and x = ${p}. Frames come and go in strict last-in, first-out order: that is why it is called a stack.`, { frames: 1, x: p })
+      const M = t.grid('mem', [[a, '', '', '', '']], { label: 'Stack memory', colLabels: ['a', 'x', 'y', 'free', 'free'] })
+      /** What the two slots after main's own are called now. */
+      const names = (n: string, own: string) => (M.opts.colLabels = ['a', 'x', 'y', n, own])
+      M.role(0, 0, 'active')
+      t.step('start', `${base} has three slots. The rest of the stack is free.`)
+      const call = (name: string, local: string, value: number, how: string, into: number, first: boolean) => {
+        M.clear()
+        names('n', local)
+        M.set(0, 3, a)
+        M.set(0, 4, '')
+        M.role(0, 3, 'active')
+        if (!first) t.ask({ q: 'cube starts now. Which slots does it get?', answer: 'The same two', wrong: ['Two new ones', 'None'] })
+        t.step(`${name}In`, first ? `${name} starts and takes the next two slots. They are its frame.` : `${name} starts. It gets the very same two slots.`)
+        M.clear()
+        M.set(0, 4, value)
+        M.role(0, 4, 'active')
+        t.step(`${name}Run`, `${how} = ${value} goes into ${name}'s own slot.`)
+        M.clear()
+        names('free', 'free')
+        M.set(0, into, value)
+        M.role(0, into, 'active')
+        M.role(0, 3, 'dim').role(0, 4, 'dim')
+        t.step(`${name}Out`, first ? `${name} returns. Nothing is erased, its slots are just free.` : `${name} returns, and the slots are free once more.`)
+      }
+      call('square', 's', a * a, `${a} × ${a}`, 1, true)
+      call('cube', 'c', a * a * a, `${a} × ${a} × ${a}`, 2, false)
+      M.role(0, 2, null)
+      t.print(String(a * a + a * a * a))
+      t.step('done', 'Two calls, one place in memory. That is why a local ends with its call.')
     })
   },
 }
 
-/* ───────────── A list on the heap outlives its function ───────────── */
+/* ───────────── A block that outlives its call ───────────── */
 
 export const memHeap: Algorithm = {
   id: 'pl-mem-heap',
-  title: 'A block on the heap',
-  blurb: 'squares(n) asks for a block on the heap and fills it. When the function returns its frame is wiped, but the block stays, because main still refers to it.',
-  legend: { new: 'just made', write: 'being written', dim: 'waiting', found: 'still in use', removed: 'freed' },
-  inputs: [{ name: 'n', label: 'How many squares (1 to 8)', type: 'number', default: '5', min: 1, max: 8 }],
-  random: () => ({ n: String(rint(2, 8)) }),
-  code: {
-    pseudo: `
-function squares(n):
-    xs ← a new block of n numbers on the heap   // @alloc
-    for i from 0 to n − 1:
-        xs[i] ← i × i                           // @fill
-    return xs                                   // @ret
-main: s ← squares(n)                            // @start
-print the last item of s                        // @use
-free the block (or let the collector do it)     // @free`,
-    c: `
-int *squares(int n) {
-    int *xs = malloc(n * sizeof *xs);    // @alloc
-    for (int i = 0; i < n; i++)
-        xs[i] = i * i;                   // @fill
-    return xs;                           // @ret
-}
-int *s = squares(5);                     // @start
-printf("%d\\n", s[4]);                    // @use
-free(s);                                 // @free`,
-    java: `
-static int[] squares(int n) {
-    int[] xs = new int[n];               // @alloc
-    for (int i = 0; i < n; i++)
-        xs[i] = i * i;                   // @fill
-    return xs;                           // @ret
-}
-int[] s = squares(5);                    // @start
-System.out.println(s[4]);                // @use
-s = null;  // now the collector may free it   // @free`,
-    python: `
-def squares(n):
-    xs = [0] * n                         # @alloc
-    for i in range(n):
-        xs[i] = i * i                    # @fill
-    return xs                            # @ret
-s = squares(5)                           # @start
-print(s[-1])                             # @use
-del s  # no name refers to the list now  # @free`,
-  },
-  run: (inp) => {
-    const n = num(inp.n, 5, 1, 8)
-    const nums = n === 1 ? '1 number' : `${n} numbers`
+  title: 'The block stays',
+  legend: {},
+  inputs: [{ name: 'n', label: 'how many squares', type: 'number', default: '3', min: 1, max: 5 }],
+  random: () => ({ n: String(rint(2, 5)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 3, 1, 5)
+    const base = home(lang)
     return trace((t) => {
-      const S = t.stack('stack', 'stack')
-      S.push('main: s = ?')
-      S.role(0, 'new')
-      t.step('start', `main calls squares(${n}). Its local s will hold whatever squares hands back.`, { n })
-      S.push(`squares: n = ${n}, xs → the block`)
-      S.clear()
-      S.role(0, 'dim')
-      S.role(1, 'new')
-      const H = t.array('heap', [], { label: `heap: a block of ${nums}`, capacity: n })
-      t.step('alloc', `squares asks for a block of ${nums} on the heap. The frame keeps only xs, a reference to where the block is (in C, its address). The block itself is not in the frame.`, { n })
+      const S = t.calls('calls', 'Stack')
+      S.push(base, {})
+      t.step('start', base === 'main' ? 'Only main is on the stack.' : 'Only the program itself is on the stack.')
+      S.push('squares', { n }).role('n', 'active')
+      t.step('call', 'squares gets a frame, as every call does.')
+      // malloc gives room for all n numbers at once, unfilled; the lists of the others grow.
+      S.clear().object('block', 'Heap', lang === 'c' ? Array.from({ length: n }, () => '?') : []).ref('xs', 'block').role('xs', 'active')
+      t.step('alloc', lang === 'c' ? 'It gets a block with all its room at once. Nothing useful is in it yet.' : 'It gets a block on the heap. xs is an arrow to it.')
       for (let i = 0; i < n; i++) {
-        H.clear()
-        H.push(i * i)
-        H.role(i, 'write')
-        t.step('fill', `xs[${i}] = ${i} × ${i} = ${i * i}. The numbers go into the heap block, through the reference.`, { i, value: i * i })
+        S.clear()
+        if (lang === 'c') S.put('block', i, i * i, 'active')
+        else S.append('block', i * i, 'active')
+        t.step('fill', `${i} × ${i} = ${i * i} goes into the block.`)
       }
-      H.clear()
-      S.pop()
-      S.set(0, 'main: s → the block')
-      S.clear()
-      S.role(0, 'new')
-      for (let i = 0; i < n; i++) H.role(i, 'found')
-      t.step('ret', `squares returns xs and its frame is wiped, n and xs with it. The block is not wiped: heap memory is not tied to any call. main's s now refers to it.`, { frames: 1 })
-      H.clear()
-      for (let i = 0; i < n; i++) H.role(i, i === n - 1 ? 'found' : 'dim')
+      S.clear().givesRef('block').pop('s')
+      t.ask({ q: 'What is left on the heap?', answer: 'The block', wrong: ['Nothing'] })
+      t.step('ret', 'The frame is gone. The block is still there.')
+      S.clear().put('block', n - 1, (n - 1) * (n - 1), 'active')
       t.print(String((n - 1) * (n - 1)))
-      t.step('use', `main reads the last item, s[${n - 1}] = ${(n - 1) * (n - 1)}, long after the function that made it has returned.`, { last: (n - 1) * (n - 1) })
-      H.clear()
-      for (let i = 0; i < n; i++) H.role(i, 'removed')
-      S.set(0, 'main: s (no block)')
-      S.clear()
-      S.role(0, 'dim')
-      t.step('free', 'Someone must give the block back. In C it is your job: free(s), exactly once, and never use s again. In Java, Python, JavaScript and Go the garbage collector frees it some time after nothing refers to it any more. C++ and Rust free it when its owner goes out of scope.', { frames: 1 })
+      t.step('use', `${base} follows its own arrow and reads the last number.`)
+      S.clear().drop('block').set('s', lang === 'c' ? 'old address' : 'nothing')
+      if (lang === 'cpp' || lang === 'rust') S.forget('s')
+      t.step(
+        'free',
+        lang === 'c'
+          ? 'free gives the block back. In C this line is your job.'
+          : lang === 'cpp' || lang === 'rust'
+            ? 's ends, and its block goes with it.'
+            : lang === 'python'
+              ? 'No arrow is left, so Python takes the block away.'
+              : 'No arrow is left. The collector takes the block later.',
+      )
     })
   },
 }
 
-/* ───────────── Copy a value, or share an object ───────────── */
+/* ───────────── b = a, for a list ───────────── */
 
 export const memCopy: Algorithm = {
   id: 'pl-mem-copy',
-  title: 'Copy or share?',
-  blurb: 'p2 = p1 copies a struct value in C, C++, Go and Rust: two separate points. In Java, Python and JavaScript p1 and p2 are references, so they share one object.',
-  legend: { new: 'just made', write: 'being changed', active: 'being read', found: 'the answer' },
-  inputs: [
-    { name: 'mode', label: 'values (C, C++, Go, Rust) or references (Java, Python, JS)', type: 'string', default: 'values' },
-    { name: 'x', label: 'new x for p2 (-99 to 99)', type: 'number', default: '9', min: -99, max: 99 },
-  ],
-  random: () => ({ mode: rint(0, 1) ? 'values' : 'references', x: String(rint(5, 50)) }),
-  code: {
-    pseudo: `
-p1 ← a point with x = 1, y = 2   // @start
-p2 ← p1                          // @copy
-p2.x ← 9                         // @change
-print p1.x, p2.x                 // @read`,
-    c: `
-struct Point p1 = {1, 2};        // @start
-struct Point p2 = p1;            // @copy
-p2.x = 9;                        // @change
-printf("%d %d\\n", p1.x, p2.x);   // @read`,
-    java: `
-Point p1 = new Point(1, 2);      // @start
-Point p2 = p1;                   // @copy
-p2.x = 9;                        // @change
-System.out.println(p1.x + " " + p2.x);  // @read`,
-    python: `
-p1 = Point(1, 2)                 # @start
-p2 = p1                          # @copy
-p2.x = 9                         # @change
-print(p1.x, p2.x)                # @read`,
-  },
-  run: (inp) => {
-    const ref = String(inp.mode ?? '').trim().toLowerCase().startsWith('r')
-    const nx = num(inp.x, 9, -99, 99)
+  title: 'b = a, for a list',
+  legend: { active: 'new or changed', dim: 'may not be used' },
+  inputs: [{ name: 'x', label: 'new first number', type: 'number', default: '9', min: -99, max: 99 }],
+  random: () => ({ x: String(rint(4, 50)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const x = num(inp.x, 9, -99, 99)
+    const copies = lang === 'cpp'
+    const moves = lang === 'rust'
     return trace((t) => {
-      if (!ref) {
-        const A = t.array('p1', [1, 2], { label: 'p1 on the stack: x, y' })
-        A.role(0, 'new').role(1, 'new')
-        t.step('start', 'p1 is a struct value: its two fields, x = 1 and y = 2, sit right inside the variable, on the stack.', { 'p1.x': 1 })
-        A.clear()
-        const B = t.array('p2', [1, 2], { label: 'p2 on the stack: x, y' })
-        B.role(0, 'new').role(1, 'new')
-        t.step('copy', 'p2 = p1 copies both fields into p2\'s own space. There are now two points that happen to be equal.', { 'p1.x': 1, 'p2.x': 1 })
-        B.clear()
-        B.set(0, nx)
-        B.role(0, 'write')
-        t.step('change', `p2.x = ${nx} changes p2's own field. p1 is a different block of memory and is not touched.`, { 'p1.x': 1, 'p2.x': nx })
-        B.clear()
-        A.role(0, 'found')
-        B.role(0, 'active')
-        t.print(`1 ${nx}`)
-        t.step('read', `p1.x is still 1 and p2.x is ${nx}. Assigning a struct copies it. To share one point, you take its address (C, Go), a reference (C++, Rust) or a pointer.`, { 'p1.x': 1, 'p2.x': nx })
-        return
-      }
-      const S = t.stack('vars', 'variables on the stack')
-      const O = t.array('obj', [1, 2], { label: 'one Point object on the heap: x, y' })
-      S.push('p1 → the object')
-      S.role(0, 'new')
-      O.role(0, 'new').role(1, 'new')
-      t.step('start', 'Point(1, 2) makes an object on the heap. The variable p1 holds only a reference to it, not the fields themselves.', { 'p1.x': 1 })
-      S.push('p2 → the same object')
+      const S = t.calls('calls', 'Stack')
+      S.push(home(lang), {}).object('one', 'Heap', [1, 2, 3]).ref('a', 'one').role('a', 'active')
+      t.step('start', 'The numbers are on the heap. a is an arrow to them.')
       S.clear()
-      S.role(1, 'new')
-      O.clear()
-      t.step('copy', 'p2 = p1 copies the reference, not the object. Both variables now lead to the same one Point.', { 'p1.x': 1, 'p2.x': 1 })
-      O.set(0, nx)
-      O.role(0, 'write')
+      if (copies) S.object('two', 'Heap, second block', [1, 2, 3]).ref('b', 'two')
+      else S.ref('b', 'one')
+      S.role('b', 'active')
+      if (moves) S.set('a', 'moved').role('a', 'dim')
+      t.ask({ q: 'b = a runs. How many blocks of numbers are there now?', answer: copies ? 'Two' : 'One', wrong: [copies ? 'One' : 'Two', 'None'] })
+      t.step(
+        'copy',
+        copies
+          ? 'In C++ this makes a second block and copies every number.'
+          : moves
+            ? 'In Rust the block has one owner. It moves to b, and a may not be used again.'
+            : lang === 'go'
+              ? 'The slice is copied, the numbers are not. Two arrows, one array.'
+              : 'Only the arrow is copied. Two names, one block.',
+      )
+      S.clear().put(copies ? 'two' : 'one', 0, x, 'active')
+      if (moves) S.role('a', 'dim')
+      t.step('change', copies ? `b's block changes to ${x}. a's block is not touched.` : moves ? `b changes the block it owns: ${x}.` : `The change goes along b's arrow: ${x}. a's arrow ends in the same place.`)
       S.clear()
-      S.role(1, 'active')
-      t.step('change', `p2.x = ${nx} follows p2 to the object and changes its x field. There is only one object, so this is p1's x too.`, { 'p1.x': nx, 'p2.x': nx })
-      O.clear()
-      O.role(0, 'found')
-      S.clear()
-      S.role(0, 'active')
-      S.role(1, 'active')
-      t.print(`${nx} ${nx}`)
-      t.step('read', `p1.x is ${nx} and p2.x is ${nx}: one object, two names. For a separate point you must copy on purpose: new Point(p1.x, p1.y), copy.copy(p1), { ...p1 }.`, { 'p1.x': nx, 'p2.x': nx })
+      if (moves) S.role('a', 'dim')
+      t.print(moves ? String(x) : `${copies ? 1 : x} ${x}`)
+      t.step('read', copies ? 'a still says 1. Two lists.' : moves ? 'Only b can be read. Naming a here would not compile.' : `Both say ${x}. There was only ever one list.`)
     })
   },
 }
 
-export const algorithms: Algorithm[] = [memStack, memHeap, memCopy]
+/* ───────────── Who gives the block back? ───────────── */
+
+export const memFree: Algorithm = {
+  id: 'pl-mem-free',
+  title: 'Who frees the block?',
+  legend: { active: 'new now', dim: 'no arrow left' },
+  inputs: [{ name: 'rounds', label: 'calls', type: 'number', default: '2', min: 1, max: 3 }],
+  random: () => ({ rounds: String(rint(1, 3)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const rounds = num(inp.rounds, 2, 1, 3)
+    const collected = lang === 'java' || lang === 'js' || lang === 'go'
+    return trace((t) => {
+      const S = t.calls('calls', 'Stack')
+      S.push(home(lang), {})
+      t.step('start', `${rounds === 1 ? 'One call' : `${rounds} calls`} to work. Each needs a block for a moment.`)
+      for (let r = 1; r <= rounds; r++) {
+        const id = `b${r}`
+        S.clear().push('work', {}).object(id, `Block ${r}`, [r, r]).ref('xs', id).role('xs', 'active')
+        if (collected) for (let k = 1; k < r; k++) S.put(`b${k}`, 0, k, 'dim').put(`b${k}`, 1, k, 'dim')
+        t.step('make', r === 1 ? 'work makes a block. xs is the only arrow to it.' : `Call ${r} makes a block of its own.`)
+        if (lang === 'c') {
+          S.clear().drop(id).set('xs', 'old address')
+          if (r === 1) t.ask({ q: 'What does xs hold now?', answer: 'Old address', wrong: ['NULL', 'Numbers'] })
+          t.step('free', r === 1 ? 'free gives the block back. xs keeps the old address.' : 'free gives this one back too.')
+        }
+        S.clear().pop()
+        if (collected) S.object(id, `Block ${r}`, [r, r]).put(id, 0, r, 'dim').put(id, 1, r, 'dim')
+        else S.drop(id)
+        if (r === 1 && lang !== 'c')
+          t.ask(
+            collected
+              ? { q: 'work is over. When is its block freed?', answer: 'Later', wrong: ['Right now', 'Never'] }
+              : { q: 'work is over. When is its block freed?', answer: 'Right now', wrong: ['Later', 'Never'] },
+          )
+        if (collected) for (let k = 1; k < r; k++) S.put(`b${k}`, 0, k, 'dim').put(`b${k}`, 1, k, 'dim')
+        t.step(
+          'end',
+          lang === 'c'
+            ? 'The frame goes. No block is left behind.'
+            : lang === 'cpp' || lang === 'rust'
+              ? r === 1
+                ? 'The closing brace ends xs, and xs takes its block with it.'
+                : 'Again the brace frees it. Nobody wrote a line for that.'
+              : lang === 'python'
+                ? r === 1
+                  ? 'The frame goes, and the last arrow with it. Python frees the block at once.'
+                  : 'The count of arrows drops to 0, so this block goes too.'
+                : r === 1
+                  ? 'The frame goes, and the arrow with it. Nobody can reach the block now.'
+                  : 'One more block that nobody can reach.',
+        )
+      }
+      if (collected) {
+        for (let r = 1; r <= rounds; r++) S.drop(`b${r}`)
+        t.step('done', 'Some time later the collector runs. It keeps what an arrow reaches and frees the rest.')
+      } else t.step('done', lang === 'c' ? 'Leave out one free, and that block stays lost until the program ends: a leak.' : 'Every block went back at a moment you can point at.')
+    })
+  },
+}
+
+/* ───────────── A stack that fills up ───────────── */
+
+const FULL: Record<string, string> = {
+  c: 'Segmentation fault',
+  cpp: 'Segmentation fault',
+  java: 'StackOverflowError',
+  python: 'RecursionError',
+  js: 'RangeError',
+  rust: 'has overflowed its stack',
+}
+
+export const memDepth: Algorithm = {
+  id: 'pl-mem-depth',
+  title: 'Room for three frames',
+  legend: { removed: 'no room' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '2', min: 1, max: 3, hint: '1 fits, 2 does not' }],
+  random: () => ({ n: String(rint(1, 3)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 2, 1, 3)
+    // Python has a sum of its own, so the lesson's function doesn't take its name.
+    const f = lang === 'python' ? 'add_up' : 'sum'
+    let room = 3
+    let used = 1
+    return trace((t) => {
+      const S = t.calls('calls', 'Stack')
+      S.push(home(lang), {})
+      t.step('start', 'A tiny stack, with room for only 3 frames.')
+      for (let k = n; k >= 0; k--) {
+        S.clear()
+        if (used === room) {
+          t.ask({ q: `All ${room} frames are in use. What now?`, answer: lang === 'go' ? 'It grows' : 'It crashes', wrong: [lang === 'go' ? 'It crashes' : 'It grows', 'It waits'] })
+          if (lang !== 'go') {
+            S.refuse(`${f}(${k})`, 'no room')
+            t.print(FULL[lang] ?? 'stack overflow')
+            t.step('full', `No room for ${f}(${k}). This is a stack overflow.`)
+            return
+          }
+          room *= 2
+          t.step('full', 'Go moves the stack to a place twice as big.')
+        }
+        if (k) S.push(f, { n: k }).role('n', 'active')
+        else S.push(`${f}(0)`)
+        used++
+        if (!k && room === 3) t.ask({ q: 'n is 0 now. What does this call do?', answer: 'Gives 0', wrong: ['Calls again', 'Crashes'] })
+        t.step(k ? 'call' : 'base', k ? `${f}(${k}) starts, and will wait for ${f}(${k - 1}). ${used} of ${room} used.` : 'n is 0: no more calls. Now the frames can go.')
+      }
+      let total = 0
+      for (let k = 0; k <= n; k++) {
+        total += k
+        S.clear()
+        if (k) S.gives(total)
+        else S.note('gives 0')
+        t.step(k ? 'ret' : 'base', k ? `${k} + ${total - k} = ${total}.` : `${f}(0) hands back 0.`)
+        S.pop()
+      }
+      S.clear()
+      t.print(String(total))
+      t.step('done', lang === 'go' ? (room > 3 ? 'It fitted, because the stack grew.' : 'It fitted without growing.') : `It fitted: ${n + 2} frames at the deepest point.`)
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [memStack, memHeap, memCopy, memFree, memDepth]

@@ -1,0 +1,83 @@
+import type { Question } from '@/learn/questions/types'
+
+const T = 'pl-py-with'
+
+export const questions: Question[] = [
+  {
+    id: 'wi-do-order', topic: T, page: 'door', kind: 'order', difficulty: 'easy',
+    title: 'What comes when?',
+    prompt: 'An error happens in the second line of the block. Put in order.',
+    items: ['__enter__ runs', 'The first line runs', 'The second line raises the error', '__exit__ runs', 'The error goes on'],
+    explain: '__exit__ always stands between the block and the rest of the world.',
+  },
+  {
+    id: 'wi-do-known', topic: T, page: 'door', kind: 'multi', difficulty: 'medium',
+    title: 'What belongs in a with?',
+    prompt: 'For which of these is a with a good idea? Select all.',
+    options: ['An open file', 'A lock that others wait for', 'A list of numbers', 'A temporary folder'],
+    answers: [0, 1, 3],
+    explain: 'Everything that must be given back. A list tidies itself up.',
+  },
+  {
+    id: 'wi-do-as', topic: T, page: 'door', kind: 'mcq', difficulty: 'medium',
+    title: 'as',
+    prompt: '`with Door() as d:`. What is in d?',
+    options: ['The Door object, always', 'What `__enter__` gives back', 'What `__exit__` gives back'],
+    miss: ['Often, but only because __enter__ returns self.', '', 'That comes at the very end.'],
+    answer: 1,
+    explain: 'If you forget the return in __enter__, d is None.',
+  },
+  {
+    id: 'wi-er-return', topic: T, page: 'errors', kind: 'match', difficulty: 'medium',
+    title: 'What does the answer mean?',
+    prompt: 'The block raised an error. What does each answer of __exit__ do?',
+    left: ['return True', 'return False', 'no return at all'],
+    right: ['the error is stopped', 'the error goes on', 'the same as False'],
+    explain: 'No return gives None, and None counts as false.',
+  },
+  {
+    id: 'wi-er-args', topic: T, page: 'errors', kind: 'mcq', difficulty: 'easy',
+    title: 'Without an error',
+    prompt: 'The block ended well. What does __exit__ get?',
+    options: ['Nothing, it is not called', 'Three times None', 'True'],
+    miss: ['It is always called.', '', 'It is told what went wrong, and nothing did.'],
+    answer: 1,
+    explain: 'So `if kind is None:` means: all went well.',
+  },
+  {
+    id: 'wi-er-when', topic: T, page: 'errors', kind: 'mcq', difficulty: 'medium',
+    title: 'After suppress',
+    prompt: '```python\nwith suppress(KeyError):\n    a = d["x"]\n    b = 1\n```\n"x" is not in d. Is b set afterwards?',
+    options: ['Yes', 'No'],
+    miss: ['The block is left at the error, for good.', ''],
+    answer: 1,
+    explain: 'Keep such a block to one line, so that nothing gets skipped by surprise.',
+  },
+  {
+    id: 'wi-ha-place', topic: T, page: 'halves', kind: 'fill', difficulty: 'medium',
+    title: 'In every case',
+    prompt: 'The door must close even after an error.',
+    code: '@contextmanager\ndef door():\n    print("open")\n    [[0]]:\n        [[1]]\n    [[2]]:\n        print("close")',
+    lang: 'python',
+    blanks: [['try'], ['yield'], ['finally']],
+    explain: 'The error comes out of the yield. finally runs all the same.',
+  },
+  {
+    id: 'wi-ha-value', topic: T, page: 'halves', kind: 'mcq', difficulty: 'medium',
+    title: 'as with a generator',
+    prompt: '`with timer() as t:`. Where does the value for t come from?',
+    options: ['From the return of the function', 'From what stands behind yield', 'It is the generator'],
+    miss: ['A return would end it.', '', 'with uses it, but does not hand it to you.'],
+    answer: 1,
+    explain: '`yield conn` hands conn to the block. A bare yield gives None.',
+  },
+  {
+    id: 'wi-ha-once', topic: T, page: 'halves', kind: 'mcq', difficulty: 'hard',
+    title: 'Two yields',
+    prompt: 'A function under @contextmanager yields twice. What happens at the end of the block?',
+    options: ['The block runs twice', "RuntimeError: generator didn't stop", 'Nothing'],
+    miss: ['A with block runs only once.', '', 'contextmanager checks it.'],
+    answer: 1,
+    explain: 'After the block, the generator must come to its end.',
+  },
+]

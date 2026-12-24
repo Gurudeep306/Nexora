@@ -1,3 +1,5 @@
+import type { PlLang } from '../content/languages/langs'
+
 /**
  * The animation pipeline's data model.
  *
@@ -13,6 +15,7 @@ export type Role =
   | 'active' // the element being looked at right now
   | 'compare' // being compared
   | 'swap' // being moved / swapped
+  | 'pick' // the one to watch: the frame's single accent
   | 'write' // just written
   | 'found' // a match / answer
   | 'done' // finished, final position
@@ -55,6 +58,10 @@ export interface ArrayState {
   capacity?: number
   /** Narrow cells for short values (bits, digits), so a long row fits the stage without wrapping. */
   dense?: boolean
+  /** One short row with its name beside it: no indexes, no pointers, ranges or bars. For a row that stands over another picture. */
+  inline?: boolean
+  /** false: no positions under the cells (one box that stands for a variable). */
+  index?: boolean
   roles?: Record<number, Role>
   pointers?: Record<string, number>
   ranges?: Range[]
@@ -104,6 +111,8 @@ export interface GridState {
   roles?: Record<string, Role> // "r,c"
   rowLabels?: string[]
   colLabels?: string[]
+  /** Small cells, close together: a wide grid keeps its text readable on a phone, or shares the picture with another one. */
+  dense?: boolean
   /** Dependency arrows between cells — "dp[i][j] comes from these". */
   arrows?: GridArrow[]
 }
@@ -167,6 +176,8 @@ export interface TreeState {
   label?: string
   nodes: TreeNode[]
   roots: string[]
+  /** Small nodes on levels close together, so a tree of four levels fits a phone. */
+  dense?: boolean
   /** Binary: keep left/right slots apart even when one child is missing. */
   binary?: boolean
   roles?: Record<string, Role>
@@ -254,6 +265,77 @@ export interface CallsState {
   frames: { id: string; name: string; args?: string; line?: number; ret?: string }[]
 }
 
+/**
+ * A loop as a ring: its parts clockwise from the test at the top, the counter
+ * in the middle, and what runs before and after it. The marker walks from part
+ * to part, so one lap of the ring is one pass.
+ */
+export interface LoopState {
+  kind: 'loop'
+  id: string
+  label?: string
+  /** Clockwise from the top. `text` is the reader's own code; `job` says what it is ("test"). */
+  parts: { id: string; text: string; job?: string }[]
+  /** What runs before and after the loop (ids 'in' and 'out'). */
+  before: string
+  after: string
+  /** The counter in the middle: its name, its value, and the value before this step. */
+  counter?: { name: string; v: Scalar; was?: Scalar }
+  /** The part, 'in' or 'out' the run is at. */
+  at?: string
+  /** How `at` is coloured (active when absent; removed: this pass is cut short). */
+  role?: Role
+  /** The arrow just taken, "from>to". */
+  via?: string
+  /** Which pass this is, shown on the marker. */
+  pass?: number
+  /** Arrows besides the ring's own: the ways out and the shortcuts ("body>out" for break). `label` is written on the line. */
+  jumps: { from: string; to: string; label?: string; dashed?: boolean }[]
+  /** The label on the arrow from the first part to the second ("true"). */
+  yes?: string
+}
+
+/**
+ * The call stack as pictures: a card per call with a box per variable, the
+ * newest on top, and beside it the objects that live outside the calls.
+ */
+export interface FramesState {
+  kind: 'frames'
+  id: string
+  label?: string
+  /** The first call first. */
+  calls: { id: string; name: string; vars: FrameVar[]; gives?: FrameVar; note?: string; refused?: boolean }[]
+  /** Scopes instead of calls: each is a room inside the one before it. */
+  rooms?: boolean
+  /** A cell with `ref` points at another object; `far` puts an object in a second column, for what others point at. */
+  objects: { id: string; label: string; far?: boolean; cells: { id: string; name?: string; v: Scalar; ref?: string; role?: Role }[] }[]
+  /** Values on their way from a caller's box to a parameter, by box id. */
+  copies: { from: string; to: string; label?: string }[]
+}
+export interface FrameVar {
+  /** Stable: a value handed back keeps its id when it lands in the caller's box, so it glides there. */
+  id: string
+  name: string
+  v: Scalar
+  /** The object, or the box of another call, that this box refers to (its value is then an arrow). */
+  ref?: string
+  role?: Role
+}
+
+/**
+ * Code in its files: a band per file, and in it a box per function. A box can
+ * move to another file, and an arrow says that one uses the other.
+ */
+export interface FilesState {
+  kind: 'files'
+  id: string
+  label?: string
+  /** Top to bottom. A file with nothing in it is not drawn. */
+  files: { id: string; name: string }[]
+  parts: { id: string; text: string; file: string; role?: Role }[]
+  uses: { from: string; to: string; label?: string; role?: Role }[]
+}
+
 export interface OutputState {
   kind: 'output'
   id: string
@@ -275,6 +357,9 @@ export type Structure =
   | HashState
   | MapState
   | CallsState
+  | LoopState
+  | FramesState
+  | FilesState
 
 export interface Frame {
   /** Step id; code lines tagged `@step` light up. */
@@ -282,11 +367,24 @@ export interface Frame {
   /** One sentence, plain language: what is happening and why. */
   note: string
   structures: Structure[]
+  /** Drawn with tight spacing (`trace(body, { snug: true })`). */
+  snug?: boolean
   /**
    * The step's line with its values filled in and worked out, first the
    * code, last the result (x = 8 + 12 → x = 20; a[j] > a[j+1] → 5 > 1 → true).
    */
   lens?: { kind: LensKind; parts: string[] }
+  /** A question the player asks before it shows this step (Tracer.ask). */
+  ask?: StepAsk
+}
+
+/** "What happens next?", worked out from the input, so a changed input has its own right answer. */
+export interface StepAsk {
+  q: string
+  options: string[]
+  /** Index of the right option. */
+  answer: number
+  why?: string
 }
 
 /** What a lens works out: an assignment, a condition or a return (not a structure kind). */
@@ -326,10 +424,16 @@ export interface Algorithm {
   inputs: InputField[]
   /** Code per language, lines tagged with `@step` markers in a trailing comment. */
   code: Partial<Record<Lang, string>>
-  /** Runs the algorithm on the inputs and records the frames. */
-  run: (inp: Inputs) => Frame[]
+  /**
+   * Runs the algorithm on the inputs and records the frames. The languages
+   * course passes the reader's language: the steps may differ by language, not
+   * only the code beside them, and `words` holds code the drawing shows itself.
+   */
+  run: (inp: Inputs, lang?: PlLang, words?: Record<string, string>) => Frame[]
   /** What each colour means in this animation, where the generic word would mislead. */
   legend?: Partial<Record<Role, string>>
   /** Random input generator (for the shuffle button). */
   random?: () => Record<string, string>
+  /** Languages course: there is a method to choose here, so the reader may describe their own and watch it run (Mirror Run). */
+  approach?: true
 }

@@ -90,6 +90,7 @@
 :root[data-ui='ink'] .vzi .viz-play:hover { background-color: var(--text); opacity: 0.88; }
 :root[data-ui='ink'] .vzi .viz-play:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .vzi .vzi-count { color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .vzi .vzi-at { display: inline-block; text-align: end; }
 :root[data-ui='ink'] .vzi .viz-scrub {
   /* The browser's own range, tinted with the ink colour (its filled part shows how far the steps have gone). */
   -webkit-appearance: auto; appearance: auto; block-size: auto; border-radius: 0; background: none; accent-color: var(--text);
@@ -107,8 +108,58 @@
 :root[data-ui='ink'] .vzi .viz-var-changed .viz-var-name { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-value { color: var(--text); }
 :root[data-ui='ink'] .vzi .viz-var-was { color: var(--text-2); }
-:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); }
+:root[data-ui='ink'] .vzi .viz-console { border: 0; border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 :root[data-ui='ink'] .vzi .viz-call { color: var(--text-2); }
 :root[data-ui='ink'] .vzi .viz-call-top { color: var(--text); box-shadow: inset 2px 0 0 var(--text); }
 :root[data-ui='ink'] .vzi .viz-call-line { color: var(--text-2); }
 :root[data-ui='ink'] .vzi .viz-call-ret { color: var(--ok); }
+
+/* The compact player (languages course): the code column grows to its longest line, so no line is cut,
+   while the drawing keeps at least 45%. Only the code sets that width: variables and output change
+   from step to step, and the columns must stand still. */
+@media (width >= 64rem) {
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) > .grid { grid-template-columns: minmax(max(45%, 350px), 1fr) minmax(38%, max-content); }
+  :root[data-ui='ink'] .vzi[data-compact]:not(.viz-focus) .viz-side > :not(.viz-code):not(:has(.viz-code)) { contain: inline-size; }
+}
+
+/* Picture, sentence and buttons share the first screen: the drawing takes the height that is left (it is never stretched). */
+:root[data-ui='ink'] .vzi .vzi-fit { padding-block: var(--s2); }
+:root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(220px, calc(100svh - 474px)); }
+:root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding: var(--s2) var(--s3); }
+:root[data-ui='ink'] .vzi[data-compact] .viz-note { padding: var(--s3); }
+@media (width >= 40rem) {
+  /* One line, always: beside wide code the slider gives way, not the last button. */
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls > .flex { flex-wrap: nowrap; column-gap: var(--s2); }
+  :root[data-ui='ink'] .vzi[data-compact] .viz-play { margin-inline: 0; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-scrub-box { min-inline-size: 24px; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-count { white-space: nowrap; }
+}
+@media (width < 40rem) {
+  /* The slider and the count share a thin row over the buttons, so no step number or speed can push a button to a third row. */
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls { padding-block: var(--s1) var(--s2); }
+  :root[data-ui='ink'] .vzi .vzi-scrub-box { order: -2; flex-basis: 60%; block-size: 24px; }
+  :root[data-ui='ink'] .vzi[data-compact] .vzi-count { order: -1; line-height: 24px; white-space: nowrap; }
+  :root[data-ui='ink'] .vzi[data-compact] .viz-controls .vzi-speed { margin-inline-start: auto; }
+  /* The page's name stands right above its first picture, so the picture's own name gives its two lines to the drawing. */
+  :root[data-ui='ink'] .nr-figure:first-child:has(.vzi[data-compact]) > .nr-figure-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-ui='ink'] .vzi .vzi-fit .nm-svg { max-block-size: max(300px, calc(100svh - 538px)); }
+  :root[data-ui='ink'] .vzi .vzi-ask-options .vzi-btn { padding-inline: var(--s2); }
+}
+
+/* The buttons are there on arrival, not only under the pointer. */
+:root[data-ui='ink'] .nr-figure .viz-player.vzi[data-compact] .viz-controls { opacity: 1; }
+
+:root[data-ui='ink'] .vzi .vzi-scrub-box { display: flex; align-items: center; }
+
+/* "What happens next?" takes the sentence's place; the taller of the two sets the space, so nothing moves. */
+:root[data-ui='ink'] .vzi .viz-note[data-asks] { display: grid; grid-template-columns: minmax(0, 1fr); }
+:root[data-ui='ink'] .vzi .viz-note[data-asks] > * { grid-area: 1 / 1; }
+:root[data-ui='ink'] .vzi :is(.vzi-say, .vzi-ask) { min-inline-size: 0; }
+:root[data-ui='ink'] .vzi [data-off] { visibility: hidden; }
+:root[data-ui='ink'] .vzi .vzi-ask-q { margin: 0 0 var(--s2); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vzi .vzi-ask-options { display: flex; flex-wrap: wrap; gap: var(--s2); }
+:root[data-ui='ink'] .vzi .vzi-ask-options .vzi-btn { min-block-size: 40px; block-size: auto; padding-block: var(--s1); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .vzi .vzi-verdict { display: flex; gap: var(--s2); margin: 0 0 var(--s1); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .vzi .vzi-verdict > svg { flex: none; inline-size: 16px; block-size: 16px; margin-block-start: 0.2em; color: var(--ok); }
+:root[data-ui='ink'] .vzi .vzi-verdict[data-tone='wrong'] > svg { color: var(--err); }
+:root[data-ui='ink'] .vzi .vzi-why { font-weight: var(--w-ui); color: var(--text-2); }

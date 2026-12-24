@@ -18,7 +18,7 @@ import './highlights.css'
 
 const READABLE = 'p, li, h2, h3, h4, .nb-title, figcaption'
 // Parts that are not prose: their text would be read as noise.
-const SKIP = 'pre, code, table, .nb-viz, .nxv-slot, .np, .nr-check, .notes-pre, svg, canvas, button, .katex-display .katex-html, .sr-only, [aria-hidden="true"]'
+const SKIP = 'pre, code, table, .nb-viz, .nxv-slot, .np, .nr-check, .notes-pre, svg, canvas, button:not(.plb-word), .katex-display .katex-html, .sr-only, [aria-hidden="true"]'
 const SPEEDS = [0.85, 1, 1.2, 1.4] as const
 const WORD = 'nr-word'
 

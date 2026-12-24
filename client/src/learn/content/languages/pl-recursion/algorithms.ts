@@ -1,203 +1,148 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
-import { rint, rarr } from '../../../algorithms/util'
+import { rarr, rint } from '../../../algorithms/util'
+import type { PlLang } from '../langs'
 
 /*
- * Recursion — factorial's frames piling up and unwinding, a list summed as
- * "first + sum of the rest", and the call tree of naive Fibonacci.
+ * Recursion: frames pile up to the base case and unwind with their answers.
+ * Then a list that gets shorter with each call, work before and after the
+ * call, the tree of two calls, and what happens when the stack is full. The
+ * code is in in/<language>.ts.
  */
 
 const num = (v: unknown, d: number, lo: number, hi: number) =>
   Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
+const home = (lang: PlLang) => (lang === 'python' || lang === 'js' ? 'program' : 'main')
 
 /* ───────────── Factorial: frames pile up, then unwind ───────────── */
 
-export const recFact: Algorithm = {
+export const fact: Algorithm = {
   id: 'pl-rec-fact',
-  title: 'Factorial, frame by frame',
-  blurb: 'fact(n) waits for fact(n - 1), which waits for fact(n - 2), down to the base case. Then the answers come back up, one multiplication per frame.',
-  legend: { new: 'the call running now', dim: 'waiting for the call above it', found: 'base case', write: 'returning its answer' },
-  inputs: [{ name: 'n', label: 'n (0 to 6)', type: 'number', default: '4', min: 0, max: 6 }],
-  random: () => ({ n: String(rint(2, 6)) }),
-  code: {
-    pseudo: `
-function fact(n):
-    if n = 0: return 1           // @base
-    return n * fact(n - 1)       // @call,ret
-print fact(4)                    // @start,done`,
-    c: `
-int fact(int n) {
-    if (n == 0) return 1;        // @base
-    return n * fact(n - 1);      // @call,ret
-}
-printf("%d\\n", fact(4));         // @start,done`,
-    java: `
-static int fact(int n) {
-    if (n == 0) return 1;        // @base
-    return n * fact(n - 1);      // @call,ret
-}
-System.out.println(fact(4));     // @start,done`,
-    python: `
-def fact(n):
-    if n == 0: return 1          # @base
-    return n * fact(n - 1)       # @call,ret
-print(fact(4))                   # @start,done`,
-  },
-  run: (inp) => {
-    const n = num(inp.n, 4, 0, 6)
+  title: 'A function that calls itself',
+  legend: { active: 'the answer moving up' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '3', min: 1, max: 5, hint: '1 to 5' }],
+  random: () => ({ n: String(rint(2, 5)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 3, 1, 5)
     return trace((t) => {
-      const S = t.stack('stack', 'call stack')
-      const focus = (top: 'new' | 'found' | 'write') => {
-        S.clear()
-        for (let k = 0; k < S.length - 1; k++) S.role(k, 'dim')
-        S.role(S.length - 1, top)
-      }
-      S.push(`main: print fact(${n})`)
-      focus('new')
-      t.step('start', `main calls fact(${n}).`, { n })
+      const S = t.calls('calls', 'Call stack')
+      S.push(home(lang))
+      t.step('start', `Somebody wants fact(${n}).`)
       for (let k = n; k >= 1; k--) {
-        S.push(`fact(${k}): ${k} * fact(${k - 1})`)
-        focus('new')
-        t.step('call', `fact(${k}): ${k} is not 0, so it needs fact(${k - 1}) first. It calls it and waits; its frame stays on the stack.`, { n: k, depth: S.length - 1 })
+        S.push('fact', { n: k })
+        if (k > 1) t.step('call', `fact(${k}) needs fact(${k - 1}) first. ${k === n ? 'It has to wait.' : 'It waits too, with its own n.'}`)
       }
-      S.push('fact(0): return 1')
-      focus('found')
-      t.step('base', `fact(0) is the base case: it returns 1 without calling anything. ${n + 1} fact frame${n === 0 ? ' is' : 's are'} on the stack, the deepest point.`, { n: 0, depth: S.length - 1, result: 1 })
+      if (n === 1) t.ask({ q: 'Will fact(1) call itself again?', answer: 'no', wrong: ['yes', 'yes, for ever'] })
       let r = 1
-      S.pop()
-      for (let k = 1; k <= n; k++) {
-        const got = r
-        r = k * r
-        S.set(S.length - 1, `fact(${k}) = ${k} * ${got} = ${r}`)
-        focus('write')
-        t.step('ret', `fact(${k - 1}) returned ${got}, so fact(${k}) can finish: ${k} * ${got} = ${r}. It returns, and its frame is wiped.`, { n: k, depth: S.length - 1, result: r })
-        S.pop()
+      S.gives(1)
+      t.step('base', 'n is 1: the answer is 1, without another call.')
+      for (let k = 2; k <= n; k++) {
+        if (k === 2) t.ask({ q: 'Who gets this answer?', answer: 'fact(2)', wrong: n > 2 ? [`fact(${n})`, home(lang)] : [home(lang), 'nobody'] })
+        S.pop('rest')
+        t.step('ret', `${r} lands in the call that waited, where n is ${k}.`)
+        const was = r
+        r *= k
+        S.clear().gives(r)
+        t.step('give', `Now it can finish: ${k} × ${was} = ${r}.`)
       }
-      S.set(0, `main: fact(${n}) = ${r}`)
-      focus('found')
+      S.pop()
       t.print(String(r))
-      t.step('done', `Back in main with fact(${n}) = ${r}.${n === 0 ? ' fact(0) is the base case, so no multiplication was needed.' : ' Each frame did one multiplication, on the way back up.'}`, { result: r })
+      t.step('done', n === 1 ? 'One call was enough.' : `${n} calls, one small multiplication in each but the last.`)
     })
   },
 }
 
-/* ───────────── Sum of a list: first + sum of the rest ───────────── */
+/* ───────────── A list: the first plus the rest ───────────── */
 
-export const recSum: Algorithm = {
+export const sum: Algorithm = {
   id: 'pl-rec-sum',
-  title: 'First plus the sum of the rest',
-  blurb: 'sum(from i) = xs[i] + sum(from i + 1). Each call hands a list one shorter to the next, until the empty rest, whose sum is 0.',
-  legend: { window: 'the part this call must sum', new: 'the call running now', dim: 'waiting', found: 'base case', write: 'returning its answer' },
-  inputs: [{ name: 'xs', label: 'the list', type: 'array', default: '4 7 1 8', maxLen: 6 }],
-  random: () => ({ xs: rarr(rint(3, 6), 1, 9).join(' ') }),
-  code: {
-    pseudo: `
-function total(xs, i):
-    if i = length of xs: return 0      // @base
-    return xs[i] + total(xs, i + 1)    // @call,ret
-print total(xs, 0)                     // @start,done`,
-    python: `
-def total(xs, i):
-    if i == len(xs): return 0          # @base
-    return xs[i] + total(xs, i + 1)    # @call,ret
-print(total(xs, 0))                    # @start,done`,
-    java: `
-static int total(int[] xs, int i) {
-    if (i == xs.length) return 0;          // @base
-    return xs[i] + total(xs, i + 1);       // @call,ret
-}
-System.out.println(total(xs, 0));          // @start,done`,
-    js: `
-function total(xs, i) {
-  if (i === xs.length) return 0;        // @base
-  return xs[i] + total(xs, i + 1);      // @call,ret
-}
-console.log(total(xs, 0));              // @start,done`,
-  },
+  title: 'The first, and the rest',
+  legend: { active: 'the answer moving up' },
+  inputs: [{ name: 'xs', label: 'the list', type: 'array', default: '4, 7, 1', hint: 'One to four numbers' }],
+  random: () => ({ xs: rarr(rint(2, 4), 1, 9).join(', ') }),
+  code: {},
   run: (inp) => {
-    const raw = Array.isArray(inp.xs) ? inp.xs.filter((v) => Number.isFinite(v)).slice(0, 6).map((v) => Math.trunc(v)) : []
-    const xs = raw.length ? raw : [4, 7, 1, 8]
-    const n = xs.length
+    const raw = Array.isArray(inp.xs) ? inp.xs.filter((v) => typeof v === 'number' && Number.isFinite(v)).slice(0, 4).map((v) => num(v, 0, -99, 99)) : []
+    const xs = raw.length ? raw : [4, 7, 1]
     return trace((t) => {
-      const A = t.array('xs', xs, { label: 'xs' })
-      const S = t.stack('stack', 'call stack')
-      const focus = (top: 'new' | 'found' | 'write') => {
-        S.clear()
-        for (let k = 0; k < S.length - 1; k++) S.role(k, 'dim')
-        S.role(S.length - 1, top)
+      const S = t.calls('calls', 'Call stack')
+      const show = (i: number) => (i < xs.length ? xs.slice(i).join(' ') : 'empty')
+      S.push('total', { xs: show(0) })
+      t.step('start', `Add up ${xs.length === 1 ? 'a list of one' : `${xs.length} numbers`}, without a loop.`)
+      for (let i = 1; i <= xs.length; i++) {
+        S.push('total', { xs: show(i) })
+        if (i < xs.length) t.step('call', `Set ${xs[i - 1]} aside. A new call gets the rest.`)
       }
-      const rest = (i: number) => (i < n ? A.range([{ from: i, to: n - 1, role: 'window', label: `from ${i}` }]) : A.range([]))
-      S.push('main')
-      focus('new')
-      t.step('start', `total(i) sums the items from index i to the end. main asks for total(0), the sum of all ${n} items.`, { i: 0 })
-      for (let i = 0; i < n; i++) {
-        rest(i)
-        A.ptr('i', i)
-        S.push(`total(${i}): ${xs[i]} + total(${i + 1})`)
-        focus('new')
-        t.step('call', `total(${i}) must sum ${n - i} item${n - i === 1 ? '' : 's'}. It takes the first, ${xs[i]}, and trusts total(${i + 1}) to sum the rest.`, { i, 'xs[i]': xs[i] })
-      }
-      rest(n)
-      A.ptr('i', null)
-      S.push(`total(${n}): empty, 0`)
-      focus('found')
-      t.step('base', `total(${n}): nothing is left. The sum of no items is 0. This base case is what stops the calls.`, { i: n, result: 0 })
-      S.pop()
       let r = 0
-      for (let i = n - 1; i >= 0; i--) {
-        const got = r
-        r = xs[i] + got
-        rest(i)
-        A.ptr('i', i)
-        S.set(S.length - 1, `total(${i}) = ${xs[i]} + ${got} = ${r}`)
-        focus('write')
-        t.step('ret', `The rest summed to ${got}, so total(${i}) returns ${xs[i]} + ${got} = ${r}.`, { i, 'xs[i]': xs[i], result: r })
-        S.pop()
+      t.ask({ q: 'What is the sum of an empty list?', answer: '0', wrong: ['an error', '1'] })
+      S.gives(0)
+      t.step('base', 'Nothing is left to add. The sum of an empty list is 0.')
+      for (let i = xs.length - 1; i >= 0; i--) {
+        S.pop('rest')
+        t.step('ret', `The rest adds up to ${r}.`)
+        const was = r
+        r += xs[i]
+        S.clear().gives(r)
+        t.step('give', `Add the first one: ${xs[i]} + ${was} = ${r}.`)
       }
-      A.range([])
-      A.ptr('i', null)
-      S.set(0, `main: sum = ${r}`)
-      focus('found')
       t.print(String(r))
-      t.step('done', `The sum is ${r}. No loop was written: each call did one addition and left the rest to a smaller call.`, { result: r })
+      t.step('done', 'Each call added one number and trusted the next call with the rest.')
     })
   },
 }
 
-/* ───────────── Fibonacci: the call tree ───────────── */
+/* ───────────── Before and after the call ───────────── */
 
-export const recFib: Algorithm = {
-  id: 'pl-rec-fib',
-  title: 'The call tree of fib',
-  blurb: 'fib(n) calls fib(n - 1) and fib(n - 2), and each of those calls two more. Watch the same small calls being worked out again and again.',
-  legend: { active: 'running now', done: 'returned', compare: 'returned, but it was worked out before', dim: 'not called yet' },
-  inputs: [{ name: 'n', label: 'n (1 to 5)', type: 'number', default: '4', min: 1, max: 5 }],
-  random: () => ({ n: String(rint(3, 5)) }),
-  code: {
-    pseudo: `
-function fib(n):
-    if n < 2: return n                  // @base
-    return fib(n - 1) + fib(n - 2)      // @call,ret
-print fib(4)                            // @start,done`,
-    python: `
-def fib(n):
-    if n < 2: return n                  # @base
-    return fib(n - 1) + fib(n - 2)      # @call,ret
-print(fib(4))                           # @start,done`,
-    c: `
-int fib(int n) {
-    if (n < 2) return n;                 // @base
-    return fib(n - 1) + fib(n - 2);      // @call,ret
-}
-printf("%d\\n", fib(4));                  // @start,done`,
-  },
-  run: (inp) => {
-    const n = num(inp.n, 4, 1, 5)
+export const order: Algorithm = {
+  id: 'pl-rec-order',
+  title: 'On the way down, on the way up',
+  legend: { active: 'printing now' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '3', min: 0, max: 4, hint: '0 to 4' }],
+  random: () => ({ n: String(rint(2, 4)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 3, 0, 4)
     return trace((t) => {
-      const T = t.tree('calls', { label: `the calls made by fib(${n})` })
+      const S = t.calls('calls', 'Call stack')
+      S.push(home(lang))
+      t.step('start', 'steps prints before it calls itself, and after.')
+      for (let k = n; k >= 1; k--) {
+        S.clear().push('steps', { n: k }).role('n', 'active')
+        t.print(`down ${k}`)
+        t.step('before', k === n ? `down ${k} is printed at once. The last line has to wait.` : `down ${k}, then another call. ${n - k + 1} wait to say up.`)
+      }
+      if (!n) t.ask({ q: 'What will steps(0) print?', answer: 'nothing', wrong: ['down 0', 'up 0'] })
+      S.clear().push('steps', { n: 0 })
+      t.step('base', n ? 'n is 0: turn around. This call prints nothing.' : 'n is 0 already. Nothing is printed at all.')
+      for (let k = 1; k <= n; k++) {
+        if (k === 1) t.ask({ q: 'The calls end now. What prints first?', answer: 'up 1', wrong: n > 1 ? [`up ${n}`, 'up 0'] : ['up 0', 'down 1'] })
+        S.clear().pop().role('n', 'active')
+        t.print(`up ${k}`)
+        t.step('after', k === 1 ? 'The newest waiting call goes on first: up 1.' : `Its caller goes on where it stopped: up ${k}.`)
+      }
+      S.clear().pop()
+      t.step('done', n > 1 ? 'Down in order, up in reverse. The stack did the reversing.' : 'All calls are over.')
+    })
+  },
+}
+
+/* ───────────── Two calls: a tree ───────────── */
+
+export const fib: Algorithm = {
+  id: 'pl-rec-fib',
+  title: 'Two calls make a tree',
+  legend: { active: 'running now', done: 'answered', compare: 'worked out before', dim: 'still to come' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '4', min: 1, max: 4, hint: '1 to 4' }],
+  random: () => ({ n: String(rint(2, 4)) }),
+  code: {},
+  run: (inp) => {
+    const n = num(inp.n, 4, 1, 4)
+    return trace((t) => {
+      const T = t.tree('calls', { label: '', dense: true })
       const ns = new Map<string, number>()
       const build = (k: number): string => {
-        const id = T.node(`f(${k})`)
+        const id = T.node(k)
         ns.set(id, k)
         if (k >= 2) {
           T.addChild(id, build(k - 1))
@@ -208,46 +153,113 @@ printf("%d\\n", fib(4));                  // @start,done`,
       const root = build(n)
       T.setRoot(root)
       for (const id of ns.keys()) T.role(id, 'dim')
-      const known = new Set<number>()
+      const known = new Map<number, string>()
+      let twins: string[] = []
       let calls = 0
       let repeats = 0
-      t.step('start', `fib(${n}) will make ${ns.size} calls in all: the whole tree. None has run yet.`, { n, calls })
+      t.step('start', ns.size === 1 ? 'Here one call is enough.' : `All the calls to come. The ${n} at the top is fib(${n}).`)
+      const settle = () => {
+        for (const id of twins) T.role(id, 'done')
+        twins = []
+      }
       const run = (id: string): number => {
+        settle()
         const k = ns.get(id) ?? 0
         calls++
         T.role(id, 'active')
         const parent = T.parent(id)
-        if (parent) T.edgeRole(parent, id, 'active')
-        if (k < 2) {
-          T.set(id, `f(${k})=${k}`)
-          T.role(id, known.has(k) ? 'compare' : 'done')
-          if (known.has(k)) repeats++
-          known.add(k)
+        if (parent) {
+          T.edgeRole(parent, id, 'active')
+          T.role(parent, null)
+        }
+        const finish = (v: number) => {
+          const before = known.get(k)
+          if (before) repeats++
+          known.set(k, id)
+          T.note(id, `= ${v}`)
+          T.role(id, before ? 'compare' : 'done')
+          if (before) {
+            T.role(before, 'compare')
+            twins = [id, before]
+          }
           if (parent) T.edgeRole(parent, id, 'done')
-          t.step('base', `fib(${k}) is a base case: it returns ${k} at once.`, { n: k, calls, returns: k })
+          return !!before
+        }
+        if (k < 2) {
+          const again = finish(k)
+          t.step('base', `fib(${k}) is ${k}, no question asked.${again ? ' It has been here before.' : ''}`)
           return k
         }
-        t.step('call', `fib(${k}) needs fib(${k - 1}) and fib(${k - 2}). It calls fib(${k - 1}) first and waits.`, { n: k, calls })
+        t.step('call', `fib(${k}) starts with fib(${k - 1}). The other one waits.`)
         const [a, b] = T.children(id)
         const x = run(a)
-        T.role(id, 'active')
-        t.step('call', `fib(${k - 1}) gave ${x}. Now fib(${k}) calls fib(${k - 2}).`, { n: k, calls })
         const y = run(b)
-        const r = x + y
-        T.set(id, `f(${k})=${r}`)
-        const again = known.has(k)
-        if (again) repeats++
-        known.add(k)
-        T.role(id, again ? 'compare' : 'done')
-        if (parent) T.edgeRole(parent, id, 'done')
-        t.step('ret', `fib(${k}) = ${x} + ${y} = ${r}.${again ? ` fib(${k}) was already worked out once before: all of this subtree was done twice.` : ''}`, { n: k, calls, returns: r })
-        return r
+        settle()
+        const again = finish(x + y)
+        t.step('ret', `fib(${k}) = ${x} + ${y} = ${x + y}.${again ? ' All of this was worked out before.' : ''}`)
+        return x + y
       }
       const r = run(root)
+      settle()
+      t.ask({ q: `How many calls did fib(${n}) take?`, answer: String(calls), wrong: [String(n), String(2 ** n), String(calls + 1)] })
       t.print(String(r))
-      t.step('done', `fib(${n}) = ${r}, after ${calls} call${calls === 1 ? '' : 's'}${repeats ? `, ${repeats} of them repeats of work already done` : ''}. The count grows about 1.6 times with each step up in n: fib(30) makes over 2.6 million calls. Remembering answers (memoisation) or a plain loop needs only ${n - 1} addition${n - 1 === 1 ? '' : 's'}.`, { result: r, calls })
+      t.step('done', repeats ? `${calls} calls, and ${repeats} of them repeat old work. fib(30) needs over 2.6 million.` : `${calls} call${calls === 1 ? '' : 's'}, nothing done twice yet. Try a larger n.`)
     })
   },
 }
 
-export const algorithms: Algorithm[] = [recFact, recSum, recFib]
+/* ───────────── The stack is not endless ───────────── */
+
+const ROOM = 3
+const FULL: Partial<Record<PlLang, string>> = {
+  c: 'the program is killed',
+  cpp: 'the program is killed',
+  java: 'Java throws a StackOverflowError',
+  python: 'Python raises a RecursionError',
+  js: 'JavaScript throws a RangeError',
+  go: 'the program is stopped',
+  rust: 'the program is stopped',
+}
+
+export const depth: Algorithm = {
+  id: 'pl-rec-depth',
+  title: 'When the stack is full',
+  legend: { active: 'changed now', removed: 'no room left' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '6', min: 1, max: 6, hint: 'Our stack holds 3 calls' }],
+  random: () => ({ n: String(rint(2, 6)) }),
+  code: {},
+  run: (inp, lang = 'python') => {
+    const n = num(inp.n, 6, 1, 6)
+    return trace((t) => {
+      const S = t.calls('calls', `Call stack: room for ${ROOM}`)
+      const name = ['java', 'js', 'go'].includes(lang) ? 'upTo' : 'up_to'
+      let level = 0
+      for (let k = n; k >= 0 && level < ROOM; k--, level++) {
+        S.push(name, { n: k })
+        if (k > 0) t.step('call', level ? 'One more frame. Nobody has finished yet.' : `Add the numbers up to ${n}, one call per number.`)
+        if (level === ROOM - 1 && k > 0) {
+          S.refuse(`${name}(${k - 1})`, 'no room')
+          t.step('full', `No room for ${name}(${k - 1}). The stack overflows, and ${FULL[lang] ?? 'the program stops'}.`)
+        } else if (k === 0) {
+          S.gives(0)
+          t.step('base', `The base case is reached in time: ${level + 1} frames fit.`)
+        }
+      }
+      t.ask({ q: 'Now a loop. How many frames for it?', answer: '1', wrong: [String(n), String(n + 1), String(n + 2)] })
+      while (S.depth) S.pop()
+      S.clear().push('loop', { total: 0 })
+      t.step('loop', 'Now with a loop. One frame, and it stays one.')
+      let total = 0
+      for (let k = 1; k <= n; k++) {
+        total += k
+        S.clear().set('total', total).role('total', 'active')
+        t.step('add', `Add ${k}: ${total}. The same box again.`)
+      }
+      S.clear()
+      t.print(String(total))
+      t.step('done', 'A loop would do a million just as well. Its frame never grows.')
+    })
+  },
+}
+
+export const algorithms: Algorithm[] = [fact, sum, order, fib, depth]

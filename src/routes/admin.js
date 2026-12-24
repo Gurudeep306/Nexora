@@ -1146,6 +1146,7 @@ function createAdminRouter(deps) {
       ).catch(() => {});
       // Nexora Engineering keys its rows by user_id (the username).
       await runBatch(ENG_TABLES.map((table) => [`DELETE FROM ${table} WHERE user_id = ?`, [u]])).catch(() => {});
+      await run("DELETE FROM learn_answers WHERE username = ?", [u]).catch(() => {});
       await run("DELETE FROM friendships WHERE from_user = ? OR to_user = ?", [u, u]).catch(() => {});
       await run("DELETE FROM users WHERE username = ?", [u]);
       await audit(req, "user.delete", { targetType: "user", target: u, before: { role: t.role, display_name: t.display_name } });
