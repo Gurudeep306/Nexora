@@ -106,22 +106,21 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
   return (
     <IndexTemplate variant="narrow" header={<PageHeader title={label} fact={data.line} />}>
       <div className="lh lh-atlas">
-        <dl className="lh-atlas-about">
-          <div>
-            <dt>Why it came about</dt>
-            <dd>{data.about.why}</dd>
-          </div>
-          <div>
-            <dt>Where it is used</dt>
-            <dd>{data.about.use}</dd>
-          </div>
-          <div>
-            <dt>When to choose another</dt>
-            <dd>{data.about.not}</dd>
-          </div>
-        </dl>
         <div className="lh-atlas-top">
-          <p className="lh-atlas-ran">Every program here was run with {data.version}, and prints exactly what you see.{varies && ' “…” stands for a part that changes with every run.'}</p>
+          <dl className="lh-atlas-about">
+            <div>
+              <dt>Why it came about</dt>
+              <dd>{data.about.why}</dd>
+            </div>
+            <div>
+              <dt>Where it is used</dt>
+              <dd>{data.about.use}</dd>
+            </div>
+            <div>
+              <dt>When to choose another</dt>
+              <dd>{data.about.not}</dd>
+            </div>
+          </dl>
           <nav aria-label="Jump to a stage">
             <ul className="lh-atlas-jump">
               {stages.map((s) => (
@@ -169,14 +168,17 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
             </ol>
           </section>
         ))}
-        <p className="lh-foot lh-atlas-sources">
-          {data.docs.map((d) => (
-            <a key={d.href} href={d.href} target="_blank" rel="noreferrer">
-              {d.label}
-            </a>
-          ))}
-          <Link to={HOME}>Learn these ideas step by step in a full course language</Link>
-        </p>
+        <div className="lh-atlas-end">
+          <p className="lh-atlas-ran">Every program here was run with {data.version}, and prints exactly what you see.{varies && ' “…” stands for a part that changes with every run.'}</p>
+          <p className="lh-foot lh-atlas-sources">
+            {data.docs.map((d) => (
+              <a key={d.href} href={d.href} target="_blank" rel="noreferrer">
+                {d.label}
+              </a>
+            ))}
+            <Link to={HOME}>Learn these ideas step by step in a full course language</Link>
+          </p>
+        </div>
       </div>
     </IndexTemplate>
   )
