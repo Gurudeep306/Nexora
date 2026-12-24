@@ -14,12 +14,62 @@ sources:
   - "Nexora's own text, examples and figures. Every label, line count and answer is worked out by _checks/cd/ch13_lessons.py, ch13_tricks.py and ch13_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg, cd/optimization); every key derived again in _checks/cd/ch13_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 8.10 (Ershov numbers)."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-An expression with eight operands may need four registers or only two. The operands do not decide
-it. The **shape of the tree** and the **order of the work** do. By the end you can write the answer
-beside the tree in half a minute.
+You cook in a tiny kitchen with room for only two bowls on the counter. The recipe needs a dough, a filling and a sauce.
+
+If you start with the easy sauce, it blocks a bowl while the dough needs two. If you start with the dough, everything fits.
+
+A processor is such a kitchen. Its counter is made of **registers**, and there are few. How many do you need, and in which order should you work?
+
+:::why{#why-expression-registers}
+- **The problem:** the processor calculates only in registers, and an ordinary one has 16 or 32 of them. Many values want a place.
+- **The obvious way:** load everything first, then calculate.
+- **Where it hurts:** an expression with 40 variables would need 40 registers. What does not fit goes to memory, and a trip to main memory can take a hundred times as long.
+- **The idea:** calculate one part to the end, so that only **one** value is left of it. While you do the next part, only that one value has to wait. Start with the part that needs the most room.
+:::
+
+:::viz{#story-bowls-viz spec="cd-story-bowls" mode="animate"}
+:::
+
+:::terms{#terms-expression-registers}
+- **Register:** a place for one value inside the processor.
+- **LOAD and STORE:** bring a value from memory into a register, and back.
+- **Load-store machine:** can calculate only with values that are in registers.
+- **Subtree:** a part of the tree with everything below it.
+- **Label:** here the number of registers a part needs.
+- **Two-address instruction:** `ADD R1, R2` puts the result into the place of an operand.
+:::
+
+## Do one expression in two orders
+
+Take `d + (a + b) * c`, on a machine that calculates only in registers.
+
+**First order: load d first.**
+
+1. d into R1. It waits.
+2. a into R2, b into R3. Add: the result is in R2.
+3. c into R3. Multiply: the result is in R2.
+4. Add d. Done, with **3 registers**.
+
+**Second order: do the big part first.**
+
+1. a into R1, b into R2. Add: the result is in R1.
+2. c into R2. Multiply: the result is in R1.
+3. Only now d into R2. Add. Done, with **2 registers**.
+
+It is the same expression with the same operations. The only difference is that d waited for nothing in the first order, and blocked a place all the time.
+
+So the rule of thumb is: **the greedy part first, the modest part last.** And if both parts are equally greedy?
+
+Then one result must wait while the other part needs its full room. That costs one register more. The next section turns this into numbers.
+
+:::world{#world-expression-registers}
+- **Your laptop's processor:** has 16 general registers in the usual Intel and AMD design, and 31 in 64-bit ARM, which most phones use.
+- **Ershov numbers:** the labels of this lesson are named after Andrei Ershov, who described them in 1958. Sethi and Ullman built the full method in 1970.
+- **Your own desk:** you finish the big task and keep one page of results, rather than having three half-done tasks lie open.
+:::
 
 ## A register is a place to wait
 
@@ -39,6 +89,10 @@ not a spill.
 :::
 
 ## Fewest registers for a tree
+
+**Picture it:** two teams need the same workshop, one after the other. The first leaves one finished piece on the shelf.
+
+If the teams need equal space, that shelf is too much, and you need one place more. If the second team is smaller, it fits beside the piece.
 
 **Spot it:** “load-store architecture”, “operands must be in registers”, “minimum number of registers”.
 
@@ -163,6 +217,8 @@ $v(4) = $ **8**: a full tree such as $((a+b)*(c+d)) - ((e+f)*(g+h))$.
 
 ## Memory operands and two addresses
 
+**Picture it:** some cooks can take flour straight from the bag. Others must first put it into a bowl. The first kind needs a bowl less. Before you count, look at what kind of cook the machine is.
+
 **Spot it:** a list of instructions such as `OP m, Ri`, or “each operand is a register or a memory location”.
 
 Read the machine first. If an operation can take one operand straight from memory, a **leaf on that side**
@@ -276,6 +332,8 @@ seventh access. The question says “memory accesses **of operands**”, so 6 is
 :::
 
 ## Which side first?
+
+**Picture it:** you have one hand free. One of two things can lie on the table, the other must be held. So prepare the thing that may lie on the table first, and pick up the other one last.
 
 **Spot it:** “single register”, “E1 should be evaluated first”, “shortest possible code”.
 
