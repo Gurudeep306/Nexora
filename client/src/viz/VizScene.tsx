@@ -394,10 +394,8 @@ function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; co
 const MT: Record<VizTone, string> = { ink: 'base', muted: 'muted', accent: 'active', subject: 'active', success: 'done', warning: 'warn', danger: 'error', info: 'focus' }
 /** The state a shape shows: its fill if it has one, else a coloured outline tone, else plain. */
 const faceTone = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => (el.fill && el.fill !== 'none' ? MT[el.fill] : el.tone && el.tone !== 'ink' ? MT[el.tone] : 'base')
-/** Text on the solid ink face of the current item. */
-const ON_INK = 'var(--nm-on-accent)'
-/** Text inside a face: paper on the solid ink face of the current item, ink on plain and filled faces, the tone's colour on outline-only ones. */
-const faceText = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => (faceTone(el) === 'active' ? ON_INK : el.tone === 'muted' ? 'var(--color-text-secondary)' : el.fill && el.fill !== 'none' ? TEXT : el.tone && el.tone !== 'ink' ? tone(el.tone) : TEXT)
+/** Text inside a face: ink on plain and filled faces, the tone's colour on outline-only ones. */
+const faceText = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => (el.tone === 'muted' ? 'var(--color-text-secondary)' : el.fill && el.fill !== 'none' ? TEXT : el.tone && el.tone !== 'ink' ? tone(el.tone) : TEXT)
 
 /** A solid face (Nexora Motion): filled, lit from above, one soft shadow. */
 function Face({ x, y, w, h, t, rx = 9, dashed }: { x: number; y: number; w: number; h: number; t: string; rx?: number; dashed?: boolean }) {
@@ -654,7 +652,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
                 <g key={`${r}-${c}`}>
                   {/* Solid tiles with a small gap; the header row is words only. */}
                   {!head && <Face x={x + g / 2} y={y + g / 2} w={cw - g} h={el.cellH - g} t={on ? 'active' : t} rx={6} />}
-                  <Label x={x + cw / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : on ? ON_INK : text} weight={head ? 'bold' : 'normal'} maxW={cw - 10} maxH={el.cellH - 4} />
+                  <Label x={x + cw / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : text} weight={head ? 'bold' : 'normal'} maxW={cw - 10} maxH={el.cellH - 4} />
                 </g>
               )
             }),
@@ -674,7 +672,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
           cells.push(
             <g key={`${r}-${c}`}>
               <Face x={x + g / 2} y={y + g / 2} w={el.cell - g} h={el.cell - g} t={hi.has(`${r},${c}`) ? 'active' : t} rx={6} />
-              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={hi.has(`${r},${c}`) ? ON_INK : text} />}
+              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={text} />}
             </g>,
           )
         }
@@ -772,7 +770,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
               <g key={it} className="nxv-move" style={{ transform: `translate(${ix}px, ${iy}px)` }}>
                 <g className={isQ ? 'nxv-enter-q' : 'nxv-enter-s'}>
                   <Face x={2} y={2} w={cw - 4} h={ch - 4} t={on ? 'active' : t} rx={7} />
-                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={on ? ON_INK : text} weight={on ? 'bold' : 'normal'} />
+                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={TEXT} weight={on ? 'bold' : 'normal'} />
                 </g>
               </g>
             )
@@ -844,7 +842,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             return (
               <g key={i} className="nxv-cell">
                 <Face x={x + g / 2} y={el.y + g / 2} w={c - g} h={c - g} t={on ? 'active' : t} rx={7} />
-                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={on ? ON_INK : text} weight={on ? 'bold' : 'normal'} />
+                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={TEXT} weight={on ? 'bold' : 'normal'} />
                 {el.labels?.[i] && <Label x={x + c / 2} y={el.y - 14} text={el.labels[i]!} size={14} color="var(--color-text-secondary)" />}
                 {el.below?.[i] && <Label x={x + c / 2} y={el.y + c + 16} text={el.below[i]!} mono size={14} color={on ? TONE.accent : 'var(--color-text-secondary)'} weight={on ? 'bold' : 'normal'} />}
               </g>
