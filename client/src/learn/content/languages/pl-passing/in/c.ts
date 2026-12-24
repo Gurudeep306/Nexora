@@ -631,7 +631,9 @@ int main(void) {
 }` },
     'pa-ref-swap': { answer: 0, explain: '`swap(&a, &b)` hands over two addresses, and the function writes there.' },
     'pa-sh-after': { code: prog`
-void change(int *xs) { xs[0] = 9; }
+void change(int *xs) {
+    xs[0] = 9;
+}
 
 int main(void) {
     int nums[] = {1, 2, 3};

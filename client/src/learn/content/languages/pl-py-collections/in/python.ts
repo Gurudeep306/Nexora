@@ -177,18 +177,20 @@ print(*pages)
       code: prog`
 from collections import Counter
 
-votes = Counter(["asha", "ravi", "asha"])
+names = ["asha", "om", "asha"]
+votes = Counter(names)
 votes.update("asha")
 print(votes["asha"])
 `,
-      line: 4,
+      line: 5,
       kind: 'wrong',
       shows: '2\n',
       why: 'A text is walked letter by letter, so this counted a, s, h and a. One vote is a list with one name in it.',
       fix: prog`
 from collections import Counter
 
-votes = Counter(["asha", "ravi", "asha"])
+names = ["asha", "om", "asha"]
+votes = Counter(names)
 votes.update(["asha"])
 print(votes["asha"])
 `,
@@ -224,7 +226,7 @@ print(*friends["asha"])
       out: 'meena\nasha ravi\n',
     },
     top: {
-      before: 'from collections import Counter\n\nvotes = "ravi asha ravi meena asha ravi"',
+      before: 'from collections import Counter\n\nvotes = ("ravi asha ravi "\n         "meena asha ravi")',
       lines: ['names = votes.{{split|strip}}()', 'count = {{Counter|set}}(names)', 'for name, n in count.most_common({{2|1}}):', '    print(name, n)'],
       out: 'ravi 3\nasha 2\n',
     },

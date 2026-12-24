@@ -260,5 +260,8 @@ std::cout << sum << "\n";             // @after
     reshape: { idiom: 'C++23 adds `std::views::chunk(width)`, which cuts a list into rows.', starter: main('    int width;\n    std::cin >> width;\n    std::vector<int> xs;\n    for (int x; std::cin >> x; ) xs.push_back(x);\n\n    // your code here\n') },
     peak: { idiom: 'Keep the position, not the value: the best height is always `g[br][bc]`.', starter: main(`${read}\n    // your code here\n`) },
   },
+  questions: {
+    'gr-mem-lies': { code: 'int g[2][3];', answer: 0, miss: ['', 'The rows follow each other without a gap.', 'Row 0 comes first, then row 1. The columns are cut up.'], explain: 'Six numbers side by side, row after row. With `vector<vector<int>>`, each row is a block of its own.' },
+  },
 }
 export default pack

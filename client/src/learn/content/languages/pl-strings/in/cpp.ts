@@ -364,5 +364,11 @@ std::cout << n << "\n";            // @after
     squeeze: { idiom: '`std::unique` does exactly this: `s.erase(std::unique(s.begin(), s.end()), s.end());`.', starter },
     double: { idiom: '`std::from_chars` in `<charconv>` does it without exceptions.', starter },
   },
+  questions: {
+    'st-sea-none': { code: 's.find("dog")', options: ['std::string::npos', '0', '-1'], answer: 0, miss: ['', '0 is a real position: the text would begin with dog.', 'Positions have no minus here. npos is the biggest one there is.'], explain: 'npos is a huge number, not −1 and not false. Compare with it by name.' },
+    'st-spl-end': { code: 'std::istringstream in("a,b,");\nstd::string field;\nint n = 0;\nwhile (std::getline(in, field, \',\')) n++;\nstd::cout << n;', answer: 2, explain: 'After the last comma nothing is left to read, so getline stops. The empty field at the end is lost.' },
+    'st-bld-place': { code: 'std::string s = "jo";\ns[0] = \'J\';', answer: 0, miss: ['', 'The text is a block of letters, and you may write into it.', 'Nothing is wrong here. The letters may be changed.'], explain: 'A `std::string` may be changed in place.' },
+    'st-prs-abc': { code: 'std::stoi("abc")', options: ['It gives 0', 'It gives npos', 'It throws std::invalid_argument'], answer: 2, miss: ['Then you could not tell it from the text “0”.', 'That is what a search gives when it finds nothing.', ''], explain: 'But `std::stoi("12x")` gives 12 and says nothing. Look at how many letters it used.' },
+  },
 }
 export default pack

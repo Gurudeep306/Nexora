@@ -41,6 +41,9 @@ const search: Page = {
       slips: [
         { id: 'jumps-over', out: ['1\n', '5\n9\n', 'none\n', 'none\n', '0\n1\n2\n'], say: 'In banana, the second “ana” begins inside the first. How far may you jump after a match?' },
         { id: 'first-only', out: ['1\n', '5\n', 'none\n', 'none\n', '0\n'], say: 'You print only the first place. The search has to go on behind it.' },
+        { id: 'none-each', out: ['none\n1\nnone\n3\nnone\nnone\n', 'none\nnone\nnone\nnone\nnone\n5\nnone\nnone\nnone\n9\nnone\n', 'none\nnone\nnone\nnone\nnone\n', 'none\nnone\n', '0\n1\n2\n'], say: 'You say none at every position that does not fit. Say it once, at the end, if there was no match at all.' },
+        { id: 'no-none', out: ['1\n3\n', '5\n9\n', '', '', '0\n1\n2\n'], say: 'For hello and xyz you print nothing at all. What should come out when there is no match?' },
+        { id: 'from-one', out: ['2\n4\n', '6\n10\n', 'none\n', 'none\n', '1\n2\n3\n'], say: 'Every position is one too large. The first letter is at 0.' },
       ],
     },
     {
@@ -55,7 +58,7 @@ const search: Page = {
         { id: 'last', name: 'The last place' },
       ],
     },
-    { t: 'check', ids: ['st-sea-first', 'st-sea-minus', 'st-sea-zero', 'st-sea-next'] },
+    { t: 'check', ids: ['st-sea-first', 'st-sea-none', 'st-sea-zero', 'st-sea-next'] },
     {
       t: 'deeper',
       title: 'What is one position?',
@@ -123,7 +126,7 @@ const slice: Page = {
         why: 'Positions 0 to 3 are the year and 4 is the dash. So 5 and 6 are the month.',
       },
     },
-    { t: 'breakit', id: 'month', title: 'The month', say: 'The date is 2026-12-24. It should print 12.' },
+    { t: 'breakit', id: 'month', title: 'The month', say: 'The date is 2026-12-11. It should print 12.' },
     { t: 'arrange', id: 'last-dot', title: 'Name and ending', goal: 'Cut “report.final.pdf” at its last dot. Print the name, then the ending.' },
     {
       t: 'make',
@@ -141,6 +144,7 @@ const slice: Page = {
         { id: 'keeps-at', out: ['@example.com\n', 'none\n', '@x\n', '@b\n'], say: 'The @ is still there. Your cut begins one place too early.' },
         { id: 'other-side', out: ['asha\n', 'none\n', '\n', 'a\n'], say: 'That is the part before the @. The other side was asked for.' },
         { id: 'whole-line', out: ['example.com\n', 'hello\n', 'x\n', 'b\n'], say: 'Without an @, the whole line came out. What does your search say when it finds nothing?', langs: ['cpp', 'java', 'python', 'js', 'go'] },
+        { id: 'at-zero', out: ['example.com\n', 'none\n', 'none\n', 'b\n'], say: 'In @x the @ is there, at position 0. Does your test take 0 for “not found”?' },
       ],
     },
     {
@@ -272,6 +276,8 @@ const split: Page = {
       slips: [
         { id: 'stops-at-gap', out: ['4\n', '7\n', '6\n', '0\n', '15\n'], say: 'After an empty field you stop. It counts as 0, and the walk goes on.' },
         { id: 'first-field', out: ['4\n', '7\n', '1\n', '0\n', '-5\n'], say: 'Only the first field was counted. What about the ones after the commas?' },
+        { id: 'minus-lost', out: ['10\n', '7\n', '6\n', '0\n', '20\n'], say: '−5 was left out. Which of your fields count as a number?' },
+        { id: 'joins', out: ['46\n', '7\n', '123\n', '\n', '-520\n'], say: 'The numbers stand side by side: they were joined as text. Turn each field into a number first.', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'] },
       ],
     },
     {
@@ -285,7 +291,7 @@ const split: Page = {
         { id: 'join', name: 'Join with commas' },
       ],
     },
-    { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-only'] },
+    { t: 'check', ids: ['st-spl-count', 'st-spl-back', 'st-spl-words', 'st-spl-end'] },
     {
       t: 'deeper',
       title: 'When a plain cut is not enough',
@@ -358,6 +364,7 @@ const build: Page = {
       slips: [
         { id: 'once-ever', out: ['abc\n', 'helo\n', 'ab\n', 'x\n'], say: 'In aabaa the last a is gone too. Compare only with the letter just before.' },
         { id: 'starts-late', out: ['bc\n', 'elo\n', 'ba\n', '\n'], say: 'The first letter is always missing. It has nothing before it to compare with.' },
+        { id: 'looks-back', out: ['abc\n', 'helo\n', 'ba\n', '\n'], say: 'At i = 0, s[i - 1] is s[-1]: the last letter. In aabaa it is an a too, so the first one went.', langs: ['python'] },
       ],
     },
     {
@@ -371,7 +378,7 @@ const build: Page = {
         { id: 'reverse', name: 'Backwards' },
       ],
     },
-    { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-mut', 'st-bld-order'] },
+    { t: 'check', ids: ['st-bld-why', 'st-bld-cost', 'st-bld-place', 'st-bld-order'] },
     {
       t: 'deeper',
       title: 'How bad is it really?',
@@ -469,6 +476,8 @@ const parse: Page = {
         { id: 'takes-the-start', out: ['42\n', '24\n', '-8\n', 'bad\n'], say: '12x is not a whole number, but you took the 12. Is anything left after the digits?', langs: ['c', 'cpp', 'js'] },
         { id: 'text-twice', out: ['2121\n', 'bad\n', '-4-4\n', 'bad\n'], say: 'That is the text, two times. Turn it into a number before you count with it.', langs: ['cpp', 'java', 'python', 'js', 'go', 'rust'] },
         { id: 'no-minus', out: ['42\n', 'bad\n', 'bad\n', 'bad\n'], say: '−4 is a whole number too. What does your check do with the minus?' },
+        { id: 'as-it-was', out: ['21\n', 'bad\n', '-4\n', 'bad\n'], say: 'The check is right. But the number comes out unchanged: the double was asked for.' },
+        { id: 'only-digits', out: ['42\n', '24\n', '8\n', 'bad\n'], say: 'You picked the digits out and dropped the rest. The **whole** line must be a number, and a minus belongs to it.' },
       ],
     },
     {
@@ -483,7 +492,7 @@ const parse: Page = {
         { id: 'bad', name: 'Given “12x”' },
       ],
     },
-    { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-match', 'st-prs-order'] },
+    { t: 'check', ids: ['st-prs-step', 'st-prs-join', 'st-prs-abc', 'st-prs-order'] },
     {
       t: 'deeper',
       title: 'A number that does not fit',

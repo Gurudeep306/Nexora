@@ -384,5 +384,10 @@ int main(void) {
     undo: { idiom: 'An array and a count make a stack: `kept[k++] = x` puts on, `--k` takes off.', starter: '#include <stdio.h>\n\nint main(void) {\n    int xs[100];\n    int n = 0;\n    while (n < 100 && scanf("%d", &xs[n]) == 1) n++;\n\n    // xs holds n numbers: your code here\n}\n' },
     room: { idiom: 'For huge n, test `capacity > INT_MAX / 2` before doubling, or it overflows.', starter: '#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf("%d", &n) != 1) return 1;\n\n    // your code here\n}\n' },
   },
+  questions: {
+    'ar-fix-second': { code: 'int a[3] = {3, 1, 4};\nint b[3];\nb = a;\nb[0] = 99;\nprintf("%d\\n", a[0]);', answer: 2, miss: ['That would be right after a copy. But `b = a` makes none.', 'a and b are two rows, and C does not let you put one name on the other.', ''], explain: 'C refuses to assign a whole array. Copy the items in a loop, or with `memcpy`.' },
+    'ar-bnd-three': { answer: 3, miss: ['The last item is at position 2.', 'That would need a check, and nobody makes one.', 'There is no such value here.', ''], explain: 'C reads whatever lies behind the row. The language promises nothing about it.' },
+    'ar-lst-add': { prompt: '`xs` is a block with room for 100, and `n` counts the items. Which line adds 40 at the end?', options: ['xs[n] = 40', 'xs[n++] = 40', 'xs[++n] = 40'], answer: 1, miss: ['The 40 is there, but n does not count it yet.', '', 'That leaves a gap: n went up before the 40 was put in.'], explain: 'Put it in the first free place, n, and then count one more.' },
+  },
 }
 export default pack

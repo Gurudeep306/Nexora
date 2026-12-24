@@ -234,5 +234,8 @@ console.log(sum);
     reshape: { idiom: '`xs.slice(i, i + width).join(" ")` makes a whole row at once.', starter: 'const [width, ...xs] = require("fs").readFileSync(0, "utf8").trim().split(/\\s+/).map(Number);\n\n// your code here: process.stdout.write(x + " ") stays on the line\n' },
     peak: { idiom: '`for (const [r, row] of g.entries())` gives the number and the row together.', starter: `${read}\n// your code here\n` },
   },
+  questions: {
+    'gr-mem-lies': { code: 'const g = [[1, 2, 3], [4, 5, 6]];' },
+  },
 }
 export default pack
