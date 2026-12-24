@@ -1,16 +1,42 @@
 import type { Page } from '../../../types'
 
-/* Intervals, lessons 4–6: meeting rooms, the sweep line with difference arrays, and coordinate compression. */
+/* Intervals: meeting rooms, the sweep line with difference arrays, and coordinate compression. */
 
 export const rooms: Page = {
   id: 'rooms',
   title: 'Meeting rooms and maximum overlap',
   summary: 'The fewest rooms for a set of meetings equals the most meetings running at one moment. A min-heap of end times or a sweep over start and end events finds it in O(n log n).',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `A college has seven lectures today, with times. How many classrooms does it need? Booking a new room for every lecture wastes rooms. Reuse a room as soon as it is **free**, and open a new one only when every room is busy.`,
+    },
+    {
+      t: 'why',
+      problem: 'Seven lectures have fixed times, and some overlap. None may be cancelled. How many rooms are needed?',
+      first: 'Give each lecture a room, and look through all rooms for a free one every time.',
+      hurts: 'With thousands of lectures and hundreds of rooms, that is a long search for every lecture, and most rooms are busy.',
+      idea: 'You need not know every room. Ask only the one that becomes free **first**. If even that one is still busy, then all are.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Min-heap', md: 'A structure that always hands you its smallest item quickly. The Heaps chapter builds one.' },
+        { term: 'Event', md: 'A moment when something changes: a start (+1) or an end (−1).' },
+        { term: 'Maximum overlap', md: 'The largest number of intervals running at the same time.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Rooms for 1–4, 2–6, 4–7, 5–8 (a room is free again at the end time)',
+      items: [
+        { title: '1–4', md: 'No room yet. Open **room 1**, free at 4.' },
+        { title: '2–6', md: 'Room 1 is busy until 4. Open **room 2**, free at 6.' },
+        { title: '4–7', md: 'Room 1 is free at 4. Use it again, now until 7.' },
+        { title: '5–8', md: 'The first to become free is room 2, at 6. Too late. Open **room 3**.' },
+        { title: 'Check', md: 'At time 5 three lectures run: 2–6, 4–7 and 5–8. So fewer than **3** rooms is impossible.' },
+      ],
     },
     {
       t: 'md',
@@ -103,6 +129,14 @@ int min_rooms(int *S, int *E, int n) {
       title: 'The tie at equal times',
       md: 'With half-open meetings, [1, 3) and [3, 5) share no moment. Sort an end at time 3 **before** a start at time 3, or the count briefly reads 2. For closed intervals that touch, it is the other way round: starts first.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Railway platforms', md: 'Trains need as many platforms as there are trains standing at the busiest moment.' },
+        { place: 'Phone lines', md: 'A call centre needs one line for each call at the peak.' },
+        { place: 'Cloud servers', md: 'The number of machines follows the number of jobs that run at the same time.' },
+      ],
+    },
     { t: 'check', ids: ['iv-q-rooms-count', 'iv-q-rooms-why', 'iv-q-can-attend', 'iv-q-sweep-tie', 'iv-q-sweep-max', 'iv-q-rooms-match', 'iv-q-heap-top'] },
   ],
 }
@@ -111,11 +145,36 @@ export const sweep: Page = {
   id: 'sweep',
   title: 'Events, difference arrays and the sweep line',
   summary: 'When times are small whole numbers, a difference array marks each interval in O(1) and one prefix sum gives the load at every point. For queries, sorted starts and ends answer "how many contain x?" in O(log n).',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `A bus with 5 seats runs from stop 0 to stop 10. Booking 1 carries 2 people from stop 1 to 5, booking 2 carries 3 people from 3 to 7. Does the bus ever overflow? Adding each booking to every stop is slow for long trips.`,
+    },
+    {
+      t: 'why',
+      problem: 'A railway sells tickets between any two stations. For each section it must know whether the train is **too full**.',
+      first: 'For each ticket, add the passengers to every section of the trip.',
+      hurts: 'A long trip touches every section. 1,00,000 tickets on a line with 1,000 stations cost up to 10 crore additions.',
+      idea: 'The crowd changes only where people **get in or get out**. Note those changes, then walk along the line once and keep count.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Sweep line', md: 'An imaginary line that moves along the time axis from left to right.' },
+        { term: 'Load', md: 'How many are inside at a moment.' },
+        { term: 'Capacity', md: 'The largest load that is allowed.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Trips: 2 people 0 → 3, 4 people 1 → 2, 1 person 2 → 4',
+      items: [
+        { title: 'Note the changes', md: 'At 0: +2. At 1: +4. At 2: −4 and +1. At 3: −2. At 4: −1.' },
+        { title: 'Add them up', md: 'Stop 0: **2**. Stop 1: **6**. Stop 2: **3**. Stop 3: **1**. Stop 4: **0**.' },
+        { title: 'Read the answer', md: 'The fullest section is between 1 and 2, with 6 people. A bus with 5 seats is not enough.' },
+        { title: 'Check at the end', md: 'The load is back to 0, because everybody who got in also got out.' },
+      ],
     },
     {
       t: 'md',
@@ -213,6 +272,14 @@ export const sweep: Page = {
         { op: 'q point queries with sorted starts and ends', time: 'O((n + q) log n)', space: 'O(n)' },
       ],
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Hotels', md: 'Guests per night come from arrivals and departures alone.' },
+        { place: 'Electricity grids', md: 'The load curve of a day is built from devices switching on and off.' },
+        { place: 'Drawing on screens', md: 'Graphics programs sweep a line over shapes, stopping only where an edge begins or ends.' },
+      ],
+    },
     { t: 'check', ids: ['iv-q-diff-why', 'iv-q-diff-closed', 'iv-q-diff-result', 'iv-q-stab-formula', 'iv-q-stab-value', 'iv-q-diff-fill', 'iv-q-sweep-choose'] },
   ],
 }
@@ -221,11 +288,37 @@ export const compress: Page = {
   id: 'compress',
   title: 'Coordinate compression',
   summary: 'When values are huge but few, replace each by its rank among the distinct values. Arrays, difference arrays and later Fenwick trees then work on indices 0 to n − 1.',
-  minutes: 9,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `Intervals span times up to 10⁹, but there are only 10⁵ of them. A difference array of size 10⁹ will not fit in memory. Yet only **2 × 10⁵ endpoints** exist, and between two neighbouring endpoints nothing changes.`,
+    },
+    {
+      t: 'why',
+      problem: '10 sensors report events at times such as 7, 300 and 1,000,000,000. You want to count along the time axis with an array.',
+      first: 'Make an array with one cell for each possible time.',
+      hurts: 'That is a **billion cells** for a handful of events. It needs gigabytes, and almost every cell would be 0.',
+      idea: 'Between two events nothing happens, so those cells are not needed. Number only the times that **really occur**: first, second, third.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Coordinate', md: 'A position on the axis, such as a time or a place.' },
+        { term: 'Distinct values', md: 'The values that occur, each counted once.' },
+        { term: 'Rank', md: 'The index of a value in the sorted list of distinct values.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Compress 500, 20, 90000, 20',
+      items: [
+        { title: 'Sort', md: '20, 20, 500, 90000.' },
+        { title: 'Drop repeats', md: '20, 500, 90000. Three different values.' },
+        { title: 'Number them', md: '20 → **0**, 500 → **1**, 90000 → **2**.' },
+        { title: 'Write the list again', md: '1, 0, 2, 0. Smaller stays smaller, and equal stays equal.' },
+        { title: 'What is lost?', md: 'The distances. Between ranks 1 and 2 lie 89,500 units, so keep the sorted list to look them up.' },
+      ],
     },
     {
       t: 'md',
@@ -305,6 +398,14 @@ int compress(const long long *a, int n, long long *u, int *c) {
       kind: 'warn',
       title: 'Compress the queries too',
       md: 'If later questions ask about values that were not in the input, either add them to the list before compressing, or use lower_bound and treat "not found" with care. A missing value silently maps to its neighbour.',
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Rank lists', md: 'Marks turned into ranks keep who is ahead, and forget by how much.' },
+        { place: 'Databases', md: 'Column stores give each different text a small number and keep the texts in a dictionary.' },
+        { place: 'Maps', md: 'Drawing programs keep only the coordinates where a shape begins or ends.' },
+      ],
     },
     { t: 'check', ids: ['iv-q-compress-why', 'iv-q-compress-result', 'iv-q-compress-equal', 'iv-q-compress-size', 'iv-q-union-value', 'iv-q-compress-fill', 'iv-q-compress-query'] },
   ],
