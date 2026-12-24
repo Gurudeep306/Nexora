@@ -284,17 +284,18 @@ function curveScene(L: number, R: number, tp: number): NetLesson {
   const tt = L / (R * 1000)
   const a = tp / tt
   const eta = 1 / (1 + 2 * a)
-  const max = 10
-  const curve = (to: number): [number, number][] => range(41, (i) => (i * to) / 40).map((x) => [x, 1 / (1 + 2 * x)])
-  const plot = (points: [number, number, string, Tone][], to = max): Panel => ({ id: 'plot', kind: 'plot', x: { label: 'a = Tp / Tt', min: 0, max, ticks: [0, 2, 4, 6, 8, 10] }, y: { label: 'efficiency', min: 0, max: 1, ticks: [0, 0.5, 1] }, lines: [{ id: 'c', points: curve(to) }], points: points.map(([x, y, label, tone], i) => ({ id: `p${i}`, x: Math.min(x, max), y, label, tone })) })
+  // The axis reaches twice as far as this link, so no point is ever pressed against its end.
+  const max = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find((m) => m >= 2 * a) ?? 10 ** Math.ceil(Math.log10(2 * a))
+  const curve = (to: number): [number, number][] => range(61, (i) => to * (i / 60) ** 2).map((x) => [x, 1 / (1 + 2 * x)])
+  const plot = (points: [number, number, string, Tone, string][], to = max): Panel => ({ id: 'plot', kind: 'plot', x: { label: 'a = Tp / Tt', min: 0, max, ticks: range(6, (i) => (i * max) / 5) }, y: { label: 'efficiency', min: 0, max: 1, ticks: [0, 0.5, 1] }, lines: [{ id: 'c', points: curve(to) }], points: points.map(([x, y, label, tone, id]) => ({ id, x, y, label, tone })) })
   const f = (tex: string) => formula(['a', tex])
-  n.step('Only a matters', `The efficiency is 1 / (1 + 2a). At a = 0 it is 1. At a = 0.5 it is already down to one half.`, [plot([[0.5, 0.5, 'half', 'now']]), f(String.raw`\eta = \dfrac{1}{1 + 2a}`)])
-  n.step(`This link: a = ${tidy(a)}`, `${L} bits at ${R} Mbps take ${tidy(tt)} ms, and one way takes ${tidy(tp)} ms.`, [plot([[a, eta, percent(eta), 'now']]), f(String.raw`a = \dfrac{T_p}{T_t} = \dfrac{T_p \cdot \now{R}}{\now{L}} = ${tidy(a)}`)])
+  n.step('Only a matters', `The efficiency is 1 / (1 + 2a). At a = 0 it is 1. At a = 0.5 it is already down to one half.`, [plot([[0.5, 0.5, 'half', 'now', 'half']]), f(String.raw`\eta = \dfrac{1}{1 + 2a}`)])
+  n.step(`This link: a = ${tidy(a)}`, `${L} bits at ${R} Mbps take ${tidy(tt)} ms, and one way takes ${tidy(tp)} ms.`, [plot([[a, eta, percent(eta), 'now', 'here']]), f(String.raw`a = \dfrac{T_p}{T_t} = \dfrac{T_p \cdot \now{R}}{\now{L}} = ${tidy(a)}`)])
   for (const [title, why, x] of [
     ['A faster link', 'Twice the rate halves Tt and doubles a. The frame is out sooner, but the wait is as long as before: a larger share of the time is lost.', 2 * a],
     ['A longer link', 'Twice the distance doubles Tp, and a with it. It does the same harm as twice the rate.', 2 * a],
     ['A larger frame', 'Twice the bits double Tt and halve a. The same wait is shared by more work.', a / 2],
-  ] as const) n.step(title, why, [plot([[a, eta, 'before', 'seen'], [x, 1 / (1 + 2 * x), percent(1 / (1 + 2 * x)), 'now']]), f(title === 'A faster link' ? String.raw`a = \dfrac{T_p \cdot \now{2R}}{L} = ${tidy(x)}` : title === 'A longer link' ? String.raw`a = \dfrac{\now{2T_p} \cdot R}{L} = ${tidy(x)}` : String.raw`a = \dfrac{T_p \cdot R}{\now{2L}} = ${tidy(x)}`)])
+  ] as const) n.step(title, why, [plot([[a, eta, 'before', 'seen', 'here'], [x, 1 / (1 + 2 * x), percent(1 / (1 + 2 * x)), 'now', title]]), f(title === 'A faster link' ? String.raw`a = \dfrac{T_p \cdot \now{2R}}{L} = ${tidy(x)}` : title === 'A longer link' ? String.raw`a = \dfrac{\now{2T_p} \cdot R}{L} = ${tidy(x)}` : String.raw`a = \dfrac{T_p \cdot R}{\now{2L}} = ${tidy(x)}`)])
   return n.done()
 }
 

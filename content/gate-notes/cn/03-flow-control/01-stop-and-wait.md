@@ -4,7 +4,7 @@ subject: cn
 chapter: flow-control
 title: Stop-and-Wait
 order: 1
-prerequisites: []
+prerequisites: [delay]
 pyq_topics: [cn/datalink]
 est_minutes: 32
 difficulty: core
@@ -26,7 +26,9 @@ its ACK. That is safe and slow. This lesson measures how slow. GATE asked it eig
 **Spot it:** “Stop-and-Wait”, a frame size, a rate and a delay. Asked for: efficiency, utilization or throughput.
 
 **Transmission delay** $T_t = L/R$: the time to push out all $L$ bits. **Propagation delay** $T_p = d/v$: the
-time one bit needs for the distance $d$. 
+time one bit needs for the distance $d$.
+
+Both are built up in [The four delays](lesson:delay). 
 Watch one cycle, from the first bit of a frame to the first bit of the next:
 
 :::machine{#fig-one spec="cn-03-one" depth="quick"}
