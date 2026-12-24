@@ -69,6 +69,7 @@ fig("ex-true-cookie", "read", "A number goes there and back", talks=[
     {"name": "Next request", "from": "The browser", "lines": [["GET /basket HTTP/1.1", "A new request", "HTTP connects it with nothing before it."], HOST, ["Cookie: id=718", "The number comes back", "The browser adds it by itself. The server looks up 718 and finds the basket."], EMPTY]}])
 w = lambda t, file: {"at": t, "file": file}
 fig("http-cache", "cache", "Hit, miss, or “has it changed?”", "Make the time longer: fewer questions, but older copies.", wants=[w(0, "logo"), w(5, "logo"), w(30, "logo"), w(32, "news"), w(70, "news")], edits=[w(50, "news")], fresh=10)
+fig("http-mean", "mean", "Ten requests and their mean", "Change the number of hits.", hits=6, hit=10, miss=210)
 fig("ex-cache-fresh", "cache", "One file, three times", wants=[w(0, "logo"), w(15, "logo"), w(25, "logo")], fresh=20)
 fig("ex-cache-edit", "cache", "Edited in between", wants=[w(0, "news"), w(12, "news"), w(30, "news")], edits=[w(5, "news")], fresh=20)
 
@@ -77,7 +78,7 @@ fig("mail-legs", "mail", "One mail, three legs", "Change how the two of them rea
 fig("ex-legs-web", "mail", "Browser at both ends", writers=["web"], readers=["web"])
 fig("ex-legs-pop", "pop", "Fetched, marked, and then?", "Pull the cable and look at the server again.", mails=["1", "2", "3"], commands=["RETR 1", "DELE 1", "RETR 2", "DELE 2"])
 say = lambda who, says, title, why, to=None, **more: {"from": who, "to": to or ("server" if who == "client" else "client"), "says": says, "title": title, "why": why, **more}
-fig("ex-legs-smtp", "talk", "An SMTP talk", talks=[{"name": "SMTP", "actors": ["client", "server"], "begin": ["Port 25", "A TCP connection is open. The side that has the mail is the client, even when it is a server itself."], "lines": [
+fig("ex-legs-smtp", "talk", "An SMTP talk", talks=[{"name": "SMTP", "actors": [["client", "laptop"], ["server", "server"]], "begin": ["Port 25", "A TCP connection is open. The side that has the mail is the client, even when it is a server itself."], "lines": [
     say("client", "HELO a.example", "Say who you are", "A greeting with the name of the sending machine. EHLO is the newer form."),
     say("client", "MAIL FROM", "From whom", "The address that hears about it when the mail cannot be delivered."),
     say("client", "RCPT TO", "To whom", "One line for each reader. The server can refuse a reader before a single line of the mail is sent."),
@@ -102,38 +103,38 @@ fig("ex-words-web", "guess", "Two methods and a code", sets=[{"name": "Web", "wo
 fig("ex-words-same", "guess", "One word, two protocols", sets=[{"name": "Same", "words": ["RETR", "RETR 2", "RETR a.txt"]}])
 fig("app-facts", "facts", "One question to seven protocols", "Change the question.")
 fig("ex-facts-forget", "facts", "Who remembers?", names=["FTP", "POP3", "HTTP"], asks=["state"])
-both = lambda name, first, second: {"name": name, "actors": ["client", "server"], "begin": ["The server is switched off and on between two requests", "Can the client simply go on?"], "lines": first + second}
+both = lambda name, first, second: {"name": name, "actors": [["client", "laptop"], ["server", "server"]], "begin": ["The server is switched off and on between two requests", "Can the client simply go on?"], "lines": first + second}
 fig("ex-facts-restart", "talk", "The server restarts", talks=[
     both("POP3", [say("client", "USER, PASS", "Log in", "The server writes down who this is."), say("client", "DELE 1", "One mark", "The server writes this down too.")],
          [say("client", "RETR 2", "After the restart", "Its notebook is empty. It does not know who is asking.", result="not logged in", blocked=True)]),
     both("HTTP", [say("client", "GET /a.html", "First request", "Method, file and site: all that is needed."), say("server", "200 OK", "Answered and forgotten", "The server keeps nothing.")],
          [say("client", "GET /b.png", "After the restart", "This request is complete in itself, so a new server can answer it as well as the old one.", result="nothing lost")])])
 fig("app-share", "share", "One file for many", "Raise N, first alone, then with peers.", file=600, server=30, up=3, down=60, n=10)
-fig("ex-share-ping", "talk", "Ping has no server program", talks=[{"name": "Ping", "actors": ["laptop", "server"], "begin": ["Is anybody there?", "Ping has no port and no program on the other side to talk to."], "lines": [
+fig("ex-share-ping", "talk", "Ping has no server program", talks=[{"name": "Ping", "actors": [["laptop", "laptop"], ["server", "server"]], "begin": ["Is anybody there?", "Ping has no port and no program on the other side to talk to."], "lines": [
     say("laptop", "Echo request", "An ICMP message", "It sits directly in an IP packet, without TCP or UDP.", to="server"),
     say("server", "Echo reply", "The system answers", "The operating system itself replies, even if no server program runs at all.", to="laptop", result="no client and server")]}])
 fig("ex-share-three", "share", "Three receivers", file=600, server=30, up=3, down=60, n=3, most=12)
 fig("ex-share-slow", "share", "When the receivers are slow", file=600, server=100, up=10, down=12, n=20, only="peers")
 fig("app-login", "talk", "The same password, twice on the wire", "Switch between the two and read the password.", talks=[
-    {"name": "Telnet", "actors": ["laptop", "server"], "begin": ["Port 23", "Somebody between the two machines can read every packet."], "lines": [
+    {"name": "Telnet", "actors": [["laptop", "laptop"], ["server", "server"]], "begin": ["Port 23", "Somebody between the two machines can read every packet."], "lines": [
         say("server", "login:", "The server asks", "Telnet sends the screen of a far machine as plain text.", to="laptop"),
         say("laptop", "asha", "The name", "Every key goes over the network as it is typed.", to="server"),
         say("laptop", "rose7", "The password", "Readable for everybody on the way.", to="server", result="the password is known")]},
-    {"name": "SSH", "actors": ["laptop", "server"], "begin": ["Port 22", "The same listener reads along."], "lines": [
+    {"name": "SSH", "actors": [["laptop", "laptop"], ["server", "server"]], "begin": ["Port 22", "The same listener reads along."], "lines": [
         say("laptop", "key parts", "First agree on a key", "Both sides exchange numbers and work out one secret key from them. The listener cannot.", to="server"),
         say("server", "signature", "Is it the right server?", "The server signs with its private key. The laptop knows the public one.", to="laptop"),
         say("laptop", "9f 02 c1 …", "Name and password", "Everything after this is encrypted, every key typed as well.", to="server", result="the listener learns nothing")]}])
-fig("ex-login-count", "talk", "A manager asks a router", talks=[{"name": "SNMP", "actors": ["manager", "router"], "begin": ["UDP, port 161", "Every router counts the bytes on each of its links. SNMP brings these numbers to one place."], "lines": [
+fig("ex-login-count", "talk", "A manager asks a router", talks=[{"name": "SNMP", "actors": [["manager", "host"], ["router", "router"]], "begin": ["UDP, port 161", "Every router counts the bytes on each of its links. SNMP brings these numbers to one place."], "lines": [
     say("manager", "Get in-bytes", "First question", "Each number of the router has a name in a tree, the MIB.", to="router"),
-    say("router", "4 000 000", "First answer", "Bytes since it was switched on. Alone this says little.", to="manager"),
+    say("router", "4 000 000", "First answer", "Bytes since it was switched on. Alone this says little.", to="manager", tex="\\text{load} = \\frac{8 \\cdot (n_2 - n_1)}{t \\cdot R}"),
     say("manager", "Get in-bytes", "10 seconds later", "The same question again.", to="router"),
-    say("router", "9 000 000", "Second answer", "Now the difference counts: 5 000 000 bytes in 10 s.", to="manager", result="4 Mbps"),
+    say("router", "9 000 000", "Second answer", "Now the difference counts: 5 000 000 bytes in 10 s. A byte has 8 bits, and the link could have carried R · t of them.", to="manager", result="40% of 10 Mbps", tex="\\frac{8 \\cdot (9-4) \\cdot 10^6}{10 \\cdot 10^7} = 0.4"),
     say("router", "Trap: link down", "Without being asked", "For something urgent the router speaks first. This goes to port 162.", to="manager")]}])
 fig("ex-login-time", "clock", "Our clock is 50 ms behind", "Make the two ways different.", ahead=50, there=8, back=8, think=4)
 
 # Session and presentation
 fig("session-resume", "resume", "The line breaks at page 8", "Take the checkpoints away, or set them closer.", pages=10, broke=8, every=3)
-fig("ex-resume-turn", "talk", "Whose turn is it?", talks=[{"name": "Token", "actors": ["Asha", "Ben"], "begin": ["One may speak at a time", "Both work on the same document. If both write at once, one change is lost. So there is one token, and only its owner may write."], "lines": [
+fig("ex-resume-turn", "talk", "Whose turn is it?", talks=[{"name": "Token", "actors": [["Asha", "laptop"], ["Ben", "laptop"]], "begin": ["One may speak at a time", "Both work on the same document. If both write at once, one change is lost. So there is one token, and only its owner may write."], "lines": [
     say("Asha", "change 1", "Asha has the token", "She may write.", to="Ben"),
     say("Ben", "token?", "Ben asks for it", "He may ask at any time, but not write.", to="Asha"),
     say("Asha", "token", "She passes it on", "Now she must wait herself.", to="Ben"),
@@ -141,9 +142,10 @@ fig("ex-resume-turn", "talk", "Whose turn is it?", talks=[{"name": "Token", "act
 fig("ex-resume-cost", "resume", "Checkpoints closer together", pages=10, broke=9, every=4)
 fig("present-order", "order", "The number 1 arrives as 16777216", "Switch to network order.", tries=["1", "258", "5001"])
 fig("ex-form-order", "order", "258 from laptop to server", tries=["258"])
-fig("present-utf8", "utf8", "One character, one to four bytes", "Type any character, in any script.", tries=["A", "é", "अ", "😀"])
+fig("present-utf8", "utf8", "One character, one to four bytes", "Type any character, in any script.", tries=["अ", "A", "é", "😀"])
 fig("ex-form-rupee", "utf8", "The rupee sign", tries=["₹"])
 fig("present-pack", "pack", "Pack, then lock", "Change the order and compare the lengths.", tries=["AAAAAABBBB", "CCCCCCCCDDDD"])
+fig("pack-worth", "worth", "When does packing save time?", "Change the packing speed and the size that is left.", pack=100, left=40)
 fig("ex-pack-short", "pack", "Nothing to pack", tries=["NETWORK"])
 fig("ex-pack-again", "pack", "Packed, locked, and no pattern left", tries=["AAAABBBBCCCC"])
 home = lambda name, column, *rows: {"name": name, "column": column, "rows": [list(r) for r in rows]}

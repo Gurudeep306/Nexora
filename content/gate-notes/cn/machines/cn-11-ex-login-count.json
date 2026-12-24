@@ -7,8 +7,14 @@
    {
     "name": "SNMP",
     "actors": [
-     "manager",
-     "router"
+     [
+      "manager",
+      "host"
+     ],
+     [
+      "router",
+      "router"
+     ]
     ],
     "begin": [
      "UDP, port 161",
@@ -27,7 +33,8 @@
       "to": "manager",
       "says": "4 000 000",
       "title": "First answer",
-      "why": "Bytes since it was switched on. Alone this says little."
+      "why": "Bytes since it was switched on. Alone this says little.",
+      "tex": "\\text{load} = \\frac{8 \\cdot (n_2 - n_1)}{t \\cdot R}"
      },
      {
       "from": "manager",
@@ -41,8 +48,9 @@
       "to": "manager",
       "says": "9 000 000",
       "title": "Second answer",
-      "why": "Now the difference counts: 5 000 000 bytes in 10 s.",
-      "result": "4 Mbps"
+      "why": "Now the difference counts: 5 000 000 bytes in 10 s. A byte has 8 bits, and the link could have carried R · t of them.",
+      "result": "40% of 10 Mbps",
+      "tex": "\\frac{8 \\cdot (9-4) \\cdot 10^6}{10 \\cdot 10^7} = 0.4"
      },
      {
       "from": "router",

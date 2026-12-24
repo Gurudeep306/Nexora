@@ -322,6 +322,9 @@ A **web cache** keeps copies near the users. A fresh copy is given out at once. 
 :::machine{#fig-cache spec="cn-11-http-cache" depth="quick"}
 :::
 
+:::machine{#fig-mean spec="cn-11-http-mean" depth="quick"}
+:::
+
 **Rule:** with hit ratio h, $T = h\,T_{hit} + (1-h)\,T_{miss}$, and only the share $1-h$ of the traffic
 crosses the link to the Internet.
 

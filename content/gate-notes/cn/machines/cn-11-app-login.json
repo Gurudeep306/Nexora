@@ -8,8 +8,14 @@
    {
     "name": "Telnet",
     "actors": [
-     "laptop",
-     "server"
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "Port 23",
@@ -43,8 +49,14 @@
    {
     "name": "SSH",
     "actors": [
-     "laptop",
-     "server"
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "Port 22",

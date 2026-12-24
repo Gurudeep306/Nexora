@@ -6,6 +6,8 @@ import type { Lesson } from '../../model.ts'
 import { motion } from '../../record.ts'
 import { plural, sheet } from '../../compiler/lexer/stage.ts'
 import { view, type Control, type Views } from '../../compiler/view.ts'
+import { net, type FormulaPanel, type MapNode, type Panel, type Tone } from '../picture.ts'
+import { exchange, type Message } from './exchange.ts'
 import { base64, legs, popSession, type PopState, type Reader, type Writer } from '../rules/mail.ts'
 import { connections, download, readSix, type FtpMode } from '../rules/ftp.ts'
 
@@ -15,22 +17,27 @@ const pick = (key: string, label: string, options: [string, string][]): Control 
 
 export interface MailData { writers?: Writer[]; readers?: Reader[] }
 function mailSteps(writer: Writer, reader: Reader): Lesson {
-  const m = motion({ id: 'mail-legs', eyebrow: 'Email', title: 'A mail on its way' })
-  const w = m.wire('w', ['Asha', 'server A', 'server B', 'Ben'])
   const [first, , last] = legs(writer, reader)
-  m.step('Asha presses Send', 'Ben’s computer may be off, so nobody sends to it. The mail goes from server to server and waits in Ben’s mailbox.')
-  const go = (from: string, to: string, text: string, title: string, why: string) => {
-    const id = w.send(from, to, { text, tone: 'active' })
-    m.step(title, why)
-    w.mark(id, 'base')
-  }
-  go(first.from, first.to, first.protocol, `First leg: ${first.protocol}`, first.protocol === 'HTTP' ? 'She writes in a web page, so her browser sends the text as a form, with HTTP.' : 'Her mail program has the mail and hands it over. Handing over is SMTP.')
-  go('server A', 'server B', 'SMTP', 'Between the servers: SMTP', 'Server A asks DNS for the MX record of Ben’s domain and pushes the mail there. This leg is SMTP in every case.')
-  m.step('The mail waits', 'Server B puts it in Ben’s mailbox. SMTP cannot go on: Ben must come and ask.')
-  go('Ben', 'server B', `${last.protocol}?`, 'Ben asks', last.protocol === 'HTTP' ? 'He opens his mail in a browser, so he asks with HTTP.' : `His mail program asks with ${last.protocol}. The one who wants the mail opens the connection: a pull.`)
-  go('server B', 'Ben', 'the mail', `Last leg: ${last.protocol}`, last.protocol === 'POP3' ? 'POP3 brings the mail to this one computer. It knows no folders on the server.' : last.protocol === 'IMAP' ? 'IMAP shows what is on the server. Folders and marks stay there, the same for all his devices.' : 'The mail arrives as a part of a web page. It stays on the server.')
-  m.step('Leg by leg', 'Push, push, pull. Only the two ends can change; the middle is always SMTP.', { result: `${first.protocol}, SMTP, ${last.protocol}` })
-  return m.done()
+  const pushed = (from: string, to: string, text: string, n: number, title: string, why: string): Message => ({ from, to, text, row: [String(n), text, 'push'], title, why })
+  return exchange({
+    title: 'A mail on its way',
+    nodes: [
+      { id: 'asha', part: 'laptop', name: 'Asha', at: [0, 0] },
+      { id: 'a', part: 'server', name: 'Server A', at: [1, 0] },
+      { id: 'b', part: 'server', name: 'Server B', note: 'Ben’s mailbox', at: [2, 0] },
+      { id: 'ben', part: 'phone', name: 'Ben', at: [3, 0] },
+    ],
+    links: [{ a: 'asha', b: 'a' }, { a: 'a', b: 'b' }, { a: 'b', b: 'ben' }],
+    cols: ['Leg', 'Protocol', 'Way'],
+    begin: ['Asha presses Send', 'Ben’s phone may be off, so nobody sends to it. The mail goes from server to server and waits in Ben’s mailbox.'],
+    messages: [
+      pushed('asha', 'a', first.protocol, 1, `First leg: ${first.protocol}`, first.protocol === 'HTTP' ? 'She writes in a web page, so her browser sends the text as a form, with HTTP.' : 'Her mail program has the mail and hands it over. Handing over is SMTP.'),
+      pushed('a', 'b', 'SMTP', 2, 'Between the servers: SMTP', 'Server A asks DNS for the MX record of Ben’s domain and pushes the mail there. This leg is SMTP in every case. SMTP cannot go further: Ben must come and ask.'),
+      { from: 'ben', to: 'b', text: `${last.protocol}?`, row: ['3', last.protocol, 'pull'], title: 'Ben asks', why: last.protocol === 'HTTP' ? 'He opens his mail in a browser, so he asks with HTTP.' : `His mail program asks with ${last.protocol}. The one who wants the mail opens the connection: a pull.` },
+      { from: 'b', to: 'ben', text: 'mail', title: `Last leg: ${last.protocol}`, why: last.protocol === 'POP3' ? 'POP3 brings the mail to this one device. It knows no folders on the server.' : last.protocol === 'IMAP' ? 'IMAP shows what is on the server. Folders and marks stay there, the same for all his devices.' : 'The mail arrives as a part of a web page. It stays on the server.' },
+    ],
+    end: ['Leg by leg', 'Push, push, pull. Only the two ends can change; the middle is always SMTP.', `${first.protocol}, SMTP, ${last.protocol}`],
+  })
 }
 
 export interface PopData { mails: string[]; commands: string[] }
@@ -56,40 +63,29 @@ function popSteps(d: PopData, end: 'QUIT' | 'cut'): Lesson {
 function codeSteps(text: string): Lesson {
   if (!text || text.length > 6 || [...text].some((c) => c < ' ' || c > '~')) throw new Error('Type 1 to 6 plain letters, digits or signs.')
   const run = base64([...text].map((c) => c.charCodeAt(0)))
-  const m = motion({ id: 'mail-base64', eyebrow: 'MIME', title: 'Base64' })
-  const a = sheet(m, 'a', ['Byte', '8 bits'], 'What is to be sent')
-  const b = sheet(m, 'b', ['6 bits', 'Value', 'Letter'], 'What travels')
-  const rows = [...text].map((c) => a.add([c === ' ' ? '␣' : c, c.charCodeAt(0).toString(2).padStart(8, '0')]))
-  m.step('Any bytes at all', `Here ${plural(text.length, 'byte')}. SMTP was made for text, so a picture must be written with harmless letters. 64 letters are enough for 6 bits each.`)
+  const n = net('Base64')
+  const letters: { id: string; cells: string[]; tone?: Tone }[] = []
+  const show = (lit: number, made: number, lines: FormulaPanel['lines']): Panel[] => [
+    { id: 'a', kind: 'table', title: 'What is to be sent', cols: ['Byte', '8 bits'], rows: [...text].map((c, i) => ({ id: `b${i}`, cells: [c === ' ' ? '␣' : c, c.charCodeAt(0).toString(2).padStart(8, '0')], tone: Math.floor(i / 3) === lit ? ('now' as const) : undefined })) },
+    { id: 'b', kind: 'table', beside: true, title: 'What travels', cols: ['6 bits', 'Value', 'Letter'], rows: letters.map((r, i) => (Math.floor(i / 4) === made ? { ...r, tone: 'now' as const } : r)) },
+    { id: 'f', kind: 'formula', lines },
+  ]
+  n.step('Any bytes at all', `Here ${plural(text.length, 'byte')}. SMTP was made for text, so a picture must be written with harmless letters. 64 letters are enough for 6 bits each.`, show(-1, -1, []))
   run.forEach((g, k) => {
-    m.calm(false)
-    g.bytes.forEach((_, i) => a.mark(rows[3 * k + i], 'active'))
-    m.step(k ? 'The next three bytes' : 'Take three bytes', g.bytes.length === 3 ? '3 · 8 = 24 bits. This is the smallest number that both 8 and 6 divide.' : `Only ${plural(g.bytes.length, 'byte')} left: ${8 * g.bytes.length} bits. Zeros fill the last piece.`)
-    const made = g.six.map((s) => b.add([s.bits || '–', s.value ?? '–', s.letter]))
-    m.calm(false)
-    made.forEach((r) => b.mark(r, 'active'))
-    m.step('Cut into four pieces of 6 bits', g.bytes.length === 3 ? 'Each piece is a number from 0 to 63, and each number has its letter. 3 bytes have become 4 letters.' : `Each piece gets its letter. ${g.bytes.length === 1 ? 'Two = signs fill' : 'One = sign fills'} the group, so it still has 4.`)
+    n.step(k ? 'The next three bytes' : 'Take three bytes', g.bytes.length === 3 ? '3 · 8 = 24 = 4 · 6 bits. This is the smallest number that both 8 and 6 divide.' : `Only ${plural(g.bytes.length, 'byte')} left: ${8 * g.bytes.length} bits. Zeros fill the last piece.`, show(k, -1, [{ id: 'g', tex: String.raw`\text{groups} = \now{${k + 1}}` }]))
+    g.six.forEach((s, i) => letters.push({ id: `l${4 * k + i}`, cells: [s.bits || '–', String(s.value ?? '–'), s.letter] }))
+    n.step('Cut into four pieces of 6 bits', g.bytes.length === 3 ? 'Each piece is a number from 0 to 63, and each number has its letter. 3 bytes have become 4 letters.' : `Each piece gets its letter. ${g.bytes.length === 1 ? 'Two = signs fill' : 'One = sign fills'} the group, so it still has 4.`, show(-1, k, [{ id: 'g', tex: String.raw`\text{letters} = 4 \cdot \now{${k + 1}}` }]))
   })
-  m.calm(false)
-  m.step('Count', `${text.length} bytes make ⌈${text.length}/3⌉ = ${plural(run.length, 'group')}, and each group is 4 letters: 4 · ${run.length}.`, { result: `${run.flatMap((g) => g.six).map((s) => s.letter).join('')}, ${4 * run.length} letters` })
-  return m.done()
+  n.step('The rule behind it', `Every group of 3 bytes is 4 letters, and a group that is not full counts as a whole one. Hence the rounding up.`, show(-1, -1, [{ id: 'g', tex: String.raw`\text{letters} = 4\left\lceil \tfrac{n}{3} \right\rceil` }, { id: 'v', tex: String.raw`= 4\left\lceil \tfrac{${text.length}}{3} \right\rceil = \now{${4 * run.length}}` }]), { result: `${run.flatMap((g) => g.six).map((s) => s.letter).join('')}, ${4 * run.length} letters` })
+  return n.done()
 }
 
 /* ------------------------------------------------------------------- FTP */
 
 export interface FtpData { modes?: FtpMode[]; walls?: boolean[] }
 function ftpSteps(mode: FtpMode, wall: boolean): Lesson {
-  const m = motion({ id: 'ftp', eyebrow: 'FTP', title: 'Two connections' })
-  const w = m.wire('w', ['client', 'server'])
-  let open = 0
-  m.set({ 'open connections': 0 })
-  m.step('A file is wanted', `FTP keeps its talk and its files apart: two connections.${wall ? ' The client is behind a firewall. It lets connections out, but none in.' : ''}`)
-  for (const x of download('a.txt', mode, wall)) {
-    const id = w.send(x.from, x.from === 'client' ? 'server' : 'client', { text: x.says, tone: x.lost || x.what === 'fail' ? 'error' : 'active', blocked: x.lost })
-    if (x.what === 'open' && !x.lost) open++
-    if (x.what === 'end') open--
-    m.set({ 'open connections': open })
-    const extra = x.what === 'end' ? { result: 'the file has arrived' } : x.what === 'fail' ? { result: 'no file' } : {}
+  const middle = wall ? ['wall'] : []
+  const messages = download('a.txt', mode, wall).map((x): Message => {
     const [title, why] =
       x.what === 'open' && x.on === 'control' ? ['The control connection', 'The client opens it to port 21. It stays open until the end and carries only commands and short answers.']
       : x.what === 'login' ? ['Log in', 'From now on the server remembers who this is and in which folder. FTP keeps state.']
@@ -102,10 +98,21 @@ function ftpSteps(mode: FtpMode, wall: boolean): Lesson {
       : x.what === 'file' ? ['The file', 'Pure bytes, no header. Its length was never sent, so the server closes the connection to say: that was all.']
       : x.what === 'end' ? ['Finished', 'The answer comes on the control connection, which is still open for the next command.']
       : ['It cannot be done', 'The control connection still works, so the server can say so. Passive mode would help.']
-    m.step(title, why, extra)
-    w.mark(id, x.lost || x.what === 'fail' ? 'error' : 'base')
-  }
-  return m.done()
+    const other = x.from === 'client' ? 'server' : 'client'
+    return { from: x.from, to: x.lost ? 'wall' : other, via: x.lost ? [] : middle, text: x.says, row: [x.on, `${x.from[0].toUpperCase()}: ${x.says}`], title, why, bad: x.lost || x.what === 'fail', ...(x.what === 'end' ? { result: 'the file has arrived' } : x.what === 'fail' ? { result: 'no file' } : {}) }
+  })
+  return exchange({
+    title: 'Two connections',
+    nodes: [
+      { id: 'client', part: 'laptop', name: 'Client', at: [0, 0] },
+      ...(wall ? [{ id: 'wall', part: 'router' as const, name: 'Firewall', at: [1, 0] as [number, number] }] : []),
+      { id: 'server', part: 'server', name: 'Server', at: [wall ? 2 : 1, 0] },
+    ],
+    links: wall ? [{ a: 'client', b: 'wall' }, { a: 'wall', b: 'server' }] : [{ a: 'client', b: 'server' }],
+    cols: ['Connection', 'Message'],
+    begin: ['A file is wanted', `FTP keeps its talk and its files apart: two connections.${wall ? ' The client is behind a firewall. It lets connections out, but none in.' : ''}`],
+    messages,
+  })
 }
 
 export interface SessionData { transfers: string[]; most?: number }
@@ -148,19 +155,19 @@ function portSteps(text: string): Lesson {
 
 /* ------------------------------------------------- a talk written down */
 
-export interface Line { from: string; to: string; says: string; title: string; why: string; blocked?: boolean; result?: string }
-export interface TalkData { talks: { name: string; actors: string[]; begin: [title: string, why: string]; lines: Line[]; end?: [title: string, why: string, result?: string] }[] }
+type Look = MapNode['part']
+export interface Line { from: string; to: string; says: string; title: string; why: string; blocked?: boolean; result?: string; tex?: string }
+export interface TalkData { talks: { name: string; actors: [name: string, look: Look][]; begin: [title: string, why: string]; lines: Line[]; end?: [title: string, why: string, result?: string] }[] }
 function talkSteps(t: TalkData['talks'][number]): Lesson {
-  const m = motion({ id: 'app-talk', eyebrow: 'Applications', title: t.name })
-  const w = m.wire('w', t.actors)
-  m.step(...t.begin)
-  for (const x of t.lines) {
-    const id = w.send(x.from, x.to, { text: x.says, tone: x.blocked ? 'error' : 'active', blocked: x.blocked })
-    m.step(x.title, x.why, x.result ? { result: x.result } : {})
-    w.mark(id, x.blocked ? 'error' : 'base')
-  }
-  if (t.end) m.step(t.end[0], t.end[1], t.end[2] ? { result: t.end[2] } : {})
-  return m.done()
+  return exchange({
+    title: t.name,
+    nodes: t.actors.map(([name, part], i) => ({ id: name, part, name, at: [i, 0] })),
+    links: t.actors.slice(1).map(([b], i) => ({ a: t.actors[i][0], b })),
+    cols: ['From', 'Message'],
+    begin: t.begin,
+    messages: t.lines.map((x) => ({ from: x.from, to: x.to, text: x.says, row: [x.from, x.says], title: x.title, why: x.why, result: x.result, tex: x.tex, bad: x.blocked })),
+    end: t.end,
+  })
 }
 
 const WRITER: Record<Writer, string> = { program: 'Asha uses a mail program', web: 'Asha uses a web page' }

@@ -7,8 +7,14 @@
    {
     "name": "POP3",
     "actors": [
-     "client",
-     "server"
+     [
+      "client",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "The server is switched off and on between two requests",
@@ -43,8 +49,14 @@
    {
     "name": "HTTP",
     "actors": [
-     "client",
-     "server"
+     [
+      "client",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "The server is switched off and on between two requests",

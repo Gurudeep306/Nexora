@@ -194,6 +194,9 @@ A Hindi character takes 3 bytes, an English letter 1.
 :::machine{#fig-pack spec="cn-11-present-pack" depth="quick"}
 :::
 
+:::machine{#fig-worth spec="cn-11-pack-worth" depth="quick"}
+:::
+
 **Rule:** **compress first, then encrypt.** Compressing lives from patterns, and a good cipher leaves none. Compressing at speed C to
 the share r of the size saves time on a link of rate R when $C > \frac{R}{1-r}$.
 

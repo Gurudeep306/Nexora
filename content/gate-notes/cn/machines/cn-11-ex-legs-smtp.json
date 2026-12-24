@@ -7,8 +7,14 @@
    {
     "name": "SMTP",
     "actors": [
-     "client",
-     "server"
+     [
+      "client",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "Port 25",

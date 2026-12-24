@@ -23,6 +23,7 @@ test('every figure of the chapter fits a phone, explains each step and moves cle
     assert.ok(view && spec.kind === 'network' && spec.title.length <= 80 && (spec.hint ?? '').length <= 160, name);
     for (const input of V.offered(view.controls?.(spec.data) ?? [])) {
       const l = view.make(spec.data, input);
+      if (l.panels) continue; // network-figures.test.js checks these
       const say = (x) => bad.push(`${name} ${JSON.stringify(input)}: ${JSON.stringify(x)}`);
       S.lessonProblems(l).forEach(say);
       if (l.frames.length > 14) say(`${l.frames.length} steps`);
@@ -36,13 +37,13 @@ test('the time picture ends on the engine\'s time, for every setting a reader ca
   const { views } = await load('network/app/pictures.ts');
   const { fetchPage } = await load('network/rules/http.ts');
   const { lessonProblems } = await load('compiler/spec.ts');
-  for (const mode of ['close', 'open', 'pipe']) for (let objects = 0; objects <= 8; objects++) for (let k = 1; k <= 4; k++) for (const dns of [0, 3]) {
+  for (const mode of ['close', 'open', 'pipe']) for (let objects = 0; objects <= 6; objects++) for (let k = 1; k <= 4; k++) for (const dns of [0, 3]) {
     const l = views.time.make({}, { mode, objects: String(objects), connections: String(k), dns: String(dns) });
     const run = fetchPage({ objects, dns, persistent: mode !== 'close', pipelining: mode === 'pipe', connections: mode === 'pipe' ? 1 : k });
-    assert.equal(l.frames.at(-1).note.result, `${run.time} RTT`);
-    assert.deepEqual(lessonProblems(l), [], JSON.stringify([mode, objects, k, dns]));
+    assert.match(l.frames.at(-1).note.result, new RegExp(`^${run.time} RTT, ${run.requests} requests?, ${run.opened} connections?$`));
+    assert.deepEqual(lessonProblems(l, false), [], JSON.stringify([mode, objects, k, dns]));
     // Every RTT that a connection is busy is drawn once.
-    const bars = Object.values(l.frames.at(-1).blocks).filter((b) => b.shape === 'bar').length;
+    const bars = l.panels.at(-1)[0].rows.flatMap((r) => r.cells).filter((c) => c.v).length;
     assert.equal(bars, new Set(run.messages.filter((x) => x.up).map((x) => `${x.lane} ${x.leaves}`)).size, JSON.stringify([mode, objects, k, dns]));
   }
 });

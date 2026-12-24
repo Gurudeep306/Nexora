@@ -5,9 +5,9 @@
  "hint": "Type any character, in any script.",
  "data": {
   "tries": [
+   "अ",
    "A",
    "é",
-   "अ",
    "😀"
   ]
  }

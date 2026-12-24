@@ -7,8 +7,14 @@
    {
     "name": "Ping",
     "actors": [
-     "laptop",
-     "server"
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
     ],
     "begin": [
      "Is anybody there?",

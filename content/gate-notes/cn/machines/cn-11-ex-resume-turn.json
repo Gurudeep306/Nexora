@@ -7,8 +7,14 @@
    {
     "name": "Token",
     "actors": [
-     "Asha",
-     "Ben"
+     [
+      "Asha",
+      "laptop"
+     ],
+     [
+      "Ben",
+      "laptop"
+     ]
     ],
     "begin": [
      "One may speak at a time",
