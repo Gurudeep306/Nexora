@@ -104,7 +104,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
         const [p, q] = [moved(a), moved(b)]
         return [edge(p, [q.x, q.y]), edge(q, [p.x, p.y])]
       }
-      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here, busy.get(`${l.a}.${l.b}`) ?? 0, Math.max(standing.get(l.a) ?? 0, standing.get(l.b) ?? 0), width))
+      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here, busy.get(`${l.a}.${l.b}`) ?? 0, [standing.get(l.a) ?? 0, standing.get(l.b) ?? 0], width))
       for (const n of s.nodes) {
         if (!here.has(n.id)) continue
         const p = moved(n.id)
@@ -123,7 +123,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
   }
 }
 
-function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number, standing: number, width: number): Item[] {
+function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number, standing: [number, number], width: number): Item[] {
   if (!here.has(l.a) && !here.has(l.b)) return []
   // Only one end in view: the wire runs a little way towards the other.
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
@@ -145,7 +145,7 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number
   }
   const upright = Math.abs(uy) > Math.abs(ux)
   // Beside the packets on an upright wire, at the side that has room; over them on a level one, since a pile grows down.
-  const wide = Math.max(busy, standing)
+  const wide = Math.max(busy, ...standing)
   const aside = Math.max(9, wide ? wide / 2 + 6 : 0)
   const need = labelW(l.label ?? '') + aside
   const side = m[0] + need <= width ? { x: m[0] + aside } : m[0] - need >= 0 ? { x: m[0] - aside, anchor: 'end' as const } : { x: m[0] + 9 }
@@ -153,7 +153,9 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number
   l.ports?.forEach((port, i) => {
     if (port === undefined || !here.has(i ? l.b : l.a)) return
     const c: Pt = i ? [q[0] - ux * 9, q[1] - uy * 9] : [p[0] + ux * 9, p[1] + uy * 9]
-    const at: Pt = upright ? [c[0] - 10, c[1]] : [c[0], c[1] - 10]
+    // A packet that stands on the lower machine covers the end of the wire: the number moves beside it.
+    const off = standing[i] && (i ? uy : -uy) > 0 ? standing[i] / 2 + 11 : 10
+    const at: Pt = upright ? [c[0] - off < 8 && c[0] + off + 8 <= width ? c[0] + off : c[0] - off, c[1]] : [c[0], c[1] - 10]
     out.push({ k: 'rect', id: `${id}.port${i}`, cls: 'nt-port', x: at[0] - 8, y: at[1] - 8, w: 16, h: 16, r: 5, tone: l.tone }, { k: 'text', id: `${id}.port${i}.n`, cls: 'nt-port-n', x: at[0], y: at[1], t: String(port), anchor: 'middle', tone: l.tone })
   })
   return out

@@ -16,28 +16,81 @@ sources:
 updated: "2026-12-24"
 ---
 
-A cable knows no bits. It carries a voltage, a fibre carries light, the air carries radio waves. This lesson shows how bits
-become such a signal, and why the signal never arrives as it was sent.
+Music plays in the flat next door. Through the wall you hear only the bass, never the voice. The wall lets slow waves pass and stops the fast ones. A cable does the same to your bits.
+
+Up to here a bit was simply “sent”. But a cable knows no bits. It carries a voltage, a fibre carries light, the air carries radio waves. This chapter shows how a bit
+becomes such a **signal**, and what happens to it on the way.
 
 Scope: **GATE support**. The syllabus names no signals, but the data link, delay and Ethernet questions stand on them.
 
+:::why{#why}
+- **The problem:** The layers above hand over 10110010. A copper wire cannot hold a digit. It can only have a voltage.
+- **The obvious way:** A high voltage for 1, a low one for 0, and change it as fast as you like.
+- **Where it hurts:** On a short, slow wire this works. Go faster or farther, and the sharp steps become round, the voltage gets small, and noise joins in. Then a 1 is read as a 0.
+- **The idea:** Find out what a wire lets through. From that you can count how fast it can be used.
+:::
+
+:::terms{#terms}
+- **Signal:** Something that changes in time and can be measured at the other end: a voltage, light, a radio wave.
+- **Frequency:** How many times in a second a wave repeats. The unit is hertz (Hz).
+- **Bandwidth $B$:** The range of frequencies that a medium lets through, in hertz.
+- **Symbol:** One state of the line, held for a moment. It can stand for one bit or for several.
+- **Attenuation:** The signal gets weaker on the way.
+- **Noise:** A signal that nobody sent and everybody receives.
+:::
+
+## A torch on a roof
+
+You need no cable to meet all the troubles of this chapter. A torch at night is enough.
+
+:::machine{#fig-torch spec="cn-15-story-torch" depth="quick"}
+:::
+
+- **Too fast**, and the receiver sees one grey glow.
+- **Too far**, and hardly anything of the light arrives.
+- **Too much other light**, and a 0 looks like a 1.
+
+## What this chapter builds
+
+Each lesson takes one of these troubles and finds out how much is still possible.
+
+1. **Signals and bandwidth** (this lesson). What does a wire do to a bit?
+2. **[The limit](lesson:channel-capacity).** How many bits can pass in a second, at the very best?
+3. **[A carrier wave](lesson:modulation).** Air does not carry plain voltages. How do bits get onto a radio wave?
+4. **[Many on one line](lesson:multiplexing).** A strong line is expensive. How do many signals share it?
+5. **[Wires, light and radio](lesson:transmission-media).** Which medium for which place, and what helps when it ends?
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A wire is a wall between two flats. Slow changes come through, fast ones stay behind. So the sharp corners of a bit disappear first, and its rough shape last.
+:::
+
+:::world{#world}
+- **Wi-Fi bars:** They show how strong the signal still is after the walls. Fewer bars mean slower Wi-Fi, because the sender must then use safer, slower symbols.
+- **Old telephones:** They let only 300 to 3400 Hz pass. That is enough to understand a voice, and it is why music sounds poor while you wait on hold.
+- **DSL:** Internet over the old telephone wire. The farther your house is from the exchange, the lower the rate.
+:::
+
 ## One byte on its way
 
-Follow the byte 10110010 through the whole chapter first. The parts are explained one by one afterwards.
+Now the real thing. Follow the byte 10110010 through the whole chapter. You need not understand every part yet: each one is explained afterwards.
 
 :::machine{#fig-byte spec="cn-15-scene" depth="quick"}
 :::
 
 ## Period, frequency and phase
 
-The simplest signal is a **sine wave**. A turning wheel draws it.
+**Picture it:** look at one light on the edge of a turning wheel from the side. It goes up and down, softly, again and again. Draw its height over time, and you have a **sine wave**, the
+simplest signal there is.
+
+- How long one turn takes is the **period**. How many turns fit into a second is the **frequency**.
+- The greatest height is the **amplitude**. The **phase** says where in its turn the wheel starts.
 
 :::machine{#fig-wave spec="cn-15-wave" depth="quick"}
 :::
 
 **Rule:** $f = 1 / T$. The period $T$ is in seconds, the frequency $f$ in hertz (Hz).
 
-The **amplitude** is the greatest height. The **phase** says where in its turn the wave starts.
+The two say the same thing from two sides: a short turn means many turns. Half the period is twice the frequency.
 
 ::::example{#ex-wave level="easy" title="From the period to the frequency" depth="quick"}
 A wave repeats every 2 ms. What is its frequency, and how far does a phase of 90° shift it?
@@ -120,14 +173,18 @@ $3 \times 10^8 \times 10^{-8}$.
 
 ## A square wave is made of sine waves
 
-Every signal that repeats is a sum of sines. Each medium lets only some of them pass: the width of that range is its **bandwidth** $B$, in Hz.
+**Picture it:** a chord on a piano is several notes at once. Your ear hears one sound, and still it is made of single notes. Every signal that repeats is such a chord, of sine
+waves. Even the hard steps of 1010 are.
+
+- A medium lets only some of these notes pass. The width of that range is its **bandwidth** $B$, in Hz.
+- What arrives is the sum of the notes that came through. Add them one by one:
 
 :::machine{#fig-harmonics spec="cn-15-harmonics" depth="quick"}
 :::
 
 **Rule:** if the pattern repeats after $k$ bits, its slowest sine has $f_1 = R / k$.
 
-The others are whole multiples of it. Fast sines make sharp corners, slow ones make the shape.
+In words: how many times in a second does the whole pattern come round? The other sines are whole multiples of it. Fast sines make sharp corners, slow ones make the shape.
 
 ::::example{#ex-harm level="medium" title="Which sines pass?" depth="quick"}
 1010… is sent at 1000 bps over a wire that passes 0 to 2 kHz. Which sines arrive?
@@ -216,12 +273,19 @@ That is above 4 kHz, so not even the slowest sine passes.
 
 ## Bandwidth, bit rate and baud
 
-A **symbol** is one state of the line. The **baud rate** $S$ counts symbols in a second, the **bit rate** $R$ counts bits.
+**Picture it:** a traffic light can show red, yellow or green. A flag that is only up or down says less with each change. So there are two ways to say more in a second: change more
+often, or have more states to choose from.
+
+- A wire limits how **often** you can change. Each state it holds for a moment is a **symbol**.
+- The **baud rate** $S$ counts symbols in a second, the **bit rate** $R$ counts bits.
+- With four states one symbol says two bits:
 
 :::machine{#fig-baud spec="cn-15-baud" depth="quick"}
 :::
 
 **Rule:** $R = S \log_2 M$ for $M$ different symbols.
+
+The logarithm asks: how many yes-or-no questions does one symbol answer? 2 states answer one, 4 states two, 8 states three.
 
 ::::example{#ex-baud level="easy" title="Sixteen levels" depth="quick"}
 A line changes 2400 times a second and uses 16 levels. What is the bit rate?
@@ -308,17 +372,24 @@ $2^9$.
 
 ## Loss, distortion and noise
 
-Three things spoil a signal. **Attenuation** makes it weaker, **distortion** smears its edges, **noise** adds a voltage nobody sent.
+**Picture it:** you call across a valley. Your voice is weaker on the other side. The echo smears the words into each other. And a tractor drives by. These are the three things that
+spoil every signal.
+
+- **Attenuation** makes it weaker.
+- **Distortion** smears its edges, because some sines suffer more than others.
+- **Noise** adds a voltage nobody sent.
 
 :::machine{#fig-wear spec="cn-15-wear" depth="quick"}
 :::
 
-Loss is a factor, and factors multiply. Decibels turn them into a sum.
+How weak is it after three cables and an amplifier? Loss is a factor: half of it, then a tenth of that. Factors multiply, and that is awkward. **Decibels** turn them into a sum.
 
 :::machine{#fig-decibel spec="cn-15-decibel" depth="quick"}
 :::
 
 **Rule:** $\text{dB} = 10 \log_{10} (P_2 / P_1)$. Along a path, add the decibels.
+
+Below zero means weaker, above zero means stronger, and 0 dB means nothing changed. It says nothing about watts: it only compares two powers.
 
 ::::example{#ex-db level="medium" title="A cable, an amplifier, a cable" depth="quick"}
 100 mW enter. The parts have −7 dB, +10 dB and −13 dB. What comes out?

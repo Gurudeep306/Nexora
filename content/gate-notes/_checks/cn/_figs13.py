@@ -6,6 +6,7 @@ import json
 import os
 import sys
 
+from _story import P, S, tell
 from cnlib import ROOT
 
 FIGS = {}
@@ -68,6 +69,23 @@ act("others", "Mail and files")
 act("first", "Everything at once: 1")
 act("second", "Everything at once: 2")
 FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}
+
+# Scenes from everyday life: the problem of each lesson before it has a name
+FIGS["cn-13-story-hostel"] = tell("First evening in a new hostel", "What must you find out before you can order dinner?",
+    [("you", "person", "You", (0, 0)), ("desk", "house", "Desk", (1, 0)), ("shop", "shop", "Diner", (2, 0))], [("you", "desk"), ("desk", "shop")], [
+    S("You are hungry", "You just want to order dinner. But where should they bring it? You do not even have a room yet.", {"you": "no room"}, result="one wish, many open questions"),
+    S("First a room", "The desk gives you a room number, and tells you who can help with everything else.", {"you": "room 12", "desk": "gives rooms"}, [P("a", ("you", "desk", .5), "room 12", "done")]),
+    S("Then the name", "You know what the diner is called, but not its phone number. The directory at the desk has it.", {"you": "room 12", "desk": "directory"}, [P("a", ("you", "desk", .5), "2210", "done")]),
+    S("Then you ring", "Somebody has to pick up first. “Hello?” “Hello, can you hear me?” Nothing is ordered yet.", {"you": "room 12", "shop": "hello?"}, [P("r", ("desk", "shop", .5), "ring", "now")]),
+    S("Only now you order", "Four small steps for one wish. None of them could be left out, and none could come earlier.", {"you": "room 12", "shop": "cooks"}, [P("o", ("desk", "shop", .5), "order", "now")]),
+    S("The second order is quick", "Room and number are known now. You ring and order. What you know already, you do not ask again.", {"you": "knows all", "shop": "cooks"}, [P("o", ("desk", "shop", .5), "order", "done")], result="each step brings what the next one needs")])
+FIGS["cn-13-story-parcel"] = tell("One parcel, three trucks", "What stays on the parcel, and what is new for each truck?",
+    [("you", "person", "Asha", (0, 0)), ("a", "post", "Depot 1", (1, 0)), ("b", "post", "Depot 2", (2, 0)), ("ben", "house", "Ben", (3, 0))], [("you", "a"), ("a", "b"), ("b", "ben")], [
+    S("The label says Ben", "Asha writes sender and receiver on the parcel. She does not know the way, only the nearest depot.", {"you": "to Ben"}, result="the label is for the whole trip"),
+    S("First truck", "The driver has a sheet of his own: from Asha to depot 1. He does not care for Ben at all.", {"you": "sheet 1"}, [P("p", ("you", "a", .5), "box", "now")]),
+    S("Depot 1 reads the label", "It throws the old sheet away, looks for the next depot, and writes a new sheet: depot 1 to depot 2.", {"a": "sheet 2"}, [P("p", ("a", "b", .5), "box", "now")]),
+    S("The last truck", "Again a new sheet. The label is still the one that Asha wrote.", {"b": "sheet 3"}, [P("p", ("b", "ben", .5), "box", "now")]),
+    S("Ben opens it", "Three sheets came and went. One label and the things inside stayed the same all the way.", {"ben": "from Asha"}, result="a sheet for each leg, a label for the trip")])
 
 
 def text(v):

@@ -1,0 +1,215 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A packet vanishes. Where?",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "h",
+        "part": "router",
+        "name": "Home",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Router 1",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "s",
+        "part": "server",
+        "name": "Server",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "h"
+      },
+      {
+        "a": "h",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "s"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The page does not open",
+        "why": "The laptop has sent a packet. Now it waits.",
+        "tones": {
+          "a": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "h",
+            "name": "packet",
+            "tone": "seen",
+            "via": [
+              "a"
+            ]
+          }
+        ],
+        "notes": {
+          "a": "waits"
+        },
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        }
+      },
+      {
+        "title": "Somewhere it was dropped",
+        "why": "Is the Wi-Fi bad? Is the server off? Is the address wrong? From the laptop everything looks the same: silence.",
+        "tones": {
+          "a": "bad"
+        },
+        "notes": {
+          "a": "nothing comes"
+        },
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        },
+        "result": "silence says nothing"
+      },
+      {
+        "title": "One machine knows it exactly",
+        "why": "The cable behind Router 1 is broken. Router 1 has no way to the server, so it dropped the packet. And it says nothing to anybody.",
+        "tones": {
+          "r": "now"
+        },
+        "notes": {
+          "r": "no way on"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "packet",
+            "tone": "bad"
+          }
+        ],
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        }
+      },
+      {
+        "title": "Let it write a note",
+        "why": "The sender's address is on the packet. So Router 1 can write back: “no way from here”, with the first bytes of the lost packet, so that the laptop knows which one is meant.",
+        "tones": {
+          "r": "done"
+        },
+        "packets": [
+          {
+            "id": "n",
+            "at": [
+              "r",
+              "h",
+              0.5
+            ],
+            "name": "no way",
+            "tone": "done"
+          }
+        ],
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        },
+        "result": "this note is an ICMP message"
+      },
+      {
+        "title": "Now the laptop knows two things",
+        "why": "What went wrong, and who said so. The home network is fine, and Router 1 was still reached. The fault lies behind it.",
+        "tones": {
+          "a": "done"
+        },
+        "notes": {
+          "a": "stopped at Router 1",
+          "r": ""
+        },
+        "packets": [
+          {
+            "id": "n",
+            "at": "a",
+            "name": "no way",
+            "tone": "done",
+            "via": [
+              "h"
+            ]
+          }
+        ],
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        }
+      },
+      {
+        "title": "Could we use this on purpose?",
+        "why": "Send a packet that must die at the first router, then one that must die at the second. Each writes back, and so each gives its address away.",
+        "notes": {
+          "a": "",
+          "h": "TTL 1 dies",
+          "r": "TTL 2 dies"
+        },
+        "packets": [
+          {
+            "id": "m1",
+            "at": [
+              "h",
+              "a",
+              0.5
+            ],
+            "name": "I am Home",
+            "tone": "done"
+          },
+          {
+            "id": "m2",
+            "at": [
+              "r",
+              "h",
+              0.5
+            ],
+            "name": "I am Router 1",
+            "tone": "done"
+          }
+        ],
+        "links": {
+          "r>s": {
+            "state": "cut"
+          }
+        },
+        "result": "this is traceroute"
+      }
+    ]
+  }
+}

@@ -17,15 +17,61 @@ sources:
 updated: "2026-12-23"
 ---
 
-You type a name, but a packet needs an **IP address**. DNS finds it. After this lesson you can count every
-question on the way, for any name and any cache.
+You can remember `nexoraguru.in`. Your computer cannot use it: a packet needs an address of 32 bits. Somebody has to translate, in a few thousandths of a second, for hundreds of millions of names that change every day.
 
-*Scope: GATE 2027.*
+*Scope: GATE 2027.* This is the first thing that happens after you press Enter.
 
-DNS uses **UDP, port 53**: one small question, one small answer, no connection to pay for. TCP is used when an
-answer does not fit and when a whole zone is copied.
+:::why{#why}
+- **The problem:** People want names, packets need numbers. The number behind a name can change when a server moves.
+- **The obvious way:** One file with all names and addresses, copied to every computer. The early Internet really did it so, with a file called HOSTS.TXT.
+- **Where it hurts:** Every new computer changes the file, and everybody must fetch it again. With a few hundred machines that worked. With millions it cannot.
+- **The idea:** Nobody knows everything. Each server knows its own part, and for the rest it knows **whom to ask**.
+:::
+
+:::terms{#terms}
+- **DNS (Domain Name System):** The service that finds the address for a name.
+- **Resolver:** The server that does the searching for you. Your provider or your Wi-Fi router names one to your computer.
+- **Zone:** A part of all names that is run on its own, for example everything under `example.com`.
+- **Root:** The top of the tree. Its servers know who is responsible for `com`, `in`, `org` and so on.
+- **Record:** One line in a server: a name, a type and a value.
+- **TTL:** How many seconds an answer may be remembered.
+:::
+
+## Looking for a person on a campus
+
+You want to call Asha, and you know only her name, her lab and her department.
+
+:::machine{#fig-campus spec="cn-11-story-campus" depth="quick"}
+:::
+
+- The gate, the office and the lab each knew **one small part**.
+- Only the last one knew the answer. The others said whom to ask next.
+- The note at the help desk saves the whole walk, as long as it is still true.
+
+## From one file to a tree
+
+1. **One file for all.** *Fails:* too large, and always out of date.
+2. **One big server.** *Fails:* if it is down, nobody finds anything, and the whole world asks this one machine.
+3. **Split the names among many servers.** *Fails:* which of them knows my name?
+4. **Order the names as a tree.** Read from the right: root, `com`, `example.com`. Each server knows the one below.
+5. **Remember the answers.** Otherwise the root would be asked for every click. The TTL says for how long.
+
+One question and one answer are small, so DNS uses **UDP, port 53**: no connection to pay for. TCP is used when an answer does not fit, and when a whole zone is copied.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+You ask your way through a foreign city. No one knows the whole way, but each person sends you to someone who is nearer. The resolver is a friend who walks for you and keeps a notebook.
+:::
+
+:::world{#world}
+- **Try it:** `nslookup example.com` in a terminal shows the resolver that answered, and the addresses.
+- **The old file still exists:** Your computer has a small `hosts` file and usually looks there first.
+- **A website moves:** For some hours a part of the visitors still lands at the old server. Their resolvers keep the old answer until its TTL is over.
+- **“The Internet is down”:** Sometimes only the resolver is. Then addresses still work, and names do not.
+:::
 
 ## Who asks whom?
+
+**Picture it:** you ask a clerk, and there are two kinds. One says “go to room 5 and ask there”. The other says “wait here”, goes to room 5 and comes back with the answer. Both work. The difference is who does the walking.
 
 No server knows all names. The names form a tree, read from the **right**: root, `com`, `example.com`. Each
 part that is run on its own is a **zone**, and its server knows whom to ask next.
@@ -115,6 +161,8 @@ Recursive: 1,000 questions and 1,000 answers.
 
 ## How many queries?
 
+**Picture it:** the first visit to a new site often takes a moment longer than the second. Part of it is the walk through the tree, before the first byte of the page is even asked for. How many questions were that?
+
 The resolver asks **one server for each zone** on the way. So walk down the name from the right and count zones.
 
 :::machine{#fig-count spec="cn-11-dns-count" depth="quick"}
@@ -122,6 +170,8 @@ The resolver asks **one server for each zone** on the way. So walk down the name
 
 **Rule:** d zones, root included, and nothing cached: **d pairs and d RTT**. If the host is another machine
 than the resolver, its own question adds one pair and one RTT.
+
+Count it on `www.example.com`: root, `com`, `example.com`. Three zones, three questions. The last part, `www`, is only a line in the server of the last zone, not a server of its own.
 
 ::::example{#ex-count level="medium" title="A long name" depth="quick"}
 `www.cse.example.edu`, nothing cached, and every part before `www` is a zone of its own. How many pairs does the resolver need?
@@ -207,6 +257,8 @@ Add 2 ms.
 :::
 
 ## What does the cache save?
+
+**Picture it:** the help desk now has a full notebook. Someone asks for a person it has never heard of, but in a lab it knows. Does it have to begin at the main gate again?
 
 The resolver keeps **everything** it hears: addresses, and also which server is responsible for which zone. Each entry
 carries a **TTL**, the seconds it may be used.
@@ -294,6 +346,8 @@ A hit takes 5 ms, a miss 5 + 120 = 125 ms.
 
 ## Which record answers?
 
+**Picture it:** a name can have more than an address. The web page and the mail of `example.com` may live on two different machines. So how does a mail server ask only for the mail machine?
+
 A question has a name **and a type**. The server looks for a row where both fit.
 
 :::machine{#fig-records spec="cn-11-dns-records" depth="quick"}
@@ -306,6 +360,8 @@ A question has a name **and a type**. The server looks for a row where both fit.
 | MX | domain → its mail server |
 | CNAME | alias → real name |
 | PTR | turned address → name |
+
+Read a row from left to right: with the thing on the left you ask, and you get the thing on the right. An MX gives a **name**, so one more question for its A record follows.
 
 ::::example{#ex-mail level="easy" title="Where does mail for a domain go?" depth="quick"}
 A mail server has a mail for `asha@example.com`. Which records does it ask for?
@@ -383,6 +439,8 @@ A of `mail.example.com`: 1 pair.
 :::
 
 ## From address to name
+
+**Picture it:** a mail server is called by the address 192.0.2.5 and wants to know who that is. The tree is sorted by names, not by numbers. Searching all names for this address would take for ever.
 
 An address has its big part on the **left**, a name on the **right**. Turn the four numbers round and the address can be
 walked like any name, under `in-addr.arpa`.

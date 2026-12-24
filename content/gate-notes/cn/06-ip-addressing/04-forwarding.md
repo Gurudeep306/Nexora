@@ -6,7 +6,7 @@ title: Longest prefix match
 order: 4
 prerequisites: [cidr]
 pyq_topics: [cn/ip]
-est_minutes: 35
+est_minutes: 45
 difficulty: core
 status: published
 needs_review: false
@@ -14,33 +14,89 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch06_lessons.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cn/ip); every key derived again in _checks/cn/ip_pyqs.py."
   - "Facts checked against RFC 1812, section 5.2 (forwarding), RFC 4632, and Kurose and Ross, Computer Networking, chapter 4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A router looks at one thing, the destination address, and at one table. Several rows may match. After this lesson you can say for
-any address and any table where the packet goes, and how many addresses each row really serves.
+You stand at a junction and want to go to the airport of Chennai. One sign says “South”, one says “Chennai”, one says “Chennai airport”. All three are true for you. You
+follow the last one without thinking. A router has to make exactly this choice, millions of times a second.
+
+You can now [cut and join blocks](lesson:cidr). This lesson shows who uses them: every router, for every packet.
+
+:::why{#why}
+- **The problem:** A packet for 198.51.100.80 arrives at a router with four cables. Only one of them is right.
+- **The obvious way:** Keep a list with the right cable for every address in the world.
+- **Where it hurts:** There are $2^{32}$, more than 4 billion addresses. The list would be huge, and it would change every second.
+- **The idea:** One row for a whole **block**. Rows may overlap: a rough one for the large block, an exact one for a part of it. The most exact row that fits decides.
+:::
+
+:::terms{#terms}
+- **Forwarding:** Taking one packet from an input port to the right output port.
+- **Routing table:** The list of a router: which block, and which way out.
+- **Next hop:** The next router on the way.
+- **Interface:** A port of the router, such as e0 or e1.
+- **Match:** A row matches when the address lies inside its block.
+- **Default route:** The row 0.0.0.0/0. It has no fixed bit, so every address matches it.
+:::
 
 Scope: **GATE 2027** (CIDR and routing). Asked in 2023, 2024 and 2025.
 
+## Several signs fit
+
+Here the letters from the first lesson come back. Now you work in the sorting office.
+
+:::machine{#fig-shelf spec="cn-06-story-shelf" depth="quick"}
+:::
+
+- A row that fits is not yet the right one.
+- The **longest** row that fits knows the most about this address.
+- One row at the end takes what nobody knows.
+
+## From a full list to a short table
+
+1. **Write the whole way into the packet.** *Fails:* your laptop would have to know the map of the whole Internet. And if a cable breaks, the way in the packet is wrong.
+2. **Let each router decide only the next step.** It needs a list. One row for each address? *Fails:* 4 billion rows.
+3. **One row for each block.** The large routers of the Internet get along with about a million rows.
+4. **At home you need far less.** One row for your own network, and one for everything else: the default route.
+5. **Now a customer moves to another provider and takes the block along.** *Fails:* the old provider's large block still covers it. So the new one announces the smaller block as well,
+   and everybody follows the **longer prefix**. No other row has to change.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Boxes lie inside boxes. The address is a small ball. Every box around it is a row that matches. The ball belongs to the smallest box that holds it.
+:::
+
+:::world{#world}
+- **Your laptop has a table too:** `route print` (Windows) or `ip route` (Linux). Look for 0.0.0.0 or “default”: that is the way to your gateway.
+- **`tracert nexoraguru.in`:** Each line is one router that made one such decision.
+- **College network:** The router there knows every lab by its own row and sends all else to the provider by the default route.
+- **Inside big routers:** Special memory (TCAM) compares the address with all rows at the same time and returns the longest match.
+:::
+
 ## Every router decides again
 
-The packet does not carry its way. Each router looks up the address, finds the **next hop**, and forgets the packet.
+Follow one packet from the laptop at home to the web server, 198.51.100.80. Before each step ask: which row would I take?
 
 :::machine{#fig-hops spec="cn-06-hops" depth="quick"}
 :::
 
-No row names the web server itself. A row for its **network** is enough, and the last router delivers to the host.
+- The packet carries only its target, never the way.
+- Each router finds the **next hop** and then forgets the packet.
+- No row names the web server itself. A row for its **network** is enough, and the last router delivers to the host.
 
 ## Which way out?
 
-A row matches when **address AND mask** gives the network of the row. If several match, the **longest prefix** wins: it says the
-most about this address.
+**Picture it:** you are the router. The address comes in, and you have the table in front of you. For each row you ask one question: **is this address inside the block?**
+
+- Lay the mask of the row over the address (AND). Is the result the network of the row? Then the row matches.
+- Usually more than one matches: the default always does, a large block often does too.
+- Take the one with the longest prefix. It describes the smallest box around the address.
 
 :::machine{#fig-route spec="cn-06-route" depth="quick"}
 :::
 
 **Rule:** the longest match wins, wherever it stands in the table. The default route is /0: it matches everything and wins only
 when nothing else does.
+
+In words: do not ask which row comes first, and not which number looks nearest. Ask only which matching row has the most fixed bits.
 
 ::::example{#ex-route level="medium" title="Four rows with masks" depth="quick"}
 A packet for 172.16.40.77 arrives. Where does it go?
@@ -156,7 +212,14 @@ Rows: 10.1.0.0/16 → A, 10.1.64.0/18 → B, 10.1.96.0/19 → C. Where does 10.1
 
 ## How many addresses go this way?
 
-A longer prefix cuts a hole into the block around it. Look at the bars from above: only the topmost counts.
+**Picture it:** you own a field and sell the piece in the corner. On the map your field still has its old outline. But whoever stands in that corner stands on the land of
+somebody else now.
+
+- A row for a /22 has its outline, 1024 addresses.
+- A longer row inside it takes its part away.
+- What the /22 **really serves** is the rest.
+
+In the figure the sold pieces lie on top. Look from above: only the topmost bar counts.
 
 :::machine{#fig-owns spec="cn-06-owns" depth="quick"}
 :::
@@ -164,6 +227,8 @@ A longer prefix cuts a hole into the block around it. Look at the bars from abov
 :::theorem{#rule-owns name="What a route really serves"}
 Its own block minus the blocks **directly** inside it. What lies inside those is already taken away with them.
 :::
+
+In words: if the buyer of the corner sells a part of it again, that is not your loss a second time.
 
 ::::example{#ex-owns level="medium" title="100 packets to each of four hosts" depth="quick"}
 Rows: 198.51.100.0/22 → R1, 198.51.100.0/23 → R2, 198.51.103.0/25 → R3. 100 packets each go to 198.51.100.9, 101.200, 102.1 and

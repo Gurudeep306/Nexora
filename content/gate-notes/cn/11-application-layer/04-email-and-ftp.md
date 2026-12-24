@@ -17,12 +17,57 @@ sources:
 updated: "2026-12-23"
 ---
 
-A mail must arrive although its reader is offline. A file must arrive while commands go on. This lesson follows both on
-their way and names the protocol of every step.
+You send a mail at midnight. Your friend's phone is off and stays off until morning. Where is the mail in the meantime, and who hands it over when the phone wakes up?
 
-*Scope: GATE support.*
+*Scope: GATE support.* The web fetches what you want now. Mail must also work when nobody is there.
+
+:::why{#why}
+- **The problem:** A mail must arrive although its reader is offline. And a file must arrive while you go on giving commands.
+- **The obvious way:** Your computer connects to your friend's computer and hands the mail over.
+- **Where it hurts:** Both would have to be switched on at the same moment. With a phone in a tunnel or a laptop in a bag, that may never happen.
+- **The idea:** Put a machine that never sleeps in between. The mail waits there until its reader comes.
+:::
+
+:::terms{#terms}
+- **Mail server:** A machine that is always on, takes mail and keeps it in boxes.
+- **Push and pull:** Push: the sender brings it. Pull: the receiver asks for it.
+- **SMTP:** The protocol that pushes a mail.
+- **POP3, IMAP:** The two protocols with which a reader pulls it.
+- **MIME, Base64:** The way to write a picture or a film as plain letters.
+- **FTP:** An older protocol that copies files, with a login and commands.
+:::
+
+## A letter for someone who is not at home
+
+:::machine{#fig-box spec="cn-11-story-box" depth="quick"}
+:::
+
+- **Two** offices are needed, not one: the friend's, because the friend may be away, and yours, because the friend's may be closed.
+- The last leg has another direction. Nobody knows when the reader is there, so the reader must ask.
+
+## From one step to three legs
+
+1. **Straight to the reader.** *Fails:* the reader is offline.
+2. **To the reader's server.** It is always on. *Fails:* if it cannot be reached just now, your laptop would have to stay awake and try again.
+3. **To your own server first.** It takes the mail in a second and does the trying.
+4. **The reader fetches it** when the device is there. Pushing cannot work here, so this leg needs **another protocol**.
+
+A mail was meant to be a few lines of English. So pictures need one more trick: write their bytes as letters.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Mail is the post, not the telephone. Letters are brought to the box, and you go to the box. Whoever brings speaks SMTP, whoever fetches speaks IMAP or POP3.
+:::
+
+:::world{#world}
+- **Mail settings on a phone:** They ask for two servers, one for incoming mail (IMAP or POP3) and one for outgoing mail (SMTP). Now you know why.
+- **“Show original”:** Many mail services can show the raw text of a mail. There you see one `Received:` line for each server on the way, and pictures as endless rows of letters.
+- **Attachment too large:** In the mail a file is about a third longer than on your disk. So the limit is reached earlier than you think.
+- **FTP:** Current browsers no longer open `ftp://` addresses. It still lives on some servers, often in an encrypted form.
+:::
 
 ## Which protocol on this leg?
+
+**Picture it:** a question draws the way of a mail and marks one arrow: which protocol is spoken here? Do not think of the whole way. Look at this one arrow and ask who begins: the one who **brings**, or the one who **fetches**?
 
 A mail takes three legs: writer to her server, server to server, server to reader. The first two **push** the mail. On
 the last one the reader **pulls** it when he is there.
@@ -121,6 +166,8 @@ The server forgets them.
 
 ## How long is an attachment?
 
+**Picture it:** you attach a photo of 3 MB, and the mail has 4 MB. Nobody added anything. The photo was only written in another alphabet, one that has 64 letters instead of the 256 values of a byte.
+
 SMTP was made for lines of English text. **MIME** is no protocol: it is a way to **write** other things as such text. Its line
 `Content-Type` names the kind, and Base64 turns bytes into letters.
 
@@ -128,6 +175,8 @@ SMTP was made for lines of English text. **MIME** is no protocol: it is a way to
 :::
 
 **Rule:** n bytes become $4\lceil n/3\rceil$ letters. A full group turns 3 bytes into 4, so the text is **one third longer**.
+
+In words: 3 bytes are 24 bits, and these are 4 times 6 bits. Each 6 bits choose one of 64 letters. The last group is filled up, so the length is always a multiple of 4.
 
 ::::example{#ex-size level="easy" title="A small picture" depth="quick"}
 A picture has 3000 bytes. How many letters does Base64 make?
@@ -208,6 +257,8 @@ Ignore headers and line breaks.
 :::
 
 ## Two connections of FTP
+
+**Picture it:** a large file is coming in, and you want to stop it. If commands and data shared one connection, your “stop” would have to wait behind the file, or be taken for a part of it.
 
 FTP uses one TCP connection for commands and **another for every file**. So a command can be sent while a file is on its way.
 

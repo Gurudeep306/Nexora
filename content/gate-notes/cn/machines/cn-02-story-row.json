@@ -1,0 +1,377 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Three messages in one row",
+  "hint": "The row has no gaps. How does the reader know where a message ends?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "laptop",
+        "name": "Sender",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Reader",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "r"
+      }
+    ],
+    "steps": [
+      {
+        "title": "No gaps on the wire",
+        "why": "The sender has three messages: HI, OK and BYE. On the wire they are one row.",
+        "notes": {
+          "r": "HIOK? BYE?"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "O"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "K"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "B"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "Y"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "E"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "First idea: say the length",
+        "why": "A number in front says how many letters follow. The reader counts and cuts the row.",
+        "notes": {
+          "r": "HI, OK, BYE"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "2",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "2",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "O"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "K"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "3",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "B"
+                  },
+                  {
+                    "id": "row8",
+                    "v": "Y"
+                  },
+                  {
+                    "id": "row9",
+                    "v": "E"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One length is damaged",
+        "why": "Noise turns the first 2 into a 3. The reader takes HI2 and then looks at O for the next length. It never finds its way back.",
+        "result": "one error loses everything after it",
+        "notes": {
+          "r": "HI2, ???"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "3",
+                    "tone": "bad"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "O",
+                    "tone": "bad"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "K"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "3"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "B"
+                  },
+                  {
+                    "id": "row8",
+                    "v": "Y"
+                  },
+                  {
+                    "id": "row9",
+                    "v": "E"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Second idea: mark the ends",
+        "why": "A special sign # stands between the messages. After any damage the reader waits for the next # and is right again.",
+        "notes": {
+          "r": "HI, OK, BYE"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "#",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "#",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "O"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "K"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "#",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row7",
+                    "v": "B"
+                  },
+                  {
+                    "id": "row8",
+                    "v": "Y"
+                  },
+                  {
+                    "id": "row9",
+                    "v": "E"
+                  },
+                  {
+                    "id": "row10",
+                    "v": "#",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "What if the message holds a #?",
+        "why": "The sender wants to send H#I. The reader sees the sign in the middle and cuts there.",
+        "result": "the data looks like a mark",
+        "notes": {
+          "r": "H, I"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "#",
+                    "tone": "done"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "#",
+                    "tone": "bad"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "#",
+                    "tone": "done"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Put a warning in front",
+        "why": "The sender writes ! before it. The reader drops the ! and keeps what follows. This is stuffing, and it works for any data.",
+        "result": "the mark is safe again",
+        "notes": {
+          "r": "H#I"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "#",
+                    "tone": "done"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "H"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "!",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "#",
+                    "tone": "seen"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "I"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "#",
+                    "tone": "done"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

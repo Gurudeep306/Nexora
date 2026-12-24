@@ -14,31 +14,102 @@ sources:
   - "Nexora's own text, examples and figures. Every number is worked out by _checks/cn/ch06_lessons.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cn/ip); every key derived again in _checks/cn/ip_pyqs.py."
   - "Facts checked against RFC 950 and RFC 1878 (subnets), RFC 3021 (links with two ends), and Kurose and Ross, Computer Networking, chapter 4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A network of 65,534 hosts on one link does not work: every broadcast would reach them all. So we cut it. After this
-lesson one address and one mask are enough to tell you the network, its last address, its hosts, and who is a neighbour.
+A college owns the network 172.16.0.0/16. All its machines are on it: the exam office, the labs, the hostel. One laptop in the hostel breaks and sends questions
+without end. The exam office cannot print any more. Why, and how do you build a wall between them?
+
+You can already read [an address](lesson:ip-addresses): the front is the network, the end is the host. Now **you** move the border.
+
+:::why{#why}
+- **The problem:** 16 host bits allow 65,534 hosts in one network, and every question to all reaches all of them. With one question a minute from each, every machine hears 1,092 a second.
+- **The obvious way:** Ask for a separate network number for each department.
+- **Where it hurts:** Every new network is one more row in routers all over the world. And a department with 60 machines would get room for hundreds.
+- **The idea:** Cut the network yourself. Take some of **your own** host bits and let them name the department. Outside, nobody notices.
+:::
+
+:::terms{#terms}
+- **Broadcast:** One packet for every machine in the network.
+- **Subnet:** A part of a network, cut out by its owner. A router stands between two subnets.
+- **Mask:** 32 bits that show the border: 1 for each network bit, 0 for each host bit.
+- **Prefix length:** The number of ones in the mask, written `/20`.
+- **Network address:** The first address of a subnet, all host bits 0. It is the name of the subnet.
+- **Broadcast address:** The last one, all host bits 1. It means everybody in the subnet.
+- **Gateway:** The router port in your own subnet. All packets for other networks go to it.
+:::
 
 Scope: **GATE 2027** (IP addressing). The most asked topic of the chapter.
 
+## One question, and everybody listens
+
+:::machine{#fig-shout spec="cn-06-story-shout" depth="quick"}
+:::
+
+- Before a machine sends to a neighbour, it asks **everybody** for the neighbour's MAC address.
+- Switches pass such a question on. Routers do not.
+- So a router between the departments is the wall we want. Only the numbers must fit.
+
+## Cut it with your own bits
+
+1. **Keep the numbers as they are** and put a router in the middle. *Fails:* the router needs a row for each machine, because the number does not say the department.
+2. **Give each department a number**, and write it into the address. *Open:* where? The first 16 bits belong to the outside world. You must not change them.
+3. **Use the front of your own 16 bits.** Department 2, machine 7: 172.16.**2**.7. Now the router needs one row for each department.
+4. **Tell every machine where the border is now.** The address does not show it. So each machine gets a second number beside its address: the **mask**.
+
+:::machine{#fig-cut spec="cn-06-story-cut" depth="quick"}
+:::
+
+You need not cut at a dot. With 4 bits for the department there are 16 departments of 4094 machines. With 8 bits there are 256 of 254.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A school puts walls into one large hall. The postal address of the school stays the same. Inside, every room gets a number, and a shout stays in its room. Each wall costs a
+little floor.
+:::
+
+:::world{#world}
+- **Your laptop:** `ipconfig` shows three lines together: the IPv4 address, the subnet mask and the default gateway. Now you can read all three.
+- **Guest Wi-Fi:** Many home routers keep guests in a subnet of their own, so that a visitor does not reach your printer.
+- **In the cloud:** You get a private network such as 10.0.0.0/16 and cut it: web servers in one subnet, databases in another one that the Internet cannot reach.
+- **In your college:** Compare the address of a lab PC with that of your phone. They often differ in the third number.
+:::
+
 ## The mask says where the border is
 
-A **mask** has a 1 for every network bit and a 0 for every host bit. `/20` is short for 20 ones, which is 255.255.240.0.
+Think of a stencil laid over the address. Where the mask has a **1**, the bit shows through. Where it has a **0**, the bit is covered and becomes 0. This is AND:
+
+- bit AND 1 = the bit itself,
+- bit AND 0 = 0.
+
+What shows through is the network. `/20` is short for 20 ones: `11111111 11111111 11110000 00000000`, or 255.255.240.0.
 
 :::machine{#fig-mask spec="cn-06-mask" depth="quick"}
 :::
 
-Address **AND** mask is the network address. All host bits 1 is the broadcast address.
+Two results come out of every address and its mask:
+
+- Address **AND** mask, so all host bits 0: the **network address**.
+- All host bits 1: the **broadcast address**. The hosts lie between the two.
+
+By hand you write bits only for the octet where the border is. An octet under 255 stays as it is, and an octet under 0 becomes 0.
 
 ## How many subnets, how many hosts?
 
-First the hosts. Each host bit doubles the list of addresses, and two of them are never for a host.
+**Picture it:** sixteen addresses in a row, from `0000` to `1111`. You want walls.
+
+- One wall in the middle: left of it are 0 to 7, right of it 8 to 15. Look at the first bit: it is 0 on the left and 1 on the right. **The first bit names the half.**
+- One more wall in each half: now two bits name four parts of 4 addresses.
+- In every part the first address is its name and the last one means everybody. Hosts: 14 before, then 2 · 6 = 12, then 4 · 2 = 8.
+
+:::machine{#fig-split-tiny spec="cn-06-split-tiny" depth="quick"}
+:::
+
+Why always two addresses less? Write the list of hosts yourself. Each host bit doubles it:
 
 :::machine{#fig-patterns spec="cn-06-patterns" depth="quick"}
 :::
 
-Now the subnets. Take bits from the host part and use them as a number. Watch what each bit costs.
+The same with a real block of 256 addresses. Watch what each borrowed bit costs:
 
 :::machine{#fig-split spec="cn-06-split" depth="quick"}
 :::
@@ -46,6 +117,9 @@ Now the subnets. Take bits from the host part and use them as a number. Watch wh
 :::theorem{#rule-subnets name="Subnets and hosts"}
 With $s$ borrowed bits and $h$ host bits left: $2^s$ subnets, each with $2^h - 2$ hosts.
 :::
+
+In words: $s$ bits can be written in $2^s$ ways, and each way is one subnet. The two always share what you own: $s + h$ stays the same. One bit more for subnets doubles their
+number and halves their size.
 
 ::::example{#ex-hosts level="medium" title="A class B network with 255.255.240.0" depth="quick"}
 172.16.0.0 is a class B network and uses the mask 255.255.240.0. How many subnets and hosts?
@@ -75,6 +149,8 @@ Take the mask octet that is neither 255 nor 0. 256 minus it is the **step**: net
 - **Fails when:** you take the step for the number of hosts. In the last octet take 2 away; in the third, multiply by 256 first.
 - **Example:** 255.255.255.224: step 32. So .100 lies in 96 to 127.
 :::
+
+Why does it work? The zeros of the mask octet are the host bits, and 256 minus the octet is exactly how many numbers they can count.
 
 ::::example{#ex-hosts-26 view="row" level="easy" title="The network of 198.51.100.130/26" adds="the step gives first and last address at once" depth="quick"}
 Find the network address, the broadcast address and the number of hosts.
@@ -166,12 +242,22 @@ only one answer.
 
 ## Are these two on one network?
 
-A host puts **its own mask** on both addresses and compares. Same result: it sends directly. Different: it sends to the router.
+**Picture it:** you want to give a note to somebody. If they sit in your room, you walk over. If not, you give it to the person at the door. Your laptop makes this choice
+before **every** packet:
+
+- Near, in my subnet: find its MAC address and send directly.
+- Far, in another one: send to the gateway.
+
+But all it knows is its own address, its own mask, and the address of the target.
+
+So it lays **its own mask** over both addresses. Same result: near. Different result: far.
 
 :::machine{#fig-same spec="cn-06-same" depth="quick"}
 :::
 
 **Rule:** two addresses share a network when the first bit in which they differ lies behind the border.
+
+In words: in front of the border not one bit may differ. Behind it everything may.
 
 ::::example{#ex-same level="medium" title="Each side has its own opinion" depth="quick"}
 A is 203.0.113.70 with 255.255.255.0. B is 203.0.113.140 with 255.255.255.128. Who thinks what?
@@ -260,12 +346,18 @@ What is the longest prefix that keeps 198.51.100.10, .17 and .22 on one network?
 
 ## From the broadcast address to the mask
 
-In a broadcast address every host bit is 1. So the host part must lie inside the ones at the end.
+**Picture it:** you find an old note in the server room: “broadcast 172.16.79.255”, and no mask. How large was this network? You know one thing about a broadcast
+address: it is the **last** one, so every host bit is 1.
+
+- Read it from the end: 1, 1, 1, … As long as there are ones, they may be host bits.
+- The first 0 cannot be one. The border is somewhere behind it.
 
 :::machine{#fig-masks spec="cn-06-masks" depth="quick"}
 :::
 
 **Rule:** with $t$ ones at the end, every prefix from $/(32 - t)$ to /30 is possible. One address never fixes the mask.
+
+In words: the ones say how large the network can be **at most**. It may be smaller, because its front can end with ones as well. Behind /30 there is no room for hosts.
 
 ::::example{#ex-masks level="medium" title="Which masks for 203.0.113.127?" depth="quick"}
 203.0.113.127 is a broadcast address. Which prefix lengths are possible?
@@ -342,7 +434,11 @@ $4096 = 2^{12}$, so **exactly /20**, 255.255.240.0.
 
 ## Count the subnets of a network
 
-A subnet is what a **broadcast** reaches. A switch passes it on, a router stops it.
+**Picture it:** somebody hands you the drawing of a company network and asks how many network numbers it needs. Do not count machines or switches. Stand at one cable and shout:
+
+- A switch passes the shout on, so everything behind it is still the same subnet.
+- A router keeps it back. Behind it a new subnet begins.
+- Two routers with a cable between them need numbers for its two ends as well. That is a small subnet with two members.
 
 :::machine{#fig-drawing spec="cn-06-drawing" depth="quick"}
 :::
@@ -426,7 +522,15 @@ Only .46 is in this range. .50 and .62 are in 48 to 63, and .78 in 64 to 79.
 
 ## Subnets of different size
 
-Round each need plus 2 up to a power of two. Then place the blocks, **largest first**.
+**Picture it:** labs with 100 machines, an office with 50, a library with 25, and one block of 256 addresses. Equal parts do not help: four parts of 64 are too small
+for the labs, two parts of 128 are too few.
+
+So give each one its own size. But take care with the order. A block may start only at a multiple of its size:
+
+- **Smallest first:** a block of 32 at 0. The labs need 128 and cannot start at 32, only at 128. The numbers between are cut to pieces.
+- **Largest first:** 128 at 0, then 64 at 128, then 32 at 192. Every next start fits by itself.
+
+So: round each need plus 2 up to a power of two, then place the blocks, **largest first**.
 
 :::machine{#fig-share spec="cn-06-share" depth="quick"}
 :::

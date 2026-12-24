@@ -6,6 +6,7 @@ import json
 import os
 import sys
 
+from _story import P, S, tell
 from cnlib import ROOT
 
 FIGS = {}
@@ -159,6 +160,47 @@ fig("ex-homes-tls", "homes", "One secure page, five jobs", sets=[home("https pag
 fig("ex-homes-range", "read", "Only the rest, please", talks=[
     {"name": "Request", "from": "The browser", "lines": [["GET /film.mp4 HTTP/1.1", "The same file again", "The first connection broke after 4 MB."], HOST, ["Range: bytes=4000000-", "From here on", "Bytes are counted from 0, so 4 000 000 is the first one that is missing."], EMPTY]},
     {"name": "Answer", "from": "The server", "lines": [["HTTP/1.1 206 Partial", "Only a part", "206 instead of 200: this is not the whole file."], ["Content-Length: 6000000", "What is still to come", "10 MB minus the 4 MB that are there already."], END]}])
+
+# Scenes from everyday life: the problem of each lesson before it has a name
+FIGS["cn-11-story-counters"] = tell("Every counter has its own words", "What must both sides have agreed on before?",
+    [("you", "person", "You", (0, 1)), ("t", "shop", "Tickets", (2, 0)), ("c", "shop", "Canteen", (2, 1)), ("p", "post", "Parcels", (2, 2))],
+    [("you", "t"), ("you", "c"), ("you", "p")], [
+    S("“Two to Delhi, please”", "At the ticket counter these four words are enough. Nobody has to explain what they mean.", {"t": "2 tickets"}, [P("a", ("you", "t", .5), "2 Delhi", "now")]),
+    S("The same words in the canteen", "They arrive perfectly. But here they mean nothing. Good hearing is not yet understanding.", {"c": "?"}, [P("a", ("you", "c", .5), "2 Delhi", "bad")], result="arrived, not understood"),
+    S("People ask back. Programs cannot", "The canteen would say “sorry?” and laugh. A program stops at the first word that it does not expect.", {"c": "stops"}),
+    S("So each counter hangs up a list", "Which words exist, in which order they come, and how the answer looks. That list is a protocol.", {"t": "own list", "c": "own list", "p": "own list"}, tones={"t": "done", "c": "done", "p": "done"}),
+    S("And a number over each window", "You go to the right window before you speak. In a network, this number is the port.", {"t": "window 1", "c": "window 2", "p": "window 3"}, [P("a", ("you", "c", .5), "2 rotis", "now")], result="right window, right words")])
+FIGS["cn-11-story-campus"] = tell("Finding Asha on a large campus", "Who knows the answer, and who only knows whom to ask?",
+    [("you", "person", "You", (0, 1)), ("help", "post", "Help desk", (1, 1)), ("gate", "house", "Main gate", (2, 0)), ("dep", "house", "CS office", (2, 1)), ("lab", "house", "Lab 12", (2, 2))],
+    [("you", "help"), ("help", "gate"), ("help", "dep"), ("help", "lab")], [
+    S("One big book with all names", "First idea: print a list of all 20 000 people and give everyone a copy. On the next day somebody moves, and every copy is wrong.", {"help": "old book"}, result="too big, always out of date"),
+    S("Better: ask the main gate", "“Asha, network lab, CS?” The gate does not know Asha. But it knows where the CS office is.", {"help": "asks", "gate": "offices"}, [P("q", ("help", "gate", .5), "?", "now")]),
+    S("The CS office knows its labs", "It does not know Asha either. It says: ask in lab 12.", {"dep": "labs"}, [P("q", ("help", "dep", .5), "?", "now")]),
+    S("Lab 12 knows its people", "“Asha: phone 4471.” Three short questions, and nobody needed a list of everyone.", {"lab": "Asha 4471"}, [P("q", ("help", "lab", .5), "4471", "done")], result="each knows only its own part"),
+    S("The help desk writes it down", "The next visitor who asks for Asha gets the answer at once.", {"help": "Asha 4471", "you": "4471"}, [P("q", ("you", "help", .5), "4471", "done")]),
+    S("But only for a while", "Asha will move one day. So each note gets a time: after one hour it is thrown away, and the help desk asks again.", {"help": "for 1 hour"}, result="ask down the line, remember for a time")])
+FIGS["cn-11-story-menu"] = tell("Ordering by phone, one dish at a time", "What costs more, the dishes or the calls?",
+    [("you", "person", "You", (0, 0)), ("shop", "shop", "Restaurant", (2, 0))], [("you", "shop")], [
+    S("You call and say hello", "Before you can order, someone must pick up. That is one trip there and back.", {"you": "trips: 1"}, [P("a", ("you", "shop", .5), "hello", "now")]),
+    S("“What is on the menu?”", "The answer is a list. It names 4 dishes, but it is not the food.", {"you": "trips: 2", "shop": "4 dishes"}, [P("a", ("you", "shop", .5), "menu", "done")]),
+    S("First way: hang up after each dish", "Hello, one dish, goodbye. Then again hello. 4 dishes cost 4 × 2 trips more.", {"you": "trips: 2 + 8 = 10"}, [P("a", ("you", "shop", .3), "hello", "bad"), P("b", ("you", "shop", .7), "dish 1")], result="half of it is saying hello"),
+    S("Second way: stay on the line", "No more hello. Ask for a dish, get it, ask for the next: one trip for each.", {"you": "trips: 2 + 4 = 6"}, [P("b", ("you", "shop", .5), "dish 2", "now")]),
+    S("Third way: say all four at once", "You do not wait for the first dish before you ask for the second. One trip brings them all.", {"you": "trips: 2 + 1 = 3"}, [P("a", ("you", "shop", .2), "1", "done"), P("b", ("you", "shop", .4), "2", "done"), P("c", ("you", "shop", .6), "3", "done"), P("d", ("you", "shop", .8), "4", "done")], result="10, 6 or 3 trips for the same meal")])
+FIGS["cn-11-story-box"] = tell("A letter for someone who is not at home", "Who is always there, and who is not?",
+    [("you", "person", "You", (0, 0)), ("a", "post", "Your post office", (1, 0)), ("b", "post", "Their post office", (2, 0)), ("friend", "person", "Your friend", (3, 0))],
+    [("you", "a"), ("a", "b"), ("b", "friend")], [
+    S("You carry it there yourself", "Your friend is not at home. You walk back with the letter and try again tomorrow. Perhaps then you have no time.", {"friend": "away"}, [P("m", ("b", "friend", .6), "letter", "bad")], result="both must be there at once"),
+    S("A box that is always open", "Your friend's post office takes letters day and night. Now your friend may be away.", {"b": "box, always open"}, [P("m", "b", "letter", "done")]),
+    S("And if that office cannot be reached?", "The road is closed today. You do not want to stand there and wait. So you hand the letter to your own post office.", {"a": "keeps trying", "you": "done"}, [P("m", ("you", "a", .5), "letter", "now")], links={"a>b": {"state": "blocked"}}),
+    S("Your office brings it to theirs", "It tries again until the road is open. You are asleep by now.", {"you": "asleep", "a": ""}, [P("m", ("a", "b", .5), "letter", "now")]),
+    S("Your friend fetches it", "The office does not know when your friend comes home. So here it is the friend who asks: “anything for me?”", {"friend": "back home"}, [P("m", ("b", "friend", .5), "letter", "done")], result="pushed, pushed, then fetched")])
+FIGS["cn-11-story-date"] = tell("“See you on 03/04”", "All signs arrived. What went wrong?",
+    [("you", "person", "You, in India", (0, 0)), ("friend", "person", "Friend, in the USA", (2, 0))], [("you", "friend")], [
+    S("You write a date", "“See you on 03/04.” Every sign arrives without a mistake.", {"you": "3 April"}, [P("a", ("you", "friend", .5), "03/04", "now")]),
+    S("Your friend stands there in March", "In the USA the month comes first. The same signs, another meaning.", {"friend": "4 March"}, result="right bits, wrong meaning"),
+    S("Agree on one form for the way", "Year, month, day: 2027-04-03. At home each one may write as they like. Only the form on the way is fixed.", {"friend": "3 April"}, [P("a", ("you", "friend", .5), "2027-04-03", "done")]),
+    S("Now you read a long list to each other", "50 lines by phone. After line 40 the call breaks. Start again at line 1?", {"you": "read 40 lines", "friend": "sure of ?"}, [P("b", ("you", "friend", .5), "line 40", "bad")], links={"you>friend": {"state": "cut"}}, result="40 lines for nothing"),
+    S("Better: “all well up to line 30”", "You had agreed on this from time to time. After the break you go on with line 31.", {"you": "go on at 31", "friend": "sure of 30"}, [P("b", ("you", "friend", .5), "line 31", "done")], result="one form, and fixed points on the way")])
 
 
 def text(v):

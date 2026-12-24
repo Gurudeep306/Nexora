@@ -22,7 +22,8 @@ class Figures(dict):
         self[name] = {"kind": "network", "title": title, **({"hint": hint} if hint else {}), "acts": [f"cn-{self.chapter}-{a}" for a in acts]}
 
     def files(self):
-        return {f for f in os.listdir(OUT) if f.startswith(f"cn-{self.chapter}-")} if os.path.isdir(OUT) else set()
+        # Stories (view story/tell) are written by hand in their own files.
+        return {f for f in os.listdir(OUT) if f.startswith(f"cn-{self.chapter}-") and not f.startswith(f"cn-{self.chapter}-story-")} if os.path.isdir(OUT) else set()
 
     def path(self, name):
         return os.path.join(OUT, f"cn-{self.chapter}-{name}.json")

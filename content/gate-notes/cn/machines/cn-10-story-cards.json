@@ -5,60 +5,203 @@
   "hint": "What do the cards tell you that silence does not?",
   "data": {
     "nodes": [
-      { "id": "you", "part": "person", "name": "You", "at": [0, 0] },
-      { "id": "post", "part": "post", "name": "Post", "at": [1, 0] },
-      { "id": "friend", "part": "person", "name": "Your friend", "at": [2, 0] }
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "post",
+        "part": "post",
+        "name": "Post",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "friend",
+        "part": "person",
+        "name": "Your friend",
+        "at": [
+          2,
+          0
+        ]
+      }
     ],
-    "links": [{ "a": "you", "b": "post" }, { "a": "post", "b": "friend" }],
+    "links": [
+      {
+        "a": "you",
+        "b": "post"
+      },
+      {
+        "a": "post",
+        "b": "friend"
+      }
+    ],
     "steps": [
       {
         "title": "You send five numbered parcels",
         "why": "For every parcel that arrives, your friend sends one card. It always names the parcel that is needed next.",
-        "notes": { "you": "1 2 3 4 5", "friend": "next: 1" },
+        "notes": {
+          "you": "1 2 3 4 5",
+          "friend": "next: 1"
+        },
         "packets": [
-          { "id": "p1", "at": ["post", "friend", 0.6], "name": "1" },
-          { "id": "p2", "at": ["post", "friend", 0.2], "name": "2" },
-          { "id": "p3", "at": ["you", "post", 0.75], "name": "3" },
-          { "id": "p4", "at": ["you", "post", 0.5], "name": "4" },
-          { "id": "p5", "at": ["you", "post", 0.25], "name": "5" }
+          {
+            "id": "p1",
+            "at": [
+              "post",
+              "friend",
+              0.6
+            ],
+            "name": "1"
+          },
+          {
+            "id": "p2",
+            "at": [
+              "post",
+              "friend",
+              0.2
+            ],
+            "name": "2"
+          },
+          {
+            "id": "p3",
+            "at": [
+              "you",
+              "post",
+              0.5
+            ],
+            "name": "3"
+          },
+          {
+            "id": "p4",
+            "at": "you",
+            "name": "4"
+          },
+          {
+            "id": "p5",
+            "at": "you",
+            "name": "5"
+          }
         ]
       },
       {
         "title": "Parcel 2 is lost, the others arrive",
         "why": "Parcel 1 brought the card “next: 2”. Then 3, 4 and 5 come, but your friend still needs 2.",
-        "notes": { "friend": "1 3 4 5" },
-        "packets": [{ "id": "p2", "at": ["post", "friend", 0.2], "name": "2", "tone": "bad" }]
+        "notes": {
+          "friend": "1 3 4 5"
+        },
+        "packets": [
+          {
+            "id": "p2",
+            "at": [
+              "post",
+              "friend",
+              0.2
+            ],
+            "name": "2",
+            "tone": "bad"
+          }
+        ]
       },
       {
         "title": "Three more cards, all with the same text",
         "why": "Each of the parcels 3, 4 and 5 sends you the card “next: 2” once more.",
-        "notes": { "you": "“next: 2” three times" },
+        "notes": {
+          "you": "“next: 2” three times"
+        },
         "packets": [
-          { "id": "c1", "at": ["you", "post", 0.35], "name": "2", "tone": "now" },
-          { "id": "c2", "at": ["you", "post", 0.7], "name": "2", "tone": "now" },
-          { "id": "c3", "at": ["post", "friend", 0.4], "name": "2", "tone": "now" }
+          {
+            "id": "c1",
+            "at": [
+              "you",
+              "post",
+              0.35
+            ],
+            "name": "2",
+            "tone": "now"
+          },
+          {
+            "id": "c2",
+            "at": [
+              "you",
+              "post",
+              0.7
+            ],
+            "name": "2",
+            "tone": "now"
+          },
+          {
+            "id": "c3",
+            "at": [
+              "post",
+              "friend",
+              0.4
+            ],
+            "name": "2",
+            "tone": "now"
+          }
         ]
       },
       {
         "title": "What the cards really say",
         "why": "One parcel is missing. But three came through after it, so the road is open. Send 2 again now, and send somewhat less than before.",
         "result": "a small problem",
-        "notes": { "you": "less, but go on" },
-        "packets": [{ "id": "p2b", "at": ["you", "post", 0.5], "name": "2", "tone": "now" }]
+        "notes": {
+          "you": "less, but go on"
+        },
+        "packets": [
+          {
+            "id": "p2b",
+            "at": [
+              "you",
+              "post",
+              0.5
+            ],
+            "name": "2",
+            "tone": "now"
+          }
+        ]
       },
       {
         "title": "Another week: no card at all",
         "why": "You sent five parcels again. Days pass and nothing comes back. Perhaps the whole road is closed.",
-        "notes": { "you": "silence", "friend": "" },
-        "links": { "post>friend": { "state": "cut" } },
+        "notes": {
+          "you": "silence",
+          "friend": ""
+        },
+        "links": {
+          "post>friend": {
+            "state": "cut"
+          }
+        },
         "packets": []
       },
       {
         "title": "Silence is the worse news",
         "why": "Five more parcels would only make the pile at the post larger. So you try with a single one, and wait for its card.",
         "result": "start again with one",
-        "notes": { "you": "one parcel" },
-        "packets": [{ "id": "q1", "at": ["you", "post", 0.5], "name": "1", "tone": "now" }]
+        "notes": {
+          "you": "one parcel"
+        },
+        "packets": [
+          {
+            "id": "q1",
+            "at": [
+              "you",
+              "post",
+              0.5
+            ],
+            "name": "1",
+            "tone": "now"
+          }
+        ]
       }
     ]
   }

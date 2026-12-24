@@ -16,19 +16,71 @@ sources:
 updated: "2026-12-24"
 ---
 
-One strong line is cheaper than a hundred weak ones. **Multiplexing** lets many signals share it. They get either different
-frequencies or different moments.
+A single fibre under the sea carries the calls, films and messages of millions of people at the same time. Why does nobody get the film of somebody else?
+
+You can put [one signal on one wave](lesson:modulation). Now many signals want to use the same line.
 
 Scope: **GATE support**. The syllabus names no signals, but the data link, delay and Ethernet questions stand on them.
 
+:::why{#why}
+- **The problem:** 1000 people in one city want to talk to 1000 people in another, 300 km away.
+- **The obvious way:** 1000 pairs of wires, one for each talk.
+- **Where it hurts:** The work of digging a trench of 300 km comes again for every bundle, and most wires are silent most of the day.
+- **The idea:** One strong line for all. Give each signal its own frequencies, or its own moments.
+:::
+
+:::terms{#terms}
+- **Multiplexer:** The box that puts many signals on one line. The **demultiplexer** takes them apart again.
+- **FDM:** Division by frequency.
+- **WDM:** The same with colours of light.
+- **TDM:** Division by time.
+- **Guard band:** An empty strip between two frequency ranges.
+- **Slot:** The moment that belongs to one source.
+- **Frame:** Here: one full round of slots. It is not the frame of the data link layer.
+:::
+
+## Three talks, one line
+
+:::machine{#fig-three spec="cn-15-story-three" depth="quick"}
+:::
+
+- By **frequency**: all at the same time, each in its own range.
+- By **time**: all on the same frequencies, one after another, very fast.
+- The box on the other side must know the plan, or it cannot sort.
+
+## Share the line yourself
+
+1. **Everybody sends at once.** *Fails:* the signals add up to one mix.
+2. **Each gets a range of frequencies.** *Fails:* no filter cuts exactly at its edge. Neighbours leak into each other.
+3. **Leave a small gap between the ranges.** Now it works. These gaps are the guard bands of **FDM**.
+4. **Or let them take turns.** *Fails:* a receiver that switches on late does not know whose turn it is.
+5. **Mark the beginning of each round** with an extra bit. This is **TDM** with framing.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+FDM is a motorway: many lanes side by side, with painted lines between them. TDM is a bridge with one lane, where cars from each road pass in turn.
+:::
+
+:::world{#world}
+- **The knob of a radio:** It walks through the frequencies. Between two stations you hear noise: that is the unused gap.
+- **Fibres between cities:** One fibre carries dozens of colours of light, each a line of its own. That is WDM.
+- **Telephone lines between exchanges:** For decades 24 calls (T1, North America and Japan) or 30 calls (E1, India and Europe) took turns on one digital line.
+:::
+
 ## By frequency and by colour: FDM and WDM
 
-Each signal moves to its own band, and all travel at the same time. With light the bands are colours, and it is called **WDM**.
+**Picture it:** a shelf is as wide as the line allows, and each signal is a box on it. The boxes must not touch, so you leave a finger’s breadth between them. How wide must the
+shelf be?
+
+- Each signal moves to its own band, and all travel at the same time.
+- Between two neighbours stands a guard band. After the last one none is needed.
+- With light the bands are colours, and it is called **WDM**:
 
 :::machine{#fig-fdm spec="cn-15-fdm" depth="quick"}
 :::
 
 **Rule:** $W = nB + (n - 1)G$ for $n$ bands of width $B$ with guards $G$ between them.
+
+Think of a fence: five boards have four gaps. That is where the $n - 1$ comes from, and it is the usual trap.
 
 ::::example{#ex-fdm level="easy" title="Five channels" depth="quick"}
 Five channels of 100 kHz share a line, with guard bands of 10 kHz between them. Which bandwidth is needed at least?
@@ -114,12 +166,19 @@ How many channels of 30 kHz with guards of 5 kHz between them fit into 1 MHz?
 
 ## By time: synchronous TDM
 
-Now each signal gets the whole line, but only for a moment, again and again. One round is a **frame**.
+**Picture it:** a teacher goes from desk to desk in a class of ten and takes one page from each pupil. Each pupil writes a page in ten minutes. So the teacher must do ten desks in the same
+ten minutes: one minute for each.
+
+- Each signal gets the whole line, but only for a moment, again and again.
+- One round is a **frame**, with one slot for each source.
+- The line must be as fast as all sources together:
 
 :::machine{#fig-tdm spec="cn-15-tdm" depth="quick"}
 :::
 
 **Rule:** the line needs $n \times r$ for $n$ sources of rate $r$.
+
+While one source produces one slot of data, the line must carry a slot from **every** source. So bits on the line are $n$ times as short.
 
 Slots are fixed. A silent source wastes its own, and **statistical** TDM gives it to others, at the price of an address in each slot.
 
@@ -204,12 +263,18 @@ Sources of 100, 200 and 300 kbps share a line. Slots have 8 bits. How are the sl
 
 ## A frame with its framing bits: T1
 
-The receiver must know where a frame begins, so frames carry extra bits.
+**Picture it:** you come late to a round of people who speak one after another, without names. Whose turn is it? You cannot say, until somebody claps at the start of each round.
+
+- The receiver of a TDM line has the same trouble. It sees one endless row of bits.
+- So each frame carries extra bits, a pattern that marks its beginning.
+- They say nothing for the user, but they need time on the line:
 
 :::machine{#fig-t1 spec="cn-15-t1" depth="quick"}
 :::
 
 **Rule:** $R = (n b + f) \times F$ for $n$ slots of $b$ bits, $f$ framing bits and $F$ frames in a second.
+
+First count all bits of one frame, then multiply by the frames in a second. The framing bits are inside the bracket, because they come in **every** frame.
 
 ::::example{#ex-t1 level="medium" title="The rate of T1" depth="quick"}
 24 voices, 8 bits in a slot, one framing bit, 8000 frames a second. Which rate?

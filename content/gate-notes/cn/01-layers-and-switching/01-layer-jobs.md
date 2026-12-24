@@ -14,18 +14,88 @@ sources:
   - "Nexora's own text, examples and figures. Every answer is checked by _checks/cn/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cn/layering); every key derived again in _checks/cn/ch01_pyqs.py."
   - "Facts checked against RFC 1122, Kurose and Ross, Computer Networking, chapter 1, and Tanenbaum and Wetherall, Computer Networks, chapter 1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A page comes to you over wires, light and radio, through machines that nobody planned together. It works because the job
-is cut into **layers**. After this lesson you can take any job, protocol or device and name its layer.
+You tap a photo, and a second later it is on your screen. It lay on a computer in another city, and it came over wires, light and radio, through
+machines that nobody planned together. How can that work at all?
+
+This lesson opens the whole subject: why networks exist, what they are made of, and why the work is cut into **layers**.
 
 Scope: **GATE 2027** (principles of layering).
 
+:::why{#why}
+- **The problem:** A computer alone knows only what is on its own disk. Your bank account, your exam result and your friend’s photo are on machines in other cities.
+- **The obvious way:** Pull a cable to every machine you need, or carry a disk there.
+- **Where it hurts:** The disk takes a day, and the answer another day. And 1000 machines with a cable for every pair need 499,500 cables.
+- **The idea:** One network for all. Every machine has one cable to a box nearby, the boxes pass data on, and everybody follows the same rules.
+:::
+
+:::terms{#terms}
+- **Host:** A machine at the edge of the network that runs programs: laptop, phone, server.
+- **Link:** One cable or one radio connection between two neighbours.
+- **Switch and router:** The boxes in between. A switch joins the machines of one building, a router joins networks.
+- **Packet:** A piece of data with an address on it.
+- **Protocol:** The rules for one conversation: who says what, in which form, and what the answer is.
+- **Process:** A running program. A host runs many at the same time.
+- **Port:** The number that says which process on a host is meant.
+- **Layer:** One part of the whole job, with its own protocols.
+:::
+
+## A world without networks
+
+Four friends want to share photos. The simplest idea is a cable for every pair.
+
+:::machine{#fig-cables spec="cn-01-story-cables" depth="quick"}
+:::
+
+- The number of cables grows much faster than the number of houses: $n(n-1)/2$ for $n$ of them.
+- One box in the middle cuts it down to one cable for each house.
+- But a **shared** box must be told whom a photo is for. From here on the cables are the easy part, and the rules are the hard one.
+
+## What a network is made of
+
+Join many such boxes, and you have the Internet. Watch one photo come through it:
+
+:::machine{#fig-photo spec="cn-01-story-photo" depth="quick"}
+:::
+
+- **Hosts** at the edge want something or have something.
+- **Links** carry bits from one neighbour to the next. They know nothing else.
+- **Switches and routers** choose the next step for each packet.
+- **Protocols** make machines of different makers understand each other.
+
+## One big program, or small jobs?
+
+Somebody has to write the software for all this. Build it yourself. Each idea fails, and its failure gives the next part.
+
+1. **One program does everything**, from the photo down to the voltage. *Fails:* you change from cable to Wi-Fi, and every program in the world must be written again.
+2. **Give the signals to a part of their own.** It puts bits on a cable, on glass or on radio. *Fails:* noise breaks bits, and several machines hear them.
+3. **Add a part that brings data safely to the next machine.** *Fails:* the server is not the next machine. It is many links away.
+4. **Add a part that finds the way**, router by router. *Fails:* the host has the packet, but the browser, the mail program and a game all run there.
+5. **Add a part that finds the right program**, and can ask again for what got lost. Now the programs themselves only have to agree on what they say.
+
+Five parts stand there now. These are the five **layers**. The post has worked like this for a long time:
+
+:::machine{#fig-letter spec="cn-01-story-letter" depth="quick"}
+:::
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+You write to Asha. The post office plans the way. The driver takes a bag along one road. Everybody does one job and trusts the one below.
+
+That is why a plane can replace a train without a word to you.
+:::
+
+:::world{#world}
+- **Change the lowest part:** Load a page over Wi-Fi, then over a cable. The browser is the same program, and it does not notice.
+- **See the third part:** Type `tracert example.com` on Windows, or `traceroute example.com` on Linux and Mac. Each line is one router on the way.
+- **See your own numbers:** `ipconfig /all` (Windows) or `ip addr` (Linux) shows an address for the link and one for the network.
+- **See the top part:** Press F12 in the browser and open “Network”. Every line is one request of the application layer.
+:::
+
 ## One question for each layer
 
-Each layer answers **one question**. It uses the layer under it and does not know how that one works. So Wi-Fi can replace a
-cable, and the web page never notices.
+Now the five parts get their names. Each layer answers **one question**. It uses the layer under it and does not know how that one works.
 
 :::machine{#fig-jobs spec="cn-01-jobs" depth="quick"}
 :::
@@ -33,15 +103,32 @@ cable, and the web page never notices.
 The lower a layer, the shorter its reach. Physical and data link end at the next machine. Network reaches the far host.
 Transport reaches one process on that host.
 
+## The order of this course
+
+The chapters climb this ladder from the bottom, and each one begins with what the one before could not do.
+
+1. **The ground:** layers, wrapping and delay (this chapter), then how a bit becomes a signal: the physical layer.
+2. **One link:** find broken frames, repeat them, share one channel, and build a whole LAN with Ethernet and switches.
+3. **The whole world:** addresses, the packet that carries them, and how routers find the way.
+4. **Two programs:** TCP and UDP bring data to the right process, and slow down when the network is full.
+5. **What programs say:** names, web and mail, and how to keep all of it secret.
+6. **Everything together:** one click followed through every layer.
+
 ## Which layer does this job?
 
-Do not learn the list by heart. Ask: **between whom** is this job done?
+**Picture it:** a friend calls: “The page does not load.” The cable may be out, the Wi-Fi may break frames, a router may be down, or
+the web server may be wrong. The first question is always **which part** has failed.
+
+- Each part works over its own distance: one wire, one neighbour, the far host, one program.
+- So do not learn a list by heart. Ask: **between whom** is this job done?
 
 :::machine{#fig-between spec="cn-01-between" depth="quick"}
 :::
 
 **Rule:** two ends of a wire: physical. Two neighbours: data link. Two hosts: network. Two processes: transport. What the
 programs mean: application.
+
+Read it as a reach that grows. The lowest layer sees one piece of wire. Each layer above sees further, up to two programs that do not know how far apart they are.
 
 ::::example{#ex-job level="easy" title="Three jobs" depth="quick"}
 Name the layer: (1) choosing the next router, (2) dropping a frame whose check is wrong, (3) giving data to the right program.
@@ -141,13 +228,19 @@ Q describes the reach of the **data link** layer. Network goes from host to host
 
 ## Put a protocol in its layer
 
-A protocol is wrapped by the layers under it. Look at **what carries it**, then at its job.
+**Picture it:** you look at the traffic of your own laptop with a program such as Wireshark. Names rush past: DNS, TCP, ARP, ICMP. Each of them is one conversation, and
+each one lives in one layer. Where does a name belong?
+
+- A protocol is wrapped by the layers under it. So look first at **what carries it**.
+- Then look at **its job**. If the two disagree, the job decides.
 
 :::machine{#fig-rack spec="cn-01-rack" depth="quick"}
 :::
 
 **Rule:** talks to a program: application. Has ports: transport. Has host addresses or finds ways: network. Makes frames:
 data link.
+
+The first question that gets a “yes” from the top is the answer. ICMP shows why ports matter: it rides in IP like TCP, but it cannot reach a program.
 
 ::::example{#ex-rack level="medium" title="DNS, ICMP and PPP" depth="quick"}
 Put DNS, ICMP and PPP in their layers.
@@ -238,12 +331,17 @@ S-1 strikes B and D.
 
 ## Seven layers or five?
 
-OSI is a model with seven layers. The Internet runs with five (some books join the lowest two and say four).
+**Picture it:** a shop sells a “layer 3 switch”, and a company looks for somebody for its “layer 7 firewall”. These numbers come from an old plan.
+
+- In the 1970s each maker had a network of its own, and they could not talk to each other. The standards body ISO drew a common model for all, with **seven** layers: OSI.
+- The Internet was already running, with **five** (some books join the lowest two and say four). It won, and the numbers of OSI stayed in our language.
 
 :::machine{#fig-osi spec="cn-01-osi" depth="quick"}
 :::
 
 **Rule:** count from the wire: 1 physical, 2 data link, 3 network, 4 transport, 5 session, 6 presentation, 7 application.
+
+The number of a device says how deep it looks into the data. Layers 5 and 6 have no box of their own in the Internet: the program does their work.
 
 ::::example{#ex-osi level="easy" title="Devices with a number" depth="quick"}
 What does a layer 2 switch read, and a layer 3 switch?

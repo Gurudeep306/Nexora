@@ -17,14 +17,59 @@ sources:
 updated: "2026-12-23"
 ---
 
-The wire gives the receiver one endless row of bits. A **frame** is the piece that belongs together, and the receiver must
-find both of its ends. The trick of this lesson is to mark the ends with a pattern that the data can never show. It is
-GATE support: bit stuffing was asked in 2004 and 2014.
+MEETMEATTENBRINGFOOD. You can read this, because you know the words. A receiver knows none. It gets one endless row of bits in which a photo, a mail and a
+web page follow each other. Where does one end and the next begin?
+
+:::why{#why}
+- **The problem:** The wire delivers bits without gaps. The receiver must cut the row at the right places, or everything it reads is nonsense.
+- **The obvious way:** Say the length first: “the next 500 bytes belong together”.
+- **Where it hurts:** One flipped bit makes 244 out of 500. The receiver cuts too early, takes data for the next length, and never finds the right place again.
+- **The idea:** Mark both ends with a pattern, and change the data a little, so that the pattern can never appear inside it.
+:::
+
+:::terms{#terms}
+- **Frame:** The piece of the row that belongs together.
+- **Flag:** The pattern that marks both ends of a frame.
+- **Stuffing:** The sender puts extra bits or bytes into the data so that it never looks like a flag. The receiver takes them out.
+- **Escape byte (ESC):** A byte that says: take the next byte as data, whatever it looks like.
+:::
+
+## Three messages in one row
+
+:::machine{#fig-row spec="cn-02-story-row" depth="quick"}
+:::
+
+- A length works only while no length is ever damaged.
+- A mark works after any damage: wait for the next one, and you are back in step.
+- A mark needs one promise: it never appears in the data.
+
+## How to keep that promise
+
+1. **Leave a pause between frames.** *Fails:* on a line that sends bits without rest there is no pause to see.
+2. **Send the length first.** *Fails:* one damaged length loses all frames behind it.
+3. **Mark the ends with a flag.** *Fails:* a photo can hold any row of bits, the flag too.
+4. **Forbid the flag in the data.** *Fails:* the photo cannot be sent any more.
+5. **Break it up.** The sender adds something wherever the data starts to look like a flag, and the receiver removes it. That is **stuffing**: bits on a bit line, bytes on a byte line.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A quote inside a quote. In a program you write `"He said \"hi\""`. The backslash says: this sign belongs to the text and does not end it. The computer reads it and leaves it out.
+:::
+
+:::world{#world}
+- **USB:** After six 1s in a row the sender puts in a 0. It also makes sure that the level changes in time.
+- **Cars:** The CAN bus between brakes, engine and display puts in an opposite bit after five equal ones.
+- **PPP:** Links from home routers to the provider have used it for decades. It stuffs bytes.
+- **Ethernet does without:** It starts each frame with a fixed pattern and leaves a short silence after it.
+:::
+
+GATE asked for bit stuffing in 2004 and 2014. It is also a nice exercise in thinking as the receiver.
 
 ## Bit stuffing
 
-The pattern `01111110` is the **flag**. It stands at both ends of a frame. It has six 1s in a row, so data without six 1s in a
-row can never look like it. After every five 1s the sender puts in a 0.
+**Picture it:** the flag is `01111110`, with six 1s in a row. If the data never shows six 1s in a row, it can never look like the flag.
+
+- So the sender counts 1s. After every **five** 1s it puts in a 0, and a sixth can never follow directly.
+- It does this whatever comes next. The receiver cannot ask, so the rule must be the same every time.
 
 :::machine{#fig-stuff spec="cn-02-stuff" depth="quick"}
 :::
@@ -38,6 +83,8 @@ The receiver counts too. After five 1s it takes the next 0 out, without asking w
 A flag with $k$ ones in a row: after every $k - 1$ ones of the data comes a 0, and the count starts again. $n$ data bits grow by at most
 $\lfloor n/(k-1) \rfloor$ bits. Waiting to see whether the next bit is a 1 is the usual mistake.
 :::
+
+In words: one place before the flag would be complete, break the row. For the flag `01111110` that means at most one bit more for every five.
 
 ::::example{#ex-stuff level="medium" title="Even before a 0" depth="quick"}
 Stuff `0111110111110` for the flag `01111110`.
@@ -184,7 +231,9 @@ $12000/5 = 2400$
 
 ## Byte stuffing and byte count
 
-Some links work with whole bytes. The simplest frame says its own length. But one damaged length cuts every later frame in the wrong place:
+**Picture it:** a link that works with whole bytes, as programs do. Counting single 1s would be slow and would shift all bytes behind it.
+
+Look at the simplest frame once more, the one that says its own length. One damaged length cuts every later frame in the wrong place:
 
 :::machine{#fig-lengths spec="cn-02-lengths" depth="quick"}
 :::
@@ -317,8 +366,11 @@ $1024 \times 2/256 = 8$
 
 ## The two classic links: HDLC and PPP
 
-Both use the flag `01111110`, `7E` in hexadecimal. HDLC works on bits and can repeat lost frames. PPP, for home
-routers, works on bytes and names what it carries.
+**Picture it:** two companies in the same city rent a line between their offices. That is a job for HDLC. You connect one router at home to your provider. That is a job for PPP.
+
+- Both use the flag `01111110`, `7E` in hexadecimal.
+- HDLC works on bits, numbers its frames and can repeat lost ones.
+- PPP works on bytes and names what it carries. It repeats nothing and leaves that to TCP.
 
 :::machine{#fig-links spec="cn-02-links" depth="quick"}
 :::

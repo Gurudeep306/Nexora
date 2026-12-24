@@ -1,0 +1,419 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A label grows, one trouble at a time",
+  "hint": "Say what is missing before you go on.",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Router 1",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "q",
+        "part": "router",
+        "name": "Router 2",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "s",
+        "part": "server",
+        "name": "Server",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "q"
+      },
+      {
+        "a": "q",
+        "b": "s"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Only the target",
+        "why": "The laptop writes one address in front of the data. The routers need nothing more, and the packet arrives.",
+        "tones": {
+          "s": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "s",
+            "name": "to Server",
+            "tone": "seen",
+            "via": [
+              "a",
+              "r",
+              "q"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "The server wants to answer",
+        "why": "To whom? The packet does not say where it came from. So the sender must write its own address too.",
+        "tones": {
+          "s": "bad"
+        },
+        "notes": {
+          "s": "answer whom?"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-From",
+                "cells": [
+                  "From",
+                  "the server"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Who gets what is inside?",
+        "why": "On the server both TCP and UDP are waiting. The bytes alone do not tell for which one they are. A small number says it.",
+        "tones": {
+          "s": "now"
+        },
+        "notes": {
+          "s": "TCP or UDP?"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-From",
+                "cells": [
+                  "From",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Protocol",
+                "cells": [
+                  "Protocol",
+                  "the server"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Two routers point at each other",
+        "why": "Router 1 believes the way leads over Router 2, and Router 2 believes the opposite. The packet runs between them for ever. A counter that falls at each router ends this.",
+        "tones": {
+          "r": "bad",
+          "q": "bad"
+        },
+        "notes": {
+          "s": "",
+          "r": "to 2!",
+          "q": "to 1!"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "r",
+              "q",
+              0.5
+            ],
+            "name": "no end",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-From",
+                "cells": [
+                  "From",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Protocol",
+                "cells": [
+                  "Protocol",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Time to live",
+                "cells": [
+                  "Time to live",
+                  "the routers"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Noise turns one bit",
+        "why": "198.51.100.80 becomes 198.51.100.81. The packet would go to a stranger. A check number over the label shows the damage, and the router throws the packet away.",
+        "tones": {
+          "r": "now"
+        },
+        "notes": {
+          "r": "label broken",
+          "q": ""
+        },
+        "packets": [
+          {
+            "id": "n",
+            "at": "r",
+            "name": "to ….81",
+            "tone": "bad",
+            "via": [
+              "a"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-From",
+                "cells": [
+                  "From",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Protocol",
+                "cells": [
+                  "Protocol",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Time to live",
+                "cells": [
+                  "Time to live",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-Checksum",
+                "cells": [
+                  "Checksum",
+                  "everybody"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Too long for the next link",
+        "why": "The router cuts the packet. The server must put it together again: which pieces belong to one packet, and in which order? Three more entries say so.",
+        "tones": {
+          "q": "now"
+        },
+        "notes": {
+          "r": ""
+        },
+        "packets": [
+          {
+            "id": "c1",
+            "at": [
+              "r",
+              "q",
+              0.5
+            ],
+            "name": "piece 1",
+            "tone": "seen"
+          },
+          {
+            "id": "c2",
+            "at": [
+              "q",
+              "s",
+              0.3
+            ],
+            "name": "piece 2",
+            "tone": "seen"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "On the label",
+              "Who needs it"
+            ],
+            "rows": [
+              {
+                "id": "r-To",
+                "cells": [
+                  "To",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-From",
+                "cells": [
+                  "From",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Protocol",
+                "cells": [
+                  "Protocol",
+                  "the server"
+                ]
+              },
+              {
+                "id": "r-Time to live",
+                "cells": [
+                  "Time to live",
+                  "the routers"
+                ]
+              },
+              {
+                "id": "r-Checksum",
+                "cells": [
+                  "Checksum",
+                  "everybody"
+                ]
+              },
+              {
+                "id": "r-Number, offset, length",
+                "cells": [
+                  "Number, offset, length",
+                  "the server"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The label",
+            "beside": true
+          }
+        ],
+        "result": "this label is the IP header: 20 bytes"
+      }
+    ]
+  }
+}

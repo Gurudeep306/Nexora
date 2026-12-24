@@ -18,14 +18,62 @@ sources:
 updated: "2026-12-23"
 ---
 
-Parity looks at how many 1s there are. Noise often damages a whole group of neighbouring bits, a **burst**, and that can keep the count even.
-A CRC divides the message by a fixed number and sends the remainder along. A burst almost always spoils the division. GATE asked for a
-CRC in 2017, 2021 and 2026.
+Someone switches on a motor beside a network cable. A spark lasts a millionth of a second. On a line of 100 Mbps that is long enough to hit 100 bits in a row. How does the receiver notice
+such a hole in the middle of a frame?
+
+:::why{#why}
+- **The problem:** Noise often damages a whole group of neighbouring bits, a **burst**. Hamming's code repairs a single bit and is lost here.
+- **The obvious way:** Add a parity bit to the frame, and refuse frames with an odd number of 1s.
+- **Where it hurts:** A burst flips many bits at random. About half of the time the count is even again, and every second damaged frame passes.
+- **The idea:** Read the frame as one long number. Send it so that an agreed number divides it. After a burst the division almost never comes out even.
+:::
+
+:::terms{#terms}
+- **Burst:** The stretch from the first wrong bit to the last. Bits between them may be right.
+- **Generator $G$:** The agreed number, written as bits. $x^3 + x + 1$ is `1011`: a 1 for each power that is there.
+- **Degree $r$:** The highest power in $G$. It is one less than its number of bits.
+- **XOR ($\oplus$):** Two equal bits give 0, two different ones give 1.
+- **CRC:** The remainder of the division, $r$ bits long. It goes behind the message.
+:::
+
+## A number that must divide by 7
+
+:::machine{#fig-seven spec="cn-02-story-seven" depth="quick"}
+:::
+
+- The check digit makes the whole number divide by 7.
+- The receiver needs no copy. It only divides and looks whether 0 is left.
+- Damage passes only if it changes the number by a multiple of 7. A larger agreed number makes that rarer.
+
+## From a check digit to a CRC
+
+1. **One parity bit.** *Fails:* half of the bursts pass.
+2. **Make the frame divisible by an agreed number.** *Fails:* a frame has 12,000 bits. Ordinary division carries and borrows across the whole number, and that is slow.
+3. **Divide without carrying.** Each bit is taken for itself: subtracting is XOR. Now a few gates can divide while the bits run past, at the full speed of the line.
+4. **Put the remainder behind the message.** Then the whole frame divides by $G$, and the receiver looks for 0.
+
+That is the **cyclic redundancy check**, CRC. It finds errors and repairs none. The frame is thrown away and [sent again](lesson:stop-and-wait).
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A key and a lock. The sender files the end of the key until it fits the lock $G$. The receiver tries the lock. A bent key does not fit, wherever it was bent, except by a rare accident.
+:::
+
+:::world{#world}
+- **Ethernet and Wi-Fi:** Every frame ends with a CRC of 32 bits.
+- **ZIP files:** Each file inside has a CRC. “CRC error” while unpacking means that the data was damaged.
+- **PNG pictures:** Each part of the file carries its own CRC.
+- **Not against a thief:** Whoever changes the data on purpose can work out a new CRC. For that you need the methods of the security chapter.
+:::
+
+GATE asked for a CRC in 2017, 2021 and 2026. First the division by hand, then the question which errors it finds.
 
 ## Compute the CRC bits
 
-Write the generator $G$ as bits: $x^3 + x + 1$ is `1011`. Its **degree** $r = 3$ is one less than its number of bits. Put $r$ zeros behind the message and
-divide by $G$. Subtraction is XOR here: no borrow, no carry.
+**Picture it:** you are the sender. The message is `1101`, the lock is `1011`. You look for the three bits that must go behind.
+
+- $G$ has degree 3, so make room: put $r = 3$ zeros behind the message.
+- Divide by $G$ as at school. Where the first bit is 1, take $G$ away. Where it is 0, move on.
+- Taking away is XOR here: no borrow, no carry. What is left at the end is the check.
 
 :::machine{#fig-divide spec="cn-02-divide" depth="quick"}
 :::
@@ -37,6 +85,8 @@ $$x^r M \oplus R = Q \cdot G$$
 
 $R$ always has $r$ bits, leading zeros included. The receiver divides the whole frame by $G$ and accepts only remainder 0.
 :::
+
+In words: message, then remainder, and the whole divides by $G$. Forgetting a leading zero of $R$ shifts the frame, and nothing fits any more.
 
 ::::example{#ex-divide level="medium" title="Divide 1101 by 1011" depth="quick"}
 $M$ = `1101`, $G = x^3 + x + 1$. What is transmitted?
@@ -200,9 +250,10 @@ groups of three from the end
 
 ## Which errors does it catch?
 
-Write the wrong bits as a word $E$: a 1 where a bit has flipped. The sent frame leaves no remainder, so all that counts is $E$:
+**Picture it:** you choose the lock for a million computers. Which kinds of damage can never pass, and which can, by accident?
 
-**Rule:** an error slips through exactly when $G$ divides $E$.
+- Write the wrong bits as a word $E$: a 1 where a bit has flipped.
+- What arrives is the sent frame $\oplus\ E$. The sent frame leaves no remainder, so all that counts is $E$:
 
 :::machine{#fig-catches spec="cn-02-catches" depth="quick"}
 :::
@@ -217,6 +268,8 @@ Write the wrong bits as a word $E$: a 1 where a bit has flipped. The sent frame 
 :::note{#rule-burst title="Rule: longer bursts" depth="quick"}
 $$\text{missed: } \frac{1}{2^{r-1}} \text{ of the bursts of } r + 1 \text{ bits,} \quad \frac{1}{2^{r}} \text{ of longer ones}$$
 :::
+
+In words: each extra bit in the check halves what is missed. With 32 bits a long burst passes once in about four thousand million times.
 
 ::::example{#ex-sixteen level="medium" title="A CRC with 16 bits" depth="quick"}
 $G$ has degree 16 and ends in 1. Which bursts are always caught, and which share of the 17-bit bursts is missed?

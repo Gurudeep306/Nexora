@@ -36,6 +36,9 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .lbi-strong { color: var(--text); font-weight: var(--w-label); }
 :root[data-ui='ink'] :is(.rf-prose, body) .lbi-quiet { color: var(--text-2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .lbi-o { color: var(--text); white-space: nowrap; font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] :is(.rf-prose, body) .lbi-steps-head { margin: var(--s5) 0 var(--s3); color: var(--text); font: var(--w-title, 600) var(--t-read) / var(--lh-sm) var(--font-ui); }
+/* The steps carry their own number tile, so the list's numbers stay off. */
+:root[data-ui='ink'] .rf-prose ol.nx-steps { list-style: none; padding-inline-start: 0; }
 :root[data-ui='ink'] :is(.rf-prose, body) .lbi-step-title { margin: 0 0 var(--s1); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); }
 
 /* ── A practice list inside a lesson: hairline rows ─────────────────────── */

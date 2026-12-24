@@ -1,4 +1,5 @@
 {
   "title": "Application layer",
-  "summary": "DNS, HTTP, email and FTP, message by message."
+  "summary": "DNS, HTTP, email and FTP, message by message.",
+  "flow": true
 }

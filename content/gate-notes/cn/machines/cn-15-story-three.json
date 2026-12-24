@@ -1,0 +1,261 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Three talks on one line",
+  "hint": "How does box 2 know which voice is for whom?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "person",
+        "name": "Ravi",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "person",
+        "name": "Meena",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "x",
+        "part": "switch",
+        "name": "Box 1",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "y",
+        "part": "switch",
+        "name": "Box 2",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "d",
+        "part": "person",
+        "name": "Dev",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "e",
+        "part": "person",
+        "name": "Esha",
+        "at": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "f",
+        "part": "person",
+        "name": "Farid",
+        "at": [
+          3,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "x"
+      },
+      {
+        "a": "b",
+        "b": "x"
+      },
+      {
+        "a": "c",
+        "b": "x"
+      },
+      {
+        "a": "x",
+        "b": "y"
+      },
+      {
+        "a": "y",
+        "b": "d"
+      },
+      {
+        "a": "y",
+        "b": "e"
+      },
+      {
+        "a": "y",
+        "b": "f"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Three talks, one line between the boxes",
+        "why": "Asha talks to Dev, Ravi to Esha, Meena to Farid. Nobody wants to pay for three lines.",
+        "notes": {
+          "a": "to Dev",
+          "b": "to Esha",
+          "c": "to Farid"
+        }
+      },
+      {
+        "title": "All at once: a mix",
+        "why": "Three voices on one wire add up to one noise. Box 2 cannot take it apart.",
+        "notes": {
+          "y": "?"
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": [
+              "x",
+              "y",
+              0.5
+            ],
+            "name": "A+B+C",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Give each voice its own pitch range",
+        "why": "Box 1 lifts the voices to different ranges, like three radio stations. They travel at the same time and do not mix.",
+        "notes": {
+          "y": "",
+          "x": "sorts by pitch"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "a",
+              "x",
+              0.6
+            ],
+            "name": "low"
+          },
+          {
+            "id": "q",
+            "at": [
+              "b",
+              "x",
+              0.6
+            ],
+            "name": "mid",
+            "tone": "now"
+          },
+          {
+            "id": "r",
+            "at": [
+              "c",
+              "x",
+              0.6
+            ],
+            "name": "high"
+          }
+        ],
+        "result": "divided by frequency"
+      },
+      {
+        "title": "Or give each voice its own moment",
+        "why": "A piece of Asha, a piece of Ravi, a piece of Meena, and again from the start. The pieces are so short that nobody hears the gaps.",
+        "notes": {
+          "x": "takes turns"
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": [
+              "x",
+              "y",
+              0.5
+            ],
+            "name": "A B C",
+            "tone": "now"
+          }
+        ],
+        "result": "divided by time"
+      },
+      {
+        "title": "Box 2 counts along",
+        "why": "The first piece goes to Dev, the second to Esha, the third to Farid. The place in the round says for whom it is.",
+        "notes": {
+          "y": "counts 1 2 3",
+          "x": ""
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "y",
+              "d",
+              0.6
+            ],
+            "name": "A"
+          },
+          {
+            "id": "q",
+            "at": [
+              "y",
+              "e",
+              0.6
+            ],
+            "name": "B",
+            "tone": "now"
+          },
+          {
+            "id": "r",
+            "at": [
+              "y",
+              "f",
+              0.6
+            ],
+            "name": "C"
+          }
+        ]
+      },
+      {
+        "title": "When Ravi is silent",
+        "why": "His place goes round empty. If it were left out, box 2 would give Meena’s piece to Esha.",
+        "notes": {
+          "b": "silent",
+          "y": ""
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": [
+              "x",
+              "y",
+              0.5
+            ],
+            "name": "A _ C",
+            "tone": "now"
+          }
+        ],
+        "result": "fixed places are simple, and waste some"
+      }
+    ]
+  }
+}

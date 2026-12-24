@@ -16,21 +16,71 @@ sources:
 updated: "2026-12-24"
 ---
 
-A channel has a width in hertz. How many bits can pass in a second? Two limits answer it: one knows only the width, the
-other knows the noise as well.
+In a quiet library a whisper is understood. At a wedding, beside the loudspeaker, you shout one word at a time. The room has not become smaller. What decides how much can be said?
+
+You know that a wire [lets only some frequencies pass](lesson:signals-and-bandwidth), and that noise joins in. Now both become one number: the highest rate a channel can ever have.
 
 Scope: **GATE support**. The syllabus names no signals, but the data link, delay and Ethernet questions stand on them.
 
+:::why{#why}
+- **The problem:** A telephone line lets about 3000 Hz pass. You want to build the fastest modem for it. When can you stop trying?
+- **The obvious way:** The line cannot change faster, so put more bits into each symbol: 4 levels, 16, 64, a million.
+- **Where it hurts:** The levels move closer together. As soon as noise is larger than the gap, one level is read as its neighbour, and the new bits are wrong.
+- **The idea:** Count both. The bandwidth says how many symbols fit into a second, the noise says how many levels can be told apart.
+:::
+
+:::terms{#terms}
+- **Channel:** The way from sender to receiver, with its bandwidth and its noise.
+- **Level:** One of the values a symbol may have.
+- **Signal-to-noise ratio $S/N$:** How many times stronger the signal is than the noise.
+- **Decibel (dB):** Another way to write a ratio: 10 dB is 10 times, 20 dB is 100 times, 30 dB is 1000 times.
+- **Capacity $C$:** The highest bit rate that is possible without errors.
+- **$\log_2 M$:** How many bits one of $M$ possibilities can say: $\log_2 8 = 3$.
+:::
+
+## Signs across a field
+
+Forget cables for a moment. You have only your arm.
+
+:::machine{#fig-arm spec="cn-15-story-arm" depth="quick"}
+:::
+
+- How **often** you can change is the bandwidth.
+- How many heights can be **told apart** is a matter of the fog, the noise.
+- A better eye or a cleverer code does not lift the fog.
+
+## Three tries to go faster
+
+1. **More symbols in a second.** *Fails:* the wire follows only up to its bandwidth. Two symbols for each hertz is the end.
+2. **More levels in each symbol.** *Fails:* the gaps get smaller than the noise.
+3. **A stronger signal**, so that the gaps grow. This helps, but slowly: for **one** more bit in each symbol the signal must be about four times as strong.
+
+So there are two limits. **Nyquist** found the one without noise in 1928, and **Shannon** the one with noise in 1948.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Bandwidth is how fast you can wave. Noise is the fog. Capacity is what still gets across, and no trick gets more across.
+:::
+
+:::world{#world}
+- **Walk away from the Wi-Fi router:** The rate shown by your laptop falls in steps. With each step it uses fewer levels, because the noise has come closer to the signal.
+- **Old telephone modems:** They ended at 33.6 kbps on an ordinary line, close to what Shannon allows for its bandwidth and noise.
+- **Fibre:** It has thousands of times more bandwidth than copper. That is the simple reason why it is faster.
+:::
+
 ## No noise: Nyquist
 
-A channel of $B$ hertz carries nothing that turns faster than $B$ times a second. How often must you look to see all of it?
+**Picture it:** you watch a swing. To know how it moves, you must see it at least twice in each turn: once in front and once behind. Look more often, and you learn nothing new.
+
+- A channel of $B$ hertz carries nothing that turns faster than $B$ times a second.
+- So two looks for each turn of its fastest wave show everything that is in it.
+- More symbols than that would only repeat what is known:
 
 :::machine{#fig-nyquist spec="cn-15-nyquist" depth="quick"}
 :::
 
 **Rule:** $C = 2B \log_2 M$.
 
-Two symbols fit into each turn of the fastest wave, and each symbol holds $\log_2 M$ bits.
+In words: twice the bandwidth is the number of symbols in a second, and each symbol holds $\log_2 M$ bits. Without noise you may take as many levels as you like, so there is no end.
 
 ::::example{#ex-nyq level="easy" title="A telephone line without noise" depth="quick"}
 3 kHz, 4 levels, no noise. What is the highest bit rate?
@@ -109,14 +159,20 @@ A noiseless channel must carry 56 kbps with 128 levels. How much bandwidth does 
 
 ## Noise: Shannon
 
-Without noise you could take a million levels. Noise ends that: two levels closer than the noise cannot be told apart.
+**Picture it:** a ruler has a mark at every millimetre, but your hand shakes by a centimetre. The fine marks are of no use to you. Only marks that stand farther apart than the
+shaking can be hit for sure.
+
+- The marks are the levels, and the shaking is the noise.
+- Two levels closer than the noise cannot be told apart.
+- So the ratio of signal to noise decides how many levels make sense:
 
 :::machine{#fig-shannon spec="cn-15-shannon" depth="quick"}
 :::
 
 **Rule:** $C = B \log_2 (1 + S/N)$, with $S/N$ as a plain ratio.
 
-No number of levels appears in it. No sender, however clever, passes this limit.
+Read it as “hertz times bits for each hertz”. Twice the bandwidth doubles C. Twice the signal adds only about one bit for each hertz. No number of levels appears, and no
+sender, however clever, passes this limit.
 
 ::::example{#ex-sha level="medium" title="The same line with noise" depth="quick"}
 3 kHz and a signal-to-noise ratio of 30 dB. What is the limit?
@@ -210,12 +266,19 @@ $10 \log_{10} 15$ = 11.8.
 
 ## Both at once: how many levels are worth it?
 
-Nyquist grows with the levels, Shannon does not. They cross, and beyond the crossing more levels bring only errors.
+**Picture it:** a road has a speed limit, and your car has a top speed. You drive at the smaller of the two. A faster car does not help where the sign decides, and a new sign does not
+help an old car.
+
+- Nyquist is what your levels can do. It grows with them.
+- Shannon is what the noise allows. It does not care about levels.
+- They cross, and beyond the crossing more levels bring only errors:
 
 :::machine{#fig-limits spec="cn-15-limits" depth="quick"}
 :::
 
 **Rule:** the rate is at most $\min\big(2B \log_2 M,\ B \log_2 (1 + S/N)\big)$.
+
+Compute both, and take the smaller one. If Nyquist is smaller, more levels help. If Shannon is smaller, only more bandwidth or a better signal helps.
 
 ::::example{#ex-both level="gate" title="Choose the levels" depth="quick"}
 1 MHz with 27 dB. What is the limit, and how many levels should be used?

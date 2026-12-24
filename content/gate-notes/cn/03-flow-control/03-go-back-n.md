@@ -17,13 +17,62 @@ sources:
 updated: "2026-12-23"
 ---
 
-With many frames on the way, a loss leaves a gap. What should the receiver do with the frames behind it? **Go-Back-N** has the simplest
-answer: throw them away. The receiver takes only the next frame in order. The sender goes back to the lost one and sends everything from
-there again. GATE asks how many sendings that costs, and how large the window may be.
+Your film now comes with seven frames on the way at once, thanks to the [sliding window](lesson:sliding-window). Then noise destroys frame 3. Before the sender can know it,
+frames 4, 5 and 6 arrive, whole and too early. What should the receiver do with them?
+
+:::why{#why}
+- **The problem:** With many frames on the way, a loss leaves a gap. The frames behind the gap are good, but the data must be handed on in order.
+- **The obvious way:** Keep the early frames, and fill the gap later.
+- **Where it hurts:** The receiver needs memory for a whole window on every link, and a list of what is there and what is missing. That was too much for simple devices.
+- **The idea:** Let the receiver stay simple. It takes only the next frame in order and throws all others away. The sender, who still has its copies, goes back to the gap and sends from there again.
+:::
+
+:::terms{#terms}
+- **In order:** Frame 3 after 2, frame 4 after 3, without a gap.
+- **Timer:** A clock the sender starts for a frame. If it runs out before the ACK is there, the frame counts as lost.
+- **Cumulative ACK:** One ACK for all frames up to a point. Here ACK 5 says “everything before 5 is here, I wait for 5”.
+- **$N$:** In the name Go-Back-N it is the size of the sender's window, our $W$.
+:::
+
+## One frame is missing
+
+:::machine{#fig-gap spec="cn-03-story-gap" depth="quick"}
+:::
+
+- Handing on early frames puts a hole into the file.
+- Throwing them away costs sendings, but needs **no memory** at the receiver.
+- The sender needs no new knowledge either. Silence about 3 is enough.
+
+## Build the protocol
+
+1. **Take every frame as it comes.** *Fails:* the order breaks at the first loss.
+2. **Take only the next frame, and answer for it.** *Fails:* the sender hears nothing about 4 and 5. Were they lost, or thrown away?
+3. **Say in each ACK which frame you wait for.** Now one ACK speaks for all before it. If an ACK is lost, the next one makes up for it. *Fails:* if frame 3 itself is lost, the sender would wait for ever.
+4. **A timer for the oldest frame out.** When it runs out, everything from that frame on goes again, because the receiver has kept none of it.
+
+That is **Go-Back-N**. The receiver's window is 1. All the memory and all the work are at the sender.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A teacher dictates, and you miss a sentence. You put your pen down until you hear that sentence. The teacher notices, goes back to it, and reads on from there. What was
+read in between is read again.
+:::
+
+:::world{#world}
+- **TCP's ACK number:** It is cumulative as well. It names the next byte the receiver waits for.
+- **HDLC:** Its “reject” frame says: send everything again, from this number on.
+- **Inside your computer:** On PCI Express, the link to the graphics card, a damaged packet makes the sender play back all packets since the last good one.
+- **Not for links with many errors:** Each loss costs a whole window. For those, [Selective Repeat](lesson:selective-repeat) was made.
+:::
+
+Now count three things: what a loss costs, how fast the link runs, and how many numbers the frames need.
 
 ## What is sent again?
 
-The receiver has a window of 1. Its ACK is **cumulative**: ACK 5 says “everything before 5 is here, I wait for 5”.
+**Picture it:** you are the sender. Frames 3, 4, 5 and 6 are out when the timer of 3 runs out.
+
+- You do not know what became of 4, 5 and 6. But you know the rule of the receiver: without 3 it keeps nothing.
+- So all four go again, even those that arrived whole.
+- After that you go on with 7 as if nothing had happened.
 
 :::machine{#fig-gbn spec="cn-03-gbn" depth="quick"}
 :::
@@ -32,6 +81,8 @@ The receiver has a window of 1. Its ACK is **cumulative**: ACK 5 says “everyth
 When the timer of the oldest frame runs out, the sender sends that frame **and all it has sent after it** again. On a steady run these are
 $W$ frames. A sending counts even if the receiver throws it away.
 :::
+
+In words: the price of a loss grows with the window. That is the weak side of Go-Back-N. The large window that fills a long link also makes each loss dear.
 
 ::::example{#ex-ten-frames level="medium" title="Ten frames, one loss" depth="quick"}
 Ten frames go out with a window of 4. Only the 3rd sending is lost. How many sendings in all?
@@ -143,7 +194,10 @@ $6 + 3 + 2 = $ **11**.
 
 ## Rate with Go-Back-N
 
-Without losses Go-Back-N is any sliding window. Compare the window with the cycle:
+**Picture it:** a link over a satellite. The way up and down is very long, so a lot fits on it. A window of 7 is soon used up, and then the sender looks at the clock.
+
+- Without losses, Go-Back-N is any sliding window. The receiver's strict rule never comes into play.
+- So compare two times: how long the window lasts, and how long the cycle is.
 
 :::machine{#fig-rate spec="cn-03-rate" depth="quick"}
 :::
@@ -153,6 +207,8 @@ $$\text{rate} = \min\left(R,\ \dfrac{W \cdot L}{T_t + 2T_p}\right) \qquad\qquad 
 
 The second form gives the frame for a wanted $\eta$. Over a satellite one way is up **and** down.
 :::
+
+In words: a window's worth of bits in each cycle. If the window lasts longer than the cycle, the link itself sets the rate.
 
 ::::example{#ex-satellite level="medium" title="A window over a satellite" depth="quick"}
 100 kbps, 1000-bit frames, 250 ms from ground to ground, window 7. Which rate?
@@ -249,6 +305,8 @@ $$\eta = \dfrac{1 - p}{1 + 2ap}$$
 A good frame takes 1 frame time. Before it come on average $p/(1-p)$ losses, each of $1 + 2a$. So $\eta = 1 \div \left(1 + \frac{p\,(1+2a)}{1-p}\right)$.
 :::
 
+Try the ends. With $p = 0$ it is 1. With $a = 0$ it is $1 - p$, because then a repeat costs just one frame.
+
 ::::example{#ex-one-in-ten view="row" level="gate" title="One frame in ten is lost" adds="few losses cost much on a long link" depth="quick"}
 $a = 2$, $W \ge 5$, $p = 0.1$, timer $2T_p$. Efficiency?
 
@@ -277,7 +335,11 @@ $1 + 4 \times 0.1 = 1.4$
 
 ## Design the field
 
-May the window use all $2^k$ numbers? Lose all ACKs and see:
+**Picture it:** you design the header and want to waste no bit. With 2 bits you have the numbers 0, 1, 2, 3. So why not let four frames out?
+
+- Four frames arrive whole, and all their ACKs are lost.
+- The sender repeats frame 0. The receiver waits for the **next** frame, which also has the number 0.
+- It takes the old frame for a new one. The film shows a scene twice, and nobody notices.
 
 :::machine{#fig-largest spec="cn-03-largest" depth="quick"}
 :::
@@ -287,6 +349,8 @@ $$W \le 2^k - 1 \qquad\qquad k = \lceil \log_2 (W + 1) \rceil$$
 
 The receiver waits for one frame. Its number must not be among the $W$ old ones, so $W + 1 \le 2^k$.
 :::
+
+In words: give one number away, and the next new frame can never look like an old one. With 3 bits the window is 7, not 8.
 
 From the link to the field in five lines:
 

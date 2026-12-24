@@ -1,0 +1,139 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Spelling a name on the phone",
+  "hint": "Why can the desk repair “B?avo”, but not a wrong B?",
+  "data": {
+    "nodes": [
+      {
+        "id": "y",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "d",
+        "part": "person",
+        "name": "Booking desk",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "y",
+        "b": "d",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You say B",
+        "why": "Your seat is in row B. The line is bad.",
+        "notes": {
+          "y": "row B",
+          "d": ""
+        },
+        "packets": [
+          {
+            "id": "pB",
+            "at": [
+              "y",
+              "d",
+              0.4
+            ],
+            "name": "B",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The desk hears D",
+        "why": "The noise took a small part of the sound. B and D differ by very little.",
+        "notes": {
+          "d": "row D"
+        },
+        "packets": [
+          {
+            "id": "pB",
+            "at": [
+              "y",
+              "d",
+              0.8
+            ],
+            "name": "D",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Nobody notices",
+        "why": "D is a letter too, so nothing looks wrong. You get the wrong seat.",
+        "result": "a wrong word that is allowed stays hidden",
+        "notes": {
+          "d": "books D"
+        }
+      },
+      {
+        "title": "Now you say Bravo",
+        "why": "Pilots spell like this: Alfa, Bravo, Charlie, Delta. The words are long and sound very different.",
+        "notes": {
+          "d": ""
+        },
+        "packets": [
+          {
+            "id": "pBravo",
+            "at": [
+              "y",
+              "d",
+              0.4
+            ],
+            "name": "Bravo",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "B?avo is on no list",
+        "why": "A sound is lost again. But no letter is called B?avo, so the desk knows that something went wrong.",
+        "result": "the error is found",
+        "notes": {
+          "d": "not a word"
+        },
+        "packets": [
+          {
+            "id": "pBravo",
+            "at": [
+              "y",
+              "d",
+              0.8
+            ],
+            "name": "B?avo",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Only one word is near",
+        "why": "Bravo is one sound away. Alfa, Charlie and Delta are far away. The desk takes Bravo and is right.",
+        "result": "the error is repaired",
+        "notes": {
+          "d": "row B"
+        },
+        "packets": [
+          {
+            "id": "pBravo",
+            "at": "d",
+            "name": "Bravo",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

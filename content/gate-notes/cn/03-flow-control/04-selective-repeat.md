@@ -17,12 +17,59 @@ sources:
 updated: "2026-12-23"
 ---
 
-Go-Back-N throws good frames away. **Selective Repeat** keeps them. The receiver has a window too: a frame that comes early goes into a
-buffer, and only the missing one is sent again. The price is a buffer and more sequence numbers. GATE asks about the numbers.
+A link has room for 100 frames, and noise destroys one frame in a hundred. [Go-Back-N](lesson:go-back-n) then repeats 100 frames for each one that was
+lost. Half of the time the link carries things the receiver already had once. Can it not simply keep them?
+
+:::why{#why}
+- **The problem:** On a long or noisy link a loss happens while many good frames are on the way.
+- **The obvious way:** Go back to the lost frame and send everything from there again.
+- **Where it hurts:** 99 good frames are thrown away because of one bad one. With 1% losses and a cycle of 100 frames, only about half of the link's rate is left.
+- **The idea:** Give the receiver memory. It keeps what comes early, and only the missing frame is sent again.
+:::
+
+:::terms{#terms}
+- **Buffer:** Memory at the receiver, where early frames wait until the gap is closed.
+- **Sender's window $W_S$:** The numbers the sender may have out without an ACK.
+- **Receiver's window $W_R$:** The numbers the receiver is ready to take now. In Go-Back-N it is 1.
+- **Single ACK:** Here ACK 5 speaks for frame 5 alone and says nothing about 3.
+- **$k$ bits:** The size of the number field, so there are $2^k$ different numbers.
+:::
+
+## The same loss, with memory
+
+:::machine{#fig-keep spec="cn-03-story-keep" depth="quick"}
+:::
+
+- Without memory: one frame lost, three frames sent again.
+- With memory: one frame lost, **one** frame sent again.
+- The file sees no difference. It gets its data in order both times.
+
+## Build the protocol
+
+1. **Keep frames that come early.** *Fails:* with a cumulative ACK the receiver can only say “I wait for 3”. The sender does not learn that 4 and 5 are safe.
+2. **An ACK for each frame by itself.** *Fails:* one timer for the oldest frame no longer tells which frames to repeat.
+3. **A timer for each frame.** Only the frame whose timer runs out goes again. *Fails:* the receiver now takes several numbers, not just one. An old frame can hide among them.
+4. **Keep half of the numbers free.** Then no old number fits where a new one is expected. Why it must be half is the first question below.
+
+That is **Selective Repeat**. It pays with a buffer, more timers and more numbers, and wins the fewest possible sendings.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+You collect the parts of a series. Part 3 is missing, parts 4 and 5 are here. You put them on the shelf, leave a gap for part 3, and order only part 3. Nobody would order
+4 and 5 again.
+:::
+
+:::world{#world}
+- **TCP with SACK:** The receiver adds a note to its ACK about which later pieces it already has. The sender repeats only the holes.
+- **Wi-Fi:** One “block ACK” answers for a whole group of frames, with one bit for each. Only the missing ones go again.
+- **Big downloads:** Programs such as BitTorrent check each piece of a file by itself and fetch only a damaged piece again.
+- **Not in a live call:** A repeated piece of speech would often come too late to be played, so many calls leave the gap.
+:::
 
 ## Why half the numbers?
 
-Each frame has its own timer and its own ACK. Here the 3rd sending is lost:
+**Picture it:** you design the number field for this receiver. It takes several numbers at once, so it is easier to fool than the one of Go-Back-N.
+
+First see the normal repair. Each frame has its own timer and its own ACK, and the 3rd sending is lost:
 
 :::machine{#fig-sr spec="cn-03-sr" depth="quick"}
 :::
@@ -37,6 +84,8 @@ $$W_S + W_R \le 2^k \qquad\qquad W_S = W_R:\ \ W \le 2^{k-1}$$
 
 The old numbers of the sender and the new ones the receiver waits for must not touch. Go-Back-N is the case $W_R = 1$.
 :::
+
+In words: lay the two windows side by side on the ring of numbers. They must fit without touching. If both are equally large, each gets half of the ring.
 
 ::::example{#ex-six-numbers level="medium" title="Room for both" depth="quick"}
 Windows of 10 at the sender and 10 at the receiver. How many numbers, and how many bits?
@@ -129,6 +178,12 @@ The old frame 0 is **stored as the fifth frame**. The CRC is right and nobody no
 
 ## Bits for a given use of the link
 
+**Picture it:** you rent a long link and want to use at least 60% of it. The seller asks: how large shall the number field be?
+
+- The share you want tells you how many frames must be out in a cycle. That is the window.
+- The window tells you how many different numbers you need. For Selective Repeat it is twice the window.
+- The numbers tell you the bits.
+
 :::machine{#fig-bits spec="cn-03-bits" depth="quick"}
 :::
 
@@ -137,6 +192,8 @@ $$W = \lceil \eta\,(1 + 2a) \rceil \qquad\qquad k = \lceil \log_2 2W \rceil = 1 
 
 Round $W$ up **before** you double it.
 :::
+
+In words: share of the cycle, window, double, bits. Doubling the window costs exactly one more bit.
 
 ::::example{#ex-sixty-percent level="medium" title="Sixty percent" depth="quick"}
 $1 + 2a = 10$, and 60% is wanted. Bits for Selective Repeat?
@@ -242,7 +299,11 @@ $1 + 24 = 25$ frames
 
 ## Three protocols on the same losses
 
-The same sending is lost in all three:
+**Picture it:** you must choose. A cheap sensor on a short cable, a clean fibre across the country, a noisy radio link: each needs a different protocol.
+
+- What does the receiver have to store?
+- What is sent again after a loss?
+- How many numbers does it take?
 
 :::machine{#fig-three spec="cn-03-three" depth="quick"}
 :::
@@ -260,6 +321,9 @@ $$\dfrac{1-p}{1+2a} \qquad\qquad \dfrac{1-p}{1+2ap} \qquad\qquad 1-p$$
 Stop-and-Wait, Go-Back-N, Selective Repeat, with a timer of $2T_p$. Go-Back-N needs $W \ge 1 + 2a$. The $1 - p$ holds for a window so large that
 the sender never has to stop for a missing ACK. Then a loss costs one frame time.
 :::
+
+Read the line below the fraction as the price of a good frame. Stop-and-Wait pays the wait for **every** frame. Go-Back-N pays it only after a
+**loss**. Selective Repeat never pays it.
 
 ::::example{#ex-three-shares level="medium" title="One in ten, three times" depth="quick"}
 $a = 4.5$, $p = 0.1$, and windows as large as the rule asks. The three efficiencies?
