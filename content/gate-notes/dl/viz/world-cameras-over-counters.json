@@ -1,0 +1,518 @@
+{
+ "version": 1,
+ "title": "The fewest cameras",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 360,
+  "height": 274
+ },
+ "intro": "A shop has seven counters in a row, and five places where a camera could hang. Every open counter must be watched.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Which cameras must the shop buy?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Which cameras to buy?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 48,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "1",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 41
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 126,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "2",
+   "size": 17,
+   "narrow": {
+    "x": 63,
+    "w": 41
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 204,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "3",
+   "size": 17,
+   "narrow": {
+    "x": 110,
+    "w": 41
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 282,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "4",
+   "size": 17,
+   "narrow": {
+    "x": 157,
+    "w": 41
+   }
+  },
+  {
+   "id": "c5",
+   "type": "box",
+   "x": 360,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "5",
+   "size": 17,
+   "narrow": {
+    "x": 204,
+    "w": 41
+   }
+  },
+  {
+   "id": "c6",
+   "type": "box",
+   "x": 438,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "6",
+   "size": 17,
+   "narrow": {
+    "x": 251,
+    "w": 41
+   }
+  },
+  {
+   "id": "c7",
+   "type": "box",
+   "x": 516,
+   "y": 66,
+   "w": 72,
+   "h": 38,
+   "label": "7",
+   "size": 17,
+   "narrow": {
+    "x": 298,
+    "w": 41
+   }
+  },
+  {
+   "id": "kA",
+   "type": "box",
+   "x": 50,
+   "y": 130,
+   "w": 146,
+   "h": 36,
+   "label": "camera A",
+   "size": 15,
+   "only": "wide"
+  },
+  {
+   "id": "kA-n",
+   "type": "box",
+   "x": 18,
+   "y": 130,
+   "w": 84,
+   "h": 36,
+   "label": "cam A",
+   "size": 13,
+   "only": "narrow"
+  },
+  {
+   "id": "kB",
+   "type": "box",
+   "x": 128,
+   "y": 180,
+   "w": 146,
+   "h": 36,
+   "label": "camera B",
+   "size": 15,
+   "only": "wide"
+  },
+  {
+   "id": "kB-n",
+   "type": "box",
+   "x": 65,
+   "y": 180,
+   "w": 84,
+   "h": 36,
+   "label": "cam B",
+   "size": 13,
+   "only": "narrow"
+  },
+  {
+   "id": "kC",
+   "type": "box",
+   "x": 206,
+   "y": 130,
+   "w": 146,
+   "h": 36,
+   "label": "camera C",
+   "size": 15,
+   "only": "wide"
+  },
+  {
+   "id": "kC-n",
+   "type": "box",
+   "x": 112,
+   "y": 130,
+   "w": 84,
+   "h": 36,
+   "label": "cam C",
+   "size": 13,
+   "only": "narrow"
+  },
+  {
+   "id": "kD",
+   "type": "box",
+   "x": 284,
+   "y": 180,
+   "w": 146,
+   "h": 36,
+   "label": "camera D",
+   "size": 15,
+   "only": "wide"
+  },
+  {
+   "id": "kD-n",
+   "type": "box",
+   "x": 159,
+   "y": 180,
+   "w": 84,
+   "h": 36,
+   "label": "cam D",
+   "size": 13,
+   "only": "narrow"
+  },
+  {
+   "id": "kE",
+   "type": "box",
+   "x": 362,
+   "y": 130,
+   "w": 224,
+   "h": 36,
+   "label": "camera E",
+   "size": 15,
+   "only": "wide"
+  },
+  {
+   "id": "kE-n",
+   "type": "box",
+   "x": 206,
+   "y": 130,
+   "w": 131,
+   "h": 36,
+   "label": "cam E",
+   "size": 13,
+   "only": "narrow"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 254,
+   "text": "Each bar shows what one camera can see",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Counters 1 to 6 are open and must be watched. Counter 7 is closed: a camera may see it, but none has to.",
+   "patches": [
+    {
+     "id": "c7",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Counter 7: we don't care"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Look at counter 1. Only camera A sees it, so A must be bought, whatever else you choose.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "kA",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Counter 1 has one choice: A is essential"
+     }
+    },
+    {
+     "id": "kA-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Counter 6 is seen only by camera E. So E is forced too. Together they already watch 1, 2, 5 and 6.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kA",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "kE",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Counter 6 has one choice: E is essential"
+     }
+    },
+    {
+     "id": "kA-n",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kE-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Counters 3 and 4 are left. B and D would do it, but that is two more cameras.",
+   "patches": [
+    {
+     "id": "c6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kE",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "kB",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "kD",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "B and D: 4 cameras in all"
+     }
+    },
+    {
+     "id": "kE-n",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kB-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "kD-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Camera C sees both at once. Three cameras watch everything: the two forced ones, and one good choice.",
+   "patches": [
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kC",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kB",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "kD",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A, C and E: 3 cameras",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "kC-n",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "kB-n",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "kD-n",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

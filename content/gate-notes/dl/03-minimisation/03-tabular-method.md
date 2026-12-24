@@ -18,15 +18,36 @@ sources:
 updated: "2026-10-18"
 ---
 
-A K-map is a picture, and pictures stop working once a function has five or six variables.
+An office door accepts six codes: 0100, 0101, 0110, 0111, 1101 and 1111. The lock compares your code
+with each of them in turn. You look at the first four and notice that they all begin with 01, and
+nothing else matters. The list just got shorter, and **you never drew a picture**.
 
-This lesson does the same minimisation with lists of bit patterns, a method precise enough for a
-program: the **Quine–McCluskey** tabulation finds every prime implicant, the **prime-implicant
-chart** picks the essential ones and simplifies the rest by **dominance**, and **Petrick's
-method** lists every minimal cover when the chart is stubborn.
+That is good news, because pictures run out. A function of six variables has 64 cells, and nobody can
+see all its neighbours.
 
-We then stretch the map to five and six variables and shrink it with **variable-entered maps**,
-the form GATE 1992 used.
+:::why{#why-tabular-method title="Why the tabular method exists" depth="quick"}
+- **The problem:** Real functions have 6, 8 or 10 inputs, and a program must minimise them with no eyes.
+- **The obvious way:** Draw a bigger K-map.
+- **Where it hurts:** Five variables need two sheets and six need four. Neighbours are now on different sheets, and it is easy to miss one. With ten variables there are 1,024 cells.
+- **The idea:** Write the rows as bit patterns. Two patterns that differ in **one place** merge, and a dash marks that place. Repeat until nothing merges. What is left is every prime implicant.
+:::
+
+:::viz{#world-codes spec="world-door-codes-with-dashes" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-tabular depth="quick"}
+- **Weight:** how many 1s a pattern has. 0110 has weight 2.
+- **Dash (-):** a place that may be 0 or 1. The pattern 01-- stands for four rows.
+- **Tick (✓):** the mark on a pattern that was merged into a bigger one. Unticked patterns are the prime implicants.
+- **Prime-implicant chart:** a table with one row per prime implicant and one column per 1 to be covered.
+- **Dominance:** one row covers all that another covers, at no higher cost. The weaker row can go.
+:::
+
+By the end of this lesson you can:
+
+- find all prime implicants by Quine–McCluskey, and choose among them with a chart;
+- list **every** minimal answer with Petrick's method when the chart gets stuck;
+- read maps of five and six variables, and maps with a variable written inside the cells.
 
 ## Where this fits
 
@@ -59,7 +80,17 @@ pattern that never merges is a loop that cannot grow: a prime implicant. No geom
 so the method works for any number of variables.
 :::
 
+:::world{#world-tabular depth="quick"}
+- **Internet routing:** two networks whose addresses differ only in the last fixed bit are announced as one shorter address. 10.0.0.0/24 and 10.0.1.0/24 become 10.0.0.0/23. It is the same merge, with the free bits at the end.
+- **Chip design programs:** they work on lists of patterns with dashes, never on pictures.
+- **Where it stops:** the number of prime implicants can grow very fast with the inputs. So for large functions the programs give up "the best" and look for "very good, quickly". The Espresso program from the 1980s is the well-known example.
+:::
+
 ## The Quine–McCluskey tabulation
+
+The door codes merged easily because the list was short and in order. With 20 rows, comparing every
+pair is 190 checks. One small remark saves most of them: if two patterns differ in one bit, one of
+them has exactly one more 1 than the other. So sort the rows by their number of 1s first.
 
 :::definition{#qm-grouping term="Step 1: list and group by weight" depth="quick"}
 Write every minterm (and every don't-care) in binary. Sort them into **groups by weight**, the number

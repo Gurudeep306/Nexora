@@ -18,16 +18,35 @@ sources:
 updated: "2026-10-18"
 ---
 
-Lesson 1 drew loops by eye and gave a rule of thumb: "forced 1s first, then the biggest loops".
-That works on easy maps and fails silently on hard ones. This lesson gives the rule its exact
-form.
+A shop has six open counters and five places where a camera could hang. Each camera sees two or three
+counters. Every counter must be watched, and every camera costs money. Which ones do you buy?
 
-Every loop you could ever want is a **prime implicant**; some of them are **essential** and must
-appear in every minimal answer; the rest are chosen by cost, and sometimes several choices tie.
+You would not try all 32 choices. You would look for a counter that **only one camera can see**,
+because that camera is decided already. Choosing loops on a K-map is the same puzzle.
 
-With **don't-cares** the same machinery runs on a function that is only partly specified. GATE
-asks about these words directly: how many prime implicants, how many essential ones, which term
-is an implicant.
+:::why{#why-primes title="Why loops need names" depth="quick"}
+- **The problem:** Lesson 1 said "draw the biggest loops". On a busy map there are many big loops, and you must pick the cheapest set that covers every 1.
+- **The obvious way:** Draw loops that look good until every 1 is inside one.
+- **Where it hurts:** A poor early choice leaves a loop you never needed, and nothing tells you. Exam questions ask for exact counts, so "looks minimal" is not an answer.
+- **The idea:** First list the loops that cannot grow. Then take the ones that are **forced**, because some 1 has no other loop. Only what is left over needs a choice.
+:::
+
+:::viz{#world-cameras spec="world-cameras-over-counters" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-primes depth="quick"}
+- **Implicant:** any legal loop that holds no 0. It is a camera that fits.
+- **Prime implicant:** a loop that cannot be made bigger without catching a 0.
+- **Essential prime implicant:** a prime implicant that is the only one over some 1. It must be in the answer.
+- **Cover:** a set of loops that together contain every 1.
+- **Don't-care (×):** an input that never arrives, or whose output nobody uses. It is the closed counter.
+:::
+
+By the end of this lesson you can:
+
+- list every prime implicant of a map, and say which ones are essential;
+- prove that your answer is minimal, and spot when there are several equally good ones;
+- use don't-cares to make loops bigger without ever being forced to cover them.
 
 ## Where this fits
 
@@ -65,6 +84,13 @@ bought: it is **essential**.
 Third, after buying the essential rugs, cover what is left as cheaply as you can; if two choices
 cost the same, there are two equally good answers. Don't-cares are spots of floor you may cover
 or leave bare, whichever is convenient.
+:::
+
+:::world{#world-primes depth="quick"}
+- **Decimal digits:** a digit uses only 10 of the 16 patterns that 4 bits allow. The other six are don't-cares, and they make the display circuit clearly smaller.
+- **Airline crews:** every flight needs a crew, and each possible duty covers some flights. Picking the cheapest set of duties is this same covering puzzle, solved by computer.
+- **Test suites:** if only one test checks some feature, that test is essential. The others may be dropped if the rest still cover everything.
+- **Be careful with don't-cares:** the built circuit still gives **some** output there. If a fault or a power-up brings such an input, that output is what you get.
 :::
 
 ## Implicants

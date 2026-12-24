@@ -18,14 +18,44 @@ sources:
 updated: "2026-10-18"
 ---
 
-A truth table lists a function row by row, and Boolean algebra can shrink the expression you read
-from it, but only if you spot which terms combine. A **Karnaugh map** (K-map) is the same truth
-table folded into a grid so cleverly that terms which combine always sit next to each other.
+The lamp on your stairs should be on when the switch is pressed, or when it is dark and someone
+moves. A table of the eight situations says "on" in five of them.
 
-Simplifying then becomes a visual game: draw the biggest possible rectangles around the 1s, and
-read one short product term from each rectangle. This lesson builds the map from scratch, proves
-why the game works, and then plays it in both directions: sums of products from the 1s, products
-of sums from the 0s.
+Chapter 2 would now build five
+detectors and join them. But you just said the whole rule with **three facts and two small words**.
+How could a machine, or a tired student, find that short rule in the table?
+
+This chapter is about paying less for the same answer. It takes four steps:
+
+1. **K-maps** (this lesson): fold the table so that the savings can be **seen**.
+2. **Prime implicants:** be sure that no better answer was missed.
+3. **The tabular method:** do the same with lists, when the picture gets too big.
+4. **Building it:** what the short form costs in gates, and when the cheapest one misbehaves.
+
+:::why{#why-kmap title="Why the K-map exists" depth="quick"}
+- **The problem:** The table marks five rows out of eight. One detector per row means five gates with three inputs each.
+- **The obvious way:** Write the five terms and combine them with the laws of Chapter 2, pair by pair.
+- **Where it hurts:** The rows that combine are scattered through the list. With 16 rows there are 120 pairs to compare, and one missed pair gives a longer answer with no warning.
+- **The idea:** Fold the table into a grid where rows that differ in **one** fact always sit side by side. Then a saving is a block that you can see and circle.
+:::
+
+:::viz{#world-lamp spec="world-stair-lamp-table-folded" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-kmap depth="quick"}
+- **Cell:** one square of the map. It is one row of the truth table.
+- **Adjacent cells:** two cells whose inputs differ in exactly one variable.
+- **Group (or loop):** a rectangle of 1, 2, 4, 8 or 16 cells that all hold a 1.
+- **Sum of products (SOP):** an OR of AND terms, read from loops around the 1s.
+- **Product of sums (POS):** an AND of OR terms, read from loops around the 0s.
+- **Wrap-around:** the left and right edges touch, and so do the top and bottom.
+:::
+
+By the end of this lesson you can:
+
+- fill a map of 2, 3 or 4 variables and read the shortest SOP or POS from it;
+- explain **why** a loop of four cells drops two variables;
+- read a map that someone else drew, even when its labels are in an unusual order.
 
 ## Where this fits
 
@@ -87,6 +117,13 @@ $(S + x)(S + x') = S + xx' = S + 0 = S$.
 Applying the rule to two terms that are themselves results of the rule gives four minterms merging into
 a term with two variables removed, and so on: $2^k$ minterms that agree on $n - k$ variables and take
 **all** $2^k$ combinations of the other $k$ merge into one product of the $n - k$ fixed literals.
+:::
+
+:::world{#world-kmap depth="quick"}
+- **Telephone exchanges:** Maurice Karnaugh published the map in 1953 at Bell Labs, where switching circuits for telephones were designed by hand.
+- **Digit displays:** each of the seven bars of a calculator digit is one function of 4 bits. Seven small maps give the whole decoder, and Chapter 5 builds it.
+- **Tangled conditions in code:** three or four yes-or-no flags in one long `if` fit on a map. The loops show the shortest condition that means the same.
+- **When not to use it:** from five variables on, neighbours are hard to see. Design programs never draw maps. They use lists, as in Lesson 3, and quick approximate methods.
 :::
 
 ## Building the map: Gray order
@@ -364,6 +401,10 @@ describes it.
 :::
 
 ## Grouping: the SOP method
+
+You can now read any single loop. A whole function usually needs several, and there are many ways to
+draw them. In the lamp, S took one block of four, and the last cell borrowed a neighbour that was
+already used. Those two habits, **go big** and **share freely**, are the heart of the rules below.
 
 :::definition{#grouping-rules term="The grouping rules" depth="standard"}
 To find a minimal sum of products:

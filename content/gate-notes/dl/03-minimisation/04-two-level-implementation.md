@@ -18,15 +18,36 @@ sources:
 updated: "2026-10-18"
 ---
 
-A minimal expression is only useful once it is built.
+A gate must be guarded day and night. Two guards are the cheapest plan: one until 8:00, the other from
+8:00. On paper nothing is missing. But the day guard needs a minute to walk to the gate, and for that
+minute **nobody is there**. The cheapest plan was correct, and still it had a hole.
 
-This lesson measures what "minimal" costs in hardware (literals, gates, gate inputs), turns
-minimal SOPs and POSs into NAND–NAND and NOR–NOR circuits, counts the fewest 2-input gates a
-function needs, and then meets a surprise: the cheapest circuit can **glitch** when an input
-changes, and the cure is to add back a term that minimisation threw away.
+Circuits have the same trouble. So far you made expressions as short as possible. Now you build them,
+count what they cost, and find out when the shortest one is not the one you want.
 
-Finally, circuits with several outputs can share product terms, which changes what "minimal"
-means.
+:::why{#why-two-level title="Why the short form is not the end" depth="quick"}
+- **The problem:** You have the minimal expression $AB + A'C$. It has to become real gates, from the parts you have, and it must behave.
+- **The obvious way:** Draw one AND per term, one OR at the end, and stop thinking.
+- **Where it hurts:** The parts may be NANDs only. The 0s might have given a cheaper circuit. And when $A$ changes, one term lets go before the other takes hold, so the output can dip for a moment.
+- **The idea:** Count the cost of both forms, move bubbles to fit the parts, and add one overlapping term wherever two terms hand over.
+:::
+
+:::viz{#world-guards spec="world-guards-at-shift-change" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-two-level depth="quick"}
+- **Two-level circuit:** a row of gates that feeds one final gate.
+- **Literal count:** how many variable letters the expression uses. It is the number of input wires.
+- **Fan-in:** how many inputs one gate has.
+- **Static hazard:** the output should stay the same, but may flicker once while an input changes.
+- **Consensus term:** the extra term that covers a hand-over. For $AB + A'C$ it is $BC$.
+:::
+
+By the end of this lesson you can:
+
+- compare an SOP and a POS by literals and gates, and count the fewest 2-input NANDs or NORs;
+- find a hazard on the map, as two touching 1s with no loop in common, and remove it;
+- share a term between two outputs, so that both become cheaper together.
 
 ## Where this fits
 
@@ -175,6 +196,12 @@ own form.
 :::note{#recap-cost title="Recap" depth="quick"}
 Count literals (or gate inputs). POS cost of $f$ = SOP cost of $f'$; it can be higher or lower than the SOP
 cost of $f$. With don't-cares, SOP and POS choose the Xs independently.
+:::
+
+:::world{#world-two-level depth="quick"}
+- **Programmable logic arrays:** these chips have one row of ANDs and one row of ORs, and every OR can use any AND. A shared term is paid for once.
+- **Wires that count or reset:** a flicker on a counter's clock wire counts one too many. A flicker on a reset wire clears what you wanted to keep. Such wires need hazard-free logic.
+- **When a hazard is harmless:** in most of a processor, results are read only at the clock tick, after everything has settled. There designers keep the cheap form and do not add the extra term.
 :::
 
 ## Two-level NAND and NOR circuits
