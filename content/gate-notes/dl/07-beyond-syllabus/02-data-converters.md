@@ -18,6 +18,8 @@ sources:
 updated: "2026-10-22"
 ---
 
+*Optional: beyond the core GATE syllabus.*
+
 A vegetable seller has an old balance and four weights: 8, 4, 2 and 1 kg. A sack lies on one side. He can only
 ask one thing: "is this too much?". Yet after **four** tries he knows its weight.
 
@@ -49,7 +51,6 @@ By the end of this lesson you can:
 - compare flash, counter and successive-approximation ADCs by comparators and by clock cycles;
 - turn any voltage into its code and back, and say how much was lost.
 
-This lesson is optional: it is beyond the core GATE syllabus.
 ## Where this fits
 
 The number a DAC reads is a binary fraction in disguise: the code $b_{n-1}\dots b_0$ is turned

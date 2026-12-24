@@ -18,13 +18,15 @@ sources:
 updated: "2026-10-22"
 ---
 
+*Optional: beyond the core GATE syllabus.*
+
 A porter has a parcel for room 9. The hostel has four blocks with four rooms each. He does not open sixteen
 doors. He looks at the number, walks to the right block, and knocks at the right door.
 
 Your phone does the same with billions of cells, many millions of times a second. It gives an address, and exactly one
 word answers. How does one number find its place among billions?
 
-This is the first of three lessons that go **beyond** the current GATE syllabus for Digital Logic:
+This is the first of three extra lessons:
 
 1. **Memory** (this lesson): how cells become chips, and chips become a big memory.
 2. **Data converters:** how a voltage becomes a number, and a number becomes a voltage.

@@ -14,7 +14,7 @@ import {
   User, Users, Utensils, Volume2, Warehouse, Wifi,
   Lightbulb, Fan, Thermometer, ToggleRight, Gauge, WashingMachine, Calculator, SatelliteDish, Scale, CloudRain, Sun, Mic, Armchair, Vote, Watch, RadioTower, Palette, Ruler,
   type LucideIcon,
-} from 'lucide-react'
+} from '@/components/icon/lucide'
 import type { VizIconName } from './schema'
 
 export const VIZ_ICON: Record<VizIconName, LucideIcon> = {

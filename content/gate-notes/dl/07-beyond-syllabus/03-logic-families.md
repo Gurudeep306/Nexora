@@ -19,6 +19,8 @@ sources:
 updated: "2026-10-22"
 ---
 
+*Optional: beyond the core GATE syllabus.*
+
 Your phone gets warm when you play a game, and stays cool when it lies on the table. On paper, both are the
 same gates with the same truth tables. So where does the heat come from? And why does one chip run for
 years on a small cell, while another needs a fan?
@@ -50,7 +52,7 @@ By the end of this lesson you can:
 - draw the CMOS circuit of a gate, and count its transistors;
 - work with noise margins, fan-out and power, and compare the classic families.
 
-This is optional: the current GATE CSE syllabus leaves it out. Four old questions, from 1991, 1994 and 1998, are solved here.
+Four old GATE questions, from 1991, 1994 and 1998, are solved here.
 ## Where this fits
 
 [Chapter 2, Lesson 1](lesson:logic-gates) defined the gates by their truth tables and showed the
