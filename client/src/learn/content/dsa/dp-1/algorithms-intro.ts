@@ -267,7 +267,7 @@ export const dp1BestOffer = story({
       sum += a[i]
       for (const j of [i - 1, i + 1]) if (state[j] === '') state[j] = 'blocked'
       paint()
-      t.step('take', `The best open offer is ${a[i]}, on day ${i + 1}. Sell it. ${[i, i + 2].filter((d) => d >= 1 && d <= n).map((d) => `day ${d}`).join(' and ')} can no longer be sold.`, { sum })
+      t.step('take', `The best open offer is ${a[i]}, on day ${i + 1}. Sell it. ${[i, i + 2].filter((d) => d >= 1 && d <= n).map((d) => `Day ${d}`).join(' and ').replace('and Day', 'and day')} can no longer be sold.`, { sum })
     }
     t.step('total', `This plan earns ${sum}.`, { sum })
     let best = -1

@@ -206,7 +206,7 @@ export const grHallDay: Algorithm = {
   title: 'One hall, two ways to choose the talks',
   blurb: 'The same four talks, chosen by earliest start and then by earliest end.',
   story: true,
-  legend: { active: 'hall taken by this talk', done: 'accepted', dim: 'refused: the hall is busy' },
+  legend: { active: 'hall taken by this talk', window: 'accepted', dim: 'refused: the hall is busy' },
   inputs: [],
   code: {
     pseudo: `
@@ -231,13 +231,13 @@ count the talks                          // @count`,
           const k = TALKS[i]
           const ok = k.from >= free
           g.clear()
-          const paint = (r: number, role: 'done' | 'dim') => H.forEach((h, c) => h >= TALKS[r].from && h < TALKS[r].to && g.role(r, c, role))
-          taken.forEach((r) => paint(r, 'done'))
+          const paint = (r: number, role: 'window' | 'dim') => H.forEach((h, c) => h >= TALKS[r].from && h < TALKS[r].to && g.role(r, c, role))
+          taken.forEach((r) => paint(r, 'window'))
           refused.forEach((r) => paint(r, 'dim'))
           if (ok) {
             taken.push(i)
             free = k.to
-            paint(i, 'done')
+            paint(i, 'window')
             g.role(i, H.indexOf(k.from), 'active')
             t.step('take', `${k.name} runs from ${k.from} to ${k.to} and the hall is free. Take it. The hall is free again at ${k.to}.`, { talks: taken.length, 'free at': free })
           } else {

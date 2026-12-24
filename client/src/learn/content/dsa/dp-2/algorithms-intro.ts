@@ -359,7 +359,7 @@ export const dp2AllGames = story({
     T.clear()
     const win = [false]
     for (let v = 1; v <= 4; v++) win[v] = [1, 3, 4].some((m) => m <= v && !win[v - m])
-    nodes.forEach((x) => T.note(x.id, win[x.left] ? 'W' : 'L'))
+    t.array('judged', win.map((w) => (w ? 'W' : 'L')), { label: 'pile of 0 to 4: W = won, L = lost' })
     t.step('judge', `${nodes.length} circles, but only 5 different piles: 0 to 4. Judge each once. 0 is lost (L). A pile is won (W) if some move leaves an L. So 1, 3 and 4 are W, and 2 is L.`, { positions: nodes.length, different: 5 })
   },
 })
