@@ -641,7 +641,11 @@ fmt.Println(x)` },
 var x = 1
 
 func f() int { return x }
-func g() int { x := 2; x++; return f() }
+func g() int {
+	x := 2
+	x++
+	return f()
+}
 
 func main() {
 	fmt.Println(g())

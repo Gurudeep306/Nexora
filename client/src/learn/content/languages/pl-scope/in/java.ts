@@ -611,7 +611,11 @@ public static void main(String[] args) {
 static int x = 1;
 
 static int f() { return x; }
-static int g() { int x = 2; x++; return f(); }
+static int g() {
+    int x = 2;
+    x++;
+    return f();
+}
 
 public static void main(String[] args) {
     System.out.println(g());
