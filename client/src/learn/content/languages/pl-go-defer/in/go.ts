@@ -37,7 +37,7 @@ func take(i int) string {
 	return shelf[i]      // @take,look
 }
 func visit() {
-	defer fmt.Println("door closed") // @visit,def
+	defer closeDoor()    // @visit,def
 	x := take({=i})        // @down
 	fmt.Println(x)       // @print
 }
@@ -46,9 +46,11 @@ func main() {
 }
 `,
     'pl-go-de-recover': prog`
-func share(n int) (each int, err error) { // @call
+func share(n int) (   // @call
+	each int, err error) { // @call
 	defer func() {
-		if r := recover(); r != nil { // @catch
+		r := recover()     // @catch
+		if r != nil {      // @catch
 			err = errors.New( // @catch
 				"no one there") // @catch
 		}
@@ -189,8 +191,11 @@ fmt.Println(share({=n})) // @start,after
 			err = fmt.Errorf("caught %v", r)
 		}
 	}()
-	panic("oops")
-}`),
+	job()
+	return err
+}
+
+func job() { panic("oops") }`),
       at: ['func work() error', 'var err error'],
       kind: 'wrong',
       shows: '<nil>\n',
