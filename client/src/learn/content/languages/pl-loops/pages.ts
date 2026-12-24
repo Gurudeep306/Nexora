@@ -416,7 +416,7 @@ const breakContinue: Page = {
       t: 'start',
       title: 'When a pass should not go to the end',
       scene: 'Which drawer holds your key? An empty drawer: go on to the next at once. The key: stop, and leave the others shut.',
-      before: 'Without a way out, the loop opens every drawer, even after the key is found.',
+      before: 'Without a way out, the loop opens every drawer, even after the right one.',
       trouble: 'The passes after it are wasted. Or you keep an extra true-or-false variable, and test it on every pass.',
       idea: '`continue` drops the rest of **this pass**. `break` drops the rest of **the whole loop**.',
       like: [
