@@ -21,30 +21,75 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a busy railway station with one platform and fifty trains a day. If the station master let each train use the platform until it was completely done — unloading, refuelling, cleaning — the platform would sit empty for hours while one slow train dawdled, and the queue would grow without end. So the station master writes a rulebook: who gets the platform, for how long, what happens when a train must wait for its crew, and how the next train is chosen. The rulebook is the **operating system**; the platform, crew and tracks are the **hardware**; the trains are the **programs**.
+You are on a bus, listening to a song on your phone. A message pops up over the map you are reading. A photo from this morning is still uploading in the background. The song never stops.
 
-Every computer faces exactly this problem: one CPU, one memory, a few devices — and many programs that all want them at the same time. An **operating system (OS)** is the layer of software that sits between the programs and the hardware and decides who gets what, when, and for how long. This lesson is the map of the territory: what the OS does, and the different kinds of operating systems built around different answers to that question — from the early batch systems that ran one job at a time, to the phone in your pocket. GATE mostly asks you to *recognise* these kinds and their defining tricks (multiprogramming, spooling, interrupts), so each kind here gets its defining idea, its picture, and its common exam trap.
+Dozens of apps share a few processor cores, one memory and one battery. So who decides which app runs at this moment, and who stops them from fighting?
+
+That someone is the **operating system**, and it is what this whole course is about. We start with the problem it solves, and then watch how people solved it one step at a time, from machines the size of a room to the phone in your hand.
+
+:::why{#why-os}
+- **The problem:** a computer has one memory, one disk and a few processors, and dozens of programs want all of them at the same moment.
+- **The obvious way:** let one program own the whole machine until it finishes, then start the next. The first computers worked exactly like this.
+- **Where it hurts:** a job that computes for 30 minutes and waits 70 minutes for a tape leaves a costly machine idle most of the time. On a phone, the music would stop whenever you opened a message.
+- **The idea:** keep one trusted program that never leaves. It owns the hardware, lends it out in small turns, and takes it back.
+:::
+
+:::viz{#story-phone-viz spec="os-story-phone" mode="animate"}
+:::
+
+:::terms{#terms-os-types}
+- **Hardware:** the parts you can touch: the processor, the memory, the disk, the screen.
+- **CPU (processor):** the part that carries out instructions, one after another. One CPU core runs one program at any instant.
+- **Program and job:** instructions written to do some work. "Job" is the old word for one program someone wants run.
+- **I/O (input and output):** talking to anything outside the CPU and memory: a disk, a keyboard, the network. It is thousands of times slower than computing.
+- **Idle:** the CPU has nothing to run. Idle time is wasted machine.
+:::
+
+## What the world looks like without an operating system
+
+Suppose you had to write a music player for a phone with no operating system. Look at what lands on you.
+
+1. **You must know the exact hardware.** To read the song you tell the storage chip which block to fetch and wait for its signal. Change the chip and your program stops working.
+2. **You must share, and you cannot.** While your player runs, no message app can run, because nobody can take the CPU away from you.
+3. **You must trust everybody.** Another program can write over your song in memory, by mistake or on purpose.
+4. **You must do it all again** for the next app, and so must every other programmer.
+
+An operating system takes these four burdens away once, for everyone. Every chapter of this course is one part of how it does that.
+
+:::table{#course-map title="Seven questions about one phone, and the chapter that answers each"}
+| What you see on the phone | The question behind it | Chapter |
+|:--|:--|:--|
+| Many apps are open together | What is a running program, and how is one started? | 1. Processes |
+| The song never stutters while you type | Whose turn is it on the CPU, and for how long? | 2. CPU scheduling |
+| Two apps save to the same album and no photo is lost | How do programs share without spoiling each other's work? | 3. Synchronisation |
+| Nothing freezes for ever, each waiting for the other | What if everyone waits in a circle? | 4. Deadlock |
+| No app can read another app's memory | How is one memory divided safely? | 5. Memory management |
+| Apps bigger than the free memory still open | How can memory look larger than it is? | 6. Virtual memory |
+| Your photos are there after a restart | How are files kept on a disk? | 7. Files, disks and I/O |
+:::
+
+:::world{#world-os-types}
+- **Your phone and laptop:** Android, iOS, Windows, macOS and Linux all share the CPU among many programs in small turns.
+- **Websites:** a web server runs Linux or another OS that serves thousands of visitors from a few processors.
+- **A car's airbag controller:** a small real-time system, where an answer that comes late is a wrong answer.
+- **A washing machine:** a tiny embedded system that repeats one loop: read the sensors, decide, move the motor.
+:::
 
 ## Where this fits
 
-This is the first lesson of the OS course. It needs nothing from the rest of the course. Later lessons go deep into one mechanism at a time: the process and its states, `fork`, threads, scheduling, synchronisation, memory and files. Everything there assumes the vocabulary built here: batch, multiprogramming, time sharing, interrupt, spooling. Note that this lesson is **beyond the GATE syllabus as a whole** — GATE asks about these ideas only through the specific questions embedded below, which are all in the `os/processes` topic.
-
-:::table{#radar title="GATE radar: kinds of operating systems" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 8 (1993, 1996, 1997, 1998 ×2, 1999, 2001, 2002) |
-| Marks | 6 one-mark and 2 two-mark questions |
-| Pattern 1 | Spooling: which device is spooled (a line printer) — 1996, 1998 |
-| Pattern 2 | Interrupts: what the OS may do when one occurs; what can interrupt a process — 1997, 2001 |
-| Pattern 3 | What must reside in memory in a batch/resident-monitor system (the loader) — 1993, 1998 |
-| Pattern 4 | OS abstractions matched to hardware — 1999 |
-| Pattern 5 | Which features characterise a multiprogrammed OS — 2002 |
-| What examiners test | Recognising the defining feature of each kind; spooling vs virtual memory; "may" vs "always" in interrupt handling; multiprogramming ≠ multiprocessing ≠ multitasking |
-:::
+- **What you need before this:** nothing. Every word is explained when it first appears.
+- **What you get here:** the words the whole course uses: batch, multiprogramming, time sharing, interrupt, spooling.
+- **For GATE:** the lesson as a whole is beyond the syllabus, but these ideas were asked eight times, always as "recognise the kind".
 
 ## What an operating system does
 
-Think of a library with thousands of books and a hundred readers. The librarian does not hand out raw shelf space; she hands out **catalogue numbers**, keeps the **rules** (no eating, one renewal), and settles disputes. Readers never touch the storage basement directly. The OS is the librarian of the computer.
+You already saw what is missing without an OS. Now give the job to someone. Think of a library with thousands of books and a hundred readers.
+
+- Readers never walk into the storage room. They ask the librarian with a **catalogue number**, not a shelf position.
+- The librarian keeps the **rules**: who borrows what, for how long, and who is next.
+- So one person does two different things: makes the store **easy to use**, and **shares it fairly**.
+
+The operating system is the librarian of the computer, and it plays the same two roles.
 
 :::viz{#layers-viz spec="os-kinds-of-os-layers" mode="animate" depth="standard"}
 :::
@@ -83,17 +128,32 @@ Thread–CPU, virtual address space–memory, file system–disk, signal–inter
 
 ## Batch systems and the resident monitor
 
-Picture the 1950s computer room: the machine fills a room, costs lakhs, and nobody sits at a keyboard, because there is no keyboard. Programs arrive as **punched cards** or on **magnetic tape**, one after another. If the machine idled between programs while an operator walked to fetch the next deck of cards, the expensive CPU would be wasted. So the makers put a small program — the **resident monitor** — permanently in main memory. Its whole job: read the next job from the card reader, load it, run it, print its output, and immediately load the next one. The CPU never waits for a human.
+**The problem people had first.** It is the 1950s. The computer fills a room and costs a fortune. Nobody sits at a keyboard, because there is none. Programs arrive as **punched cards** or on **magnetic tape**.
+
+**What went wrong.** After each program an operator walked over, took away the output and loaded the next deck of cards. Those minutes were pure idle time on the most expensive thing in the building.
+
+**The idea.** Leave a small program in memory for good, the **resident monitor**, and let *it* do the walking:
+
+1. read the next job from the card reader;
+2. load it into memory and start it;
+3. print its output;
+4. go back to step 1 at once.
 
 :::viz{#batch-viz spec="os-kinds-of-os-batch" mode="animate" depth="standard"}
 :::
 
 :::definition{#batch-def term="Batch operating system" depth="standard"}
-A **batch** OS runs **jobs one at a time, to completion, with no user interaction**. Jobs wait in an input queue (cards, tape); the **resident monitor** — the first operating system, kept resident in memory — loads and starts each job in turn. Output goes to a printer, often via a buffer. The goal is **throughput**: as many jobs per hour as possible, because nobody is watching.
+A **batch** OS runs **jobs one at a time, to completion, with no user interaction**.
+
+- Jobs wait in an input queue on cards or tape.
+- The **resident monitor**, the first operating system, stays in memory and starts each job in turn.
+- The goal is **throughput**: as many jobs per hour as possible, because nobody is watching.
 :::
 
 :::definition{#resident-monitor term="Resident monitor and the loader" depth="standard"}
-The **resident monitor** is the small piece of system software that must reside in main memory under all circumstances in a batch computer — everything else (compiler, assembler, linker, user programs) is loaded only when needed. Within it, the **loader** is the part that actually copies a program from the input device into memory and starts it. That is why "which software must always be in main memory?" has the answer **loader / resident monitor**, not the compiler or assembler.
+The **resident monitor** is the one piece of system software that must stay in main memory all the time. Everything else (compiler, assembler, linker, user programs) is loaded only when needed.
+
+Inside it, the **loader** copies a program from the input device into memory and starts it. So "which software must always be in main memory?" has the answer **loader / resident monitor**, not the compiler.
 :::
 
 **Why it matters in GATE:** GATE 1993 and 1998 both ask exactly this — only the loader (the resident monitor) is guaranteed to be in memory. *Common mistake:* answering "compiler" or "assembler", which are just programs that run as jobs.
@@ -118,13 +178,24 @@ The **loader**. (GATE 1998 answer C; GATE 1993's "part of the system software" a
 
 ## Spooling: overlapping slow devices with the CPU
 
-Picture a single coffee shop with one barista (the CPU) and one slow receipt printer. If the barista stopped making coffee every time a receipt printed, the whole queue would crawl. Instead, orders are scribbled onto a spike (a **spool**) and the printer works through them while the barista keeps serving. **Spooling** (Simultaneous Peripheral Operations On-Line) does exactly this for computers: output that would go straight to a slow device is written to a fast buffer on **disk**, and the device drains the buffer in the background while the CPU does other work.
+Batch removed the operator's walk, but a new wait appeared. A line printer is far slower than the CPU, and a job that prints keeps the CPU standing still until the last line is on paper.
+
+Picture a coffee shop with one barista (the CPU) and one slow receipt printer:
+
+- If the barista waited for every receipt to print, the whole queue would crawl.
+- So the orders go onto a spike, and the printer works through the spike while the barista keeps serving.
+
+**Spooling** (Simultaneous Peripheral Operations On-Line) is that spike. Output is written quickly to the **disk**, and the slow device empties the disk in the background.
 
 :::viz{#spool-viz spec="os-kinds-of-os-spool" mode="animate" depth="standard"}
 :::
 
 :::definition{#spool-def term="Spooling" depth="standard"}
-**Spooling** buffers a slow, shared I/O device's data on disk so the CPU never blocks on it. The classic spooled device is the **line printer**: many jobs' output is queued on disk and printed one job at a time, while the CPU continues with other jobs. A terminal is *not* spooled (it is interactive — you wait for it); the disk used by virtual memory is *not* spooled (it is the backing store itself, not a buffer in front of a device).
+**Spooling** keeps the data of a slow, shared device on disk, so the CPU never waits for the device.
+
+- **Spooled:** the **line printer**. Many jobs' output queues on disk and prints one job at a time.
+- **Not spooled:** a terminal. It is interactive, so you do wait for it.
+- **Not spooled:** the disk used by virtual memory. It is the store itself, not a buffer in front of a device.
 :::
 
 **Why it matters in GATE:** GATE 1996 and 1998 both ask "which is an example of a spooled device?" — the answer is the printer printing many jobs' output. *Common mistake:* choosing "the secondary storage device in a virtual memory system" or "the swap area" — those are virtual memory, not spooling.
@@ -153,13 +224,26 @@ The CPU spends 3 of the 6 minutes computing instead of 0 — spooling converts b
 
 ## Multiprogramming: never leave the CPU idle
 
-Go back to the railway platform. One train is on the platform but must wait 70 minutes for its crew (that is **I/O** — waiting for the disk, the network, the keyboard). If the platform stood empty during those 70 minutes, it would be wasted. **Multiprogramming** keeps several jobs in memory at once; when the running job blocks for I/O, the OS immediately switches the CPU to another job that is ready. The CPU's idle time gets filled.
+Spooling fixed the printer. But a job also waits when it *reads*: 70 minutes for a tape, a few milliseconds for a disk. During that wait the CPU again has nothing to do, because only one job is in memory.
+
+Watch one cook and one stove:
+
+- The rice must boil for 70 minutes. Nobody stands and stares at it.
+- The cook starts the vegetables, and comes back when the rice is ready.
+- This works only if the vegetables are **already in the kitchen**.
+
+**Multiprogramming** is that cook. Keep several jobs in memory, and when the running one starts to wait, give the CPU to another that is ready.
 
 :::viz{#multiprog-viz spec="os-kinds-of-os-multiprog" mode="animate" depth="standard"}
 :::
 
 :::definition{#multiprog-def term="Multiprogramming" depth="standard"}
-A **multiprogrammed** OS keeps **more than one program in main memory at the same time**, and whenever the running program waits for an event (I/O, timer), the OS schedules another program on the CPU immediately. The defining features are exactly: (a) several programs resident in memory, and (b) a switch to another program whenever one blocks. (A third property — starting a new program when one terminates — is true of any queued system and is *not* what makes it multiprogrammed.)
+A **multiprogrammed** OS has two defining features:
+
+- (a) **more than one program is in main memory at the same time**;
+- (b) whenever the running program waits for an event such as I/O, the OS **gives the CPU to another program at once**.
+
+A third property, starting a new program when one *ends*, is true of any system with a queue. It is *not* what makes a system multiprogrammed.
 :::
 
 ::::example{#ex-multiprog-features level="gate" title="Which features characterise a multiprogrammed OS?" depth="standard"}
@@ -190,7 +274,13 @@ With only (a), a single waiting program leaves the CPU idle. Not sufficient.
 
 ### How much does multiprogramming help? The 1 − pⁿ model
 
-Think of n students sharing one printer in a hostel room. Each student spends a fraction p of their time waiting for the printer. The printer (like the CPU) is idle only when **all** students are waiting at once — and if they act independently, that probability is p × p × … × p = **pⁿ**.
+How many jobs should we keep in memory? Take one that waits for I/O 80 % of the time.
+
+- **One job:** the CPU is idle 80 % of the time.
+- **Two jobs:** it is idle only when *both* wait at once: 0.8 × 0.8 = 64 %.
+- **Three jobs:** 0.8 × 0.8 × 0.8 = 51.2 %.
+
+Each new job makes "everybody is waiting" less likely. With n jobs that each wait a fraction p of the time, independently, the chance is p × p × … × p = **pⁿ**.
 
 :::theorem{#util-model name="CPU utilisation with n processes" depth="standard"}
 If each of $n$ processes spends a fraction $p$ of its time waiting for I/O, independently of the others, then the probability that all $n$ are waiting at the same moment is $p^n$, and the CPU utilisation is
@@ -258,12 +348,26 @@ Utilisation 180/220 ≈ 81.8 % — *lower* than with two jobs, because the third
 ::::
 
 :::note{#multiprog-note title="Why this matters in GATE" depth="quick"}
-GATE 2002 tests the definition itself (features (a)+(b)). **Common mistake:** thinking multiprogramming means "many programs running at the same instant" — on one CPU only one runs at a time; the others are *resident and ready*, and the CPU switches among them. Related confusions: **multitasking** (the general ability to switch, including one user's many apps in time sharing) and **multiprocessing** (several CPUs — next-next section) are different words.
+GATE 2002 tests the definition itself: features (a) and (b). Three words are easy to mix up:
+
+- **Multiprogramming:** several programs *in memory*. On one CPU still only one runs at any instant.
+- **Multitasking:** the general ability to switch between tasks, such as one user's many apps.
+- **Multiprocessing:** several CPUs in one machine.
+
+**Common mistake:** thinking multiprogramming means many programs running at the same instant.
 :::
 
 ## Time sharing: many users, one CPU, small slices
 
-Picture a teacher with three students at her desk, each with a long question. She gives each **20 seconds**, then moves to the next; if a student's question is not done, they go to the back of the line. Nobody waits long for a first answer, and nobody can monopolise her. **Time sharing** is that teacher: many interactive users share one CPU in small **time slices** (quanta), and each user feels they have the machine to themselves.
+Multiprogramming keeps the CPU busy, but is the *user* happy? Suppose a job that never waits gets the CPU. It may keep it for an hour, and everybody else stares at a frozen screen. The CPU is 100 % busy and nobody is pleased.
+
+Picture a teacher with three students at her desk, each with a long question:
+
+- She gives each one **20 seconds**, then turns to the next.
+- An unfinished student goes to the back of the line.
+- Nobody waits long for a first answer, and nobody can keep her for ever.
+
+**Time sharing** is that teacher. The CPU is taken away after a small **time slice**, even from a job that wants to go on.
 
 :::viz{#timeshare-viz spec="os-kinds-of-os-timeshare" mode="animate" depth="standard"}
 :::
@@ -337,7 +441,9 @@ Speedup 1.875, not 2 — the loads (16 and 14) cannot be made equal, so some cap
 
 ### Distributed: several computers acting as one
 
-Picture a chain of three workshops in different cities, each with its own tools and stockroom — no shared storeroom. To build one big order they must **send messengers** between workshops, and every message costs time. A **distributed** system is many complete computers connected by a network, made to look like one system; cooperation happens by **message passing**, never by shared memory.
+Picture three workshops in different cities, each with its own tools and stockroom. To build one big order they must **send messengers**, and every message costs time.
+
+A **distributed** system is the same: many complete computers joined by a network and made to look like one. They cooperate by **passing messages**, never through a shared memory.
 
 :::viz{#distributed-viz spec="os-kinds-of-os-distributed" mode="animate" depth="standard"}
 :::
@@ -366,7 +472,12 @@ Picture an airbag controller: the answer "inflate now" is correct only if it arr
 :::
 
 :::definition{#rt-def term="Real-time system" depth="standard"}
-A **real-time** OS must produce correct results **by a deadline**. **Hard** real-time means a missed deadline is a failure (airbag, pacemaker); **soft** real-time means late is degraded but tolerable (video playback). The OS uses scheduling that can *prove* deadlines are met — e.g. **rate-monotonic scheduling**, which runs the task with the shortest period first and is guaranteed to meet all deadlines if $\sum C_i/T_i \le n(2^{1/n} - 1)$.
+A **real-time** OS must produce correct results **by a deadline**.
+
+- **Hard** real-time: a missed deadline is a failure (airbag, pacemaker).
+- **Soft** real-time: late is worse but tolerable (video playback).
+
+The OS uses scheduling that can *prove* the deadlines are met. One such method is **rate-monotonic scheduling**: the task with the shortest period runs first, and all deadlines are guaranteed if $\sum C_i/T_i \le n(2^{1/n} - 1)$.
 :::
 
 :::trick{#trick-rms title="The rate-monotonic bound in one line" depth="standard"}
@@ -475,12 +586,29 @@ Batch, time sharing, embedded real-time, mobile. The tell-tale question for each
 ::::
 
 :::trick{#trick-classify title="Classify any OS in one question" depth="standard"}
-Ask "what is the one thing this system must never fail at?": no user present → throughput (batch); a human waiting at a screen → response time (time sharing); a physical deadline → real-time; a battery → mobile; several CPUs in one box → multiprocessing; several boxes → distributed. Worked use: "200 students compile on one server with quick replies" — a human waits at a screen, so time sharing.
+Ask "what is the one thing this system must never fail at?"
+
+- Nobody is present, only work per hour counts → batch.
+- A human waits at a screen → time sharing.
+- A physical deadline → real-time.
+- A battery → mobile.
+- Several CPUs in one box → multiprocessing; several boxes → distributed.
+
+*Worked use:* "200 students compile on one server with quick replies": a human waits at a screen, so time sharing.
 :::
 
 ## Interrupts: how the hardware talks to the OS
 
-Picture a doorbell. You are reading (running); the bell rings (an **interrupt**); you mark your page, go to the door, deal with the visitor (the **interrupt service routine**, ISR), then return to your exact page. The CPU works the same way, except the "bell" can come from a disk, a keyboard, a network card, a timer — or from the program itself (a **trap**, i.e. a system call).
+One question is still open. If your app is running on the CPU, the OS is *not* running. So how does the OS find out that a disk has finished, or that a time slice is over?
+
+Picture a doorbell:
+
+1. You are reading. The bell rings (an **interrupt**).
+2. You mark your page, so you can come back to it.
+3. You go to the door and deal with the visitor (the **interrupt service routine**, ISR).
+4. You return to exactly the page you marked.
+
+You did not have to look out of the window every minute. For the CPU, the bell can be a disk, a keyboard, a network card or a timer. It can also be the program itself, asking for something (a **trap**, such as a system call).
 
 :::viz{#interrupt-viz spec="os-kinds-of-os-interrupt" mode="animate" depth="standard"}
 :::
@@ -496,10 +624,19 @@ Crucially, after handling an interrupt the OS *may* schedule a different process
 :::
 
 :::definition{#interrupt-kinds term="What can interrupt a running process" depth="standard"}
-A running process can be interrupted by: **devices** (I/O completion, keyboard), the **timer** (end of quantum), **power failure** and other hardware faults, and traps (system calls, page faults — software interrupts raised by the CPU itself). What cannot interrupt it: the **scheduler process** — the scheduler is not a hardware event; it is ordinary kernel code that runs *because of* an interrupt (usually the timer) and then chooses the next process.
+A running process **can** be interrupted by:
+
+- **devices**: an I/O operation finished, a key was pressed;
+- the **timer**: the time slice is over;
+- **power failure** and other hardware faults;
+- **traps**: system calls and page faults, raised by the CPU itself.
+
+It **cannot** be interrupted by the **scheduler process**. The scheduler is not a hardware event. It is kernel code that runs *because of* an interrupt, usually the timer, and then picks the next process.
 :::
 
-**Why it matters in GATE:** GATE 1997 asks what the OS does when an interrupt occurs — the answer is "may change the interrupted process to blocked and schedule another" (not *always*). GATE 2001 asks what does *not* interrupt a running process — the scheduler process. *Common mistake:* answering "always blocks the interrupted process" — the OS may simply resume it after the ISR.
+**Why it matters in GATE:** GATE 1997 asks what the OS does when an interrupt occurs: it "may change the interrupted process to blocked and schedule another", not *always*. GATE 2001 asks what does *not* interrupt a running process: the scheduler process.
+
+*Common mistake:* answering "always blocks the interrupted process". The OS may simply resume it.
 
 ::::example{#ex-interrupt-block level="gate" title="Must an interrupt block the process?" depth="standard"}
 When an interrupt occurs, an operating system: (A) ignores it; (B) always blocks the interrupted process and schedules another; (C) always resumes the interrupted process; (D) may block it and schedule another?
@@ -594,7 +731,9 @@ Both programs are compiled with `gcc -Wall -Werror` and run by our check script 
 
 ## The boot process: how the OS gets into memory
 
-At power-on there is no operating system in memory — the OS has to be *loaded by something else*, stage by stage, like a rocket's boosters dropping away. Pressing the power button starts a fixed seven-step chain:
+Here is a small puzzle. The OS loads every program into memory. But the OS is a program too, so who loads the OS?
+
+The answer is a chain in which each small loader brings in a bigger one. The first link is burnt into a chip, so it needs nobody to load it. Pressing the power button starts seven steps:
 
 :::viz{#boot-viz spec="os-kinds-of-os-boot" mode="animate" depth="standard"}
 :::
@@ -624,6 +763,19 @@ Power on → POST → bootloader → kernel → init → login prompt. If the bo
 ::::
 
 ## Practice
+
+:::table{#radar title="GATE radar: kinds of operating systems" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 8 (1993, 1996, 1997, 1998 ×2, 1999, 2001, 2002) |
+| Marks | 6 one-mark and 2 two-mark questions |
+| Pattern 1 | Spooling: which device is spooled (a line printer) — 1996, 1998 |
+| Pattern 2 | Interrupts: what the OS may do when one occurs; what can interrupt a process — 1997, 2001 |
+| Pattern 3 | What must reside in memory in a batch/resident-monitor system (the loader) — 1993, 1998 |
+| Pattern 4 | OS abstractions matched to hardware — 1999 |
+| Pattern 5 | Which features characterise a multiprogrammed OS — 2002 |
+| What examiners test | Recognising the defining feature of each kind; spooling vs virtual memory; "may" vs "always" in interrupt handling; multiprogramming ≠ multiprocessing ≠ multitasking |
+:::
 
 Our own questions in GATE formats: warm-ups first, then exam-level questions.
 
