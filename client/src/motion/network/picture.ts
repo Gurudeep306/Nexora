@@ -137,6 +137,8 @@ export interface TimePanel extends Base {
   lanes: Lane[]
   /** The time from the top to the bottom; the same on every step of a run. */
   span: number
+  /** What the clock shows at the top, for a piece of a longer story; 0 when left out. */
+  zero?: number
   unit?: string
   sends: Send[]
   braces?: Brace[]
