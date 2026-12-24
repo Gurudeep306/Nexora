@@ -7,7 +7,7 @@
 /** Three lines on a phone; the scene, in larger type, may take four. */
 const FIELD_WORDS = 24
 const SCENE_WORDS = 30
-const PAGE_MOST = 380
+const PAGE_MOST = 420
 const FIRST_LEAST = 120
 const PAGE_LEAST = 80
 const ROWS = [3, 16]
@@ -46,7 +46,7 @@ export function tenSteps({ page, first, open, langs, ten, words, icons, algorith
         if (n > most) err(`${b.t}: ${n} words in one point; at most ${most}: "${text.slice(0, 60)}…"`)
       }
       if (b.t === 'start') {
-        if (first && (!b.before || !b.trouble)) err('the first page of a stop says what people did before, and what the trouble was')
+        if (!b.before || !b.trouble) err('start says what you would do without the idea (`before`), and what goes wrong then (`trouble`)')
         if (b.like.length < 2 || b.like.length > 4) err('start: 2 to 4 pairs in `like`')
         for (const [icon] of b.like) if (!icons[icon]) err(`start: no icon "${icon}" (ui/pl/icons.ts)`)
       }

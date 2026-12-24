@@ -10,9 +10,39 @@ const runs: Page = {
   title: 'From text to program',
   summary: 'A CPU can\'t read text.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why programs need translating',
+      scene: 'You want a computer to greet every visitor with one line on its screen. You can write that wish in letters. The machine inside understands only numbers.',
+      before: 'Without a translator you would write the machine’s own numbers yourself, a few for every tiny step.',
+      trouble: 'One wrong number and nothing works. And the numbers for one kind of processor mean nothing to another.',
+      idea: 'Write in a language people can read. Let another program **translate** it for the machine.',
+      like: [
+        ['mail', 'A letter in your language', 'your **program**, saved in a file'],
+        ['languages', 'The translator', 'the **compiler** or interpreter'],
+        ['person', 'The friend who reads it', 'the **CPU**'],
+      ],
+      but: 'A human translator guesses what you meant. This one never guesses.',
+      terms: [
+        ['CPU', 'The part of a computer that carries out instructions.'],
+        ['Program', 'Instructions for a computer, written down in a file.'],
+        ['Compiler', 'A program that translates your file before it runs.'],
+        ['Print', 'Put text on the screen. No paper is involved.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-run-pipeline', caption: 'Your file is translated on its way to the CPU, the part that does the work.' },
     { t: 'md', md: 'One command starts the whole trip.' },
     { t: 'syntax', id: 'command', title: 'The command that runs it' },
+    {
+      t: 'recipe',
+      title: 'From an idea to a line on the screen',
+      steps: [
+        ['Write the text and save the file.', 'The translator reads the file, not your screen.'],
+        ['Give the command.', 'Nothing happens until you ask for it.'],
+        ['Read what appears.', 'It shows what the program really does, not what you hoped for.'],
+        ['Change the text, save, and run again.', 'The run you saw came from the old text.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'hello',
@@ -24,7 +54,41 @@ const runs: Page = {
         why: 'The quotes tell the computer where the text begins and ends. They are not printed.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same trip, step by step',
+      goal: 'One line of text goes in. One greeting comes out.',
+      lab: 'hello',
+      rows: [
+        { do: 'The file is saved. So far it is only text.' },
+        { do: 'You give the command, and the file is translated.' },
+        { do: 'The result is carried out: the greeting is sent to the screen.', out: 'Hello, world!' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every app on your phone', 'People wrote it as text. A translator made what the phone runs.'],
+        ['The Run button on this site', 'It gives such a command for you and sends back what was printed.'],
+      ],
+      avoid: [
+        'You need one answer once, such as 12 times 7. A calculator is quicker than a program.',
+      ],
+    },
     { t: 'breakit', id: 'typo', title: 'Start and end', say: 'It should print start, then end. What appears?' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the text and forgetting to save it.', 'The old output appears again.', 'Save first, then run.'],
+        ['Writing the program in a word processor.', 'An error about quotes that look fine.', 'Use a code editor. A word processor changes quotes into curly ones.'],
+      ],
+      points: [
+        'A program is text in a file.',
+        'A translator turns it into something the machine can carry out.',
+        'Nothing runs until you give the command.',
+        'The screen shows what the program did, not what you meant.',
+      ],
+    },
     {
       t: 'make',
       id: 'two-lines',
@@ -64,9 +128,36 @@ const anatomy: Page = {
   title: 'The parts of a program',
   summary: 'Where a program starts, and what each piece of it is for.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Order is everything',
+      scene: 'You print a train ticket: the train, then where it leaves from, then where it goes. In another order, the same three lines confuse everybody.',
+      before: 'You could write the steps in any order and let the computer sort them out.',
+      trouble: 'It doesn’t guess. It does the first line, then the second, even when that makes no sense.',
+      idea: 'A program is a **list of instructions**. The computer starts at a fixed place and does them one by one, from top to bottom.',
+      like: [
+        ['form', 'The ticket, line by line', 'the **program**'],
+        ['ordered', 'One line of the ticket', 'one **statement**'],
+        ['flag', '“Start here”', { any: '`main`', python: 'the first line', js: 'the first line' }],
+      ],
+      terms: [
+        ['Statement', 'One complete instruction.'],
+        ['Output', 'Everything a program prints.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-line-by-line', caption: 'A program is a list of instructions, run one at a time from top to bottom.' },
     { t: 'md', md: 'Tap each piece to see what it is for.' },
     { t: 'syntax', id: 'program', title: 'The smallest whole program' },
+    {
+      t: 'recipe',
+      title: 'How to write a small program, and why',
+      steps: [
+        ['Say what the output should look like, line by line.', 'Then you know when you are done.'],
+        [{ any: 'Write the frame that every program has.', python: 'Start at the top of an empty file.', js: 'Start at the top of an empty file.' }, { any: 'The computer looks for `main` and starts there.', python: 'There is no frame here. The first line is the start.', js: 'There is no frame here. The first line is the start.' }],
+        ['Write one print for each line, in that order.', 'The computer never rearranges your lines.'],
+        ['Copy every sign exactly.', 'A missing quote or a wrong capital stops the whole program.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swapped',
@@ -78,7 +169,42 @@ const anatomy: Page = {
         why: 'The computer follows the order you wrote. It does not know that a ticket starts with its title.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The ticket in the wrong order',
+      goal: 'Follow the program from top to bottom, as the computer does.',
+      lab: 'swapped',
+      rows: [
+        { do: 'The first statement prints where the train goes.', out: 'To: Mumbai' },
+        { do: 'Only now the second one runs.', out: 'From: Pune' },
+        { do: 'The title was written last, so it is printed last.', out: 'NexoraGuru Express' },
+        { do: 'Nothing is left to do. The program ends.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading someone else’s program', 'Find the start, then follow it line by line, as you just did.'],
+        ['Bills, tickets and forms', 'Every one is printed by statements in a fixed order.'],
+      ],
+      avoid: [
+        'Some lines should run only sometimes, or many times. Order alone can’t say that. *If* and *Loops* can.',
+      ],
+    },
     { t: 'breakit', id: 'open-quote', title: 'Leaving Pune', say: 'It should print From: Pune.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting the computer to see what belongs together.', 'The lines come out in the order you typed them.', 'Put the statements in the order you want to read.'],
+        ['Writing a word with a capital where the language has none.', 'An error that says it does not know the word.', 'Copy names letter by letter.'],
+      ],
+      points: [
+        'A program runs from top to bottom, one statement at a time.',
+        { any: 'It starts at `main`.', python: 'It starts at the first line.', js: 'It starts at the first line.' },
+        'The computer keeps your order, even a silly one.',
+        'Capitals and signs count.',
+      ],
+    },
     { t: 'arrange', id: 'ticket', title: 'Build the ticket', goal: 'Print the train, then where it leaves from, then where it goes.' },
     {
       t: 'make',
@@ -131,9 +257,36 @@ const printing: Page = {
   title: 'Printing',
   summary: 'Every character has its place. You decide when a new line starts.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who decides where a line ends?',
+      scene: 'A screen shows `Loading`, then three dots, then `done`, all on one line. It was not printed at once. How did the parts stay together?',
+      before: 'You could expect every print to begin a line of its own.',
+      trouble: 'Then the three dots stand under each other. Or two answers stick together on one line.',
+      idea: 'The screen has a **cursor**: the place where the next character lands. It goes to a new line only when you tell it to.',
+      like: [
+        ['pencil', 'The tip of a typewriter', 'the **cursor**'],
+        ['undo', 'Pulling the lever for a new line', 'the **newline** character'],
+        ['note', 'Copied word for word', 'text in **quotes**'],
+      ],
+      terms: [
+        ['Character', 'One letter, digit, space or sign.'],
+        ['Newline', 'A character you can’t see. It moves the cursor to the next line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-print-cursor', caption: 'The cursor marks where the next character lands. Only a newline moves it down.' },
     { t: 'md', md: 'Text goes in quotes. A sum without quotes is worked out first.' },
     { t: 'syntax', id: 'value', title: 'Text and a number together' },
+    {
+      t: 'recipe',
+      title: 'How to print exactly what you want',
+      steps: [
+        ['Put words in quotes.', 'They are printed as they stand.'],
+        ['Leave the quotes off a sum.', 'Then it is worked out first, and you see the answer.'],
+        ['Decide where each line ends.', 'Two prints without a newline between them land side by side.'],
+        ['Write a backslash before a quote inside the text.', 'Otherwise that quote ends the text too early.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'loading',
@@ -145,7 +298,41 @@ const printing: Page = {
         why: 'Only the last print ends its line, so all three pieces land next to each other.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three prints, one line',
+      goal: 'Watch where the cursor stands after each print.',
+      lab: 'loading',
+      rows: [
+        { do: 'The first print sends seven letters and no newline. The cursor waits behind the g.' },
+        { do: 'The dots land right there.' },
+        { do: 'The last word follows, and now the line is ended.', out: 'Loading...done' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Progress on one line', 'Download tools print dots or a percentage without starting new lines.'],
+        ['Tables', 'A tab between the columns, a newline after each row.'],
+      ],
+      avoid: [
+        'The text is long and has a fixed shape. Many prints are hard to read; later you will put such text in a file.',
+      ],
+    },
     { t: 'breakit', id: 'inner-quotes', title: 'She said go', say: 'It should print: She said "go"' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the space between a word and a value.', '`Total:177`', 'Put the space inside the quotes, or let print add it.'],
+        ['Putting a sum in quotes.', 'The sum itself appears, not its answer.', 'Quotes only around words.'],
+      ],
+      points: [
+        'Text goes in quotes, sums don’t.',
+        'The cursor stays where the last character ended.',
+        'A newline is a character that you print.',
+        '`\\n` new line, `\\t` tab, `\\"` a quote.',
+      ],
+    },
     { t: 'md', md: 'A backslash gives the next character a special job: `\\n` new line, `\\t` tab, `\\"` a quote, `\\\\` a backslash.' },
     { t: 'arrange', id: 'total', title: 'One line, then another', goal: 'Print Total: 177 on one line, and "pass" in quotes below it.' },
     {
@@ -199,9 +386,32 @@ const layout: Page = {
   title: 'Comments and layout',
   summary: 'Notes for people, and how the computer knows where a statement ends.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Notes for people',
+      scene: 'The bus no longer stops at Lonavala, but it may again next month. You don’t want to erase the stop. You put a line through it and write why.',
+      before: 'You could delete the line, and keep the reason in your head.',
+      trouble: 'Next month both are gone: the line, and why you took it out.',
+      idea: 'Some text in a program is **only for people**. A mark tells the computer to skip it.',
+      like: [
+        ['pencil', 'A note in the margin', 'a **comment**'],
+        ['minus', 'A stop crossed out, still readable', 'a line switched off'],
+        ['dot', 'The full stop of a sentence', { any: 'the **semicolon**', python: 'the end of the line', go: 'the end of the line' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-skip-comments', caption: 'Everything after a comment mark is for people. The computer skips it.' },
     { t: 'md', md: 'A **statement** is one complete instruction. A **comment** explains why it is there.' },
     { t: 'syntax', id: 'comment', title: 'A statement and a note' },
+    {
+      t: 'recipe',
+      title: 'How to leave a good note, and why',
+      steps: [
+        ['Write the code so that it needs few notes.', 'Clear names say more than a comment.'],
+        ['Say **why**, not what.', 'The code already shows what it does.'],
+        ['Put the mark first, then the note.', 'Everything behind the mark is skipped, up to the end of the line.'],
+        ['To test without a line, put the mark in front of it.', 'You can bring it back by taking the mark away.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'switched-off',
@@ -213,7 +423,41 @@ const layout: Page = {
         why: 'The middle line is behind a comment mark, so it never runs. The note after Mumbai is skipped too.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A stop crossed out',
+      goal: 'Read the three lines as the computer does.',
+      lab: 'switched-off',
+      rows: [
+        { do: 'A statement. It runs.', out: 'Pune' },
+        { do: 'The line begins with a comment mark. Skip it all.' },
+        { do: 'A statement again. The note behind it is skipped.', out: 'Mumbai' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Explaining a strange number or a trick', '“The bank rounds down here” saves the next person an hour.'],
+        ['Finding a fault', 'Switch one line off, run, and see whether the fault is gone.'],
+      ],
+      avoid: [
+        'Old code that nobody needs. Delete it, or readers will wonder. Tools such as Git keep the old versions.',
+      ],
+    },
     { t: 'breakit', id: 'layout', title: 'Two stations', say: 'It should print Pune, then Mumbai.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Repeating the code in words.', 'Two texts to change, and soon they disagree.', 'Write the reason, or nothing.'],
+        ['Putting the mark inside the quotes.', 'The mark is printed with the text.', 'The mark goes in front of the statement.'],
+      ],
+      points: [
+        'A comment is for people; the computer skips it.',
+        'It ends where the line ends.',
+        'Say why, not what.',
+        'A line behind a mark is off, not gone.',
+      ],
+    },
     {
       t: 'make',
       id: 'quiet',
@@ -259,10 +503,36 @@ const errors: Page = {
   title: 'Your first errors',
   summary: 'Three kinds of mistake, and how to read what the computer says about them.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Mistakes are normal',
+      scene: 'You pay 100 for two things, at 30 and 20. The program says your change is 90. No alarm, no message. Would you have noticed?',
+      before: 'You could run the program once, see no message, and trust it.',
+      trouble: '90 looks like any other number. The customer goes home with 40 too much.',
+      idea: 'A mistake can show itself at **three moments**: before the program runs, while it runs, or never. Only you can catch the last kind.',
+      like: [
+        ['inbox', 'The post office refuses a letter without an address', 'an error **before** the run'],
+        ['truck', 'The van breaks down on the way', 'an error **during** the run'],
+        ['mail', 'It arrives at the wrong house', 'a **wrong answer**, no message'],
+      ],
+      terms: [
+        ['Error message', 'What the computer says when it can’t go on: where, and why.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-three-gates', caption: 'A mistake can stop you before the run, during it, or not at all.' },
     { t: 'md', md: 'An error message is an address and a reason. Below, `total` is a name for a sum: the next lesson explains names.' },
     { t: 'syntax', id: 'message', title: 'A real message, taken apart' },
-    { t: 'breakit', id: 'wrong-name', title: 'Where that message came from', say: 'Run it and find the line it names.' },
+    {
+      t: 'recipe',
+      title: 'What to do when it goes wrong',
+      steps: [
+        ['Read the first message, not the last.', 'One mistake can cause many messages after it.'],
+        ['Go to the line it names.', 'That is where the computer noticed. The cause is there or a little above.'],
+        ['Say in your own words what it complains about.', 'If you can say it, you can usually see it.'],
+        ['Change one thing and run again.', 'With two changes you won’t know which one helped.'],
+        ['No message? Check the answer by hand with small numbers.', 'The computer can’t know what you meant.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'change',
@@ -273,6 +543,41 @@ const errors: Page = {
         answer: 2, miss: ['That is what you wanted, not what is written.', 'That is after the first step. 20 still follows.', '', 'The line is correct code. Only the sum is wrong.'],
         why: 'It goes from left to right: 100 - 30 is 70, and 70 + 20 is 90. The computer did exactly what was written.',
       },
+    },
+    {
+      t: 'worked',
+      title: 'The change that is wrong',
+      goal: 'Work out `100 - 30 + 20` as the computer does.',
+      lab: 'change',
+      rows: [
+        { do: 'Work from left to right. First 100 − 30 is 70.' },
+        { do: 'Then 70 + 20 is 90. The second price was added.' },
+        { do: '90 is printed. By hand it is 50, so the sum is wrong, not the computer.', out: 'Change: 90' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every day of programming', 'Everyone gets errors. The skill is reading them.'],
+        ['Checking a bill or a mark sheet', 'Work out one case by hand before you trust a thousand.'],
+      ],
+      avoid: [
+        'No message appears and the program is large. Reading alone is slow; *Reading errors and debugging* shows a fixed way.',
+      ],
+    },
+    { t: 'breakit', id: 'wrong-name', title: 'Where that message came from', say: 'Run it and find the line it names.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing things at random until it works.', 'New faults, and you don’t know what helped.', 'One change, one run.'],
+        ['Trusting a program because it gave no error.', 'A wrong total that looks fine.', 'Test with numbers whose answer you know.'],
+      ],
+      points: [
+        'Before the run, during it, or never: three moments.',
+        'A message is an address and a reason.',
+        'Start with the first message.',
+        'No message does not mean a right answer.',
+      ],
     },
     {
       t: 'make',

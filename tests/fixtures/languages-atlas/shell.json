@@ -1,0 +1,32 @@
+{
+ "version": "Bash 5.2",
+ "ran": {
+  "pl-arrays": "aaad9a475ca367c1",
+  "pl-grids": "cf0b255e56892cb7",
+  "pl-strings": "c6c7066e8be13bc1",
+  "pl-maps-sets": "9feab04909d6a103",
+  "pl-iteration": "845e098f8445b59c",
+  "pl-conditions": "4189d05d26b2c2b7",
+  "pl-if": "1ddca1df9620ef9e",
+  "pl-loops": "2e863a7662ff7a68",
+  "pl-patterns": "ba50ac295b26243b",
+  "pl-debugging": "22833c9caa556716",
+  "pl-errors": "9ae51390a637d0bf",
+  "pl-files": "88fa169c9cb81d30",
+  "pl-functions": "39fc66ac0c34a6aa",
+  "pl-scope": "f2103a2df862405a",
+  "pl-passing": "4c84f4b9e9287777",
+  "pl-recursion": "96b8f6837e6f940a",
+  "pl-structs": "850b850fcc1ea25f",
+  "pl-modules": "82509097272e18ca",
+  "pl-testing": "384e7af83deede0a",
+  "pl-projects": "c8d7d9e75d22e29e",
+  "pl-next-language": "18e7ca07cc88d38f",
+  "pl-first-program": "0ac8602efc2a42fc",
+  "pl-variables": "9280a9a5ca08c03f",
+  "pl-numbers": "f03e902b0c1204f6",
+  "pl-bits": "884dd2bab27fc8ac",
+  "pl-text": "a8aaae87eb2e9da1",
+  "pl-input-output": "7a344b8bc34c1b18"
+ }
+}

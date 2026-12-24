@@ -4,7 +4,11 @@
   caller draws plain text first and swaps the colours in when they arrive
   (same font and line height, so nothing moves).
 */
-export type ShikiLang = 'cpp' | 'c' | 'java' | 'python' | 'javascript' | 'go' | 'rust'
+export type ShikiLang =
+  | 'cpp' | 'c' | 'java' | 'python' | 'javascript' | 'go' | 'rust'
+  // The syntax atlas (docs/languages/PARTS.md, parts 20 and 21).
+  | 'ruby' | 'php' | 'perl' | 'lua' | 'shellscript' | 'r' | 'scala' | 'dart' | 'powershell' | 'julia' | 'fsharp' | 'groovy' | 'objective-c'
+  | 'haskell' | 'ocaml' | 'clojure' | 'scheme' | 'common-lisp' | 'elixir' | 'pascal' | 'd' | 'nim' | 'zig' | 'crystal' | 'tcl'
 /** One token: its text and the dual-theme CSS variables (--shiki-light, --shiki-dark, …). */
 export interface ShikiToken { t: string; s: Record<string, string> }
 export interface ShikiRequest { id: number; code: string; lang: ShikiLang }
@@ -47,4 +51,7 @@ export function highlight(code: string, lang: ShikiLang): Promise<ShikiToken[][]
 /** The site's code language names mapped to Shiki's. */
 export const SHIKI_LANG: Record<string, ShikiLang | undefined> = {
   cpp: 'cpp', c: 'c', java: 'java', python: 'python', js: 'javascript', javascript: 'javascript', go: 'go', rust: 'rust',
+  ruby: 'ruby', php: 'php', perl: 'perl', lua: 'lua', shell: 'shellscript', r: 'r', scala: 'scala', dart: 'dart', powershell: 'powershell', julia: 'julia',
+  fsharp: 'fsharp', groovy: 'groovy', objectivec: 'objective-c', haskell: 'haskell', ocaml: 'ocaml', clojure: 'clojure', scheme: 'scheme',
+  commonlisp: 'common-lisp', elixir: 'elixir', pascal: 'pascal', d: 'd', nim: 'nim', zig: 'zig', crystal: 'crystal', tcl: 'tcl',
 }

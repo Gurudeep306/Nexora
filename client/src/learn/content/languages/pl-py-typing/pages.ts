@@ -7,8 +7,36 @@ const hints: Page = {
   title: 'Hints: notes on types',
   summary: 'Hints for people, and for a checker.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What goes in here?',
+      scene: 'A box for a machine has two holes, one round and one square, each with a label. Nobody has to try which part fits where.',
+      before: 'Without hints, a function says only `seats(rows, per_row)`. You must read its code to learn what it wants.',
+      trouble: 'A wrong value shows up only when that line runs. That may be weeks later, at a user’s computer.',
+      idea: 'A **type hint** is a label: `n` is an `int`. Another program, the **checker**, reads the labels before you run anything.',
+      like: [
+        ['tag', 'The label on the hole', '`n: int`'],
+        ['route', 'What comes out at the end', '`-> str`'],
+        ['eye', 'The inspector who compares parts and labels', 'the **checker**'],
+      ],
+      but: 'A square part doesn’t go into a round hole. Python lets a wrong value in all the same.',
+      terms: [
+        ['Type', 'The kind of a value: `int`, `str`, `list`.'],
+        ['Checker', 'A program such as mypy or Pyright. It reads your code without running it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-two', caption: 'Two programs read the same file.' },
     { t: 'syntax', id: 'hints', title: 'After a colon, after an arrow' },
+    {
+      t: 'recipe',
+      title: 'Where to write hints, and why',
+      steps: [
+        ['After each parameter, a colon and the type: `n: int`.', 'Whoever calls the function sees what it wants.'],
+        ['After the brackets, an arrow and the result: `-> str`.', 'Whoever uses the result knows what they get.'],
+        ['For lists, say what is inside: `list[int]`.', 'Only then can the checker look at the items.'],
+        ['Run the checker over the file.', 'Python itself does nothing with the hints.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-check',
@@ -21,7 +49,38 @@ const hints: Page = {
         why: 'For the running program, a hint is only a note.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A number goes in',
+      goal: 'Now x is 21. What does each of the two programs say?',
+      algo: 'pl-py-typ-two',
+      input: { x: '21' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['While you type', 'Your editor knows the type, and offers the right methods after the dot.'],
+        ['Large programs with many people', 'The label is still true when the author is away.'],
+        ['Tools that use the hints', 'FastAPI reads them to check what a web page sends.'],
+      ],
+      avoid: [
+        'Ten lines that you throw away tomorrow.',
+        'As protection against bad input. Hints check nothing while the program runs.',
+      ],
+    },
     { t: 'breakit', id: 'float-in', title: 'Seats for a class', say: 'The checker says: "Incompatible return value type (got "float", expected "int")". It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `def f(int n)` as in C or Java.', '`SyntaxError`', 'The name first, then the type: `n: int`.'],
+        ['Writing `def f(n=int)` with an equals sign.', 'n is the type `int` itself when nothing is given.', 'A colon for the type, `=` for a default.'],
+      ],
+      points: [
+        'Colon after a name, arrow before the result.',
+        'Python runs the program with or without hints.',
+        'The checker finds mistakes in lines that haven’t run yet.',
+      ],
+    },
     { t: 'arrange', id: 'average', title: 'With hints', goal: 'A function takes a list of numbers and gives their average. It prints 2.0.' },
     {
       t: 'make',
@@ -70,8 +129,35 @@ const none: Page = {
   title: 'Maybe None',
   summary: 'The most useful thing a checker can find.',
   blocks: [
+    {
+      t: 'start',
+      title: 'And if there is nothing?',
+      scene: 'You look for a phone number in a list. Maybe the person isn’t in it. Then you must not dial, you must first look whether there is a number.',
+      before: 'You use the result at once, because it was always there when you tried it.',
+      trouble: 'One day someone isn’t in the list. `None + 1` stops the program, at a user’s computer.',
+      idea: '`int | None` says openly: here comes a number **or nothing**. The checker then insists that you look first.',
+      like: [
+        ['search', 'Looking someone up', 'a function that returns `int | None`'],
+        ['eye', '“Is there one?”', '`if x is None:`'],
+        ['phone', 'Only now you dial', 'using x as an `int`'],
+      ],
+      terms: [
+        ['`None`', 'The value for “nothing there”. It has a type of its own.'],
+        ['Narrow', 'After your test, the checker knows more: of “int or None”, only int is left.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-none', caption: 'The checker thinks along with your if.' },
     { t: 'syntax', id: 'none', title: 'This or that' },
+    {
+      t: 'recipe',
+      title: 'How to treat a maybe, and why',
+      steps: [
+        ['Write it into the result: `-> int | None`.', 'The caller is warned.'],
+        ['Keep the answer in a name.', 'You will need it for the test and afterwards.'],
+        ['Ask `if x is None:` and deal with that case at once.', 'From there on, x is surely a number.'],
+        ['Then use x as usual.', 'The checker agrees, and the program can’t fail here.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'zero',
@@ -84,7 +170,38 @@ const none: Page = {
         why: '0 or "unknown" is "unknown". Ask with `is None` if 0 is a real value.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Someone who isn’t there',
+      goal: 'Ask for zoya. What happens on the way?',
+      algo: 'pl-py-typ-none',
+      input: { k: 'zoya' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Searching', '`re.search` and `dict.get` give None when there is nothing.'],
+        ['Values nobody has filled in yet', 'An end date, a second phone number.'],
+        ['Database fields that may be empty', 'NULL arrives in Python as `None`.'],
+      ],
+      avoid: [
+        'Something missing is really a mistake. Raise an error that says so.',
+        'An empty list would also do. Then the caller needs no test.',
+      ],
+    },
     { t: 'breakit', id: 'forgot', title: 'Next birthday', say: 'The checker says: Unsupported operand types for + ("None" and "int"). It should print None known.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing with `if x == "None"`.', 'The test is never true.', 'None isn’t a text. Write `if x is None`.'],
+        ['Forgetting `return` on one of the paths.', 'The function gives None there, without a word.', 'With `-> int`, the checker reports it.'],
+      ],
+      points: [
+        '`int | None` means a number or nothing.',
+        'Ask with `is None`, because 0 and `""` count as false too.',
+        'After the test, the checker knows which one it is.',
+      ],
+    },
     { t: 'arrange', id: 'first', title: 'The first, or None', goal: 'Give the first number, or None for an empty list. It prints 7 None.' },
     {
       t: 'make',
@@ -130,8 +247,36 @@ const generics: Page = {
   title: 'A letter for any type',
   summary: 'What goes in comes out, and the checker knows it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Whatever you put in, you get out',
+      scene: 'A cloakroom takes coats, bags and umbrellas. Give a coat, and you get a coat back. The rule is the same for everything.',
+      before: 'You write `list` in and `object` out, or no hints at all.',
+      trouble: 'The checker then no longer knows that a list of numbers gives a number, and misses your mistakes.',
+      idea: 'A **letter** such as `T` stands for any type. A list of `T` goes in, one `T` comes out: from numbers, a number.',
+      like: [
+        ['ticket', 'The same number on both halves', 'the same letter `T` twice'],
+        ['umbrella', 'What you hand in', '`list[T]`'],
+        ['hand', 'What you get back', '`-> T`'],
+      ],
+      terms: [
+        ['Type parameter', 'The letter in square brackets behind the name: `def last[T]`.'],
+        ['Generic', 'Written for any type, and still exact.'],
+        ['`Callable`', 'The type of a function. `Callable[[int], str]` takes an int and gives a str.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-letter', caption: 'Look at the three cells. They change together.' },
     { t: 'syntax', id: 'gen', title: 'Square brackets behind the name' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Write the function for one type first.', 'You see what it needs.'],
+        ['Does it never use what the type can do? Then put a letter.', 'The code doesn’t change, only the hints.'],
+        ['Put the letter in brackets after the name: `def last[T](…)`.', 'So the checker knows it is a letter and no class.'],
+        ['Use the same letter wherever the type must be the same.', 'That is the whole message.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'both-work',
@@ -144,7 +289,38 @@ const generics: Page = {
         why: 'The function does the same for all lists. Only the checker makes a difference between them.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'Call it with 3. What is T, and what may you do with the result?',
+      algo: 'pl-py-typ-letter',
+      input: { n: '3' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists and dicts', '`list[int]` and `dict[str, int]` work in the same way.'],
+        ['Helpers for everything', '`max`, `sorted`, or your own `group`.'],
+        ['Your own containers', 'A `Stack[int]` gives back numbers.'],
+      ],
+      avoid: [
+        'The letter would stand there only once. Then it links nothing; use `object`.',
+        'Only two types are possible. `int | str` says that better.',
+      ],
+    },
     { t: 'breakit', id: 'call-type', title: 'Do it twice', say: 'The checker says: Argument 1 to "twice" has incompatible type "int"; expected "Callable[[int], int]". It should print 20.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `Any` instead of T.', 'The checker stops finding mistakes in what comes out.', 'Use T: it remembers the type.'],
+        ['Running the brackets on an old Python.', 'Before 3.12, a `SyntaxError`.', 'There you write `T = TypeVar("T")` first.'],
+      ],
+      points: [
+        'The same letter means the same type.',
+        'The checker fills in the letter at each call.',
+        'At run time, nothing changes.',
+      ],
+    },
     {
       t: 'make',
       id: 'group',

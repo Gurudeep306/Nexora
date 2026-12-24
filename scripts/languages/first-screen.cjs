@@ -2,7 +2,8 @@
 /**
  * Opens every page of a topic as a reader meets it, at 1280×800 and 390×844,
  * in every language, and checks what the second lesson format asks for:
- * the picture the page opens on is on the first screen, and the animation,
+ * the opening problem and its picture are on the first screen (on a phone the
+ * problem and what goes wrong without the idea), and the animation,
  * its sentence and its buttons fit one screen (the first, on a page without
  * that opening), no
  * line of its code is cut off, the page never scrolls sideways, and the text
@@ -106,15 +107,19 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         console.log(`  ✗ ${topic}/${p} [${lang}] ${width}×${height}: no animation opened. The page says: ${(await page.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 160)}`)
         continue
       }
+      // The opening is a file of its own: until it is there, the animation still moves down.
+      await page.locator('.lbi-wait').first().waitFor({ state: 'detached', timeout: 30000 }).catch(() => {})
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(700)
       const said = await page.evaluate(() => {
         const out = []
-        // A page opens on its everyday picture, all of it on the first screen; then the animation has a screen of its own.
-        const like = document.querySelector('.pls-like')
-        if (like) {
-          const under = Math.round(like.getBoundingClientRect().bottom - (window.innerHeight - (window.innerWidth < 640 ? 56 : 0)))
-          if (under > 0) out.push(`the opening picture ends ${under} px below the first screen`)
+        // A page opens on its problem, with the everyday picture beside it. On a phone the picture comes after the idea, so
+        // there the first screen holds the problem, what one would do, and the trouble. The animation then has a screen of its own.
+        const phone = window.innerWidth < 640
+        const [what, part] = phone ? ['problem and the trouble', [...document.querySelectorAll('.pls-told dd')].at(-2)] : ['picture', document.querySelector('.pls-like')]
+        if (part) {
+          const under = Math.round(part.getBoundingClientRect().bottom - (window.innerHeight - (phone ? 56 : 0)))
+          if (under > 0) out.push(`the opening ${what} end${phone ? '' : 's'} ${under} px below the first screen`)
         }
         return out
       })
@@ -124,14 +129,15 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         const figure = document.querySelector('.viz-player').closest('figure')
         for (let n = 0, was = NaN, still = 0; n < 40 && still < 5; n++) {
           figure.scrollIntoView({ block: 'start', behavior: 'instant' })
+          await new Promise((r) => setTimeout(r, 100))
           const at = figure.getBoundingClientRect().top + window.scrollY
           still = at === was ? still + 1 : 0
           was = at
-          await new Promise((r) => setTimeout(r, 100))
         }
       })
       said.push(...(await page.evaluate(() => {
         const out = []
+        if (document.querySelector('.pls-start')) document.querySelector('.viz-player').closest('figure').scrollIntoView({ block: 'start', behavior: 'instant' })
         // The whole row of buttons counts: one that wraps to a second line is off the screen first.
         const end = Math.round(Math.max(...[...document.querySelector('.viz-player .viz-controls').querySelectorAll('button, input')].map((e) => e.getBoundingClientRect().bottom)))
         // The phone's bar at the foot of the window covers what is under it.

@@ -103,5 +103,5 @@ function AtlasPage({ id }: { id: string }) {
   if (error) return <ErrorRow message={`Couldn't open ${ATLAS_LANGS[id]}.`} onRetry={() => window.location.reload()} />
   if (data === null) return <Navigate to={HOME} replace />
   if (!data) return <PageSkeleton rows={8} />
-  return <AtlasView label={ATLAS_LANGS[id]} data={data} lang={lang} />
+  return <AtlasView id={id} label={ATLAS_LANGS[id]} data={data} lang={lang} />
 }

@@ -126,5 +126,25 @@ test('the ten steps: a sentence for its language, and a worked example whose row
 
   const written = rowsWritten([{ do: 'one', now: { n: '1', k: '0' } }, { do: say, now: { n: '2', k: '0' }, out: 'end' }], 'c')
   assert.deepEqual(written[1], { text: 'count the positions', now: [{ name: 'n', value: '2', fresh: true }, { name: 'k', value: '0', fresh: false }], out: 'end' })
+  // "The key" of a drawer is not the key of a map: everyday sentences carry no course words.
+  const start = { t: 'start', title: 't', scene: 'Where is the key?', before: 'b', trouble: 'c', idea: 'A map finds the key.', like: [['key', 'The key', 'the place']] }
+  const { wordPlan } = await import('../client/src/learn/wordPlan.ts')
+  const plan = wordPlan([start], [{ term: 'key', forms: ['the key'], en: '', hi: '' }])
+  assert.deepEqual([...plan].filter(([, spots]) => spots.length).map(([s]) => s), ['A map finds the key.'])
   assert.equal(sentencesOf({ t: 'recap', mistakes: [['a', 'b', 'c']], points: ['d'] }).length, 4)
+})
+
+test('a link from one lesson to another opens a page that exists', () => {
+  const { readdirSync, existsSync } = require('node:fs')
+  const root = join(__dirname, '../client/src/learn/content/languages')
+  let links = 0
+  for (const file of readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.ts'))) {
+    const text = readFileSync(join(root, file), 'utf8')
+    assert.doesNotMatch(text, /\/courses\/languages/, `${file}: the languages course lives at /learn/languages`)
+    for (const [, topic] of text.matchAll(/\]\(\/learn\/languages\/(pl-[\w-]+)/g)) {
+      links++
+      assert.ok(existsSync(join(root, topic)), `${file}: no lesson is called ${topic}`)
+    }
+  }
+  assert.ok(links > 0)
 })

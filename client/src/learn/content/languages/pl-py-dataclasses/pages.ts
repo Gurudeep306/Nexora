@@ -7,8 +7,35 @@ const prop: Page = {
   title: 'An attribute that is worked out',
   summary: 'Read it like a value, run it like a method.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A value that can never be out of date',
+      scene: 'A garden has a width and a length. On a sign stands its area. Someone makes the garden wider, and nobody thinks of the sign.',
+      before: 'Without a property, you store the area next to width and length.',
+      trouble: 'Every line that changes the width must change the area too. Forget it once, and the sign lies.',
+      idea: 'Don’t store the area, **work it out** whenever someone reads it. With `@property`, that looks like reading a plain value.',
+      like: [
+        ['ruler', 'Width and length, measured', 'stored **attributes**'],
+        ['calculator', 'The area, worked out when asked', 'a **property**'],
+        ['eye', 'You just look at it', '`r.area`, without brackets'],
+      ],
+      terms: [
+        ['Property', 'A method that is read like an attribute.'],
+        ['Attribute', 'A value in the object, such as `r.w`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-prop', caption: 'Only two values are stored.' },
     { t: 'syntax', id: 'prop', title: 'One line above the method' },
+    {
+      t: 'recipe',
+      title: 'How to make one, and why',
+      steps: [
+        ['Ask which values are real and which follow from them.', 'Only the real ones are stored.'],
+        ['Write a method for the value that follows.', 'It takes nothing but self.'],
+        ['Put `@property` on the line above.', 'Now it runs when someone reads the name.'],
+        ['Read it without brackets: `r.area`.', 'From outside, nobody sees that it is worked out.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'no-brackets',
@@ -21,7 +48,38 @@ const prop: Page = {
         why: 'The property runs the method and gives you its result.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another garden, step by step',
+      goal: 'Width 3 becomes 5. What does the area say each time?',
+      algo: 'pl-py-dat-prop',
+      input: { w: '3', k: '5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Network addresses', 'In Python’s `ipaddress`, `is_private` is worked out when you read it.'],
+        ['Paths', '`name`, `stem` and `suffix` of a Path are properties.'],
+        ['Totals and averages', 'The total of a cart follows from its items.'],
+      ],
+      avoid: [
+        'It takes long or can fail. A method with brackets says so.',
+        'It needs an argument. A property can’t take one.',
+      ],
+    },
     { t: 'breakit', id: 'stale', title: 'A cart that grows', say: 'It should print 30.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading it with brackets: `r.area()`.', '`TypeError: \'int\' object is not callable`', 'Leave out the brackets.'],
+        ['Setting it: `r.area = 9`.', '`AttributeError: property … has no setter`', 'Change the values it follows from.'],
+      ],
+      points: [
+        'Store what is real, work out what follows.',
+        'A property is read without brackets.',
+        'It runs again at every read.',
+      ],
+    },
     { t: 'arrange', id: 'adult', title: 'Old enough?', goal: 'A property says whether a person may vote. It prints True.' },
     {
       t: 'make',
@@ -64,8 +122,36 @@ const setter: Page = {
   title: 'A check when it is written',
   summary: 'A wrong value is refused at the door.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A doorkeeper for one value',
+      scene: 'In a weather program someone types 2500 instead of 25.00, or −300. Nothing can be that cold. The mistake should show at once, not in next month’s report.',
+      before: 'You check the value wherever the program sets it.',
+      trouble: 'In the tenth place the check is missing. The wrong value gets in, and shows up much later.',
+      idea: 'A **setter** stands at the door. Whoever writes the value has to pass it, and it can say no.',
+      like: [
+        ['door', 'The door everyone uses', '`c`, the **property**'],
+        ['shield', 'The guard who checks', 'the **setter**'],
+        ['box', 'The place inside where the value lies', '`_c`'],
+      ],
+      terms: [
+        ['Setter', 'The method that runs when someone writes `t.c = …`.'],
+        ['Raise', 'To stop with an error that says what is wrong.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-setter', caption: 'The value is stored under _c. The door is called c.' },
     { t: 'syntax', id: 'setter', title: 'Two methods, one name' },
+    {
+      t: 'recipe',
+      title: 'How to check on writing, and why',
+      steps: [
+        ['Write the property first, giving back `self._c`.', 'The setter needs a property to belong to.'],
+        ['Below it, `@c.setter` and a method with the same name.', 'The same door, now for writing.'],
+        ['Check there, and raise a `ValueError` if it is wrong.', 'The old value stays.'],
+        ['Store it as `self._c`, with the underscore.', 'Without it, the setter would call itself.'],
+        ['In `__init__`, write `self.c = c`.', 'Then the first value is checked too.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'init-too',
@@ -78,7 +164,38 @@ const setter: Page = {
         why: 'So the check stands in one place and counts from the first moment.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other temperatures',
+      goal: 'Write −10, then −500, then 0. Which ones get in?',
+      algo: 'pl-py-dat-setter',
+      input: { a: '-10 -500 0' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Limits', 'An age, a volume from 0 to 10, a percentage.'],
+        ['Two forms of one fact', 'Write Fahrenheit, and Celsius is stored.'],
+        ['A check that comes later', 'The plain attribute becomes a property, and no other code changes.'],
+      ],
+      avoid: [
+        'There is nothing to check. A plain attribute is right.',
+        'The value may never change. Leave out the setter.',
+      ],
+    },
     { t: 'breakit', id: 'endless', title: 'A volume knob', say: 'It should print 7.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Giving the setter another name than the property.', 'You get a second property, and the first can’t be written.', 'Same name for both methods.'],
+        ['Printing “wrong” and going on.', 'The caller doesn’t notice and calculates with the old value.', 'Raise a `ValueError`.'],
+      ],
+      points: [
+        '`@property` for reading, `@name.setter` for writing.',
+        'Inside, the value has an underscore.',
+        'One place for the check, and every write goes through it.',
+      ],
+    },
     {
       t: 'make',
       id: 'both-ways',
@@ -119,8 +236,35 @@ const data: Page = {
   title: 'dataclass: name the fields',
   summary: 'No more writing self.x = x five times.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A form with named fields',
+      scene: 'In a shop, each item has a label with name and price. You want to fill it in, read it and compare two of them. Nothing else.',
+      before: 'You write `__init__` with one line per field, then `__repr__`, then `__eq__`.',
+      trouble: 'Each name stands there many times. A new field means changing three methods, and one is forgotten.',
+      idea: 'You write down only the **fields**. `@dataclass` writes the usual methods around them.',
+      like: [
+        ['form', 'An empty form', 'the **class**'],
+        ['tag', '“Name”, “Price”', 'the **fields**'],
+        ['printer', 'The office that prints the forms', '`@dataclass`'],
+      ],
+      terms: [
+        ['Field', 'A name with a type in a dataclass. It becomes an attribute.'],
+        ['Default', 'The value used if none is given: `count: int = 1`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-made', caption: 'Two fields, three methods.' },
     { t: 'syntax', id: 'data', title: 'Names with types' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why',
+      steps: [
+        ['Import `dataclass`, and put `@dataclass` above the class.', 'It reads the class and adds the methods.'],
+        ['One line per field: `name: str`.', 'Without a type it isn’t a field.'],
+        ['Fields with a default go last.', 'Otherwise it isn’t clear which value belongs to which.'],
+        ['Add your own methods as in any class.', 'It is a normal class.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sort',
@@ -133,7 +277,38 @@ const data: Page = {
         why: 'They are compared field by field, like tuples: the rank first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another item, step by step',
+      goal: 'A cup for 80. What has `@dataclass` written for it?',
+      algo: 'pl-py-dat-made',
+      input: { n: 'cup', p: '80' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Records', 'An order, a student, a point, a line of a CSV file.'],
+        ['Several results of one function', '`result.price` says more than `result[1]`.'],
+        ['Settings of a program', 'All in one place, with defaults.'],
+      ],
+      avoid: [
+        'The keys are known only when the program runs. Use a dict.',
+        'The class has much to do and little to store. Write a normal one.',
+      ],
+    },
     { t: 'breakit', id: 'no-type', title: 'A book with a price', say: 'It should print a Book with price 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A field without default after one with.', '`TypeError: non-default argument … follows default argument`', 'Move the ones with defaults to the end.'],
+        ['Expecting that types are checked.', '`Item(5, "x")` is accepted.', 'Types are hints here as well. Use a checker, or test it yourself.'],
+      ],
+      points: [
+        'A name with a type is a field.',
+        'You get `__init__`, `__repr__` and `__eq__`.',
+        '`order=True` adds `<`, field by field.',
+      ],
+    },
     { t: 'arrange', id: 'trip', title: 'A trip', goal: 'A trip has a place and a number of days, 1 if nobody says so. It prints Trip(place=\'Goa\', days=1).' },
     {
       t: 'make',
@@ -179,8 +354,35 @@ const fields: Page = {
   title: 'Fresh and frozen',
   summary: 'Two switches you need every week.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Own bag, sealed envelope',
+      scene: 'Every customer gets their own shopping bag, never one that is in use. And a sealed envelope stays as it is; for a change, you write a new one.',
+      before: 'You would write `items: list = []`, as for a number.',
+      trouble: 'All objects would share this one list. Python sees it and refuses the class.',
+      idea: '`default_factory` gives each object a **fresh** list. `frozen=True` **seals** the object.',
+      like: [
+        ['bag', 'A new bag for everyone', '`default_factory=list`'],
+        ['letters', 'The sealed envelope', '`frozen=True`'],
+        ['copy', 'A new one with one change', '`replace(p, x=5)`'],
+      ],
+      terms: [
+        ['Factory', 'A function that makes the start value. It is called for each new object.'],
+        ['Frozen', 'No field can be set again after the object is made.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-factory', caption: 'Two arrows, two lists.' },
     { t: 'syntax', id: 'fields', title: 'A recipe, a lock, a check' },
+    {
+      t: 'recipe',
+      title: 'How to choose the switches, and why',
+      steps: [
+        ['Does a field begin with a list, dict or set? Use `field(default_factory=list)`.', 'One finished list would be shared by all.'],
+        ['Hand over the function without brackets.', 'It must be called later, once for each object.'],
+        ['Should the values never change? Write `@dataclass(frozen=True)`.', 'Then it can be a key or lie in a set.'],
+        ['For a change, make a new object.', 'The old one stays true for everyone who has it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'frozen-key',
@@ -193,7 +395,38 @@ const fields: Page = {
         why: 'frozen=True writes a __hash__, too, because the values can never change.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another thing in the cart',
+      goal: 'Two carts. Rice goes into the first. What is in the second?',
+      algo: 'pl-py-dat-factory',
+      input: { x: 'rice' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Carts, teams, albums', 'Objects that begin with an empty collection.'],
+        ['Places on a board', 'Frozen positions in a set: where have I been?'],
+        ['Settings that stay the same while the program runs', 'Frozen, so a mistake shows at once.'],
+      ],
+      avoid: [
+        'Frozen, for things that change all the time, such as a player’s score.',
+        'A factory for numbers and texts. A plain default is fine, since they can’t change.',
+      ],
+    },
     { t: 'breakit', id: 'mutable', title: 'An empty team', say: 'It should print Team(names=[]).' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Setting a field of a frozen object.', '`FrozenInstanceError: cannot assign to field \'x\'`', 'Make a new one with `replace`.'],
+        ['Writing `default_factory=[]`.', 'It is accepted, but making an object gives a `TypeError`.', 'It wants a function: `default_factory=list`.'],
+      ],
+      points: [
+        'Lists as a start value need a factory.',
+        'Frozen objects are compared by value and can be keys.',
+        'A list inside a frozen object can still change.',
+      ],
+    },
     {
       t: 'make',
       id: 'route',

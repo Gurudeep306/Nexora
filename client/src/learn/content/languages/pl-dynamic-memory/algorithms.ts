@@ -3,215 +3,188 @@ import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 
 /*
- * Dynamic memory in C and C++ — a growable array that doubles its block with
- * realloc, a pointer overwritten before its block is freed (a leak), and a
- * pointer used after free that reads someone else's data.
+ * Dynamic memory in C and C++: the life of a block, growing by doubling, who
+ * owns a block, a pointer used after free, and a leak found by a tool.
  */
 
 const num = (v: unknown, d: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : d)))
+  Math.max(lo, Math.min(hi, Math.trunc(typeof v === 'number' && Number.isFinite(v) ? v : d)))
 
-/* ───────────── Growing a block by doubling ───────────── */
+/* ───────────── The life of a block ───────────── */
 
-export const dynGrow: Algorithm = {
-  id: 'pl-dyn-grow',
-  title: 'Growing by doubling',
-  blurb: 'A growable array keeps a block with spare room. When the block is full, realloc gets one twice as big and copies the items over. Doubling keeps the copying cheap on average.',
-  legend: { new: 'just added', write: 'copied into the bigger block', active: 'the block is full' },
-  inputs: [{ name: 'n', label: 'How many items to add (1 to 12)', type: 'number', default: '9', min: 1, max: 12 }],
-  random: () => ({ n: String(rint(3, 12)) }),
-  code: {
-    pseudo: `
-cap ← 2; block ← room for 2 items          // @start
-for each new item x:
-    if count = cap:                        // @full
-        cap ← cap × 2; move items to a block of cap   // @grow
-    block[count] ← x; count ← count + 1    // @add
-done                                       // @done`,
-    c: `
-int cap = 2, count = 0;
-int *a = malloc(cap * sizeof *a);          // @start
-for (int x = 1; x <= n; x++) {
-    if (count == cap) {                    // @full
-        cap *= 2;
-        a = realloc(a, cap * sizeof *a);   // @grow
-    }
-    a[count++] = x;                        // @add
-}
-free(a);                                   // @done`,
-    cpp: `
-int cap = 2, count = 0;
-int *a = new int[cap];                     // @start
-for (int x = 1; x <= n; x++) {
-    if (count == cap) {                    // @full
-        int *b = new int[cap * 2];
-        std::copy(a, a + count, b); delete[] a; a = b; cap *= 2;   // @grow
-    }
-    a[count++] = x;                        // @add
-}
-delete[] a;                                // @done`,
+export const block: Algorithm = {
+  id: 'pl-dyn-block',
+  title: 'Ask, fill, use, give back',
+  blurb: 'n is known only while the program runs. So the room for n numbers comes from the heap.',
+  legend: { active: 'new', write: 'filled' },
+  inputs: [{ name: 'n', label: 'n', type: 'number', default: '3', min: 1, max: 5 }],
+  random: () => ({ n: String(rint(1, 5)) }),
+  code: {},
+  run: (inp, lang = 'c') => {
+    const n = num(inp.n, 3, 1, 5)
+    const cpp = lang === 'cpp'
+    const NIL = cpp ? 'nullptr' : 'NULL'
+    return trace((t) => {
+      const S = t.calls('s')
+      S.push('main', { n })
+      t.step('start', `n is ${n}. No array in the program has this size.`)
+      S.object('b', 'the block', Array(n).fill('?')).ref('a', 'b').role('a', 'active')
+      t.step('ask', `${cpp ? 'new' : 'malloc'} finds room for ${n} ${n === 1 ? 'int' : 'ints'}, and a gets the address.`)
+      t.ask({ q: 'What is in the new block?', answer: 'nobody knows', wrong: ['zeros', 'nothing at all'], why: 'Whatever was there before. So write first, and read later.' })
+      S.clear()
+      for (let i = 0; i < n; i++) S.put('b', i, i * i)
+      t.step('fill', 'From here on it is used like any array.')
+      S.clear().drop('b').set('a', 'old address')
+      t.step('free', `${cpp ? 'delete[]' : 'free'} gives the block back. a still holds the address, and must not be followed.`)
+      S.set('a', NIL).role('a', 'write')
+      t.step('null', `With ${NIL} in a, nobody can follow it by mistake.`)
+      S.clear()
+      t.step('after', `One ${cpp ? 'new[], one delete[]' : 'malloc, one free'}. That is the whole rule, and the hard part is to keep it.`)
+    }, { snug: true })
   },
+}
+
+/* ───────────── Growing by doubling ───────────── */
+
+export const grow: Algorithm = {
+  id: 'pl-dyn-grow',
+  title: 'Full? Twice as much',
+  blurb: 'count numbers are in the block, and cap would fit.',
+  legend: { active: 'new', write: 'copied into the larger block', compare: 'full' },
+  inputs: [{ name: 'n', label: 'How many numbers', type: 'number', default: '5', min: 1, max: 7 }],
+  random: () => ({ n: String(rint(2, 7)) }),
+  code: {},
   run: (inp) => {
-    const n = num(inp.n, 9, 1, 12)
+    const n = num(inp.n, 5, 1, 7)
     return trace((t) => {
       let cap = 2
-      const A = t.array('block', [], { label: 'the block on the heap', capacity: cap })
       let copies = 0
-      t.step('start', 'malloc gets a block with room for 2 ints. count = 0: nothing is in it yet, but the room is already paid for.', { count: 0, cap, copies })
-      for (let x = 1; x <= n; x++) {
-        if (A.length === cap) {
+      const A = t.array('a', ['', ''], { dense: true, index: false })
+      t.step('start', 'Room for two at first.', { count: 0, cap, copies })
+      for (let i = 0; i < n; i++) {
+        if (i === cap) {
+          if (cap === 2) t.ask({ q: 'count is cap: no room left. What does the program do?', answer: 'get a block twice as large', wrong: ['get one more place', 'write past the end'], why: 'One more place each time would copy everything each time.' })
           A.clear()
-          for (let i = 0; i < A.length; i++) A.role(i, 'active')
-          t.step('full', `count = cap = ${cap}: the block is full, and ${x} does not fit.`, { count: A.length, cap, copies })
+          for (let k = 0; k < i; k++) A.role(k, 'write')
+          for (let k = 0; k < cap; k++) A.push('')
+          copies += cap
           cap *= 2
-          A.capacity = cap
-          copies += A.length
-          A.clear()
-          for (let i = 0; i < A.length; i++) A.role(i, 'write')
-          t.step('grow', `realloc asks for a block of ${cap} ints, copies the ${A.length} items across and frees the old block. (If there happens to be free room right after the old block, realloc may just extend it in place.) ${copies} copies so far.`, { count: A.length, cap, copies })
+          t.step('grow', `A block for ${cap}. The ${i} numbers are copied over, and the old block is given back.`, { count: i, cap, copies })
         }
         A.clear()
-        A.push(x)
-        A.role(A.length - 1, 'new')
-        t.step('add', `a[${A.length - 1}] = ${x}. count = ${A.length}, cap = ${cap}.`, { count: A.length, cap, copies })
+        A.set(i, i + 1)
+        A.role(i, 'active')
+        t.step('add', `${i + 1} goes to place ${i}.`, { count: i + 1, cap, copies })
       }
       A.clear()
-      t.step('done', `${n === 1 ? '1 item' : `${n} items`} added, with ${copies === 1 ? '1 copy' : `${copies} copies`} in all: fewer than 2 copies per item on average, because each doubling copies only what is there. Growing by 1 each time would copy 1 + 2 + 3 + … items instead. Last, free(a) gives the block back.`, { count: A.length, cap, copies })
-    })
+      t.step('after', copies ? `${n} numbers, ${copies} copies. With doubling there are never more than two for each number.` : 'Everything fitted. Try more numbers.', { count: n, cap, copies })
+    }, { snug: true })
   },
 }
 
-/* ───────────── A leak: losing the only pointer to a block ───────────── */
+/* ───────────── Whose is it? ───────────── */
 
-export const dynLeak: Algorithm = {
-  id: 'pl-dyn-leak',
-  title: 'How a leak happens',
-  blurb: 'p holds the only address of a block. Point p at a new block without freeing the old one, and the old block can never be freed: it is leaked.',
-  legend: { new: 'just allocated', active: 'p points here', removed: 'freed', dim: 'leaked: nothing points here' },
-  inputs: [{ name: 'mode', label: 'leak or fixed', type: 'string', default: 'leak' }],
-  random: () => ({ mode: rint(0, 1) ? 'leak' : 'fixed' }),
-  code: {
-    pseudo: `
-p ← a new block A                    // @first
-(fixed) free the block p points to   // @free
-p ← a new block B                    // @second
-free the block p points to           // @end
-the program ends                     // @exit`,
-    c: `
-int *p = malloc(3 * sizeof *p);      // @first
-free(p);   /* the fixed version */   // @free
-p = malloc(3 * sizeof *p);           // @second
-free(p);                             // @end
-return 0;                            // @exit`,
-    cpp: `
-int *p = new int[3]{1, 2, 3};        // @first
-delete[] p;  // the fixed version    // @free
-p = new int[3]{4, 5, 6};             // @second
-delete[] p;                          // @end
-return 0;                            // @exit`,
-  },
-  run: (inp) => {
-    const fixed = String(inp.mode ?? '').trim().toLowerCase().startsWith('f')
+export const own: Algorithm = {
+  id: 'pl-dyn-own',
+  title: 'Who gives it back?',
+  blurb: 'make asks for a Point, show looks at it, and main must know who frees it.',
+  legend: { active: 'arrived now' },
+  inputs: [
+    { name: 'x', label: 'x', type: 'number', default: '3', min: 0, max: 99 },
+    { name: 'y', label: 'y', type: 'number', default: '4', min: 0, max: 99 },
+  ],
+  random: () => ({ x: String(rint(0, 9)), y: String(rint(0, 9)) }),
+  code: {},
+  run: (inp, lang = 'c') => {
+    const x = num(inp.x, 3, 0, 99)
+    const y = num(inp.y, 4, 0, 99)
+    const free = lang === 'cpp' ? 'delete' : 'free'
     return trace((t) => {
-      const S = t.stack('stack', 'stack')
-      S.push('p → block A')
-      S.role(0, 'new')
-      const A = t.array('A', [1, 2, 3], { label: 'heap: block A' })
-      A.role(0, 'new').role(1, 'new').role(2, 'new')
-      t.step('first', 'p = malloc(…) gets block A on the heap and stores its address in p. p is the only thing in the program that knows where A is.', { blocks: 1, freed: 0 })
-      if (fixed) {
-        A.clear().role(0, 'removed').role(1, 'removed').role(2, 'removed')
-        S.set(0, 'p (A freed)')
-        S.clear()
-        t.step('free', 'free(p) first, while p still holds A\'s address. Block A goes back to the allocator, to be reused.', { blocks: 1, freed: 1 })
-      }
-      const B = t.array('B', [4, 5, 6], { label: 'heap: block B' })
-      B.role(0, 'new').role(1, 'new').role(2, 'new')
-      S.set(0, 'p → block B')
-      S.clear()
-      S.role(0, 'new')
-      if (!fixed) {
-        A.clear().role(0, 'dim').role(1, 'dim').role(2, 'dim')
-        t.step('second', 'p = malloc(…) again. p now holds B\'s address, and A\'s address is gone for good: no variable remembers it. A can never be freed. That is a leak.', { blocks: 2, freed: 0, leaked: 3 })
-      } else {
-        t.step('second', 'p = malloc(…) again, for block B. Nothing is lost: A was already freed.', { blocks: 2, freed: 1 })
-      }
-      B.clear().role(0, 'removed').role(1, 'removed').role(2, 'removed')
-      S.set(0, 'p (B freed)')
-      S.clear()
-      t.step('end', fixed ? 'free(p) gives back B. Every malloc has had its free.' : 'free(p) gives back B, but only B. A is still taken, and nothing can reach it.', fixed ? { blocks: 2, freed: 2 } : { blocks: 2, freed: 1, leaked: 3 })
-      t.step('exit', fixed ? 'The program ends with nothing leaked: two blocks, two frees.' : 'The program ends with 3 ints leaked. Here the operating system takes all memory back at exit, so it is harmless. In a server that runs for months and leaks a little on every request, memory use climbs until the program is killed.', fixed ? { blocks: 2, freed: 2 } : { blocks: 2, freed: 1, leaked: 3 })
-    })
+      const S = t.calls('s')
+      S.push('main').push('make').object('o', '', { x, y }).ref('p', 'o').role('p', 'active')
+      t.step('make', 'make asks for a Point and fills it.')
+      S.clear().pop().ref('a', 'o').role('a', 'active')
+      t.step('back', 'make is over, and its p is gone. The Point stays, and a holds its address now.')
+      S.clear().push('show').ref('q', 'o').role('q', 'active')
+      t.print(`${x} ${y}`)
+      t.step('show', 'show borrows it: a second pointer to the same Point.')
+      t.ask({ q: 'show is about to end. Must it free the Point?', answer: 'No, main still needs it', wrong: ['Yes, every function must'], why: 'It was only lent. main got it from make, so main owns it.' })
+      S.clear().pop()
+      t.step('after1', 'Back in main, and the Point is still there.')
+      S.drop('o').set('a', 'old address')
+      t.step('free', `main owns it, so main says ${free}. Once.`)
+      t.step('after', 'The computer keeps no list of owners. It is in your head, so write it down in a comment.')
+    }, { snug: true })
   },
 }
 
-/* ───────────── Use after free reads someone else's data ───────────── */
+/* ───────────── Used after it was given back ───────────── */
 
-export const dynDangle: Algorithm = {
+export const dangle: Algorithm = {
   id: 'pl-dyn-dangle',
-  title: 'Use after free',
-  blurb: 'q is a second pointer to the same block as p. After free(p), q still holds the address. The allocator hands that block to the next malloc, and reading through q now reads the new owner\'s data.',
-  legend: { new: 'just allocated', active: 'read through q', removed: 'freed', write: 'written by the new owner' },
-  inputs: [{ name: 'v', label: 'The value p stores (1 to 99)', type: 'number', default: '5', min: 1, max: 99 }],
-  random: () => ({ v: String(rint(1, 50)) }),
-  code: {
-    pseudo: `
-p ← a new block; the int at p ← 5    // @alloc
-q ← p                                // @share
-free the block p points to           // @free
-r ← a new block of the same size     // @reuse
-the int at r ← 99                    // @write
-print the int at q                   // @read`,
-    c: `
-int *p = malloc(sizeof *p); *p = 5;  // @alloc
-int *q = p;                          // @share
-free(p);                             // @free
-int *r = malloc(sizeof *r);          // @reuse
-*r = 99;                             // @write
-printf("%d\\n", *q);  /* a bug */     // @read`,
-    cpp: `
-int *p = new int(5);                 // @alloc
-int *q = p;                          // @share
-delete p;                            // @free
-int *r = new int;                    // @reuse
-*r = 99;                             // @write
-std::cout << *q << "\\n";  // a bug   // @read`,
-  },
-  run: (inp) => {
-    const v = num(inp.v, 5, 1, 99)
-    const other = v === 99 ? 42 : 99
+  title: 'Somebody else lives there now',
+  blurb: 'p and q hold the same address. Then the block is given back, and handed out again.',
+  legend: { active: 'arrived now', write: 'written', removed: 'read by mistake' },
+  inputs: [{ name: 'v', label: 'The number behind p', type: 'number', default: '5', min: 1, max: 98 }],
+  random: () => ({ v: String(rint(1, 98)) }),
+  code: {},
+  run: (inp, lang = 'c') => {
+    const v = num(inp.v, 5, 1, 98)
+    const cpp = lang === 'cpp'
     return trace((t) => {
-      const S = t.stack('stack', 'stack')
-      S.push('p → the block')
-      S.role(0, 'new')
-      const H = t.array('heap', [v], { label: 'heap: one int-sized block' })
-      H.role(0, 'new')
-      t.step('alloc', `p = malloc(sizeof(int)) and *p = ${v}. One small block on the heap holds ${v}.`, { '*p': v })
-      S.push('q → the block')
+      const S = t.calls('s')
+      S.push('main').object('b', 'a block', [v]).ref('p', 'b').ref('q', 'b').role('q', 'active')
+      t.step('two', 'q = p copies the address. Two pointers, one block.')
+      S.clear().object('b', 'free', [v]).set('p', 'old address')
+      t.step('free', `${cpp ? 'delete p' : 'free(p)'} gives it back. The number may still be there, but the block is no longer yours.`)
+      S.object('b', "r's block", ['?']).ref('r', 'b').role('r', 'active')
+      t.step('reuse', `The next ${cpp ? 'new' : 'malloc'} often gets the same place again. Now it belongs to r.`)
+      S.clear().put('b', 0, 99)
+      t.step('write', 'r writes its own number.')
+      t.ask({ q: `q still has the old address. What does *q read?`, answer: '99', wrong: [String(v), 'nothing'], why: 'The address is the same, and somebody else lives there.' })
+      S.clear().put('b', 0, 99, 'removed').role('q', 'active')
+      t.print('99')
+      t.step('read', `Not ${v}. No crash and no message, only a wrong number.`)
       S.clear()
-      S.role(1, 'new')
-      H.clear()
-      t.step('share', 'q = p copies the address, not the block. Two pointers, one block. Nothing records that q exists.', { '*p': v, '*q': v })
-      S.set(0, 'p (freed)')
-      S.clear()
-      S.role(1, 'active')
-      H.clear().role(0, 'removed')
-      t.step('free', `free(p) returns the block to the allocator. q still holds the address: it is now a dangling pointer. Reading *q right now might still show ${v}, which makes the bug easy to miss.`, { '*q': '?' })
-      S.push('r → the block')
-      S.clear()
-      S.role(2, 'new')
-      H.clear().role(0, 'new')
-      t.step('reuse', 'The next malloc of the same size very often gets the block that was just freed: allocators reuse recent blocks because it is fast. r now owns it.', { '*q': '?' })
-      H.set(0, other)
-      H.clear().role(0, 'write')
-      t.step('write', `*r = ${other}: the new owner stores its own data, as it is entitled to.`, { '*r': other })
-      H.clear().role(0, 'active')
-      S.clear()
-      S.role(1, 'active')
-      t.print(String(other))
-      t.step('read', `*q reads ${other}, not ${v}. q's owner thinks it is reading its old value, but it is reading r's data, and a write through q would silently corrupt it. This is use after free: undefined behaviour, behind many security holes. AddressSanitizer reports it at the exact line.`, { '*q': other, '*r': other })
-    })
+      t.step('after', 'This is use after free. It may go well a hundred times, and then not.')
+    }, { snug: true })
   },
 }
 
-export const algorithms: Algorithm[] = [dynGrow, dynLeak, dynDangle]
+/* ───────────── A leak, and the tool that sees it ───────────── */
+
+export const leak: Algorithm = {
+  id: 'pl-dyn-leak',
+  title: 'The block nobody can reach',
+  blurb: 'p gets a new block, once with and once without giving back the old one.',
+  legend: { active: 'arrived now', removed: 'lost' },
+  inputs: [{ name: 'first', label: 'tidy', type: 'string', default: 'false', hint: 'true or false' }],
+  random: () => ({ first: rint(0, 1) ? 'true' : 'false' }),
+  code: {},
+  run: (inp, lang = 'c') => {
+    const good = String(inp.first ?? '').trim().toLowerCase().startsWith('t')
+    const cpp = lang === 'cpp'
+    return trace((t) => {
+      const S = t.calls('s')
+      S.push('main').object('a', 'block 1', [1, 2, 3]).ref('p', 'a').role('p', 'active')
+      t.step('one', 'p is the only one who knows where block 1 is.')
+      S.clear()
+      if (good) {
+        S.drop('a').set('p', 'old address')
+        t.step('give', 'Block 1 goes back, while p still knows it.')
+      } else t.ask({ q: 'p now gets the address of a second block. Who still knows block 1?', answer: 'nobody', wrong: ['p', 'main'], why: 'p holds one address. The old one is overwritten.' })
+      S.object('b', 'block 2', [4, 5, 6]).ref('p', 'b').role('p', 'active')
+      if (!good) for (let i = 0; i < 3; i++) S.put('a', i, i + 1, 'removed')
+      t.step('two', good ? 'A second block. Nothing is lost.' : 'Block 1 is still taken, and nobody can give it back any more.')
+      if (good) t.ask({ q: 'What is still taken when the program ends?', answer: 'nothing', wrong: ['block 1', 'block 2'], why: 'Block 1 is back already, and block 2 goes back next.' })
+      S.clear()
+      if (!good) for (let i = 0; i < 3; i++) S.put('a', i, i + 1, 'removed')
+      S.drop('b').set('p', 'old address')
+      t.step('free', `${cpp ? 'delete[] p' : 'free(p)'} gives back block 2.`)
+      t.print(good ? 'no leaks' : '12 bytes leaked')
+      t.step('after', good ? 'As many back as taken. The tool has nothing to say.' : 'The program ends as if all were well. Only a tool that counts sees the 12 bytes.')
+    }, { snug: true })
+  },
+}
+
+export const algorithms: Algorithm[] = [block, grow, own, dangle, leak]

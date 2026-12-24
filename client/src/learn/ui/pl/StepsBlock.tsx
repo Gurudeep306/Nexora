@@ -17,8 +17,16 @@ export function StepsBlock({ b }: { b: StepBlock }) {
     case 'start':
       return (
         <Beat title={b.title} kind="start">
-          <div className="pls-start" data-before={b.before || b.trouble ? '' : undefined}>
-            <p className="pls-scene"><S s={b.scene} /></p>
+          <div className="pls-start">
+            <div className="pls-told">
+              <p className="pls-scene"><S s={b.scene} /></p>
+              <dl className="pls-why">
+                {b.before && <><dt>Before</dt><dd><S s={b.before} /></dd></>}
+                {b.trouble && <><dt>The trouble</dt><dd><S s={b.trouble} /></dd></>}
+                <dt>The idea</dt>
+                <dd className="pls-idea"><S s={b.idea} /></dd>
+              </dl>
+            </div>
             <figure className="pls-like">
               <figcaption className="pls-like-head">
                 <span>Everyday</span>
@@ -38,16 +46,6 @@ export function StepsBlock({ b }: { b: StepBlock }) {
               </ul>
               {b.but && <p className="pls-but"><S s={b.but} /></p>}
             </figure>
-            {(b.before || b.trouble) && (
-              <dl className="pls-why pls-was">
-                {b.before && <><dt>Before</dt><dd><S s={b.before} /></dd></>}
-                {b.trouble && <><dt>The trouble</dt><dd><S s={b.trouble} /></dd></>}
-              </dl>
-            )}
-            <dl className="pls-why pls-now-idea">
-              <dt>The idea</dt>
-              <dd className="pls-idea"><S s={b.idea} /></dd>
-            </dl>
           </div>
           {!!b.terms?.length && (
             <dl className="pls-terms" aria-label="Words you need">

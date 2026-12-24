@@ -1,0 +1,203 @@
+import type { Page } from '@/learn/types'
+
+/* Threads in Java: the shared words. The Java is in in/java.ts. */
+
+const pool: Page = {
+  id: 'pool',
+  title: 'Many hands',
+  summary: 'A pool of threads, and futures.',
+  blocks: [
+    { t: 'viz', algo: 'pl-java-th-pool', caption: 'Four tasks of length 1. When are they done?' },
+    { t: 'syntax', id: 'executor', title: 'Hand in work, get a ticket' },
+    {
+      t: 'lab',
+      id: 'run-start',
+      title: 'run or start?',
+      ask: {
+        q: 'The thread t is called helper, and prints the name of who is running it. main calls `t.run()`. What is printed?',
+        options: ['helper', 'main', 'Both names'],
+        miss: ['No thread was started yet. Look at the second line for that.', '', 'The task runs once per call.'],
+        answer: 1,
+        why: 'run() is an ordinary method call. Only start() makes a new thread, which then calls run().',
+      },
+    },
+    { t: 'breakit', id: 'future', title: 'Six times seven', say: 'It should print 43.' },
+    { t: 'arrange', id: 'halves', title: 'Two halves at once', goal: 'Two tasks, each with half of the sum. Print 5050.' },
+    {
+      t: 'make',
+      id: 'primes',
+      title: 'Count primes, all at once',
+      task: '`primes(n)` counts the primes up to n. Give each number to the pool as a task of its own. Then print the results, **in the order of the input**.',
+      tests: [
+        { input: '10 100 1000\n', output: '4\n25\n168\n' },
+        { input: '7 2\n', output: '4\n1\n' },
+        { input: '50000 10 3\n', output: '5133\n4\n2\n' },
+      ],
+      hints: ['`pool.submit(() -> primes(n))` gives you a Future<Integer>.', 'Keep all the futures in the list `results`.', 'The rest is done for you: after the try, all are finished, and main asks each one for its result.'],
+      slips: [
+        { id: 'only-last', out: ['168\n', '1\n', '2\n'], say: 'Only the last result is there. Each task needs its own future in the list.' },
+        { id: 'backwards', out: ['168\n25\n4\n', '1\n4\n', '2\n4\n5133\n'], say: 'The results are back to front. Add each future at the end of the list.' },
+      ],
+    },
+    { t: 'check', ids: ['th-po-size', 'th-po-get', 'th-po-order'] },
+  ],
+}
+
+const race: Page = {
+  id: 'race',
+  title: 'A race',
+  summary: 'Two threads, one variable.',
+  blocks: [
+    { t: 'viz', algo: 'pl-java-th-race', caption: 'Find an order of moves that ends with 2.' },
+    { t: 'syntax', id: 'shared', title: 'What is shared, and what is not' },
+    {
+      t: 'lab',
+      id: 'by-hand',
+      title: 'The race, by hand',
+      ask: {
+        q: 'Both read count first. Then both write back what they read, plus one. What is count at the end?',
+        options: ['2', '1', '0'],
+        miss: ['For that, the second would have to read after the first has written.', '', 'Both do write something.'],
+        answer: 1,
+        why: 'Both read 0 and write 1. With real threads this happens now and then, which makes it so hard to find.',
+      },
+    },
+    { t: 'breakit', id: 'too-early', title: 'Is it ready?', say: 'A thread works out the answer. It should print 42.' },
+    {
+      t: 'make',
+      id: 'simulate',
+      title: 'Play it through',
+      task: 'Threads A and B run `count++` over and over. Each letter of the input is one move: first **read**, then **add**, then **write**, then again from the start. Print count at the end.',
+      tests: [
+        { input: 'AAABBB\n', output: '2\n' },
+        { input: 'ABABAB\n', output: '1\n' },
+        { input: 'AAABBAAAB\n', output: '2\n' },
+      ],
+      hints: ['Each thread has its own copy: `has[t]`. And it knows how many moves it has made: `moves[t]`.', 'What to do now depends on `moves[t] % 3`.', '`switch (moves[t]++ % 3) { case 0 -> has[t] = count; case 1 -> has[t]++; default -> count = has[t]; }`'],
+      slips: [
+        { id: 'never-lost', out: ['2\n', '2\n', '3\n'], say: 'You count the writes. But a thread writes what it read long ago, not count + 1.' },
+        { id: 'one-copy', out: ['2\n', '2\n', '2\n'], say: 'A and B share one copy here. Each needs its own: that is where the trouble comes from.' },
+      ],
+    },
+    { t: 'check', ids: ['th-ra-which', 'th-ra-test', 'th-ra-see'] },
+  ],
+}
+
+const lock: Page = {
+  id: 'lock',
+  title: 'One at a time',
+  summary: 'synchronized and Atomic.',
+  blocks: [
+    { t: 'viz', algo: 'pl-java-th-lock', caption: 'Now let B lock another object. What goes wrong?' },
+    { t: 'syntax', id: 'locks', title: 'Three ways to be safe' },
+    {
+      t: 'lab',
+      id: 'atomic',
+      title: 'Four threads, one counter',
+      ask: {
+        q: 'Four tasks count to 100 000 each, all with the same AtomicInteger. What is printed?',
+        options: ['400000, every time', 'Mostly a little less', '100000'],
+        miss: ['', 'That is what a plain int would give.', 'All four use the same counter.'],
+        answer: 0,
+        why: 'incrementAndGet reads, adds and writes as one step. Nobody can get in between.',
+      },
+    },
+    { t: 'breakit', id: 'lock-int', title: 'Lock the counter', say: 'It should print 1.' },
+    { t: 'arrange', id: 'all-done', title: 'Count what is done', goal: 'Run 100 tasks, and wait for all. Print 100.' },
+    {
+      t: 'make',
+      id: 'last-money',
+      title: 'Nobody overdraws',
+      task: 'Several people take the same amount from one account at the same time. Asking the bank is slow: call `slow()` between checking and subtracting. Write `take` so that the balance **never goes below 0**.',
+      tests: [
+        { input: '100 80 3\n', output: '1 got it, 20 left\n' },
+        { input: '100 50 3\n', output: '2 got it, 0 left\n' },
+        { input: '30 10 2\n', output: '2 got it, 10 left\n' },
+      ],
+      hints: ['Check, slow(), subtract: these three belong together.', 'Put all of them into one `synchronized (lock) { … }`.', '`synchronized (lock) { if (balance < amount) return false; slow(); balance -= amount; return true; }`'],
+      slips: [
+        { id: 'no-lock', out: ['3 got it, -140 left\n', '3 got it, -50 left\n', '2 got it, 10 left\n'], say: 'All of them checked before the first one had paid. Nobody may come in between check and pay.' },
+        { id: 'not-the-last', out: ['1 got it, 20 left\n', '1 got it, 50 left\n', '2 got it, 10 left\n'], say: 'The lock is right. But someone may take exactly what is left.' },
+      ],
+    },
+    { t: 'check', ids: ['th-lo-same', 'th-lo-dead', 'th-lo-map'] },
+    {
+      t: 'deeper',
+      title: 'Better than a lock',
+      blocks: [
+        {
+          t: 'md',
+          md: `The safest shared data is data that never changes. Hand records and \`List.of\` around, and no lock is needed.
+
+Next best: let each task work out its own part, and put the results together at the end. That is what futures are for, and \`parallelStream()\`.
+
+If you do need shared data, take what is there: \`ConcurrentHashMap\`, \`BlockingQueue\`, \`AtomicLong\`, \`LongAdder\`.
+
+A \`volatile\` field is always seen fresh by all threads. But \`count++\` on it is still three steps.
+
+Read more: Goetz and others, *Java Concurrency in Practice*, chapters 2 to 5. Bloch, *Effective Java*, Items 78 to 81.`,
+        },
+      ],
+    },
+  ],
+}
+
+const virtual: Page = {
+  id: 'virtual',
+  title: 'Virtual threads',
+  summary: 'A million that wait.',
+  blocks: [
+    { t: 'viz', algo: 'pl-java-th-virtual', caption: 'Run it on a pool of 1. How much of the time is wasted?' },
+    { t: 'syntax', id: 'cheap', title: 'One for each task' },
+    {
+      t: 'lab',
+      id: 'ten-thousand',
+      title: '10 000 at once',
+      ask: {
+        q: '10 000 tasks wait for 0.1 seconds each, every one on its own virtual thread. How long does it take?',
+        options: ['About 1000 seconds', 'A second or so', 'It crashes: too many threads'],
+        miss: ['That is one after the other.', '', 'With ordinary threads it might. Virtual ones are small objects on the heap.'],
+        answer: 1,
+        why: 'They all wait at the same time. While one waits, it needs no real thread.',
+      },
+    },
+    { t: 'breakit', id: 'daemon', title: 'Nothing comes', say: 'It should print sent.' },
+    {
+      t: 'make',
+      id: 'fetch-all',
+      title: 'Ask them all at once',
+      task: '`fetch(i)` asks shop i for a price. It takes 0.1 seconds. Ask shops **1 to n** at the same time, and print the sum. If that takes more than 2 seconds, main says too slow.',
+      tests: [
+        { input: '3\n', output: '14 in time\n' },
+        { input: '40\n', output: '22140 in time\n' },
+        { input: '1\n', output: '1 in time\n' },
+      ],
+      hints: ['Open the pool in a try: `Executors.newVirtualThreadPerTaskExecutor()`.', 'Submit one task for each shop, and keep the futures.', 'After the try, all are done: `for (var f : prices) sum += f.resultNow();`'],
+      slips: [
+        { id: 'one-by-one', out: ['14 in time\n', '22140 too slow\n', '1 in time\n'], say: 'The sum is right, but you wait for each shop before you ask the next.' },
+        { id: 'last-missing', out: ['5 in time\n', '20540 in time\n', '0 in time\n'], say: 'It is fast, but shop n was never asked.' },
+      ],
+    },
+    { t: 'check', ids: ['th-vi-cpu', 'th-vi-pool', 'th-vi-pick'] },
+    {
+      t: 'deeper',
+      title: 'What happens below',
+      blocks: [
+        {
+          t: 'md',
+          md: `A few real threads, about one for each processor core, carry all the virtual ones. When a virtual thread waits, its stack is put away on the heap, and its carrier takes the next one.
+
+So the plainest style works again: one thread for each request, with ordinary, blocking code. No callbacks.
+
+Up to Java 23, a virtual thread that waits inside \`synchronized\` keeps its carrier busy. From Java 24 on, that is mended.
+
+If you want to limit how many call a database at once, use a \`Semaphore\`, not a pool of virtual threads.
+
+Read more: [JEP 444: Virtual Threads](https://openjdk.org/jeps/444). Horstmann, *Core Java*, Volume I, on concurrency.`,
+        },
+      ],
+    },
+  ],
+}
+
+export const pages: Page[] = [pool, race, lock, virtual]
