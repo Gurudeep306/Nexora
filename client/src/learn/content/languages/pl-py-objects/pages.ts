@@ -7,8 +7,35 @@ const names: Page = {
   title: 'Names point, they do not hold',
   summary: 'The one picture that explains most surprises in Python.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One thing, two names',
+      scene: 'Your friend is called Priya at school and Pinky at home. If Priya cuts her hair, Pinky has short hair too. It was only ever one person.',
+      before: 'Many people picture a variable as a box, and `b = a` as a copy in a second box.',
+      trouble: 'Then it is a riddle why a changes when you only touched b.',
+      idea: 'A name is a **label** tied to an object. `b = a` ties a second label to the same object.',
+      like: [
+        ['person', 'The one person', 'the **object**'],
+        ['tag', 'Priya, Pinky', 'the **names** a and b'],
+        ['scissors', 'A haircut: both names see it', '`b.append(9)`'],
+      ],
+      terms: [
+        ['Object', 'What really lies in memory: a list, a number, a text.'],
+        ['Mutable', 'Can be changed: lists, dicts, sets. Numbers, texts and tuples can’t.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-names', caption: 'append and = look alike. The arrows show the difference.' },
     { t: 'syntax', id: 'is', title: 'The same, or equal?' },
+    {
+      t: 'recipe',
+      title: 'How to know what will change, and why',
+      steps: [
+        ['Draw an arrow from each name to its object.', 'Two arrows to one object explain nearly every surprise.'],
+        ['Is there a method or `[ ] =`? Then the object changes.', 'All its names see it.'],
+        ['Is there only `name =`? Then the arrow moves.', 'The object and the other names stay as they are.'],
+        ['If in doubt, ask `a is b`.', 'True means one object.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'argument',
@@ -21,7 +48,38 @@ const names: Page = {
         why: 'The function gets a pointer to the same list. append changes it. = then moves only its own name.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'Put 7 in, through the name b. What does a show?',
+      algo: 'pl-py-obj-names',
+      input: { x: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Handing over large data', 'A function gets the arrow, not a copy. That is quick.'],
+        ['Changing a list for the caller', '`sort` and `append` work on the list itself.'],
+        ['Asking for None', '`x is None`, because there is only one None.'],
+      ],
+      avoid: [
+        'Comparing numbers or texts with `is`. Use `==`.',
+        'Changing a list you were given, when the caller doesn’t expect it.',
+      ],
+    },
     { t: 'breakit', id: 'rows', title: 'An empty board', say: 'It should print [[1, 0], [0, 0]].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `b = a` to keep the old state.', 'Both change.', '`b = a[:]` or `a.copy()`'],
+        ['Writing `a = a.sort()`.', 'a is `None`.', 'sort changes the list and gives nothing back. Just `a.sort()`.'],
+      ],
+      points: [
+        '`=` ties a name, it never copies.',
+        'Changing an object is seen through all its names.',
+        '`==` compares values, `is` asks for the same object.',
+      ],
+    },
     {
       t: 'make',
       id: 'without',
@@ -64,8 +122,35 @@ const copies: Page = {
   title: 'Copies: one level, or all the way down',
   summary: 'A copy of a list of lists shares the lists inside.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A copy of the folder, or of the papers too?',
+      scene: 'You copy the list on the front of a folder. The list is yours now. But it names the same papers in the same cupboard as before.',
+      before: 'You write `b = a` and believe you have a copy.',
+      trouble: 'There is still one object. The undo gives back the changed board.',
+      idea: '`copy` makes a new **outer** list and shares what is inside. `deepcopy` copies everything, **all the way down**.',
+      like: [
+        ['list', 'A new list on the front', 'the new **outer** list'],
+        ['archive', 'The same papers in the cupboard', 'the shared **inner** lists'],
+        ['printer', 'Copying every single paper', '`deepcopy`'],
+      ],
+      terms: [
+        ['Shallow copy', 'A copy of the outermost level only.'],
+        ['Deep copy', 'A copy of all levels.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-copy', caption: 'Write deepcopy and compare the arrows.' },
     { t: 'syntax', id: 'copy', title: 'Ways to copy' },
+    {
+      t: 'recipe',
+      title: 'Which copy do you need, and why?',
+      steps: [
+        ['Will anything be changed at all?', 'If not, you need no copy.'],
+        ['Are there only numbers and texts inside? Then `a[:]` or `a.copy()`.', 'They can’t change, so sharing them does no harm.'],
+        ['Are there lists or dicts inside that will change? Then `deepcopy`.', 'Otherwise both sides see the change.'],
+        ['For a table, `[row[:] for row in board]`.', 'Exactly two levels, and faster.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'slice',
@@ -78,7 +163,38 @@ const copies: Page = {
         why: 'The outer lists are two, the inner ones are shared.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With deepcopy',
+      goal: 'The same steps, and now the mark becomes 95. What does a show?',
+      algo: 'pl-py-obj-copy',
+      input: { k: 'deepcopy', x: '95' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Undo', 'Keep a copy of the board before each move.'],
+        ['Trying something out', 'Change the copy. If it fails, throw it away.'],
+        ['Keeping data safe', 'A class copies the list it was given.'],
+      ],
+      avoid: [
+        'The data is very large, and only one place changes. Copy only that part.',
+        'The object holds an open file. That can’t be copied.',
+      ],
+    },
     { t: 'breakit', id: 'default', title: 'Each one a new list', say: "It should print ['om'] on the second line." },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Copying a dict of lists with `d.copy()`.', 'The lists inside are shared.', '`deepcopy(d)`'],
+        ['Writing `import copy` and then `copy(a)`.', '`TypeError: \'module\' object is not callable`', '`copy.copy(a)`, or `from copy import copy`.'],
+      ],
+      points: [
+        '`a[:]`, `a.copy()` and `list(a)` copy one level.',
+        '`deepcopy` copies all levels, and notices rings.',
+        'Sharing is only a problem if something changes.',
+      ],
+    },
     { t: 'arrange', id: 'backup', title: 'Keep the old state', goal: 'Save the board, change it, and go back. It prints [[1, 2], [3, 4]].' },
     {
       t: 'make',
@@ -120,8 +236,35 @@ const count: Page = {
   title: 'When does an object go?',
   summary: 'Each one counts its names. At 0 it is gone.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who switches the light off?',
+      scene: 'The light should go off when the last person leaves the room. A counter at the door goes up when someone comes in, and down when someone goes.',
+      before: 'In languages such as C, you give memory back yourself.',
+      trouble: 'Too early, and someone still uses it. Forgotten, and the program grows and grows.',
+      idea: 'Each object **counts** the names that point to it. When the count reaches 0, nobody can reach it any more, and it is removed.',
+      like: [
+        ['people', 'People in the room', '**names** that point to the object'],
+        ['number', 'The counter at the door', 'the **reference count**'],
+        ['moon', 'The light goes off', 'the object is **removed**'],
+      ],
+      terms: [
+        ['Reference', 'An arrow to an object: from a name, a list or an attribute.'],
+        ['Weak reference', 'An arrow that isn’t counted.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-count', caption: 'The count is kept inside each object.' },
     { t: 'syntax', id: 'life', title: 'Watch it live and go' },
+    {
+      t: 'recipe',
+      title: 'How to find out why something stays, and why',
+      steps: [
+        ['Write down who points to it: names, lists, dicts, attributes.', 'Each of them counts.'],
+        ['`del a` takes away one arrow.', 'The object goes only with the last one.'],
+        ['Look for collections that only grow.', 'They hold on to everything ever put in.'],
+        ['For a cache, use a `WeakValueDictionary`.', 'It doesn’t keep its objects alive.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'del-name',
@@ -134,7 +277,38 @@ const count: Page = {
         why: 'del takes away the name a, not the list. b still points to it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The other name goes first',
+      goal: 'Now b lets go of the film before a does. When is it gone?',
+      algo: 'pl-py-obj-count',
+      input: { o: 'b' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Programs that grow and grow', 'Something still points to the old objects. Now you know what to look for.'],
+        ['Caches', 'Keep a picture only as long as somebody uses it.'],
+        ['Understanding why you rarely clean up yourself', 'Most objects go by themselves.'],
+      ],
+      avoid: [
+        'Closing files this way. Write `with`, then you know when it happens.',
+        'Putting important work into `__del__`. The moment isn’t certain.',
+      ],
+    },
     { t: 'breakit', id: 'keeps', title: 'Only the last two', say: 'It should print 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using `del a` to empty a list.', 'The list lives on under its other names.', '`a.clear()` empties it for all.'],
+        ['Expecting memory back while a list still holds the objects.', 'Nothing is freed.', 'Take them out of the list too.'],
+      ],
+      points: [
+        'Every name, list or attribute that points to it counts.',
+        'At 0 the object is gone at once, in the usual Python.',
+        '`del` removes a name, not an object.',
+      ],
+    },
     {
       t: 'make',
       id: 'weak',
@@ -177,8 +351,35 @@ const ring: Page = {
   title: 'Rings, and who collects them',
   summary: 'What counting alone can never clean up.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two who hold on to each other',
+      scene: 'Two people wait in a hall. Each says: “I’ll go when the other one goes.” Everyone else has left, and the light is still on.',
+      before: 'With counting alone, you would have to cut every ring by hand.',
+      trouble: 'Miss one, and its objects stay in memory until the program ends.',
+      idea: 'Two objects that point to **each other** never reach 0. A second helper, the **collector**, looks for such rings and removes them.',
+      like: [
+        ['people', 'The two who wait', 'two objects in a **ring**'],
+        ['number', 'The counter still shows 2', 'the count never reaches 0'],
+        ['person', 'The caretaker who walks round now and then', 'the **garbage collector**'],
+      ],
+      terms: [
+        ['Ring', 'Arrows that lead back to where they started. Also called a cycle.'],
+        ['Garbage', 'Objects that no name can reach any more.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-ring', caption: 'Two arrows in a circle.' },
     { t: 'syntax', id: 'gc', title: 'The collector' },
+    {
+      t: 'recipe',
+      title: 'How to deal with rings, and why',
+      steps: [
+        ['Usually do nothing.', 'The collector comes by itself.'],
+        ['If you walk through such data yourself, keep a set of the ids you have seen.', 'Otherwise you go round for ever.'],
+        ['Must something go at once? Let one side point weakly, with `weakref`.', 'Then there is no ring to begin with.'],
+        ['While looking for a fault, call `gc.collect()`.', 'It shows whether rings were the reason.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'self-list',
@@ -191,7 +392,38 @@ const ring: Page = {
         why: 'The list contains a pointer to itself. Python prints [...] in place of the ring.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other people',
+      goal: 'Om and Zoya are friends, and both names let go. Who finds them?',
+      algo: 'pl-py-obj-ring',
+      input: { p: 'Om', q: 'Zoya' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Trees with a way back up', 'A child that knows its parent makes a ring.'],
+        ['Networks', 'Friends, roads and links between pages lead back.'],
+        ['Copying such data', '`deepcopy` remembers what it has copied, so rings are no trouble.'],
+      ],
+      avoid: [
+        'Calling `gc.collect()` all the time. It looks through everything and costs time.',
+        'Weak arrows everywhere. An object may be gone while you still need it.',
+      ],
+    },
     { t: 'breakit', id: 'walk', title: 'How many friends?', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing data with a ring as JSON.', '`ValueError: Circular reference detected`', 'Write names or numbers in place of the arrow back.'],
+        ['Using a weak reference without the brackets: `r.name`.', '`AttributeError`', '`r()` gives the object, or `None` if it is gone.'],
+      ],
+      points: [
+        'Counting can’t clean up rings; the collector can.',
+        'Whoever walks through a ring must remember where they were.',
+        'A weak arrow doesn’t count, so it closes no ring.',
+      ],
+    },
     { t: 'arrange', id: 'parent', title: 'A child that knows its parent', goal: 'The child points to its parent only weakly, so there is no ring. It prints Asha None.' },
     {
       t: 'make',
