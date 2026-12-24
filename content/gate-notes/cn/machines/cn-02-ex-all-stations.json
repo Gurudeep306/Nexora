@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/stuffing",
+  "title": "The address field is stuffed too",
+  "data": {
+    "tries": [
+      "11111111"
+    ],
+    "flags": [
+      "01111110"
+    ]
+  }
+}

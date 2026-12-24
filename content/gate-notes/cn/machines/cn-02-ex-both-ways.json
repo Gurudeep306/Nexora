@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/piggy",
+  "title": "An answer rides home on data",
+  "hint": "Let B's data be ready later. When does the answer go alone?",
+  "data": {
+    "ready": 20,
+    "patience": 10
+  }
+}

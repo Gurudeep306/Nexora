@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "framing/stuffing",
+  "title": "Three 1s in the flag, so stuff after two",
+  "data": {
+    "tries": [
+      "110111"
+    ],
+    "flags": [
+      "01110",
+      "0111",
+      "01111110"
+    ]
+  }
+}

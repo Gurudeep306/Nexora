@@ -177,5 +177,197 @@
       "ex-four-five"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A link uses the flag `011110`. The sender stuffs the data `1110111101`. What goes out between the flags?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`11100111001`"
+      },
+      {
+        "l": "B",
+        "t": "`1110111101`"
+      },
+      {
+        "l": "C",
+        "t": "`111001110101`"
+      },
+      {
+        "l": "D",
+        "t": "`11101111001`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The flag has four 1s in a row, so a 0 goes in after every three.",
+      "`111 0`, then the data bit `0`, then `111 0`, then `1 0 1`.",
+      "Together `111001110101`: 12 bits."
+    ],
+    "concept": "The limit is one fewer than the flag's run of 1s.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "This waits for four 1s. After four 1s a 0 would complete the flag."
+      },
+      {
+        "answer": "B",
+        "why": "Here four 1s stand in a row between two 0s, which is the flag itself."
+      }
+    ],
+    "blocks": [
+      "trick-limit",
+      "ex-other-flag"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Data of 43 bits is a `0`, then 41 ones, then a `0`. It is stuffed for the flag `01111110`. How many bits go out between the two flags?",
+    "answer": 51,
+    "solution": [
+      "A 0 goes in after every five 1s.",
+      "$\\lfloor 41/5 \\rfloor = 8$ times. The last single 1 fills no group.",
+      "$43 + 8 = 51$"
+    ],
+    "concept": "Each added 0 needs five fresh 1s.",
+    "common_wrong": [
+      {
+        "answer": 52,
+        "why": "The last group has only one 1, so nothing goes in after it."
+      },
+      {
+        "answer": 49,
+        "why": "This stuffs after every six 1s."
+      }
+    ],
+    "blocks": [
+      "ex-worst",
+      "trick-limit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A byte-stuffing link has the flag byte F and the escape byte E, with a flag at each end of a frame. The data is `E E F A F B E`. How many bytes go over the line for this frame?",
+    "answer": 14,
+    "solution": [
+      "Three E and two F are special: 5 bytes.",
+      "The data has 7 bytes, and each special one gets an ESC: $7 + 5 = 12$.",
+      "Two flags make it 14."
+    ],
+    "concept": "Every FLAG and every ESC in the data costs one more byte.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "This escapes only the two F. An E in the data needs an ESC too."
+      },
+      {
+        "answer": 12,
+        "why": "The two flags at the ends are missing."
+      }
+    ],
+    "blocks": [
+      "trick-count-special",
+      "ex-bytes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Frame 3 of ten frames is damaged on the way. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "With flags at the ends of each frame, frame 4 can still be read."
+      },
+      {
+        "l": "B",
+        "t": "With only a length in front of each frame, a damaged length in frame 3 can spoil frame 4."
+      },
+      {
+        "l": "C",
+        "t": "A length field finds bit errors in the data."
+      },
+      {
+        "l": "D",
+        "t": "With flags, a damaged flag can join two frames into one."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Flags mark beginnings, so the receiver finds the next frame by itself.",
+      "Without marks, a wrong length moves every later cut.",
+      "C is false: a length says nothing about the data. D is true: the joined frame then fails its CRC, and only these two frames are lost."
+    ],
+    "concept": "A mark in the stream lets the receiver start again; a number does not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A flag can be damaged as well. Then the end of one frame is not seen."
+      }
+    ],
+    "blocks": [
+      "trick-next-flag",
+      "ex-lost-length"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which pair of protocol and property fits?",
+    "options": [
+      {
+        "l": "A",
+        "t": "PPP: numbers its data frames and asks for lost ones again"
+      },
+      {
+        "l": "B",
+        "t": "HDLC: a field that says which network protocol is carried"
+      },
+      {
+        "l": "C",
+        "t": "PPP: puts an escape byte before a flag byte in the data"
+      },
+      {
+        "l": "D",
+        "t": "HDLC: gives the length of the frame in its first byte"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "PPP escapes bytes: `7E` in the data becomes `7D 5E`.",
+      "Numbers and repeats belong to HDLC, and the protocol field to PPP.",
+      "Neither marks the end with a length. Both use flags."
+    ],
+    "concept": "HDLC stuffs bits and repeats; PPP stuffs bytes and names its cargo.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is HDLC. PPP drops a damaged frame and leaves the rest to higher layers."
+      }
+    ],
+    "blocks": [
+      "trick-bits-or-bytes"
+    ],
+    "source": "nexora"
   }
 ]
