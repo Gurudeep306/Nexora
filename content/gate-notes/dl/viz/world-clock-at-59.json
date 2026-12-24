@@ -1,0 +1,567 @@
+{
+ "version": 1,
+ "title": "A clock goes past 59",
+ "width": 640,
+ "height": 210,
+ "narrow": {
+  "width": 360,
+  "height": 300
+ },
+ "intro": "A clock keeps its seconds in two groups of four bits, one group for each digit. It shows 58.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The seconds of a clock, one digit in each group of 4 bits",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "A clock's seconds, digit by digit",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ck",
+   "type": "icon",
+   "cx": 80,
+   "cy": 110,
+   "r": 34,
+   "icon": "clock",
+   "tone": "muted",
+   "label": "seconds",
+   "size": 14,
+   "narrow": {
+    "cx": 180,
+    "cy": 76,
+    "r": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 180,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 32,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 220,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 68,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 260,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 104,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 300,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 140,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 356,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 186,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 396,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 222,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b6",
+   "type": "box",
+   "x": 436,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 258,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "b7",
+   "type": "box",
+   "x": 476,
+   "y": 76,
+   "w": 36,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 294,
+    "y": 134,
+    "w": 32
+   }
+  },
+  {
+   "id": "d0",
+   "type": "text",
+   "x": 258,
+   "y": 138,
+   "text": "5",
+   "size": 22,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 102,
+    "y": 196
+   }
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 434,
+   "y": 138,
+   "text": "8",
+   "size": 22,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 256,
+    "y": 196
+   }
+  },
+  {
+   "id": "disp",
+   "type": "box",
+   "x": 548,
+   "y": 82,
+   "w": 72,
+   "h": 46,
+   "mono": true,
+   "label": "58",
+   "size": 24,
+   "narrow": {
+    "x": 144,
+    "y": 214
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 182,
+   "text": "Two groups of bits, two digits",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 284,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One tick: 1000 becomes 1001. The display shows 59, as it should.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "9"
+     }
+    },
+    {
+     "id": "disp",
+     "set": {
+      "label": "59",
+      "tone": "success",
+      "fill": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One more tick. Binary adding makes 1001 into 1010. That is ten, and ten is not a digit.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "label": "1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "label": "0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "label": "1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "label": "0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "?"
+     }
+    },
+    {
+     "id": "disp",
+     "set": {
+      "label": "5?",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1010 is ten: too big for one digit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A group of 4 bits rolls over after 15, but a digit must roll over after 9. The difference is 6.",
+   "patches": [
+    {
+     "id": "b4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Six patterns, 1010 to 1111, stand for no digit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So add 6 to skip them. The group becomes 0000 and a carry goes into the tens: 0110 0000.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "1"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "text": "6"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "disp",
+     "set": {
+      "label": "60",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "0101 1010 + 0110 = 0110 0000"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The clock turns 60 into a new minute. This +6 repair is how all BCD adding works.",
+   "patches": [
+    {
+     "id": "b4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Add in binary, then +6 where a digit passed 9"
+     }
+    }
+   ]
+  }
+ ]
+}

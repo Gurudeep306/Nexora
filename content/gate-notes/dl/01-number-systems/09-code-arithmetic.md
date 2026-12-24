@@ -18,24 +18,43 @@ sources:
 updated: "2026-10-17"
 ---
 
-You can now write numbers in any base, as signed patterns, in floating point and in codes such as
-BCD and excess-3.
+A digital clock shows 59 seconds. It adds 1. Added as plain binary, the last digit becomes 1010,
+which is ten, and no digit is ten. The next number on the screen must be 60. What has to happen
+inside the clock?
 
-This lesson does **arithmetic** on all of them, by hand, at the level of the numbers themselves:
-adding with carries, subtracting with borrows or with complements, multiplying and dividing,
-deciding when a signed result has **overflowed**, and fixing up BCD and excess-3 sums.
+:::why{#why-code-arith title="Why each code has its own way of adding"}
+- **The problem:** A machine has one cheap adder, and it adds plain binary. Your numbers are in hex, in signed patterns, or in decimal digits.
+- **The obvious way:** Put the bits into the adder anyway and read off the answer.
+- **Where it hurts:** 0101 1001 + 1 gives 0101 1010, which is "5 and ten", not 60. And in 8-bit signed numbers, 100 + 100 comes out as −56.
+- **The idea:** Keep the one adder, and learn the small **repair** each code needs afterwards: add 6 to a BCD digit that passed 9, bring a carry back round, or raise a flag when the true answer does not fit.
+:::
 
-These are the rules the adder circuits of Chapter 4 implement; here you learn why they are right,
-so that GATE's "which of these overflows?" and "what are the flags?" questions become one-line
+:::viz{#world-clock spec="world-clock-at-59" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-code-arith}
+- **Carry:** what passes to the next column when a column is full. **Borrow** is the same in reverse.
+- **Partial product:** one shifted copy of a number, added up when multiplying.
+- **End-around carry:** a carry that leaves at the top and is added back at the bottom.
+- **Overflow (V):** the true **signed** answer does not fit in the register.
+- **Carry flag (C):** the true **unsigned** answer does not fit.
+- **Correction:** the +6 or ±3 that turns a binary sum back into a legal code.
+:::
+
+These are the rules that the adder circuits of Chapter 4 carry out. Here you learn **why** they
+are right, so that GATE's "which of these overflows?" and "what are the flags?" become one-line
 checks.
 
 ## Where this fits
 
-This lesson and the next close Chapter 1, and they use most of it: place value and base-$b$ digits (Lessons
-[1](lesson:place-value) and [2](lesson:power-of-two-bases)), complements and signed patterns
-([Lesson 4](lesson:signed-numbers)) and the codes of [Lesson 8](lesson:codes). Multiplication of
-signed numbers and Booth's algorithm follow in [Lesson 10](lesson:multiplication-booth). Chapter 4
-then builds the circuits: the XOR adder–subtractor, the flag logic and the BCD adder.
+This lesson uses most of Chapter 1:
+
+- place value and base-$b$ digits (Lessons [1](lesson:place-value) and [2](lesson:power-of-two-bases));
+- complements and signed patterns ([Lesson 4](lesson:signed-numbers));
+- the codes of [Lesson 8](lesson:codes).
+
+Signed multiplication and Booth's algorithm follow in [Lesson 10](lesson:multiplication-booth).
+Chapter 4 then builds the circuits: the XOR adder–subtractor, the flag logic and the BCD adder.
 
 :::table{#radar title="GATE radar: arithmetic with number codes" depth="quick"}
 | What | Detail |
@@ -53,10 +72,14 @@ then builds the circuits: the XOR adder–subtractor, the flag logic and the BCD
 ## Adding and subtracting in binary
 
 :::intuition{#add-intuition title="The same column method as in school" depth="standard"}
-Binary addition is the column method you learned for decimals, with one change: a column carries as
-soon as it reaches **2** instead of 10. So $1 + 1 = 10_2$ (write 0, carry 1) and $1 + 1 + 1 = 11_2$
-(write 1, carry 1). Subtraction borrows a **2** from the next column instead of a 10. Everything
-else, including checking by converting back, is the same.
+Binary addition is the column method you learned for decimals, with one change: a column carries
+as soon as it reaches **2** instead of 10.
+
+- $1 + 1 = 10_2$: write 0, carry 1.
+- $1 + 1 + 1 = 11_2$: write 1, carry 1.
+- Subtraction borrows a **2** from the next column instead of a 10.
+
+Everything else is the same, including checking by converting back.
 :::
 
 :::definition{#binary-add term="Binary addition and subtraction rules" depth="quick"}
@@ -75,6 +98,13 @@ unsigned difference is negative.
 :::
 
 :::viz{#carry-viz spec="column-add-carry" mode="animate" depth="standard"}
+:::
+
+:::world{#world-where-arith title="Where these rules are at work"}
+- **Bank and billing software:** decimal types store digits, not binary fractions, so ₹0.10 stays exactly ₹0.10.
+- **Processor flags:** after an addition, processors such as Intel's and ARM's set a carry flag for unsigned numbers and an overflow flag for signed ones. The program picks which to look at.
+- **Internet checksums:** the header checksum of an IPv4 packet is a 1's-complement sum, with the end-around carry of this lesson.
+- **Ariane 5, 1996:** a rocket was lost 37 seconds into its flight after a value too large for a 16-bit signed integer was converted to one.
 :::
 
 ### Worked examples: adding and subtracting
@@ -153,6 +183,12 @@ unsigned difference means it is negative, and the pattern left behind is its $n$
 :::
 
 ## Multiplying and dividing in binary
+
+To find 25 × 13 by hand you write 75, then 250 one place to the left, and add. You never multiply
+by more than one digit at a time.
+
+In binary each digit is 0 or 1, so there is nothing left to multiply. Each step is either
+"write a shifted copy" or "write nothing".
 
 :::definition{#binary-mul term="Shift-and-add multiplication and long division" depth="quick"}
 **Multiplication.** For each 1 in the multiplier, write the multiplicand shifted left by that bit's
@@ -248,6 +284,9 @@ suffice. Division: compare, subtract, bring down. Fraction bits add up in a prod
 :::
 
 ## Arithmetic in base 8, 16 and any base b
+
+50 minutes and 25 minutes make 1 hour 15 minutes: you carried at 60 because minutes come in
+sixties. Column arithmetic in base 8 or 16 is the same method with the carry at 8 or at 16.
 
 :::definition{#base-b-arith term="Column arithmetic in base b" depth="quick"}
 In base $b$ a column **carries** when its total reaches $b$ (write total $- b$, carry 1) and a
@@ -463,6 +502,12 @@ either: negative, magnitude = complement of the sum.
 :::
 
 ## Signed addition and overflow
+
+Fill a glass past its brim and the water runs over where you can see it. An adder gives no such
+sign. 100 + 100 in 8 signed bits gives −56, quietly, and the program goes on.
+
+So the hardware must **detect** it. The wheel of Lesson 4 shows where to look: only a sum of two
+numbers on the same side can cross the seam between the largest and the smallest value.
 
 :::definition{#signed-add-rules term="Adding signed numbers in the three representations" depth="quick"}
 - **2's complement:** add the patterns as unsigned numbers and **drop** the carry out; subtract by
@@ -737,6 +782,12 @@ correction.
 
 ## Excess-3 addition
 
+BCD needs two questions after each digit: "did it pass 9?" and "did it carry?". If every digit
+is stored 3 too high, two digits together are 6 too high, and 6 is exactly the number of patterns
+to skip. The carry then comes at ten by itself.
+
+What is left to repair is only the extra 3s.
+
 :::definition{#xs3-add term="Excess-3 addition rule" depth="quick"}
 Add two excess-3 digits in binary. If there is **no carry** out of the 4 bits, **subtract 3**
 ($0011$, or add $1101$ and ignore the carry); if there **is** a carry, **add 3** ($0011$). The carry is
@@ -840,6 +891,10 @@ correct, end-around carry.
 
 ## Why Gray code is not used for arithmetic
 
+House numbers tell you the order of the houses. They do not tell you that house 12 is twice as
+wide as house 6. Gray code is like that: it gives the order of the positions, and its bits have
+no worth that could be added.
+
 :::definition{#gray-arith term="Arithmetic on Gray codes" depth="quick"}
 Gray code is unweighted (Lesson 8): its bits have no place values, so adding two Gray patterns
 column by column means nothing. To do arithmetic on Gray-coded values, **convert to binary, operate,
@@ -914,6 +969,9 @@ $12 - 8 = 4$ steps. Subtracting the raw Gray patterns ($1100 - 1010 = 0010$) wou
 ::::
 
 ## Multiplying and dividing by powers of two with shifts
+
+Write 0 at the end of 45 and it becomes 450, ten times as much. No multiplication was done; every
+digit just moved one place. In binary the same move doubles a number.
 
 :::definition{#shift-arith term="Shifts as multiplication and division" depth="quick"}
 - **Left shift by $k$** multiplies by $2^k$ (unsigned and 2's complement alike), provided no significant

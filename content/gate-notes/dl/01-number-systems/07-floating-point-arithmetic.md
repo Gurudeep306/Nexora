@@ -18,21 +18,37 @@ sources:
 updated: "2026-10-17"
 ---
 
-A floating-point result is almost never exactly representable: $1/3$, $0.1 + 0.2$, even
-$7 + 1.625$ in a short format. So every floating-point operation ends with **rounding**, and that
-one fact explains every surprise in this lesson: why $10^{20} + 3 - 10^{20}$ can be 0, why the
-order of an addition matters, and why a sum can overflow to infinity.
+A counter at a stadium gate adds 1 for every person who walks in. It keeps the total in a 32-bit
+float. When the total reaches 16,777,216 it stops growing. People keep walking in, the program
+keeps adding 1, and the number never changes again. Who is eating the people?
 
-You will learn the four rounding modes and how hardware rounds with just three extra bits (guard,
-round and sticky), the step-by-step algorithms for adding and multiplying floats, how to multiply
-by a power of two straight on the hex pattern, and what happens at the edges: overflow, underflow
-and absorption.
+:::why{#why-fp-arith title="Why float arithmetic has its own rules"}
+- **The problem:** Programs add, multiply and divide floats all day, and each result must go back into 24 significant bits.
+- **The obvious way:** Expect it to behave like school arithmetic.
+- **Where it hurts:** The exact answer usually lies **between** two values that can be stored. $16777216 + 1$ needs 25 bits, so it falls back to 16777216. The same person is lost again and again, and no error is shown.
+- **The idea:** Accept that every operation ends with a **rounding**, and make the rule for it exact and the same everywhere. Then you can predict each surprise, and arrange the work so that little is lost.
+:::
+
+:::viz{#world-stadium spec="world-counter-that-stops" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-fp-arith}
+- **Rounding:** replacing an exact result by a nearby value that can be stored.
+- **ulp:** the gap between neighbouring stored values, at the size you are working with.
+- **Alignment:** shifting one number so that both have the same exponent before they are added.
+- **Absorption:** a small number disappears when it is added to a very large one.
+- **Cancellation:** two nearly equal numbers are subtracted, and only their errors are left.
+- **Overflow and underflow:** the result is too large, or too close to zero, for the format.
+:::
+
+You will learn the four rounding modes, the steps for adding and multiplying floats, how to
+multiply by a power of two straight on the hex word, and what happens at the edges.
 
 ## Where this fits
 
-This lesson needs the IEEE layouts and the decode/encode methods of [Lesson 6](lesson:ieee-754),
-and the custom formats of [Lesson 5](lesson:floating-point-basics) for the older GATE questions.
-Chapter 4 later builds the integer adders that do the significand arithmetic described here.
+- You need the layouts and the decode and encode methods of [Lesson 6](lesson:ieee-754).
+- The custom formats of [Lesson 5](lesson:floating-point-basics) appear in the older GATE questions.
+- Chapter 4 later builds the integer adders that do the significand arithmetic described here.
 
 :::table{#radar title="GATE radar: floating-point arithmetic" depth="quick"}
 | What | Detail |
@@ -50,9 +66,9 @@ Chapter 4 later builds the integer adders that do the significand arithmetic des
 ## Rounding: from the exact result to a float
 
 :::intuition{#round-intuition title="Every answer must land on a tick" depth="standard"}
-Think of the representable numbers as tick marks on a ruler (Lesson 5). The exact result of an
-operation usually lands **between** two ticks, and the machine must pick one. A rounding mode is
-simply the rule for which tick to pick.
+Think of the numbers that can be stored as marks on a ruler. The exact result of an operation
+usually lands **between** two marks, and the machine must pick one. A rounding mode is simply the
+rule for which mark to pick.
 
 IEEE-754 requires that every basic operation ($+, -, \times, \div, \sqrt{\ }$) behaves **as if**
 it computed the exact result and then rounded it once. That single promise makes floating point
@@ -125,6 +141,9 @@ alignment shift was at most one place, so no bits were lost to begin with.)
 :::
 
 :::definition{#relative-error term="Absolute, relative and percentage error" depth="quick"}
+A tailor who is wrong by 1 cm on a 200 cm curtain has done good work. The same 1 cm on a shirt
+collar ruins it. So an error is judged against the size of the thing measured.
+
 If the computed value is $\hat{x}$ and the true value is $x$:
 
 $$
@@ -233,11 +252,22 @@ G = 1 alone → tie to even. Relative error ≤ $2^{-p}$ for round to nearest.
 
 ## Addition and subtraction
 
+:::world{#world-where-fp title="Where these effects show up"}
+- **Billing:** adding 0.1 ten times in doubles gives 0.9999999999999999. That is why software for money counts whole paise.
+- **Comparing floats:** a test such as `if (total == 1.0)` can fail after correct arithmetic. Programs test whether the difference is very small.
+- **Long sums:** the average of crores of values can drift. Adding the small values first, or using a double for the total, keeps them from being absorbed.
+- **Excel:** it stores numbers as IEEE doubles, so digits after the 15th are not kept.
+:::
+
 :::intuition{#add-intuition title="Same units before you add" depth="standard"}
-You cannot add 1.5 kg and 25 g by adding 1.5 and 25: first write both in the same unit. Floats are
-the same: $1.1 \times 2^{3}$ and $1.01 \times 2^{1}$ have different "units" ($2^3$ and $2^1$), so one
-significand must be shifted until the exponents agree. Only then can the significands be added like
-fixed-point numbers. The result may then need to be renormalised and rounded.
+You cannot add 1.5 kg and 25 g by adding 1.5 and 25. First write both in the same unit.
+
+Floats are the same. $1.1 \times 2^{3}$ and $1.01 \times 2^{1}$ have different units, $2^3$ and
+$2^1$. So:
+
+- one significand is shifted until the exponents agree;
+- the significands are then added like fixed-point numbers;
+- the result may need to be normalised again, and rounded.
 :::
 
 :::definition{#fp-add-algorithm term="Floating-point addition and subtraction" depth="quick"}
@@ -402,15 +432,22 @@ round once, check the range.
 
 ## Absorption, cancellation and lost associativity
 
+Pour a cup of water into the sea and measure the sea again. The cup is not lost, but no
+instrument can see the difference. A float has the same trouble when one number is millions of
+times larger than the other.
+
 :::definition{#absorption term="Absorption" depth="quick"}
 If $y$ has the same sign as $x$ and $|y| < \tfrac12\,\text{ulp}(x)$, then $x + y$ rounds back to
 $x$: $y$ is **absorbed**.
 
-(At exactly half an ulp, ties to even decide. For $y$ of the opposite sign use half the gap
-**below** $x$, which is only $\tfrac14\,\text{ulp}(x)$ when $x$ is a power of two: in single
-precision $1 - 0.75 \cdot 2^{-24}$ rounds to $1 - 2^{-24}$, not to 1.) In single precision
-$\text{ulp}(1) = 2^{-23}$, so adding anything below $2^{-24}$ to 1 changes nothing; next to
-$2 \times 10^{30}$ the ulp is about $1.5 \times 10^{23}$, so adding 1 changes nothing.
+At exactly half an ulp, ties to even decide.
+
+For $y$ of the opposite sign use half the gap **below** $x$, which is only
+$\tfrac14\,\text{ulp}(x)$ when $x$ is a power of two. In single precision,
+$1 - 0.75 \cdot 2^{-24}$ rounds to $1 - 2^{-24}$, not to 1.
+
+- $\text{ulp}(1) = 2^{-23}$ in single precision, so adding anything below $2^{-24}$ to 1 changes nothing.
+- Next to $2 \times 10^{30}$ the ulp is about $1.5 \times 10^{23}$, so adding 1 changes nothing.
 :::
 
 :::viz{#absorb-viz spec="absorption" mode="animate" depth="standard"}
@@ -755,6 +792,10 @@ Divide: $e = e_x - e_y + B$, at most one left shift. $\times 2^k$ = add $k$ to t
 :::
 
 ## Overflow and underflow
+
+A weighing scale made for vegetables shows an error when you stand on it, and shows 0 when you
+place a feather on it. Every format has these two limits: a load too large for it and a load too
+small to move it.
 
 :::definition{#overflow-underflow term="Overflow and underflow in floating point" depth="quick"}
 - **Overflow:** the rounded result is larger in magnitude than the largest finite value. In round to

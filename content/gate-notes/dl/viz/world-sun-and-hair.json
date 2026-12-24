@@ -2,10 +2,10 @@
  "version": 1,
  "title": "Very far and very thin on one display",
  "width": 640,
- "height": 262,
+ "height": 274,
  "narrow": {
   "width": 360,
-  "height": 242
+  "height": 246
  },
  "intro": "The distance to the Sun and the width of a hair, in metres, each written in a row of 17 boxes.",
  "elements": [
@@ -84,13 +84,18 @@
    "mono": true,
    "label": "1",
    "size": 17,
-   "narrow": {
-    "x": 12.0,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-0-n",
+   "type": "text",
+   "x": 20.0,
+   "y": 106,
+   "text": "1",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-1",
@@ -102,13 +107,18 @@
    "mono": true,
    "label": "4",
    "size": 17,
-   "narrow": {
-    "x": 30.6,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-1-n",
+   "type": "text",
+   "x": 38.6,
+   "y": 106,
+   "text": "4",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-2",
@@ -120,13 +130,18 @@
    "mono": true,
    "label": "9",
    "size": 17,
-   "narrow": {
-    "x": 49.2,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-2-n",
+   "type": "text",
+   "x": 57.2,
+   "y": 106,
+   "text": "9",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-3",
@@ -138,13 +153,18 @@
    "mono": true,
    "label": "6",
    "size": 17,
-   "narrow": {
-    "x": 67.8,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-3-n",
+   "type": "text",
+   "x": 75.8,
+   "y": 106,
+   "text": "6",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-4",
@@ -156,13 +176,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 86.4,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-4-n",
+   "type": "text",
+   "x": 94.4,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-5",
@@ -174,13 +199,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 105.0,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-5-n",
+   "type": "text",
+   "x": 113.0,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-6",
@@ -192,13 +222,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 123.6,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-6-n",
+   "type": "text",
+   "x": 131.6,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-7",
@@ -210,13 +245,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 142.2,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-7-n",
+   "type": "text",
+   "x": 150.2,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-8",
@@ -228,13 +268,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 160.8,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-8-n",
+   "type": "text",
+   "x": 168.8,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-9",
@@ -246,13 +291,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 179.4,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-9-n",
+   "type": "text",
+   "x": 187.4,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-10",
@@ -264,13 +314,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 198.0,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-10-n",
+   "type": "text",
+   "x": 206.0,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-11",
@@ -282,13 +337,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 216.6,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-11-n",
+   "type": "text",
+   "x": 224.6,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-12",
@@ -300,13 +360,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 241.2,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-12-n",
+   "type": "text",
+   "x": 249.2,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-13",
@@ -318,13 +383,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 259.8,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-13-n",
+   "type": "text",
+   "x": 267.8,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-14",
@@ -336,13 +406,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 278.4,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-14-n",
+   "type": "text",
+   "x": 286.4,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-15",
@@ -354,13 +429,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 297.0,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-15-n",
+   "type": "text",
+   "x": 305.0,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c0-16",
@@ -372,13 +452,18 @@
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 315.6,
-    "y": 92,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c0-16-n",
+   "type": "text",
+   "x": 323.6,
+   "y": 106,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "dot0",
@@ -397,13 +482,13 @@
    "id": "i1",
    "type": "icon",
    "cx": 66,
-   "cy": 148,
+   "cy": 162,
    "r": 17,
    "icon": "ruler",
    "bare": true,
    "narrow": {
     "cx": 30,
-    "cy": 134,
+    "cy": 142,
     "r": 15
    }
   },
@@ -411,13 +496,13 @@
    "id": "n1",
    "type": "text",
    "x": 90,
-   "y": 149,
+   "y": 163,
    "text": "A human hair",
    "size": 15,
    "anchor": "start",
    "narrow": {
     "x": 52,
-    "y": 135,
+    "y": 143,
     "size": 14
    }
   },
@@ -425,14 +510,14 @@
    "id": "v1",
    "type": "text",
    "x": 590,
-   "y": 149,
+   "y": 163,
    "text": "",
    "size": 17,
    "anchor": "end",
    "mono": true,
    "narrow": {
     "x": 346,
-    "y": 135,
+    "y": 143,
     "size": 15
    }
   },
@@ -440,318 +525,403 @@
    "id": "c1-0",
    "type": "box",
    "x": 50,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 12.0,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-0-n",
+   "type": "text",
+   "x": 20.0,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-1",
    "type": "box",
    "x": 81,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 30.6,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-1-n",
+   "type": "text",
+   "x": 38.6,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-2",
    "type": "box",
    "x": 112,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 49.2,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-2-n",
+   "type": "text",
+   "x": 57.2,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-3",
    "type": "box",
    "x": 143,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 67.8,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-3-n",
+   "type": "text",
+   "x": 75.8,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-4",
    "type": "box",
    "x": 174,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 86.4,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-4-n",
+   "type": "text",
+   "x": 94.4,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-5",
    "type": "box",
    "x": 205,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 105.0,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-5-n",
+   "type": "text",
+   "x": 113.0,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-6",
    "type": "box",
    "x": 236,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 123.6,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-6-n",
+   "type": "text",
+   "x": 131.6,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-7",
    "type": "box",
    "x": 267,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 142.2,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-7-n",
+   "type": "text",
+   "x": 150.2,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-8",
    "type": "box",
    "x": 298,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 160.8,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-8-n",
+   "type": "text",
+   "x": 168.8,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-9",
    "type": "box",
    "x": 329,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 179.4,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-9-n",
+   "type": "text",
+   "x": 187.4,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-10",
    "type": "box",
    "x": 360,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 198.0,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-10-n",
+   "type": "text",
+   "x": 206.0,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-11",
    "type": "box",
    "x": 391,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 216.6,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-11-n",
+   "type": "text",
+   "x": 224.6,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-12",
    "type": "box",
    "x": 432,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 241.2,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-12-n",
+   "type": "text",
+   "x": 249.2,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-13",
    "type": "box",
    "x": 463,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 259.8,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-13-n",
+   "type": "text",
+   "x": 267.8,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-14",
    "type": "box",
    "x": 494,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 278.4,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-14-n",
+   "type": "text",
+   "x": 286.4,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-15",
    "type": "box",
    "x": 525,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "0",
    "size": 17,
-   "narrow": {
-    "x": 297.0,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-15-n",
+   "type": "text",
+   "x": 305.0,
+   "y": 180,
+   "text": "0",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "c1-16",
    "type": "box",
    "x": 556,
-   "y": 172,
+   "y": 186,
    "w": 29,
    "h": 32,
    "mono": true,
    "label": "7",
    "size": 17,
-   "narrow": {
-    "x": 315.6,
-    "y": 158,
-    "w": 16.6,
-    "h": 28,
-    "size": 14
-   }
+   "only": "wide"
+  },
+  {
+   "id": "c1-16-n",
+   "type": "text",
+   "x": 323.6,
+   "y": 180,
+   "text": "7",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "only": "narrow"
   },
   {
    "id": "dot1",
    "type": "circle",
    "cx": 426,
-   "cy": 199,
+   "cy": 213,
    "r": 3,
    "fill": "ink",
    "narrow": {
     "cx": 237.2,
-    "cy": 182,
+    "cy": 190,
     "r": 2
    }
   },
@@ -759,14 +929,14 @@
    "id": "note",
    "type": "text",
    "x": 320,
-   "y": 238,
+   "y": 252,
    "text": "12 places before the point and 5 after it",
    "size": 15,
    "anchor": "middle",
    "tone": "muted",
    "narrow": {
     "x": 180,
-    "y": 220,
+    "y": 226,
     "size": 13
    }
   }
@@ -999,6 +1169,210 @@
      "id": "note",
      "set": {
       "text": "5 digits matter, 29 zeros only fill places"
+     }
+    },
+    {
+     "id": "c0-4-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-5-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-6-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-7-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-8-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-9-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-10-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-11-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-12-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-13-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-14-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-15-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-16-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-0-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-1-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-2-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-3-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-4-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-5-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-6-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-7-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-8-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-9-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-10-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-11-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-12-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-13-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-14-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c1-15-n",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-0-n",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c0-1-n",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c0-2-n",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c0-3-n",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "c1-16-n",
+     "set": {
+      "tone": "accent"
      }
     }
    ]

@@ -1,0 +1,334 @@
+{
+ "version": 1,
+ "title": "Thirty notebooks in two steps",
+ "width": 640,
+ "height": 274,
+ "narrow": {
+  "width": 360,
+  "height": 358
+ },
+ "intro": "A shop sells 30 notebooks at 25 rupees each. The machine can only double, add and subtract.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "30 notebooks at ₹25 each, with doubling and adding only",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "30 notebooks at ₹25 each",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sh",
+   "type": "icon",
+   "cx": 66,
+   "cy": 100,
+   "r": 30,
+   "icon": "shop",
+   "tone": "muted",
+   "label": "the shop",
+   "size": 14,
+   "narrow": {
+    "cx": 180,
+    "cy": 76,
+    "r": 26,
+    "size": 13
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 140,
+   "y": 64,
+   "w": 112,
+   "h": 36,
+   "hidden": true,
+   "label": "16 × 25 = 400",
+   "size": 14,
+   "narrow": {
+    "x": 14,
+    "y": 126,
+    "w": 160
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 262,
+   "y": 64,
+   "w": 112,
+   "h": 36,
+   "hidden": true,
+   "label": "8 × 25 = 200",
+   "size": 14,
+   "narrow": {
+    "x": 184,
+    "y": 126,
+    "w": 160
+   }
+  },
+  {
+   "id": "p2",
+   "type": "box",
+   "x": 384,
+   "y": 64,
+   "w": 112,
+   "h": 36,
+   "hidden": true,
+   "label": "4 × 25 = 100",
+   "size": 14,
+   "narrow": {
+    "x": 14,
+    "y": 170,
+    "w": 160
+   }
+  },
+  {
+   "id": "p3",
+   "type": "box",
+   "x": 506,
+   "y": 64,
+   "w": 112,
+   "h": 36,
+   "hidden": true,
+   "label": "2 × 25 = 50",
+   "size": 14,
+   "narrow": {
+    "x": 184,
+    "y": 170,
+    "w": 160
+   }
+  },
+  {
+   "id": "sum1",
+   "type": "text",
+   "x": 380,
+   "y": 122,
+   "text": "",
+   "size": 16,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 226,
+    "size": 14
+   }
+  },
+  {
+   "id": "q0",
+   "type": "box",
+   "x": 200,
+   "y": 160,
+   "w": 168,
+   "h": 36,
+   "hidden": true,
+   "label": "32 × 25 = 800",
+   "size": 15,
+   "narrow": {
+    "x": 14,
+    "y": 252,
+    "w": 160,
+    "size": 14
+   }
+  },
+  {
+   "id": "q1",
+   "type": "box",
+   "x": 384,
+   "y": 160,
+   "w": 168,
+   "h": 36,
+   "hidden": true,
+   "label": "2 × 25 = 50",
+   "size": 15,
+   "narrow": {
+    "x": 184,
+    "y": 252,
+    "w": 160,
+    "size": 14
+   }
+  },
+  {
+   "id": "sum2",
+   "type": "text",
+   "x": 380,
+   "y": 218,
+   "text": "",
+   "size": 16,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 310,
+    "size": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 252,
+   "text": "30 in binary is 11110",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 342,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Doubling is free for a machine: it is one shift. 30 is 16 + 8 + 4 + 2, so make those four amounts.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "30 = 11110 in binary: four 1s, four amounts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add them all: 400 + 200 + 100 + 50 is 750. It is correct, but it took four additions.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "sum1",
+     "set": {
+      "text": "400 + 200 + 100 + 50 = 750"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One addition for every 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A shopkeeper sees that 30 is just 2 short of 32. So take 32 notebooks, and give 2 back.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "30 = 32 − 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "800 − 50 is 750: one addition and one subtraction, however long the row of 1s is.",
+   "patches": [
+    {
+     "id": "q0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "sum2",
+     "set": {
+      "text": "800 − 50 = 750",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A run of 1s costs just two operations"
+     }
+    }
+   ]
+  }
+ ]
+}

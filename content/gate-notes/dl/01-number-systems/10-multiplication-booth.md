@@ -18,24 +18,37 @@ sources:
 updated: "2026-10-17"
 ---
 
-Multiplying unsigned binary numbers is just shift-and-add
-([Lesson 9](lesson:code-arithmetic#binary-mul)). Two questions remain, and GATE asks both. How do
-you multiply **signed** (2's-complement) numbers correctly? And how can a machine multiply with
-fewer additions?
+A shop sells 30 notebooks at ₹25 each. You could add 25 again and again. A shopkeeper does it
+faster: "32 notebooks would be ₹800, take back 2, so ₹750." How can a machine learn that trick,
+without anyone telling it which numbers are near 32?
 
-**Booth's algorithm** answers both at once: it recodes the multiplier into digits $-1, 0, +1$ so
-that a long run of 1s costs one subtraction and one addition instead of one addition per 1, and
-it handles negative multipliers with no special case.
+:::why{#why-booth title="Why Booth's algorithm exists"}
+- **The problem:** Multiplying means adding shifted copies, and each addition takes time. Many multipliers contain long runs of 1s.
+- **The obvious way:** One addition for every 1 in the multiplier. 30 is 11110, so four additions.
+- **Where it hurts:** 0111 1110 needs six additions, and a multiplier full of 1s needs one for every bit. A negative multiplier also needs a special last step.
+- **The idea:** A run of 1s is "one more minus one": 11110 = 100000 − 10. Subtract once where the run starts and add once where it ends. To find these places a machine only looks at **two neighbouring bits**.
+:::
+
+:::viz{#world-shop spec="world-thirty-boxes" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-booth}
+- **Multiplicand ($M$):** the number that is copied. **Multiplier ($Q$):** the number whose bits say which copies to take.
+- **Partial product:** one shifted copy of $M$, or nothing.
+- **Run:** neighbouring bits that are all the same, such as the four 1s in 011110.
+- **Recoding:** writing the multiplier with other digits, here $-1$, 0 and $+1$, without changing its value.
+- **Radix-4 (bit-pair):** recoding two bits at a time, so there are half as many partial products.
+:::
 
 In this lesson you learn signed shift-and-add, Booth recoding and why it is exact, how to count
-Booth's additions and subtractions (and which multipliers are best and worst), and the radix-4
-**bit-pair** recoding that halves the number of partial products.
+its operations, and which multipliers are best and worst for it.
 
 ## Where this fits
 
-You need 2's complement and sign extension from [Lesson 4](lesson:signed-numbers) and binary
-shift-and-add from [Lesson 9](lesson:code-arithmetic). This is the last lesson of Chapter 1. The
-hardware that runs these algorithms (array multipliers and their delay) is in Chapter 4.
+- You need 2's complement and sign extension from [Lesson 4](lesson:signed-numbers).
+- You need binary shift-and-add from [Lesson 9](lesson:code-arithmetic#binary-mul).
+- This is the last lesson of Chapter 1. The hardware that runs these algorithms, array
+  multipliers and their delay, is in Chapter 4.
 
 :::table{#radar title="GATE radar: signed multiplication and Booth" depth="quick"}
 | What | Detail |
@@ -174,9 +187,13 @@ subtracts. $2n$ bits always hold the product. $c_0 = a_0b_0$, $c_1 = a_1b_0 \opl
 ## Booth recoding (radix 2)
 
 :::intuition{#booth-intuition title="A run of 1s is one subtraction and one addition" depth="standard"}
-$0111\,1110 = 126$ has six 1s, so plain shift-and-add needs six additions. But
-$0111\,1110 = 1000\,0000 - 0000\,0010 = 128 - 2$. Multiplying by it is "add $M \cdot 2^7$, subtract
-$M \cdot 2^1$": two operations. Booth's idea is to rewrite every run of 1s this way automatically, by
+$0111\,1110 = 126$ has six 1s, so plain shift-and-add needs six additions. The shopkeeper sees
+$128 - 2$:
+
+- add $M \cdot 2^7$;
+- subtract $M \cdot 2^1$.
+
+That is two operations. Booth's idea is to rewrite every run of 1s this way automatically, by
 looking only at **each bit and the bit to its right**.
 :::
 
@@ -229,6 +246,13 @@ when $M$ may be $-2^{n-1}$, whose negation does not fit in $n$ bits.)
 :::
 
 :::viz{#booth-viz spec="booth-scan" mode="animate" depth="standard"}
+:::
+
+:::world{#world-where-booth title="Where this is used"}
+- **Processor multipliers:** hardware multipliers commonly recode the multiplier in bit pairs, because half the partial products means less to add.
+- **Compilers:** for `x * 31` a compiler may write a shift and a subtraction, `(x << 5) - x`. That is Booth's trick on 11111.
+- **Mental arithmetic:** ₹99 × 7 is ₹700 − ₹7.
+- **When it does not help:** a multiplier such as 0101 0101 has no runs, and plain radix-2 Booth then does more work than shift-and-add.
 :::
 
 ### Worked examples: Booth recoding
@@ -461,6 +485,11 @@ case ($n$ for $0101\ldots01$).
 :::
 
 ## Bit-pair (radix-4) recoding
+
+Booth's cost depends on luck: long runs are cheap and alternating bits are expensive. Hardware
+designers want the **same small number of steps every time**. So look at two bits per step
+instead of one. The step is then "add 0, 1 or 2 copies, or take 1 or 2 away", and 2 copies are
+only a shift.
 
 :::definition{#bitpair term="Bit-pair (radix-4) recoding" depth="quick"}
 Group the Booth digits in pairs: $D_k = 2 d_{2k+1} + d_{2k}$. In terms of the multiplier bits, the

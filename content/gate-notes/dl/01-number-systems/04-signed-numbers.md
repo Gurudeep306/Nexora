@@ -823,7 +823,6 @@ bits warns you.
 [Lesson 9](lesson:code-arithmetic#overflow-theorem) proves the carry rule; Chapter 4 builds the
 detector.
 :::
-:::
 
 ## Biased (excess-K) codes
 

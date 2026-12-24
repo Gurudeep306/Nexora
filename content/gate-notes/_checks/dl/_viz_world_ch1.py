@@ -1,4 +1,5 @@
 """Opening scenes of Chapter 1 (number systems)."""
+import struct
 from fractions import Fraction
 
 from _viz_world import hide, paint, put, say, scene, show, tint
@@ -151,7 +152,7 @@ def sun_and_hair(s):
     s.head("Two lengths in metres, one display", "Two lengths, one display", W, NW)
     c = s.v(31, 18.6)
     x0 = s.v(50, 12)
-    ys = (s.v(98, 92), s.v(172, 158))
+    ys = (s.v(98, 92), s.v(186, 166))
     names = ("To the Sun", "A human hair")
     rows = (sun + "00000", "0" * 12 + hair)
     for r in range(2):
@@ -160,17 +161,20 @@ def sun_and_hair(s):
         s.text(f"v{r}", s.v(590, 346), ys[r] - 23, "", s.v(17, 15), anchor="end", mono=True)
         for k, ch in enumerate(rows[r]):
             x = x0 + k * c + (s.v(10, 6) if k >= 12 else 0)
-            s.box(f"c{r}-{k}", round(x, 2), ys[r], c - 2, s.v(32, 28), ch, s.v(17, 14), mono=True)
+            if s.wd:
+                s.box(f"c{r}-{k}", round(x, 2), ys[r], c - 2, 32, ch, 17, mono=True)
+            else:
+                s.text(f"c{r}-{k}", round(x + 8, 2), ys[r] + 14, ch, 17, anchor="middle", mono=True)
         s.node(f"dot{r}", round(x0 + 12 * c + s.v(4, 2), 2), ys[r] + s.v(27, 24), s.v(3, 2), fill="ink")
-    s.text("note", s.v(320, 180), s.v(238, 220), "12 places before the point and 5 after it", s.v(15, 13), anchor="middle", tone="muted")
+    s.text("note", s.v(320, 180), s.v(252, 226), "12 places before the point and 5 after it", s.v(15, 13), anchor="middle", tone="muted")
     useful = [(0, k) for k in range(4)] + [(1, 16)]
     zeros = [(r, k) for r in range(2) for k in range(17) if (r, k) not in useful]
     s.step("Written with the point in one place, the two numbers need 17 boxes each: 12 before the point, 5 after.", *say("note", "17 boxes for each number"))
-    s.step(f"Look at what the boxes hold. Of 34 boxes, {len(zeros)} hold a zero that only keeps a place.", *tint("muted", *[f"c{r}-{k}" for r, k in zeros]), *paint("accent", *[f"c{r}-{k}" for r, k in useful]), *say("note", f"{len(useful)} digits matter, {len(zeros)} zeros only fill places"))
+    s.step(f"Look at what the boxes hold. Of 34 boxes, {len(zeros)} hold a zero that only keeps a place.", *tint("muted", *[f"c{r}-{k}" for r, k in zeros]), *(paint if s.wd else tint)("accent", *[f"c{r}-{k}" for r, k in useful]), *say("note", f"{len(useful)} digits matter, {len(zeros)} zeros only fill places"))
     s.step("Keep the digits that matter, with the point after the first one. For the Sun they are 1.496.", *say("v0", "1.496"), *say("note", "But where was the point? The size is lost"))
     s.step("Say how far the point moved: 11 places to the left. 1.496 and 11 are the whole number again.", *say("v0", "1.496 × 10¹¹"), *say("note", "Digits and an exponent"))
     s.step("The hair is 7, with the point moved 5 places to the right, so its exponent is −5.", *say("v1", "7 × 10⁻⁵"), *say("note", "A few digits and an exponent, for any size"))
-    return s.done("Very far and very thin on one display", (W, 262), (NW, 242), "The distance to the Sun and the width of a hair, in metres, each written in a row of 17 boxes.")
+    return s.done("Very far and very thin on one display", (W, 274), (NW, 246), "The distance to the Sun and the width of a hair, in metres, each written in a row of 17 boxes.")
 
 
 @scene
@@ -197,3 +201,135 @@ def same_word_two_machines(s):
     s.step("No bit was damaged, and no error appeared. The two machines only disagreed on where the fields are.", *say("note", "25.0 on one machine, 12.5 on the other"))
     s.step("The cure is one layout that every maker follows. That agreement is IEEE-754, from 1985.", *paint("success", "c"), *say("rc", f"{ieee}", "success"), *say("note", "One standard: the same bits mean the same number"))
     return s.done("The same 32 bits on two machines", (W, 316), (NW, 340), "A weather station's computer, a file of 32 bits, and two computers that will read it.")
+
+
+def f32(x):
+    """x rounded to single precision."""
+    return struct.unpack(">f", struct.pack(">f", x))[0]
+
+
+@scene
+def counter_that_stops(s):
+    W, NW = 640, 360
+    s.head("A stadium counter that keeps its total in a float", "A counter that keeps a float", W, NW)
+    s.icon("p", s.v(80, 60), s.v(110, 82), s.v(34, 28), "users", "at the gate", tone="muted")
+    s.box("t", s.v(190, 118), s.v(82, 56), s.v(260, 226), 56, "16777214", s.v(28, 26), mono=True)
+    s.text("real", s.v(320, 231), s.v(160, 130), "really inside: 16777214", s.v(15, 13), anchor="middle", tone="muted")
+    s.text("add", s.v(540, 60), s.v(110, 146), "", s.v(20, 18), anchor="middle", mono=True)
+    x0, dx, y = s.v(80, 36), s.v(160, 96), s.v(222, 206)
+    s.line("ax", [[s.v(50, 20), y], [s.v(590, 340), y]], tone="muted")
+    vals = [16777214, 16777215, 16777216, 16777218]
+    X = lambda v: x0 + (v - 16777214) * dx * 0.75  # noqa: E731
+    for v in vals:
+        assert f32(v) == v
+        s.line(f"k{v}", [[X(v), y - 8], [X(v), y + 8]], tone="ink")
+        s.text(f"kt{v}", X(v), y + 24, f"…{v % 1000}", s.v(14, 13), anchor="middle", mono=True)
+    s.node("now", X(16777214), y, 7, tone="accent", fill="accent")
+    s.text("note", s.v(320, 180), s.v(284, 266), "The marks are the values a float can hold", s.v(15, 13), anchor="middle", tone="muted")
+    tot, people = f32(16777214), 16777214
+    caps = {
+        1: "One person walks in. 16777215 can be stored, so the total is right.",
+        2: "One more: 16777216. Every person so far has been counted.",
+        3: "One more. The exact sum 16777217 has no mark here. It is halfway, and the tie goes back to 16777216.",
+        4: "The next person is lost in the same way. The program adds 1 for ever and the total stays where it is.",
+    }
+    for k, cap in caps.items():
+        tot, people = f32(tot + 1), people + 1
+        ok = int(tot) == people
+        s.step(cap, *say("add", "+ 1"), *put("t", str(int(tot)), "success" if ok else "danger"), ("now", {"cx": round(X(int(tot)), 2)}), *say("real", f"really inside: {people}", "muted" if ok else "danger"))
+    two = f32(f32(16777216) + 2)
+    s.step(f"Add 2 people in one go and it works: {int(two)} has a mark. Up here the marks are 2 apart.", *say("add", "+ 2"), *put("t", str(int(two)), "success"), ("now", {"cx": round(X(int(two)), 2)}), *say("real", "really inside: 16777218", "muted"), *say("note", "From 16777216 on, neighbours are 2 apart"))
+    return s.done("The stadium counter that stops", (W, 306), (NW, 286), "People walk through a gate, and a 32-bit float keeps the count. It shows 16777214.")
+
+
+@scene
+def one_byte_four_codes(s):
+    b = "01000001"
+    n = int(b, 2)
+    gray, acc = "", 0
+    for c in b:
+        acc ^= int(c)
+        gray += str(acc)
+    pos = int(gray, 2)
+    bcd = f"{int(b[:4], 2)}{int(b[4:], 2)}"
+    assert (n, chr(n), bcd, pos) == (65, "A", "41", 126)
+    W, NW = 640, 360
+    s.head("One byte, four readers", "One byte, four readers", W, NW)
+    c = s.v(40, 36)
+    x0 = s.v(320, 180) - 4 * c - 4
+    for i, ch in enumerate(b):
+        s.box(f"b{i}", x0 + i * c + (8 if i >= 4 else 0), s.v(48, 46), c - 4, 38, ch, 19, mono=True)
+    readers = [("calculator", "calculator", "65", "number"), ("chat", "text message", "A", "letter"),
+               ("clock", "clock display", "41", "two digits"), ("gauge", "angle sensor", "126", "position")]
+    for k, (ic, nm, val, what) in enumerate(readers):
+        cx = s.v(92 + k * 152, 95 + (k % 2) * 170)
+        cy = s.v(150, 142 + (k // 2) * 118)
+        s.icon(f"r{k}", cx, cy, s.v(26, 24), ic, nm, tone="muted")
+        s.text(f"v{k}", cx, cy + s.v(66, 58), "", s.v(20, 18), anchor="middle", weight="bold", mono=True)
+    s.text("note", s.v(320, 180), s.v(258, 354), "Which reader is right?", s.v(15, 13), anchor="middle", tone="muted")
+    bits = [f"b{i}" for i in range(8)]
+    calm = [p for i in bits for p in [(i, {"tone": "ink", "fill": "none"})]]
+
+    def on(k):
+        return [p for j in range(4) for p in paint("accent" if j == k else "muted", f"r{j}", fill=j == k)] + say(f"v{k}", readers[k][2], "success")
+
+    s.step("The calculator reads plain binary: the 1s are worth 64 and 1, so this is the number 65.", *on(0), *paint("info", "b1", "b7"), *say("note", "binary: 64 + 1"))
+    s.step("A text message looks 65 up in the ASCII table and shows the letter A.", *on(1), *calm, *say("note", "ASCII: 65 is A"))
+    s.step("A clock display reads four bits for each digit: 0100 is 4 and 0001 is 1. It shows 41.", *on(2), *paint("info", *bits[:4]), *paint("warning", *bits[4:]), *say("note", "BCD: 0100 is 4, 0001 is 1"))
+    s.step("An angle sensor uses Gray code, where neighbours differ in one bit. This pattern is position 126.", *on(3), *calm, *say("note", f"Gray code: 01000001 is binary {gray}"))
+    s.step("All four are right. The bits never say what they mean; the writer and the reader must share a code.", *[p for j in range(4) for p in paint("ink", f"r{j}", fill=False)], *say("note", "Same bits, four dictionaries"))
+    return s.done("One byte in four codes", (W, 280), (NW, 374), "The byte 0100 0001 in the middle, and four devices that will each read it in their own way.")
+
+
+@scene
+def clock_at_59(s):
+    W, NW = 640, 360
+    s.head("The seconds of a clock, one digit in each group of 4 bits", "A clock's seconds, digit by digit", W, NW)
+    s.icon("ck", s.v(80, 180), s.v(110, 76), s.v(34, 26), "clock", "seconds", tone="muted")
+    c = s.v(40, 36)
+    x0, y0 = s.v(180, 32), s.v(76, 134)
+
+    def bits(v):
+        return f"{v:08b}"
+
+    for i, ch in enumerate(bits(0x58)):
+        s.box(f"b{i}", x0 + i * c + (s.v(16, 10) if i >= 4 else 0), y0, c - 4, 40, ch, 19, mono=True)
+    for d in range(2):
+        s.text(f"d{d}", x0 + d * (4 * c + s.v(16, 10)) + 2 * c - 2, y0 + 62, "58"[d], 22, anchor="middle", weight="bold", mono=True)
+    s.box("disp", s.v(548, 144), s.v(82, 214), 72, 46, "58", 24, mono=True)
+    s.text("note", s.v(320, 180), s.v(182, 284), "Two groups of bits, two digits", s.v(15, 13), anchor="middle", tone="muted")
+
+    def load(v, tens, ones, shown, tone):
+        return [p for i, ch in enumerate(bits(v)) for p in put(f"b{i}", ch)] + say("d0", tens) + say("d1", ones) + put("disp", shown, tone)
+
+    ones = [f"b{i}" for i in range(4, 8)]
+    s.step("One tick: 1000 becomes 1001. The display shows 59, as it should.", *load(0x59, "5", "9", "59", "success"))
+    s.step("One more tick. Binary adding makes 1001 into 1010. That is ten, and ten is not a digit.", *load(0x5A, "5", "?", "5?", "danger"), *paint("danger", *ones), *say("note", "1010 is ten: too big for one digit"))
+    v = 0x5A + 6
+    assert v == 0x60
+    s.step("A group of 4 bits rolls over after 15, but a digit must roll over after 9. The difference is 6.", *paint("warning", *ones), *say("note", "Six patterns, 1010 to 1111, stand for no digit"))
+    s.step("So add 6 to skip them. The group becomes 0000 and a carry goes into the tens: 0110 0000.", *load(v, "6", "0", "60", "success"), *paint("success", *ones), *say("note", "0101 1010 + 0110 = 0110 0000"))
+    s.step("The clock turns 60 into a new minute. This +6 repair is how all BCD adding works.", *paint("ink", *ones, fill=False), *say("note", "Add in binary, then +6 where a digit passed 9"))
+    return s.done("A clock goes past 59", (W, 210), (NW, 300), "A clock keeps its seconds in two groups of four bits, one group for each digit. It shows 58.")
+
+
+@scene
+def thirty_boxes(s):
+    price, qty = 25, 30
+    parts = [(16, price * 16), (8, price * 8), (4, price * 4), (2, price * 2)]
+    assert sum(p for _, p in parts) == price * qty == price * 32 - price * 2
+    W, NW = 640, 360
+    s.head(f"{qty} notebooks at ₹{price} each, with doubling and adding only", f"{qty} notebooks at ₹{price} each", W, NW)
+    s.icon("sh", s.v(66, 180), s.v(100, 76), s.v(30, 26), "shop", "the shop", tone="muted")
+    for k, (n, v) in enumerate(parts):
+        s.box(f"p{k}", s.v(140 + k * 122, 14 + (k % 2) * 170), s.v(64, 126 + (k // 2) * 44), s.v(112, 160), 36, f"{n} × {price} = {v}", s.v(14, 14), hidden=True)
+    s.text("sum1", s.v(380, 180), s.v(122, 226), "", s.v(16, 14), anchor="middle", mono=True)
+    for k, t in enumerate((f"32 × {price} = {32 * price}", f"2 × {price} = {2 * price}")):
+        s.box(f"q{k}", s.v(200 + k * 184, 14 + k * 170), s.v(160, 252), s.v(168, 160), 36, t, s.v(15, 14), hidden=True)
+    s.text("sum2", s.v(380, 180), s.v(218, 310), "", s.v(16, 14), anchor="middle", mono=True)
+    s.text("note", s.v(320, 180), s.v(252, 342), "30 in binary is 11110", s.v(15, 13), anchor="middle", tone="muted")
+    s.step("Doubling is free for a machine: it is one shift. 30 is 16 + 8 + 4 + 2, so make those four amounts.", *show("p0", "p1", "p2", "p3"), *say("note", "30 = 11110 in binary: four 1s, four amounts"))
+    s.step(f"Add them all: 400 + 200 + 100 + 50 is {price * qty}. It is correct, but it took four additions.", *paint("warning", "p0", "p1", "p2", "p3"), *say("sum1", f"400 + 200 + 100 + 50 = {price * qty}"), *say("note", "One addition for every 1"))
+    s.step("A shopkeeper sees that 30 is just 2 short of 32. So take 32 notebooks, and give 2 back.", *show("q0", "q1"), *paint("accent", "q0"), *say("note", "30 = 32 − 2"))
+    s.step(f"800 − 50 is {price * qty}: one addition and one subtraction, however long the row of 1s is.", *paint("success", "q0", "q1"), *say("sum2", f"800 − 50 = {price * qty}", "success"), *say("note", "A run of 1s costs just two operations"))
+    return s.done("Thirty notebooks in two steps", (W, 274), (NW, 358), "A shop sells 30 notebooks at 25 rupees each. The machine can only double, add and subtract.")

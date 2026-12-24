@@ -18,31 +18,42 @@ sources:
 updated: "2026-10-17"
 ---
 
-A **code** is a dictionary: it says which bit string stands for which symbol. Plain binary is one
-such dictionary, and a very good one for arithmetic, but it is not the best for everything.
+The byte 0100 0001 sits in memory. To a calculator it is 65. To a text message it is the letter
+**A**. To a digital clock it is 41. To a shaft sensor it is position 126. Which one is it really?
 
-In this lesson you meet the codes digital systems actually use for decimal digits (BCD, excess-3,
-2421), for positions and counters (Gray code), and for catching and fixing errors (parity and
-Hamming codes).
+:::why{#why-codes title="Why there is more than one code"}
+- **The problem:** Bits must stand for many things: digits on a display, letters, the angle of a wheel, a message sent over a noisy line.
+- **The obvious way:** Use plain binary for all of them. It is the best spelling for arithmetic.
+- **Where it hurts:** To show 59 on a display, 0111011 must be divided by ten. A wheel moving from 3 to 4 flips three bits, and a sensor that reads mid-way may report 7. One bit flipped by noise gives another legal number, and nobody notices.
+- **The idea:** Choose the **dictionary** to suit the job. One spells each decimal digit separately, one changes a single bit per step, and one adds check bits that reveal an error.
+:::
 
-You will learn how to convert into and out of each, how to tell whether a code is weighted or
-self-complementing, why a Gray code never glitches, and how three parity bits can locate any
-single flipped bit in a 7-bit word.
+:::viz{#world-byte spec="world-one-byte-four-codes" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-codes}
+- **Code:** a dictionary that says which bit string stands for which symbol.
+- **Codeword:** one bit string that the dictionary uses. The other strings are **invalid**.
+- **BCD:** binary-coded decimal. Each decimal digit gets its own four bits.
+- **Weighted:** every bit position has a fixed worth, as 8, 4, 2, 1 do.
+- **Gray code:** an order of the patterns in which neighbours differ in one bit.
+- **Parity bit:** one extra bit that makes the number of 1s even (or odd).
+:::
+
+You will learn how to convert into and out of each code, how to tell whether a code is weighted
+or self-complementing, why a Gray code never misleads, and how three parity bits can **locate** a
+flipped bit in a 7-bit word.
 
 ## Where this fits
 
-It uses only place value and grouping from Lessons [1](lesson:place-value) and
-[2](lesson:power-of-two-bases), so you can read it before or after the floating-point lessons
-(5–7).
-
-The next lesson, [Arithmetic with number codes](lesson:code-arithmetic), adds and subtracts in
-BCD and excess-3 using the codes defined here. The exclusive-OR $\oplus$ appears here only as
-"the bits differ" (its algebra is in Chapter 2).
+- It uses only place value and grouping from Lessons [1](lesson:place-value) and
+  [2](lesson:power-of-two-bases), so you can read it before or after the floating-point lessons.
+- The next lesson, [Arithmetic with number codes](lesson:code-arithmetic), adds and subtracts in
+  BCD and excess-3 ([the +6 rule](lesson:code-arithmetic#bcd-add)).
+- The symbol $\oplus$ appears here only as "the bits differ". Its algebra is in Chapter 2.
 
 The codes come back often: Gray order labels the rows and columns of K-maps (Chapter 3), code
-converters (BCD → excess-3, binary → Gray) are classic combinational design problems (Chapter 5),
-BCD and excess-3 addition are in [Lesson 9](lesson:code-arithmetic#bcd-add) (the BCD adder
-circuit is in Chapter 4), and Gray-code counters are in Chapter 6.
+converters are classic design problems (Chapter 5), and Gray-code counters are in Chapter 6.
 
 :::table{#radar title="GATE radar: binary codes" depth="quick"}
 | What | Detail |
@@ -56,14 +67,16 @@ circuit is in Chapter 4), and Gray-code counters are in Chapter 6.
 ## Codes for decimal digits
 
 :::intuition{#dictionary title="Choosing a dictionary for the job" depth="standard"}
-A calculator shows decimal digits, so it is convenient to store each digit in its own 4-bit box,
-even though that wastes 6 of the 16 patterns. A rotary knob must never report a wildly wrong
-position while it is between two positions, so consecutive positions should differ in a single
-bit.
+Each need picks a different dictionary:
 
-A memory chip wants to notice, and ideally fix, a bit flipped by noise, so it adds a few check
-bits. Each need picks a different dictionary. None of them changes the numbers; they change only
-how numbers are spelled in bits.
+- **A calculator** shows decimal digits. Storing each digit in its own 4-bit box makes that easy,
+  although it wastes 6 of the 16 patterns.
+- **A rotary knob** must never report a wildly wrong position while it is between two positions.
+  So neighbouring positions should differ in a single bit.
+- **A memory chip** wants to notice, and if possible repair, a bit flipped by noise. So it adds a
+  few check bits.
+
+None of them changes the numbers. They change only how the numbers are spelled in bits.
 :::
 
 :::definition{#weighted term="Weighted and unweighted codes" depth="quick"}
@@ -104,6 +117,14 @@ self-complementing: the code of $9 - d$ is the bitwise complement of the code of
 $0010\,0101$ is 25 in BCD but 37 in binary. Before reading any 8-bit pattern, ask which code it
 is in. In BCD, convert each nibble separately; nibbles above $1001$ mean the pattern is not BCD
 at all.
+:::
+
+:::world{#world-where-codes title="Where each code is used"}
+- **Clock and meter chips:** many real-time clock chips keep seconds, minutes and hours in BCD, so 59 is stored as 0101 1001 and goes to the display digit by digit.
+- **Shaft encoders:** discs that report the angle of a motor or robot arm carry a Gray-code pattern.
+- **Text:** ASCII gives each letter 7 bits, and 'A' is 65. Unicode keeps the same first 128 characters.
+- **Server memory:** ECC memory adds check bits to each word, repairs one flipped bit and detects two.
+- **Aadhaar, bank cards and barcodes:** the last digit is a check digit, the same idea as parity, worked out on decimal digits.
 :::
 
 ### Worked examples: BCD and excess-3
@@ -205,6 +226,13 @@ $256 - 2 \times 6 \times 16 + 6 \times 6 = 100$ (the six invalid nibble values i
 ::::
 
 ## Self-complementing codes
+
+Subtracting in decimal means finding "what is missing up to 9" for each digit: 9 − 3 = 6. In
+hardware the cheapest thing you can do to four bits is flip them all. Wouldn't it be useful if
+flipping the code of 3 gave exactly the code of 6?
+
+For BCD it does not: 0011 flips to 1100, which is not even a digit. Some codes were built so that
+it does.
 
 :::definition{#self-complementing term="Self-complementing code" depth="quick"}
 A decimal code is **self-complementing** if, for every digit $d$, the codeword of $9 - d$ is the
@@ -536,6 +564,9 @@ Gray limits the worst misread to one step; binary can misread by up to 8 positio
 
 ### Worked examples: Gray "next value" functions
 
+A machine that counts in Gray code must know, from its present code alone, which bit to flip
+next. That rule is a small table, and GATE likes to ask for it.
+
 :::definition{#gray-successor term="The Gray successor function" depth="quick"}
 Treat a Gray code $h$ as an input and let $g$ be the Gray code of the **next** number (mod $2^n$).
 Each output bit $g_i$ is a Boolean function of the input bits. To get its minterm list:
@@ -632,6 +663,13 @@ indexed by the Gray **input**.
 :::
 
 ## Detecting and correcting errors
+
+You read out a phone number and your friend hears one digit wrong. If you had also said "and the
+digits add up to 47", they would notice. The extra number carries nothing new. It is there only
+to be checked.
+
+Codes do this with bits. One check bit can **notice** an error. Several check bits, each watching
+a different group, can also **point at** it.
 
 :::definition{#parity term="Parity bit" depth="quick"}
 An **even-parity** bit makes the total number of 1s in the word even; an **odd-parity** bit makes
