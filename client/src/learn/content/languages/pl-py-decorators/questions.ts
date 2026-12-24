@@ -103,6 +103,6 @@ export const questions: Question[] = [
     prompt: 'Which of these are good jobs for a decorator? Select all.',
     options: ['Write down how long many functions take', 'Check for 20 pages that the user is logged in', 'Calculate the tax in one function', 'Try network calls again when they fail'],
     answers: [0, 1, 3],
-    explain: 'The same thing around many functions. The tax belongs into the function.',
+    explain: 'The same thing around many functions. The tax belongs in the function.',
   },
 ]

@@ -268,7 +268,7 @@ const switchMatch: Page = {
         ['Commands', 'In a game, `n` goes north and `s` goes south.'],
       ],
       avoid: [
-        'Ranges such as 60 to 74. A chain with `<` or `>=` says that more simply.',
+        { any: 'Ranges such as 60 to 74. A chain with `<` or `>=` says that more simply.', rust: 'A single yes-or-no question. An `if` says that more simply.' },
       ],
     },
     { t: 'breakit', id: 'stop', title: 'One place, one line' },
@@ -374,7 +374,7 @@ const ternary: Page = {
         ['The bigger or the smaller of two', 'One question, one value.'],
       ],
       avoid: [
-        'The two sides do something, such as printing or saving. That is work, and it belongs into a normal if.',
+        'The two sides do something, such as printing or saving. That is work, and it belongs in a normal if.',
       ],
     },
     { t: 'breakit', id: 'half', title: 'A single item' },

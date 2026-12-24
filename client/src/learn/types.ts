@@ -10,6 +10,8 @@ export type CalloutKind = 'note' | 'tip' | 'warn' | 'insight' | 'interview' | 'p
 export type Said = string | ({ any?: string } & Partial<Record<PlLang, string>>)
 
 /** One step of a worked example: what happens and why, what the values are after it, and what it prints. */
+export type TryItem = { title: Said; ask: Said; answer: Said } & ({ work: Said[] } | { algo: string; input: Record<string, string> })
+/** One step of a written example. */
 export interface WorkedRow {
   do: Said
   /** Name → value after this step. */
@@ -90,6 +92,15 @@ export type Block =
    */
   /** Opens the page: an everyday problem, what people did before and what went wrong, the idea in simple words, and every term the page needs. */
   | { t: 'start'; title: string; scene: Said; /** Owed on a stop's first page. */ before?: Said; trouble?: Said; idea: Said; /** The picture: [icon (ui/pl/icons.ts), everyday thing, its place in the program]. */ like: [icon: string, thing: Said, place: Said][]; /** Where the comparison stops being true, if it could mislead. */ but?: Said; /** [term, meaning], for terms first met here. */ terms?: [Said, Said][] }
+  /**
+   * Opens a stage of the path or a language's track, on its first page only: why this part of programming exists, what it is
+   * made of ([icon, label, text]), and what each stop adds ([its name, what you can do after it]).
+   */
+  | { t: 'opening'; title: string; points: [icon: string, label: Said, text: Said][]; stops: [name: string, then: Said][] }
+  /** The path from the problem to the code: a question you can ask yourself, and what it shows. The last answer is the method, by its name. */
+  | { t: 'reason'; title?: string; steps: [ask: Said, answer: Said][] }
+  /** More examples from other settings: the question shows, the working opens on a tap. With `algo`, that animation works it out from `input`. */
+  | { t: 'tries'; title?: string; items: TryItem[] }
   /** The rule as numbered steps, each with the reason it is there. */
   | { t: 'recipe'; title: string; steps: [act: Said, why: Said][] }
   /**
@@ -131,6 +142,8 @@ export interface Page {
   summary: string
   /** Left out in the languages course: worked out from the blocks (minutes.ts). */
   minutes?: number
+  /** Course words (words.ts) that mean something else on this page, so they are not underlined: 'key' where it is a lock's. */
+  plainWords?: string[]
   blocks: Block[]
 }
 

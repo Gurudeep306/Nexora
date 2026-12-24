@@ -27,14 +27,30 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 
 ```ts
 { t: 'start', title, scene, before, trouble, idea, like: [[icon, everyday thing, its place in the program], …], but?, terms?: [[term, meaning], …] }
+{ t: 'viz', algo: '…-story-…', caption? }                          // a story: the problem itself, animated (below)
+{ t: 'reason', steps: [[a question you ask yourself, what it shows], …] }   // the path to the idea
 { t: 'recipe', title, steps: [[do this, because], …] }
 { t: 'worked', title, goal, lab: 'digits', rows: [{ do, now?: { n: '472' }, out? }, …] }   // under that lab
 { t: 'worked', title, goal, algo: 'pl-loop-for', input: { n: '2' } }                       // its rows are worked out
+{ t: 'tries', items: [{ title, ask, work: ['…', …], answer }, { title, ask, algo, input, answer }, …] }   // more examples
 { t: 'use', title?, good: [[where, what it does there], …], avoid: […] }
 { t: 'recap', mistakes: [[what you did, what you see, what to do instead], …], points: […] }
 ```
 
-- **Order**: start, viz, syntax, recipe, lab, worked, use, breakit, recap, arrange, make, bridge, check, deeper. With `algo`, worked may stand before the lab.
+- **Order**: start, story, reason, viz, syntax, recipe, lab, worked, tries, use, breakit, recap, arrange, make, bridge, check, deeper. With `algo`, worked may stand before the lab.
+- **`reason`** on every page (owner: "how we get into it … the way we should think, not just the ratification"): 3 to 6 questions,
+  each one the reader could ask alone, from the problem of `start` to the code. Every answer leads to the next question. The
+  **last answer names the idea**; no earlier one does. An answer has at most 40 words. It never repeats `start` or `recipe`: it says how one *gets* there.
+- **A story** at least once in a stop, and on each page that brings a new picture: the scene of `start` played out, with no word of
+  programming in it. Write it with `story()` (`content/dsa/story.ts`) in the stop's `stories.ts`, and put `...stories` first in
+  `algorithms`. It is one picture for every language: nothing for it in `in/`. Give the reader an input to change, and an end that says what was learned.
+- **`tries`** on every page: 2 to 4 examples from **other settings** than the scene (a bill, a bus row, a phone battery), the last
+  one an edge case when there is one (zero, one item, nothing found). The reader tries first; the working opens on a tap. With
+  `algo`, the page's animation works it out on another input than `viz` and `worked` use.
+- **`opening`**, first on the first page of a stage or a track, and nowhere else: `{ t: 'opening', title, points: [[icon, label, text], …],
+  stops: [[name of the stop, what you can do after it], …] }`. For a track: why this language was made, what it is good at, what is
+  different in it. `pl-conditions/booleans` is the example.
+- **`plainWords: ['key']`** on a page where a course word means something else (the lock's key), so that it is not underlined.
 - **The scene is a problem, with no word of programming in it**, and a program of the page solves it. Each pair in `like`
   really matches a part of the code; `but` says where the comparison stops being true. Icons: `ui/pl/icons.ts`; each shows its thing.
 - **`before` and `trouble`** on every page: what you would do without this page's idea, and what that costs. History needs a

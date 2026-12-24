@@ -67,11 +67,12 @@ async function loadLanguageRuns() {
     const { algorithms } = await import(pathToFileURL(path.join(dir, 'algorithms.ts')).href);
     const packs = fs.existsSync(path.join(dir, 'in')) ? fs.readdirSync(path.join(dir, 'in')) : [];
     for (const a of algorithms) {
-      if (!packs.length) out.push({ id: a.id, run: () => a.run(defaults(a)) });
+      // A story is one picture for every language.
+      if (!packs.length || a.story) out.push({ id: a.id, run: () => a.run(defaults(a)) });
       for (const f of packs) {
         const pack = (await import(pathToFileURL(path.join(dir, 'in', f)).href)).default;
         const own = pack.animations[a.id];
-        if (own) out.push({ id: `${a.id} (${pack.lang})`, run: () => a.run(defaults(a), pack.lang, Object.fromEntries(Object.entries(animationOf(own).words).map(([k, w]) => [k, fillInputs(w, defaults(a))]))) });
+        if (own && !a.story) out.push({ id: `${a.id} (${pack.lang})`, run: () => a.run(defaults(a), pack.lang, Object.fromEntries(Object.entries(animationOf(own).words).map(([k, w]) => [k, fillInputs(w, defaults(a))]))) });
       }
     }
   }
