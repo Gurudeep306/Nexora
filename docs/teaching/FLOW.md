@@ -30,14 +30,15 @@ without this idea, and guess roughly what the idea will be? If not, the opening 
 | 2 | **Why it exists** | The problem, the obvious way, where it hurts, the idea | `why` | `:::why` |
 | 3 | **Words you need** | Each new word in plain language, before it is used | `terms` | `:::terms` |
 | 4 | **Picture it** | The idea seen on something familiar, before any notation | `viz`, `stage` | `:::intuition`, a figure |
-| 5 | **How it works, by hand** | One real example worked step by step, with its values | `steps`, `viz` | `:::example`, a figure |
-| 6 | **The key idea** | The one sentence to keep | `idea` | `:::definition`, **Rule:** |
-| 7 | **The formal part** | The algorithm, code, formula or theorem | `code` | theorem, derivation, trick |
-| 8 | **Where you meet it** | Real systems that use it, and how | `world` | `:::world` |
-| 9 | **Questions** | Checks and past questions | `check` | pyq, practice |
-| 10 | **Full depth** | Proofs, edge cases, variants | `deeper` | `:::proof`, more sections |
+| 5 | **How to think of it** | The questions that lead from the problem to the method | `think` | `**Picture it:**`, `:::derivation` |
+| 6 | **How it works, by hand** | One real example worked step by step, with its values | `steps`, `viz` | `:::example`, a figure |
+| 7 | **The key idea** | The one sentence to keep | `idea` | `:::definition`, **Rule:** |
+| 8 | **The formal part** | The algorithm, code, formula or theorem | `code` | theorem, derivation, trick |
+| 9 | **Where you meet it** | Real systems that use it, and how | `world` | `:::world` |
+| 10 | **Questions** | Checks and past questions | `check` | pyq, practice |
+| 11 | **Full depth** | Proofs, edge cases, variants | `deeper` | `:::proof`, more sections |
 
-- Steps 1, 2, 3 come in this order, before any definition, formula, code or question. Step 8 goes where it helps most: often
+- Steps 1, 2, 3 come in this order, before any definition, formula, code or question. Step 9 goes where it helps most: often
   right after the picture.
 - **A second idea in the same lesson gets the same care in small**: what the first idea could not do, the picture, then the method.
   It never starts with its rule.
@@ -62,7 +63,31 @@ In DSA:
 { t: 'why', problem: '…', first: '…', hurts: '…', idea: '…' },
 { t: 'terms', items: [{ term: 'Bucket', md: 'One drawer of the table. It can hold several keys.' }] },
 { t: 'world', items: [{ place: 'Database index', md: 'Finds a row by its key without reading the table.' }] },
+{ t: 'examples', items: [{ title: 'Lockers', ask: '10 lockers, key 47. Which one?', work: ['The rule is key mod 10.', '47 mod 10 = 7.'], answer: 'locker 7' }] },
 ```
+
+**How to think of it yourself** (`think`, DSA). The owner, 2026-12-24: "how we get into the algo … the concepts that build the way we
+should think, not just the rectification of the algorithm". It is the path from the problem to the method, as a chain of questions a
+person can ask on paper. It comes before the key idea and the code, so the algorithm arrives as the last answer, never as a given.
+
+```ts
+{ t: 'think', items: [
+  { ask: 'What does the obvious way do again and again?', md: 'It reads names that cannot be the answer. After "M" it still looks at "A".' },
+  { ask: 'What do I know that I am not using?', md: 'The list is sorted. One look tells me on which side the name lies.' },
+  { ask: 'Which look teaches me the most?', md: 'The middle one. Whatever it says, half of the list is gone.' },
+  { ask: 'So what is the method?', md: 'Look in the middle, keep the half that can hold the name, repeat. That is **binary search**.' },
+] },
+```
+
+- 3 to 6 questions, each with its answer in 50 words or fewer. Each question follows from the answer before it.
+- The questions are ones that work on **other** problems too: What is repeated? What do I know and not use? What must I remember?
+  What is the smallest case? What can never be the answer? What if it were sorted? What is true after every step?
+- The answers use the lesson's own problem and its numbers. A wrong first try is welcome: say what broke, and what that taught.
+- The last answer states the method in plain words and names it.
+- It does not repeat `why` (what goes wrong without the idea). It shows how someone gets from there to the method.
+
+**More examples** (`examples`, DSA): two or more small problems from different settings, each with other numbers. The question always
+shows; the working opens on a tap, so the reader can try first. It does not count towards the length of the lesson.
 
 In the notes, one list, each row starting with its label in bold:
 
@@ -107,6 +132,16 @@ why the question comes up at all.
   the real algorithm runs on it. Never decoration, never a stock photo.
 - `docs/ui/motion-library.md` says how to draw. Look at each new figure in light, dark and at 360 px.
 
+**A story animation in every DSA lesson** (owner, 2026-12-24: "a lot of examples, diagrams, real world use cases … what DSA actually is
+from scratch"). It shows the everyday problem of the lesson, not the algorithm again: people in a queue, a floor to tile, a lost disk.
+Write it with `story()` from `client/src/learn/content/dsa/story.ts` in the chapter's `stories.ts`:
+
+- The values are really computed from the inputs, and each step says what happens in everyday words.
+- Plain steps are enough as its code; the lesson's own animation shows the program.
+- Small default input (names of three letters, at most 10 cells across), so it reads on a phone.
+- One cell at most is `active`, and a result that must stand out is `window` or `active` (`done` is drawn faint).
+- It goes right after the words when it shows the problem, or before `world` when it shows a use.
+
 ## 6. Improving a lesson that exists
 
 1. Read it as someone who has never heard of the topic. Mark each word used before it is explained, and each rule given before its reason.
@@ -130,9 +165,10 @@ A chapter turns the checks on when it is done: `flow: true` in its `meta.ts` (DS
 | One beat or row | 45 words | 60 words |
 | `terms` | 2 to 6 rows | 2 to 8 rows |
 | `world` | 2 to 4 rows | 2 to 5 rows |
+| With `flow: 'full'` | also a story animation, a `think` block (3 to 6 questions, before the first `idea` and `code`) and 2 or more `examples` in every lesson | |
 | Order | `why`, `terms` and a `steps` block (3 steps or more) before the first `code`; `why` before `idea` | `why`, `terms` before the first definition, rule, formula, example or question |
 | One text block or paragraph | 90 words | 60 words (`toc`, `cd`, `cn`: 45) |
-| Whole lesson | 900 visible words | `toc`, `cd`, `cn`: 2,400 without the opening, 320 in a section. Others: no limit |
+| Whole lesson | 1,200 visible words | `toc`, `cd`, `cn`: 2,400 without the opening, 320 in a section. Others: no limit |
 
 Cheatsheets, chapter tests and revision pages of DSA are exempt. `tests/teaching-flow.test.js` holds every notes chapter that turned
 the checks on. The limits stop heavy text; they are not a length to fill.
