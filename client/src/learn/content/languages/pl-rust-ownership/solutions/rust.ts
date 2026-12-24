@@ -32,7 +32,10 @@ fn main() {
   sorted: prog`
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
-    let v: Vec<i32> = text.split_whitespace().map(|w| w.parse().unwrap()).collect();
+    let v: Vec<i32> = text
+        .split_whitespace()
+        .map(|w| w.parse().unwrap())
+        .collect();
     let mut sorted = v.clone();
     sorted.sort();
     println!("{sorted:?}");
