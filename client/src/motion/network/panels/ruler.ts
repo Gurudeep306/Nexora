@@ -238,7 +238,7 @@ export function layout(steps: RulerPanel[], width: number): Placed {
       let y = e.base + 4
       for (const o of edges) {
         if (o.base <= e.base || o.base > e.end || Math.abs(o.tx - e.x) >= o.half + 2) continue
-        if (o.base - 11 > y) parts.push([[e.x, y], [e.x, o.base - 11]])
+        if (o.base - 11 > y + 3) parts.push([[e.x, y], [e.x, o.base - 11]])
         y = o.base + 4
       }
       // As many parts on every step, so that the line can move; the ones not needed are empty.

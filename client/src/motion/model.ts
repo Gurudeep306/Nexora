@@ -165,6 +165,8 @@ export interface SpaceData {
   now: number | null
   /** What one unit of time stands for in the labels, and its name ("µs"). */
   scale?: number
+  /** What the clock shows at the top, for a piece of a longer story; 0 when left out. */
+  zero?: number
   unit?: string
 }
 
