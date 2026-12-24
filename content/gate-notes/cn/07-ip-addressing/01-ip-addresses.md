@@ -20,7 +20,7 @@ updated: "2026-12-24"
 You open a page that lies on a server in another country. Its packets come to **your** laptop, among billions of devices, within a blink. The machines on the way
 have never heard of you. How does each of them know where to send the next packet?
 
-Inside one building you can answer this already: a [switch](lesson:switching) learns every MAC address by heart. This chapter leaves the building.
+Inside one building you can answer this already: a [switch](lesson:hubs-and-switches) learns every MAC address by heart. This chapter leaves the building.
 
 :::why{#why}
 - **The problem:** A packet must find one device among billions, through dozens of networks that belong to different owners.

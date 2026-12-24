@@ -376,4 +376,4 @@ It keeps one MAC address, that of the later answer.
 - By hand for machines that must be found, by DHCP for the rest.
 :::
 
-Next: what an IP packet carries, field by field.
+Next: [what an IP packet carries](lesson:ip-header), field by field.

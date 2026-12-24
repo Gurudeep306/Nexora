@@ -90,8 +90,9 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
         out.push({ k: 'path', id: l.id, cls: l.dash ? 'nt-curve nt-dash' : 'nt-curve', tone: l.tone, d: line(...pts) })
         if (!l.name || pts.length < 2) continue
         const [ex, ey] = pts.at(-1)!
-        let y = beside ? ey : Math.max(top + 6, ey - 12)
-        while (used.some((u) => Math.abs(u - y) < 15)) y += 15
+        // Beside its line, or the next free place under it, or over it when that would reach the numbers of the axis.
+        const y0 = beside ? ey : Math.max(top + 6, ey - 12)
+        const y = [0, 15, 30, 45, -15, -30, -45].map((d) => y0 + d).find((v) => v <= top + h + 1 && !used.some((u) => Math.abs(u - v) < 15)) ?? y0
         used.push(y)
         const half = small(l.name)
         out.push({ k: 'text', id: `${l.id}.t`, cls: 'nt-curve-t', tone: l.tone, t: l.name, ...(beside ? { x: ex + 7, y } : { x: Math.max(left + half, Math.min(left + w, ex)), y, anchor: 'end' as const }) })

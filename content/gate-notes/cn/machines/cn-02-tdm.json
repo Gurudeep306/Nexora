@@ -4,7 +4,7 @@
   "title": "Taking turns",
   "hint": "A dashed slot is empty and travels all the same.",
   "data": {
-    "sources": [
+    "users": [
       [
         "A1",
         "A2",

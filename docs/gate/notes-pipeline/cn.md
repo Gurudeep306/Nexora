@@ -116,8 +116,8 @@ table of your views file. **All views files are already there and already regist
 - When a chapter is finished and its checks pass, report it. The shared branch merges it in.
 - **No topic merges to `main`.** Merging to `main` deploys the live site. The whole course goes in as one pull request.
 - **The release.** The base merges it once, when all seven topics are in and its end-to-end check passes (the owner's go-ahead of 2026-12-23:
-  live when all parts are done). Students never see a half-built course: nothing of it is on `main`, and `cn/_meta.json` says `draft` until the release commit.
-- Until then the subject is `draft`: use `npm run notes:build -- --drafts` and `/viz-lab?machine=cn/<name>`.
+  live when all parts are done). Every lesson is `published` since. A new or half-done lesson says `status: draft`: see it with
+  `npm run notes:build -- --drafts`, and its figures at `/viz-lab?machine=cn/<name>`.
 - `lesson:<slug>` fails the build until that lesson exists. Name an unfinished lesson of another topic in plain words; the base
   turns those into links at the end.
 

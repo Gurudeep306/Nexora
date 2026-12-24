@@ -469,4 +469,4 @@ A campus asks for 40 files of 300 kbit each second over a 15 Mbps link. How busy
 - Cache: every request pays the hit time, misses pay the rest. 304 saves the file, not the round trip.
 :::
 
-Next: email and FTP, two older ways to move files and messages.
+Next: [email and FTP](lesson:email-and-ftp), two older ways to move files and messages.

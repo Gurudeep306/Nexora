@@ -295,4 +295,4 @@ Silence.
 - The first test that fails names the fault.
 :::
 
-Next: the revision pages, with every formula and every trick of the course.
+Next: [the revision pages](lesson:cn-revision), with every formula and every trick of the course.

@@ -530,4 +530,4 @@ The two records are in different zones.
 - UDP port 53; TCP for long answers and zone copies.
 :::
 
-Next: HTTP, which needs the address that you can find now.
+Next: [HTTP](lesson:http), which needs the address that you can find now.

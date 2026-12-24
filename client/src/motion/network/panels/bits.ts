@@ -4,7 +4,7 @@
   and every row does so together, so what stood under each other still does.
 */
 import { textWidth } from '../../layout.ts'
-import type { BitsPanel } from '../picture.ts'
+import type { BitsPanel, Tone } from '../picture.ts'
 import { line, type Item, type Layout } from './item.ts'
 
 const H = 26
@@ -82,6 +82,7 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
           if (c.v) out.push({ k: 'text', id: `${id}.v`, cls: 'nt-cell-v', x: x(at) + cell / 2, y: top + H / 2, t: c.v, anchor: 'middle', tone: c.tone })
         })
       }
+      const marks: { id: string; tone?: Tone; t: string; x: number; y: number; half: number }[] = []
       for (const g of s.ranges ?? []) {
         const under = g.side === 'under'
         // One bracket for each line it touches; the name stands on the longest.
@@ -100,9 +101,20 @@ export const layout: Layout<BitsPanel> = (steps, width) => {
           out.push({ k: 'path', id: `${g.id}${p === main ? '' : `.${p[2]}`}`, cls: 'nt-brace', tone: g.tone, d: line([a, top + tick], [a, top], [b, top], [b, top + tick]) })
           if (p !== main) continue
           const half = small(g.label) / 2
-          out.push({ k: 'text', id: `${g.id}.label`, cls: 'nt-brace-t', tone: g.tone, x: Math.max(half, Math.min(width - half, (a + b) / 2)), y: top + (under ? 9 : -8), t: g.label, anchor: 'middle' })
+          marks.push({ id: `${g.id}.label`, tone: g.tone, t: g.label, half, x: Math.max(half, Math.min(width - half, (a + b) / 2)), y: top + (under ? 9 : -8) })
         }
       }
+      // Names of short neighbouring brackets move apart.
+      marks.sort((a, b) => a.y - b.y || a.x - b.x)
+      marks.forEach((b, k) => {
+        const a = marks[k - 1]
+        const over = a && a.y === b.y ? a.x + a.half + 6 - (b.x - b.half) : 0
+        if (over <= 0) return
+        const right = Math.min(over / 2, width - b.half - b.x)
+        b.x += right
+        a.x = Math.max(a.half, a.x - (over - right))
+      })
+      for (const { half: _half, ...t } of marks) out.push({ k: 'text', cls: 'nt-brace-t', anchor: 'middle', ...t })
       return out
     }),
   }

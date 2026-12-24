@@ -448,4 +448,4 @@ RTT = 16 ms.
 - NTP: the offset is the mean of the two differences.
 :::
 
-Next: DNS, which turns a name into an address.
+Next: [DNS](lesson:dns), which turns a name into an address.

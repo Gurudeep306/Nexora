@@ -353,4 +353,4 @@ TCP checksum: once
 - IPv6 has no checksum of its own.
 :::
 
-Now the receiver knows when a frame is damaged. The next chapter gets it sent again: Stop-and-Wait.
+Now the receiver knows when a frame is damaged. The next chapter gets it sent again: [Stop-and-Wait](lesson:stop-and-wait).

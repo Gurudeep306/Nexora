@@ -409,4 +409,4 @@ The first half is true, the second is not.
 - TCP/IP: done by the program, HTTP, MIME or TLS.
 :::
 
-Next: how two strangers can keep a secret, in the chapter on network security.
+Next: how two strangers can keep a secret, in [Secret and public keys](lesson:secret-and-public-keys).

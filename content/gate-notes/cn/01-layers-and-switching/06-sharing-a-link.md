@@ -376,4 +376,4 @@ Shared: 1 s.
 - Sharing serves more users because they rarely all talk at once.
 :::
 
-Next chapter: framing, errors and what one link does to keep data safe.
+Next: [What is a signal made of?](lesson:signals-and-bandwidth), where the bits become voltage, light and radio.

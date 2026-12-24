@@ -3,7 +3,7 @@
   "view": "physical/tdm",
   "title": "Mostly silent sources",
   "data": {
-    "sources": [
+    "users": [
       [
         "A1",
         "A2"

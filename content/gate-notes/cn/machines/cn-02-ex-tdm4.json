@@ -3,7 +3,7 @@
   "view": "physical/tdm",
   "title": "Four lines, one often silent",
   "data": {
-    "sources": [
+    "users": [
       [
         "A1",
         "A2"

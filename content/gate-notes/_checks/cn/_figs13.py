@@ -29,7 +29,6 @@ fig("ex-rsa-factor", "factor", "The primes come out of φ", tries=[[143, 120], [
 fig("dh", "dh", "A key that is never sent", "Change the two secrets.", groups=[[23, 5], [11, 2], [7, 3]], a=6, b=9)
 fig("ex-dh-small", "dh", "Modulus 11, base 2", groups=[[11, 2]], a=4, b=7)
 fig("ex-dh-middle", "middle", "Eve talks to both", groups=[[23, 5]], a=6, b=9, eve=4)
-fig("ex-dh-power", "power", "5 to the 13, modulo 23", base=5, exp=13, mod=23)
 
 # Digests, signatures, firewalls, TLS
 WISH = [{"name": "Short notes", "texts": ["Hi", "Pay 10", "See you", "Exam at 9", "OK", "Pay 100", "Good night", "A", "B"]}, {"name": "Same letters", "texts": ["cab", "Pay 12", "Pay 21"]}]

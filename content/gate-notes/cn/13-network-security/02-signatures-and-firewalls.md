@@ -427,4 +427,4 @@ The site's with the Middle CA's public key, the Middle CA's with that of the Roo
 - HTTPS with TLS 1.3: 3 RTT to the first byte.
 :::
 
-Next: the whole journey, from pressing Enter to the page.
+Next: [the whole journey](lesson:one-click), from pressing Enter to the page.

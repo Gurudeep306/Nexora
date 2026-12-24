@@ -40,17 +40,17 @@ export const lines: Views = {
     },
   }),
   /** Fixed slots, one of them empty; then slots only for those who have something. */
-  tdm: view<{ sources: string[][]; rate: number; rateUnit?: string; stat?: boolean; asked?: string }>({
-    problems: (d) => (d.sources.every((s) => s.length === d.sources[0].length) ? [] : ['every source needs an entry for each round; "" for silence']),
+  tdm: view<{ users: string[][]; rate: number; rateUnit?: string; stat?: boolean; asked?: string }>({
+    problems: (d) => (d.users.every((s) => s.length === d.users[0].length) ? [] : ['every source needs an entry for each round; "" for silence']),
     make: (d) => {
-      const n = d.sources.length
-      const rounds = d.sources[0].length
+      const n = d.users.length
+      const rounds = d.users[0].length
       const span = (rounds + 1) * n
-      const rows = [...d.sources.map((_, i) => ({ id: `s${i}`, name: letter(i) })), { id: 'line', name: 'Line' }, ...(d.stat ? [{ id: 'stat', name: 'On demand' }] : [])]
-      const inputs = d.sources.flatMap((s, i) => s.flatMap((v, r): LaneBar[] => (v ? [{ id: `i${i}.${r}`, row: `s${i}`, from: r * n, to: (r + 1) * n, name: v, tone: 'seen' }] : [])))
-      const slots = Array.from({ length: rounds }, (_, r) => d.sources.map((s, i): LaneBar => ({ id: `o${i}.${r}`, row: 'line', from: (r + 1) * n + i, to: (r + 1) * n + i + 1, name: s[r] || '', short: '', tone: s[r] ? 'now' : 'gone' })))
-      const empty = d.sources.flat().filter((v) => !v).length
-      const demand = Array.from({ length: rounds }, (_, r) => d.sources.map((s) => s[r]).filter(Boolean).map((v, k): LaneBar => ({ id: `d${v}`, row: 'stat', from: (r + 1) * n + k, to: (r + 1) * n + k + 1, name: v, tone: 'now' }))).flat()
+      const rows = [...d.users.map((_, i) => ({ id: `s${i}`, name: letter(i) })), { id: 'line', name: 'Line' }, ...(d.stat ? [{ id: 'stat', name: 'On demand' }] : [])]
+      const inputs = d.users.flatMap((s, i) => s.flatMap((v, r): LaneBar[] => (v ? [{ id: `i${i}.${r}`, row: `s${i}`, from: r * n, to: (r + 1) * n, name: v, tone: 'seen' }] : [])))
+      const slots = Array.from({ length: rounds }, (_, r) => d.users.map((s, i): LaneBar => ({ id: `o${i}.${r}`, row: 'line', from: (r + 1) * n + i, to: (r + 1) * n + i + 1, name: s[r] || '', short: '', tone: s[r] ? 'now' : 'gone' })))
+      const empty = d.users.flat().filter((v) => !v).length
+      const demand = Array.from({ length: rounds }, (_, r) => d.users.map((s) => s[r]).filter(Boolean).map((v, k): LaneBar => ({ id: `d${v}`, row: 'stat', from: (r + 1) * n + k, to: (r + 1) * n + k + 1, name: v, tone: 'now' }))).flat()
       const lanes = (bars: LaneBar[], braces: LanesPanel['braces'] = []): LanesPanel => ({ kind: 'lanes', id: 'slots', rows, bars: [...inputs, ...bars], span, ticks: [], braces })
       const rate = (x: number) => bps(x * 1000)
       const calm = (b: LaneBar): LaneBar => ({ ...b, tone: b.tone === 'gone' ? 'bad' : 'done' })

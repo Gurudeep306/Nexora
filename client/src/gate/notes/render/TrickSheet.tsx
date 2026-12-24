@@ -4,7 +4,7 @@
   the row and look. The marks remember, on this device, which ones to repeat.
 */
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/components/icon/lucide'
 import { Link } from 'react-router-dom'
 import { NOTES_ROUTES } from '../api'
 import type { DirectiveNode, TrickEntry } from '../types'

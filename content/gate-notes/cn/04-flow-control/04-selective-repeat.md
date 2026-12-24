@@ -436,4 +436,4 @@ once, then open any act.
 - With losses: $\frac{1-p}{1+2a}$, $\frac{1-p}{1+2ap}$, $1-p$.
 :::
 
-Next: the link is safe now. When several stations share one cable, they must first agree who may speak.
+Next: the link is safe now. When several stations share one cable, they must first [agree who may speak](lesson:sharing-a-channel).

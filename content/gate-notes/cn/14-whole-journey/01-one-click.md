@@ -263,4 +263,4 @@ DNS servers 5, 30 and 40 ms away and back, the web server 60 ms. The page has 50
 - In milliseconds: every DNS server has its own RTT, and L/R comes on top.
 :::
 
-Next: the whole network in one run, with every protocol of the course.
+Next: [the whole network in one run](lesson:whole-network), with every protocol of the course.

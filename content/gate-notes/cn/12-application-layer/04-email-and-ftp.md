@@ -362,4 +362,4 @@ The home router knows nobody inside who waits for it.
 - PORT a,b,c,d,p,q: address a.b.c.d, port 256p + q.
 :::
 
-Next: what the session and presentation layers do, and who does it today.
+Next: [what the session and presentation layers do](lesson:session-and-presentation), and who does it today.
