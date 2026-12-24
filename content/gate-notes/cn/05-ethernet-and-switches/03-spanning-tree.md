@@ -434,6 +434,13 @@ $20 + 15 + 15$
 - The switches agree by talking only to their neighbours: smallest number, shortest way, one server for each cable.
 - What is closed keeps listening, and opens when the way to the root is lost.
 
+## Two chapters in one animation
+
+Four PCs share one cable, and everything goes wrong. Then every idea of the two chapters comes in its turn, until the same 107 bytes cross a campus without disturbing anybody. Play it once, then open any act.
+
+:::machine{#fig-scene spec="cn-05-scene" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - A circle of switches lets one broadcast go round for ever.
 - $n$ switches keep $n - 1$ cables. The rest is closed.

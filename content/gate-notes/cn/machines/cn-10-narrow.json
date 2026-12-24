@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/narrow",
+  "title": "Two narrow places on one path",
+  "hint": "Make either one narrower.",
+  "data": {
+    "net": 5,
+    "app": 9
+  }
+}

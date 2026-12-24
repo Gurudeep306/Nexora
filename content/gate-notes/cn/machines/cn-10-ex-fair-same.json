@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/fair",
+  "title": "Already equal",
+  "data": {
+    "total": 60,
+    "x": 10,
+    "y": 10,
+    "losses": 2,
+    "fixed": true
+  }
+}

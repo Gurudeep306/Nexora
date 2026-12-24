@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/ladder",
+  "title": "Segment 5000",
+  "data": {
+    "k": 5000,
+    "fixed": true
+  }
+}

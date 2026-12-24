@@ -1,0 +1,47 @@
+{
+  "kind": "network",
+  "view": "revision/chain",
+  "title": "A question from several chapters",
+  "hint": "Where does the unit change?",
+  "data": {
+    "asks": [
+      {
+        "name": "A file over TCP",
+        "text": "30 segments go over TCP. cwnd starts at 2, ssthresh is 8, the RTT is 50 ms. When is the last ACK back?",
+        "parts": [
+          [
+            "TCP",
+            "The windows are 2, 4, 8, 9, 10. Together 2, 6, 14, 23, 33: the fifth round carries segment 30.",
+            "5 rounds"
+          ],
+          [
+            "One link",
+            "Each round takes one RTT: 5 × 50 ms.",
+            "250 ms"
+          ]
+        ]
+      },
+      {
+        "name": "Pieces on a wire",
+        "text": "A datagram of 3,020 bytes meets an MTU of 1,520 bytes. Each frame adds 18 bytes, the link has 1 Mbps. How long does the router send?",
+        "parts": [
+          [
+            "IP packets",
+            "1500 bytes would fit, but 1496 is the largest multiple of 8. So the 3000 bytes become 1496, 1496 and 8.",
+            "3 fragments"
+          ],
+          [
+            "Layers",
+            "Each piece carries an IP header of 20 and a frame of 18 bytes: 3000 + 3 × 38.",
+            "3114 bytes"
+          ],
+          [
+            "One link",
+            "3114 × 8 bits at 1 Mbps.",
+            "24.912 ms"
+          ]
+        ]
+      }
+    ]
+  }
+}

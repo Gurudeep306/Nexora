@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "congestion/two",
+  "title": "Tahoe and Reno, the same loss",
+  "hint": "Change the kind of loss, and its round."
+}

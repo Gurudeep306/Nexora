@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/burst",
+  "title": "Bits and bytes",
+  "data": {
+    "capacity": 8,
+    "fill": 6,
+    "peak": 10,
+    "unit": "Mbit",
+    "fixed": true
+  }
+}

@@ -5509,7 +5509,7 @@
           "reason": "The round starting at $t = 12$ carries segments $4096$–$8191$, far beyond 2000."
         }
       ],
-      "shortcut": "Segments sent by the end of round $k$: $2^{k+1} - 1$. Smallest $k$ with $2^{k+1} - 1 \\ge 2000$ is $k = 10$ ($2047$), so $t \\in [10, 11)$.",
+      "shortcut": "The largest power of two not above 2000 is 1024 = 2¹⁰. So ten RTTs of 1 ms have passed, and its round lasts until 11 ms.\n\n- **Works when:** slow start from one segment, below ssthresh.\n- **Fails when:** ssthresh is smaller than the window of that round. Then add up the windows.",
       "pitfalls": [
         "Taking $\\log_2 2000 \\approx 10.97$ and answering $11$: the window at $t = k$ is $2^k$, but numbering starts from the cumulative total $2^k$.",
         "Letting ssthresh = 10000 trigger congestion avoidance; the window never exceeds 1024 here."

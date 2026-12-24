@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "In kilobytes",
+  "data": {
+    "n": 8,
+    "threshold": 8,
+    "mss": 4,
+    "fixed": true
+  }
+}

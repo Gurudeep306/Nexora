@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "A timeout at 20",
+  "data": {
+    "n": 9,
+    "start": 20,
+    "threshold": 16,
+    "events": {
+      "1": "timeout"
+    },
+    "fixed": true
+  }
+}

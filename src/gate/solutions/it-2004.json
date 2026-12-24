@@ -5413,7 +5413,8 @@
       "pitfalls": [
         "+1 segment per ACK is what makes the window double once per round trip; don't double it per ACK."
       ],
-      "verification": "2 segments outstanding → 2 ACKs → 4 segments = 8000 B."
+      "verification": "2 segments outstanding → 2 ACKs → 4 segments = 8000 B.",
+      "shortcut": "Each ACK in slow start adds one packet: 4000 + 2 × 2000 = 8000 bytes. The limit of 12000 is not reached.\n\n- **Works when:** every ACK is for new data.\n- **Fails when:** the sum passes the maximum window or ssthresh. Then it is cut off there."
     },
     "it-2004-it-89": {
       "approach": "Check well-formedness (syntax: one root, properly nested and closed tags) and validity (structure matches the DTD).",

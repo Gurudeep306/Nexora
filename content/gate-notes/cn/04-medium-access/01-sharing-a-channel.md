@@ -17,30 +17,75 @@ sources:
 updated: "2026-12-24"
 ---
 
-On one shared cable, everybody hears everybody. So who may speak, and when? By the end you can say what
-each way of sharing wastes, and compute the rate that one host gets.
+In a full lecture hall the teacher asks something, and thirty students answer at once. Nobody understands a word. The next time they raise their hands, and all goes well. Machines that share one cable, or
+one Wi-Fi, have exactly this trouble. But there is no teacher who could point at one of them.
 
 **GATE 2027:** medium access control.
 
+:::why{#why}
+- **The problem:** Three phones and a TV use the same Wi-Fi. There is no wire of its own for each. All send through the same air.
+- **The obvious way:** Whoever has something to send, sends.
+- **Where it hurts:** If two send at the same moment, the signals mix, and the receiver can read neither. The more machines there are, the more often this happens.
+- **The idea:** Agree on a rule before anybody sends. The simplest one: divide the channel, so that everybody owns a fixed part.
+:::
+
+:::terms{#terms}
+- **Channel (medium):** What they share: a cable, or a radio frequency.
+- **Host, station:** Any machine that wants to send. Both words mean the same here.
+- **Collision:** Two signals overlap at a receiver, and neither can be read.
+- **Medium access control (MAC):** The rule that says who may send, and when.
+- **Throughput:** How many useful bits arrive in one second.
+- **Propagation delay $T_p$:** The time that a bit needs from one end of the cable to the other.
+:::
+
+## Three devices in one room
+
+:::machine{#fig-room spec="cn-04-real-room" depth="quick"}
+:::
+
+- One sender alone is no problem.
+- Two at the same time lose **both** frames, and the time they took.
+- Nobody did anything wrong. What is missing is a rule.
+
 ## One wire, many voices
 
-Three hosts hang on one cable. They send whenever they like.
+The same happens on a cable. Three hosts hang on it, and send whenever they like.
 
 :::machine{#fig-clash spec="cn-04-clash" depth="quick"}
 :::
 
-Where two signals meet, their voltages add up, and no receiver can read either frame. This is a **collision**. Both frames are lost, and both must be
-sent again.
+Where two signals meet, their voltages add up, and no receiver can read either frame. Both frames must be sent again.
 
-There are three ways out:
+## Three ways out
 
-- **Divide** the channel: everybody owns a fixed part of it. That is this lesson.
-- **Compete** for it: send, and repair the collisions. That is ALOHA, CSMA and Ethernet.
-- **Take turns**: nobody speaks without being asked. That is polling and the token ring.
+Think of a road with one lane that many people want to use. You can
+
+1. **Divide** it: everybody gets a fixed time, or a strip of their own. *Weak point:* the part of somebody who is asleep stays empty.
+2. **Compete** for it: go when you like, and repair the accidents. *Weak point:* on a busy day there are many accidents.
+3. **Take turns:** nobody goes without being asked. *Weak point:* the asking takes time, even when only one wants to go.
+
+No way is always the best. This chapter goes through all three, and each lesson repairs a weakness of the one before:
+
+- this lesson **divides**,
+- [ALOHA](lesson:aloha), [CSMA](lesson:csma), [Ethernet's CSMA/CD](lesson:csma-cd) with its [backoff](lesson:backoff-and-efficiency), and [Wi-Fi](lesson:wireless-csma-ca) **compete**,
+- [polling and the token ring](lesson:polling-and-token-ring) **take turns**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+People in a room can speak one after the other in fixed minutes (**time**). They can speak in different pitches, bass and treble, at the same time (**frequency**). Or each pair can speak its own language, and
+hear the others only as noise (**code**).
+:::
+
+:::world{#world}
+- **FM radio:** All stations send at the same time, each on its own frequency. Your radio picks one band.
+- **2G phones:** One frequency is cut into 8 time slots, so 8 calls share it.
+- **GPS:** All satellites send on the same frequency at the same time, each with its own code. Your phone tells them apart by the code.
+:::
 
 ## Fixed slots (TDM)
 
-Time is cut into slots, and each host owns one slot in every cycle. How long must a slot be? Watch the last bit.
+**Picture it:** the simplest way to share is a timetable. Everybody gets a **slot**, a short time in which nobody else may send. After the last one, the first has a turn again. This is **time division multiplexing**, TDM.
+
+But how long must a slot be? As long as it takes to push the bits out? Watch the **last** bit: when the slot of A is over, it is still on the cable.
 
 :::machine{#fig-slots spec="cn-04-slots" depth="quick"}
 :::
@@ -48,6 +93,8 @@ Time is cut into slots, and each host owns one slot in every cycle. How long mus
 A slot holds two things: the time to push the bits out, and the time for the last bit to leave the cable. In that second part nobody may send.
 
 **Rule:** $\text{slot} = \frac{L}{R} + T_p$, and with $N$ hosts each one gets $\frac{L}{N \cdot \text{slot}}$ bits a second.
+
+Read it as: a cycle has $N$ slots, and in the whole cycle one host sends $L$ bits. A longer cable makes the slots longer, but carries no bit more. Longer frames make the lost part smaller.
 
 Here $L$ is the bits in one slot, $R$ the rate of the channel and $T_p$ the end-to-end propagation delay.
 
@@ -140,13 +187,16 @@ Without the tail, the question below seems to give 15 stations. The options do n
 
 ## Frequency bands (FDM)
 
-Now all hosts send at once, each in its own band. A band is a thinner pipe: with $N$ equal bands, each host has $\frac{R}{N}$, all the time. Set the number of frames
-that wait at each host.
+**Picture it:** with slots, everybody has to wait for a turn, and all clocks must agree. Radio stations do it in another way: they all send at once, each on its own frequency. This is **frequency division multiplexing**, FDM.
+
+A band is a thinner pipe. With $N$ equal bands, each host has $\frac{R}{N}$, all the time. Set the number of frames that wait at each host.
 
 :::machine{#fig-bands spec="cn-04-bands" depth="quick"}
 :::
 
 **Rule:** in one of $N$ bands a frame of $L$ bits takes $\frac{N \cdot L}{R}$, even when all the other hosts are silent.
+
+So a host that is alone gains nothing. It crawls through its thin pipe while the others stand empty.
 
 Slots and bands waste the same thing: the share of a host that has nothing to say.
 
@@ -223,8 +273,9 @@ $\frac{3640}{10} =$ **364 kHz**. With ten gaps you would find 360 kHz, the usual
 
 ## Codes (CDMA)
 
-All hosts may send at once and in the same band. Each one has its own **chip pattern** of +1 and −1. It sends its pattern for a 1 and the opposite for a 0. The signals
-add up in the air.
+**Picture it:** slots waste time, bands waste frequencies. Could all send **at the same time and on the same frequency**, and still be told apart? In a room with many languages you can: you follow yours, and the rest is noise.
+
+Here each host has its own **chip pattern** of +1 and −1, its “language”. It sends the pattern for a 1 and the opposite for a 0. In the air, all signals add up.
 
 :::machine{#fig-codes spec="cn-04-codes" depth="quick"}
 :::
@@ -232,6 +283,8 @@ add up in the air.
 The patterns are **orthogonal**: multiplied place by place and added, two different ones give 0. So multiplying by A's pattern removes everybody but A.
 
 **Rule:** multiply the signal by the pattern, add, and divide by the number of chips. $+1$ means bit 1, $-1$ means bit 0, and $0$ means silence.
+
+The result can only be $+1$, $-1$ or $0$ if the patterns are orthogonal. Any other value tells you that something is wrong in your sum.
 
 ::::example{#ex-codes level="medium" title="Who sent what?" depth="quick"}
 The patterns are A (+1 +1 +1 +1), B (+1 −1 +1 −1), C (+1 +1 −1 −1) and D (+1 −1 −1 +1). The received signal is (+1 −1 −1 −3).

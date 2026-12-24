@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "revision/compare",
+  "title": "A window that is just large enough",
+  "data": {
+    "a": 5,
+    "window": 2
+  }
+}

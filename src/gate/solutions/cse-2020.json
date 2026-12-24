@@ -4378,7 +4378,8 @@
         "Continuing to double past ssthresh.",
         "Capping at 50 KB too early — the window never reaches it by 60 ms."
       ],
-      "verification": "60/6 = 10 RTTs: 4 doublings (2→32) then 6 increments of 2 KB: 32 + 12 = 44."
+      "verification": "60/6 = 10 RTTs: 4 doublings (2→32) then 6 increments of 2 KB: 32 + 12 = 44.",
+      "shortcut": "In MSS of 2 KB: 60 ms are 10 RTTs, ssthresh is 16. 1 to 16 takes 4 of them, the other 6 add one each: 16 + 6 = 22 MSS = 44 KB.\n\n- **Works when:** the result is below rwnd, here 50 KB.\n- **Fails when:** the number of RTTs is smaller than the doublings, or the target passes rwnd."
     }
   }
 }
