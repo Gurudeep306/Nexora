@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "title": "A finger on every recipe",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Three recipes lie open. You do not know yet which dish it will be, only what has gone into the pot so far.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "pot",
+   "icon": "food",
+   "label": "Pot",
+   "cx": 75,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 50
+   }
+  },
+  {
+   "type": "text",
+   "id": "in",
+   "text": "in the pot: nothing",
+   "size": 15,
+   "x": 380,
+   "y": 65,
+   "anchor": "middle",
+   "narrow": {
+    "x": 200,
+    "y": 55
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "•  onion  rice  salt",
+   "size": 16,
+   "x": 150,
+   "y": 120,
+   "w": 340,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "b",
+   "label": "•  onion  egg",
+   "size": 16,
+   "x": 150,
+   "y": 180,
+   "w": 340,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 182,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "c",
+   "label": "•  milk  sugar",
+   "size": 16,
+   "x": 150,
+   "y": 240,
+   "w": 340,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 244,
+    "w": 312
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 330,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At the start each recipe is possible. Your finger, the dot, stands before the first thing on each list.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "All three are possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An onion goes into the pot. Two fingers move on. The third recipe wanted milk, so it is out.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "text": "in the pot: onion"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "onion  •  rice  salt"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "onion  •  egg"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "pot",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two are left"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You need not remember the pot. The two fingers say everything: rice or egg may come next, nothing else.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The fingers are the state"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An egg comes. The second finger reaches the end, and the dish is known.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "text": "in the pot: onion, egg"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "onion  egg  •",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Dot at the end: complete"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A rule with a dot is called an item, and all the fingers together are an item set. A parser moves from set to set, one symbol at a time.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "pot",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One set of items = one state"
+     }
+    }
+   ]
+  }
+ ]
+}

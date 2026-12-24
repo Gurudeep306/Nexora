@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "Who gets the 3?",
+ "width": 640,
+ "height": 310,
+ "narrow": {
+  "width": 340,
+  "height": 370,
+  "below": 560
+ },
+ "intro": "Between + and * stands a 3. Both operators need it, and only one can have it first.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "a",
+   "label": "2",
+   "size": 20,
+   "x": 27,
+   "y": 35,
+   "w": 106,
+   "h": 50,
+   "narrow": {
+    "x": 12,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "p",
+   "label": "+",
+   "size": 20,
+   "x": 147,
+   "y": 35,
+   "w": 106,
+   "h": 50,
+   "narrow": {
+    "x": 77,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "b",
+   "label": "3",
+   "size": 20,
+   "x": 267,
+   "y": 35,
+   "w": 106,
+   "h": 50,
+   "narrow": {
+    "x": 142,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "t",
+   "label": "*",
+   "size": 20,
+   "x": 387,
+   "y": 35,
+   "w": 106,
+   "h": 50,
+   "narrow": {
+    "x": 207,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "c",
+   "label": "4",
+   "size": 20,
+   "x": 507,
+   "y": 35,
+   "w": 106,
+   "h": 50,
+   "narrow": {
+    "x": 272,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "rel",
+   "label": "+  ?  *",
+   "size": 18,
+   "x": 200,
+   "y": 130,
+   "w": 240,
+   "h": 48,
+   "narrow": {
+    "x": 60,
+    "y": 135,
+    "w": 220
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "3 * 4 = 12",
+   "size": 15,
+   "hidden": true,
+   "x": 65,
+   "y": 202,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 212,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "2 + 12 = 14",
+   "size": 15,
+   "hidden": true,
+   "x": 365,
+   "y": 202,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 212,
+    "w": 154
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 330
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The + pulls from the left, the * from the right.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both want the 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The * is stronger, so it is done first. We write + ⋖ *: the plus gives way.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rel",
+     "set": {
+      "label": "+  ⋖  *",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "* wins, + waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "3 * 4 = 12. The three pieces become one.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Finish the stronger one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now nobody stands in the way of the +. 2 + 12 = 14.",
+   "patches": [
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rel",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Then the one that waited"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With 2 * 3 + 4 the pair is the other way round: * ⋗ +, and the * is done at once. A small table with such signs steers the whole parser.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "label": "*",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "+",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rel",
+     "set": {
+      "label": "*  ⋗  +",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "label": "2 * 3 = 6",
+      "hidden": false
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "label": "6 + 4 = 10",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Compare neighbours, nothing else"
+     }
+    }
+   ]
+  }
+ ]
+}
