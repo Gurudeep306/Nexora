@@ -7,8 +7,39 @@ const object: Page = {
   title: 'Data with functions',
   summary: 'A class is a plan, an object is one of it.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why data and functions belong together',
+      scene: 'Two people count visitors at two doors. Each has a clicker in the hand. A click changes only the number on that one clicker.',
+      before: 'Without classes, the numbers are loose variables, and any function anywhere may change them.',
+      trouble: 'With ten counters and five functions, you can no longer see which function belongs to which number.',
+      idea: 'Put the data and the functions that work on it into **one thing**. Then make as many of it as you need.',
+      like: [
+        ['pencil', 'The drawing of a clicker', 'the **class**'],
+        ['hand', 'The clicker in your hand', 'an **object**'],
+        ['number', 'The number on it', 'a **member variable**'],
+        ['plus', 'Press it once', 'a **member function**'],
+      ],
+      but: 'A drawing is not needed once the clicker is made. The class stays: its functions are shared by all objects.',
+      terms: [
+        ['Class', 'The plan: which data an object has and what it can do.'],
+        ['Object', 'One thing made from the plan, with data of its own.'],
+        ['Member', 'A variable or a function that belongs to a class.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-this', caption: '`this` is the hidden extra argument of every member function.' },
     { t: 'syntax', id: 'class', title: 'The plan, and a thing made from it' },
+    {
+      t: 'recipe',
+      title: 'How to write a class, and why each step is there',
+      steps: [
+        ['Name the thing: `struct Counter { … };`.', 'Now it is a type, like int or string.'],
+        ['Write its data inside, with starting values.', 'Every object gets its own copy of these.'],
+        ['Write its functions inside too.', 'They use the data by name, with no argument for it.'],
+        ['Make an object: `Counter a;`.', 'Only now is there a number in memory.'],
+        ['Call it with a dot: `a.click();`.', 'The object before the dot is the one that changes.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'clicks',
@@ -21,7 +52,44 @@ const object: Page = {
         why: 'Each object has its own n. A click changes only the object before the dot.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Click one counter twice, and the other once.',
+      lab: 'clicks',
+      rows: [
+        { do: 'Two objects are made. Each has its own n.', now: { a: 'n is 0', b: 'n is 0' } },
+        { do: 'a.click() adds one to the n of a.', now: { a: 'n is 1', b: 'n is 0' } },
+        { do: 'Once more.', now: { a: 'n is 2', b: 'n is 0' } },
+        { do: 'b.click() runs the same function, but now on the n of b.', now: { a: 'n is 2', b: 'n is 1' } },
+        { do: 'Print both numbers.', out: '2 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['You have used it all along', '`std::string` is a class. `s.size()` asks the object s.'],
+        ['Things of the real world', 'An account, a player, a train ticket.'],
+        ['Things of the program', 'A window, an open file, a timer.'],
+      ],
+      avoid: [
+        'It is one calculation with no data to keep. A plain function is enough.',
+        'It only holds values side by side. A struct with no functions is fine.',
+      ],
+    },
     { t: 'breakit', id: 'semicolon', title: 'A point on the map', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `Counter.click()`.', 'It does not compile: a plan has no number to change.', 'Make an object, and call it on that.'],
+        ['Giving a parameter the same name as a member: `n = n;`.', 'Nothing changes: both mean the parameter.', 'Write `this->n = n;`, or choose another name.'],
+      ],
+      points: [
+        'A class is the plan, an object is one thing made from it.',
+        'Each object has its own data. The functions are shared.',
+        'Inside a member function, `this` points to the object before the dot.',
+      ],
+    },
     {
       t: 'make',
       id: 'robot',
@@ -62,8 +130,37 @@ const build: Page = {
   title: 'Constructors',
   summary: 'What runs when an object is made.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why an object should be ready at once',
+      scene: 'A new phone asks for your language and the time before it lets you do anything. After that, everything on it makes sense.',
+      before: 'Without this step, you make an object and fill in its parts one by one afterwards.',
+      trouble: 'Forget one part, and the object is there but holds rubbish. The error shows up much later.',
+      idea: 'Let the class have a function that runs **by itself** when an object is made, and that fills every part.',
+      like: [
+        ['phone', 'The new phone', 'the object'],
+        ['settings', 'Its first questions', 'the **constructor**'],
+        ['clock', 'Your answers', 'its arguments'],
+      ],
+      but: 'A phone lets you skip questions. A constructor with a parameter doesn’t: without it, the program does not compile.',
+      terms: [
+        ['Constructor', 'A function with the name of the class. It runs once, when an object is made.'],
+        ['Member list', 'The part after the colon. It gives every member its first value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-build', caption: 'After the constructor, every member has a sensible value. That is its whole job.' },
     { t: 'syntax', id: 'ctor', title: 'The name of the class, and a colon' },
+    {
+      t: 'recipe',
+      title: 'How to write a constructor, and why like this',
+      steps: [
+        ['Give it the name of the class and no return type.', 'That is how the compiler knows it.'],
+        ['Ask for what the object can’t do without.', 'Then nobody can make a half-finished one.'],
+        ['Fill the members after a colon: `: width(w)`.', 'They are born with the right value, not overwritten later.'],
+        ['Give the others a value in the class: `int height = 1;`.', 'It is used whenever the list says nothing.'],
+        ['Write `explicit` when there is one parameter.', 'Otherwise a plain number could turn into an object by accident.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'defaults',
@@ -76,7 +173,43 @@ const build: Page = {
         why: 'The list fills width. height is not in it, so the value written beside the member is used.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Make one box with a width, and one without anything.',
+      lab: 'defaults',
+      rows: [
+        { do: 'The class says: width is 1 and height is 1, unless told otherwise.' },
+        { do: '`Box(5)` picks the constructor with one number. Its list sets width to 5.', now: { width: '5' } },
+        { do: 'height is not in the list, so the value in the class counts.', now: { height: '1' }, out: '5 x 1' },
+        { do: '`Box()` picks the empty one. No list at all, so both are 1.', now: { width: '1', height: '1' }, out: '1 x 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Objects of the library', '`std::vector<int> v(10)` calls a constructor: ten items, all 0.'],
+        ['Things that need something to exist', 'A file needs a name, a timer needs a length.'],
+        ['Turning one form into another', '200 seconds become 3 minutes and 20 seconds, once, at the start.'],
+      ],
+      avoid: [
+        'All members may have any value. Leave the constructor out, and write `Point p{3, 4};`.',
+      ],
+    },
     { t: 'breakit', id: 'no-default', title: 'Three timers', say: 'It should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `Timer t();`.', 'It declares a function, and `t.show()` does not compile.', 'Write `Timer t;` or `Timer t{};`.'],
+        ['Leaving an `int` member without a value.', 'It holds whatever was in memory.', 'Write `int n = 0;` in the class.'],
+      ],
+      points: [
+        'The constructor runs by itself, once per object.',
+        'Fill members in the list after the colon.',
+        'The order in the class decides which member is filled first.',
+        'Write one constructor, and the empty one is no longer made for you.',
+      ],
+    },
     { t: 'arrange', id: 'box', title: 'A whole class', goal: 'Write Box, so that main can make a box of 3 by 4 and print its area, 12.' },
     {
       t: 'make',
@@ -120,8 +253,38 @@ const guard: Page = {
   title: 'private keeps a rule',
   summary: 'Hide the data, keep the rule.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why not everybody may touch everything',
+      scene: 'A cash machine lets you ask for money. It checks your balance and then pays, or says no. Nobody reaches into the box behind the wall.',
+      before: 'If all data is open, any line of the program can write any number into it.',
+      trouble: 'One day the balance is −500, and you have to read the whole program to find out who did it.',
+      idea: 'Lock the data away, and offer a few **functions** that keep the rule. Then there is only one place to look.',
+      like: [
+        ['lock', 'The box behind the wall', '`private`'],
+        ['keyboard', 'The keys at the front', '`public`'],
+        ['shield', 'Never more than you have', 'the **rule**'],
+      ],
+      but: 'A cash machine is locked against thieves. `private` guards against mistakes, not against people who read the code.',
+      terms: [
+        ['Private', 'Only functions of the same class can use it.'],
+        ['Public', 'Everyone can use it.'],
+        ['Invariant', 'A rule that is always true for an object, such as "never below 0".'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-guard', caption: 'Make one amount larger than all there is.' },
     { t: 'syntax', id: 'access', title: 'What others may touch' },
+    {
+      t: 'recipe',
+      title: 'How to guard a rule, and why each step is there',
+      steps: [
+        ['Say the rule in one sentence.', 'If you can’t find one, you need no guard.'],
+        ['Put the data under `private:`.', 'Now the compiler stops everybody else.'],
+        ['Let the constructor start with values that fit.', 'The rule must hold from the first moment.'],
+        ['Check in each public function before you change anything.', 'A refusal has to leave the object as it was.'],
+        ['Offer reading as a `const` function.', 'Others may look, but not change.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'wallet',
@@ -134,7 +297,42 @@ const guard: Page = {
         why: 'The first 30 are taken. 20 is left, so the second 30 are refused.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Try twice to take 30 from a wallet with 50.',
+      lab: 'wallet',
+      rows: [
+        { do: 'The wallet starts with 50.', now: { balance: '50' } },
+        { do: 'take(30): 30 is not more than 50. So 20 is left, and the answer is yes, printed as 1.', now: { amount: '30', balance: '20' } },
+        { do: 'take(30) again: 30 is more than 20. Nothing changes, and the answer is no: 0.', now: { amount: '30', balance: '20' } },
+        { do: 'get reads what is left. The line is complete.', out: '1 0 20' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside a vector', 'Its size and its block are private. If you could change the size alone, it would read past its items.'],
+        ['Limits', 'A volume from 0 to 100, a seat that is sold only once.'],
+        ['Room for change', 'You can store paise instead of rupees later, and no caller notices.'],
+      ],
+      avoid: [
+        'Every value is allowed, as for a point on a map. Then `private` only adds work: use a struct.',
+      ],
+    },
     { t: 'breakit', id: 'reach-in', title: 'Put 10 more in', say: 'It should print 60.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing a `set_balance(x)` that takes anything.', 'The data is private, but the rule is gone.', 'Offer what people want to do: `add`, `take`.'],
+        ['Handing out a reference to private data.', 'Outsiders can change it after all.', 'Return a copy or a `const&`.'],
+      ],
+      points: [
+        'Private data, public functions.',
+        'The rule lives in one class, so there is one place to look.',
+        'Objects of the same class may read each other’s private members.',
+      ],
+    },
     { t: 'arrange', id: 'take', title: 'Write the guard', goal: 'take refuses when there is too little. It prints 1 20, then 0 20.' },
     {
       t: 'make',
@@ -175,8 +373,36 @@ const constant: Page = {
   title: 'const and static',
   summary: 'What must not change, and what is shared.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why some things are shared and some stay fixed',
+      scene: 'At the doctor’s you take a ticket from a roll. The roll is one for everybody. The number on your ticket is yours and never changes.',
+      before: 'Without a shared member, the count is a loose variable outside, and everyone has to remember to raise it.',
+      trouble: 'Someone forgets, and two tickets have the same number.',
+      idea: 'Give the **class** one variable for all objects. And mark with `const` what must not change.',
+      like: [
+        ['repeat', 'The roll of tickets', 'a **static** member'],
+        ['ticket', 'The number on your ticket', 'a normal member'],
+        ['stamp', 'Printed, not written in pencil', '**const**'],
+      ],
+      but: 'A roll of tickets runs out. A static counter is there from start to end of the program.',
+      terms: [
+        ['Static member', 'One variable that belongs to the class. All objects share it.'],
+        ['Const function', 'A member function that promises not to change its object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-static', caption: 'An object holds what is its own. The class holds what all share.' },
     { t: 'syntax', id: 'const-static', title: 'Two small words' },
+    {
+      t: 'recipe',
+      title: 'How to use the two words, and why',
+      steps: [
+        ['Write `static inline int count = 0;` in the class.', 'There is one of it, however many objects you make.'],
+        ['Raise it in the constructor.', 'It runs for each object, so nobody can forget.'],
+        ['Read it through the class: `Thing::alive()`.', 'No object is needed for that.'],
+        ['Write `const` behind a function that only reads.', 'Now it may be called on objects that must not change.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'alive',
@@ -189,7 +415,44 @@ const constant: Page = {
         why: 'At the end of the block, c is gone, and its destructor counts down.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Count how many objects live at each moment.',
+      lab: 'alive',
+      rows: [
+        { do: 'a and b are made. Each constructor adds one.', now: { count: '2' } },
+        { do: 'A block begins, and c is made in it.', now: { count: '3' } },
+        { do: 'Printed inside the block, that is 3.' },
+        { do: 'The block ends, so c is gone. Its destructor takes one away.', now: { count: '2' } },
+        { do: 'Printed after the block, that is 2.', out: '3 2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Giving out numbers', 'Tickets, orders, players: each gets the next one.'],
+        ['A value that is the same for all', 'The number of days in a week, the largest size allowed.'],
+        ['Everything passed as `const&`', 'Only const functions can be called on it. That is most of what functions receive.'],
+      ],
+      avoid: [
+        'Different objects might need different values. Then it is a normal member.',
+        'Several threads make objects at the same time. A plain static counter then loses counts.',
+      ],
+    },
     { t: 'breakit', id: 'not-const', title: 'Show the area', say: 'It should print 12.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting each object to have its own static.', 'A change through one shows up in all.', 'Leave out `static`.'],
+        ['Reading a normal member in a static function.', 'It does not compile: there is no object, and so no `this`.', 'Pass an object, or make the function a normal one.'],
+      ],
+      points: [
+        'A normal member: one per object. A static one: one for the class.',
+        '`const` behind a function means: it changes nothing here.',
+        'Make every function const that can be.',
+      ],
+    },
     {
       t: 'make',
       id: 'tickets',

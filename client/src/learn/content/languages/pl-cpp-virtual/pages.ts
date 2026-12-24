@@ -7,8 +7,36 @@ const dispatch: Page = {
   title: 'One call, many answers',
   summary: 'The object decides, not the pointer.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one call can do different things',
+      scene: 'The conductor lifts one hand, and everybody plays. The drummer drums, the violinist bows. The conductor doesn’t tell each one how.',
+      before: 'Without this, the caller asks each object what it is: if circle, then this, else if square, then that.',
+      trouble: 'For each new shape, you have to find every such chain in the program and add a branch.',
+      idea: 'Give all of them the same call. The **object** decides which function runs.',
+      like: [
+        ['hand', 'One sign to everybody', 'the call `s->draw()`'],
+        ['people', 'Drummer, violinist, singer', 'objects of different classes'],
+        ['note', 'Each plays their own part', 'the function each class wrote'],
+      ],
+      but: 'A musician can ignore the sign. An object always answers, if need be with the version of the base.',
+      terms: [
+        ['Virtual function', 'A function for which the object, not the type of the pointer, decides which version runs.'],
+        ['Override', 'To write a version of one’s own for a virtual function of the base.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-which', caption: 'main never asks "what kind are you?". It just calls.' },
     { t: 'syntax', id: 'virtual', title: 'Two words, on two sides' },
+    {
+      t: 'recipe',
+      title: 'How to set it up, and why each step is there',
+      steps: [
+        ['In the base, write `virtual` before the function.', 'This says: derived classes may do it in their own way.'],
+        ['In the derived class, write it again with `override`.', 'The compiler then checks that it really fits.'],
+        ['Keep the objects behind pointers or references.', 'By value, a derived object would be cut down to its base.'],
+        ['Call it through the base.', 'The caller needs no list of kinds, so new ones fit in.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-names',
@@ -21,7 +49,42 @@ const dispatch: Page = {
         why: 'plain goes by the type of the reference, Animal. sound is virtual, so it goes by the object.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Call two functions through an Animal& that means a Cat.',
+      lab: 'two-names',
+      rows: [
+        { do: 'c is a Cat. a is another name for it, with the type Animal&.' },
+        { do: '`a.plain()`: plain is not virtual, so the type of a counts. The version of Animal runs. It prints "animal".' },
+        { do: '`a.sound()`: sound is virtual, so the object is asked. It is a Cat.', out: 'animal cat' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Windows and buttons', 'In Qt, each widget overrides `paintEvent` to draw itself.'],
+        ['Games', '"Move one step" is one call for players, enemies and balls.'],
+        ['Plug-ins', 'The program knows only the base. The rest is added later.'],
+      ],
+      avoid: [
+        'There is only one kind. An ordinary function is simpler.',
+        'The kinds are few and fixed. `std::variant` keeps them by value, without pointers.',
+      ],
+    },
     { t: 'breakit', id: 'by-value', title: 'A list of shapes', say: 'It should print square circle.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `virtual` in the base.', 'The base version runs, without any message.', 'Write `override` below: then the compiler complains.'],
+        ['Asking for the kind with a chain of `if`.', 'Each new class means a change here too.', 'Put the difference into a virtual function.'],
+      ],
+      points: [
+        'Not virtual: the type of the pointer or reference decides.',
+        'Virtual: the object decides.',
+        'It needs a pointer or a reference.',
+      ],
+    },
     { t: 'arrange', id: 'family', title: 'A mixed list', goal: 'Fill the list and ask each shape for its name. It prints square, then circle.' },
     {
       t: 'make',
@@ -48,8 +111,36 @@ const table: Page = {
   title: 'The table behind it',
   summary: 'How the right function is found.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How the object knows',
+      scene: 'At the office phone hangs a card: 1 for the caretaker, 2 for the kitchen. In every building you press 1, and the right person answers.',
+      before: 'At compile time, the compiler can’t know what kind of object a pointer will mean.',
+      trouble: 'So it can’t write the address of one function into the program.',
+      idea: 'Give each **class** a table of its functions, and each object a pointer to the table of its class.',
+      like: [
+        ['card', 'The card beside the phone', 'the table of a class'],
+        ['pin', '"See the card in this building"', 'the hidden pointer in the object'],
+        ['number', 'Number 1, in every building', 'the same place in every table'],
+      ],
+      but: 'A card on the wall may be changed. These tables are fixed when the program is built.',
+      terms: [
+        ['Table of functions', 'The addresses of the virtual functions of one class. Also called vtable.'],
+        ['Hidden pointer', 'A member you didn’t write. It leads from the object to that table.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-table', caption: 'The table is called the vtable, the hidden pointer the vptr. The area of the circle uses 3 for pi.' },
     { t: 'syntax', id: 'by-hand', title: 'The same, written by hand' },
+    {
+      t: 'recipe',
+      title: 'What happens in a call, and why it is quick',
+      steps: [
+        ['Go to the object.', 'The pointer you call through leads there.'],
+        ['Read the hidden pointer in it.', 'It was set by the constructor, so it fits the real class.'],
+        ['Read the entry at the fixed place.', 'area is always entry 0, say, whichever class it is.'],
+        ['Jump to that function.', 'Two reads and a jump, however many classes there are.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sizes',
@@ -62,7 +153,43 @@ const table: Page = {
         why: 'The pointer takes 8 bytes, the int 4, and 4 more keep the next object in line.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Compare a class with and without a virtual function.',
+      lab: 'sizes',
+      rows: [
+        { do: 'Plain has one int. Its function takes no room in the object: 4 bytes.' },
+        { do: 'Virtual has the same int, and the hidden pointer: 8 more bytes.' },
+        { do: 'That makes 12. The pointer must stand at an address divisible by 8, also in the next object.' },
+        { do: 'So 4 empty bytes are added at the end: 16.', out: '4 and 16' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['In g++ and clang++', 'Both follow one published rule for these tables, the Itanium C++ ABI.'],
+        ['Counting the price', 'One pointer per object, one table per class, two reads per call.'],
+        ['Reading a debugger', 'The entry `_vptr` that it shows is this pointer.'],
+      ],
+      avoid: [
+        'Millions of tiny objects, and every byte counts. A pointer in each may double their size.',
+        'The innermost loop of heavy calculations. A template can choose the function while compiling.',
+      ],
+    },
     { t: 'breakit', id: 'in-constructor', title: 'Say your name', say: 'It should print square.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Copying objects with `memcpy`.', 'The hidden pointer is copied blindly: undefined behaviour.', 'Use the copy that the class offers.'],
+        ['Expecting a second virtual function to make objects larger.', 'They stay the same: only the table grows.', 'Count one pointer per object, once.'],
+      ],
+      points: [
+        'One table per class, one hidden pointer per object.',
+        'A call reads the pointer, reads the table, and jumps.',
+        'The constructor sets the pointer, so in it the class is still the base.',
+      ],
+    },
     {
       t: 'make',
       id: 'steps',
@@ -104,8 +231,36 @@ const abstract: Page = {
   title: 'override and = 0',
   summary: 'A promise that each class keeps.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a promise without a body is useful',
+      scene: 'A wall socket promises: any plug of this shape gets power. It doesn’t care whether a lamp or a kettle follows.',
+      before: 'In the base class, you would have to write an area for "some shape". There is no right answer.',
+      trouble: 'Return 0, and a class that forgets its own area is wrong without a word.',
+      idea: 'Write only the **promise** in the base. Each class must keep it, or no object of it can be made.',
+      like: [
+        ['plug', 'The shape of the socket', 'the **abstract** class'],
+        ['stamp', '"Every device must fit this"', '`= 0`'],
+        ['bulb', 'A lamp, a kettle', 'classes that keep the promise'],
+      ],
+      but: 'A wrong plug can be forced in. A class with an open promise does not even compile when you make one.',
+      terms: [
+        ['Pure virtual', 'A virtual function with `= 0`: promised, but not written here.'],
+        ['Abstract class', 'A class with at least one open promise. You can’t make objects of it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-abstract', caption: 'Let Square override only name. What happens?' },
     { t: 'syntax', id: 'pure', title: 'A promise, and keeping it' },
+    {
+      t: 'recipe',
+      title: 'How to promise and keep, and why each part is there',
+      steps: [
+        ['In the base: `virtual int area() const = 0;`.', 'It says what every shape can do, not how.'],
+        ['In each class: `int area() const override`.', '`override` checks name, parameters and `const` letter by letter.'],
+        ['Work only with the base: `const Shape&`.', 'This code will also fit shapes that nobody has written yet.'],
+        ['Give the base a virtual destructor.', 'Objects will be deleted through it. The next page shows why.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'total',
@@ -118,7 +273,44 @@ const abstract: Page = {
         why: '4 + 12. The loop knows only Shape, and each object works out its own area.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Add up the areas of a square and a rectangle.',
+      lab: 'total',
+      rows: [
+        { do: 'Square(2) is a Rect with 2 by 2. Rect(3, 4) is another. Both stand in a list of Shape pointers.' },
+        { do: 'The sum starts at 0.', now: { sum: '0' } },
+        { do: 'The first s answers with its own area: 2 × 2.', now: { sum: '4' } },
+        { do: 'The second one: 3 × 4.', now: { sum: '16' } },
+        { do: 'The loop never asked what they are.', out: '16' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Something to exchange', 'Save to a file today, to a database tomorrow: one promise, two classes.'],
+        ['Tests', 'A class that keeps the promise with fixed answers stands in for the real one.'],
+        ['Java and others', 'An `interface` there is a class with nothing but promises.'],
+      ],
+      avoid: [
+        'There is a sensible answer for most classes. Then write a normal virtual function with that answer.',
+        'There will only ever be one class. Leave the promise out until a second one comes.',
+      ],
+    },
     { t: 'breakit', id: 'almost', title: 'Area of a square', say: 'It should print 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Trying to make one: `Shape s;`.', 'It does not compile, and the message names the open promise.', 'Make a Square, and look at it as a Shape&.'],
+        ['Leaving out `override`.', 'One wrong letter makes a new function, and the promise stays open.', 'Write it every time.'],
+      ],
+      points: [
+        '`= 0` means: every class must bring its own.',
+        'No objects of an abstract class, but pointers and references to it.',
+        '`override` costs nothing and finds slips.',
+      ],
+    },
     { t: 'arrange', id: 'interface', title: 'Promise and keep', goal: 'Shape promises an area, and Square keeps it. It prints 25.' },
     {
       t: 'make',
@@ -161,8 +353,34 @@ const destructor: Page = {
   title: 'The virtual destructor',
   summary: 'One line that every base class needs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the base must let the right one clean up',
+      scene: 'A band rents a hall. Afterwards the hall’s staff put the chairs away. If nobody tells the band, its own drums stay on the stage.',
+      before: '`delete p` goes by the type of p. If that is the base, only the destructor of the base runs.',
+      trouble: 'What the derived class had opened or taken stays open and is lost.',
+      idea: 'Make the destructor **virtual** too. Then the object says who has to clean up.',
+      like: [
+        ['people', 'The band clears its drums', 'the derived destructor'],
+        ['box', 'The staff put the chairs away', 'the base destructor'],
+        ['bell', '"Everybody, please clear up"', '`virtual ~Shape()`'],
+      ],
+      but: 'Drums left behind are found the next day. Memory left behind can’t be reached again while the program runs.',
+      terms: [
+        ['Virtual destructor', 'A destructor that is found through the object, like any virtual function.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-destroy', caption: 'The line is `virtual ~Shape() = default;`.' },
     { t: 'syntax', id: 'virtual-dtor', title: 'The line' },
+    {
+      t: 'recipe',
+      title: 'How to do it, and why it is enough',
+      steps: [
+        ['In the base, write `virtual ~Shape() = default;`.', 'The body stays empty: only the word virtual matters.'],
+        ['In derived classes, write nothing, if their members clean up alone.', 'Their destructor is virtual by itself.'],
+        ['Delete through the base as you like.', 'The derived one runs first, then the base.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -175,7 +393,42 @@ const destructor: Page = {
         why: 'The virtual destructor finds the derived one first. The base part always goes last.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Delete a Derived through a pointer to Base.',
+      lab: 'order',
+      rows: [
+        { do: 'make_unique makes a Derived. The pointer p has the type "pointer to Base".' },
+        { do: 'main ends, so p gives its object back.' },
+        { do: 'The destructor of Base is virtual, so the object is asked. It is a Derived, and that part goes first.' },
+        { do: 'Then comes the base part, as always.', out: 'derived base' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every class with virtual functions', 'The C++ Core Guidelines ask for it in C.35.'],
+        ['Lists of mixed objects', 'A `std::vector<std::unique_ptr<Shape>>` deletes each one through Shape.'],
+        ['Compilers know it too', '`g++ -Wall` warns about a `delete` that could go wrong like this.'],
+      ],
+      avoid: [
+        'The class is not made to be derived from, like a point. A virtual destructor would only make it larger.',
+      ],
+    },
     { t: 'breakit', id: 'not-virtual', title: 'Close the file', say: 'It should print file closed, then stream closed.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking `std::unique_ptr<Base>` takes care of it.', 'It calls `delete` on a Base pointer: the same trouble.', 'The base needs the line all the same.'],
+        ['Writing `virtual ~Shape();` and no body.', 'The linker reports an undefined reference.', 'Add `= default`.'],
+      ],
+      points: [
+        'Virtual functions in a class? Then a virtual destructor too.',
+        'The derived part goes first, then the base.',
+        'Without it, deleting through the base is undefined behaviour.',
+      ],
+    },
     {
       t: 'make',
       id: 'wheels',

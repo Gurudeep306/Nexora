@@ -7,8 +7,37 @@ const start: Page = {
   title: 'Start and join',
   summary: 'Two at the same time.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why do two things at the same time',
+      scene: 'One cook makes the rice, another the curry. Both work at the same time, and dinner starts when the slower one is ready.',
+      before: 'With a single cook, the curry is started only when the rice is done.',
+      trouble: 'While one long job runs, the rest of the program stands still: the window doesn’t even react to a click.',
+      idea: 'Give the second job to a **thread**. Both run side by side, and at one point you wait for each other.',
+      like: [
+        ['person', 'The second cook', 'the **thread**'],
+        ['food', 'The curry', 'the function it runs'],
+        ['bell', 'Dinner starts when both are ready', '`join`'],
+      ],
+      but: 'Two cooks work at an even pace. Threads may pause at any moment, and nobody can say who is ahead.',
+      terms: [
+        ['Thread', 'A line of work inside a program. Several of them can run at the same time.'],
+        ['Join', 'To wait until a thread has finished.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-start', caption: 'Give main more work than t. Who waits then?' },
     { t: 'syntax', id: 'thread', title: 'Start one, wait for it' },
+    {
+      t: 'recipe',
+      title: 'How to start one, and why each step is there',
+      steps: [
+        ['Put the job into a function or a lambda.', 'The thread needs something to run.'],
+        ['Make the thread: `std::thread t(job);`.', 'It begins at once, not at some later call.'],
+        ['Do your own share meanwhile.', 'Otherwise you only wait, and nothing is won.'],
+        ['Call `t.join()` before t ends.', 'Without it, the program is stopped at the closing brace.'],
+        ['Read the results only after that.', 'Before it, they may not be ready.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -21,7 +50,44 @@ const start: Page = {
         why: 'B comes while t sleeps. join holds main back until A is there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'One thread sleeps for a moment, and main goes on.',
+      lab: 'order',
+      rows: [
+        { do: 'main starts t. t sleeps for a tenth of a second.' },
+        { do: 'main doesn’t wait, and prints B at once.' },
+        { do: 'main comes to `t.join()`, and stands there until t is done.' },
+        { do: 't wakes up, prints A and ends.' },
+        { do: 'join lets main go on. It prints C.', out: 'B A C' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Windows that stay alive', 'The long job runs beside it, and the buttons still work.'],
+        ['Large calculations', 'Four cores can work on four parts of a picture.'],
+        ['Waiting for many', 'A server can talk to one visitor while it waits for another.'],
+      ],
+      avoid: [
+        'The job takes less time than starting a thread. Just call the function.',
+        'Each step needs the result of the one before. Then there is nothing to do at the same time.',
+      ],
+    },
     { t: 'breakit', id: 'no-join', title: 'A little work beside main', say: 'It should print started, and end quietly.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `join()` directly after the start, for each thread.', 'Everything is right, but one after the other.', 'Start all of them first, then join all.'],
+        ['Passing a variable and hoping the thread changes it.', 'It does not compile, or it works on a copy.', 'Write `std::ref(x)`, or use a lambda with `[&]`.'],
+      ],
+      points: [
+        'A thread starts as soon as it is made.',
+        'Who goes first is not fixed.',
+        'Join every thread before you use what it made.',
+      ],
+    },
     { t: 'arrange', id: 'two-halves', title: 'Two halves of a sum', goal: 't adds 1 to 50, main adds 51 to 100. It prints 5050.' },
     {
       t: 'make',
@@ -64,8 +130,36 @@ const race: Page = {
   title: 'A lost click',
   summary: 'n++ is not one step, but three.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How a count can get lost',
+      scene: 'A board says 5. Two people read it at the same moment. Each adds one in their head, and each writes 6. Two came, but the board counts one.',
+      before: 'With one thread, `n++` seems to be one step.',
+      trouble: 'With two, one can come in between, and a click is lost. Most of the time all goes well, so tests see nothing.',
+      idea: 'See `n++` as what it is: **read, add, write back**. Whoever comes in between works with an old number.',
+      like: [
+        ['eye', 'Look at the board', 'read n'],
+        ['calculator', 'Add one in your head', 'n + 1'],
+        ['pencil', 'Write the new number', 'write n'],
+      ],
+      but: 'People would see each other at the board. Threads know nothing of one another.',
+      terms: [
+        ['Data race', 'Two threads use the same variable at the same time, and at least one of them writes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-race', caption: 'Try AAABBB, then find another order that loses a click.' },
     { t: 'syntax', id: 'shared', title: 'What is shared, and what is not' },
+    {
+      t: 'recipe',
+      title: 'How to find a race, and what to do about it',
+      steps: [
+        ['List what more than one thread can reach.', 'Only that is in danger. Local variables are safe.'],
+        ['Is it only read? Then leave it.', 'Reading changes nothing, so nobody can disturb.'],
+        ['Does one of them write? Then give each thread its own copy.', 'What isn’t shared needs no guard.'],
+        ['Put the parts together after `join`.', 'From then on only one thread is working.'],
+        ['If it must be shared, use a mutex or an atomic.', 'They are on the next two pages.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'lost',
@@ -78,7 +172,44 @@ const race: Page = {
         why: 'Each one saw 0 and wrote 1. The sleep makes it happen every time; without it, only sometimes.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Two clicks at the same moment, step by step.',
+      lab: 'lost',
+      rows: [
+        { do: 'Two threads, a and b, start with the same number.', now: { n: '0' } },
+        { do: 'a reads n into its own r.', now: { n: '0', r: '0 in a' } },
+        { do: 'a sleeps. b reads n too, and it is still 0.', now: { n: '0', r: '0 in b' } },
+        { do: 'a wakes up and writes 0 + 1.', now: { n: '1' } },
+        { do: 'b wakes up and also writes 0 + 1.', now: { n: '1' } },
+        { do: 'Two clicks, but the count says one.', out: '1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['A machine that hurt people', 'Errors of this kind were among the causes of the Therac-25 radiation accidents, 1985 to 1987.'],
+        ['Two buyers, one seat', 'Both see it free, and both pay.'],
+        ['Everything that is counted', 'Visitors, likes, stock.'],
+      ],
+      avoid: [
+        'Nothing is shared: each thread has its own data. Then there is no race.',
+      ],
+    },
     { t: 'breakit', id: 'too-soon', title: 'Work out, then print', say: 'It should print 42.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Running it a thousand times and calling it right.', 'It fails at a customer, with another machine.', 'Build with `-fsanitize=thread`.'],
+        ['Making the variable `volatile`.', 'The race is still there.', 'Use `std::atomic` or a mutex.'],
+      ],
+      points: [
+        '`n++` is three steps.',
+        'A race needs three things: shared, at the same time, one writes.',
+        'In C++ it is undefined behaviour, not only a wrong number.',
+      ],
+    },
     {
       t: 'make',
       id: 'count-words',
@@ -120,8 +251,37 @@ const mutex: Page = {
   title: 'mutex: one at a time',
   summary: 'Whoever has the lock may work.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one key solves it',
+      scene: 'The café has one key for its bathroom, and it hangs at the counter. Whoever has the key goes in. The others wait until it hangs there again.',
+      before: 'Without a key, two threads are in the same data at once.',
+      trouble: 'Each finds it half changed by the other, and clicks, money or seats get lost.',
+      idea: 'Let only the one who holds the **lock** touch the data. Everybody else waits at the door.',
+      like: [
+        ['key', 'The one key', 'the **mutex**'],
+        ['hand', 'You have it in your hand', '`lock_guard`'],
+        ['door', 'The bathroom', 'the lines that use the shared data'],
+      ],
+      but: 'Without the key, that door stays shut. A mutex locks nothing by itself: every thread has to ask for it.',
+      terms: [
+        ['Mutex', 'Short for "mutual exclusion". Only one thread can hold it at a time.'],
+        ['Critical section', 'The lines that only one thread may run at a time.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-lock', caption: 'Try to make them lose a click now.' },
     { t: 'syntax', id: 'lock', title: 'A lock with a brace' },
+    {
+      t: 'recipe',
+      title: 'How to guard data, and why each step is there',
+      steps: [
+        ['Put the mutex right beside the data.', 'So everyone sees that they belong together.'],
+        ['Open a block, and in it make `std::lock_guard lock(m);`.', 'It takes the key, or waits for it.'],
+        ['Ask **and** change inside the same block.', 'Otherwise somebody can come in between the two.'],
+        ['Close the block as early as you can.', 'At the brace the key goes back, even on an exception.'],
+        ['Do this everywhere the data is used.', 'One place without it is enough for a race.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'free-again',
@@ -134,7 +294,45 @@ const mutex: Page = {
         why: 'lock_guard is RAII: locked when it is made, unlocked at the brace.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Is the mutex free after the block?',
+      lab: 'free-again',
+      rows: [
+        { do: 'A mutex m is made. Nobody holds it.' },
+        { do: 'In the block, lock_guard is made and takes it.' },
+        { do: 'The brace: lock_guard is destroyed, and gives it back.' },
+        { do: '`try_lock` asks without waiting. It gets the mutex, so the answer is yes.' },
+        { do: 'That is printed, and the mutex is unlocked by hand.', out: 'free' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Money and seats', 'Look whether there is enough, and take it, in one go.'],
+        ['Lists used by several threads', 'One puts jobs in, others take them out.'],
+        ['Writing to one file', 'So lines of two threads don’t get mixed.'],
+      ],
+      avoid: [
+        'Only one number is shared. `std::atomic` is simpler, and usually quicker.',
+        'Each thread has its own data. Then a lock only costs time.',
+      ],
+    },
     { t: 'breakit', id: 'last-seat', title: 'One seat, two buyers', say: 'One buyer gets the seat, and it should print 0 seats left.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the name: `std::lock_guard{m};`.', 'It locks and unlocks in the same line, and the rest is not guarded.', 'Give it a name: `lock`.'],
+        ['Calling `m.lock()` and `m.unlock()` by hand.', 'An exception between them leaves it locked for ever.', 'Use `lock_guard`.'],
+      ],
+      points: [
+        'One mutex, one thread at a time.',
+        'lock_guard takes it, and the brace gives it back.',
+        'The question and the change belong in the same block.',
+        'It protects only if everybody uses it.',
+      ],
+    },
     { t: 'arrange', id: 'add', title: 'Safe to add', goal: 'Two threads call add, with 5 and with 7. It prints 12 every time.' },
     {
       t: 'make',
@@ -177,8 +375,36 @@ const deadlock: Page = {
   title: 'Two locks, and none',
   summary: 'Waiting for ever, and how not to.',
   blocks: [
+    {
+      t: 'start',
+      title: 'How two can wait for ever',
+      scene: 'Two people want to write. One holds the pen and waits for the ink. The other holds the ink and waits for the pen. Neither lets go.',
+      before: 'With one lock this can’t happen: whoever has it can go on and give it back.',
+      trouble: 'With two locks, taken in different orders, everything stands still. There is no error message, just silence.',
+      idea: 'Take the locks **in the same order** everywhere, or all at once. For a single number, use none.',
+      like: [
+        ['pencil', 'The pen', 'the first mutex'],
+        ['water', 'The ink', 'the second mutex'],
+        ['people', 'Each holds one and wants the other', 'two threads'],
+      ],
+      but: 'People would talk and find a way. Threads wait without end.',
+      terms: [
+        ['Deadlock', 'Threads wait for each other in a ring, so none can go on.'],
+        ['Atomic', 'In one step that can’t be cut in two. `std::atomic<int>` has such a `++`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-dead', caption: 'Write `pen, then ink`. The same two threads, and no trouble.' },
     { t: 'syntax', id: 'atomic', title: 'All locks at once, or no lock' },
+    {
+      t: 'recipe',
+      title: 'How to avoid it, and why it works',
+      steps: [
+        ['Ask whether you need a lock at all.', 'One number or flag: `std::atomic` is enough.'],
+        ['Need two mutexes? Take both with `std::scoped_lock lock(a, b);`.', 'It gets both without a deadlock, or waits with none in its hand.'],
+        ['If you can’t, fix an order: always a, then b.', 'A ring needs somebody who does it the other way round.'],
+        ['Never call unknown code while you hold a lock.', 'It might want a lock as well.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'atomic',
@@ -191,7 +417,43 @@ const deadlock: Page = {
         why: 'For an atomic, n++ cannot be cut in three. No click gets lost.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Four threads count to 10,000 each, with no mutex.',
+      lab: 'atomic',
+      rows: [
+        { do: 'n is an atomic int.', now: { n: '0' } },
+        { do: 'Four threads are started. Each adds 1, ten thousand times.' },
+        { do: 'When two of them add at the same moment, one is done first and the other after it.' },
+        { do: 'So no click gets lost. All four are joined.' },
+        { do: '4 × 10,000.', now: { n: '40000' }, out: '40000' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Databases', 'PostgreSQL notices a deadlock by itself, and ends one of the two so that the other can finish.'],
+        ['Money from one account to another', 'Two accounts, two locks: take both at once.'],
+        ['Counters and "stop" flags', 'An atomic is made for that.'],
+      ],
+      avoid: [
+        'Several values must fit together, such as a sum and a count. Then use one mutex, not two atomics.',
+      ],
+    },
     { t: 'breakit', id: 'crossed', title: 'Pen and ink', say: 'Both should write, and then it prints 2 letters.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Locking the same mutex twice in one thread.', 'It waits for itself: undefined behaviour, usually a standstill.', 'Lock once, outside, and call a function that doesn’t lock.'],
+        ['Writing `n = n + 1` for an atomic n.', 'That is a read and a write, and a click can get lost between them.', 'Write `n++` or `n += 1`.'],
+      ],
+      points: [
+        'A deadlock is a ring of waiting.',
+        'Same order everywhere, or `std::scoped_lock`.',
+        'An atomic does one operation on one value without a lock.',
+      ],
+    },
     {
       t: 'make',
       id: 'primes',

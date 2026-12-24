@@ -7,8 +7,37 @@ const parts: Page = {
   title: 'Three parts that fit',
   summary: 'Containers, algorithms, iterators.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the library has three parts',
+      scene: 'Your keys are in the drawer, on the shelf or in the bag. You search each one the same way: this place, the next place, until nothing is left.',
+      before: 'Without shared parts, every kind of container needs its own search, its own count and its own sort.',
+      trouble: 'Ten containers and sixty jobs make 600 pieces to write, and each one can hold a bug.',
+      idea: 'Write the search **once**. Let it ask for places only, and it works wherever there are places.',
+      like: [
+        ['box', 'Drawer, shelf or bag', 'the **container**'],
+        ['pin', 'The place you look at now', 'the **iterator**'],
+        ['search', 'Looking, place by place', 'the **algorithm**'],
+      ],
+      but: 'You see at a glance when a drawer is empty. An algorithm must be told where to stop.',
+      terms: [
+        ['Container', 'An object that holds other items, such as `std::vector`.'],
+        ['Algorithm', 'Here: a ready function of the library that works on many items, such as `std::find`.'],
+        ['`end()`', 'The place just after the last item. Nothing is stored there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-find', caption: 'The vector holds the items. find does the looking. begin and end are all it is told.' },
     { t: 'syntax', id: 'find', title: 'One line, three parts' },
+    {
+      t: 'recipe',
+      title: 'How to use an algorithm, and why each step is there',
+      steps: [
+        ['Fill a container.', 'It decides how the items are kept.'],
+        ['Include `<algorithm>`.', 'The ready functions live there, outside of every container.'],
+        ['Call it with `begin()` and `end()`.', 'It must know where to start and where to stop, nothing else.'],
+        ['Compare the answer with `end()`.', 'That is how it says "not there".'],
+      ],
+    },
     {
       t: 'lab',
       id: 'swap-container',
@@ -21,7 +50,40 @@ const parts: Page = {
         why: 'find only steps from place to place, and every container can do that.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Ask three different containers for a 9, with one and the same algorithm.',
+      lab: 'swap-container',
+      rows: [
+        { do: 'Put 7, 3 and 9 into a vector, a list and a set.' },
+        { do: 'The vector: find looks at 7, then 3, then 9. It stops there, so the answer is not the end.', out: 'vector' },
+        { do: 'The list keeps each item in a box of its own. The three looks are the same.', out: 'list' },
+        { do: 'The set keeps its items sorted: 3, 7, 9. The 9 is again the third look.', out: 'set' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Everyday work on lists', 'Search, count, sort, reverse and copy are all ready to use.'],
+        ['Inside a compiler', 'LLVM, the project behind Clang, uses these parts heavily. Its own vector can be walked the same way.'],
+        ['Your own container', 'Give it `begin()` and `end()`, and the ready algorithms work on it.'],
+      ],
+      avoid: ['A set or a map has a `find` of its own. It knows the order of its items and is much faster.'],
+    },
     { t: 'breakit', id: 'member-find', title: 'Is 9 in there?', say: 'It should print found.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `*it` without asking first.', 'It works until the item is missing. Then anything can happen.', 'Compare `it` with `end()` before you use it.'],
+        ['Taking `begin()` from one container and `end()` from another.', 'The walk never meets its end, and the program may crash.', 'Take both from the same container.'],
+      ],
+      points: [
+        'A container holds. An algorithm works. An iterator connects the two.',
+        '`end()` is after the last item. As an answer it means "not there".',
+        'One call to `std::find` fits a vector, a list and a set.',
+      ],
+    },
     {
       t: 'make',
       id: 'where',
@@ -61,8 +123,36 @@ const iterators: Page = {
   title: 'An iterator is a place',
   summary: 'Step with ++, read with *, stop at end.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a place, and not a number',
+      scene: 'A ticket seller walks along a row of seats and adds up what everyone pays. Start at the first seat, step on, stop where the row ends.',
+      before: 'In a vector, every item has a number: `v[2]`. In a list or a set, no item has one.',
+      trouble: 'So a loop that counts from 0 works on one container and not on the next.',
+      idea: 'Hold a **place** instead of a number. Every container can say where it starts, what comes next and where it stops.',
+      like: [
+        ['pin', 'The seat you stand at', 'the iterator `it`'],
+        ['eye', 'See who sits there', '`*it`'],
+        ['steps', 'Go to the next seat', '`++it`'],
+        ['flag', 'The row ends here', '`c.end()`'],
+      ],
+      but: 'A row ends at its last seat. `end()` is one place further on.',
+      terms: [
+        ['Half-open', 'The start belongs to the range, the end does not.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-walk', caption: 'Three moves are enough for every container: compare, read, step.' },
     { t: 'syntax', id: 'loop', title: 'The loop behind range-for' },
+    {
+      t: 'recipe',
+      title: 'How to walk, and why each step is there',
+      steps: [
+        ['Start with `it = c.begin()`.', 'That is the first place. In an empty container it equals `end()`.'],
+        ['Go on while `it != c.end()`.', 'Every iterator can answer `!=`. Many cannot answer `<`.'],
+        ['Read or change the item with `*it`.', '`it` is only the place. The star goes to the item.'],
+        ['Step with `++it`.', 'Without it the loop stands at one item for ever.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'half-open',
@@ -75,7 +165,45 @@ const iterators: Page = {
         why: 'Places 1, 2 and 3 get sorted. Place 4 is where it stops, so the 2 is not touched.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Sort only the middle of a vector, by giving two places.',
+      lab: 'half-open',
+      rows: [
+        { do: 'Five items. The places are counted from 0.', now: { v: '9 5 3 1 2' } },
+        { do: '`v.begin() + 1` is the place of the 5. Sorting starts there.' },
+        { do: '`v.begin() + 4` is the place of the 2. Sorting stops before it.' },
+        { do: 'So 5, 3 and 1 are put in order. The 9 and the 2 stay.', now: { v: '9 1 3 5 2' } },
+        { do: 'Print all five.', out: '9 1 3 5 2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files in a folder', '`std::filesystem::directory_iterator` steps from file to file with the same `++` and `*`.'],
+        ['Only a part', 'Sort the first ten, or go on searching just behind the last hit.'],
+        ['Containers without numbers', 'A list, a set and a map can be walked in no other way.'],
+      ],
+      avoid: [
+        'You want every item, first to last. `for (int x : v)` is this same loop, written shorter.',
+        'You need the position in a vector as a number. `v[i]` says that directly.',
+      ],
+    },
     { t: 'breakit', id: 'sort-list', title: 'A list in order', say: 'It should print 1 2 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `*v.end()` to get the last item.', 'Anything may come out: no item is there.', 'Step back first: `*std::prev(v.end())`.'],
+        ['Printing `it` and not `*it`.', 'It does not compile: a place cannot be printed.', 'Put the star in front.'],
+      ],
+      points: [
+        'An iterator is a place in a container.',
+        'Compare with `!=`, read with `*`, step with `++`.',
+        'The start is included, the end is not.',
+        'When `begin()` equals `end()`, the container is empty.',
+      ],
+    },
     { t: 'arrange', id: 'by-hand', title: 'Walk it by hand', goal: 'Print the items of a list, each on its own line.' },
     {
       t: 'make',
@@ -123,8 +251,37 @@ const algorithms: Page = {
   title: 'Bring your own question',
   summary: 'You ask, the algorithm loops.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you hand over a question',
+      scene: 'You give a helper a pile of exam papers and one question: is it 40 or more? The helper goes through the pile and brings back a number.',
+      before: 'Without a helper, you write the whole loop each time: a counter, a walk and a test.',
+      trouble: 'Only the test is new. The rest is copied, and a slip in any copy gives a wrong count.',
+      idea: 'The loop stays the same, only the **question** changes. Write the question, and hand it over.',
+      like: [
+        ['person', 'The helper with the pile', 'the **algorithm**'],
+        ['question', 'Is it 40 or more?', 'the **lambda**'],
+        ['note', 'The pass mark, on a slip of paper', 'the **capture**'],
+      ],
+      but: 'You can tell a helper that the mark has changed. A copy inside a lambda stays as it was.',
+      terms: [
+        ['Lambda', 'A small function without a name, written right where it is used.'],
+        ['Capture', 'What a lambda takes with it from outside, listed in its square brackets.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-count', caption: 'The lambda sees one mark at a time. It knows nothing about the loop.' },
     { t: 'syntax', id: 'count-if', title: 'An algorithm and a lambda' },
+    {
+      t: 'recipe',
+      title: 'How to ask, and why each step is there',
+      steps: [
+        ['Choose the algorithm by its answer.', '`count_if` gives a number, `find_if` a place, `all_of` a yes or no.'],
+        ['Give it the range.', 'It walks for you, so you can’t miss an item.'],
+        ['Write the question for **one** item.', 'The algorithm hands them over one by one, as `x`.'],
+        ['Name in the brackets what it needs from outside.', 'A lambda sees no other local variable of your function.'],
+        ['Return yes or no.', 'That is all the algorithm wants to know.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'capture',
@@ -137,7 +294,44 @@ const algorithms: Page = {
         why: 'The lambda took its own copy of limit, 50, on the day it was made.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Count the numbers above 50, although `limit` changes on the way.',
+      lab: 'capture',
+      rows: [
+        { do: 'Four numbers, and the limit is 50.', now: { v: '20 90 35 70', limit: '50' } },
+        { do: 'The lambda is made. It copies the 50 and keeps it.', now: { limit: '50' } },
+        { do: '`limit` outside becomes 0. The copy inside is still 50.', now: { limit: '0' } },
+        { do: 'Is 20 above 50? No.', now: { x: '20' } },
+        { do: 'Is 90 above 50? Yes, that is one.', now: { x: '90' } },
+        { do: 'Is 35 above 50? No.', now: { x: '35' } },
+        { do: 'Is 70 above 50? Yes, that is two.', now: { x: '70' } },
+        { do: 'count_if hands back its count.', out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['One question about a whole list', '`std::all_of`: has everyone paid? `std::any_of`: is any seat free?'],
+        ['An order of your own', '`std::sort` takes a lambda that says who comes first.'],
+        ['In the rules of C++ teams', 'The C++ Core Guidelines say: prefer the standard library to handcrafted code.'],
+      ],
+      avoid: ['One pass does several different things. A plain `for` is easier to read.'],
+    },
     { t: 'breakit', id: 'no-capture', title: 'Above the limit', say: 'It should count the numbers above 50.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting `return` in the lambda.', 'It does not compile, and the message points into the library.', 'Write `return x > limit;`.'],
+        ['Writing `>` where the task says "at least".', 'Items exactly on the limit are not counted.', 'At least 40 is `>= 40`.'],
+      ],
+      points: [
+        'The algorithm has the loop, the lambda has the question.',
+        'The lambda gets one item at a time and answers yes or no.',
+        '`[limit]` copies the value on the day the lambda is made.',
+      ],
+    },
     { t: 'arrange', id: 'three-lines', title: 'Sort, then ask', goal: 'Print the smallest number and how many are even: 2, then 3.' },
     {
       t: 'make',
@@ -177,8 +371,36 @@ const valid: Page = {
   title: 'When a place goes stale',
   summary: 'Change the container, lose the place.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a place can go stale',
+      scene: 'You wrote down where a friend lives. The family has moved to a bigger house. Your note looks fine, but nobody is there.',
+      before: 'A vector keeps its items side by side in one block. When the block is full, all of them move to a larger one.',
+      trouble: 'An iterator you kept still points into the old block, and nothing tells you.',
+      idea: 'After a change, ask for the place **again**. Never trust an old one.',
+      like: [
+        ['note', 'The address you wrote down', 'the iterator you kept'],
+        ['truck', 'The family moves', '`push_back` on a full vector'],
+        ['place', 'Ask for the new address', '`it = v.begin()`'],
+      ],
+      but: 'A letter to the old house comes back. Reading an old place gives no such sign.',
+      terms: [
+        ['Valid', 'An iterator is valid as long as its item is still at that place.'],
+        ['Undefined behaviour', 'C++ promises nothing: it may seem to work, print rubbish or crash.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-stale', caption: 'Nothing warns you. The old iterator looks as good as before.' },
     { t: 'syntax', id: 'erase', title: 'erase hands you a fresh place' },
+    {
+      t: 'recipe',
+      title: 'How to remove while walking, and why it is safe',
+      steps: [
+        ['Write the loop without `++it` at the top.', 'Not every round takes a step.'],
+        ['To remove, write `it = v.erase(it)`.', '`erase` hands back the next item’s place. The old one is no longer good.'],
+        ['To keep, write `++it`.', 'Nothing has moved, so the place is still good.'],
+        ['After any other change, ask for the place again.', 'A `push_back` may have moved every item.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'list-stays',
@@ -191,7 +413,43 @@ const valid: Page = {
         why: 'Each list item has its own box, and a box never moves. In a vector this would be a bug.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Keep one place in a list, and add 2000 items around it.',
+      lab: 'list-stays',
+      rows: [
+        { do: 'Three items: 10, 20, 30. In a list, each one has a box of its own.' },
+        { do: '`it` is set to the second box, the one with 20.' },
+        { do: 'Round 0 puts one new box in front and one behind. The three old boxes stay where they are.', now: { i: '0' } },
+        { do: 'After the last round there are 2003 boxes, and still none has moved.', now: { i: '999' } },
+        { do: 'Read the box at `it`.', out: '20' },
+      ],
+    },
+    {
+      t: 'use',
+      title: 'Where this matters',
+      good: [
+        ['Cleaning up while walking', 'Take out finished jobs, or players who have left the game.'],
+        ['In a web browser', 'Chromium counts about 70% of its serious security bugs as memory mistakes. Half of those use freed memory.'],
+        ['Keeping a place for long', 'In a list, a place stays good until its own item is removed.'],
+      ],
+      avoid: ['You only remove all items of one kind. `std::erase_if(v, test)` does the walk for you.'],
+    },
     { t: 'breakit', id: 'moved', title: 'A new first item', say: 'It should print 99.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Stepping after an erase as well.', 'The item behind each removed one is never looked at.', 'In one round, either erase or step.'],
+        ['Calling `push_back` while a range-for walks the same vector.', 'It may work with few items and crash with more.', 'Collect the new items in a second vector. Add them after the loop.'],
+      ],
+      points: [
+        'A vector may move all its items when it grows.',
+        'A list never moves an item.',
+        '`erase` hands back the next good place.',
+        'When in doubt, ask for the place again.',
+      ],
+    },
     { t: 'arrange', id: 'erase-odd', title: 'Remove while walking', goal: 'Remove every odd number from 1, 3, 4, 7, 8.' },
     {
       t: 'make',

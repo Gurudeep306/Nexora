@@ -7,8 +7,36 @@ const plus: Page = {
   title: 'a + b is a call',
   summary: 'Your own types can use + as well.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why your own types may use +',
+      scene: 'At the till, two price tags are added: 2 rupees 70 and 1 rupee 80. The 70 and the 80 paise make 150, so one rupee is carried over.',
+      before: 'Without an operator, you call a function by name: `add(add(a, b), c)`.',
+      trouble: 'Long sums are hard to read, and nobody sees at a glance that it is only a + b + c.',
+      idea: '`a + b` is a **function call** with a short name. Write that function, and + works for your type.',
+      like: [
+        ['tag', 'A price tag', 'an object of your type'],
+        ['plus', 'Add the two', '`operator+`'],
+        ['receipt', 'The new sum on the receipt', 'the object that is returned'],
+      ],
+      but: 'On paper you may add anything. The compiler knows only the pairs for which there is a function.',
+      terms: [
+        ['Operator', 'A sign that does something with values, such as `+`, `==` or `<<`.'],
+        ['Overload', 'A further function with the same name, for other types.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-plus', caption: 'std::string has done this all along: "a" + "b".' },
     { t: 'syntax', id: 'plus', title: 'A function with an odd name' },
+    {
+      t: 'recipe',
+      title: 'How to write one, and why like this',
+      steps: [
+        ['Write `+=` first, as a member.', 'It changes its own object, so it belongs to the class.'],
+        ['Let it return `*this`, as a reference.', 'Then `a += b` can be used on, as with ints.'],
+        ['Write `+` outside, with its left side **by value**.', 'That is a copy, so a itself is not touched.'],
+        ['Let `+` use `+=` and return the copy.', 'The sum is worked out in one place only.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'steps',
@@ -21,7 +49,43 @@ const plus: Page = {
         why: '+= changes a to 4 6. Then + adds b once more, to a new object.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'First a += b, then a + b, with two small vectors.',
+      lab: 'steps',
+      rows: [
+        { do: 'Two objects with an x and a y.', now: { a: '1, 2', b: '3, 4' } },
+        { do: 'a += b adds x to x and y to y. a itself changes.', now: { a: '4, 6', b: '3, 4' }, out: '4 6' },
+        { do: 'a + b gets a copy of a. b is added to that copy.', now: { a: '4, 6', c: '7, 10' } },
+        { do: 'The copy is the result. a is still 4, 6.', out: '7 10' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Strings', '`"a"s + "b"` calls a function of `std::string`.'],
+        ['Paths', '`folder / "notes.txt"` joins two parts of a path in `std::filesystem`.'],
+        ['Time and money', '`std::chrono` adds hours to minutes and gets the units right.'],
+      ],
+      avoid: [
+        'The sign would surprise people: + for "send this mail". Give the function a name.',
+        'Only one place uses it. A function with a good name is enough.',
+      ],
+    },
     { t: 'breakit', id: 'changes-left', title: 'Add two amounts', say: 'It should print 5 and 2: c is 5, and a is still 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Returning a reference to a local result.', 'Undefined behaviour: the object is gone.', 'Return the object itself.'],
+        ['Hoping `+=` appears once `+` is written.', '`a += b` does not compile.', 'Write `+=`, and build `+` from it.'],
+      ],
+      points: [
+        '`a + b` calls `operator+(a, b)`.',
+        '`+=` changes its left side, `+` changes neither.',
+        'Do with a sign what everybody expects of it.',
+      ],
+    },
     {
       t: 'make',
       id: 'fraction',
@@ -70,8 +134,36 @@ const print: Page = {
   title: 'Print your own type',
   summary: 'Tell the stream what it looks like.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why a type says how it looks',
+      scene: 'An address has a fixed form: name, street, town. Whoever writes one, on a letter or a parcel, follows the same form.',
+      before: 'Without it, every place that prints a point writes its x, a comma and its y by hand.',
+      trouble: 'Then one place has brackets and the next has not. For a change you must find them all.',
+      idea: 'Say **once** how your type is written. After that, `<<` works with it everywhere.',
+      like: [
+        ['form', 'The form of an address', 'your `operator<<`'],
+        ['letters', 'A letter, a parcel, a list', 'screen, file, text'],
+        ['repeat', 'Go on writing on the same page', 'the stream is handed back'],
+      ],
+      but: 'A letter shows only what you write on it. A stream also keeps settings, such as the number of digits.',
+      terms: [
+        ['Stream', 'Something you can write to or read from, piece by piece: the screen, a file, a text.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-print', caption: 'The left side of << is always a stream. That is why it cannot be a member of Point.' },
     { t: 'syntax', id: 'print', title: 'Take the stream, hand it back' },
+    {
+      t: 'recipe',
+      title: 'How to write it, and why each part is there',
+      steps: [
+        ['Write it outside the class.', 'The left side of `<<` is the stream, not your object.'],
+        ['Take the stream by reference: `std::ostream& out`.', 'There is only one screen, and it can’t be copied.'],
+        ['Take your object by `const&`.', 'Printing changes nothing.'],
+        ['Write to `out`, not to `std::cout`.', 'So the same function serves files and texts too.'],
+        ['Return `out`.', 'The next `<<` in the line needs a stream on its left.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'to-text',
@@ -84,7 +176,42 @@ const print: Page = {
         why: '(3, 4) has six characters. The operator writes to whatever stream it is given: screen, file or text.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Write a point into a text, and count the characters.',
+      lab: 'to-text',
+      rows: [
+        { do: '`text` is a stream that writes into a string, not onto the screen.' },
+        { do: '`text << Point{3, 4}` calls your function. out is `text` this time.' },
+        { do: 'It writes a bracket, 3, a comma and a space, 4, a bracket: (3, 4)' },
+        { do: 'Count them: ( 3 , space 4 ) makes six.', out: '6' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Messages for finding errors', 'One line shows a whole object.'],
+        ['Files', 'The same function writes to a `std::ofstream`.'],
+        ['Tests', 'When a check fails, the test tool can show the value it got.'],
+      ],
+      avoid: [
+        'The output differs from place to place. Write a function that returns a string for each form.',
+      ],
+    },
     { t: 'breakit', id: 'void', title: 'Print a point', say: 'It should print 3 4 and end the line.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Ending with `std::endl` or "\\n" inside the operator.', 'Two objects can’t stand on one line.', 'Leave the line end to the caller.'],
+        ['Giving the parameter without `const`.', 'A constant or a fresh object can’t be printed.', 'Write `const Point&`.'],
+      ],
+      points: [
+        '`<<` for your type is a free function.',
+        'Stream in by reference, the same stream back.',
+        'Write to `out`, and it works for every stream.',
+      ],
+    },
     { t: 'arrange', id: 'operator', title: 'Write it yourself', goal: 'Print the two points: (1, 2) (3, 4).' },
     {
       t: 'make',
@@ -111,8 +238,36 @@ const compare: Page = {
   title: 'Compare: == and <=>',
   summary: 'Two lines give you all six.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one line is enough for six signs',
+      scene: 'Two playing cards lie on the table. Which one is higher? First you look at the rank. Only if the ranks are equal do you look at the suit.',
+      before: 'Without help, you write six functions: `==`, `!=`, `<`, `<=`, `>` and `>=`.',
+      trouble: 'They all say nearly the same. One slip, and `a < b` and `b > a` disagree.',
+      idea: 'Ask once for the **order** of two objects: less, equal or greater. All the other answers follow from it.',
+      like: [
+        ['scale', 'The two cards side by side', '`a <=> b`'],
+        ['number', 'Rank first', 'the first member'],
+        ['star', 'Then the suit', 'the next member'],
+      ],
+      but: 'A trump card can beat every rank. A comparison made by the compiler knows only the order of the members.',
+      terms: [
+        ['Three-way comparison', 'One question with three answers: less, equal, greater. It is written `<=>`.'],
+        ['`= default`', '"Dear compiler, please write this one for me."'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-three', caption: 'People call <=> the spaceship.' },
     { t: 'syntax', id: 'default', title: 'Let the compiler write it' },
+    {
+      t: 'recipe',
+      title: 'How to get all six, and why it works',
+      steps: [
+        ['Put the members in the order of their weight.', 'They are compared from top to bottom.'],
+        ['Write `auto operator<=>(const Card&) const = default;`.', 'It goes through the members and stops at the first difference.'],
+        ['That gives you `==` as well.', 'With the default form, the compiler writes both.'],
+        ['Use the signs as always: `a < b`.', 'The compiler turns them into the one question.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'member-order',
@@ -125,7 +280,44 @@ const compare: Page = {
         why: 'The members are compared in the order of the class: first the rank, then the suit.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Find the largest of three cards.',
+      lab: 'member-order',
+      rows: [
+        { do: 'Three cards: 9 of clubs, 2 of spades, 9 of spades.' },
+        { do: '9 of clubs against 2 of spades. The ranks differ, 9 is larger, and the suit is not read.' },
+        { do: '9 of clubs against 9 of spades. The ranks are equal, so the suits decide.' },
+        { do: '"spades" comes after "clubs" in the alphabet, so it is larger.', now: { best: '9 spades' } },
+        { do: 'Print the best one.', out: '9 of spades' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sorting your own types', '`std::sort` needs only `<`, and now it is there.'],
+        ['Keys of a map or set', 'They ask "is a before b?".'],
+        ['Versions and dates', 'Largest part first, and the default does the rest.'],
+      ],
+      avoid: [
+        'You need several orders: by name here, by price there. Give sort a lambda.',
+        'Objects are only equal or not, like colours. Then write `==` alone.',
+      ],
+    },
     { t: 'breakit', id: 'no-equal', title: 'Are they the same?', say: 'It should print same.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing your own `<=>` and expecting `==` with it.', '`a == b` does not compile.', 'Add `bool operator==(const T&) const = default;`.'],
+        ['Putting the members in any order.', 'It compiles, and sorts by the wrong thing first.', 'The most important one goes first.'],
+      ],
+      points: [
+        'One `<=>` answers `<`, `<=`, `>` and `>=`.',
+        '`= default` compares member by member, from the top.',
+        'The result is an order, not a yes or no.',
+      ],
+    },
     {
       t: 'make',
       id: 'newest',
@@ -165,8 +357,35 @@ const index: Page = {
   title: '[ ] and ( )',
   summary: 'An object like a vector, or a function.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why an object can act like a table or a function',
+      scene: 'A cinema numbers its seats from 0 to 11. Your ticket says row 1, seat 2. With four seats in a row, that is seat 6.',
+      before: 'Without it, that sum stands at every place where the grid is used: `cells[r * width + c]`.',
+      trouble: 'Swap r and c once, and you read the wrong cell without any error.',
+      idea: 'Put the sum into **one** function of the class. Outside, you only say row and column.',
+      like: [
+        ['ticket', 'Row 1, seat 2', '`g(1, 2)`'],
+        ['calculator', '1 × 4 + 2', 'the body of the operator'],
+        ['pin', 'Seat number 6', 'the cell that is handed back'],
+      ],
+      but: 'If you ask for row 9, a cinema laughs. The operator doesn’t check, unless you write a check.',
+      terms: [
+        ['Function object', 'An object that can be called like a function, because it has `operator()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-grid', caption: 'Images, game boards and matrices are stored like this.' },
     { t: 'syntax', id: 'index', title: 'Hand back the cell, not its value' },
+    {
+      t: 'recipe',
+      title: 'How to write them, and why with &',
+      steps: [
+        ['`operator[]` takes one place, `operator()` as many as you like.', 'So a grid with row and column uses the round ones.'],
+        ['Work out the position inside.', 'Every caller is then right, or none is.'],
+        ['Return a **reference**, `int&`.', 'With it, `g(1, 2) = 7` writes into the grid itself.'],
+        ['Add a second one that is `const`.', 'A grid that must not change can still be read.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'adder',
@@ -179,7 +398,43 @@ const index: Page = {
         why: 'The object keeps its sum between the calls. A function alone could not do that so simply.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Call an object three times, and let it remember.',
+      lab: 'adder',
+      rows: [
+        { do: 'The object is made. Its sum is 0.', now: { sum: '0' } },
+        { do: 'add(1) looks like a function call. It adds 1 to the sum and gives it back.', now: { x: '1', sum: '1' } },
+        { do: 'add(2): the sum is still there from before.', now: { x: '2', sum: '3' } },
+        { do: 'add(3).', now: { x: '3', sum: '6' } },
+        { do: 'Three calls, one line.', out: '1 3 6' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Pictures and game boards', 'One long vector inside, rows and columns outside.'],
+        ['Lambdas', 'A lambda **is** such an object. The compiler writes its class for you.'],
+        ['In the library', '`v[i]`, `m[key]` and `std::greater<int>()` are all calls of this kind.'],
+      ],
+      avoid: [
+        'The call does something other than reading a place or working something out. A name says more.',
+      ],
+    },
     { t: 'breakit', id: 'by-value', title: 'Write into the row', say: 'It should print 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Returning a reference to a local variable from `[]`.', 'Undefined behaviour when it is read.', 'Return a reference to the stored item.'],
+        ['Writing only the version without `const`.', 'A `const` grid can’t even be read.', 'Write both.'],
+      ],
+      points: [
+        '`[ ]` and `( )` are functions you can write.',
+        'Return a reference if the caller may write.',
+        'An object with `( )` can remember things between calls.',
+      ],
+    },
     { t: 'arrange', id: 'grid', title: 'A small grid', goal: 'Write to row 1, column 0 of a grid with 3 columns. It prints 0 0 0 7 0 0.' },
     {
       t: 'make',
