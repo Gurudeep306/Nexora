@@ -197,7 +197,7 @@ round 1
 (format t "~a~%" (total '(10 20)))
 (format t "~a~%" (total '(10 "20")))`,
       out: '30',
-      err: `Unhandled TYPE-ERROR in thread #<SB-THREAD:THREAD tid=3402 "main thread" RUNNING
+      err: `Unhandled TYPE-ERROR in thread #<SB-THREAD:THREAD tid=… "main thread" RUNNING
                                   {…}>:
   The value
     "20"
@@ -210,8 +210,8 @@ round 1
   ((text :initarg :text :reader bad-text)))
 
 (defun read-age (text)
-  (or (parse-integer text :junk-allowed t)
-      (error 'bad-age :text text)))
+  (handler-case (parse-integer text)
+    (parse-error () (error 'bad-age :text text))))
 
 (dolist (text '("20" "abc"))
   (unwind-protect

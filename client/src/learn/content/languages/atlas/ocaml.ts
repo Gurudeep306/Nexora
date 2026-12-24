@@ -75,8 +75,9 @@ true
 rgb`,
     },
     'pl-maps-sets': {
-      note: 'A `Hashtbl` changes in place. A `Map` is made for one type of key, never changes and stays sorted.',
+      note: 'A `Hashtbl` changes in place. A `Map` or a `Set` is made for one type, never changes and stays sorted.',
       code: `module Words = Map.Make (String)
+module Names = Set.Make (String)
 
 let () =
   let counts = Hashtbl.create 8 in
@@ -89,11 +90,14 @@ let () =
   Printf.printf "%b\\n" (Hashtbl.mem counts "sugar");
 
   let prices = Words.(empty |> add "tea" 10 |> add "bus" 25) in
-  Words.iter (Printf.printf "%s %d\\n") prices`,
+  Words.iter (Printf.printf "%s %d\\n") prices;
+  let seen = Names.of_list [ "tea"; "tea"; "bus" ] in
+  Printf.printf "%d\\n" (Names.cardinal seen)`,
       out: `2
 false
 bus 25
-tea 10`,
+tea 10
+2`,
     },
     'pl-iteration': {
       note: '`|>` hands a value to the next function, so a chain reads from top to bottom.',
@@ -199,8 +203,7 @@ let () =
 5 |   Printf.printf "%d\\n" (total [ 10; "20" ])
                                         ^^^^
 Error: This constant has type "string" but an expression was expected of type
-         "int"
-`,
+         "int"`,
     },
     'pl-errors': {
       note: '`raise` throws, `try … with` catches. Functions ending in `_opt` give `None` instead.',
@@ -444,7 +447,7 @@ false`,
       out: 'Hello, Nexora!',
     },
     'pl-variables': {
-      note: '`let` names a value for good. Something that changes is a `ref`: `:=` sets it, `!` reads it.',
+      note: '`let` names a value for good. A `ref` is a box whose value can change: `:=` sets it, `!` reads it.',
       code: `let name = "Asha"
 let age = ref 19
 

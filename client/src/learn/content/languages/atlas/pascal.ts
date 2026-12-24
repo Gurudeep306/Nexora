@@ -253,8 +253,7 @@ end.`,
       err: `main.pas(11,25) Error: Incompatible type for arg no. 2: Got "Constant String", expected "LongInt"
 main.pas(13) Fatal: There were 1 errors compiling module, stopping
 Fatal: Compilation aborted
-Error: /usr/bin/ppcx64 returned an error exitcode
-`,
+Error: /usr/bin/ppcx64 returned an error exitcode`,
     },
     'pl-errors': {
       note: 'Catching and cleaning up are two separate blocks: `try … except` and `try … finally`.',

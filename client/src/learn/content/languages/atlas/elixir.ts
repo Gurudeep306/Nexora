@@ -254,13 +254,13 @@ SECOND LINE
   def name(n) when n < 10, do: "small"
   def name(_), do: "large"
 
-  def min_max(nums), do: {Enum.min(nums), Enum.max(nums)}
+  def in_order(a, b), do: {min(a, b), max(a, b)}
 end
 
 IO.puts(Shape.area(3, 4))
 IO.puts(Shape.area(5))
 IO.puts(Shape.name(7))
-{low, high} = Shape.min_max([4, 9, 2])
+{low, high} = Shape.in_order(9, 2)
 IO.puts("#{low} to #{high}")`,
       out: `12
 25
@@ -305,7 +305,7 @@ IO.inspect(numbers)`,
     'pl-recursion': {
       note: 'A pattern takes the first item off a list. The stopping case is a version of its own.',
       code: `defmodule Repeat do
-  def factorial(0), do: 1
+  def factorial(n) when n <= 1, do: 1
   def factorial(n), do: n * factorial(n - 1)
 
   def sum([]), do: 0
@@ -393,7 +393,7 @@ end` }],
     },
     'pl-testing': {
       note: 'ExUnit comes with Elixir. The dots are tests that passed; the seed sets their order.',
-      code: `ExUnit.start(autorun: false)
+      code: `ExUnit.start()
 
 defmodule Year do
   def leap?(y) do
@@ -410,9 +410,7 @@ defmodule YearTest do
     refute Year.leap?(1900)
     assert Year.leap?(2000)
   end
-end
-
-ExUnit.run()`,
+end`,
       out: `Running ExUnit with seed: …
 
 ..
@@ -513,7 +511,7 @@ IO.puts(1 <<< 4)`,
 16`,
     },
     'pl-text': {
-      note: `\`length\` counts what a reader sees as one letter, so नदी has two. \`?A\` is a letter's number.`,
+      note: `\`String.length\` counts what a reader sees as one letter, so नदी has two. \`?A\` is a letter's number.`,
       code: `word = "नदी"
 IO.puts(String.length(word))
 IO.puts(length(String.codepoints(word)))

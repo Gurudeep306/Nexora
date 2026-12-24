@@ -235,13 +235,13 @@ SECOND LINE
 (define (total first . rest)
   (apply + first rest))
 
-(define (min-max nums)
-  (values (apply min nums) (apply max nums)))
+(define (in-order a b)
+  (values (min a b) (max a b)))
 
 (format #t "~a\\n" (area 3 4))
 (format #t "~a\\n" (total 1 2 3))
 
-(call-with-values (lambda () (min-max '(4 9 2)))
+(call-with-values (lambda () (in-order 9 2))
   (lambda (low high) (format #t "~a to ~a\\n" low high)))`,
       out: `12
 6

@@ -73,7 +73,7 @@ eulb neerg der`,
     },
     'pl-maps-sets': {
       note: '`Data.Map` and `Data.Set` stay sorted. Adding gives a new map; looking up gives a `Maybe`.',
-      code: `import qualified Data.Map as Map
+      code: `import qualified Data.Map.Strict as Map
 import qualified Data.Set as Set
 
 main :: IO ()
@@ -202,9 +202,7 @@ main = do
       In the first argument of ‘print’, namely ‘(total [10, "20"])’
   |
 7 |   print (total [10, "20"])
-  |                     ^^^^
-
-`,
+  |                     ^^^^`,
     },
     'pl-errors': {
       note: 'A function that can fail says so in its type: `Either` gives `Left` an error or `Right` a value.',
@@ -253,14 +251,14 @@ area width height = width * height
 strip :: Int -> Int
 strip = area 1
 
-minMax :: [Int] -> (Int, Int)
-minMax list = (minimum list, maximum list)
+inOrder :: Int -> Int -> (Int, Int)
+inOrder a b = (min a b, max a b)
 
 main :: IO ()
 main = do
   print (area 3 4)
   print (strip 7)
-  let (low, high) = minMax [4, 9, 2]
+  let (low, high) = inOrder 9 2
   putStrLn (show low ++ " to " ++ show high)`,
       out: `12
 7
@@ -303,8 +301,9 @@ main = do
     'pl-recursion': {
       note: 'The everyday way to repeat. `(first : rest)` splits a list into its first item and the others.',
       code: `factorial :: Integer -> Integer
-factorial 0 = 1
-factorial n = n * factorial (n - 1)
+factorial n
+  | n <= 1 = 1
+  | otherwise = n * factorial (n - 1)
 
 total :: [Int] -> Int
 total [] = 0
@@ -418,7 +417,7 @@ main = do
     'pl-projects': {
       note: 'An expense list: only `main` reads and prints; the counting is a pure function.',
       code: `import Data.List (sortOn)
-import qualified Data.Map as Map
+import qualified Data.Map.Strict as Map
 import Data.Ord (Down (..))
 import Text.Printf (printf)
 

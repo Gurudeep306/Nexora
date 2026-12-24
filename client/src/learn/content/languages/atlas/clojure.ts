@@ -223,13 +223,13 @@ false`,
   ([side] (area side side))
   ([width height] (* width height)))
 
-(defn min-max [nums]
-  [(apply min nums) (apply max nums)])
+(defn in-order [a b]
+  [(min a b) (max a b)])
 
 (println (area 3 4))
 (println (area 5))
 
-(let [[low high] (min-max [4 9 2])]
+(let [[low high] (in-order 9 2)]
   (println low "to" high))`,
       out: `12
 25
@@ -302,7 +302,7 @@ done`,
       note: 'A "changed" vector shares most of its parts with the old one, so a new version costs little.',
       code: `(def a [1 2 3])
 (def b a)
-(def c (vec (map identity a)))
+(def c (vector 1 2 3))
 
 (println (identical? a b))
 (println (identical? a c))
@@ -378,7 +378,7 @@ Ran 2 tests containing 3 assertions.
       code: `(require '[clojure.string :as str])
 
 (defn parse [line]
-  (let [[item price] (str/split line #" ")]
+  (let [[item price] (str/split line #"\\s+")]
     [item (parse-long price)]))
 
 (defn add [totals [item price]]
@@ -464,7 +464,7 @@ java.lang.Long`,
 16`,
     },
     'pl-text': {
-      note: `Text is Java's text: \`count\` counts UTF-16 pieces. One character is written \`\\\\A\`.`,
+      note: `Text is Java's text: \`count\` counts UTF-16 pieces. One character is written \`\\A\`.`,
       code: `(def word "नदी")
 (println (count word))
 (println (count (.getBytes word "UTF-8")))
@@ -484,7 +484,7 @@ Clojure`,
       code: `(require '[clojure.string :as str])
 
 (let [person (read-line)
-      nums (map parse-long (str/split (read-line) #" "))]
+      nums (map parse-long (str/split (read-line) #"\\s+"))]
   (println (str "Hello, " person "!"))
   (println "Sum:" (apply + nums))
   (println (format "%.2f" (/ (first nums) 2.0))))`,

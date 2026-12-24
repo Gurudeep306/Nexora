@@ -38,7 +38,7 @@ pub fn main() !void {
 4`,
     },
     'pl-grids': {
-      note: `\`[2][3]i32\` reads from the left: 2 rows of 3. Memory isn't cleared unless you write a value.`,
+      note: '`[2][3]i32` reads from the left: 2 rows of 3. You have to give a start value; `**` repeats it.',
       code: `const std = @import("std");
 
 pub fn main() !void {
@@ -239,7 +239,7 @@ pub fn main() !void {
 1 2 3`,
     },
     'pl-debugging': {
-      note: '`main.zig:11:32` is line 11, character 32. The notes below say what was expected, and where.',
+      note: '`main.zig:11:27` is line 11, character 27. The notes below say what was expected, and where.',
       code: `const std = @import("std");
 
 fn total(a: i32, b: i32) i32 {
@@ -258,11 +258,7 @@ pub fn main() !void {
                           ^~~~
 main.zig:3:21: note: parameter type declared here
 fn total(a: i32, b: i32) i32 {
-                    ^~~
-referenced by:
-    posixCallMainAndExit: /root/.cache/nexora-atlas/zig/lib/zig/std/start.zig:660:37
-    _start: /root/.cache/nexora-atlas/zig/lib/zig/std/start.zig:468:40
-    3 reference(s) hidden; use '-freference-trace=5' to see all references`,
+                    ^~~`,
     },
     'pl-errors': {
       note: 'An error is a value: `!u8` is a number or an error. `catch` handles it, `try` passes it on.',

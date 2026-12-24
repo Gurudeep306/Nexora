@@ -196,28 +196,26 @@ In main.cr:6:16
 Error: expected argument #2 to 'total' to be Int32, not String
 
 Overloads are:
- - total(a : Int32, b : Int32)
-`,
+ - total(a : Int32, b : Int32)`,
     },
     'pl-errors': {
       note: '`begin`, `rescue`, `ensure`. A method ending in `?` often gives `nil` instead of an error.',
       code: `def read_age(text)
   text.to_i
-rescue ex : ArgumentError
-  puts "Problem: #{ex.message}"
-  0
 ensure
   puts "checked #{text}"
 end
 
-puts read_age("20")
-puts read_age("abc")
+["20", "abc"].each do |text|
+  puts read_age(text)
+rescue ex : ArgumentError
+  puts "Problem: #{ex.message}"
+end
 p "abc".to_i?`,
       out: `checked 20
 20
-Problem: Invalid Int32: "abc"
 checked abc
-0
+Problem: Invalid Int32: "abc"
 nil`,
     },
     'pl-files': {

@@ -144,8 +144,8 @@ true`,
     'pl-if': {
       note: '`if` and `case` can give back a value. A `case` has to cover everything, or the compiler refuses.',
       code: `let marks = 72
-let result = if marks >= 40: "pass" else: "fail"
-echo result
+let outcome = if marks >= 40: "pass" else: "fail"
+echo outcome
 
 let grade = case marks
   of 90..100: "A"
@@ -210,8 +210,7 @@ for row in 1..3:
 echo total(@[10, 20])
 let wrong: int = "20"
 echo wrong`,
-      err: `main.nim(6, 18) Error: type mismatch: got 'string' for '"20"' but expected 'int'
-`,
+      err: `main.nim(6, 18) Error: type mismatch: got 'string' for '"20"' but expected 'int'`,
     },
     'pl-errors': {
       note: '`try`, `except`, `finally`, as in Python. `getCurrentExceptionMsg()` gives the message too.',
@@ -261,8 +260,8 @@ false`,
       code: `proc area(width: int, height = 1): int =
   width * height
 
-func minMax(nums: openArray[int]): (int, int) =
-  (min(nums), max(nums))
+func inOrder(a, b: int): (int, int) =
+  (min(a, b), max(a, b))
 
 proc greet(name: string, mark = "!") =
   echo "Hello, ", name, mark
@@ -271,7 +270,7 @@ echo area(3, 4)
 echo area(3)
 echo 4.area(3)
 greet("Asha", mark = "?")
-let (low, high) = minMax([4, 9, 2])
+let (low, high) = inOrder(9, 2)
 echo low, " to ", high`,
       out: `12
 3
