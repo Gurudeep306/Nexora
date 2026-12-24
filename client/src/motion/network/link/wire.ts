@@ -92,6 +92,38 @@ export const CODES: Record<Exclude<LineCode, 'thomas'>, { name: string; rule: st
   differential: { name: 'Differential Manchester', rule: 'Always a move in the middle, for the clock. The data is at the start of the bit: a move there is a 0, no move is a 1. Swapped wires change nothing.', levels: 2 },
 }
 type Code = keyof typeof CODES
+/** The line rests low, so that the first 1 of NRZ-I and AMI goes up. */
+const drawn = (bits: string, code: Code) => waveform(bits, code, code === 'nrzi' || code === 'ami' ? -1 : 1)
+/** Why the line moves, or rests, at this bit. */
+function reason(code: Code, bits: string, i: number): string {
+  const one = bits[i] === '1'
+  const sign = [...bits.slice(0, i + 1)].filter((b) => b === '1').length % 2 ? 'positive' : 'negative'
+  const say: Record<Code, string> = {
+    nrz: one ? 'A 1 is the high level for the whole bit.' : 'A 0 is the low level for the whole bit.',
+    nrzi: one ? 'A 1: the level changes at the start of the bit.' : 'A 0: nothing changes, whatever the level is.',
+    rz: one ? 'A 1: up, and back to zero in the middle.' : 'A 0: down, and back to zero in the middle.',
+    ami: one ? `A 1 takes the other sign than the 1 before it, so it is ${sign}.` : 'A 0 has no voltage.',
+    manchester: one ? 'A 1: from low to high in the middle.' : 'A 0: from high to low in the middle.',
+    differential: one ? 'A 1: no edge at the start. The edge in the middle is for the clock.' : 'A 0: an edge at the start, and one more in the middle for the clock.',
+  }
+  return say[code]
+}
+/** One code alone is drawn bit by bit. */
+function oneCode(n: ReturnType<typeof net>, bits: string, code: Code, heads: BitsPanel): NetLesson {
+  const wave = drawn(bits, code)
+  const at = (upto: number, now: number): [BitsPanel, PlotPanel] => [
+    { ...heads, rows: [{ ...heads.rows[0], cells: heads.rows[0].cells.map((c, i) => ({ ...c, tone: i === now ? ('now' as const) : i < upto ? ('done' as const) : undefined })) }] },
+    { id: 'waves', kind: 'plot', x: { label: 'bit', min: 0, max: bits.length, ticks: range(bits.length + 1) }, y: { label: '', min: -1.4, max: 1.4, ticks: [] }, lines: [{ id: code, name: CODES[code].name, points: trace(wave.slice(0, upto)), tone: 'now' }] },
+  ]
+  const each = bits.length > 7 ? 2 : 1
+  for (let i = 0; i < bits.length; i += each) {
+    const last = Math.min(bits.length, i + each) - 1
+    n.step(last > i ? `Bits ${i + 1} and ${last + 1}: ${bits.slice(i, last + 1)}` : `Bit ${i + 1}: ${bits[i]}`, last > i && bits[i] !== bits[last] ? `${reason(code, bits, i)} ${reason(code, bits, last)}` : reason(code, bits, last), at(last + 1, last))
+  }
+  n.step(CODES[code].name, CODES[code].rule, at(bits.length, -1), { result: `${moves(wave).length} edges` })
+  return n.done()
+}
+
 function codesScene(bits: string, codes: Code[]): NetLesson {
   const n = net('The same bits, different signals')
   const lift = (i: number) => (codes.length - 1 - i) * 3
@@ -99,11 +131,33 @@ function codesScene(bits: string, codes: Code[]): NetLesson {
   const plot = (upto: number, now: number): PlotPanel => ({
     id: 'waves', kind: 'plot',
     x: { label: 'bit', min: 0, max: bits.length, ticks: range(bits.length + 1) }, y: { label: '', min: -1.4, max: lift(0) + 1.4, ticks: [] },
-    lines: codes.slice(0, upto).map((c, i) => ({ id: c, name: CODES[c].name, points: trace(waveform(bits, c), lift(i)), tone: i === now ? ('now' as const) : undefined })),
+    lines: codes.slice(0, upto).map((c, i) => ({ id: c, name: CODES[c].name, points: trace(drawn(bits, c), lift(i)), tone: i === now ? ('now' as const) : undefined })),
   })
+  if (codes.length === 1) return oneCode(n, bits, codes[0], heads)
   codes.forEach((c, i) => n.step(CODES[c].name, CODES[c].rule, [heads, plot(i + 1, i)]))
-  const count = codes.map((c) => [CODES[c].name, String(moves(waveform(bits, c)).length), CODES[c].levels === 2 ? '2 × bit rate' : 'bit rate'])
+  const count = codes.map((c) => [CODES[c].name, String(moves(drawn(bits, c)).length), CODES[c].levels === 2 ? '2 × bit rate' : 'bit rate'])
   if (codes.length > 1) n.step('Edges cost signals', 'An edge in every bit keeps the clock, but it needs two signals for one bit. The baud counts signals a second, the bit rate counts bits.', [heads, plot(codes.length, -1), { id: 't', kind: 'table', cols: ['Code', 'Edges here', 'Baud'], rows: count.map((r, i) => ({ id: codes[i], cells: r })) }])
+  return n.done()
+}
+
+/* ----------------------------------------------- codewords for a flat code */
+
+/** All 5-bit words; those with too many 0s in front or behind are struck out. NRZ-I shows a 0 as no change, so runs of 0s must stay short. */
+function strikeScene(front: number, back: number): NetLesson {
+  const n = net('Which 5-bit words may be used?')
+  const words = range(32).map((x) => x.toString(2).padStart(5, '0'))
+  const badFront = (w: string) => w.startsWith('0'.repeat(front + 1))
+  const badBack = (w: string) => w.endsWith('0'.repeat(back + 1))
+  const show = (tone: (w: string) => Tone | undefined): BitsPanel => ({ id: 'w', kind: 'bits', rows: range(8).map((r) => ({ id: `r${r}`, cells: words.slice(r * 4, r * 4 + 4).map((w) => ({ id: w, v: w, tone: tone(w) })) })) })
+  const [a, b] = [words.filter(badFront).length, words.filter(badBack).length]
+  const both = words.filter((w) => badFront(w) && badBack(w)).length
+  const left = 32 - a - b + both
+  const kept = words.filter((w) => !badFront(w) && !badBack(w))
+  const longest = Math.max(0, ...kept.flatMap((x) => kept.map((y) => Math.max(...(x + y).split('1').map((z) => z.length)))))
+  n.step('32 words of 5 bits', 'Only 16 are needed, one for each group of 4 data bits. So the sender can leave out the words that make long runs of 0s.', [show(() => undefined)])
+  n.step(`Too many 0s in front: ${many(a, 'word')}`, `At most ${front} may stand in front. With ${front + 1} of the 5 bits fixed, ${4 - front} are free: 2 to the ${4 - front} words.`, [show((w) => (badFront(w) ? 'bad' : undefined))])
+  n.step(`Too many 0s behind: ${many(b, 'word')}`, `At most ${back} may stand behind. ${both ? `${many(both, 'word')} of these had been struck out before, so do not count ${both === 1 ? 'it' : 'them'} twice.` : 'None of these had been struck out before.'}`, [show((w) => (badBack(w) ? 'bad' : badFront(w) ? 'gone' : undefined))])
+  n.step(`${left} words are left`, `Put any two of them side by side: there are never more than ${longest} zeros in a row. ${left >= 16 ? 'That is enough for the 16 groups.' : 'That is too few for the 16 groups.'}`, [show((w) => (badFront(w) || badBack(w) ? 'gone' : 'done')), formula(['f', `32 - ${a} - ${b} + ${both} = \\now{${left}}`])], { result: `${left} words` })
   return n.done()
 }
 
@@ -271,6 +325,10 @@ export const views: Views = {
   codes: view<{ bits: string[]; codes: Code[] }>({
     controls: (d) => [{ kind: 'text', key: 'bits', label: 'Your own bits', tries: d.bits, max: 10 }],
     make: (d, i) => codesScene(bitsOf(i.bits, 'Your bits', 10), d.codes),
+  }),
+  strike: view<{ front: number; back: number }>({
+    controls: (d) => [num('front', 'Zeros allowed in front', 0, 3, d.front), num('back', 'Zeros allowed behind', 0, 3, d.back)],
+    make: (_, i) => strikeScene(Number(i.front), Number(i.back)),
   }),
   bytes: view<{ tries: string[] }>({
     controls: (d) => [{ kind: 'text', key: 'data', label: 'Data bytes', tries: d.tries, max: 16 }],

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "nx-cn-02-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "An asynchronous line runs at 8800 bits per second. Each character has 8 data bits, an even parity bit and one stop bit. How many data bytes are sent in 10 seconds?",
+    "answer": 8000,
+    "solution": [
+      "One character is start + 8 + parity + stop = 11 bits.",
+      "$8800/11 = 800$ characters per second, each with one data byte.",
+      "In 10 seconds: 8000 bytes."
+    ],
+    "concept": "The start bit counts, even when the question does not name it.",
+    "common_wrong": [
+      {
+        "answer": 8800,
+        "why": "This leaves the start bit out: 10 bits for each character."
+      },
+      {
+        "answer": 11000,
+        "why": "This divides by the 8 data bits alone."
+      }
+    ],
+    "blocks": [
+      "trick-start-bit",
+      "ex-characters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A synchronous line sends 4 sync characters, then a block of 60 data characters, and repeats this. All characters have 8 bits and the line runs at 6400 bits per second. How many data characters are sent per second?",
+    "answer": 750,
+    "solution": [
+      "There are no start and stop bits, so the line carries $6400/8 = 800$ characters per second.",
+      "Of 64 characters, 60 are data.",
+      "$800 \\times 60/64 = 750$"
+    ],
+    "concept": "On a synchronous line the overhead belongs to the block, not to each character.",
+    "common_wrong": [
+      {
+        "answer": 800,
+        "why": "The sync characters use the line too."
+      },
+      {
+        "answer": 600,
+        "why": "This gives every character a start and a stop bit, which a synchronous line does not have."
+      }
+    ],
+    "blocks": [
+      "trick-share",
+      "ex-sync"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "An asynchronous line sends characters with one start bit, 8 data bits and one stop bit. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The receiver sets its clock anew at every start bit."
+      },
+      {
+        "l": "B",
+        "t": "The stop bit lets the receiver repair a damaged data bit."
+      },
+      {
+        "l": "C",
+        "t": "A clock that is 4% too fast still reads every bit rightly."
+      },
+      {
+        "l": "D",
+        "t": "20% of the bits on a busy line carry no data."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is what the start bit is for.",
+      "B is false: start and stop bits say nothing about the data.",
+      "C: the last look comes 9.5 bit times after the edge, and $9.5 \\times 4\\% = 0.38$ bit, less than half a bit.",
+      "D: 2 of the 10 bits."
+    ],
+    "concept": "Start and stop bits keep the time. They do not check the data.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "4% feels large, but the error starts again from 0 with each character. After 9.5 bits it is only 0.38 bit."
+      }
+    ],
+    "blocks": [
+      "trick-half-bit",
+      "ex-drift"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A differential Manchester signal has an edge at the start of bit cells 1, 2 and 5, and no edge at the start of cells 3, 4 and 6. An edge at the start of a cell stands for 0. Which bits were sent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`001101`"
+      },
+      {
+        "l": "B",
+        "t": "`110010`"
+      },
+      {
+        "l": "C",
+        "t": "`010011`"
+      },
+      {
+        "l": "D",
+        "t": "It depends on the level before the first cell"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Ignore the edges in the middle. They are there in every cell, for the clock.",
+      "An edge at the start is a 0: cells 1, 2 and 5.",
+      "No edge is a 1: cells 3, 4 and 6. So `001101`."
+    ],
+    "concept": "In a differential code only the change counts, not the level.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This takes the edge for a 1, as in NRZ-I."
+      },
+      {
+        "answer": "D",
+        "why": "That would be so if the level mattered. Only edge or no edge does."
+      }
+    ],
+    "blocks": [
+      "ex-swapped",
+      "trick-boundary"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-02-01-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Data at 80 Mbps is coded with 4B/5B, and the result is sent with NRZ-I. How many million signals per second go over the wire?",
+    "answer": 100,
+    "solution": [
+      "4B/5B sends 5 bits for every 4 data bits: $80 \\times 5/4 = 100$ million bits per second.",
+      "NRZ-I uses one signal for each of them.",
+      "So 100 Mbaud."
+    ],
+    "concept": "Count the bits on the wire first, then the signals for each bit.",
+    "common_wrong": [
+      {
+        "answer": 160,
+        "why": "That is Manchester code, with two signals for each data bit."
+      },
+      {
+        "answer": 80,
+        "why": "This forgets the fifth bit of each group."
+      }
+    ],
+    "blocks": [
+      "ex-four-five"
+    ],
+    "source": "nexora"
+  }
+]
