@@ -36,6 +36,8 @@ def act(view, title):
 act("layers", "Five layers, one message")
 act("packets", "Why packets?")
 act("bits", "Bits on the wire")
+act("delays", "How long is it on the way?")
+act("frames", "Where does a frame begin?")
 act("errors", "A bit flips")
 act("collision", "Two talk at once")
 FIGS["cn-13-whole"] = {"kind": "network", "title": "The whole network in one run", "acts": ACTS}

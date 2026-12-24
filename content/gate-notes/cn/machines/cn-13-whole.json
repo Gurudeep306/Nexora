@@ -5,6 +5,8 @@
   "cn-13-act-layers",
   "cn-13-act-packets",
   "cn-13-act-bits",
+  "cn-13-act-delays",
+  "cn-13-act-frames",
   "cn-13-act-errors",
   "cn-13-act-collision"
  ]
