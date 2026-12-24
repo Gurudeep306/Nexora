@@ -33,16 +33,17 @@ const numbers: Page = {
       title: 'Move it: numbers',
       task: 'The first line has two numbers: print the whole part of their division, then the exact result with one digit after the point. The second line has an hour and a shift: print the new hour, 0 to 23.',
       tests: [
-        { input: '7 2\n1 -2\n', output: 'each 3\nexact 3.5\nclock 23\n' },
-        { input: '8 5\n22 5\n', output: 'each 1\nexact 1.6\nclock 3\n' },
+        { input: '7 2\n1 -26\n', output: 'each 3\nexact 3.5\nclock 23\n' },
+        { input: '7 3\n22 29\n', output: 'each 2\nexact 2.3\nclock 3\n' },
         { input: '6 3\n5 -5\n', output: 'each 2\nexact 2.0\nclock 0\n' },
       ],
       hints: ['Look at the table above: what does `/` give in the new language?', 'For the clock: is the rest below 0 there? Then add 24 and take the rest again.', 'One digit after the point is a matter of printing.'],
       slips: [
-        { id: 'whole', out: ['each 3\nexact 3.0\nclock 23\n', 'each 1\nexact 1.0\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'The exact result ends in .0 every time. What was already lost before you made it a number with a point?', langs: ['c', 'cpp', 'java', 'go', 'rust'] },
-        { id: 'point', out: ['each 3.5\nexact 3.5\nclock 23\n', 'each 1.6\nexact 1.6\nclock 3\n', 'each 2.0\nexact 2.0\nclock 0\n'], say: 'Nobody gets 3.5 pieces. Which sign gives only the whole part?', langs: ['python'] },
-        { id: 'tail', out: ['each 3.5\nexact 3.5\nclock 23\n', 'each 1.6\nexact 1.6\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'Nobody gets 3.5 pieces. What cuts off the part after the point?', langs: ['js'] },
-        { id: 'minus', out: ['each 3\nexact 3.5\nclock -1\n', 'each 1\nexact 1.6\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'No clock shows -1. How do you get from there back to 23?', langs: ['c', 'cpp', 'java', 'js', 'go', 'rust'] },
+        { id: 'whole', out: ['each 3\nexact 3.0\nclock 23\n', 'each 2\nexact 2.0\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'The exact result ends in .0 every time. What was already lost before you made it a number with a point?', langs: ['c', 'cpp', 'java', 'go', 'rust'] },
+        { id: 'point', out: ['each 3.5\nexact 3.5\nclock 23\n', 'each 2.3333333333333335\nexact 2.3\nclock 3\n', 'each 2.0\nexact 2.0\nclock 0\n'], say: 'Nobody gets 3.5 pieces. Which sign gives only the whole part?', langs: ['python'] },
+        { id: 'tail', out: ['each 3.5\nexact 3.5\nclock 23\n', 'each 2.3333333333333335\nexact 2.3\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'Nobody gets 3.5 pieces. What cuts off the part after the point?', langs: ['js'] },
+        { id: 'minus', out: ['each 3\nexact 3.5\nclock -1\n', 'each 2\nexact 2.3\nclock 3\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'No clock shows -1. How do you get from there back to 23?', langs: ['c', 'cpp', 'java', 'js', 'go', 'rust'] },
+        { id: 'raw', out: ['each 3\nexact 3.5\nclock -25\n', 'each 2\nexact 2.3\nclock 51\n', 'each 2\nexact 2.0\nclock 0\n'], say: 'Hour 51? After 23 the clock starts again at 0. Which sign gives the rest?' },
       ],
     },
     {
@@ -117,14 +118,15 @@ const marks: Page = {
       tests: [
         { input: '72 9 100 45\n', output: 'first 72\nmiddle 58.5\nhighest 100\n' },
         { input: '10 20 30 40\n', output: 'first 10\nmiddle 25.0\nhighest 40\n' },
-        { input: '5 9 8 7\n', output: 'first 5\nmiddle 7.5\nhighest 9\n' },
+        { input: '4 9 8 7\n', output: 'first 4\nmiddle 7.5\nhighest 9\n' },
       ],
       hints: ['Make a real copy before you sort. How is that written in the new language?', 'The middle of four sorted marks: the second and the third, added, halved.', 'Halving: is the result still exact there?'],
       slips: [
-        { id: 'shared', out: ['first 9\nmiddle 58.5\nhighest 100\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 5\nmiddle 7.5\nhighest 9\n'], say: 'The first mark was 72. Who moved it, if you sorted only the other list?' },
-        { id: 'unsorted', out: ['first 72\nmiddle 54.5\nhighest 45\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 5\nmiddle 8.5\nhighest 7\n'], say: 'It is right for marks that come in order. What do you do with the others?' },
-        { id: 'whole', out: ['first 72\nmiddle 58.0\nhighest 100\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 5\nmiddle 7.0\nhighest 9\n'], say: 'The half is gone. What does this language do when it divides two whole numbers?', langs: ['c', 'cpp', 'java', 'go', 'rust'] },
-        { id: 'astext', out: ['first 72\nmiddle 58.5\nhighest 9\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 5\nmiddle 7.5\nhighest 9\n'], say: '9 is higher than 100? As text it is. Tell `sort` how to compare numbers.', langs: ['js'] },
+        { id: 'shared', out: ['first 9\nmiddle 58.5\nhighest 100\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 4\nmiddle 7.5\nhighest 9\n'], say: 'The first mark was 72. Who moved it, if you sorted only the other list?' },
+        { id: 'unsorted', out: ['first 72\nmiddle 54.5\nhighest 45\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 4\nmiddle 8.5\nhighest 7\n'], say: 'It is right for marks that come in order. What do you do with the others?' },
+        { id: 'whole', out: ['first 72\nmiddle 58.0\nhighest 100\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 4\nmiddle 7.0\nhighest 9\n'], say: 'The half is gone. What does this language do when it divides two whole numbers?', langs: ['c', 'cpp', 'java', 'go', 'rust'] },
+        { id: 'astext', out: ['first 72\nmiddle 58.5\nhighest 9\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 4\nmiddle 7.5\nhighest 9\n'], say: '9 is higher than 100? As text it is. Tell `sort` how to compare numbers.', langs: ['js'] },
+        { id: 'average', out: ['first 72\nmiddle 56.5\nhighest 100\n', 'first 10\nmiddle 25.0\nhighest 40\n', 'first 4\nmiddle 7.0\nhighest 9\n'], say: 'That is the average of all four. The middle comes from the second and the third, once they are in order.' },
       ],
     },
     { t: 'check', ids: ['nl-names', 'nl-which', 'nl-sorted'] },
@@ -180,6 +182,7 @@ const text: Page = {
         { id: 'bytes', out: ['same yes\nletters 5\n', 'same no\nletters 18\n', 'same no\nletters 3\n'], say: 'English words are right, all others are too long. What does this length count?', langs: ['c', 'cpp', 'go', 'rust'] },
         { id: 'address', out: ['same no\nletters 4\n', 'same no\nletters 6\n', 'same no\nletters 3\n'], say: 'José is not José? You asked whether it is one object, not whether the letters are equal.', langs: ['java', 'c'] },
         { id: 'both', out: ['same yes\nletters 4\n', 'same no\nletters 5\n', 'same no\nletters 3\n'], say: 'Look at the second test: hello has 5 letters. Which word should be counted?' },
+        { id: 'lengths', out: ['same yes\nletters 4\n', 'same no\nletters 6\n', 'same yes\nletters 3\n'], say: 'sea and see are as long as each other, and still not the same word. Compare the letters.' },
       ],
     },
     {
@@ -245,6 +248,8 @@ const missing: Page = {
       slips: [
         { id: 'zero', out: ['3\n0\n', '0\n', '0\n5\n'], say: 'A pen that nobody put in has a stock of 0? How would the shop know the difference?' },
         { id: 'empty', out: ['3\nnone\n', 'none\n', 'none\n5\n'], say: 'Tea was put in, with 0. Your question is about the number, not about the key.' },
+        { id: 'adds', out: ['3\nnone\n', '0\n', 'none\n7\n'], say: '2 and then 5 made 7. `put` sets the stock, it does not add to it.' },
+        { id: 'first', out: ['3\nnone\n', '0\n', 'none\n2\n'], say: 'The second `put` for a is ignored. The newest number counts.' },
       ],
     },
     {
