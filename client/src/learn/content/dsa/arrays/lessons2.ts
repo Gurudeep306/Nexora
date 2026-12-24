@@ -38,6 +38,17 @@ export const indexAsHash: Page = {
         { term: 'O(1) space', md: 'Only a few extra variables, whatever the length.' },
       ],
     },
+    { t: 'viz', algo: 'arr-coats', caption: 'The hook with the wrong coat names the missing one.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is special about these numbers?', md: 'They are 1 to n, and there are n places. So each number has a place of **its own**.' },
+        { ask: 'What would a second sheet do for me?', md: 'A tick at place v means "v was seen". But the row itself already has a place v.' },
+        { ask: 'How do I write into the row without losing data?', md: 'Swap. Coat 3 goes to hook 3, and what hung there comes into my hand.' },
+        { ask: 'Does this ever end?', md: 'Yes. Each swap brings one coat home, and it never leaves again. So at most n − 1 swaps, even with a loop in a loop.' },
+        { ask: 'How do I read the answer?', md: 'Walk once more. Where hook i does not hold i, number i is missing. This is **cyclic sort**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'arr-cyclic-sort',
@@ -65,6 +76,29 @@ export const indexAsHash: Page = {
       points: ['Swap until the slot holds its own value, then move on', 'Each swap fixes one value for good, so O(n) in total', 'A read pointer and a write pointer remove or pack values in place'],
     },
     firstMissingCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By sum',
+          ask: 'Numbers 1 to 6, one is missing: 4 1 6 2 5. Find it without moving anything.',
+          work: ['1 + 2 + … + 6 = 21.', '4 + 1 + 6 + 2 + 5 = 18.'],
+          answer: '21 − 18 = 3',
+        },
+        {
+          title: 'Zeros to the end',
+          ask: '4 0 7 0 3. Move the zeros to the end, keep the order of the others, no second array.',
+          work: ['A write position w = 0. Walk; each value that is not 0 goes to w, then w + 1.', '4 stays, 7 goes to 1, 3 goes to 2. Fill the rest with 0.'],
+          answer: '4 7 3 0 0',
+        },
+        {
+          title: 'Does it fit?',
+          ask: 'Can the trick find a missing number among 10, 500 and 99,999?',
+          work: ['The numbers are not 1 to n.', 'They have no place of their own in a row of 3.'],
+          answer: 'no; use a set here',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -108,6 +142,17 @@ export const kadane: Page = {
         { term: 'Extend or restart', md: 'The only choice each day: join today to the old stretch, or begin a new one with today.' },
       ],
     },
+    { t: 'viz', algo: 'arr-shop-diary', caption: 'Each day the same question: is the past worth more than zero?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes the slow way slow?', md: 'It adds the same days again and again. Days 2 to 5 and days 2 to 6 differ by one day only.' },
+        { ask: 'Can I sort the stretches in a way that helps?', md: 'By their **last day**. Every stretch ends somewhere. So ask for each day: what is the best stretch that ends today?' },
+        { ask: 'How do I get today’s answer from yesterday’s?', md: 'A stretch that ends today is today alone, or today joined to the best one that ended yesterday.' },
+        { ask: 'When is joining worth it?', md: 'When yesterday’s best is above 0. A sum below 0 only pulls today down.' },
+        { ask: 'Where is the final answer?', md: 'The best stretch ends on **some** day. So keep the largest of all daily answers. That is **Kadane’s algorithm**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'arr-kadane',
@@ -135,6 +180,29 @@ export const kadane: Page = {
       points: ['Start both at a[0], so an all-negative array works', 'Record where each run starts to get the subarray itself', 'Products, circular arrays and one deletion are small changes of the same idea'],
     },
     kadaneCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: '2 −3 4 −1 5. The best stretch?',
+          work: ['cur: 2, −1, then drop: 4, 3, 8.', 'best: 2, 2, 4, 4, 8.'],
+          answer: '8, from 4 −1 5',
+        },
+        {
+          title: 'Only losses',
+          ask: '−4 −2 −7. What should come out?',
+          work: ['cur: −4, −2, −7. Each day starts afresh.', 'The largest is −2.'],
+          answer: '−2: at least one day must be taken',
+        },
+        {
+          title: 'Buy and sell once',
+          ask: 'Prices 7 3 8 6 11. The best single trade?',
+          work: ['Changes from day to day: −4, 5, −2, 5.', 'The best stretch of changes: 5 − 2 + 5.'],
+          answer: '8: buy at 3, sell at 11',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -179,6 +247,17 @@ export const majorityVote: Page = {
         { term: 'Verify', md: 'Count the candidate once more at the end, since there may be no majority at all.' },
       ],
     },
+    { t: 'viz', algo: 'arr-cancel', caption: 'Pairs of different votes leave. Try ABCAB, where nobody has more than half.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does "more than half" give me?', md: 'The winner has more votes than all others **together**. That is a strong fact, and a tally does not use it.' },
+        { ask: 'What if I take away one vote for the winner and one for somebody else?', md: 'The winner still has more than half of the rest. So such pairs may be removed.' },
+        { ask: 'And if both removed votes are for losers?', md: 'Even better for the winner. So **any** two different votes may go.' },
+        { ask: 'What must I remember while I do that?', md: 'The votes not yet paired are all the same. So one name and one count are enough.' },
+        { ask: 'Can I trust who is left?', md: 'Only if a majority exists. So count that name once more. This is **Boyer–Moore voting**.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'arr-majority',
@@ -206,6 +285,29 @@ export const majorityVote: Page = {
       points: ['count = 0: the current value becomes the candidate', 'Same value: count + 1. Different: count − 1', 'More than n/3? Keep two candidates and two counts'],
     },
     majorityCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Votes: X Y X X Z. Name and count after each vote?',
+          work: ['X 1, then Y cancels: 0.', 'X 1, X 2, then Z cancels one: X 1.', 'Check: X has 3 of 5.'],
+          answer: 'X wins',
+        },
+        {
+          title: 'No winner',
+          ask: 'Votes: A B C. Who is left?',
+          work: ['A 1, B cancels: 0, C 1.', 'Check: C has 1 of 3.'],
+          answer: 'C is left but has no majority; the check matters',
+        },
+        {
+          title: 'More than a third',
+          ask: 'How many people can have more than n/3 of the votes?',
+          work: ['Three of them would have more than n together.', 'So at most two.'],
+          answer: 'two; keep two names and two counts',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -249,6 +351,17 @@ export const twoD: Page = {
         { term: 'Transpose', md: 'Rows become columns: cell (r, c) moves to (c, r).' },
       ],
     },
+    { t: 'viz', algo: 'arr-cinema', caption: 'Choose a row and a seat, and see where they land in the line.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I think in rows and columns. What does memory have?', md: 'One long line of numbered places. So I need a rule that gives each pair (r, c) one place of its own.' },
+        { ask: 'What is the simplest order?', md: 'As I read a page: the first row from left to right, then the second.' },
+        { ask: 'How many places lie before (r, c)?', md: 'All full rows above it, r of them with C cells each. Then c cells in its own row: **r · C + c**.' },
+        { ask: 'Can I go back from the place to row and column?', md: 'Yes. Place p: the row is p ÷ C, and the column is the remainder.' },
+        { ask: 'Does the order of my loops matter?', md: 'The results are the same. But walking along a row touches neighbours in memory, and that is faster.' },
+      ],
+    },
     { t: 'viz', algo: 'arr-row-major', caption: 'Row-major order: row 0 first, then row 1, and so on. Cell (r, c) sits at r × C + c.' },
     {
       t: 'viz',
@@ -276,6 +389,29 @@ export const twoD: Page = {
       points: ['Spiral: four shrinking boundaries, check before each side', 'Rotate 90° clockwise: transpose, then reverse each row', 'Python: build rows with a list comprehension, never [[0] * C] * R'],
     },
     matrixCode,
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'There and back',
+          ask: 'C = 10 columns. Where is (3, 4)? Which cell is place 57?',
+          work: ['3 · 10 + 4 = 34.', '57 ÷ 10 = 5, remainder 7.'],
+          answer: 'place 34; cell (5, 7)',
+        },
+        {
+          title: 'The diagonal',
+          ask: 'A 5 × 5 board. Which cells lie on the main diagonal, and which on the other one?',
+          work: ['Main: (0,0), (1,1), … so r = c.', 'Other: (0,4), (1,3), … so r + c = 4.'],
+          answer: 'r = c, and r + c = n − 1',
+        },
+        {
+          title: 'Neighbours',
+          ask: 'Cell (0, 2) of a 4 × 4 board. Which cells touch it above, below, left, right?',
+          work: ['Above would be row −1: outside.', 'Below (1, 2), left (0, 1), right (0, 3).'],
+          answer: 'three neighbours; always check the border first',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
