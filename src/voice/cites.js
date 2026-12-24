@@ -15,7 +15,7 @@
 const { textOf } = require("../gate/notes-bank");
 
 const QUOTE_MAX = 160;
-const TEACHING = new Set(["definition", "theorem", "trap", "derivation", "table", "trick", "proof", "intuition", "note", "viz"]);
+const TEACHING = new Set(["definition", "theorem", "trap", "derivation", "table", "trick", "proof", "intuition", "why", "note", "viz"]);
 const QUESTION_SECTION = /^gate-questions/;
 
 /** Where each block of a lesson sits: block id → { heading id, the block }. */

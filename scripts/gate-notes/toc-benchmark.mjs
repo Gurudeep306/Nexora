@@ -3,8 +3,7 @@
   The part of the Theory of Computation benchmark a program can measure
   (docs/gate/toc/BENCHMARK.md). Every lesson of every chapter is held to the
   same numbers; the rest of the benchmark is read by a person. Compiler Design
-  (docs/gate/cd/BENCHMARK.md) is held to them too, and Computer Networks to
-  these and to docs/gate/cn/TEACHING.md.
+  (docs/gate/cd/BENCHMARK.md) is held to them too.
 
     node scripts/gate-notes/toc-benchmark.mjs            # every toc lesson
     node scripts/gate-notes/toc-benchmark.mjs 06         # one chapter
@@ -39,11 +38,10 @@ export const LIMITS = {
   /** Practice questions in a lesson. */
   practice: 5,
 }
-/** A course that teaches every idea from nothing (docs/gate/cn/TEACHING.md) has more to read, and the reading comes first. */
-export const TAUGHT = { ...LIMITS, lesson: 2800, section: 300 }
-const TAUGHT_SUBJECTS = new Set(['cn'])
-/** Words before the first category, sections before it, and words that lead to the first figure of a category. */
-const OPENING = { words: 220, sections: 2, lead: 35 }
+/** A chapter that follows the teaching flow (docs/teaching/FLOW.md, `flow` in its _meta.json) has room to explain. Its opening blocks are counted by flow-check.mjs. */
+export const FLOW_LIMITS = { ...LIMITS, lesson: 2400, section: 320 }
+const OPENING = /^(:{3,})(?:why|terms|world)\{.*\}\n[^]*?^\1$/gm
+
 const FIGURE = /^:{3,}(machine|strings|pattern|regex|mock|viz|lab)\{/m
 const BANNED = [/—/, /\bobviously\b/i, /\bclearly\b/i, /\btrivial(ly)?\b/i, /\bit is easy to see\b/i, /\bas we all know\b/i, /\bin this section\b/i]
 
@@ -63,38 +61,14 @@ export function trickProblems(text, labels, limit) {
   return out
 }
 
-/** What a lesson that must teach from nothing leaves out: the way to the idea before the first category, and the reason for each category. */
-function teachingProblems(shown) {
-  const out = []
-  const [head, ...sections] = shown.split(/^## /m)
-  const first = sections.findIndex((s) => /\*\*Spot it:\*\*/.test(s))
-  const opening = [head, ...sections.slice(0, first)].join('\n')
-  if (first < 0) return out
-  if (first < OPENING.sections) out.push(`${first} sections before the first category; the way from the problem to the idea takes at least ${OPENING.sections}`)
-  if (wordsIn(prose(opening)) < OPENING.words) out.push(`${wordsIn(prose(opening))} words before the first category; a beginner needs at least ${OPENING.words}`)
-  if (!FIGURE.test(opening)) out.push('no figure before the first category: show the problem or the first simple idea')
-  if (!/^\s*(?:-|\d+\.) /m.test(opening)) out.push('the way to the idea is written point by point: a list before the first category')
-  if (!/^:{3,}intuition\{/m.test(shown)) out.push('no :::intuition, the one picture to keep')
-  for (const s of sections.slice(first)) {
-    const spot = s.search(/\*\*Spot it:\*\*/)
-    if (spot < 0) continue
-    const [name, ...rest] = s.split('\n')
-    const start = s.search(/^:{3,}(?:machine|viz|lab|note|example|mock)\{/m)
-    const lead = wordsIn(prose(rest.join('\n').slice(0, Math.max(0, start - name.length - 1))))
-    if (lead < OPENING.lead) out.push(`“${name}”: ${lead} words before its first figure; say in at least ${OPENING.lead} which problem this solves and why it works`)
-    if (spot < start) out.push(`“${name}”: Spot it comes after the idea, its figure and the worked example`)
-  }
-  return out
-}
-
 /** What is below the benchmark in one lesson ([] when nothing is). `years` gives the year of a past question, `shortcuts` the trick in its solution. */
-export function lessonProblems(source, { practice = [], years = {}, shortcuts, taught = false } = {}) {
+export function lessonProblems(source, { practice = [], years = {}, shortcuts, flow = false } = {}) {
+  const max = flow ? FLOW_LIMITS : LIMITS
   const out = []
-  const limits = taught ? TAUGHT : LIMITS
   const body = source.split(/^---$/m).slice(2).join('---')
   const deep = [...body.matchAll(/^(:{3,})proof\{(.*)\}$/gm)]
   for (const m of deep) if (!/depth="deep"/.test(m[2])) out.push('a proof must be depth="deep": the lesson must work without it')
-  const all = body.replace(/^(:{3,})proof\{[^]*?^\1$/gm, '')
+  const all = body.replace(OPENING, '').replace(/^(:{3,})proof\{[^]*?^\1$/gm, '')
   const TRICK = /^(:{3,})trick\{(.*)\}\n([^]*?)^\1$/gm
   const MORE = /^(:{4,})example\{(.*\bview="row".*)\}\n([^]*?)^\1$/gm
   const plain = (s) => s.replace(TRICK, '').replace(MORE, '')
@@ -105,8 +79,7 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, t
     for (const p of trickProblems(text, ['Works when', 'Fails when', 'Example'], LIMITS.trick)) out.push(`the trick ${id}: ${p}`)
   }
 
-  if (wordsIn(prose(seen)) > limits.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${limits.lesson}`)
-  if (taught) out.push(...teachingProblems(seen))
+  if (wordsIn(prose(seen)) > max.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${max.lesson}`)
   for (const re of BANNED) if (re.test(source)) out.push(`the text uses ${re.source.replace(/\\b/g, '')}`)
 
   const added = new Set()
@@ -126,7 +99,7 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, t
     const say = (m) => out.push(`“${name}”: ${m}`)
     const tricks = s.match(/^:{3,}trick\{/gm)?.length ?? 0
     const n = wordsIn(prose(plain(s)))
-    if (n > limits.section) say(`${n} words; the limit is ${limits.section}`)
+    if (n > max.section) say(`${n} words; the limit is ${max.section}`)
     for (const p of prose(plain(s)).split(/\n\s*\n|\n(?=\s*(?:[-*]|\d+\.) )/)) if (!/^\s*\|/.test(p) && wordsIn(p) > LIMITS.paragraph) say(`a paragraph of ${wordsIn(p)} words (“${p.trim().slice(0, 40)}…”); the limit is ${LIMITS.paragraph}`)
 
     const pyqs = s.match(/^:{3,}pyq\{.*$/gm) ?? []
@@ -179,9 +152,11 @@ export function checkCourse(root = ROOT, only = '', subject = 'toc') {
   for (const ch of fs.readdirSync(dir).filter((d) => /^\d\d-/.test(d) && d.startsWith(only)).sort()) {
     const file = path.join(dir, ch, 'practice.json')
     const all = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : []
+    const metaFile = path.join(dir, ch, '_meta.json')
+    const flow = fs.existsSync(metaFile) && JSON.parse(fs.readFileSync(metaFile, 'utf8')).flow === true
     for (const f of fs.readdirSync(path.join(dir, ch)).filter((x) => /^\d\d-.*\.md$/.test(x)).sort()) {
       const practice = all.filter((q) => q.id.startsWith(`nx-${subject}-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
-      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, taught: TAUGHT_SUBJECTS.has(subject) }) })
+      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, flow }) })
     }
   }
   return out

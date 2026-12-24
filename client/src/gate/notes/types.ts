@@ -35,6 +35,9 @@ export type Inline =
   | { t: 'br' }
 
 export type BlockName =
+  | 'why'
+  | 'terms'
+  | 'world'
   | 'intuition'
   | 'definition'
   | 'theorem'
