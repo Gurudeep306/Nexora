@@ -342,5 +342,184 @@
    "trick-redraw"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Six switches are joined by 9 cables, each between two switches, and every switch can be reached. After the spanning tree is built, how many cables carry no data?",
+  "answer": 4,
+  "solution": [
+   "A tree of 6 switches has $6 - 1 = 5$ cables.",
+   "$9 - 5 = 4$ are closed."
+  ],
+  "concept": "Count what a tree needs. The rest is closed.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This keeps 6 cables, one for each switch. The root needs none."
+   },
+   {
+    "answer": 5,
+    "why": "This is the number of cables in the tree."
+   }
+  ],
+  "blocks": [
+   "fig-loop",
+   "trick-too-many"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-03-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Switches S1 to S6 have these cables: S1–S4, S1–S5, S4–S2, S5–S2, S5–S6, S2–S3, S6–S3. All cables count the same, and ties go to the smaller number. Which ports are blocked?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S5 towards S2, and S3 towards S6"
+   },
+   {
+    "l": "B",
+    "t": "S2 towards S4, and S3 towards S6"
+   },
+   {
+    "l": "C",
+    "t": "S2 towards S5, and S3 towards S6"
+   },
+   {
+    "l": "D",
+    "t": "S2 towards S5, and S3 towards S2"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Distances: S1 0; S4 and S5 1; S2 and S6 2; S3 3.",
+   "S2 has two ways, over S4 and S5. S4 is smaller, so S2's port towards S5 is blocked.",
+   "S3 has two ways, over S2 and S6. S2 is smaller, so S3's port towards S6 is blocked.",
+   "Check: $7 - 5 = 2$ blocked ports."
+  ],
+  "concept": "Write the distances, then give each cable to the smaller pair.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "S2–S5 belongs to S5, which is nearer to the root. S5's own port stays open."
+   },
+   {
+    "answer": "B",
+    "why": "This takes the larger neighbour S5 at S2."
+   }
+  ],
+  "blocks": [
+   "fig-build",
+   "trick-distances"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Now the cables have costs. S1–S2 costs 100, S1–S3 costs 19, S3–S2 costs 19 and S2–S4 costs 4. S1 is the root. What is the cost of the way from S4 to the root in the spanning tree?",
+  "answer": 42,
+  "solution": [
+   "S3 is at cost 19.",
+   "S2: directly 100, over S3 $19 + 19 = 38$. So 38.",
+   "S4: $38 + 4 = 42$."
+  ],
+  "concept": "With costs, a longer chain of fast cables can beat one slow cable.",
+  "common_wrong": [
+   {
+    "answer": 104,
+    "why": "This takes the direct cable S1–S2, although it is slower."
+   },
+   {
+    "answer": 3,
+    "why": "This counts steps, not costs."
+   }
+  ],
+  "blocks": [
+   "fig-build",
+   "trick-distances"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "S1 to S6 form a ring in this order: S1–S2–S3–S4–S5–S6–S1. One PC hangs on each switch, and all have sent a broadcast after the spanning tree was built. Ties go to the smaller number. How many PCs does S2 find behind its port towards S3?",
+  "answer": 2,
+  "solution": [
+   "Distances: S2 and S6 1, S3 and S5 2, S4 3.",
+   "S4 has two ways, over S3 and S5. S3 is smaller, so S4's port towards S5 is blocked.",
+   "Behind the port towards S3 are the PCs of S3 and S4: 2."
+  ],
+  "concept": "Rub out the blocked port, then cut the tree at the port you are asked about.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "This blocks the cable S3–S4. But S4 reaches the root over S3."
+   },
+   {
+    "answer": 4,
+    "why": "This forgets the blocked port and goes round to S6."
+   }
+  ],
+  "blocks": [
+   "fig-behind",
+   "trick-cut-here"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-05-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "S1, S2 and S3 are joined in a triangle, and the spanning tree is built. Then the cable S1–S3 breaks. Which statements are true after the tree has been built again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S3's port towards S2 forwards frames"
+   },
+   {
+    "l": "B",
+    "t": "S2 becomes the root"
+   },
+   {
+    "l": "C",
+    "t": "S3 is two steps away from the root"
+   },
+   {
+    "l": "D",
+    "t": "One port is still blocked"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Before: S3's port towards S2 was blocked.",
+   "After: S3 reaches the root only over S2, so this port opens and becomes its root port. A and C are true.",
+   "B is false: the root is still S1. D is false: no circle is left, so no port is blocked."
+  ],
+  "concept": "The closed port is the way out when a cable of the tree breaks.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The root changes only if S1 itself is lost."
+   },
+   {
+    "answer": "D",
+    "why": "Two cables and three switches: this is already a tree."
+   }
+  ],
+  "blocks": [
+   "fig-breaks",
+   "trick-was-it-used"
+  ],
+  "source": "nexora"
  }
 ]

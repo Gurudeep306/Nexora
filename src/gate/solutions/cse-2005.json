@@ -1499,6 +1499,7 @@
       "verification": "Checked with n = 3: window 4 works, window 5 fails when ACKs are lost."
     },
     "cse-2005-cs-26": {
+      "shortcut": "A tree is a graph without circles. That is its only purpose here: no frame can go round for ever. So the option with **loops** is right.\n\n- **Works when:** the question asks why bridges use a **spanning** tree.\n- **Fails when:** it asks why the second cable was laid. That is for fault tolerance, and the tree then closes it.",
       "approach": "Transparent bridges flood frames to unknown destinations; if the bridged LANs contain a cycle, frames circulate forever. The spanning tree algorithm disables redundant ports so the active topology is a loop-free tree.",
       "concepts": [
         "Transparent bridges",
