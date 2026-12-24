@@ -5,6 +5,7 @@ import { dryRuns, howThisCourseWorks, pseudocode, readingAProblem, whatIsAnAlgor
 import { chapterTest, cheatsheet, firstJudgedProblem, howToPractise, loopsAndPatterns, toolkit } from './pages2'
 import { codeQuestions } from './problems'
 import { questions } from './questions'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'start',
@@ -25,5 +26,5 @@ export default assembleTopic({
   ],
   questions,
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2],
+  algorithms: [...algorithms1, ...algorithms2, ...stories],
 })

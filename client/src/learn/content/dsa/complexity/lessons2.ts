@@ -34,6 +34,16 @@ export const estimatingRuntime: Page = {
         { term: '10⁵, 10⁸', md: 'One lakh, and ten crore.' },
       ],
     },
+    { t: 'viz', algo: 'cx-exam-gate', caption: 'One multiplication tells you which way will be ready in time.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I know before I write any code?', md: 'The largest n, and the time limit. Both stand in the problem.' },
+        { ask: 'How many steps do I have?', md: 'A second is about 10⁸ simple steps. So the limit is a **budget**, like money.' },
+        { ask: 'What does my idea cost?', md: 'Put n into its formula. All pairs with n = 2·10⁵ is 4·10¹⁰: 400 times the budget. No clever detail will save it.' },
+        { ask: 'Can I read it the other way round?', md: 'Yes. n = 2·10⁵ says that the intended method is about n or n log n. So look for one pass, sorting, or halving. **The limit is a hint.**' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'cx-budget',
@@ -78,6 +88,29 @@ export const estimatingRuntime: Page = {
       md: 'A line can hide a loop: `x in list`, `list.pop(0)`, `s = s + c` on strings, `substr` and passing a vector by value are all O(n), not O(1).',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'n ≤ 20',
+          ask: 'What does such a small limit tell you?',
+          work: ['2²⁰ is about 10⁶, well within the budget.', 'So trying every choice is allowed, and probably meant.'],
+          answer: 'O(2ⁿ) passes',
+        },
+        {
+          title: 'n ≤ 5,000',
+          ask: 'Is O(n²) all right for one second?',
+          work: ['5,000² = 2.5·10⁷.', 'That is a quarter of 10⁸.'],
+          answer: 'yes',
+        },
+        {
+          title: 'Many tests',
+          ask: 't = 1,000 tests, each with n ≤ 10⁵, and nothing said about the sum of all n. Is O(n) for each test safe?',
+          work: ['1,000 · 10⁵ = 10⁸.', 'Just at the limit; with O(n log n) it is about 17 times over.'],
+          answer: 'only just; look for a line such as "the sum of n is at most 2·10⁵"',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Online tests', md: 'The limit on n is the strongest hint in the whole statement.' },
@@ -117,6 +150,17 @@ export const cases: Page = {
         { term: 'Worst case', md: 'The unluckiest input of that size. No input can cost more.' },
         { term: 'Average case', md: 'The mean over all inputs, when you know how likely each one is.' },
         { term: 'Comparison', md: 'One look at a value: "is this the one?"' },
+      ],
+    },
+    { t: 'viz', algo: 'cx-bus-wait', caption: 'One bus, three honest answers.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The same method took 1 look, then 60. Which one is its cost?', md: 'Both really happened. The input decided. So I must say **which input** I speak of.' },
+        { ask: 'What is the luckiest input?', md: 'The name is first. That is the best case, and it promises nothing to anybody.' },
+        { ask: 'What is the unluckiest?', md: 'The name is last or missing: n looks. Nobody will ever wait longer than that. This is a promise I can keep.' },
+        { ask: 'And in between?', md: 'If each place is equally likely, add all costs and divide: about n/2. But this holds only if the "equally likely" is true.' },
+        { ask: 'So what do I say?', md: 'The **worst case**, unless I name another. If I quote an average, I say what I assumed.' },
       ],
     },
     {
@@ -198,6 +242,29 @@ static int search(int[] a, int x) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three cases',
+          ask: 'A method checks a list from the left until it sees a negative number. Name the best and worst input of length n.',
+          work: ['Best: the first number is negative, 1 look.', 'Worst: there is none, n looks.'],
+          answer: '1 and n',
+        },
+        {
+          title: 'The average',
+          ask: 'Five lockers, the key fits exactly one, each equally likely. How many tries on average?',
+          work: ['1, 2, 3, 4 or 5 tries.', '(1 + 2 + 3 + 4 + 5) / 5.'],
+          answer: '3',
+        },
+        {
+          title: 'Same in all cases',
+          ask: 'Which costs the same in best and worst case: finding a name, or adding up all marks?',
+          work: ['The sum needs every mark, always.', 'The search can stop early.'],
+          answer: 'adding up: always n steps',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Travel time', md: '"20 minutes at night, 90 in the rush." For a flight you plan with the 90.' },
@@ -238,6 +305,16 @@ export const space: Page = {
         { term: 'Call stack', md: 'The pile where the computer keeps the functions that have started and not finished.' },
         { term: 'Stack frame', md: 'One item of that pile: the variables of one call.' },
         { term: 'Peak', md: 'The moment when the most memory is in use. That moment decides.' },
+      ],
+    },
+    { t: 'viz', algo: 'cx-paper', caption: 'The answer is the same. Count the slips on the table.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does my method have to remember while it runs?', md: 'Look at one moment in the middle. For a sum it is only the sum so far. The old prices are never needed again.' },
+        { ask: 'Which moment do I count?', md: 'The **fullest** one. Memory that is given back can be used again, so it does not add up as time does.' },
+        { ask: 'I created no array. Is it free then?', md: 'Not if the function calls itself. Every call that waits keeps its own variables. Count how many wait at the same time.' },
+        { ask: 'And the input itself?', md: 'It was there before me, so normally I count only what I add: the **extra space**. A few boxes: O(1). A copy or n waiting calls: O(n).' },
       ],
     },
     {
@@ -329,6 +406,29 @@ long long sum_loop(const int *a, int n) {          /* O(1) extra space */
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Reverse a list',
+          ask: 'Way 1 copies it backwards into a new list. Way 2 swaps first and last, and moves inwards. The extra space?',
+          work: ['Way 1: a second list of n.', 'Way 2: one box for the swap, two positions.'],
+          answer: 'O(n) and O(1)',
+        },
+        {
+          title: 'Halving by recursion',
+          ask: 'A search calls itself on one half until 1 item is left. n = 1,024. How many calls wait at the deepest point?',
+          work: ['1,024 → 512 → … → 1: ten halvings.', 'Each open call is one frame.'],
+          answer: '11 calls: O(log n)',
+        },
+        {
+          title: 'Tallying letters',
+          ask: 'Counting the letters of a book with 26 boxes. Is the space O(n)?',
+          work: ['The boxes are 26 for a page and for a book.', 'They do not grow with n.'],
+          answer: 'O(1)',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'A stack of plates in the sink', md: 'It is the tallest pile that must fit, not the number of plates washed all day.' },
@@ -367,6 +467,16 @@ export const amortized: Page = {
         { term: 'Size', md: 'How many values are in it now.' },
         { term: 'Push', md: 'Add one value at the end.' },
         { term: 'Amortised cost', md: 'The total cost of many operations divided by how many there were.' },
+      ],
+    },
+    { t: 'viz', algo: 'cx-moving', caption: 'Two plans for the same books. Compare how many were carried.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'One push can cost n. Why do people say O(1)?', md: 'Because of how **rarely** that happens. One price tag does not tell what a whole month costs.' },
+        { ask: 'When does an expensive one come?', md: 'When the size reaches 1, 2, 4, 8, 16. After each move there is as much free room as there are items.' },
+        { ask: 'What do all moves cost together?', md: '1 + 2 + 4 + 8 + … up to n. Each term is one more than all before it together, so the whole sum is less than 2n.' },
+        { ask: 'Who pays for it?', md: 'Share it: less than 2 copies for each of n pushes, plus 1 for writing. About 3 each. The cost of a long row, divided by its length, is the **amortised cost**.' },
       ],
     },
     {
@@ -459,6 +569,29 @@ void push(DynArray *v, int x) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A bus pass',
+          ask: 'A pass costs ₹600, and you ride 120 times. What does a ride cost, and what did the first day cost?',
+          work: ['600 / 120 = 5.', 'On the first day you paid everything.'],
+          answer: '₹5 a ride amortised, ₹600 on day one',
+        },
+        {
+          title: 'Room for ten more',
+          ask: 'A shelf grows by 10 places each time. How much is carried for 1,000 books?',
+          work: ['Moves with 10, 20, 30, …, 990 books.', '10 · (1 + 2 + … + 99) = 10 · 4,950.'],
+          answer: '49,500: still like n², only with a smaller factor',
+        },
+        {
+          title: 'A counter',
+          ask: 'Counting from 0 to 8 in binary, how many digits flip in all?',
+          work: ['The last digit flips 8 times, the next 4, then 2, then 1.', '8 + 4 + 2 + 1.'],
+          answer: '15, less than 2 per step',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Moving house', md: `You don't move for every new chair. You take a bigger flat once and live there for years.` },
@@ -499,6 +632,17 @@ export const recurrences: Page = {
         { term: 'Recursion tree', md: 'One box for each call, with its smaller calls below it.' },
         { term: 'Base case', md: 'The size that is solved directly, such as one single paper.' },
         { term: 'a, b and k', md: 'a smaller calls, each n/b in size, and nᵏ work to split and join.' },
+      ],
+    },
+    { t: 'viz', algo: 'cx-labels', caption: 'Here the last round costs the most. In merging, each round costs the same.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'There is no loop. What can I count?', md: 'The calls. Each one does some work of its own and hands the rest on. So write exactly that: T(n) = 2 · T(n/2) + n.' },
+        { ask: 'T stands on both sides. How do I get rid of it?', md: 'Open it once: two halves, each with n/2 of its own work. Again: four quarters with n/4. **Draw it** and the pattern shows.' },
+        { ask: 'How do I add up a whole tree?', md: 'Row by row. Merging papers: row 1 costs n, row 2 costs 2 · n/2 = n, row 3 again n.' },
+        { ask: 'How many rows are there?', md: 'As often as n can be halved: log₂ n. All rows are equal, so n · log₂ n.' },
+        { ask: 'Is it always like that?', md: 'No. If rows shrink, the top decides. If they grow, the bottom decides. The **Master theorem** only asks which of these three it is.' },
       ],
     },
     {
@@ -586,6 +730,29 @@ export const recurrences: Page = {
     return find(a, lo, mid, x);
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Halving, one side only',
+          ask: 'T(n) = T(n/2) + 1. What is T(1,024), if T(1) = 1?',
+          work: ['One call for each halving, each with 1 step.', '1,024 can be halved 10 times.'],
+          answer: '11: O(log n)',
+        },
+        {
+          title: 'Top heavy',
+          ask: 'T(n) = 2 · T(n/2) + n². Which row decides?',
+          work: ['Row 1: n². Row 2: 2 · (n/2)² = n²/2. Row 3: n²/4.', 'The rows halve, so the sum stays under 2n².'],
+          answer: 'the top: O(n²)',
+        },
+        {
+          title: 'Three calls',
+          ask: 'T(n) = 3 · T(n/2) + n. Do the rows grow or shrink?',
+          work: ['Row 2: 3 · n/2 = 1.5 n. Row 3: 2.25 n.', 'They grow, so the bottom decides.'],
+          answer: 'they grow: O(n^1.58), as log₂ 3 ≈ 1.58',
+        },
+      ],
     },
     {
       t: 'world',
