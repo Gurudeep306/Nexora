@@ -234,7 +234,7 @@ in order                                 // @done`,
       O.clear()
       for (let i = 0; i < k; i++) O.role(i, 'done')
       for (let i = 0; i < c; i++) O.set(k++, v)
-      t.step('write', c ? `Tray ${v} has ${c}, so write the ${v} ${c === 1 ? 'once' : c === 2 ? 'twice' : `${c} times`}.` : `Tray ${v} is empty. Go on.`)
+      t.step('write', c ? `Tray ${v} has ${c}, so write the ${v} ${['', 'once', 'twice', 'three times', 'four times'][c]}.` : `Tray ${v} is empty. Go on.`)
     }
     C.clear()
     for (let i = 0; i < k; i++) O.role(i, 'done')
