@@ -3060,6 +3060,7 @@
       "verification": "$|S_5| = 5! = 120$, and Myhill–Nerode classes correspond one-to-one with group elements."
     },
     "cse-2019-cs-49": {
+      "shortcut": "The first switch gives 8 ports, every further one wins 6. $8 + 6 = 14$ is too few, $8 + 6 + 6 = 20$ is enough: 3.\n\n- **Works when:** ordinary ports join the switches.\n- **Fails when:** the switches have separate uplink ports. Then all 8 ports are free, and 2 switches are enough for 15 machines.",
       "approach": "Chain the switches; each inter-switch link uses one port on each end. With $k$ switches, $k - 1$ links consume $2(k-1)$ ports, leaving $8k - 2(k-1)$ for machines.",
       "concepts": [
         "Ethernet switch topology",

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/learn",
+  "title": "Two switches, two tables",
+  "data": {"net": {"bridges": {"S1": {"1": "a", "2": "b", "3": "x"}, "S2": {"1": "x", "2": "c"}}, "hosts": {"A": "a", "B": "b", "C": "c"}}, "at": {"A": [0, 0], "B": [1, 0], "S1": [0.5, 1], "S2": [0.5, 2.5], "C": [0.5, 3.5]}, "frames": [["A", "C"], ["B", "A"]]}
+}

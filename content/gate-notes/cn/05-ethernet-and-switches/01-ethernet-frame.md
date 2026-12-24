@@ -17,32 +17,71 @@ sources:
 updated: "2026-12-24"
 ---
 
-You know how machines take turns on a cable. Now one of them has its turn. What exactly does it put on the wire, and why does it look like that? By the end you can
-name every byte, and say how many frames a second a cable can carry.
+Plug a cable into two laptops, and they can talk, although two different companies built them years apart. Both must agree on every single bit: where a message begins, for whom it is, where it ends.
+
+This lesson is about that agreement. You know how machines [take turns](lesson:csma-cd) on a cable. Now one of them has its turn. What exactly does it send?
 
 **GATE 2027:** Ethernet.
 
-## Why bits need an envelope
+:::why{#why}
+- **The problem:** Fifty machines hang on one cable in an office. One of them wants to send a document to the printer. All that a cable can carry is a stream of 0s and 1s, and all fifty hear it.
+- **The obvious way:** Just send the bits of the document.
+- **Where it hurts:** Nobody knows for whom they are. The printer cannot tell a document from a question. It does not know who wants an answer. If noise flips one bit, nobody notices.
+- **The idea:** Wrap the data in an envelope that answers these questions, always in the same order and the same place.
+:::
 
-Imagine that you leave some things on the street and hope they reach Ravi. Nobody would know what to do with them. A parcel works because of what is written **around** the things.
+:::terms{#terms}
+- **Frame:** The data together with its envelope, sent in one go.
+- **Field:** A fixed place in the envelope that answers one question.
+- **Header and trailer:** The fields before the data and the ones behind it.
+- **MAC address:** The number of a network card, 6 bytes long. (MAC is short for medium access control.)
+- **LAN:** A network in one building, small enough that a frame can reach every machine.
+- **Ethernet:** The rules for this envelope on a cable. They were first used in 1973, to join the computers of one office.
+:::
+
+## What this chapter builds
+
+One shared cable grows into the network of a whole campus. Every step repairs what the step before could not do:
+
+1. **The envelope** (this lesson). Now a frame can find its receiver on one cable.
+2. **[The box in the middle](lesson:hubs-and-switches).** With many machines, one cable gets too crowded. A switch sends each frame only where it belongs.
+3. **[The spare cable](lesson:spanning-tree).** One broken cable must not stop the campus. But a second way makes frames run in circles, so the switches have to agree on a tree.
+
+## A parcel without a label
+
+You leave some things on the street and hope that they reach Ravi. Nobody would know what to do with them. A parcel works because of what is written **around** the things.
 
 :::machine{#fig-parcel spec="cn-05-real-parcel" depth="quick"}
 :::
 
-A cable has the same problem. Many machines hang on it, and all it carries is a stream of 0s and 1s. So whoever receives the bits asks four questions:
+## Build the envelope yourself
 
-- **Is this for me?**
-- **Who sent it**, so that I can answer?
-- **What is inside**, so that I know which program should have it?
-- **Did it arrive whole?**
+Start with the bare data. Each idea fails, and its failure gives the next field.
 
-The answers travel with the data, in a fixed order. Data plus answers is called a **frame**.
+1. **Only the data.** *Fails:* all fifty machines read it, and none knows whether it is meant.
+2. **Put the receiver's address in front.** Now all others can stop reading. *Fails:* the printer wants to answer, but whom?
+3. **Add the sender's address.** *Fails:* the card has the data, but which program should get it?
+4. **Add a type**, a number for “this is an IP packet” or “this is an ARP message”. *Fails:* noise has changed a bit, and the printer prints nonsense.
+5. **Add a [CRC](lesson:crc) at the end.** A frame that arrives damaged is thrown away.
 
-**Ethernet** is the set of rules for one such frame. It was born in 1973 to join the computers of one office, and the cable in your college lab still uses it.
+What stands there now **is** the Ethernet frame. Nothing in it is decoration: take one field away, and one of these failures comes back.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A parcel with five things on it: to, from, what is inside, the things themselves, and a seal. The carrier reads only the first line. The receiver reads the rest.
+:::
+
+:::world{#world}
+- **Your laptop:** Type `ipconfig /all` on Windows. The line “Physical Address” is the MAC address of your card.
+- **Wireshark:** This free program shows the frames of your own machine. The first line it unfolds is “Ethernet II”, with destination, source and type.
+- **Wi-Fi:** It has its own, longer envelope. But the addresses look the same, and so the two can work together in one LAN.
+- **Large frames:** Data centres often allow 9000 bytes of data in a frame, called jumbo frames. This is outside the standard, so every box on the way must allow it.
+:::
 
 ## The fields of a frame
 
-Each question gets its own place in the frame, called a **field**. Watch them being added one after the other.
+**Picture it:** the bits arrive one after another, without any spaces. The receiver can only count. So every field has a **fixed length**, and stands always in the same place: “the first 6 bytes are the destination” works, “the first word” would not.
+
+Only the data can have any length. That is why it stands between the fixed fields. Watch the frame grow:
 
 :::machine{#fig-fields spec="cn-05-fields" depth="quick"}
 :::
@@ -59,7 +98,7 @@ Before all this come 8 bytes that only wake the receiver, the **preamble**. They
 
 **Rule:** $\text{frame} = \text{data} + 18$ bytes: 14 in front, 4 behind.
 
-**Spot it:** “Ethernet frame”, “header and CRC”, “maximum frame size”.
+So whatever size the data has, the envelope costs the same 18 bytes. For 1500 bytes of data that is about one percent. For a tiny message it is more than the message itself.
 
 ::::example{#ex-fields level="easy" title="From packet to frame" depth="quick"}
 An IP packet of 400 bytes goes into an Ethernet frame. How long is the frame?
@@ -72,6 +111,8 @@ $6 + 6 + 2 + 4 = 18$
 $400 + 18 =$ **418 bytes**.
 :::
 ::::
+
+**Spot it:** “Ethernet frame”, “header and CRC”, “maximum frame size”.
 
 :::trick{#trick-18-38 title="18 in the frame, 38 on the wire" depth="quick"}
 Add 18 for the size of the frame. Add 38 for the time on the wire: 18, then 8 of preamble and 12 of gap.
@@ -132,10 +173,11 @@ At 100 bits in a µs: 123,040 µs, about **0.123 s**.
 
 ## Padding: why a frame may not be too short
 
-Sometimes there is very little to send. You press one key in a remote session, and 1 byte has to travel. Why not send a tiny frame?
+**Picture it:** you press one key in a remote session, and 1 byte has to travel. Why not send a tiny frame?
 
-Remember the [short word and the long sentence](lesson:csma-cd): a sender notices a collision only **while it is still sending**. A tiny frame would be over too early. So Ethernet demands
-at least 64 bytes, and fills short data up with zeros. This is **padding**.
+Remember [the short word and the long sentence](lesson:csma-cd): a sender notices a collision only **while it is still sending**. A tiny frame would be over too early, and its loss would go unnoticed.
+
+So Ethernet demands at least 64 bytes, and fills short data up with zeros. This is **padding**.
 
 :::machine{#fig-padding spec="cn-05-padding" depth="quick"}
 :::
@@ -145,7 +187,7 @@ at least 64 bytes, and fills short data up with zeros. This is **padding**.
 
 **Rule:** $\text{padding} = \max(0,\ 46 - \text{data})$.
 
-**Spot it:** “minimum frame size of 64 bytes”, “padding”, “small message over Ethernet”.
+Read it as: fill up what is missing to 46, and if nothing is missing, add nothing. At 46 bytes of data and above, padding is gone.
 
 ::::example{#ex-padding level="easy" title="A short message" depth="quick"}
 An ARP message has 28 bytes. How much padding does it get, and how long is the frame?
@@ -158,6 +200,8 @@ $46 - 28 = 18$ bytes of padding
 **18 bytes**, and a frame of $46 + 18 =$ **64 bytes**.
 :::
 ::::
+
+**Spot it:** “minimum frame size of 64 bytes”, “padding”, “small message over Ethernet”.
 
 :::trick{#trick-46 title="Below 46 everything is equal" depth="quick"}
 Compare the data with 46 first. Below it, stop computing: the frame has 64 bytes and takes the time of 84.
@@ -214,18 +258,19 @@ $64 - 18 = 46$ bytes of data field
 
 ## MAC addresses
 
-A name like “Asha's laptop” does not help a network card. It has to decide within a moment whether a frame is for it. So every card gets a **number**, already in the factory.
+**Picture it:** a new laptop is plugged into the cable. Nobody has told it a number, and it may use none that exists already. Who gives numbers to millions of cards, so that no two are equal?
 
-- It has **48 bits**, written as six bytes: `00:1a:2b:3c:4d:5e`.
-- It is called the **MAC address**, or hardware address, or Ethernet address.
-- No two cards should have the same one. How can thousands of makers agree on that? Each buys its own first half, and numbers its cards with the second.
+- Asking a central office for each card would be too slow.
+- So each **maker** gets its own first half, once. The second half it counts up by itself, in the factory.
+
+The result has **48 bits**, written as six bytes: `00:1a:2b:3c:4d:5e`. It is also called hardware address or Ethernet address.
 
 :::machine{#fig-address spec="cn-05-address" depth="quick"}
 :::
 
 **Rule:** look at the lowest bit of the **first byte**. 0 means one card, 1 means a group. All 48 bits 1 is **broadcast**: everybody.
 
-**Spot it:** “hardware address”, “unique”, “broadcast address”, “multicast”.
+Why the lowest bit? It is the first bit of the address on the wire. A card knows at once whether the frame could be for a group.
 
 ::::example{#ex-address level="medium" title="One or many?" depth="quick"}
 Who takes a frame that is sent to `01:00:5e:00:00:fb`?
@@ -238,6 +283,8 @@ $01 = 0000\,0001$. The lowest bit is 1, so it is a group.
 All cards that have **joined this group**. It is not a broadcast, because the bits are not all 1.
 :::
 ::::
+
+**Spot it:** “hardware address”, “unique”, “broadcast address”, “multicast”.
 
 :::trick{#trick-second-digit title="Odd second digit: a group" depth="quick"}
 Look only at the second hex digit. Odd (1, 3, 5, 7, 9, b, d, f) means a group, even means one card.
@@ -296,16 +343,21 @@ Only the **IP address**. That is why routers use it: a MAC address says **who**,
 
 ## How many frames fit in a second?
 
-You buy a box that must handle a 100 Mbps cable. How many frames a second can come at worst? The box has to decide something for **every** frame, so small frames are the hard case.
+**Picture it:** you build a box that must handle a 100 Mbps cable. For **every** frame it has to decide where it goes, no matter how short it is.
 
-Think of cars that pass a gate. What counts is not only the length of a car, but also the distance to the next one. Ethernet has such a distance: 12 byte times of silence, the **gap**.
+So many small frames are harder than a few large ones. How many can come in one second, at worst?
+
+Think of cars that pass a gate. It is not only the length of a car that counts, but also the distance to the next one. On the cable:
+
+- 8 bytes wake the receiver before each frame,
+- 12 byte times of silence follow it, the **gap**.
 
 :::machine{#fig-rate spec="cn-05-rate" depth="quick"}
 :::
 
 **Rule:** $\text{frames per second} = \frac{R}{8 \, (8 + \text{frame} + 12)}$.
 
-**Spot it:** “wire speed”, “inter-packet gap”, “packets per second”.
+Below the line stand all the bits that take time, not only those of the frame. Twice the rate gives twice as many frames. Larger frames give fewer.
 
 ::::example{#ex-rate level="gate" title="The worst case at 100 Mbps" depth="quick"}
 How many of the smallest frames can arrive in one second at 100 Mbps?
@@ -322,6 +374,8 @@ $\frac{672}{100} = 6.72$ µs for each frame
 $\frac{10^6}{6.72} \approx$ **148,809 frames a second**.
 :::
 ::::
+
+**Spot it:** “wire speed”, “inter-packet gap”, “packets per second”.
 
 :::trick{#trick-share-time title="Share the time of one frame" depth="quick"}
 Take the time of one smallest frame on one cable. Divide it by the number of cables that deliver at the same time.
@@ -379,6 +433,17 @@ $\frac{0.672}{8}$
 :::
 :::practice{id="nx-cn-05-01-q05" view="row" title="Many small messages" depth="quick"}
 :::
+
+## The whole picture
+
+You press a key in a remote session. One byte sets out:
+
+- TCP and IP add 40 bytes, because they have questions of their own. Now it is a packet of 41 bytes.
+- Ethernet puts the **addresses** and the **type** in front, 5 bytes of **padding** and the **CRC** behind.
+- On the wire, 8 bytes wake the receiver, then the frame follows, then a **gap**.
+- The receiving card compares the address, checks the CRC, looks at the type, and hands the packet to IP.
+
+84 byte times for one key. At 100 Mbps this is over in 6.72 µs.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - A frame answers four questions: for whom, from whom, what is inside, arrived whole?
