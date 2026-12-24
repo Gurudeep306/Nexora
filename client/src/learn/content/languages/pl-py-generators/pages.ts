@@ -174,7 +174,7 @@ const once: Page = {
       t: 'use',
       good: [
         ['Adding up, counting, searching', '`any` and `all` even stop at the first clear answer.'],
-        ['Joining a file line by line', '`sum(len(line) for line in f)` never holds the whole file.'],
+        ['Measuring a file line by line', '`sum(len(line) for line in f)` never holds the whole file.'],
         ['Inside Python itself', '`zip`, `map` and `enumerate` give their values once too.'],
       ],
       avoid: [

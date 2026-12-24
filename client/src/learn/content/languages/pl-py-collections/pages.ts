@@ -300,7 +300,7 @@ const counter: Page = {
       t: 'recap',
       mistakes: [
         ['Expecting `need - have` to show what is too much.', 'Counts of 0 and below are missing from the result.', '`need.subtract(have)` keeps them, with a minus.'],
-        ['Writing `del c["z"]` to set a count to 0, then checking with `in`.', 'The key is gone, though `c["z"]` still answers 0.', '`in` asks for the key. Ask `c["z"] > 0` if you mean the count.'],
+        ['Setting a count to 0 and expecting the key to be gone.', 'After `c["z"] = 0`, `"z" in c` is still True.', '`del c["z"]` takes the key out.'],
       ],
       points: [
         '`Counter(items)` counts in one go.',

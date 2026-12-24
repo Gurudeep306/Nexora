@@ -32,7 +32,7 @@ const loop: Page = {
       title: 'How to write one, and why',
       steps: [
         ['Write `async def` for each job that waits.', 'Only in there may `await` stand.'],
-        ['Put `await` in front of everything that takes time.', 'Here the others get their turn.'],
+        ['Put `await` in front of everything that waits, if it is made for async.', 'Here the others get their turn.'],
         ['Start several together with `asyncio.gather`.', 'One after the other would save nothing.'],
         ['Begin with `asyncio.run(main())`, once.', 'It starts the loop and ends it.'],
       ],
@@ -360,14 +360,14 @@ const gil: Page = {
     {
       t: 'start',
       title: 'Waiting or working?',
-      scene: 'A second cook helps if there is much to chop. But if there is only one knife, they take turns, and nothing gets faster.',
+      scene: 'A second worker helps if there is much to do. But if the only machine needs a key, and there is one key, they take turns.',
       before: 'You start eight threads for a long calculation and expect it to be eight times as fast.',
       trouble: 'It takes just as long as before, because only one of them calculates at any moment.',
-      idea: 'In the usual Python there is one knife, the **GIL**: only one thread calculates at a time. While **waiting**, a thread puts it down.',
+      idea: 'In the usual Python there is one key, the **GIL**: only one thread calculates at a time. While **waiting**, a thread gives it away.',
       like: [
-        ['people', 'Two cooks in one kitchen', 'two **threads**'],
-        ['scissors', 'The one knife', 'the **GIL**'],
-        ['house', 'A second kitchen with its own knife', 'a second **process**'],
+        ['people', 'Two workers in one workshop', 'two **threads**'],
+        ['key', 'The one key', 'the **GIL**'],
+        ['house', 'A second workshop with its own key', 'a second **process**'],
       ],
       terms: [
         ['GIL', 'Global interpreter lock: the key a thread needs to run Python code.'],
@@ -382,8 +382,8 @@ const gil: Page = {
       title: 'How to choose, and why',
       steps: [
         ['Measure: does the program wait or calculate?', 'That decides everything else.'],
-        ['It waits: asyncio, or threads.', 'While waiting, nobody needs the knife.'],
-        ['It calculates: processes, one per core.', 'Each has a knife of its own.'],
+        ['It waits: asyncio, or threads.', 'While waiting, nobody needs the key.'],
+        ['It calculates: processes, one per core.', 'Each has a key of its own.'],
         ['Give each process a few large pieces of work.', 'Sending data to it costs time.'],
       ],
     },
@@ -422,7 +422,7 @@ const gil: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Starting processes without `if __name__ == "__main__":`.', 'On Windows and Mac, a `RuntimeError`.', 'Each process reads the file again, so the start must stand below that line.'],
+        ['Starting processes without `if __name__ == "__main__":`.', 'A `RuntimeError` on Windows and Mac, and since Python 3.14 on Linux too.', 'Each process reads the file again, so the start must stand below that line.'],
         ['Giving a lambda to a pool of processes.', 'An error: it can’t be pickled.', 'Use a function written with `def` at the top of the file.'],
       ],
       points: [
@@ -461,7 +461,7 @@ if __name__ == "__main__":
         print(sum(pool.map(squares, parts(10_000_000, 8))))
 \`\`\`
 
-Each process has its own Python and its own memory. What goes in and out is packed and sent (pickle), so give them few large pieces, not many small ones. The \`if __name__\` line is needed, because on Windows and Mac each process reads the file again.
+Each process has its own Python and its own memory. What goes in and out is packed and sent (pickle), so give them few large pieces, not many small ones. The \`if __name__\` line is needed, because each process reads the file again (on Linux since Python 3.14).
 
 The GIL keeps the counts of *How objects live* right. Since Python 3.13 there is a second build **without** it, "free-threaded" Python. There, threads can calculate side by side. NumPy lets go of the key during its own long calculations.
 
