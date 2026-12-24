@@ -841,5 +841,161 @@
    "ex-ftp-wall"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A session sends 60 pages with a checkpoint after every 8 pages. The connection breaks for the first time after page 21. The session goes on from the last checkpoint and breaks a second time when page 46 has been sent. Again it goes on from the last checkpoint and finishes. How many pages are sent in all, repeated pages included?",
+  "answer": 71,
+  "solution": [
+   "First break: 21 mod 8 = 5 pages again.",
+   "Second break: 46 mod 8 = 6 pages again.",
+   "60 + 5 + 6 = **71**."
+  ],
+  "concept": "Each break costs the remainder after the last checkpoint.",
+  "common_wrong": [
+   {
+    "answer": 127,
+    "why": "This starts from page 1 after each break: 60 + 21 + 46."
+   },
+   {
+    "answer": 66,
+    "why": "The first break was forgotten."
+   }
+  ],
+  "blocks": [
+   "fig-resume",
+   "trick-mod"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A little-endian machine stores the 32-bit number 1027. Its four bytes are sent in the order of the memory, lowest address first. A receiver takes the first two bytes as a 16-bit number in network byte order. Which value does it get?",
+  "answer": 772,
+  "solution": [
+   "1027 = 4 · 256 + 3, stored as 3, 4, 0, 0.",
+   "The receiver reads 3 · 256 + 4 = **772**."
+  ],
+  "concept": "Little endian: smallest part first. Network order: biggest part first.",
+  "common_wrong": [
+   {
+    "answer": 1027,
+    "why": "This would need both sides to use the same order."
+   },
+   {
+    "answer": 0,
+    "why": "These are the last two bytes, not the first two."
+   }
+  ],
+  "blocks": [
+   "fig-order",
+   "ex-form-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A text has 20 English letters, 6 letters like é (numbers from 192 to 255) and 5 characters of the Tamil script (numbers from 2944 to 3071). How many bytes does it take in UTF-8?",
+  "answer": 47,
+  "solution": [
+   "English: 20 · 1 = 20.",
+   "Up to 255: 8 bits, so 2 bytes each: 12.",
+   "Up to 3071: 12 bits, so 3 bytes each: 15.",
+   "20 + 12 + 15 = **47**."
+  ],
+  "concept": "1, 2, 3, 4 bytes for up to 7, 11, 16, 21 bits.",
+  "common_wrong": [
+   {
+    "answer": 31,
+    "why": "This counts characters, not bytes."
+   },
+   {
+    "answer": 41,
+    "why": "Numbers from 128 to 255 do not fit into the 7 free bits of one byte."
+   }
+  ],
+  "blocks": [
+   "fig-utf8",
+   "trick-free"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program compresses files to 25% of their size before it sends them. Sending begins when compressing has ended. The link has 30 Mbps. Above which compressing speed, in Mbit of input per second, does compressing save time?",
+  "answer": 40,
+  "solution": [
+   "Compressing costs L/C and saves 0.75 · L/30.",
+   "L/C < 0.75 · L/30, so C > 30/0.75 = **40**."
+  ],
+  "concept": "Packing pays when C > R/(1 − r).",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "This divides by 0.25, the share that is left. The share that is saved is 0.75."
+   },
+   {
+    "answer": 30,
+    "why": "Keeping up with the link is enough only when both run at the same time."
+   }
+  ],
+  "blocks": [
+   "trick-worth",
+   "ex-pack-worth"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-11-05-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match the jobs with the layers of the OSI model: (P) synchronisation points in a long transfer, (Q) encryption, (R) translation between character codes, (S) deciding whose turn it is to send.",
+  "options": [
+   {
+    "l": "A",
+    "t": "Session: P, Q, S. Presentation: R"
+   },
+   {
+    "l": "B",
+    "t": "Session: S. Presentation: P, Q, R"
+   },
+   {
+    "l": "C",
+    "t": "Session: P, S. Presentation: Q, R"
+   },
+   {
+    "l": "D",
+    "t": "Session: Q, R. Presentation: P, S"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "P and S order the talk: session.",
+   "Q and R change the form of the data: presentation."
+  ],
+  "concept": "Talk: session. Form: presentation.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Encryption changes the form of the data; it does not order the talk."
+   },
+   {
+    "answer": "D",
+    "why": "These are the two layers exchanged."
+   }
+  ],
+  "blocks": [
+   "trick-form-talk",
+   "fig-homes"
+  ],
+  "source": "nexora"
  }
 ]

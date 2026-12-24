@@ -131,6 +131,33 @@ fig("ex-login-count", "talk", "A manager asks a router", talks=[{"name": "SNMP",
     say("router", "Trap: link down", "Without being asked", "For something urgent the router speaks first. This goes to port 162.", to="manager")]}])
 fig("ex-login-time", "clock", "Our clock is 50 ms behind", "Make the two ways different.", ahead=50, there=8, back=8, think=4)
 
+# Session and presentation
+fig("session-resume", "resume", "The line breaks at page 8", "Take the checkpoints away, or set them closer.", pages=10, broke=8, every=3)
+fig("ex-resume-turn", "talk", "Whose turn is it?", talks=[{"name": "Token", "actors": ["Asha", "Ben"], "begin": ["One may speak at a time", "Both work on the same document. If both write at once, one change is lost. So there is one token, and only its owner may write."], "lines": [
+    say("Asha", "change 1", "Asha has the token", "She may write.", to="Ben"),
+    say("Ben", "token?", "Ben asks for it", "He may ask at any time, but not write.", to="Asha"),
+    say("Asha", "token", "She passes it on", "Now she must wait herself.", to="Ben"),
+    say("Ben", "change 2", "Ben writes", "The two changes came one after the other, on both machines in the same order.", to="Asha", result="half duplex dialogue")]}])
+fig("ex-resume-cost", "resume", "Checkpoints closer together", pages=10, broke=9, every=4)
+fig("present-order", "order", "The number 1 arrives as 16777216", "Switch to network order.", tries=["1", "258", "5001"])
+fig("ex-form-order", "order", "258 from laptop to server", tries=["258"])
+fig("present-utf8", "utf8", "One character, one to four bytes", "Type any character, in any script.", tries=["A", "é", "अ", "😀"])
+fig("ex-form-rupee", "utf8", "The rupee sign", tries=["₹"])
+fig("present-pack", "pack", "Pack, then lock", "Change the order and compare the lengths.", tries=["AAAAAABBBB", "CCCCCCCCDDDD"])
+fig("ex-pack-short", "pack", "Nothing to pack", tries=["NETWORK"])
+fig("ex-pack-again", "pack", "Packed, locked, and no pattern left", tries=["AAAABBBBCCCC"])
+home = lambda name, column, *rows: {"name": name, "column": column, "rows": [list(r) for r in rows]}
+S7 = home("Session", "Today", ("remember a visitor", "cookies", "HTTP forgets each request, so the browser carries a number that names the session."), ("go on after a break", "HTTP Range", "The program asks for the bytes from 4 000 000 on. The checkpoint is the length of what it has."),
+    ("call a far function", "RPC", "A library sends the call and waits for the answer, as if the function were here."), ("open and close", "sockets, TLS", "The program opens a connection. TLS can take up an earlier session again without a full handshake."))
+P6 = home("Presentation", "Today", ("name the kind", "MIME type", "Content-Type: text/html; charset=utf-8. Used in mail and in HTTP."), ("one form for data", "JSON, XML", "Text that both programs can read, whatever their machines look like inside."),
+    ("order of bytes", "htons, htonl", "The program calls them before it fills in a header."), ("compress", "gzip", "The browser says Accept-Encoding: gzip and the server answers packed."), ("encrypt", "TLS", "Between the program and TCP: where these two layers would be."))
+fig("present-homes", "homes", "Where did the two layers go?", "Look at the other layer too.", sets=[S7, P6])
+fig("ex-homes-tls", "homes", "One secure page, five jobs", sets=[home("https page", "Done by", ("find the server", "DNS", "A name becomes an address."), ("reliable bytes", "TCP", "The transport layer."), ("encrypt", "TLS", "A presentation job, in a library above TCP."), ("resume the key", "TLS", "A session job: a second visit needs no full handshake."), ("name the kind", "HTTP", "A presentation job, in a line of the header."))])
+
+fig("ex-homes-range", "read", "Only the rest, please", talks=[
+    {"name": "Request", "from": "The browser", "lines": [["GET /film.mp4 HTTP/1.1", "The same file again", "The first connection broke after 4 MB."], HOST, ["Range: bytes=4000000-", "From here on", "Bytes are counted from 0, so 4 000 000 is the first one that is missing."], EMPTY]},
+    {"name": "Answer", "from": "The server", "lines": [["HTTP/1.1 206 Partial", "Only a part", "206 instead of 200: this is not the whole file."], ["Content-Length: 6000000", "What is still to come", "10 MB minus the 4 MB that are there already."], END]}])
+
 
 def text(v):
     return json.dumps(v, ensure_ascii=False, indent=1) + "\n"
