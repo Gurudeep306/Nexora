@@ -7,8 +7,34 @@ const satisfyPage: Page = {
   title: 'A list of methods',
   summary: 'Who has the methods fits. Nobody has to say so.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why code should not ask for a name',
+      scene: 'A tiler wants to know how much floor there is. Square, long or round room: he needs only the area of each, and adds them up.',
+      before: 'Without this idea, you keep one list for squares, one for rectangles, and a loop for each.',
+      trouble: 'A new shape means a new list and a new loop, in every place that adds up.',
+      idea: 'Say what you need: **something with an area**. Whoever has it may come in, and nobody has to register.',
+      like: [
+        ['plug', 'The shape of a socket', 'the **interface**'],
+        ['bulb', 'Every lamp whose plug fits', 'a **type** with these methods'],
+        ['tick', 'It fits, so it works', 'Go **checks** it'],
+      ],
+      terms: [
+        ['Interface', 'A type that lists methods. Every type that has them all fits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-satisfy', caption: 'Then put circle{2} in. What is different?' },
     { t: 'syntax', id: 'interface', title: 'An interface, and a type that fits' },
+    {
+      t: 'recipe',
+      title: 'How to use one',
+      steps: [
+        ['Ask what your code really calls. Here: only area.', 'The shorter the list, the more types fit.'],
+        ['Write it: `type shape interface { area() int }`.', 'It has names, but no code.'],
+        ['Give your types this method.', 'That is all. Go sees by itself that they fit.'],
+        ['Take a shape as a parameter, or keep a slice of them.', 'One loop for all, also for types that come later.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'write',
@@ -21,7 +47,40 @@ const satisfyPage: Page = {
         why: 'Fprint writes to anything that has Write. Your own type is as good as a file.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A counter that you can print to, step by step',
+      goal: 'See why Fprint takes our own type.',
+      lab: 'write',
+      rows: [
+        { do: 'Fprint wants a Writer: anything with a method Write. *counter has one.', now: { c: '0' } },
+        { do: 'Fprint hands over the bytes of hello. Write adds 5.', now: { c: '5' } },
+        { do: 'Then the bytes of go: 2 more.', now: { c: '7' } },
+        { do: 'Print the number.', now: { c: '7' }, out: '7' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Files, buffers, the network', 'All fit `io.Writer`, so one function writes to any of them.'],
+        ['Tests', 'A small stand-in takes the place of a real mail server.'],
+      ],
+      avoid: ['You have only one type. Write the interface when the second one comes.'],
+    },
     { t: 'breakit', id: 'star', title: 'Let the dog speak', say: 'It should print wuff.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['A long list of methods “to be safe”.', 'Hardly any type fits.', 'Ask only for what you call.'],
+        ['A pointer method, and the plain value handed over.', '“does not implement”: the method belongs to the pointer.', 'Hand over `&x`.'],
+      ],
+      points: [
+        'An interface is a list of methods.',
+        'Who has them all, fits. Nobody says so.',
+        'Small interfaces fit more types.',
+        'Methods with a star belong to the pointer.',
+      ],
+    },
     {
       t: 'make',
       id: 'areas',
@@ -63,8 +122,34 @@ const insidePage: Page = {
   title: 'Type and value',
   summary: 'The type inside decides which method runs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why one call can do different things',
+      scene: 'A shop has two kinds of vouchers: 5 rupees off, or 10 percent off. At the till, each is simply taken off the price, one after the other.',
+      before: 'Without this idea, the till asks at each voucher: which kind are you? Then it does the sum for that kind.',
+      trouble: 'A third kind means that this question must be changed in every place.',
+      idea: 'The till only says “**apply**”. The kind **inside** knows what that means.',
+      like: [
+        ['ticket', 'A voucher', 'a value of type **discount**'],
+        ['tag', 'Its kind', 'the **type** inside'],
+        ['calculator', 'How it is worked out', 'the **method** of that type'],
+      ],
+      terms: [
+        ['Dynamic type', 'The real type of what is inside an interface value right now.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-inside', caption: 'Change the radius. Which of the two rows changes?' },
     { t: 'syntax', id: 'values', title: 'One slice, many types' },
+    {
+      t: 'recipe',
+      title: 'How it works',
+      steps: [
+        ['Put different types into one slice: `[]discount{…}`.', 'They all fit the interface.'],
+        ['Go through it, and call the method.', 'The line is the same for all.'],
+        ['Go looks at the type inside.', 'It decides which method runs, while the program runs.'],
+        ['Add a new type when you need one.', 'The loop stays as it is.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'copied',
@@ -77,7 +162,40 @@ const insidePage: Page = {
         why: 'The assignment copied the square into s. Later changes to q do not reach it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A copy inside, step by step',
+      goal: 'See why the 10 does not count.',
+      lab: 'copied',
+      rows: [
+        { do: 'q has a side of 3.', now: { 'q.side': '3' } },
+        { do: 's = q puts a copy of q into the interface value.', now: { 'q.side': '3', 'in s': '3' } },
+        { do: 'Now q is changed. The copy in s is not.', now: { 'q.side': '10', 'in s': '3' } },
+        { do: 's.area() works with its copy: 3 times 3.', now: { 'q.side': '10', 'in s': '3' }, out: '9' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists of mixed things', 'Shapes, vouchers, or the players in a game.'],
+        ['Choosing at the start', 'Print to the screen or to a file, and the rest of the program never asks.'],
+      ],
+      avoid: ['The kinds are fixed and few, and new questions come often. Then a switch in one place is easier to read.'],
+    },
     { t: 'breakit', id: 'field', title: 'How long is the side?', say: 'It should print 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking for a field through the interface.', 'Go refuses: only methods are promised.', 'Add a method, or ask for the real type.'],
+        ['Changing the original afterwards.', 'The interface value keeps the old one.', 'Put the address in: `s = &q`.'],
+      ],
+      points: [
+        'Inside there are two things: type and value.',
+        'The type decides which method runs.',
+        'A value is copied when it goes in.',
+        'New types need no change in the loop.',
+      ],
+    },
     { t: 'arrange', id: 'largest', title: 'The largest shape', goal: 'Find the largest area among different shapes. Print 12.' },
     {
       t: 'make',
@@ -120,8 +238,35 @@ const errorsPage: Page = {
   title: 'Your own errors',
   summary: 'An error is any value with a method Error().',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why “it failed” is not enough',
+      scene: 'You want to vote and are sent home. “Not possible” helps nobody. “Come back in three years” tells you what to do.',
+      before: 'Without your own errors, each function returns only a text.',
+      trouble: 'A person can read it. But the program can’t take the number out of it to calculate with.',
+      idea: 'An error is **any value with a method Error()**. So it can carry what the caller needs.',
+      like: [
+        ['message', 'What people read', '`Error() string`'],
+        ['number', 'The three years', 'a **field**'],
+        ['tick', 'All is well', '**nil**'],
+      ],
+      terms: [
+        ['error', 'An interface with one method: `Error() string`.'],
+        ['Wrap', 'To put one error into another, which adds where it happened.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-errors', caption: 'Ask for 3 eggs, then for 4.' },
     { t: 'syntax', id: 'error', title: 'An error that knows more than a text' },
+    {
+      t: 'recipe',
+      title: 'How to make your own',
+      steps: [
+        ['Will a text do? `errors.New("empty")`.', 'Most errors need no more.'],
+        ['Data for the caller? A type with fields.', 'They can be read, not only printed.'],
+        ['Give it `func (e tooYoung) Error() string`.', 'Now it is an error, for everyone.'],
+        ['Compare with `errors.Is`, get your type with `errors.As`.', 'Both also look inside wrapped errors.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'same-text',
@@ -134,7 +279,40 @@ const errorsPage: Page = {
         why: 'Each call of New makes a new error. So make it once, give it a name, and compare with the name.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same text twice, step by step',
+      goal: 'See what makes two errors equal.',
+      lab: 'same-text',
+      rows: [
+        { do: 'a is a new error with a text.', now: { a: 'no egg' } },
+        { do: 'b is another new one with the same text.', now: { a: 'no egg', b: 'no egg' } },
+        { do: '== asks whether it is the same error. It is not: New makes its own each time.', now: { a: 'no egg', b: 'no egg' }, out: 'false' },
+        { do: 'The texts are equal.', now: { a: 'no egg', b: 'no egg' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Shops and forms', '“Only 3 left” can offer the customer 3.'],
+        ['Files', '`errors.Is(err, os.ErrNotExist)` tells a missing file from other trouble.'],
+      ],
+      avoid: ['Mistakes in the program itself, such as a wrong place in a slice. There, Go stops the program by itself.'],
+    },
     { t: 'breakit', id: 'wrapped', title: 'Is the box empty?', say: 'It should print: buy more.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Comparing texts of errors.', 'It breaks when someone corrects the text.', '`errors.Is` or `errors.As`'],
+        ['Wrapping with `%v`.', 'errors.Is no longer finds the inner one.', '`fmt.Errorf("…: %w", err)`'],
+      ],
+      points: [
+        'An error is a value like any other.',
+        'nil means that all is well.',
+        'Fields carry what the caller needs.',
+        'Is asks which error, As gives you its type.',
+      ],
+    },
     { t: 'arrange', id: 'own', title: 'Make it an error', goal: 'Give `tooLong` what it needs to be an error. Print `3 letters too long`.' },
     {
       t: 'make',
@@ -178,8 +356,35 @@ const switchPage: Page = {
   title: 'Back to the real type',
   summary: 'any takes everything. A type switch sorts it out.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you sometimes must look inside',
+      scene: 'The post brings letters, parcels and newspapers in one sack. Someone takes out each piece, sees what it is, and puts it on the right pile.',
+      before: 'Without a way to look inside, you hold “something” and can do nothing with it.',
+      trouble: 'You can’t add it, measure it or walk through it. Go does not know what it is.',
+      idea: '**Ask for the type** and, in the same step, get the value with that type.',
+      like: [
+        ['parcel', '“Something”', 'a value of type **any**'],
+        ['eye', 'Looking what it is', '`switch x := v.(type)`'],
+        ['boxes', 'The piles', 'the **cases**'],
+      ],
+      terms: [
+        ['any', 'The interface without methods. So every value fits.'],
+        ['Type switch', 'A switch that asks for the type inside, not for the value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-switch', caption: 'Try 2.5, "" and false.' },
     { t: 'syntax', id: 'switch', title: 'Ask for the type' },
+    {
+      t: 'recipe',
+      title: 'How to sort it out',
+      steps: [
+        ['Only one type is of interest: `s, ok := v.(string)`.', 'ok says whether there is a string inside.'],
+        ['Several types: `switch x := v.(type)`.', 'In each case, x has that type already.'],
+        ['Write a default.', 'One day a type comes that you did not think of.'],
+        ['From JSON, expect float64, string, bool, []any and map[string]any.', 'These are what json puts into an any.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'comma-ok',
@@ -192,7 +397,39 @@ const switchPage: Page = {
         why: 'With ok, a wrong guess gives the zero value and false.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two questions, step by step',
+      goal: 'Ask the same value for two types.',
+      lab: 'comma-ok',
+      rows: [
+        { do: 'v is an any, with the int 7 inside.', now: { v: '7' } },
+        { do: 'Is there a string inside? No: s gets its zero value, and ok is false.', now: { s: '""', ok: 'false' }, out: '"" false' },
+        { do: 'Is there an int inside? Yes, and n is an int.', now: { n: '7', ok: 'true' }, out: '7 true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['JSON whose form you don’t know', 'You look at each value and decide.'],
+        ['Printing', '`fmt.Println` takes any values and looks what they are.'],
+      ],
+      avoid: ['All the types could have a method for the work. Then an interface with that method is better.'],
+    },
     { t: 'breakit', id: 'sure', title: 'Double it', say: 'It should print 14.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out ok, and guessing the type.', 'A panic if you are wrong.', '`s, ok := v.(string)`'],
+        ['Asking for int in JSON data.', 'Never found: json makes float64 of numbers.', '`case float64:`'],
+      ],
+      points: [
+        'any holds everything and can do nothing.',
+        'With ok, a wrong guess is harmless.',
+        'In a case, x has the type of that case.',
+        'It asks for the exact type. Nothing is converted.',
+      ],
+    },
     {
       t: 'make',
       id: 'kinds',
@@ -234,8 +471,34 @@ const nilPage: Page = {
   title: 'The nil that is not nil',
   summary: 'A type alone is enough to make it “something”.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why an empty box is not nothing',
+      scene: 'A list of complaints lies on the desk. It has a title, but no lines. The boss sees paper and thinks: there is a complaint!',
+      before: 'Without knowing this, a function returns its own error type and says nil when all is well.',
+      trouble: 'The caller asks `err != nil` and gets yes. The good case is treated as a failure.',
+      idea: 'An interface value is nil only if **both** are missing: the type and the value.',
+      like: [
+        ['page', 'Paper with a title, no lines', 'type set, value **nil**'],
+        ['cross', 'No paper at all', '**nil**'],
+        ['eye', '“Is there a paper?”', '`err != nil`'],
+      ],
+      terms: [
+        ['Typed nil', 'A nil pointer inside an interface. The type is there, so the interface is not nil.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-nil', caption: 'Compare 4 with −2. Which half of err differs?' },
     { t: 'syntax', id: 'nil', title: 'Return nil itself' },
+    {
+      t: 'recipe',
+      title: 'How to stay safe',
+      steps: [
+        ['Return the type `error`, not `*oops`.', 'Then nil means: no type and no value.'],
+        ['Return a real error at once in the bad case.', 'You need no variable that is filled later.'],
+        ['At the end, write the word: `return nil`.', 'Not a pointer that happens to be nil.'],
+        ['Collecting several? Ask at the end if there are any.', 'Return the error only then.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'one-one',
@@ -248,7 +511,39 @@ const nilPage: Page = {
         why: 'Equal means: the same type and the same value.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two ones, step by step',
+      goal: 'See that the type counts in ==.',
+      lab: 'one-one',
+      rows: [
+        { do: 'a holds an int, b holds a float64. Both show 1.', now: { a: 'int, 1', b: 'float64, 1' } },
+        { do: '== on two interface values compares the types first. They differ.', now: { a: 'int, 1', b: 'float64, 1' }, out: 'false' },
+        { do: 'Print the types.', now: { a: 'int, 1', b: 'float64, 1' }, out: 'int float64' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every function that can fail', 'The rule “return error, and nil at the end” avoids this trap.'],
+        ['Comparing values in an any', '1 and 1.0 are not equal there.'],
+      ],
+      avoid: ['You only use the pointer itself and never put it into an interface. Then nil is simply nil.'],
+    },
     { t: 'breakit', id: 'always-failed', title: 'A good number', say: 'The number is 4. It should print ok.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['`var e *oops` at the top and `return e` at the end.', 'The caller always sees an error.', '`return nil`'],
+        ['Printing err to find out.', 'It may show `<nil>`, although it is not nil.', 'Print it with `%T`.'],
+      ],
+      points: [
+        'Type and value: both must be missing.',
+        'A nil pointer with a type is something.',
+        'Return `error`, and the word nil.',
+        '== compares type and value.',
+      ],
+    },
     {
       t: 'make',
       id: 'long-words',

@@ -7,8 +7,37 @@ const windowPage: Page = {
   title: 'A window on an array',
   summary: 'A slice looks at items. It does not hold them.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why slices exist',
+      scene: 'You have the rain of five days on one strip of paper. A friend wants to see any three days in a row.',
+      before: 'Without slices, you copy the three numbers onto a new strip each time.',
+      trouble: 'For every group you copy again. With a million numbers, copying takes longer than the work itself.',
+      idea: 'Leave the strip as it is. Lay a **frame** on it that shows where to start and how many to see.',
+      like: [
+        ['list', 'The strip of paper', 'the **array**'],
+        ['square', 'The frame on it', 'the **slice**'],
+        ['swap', 'Moving the frame', 'a new cut, `a[1:3]`'],
+      ],
+      but: 'A frame only shows. Through a slice you can also **change** the numbers.',
+      terms: [
+        ['Array', 'A row of items of one type. Its length never changes.'],
+        ['Slice', 'A view of part of an array: where it starts, and how many items it sees.'],
+        ['len, cap', 'How many items the slice sees, and how many there are from its start to the end of the array.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sl-window', caption: 'Move the start and watch cap. Then let s end at 5.' },
     { t: 'syntax', id: 'cut', title: 'Three ways to cut' },
+    {
+      t: 'recipe',
+      title: 'How to cut a slice',
+      steps: [
+        ['Write the first place you want: `a[1:`.', 'Places are counted from 0, so 1 is the second item.'],
+        ['Write the place where you stop: `a[1:3]`.', 'The end is not included. So 3 minus 1 is the length, 2.'],
+        ['Count from 0 again inside the slice.', '`s[0]` is the first item that s sees, not the first of a.'],
+        ['Leave out an end to go all the way.', '`a[2:]` and `a[:2]` meet without a gap and without an overlap.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'reslice',
@@ -21,7 +50,40 @@ const windowPage: Page = {
         why: 'A slice can be cut longer, up to its cap. The 40 and the 50 were there all the time.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The longer look, step by step',
+      goal: 'See how a slice of two items can show four.',
+      lab: 'reslice',
+      rows: [
+        { do: 'Make the array 10, 20, 30, 40, 50.', now: { a: '[10 20 30 40 50]' } },
+        { do: 'Cut from place 1 up to 3. s sees 20 and 30.', now: { s: '[20 30]' } },
+        { do: 'Print len and cap: two seen, and four places to the end of the array.', now: { s: '[20 30]' }, out: '2 4' },
+        { do: 'Cut s again, up to 4. Its cap allows that, so 40 and 50 come into view.', now: { s: '[20 30]' }, out: '[20 30 40 50]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading a file in pieces', 'A buffer is filled, and `buf[:n]` is the part that was really read.'],
+        ['Halving a sorted row', 'Binary search goes on with one half, and copies nothing.'],
+      ],
+      avoid: ['You keep three items of a very large array for a long time. Then copy them, or the whole array stays.'],
+    },
     { t: 'breakit', id: 'own-count', title: 'Where the slice begins', say: 's begins at 30. It should print 30.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Counting the end in.', 'One item fewer than you expected.', 'The length of `a[i:j]` is `j-i`.'],
+        ['Thinking a cut makes a copy.', 'A change in s also shows in a.', 'Use `slices.Clone` when you need your own.'],
+      ],
+      points: [
+        'A slice is a start, a len and a cap. The items lie in the array.',
+        '`a[i:j]` begins at i and stops before j.',
+        'Several slices can look at the same item.',
+        'You can cut longer, up to cap, but never beyond.',
+      ],
+    },
     { t: 'arrange', id: 'halves', title: 'Second half first', goal: 'Cut 1 2 3 4 5 in two. Print the second half, `[3 4 5]`, then the first.' },
     {
       t: 'make',
@@ -63,8 +125,36 @@ const sharePage: Page = {
   title: 'Two slices, one array',
   summary: 'append may write over someone else’s items.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why append can surprise you',
+      scene: 'Two people take notes in one notebook. Each believes that the next empty line is theirs, and one writes over the other.',
+      before: 'Without care, you add to a part of a list as if nobody else used the rest.',
+      trouble: 'It works in small tests. One day a number is wrong, far away from the line that changed it.',
+      idea: 'If there is room behind your part, append writes **into the shared array**. For a place of your own, copy first.',
+      like: [
+        ['book', 'One notebook for two', 'the shared **array**'],
+        ['pencil', 'Writing on the next line', '**append**'],
+        ['copy', 'A notebook of your own', '`slices.Clone`'],
+      ],
+      but: 'In a notebook you see that a line is taken. append does not look.',
+      terms: [
+        ['append', 'Adds items at the end and gives back the slice, which may lie in a new array.'],
+        ['Clone', 'A copy of the slice with its own array.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sl-append', caption: 'Then let s see all 4. That changes everything.' },
     { t: 'syntax', id: 'own', title: 'Getting an array of your own' },
+    {
+      t: 'recipe',
+      title: 'How to add without harm',
+      steps: [
+        ['Ask who else looks at this array.', 'Only then can anything be written over.'],
+        ['Nobody else? Write `s = append(s, x)`.', 'It uses the free room, which is fast.'],
+        ['Somebody else? Clone the part first, then append.', 'The copy has its own array, so the other one is safe.'],
+        ['Always keep what append gives back.', 'The slice may have moved, and only the result knows where to.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'full',
@@ -77,7 +167,41 @@ const sharePage: Page = {
         why: 'There was no room, so x moved to a new array. Its 9 never reaches a.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A full array, step by step',
+      goal: 'See why the 9 never reaches a.',
+      lab: 'full',
+      rows: [
+        { do: 'a sees 1, 2, 3. There is no free place behind them.', now: { a: '[1 2 3]' } },
+        { do: 'append needs a fourth place. It makes a new array, copies the three and adds 4.', now: { a: '[1 2 3]', x: '[1 2 3 4]' } },
+        { do: 'x[0] = 9 writes into the new array.', now: { a: '[1 2 3]', x: '[9 2 3 4]' } },
+        { do: 'Print a[0]. The old array was not touched.', now: { a: '[1 2 3]', x: '[9 2 3 4]' }, out: '1' },
+        { do: 'Print x, which lives on its own now.', now: { a: '[1 2 3]', x: '[9 2 3 4]' }, out: '[9 2 3 4]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Building a list of results', 'You start with an empty slice that nobody else has, and append to it.'],
+        ['Several versions of one start', 'Clone the common start for each version, as in a search that tries many ways.'],
+      ],
+      avoid: ['Don’t clone in every round of a loop just to be safe. If the slice is yours alone, append is enough.'],
+    },
     { t: 'breakit', id: 'two-plans', title: 'Two plans, one start', say: 'Both plans start with 7. It should print [7 1], then [7 2].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Appending to `a[:2]` and going on with a.', 'The third item of a has changed.', 'Append to `slices.Clone(a[:2])`.'],
+        ['Writing `append(s, x)` without `s =`.', 'Go refuses the line, because the result is not used.', '`s = append(s, x)`'],
+      ],
+      points: [
+        'Room behind the slice: append writes there, whoever owns it.',
+        'No room: append moves to a new, larger array.',
+        'Clone gives you an array of your own.',
+        'Keep the result of append, every time.',
+      ],
+    },
     {
       t: 'make',
       id: 'head-zero',
@@ -117,8 +241,34 @@ const callPage: Page = {
   title: 'A slice goes into a function',
   summary: 'Shared items, a length of its own.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What a function gets',
+      scene: 'You give a helper the address of your shop. They can move the shelves. But a new shop next door does not change your address.',
+      before: 'Without knowing this, you call a function that adds an item and go on with your old slice.',
+      trouble: 'The item was added, and your slice does not show it. There is no error that tells you.',
+      idea: 'A function gets a **copy of the frame**, on the same items. If the length may change, it hands a slice back.',
+      like: [
+        ['place', 'The address on a card', '**start, len, cap**, copied'],
+        ['hammer', 'Moving the shelves', 'changing an **item**'],
+        ['undo', 'Bringing back a new address', '`return s`'],
+      ],
+      terms: [
+        ['Parameter', 'The name under which a function gets a value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sl-call', caption: 'Look for the new number after the call. Where is it?' },
     { t: 'syntax', id: 'give-back', title: 'Take one, give one back' },
+    {
+      t: 'recipe',
+      title: 'How to write such a function',
+      steps: [
+        ['Take the slice as it is: `func add(s []int, x int) []int`.', 'It copies three small values, not the items.'],
+        ['Change items if you want to.', 'The caller looks at the same array and sees it.'],
+        ['Return the slice if its length changes.', 'The length of the caller’s slice can’t be changed from inside.'],
+        ['Call it with `s = add(s, 7)`.', 'Now the caller has the new length, too.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sort-inside',
@@ -131,7 +281,41 @@ const callPage: Page = {
         why: 'Changes to items are seen outside. A new length is not.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Sorted, then longer, step by step',
+      goal: 'Follow the slices of main and of tidy.',
+      lab: 'sort-inside',
+      rows: [
+        { do: 'main has a slice of three.', now: { 's in main': '[3 1 2]' } },
+        { do: 'tidy gets a copy of start, len and cap. The items are the same ones.', now: { 's in main': '[3 1 2]', 's in tidy': '[3 1 2]' } },
+        { do: 'Sort moves the items in the array, so both see it.', now: { 's in main': '[1 2 3]', 's in tidy': '[1 2 3]' } },
+        { do: 'append makes the slice of tidy longer, and only that one. tidy prints it.', now: { 's in main': '[1 2 3]', 's in tidy': '[1 2 3 0]' }, out: 'tidy: [1 2 3 0]' },
+        { do: 'Back in main, the length is still 3.', now: { 's in main': '[1 2 3]' }, out: '[1 2 3]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sorting and filling', '`slices.Sort(s)` returns nothing. The items change where they are.'],
+        ['Adding and removing', '`slices.Insert` and `slices.Delete` return the new slice.'],
+      ],
+      avoid: ['Don’t return the slice if only items change. The reader would look for a new length.'],
+    },
     { t: 'breakit', id: 'empty', title: 'An empty basket', say: 'After empty, it should print 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting to use what comes back.', 'The new item is missing.', '`s = add(s, x)`'],
+        ['Changing items of a slice that you were only lent.', 'The caller’s data is in another order.', 'Clone it at the top, or say it in the comment.'],
+      ],
+      points: [
+        'The function gets its own start, len and cap.',
+        'Changed items are seen outside.',
+        'A changed length is not. Return the slice.',
+        'Handing over a slice is cheap, however long it is.',
+      ],
+    },
     {
       t: 'make',
       id: 'add-new',
@@ -171,8 +355,34 @@ const removePage: Page = {
   title: 'Taking items out',
   summary: 'Move the good ones forward.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why taking out needs a method',
+      scene: 'People stand in a line, and some have no ticket. They leave, and the others move up. Nobody builds a second line.',
+      before: 'Without this idea, you make a new list and copy the good ones into it.',
+      trouble: 'That needs room for a second list. And if you take out while you walk, you step over the next one.',
+      idea: 'Walk once. Put each one who may stay at the **next free place in front**. Then cut off the rest.',
+      like: [
+        ['people', 'The line of people', '`xs`'],
+        ['ticket', 'Has a ticket?', 'the question in the `if`'],
+        ['steps', 'Moving up', '`append` to `kept`'],
+      ],
+      terms: [
+        ['In place', 'In the array that is there already, without a second one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sl-filter', caption: 'Keep from 0, then from 99. What is left over each time?' },
     { t: 'syntax', id: 'delete', title: 'Four ways to make it shorter' },
+    {
+      t: 'recipe',
+      title: 'How to keep only the good ones',
+      steps: [
+        ['Start with `kept := xs[:0]`.', 'It has no items yet, but all the room of xs.'],
+        ['Walk through xs with range.', 'Each item is looked at once.'],
+        ['Append the good ones to kept.', 'kept is never ahead of the walk, so nothing unread is lost.'],
+        ['From now on, use kept.', 'Behind it, xs still has old leftovers.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'leftover',
@@ -185,7 +395,40 @@ const removePage: Page = {
         why: 'The 4 moved forward, and Delete set the places left over to 0. s still looks at all four.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Delete, step by step',
+      goal: 'See where the two zeros come from.',
+      lab: 'leftover',
+      rows: [
+        { do: 's has four items.', now: { s: '[1 2 3 4]' } },
+        { do: 'Delete takes out places 1 and 2. The 4 moves forward, and the places left over become 0.', now: { s: '[1 4 0 0]', t: '[1 4]' } },
+        { do: 'Print t: the slice with the right length.', now: { s: '[1 4 0 0]', t: '[1 4]' }, out: '[1 4]' },
+        { do: 'Print s: it still looks at four places.', now: { s: '[1 4 0 0]', t: '[1 4]' }, out: '[1 4 0 0]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Cleaning a list', 'Empty lines, sold goods, players who have left.'],
+        ['A pile of plates', 'Taking off the last one is only a cut: `s[:len(s)-1]`.'],
+      ],
+      avoid: ['Somebody still needs the old list. Then build a new one, because this way writes over it.'],
+    },
     { t: 'breakit', id: 'skip-one', title: 'No zeros', say: 'It should take out every 0 and print [5 7].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Going on with the old slice after Delete.', 'Zeros at the end.', '`s = slices.Delete(s, i, j)`'],
+        ['Calling Delete for each bad item.', 'Slow with long lists: the rest moves each time.', '`slices.DeleteFunc` does it in one walk.'],
+      ],
+      points: [
+        'Keep the good ones instead of removing the bad ones.',
+        '`xs[:0]` uses the same array again.',
+        'Delete returns the shorter slice. Use that one.',
+        'It writes over the old order.',
+      ],
+    },
     { t: 'arrange', id: 'pop', title: 'The top plate', goal: 'Take the last plate off 4 8 6, print it, then print the rest.' },
     {
       t: 'make',

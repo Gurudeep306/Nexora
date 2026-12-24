@@ -133,7 +133,7 @@ const errors: Page = {
     {
       t: 'start',
       title: 'Report it, or keep it quiet?',
-      scene: 'A guard walks through a building. A dripping tap he deals with himself. A fire he has to report. He must never treat a fire like a dripping tap.',
+      scene: 'You guard a building at night. A dripping tap you close yourself. A fire you have to report. Never treat a fire like a dripping tap.',
       before: 'You write the same `try` and `except` around every risky step.',
       trouble: 'Ten steps, ten copies. One of them catches too much and hides a real fault.',
       idea: '`__exit__` is **told** which error it was. `True` means “I have dealt with it”. Anything false lets the error go on.',
