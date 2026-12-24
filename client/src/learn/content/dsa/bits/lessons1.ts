@@ -31,6 +31,16 @@ export const binary: Page = {
         { term: 'Two’s complement', md: 'The way computers write negative numbers.' },
       ],
     },
+    { t: 'viz', algo: 'bit-weights', caption: 'Try 31, 16 and 0.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'A switch knows only on and off. How can it hold 77?', md: 'One switch can’t. But several can work together, if each stands for a different amount.' },
+        { ask: 'Which amounts should they have?', md: 'With 1, 2, 4, 8, 16 every load up to 31 can be made, and each in **one way only**. No weight is needed twice.' },
+        { ask: 'How do I find the switches for a number?', md: 'Start with the largest. If it fits, take it. All smaller ones together are less than this one, so skipping it could never be repaired.' },
+        { ask: 'And numbers below zero?', md: 'No switch can say "minus". So give the largest one a **negative** weight. All others stay as they are, and adding still works.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'bit-place-value',
@@ -137,6 +147,35 @@ void bits32(int x, char out[33]) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Read it',
+          ask: 'What number is 10110?',
+          work: ['16 + 4 + 2.'],
+          answer: '22',
+        },
+        {
+          title: 'Write it',
+          ask: 'Write 45 in binary.',
+          work: ['32 fits, 13 left. 16 no. 8 fits, 5 left.', '4 fits, 1 left. 2 no. 1 fits.'],
+          answer: '101101',
+        },
+        {
+          title: 'How many bits?',
+          ask: 'How many bits do you need for the numbers 0 to 1,000?',
+          work: ['2⁹ = 512 is too few, 2¹⁰ = 1,024 is enough.'],
+          answer: '10',
+        },
+        {
+          title: 'A negative byte',
+          ask: 'What is 11111100 as a signed byte?',
+          work: ['−128 + 64 + 32 + 16 + 8 + 4.'],
+          answer: '−4',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Colours', md: 'Red, green and blue get one byte each, so each runs from 0 to 255.' },
@@ -193,6 +232,16 @@ export const operators: Page = {
         { term: 'OR `|`', md: '1 if at least one is 1.' },
         { term: 'XOR `^`', md: '1 if exactly one is 1, so if the two differ.' },
         { term: 'NOT `~`', md: 'Turns every bit over.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-survey', caption: 'Type your own answers. Which row can never have more 1s than the tea row?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Eight people, two questions. Would I write a loop?', md: 'A loop asks one person after the other. But the answers of all stand in one row of bits, and the computer takes the whole row at once.' },
+        { ask: 'What can I ask about one column?', md: 'It has two bits above it. Are both on? Is at least one on? Are they different? These three questions are **AND, OR, XOR**.' },
+        { ask: 'Why is it so fast?', md: 'No column waits for another. In an addition a carry can run through all places.' },
+        { ask: 'How do I choose the operator?', md: 'Say your question as "both", "any" or "exactly one". Then the operator is already named.' },
       ],
     },
     {
@@ -300,6 +349,29 @@ long long range_and(long long l, long long r) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: '13 & 11, 13 | 11 and 13 ^ 11?',
+          work: ['1101 and 1011.', '1001, 1111, 0110.'],
+          answer: '9, 15 and 6',
+        },
+        {
+          title: 'Even or odd',
+          ask: 'Which operator tells you if a number is odd?',
+          work: ['Only the last place is worth 1; all others are even.', 'So look at this place alone: x & 1.'],
+          answer: 'x & 1 is 1 for odd numbers',
+        },
+        {
+          title: 'Common free hours',
+          ask: 'A is free in the hours 01101100, B in 01010110. When can they meet?',
+          work: ['Both must be free: AND.', '01000100.'],
+          answer: 'in 2 of the 8 hours',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Finding your network', md: 'A computer ANDs an IP address with the subnet mask to see if the other one is close by.' },
@@ -351,6 +423,15 @@ export const shifts: Page = {
         { term: '`x >> k`', md: 'Slide k places right and drop what falls off. Divide by 2^k and round down.' },
         { term: '`1 << i`', md: 'The number with a single 1, at place i.' },
         { term: 'Sign bit', md: 'The top bit. In a negative number it is 1.' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What happens to 25 if I write a 0 after it?', md: 'It becomes 250. Each digit moved to a place that is worth ten times more.' },
+        { ask: 'And in binary?', md: 'Each place is worth twice the one before. So one step to the left **doubles**, one step to the right halves.' },
+        { ask: 'What falls off on the right?', md: 'The last bit, so the remainder. That is why halving rounds down.' },
+        { ask: 'What else can I use moving for?', md: 'To bring any bit to the last place, where I can read it with & 1. Or to send a single 1 to any place. Shifts are how you **reach** a bit.' },
       ],
     },
     {
@@ -459,6 +540,29 @@ unsigned rotl(unsigned x, int k) {      /* 0 <= k < 32 */
         { op: 'Gray code of i', time: 'O(1)', note: 'i ^ (i >> 1)' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Times and divided by',
+          ask: 'What are 7 << 3 and 100 >> 3?',
+          work: ['7 · 8 = 56.', '100 / 8 = 12.5, rounded down.'],
+          answer: '56 and 12',
+        },
+        {
+          title: 'Times ten',
+          ask: 'Make x · 10 with shifts and one plus.',
+          work: ['10 = 8 + 2.', '(x << 3) + (x << 1).'],
+          answer: 'x · 8 + x · 2',
+        },
+        {
+          title: 'Pack two numbers',
+          ask: 'Put hour 13 and minute 45 into one number. How do you read them back? A minute needs 6 bits.',
+          work: ['13 << 6 = 832, and 832 | 45 = 877.', 'Hour: 877 >> 6. Minute: 877 & 63.'],
+          answer: '877 holds both',
+        },
+      ],
+    },
     { t: 'viz', algo: 'bit-rgb', caption: 'In real use: shift, then mask, to read one part of a packed number.' },
     {
       t: 'world',
@@ -513,6 +617,17 @@ export const masks: Page = {
         { term: 'Clear', md: 'Make the bit 0.' },
         { term: 'Toggle', md: 'Turn it over.' },
         { term: 'Flag', md: 'One bit that stands for a yes or no.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-switch-panel', caption: 'Choose a lamp that is on, then one that is off.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I want to change one lamp. What must not happen?', md: 'The other seven must stay as they are. So I need an operator that does **nothing** at most places.' },
+        { ask: 'Which bit does nothing?', md: 'For OR it is 0, for XOR it is 0, for AND it is 1. Put this "quiet" bit at all places I want to leave alone.' },
+        { ask: 'And at my place?', md: 'The other bit. OR with 1 always gives 1. AND with 0 always gives 0. XOR with 1 changes it.' },
+        { ask: 'How do I make such a card?', md: 'Take a 1 and move it to place i: 1 << i. For AND turn the whole card over: ~(1 << i).' },
+        { ask: 'Must a card have only one hole?', md: 'No. A card with several 1s changes or reads several places in one step.' },
       ],
     },
     {
@@ -607,6 +722,29 @@ long long block(long long n, int i, int j) { return (n >> i) & ((1LL << (j - i +
         { op: 'Power of two?', time: 'O(1)', note: 'n & (n − 1)' },
         { op: 'Lowest set bit', time: 'O(1)', note: 'n & −n' },
         { op: 'Read or replace a block of bits', time: 'O(1)', note: 'shift plus a mask' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three actions',
+          ask: 'x = 9 (1001). Set bit 1, then clear bit 3, then toggle bit 0.',
+          work: ['1001 | 0010 = 1011.', '1011 & 0111 = 0011.', '0011 ^ 0001 = 0010.'],
+          answer: '2',
+        },
+        {
+          title: 'File rights',
+          ask: 'Read is 4, write is 2, run is 1. What does the 6 in 640 allow?',
+          work: ['6 = 110: 4 + 2.'],
+          answer: 'read and write, but not run',
+        },
+        {
+          title: 'Power of two?',
+          ask: 'Is 64 a power of two? Is 96? Use x & (x − 1).',
+          work: ['1000000 & 0111111 = 0.', '1100000 & 1011111 = 1000000, not 0.'],
+          answer: '64 yes, 96 no',
+        },
       ],
     },
     {

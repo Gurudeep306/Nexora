@@ -28,6 +28,16 @@ export const firstJudgedProblem: Page = {
         { term: 'Standard input and output', md: 'Where the judge types your input and reads your answer. No files, no prompts.' },
       ],
     },
+    { t: 'viz', algo: 'st-odometer', caption: 'When the wheels run out, the counter goes on as if nothing had happened.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'It works for 2 and 3. Why does the judge say "wrong"?', md: 'The judge does not read my code. It only runs many inputs and compares what is printed. One of them must behave in another way.' },
+        { ask: 'Which inputs did I not try?', md: 'The largest ones that the text allows. Also 0, 1 and negative numbers. Mistakes live at the borders.' },
+        { ask: 'What happens at the largest one?', md: '2,000,000,000 + 2,000,000,000 is 4,000,000,000. My box ends at 2,147,483,647.' },
+        { ask: 'What do I change?', md: 'Not the method, only the size of the box: a 64-bit type. From now on I look at the limits **before** I choose a type.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'st-judge',
@@ -103,6 +113,29 @@ int main(void) {
       md: 'In C, C++ and Java an int that goes past 2,147,483,647 wraps around to a negative number with no error. If values or answers can pass about 2·10⁹, use 64 bits.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which test breaks it?',
+          ask: 'A program finds the largest number and starts with `best = 0`. Give a test that breaks it.',
+          work: ['It goes wrong if no number is above 0.', 'Try −5 −2 −9: it prints 0.'],
+          answer: 'any list with only negative numbers',
+        },
+        {
+          title: 'Same answer, wrong output',
+          ask: 'The expected output is `7`. You print `The sum is 7`. What does the judge say?',
+          work: ['It compares the text that was printed.', '`The sum is 7` is not `7`.'],
+          answer: 'wrong answer; print only what is asked',
+        },
+        {
+          title: 'How big is the product?',
+          ask: 'a and b are up to 10⁶. Does a · b fit in 32 bits?',
+          work: ['10⁶ · 10⁶ = 10¹².', 'That is about 500 times more than an int can hold.'],
+          answer: 'no, multiply in 64 bits',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Campus coding tests', md: 'The same thing with a timer: hidden tests decide the marks.' },
@@ -152,6 +185,16 @@ export const toolkit: Page = {
         { term: 'Map', md: 'A table from a key to a value, like a tally sheet from a dish to its count.' },
         { term: 'Key and value', md: 'The key is what you look up. The value is what you find there.' },
         { term: 'O(1), O(log n)', md: 'Short names for cost. O(1): the same work however much is stored. O(log n): a few more steps each time the data doubles.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-gate', caption: 'The guard asks the same question for each guest: have I seen this number?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What will I ask the data, again and again?', md: 'The canteen owner asks three things: what was ordered, in sorted order, and how many of each. Three questions, so maybe three tools.' },
+        { ask: 'Do I need the order in which things came?', md: 'Then keep a **list**: it only grows at the end. Everything stays as it came.' },
+        { ask: 'Do I only ask "is it there"?', md: 'Then a **set** is enough. It keeps each value once and finds it at once.' },
+        { ask: 'Does each thing have something belonging to it?', md: 'Tea → 3, dosa → 2. A **map** goes from a key to its value. Learn to hear these questions in the text, and the right tool names itself.' },
       ],
     },
     {
@@ -264,6 +307,29 @@ int main(void) {
       md: '`[10, 9, 1].sort()` gives `[1, 10, 9]`: without a compare function JavaScript sorts as text. Write `a.sort((x, y) => x - y)`.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Pick the tool',
+          ask: 'A teacher calls names, and wants to know if anybody was called twice. List, set or map?',
+          work: ['The question for each name: was it called before?', 'No count and no order is needed.'],
+          answer: 'a set',
+        },
+        {
+          title: 'Votes',
+          ask: 'Votes: Riya, Aman, Riya, Riya, Aman, Zoya. Who wins? Do the tally with a map.',
+          work: ['Riya 1, Aman 1, Riya 2, Riya 3, Aman 2, Zoya 1.', 'The largest value is 3.'],
+          answer: 'Riya, with 3 votes',
+        },
+        {
+          title: 'Two tools together',
+          ask: 'Print the different words of "to be or not to be" in alphabetical order.',
+          work: ['Put them in a set: to, be, or, not.', 'Copy it to a list and sort: be, not, or, to.'],
+          answer: 'be, not, or, to',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'A shopping cart', md: 'A growable list: nobody knows how many things you will add.' },
@@ -320,6 +386,16 @@ export const loopsAndPatterns: Page = {
         { term: 'Outer loop', md: 'Runs once for each row.' },
         { term: 'Inner loop', md: 'Runs through the places inside one row. It starts afresh for every row.' },
         { term: 'i and n', md: 'i is the number of the row being drawn, n the number of rows.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-calendar', caption: 'A calendar is a pattern too: some empty places, then numbers, then a new row.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The whole picture looks hard. What is one row?', md: 'Cover everything but one row. Row 3 of the pyramid with n = 4 has 1 space, then 5 stars. That is easy to print.' },
+        { ask: 'What changes from row to row?', md: 'Make a small table. Row 1: 3 and 1. Row 2: 2 and 3. Row 3: 1 and 5. Row 4: 0 and 7.' },
+        { ask: 'What is the rule in terms of the row number i?', md: 'The spaces go down by 1: n − i. The stars go up by 2: 2i − 1. Check with row 4: 0 and 7. Right.' },
+        { ask: 'So where do the loops go?', md: 'The outer loop walks through the rows. For each row, inner loops print n − i spaces and 2i − 1 stars. Every pattern falls to the same three questions.' },
       ],
     },
     {
@@ -394,6 +470,29 @@ int main(void) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A triangle standing on its head',
+          ask: 'n = 4. Row 1 has 4 stars, row 4 has 1. How many stars are in row i?',
+          work: ['Table: 4, 3, 2, 1.', 'It goes down by 1, and starts at n: n − i + 1. Check row 4: 4 − 4 + 1 = 1.'],
+          answer: 'n − i + 1',
+        },
+        {
+          title: 'Counting the stars',
+          ask: 'How many stars has a triangle with rows 1, 2, … , 10?',
+          work: ['1 + 2 + … + 10.', 'Pair them: 1 + 10, 2 + 9, … are five pairs of 11.'],
+          answer: '55',
+        },
+        {
+          title: 'A chessboard',
+          ask: '8 rows, 8 columns. Square (r, c) is dark in a simple rule. Which one, if (0, 0) is dark?',
+          work: ['(0, 0) dark, (0, 1) light, (1, 0) light, (1, 1) dark.', 'Dark when r + c is even.'],
+          answer: 'print dark if (r + c) mod 2 = 0',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Screens and images', md: 'A picture is rows of pixels, drawn by a loop inside a loop.' },
@@ -450,6 +549,17 @@ export const howToPractise: Page = {
         { term: 'Brute force', md: 'Trying every possibility. Slow, but correct and easy to write.' },
         { term: 'Two pointers', md: 'Two positions that move towards each other through sorted data.' },
         { term: 'Pair', md: 'Two items at different positions. (3, 7) and (7, 3) are the same pair.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-handshakes', caption: 'Small cases in a row show the rule that the big case hides.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I have no idea. What can I always do?', md: 'Solve a tiny case by hand. Six prices, target 10: 1 + 9, 3 + 7, 4 + 6. Now watch what your own hand did.' },
+        { ask: 'What would a patient but simple person do?', md: 'Try all pairs. That is right, though slow. A slow right answer is something to improve. A blank page is not.' },
+        { ask: 'What does the slow way do for nothing?', md: '9 + 3 is above 10 already. It still tries 9 + 4, 9 + 6 and 9 + 7, which are larger still.' },
+        { ask: 'Which fact would let me skip that?', md: 'The prices are **in order**. If the smallest and largest are too much together, the largest fits with nobody. So drop it, and move in from both ends.' },
+        { ask: 'And after it works?', md: 'Write one line: "Sorted, and I need a pair: walk in from both ends." That line is what helps you next month.' },
       ],
     },
     {
@@ -608,6 +718,29 @@ int main(void) {
         { title: 'Take one hint', md: 'Open the first section of the solution only, then try again.' },
         { title: 'Read, then close it', md: 'Understand the idea, close the solution, write the code yourself.' },
         { title: 'Solve it again later', md: 'Come back in three days and solve it from a blank page.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Walk in from both ends',
+          ask: 'Prices 2, 5, 8, 11, 14. Which two cost 19?',
+          work: ['2 + 14 = 16: too little, so drop the 2.', '5 + 14 = 19.'],
+          answer: '5 and 14, after 2 looks',
+        },
+        {
+          title: 'Small cases first',
+          ask: 'In how many ways can you climb 5 stairs, taking 1 or 2 at a time?',
+          work: ['1 stair: 1 way. 2 stairs: 2. 3 stairs: 3. 4 stairs: 5.', 'Each is the sum of the two before it: the last step was a 1 or a 2.', '5 stairs: 3 + 5.'],
+          answer: '8',
+        },
+        {
+          title: 'What is repeated?',
+          ask: 'For each day you add all sales from day 1 again. What do you do for nothing?',
+          work: ['The sum up to yesterday is worked out once more each day.', 'Keep it in a box and add only today.'],
+          answer: 'one running total is enough',
+        },
       ],
     },
     {

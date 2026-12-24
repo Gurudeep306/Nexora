@@ -36,6 +36,17 @@ export const counting: Page = {
         { term: 'Binomial', md: 'Another name for the numbers C(n, k).' },
       ],
     },
+    { t: 'viz', algo: 'math-podium', caption: 'The same table answers two questions.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I count something I can’t list?', md: 'List a tiny case, and look **how** you do it. You decide one thing after the other.' },
+        { ask: 'How many ways are there for each decision?', md: 'Gold: 4. Silver: 3 are left. If each gold allows 3 silvers, there are 4 · 3. Decisions one after the other are multiplied.' },
+        { ask: 'And if the order plays no part?', md: 'Then I have counted each team several times. How often? As often as its members can be put in order. **Divide** by that.' },
+        { ask: 'What about sweets that all look alike?', md: 'No simple decisions here. So draw one way as a picture: ★★|★|★. Now it is a question of where the bars stand.' },
+        { ask: 'What do I ask in every problem?', md: 'Does the order matter? May something come twice? Did I count anything more than once?' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-count-stars',
@@ -63,6 +74,29 @@ export const counting: Page = {
     },
     exactCode,
     blockOf(oldCounting, 'complexity', 'Choosing a binomial method'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A PIN',
+          ask: 'How many 4-digit PINs are there, and how many with four different digits?',
+          work: ['Each place has 10 choices: 10⁴.', 'Different: 10 · 9 · 8 · 7.'],
+          answer: '10,000 and 5,040',
+        },
+        {
+          title: 'Handshakes',
+          ask: '10 people all shake hands once with each other. How many handshakes?',
+          work: ['Pairs without order: 10 · 9 / 2.'],
+          answer: '45',
+        },
+        {
+          title: 'Letters that repeat',
+          ask: 'In how many orders can you write the letters of LEVEL?',
+          work: ['5 letters: 5! = 120.', 'Two L and two E look alike: divide by 2 · 2.'],
+          answer: '30',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -106,6 +140,17 @@ export const pascalBinomial: Page = {
         { term: 'Rolling row', md: 'Keep only one row and write the next one over it.' },
       ],
     },
+    { t: 'viz', algo: 'math-with-or-without', caption: 'Take 5 friends and send 3.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Is there a way without a formula?', md: 'Pick **one** friend and look only at that one. Either this friend comes or not.' },
+        { ask: 'What is left in each case?', md: 'If the friend comes, I need one less from the others. If not, I need all from the others. Both are the same question, only smaller.' },
+        { ask: 'May I add the two?', md: 'Yes. No group is in both cases, and each is in one of them. **Split into cases that don’t overlap**, then add.' },
+        { ask: 'What are the smallest cases?', md: 'Choose nobody: 1 way. Choose everybody: 1 way.' },
+        { ask: 'Why a table then?', md: 'The same small questions come again and again. Write each answer down once, from the top row on. This is dynamic programming already.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-pascal-table',
@@ -133,6 +178,29 @@ export const pascalBinomial: Page = {
     },
     tableCode,
     blockOf(oldPascal, 'complexity', 'Costs on this page'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The next row',
+          ask: 'Row 5 is 1 5 10 10 5 1. What is row 6?',
+          work: ['1, 1 + 5, 5 + 10, 10 + 10, 10 + 5, 5 + 1, 1.'],
+          answer: '1 6 15 20 15 6 1',
+        },
+        {
+          title: 'Ways through a city',
+          ask: 'You walk 3 streets east and 2 north. How many shortest ways?',
+          work: ['5 steps. Choose which 2 go north.', 'C(5, 2).'],
+          answer: '10',
+        },
+        {
+          title: 'The sum of a row',
+          ask: 'Why do the numbers of row 4 add up to 16?',
+          work: ['1 + 4 + 6 + 4 + 1: groups of every size out of 4.', 'Each of the 4 is in or out: 2 · 2 · 2 · 2.'],
+          answer: 'all groups together are 2⁴',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -177,6 +245,17 @@ export const inclusionExclusion: Page = {
         { term: '|A|', md: 'How many things are in A.' },
       ],
     },
+    { t: 'viz', algo: 'math-clubs', caption: 'Set "both" to 0 and then to 5.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is adding the lists wrong?', md: 'A student on both lists was counted twice. The sum answers another question: how many **entries** are there?' },
+        { ask: 'What do I want for each student?', md: 'To be counted exactly once. So follow one student through the sum, and see what the count is.' },
+        { ask: 'Two lists: how do I repair it?', md: 'Those on both have a 2. Take the common part away once.' },
+        { ask: 'And with three lists?', md: 'Someone on all three: counted 3 times, then taken away for 3 pairs. That makes 0. So the triple must be added again.' },
+        { ask: 'Is there an easier side?', md: 'Often it is easier to count those who **don’t** fit, and take them from all. Try that whenever you read "at least one".' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'math-pie-count-once',
@@ -204,6 +283,29 @@ export const inclusionExclusion: Page = {
     },
     coprimeCode,
     blockOf(oldPie, 'complexity', 'Inclusion–exclusion patterns'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two divisors',
+          ask: 'How many numbers from 1 to 100 are divisible by 4 or 6?',
+          work: ['25 + 16 = 41.', 'Both: the lcm is 12, so 8.'],
+          answer: '33',
+        },
+        {
+          title: 'Neither',
+          ask: 'How many numbers from 1 to 100 are divisible neither by 2 nor by 5?',
+          work: ['By one of them: 50 + 20 − 10 = 60.', '100 − 60.'],
+          answer: '40',
+        },
+        {
+          title: 'At least one six',
+          ask: 'You throw 2 dice. In how many of the 36 results is there at least one 6?',
+          work: ['Without a 6: 5 · 5 = 25.', '36 − 25.'],
+          answer: '11',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [
@@ -243,6 +345,17 @@ export const pigeonhole: Page = {
         { term: 'Holes', md: 'The boxes. Here, the possible remainders.' },
         { term: 'Prefix sum', md: 'The sum of the first few numbers. With nothing added yet it is 0.' },
         { term: '⌈x⌉', md: 'Round up: ⌈2.1⌉ = 3.' },
+      ],
+    },
+    { t: 'viz', algo: 'math-socks', caption: 'Try several drawers. Does it ever take more than colours + 1?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I can’t see the socks. What can I still be sure of?', md: 'Think of the most unlucky person. If even that one has a pair, everybody has.' },
+        { ask: 'When does bad luck end?', md: 'When all boxes hold one. The next sock has to go into a box that is in use.' },
+        { ask: 'How do I use this in a problem?', md: 'Find out what the **items** are and what the **boxes** are. If there are more items than boxes, two share one.' },
+        { ask: 'For runs with a sum divisible by n: which boxes?', md: 'n possible remainders. So I look for n + 1 items. The sums from the start are n + 1, if the empty one counts too.' },
+        { ask: 'And what do two in one box tell me?', md: 'They have the same remainder, so their difference has none. The difference of two such sums is a run.' },
       ],
     },
     {
@@ -350,6 +463,29 @@ void run_divisible_by_n(const long long *a, int n, int *seen, int *l, int *r) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Birthdays',
+          ask: 'How many people must be in a room, so that two surely have their birthday in the same month?',
+          work: ['12 boxes.'],
+          answer: '13',
+        },
+        {
+          title: 'Three alike',
+          ask: 'Socks in 4 colours. How many until you surely have 3 of one colour?',
+          work: ['Bad luck: 2 of each, so 8.', 'The next one makes 3.'],
+          answer: '9',
+        },
+        {
+          title: 'Subset with a sum',
+          ask: 'You have 10 different numbers from 1 to 100. Must two different groups of them have the same sum?',
+          work: ['Groups: 2¹⁰ − 1 = 1,023.', 'The largest possible sum is below 1,000.'],
+          answer: 'yes: more groups than sums',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Birthdays', md: 'Among 367 people two share a birthday, for certain. There are only 366 possible days.' },
@@ -412,6 +548,16 @@ export const probability: Page = {
     },
     { t: 'viz', algo: 'math-prob-deals', caption: 'One round tells you little. Many rounds settle near 1.' },
     {
+      t: 'think',
+      items: [
+        { ask: 'What does "on average" mean here?', md: 'Shuffle very often, note the number each time, and take the mean. I want to know it without shuffling.' },
+        { ask: 'Can I list all orders?', md: 'For 3 books yes, for 52 cards never. So look at something smaller than a whole order.' },
+        { ask: 'What is the smallest piece?', md: '**One** card. It stays in its place or not: 1 or 0. The chance for that is easy: 1/n.' },
+        { ask: 'How do I get back to the whole?', md: 'The number of fixed cards is the sum of these 1s and 0s. And the mean of a sum is the sum of the means.' },
+        { ask: 'But the cards depend on each other!', md: 'That does not matter for the mean. It only matters for other questions. This is why this step is so strong.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'math-prob-fixed-points',
       caption: 'Every order of 4, with its fixed points. Watch the column totals.',
@@ -439,6 +585,29 @@ export const probability: Page = {
     },
     couponCode,
     blockOf(oldProbability, 'complexity', 'Probability toolkit'),
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Dice',
+          ask: 'What is the mean of one die, and of the sum of 10 dice?',
+          work: ['(1 + 2 + 3 + 4 + 5 + 6) / 6 = 3.5.', '10 · 3.5.'],
+          answer: '3.5 and 35',
+        },
+        {
+          title: 'Waiting for a six',
+          ask: 'How many throws does it take on average until the first 6?',
+          work: ['The chance is 1/6 each time.', '1 / (1/6).'],
+          answer: '6',
+        },
+        {
+          title: 'A full album',
+          ask: '4 different cards, one at random in each packet. How many packets on average for all four?',
+          work: ['4/4 + 4/3 + 4/2 + 4/1.', '1 + 1.33 + 2 + 4.'],
+          answer: 'about 8.3',
+        },
+      ],
+    },
     {
       t: 'world',
       items: [

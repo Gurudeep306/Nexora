@@ -30,6 +30,17 @@ export const parsing: Page = {
         { term: 'value × 10 + digit', md: 'Moves the old digits one place to the left and puts the new one at the end.' },
       ],
     },
+    { t: 'viz', algo: 'str-form-field', caption: 'Type your own text with a number in it.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I read "250" myself?', md: 'I see 2, then 25, then 250. With each new digit the old ones move one place to the left.' },
+        { ask: 'How do I say that in arithmetic?', md: 'value × 10 + digit. From 25 and 0 comes 250.' },
+        { ask: 'When does the number begin and end?', md: 'It begins at the first digit, and ends at the first character that is none. So I must know if I am **inside** or not.' },
+        { ask: 'What could come that I did not expect?', md: 'Spaces, a sign, nothing at all, a number that is too large. Write down each case before the code.' },
+        { ask: 'Is there a pattern in this?', md: 'One character, one state, one decision. This small machine can read numbers, words, dates and programs.' },
+      ],
+    },
     {
       t: 'viz',
       algo: 'str-tokenize',
@@ -154,6 +165,29 @@ long long read_int(const char *s) {
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Read "3047" with value × 10 + digit.',
+          work: ['3, then 30.', '30 · 10 + 4 = 304, then 3040 + 7.'],
+          answer: '3047; the 0 counts too',
+        },
+        {
+          title: 'Count the words',
+          ask: 'How many words has "  to  be   or" if several spaces may stand together?',
+          work: ['Count the places where a word **begins**: a letter with a space or nothing before it.', 't, b and o.'],
+          answer: '3',
+        },
+        {
+          title: 'A time',
+          ask: 'Turn "07:45" into minutes after midnight.',
+          work: ['Read up to the colon: 7. Then 45.', '7 · 60 + 45.'],
+          answer: '465',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Compilers', md: 'The first thing a compiler does is cut your code into tokens like this.' },
@@ -208,6 +242,16 @@ export const comparing: Page = {
         { term: 'Lexicographic order', md: 'Dictionary order, decided by the first difference.' },
         { term: 'Prefix', md: 'The beginning of a word: `car` is a prefix of `card`.' },
         { term: 'Comparator', md: 'A small function that tells a sort which of two items comes first.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-name-list', caption: 'Try "Ash" and "Asha": what happens when one name ends?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I find a word in a dictionary?', md: 'I look at the first letter. If it agrees, at the second. I never look at the length.' },
+        { ask: 'So which place decides?', md: 'The **first** one where the two words differ. Everything after it plays no part.' },
+        { ask: 'What if one word ends before they differ?', md: '"car" and "card": the shorter one is a beginning of the longer, and comes first.' },
+        { ask: 'How do I sort by another rule?', md: 'Write a function that takes two items and says which comes first. The sort does the rest. This is a **comparator**.' },
       ],
     },
     {
@@ -273,6 +317,29 @@ qsort(w, n, sizeof w[0], by_len);`,
       },
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Order them',
+          ask: 'Put into dictionary order: bat, ball, bar, ba.',
+          work: ['ba is the beginning of all others: first.', 'Third letters: l, r, t.'],
+          answer: 'ba, ball, bar, bat',
+        },
+        {
+          title: 'Numbers as text',
+          ask: 'Sort "9", "10", "2" as strings. What comes out?',
+          work: ['First characters: 9, 1, 2.', '1 comes before 2, and 2 before 9.'],
+          answer: '"10", "2", "9"; turn them into numbers first',
+        },
+        {
+          title: 'The largest number',
+          ask: 'Put 9, 34 and 3 together to make the largest number.',
+          work: ['Compare the joined pairs: 34|3 = 343 against 3|34 = 334.', 'So 34 goes before 3. And 9 goes first.'],
+          answer: '9343',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Contacts, file lists, dictionaries', md: 'All of them sort by this rule.' },
@@ -325,6 +392,16 @@ export const classic: Page = {
         { term: 'Run', md: 'Equal letters standing next to each other.' },
         { term: 'Run-length encoding', md: 'Write each run as its letter and its length.' },
         { term: 'Pattern', md: 'The short text you look for inside a long one.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-fax', caption: 'Try WBWBWBWB: now it does not pay.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What repeats in this text?', md: 'Equal letters stand in groups. A group is told completely by its letter and its length.' },
+        { ask: 'How do I find where a group ends?', md: 'Stand at its start, and send a second finger on until the letter changes.' },
+        { ask: 'Where do I go on after that?', md: 'At the place where the second finger stopped. Starting at i + 1 would count the same group again.' },
+        { ask: 'The second finger is a loop inside a loop. Is this n²?', md: 'No. It never goes back, so all its steps together are at most n. Count the **walk**, not the loops.' },
       ],
     },
     {
@@ -449,6 +526,29 @@ int find(const char *t, const char *p) {
     return -1;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Unpack it',
+          ask: 'What is `a2b1c3` when unpacked?',
+          work: ['Two a, one b, three c.'],
+          answer: 'aabccc',
+        },
+        {
+          title: 'The longest run',
+          ask: 'What is the longest run in "aabbbbccd"?',
+          work: ['Runs: a2, b4, c2, d1.'],
+          answer: 'bbbb, with 4',
+        },
+        {
+          title: 'Find a word',
+          ask: 'Where does "ana" begin in "banana"?',
+          work: ['Start 0: b is wrong. Start 1: ana fits.', 'Start 2: n is wrong. Start 3: ana fits again.'],
+          answer: 'at 1 and 3; matches may overlap',
+        },
+      ],
     },
     {
       t: 'world',
