@@ -11,6 +11,22 @@ const split: Page = {
   summary: 'What belongs together shares a file.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['tick', 'What you can do already', 'Write a program that works, in one file, on your own.'],
+        ['question', 'What is missing', 'A real program has many files and more than one author. And it changes for years.'],
+        ['shield', 'Keeping it right', 'Yesterday it worked. How do you know that it still does after today’s change?'],
+        ['rocket', 'Three whole programs', 'You will build them step by step, from an empty file to something you can use.'],
+      ],
+      stops: [
+        ['Modules and packages', 'You can cut a program into files, and use code that others wrote.'],
+        ['Testing your code', 'You can let the program check itself after every change.'],
+        ['Three projects', 'You can build an expense tracker, a text tool and a small game.'],
+        ['Your next language', 'You can learn another language in days, because you know what to ask.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'The drawer that holds everything',
       scene: 'One drawer holds spoons, screws, stamps and plasters. You need a plaster, now. How long do you search?',
@@ -27,6 +43,18 @@ const split: Page = {
         ['Module', 'Code in a place of its own, with a name. Mostly that is one file.'],
         ['Import', 'Saying in one file that you want to use names from another.'],
         ['Standard library', 'The modules that come with the language.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-mod-story-drawer', caption: 'Nine things in one drawer, then in four boxes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is it hard to find something in a long file?', 'Because the place says nothing. Prices, printing and reading stand mixed, just as they were written.'],
+        ['What do I ask when I look for a function?', '“What is it about?” So the answer to that should tell me the file.'],
+        ['Which functions belong together, then?', 'Those that change for the same reason. A new tax touches the prices, not the printing.'],
+        ['What happens when I move them out?', 'The old file can’t see them any more. It has to say what it wants, and from where.'],
+        ['Is that a burden?', 'It is a help. The first lines of a file now tell me what it depends on.'],
+        ['What do I call such a file?', 'A **module**. Asking for its names is an **import**.'],
       ],
     },
     { t: 'viz', algo: 'pl-mod-split', caption: 'The program stays the same. Only where things live changes.' },
@@ -64,6 +92,30 @@ const split: Page = {
         { do: 'It has a formula for the long side of a triangle. Hand it 3 and 4.' },
         { do: 'Inside, it works out 9 + 16, which is 25. The root of 25 is 5.' },
         { do: 'It hands back 5. You print it, and never saw its code.', out: { any: 'distance 5.0', cpp: 'distance 5', js: 'distance 5', go: 'distance 5', rust: 'distance 5' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A game of cards',
+          ask: 'The functions are shuffle, deal, draw_window, play_sound, count_points and show_score. Which files?',
+          work: ['shuffle, deal and count_points are the rules of the game: `rules`.', 'draw_window and show_score are what you see: `screen`.', 'play_sound is what you hear: `sound`.', 'Check: new rules touch only `rules`.'],
+          answer: 'Three files. The rules could now be used in a game with no window at all.',
+        },
+        {
+          title: 'A file called utils',
+          ask: 'Someone puts everything that fits nowhere into a file `utils`. After a year it has 3,000 lines. What went wrong?',
+          work: ['What is `utils` about? About nothing.', 'So nobody knows what is in it, and everybody adds to it.', 'It is the drawer again, with a label that says “drawer”.'],
+          answer: 'Name a file after its subject. If you can’t, the things in it don’t belong together.',
+        },
+        {
+          title: 'Another price',
+          ask: 'The animation used a price of 40. Take 100. Which of the three files must you change for that?',
+          algo: 'pl-mod-split',
+          input: { price: '100' },
+          answer: 'None of the functions. Only the value that goes in is different.',
+        },
       ],
     },
     {
@@ -157,6 +209,18 @@ const names: Page = {
         ['Open, closed', 'An open name can be used from other files. A closed one is for the module only.'],
       ],
     },
+    { t: 'viz', algo: 'pl-mod-story-menu', caption: 'A guest who counts on pot 2, and a cook who moves the pots.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When can I change a function without fear?', 'When I know everyone who uses it.'],
+        ['Who may use a function in my file?', 'If nothing stops them: anybody. People I never met, in files I never saw.'],
+        ['Can I ask them all?', 'No. So I decide beforehand which few functions they may use, and stand by those.'],
+        ['How do I choose them?', 'I ask what others **want**, not how I do it. They want a total. That I work out a tax on the way is my business.'],
+        ['And the rest?', 'I close it. Then I may rename it, rewrite it or throw it away tomorrow.'],
+        ['What are the open names together?', 'What the module promises. Programmers call it its **interface**, or its API.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mod-door', caption: 'The fewer names a module shows, the more of it you can change later.' },
     { t: 'syntax', id: 'public', title: 'Open and closed names' },
     {
@@ -192,6 +256,30 @@ const names: Page = {
         { do: 'An order asks. The counter goes to 1, and 1 is handed back.', out: 'order 1' },
         { do: 'A user asks the same module. The counter goes to 2.', out: 'user 2' },
         { do: 'Another order asks. The counter goes to 3, so no number is given twice.', out: 'order 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A cash machine',
+          ask: 'It counts notes, checks the PIN, prints a slip and opens the flap. What does the customer get to press?',
+          work: ['The customer wants money, or to see the balance.', 'Opening the flap alone? Never. That happens after all the checks.', 'So two buttons are open, and everything else is inside.'],
+          answer: 'Withdraw and balance. The order of the checks can’t be got wrong from outside.',
+        },
+        {
+          title: 'A stopwatch',
+          ask: 'A module has start, stop, seconds, and a variable started_at. Which should be closed?',
+          work: ['Others call start and stop, and read seconds.', 'If they could write started_at, the time would be nonsense.', 'And one day you may store the time in another way.'],
+          answer: '`started_at`. The three functions say all that others need.',
+        },
+        {
+          title: 'A higher price',
+          ask: 'Take 900 instead of 200. What does the other file learn about the helper?',
+          algo: 'pl-mod-door',
+          input: { price: '900' },
+          answer: 'Nothing. It gets one number, whatever happened inside.',
+        },
       ],
     },
     {
@@ -302,6 +390,17 @@ const build: Page = {
         ['Set-up code', 'Code of a module that gets things ready before others use it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-mod-story-onions', caption: 'Count the minutes: once for each dish, or once for all.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must happen before a file can be used?', { any: 'It must be compiled: turned into something the machine can run.', python: 'It must be run once from the top. Only then do its functions exist.', js: 'It must be run once from the top. Only then do its functions exist.' }],
+        ['Two files need the same third one. Do it twice?', 'The second time would give the same result. That is work for nothing.'],
+        ['So what do I keep?', { any: 'The compiled result of each file, on the disk.', python: 'The loaded module, under its name.', js: 'The loaded module, under its name.' }],
+        ['When is the kept result no longer good?', { any: 'When the file has changed, or something it depends on. Then only this one is done again.', python: 'As long as the program runs, it is good. A new start begins from nothing.', js: 'As long as the program runs, it is good. A new start begins from nothing.' }],
+        ['What does everybody share, then?', { any: 'One result. Change one file out of 1,000, and 999 results are ready.', python: 'One module, with one set of data. What one file changes in it, the other one sees.', js: 'One module, with one set of data. What one file changes in it, the other one sees.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-mod-build', caption: 'Keep an eye on the prices file. How often does it have its turn?' },
     { t: 'syntax', id: 'tie', title: 'The line that ties a file in' },
     {
@@ -356,6 +455,23 @@ const build: Page = {
         },
         { do: { any: 'The set-up line prints.', c: 'main prints its first line.', rust: 'main prints its first line.' }, out: { any: 'ready', c: 'main starts', rust: 'main starts' } },
         { do: { any: 'Now main runs.', c: 'main calls the set-up, and only now does it run.', rust: 'main calls the set-up, and only now does it run.' }, out: { any: 'main starts', c: 'ready', rust: 'ready' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two files need a third',
+          ask: '`main` needs `cart` and `offers`. Both need `prices`. How often is `prices` made ready?',
+          work: ['`main` asks for `cart`, and `cart` asks for `prices`: do it, and keep it.', '`cart` is ready.', '`main` asks for `offers`, which asks for `prices`: it is there already.'],
+          answer: 'Once. The order is `prices`, `cart`, `offers`, `main`.',
+        },
+        {
+          title: 'Baking bread every day',
+          ask: 'A bakery makes 12 kinds of bread from one dough. The recipe of one topping changes. What is made again?',
+          work: ['The dough hasn’t changed: keep it.', 'Eleven kinds don’t use that topping: keep them.', 'One kind does.'],
+          answer: 'One of the twelve. Ask what depends on the change, and do only that.',
+        },
       ],
     },
     {
@@ -456,6 +572,18 @@ const layout: Page = {
         ['Lock file', 'A list of the exact version of every package a project uses.'],
       ],
     },
+    { t: 'viz', algo: 'pl-mod-story-keys', caption: 'Every key is locked in. Which one comes first?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which file must be ready first?', 'The one that needs no other. Then those that need only this one, and so on.'],
+        ['What if two files need each other?', 'Then neither can be first. Each waits for the other.'],
+        ['Do they really need all of each other?', 'Hardly ever. Mostly it is one small piece that both want, such as the price list.'],
+        ['Where should that piece live?', 'In neither of the two. In a third file that needs nobody.'],
+        ['What does the picture look like now?', 'Two arrows go down to the new file, and none goes back up.'],
+        ['Is that a rule I can keep in mind?', 'Yes: **arrows point one way**, from what is special to what is general.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-mod-circle', caption: 'When two files need each other, a third one is missing.' },
     {
       t: 'recipe',
@@ -493,6 +621,23 @@ const layout: Page = {
         { do: 'cart uses prices. Found: print the left side.', out: 'cart' },
         { do: 'offers uses prices. Found again.', out: 'offers' },
         { do: 'Test these two after the change. main feels it only through them.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Students and courses',
+          ask: 'The file `student` prints the courses of a student, and `course` prints its students. Each uses the other. What now?',
+          work: ['What do both need? Who takes which course.', 'Put that list into a file of its own, `enrolment`.', '`student` and `course` both ask `enrolment`, and it asks neither.'],
+          answer: 'A third file with the pairs. The circle is gone.',
+        },
+        {
+          title: 'A circle of three',
+          ask: '`a` needs `b`, `b` needs `c`, and `c` needs one constant from `a`. Where do you cut?',
+          work: ['The way round is a, b, c, a.', 'Which arrow carries the least? The last: one constant.', 'Move the constant to a file `limits`. `a` and `c` both use it.'],
+          answer: 'At the constant. Cutting one arrow is enough to break a circle.',
+        },
       ],
     },
     {

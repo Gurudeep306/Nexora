@@ -30,6 +30,18 @@ const guard: Page = {
         ['Rewrite', 'Writing code anew, while its answers should stay the same.'],
       ],
     },
+    { t: 'viz', algo: 'pl-test-story-bicycle', caption: 'One repair, and a cable that came loose.' },
+    {
+      t: 'reason',
+      steps: [
+        ['I changed one line. What can be broken now?', 'Anything that uses it. Often I don’t even know what does.'],
+        ['So what do I have to check?', 'Everything that worked before. Not only what I touched.'],
+        ['By hand, after every change?', 'I would do that twice, and the third time I’m tired. So somebody else must do it.'],
+        ['What does the program need to check itself?', 'A question for each thing, and the right answer. It can compare, but it can’t know what is right.'],
+        ['Where do the right answers come from?', 'From me, from the rule, from paper. Never from the program I want to check.'],
+        ['What do I call one question with its answer?', 'A **test**. Kept together, they guard what works.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-guard', caption: 'Now type 499 for the middle test, and run it again.' },
     { t: 'syntax', id: 'check', title: 'One check' },
     {
@@ -65,6 +77,30 @@ const guard: Page = {
         { do: 'Test 500. It is not below 500, so the next line answers: 70. Wanted: 40.', out: 'FAIL 500' },
         { do: 'Test 3000. It is above both limits, so the answer is 100. Wanted: 100.', out: 'ok 3000' },
         { do: 'One failed, so look at the limit of 500: `<` should be `<=`.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A light that turns itself off',
+          ask: 'A lamp should go off after 30 seconds. Which three questions would you keep?',
+          work: ['Is it on at 0 seconds? Yes.', 'Is it still on at 29? Yes.', 'Is it off at 31? Yes.'],
+          answer: 'Whoever changes the lamp next year asks the three again, in no time.',
+        },
+        {
+          title: 'Answers from the program',
+          ask: 'Someone runs the program, copies its 50 answers into the tests, and all 50 pass. What is that worth?',
+          work: ['Are the answers right? Nobody has checked that.', 'A mistake in the program is now a mistake in the tests too.', 'But they do notice when an answer **changes**.'],
+          answer: 'They guard against changes, not against mistakes that are there already.',
+        },
+        {
+          title: 'A guard that sleeps',
+          ask: 'In the animation, change the middle test from 500 g to 300 g. Is the rewrite still found out?',
+          algo: 'pl-test-guard',
+          input: { middle: '300' },
+          answer: 'No. All tests pass, and 500 g is still wrong. A test guards only what it asks.',
+        },
       ],
     },
     {
@@ -153,6 +189,18 @@ const edges: Page = {
         ['Edge', 'A limit, or the smallest thing there is: 0, an empty list, a single item.'],
       ],
     },
+    { t: 'viz', algo: 'pl-test-story-entry', caption: 'Three ages far away, then three ages around the limit.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many inputs could I try?', 'All ages from 0 to 120, say. For weights or texts there are far too many.'],
+        ['Do they all tell me something new?', 'No. 3, 5 and 8 follow the same rule. If one is right, the others are as well.'],
+        ['Where does the rule change?', 'At the limit. On one side it is free, on the other you pay.'],
+        ['What do people get wrong there?', 'Whether the limit itself belongs to this side or that. `<` or `<=`: one sign.'],
+        ['Which numbers would show that?', 'Only the limit itself. And its two neighbours show if I am off by one.'],
+        ['What else is like a limit?', 'The smallest there is: 0, an empty list, a text with no letters. These are all **edges**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-edges', caption: 'Two versions, thousands of weights, and one place to look.' },
     {
       t: 'recipe',
@@ -171,6 +219,30 @@ const edges: Page = {
       goal: 'The limit is now 2000 g. Which weight tells the two versions apart?',
       algo: 'pl-test-edges',
       input: { limit: '2000' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Marks and grades',
+          ask: 'From 40 you pass, and from 75 it is a distinction. Marks go from 0 to 100. Which marks do you test?',
+          work: ['Around 40: 39, 40 and 41.', 'Around 75: 74, 75 and 76.', 'The two ends: 0 and 100.', 'What must be refused: −1 and 101.'],
+          answer: 'Ten marks instead of 101.',
+        },
+        {
+          title: 'The largest of a list',
+          ask: 'There is no limit in this task. Where are the edges?',
+          work: ['The largest can stand first, or last.', 'A list with one number only.', 'All numbers equal, or all below 0.', 'An empty list has no largest at all.'],
+          answer: 'Ask where a loop begins, where it ends, and what it does with nothing.',
+        },
+        {
+          title: 'Another limit',
+          ask: 'The limit is 100 now. Which weight tells the two versions apart?',
+          algo: 'pl-test-edges',
+          input: { limit: '100' },
+          answer: 'Only 100. The place moves with the limit, and the rule for finding it stays the same.',
+        },
+      ],
     },
     {
       t: 'lab',
@@ -273,6 +345,18 @@ const first: Page = {
         ['Special case', 'An input that needs a rule of its own, such as 1.'],
       ],
     },
+    { t: 'viz', algo: 'pl-test-story-pens', caption: 'The sentences come first, and the page comes after.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When do I know what a program should do?', 'Before I write it. If I don’t know it then, what am I writing?'],
+        ['How can I say it so that it is clear?', 'With an example: for 1, it should say “1 pen left”.'],
+        ['Can the computer read such an example?', 'Yes, it is a test. It has a question and the right answer.'],
+        ['The test fails. Is that bad?', 'No, it is what I expect: there is no code yet. If it passed now, it would test nothing.'],
+        ['How much code do I write?', 'Just enough to make it pass. Then I think of the next example.'],
+        ['When am I finished?', 'When no example comes to my mind that would fail. They call it **test first**: red, green, tidy up.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-ring', caption: 'Small rounds. After each one you have a program that works.' },
     { t: 'syntax', id: 'texts', title: 'Is this the text I wanted?' },
     {
@@ -308,6 +392,23 @@ const first: Page = {
         { do: '1 is not above 1: no s. Good.', out: '1 pen' },
         { do: '0 is not above 1 either: no s. But we say “0 pens”.', out: '0 pen' },
         { do: 'So the next test is found: 0 should give “0 pens”. It fails, and the next round begins.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A leap year',
+          ask: 'You are to write `is_leap`. Which lines do you write before any code?',
+          work: ['2024 is one, and 2023 is not.', '1900 is not one: a full hundred.', '2000 is one: it can be divided by 400.'],
+          answer: 'Four examples, and with them you have understood the rule. The code is short after that.',
+        },
+        {
+          title: 'A test that never fails',
+          ask: 'You write a test, and it passes at once, before you have written the code. What do you do?',
+          work: ['Either the program can do it already.', 'Or the test asks nothing, for example because it compares a thing with itself.', 'Break the code on purpose and run it again.'],
+          answer: 'If it still passes, the test is broken. Repair that first.',
+        },
       ],
     },
     {
@@ -395,6 +496,18 @@ const fresh: Page = {
         ['Get ready', 'The first part of a test: it makes everything the test needs.'],
       ],
     },
+    { t: 'viz', algo: 'pl-test-story-bowl', caption: 'Two cooks and one bowl.' },
+    {
+      t: 'reason',
+      steps: [
+        ['A test fails, but its code is right. How can that be?', 'It didn’t start from where I thought. Something was there before it.'],
+        ['Where does that come from?', 'From the test before. Both use the same cart, and the first one left its things in it.'],
+        ['Why did it work yesterday?', 'Yesterday this test ran first. Or it ran alone.'],
+        ['Should I empty the cart at the end of each test?', 'If a test fails in the middle, it never gets to its end. Then the next one finds a full cart.'],
+        ['So when do I tidy up?', 'At the beginning. Each test makes a **new** cart, and doesn’t care what others did.'],
+        ['What have I gained?', 'Every test tells the truth on its own: in any order, alone or with a thousand others.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-fresh', caption: 'Let test 2 go first. Which one fails now?' },
     { t: 'syntax', id: 'setup', title: 'A new cart for each test' },
     {
@@ -430,6 +543,30 @@ const fresh: Page = {
         { do: 'The run is over, but nobody empties the cart.' },
         { do: 'Second run: 40 and 20 go in again. The cart holds 40, 20, 40, 20.', out: 'total 120' },
         { do: 'Same test, same code, other answer. The cart should be made inside the test.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A file that is there already',
+          ask: 'A test writes marks.txt and checks that it has 3 lines. The second time you run it, there are 6. Why?',
+          work: ['The test adds its lines at the end of the file.', 'The file from the first run is still there: 3 lines.', 'So start with a file of its own, in a new empty folder.'],
+          answer: 'It was the test’s own old file. Yesterday’s run can leave things behind too.',
+        },
+        {
+          title: 'What day is it?',
+          ask: 'A test for “is the shop open?” passes from Monday to Friday and fails on Sunday. What does it share?',
+          work: ['It asks the computer for today’s date.', 'The date is something from outside, and it changes.', 'Hand the day in: open("Monday") is true, open("Sunday") is false.'],
+          answer: 'The calendar. Whatever a test needs, it should bring along.',
+        },
+        {
+          title: 'The other one first',
+          ask: 'In the animation, let test 2 run first. Which one fails now?',
+          algo: 'pl-test-fresh',
+          input: { first: '2' },
+          answer: 'Test 1, though not a letter of it has changed. The one that comes second gets the blame.',
+        },
       ],
     },
     {
@@ -514,6 +651,18 @@ const tools: Page = {
         ['Exit code', 'A number a program hands back when it ends. 0 means that all went well.'],
       ],
     },
+    { t: 'viz', algo: 'pl-test-story-doors', caption: 'A list from last year, and a walk along the corridor.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who calls my tests?', 'So far I do: one line in main for each.'],
+        ['What if I forget one?', 'Then it never runs. And I hear nothing, because only a test that runs can fail.'],
+        ['Can the program find them by itself?', { any: 'Yes, if they can be recognised: by their name, or by a mark in front of them.', c: 'C can’t look through its own functions. But I can put all tests into one table and walk along that.' }],
+        ['What should happen when one fails?', 'Note it and go on. I want to know about **all** of them, not only the first.'],
+        ['What do I want to read at the end?', 'How many ran, how many failed, and for each of those: what came, and what was wanted.'],
+        ['And if nobody is there to read it?', 'Then a number must say it: the **exit code**, 0 for all well. Another program can look at that.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-test-tool', caption: 'One of the three fails. What happens to the test after it?' },
     { t: 'syntax', id: 'tool', title: 'A test the tool can find' },
     { t: 'project', id: 'tool', title: 'One command', say: 'The limit in `cost` is wrong again. Read what the tool says about it.' },
@@ -550,6 +699,23 @@ const tools: Page = {
         { do: '2000 g is not below 2000, so it gives 100, not 70.', now: { passed: '1' }, out: 'FAIL 2000' },
         { do: '3000 g gives 100. That is right: count it.', now: { passed: '2' } },
         { do: 'All tests have run. Print the count.', now: { passed: '2' }, out: '2 of 3 passed' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A test nobody ran',
+          ask: 'The report says “0 failed”. You are happy. Then you see “0 tests ran”. What happened?',
+          work: ['The tool found nothing, for example because the names are not what it looks for.', '0 failed is true, and worth nothing.', 'Look at both numbers.'],
+          answer: 'Always read how many ran. If it was 212 yesterday and is 180 today, ask why.',
+        },
+        {
+          title: 'A guard at the gate',
+          ask: 'Five people work on one program. How do you make sure that nobody hands in something broken?',
+          work: ['Each change is sent to a server first.', 'It runs all tests and looks at the exit code.', '0: the change goes in. Anything else: it goes back, with the report.'],
+          answer: 'Nobody has to remember anything. It is called **continuous integration**.',
+        },
       ],
     },
     {

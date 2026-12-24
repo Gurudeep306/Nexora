@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import type { PlLang } from '../langs'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Modules: one long file splits; a module keeps something to itself; files
@@ -204,4 +205,4 @@ export const circle: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [split, door, build, circle]
+export const algorithms: Algorithm[] = [...stories, split, door, build, circle]

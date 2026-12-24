@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The heart of each project, two pictures a project: the list of expenses and
@@ -324,4 +325,4 @@ export const lamp: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ledger, report, clean, index, walk, lamp]
+export const algorithms: Algorithm[] = [...stories, ledger, report, clean, index, walk, lamp]
