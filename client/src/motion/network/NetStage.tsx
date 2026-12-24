@@ -233,8 +233,18 @@ function Formula({ it, keep }: { it: Tex; keep: Keep }) {
   useLayoutEffect(() => {
     const el = inner.current
     if (!el) return
-    const fit = Math.min(1, it.w / (el.scrollWidth || 1), it.h / (el.scrollHeight || 1))
-    el.style.transform = fit < 0.999 ? `scale(${fit})` : ''
+    let here = true
+    const measure = () => {
+      if (!here) return
+      const fit = Math.min(1, it.w / (el.scrollWidth || 1), it.h / (el.scrollHeight || 1))
+      el.style.transform = fit < 0.999 ? `scale(${fit})` : ''
+    }
+    measure()
+    // The faces of KaTeX load on first use, and the line is wider in them.
+    void document.fonts?.ready.then(measure)
+    return () => {
+      here = false
+    }
   }, [html, it.w, it.h])
   return (
     <div className="nt-tex" data-tone={it.tone} ref={keep as (el: HTMLDivElement | null) => void} style={{ width: it.w, height: it.h }}>
