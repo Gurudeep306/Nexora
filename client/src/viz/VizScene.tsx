@@ -10,6 +10,7 @@
 import { createContext, memo, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
+import { VIZ_ICON } from './icons'
 import { arcLabelPoint, arcPath, gateShape, loopGeom } from './geometry'
 import { HEAD_LEN, headPath } from '@/motion/route'
 import '@/motion/motion.css'
@@ -76,6 +77,8 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
     case 'box':
     case 'gate':
       return { x: el.x, y: el.y, w: el.w, h: el.h }
+    case 'icon':
+      return { x: el.cx - el.r, y: el.cy - el.r, w: el.r * 2, h: el.r * 2 }
     case 'circle':
     case 'node':
       return { cx: el.cx, cy: el.cy, r: el.r }
@@ -601,6 +604,17 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             ))}
           </g>
           {el.label && <Label x={el.x + (single ? el.w * 0.32 : el.w * 0.42)} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size ?? Math.min(13, el.h * 0.3)} color={text} weight="bold" />}
+        </>
+      )
+    }
+    case 'icon': {
+      const Picture = VIZ_ICON[el.icon]
+      const s = el.r * (el.bare ? 1.7 : 1.15)
+      return (
+        <>
+          {!el.bare && <Face x={el.cx - el.r} y={el.cy - el.r} w={el.r * 2} h={el.r * 2} t={t} rx={el.r * 0.42} dashed={dashed} />}
+          <Picture x={el.cx - s / 2} y={el.cy - s / 2} width={s} height={s} strokeWidth={1.6} color={text} />
+          {el.label && <Label x={el.cx} y={el.cy + el.r + (el.size ?? 13) * 0.95} text={el.label} mono={el.mono} size={el.size ?? 13} color={el.tone === 'muted' ? 'var(--color-text-secondary)' : TEXT} />}
         </>
       )
     }
