@@ -62,6 +62,7 @@ const set: PracticeSet = {
         { input: '0 1\n1 3\n1 1 1\n', output: '2\n' },
         { input: '1 0\n3 2\n0 1\n1 0\n0 1\n', output: '2\n' },
         { input: '1 1\n3 3\n0 0 0\n0 1 0\n0 0 0\n', output: '0\n' },
+        { input: '2 2\n5 5\n1 1 1 1 1\n1 0 0 0 1\n1 0 1 1 1\n1 0 0 0 1\n1 1 1 1 1\n', output: '1\n' },
       ],
       hints: [
         'The seats around you lie in the rows from `row - 1` to `row + 1`, and the same for the columns.',
@@ -69,9 +70,9 @@ const set: PracticeSet = {
         'One of the nine places is your own seat. It does not count.',
       ],
       slips: [
-        { id: 'yourself', out: ['5\n', '4\n', '3\n', '3\n', '3\n', '1\n'], say: 'You counted yourself. Nine places are looked at, but only eight of them lie around you.' },
-        { id: 'four', out: ['1\n', '2\n', '2\n', '2\n', '0\n', '0\n'], say: 'You looked left, right, in front and behind. The four corners are neighbours too.' },
-        { id: 'edges', out: ['1\n', '1\n', '2\n', '0\n', '1\n', '0\n'], say: 'Your question about the room cuts off too much: row 0 and column 0 are in it as well.' },
+        { id: 'yourself', out: ['5\n', '4\n', '3\n', '3\n', '3\n', '1\n', '2\n'], say: 'You counted yourself. Nine places are looked at, but only eight of them lie around you.' },
+        { id: 'four', out: ['1\n', '2\n', '2\n', '2\n', '0\n', '0\n', '1\n'], say: 'You looked left, right, in front and behind. The four corners are neighbours too.' },
+        { id: 'edges', out: ['1\n', '1\n', '2\n', '0\n', '1\n', '0\n', '1\n'], say: 'Your question about the room cuts off too much: row 0 and column 0 are in it as well.' },
       ],
     },
     {

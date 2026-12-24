@@ -37,6 +37,7 @@ const set: PracticeSet = {
         { input: '30\n10 10 10\n', output: '3\n' },
         { input: '25\n10 10 10 40\n', output: '3\n' },
         { input: '60\n10 20 70 5\n', output: '3\n' },
+        { input: '30\n10 19 5\n', output: '3\n' },
       ],
       hints: [
         'Keep a sum, and let it grow day by day.',
@@ -44,9 +45,9 @@ const set: PracticeSet = {
         'With the first yes the answer is known. What comes later does not matter any more.',
       ],
       slips: [
-        { id: 'more-than', out: ['4\n', '1\n', 'not yet\n', 'not yet\n', '3\n', '3\n'], say: 'When the box holds exactly the price, you can buy the bicycle.' },
-        { id: 'last-day', out: ['4\n', '1\n', 'not yet\n', '3\n', '4\n', '4\n'], say: 'There was enough before that day. You walked on to the end, although the answer was known.' },
-        { id: 'one-day', out: ['not yet\n', '1\n', 'not yet\n', 'not yet\n', '4\n', '3\n'], say: 'You compared the price with what came in on one day. The money of the days before is still in the box.' },
+        { id: 'more-than', out: ['4\n', '1\n', 'not yet\n', 'not yet\n', '3\n', '3\n', '3\n'], say: 'When the box holds exactly the price, you can buy the bicycle.' },
+        { id: 'last-day', out: ['4\n', '1\n', 'not yet\n', '3\n', '4\n', '4\n', '3\n'], say: 'There was enough before that day. You walked on to the end, although the answer was known.' },
+        { id: 'one-day', out: ['not yet\n', '1\n', 'not yet\n', 'not yet\n', '4\n', '3\n', 'not yet\n'], say: 'You compared the price with what came in on one day. The money of the days before is still in the box.' },
       ],
     },
     {

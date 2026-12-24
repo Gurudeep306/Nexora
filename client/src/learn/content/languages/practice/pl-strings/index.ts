@@ -15,6 +15,7 @@ const set: PracticeSet = {
         { input: 'a smile :) and then (this) one\n', output: 'this\n' },
         { input: 'only (open\n', output: 'none\n' },
         { input: '(first) and (second)\n', output: 'first\n' },
+        { input: 'bus 12)\n', output: 'none\n' },
       ],
       hints: [
         'Two searches: one for `(`, one for `)`. Each can come back with nothing.',
@@ -22,9 +23,9 @@ const set: PracticeSet = {
         'Cut from one after the `(` up to the `)`. The end of a cut is not in it.',
       ],
       slips: [
-        { id: 'with-brackets', out: ['(NDLS)\n', '(3)\n', 'none\n', '(this)\n', 'none\n', '(first)\n'], say: 'The brackets came along. Where does the cut begin, and where does it end?' },
-        { id: 'first-close', out: ['NDLS\n', '3\n', 'none\n', 'none\n', 'none\n', 'first\n'], say: 'In “a smile :) and then (this) one” the first `)` belongs to the smile. Look for the one after the `(`.' },
-        { id: 'to-the-end', out: ['NDLS) 16:55\n', '3)\n', 'none\n', 'this) one\n', 'none\n', 'first) and (second)\n'], say: 'You cut after the `(`, but the rest of the line is still there. A cut has two ends.' },
+        { id: 'with-brackets', out: ['(NDLS)\n', '(3)\n', 'none\n', '(this)\n', 'none\n', '(first)\n', 'none\n'], say: 'The brackets came along. Where does the cut begin, and where does it end?' },
+        { id: 'first-close', out: ['NDLS\n', '3\n', 'none\n', 'none\n', 'none\n', 'first\n', 'none\n'], say: 'In “a smile :) and then (this) one” the first `)` belongs to the smile. Look for the one after the `(`.' },
+        { id: 'to-the-end', out: ['NDLS) 16:55\n', '3)\n', 'none\n', 'this) one\n', 'none\n', 'first) and (second)\n', 'none\n'], say: 'You cut after the `(`, but the rest of the line is still there. A cut has two ends.' },
       ],
     },
     {
