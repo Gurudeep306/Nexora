@@ -55,7 +55,7 @@ def guards():
               "A visitor with a red badge wants to leave through a side door. Four guards know the rules more or less exactly.", 350, 440)
     s.icon("v", "user", (320, 55), (170, 48), "Red badge")
     s.row(150, 145, ("g0", "shield", "LR(0)"), ("g1", "shield", "SLR"), ("g2", "shield", "LALR"), ("g3", "shield", "CLR"))
-    s.row(230, 235, ("k0", None, "knows nothing"), ("k1", None, "whole house"), ("k2", None, "this kind of door"), ("k3", None, "this door"), h=52, size=12)
+    s.row(230, 235, ("k0", None, "knows nothing"), ("k1", None, "whole house"), ("k2", None, "door type"), ("k3", None, "this door"), h=52, size=12)
     s.box("a", (120, 270, 400, 40), (14, 290, 312, 44), "?", size=14)
     s.say(338, 395)
     s.step("The first guard knows no list. Everybody may leave, red badge or not. This guard is often wrong.",

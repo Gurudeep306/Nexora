@@ -66,13 +66,13 @@ def errands():
     s = Story("cd-story-errands", "The same result with less walking",
               "The plan for today, written down without thinking. In the end you want to have bread and a letter in the post.", 380, 460)
     s.icon("me", "user", (75, 60), (45, 45), "You")
-    for k, l in enumerate(["walk to the shop, buy bread", "walk home", "walk to the shop, buy a stamp", "write a note nobody reads", "post the letter next to the shop"]):
+    for k, l in enumerate(["shop: buy bread", "walk home", "shop: buy a stamp", "write a note nobody reads", "post the letter next to the shop"]):
         s.box(f"l{k}", (160, 25 + 54 * k, 440, 44), (14, 95 + 54 * k, 312, 44), l, size=14)
     s.say(345, 425)
     s.step("The plan works, and you get what you want. But look at the walks: two times to the same shop.",
            l0="warning", l2="warning", say="Correct, but clumsy")
     s.step("Once you are at the shop, buy the stamp as well. The second walk is a repeat of the first.",
-           l0={"label": "walk to the shop, buy bread and a stamp", "tone": "accent", "fill": "accent"}, l2="muted", say="Repeat: do it once")
+           l0={"label": "shop: buy bread and a stamp", "tone": "accent", "fill": "accent"}, l2="muted", say="Repeat: do it once")
     s.step("Now nobody needs the walk home in between. The first change has made the second possible.",
            l0="ink", l1="muted", say="One change opens the next")
     s.step("The note is read by nobody. Whether you write it or not, the evening is the same.",

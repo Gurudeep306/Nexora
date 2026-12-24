@@ -26,7 +26,7 @@
   {
    "type": "box",
    "id": "l0",
-   "label": "walk to the shop, buy bread",
+   "label": "shop: buy bread",
    "size": 14,
    "x": 160,
    "y": 25,
@@ -56,7 +56,7 @@
   {
    "type": "box",
    "id": "l2",
-   "label": "walk to the shop, buy a stamp",
+   "label": "shop: buy a stamp",
    "size": 14,
    "x": 160,
    "y": 133,
@@ -145,7 +145,7 @@
     {
      "id": "l0",
      "set": {
-      "label": "walk to the shop, buy bread and a stamp",
+      "label": "shop: buy bread and a stamp",
       "tone": "accent",
       "fill": "accent"
      }

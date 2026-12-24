@@ -112,7 +112,7 @@
   {
    "type": "box",
    "id": "k2",
-   "label": "this kind of door",
+   "label": "door type",
    "size": 12,
    "x": 327,
    "y": 204,
