@@ -7,8 +7,36 @@ const sort: Page = {
   title: 'sort',
   summary: 'A range goes in, and it comes out in order.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why sort by splitting',
+      scene: '200 exam papers are to be put in order of marks. First make two piles, below 50 and from 50 up. Then sort each pile the same way.',
+      before: 'Without a plan, you look for the smallest, then for the next smallest, and so on.',
+      trouble: 'For 200 papers that is about 20,000 looks. For a million numbers it takes far too long.',
+      idea: 'Split around one value: smaller to the left, larger to the right. Now neither side needs the other **ever again**.',
+      like: [
+        ['pages', 'The whole pile', 'the **range**'],
+        ['pin', 'The mark you split at', 'the **pivot**'],
+        ['fork', 'Two smaller piles', 'two ranges, sorted the same way'],
+      ],
+      but: 'A teacher needs a table for the piles. sort swaps the items inside the vector and needs almost no extra room.',
+      terms: [
+        ['Range', 'The items from one place up to another. The last place is not included.'],
+        ['Pivot', 'The value that decides who goes to the left and who to the right.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-sort', caption: 'Try a vector that is sorted already: a bad pivot costs more. The library picks better ones.' },
     { t: 'syntax', id: 'sort', title: 'All of it, or a part' },
+    {
+      t: 'recipe',
+      title: 'How to call it, and what it does for you',
+      steps: [
+        ['Give the range: `std::sort(v.begin(), v.end())`.', 'sort changes these items and no others.'],
+        ['It picks a pivot and moves smaller items before it.', 'One walk, and every item is on the right side.'],
+        ['It does the same with both sides.', 'Each side is shorter, so this comes to an end.'],
+        ['Very short parts it sorts by simple insertion.', 'For a handful of items that is the quickest way.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'part',
@@ -21,7 +49,43 @@ const sort: Page = {
         why: 'The end is the place after the third item. 2 and 1 are outside the range and stay.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Sort only the first three of five numbers.',
+      lab: 'part',
+      rows: [
+        { do: 'Five numbers.', now: { v: '9 5 8 2 1' } },
+        { do: 'The range starts at the 9. Its end is the place of the 2.' },
+        { do: 'So 9, 5 and 8 are put in order: 5, 8, 9.', now: { v: '5 8 9 2 1' } },
+        { do: '2 and 1 lie outside the range and stay. Print all.', out: '5 8 9 2 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Before a search', 'In a sorted vector, `lower_bound` needs only a few looks.'],
+        ['Before finding repeats', 'Equal items stand side by side after sorting.'],
+        ['Tables on a screen', 'One click on a column sorts all rows by it.'],
+      ],
+      avoid: [
+        'You only want the largest or the smallest. `std::max_element` finds it in one walk.',
+        'You only want the ten best of a million. `std::partial_sort` puts only those in order.',
+      ],
+    },
     { t: 'breakit', id: 'dedupe', title: 'Each number once', say: 'It should print 1 2 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Sorting again after each new item.', 'It gets slower and slower.', 'Add all first, then sort once.'],
+        ['Expecting a new vector: `auto w = std::sort(…)`.', 'It does not compile: sort gives nothing back.', 'Copy first, then sort the copy.'],
+      ],
+      points: [
+        'sort works in place, on a range you give it.',
+        'It splits around a pivot, then does both sides.',
+        'A million items take about 20 million comparisons.',
+      ],
+    },
     { t: 'arrange', id: 'median', title: 'The one in the middle', goal: 'Print the middle value of the marks, 60, and then the highest, 95.' },
     {
       t: 'make',
@@ -63,8 +127,37 @@ const order: Page = {
   title: 'Your own order',
   summary: 'You say who comes first.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why you say who comes first',
+      scene: 'In a race the shortest time wins, in a high jump the greatest height. The judge can order any list, but someone must say what "better" means.',
+      before: 'Numbers and words have one order that everyone knows: from small to large, from a to z.',
+      trouble: 'Runners, students and orders have none. sort can’t guess whether you mean the name or the time.',
+      idea: 'Give sort a small function that gets **two** items and answers one question: does a come before b?',
+      like: [
+        ['scale', 'Two runners side by side', 'the two parameters'],
+        ['question', 'Is this one faster?', 'the **comparison**'],
+        ['trophy', 'The list of places', 'the sorted vector'],
+      ],
+      but: 'A judge may think about a tie. The function must answer it at once: for equals, the answer is no.',
+      terms: [
+        ['Comparison', 'A function that says yes if its first argument has to stand before the second.'],
+        ['Stable', 'Equal items keep the order they had before.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-order', caption: 'You never move anything. You only answer yes or no.' },
     { t: 'syntax', id: 'lambda', title: 'The question, written down' },
+    {
+      t: 'recipe',
+      title: 'How to write the question, and why like this',
+      steps: [
+        ['Take both items by `const&`.', 'sort asks thousands of times, and copies would be slow.'],
+        ['Return `a.x < b.x` for small to large.', 'Yes means: a stands before b.'],
+        ['Turn the sign round for large to small.', '`>` answers yes for the larger one.'],
+        ['For two rules, use the second only when the first is equal.', 'Otherwise the first rule would be broken again.'],
+        ['Never use `<=` or `>=`.', 'Two equal items would each want to be first.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'marks',
@@ -77,7 +170,44 @@ const order: Page = {
         why: 'stable_sort keeps equal items in their old order. With plain sort, nobody could say.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Order three students, the highest marks first.',
+      lab: 'marks',
+      rows: [
+        { do: 'Three students, in the order they were entered.', now: { v: 'Ravi 80, Asha 95, Meera 80' } },
+        { do: 'Asha against Ravi: 95 is more than 80. Asha goes to the front.', now: { v: 'Asha 95, Ravi 80, Meera 80' } },
+        { do: 'Ravi against Meera: 80 is not more than 80. Meera against Ravi: no, too. They are equal.' },
+        { do: 'stable_sort leaves equals as they were, so Ravi stays before Meera.' },
+        { do: 'Print the names.', out: 'Asha Ravi Meera' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Price lists', 'Cheapest first, and equal prices by name.'],
+        ['Tables', 'Sort by name, then stably by class. Inside each class, the names are still in order.'],
+        ['Any type of your own', 'A vector of students, places or orders.'],
+      ],
+      avoid: [
+        'The type has one natural order that you need everywhere. Give it `operator<=>` once.',
+        'You compare by one single member. `std::ranges::sort(v, {}, &Student::marks)` is shorter.',
+      ],
+    },
     { t: 'breakit', id: 'whole', title: 'By age', say: 'It should print Zoya, the youngest.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Returning a difference: `return a.x - b.x;`.', 'Every number but 0 counts as yes, so the order is nonsense.', 'Return `a.x < b.x`.'],
+        ['Counting on the order of equal items with `std::sort`.', 'It may be another one with more items.', 'Use `std::stable_sort`, or add a second rule.'],
+      ],
+      points: [
+        'The function answers: does a come before b?',
+        'Equal items must get a no, both ways.',
+        '`stable_sort` keeps equals in their old order.',
+      ],
+    },
     { t: 'arrange', id: 'two-keys', title: 'Two rules', goal: 'Most points first; equal points by name. It prints Asha, Zoya, Ravi.' },
     {
       t: 'make',
@@ -119,8 +249,36 @@ const search: Page = {
   title: 'Search by halving',
   summary: 'Twenty looks find one in a million.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why halving is so quick',
+      scene: 'Someone thinks of a number from 1 to 100. You say 50 and hear "higher". Half of the numbers are gone at once. Seven guesses are always enough.',
+      before: 'Without order, you have to look at every item until you meet the right one.',
+      trouble: 'In a million items that can take a million looks.',
+      idea: 'If the items are **sorted**, one look in the middle rules out half of them. Twenty halvings make a million into one.',
+      like: [
+        ['question', 'Higher or lower?', 'compare with the middle'],
+        ['scissors', 'Half of the numbers are gone', 'move `lo` or `hi`'],
+        ['pin', 'The last number left', 'the place that is handed back'],
+      ],
+      but: 'A guesser always finds the number. Here it may be missing, and you get the place where it would go.',
+      terms: [
+        ['Lower bound', 'The first place whose item is not smaller than x.'],
+        ['Upper bound', 'The first place whose item is larger than x.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-bound', caption: 'Look for 35, which is not there. The answer is where it would go.' },
     { t: 'syntax', id: 'bounds', title: 'Three questions' },
+    {
+      t: 'recipe',
+      title: 'How to search, and why each step is there',
+      steps: [
+        ['Sort first, or keep the vector sorted.', 'Only then does one look tell you something about a whole half.'],
+        ['Call `std::lower_bound(v.begin(), v.end(), x)`.', 'It gives the first place where x stands, or would stand.'],
+        ['Check that it is not `v.end()`.', 'All items may be smaller than x.'],
+        ['Check that `*it == x`.', 'The item there may be a larger one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'count-equal',
@@ -133,7 +291,44 @@ const search: Page = {
         why: 'lower_bound finds the first 2, at place 1. upper_bound finds the first item after them, at place 4.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'How often does the 2 stand in a sorted vector?',
+      lab: 'count-equal',
+      rows: [
+        { do: 'The items are sorted, so equal ones stand together.', now: { v: '1 2 2 2 5' } },
+        { do: 'lower_bound looks for the first item that is not smaller than 2. That is place 1.' },
+        { do: 'upper_bound looks for the first item that is larger than 2. That is the 5, at place 4.' },
+        { do: 'From place 1 up to place 4 there are 4 − 1 = 3 items.', out: '1 and 4, so 3 of them' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Finding the change that broke a program', '`git bisect` halves the list of changes until one is left.'],
+        ['Tables that change rarely', 'Sort once, then search as often as you like.'],
+        ['Ranks and steps', 'Which tax band, which grade, which place in the list?'],
+      ],
+      avoid: [
+        'The items are not sorted and you search only once. `std::find` is quicker than sorting first.',
+        'New items come in all the time. A `std::set` stays sorted by itself.',
+      ],
+    },
     { t: 'breakit', id: 'not-sorted', title: 'Is 9 there?', say: 'It should print yes.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Reading `*it` without a check.', 'It works until x is larger than everything.', 'Compare with `v.end()` first.'],
+        ['Sorting from large to small, then calling `lower_bound(…, x)`.', 'It looks in the wrong half.', 'Give it the same comparison: `std::greater<>()`.'],
+      ],
+      points: [
+        'It works only on a sorted range.',
+        'Each look removes half of what is left.',
+        '`lower_bound` gives a place, not a yes or no.',
+        '`upper_bound` minus `lower_bound` is how many are equal.',
+      ],
+    },
     {
       t: 'make',
       id: 'rank',
@@ -175,8 +370,36 @@ const remove: Page = {
   title: 'remove, then erase',
   summary: 'Why taking items out needs two steps.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why taking out needs two steps',
+      scene: 'In a row of ten chairs, three people leave. The others move up to the front. Now everyone sits together, but there are still ten chairs.',
+      before: 'You could erase each item alone, and close the gap each time.',
+      trouble: 'With many to erase, the same items are moved again and again.',
+      idea: 'Do it in **one walk**: move each item to keep to the next free place in front. Then cut off the tail at once.',
+      like: [
+        ['people', 'Those who stay move up', '`remove`'],
+        ['flag', 'Behind the last one', 'the place it hands back'],
+        ['scissors', 'Carry the empty chairs away', '`erase`'],
+      ],
+      but: 'Empty chairs are empty. The places at the end of the vector still hold old values.',
+      terms: [
+        ['Leftovers', 'The places behind the last kept item. Nobody promises what stands there.'],
+        ['Idiom', 'A few words of code that everybody writes the same way.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-remove', caption: 'One walk, and each item moves at most once.' },
     { t: 'syntax', id: 'erase', title: 'The old way and the short way' },
+    {
+      t: 'recipe',
+      title: 'How to remove, and why it needs both calls',
+      steps: [
+        ['Call `std::remove(v.begin(), v.end(), x)`.', 'It moves the items to keep to the front, in their order.'],
+        ['Take the place it hands back.', 'That is the new end: behind it are only leftovers.'],
+        ['Call `v.erase(place, v.end())`.', 'Only the container itself can become shorter.'],
+        ['In C++20, write `std::erase(v, x)`.', 'One call does both, so nothing can be forgotten.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'leftovers',
@@ -189,7 +412,44 @@ const remove: Page = {
         why: 'The items to keep are at the front. The vector itself never became shorter.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Move the zeros out of the way, but do not cut.',
+      lab: 'leftovers',
+      rows: [
+        { do: 'Five items, two of them zeros.', now: { v: '5 0 8 0 2' } },
+        { do: '5 stays where it is. The 0 is passed over.' },
+        { do: '8 moves to the second place, 2 to the third.' },
+        { do: 'remove hands back the place behind the 2. It is kept in `first`.' },
+        { do: 'The size is still 5. The loop prints only up to `first`.', out: '5, and 5 8 2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Cleaning data', 'Readings that can’t be right, empty lines, orders that were cancelled.'],
+        ['Games', 'Everything that was hit leaves the list, once per picture.'],
+        ['Repeats', '`sort`, then `unique`, then `erase`: each value once.'],
+      ],
+      avoid: [
+        'It is a list, a set or a map. They remove without shifting: use `std::erase_if(m, test)` or `l.remove(x)`.',
+        'Only one item goes, and you know its place. `v.erase(it)` is enough.',
+      ],
+    },
     { t: 'breakit', id: 'only-remove', title: 'Away with the zeros', say: 'It should print 5 8 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `v.erase(std::remove(…))` without `v.end()`.', 'Only one item is cut off, or it crashes if nothing was found.', 'Give erase both ends.'],
+        ['Printing the leftovers to see "what was removed".', 'You see any old values.', 'Use `std::partition` if you still need them.'],
+      ],
+      points: [
+        '`remove` moves, `erase` cuts.',
+        'After `remove` the size is the same as before.',
+        '`std::erase(v, x)` and `std::erase_if(v, test)` do both.',
+      ],
+    },
     { t: 'arrange', id: 'unique', title: 'Each one once', goal: 'Print every number once, in order: 1 3 7. unique removes only equal neighbours.' },
     {
       t: 'make',
@@ -230,8 +490,36 @@ const whole: Page = {
   title: 'One call, no loop',
   summary: 'Every common loop has a name.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why common loops have names',
+      scene: 'In the evening a shopkeeper asks the till three things: how much came in, what was the largest sale, how many people paid by card?',
+      before: 'For each question you write a loop with a variable before it and a test inside.',
+      trouble: 'Three loops look almost the same. The reader has to study each one to see what it is for.',
+      idea: 'Every common loop has a **name**. Read the name, and you know what the loop does.',
+      like: [
+        ['receipt', 'The list of sales', 'the range'],
+        ['plus', 'How much came in?', '`accumulate`'],
+        ['trophy', 'The largest sale', '`max_element`'],
+        ['tick', 'How many by card?', '`count_if`'],
+      ],
+      but: 'A till answers with an amount. `max_element` answers with a place, and the star reads the amount there.',
+      terms: [
+        ['Start value', 'What the sum begins with, before the first item is added.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-whole', caption: 'The start value can be anything, and it decides the type of the sum.' },
     { t: 'syntax', id: 'whole', title: 'The name says what it does' },
+    {
+      t: 'recipe',
+      title: 'How to ask, and why each part is there',
+      steps: [
+        ['Pick the name that says what you want.', 'The next reader sees the purpose at once.'],
+        ['Give the range.', 'The same call works on a vector, a list or a part of them.'],
+        ['Give `accumulate` a start value: `0`, or `0.0`.', 'Its type is the type of the sum.'],
+        ['Read a place with `*`.', '`max_element` hands back where the item stands.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'report',
@@ -244,7 +532,44 @@ const whole: Page = {
         why: 'max_element hands back a place, and the star reads the item there.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Three answers about four marks.',
+      lab: 'report',
+      rows: [
+        { do: 'The marks are ready.', now: { v: '72 35 90 58' } },
+        { do: 'count_if asks each one: 40 or more? 72 yes, 35 no, 90 yes, 58 yes. That makes 3.' },
+        { do: 'max_element remembers the place of the best so far: 72, then 90.' },
+        { do: 'accumulate starts at 0: 72, 107, 197, 255.' },
+        { do: 'Put together, that is one line.', out: '3 passed, best 90, sum 255' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reports', 'A sum, an average, the largest, how many: one line each.'],
+        ['Checks', '`all_of`, `any_of` and `none_of` say yes or no about the whole range.'],
+        ['Copying with a change', '`transform` applies a function to every item.'],
+      ],
+      avoid: [
+        'You need several answers and the range is very long. One loop walks it once, three calls walk it three times.',
+        'The name would need a long, hidden lambda. A plain `for` says it better.',
+      ],
+    },
     { t: 'breakit', id: 'cut', title: 'The bill', say: 'It should print 6.75.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Adding many large ints with start value `0`.', 'The sum runs over, and that is undefined behaviour.', 'Start with `0LL`.'],
+        ['Reading `*std::max_element(…)` of an empty range.', 'Undefined behaviour: it hands back the end.', 'Ask `v.empty()` first.'],
+      ],
+      points: [
+        'Say what you want, not how to loop.',
+        'The start value sets the type of the sum.',
+        '`max_element` and `min_element` give places.',
+      ],
+    },
     {
       t: 'make',
       id: 'below',

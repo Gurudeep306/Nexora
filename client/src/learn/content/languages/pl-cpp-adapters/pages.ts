@@ -7,8 +7,37 @@ const stack: Page = {
   title: 'stack: last in, first out',
   summary: 'One end only: you see the top.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why only the top may be touched',
+      scene: 'Plates stand in a pile. The next one goes on top, and you also take from the top. Pull one from below, and the pile falls over.',
+      before: 'With a vector, any part of the program may read or change any item.',
+      trouble: 'For some jobs only the last item counts. One wrong index, and the order is lost without a sound.',
+      idea: 'Close every way in **but one**. What went in last comes out first, always.',
+      like: [
+        ['layers', 'The pile of plates', 'the **stack**'],
+        ['plus', 'Put one on top', '`push`'],
+        ['eye', 'See the top one', '`top`'],
+        ['minus', 'Take the top one off', '`pop`'],
+      ],
+      but: 'You can see how high a pile is and count the plates. A stack tells its size, but shows only the top.',
+      terms: [
+        ['Last in, first out', 'The item that came last leaves first.'],
+        ['Adapter', 'A thin cover over another container that shows only a few of its calls.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-stack', caption: 'Try `([)]`: each kind is balanced, and it is still wrong.' },
     { t: 'syntax', id: 'stack', title: 'Four calls, and that is all' },
+    {
+      t: 'recipe',
+      title: 'How to use a stack, and why each step is there',
+      steps: [
+        ['Put items in with `s.push(x)`.', 'The newest is always the one on top.'],
+        ['Ask `s.empty()` before you look.', 'An empty stack has no top. Reading it is undefined behaviour.'],
+        ['Look with `s.top()`.', 'It shows the item and leaves it there.'],
+        ['Take it off with `s.pop()`.', 'It only removes, so look first if you still need the item.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'reverse',
@@ -21,7 +50,44 @@ const stack: Page = {
         why: 'The last letter that went in is on top, so it comes out first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Put the letters of "stop" in, then take all out.',
+      lab: 'reverse',
+      rows: [
+        { do: 's, t, o and p go in, one by one. p came last, so it is on top.' },
+        { do: 'p comes off first. Below it is the o.' },
+        { do: 'Then o, then t.' },
+        { do: 's was the first in, so it is the last out. The stack is empty.' },
+        { do: 'The loop asks empty, gets a yes and ends. The line reads:', out: 'pots' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Undo', 'Every change goes on the stack. Undo takes back the last one.'],
+        ['Function calls', 'The computer keeps its open calls on a stack: the last one called returns first.'],
+        ['Brackets', 'A compiler must check that the bracket opened last is closed first.'],
+      ],
+      avoid: [
+        'You need an item further down, or want to walk through all. Use a vector: it has `back` and `pop_back` too.',
+        'The first to come should be first to go. That is a queue, on the next page.',
+      ],
+    },
     { t: 'breakit', id: 'pop-value', title: 'Take the top one', say: 'It should print 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `top()` on an empty stack.', 'Undefined behaviour: a crash, or a value out of nowhere.', 'Ask `empty()` first.'],
+        ['Forgetting `pop()` in the loop.', 'It never ends: the same item stays on top.', 'Each round: `top`, then `pop`.'],
+      ],
+      points: [
+        'Last in, first out.',
+        '`top` looks, `pop` removes.',
+        'A stack is a container with all doors shut but one.',
+      ],
+    },
     { t: 'arrange', id: 'binary', title: 'Turn it round', goal: 'Print 6 in binary, 110. The remainders come out backwards, so a stack turns them round.' },
     {
       t: 'make',
@@ -64,8 +130,36 @@ const queue: Page = {
   title: 'queue: first in, first out',
   summary: 'In at the back, out at the front.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the order of coming matters',
+      scene: 'At a ticket counter, whoever came first is served first. New people join at the back. Nobody jumps the line, and nobody is forgotten.',
+      before: 'With a stack, the last to come would be served first.',
+      trouble: 'On a busy day the first one waits for ever.',
+      idea: 'Put in at one end and take out at the **other**. Then the waiting time is fair.',
+      like: [
+        ['people', 'The line', 'the **queue**'],
+        ['plus', 'Join at the back', '`push`'],
+        ['ticket', 'Next, please', '`front`'],
+        ['minus', 'Served and gone', '`pop`'],
+      ],
+      but: 'People get tired and walk away from the middle. From a queue, only the front one can leave.',
+      terms: [
+        ['First in, first out', 'The item that came first leaves first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-queue', caption: 'This is how an operating system can share one processor.' },
     { t: 'syntax', id: 'queue', title: 'Two ends, two names' },
+    {
+      t: 'recipe',
+      title: 'How to serve a queue, and why each step is there',
+      steps: [
+        ['Put new work in with `q.push(x)`.', 'It goes behind everything that waits already.'],
+        ['Loop while the queue is not empty.', 'The number changes as you work, so ask again each time.'],
+        ['Read `q.front()`, then call `q.pop()`.', '`pop` gives nothing back, just as in a stack.'],
+        ['If the work is not done, push it again.', 'It goes to the back, and the others get their turn.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'mixed',
@@ -78,7 +172,43 @@ const queue: Page = {
         why: 'Asha was first and has gone. Ravi moves up. Meera joins behind Zoya.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Three people wait, one is served, one more comes.',
+      lab: 'mixed',
+      rows: [
+        { do: 'Asha, Ravi and Zoya join, in this order. Asha is at the front.' },
+        { do: 'One pop: the front one leaves, and that is Asha.' },
+        { do: 'Ravi moves up. Zoya is behind.' },
+        { do: 'Meera joins, and stands behind Zoya. Now look at both ends.', out: 'Ravi and Meera' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Jobs waiting for one machine', 'A printer takes the pages in the order they were sent.'],
+        ['Shortest way in a maze', 'First all places one step away, then all two steps away. This is called breadth-first search.'],
+        ['Between two workers', 'One puts work in, the other takes it out, each at its own speed.'],
+      ],
+      avoid: [
+        'Some jobs are more urgent than others. The priority queue is on the next page.',
+        'You need to look into the middle. Take a deque: a queue is one with its doors shut.',
+      ],
+    },
     { t: 'breakit', id: 'size-loop', title: 'Serve everybody', say: 'It should print 1 2 3 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Calling `q.top()`.', 'It does not compile: a queue has `front` and `back`.', 'Read `q.front()`.'],
+        ['Taking `back()` for the next one to be served.', 'The newest is served first, and the others wait.', 'The next one is `front()`.'],
+      ],
+      points: [
+        'First in, first out.',
+        '`push` works at the back, `front` and `pop` at the front.',
+        'Loop with `while (!q.empty())`, not by counting.',
+      ],
+    },
     {
       t: 'make',
       id: 'last-one',
@@ -105,8 +235,36 @@ const priority: Page = {
   title: 'priority_queue',
   summary: 'The largest is always on top.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why the most urgent goes first',
+      scene: 'In a clinic, a broken arm goes before a sore throat, whoever came first. The nurse only has to know one thing: who is the most urgent now?',
+      before: 'You could sort all patients again each time one comes in.',
+      trouble: 'With thousands waiting, that is a lot of work to find just one person.',
+      idea: 'Keep them only **half** in order: the largest on top, and nobody above someone larger. That is quick to repair.',
+      like: [
+        ['person', 'The most urgent patient', '`top`'],
+        ['plus', 'Someone new comes in', '`push`: climbs while it is larger'],
+        ['stamp', 'How urgent it is', 'the value that is compared'],
+      ],
+      but: 'For two equal cases, a nurse would ask who came first. A priority queue promises nothing about equal items.',
+      terms: [
+        ['Priority', 'How early something is to be served. Here, the larger value comes first.'],
+        ['Heap', 'A tree in which no item is larger than the one above it. The largest is on top.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-heap', caption: 'Push 90, then push 5. Count the trades.' },
     { t: 'syntax', id: 'priority', title: 'The same names as a stack' },
+    {
+      t: 'recipe',
+      title: 'What happens inside, and why it is quick',
+      steps: [
+        ['`push` puts the new item at the end.', 'There it costs nothing and leaves the tree full.'],
+        ['It trades places with the one above while it is larger.', 'It climbs one path only, about 20 steps for a million items.'],
+        ['`top` reads the first item.', 'Nothing can be larger, so no search is needed.'],
+        ['`pop` puts the last item on top and lets it sink.', 'It trades with the larger child, so that one comes up.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'pops',
@@ -119,7 +277,44 @@ const priority: Page = {
         why: 'Largest first, and equal ones all stay. This is a way to sort.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same program, step by step',
+      goal: 'Put five numbers in, then take them out one by one.',
+      lab: 'pops',
+      rows: [
+        { do: '4, 9, 2, 9 and 7 go in. A 9 is on top.' },
+        { do: 'Take it off. The heap mends itself, and the other 9 comes up.' },
+        { do: 'Take that off too. Now 7 is the largest.' },
+        { do: 'Then 4, and at last 2.' },
+        { do: 'Everything came out from large to small.', out: '9 9 7 4 2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The shortest route on a map', 'Dijkstra’s method always goes on from the nearest place not yet done.'],
+        ['What happens next', 'A simulation takes the earliest event, and new ones may come in at any time.'],
+        ['The best few', 'The ten highest scores out of millions, without sorting them all.'],
+      ],
+      avoid: [
+        'All items are there from the start and you want all of them in order. Sort once.',
+        'You must find, change or remove one in the middle. A `std::set` can do that.',
+      ],
+    },
     { t: 'breakit', id: 'walk', title: 'Show the queue', say: 'It should print 9 5 3.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting equal items in the order they came.', 'They come out in any order.', 'Store a running number too, and compare it second.'],
+        ['Changing something outside that the order depends on.', 'The top is no longer the right one.', 'Push the item again with its new value.'],
+      ],
+      points: [
+        'The largest is always on top.',
+        '`push` and `pop` mend one path, never the whole tree.',
+        'You see the top and nothing else.',
+      ],
+    },
     {
       t: 'make',
       id: 'doctor',
@@ -162,8 +357,36 @@ const order: Page = {
   title: 'The smallest first',
   summary: 'Turn the order round, or bring your own.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Why turn the order round',
+      scene: 'Your homework is due on different days. What is due first has to be done first. So the smallest number must come out on top, not the largest.',
+      before: 'A priority queue puts the largest on top. The task due on day 9 would come before the one due on day 2.',
+      trouble: 'Storing negative numbers would turn it round, but then every reader has to know the trick.',
+      idea: 'Give the queue **your own order**. It asks "is a less than b?", and you say what "less" means.',
+      like: [
+        ['calendar', 'Due day', 'the value you compare'],
+        ['flag', 'Due first', 'on **top**'],
+        ['ruler', 'How you compare', 'the third type in the brackets'],
+      ],
+      but: 'You can look over all your homework at once. The queue only ever shows what is on top.',
+      terms: [
+        ['Comparison', 'A function that gets two items and answers: does the first come before the second?'],
+        ['`std::greater`', 'A ready comparison that uses `>` where the queue would use `<`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-keep', caption: 'To keep the largest, put the smallest on top. It is the next to go.' },
     { t: 'syntax', id: 'greater', title: 'Three parts in the brackets' },
+    {
+      t: 'recipe',
+      title: 'How to write the type, and why it has three parts',
+      steps: [
+        ['First the item: `int`, or a type of your own.', 'The queue has to know what it holds.'],
+        ['Then the container inside: `std::vector<int>`.', 'It is the usual one, but it must be written to reach the third part.'],
+        ['Then the order: `std::greater<int>`.', 'Now the smallest is on top.'],
+        ['For pairs, put the value to compare first.', 'Pairs compare their first parts first.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'nearest',
@@ -176,7 +399,37 @@ const order: Page = {
         why: 'Pairs compare their first part first. With std::greater the smallest distance is on top.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Keep the best two',
+      goal: 'The two best of five marks, with never more than three in the queue.',
+      algo: 'pl-cpp-ada-keep',
+      input: { a: '48 91 66 30 85', k: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The best k of very many', 'Keep k items, with the smallest on top. It is the first to go.'],
+        ['Earliest first', 'Alarms, deadlines, the next bus from any stop.'],
+        ['Joining sorted files', 'The smallest line of all the files is on top. Take it, and read the next line of that file.'],
+      ],
+      avoid: [
+        'You want the largest on top. Then `std::priority_queue<int>` is enough, with no third part.',
+      ],
+    },
     { t: 'breakit', id: 'deadline', title: 'What is due first?', say: 'It should print the task that is due on day 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Leaving out the middle part: `std::priority_queue<int, std::greater<int>>`.', 'It does not compile.', 'Write `std::vector<int>` between them.'],
+        ['Keeping the k largest with the largest on top.', 'You throw away the best one each time.', 'Put the smallest on top.'],
+      ],
+      points: [
+        'The item that comes last in the order is on top.',
+        '`std::greater` puts the smallest on top.',
+        'To keep the k largest, let the smallest of them go first.',
+      ],
+    },
     { t: 'arrange', id: 'min-heap', title: 'Three smallest', goal: 'Print the three smallest numbers of the vector: 1, 2, 4.' },
     {
       t: 'make',
