@@ -10,7 +10,7 @@ const names: Page = {
     {
       t: 'start',
       title: 'One thing, two names',
-      scene: 'Your friend is called Priya at school and Pinky at home. If Priya cuts her hair, Pinky has short hair too. It was only ever one person.',
+      scene: 'Your friend is called Priya at school and Pinky at home. If Priya gets a haircut, Pinky has short hair too. It was only ever one person.',
       before: 'Many people picture a variable as a box, and `b = a` as a copy in a second box.',
       trouble: 'Then it is a riddle why a changes when you only touched b.',
       idea: 'A name is a **label** tied to an object. `b = a` ties a second label to the same object.',
@@ -126,8 +126,8 @@ const copies: Page = {
       t: 'start',
       title: 'A copy of the folder, or of the papers too?',
       scene: 'You copy the list on the front of a folder. The list is yours now. But it names the same papers in the same cupboard as before.',
-      before: 'You write `b = a` and believe you have a copy.',
-      trouble: 'There is still one object. Change b, and the state you wanted to keep has changed too.',
+      before: 'You write `b = a[:]` and believe that everything is copied.',
+      trouble: 'Only the outer list is new. Change a mark inside b, and it has changed in a too.',
       idea: '`copy` makes a new **outer** list and shares what is inside. `deepcopy` copies everything, **all the way down**.',
       like: [
         ['list', 'A new list on the front', 'the new **outer** list'],
