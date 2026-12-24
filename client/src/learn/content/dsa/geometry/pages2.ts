@@ -468,6 +468,11 @@ export const pairs: Page = {
     },
     {
       t: 'viz',
+      algo: 'geo-all-pairs',
+      caption: 'The obvious way. Watch the counter: eight planes already need 28 distances.',
+    },
+    {
+      t: 'viz',
       algo: 'geo-closest',
       caption: 'Solve each half, then check only the strip near the split line, in order of y.',
       ask: [{ at: 'base', nth: 2, q: 'geo-q-closest-strip' }],
