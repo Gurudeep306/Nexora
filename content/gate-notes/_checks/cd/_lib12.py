@@ -338,9 +338,9 @@ def asked(qid):
 
 
 def printed(folder):
-    """The programs that a chapter prints in code blocks, in order."""
+    """The flow graphs that a chapter prints in code blocks, in order. A short code without arrows is not one."""
     text = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(ROOT, "content/gate-notes/cd", folder, "*.md"))))
-    return [flow(x) for x in re.findall(r"^```\n(.*?)^```", text, re.M | re.S)]
+    return [flow(x) for x in re.findall(r"^```\n(.*?)^```", text, re.M | re.S) if "→" in x]
 
 
 def practice(folder):
