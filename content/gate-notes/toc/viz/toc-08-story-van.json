@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "title": "A van with one door",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "What is loaded last stands at the door. The van stops at house 1 first, then at house 2.",
+ "elements": [
+  {
+   "id": "v",
+   "type": "icon",
+   "icon": "truck",
+   "label": "Van",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Next stop: house 1",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Load parcel 2 first, then parcel 1. Parcel 1 stands at the door, on the right.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First 2, then 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At house 1 you open the door and take what stands there. It is the right one.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "1 is at the door"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At house 2 only parcel 2 is left. The pairs were nested: loaded 2, 1 and unloaded 1, 2.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "label": "Next stop: house 2"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Nested: easy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now load 1 first, then 2. At house 1 you need parcel 1, but parcel 2 stands in front of it.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Next stop: house 1"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "1"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "2 blocks the way"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The pairs cross: loaded 1, 2 and unloaded 1, 2. A person puts parcel 2 on the street for a moment. A stack machine has no street, so what it takes off is gone.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Crossing: not with one pile"
+     }
+    }
+   ]
+  }
+ ]
+}
