@@ -5,13 +5,14 @@ const r: AtlasLanguage = {
   version: 'R 4.4',
   line: 'Made for statistics: every value is a whole row of values.',
   about: {
-    why: 'In the early 1990s two statisticians in Auckland wanted a free language in which the data comes first, not the loop.',
+    why: 'Ross Ihaka and Robert Gentleman in Auckland wanted something to teach their data analysis courses with. It became free software in 1995.',
     use: 'Statistics, medical studies, biology, and the charts in research papers.',
     not: 'Apps, websites or general tools. Python is usually the easier choice there.',
   },
   docs: [
     { label: 'An introduction to R', href: 'https://cran.r-project.org/doc/manuals/r-release/R-intro.html' },
     { label: 'Tidyverse style guide', href: 'https://style.tidyverse.org/' },
+    { label: 'Where R came from', href: 'https://cran.r-project.org/doc/html/interface98-paper/paper_2.html' },
   ],
   stops: {
     'pl-arrays': {
@@ -88,17 +89,19 @@ milk  tea
 [1] 1 2 3`,
     },
     'pl-iteration': {
-      note: '`|>` hands a value to the next function. `sapply` is map.',
+      note: 'Most work takes the whole row at once. `sapply` is map, for items that are rows themselves. `|>` hands a value on.',
       code: `nums <- 1:4
-even <- Filter(\\(n) n %% 2 == 0, nums)
-print(sum(even^2))
-print(sapply(nums, \\(n) n * n))
-print(Reduce(\`*\`, nums))
+print(nums^2)
+print(sum(nums[nums %% 2 == 0]^2))
+
+marks <- list(Asha = c(70, 80), Ravi = 65)
+print(sapply(marks, mean))
 
 c(16, 9, 4) |> sqrt() |> rev() |> print()`,
-      out: `[1] 20
-[1]  1  4  9 16
-[1] 24
+      out: `[1]  1  4  9 16
+[1] 20
+Asha Ravi 
+  75   65 
 [1] 2 3 4`,
     },
     'pl-conditions': {
@@ -161,24 +164,24 @@ n = 3
 [1] 10 20 30`,
     },
     'pl-patterns': {
-      note: '`strrep` repeats text; `seq_len(row)` counts from 1 to `row`.',
+      note: '`strrep` repeats text, `paste` joins the row; `seq_len(row)` counts from 1 to `row`.',
       code: `for (row in 1:4) {
-  cat(strrep("*", row), "\\n")
+  writeLines(strrep("*", row))
 }
 
 for (row in 1:3) {
-  cat(seq_len(row), "\\n")
+  writeLines(paste(seq_len(row), collapse = " "))
 }`,
-      out: `* 
-** 
-*** 
-**** 
-1 
-1 2 
-1 2 3 `,
+      out: `*
+**
+***
+****
+1
+1 2
+1 2 3`,
     },
     'pl-debugging': {
-      note: 'It names the call that failed, but no line. Run `traceback()` next to see who called it.',
+      note: 'It names the call that failed, but no line. In the console, `traceback()` then shows who called it.',
       code: `total <- function(prices) {
   sum(prices)
 }

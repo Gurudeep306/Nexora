@@ -5,13 +5,14 @@ const powershell: AtlasLanguage = {
   version: 'PowerShell 7.5',
   line: 'A shell that passes objects along, not text. At home on Windows, runs everywhere.',
   about: {
-    why: 'Many settings of Windows could not be reached by commands that pass text. In 2006 Microsoft made a shell that passes objects.',
+    why: 'Shells passed plain text, so each command had to cut the facts out of it again. Since 2006 PowerShell passes whole objects instead.',
     use: 'Looking after Windows computers, Microsoft 365 and Azure, and automating office work.',
     not: 'Apps, websites or fast programs. It is slow, and made for looking after systems.',
   },
   docs: [
     { label: 'PowerShell documentation', href: 'https://learn.microsoft.com/en-us/powershell/scripting/' },
     { label: 'PowerShell practice and style', href: 'https://poshcode.gitbook.io/powershell-practice-and-style' },
+    { label: 'Where PowerShell came from', href: 'https://mail.jsnover.com/Docs/MonadManifesto.pdf' },
   ],
   stops: {
     'pl-arrays': {
@@ -233,7 +234,7 @@ $low, $high = Get-MinMax 4, 9, 2
 2 to 9`,
     },
     'pl-scope': {
-      note: 'A function reads outside variables, but `=` inside makes a new one. A block is no scope.',
+      note: 'A function reads outside variables, but `=` inside makes a new one. A loop has no scope of its own.',
       code: `$total = 10
 function Set-Total {
     $total = $total + 5
@@ -266,7 +267,7 @@ Add-Copy $array
     'pl-recursion': {
       note: 'Too large for a whole number turns into a decimal. `[bigint]` keeps every digit.',
       code: `function Get-Factorial($n) {
-    if ($n -le 1) { return $n }
+    if ($n -le 1) { return 1 }
     $n * (Get-Factorial ($n - 1))
 }
 
@@ -362,7 +363,7 @@ foreach ($year in $cases.Keys) {
     },
     'pl-projects': {
       note: 'An expense list: `Group-Object` collects, `Measure-Object` adds up, no loop to write.',
-      code: `$rows = [Console]::In.ReadToEnd().Trim() -split "\`n" |
+      code: `$rows = [Console]::In.ReadToEnd().Trim() -split "\\r?\\n" |
     ForEach-Object {
         $item, $price = $_ -split " "
         [pscustomobject]@{ Item = $item; Price = [int]$price }

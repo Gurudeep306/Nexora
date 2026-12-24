@@ -5,13 +5,14 @@ const dart: AtlasLanguage = {
   version: 'Dart 3.7',
   line: 'The language of Flutter: one program for phones, the web and the desktop.',
   about: {
-    why: 'Large web apps were hard to keep in order in JavaScript. Google made Dart in 2011, and Flutter later gave it its real job.',
+    why: 'Google made Dart in 2011 for large web apps, where optional types help a team keep order. Flutter later gave it its main job.',
     use: 'Phone, web and desktop apps made with Flutter, all from one program.',
-    not: 'Work without Flutter. Few servers and few libraries use Dart.',
+    not: 'Work without Flutter. Few servers and few command line tools are written in Dart.',
   },
   docs: [
     { label: 'Dart documentation', href: 'https://dart.dev/language' },
     { label: 'Effective Dart', href: 'https://dart.dev/effective-dart' },
+    { label: 'Where Dart came from', href: 'https://blog.chromium.org/2011/10/dart-language-for-structured.html' },
   ],
   stops: {
     'pl-arrays': {
@@ -77,7 +78,7 @@ true
 0;1;2;`,
     },
     'pl-maps-sets': {
-      note: '`{ }` with pairs is a map, without pairs a set. Both keep the order you added things in.',
+      note: '`{ }` with pairs is a map, with single items a set, and empty a map. Both keep the order you added things in.',
       code: `void main() {
   final counts = <String, int>{};
   for (final w in ['tea', 'milk', 'tea']) {
@@ -326,7 +327,7 @@ void main() {
 [1, 2, 3, 4]`,
     },
     'pl-recursion': {
-      note: 'Whole numbers have 64 bits and overflow without a word. `BigInt` keeps every digit.',
+      note: `Whole numbers overflow silently at 64 bits; on the web they are JavaScript's numbers. \`BigInt\` keeps every digit.`,
       code: `int factorial(int n) => n <= 1 ? 1 : n * factorial(n - 1);
 
 BigInt exact(int n) =>
@@ -354,7 +355,7 @@ void main() {
   tick();
   print(tick());
 
-  final twice = (int n) => n * 2;
+  int twice(int n) => n * 2;
   print([1, 2, 3].map(twice).toList());
 }`,
       out: `3
@@ -376,7 +377,7 @@ true
 false`,
     },
     'pl-structs': {
-      note: 'A record `(…)` is made on the spot and compared by its values. A class gives it a name.',
+      note: 'A record `(…)` is compared by its values. Two objects of a class are equal only if they are the same one.',
       code: `enum Level { beginner, expert }
 
 class Student {
@@ -393,10 +394,12 @@ void main() {
   final asha = Student('Asha', Level.beginner);
   asha.level = Level.expert;
   print('\${asha.name}: \${asha.level.name}');
+  print(asha == Student('Asha', Level.expert));
 }`,
       out: `1
 true
-Asha: expert`,
+Asha: expert
+false`,
     },
     'pl-modules': {
       note: 'Every file is a library. A name that starts with `_` stays inside its file.',
@@ -414,14 +417,16 @@ const _word = 'Hello';` }],
 9`,
     },
     'pl-testing': {
-      note: '`package:test` is the usual tool. `assert` is built in and runs only with `--enable-asserts`.',
+      note: '`package:test` is the usual tool. `assert` is skipped in finished apps, so a test has to compare and throw.',
       code: `bool isLeap(int year) =>
     year % 4 == 0 && year % 100 != 0 || year % 400 == 0;
 
 void main() {
   const cases = {2028: true, 1900: false, 2000: true};
   cases.forEach((year, expected) {
-    assert(isLeap(year) == expected, 'wrong for $year');
+    if (isLeap(year) != expected) {
+      throw StateError('wrong for $year');
+    }
   });
   print('\${cases.length} tests passed');
 }`,
@@ -498,7 +503,7 @@ null
 3`,
     },
     'pl-numbers': {
-      note: '`/` always gives a `double`; `~/` stays whole. `%` is never below 0.',
+      note: '`/` always gives a `double`; `~/` stays whole. `%` is never below 0. The 64-bit limit is that of apps, not of the web.',
       code: `void main() {
   print(7 / 2);
   print(7 ~/ 2);

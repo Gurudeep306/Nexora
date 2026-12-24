@@ -5,13 +5,14 @@ const scala: AtlasLanguage = {
   version: 'Scala 2.13',
   line: `Functions and objects in one language, on Java's machine.`,
   about: {
-    why: 'Functional languages were elegant, but companies ran on Java. Martin Odersky joined both in 2004, on the same machine Java uses.',
+    why: `Java's rules got in Martin Odersky's way when he added functional ideas to it. Scala (2003) starts fresh, but still uses Java's libraries.`,
     use: 'Large data jobs with Apache Spark, and servers with many users.',
     not: 'Small scripts, or a first language. Compiling takes time, and there is a lot to learn.',
   },
   docs: [
     { label: 'Tour of Scala', href: 'https://docs.scala-lang.org/tour/tour-of-scala.html' },
     { label: 'Scala style guide', href: 'https://docs.scala-lang.org/style/' },
+    { label: 'Where Scala came from', href: 'https://www.artima.com/articles/the-origins-of-scala' },
   ],
   stops: {
     'pl-arrays': {
@@ -228,18 +229,18 @@ true
 None`,
     },
     'pl-files': {
-      note: '`Using` closes the file at the end, also after an error, and answers with a `Try`.',
+      note: '`Using.resource` closes the file, also after an error. Plain `Using` answers with a `Try`: look at it, or errors go unseen.',
       code: `import java.io.{File, PrintWriter}
 import scala.io.Source
 import scala.util.Using
 
 object Main extends App {
-  Using(new PrintWriter("notes.txt")) { out =>
+  Using.resource(new PrintWriter("notes.txt")) { out =>
     out.println("first line")
     out.println("second line")
   }
 
-  Using(Source.fromFile("notes.txt")) { in =>
+  Using.resource(Source.fromFile("notes.txt")) { in =>
     in.getLines().foreach(line => println(line.toUpperCase))
   }
 
@@ -306,7 +307,7 @@ List(1, 2, 3, 4)
 List(1, 2, 3)`,
     },
     'pl-recursion': {
-      note: `\`@tailrec\` asks the compiler to turn the calls into a loop, so the stack can't overflow.`,
+      note: `A call that comes last becomes a loop, so the stack can't overflow. \`@tailrec\` refuses the program if it doesn't.`,
       code: `import scala.annotation.tailrec
 
 object Main extends App {
@@ -347,7 +348,7 @@ List(2, 4, 6)
 List(11, 12, 13)`,
     },
     'pl-memory': {
-      note: `\`==\` compares the values, \`eq\` asks if it is the same object. Java's collector cleans up.`,
+      note: `\`==\` compares the values, \`eq\` asks if it is the same object. An \`Array\` is Java's: there \`==\` asks that too.`,
       code: `object Main extends App {
   val a = Array(1, 2, 3)
   val b = a
@@ -355,12 +356,14 @@ List(11, 12, 13)`,
   b(0) = 99
   println(a.mkString(" "))
   println(c.mkString(" "))
+  println(Array(1, 2) == Array(1, 2))
 
   println(List(1, 2) == List(1, 2))
   println(List(1, 2) eq List(1, 2))
 }`,
       out: `99 2 3
 1 2 3
+false
 true
 false`,
     },
@@ -440,7 +443,7 @@ bus      25
 Total: 55`,
     },
     'pl-next-language': {
-      note: `The trap: a \`val\` list can't grow, so \`:+\` gives a new one. Forget to keep it, and nothing changed.`,
+      note: `The trap: a \`List\` can't change, so \`:+\` gives a new one. Forget to keep it, and nothing has changed.`,
       code: `object Main extends App {
   val list = List(1, 2)
   val longer = list :+ 3
@@ -456,7 +459,7 @@ List(1, 2, 3)
 List(Asha, Ravi)`,
     },
     'pl-first-program': {
-      note: 'The program is an object. `extends App` runs the lines inside it.',
+      note: 'The program is an object; `extends App` runs its lines. Newer Scala 3 also allows a plain `@main def`.',
       code: `object Main extends App {
   println("Hello, Nexora!")
 }`,

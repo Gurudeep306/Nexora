@@ -203,13 +203,20 @@
 :root[data-ui='ink'] .lh-atlas-about dt { color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .lh-atlas-about dd { margin: var(--s1) 0 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 @container lh (min-width: 640px) { :root[data-ui='ink'] .lh-atlas-about { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-:root[data-ui='ink'] .lh-atlas-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+:root[data-ui='ink'] :is(.lh-atlas-top, .lh-atlas-end) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+:root[data-ui='ink'] .lh-atlas { gap: var(--s6); }
 :root[data-ui='ink'] .lh-atlas-ran { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .lh-atlas-jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .lh-atlas-jump a { display: inline-flex; align-items: center; min-block-size: 32px; padding-inline: var(--s3); border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); text-decoration: none; }
 :root[data-ui='ink'] .lh-atlas-jump a:hover { box-shadow: inset 0 0 0 999px var(--hover); }
 :root[data-ui='ink'] .lh-atlas-jump a:focus-visible { outline: var(--focus-w) solid var(--link); outline-offset: 2px; }
 @media (pointer: coarse) { :root[data-ui='ink'] .lh-atlas-jump a { min-block-size: 44px; } }
+/* On a phone the stages are one row that scrolls, so the first program comes sooner. */
+@container lh (max-width: 559px) {
+  :root[data-ui='ink'] .lh-atlas-jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--s4)); padding: 2px var(--s4); scrollbar-width: none; }
+  :root[data-ui='ink'] .lh-atlas-jump li { flex: none; }
+  :root[data-ui='ink'] .lh-atlas-about { gap: var(--s3); padding: var(--s3) var(--card-pad); }
+}
 :root[data-ui='ink'] .lh-atlas-stops { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .lh-atlas-stop { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
 :root[data-ui='ink'] .lh-atlas-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 32px; }

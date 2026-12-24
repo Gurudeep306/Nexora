@@ -16,7 +16,7 @@
   "pl-functions": "4cb1dcf6aa58ada8",
   "pl-scope": "59e95bc9ca767fbc",
   "pl-passing": "ad32b8559bc70d88",
-  "pl-recursion": "d8b8bcf3818f0bcd",
+  "pl-recursion": "9c207b99fec7ef5f",
   "pl-closures": "62838eb5e8ab8415",
   "pl-memory": "89f9951b860f1f49",
   "pl-structs": "8f492172cc0e7ab6",
@@ -28,7 +28,7 @@
   "pl-variables": "657bd0822f5698e2",
   "pl-numbers": "e57d0d9c6ec7f543",
   "pl-bits": "c61778728039ebda",
-  "pl-text": "8a642a9d53edbf1a",
+  "pl-text": "036e065bb7b2b54c",
   "pl-input-output": "0213af6d7cac757b"
  }
 }

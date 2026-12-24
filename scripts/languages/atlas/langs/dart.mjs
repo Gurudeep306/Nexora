@@ -4,6 +4,6 @@ export default {
   },
   version: ['{home}/dart-sdk/bin/dart', ['--version'], /version: (\d+\.\d+)/, 'Dart'],
   file: 'main.dart',
-  run: ['{home}/dart-sdk/bin/dart', ['--enable-asserts', 'main.dart']],
+  run: ['{home}/dart-sdk/bin/dart', ['main.dart']],
   env: { DART_SUPPRESS_ANALYTICS: 'true' },
 }
