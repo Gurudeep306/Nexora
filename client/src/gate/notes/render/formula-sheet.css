@@ -1,0 +1,30 @@
+/* Every formula of a subject on one page (FormulaSheet.tsx): rows on the page, no box around each. */
+:root[data-ui='ink'] .fs { container-type: inline-size; margin-block: var(--s5); font-family: var(--font-ui); color: var(--text-2); }
+.fs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.fs-search { flex: 1 1 220px; }
+.fs-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--surface-3); color: var(--text); font: 500 14px var(--font-ui); cursor: pointer; }
+.fs-btn[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.fs-link { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: var(--link); font: 500 14px var(--font-ui); text-decoration: none; cursor: pointer; }
+.fs-link:hover { text-decoration: underline; }
+.fs :is(button, a):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 6px; }
+:root[data-ui='ink'] .rf-prose .fs .fs-count { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 32px; margin: 12px 0 0; font: 400 14px/20px var(--font-ui); color: var(--text-3); font-variant-numeric: tabular-nums; }
+:root[data-ui='ink'] .rf-prose .fs .fs-title { margin: 32px 0 4px; font: 600 18px/26px var(--font-ui); color: var(--text); }
+.fs-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--hair); }
+:root[data-ui='ink'] .rf-prose .fs .fs-name { margin: 0; font: 600 15px/22px var(--font-ui); color: var(--text); }
+:root[data-ui='ink'] .rf-prose .fs :is(.fs-when, .fs-wrong) { margin: 0; font: 400 14px/21px var(--font-ui); color: var(--text-2); }
+.fs-wrong b { font-weight: 600; color: var(--err); }
+.fs-tex { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 8px 0; color: var(--text); }
+:root[data-ui='ink'] .rf-prose .fs .fs-tex .katex-display { margin: 0; text-align: start; }
+:root[data-ui='ink'] .rf-prose .fs .fs-tex .katex-display > .katex { text-align: start; }
+.fs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 4px; }
+.fs-marks { display: flex; gap: 8px; margin-inline-start: auto; }
+.fs-figure { padding: 12px; border-radius: var(--r-md); background: var(--surface-2); }
+:root[data-ui='ink'] .rf-prose .fs .fs-none { margin: 24px 0; font: 400 15px/22px var(--font-ui); }
+@container (min-width: 560px) {
+  .fs-item { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .fs-tex { align-self: center; padding: 0; }
+  .fs-more, .fs-figure { grid-column: 1 / -1; }
+}
+@media (pointer: coarse) {
+  .fs-btn, .fs-link { min-height: 44px; }
+}
