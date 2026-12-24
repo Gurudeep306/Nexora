@@ -7,8 +7,36 @@ const keys: Page = {
   title: 'Map or object?',
   summary: 'Both hold keys and values. They treat the keys differently.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Look it up by its label',
+      scene: 'A shop keeps small parts in drawers with labels. You read the label and open that drawer. You never look through all of them.',
+      before: 'Traditionally, a plain object was used for this: a field for each label.',
+      trouble: 'An object turns 7 into “7”, puts whole numbers first, and already knows a few names, such as `constructor`.',
+      idea: 'A `Map` is made for looking up. It keeps **every key as it is**, in the order of arrival, and starts empty.',
+      like: [
+        ['tag', 'The label on a drawer', 'the **key**'],
+        ['box', 'What lies in it', 'the **value**'],
+        ['number', 'How many drawers are in use', '`map.size`'],
+      ],
+      but: 'In a shop, two drawers may have the same label. In a Map, a key exists only once.',
+      terms: [
+        ['Key', 'What you look something up by.'],
+        ['Map', 'A collection of pairs: a key, and the value that belongs to it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-keys', caption: 'In the object, 7 and "7" are one key.' },
     { t: 'syntax', id: 'both', title: 'The same, twice' },
+    {
+      t: 'recipe',
+      title: 'Map or object?',
+      steps: [
+        ['Ask when you know the keys.', 'Known while you write, such as name and age: an object. Only known when it runs: a Map.'],
+        ['Make the Map empty.', 'It really is empty. No inherited name can be found by mistake.'],
+        ['Read the old value with `get`, and give a reserve with `??`.', 'A key that is not there gives `undefined`.'],
+        ['Write the new value with `set`.', 'The same key is replaced, never doubled.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -21,7 +49,44 @@ const keys: Page = {
         why: 'In an object, whole numbers come first, from small to large. A Map keeps the order of arrival.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The same keys, two orders',
+      goal: 'Put b, 2 and 1 into an object and into a Map.',
+      lab: 'order',
+      rows: [
+        { do: 'Put in “b”.', now: { obj: 'b', map: 'b' } },
+        { do: 'Put in “2”. In the object, a whole number moves to the front.', now: { obj: '2 b', map: 'b 2' } },
+        { do: 'Put in “1”. In the object, the numbers go from small to large.', now: { obj: '1 2 b', map: 'b 2 1' } },
+        { do: 'Print the keys of the object.', out: '1 2 b' },
+        { do: 'Print the keys of the Map: in the order of arrival.', out: 'b 2 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting', 'How often each word appears: the word is the key, the count is the value.'],
+        ['Remembering answers', 'Keep a slow result under its question, and look there first.'],
+      ],
+      avoid: [
+        'The fields are fixed, such as name and age. An object reads better.',
+        'You want to send it as JSON. A Map becomes `{}` there.',
+      ],
+    },
     { t: 'breakit', id: 'inherited', title: 'Is this word in the list?', say: 'It should print new, because the list is empty.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `map[word] = 1`.', '`map.get(word)` finds nothing, and `size` stays 0.', 'A Map is filled with `set` and read with `get`.'],
+        ['Looking for `"7"` when the key was `7`.', '`undefined`.', 'A Map keeps the kind of the key. Decide for one.'],
+      ],
+      points: [
+        'Object: fields you know beforehand.',
+        'Map: keys that come while it runs, of any kind.',
+        'A Map keeps the order of arrival and knows its `size`.',
+        '`get` gives `undefined` for a key that is not there.',
+      ],
+    },
     {
       t: 'make',
       id: 'recent',
@@ -66,8 +131,34 @@ const objects: Page = {
   title: 'Objects as keys',
   summary: 'A Map can remember something about an object. But which object?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which Asha do you mean?',
+      scene: 'Two girls in a class are called Asha. The teacher’s notes say “Asha: 9 points”. Which of them has the 9?',
+      before: 'Without objects as keys, you invent a text for each person, such as the name.',
+      trouble: 'Two people share a name, and their notes become one. As a key of a plain object, every person turns into the same text.',
+      idea: 'In a Map, the **object itself** can be the key. The Map asks: is it this very object?',
+      like: [
+        ['person', 'The girl herself, not her name', 'the object as **key**'],
+        ['note', 'The note that belongs to her', 'the **value**'],
+        ['people', 'A second girl with the same name', 'another object, another key'],
+      ],
+      terms: [
+        ['The same object', 'Two names lead to one object. Two objects that only look alike are not the same.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-same', caption: 'Follow the arrows, then look for asha instead.' },
     { t: 'syntax', id: 'walk', title: 'Walking over a Map' },
+    {
+      t: 'recipe',
+      title: 'How to use an object as a key',
+      steps: [
+        ['Keep the object you put in.', 'Only this one finds the value again.'],
+        ['Ask with the same object, not with a new one that looks alike.', 'Each `{ }` or `[ ]` in the code makes a new object.'],
+        ['If only the contents matter, make a text of them.', '`"2,5"` equals `"2,5"`, wherever it was made.'],
+        ['Put a sign between the parts of that text.', 'Otherwise 1 and 12 give the same text as 11 and 2.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'nan',
@@ -80,7 +171,41 @@ const objects: Page = {
         why: 'NaN is found: here a Set is kinder than ===. Each [1] in the code makes a new array.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What does the Set recognise?',
+      goal: 'NaN and an array go into a Set. Which one is found again?',
+      lab: 'nan',
+      rows: [
+        { do: 'The Set holds NaN and one array.', now: { s: 'NaN, [1]' } },
+        { do: 'Ask for NaN. A Set treats NaN as equal to itself, so it is found.', now: { s: 'NaN, [1]' }, out: 'true' },
+        { do: 'Ask for `[1]`. This is a second array that only looks like the first.', now: { s: 'NaN, [1]' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Notes about parts of a page', 'Each button is an object. The Map holds how often it was clicked.'],
+        ['Been there already', 'A Set of the objects you have visited stops you from walking in a circle.'],
+      ],
+      avoid: [
+        'Equal contents should count as equal, such as places on a board. Use a text as the key.',
+      ],
+    },
     { t: 'breakit', id: 'points', title: 'Seen this point before?', say: 'It should print seen.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Using objects as keys of a plain object.', 'All of them share one key: `[object Object]`.', 'Use a Map.'],
+        ['Expecting a Map to notice that you changed a field of the key.', 'Nothing changes. It is still the same key.', 'The Map looks at which object it is, not at its fields.'],
+      ],
+      points: [
+        'Any value can be a key of a Map, also an object.',
+        'Objects are compared by who they are, not by what is in them.',
+        'For contents, make a text as the key.',
+        '`for (const [key, value] of map)` walks over the pairs.',
+      ],
+    },
     { t: 'arrange', id: 'by-size', title: 'Most votes first', goal: 'Sort the lines of the Map by votes, and make a new Map. It prints ravi asha.' },
     {
       t: 'make',
@@ -124,8 +249,34 @@ const sets: Page = {
   title: 'Two sets together',
   summary: 'In both, in one of them, or only in the first.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two guest lists',
+      scene: 'Asha and Ravi give a party together. Who is on both lists? Who gets only one invitation? Who knows only Ravi?',
+      before: 'Without these methods you walk through one list and look for each name in the other.',
+      trouble: 'For each question you write another loop, and it is easy to look from the wrong side.',
+      idea: 'Put each list into a `Set` and ask with **one word**: `union`, `intersection` or `difference`.',
+      like: [
+        ['people', 'Everybody who is invited', '`union`'],
+        ['link', 'On both lists', '`intersection`'],
+        ['minus', 'On Asha’s list only', '`a.difference(b)`'],
+      ],
+      terms: [
+        ['Set', 'A collection in which each value exists only once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-sets', caption: 'Try union, then difference.' },
     { t: 'syntax', id: 'ops', title: 'Seven questions for two sets' },
+    {
+      t: 'recipe',
+      title: 'How to ask two sets',
+      steps: [
+        ['Make a Set of each list.', 'Repeated names disappear, and looking up is quick.'],
+        ['Say the question in words: both, any, only the first?', 'Each of these words has its own method.'],
+        ['For `difference`, choose which one stands first.', 'It keeps what the first has. Turned round, the answer is another one.'],
+        ['Turn the answer into an array if you need an order.', '`[...set].sort()` sorts it; a Set has no `sort`.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'only-one',
@@ -138,7 +289,44 @@ const sets: Page = {
         why: 'a without b leaves the 3. b without a leaves nothing.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Only in one of them',
+      goal: 'What is left of each set without the other?',
+      lab: 'only-one',
+      rows: [
+        { do: 'Two sets.', now: { a: '1, 2, 3', b: '1, 2' } },
+        { do: '`x` is a without b. Only the 3 is not in b.', now: { x: '3' } },
+        { do: '`y` is b without a. Both are in a, so nothing is left.', now: { y: '(empty)' } },
+        { do: 'Print the size of `x`.', now: { x: '3' }, out: '1' },
+        { do: 'Print the size of `y`.', now: { y: '(empty)' }, out: '0' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Permissions', 'Which of the needed rights does this person lack? `needed.difference(has)`.'],
+        ['Tags', 'Articles that share a tag: is the intersection empty?'],
+      ],
+      avoid: [
+        'You need the order by size, or how often something appears. A Set knows neither.',
+        'Very old browsers: these methods came to all of them only in 2024.',
+      ],
+    },
     { t: 'breakit', id: 'array-set', title: 'Who is in both teams?', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Expecting `a.union(b)` to change `a`.', '`a` is as before.', 'It gives a new Set. Keep it: `const all = a.union(b)`.'],
+        ['Asking `set.length`.', '`undefined`.', 'A Set has a `size`.'],
+      ],
+      points: [
+        '`union`: in one or both. `intersection`: in both.',
+        '`a.difference(b)`: in a, but not in b.',
+        '`symmetricDifference`: in exactly one.',
+        'All give a new Set, and both sides must be sets.',
+      ],
+    },
     {
       t: 'make',
       id: 'friends',
@@ -180,8 +368,34 @@ const weak: Page = {
   title: 'WeakMap: notes that let go',
   summary: 'Remember something about an object without keeping it alive.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A note that leaves with the parcel',
+      scene: 'A clerk sticks a note on each parcel. When a parcel leaves, its note leaves, too. Notes in a separate book would pile up for years.',
+      before: 'Without a `WeakMap` you keep the notes in a Map, with the object as key.',
+      trouble: 'The Map holds on to every key. Objects that nobody needs any more stay in memory, and it fills up.',
+      idea: 'A `WeakMap` keeps a note about an object, but **does not hold on** to that object.',
+      like: [
+        ['parcel', 'The parcel', 'the object as **key**'],
+        ['note', 'The note stuck to it', 'the **value**'],
+        ['truck', 'Parcel and note leave together', 'both may be cleared away'],
+      ],
+      terms: [
+        ['Garbage collector', 'The part of JavaScript that clears away objects nobody can reach any more.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-weak', caption: 'Type Map, and see who holds on.' },
     { t: 'syntax', id: 'weak', title: 'Four methods, and that is all' },
+    {
+      t: 'recipe',
+      title: 'When and how',
+      steps: [
+        ['Ask: is this a note about an object that belongs to somebody else?', 'Then you cannot know when it is no longer needed.'],
+        ['Make one `WeakMap` for this kind of note.', 'It stays, while the objects come and go.'],
+        ['Use the object itself as key.', 'A number or an ordinary text is refused: nobody can say when it is gone.'],
+        ['Read with `get` and a reserve: `?? 0`.', 'At the first visit there is no note yet.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'private',
@@ -194,7 +408,44 @@ const weak: Page = {
         why: 'The number is in the WeakMap, not in the user. The user object is not touched.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Counting visits without a trace',
+      goal: 'Three visits by the same user, counted outside of the object.',
+      lab: 'private',
+      rows: [
+        { do: 'First visit: no note yet, so n is 0. Store 1.', now: { n: '0', visits: 'user → 1' } },
+        { do: 'Second visit: n is 1. Store 2.', now: { n: '1', visits: 'user → 2' } },
+        { do: 'Third visit: n is 2. Store 3.', now: { n: '2', visits: 'user → 3' } },
+        { do: 'Print the user. No count is in it.', out: "{ name: 'Asha' }" },
+        { do: 'Print the note.', out: '3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Vue', 'It keeps in a WeakMap which parts of a page depend on which object.'],
+        ['A slow result for an object', 'Work it out once. The answer goes when the object goes.'],
+      ],
+      avoid: [
+        'You want to count the notes or list them. A WeakMap has no `size` and no loop: use a Map.',
+        'For private fields of your own class, `#name` is simpler.',
+      ],
+    },
     { t: 'breakit', id: 'text-key', title: 'A note for Asha', say: 'It should print hello.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking a WeakMap for its `size`.', '`undefined`.', 'It cannot tell: entries may vanish at any time. Take a Map if you need it.'],
+        ['Waiting for the moment when a note is cleared.', 'It comes sometime, or never.', 'Write programs that do not depend on it.'],
+      ],
+      points: [
+        'The keys are objects, held only loosely.',
+        'When nothing else leads to the object, its note may go, too.',
+        'Only `get`, `set`, `has` and `delete`: no size, no list.',
+        'Good for notes about objects that belong to others.',
+      ],
+    },
     { t: 'arrange', id: 'once', title: 'Greet each one once', goal: 'Say hello to a user only the first time. It prints hello Asha, once.' },
     {
       t: 'make',
