@@ -144,7 +144,7 @@ export function copiesSteps(net: Net, from: string, d: NetData): NetLesson {
   s.node(from, 'now').tex(String.raw`\text{copies} = 2E - \now{(N - 1)}`).step('But not back where it came from', `All routers except ${from} spare one link: the one the packet came by. That is one copy less for each of the ${N - 1} others.`)
   s.calm().tex(String.raw`\text{copies} = 2E - N + 1`, String.raw`= 2 \cdot ${E} - ${N} + 1 = \now{${total}}`).step('Put in the numbers', `The routers now send ${net.nodes.map((n) => s.notes[n]).join(' + ')} = ${total}. The shape of the network plays no part, only E and N.`, String(total))
   const twice = net.links.length - (N - 1)
-  s.tex(String.raw`\text{copies} = 2E - N + 1 = ${total}`, String.raw`\text{not } \now{E = ${E}}`).step('Why not one copy per link?', twice ? `${some(twice, 'link carries', 'links carry')} two copies: both ends had the packet from elsewhere and sent it to each other.` : 'Here it is: without a second way, both agree. Add a link and E is too small.')
+  s.tex(String.raw`2E - N + 1 = ${total}`, String.raw`\text{not } \now{E = ${E}}`).step('Why not one copy per link?', twice ? `${some(twice, 'link carries', 'links carry')} two copies: both ends had the packet from elsewhere and sent it to each other.` : 'Here it is: without a second way, both agree. Add a link and E is too small.')
   return s.done(d)
 }
 

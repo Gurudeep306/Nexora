@@ -54,12 +54,12 @@ export function equationSteps(cv: number, cw: number, d: NetData): NetLesson {
   s.node('X', 'now').step('How does X reach Y?', 'X does not see the whole map. It knows its own links and what each neighbour says.')
   s.calm().link('X', 'V', 'now').tex(String.raw`\now{c(X, V)}`).outOf('l.X.V.label').step('Every way begins with one link', `Say the first stop is V. That link costs ${cv}.`)
   s.calm().link('X', 'V', 'seen').link('V', 'Y', 'now').tex(String.raw`c(X, V) + \now{D_V(Y)}`).step('V knows the rest', `From V on, nobody can do better than the cheapest way of V. V has told X its cost: ${said.V}.`)
-  s.calm().link('X', 'W', 'now').link('W', 'Y', 'seen').tex(String.raw`c(X, V) + D_V(Y) = ${cv} + ${said.V} = ${v}`, String.raw`\now{c(X, W) + D_W(Y)} = ${cw} + ${said.W} = ${w}`).outOf('l.X.W.label').step('The same through W', cw < cv && w > v ? 'The nearer neighbour is not the better one here: the link is cheaper, the rest is dearer.' : 'Any other first stop gives one more sum of the same kind: my link, plus what that neighbour says.')
+  s.calm().link('X', 'W', 'now').link('W', 'Y', 'seen').tex(String.raw`\text{via V: } ${cv} + ${said.V} = ${v}`, String.raw`\now{c(X, W) + D_W(Y)}`, String.raw`\text{via W: } ${cw} + ${said.W} = ${w}`).outOf('l.X.W.label').step('The same through W', cw < cv && w > v ? 'The nearer neighbour is not the better one here: the link is cheaper, the rest is dearer.' : 'Any other first stop gives one more sum of the same kind: my link, plus what that neighbour says.')
   s.calm()
   const ways = [...(v === best ? ['V'] : []), ...(w === best ? ['W'] : [])]
   for (const x of ways) s.link('X', x, 'done').link(x, 'Y', 'done')
-  s.tex(String.raw`D_X(Y) = \now{\min_{v}} \{\, c(X, v) + D_v(Y) \,\}`, String.raw`= \min\{${v}, ${w}\} = ${best}`).step('Take the smallest', 'The first link must go to some neighbour, so one of the sums is the cheapest way. This is the Bellman-Ford equation.', String(best))
-  s.tex(String.raw`\min_{v} \{\, c(X, v) + D_v(Y) \,\} = ${best}`, String.raw`\text{not } \now{\min_v D_v(Y)} = ${low}`).step('The slip to avoid', `Taking the smallest report forgets the link to the neighbour. It gives ${low}, and no way that cheap exists.`)
+  s.tex(String.raw`D_X(Y) =`, String.raw`\now{\min_{v}} \{ c(X, v) + D_v(Y) \}`, String.raw`= \min\{${v}, ${w}\} = ${best}`).step('Take the smallest', 'The first link must go to some neighbour, so one of the sums is the cheapest way. This is the Bellman-Ford equation.', String(best))
+  s.tex(String.raw`\min_{v} \{ c(X, v) + D_v(Y) \}`, String.raw`= ${best}`, String.raw`\text{not } \now{\min_v D_v(Y)} = ${low}`).step('The slip to avoid', `Taking the smallest report forgets the link to the neighbour. It gives ${low}, and no way that cheap exists.`)
   return s.done(d)
 }
 
@@ -186,7 +186,7 @@ export function firstSteps(speaker: 'P' | 'Q', d: NetData, chance = true): NetLe
     say('P', other === 'P' ? 'Q' : 'P', 'P answers', () => 'P says “R at ∞”. Nothing false is left to believe.')
   }
   if (!chance) s.calm().step(speaker === 'P' ? 'A loop' : 'No loop', speaker === 'P' ? 'The old number of P came before the news of Q. That is all it takes.' : 'The news of Q came before the old number of P could be believed.', speaker === 'P' ? 'loop' : 'no loop')
-  else s.calm().tex(String.raw`P(\text{loop}) = P(\text{P first}) = \now{\tfrac{1}{2}}`).step('A fair coin', 'Both send at random times with the same average rate, so each is first in half of the cases.', '0.5')
+  else s.calm().tex(String.raw`P(\text{loop}) = P(\text{P first})`, String.raw`= \now{\tfrac{1}{2}}`).step('A fair coin', 'Both send at random times with the same average rate, so each is first in half of the cases.', '0.5')
   return s.done(d)
 }
 
