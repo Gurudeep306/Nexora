@@ -64,5 +64,6 @@ export function spaceTime(stops: Stop[], links: Link[], packets: Packet[], hops:
   }
 }
 
-export type Line = [id: string, tex: string, tone?: Tone]
-export const formula = (lines: Line[], o: { id?: string; beside?: boolean; title?: string } = {}): FormulaPanel => ({ kind: 'formula', id: o.id ?? 'sum', title: o.title, beside: o.beside, lines: lines.map(([id, tex, tone]) => ({ id, tex, tone })) })
+/** `from`: the drawing a new line comes out of, by its full id ("time.brace.tt"). */
+export type Line = [id: string, tex: string, from?: string]
+export const formula = (lines: Line[], o: { id?: string; beside?: boolean; title?: string } = {}): FormulaPanel => ({ kind: 'formula', id: o.id ?? 'sum', title: o.title, beside: o.beside, lines: lines.map(([id, tex, from]) => ({ id, tex, from })) })

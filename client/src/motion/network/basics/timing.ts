@@ -63,7 +63,7 @@ const cost = (m: number, head: number, h: number, x: number) => {
 }
 
 const HOME: Place[] = ['home', 'r1', 'r2', 'server']
-const homeStops: Stop[] = [{ id: 'home', name: 'Home router', part: 'router' }, { id: 'r1', name: 'R1', part: 'router' }, { id: 'r2', name: 'R2', part: 'router' }, { id: 'server', name: 'Web server', part: 'server' }]
+const homeStops: Stop[] = [{ id: 'home', name: 'Home', part: 'router' }, { id: 'r1', name: 'R1', part: 'router' }, { id: 'r2', name: 'R2', part: 'router' }, { id: 'server', name: 'Server', part: 'server' }]
 /** The three long links of the course's network. */
 export const HOME_LINKS: Link[] = HOME.slice(1).map((b, i) => {
   const l = WORLD.find((x) => x.a === HOME[i] && x.b === b)!
@@ -95,13 +95,13 @@ export const timing: Views = {
       const p: Packet[] = [{ name: 'P', bits }]
       const [h] = run(p, [link])
       const stops = pair(d)
-      const pic = (now: number, braces: 0 | 1 | 2) => spaceTime(stops, [link], p, [h], { now, tone: () => 'now', braces: [...(braces > 0 ? [{ id: 'tt', lane: 'a', from: 0, to: h.sent, label: `Tt = ${time(h.sent)}`, side: 'left' as const }] : []), ...(braces > 1 ? [{ id: 'tp', lane: 'b', from: h.sent, to: h.landed, label: `Tp = ${time(link.prop)}`, side: 'right' as const }] : [])] })
+      const pic = (now: number, braces: 0 | 1 | 2) => spaceTime(stops, [link], p, [h], { now, tone: () => 'now', braces: [...(braces > 0 ? [{ id: 'tt', lane: 'a', from: 0, to: h.sent, label: 'Tt', side: 'left' as const }] : []), ...(braces > 1 ? [{ id: 'tp', lane: 'b', from: h.sent, to: h.landed, label: 'Tp', side: 'right' as const }] : [])] })
       const tt = (now = false) => T`T_t = ${now ? T`\now{\frac{L}{R}}` : T`\frac{L}{R}`} = \frac{${bits}}{${num(x.mbps)} \times 10^6} = ${texTime(h.sent)}`
       const tp = (now = false) => T`T_p = ${now ? T`\now{\frac{d}{v}}` : T`\frac{d}{v}`} = \frac{${num(x.km)} \times 10^3}{${x.v} \times 10^8} = ${texTime(link.prop)}`
       const n = net('One packet, one link')
       n.step('The first bit leaves', `${stops[0].name} has ${x.bytes} bytes, that is ${bits} bits, and the link takes ${speed(x.mbps)}. Bits enter it one after another.`, [pic(0, 0), formula([['tt', 'T_t = \\,?']])])
-      n.step('The last bit leaves', `R bits go in each second, so L bits need L / R. Until now ${stops[0].name} was busy. This is the transmission delay.`, [pic(h.sent, 1), formula([['tt', tt(true)]])])
-      n.step('The last bit lands', `It still had to travel d metres at v metres per second. This is the propagation delay. It does not depend on the size or the rate.`, [pic(h.landed, 2), formula([['tt', tt()], ['tp', tp(true)]])])
+      n.step('The last bit leaves', `R bits go in each second, so L bits need L / R. Until now ${stops[0].name} was busy. This is the transmission delay.`, [pic(h.sent, 1), formula([['tt', tt(true), 'time.brace.tt']])])
+      n.step('The last bit lands', `It still had to travel d metres at v metres per second. This is the propagation delay. It does not depend on the size or the rate.`, [pic(h.landed, 2), formula([['tt', tt()], ['tp', tp(true), 'time.brace.tp']])])
       n.step('Add the two', `A packet has arrived when its last bit has. That bit first waited for all the others to leave, then it travelled.`, [pic(h.landed, 2), formula([['tt', tt()], ['tp', tp()], ['sum', T`T = \now{T_t + T_p} = ${texTime(h.landed)}`]])], { result: time(h.landed) })
       return n.done()
     },
@@ -128,7 +128,7 @@ export const timing: Views = {
       n.step('Half way', `After ${time(link.prop / 2)} the first bit is in the middle of the wire. All bits sent so far are behind it.`, [map, plot(link.prop / 2)])
       n.step('The first bit lands', `It took Tp = ${time(link.prop)}. In that time R × Tp bits have left. All of them are on the wire.`, [map, plot(link.prop), formula([['b', T`\text{bits} = \now{R \times T_p}`]])])
       n.step('Now it stays full', 'For each bit that enters, one lands. The wire never holds more. This number is the bandwidth-delay product.', [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p`], ['v', T`= ${num(x.mbps)} \cdot 10^6 \times ${num(link.prop)} \cdot 10^{-3} = \now{${num(link.rate * link.prop)}}`]])])
-      n.step('How long is one bit?', `${num(link.rate * link.prop)} bits share ${num(x.km)} km. So one bit covers v / R metres. A faster link has shorter bits.`, [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p`], ['v', T`= ${num(link.rate * link.prop)}`], ['w', T`\text{one bit} = \now{\frac{v}{R}} = ${num((x.v * 100) / x.mbps)}\ \text{m}`]])], { result: `${num(link.rate * link.prop)} bits` })
+      n.step('How long is one bit?', `${num(link.rate * link.prop)} bits share ${num(x.km)} km. So one bit covers v / R metres. A faster link has shorter bits.`, [map, plot(2 * link.prop, true), formula([['b', T`\text{bits} = R \times T_p`], ['v', T`= ${num(link.rate * link.prop)}`], ['w', T`\text{one bit} = \now{\frac{v}{R}} = ${num((x.v * 100) / x.mbps)}\ \text{m}`]])], { result: `${num((x.v * 100) / x.mbps)} m for each bit` })
       return n.done()
     },
   }),
@@ -138,7 +138,7 @@ export const timing: Views = {
     make: (_, input) => {
       const load = whole(input, 'load', 10, 95) / 100
       const wait = (i: number) => i / (1 - i)
-      const curve = (to: number) => Array.from({ length: 20 }, (_, k) => k * 0.05).filter((i) => i <= to + 1e-9).map((i): [number, number] => [Math.round(i * 100), +wait(i).toFixed(3)])
+      const curve = (to: number) => [...Array.from({ length: 16 }, (_, k) => k * 0.05), ...Array.from({ length: 19 }, (_, k) => 0.77 + k * 0.01)].filter((i) => i <= to + 1e-9).map((i): [number, number] => [Math.round(i * 100), +wait(i).toFixed(3)])
       const plot = (to: number, at?: number): PlotPanel => ({
         kind: 'plot', id: 'wait', title: 'Average wait, in packet times', x: { label: 'load, %', min: 0, max: 100, ticks: [0, 50, 100] }, y: { label: 'Tt', min: 0, max: 20 },
         lines: [{ id: 'w', points: curve(to) }],
@@ -146,10 +146,11 @@ export const timing: Views = {
         marks: [{ id: 'full', axis: 'x', at: 100, label: 'full' }],
       })
       const n = net('Load and waiting')
-      n.step('What is the load?', 'Packets come at a per second and each has L bits. The link is asked to carry L × a bits per second, and it can carry R.', [plot(0), formula([['i', T`I = \now{L a / R}`]])])
-      n.step('Up to half: calm', 'At 50% an average packet waits for one other. Random arrivals sometimes come together, so there is a wait although half the time is free.', [plot(0.5, 0.5), formula([['i', 'I = L a / R'], ['w', T`\text{wait} = \frac{I}{1 - I}\,T_t`]])])
-      n.step('Near 100%: a wall', 'From 80% to 90% the wait grows from 4 to 9 packet times. The queue has hardly any free moment left to empty itself.', [plot(0.95, 0.9), formula([['i', 'I = L a / R'], ['w', T`\text{wait} = \frac{I}{\now{1 - I}}\,T_t`]])])
-      n.step(`Your load: ${num(load * 100)}%`, `The wait is ${num(wait(load), 2)} transmission times. At 100% and above, no average exists: more comes in than goes out, and the queue only grows.`, [plot(0.95, load), formula([['i', `I = ${num(load)}`], ['w', T`\text{wait} = \frac{${num(load)}}{1 - ${num(load)}}\,T_t = \now{${num(wait(load), 2)}\,T_t}`]])], { result: `${num(wait(load), 2)} Tt` })
+      n.step('What is the load?', 'Packets come at a per second and each has L bits. The link is asked to carry L × a bits per second, and it can carry R.', [plot(0), formula([['i', T`I = \now{\frac{L\,a}{R}}`]])])
+      n.step('Waiting feeds itself', 'Arrivals are random. A packet stays W + Tt, and a × (W + Tt) others come in that time. So that many are there on average, and a new one waits Tt for each of them.', [plot(0), formula([['i', T`W = \now{a\,(W + T_t)}\,T_t`], ['k', T`= I\,(W + T_t)`]])])
+      n.step('Solve for W', 'a × Tt is the load I. W stands on both sides: take I × W to the left and divide. At 50% an average packet waits for one other.', [plot(0.5, 0.5), formula([['i', T`W\,(1 - I) = I\,T_t`], ['w', T`W = \now{\frac{I}{1 - I}}\,T_t`]])])
+      n.step('Near 100%: a wall', 'From 80% to 90% the wait grows from 4 to 9 packet times. The queue has hardly any free moment left to empty itself.', [plot(0.95, 0.9), formula([['w', T`W = \frac{I}{\now{1 - I}}\,T_t`]])])
+      n.step(`Your load: ${num(load * 100)}%`, `The wait is ${num(wait(load), 2)} transmission times. At 100% and above, no average exists: more comes in than goes out, and the queue only grows.`, [plot(0.95, load), formula([['i', `I = ${num(load)}`], ['w', T`W = \frac{${num(load)}}{1 - ${num(load)}}\,T_t = \now{${num(wait(load), 2)}\,T_t}`]])], { result: `${num(wait(load), 2)} Tt` })
       return n.done()
     },
   }),
@@ -218,12 +219,13 @@ export const timing: Views = {
       const span = Math.max(...runs.map((r) => r.end))
       const n = net('How many pieces?')
       const table = (upTo: number) => ({ kind: 'table' as const, id: 't', cols: ['Pieces', 'Packet', 'Time'], rows: runs.map((r, i) => ({ id: `k${r.k}`, cells: [String(r.k), `${num(r.size)} B`, i <= upTo ? time(r.end) : '?'], tone: i === upTo ? ('now' as const) : i < upTo ? ('seen' as const) : undefined })) })
+      const cutTime = (k: number, size: number) => formula([['f', T`(N + h - 1)\left(\tfrac{M}{N} + H\right)`], ['v', T`= ${k + d.hops - 1} \times ${num(size)} = \now{${num((k + d.hops - 1) * size)}}\ \text{B}`]])
       runs.forEach((r, i) =>
-        n.step(r.k === 1 ? 'One big packet' : `${r.k} packets`, r.k === 1 ? `While a link carries it, the other ${many(d.hops - 1, 'link')} stand idle.` : `(${r.k} + ${d.hops} − 1) × ${num(r.size)} bytes. ${r.end < runs[Math.max(0, i - 1)].end ? 'The links now work at the same time.' : `The pipeline is even fuller, but ${r.k} headers cross every link.`}`, [spaceTime(stops, links, r.p, r.hops, { id: 'time', span, tone: () => (r.k > 4 ? 'seen' : undefined) }), table(i)]),
+        n.step(r.k === 1 ? 'One big packet' : `${r.k} packets`, r.k === 1 ? `It is sent ${d.hops} times, one link after another. While a link carries it, the other ${many(d.hops - 1, 'link')} stand idle.` : `${r.k} packets, and one more packet time for each link after the first. ${r.end < runs[Math.max(0, i - 1)].end ? 'The links now work at the same time.' : `The pipeline is even fuller, but ${r.k} headers cross every link.`}`, [spaceTime(stops, links, r.p, r.hops, { id: 'time', span, tone: () => (r.k > 4 ? 'seen' : undefined) }), table(i), cutTime(r.k, r.size)]),
       )
       const best = runs.reduce((a, b) => (b.end < a.end ? b : a))
       const last = runs[runs.length - 1]
-      n.step('Two forces', best === last ? `Of these, ${best.k} pieces win. With still more, headers would take over.` : 'Cutting fills the pipeline and costs headers. So neither the largest nor the smallest packet wins.', [spaceTime(stops, links, best.p, best.hops, { id: 'time', span, tone: () => 'done' }), { ...table(runs.length - 1), rows: table(runs.length - 1).rows.map((x) => ({ ...x, tone: x.id === `k${best.k}` ? ('done' as const) : undefined })) }], { result: `${best.k} pieces, ${time(best.end)}` })
+      n.step('Two forces', best === last ? `Of these, ${best.k} pieces win. With still more, headers would take over.` : 'Cutting fills the pipeline and costs headers. So neither the largest nor the smallest packet wins.', [spaceTime(stops, links, best.p, best.hops, { id: 'time', span, tone: () => 'done' }), { ...table(runs.length - 1), rows: table(runs.length - 1).rows.map((x) => ({ ...x, tone: x.id === `k${best.k}` ? ('done' as const) : undefined })) }, cutTime(best.k, best.size)], { result: `${best.k} pieces, ${time(best.end)}` })
       return n.done()
     },
   }),
@@ -235,7 +237,7 @@ export const timing: Views = {
       const [heads, pipe] = [(v: number) => (d.m * d.head) / v, (v: number) => (d.hops - 1) * v]
       const star = Math.sqrt((d.m * d.head) / (d.hops - 1))
       const [lo, hi] = [star / 3, star * 3]
-      const curve = (f: (v: number) => number): [number, number][] => Array.from({ length: 25 }, (_, i) => lo + ((hi - lo) * i) / 24).map((v) => [+v.toFixed(3), +f(v).toFixed(3)])
+      const curve = (f: (v: number) => number): [number, number][] => Array.from({ length: 41 }, (_, i) => lo * (hi / lo) ** (i / 40)).map((v) => [+v.toFixed(3), +f(v).toFixed(3)])
       const top = 1.05 * (heads(lo) + pipe(lo))
       const plot = (k: number): PlotPanel => ({
         kind: 'plot', id: 'cost', x: { label: 'data in a packet, bytes', min: 0, max: Math.ceil(hi) }, y: { label: 'extra bytes', min: 0, max: Math.ceil(top) },

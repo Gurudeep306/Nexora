@@ -5,6 +5,8 @@ import { UNIT, visits, walk, type Layer as Name, type Machine } from '../rules/d
 import { TO_SERVER, world, type Name as Place } from '../world.ts'
 import { choice, formula, many, num, number, row, whole, type Stop } from './shared.ts'
 
+const T = String.raw
+
 interface LayerFact {
   id: Layer
   name: string
@@ -251,10 +253,10 @@ export const layering: Views = {
         const own = v.filter((x) => x.node === i)
         const [net3, link2] = [visits(own, 'network'), visits(own, 'data link')]
         const why = p.kind === 'host' ? (i === 0 ? 'The sender hands the packet down once: one visit to each layer.' : 'The receiver takes it up once: one visit to each layer.') : p.kind === 'router' ? 'In through one link, out through another: data link twice. In between, one look at the IP address: network once.' : 'Data link in and data link out. A switch has no network layer for this packet.'
-        n.step(`${p.name}: network ${net3}, data link ${link2}`, why, [row(stops, { packets: [{ id: 'p', at: stops[i].id, tone: 'now' }], tones: Object.fromEntries(stops.slice(0, i).map((x) => [x.id, 'seen'])) }), { kind: 'table', id: 'count', cols: ['Layer', 'Here', 'So far'], rows: [{ id: 'n', cells: ['Network', String(net3), String(visits(soFar, 'network'))] }, { id: 'l', cells: ['Data link', String(link2), String(visits(soFar, 'data link'))] }] }])
+        n.step(`${p.name}: network ${net3}, data link ${link2}`, why, [row(stops, { packets: [{ id: 'p', at: stops[i].id, name: 'P', tone: 'now' }], tones: Object.fromEntries(stops.slice(0, i).map((x) => [x.id, 'seen'])) }), { kind: 'table', id: 'count', cols: ['Layer', 'Here', 'So far'], rows: [{ id: 'n', cells: ['Network', String(net3), String(visits(soFar, 'network'))] }, { id: 'l', cells: ['Data link', String(link2), String(visits(soFar, 'data link'))] }] }])
       })
       const total: [number, number] = [visits(v, 'network'), visits(v, 'data link')]
-      n.step('Two ways to count', `Network: machines that have one, ${r} routers and 2 hosts. Data link: link ends, two for each of the ${path.length - 1} links.`, [row(stops, { tones: Object.fromEntries(stops.map((x) => [x.id, 'seen'])) }), { kind: 'table', id: 'count', cols: ['Layer', 'Counted by', 'Total'], rows: [{ id: 'n', cells: ['Network', `${r} + 2`, String(total[0])], tone: 'done' }, { id: 'l', cells: ['Data link', `2 × ${path.length - 1}`, String(total[1])], tone: 'done' }] }], { result: `network ${total[0]}, data link ${total[1]}` })
+      n.step('Two ways to count', `Network: machines that have one, ${r} routers and 2 hosts. Data link: link ends, two for each of the ${path.length - 1} links.`, [row(stops, { tones: Object.fromEntries(stops.map((x) => [x.id, 'seen'])) }), { kind: 'table', id: 'count', cols: ['Layer', 'Counted', 'Total'], rows: [{ id: 'n', cells: ['Network', `${r} + 2`, String(total[0])], tone: 'done' }, { id: 'l', cells: ['Data link', `2 × ${path.length - 1}`, String(total[1])], tone: 'done' }] }, formula(s ? [['l', T`\text{data link} = 2 \times \text{links}`]] : [['n', T`\text{network} = r + 2`], ['l', T`\text{data link} = 2\,(r + 1)`]])], { result: `network ${total[0]}, data link ${total[1]}` })
       return n.done()
     },
   }),

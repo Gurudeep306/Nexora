@@ -22,7 +22,7 @@ export const TRAITS: Record<string, { say: string; is: Record<Way, string>; why:
   setup: { say: 'Set-up first?', is: { circuit: 'yes', datagram: 'no', virtual: 'yes' }, why: 'A circuit and a virtual circuit both need every switch on the way to know them before data comes.' },
   reserved: { say: 'Capacity kept for you?', is: { circuit: 'yes', datagram: 'no', virtual: 'not by itself' }, why: 'Only a circuit holds its share when it is silent. That is why it wastes, and why it never queues.' },
   path: { say: 'Path', is: { circuit: 'one', datagram: 'per packet', virtual: 'one' }, why: 'A datagram meets a fresh decision at every router. The other two decided once, at set-up.' },
-  order: { say: 'Arrive in order?', is: { circuit: 'yes', datagram: 'not promised', virtual: 'yes' }, why: 'On one path, first in is first out. On two paths a later packet can overtake.' },
+  order: { say: 'In order?', is: { circuit: 'yes', datagram: 'not promised', virtual: 'yes' }, why: 'On one path, first in is first out. On two paths a later packet can overtake.' },
   address: { say: 'In every packet', is: { circuit: 'nothing', datagram: 'full address', virtual: 'a short number' }, why: 'A datagram must explain itself at every router. A virtual circuit points to a row that is already there.' },
   store: { say: 'Stored at each switch?', is: { circuit: 'no', datagram: 'yes', virtual: 'yes' }, why: 'Both packet ways store and forward. In a circuit bits run through.' },
   delay: { say: 'Delay', is: { circuit: 'constant', datagram: 'varies', virtual: 'varies' }, why: 'Where links are shared there are queues, and queues change.' },
@@ -196,14 +196,18 @@ export const ways: Views = {
       n.step('The circuit', `First the set-up, then one long transmission. Bits are not stored on the way, so M / R is paid once although there are ${d.hops} links.`, [line, formula(c1)])
       n.step('The packets', `No set-up. But ${many(k, 'header')} travel too, and each router after the first link delays the stream by one packet.`, [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, formula([...c1, ...p1])])
       const win = x.packet < x.circuit.landed ? 'Packets' : x.packet > x.circuit.landed ? 'The circuit' : 'Nobody'
-      const top = Math.max(...d.tries, bits)
-      const xs = Array.from({ length: 9 }, (_, i) => Math.max(1, Math.round((top * i) / 8 / d.data)) * d.data)
+      // M / R and the wires are the same on both sides. What is left decides: the set-up, against headers and the pipeline.
+      const shared = bits / x.links[0].rate + wires
+      const extra = (b: number) => +(both(d, b).packet - b / x.links[0].rate - wires).toFixed(4)
+      const most = Math.max(...d.tries, bits)
+      const xs = [...new Set(Array.from({ length: 9 }, (_, i) => Math.max(1, Math.round((most * i) / 8 / d.data)) * d.data))]
       const plot: PlotPanel = {
-        kind: 'plot', id: 'race', x: { label: 'message, kbit', min: 0, max: Math.max(...xs) / 1000 }, y: { label: 'ms', min: 0, max: Math.ceil(1.1 * Math.max(...xs.map((b) => Math.max(both(d, b).packet, both(d, b).circuit.landed)))) },
-        lines: [{ id: 'c', name: 'circuit', points: [...new Set(xs)].map((b) => [b / 1000, +both(d, b).circuit.landed.toFixed(4)]) }, { id: 'p', name: 'packets', points: [...new Set(xs)].map((b) => [b / 1000, +both(d, b).packet.toFixed(4)]), dash: true }],
-        points: [{ id: 'you', x: bits / 1000, y: +Math.min(x.packet, x.circuit.landed).toFixed(4), label: time(Math.min(x.packet, x.circuit.landed)), tone: 'now' }],
+        kind: 'plot', id: 'race', title: 'Extra time beside M / R and the wires', x: { label: 'message, kbit', min: 0, max: most / 1000 }, y: { label: 'ms', min: 0, max: Math.ceil(1.15 * Math.max(d.setup, extra(most))) },
+        lines: [{ id: 'c', name: 'circuit', points: [[0, d.setup], [most / 1000, d.setup]] }, { id: 'p', name: 'packets', points: xs.map((b) => [b / 1000, extra(b)]), dash: true }],
+        points: [{ id: 'you', x: bits / 1000, y: extra(bits), label: `${num(extra(bits))} ms`, tone: 'now' }],
       }
-      n.step(win === 'Nobody' ? 'A tie' : `${win} win${win === 'Packets' ? '' : 's'} here`, 'Set-up is paid once, headers with every packet. So a short message suits packets, and a very long one a circuit.', [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, plot], { result: win === 'Nobody' ? 'equal' : `${win.toLowerCase().replace('the ', '')} by ${time(Math.abs(x.packet - x.circuit.landed))}` })
+      const [heads, pipe] = [(k * d.header) / x.links[0].rate, ((d.hops - 1) * (d.data + d.header)) / x.links[0].rate]
+      n.step(win === 'Nobody' ? 'A tie' : `${win} win${win === 'Packets' ? '' : 's'} here`, `Both pay ${time(shared)} for the bits and the wires. The circuit adds its set-up, once. Packets add their headers and ${d.hops - 1} packet times, and the headers grow with the message.`, [few ? steps : { ...steps, title: `${k} packets: too many to draw` }, formula([['c', T`\text{circuit: } ${texTime(d.setup)}`], ['p', T`\text{packets: } ${num(heads)} + ${num(pipe)} = ${texTime(heads + pipe)}`]]), plot], { result: win === 'Nobody' ? 'equal' : `${win.toLowerCase().replace('the ', '')} by ${time(Math.abs(x.packet - x.circuit.landed))}` })
       return n.done()
     },
   }),
@@ -221,7 +225,7 @@ export const ways: Views = {
       n.step('One source', `On for ${d.on} and off for ${d.off}: it talks ${d.on} of every ${cycle} units, at ${d.peak} Mbps. In the worst case all sources talk at the same time.`, [plot(1, false)])
       n.step('No buffer: count peaks', `What does not fit at this moment is lost. So the sum of the peaks may not pass ${d.link}.`, [plot(without, false), formula([['a', T`\frac{\text{link}}{\now{\text{peak}}} = \frac{${d.link}}{${d.peak}} = ${num(d.link / d.peak, 2)}`]])], { result: `${many(without, 'source')} without a buffer` })
       n.step('With a buffer: the hill fills the valley', 'What does not fit now waits, and leaves while everybody is silent. Only the long run counts.', [plot(withBuffer, true), formula([['m', T`\text{average} = ${d.peak} \times \frac{${d.on}}{${d.on} + ${d.off}} = ${num((d.peak * d.on) / cycle, 2)}`]])])
-      n.step('Count averages', `One more source would bring in more than the link carries away, and the queue would grow for ever.`, [plot(withBuffer, true), formula([['m', T`\text{average} = ${num((d.peak * d.on) / cycle, 2)}`], ['b', T`\frac{\text{link}}{\now{\text{average}}} = \frac{${d.link}}{${num((d.peak * d.on) / cycle, 2)}} \to ${withBuffer}`]])], { result: `${many(withBuffer, 'source')} with a buffer` })
+      n.step('Count averages', `One more source would bring in more than the link carries away, and the queue would grow for ever.`, [plot(withBuffer, true), formula([['m', T`\text{average} = ${num((d.peak * d.on) / cycle, 2)}`], ['b', T`\frac{\text{link}}{\now{\text{average}}} = \frac{${d.link}}{${num((d.peak * d.on) / cycle, 2)}} ${withBuffer * d.peak * d.on === d.link * cycle ? '=' : T`\to`} ${withBuffer}`]])], { result: `${many(withBuffer, 'source')} with a buffer` })
       return n.done()
     },
   }),
@@ -241,7 +245,7 @@ export const ways: Views = {
       let before = 0
       q.forEach((x, i) => {
         const here = before + x.arrive
-        n.step(`Tick ${i + 1}: ${x.left} left`, `${before} waited and ${x.arrive} came: ${here}. The link takes ${out}. ${here < out ? `It could send ${out - here} more, but that chance is gone: it is not saved for later.` : here === out ? 'Exactly enough.' : `${x.left} must wait for the next tick.`}`, [cells(here, x.sent), rows(i)])
+        n.step(`Tick ${i + 1}: ${x.left} left`, `${before} waited and ${x.arrive} came: ${here}. The link takes ${out}. ${here < out ? `It could send ${out - here} more, but that chance is gone: it is not saved for later.` : here === out ? 'Exactly enough.' : `${x.left} must wait for the next tick.`}`, [cells(here, x.sent), rows(i), formula([['a', T`q = \max(0,\; ${before} + ${x.arrive} - ${out}) = \now{${x.left}}`]])])
         before = x.left
       })
       const sum = q.reduce((s, x) => s + x.left, 0)
@@ -266,7 +270,9 @@ export const ways: Views = {
       const n = net('Reserve or share?')
       n.step(`Reserved: ${many(room, 'place')}`, `A link of ${speed(d.link)} has ${room} places of ${speed(d.each)}. ${users > room ? `The other ${users - room} users are turned away, even when the places are silent.` : 'Every user gets one.'}`, [dots(room), formula([['r', T`\frac{${num(d.link)}}{${num(d.each)}} = ${room}`]])])
       n.step('But who is talking?', `Each user sends only ${d.talk}% of the time. Of ${users} users about ${mean} talk at one moment. The rest of the reserved link would be empty.`, [dots(Math.min(room, mean)), formula([['m', T`${users} \times ${num(p)} = ${num(users * p)}`]])])
-      n.step('Shared: a small risk', `More than ${room} of ${users} talk together ${say}. Then the extra packets wait for a moment. Nobody was turned away.`, [plot, formula([['s', T`\sum_{k > ${room}} \binom{${users}}{k}\,${num(p)}^k\,${num(1 - p)}^{${users}-k}`]])], { result: odds < 0.01 ? `less than 1% risk` : `${num(100 * odds, 1)}% risk` })
+      const one = room + 1
+      if (users > room) n.step(`Exactly ${one} talk`, `One certain group of ${one} talks and the other ${users - one} are silent: multiply their chances. Any ${one} of the ${users} may be that group, so count the groups too.`, [dots(room), formula([['m', T`\now{\tbinom{${users}}{${one}}} \times ${num(p)}^{${one}} \times ${num(1 - p)}^{${users - one}}`]])])
+      n.step('Shared: a small risk', `Add this for every number above ${room}. More than ${room} of ${users} talk together ${say}. Then the extra packets wait for a moment. Nobody was turned away.`, [plot, formula([['m', T`P(k) = \tbinom{${users}}{k}\,${num(p)}^k\,${num(1 - p)}^{${users} - k}`], ['s', T`\now{P(k > ${room})} = P(${one}) + \dots + P(${users})`]])], { result: odds < 0.01 ? `less than 1% risk` : `${num(100 * odds, 1)}% risk` })
       return n.done()
     },
   }),
