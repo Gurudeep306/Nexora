@@ -1,0 +1,74 @@
+{
+  "kind": "network",
+  "view": "addressing/hands",
+  "title": "From the registry to one router",
+  "hint": "Every hand fixes more bits and can change none of those before.",
+  "data": {
+    "ways": [
+      {
+        "name": "A home",
+        "hands": [
+          {
+            "by": "IANA",
+            "to": "APNIC",
+            "block": "203.0.0.0/8",
+            "why": "IANA holds the list of all addresses. It gave this block to APNIC, the registry for Asia and the Pacific."
+          },
+          {
+            "by": "Registry",
+            "to": "Our provider",
+            "block": "203.0.112.0/20",
+            "why": "APNIC, or in India its partner IRINN, gives providers what they can show they need."
+          },
+          {
+            "by": "Provider",
+            "to": "Homes behind R1",
+            "block": "203.0.113.0/25",
+            "why": "The provider cuts its block. This part is for the homes at router R1."
+          },
+          {
+            "by": "DHCP",
+            "to": "The home router",
+            "block": "203.0.113.5/32",
+            "why": "The provider has a DHCP server. It lends the home router one free address."
+          }
+        ]
+      },
+      {
+        "name": "A college",
+        "hands": [
+          {
+            "by": "IANA",
+            "to": "APNIC",
+            "block": "203.0.0.0/8",
+            "why": "IANA holds the list of all addresses. It gave this block to APNIC, the registry for Asia and the Pacific."
+          },
+          {
+            "by": "Registry",
+            "to": "Our provider",
+            "block": "203.0.112.0/20",
+            "why": "APNIC, or in India its partner IRINN, gives providers what they can show they need."
+          },
+          {
+            "by": "Provider",
+            "to": "The college",
+            "block": "203.0.118.0/23",
+            "why": "The college needs about 400 addresses, so it gets the next power of two."
+          },
+          {
+            "by": "College",
+            "to": "The CS department",
+            "block": "203.0.118.64/26",
+            "why": "The college cuts its block into subnets, one for each department."
+          },
+          {
+            "by": "By hand",
+            "to": "The CS web server",
+            "block": "203.0.118.70/32",
+            "why": "A server keeps its address, so the administrator types it in."
+          }
+        ]
+      }
+    ]
+  }
+}

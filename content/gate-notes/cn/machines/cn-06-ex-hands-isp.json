@@ -1,0 +1,26 @@
+{
+  "kind": "network",
+  "view": "addressing/hands",
+  "title": "A provider and three customers",
+  "data": {
+    "ways": [
+      {
+        "name": "Third customer",
+        "hands": [
+          {
+            "by": "Registry",
+            "to": "The provider",
+            "block": "198.51.96.0/19",
+            "why": "8,192 addresses for all its customers."
+          },
+          {
+            "by": "Provider",
+            "to": "The third customer",
+            "block": "198.51.98.0/24",
+            "why": "Five more bits number 32 customers. This one has number 2."
+          }
+        ]
+      }
+    ]
+  }
+}

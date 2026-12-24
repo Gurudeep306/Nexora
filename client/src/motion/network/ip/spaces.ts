@@ -161,7 +161,7 @@ export function frontLesson(first: string, last: string): NetLesson {
 /* ── The subnets of a drawing ── */
 
 export interface Drawing {
-  title: string
+  heading: string
   nodes: { id: string; part: MapPanel['nodes'][number]['part']; name: string; at: [number, number]; note?: string }[]
   /** Cables; the subnet each one belongs to. A switch joins its cables into one subnet. */
   links: { a: string; b: string; subnet: string }[]
@@ -175,7 +175,7 @@ export function drawingLesson(d: Drawing): NetLesson {
   const inside = subnets.filter((s) => s !== d.outside?.subnet)
   const map = (hot: string | null, done: string[]): MapPanel => ({ id: 'map', kind: 'map', nodes: d.nodes.map((x) => ({ ...x })), links: d.links.map(({ a, b, subnet }) => ({ a, b, tone: subnet === hot ? 'now' as const : done.includes(subnet) ? 'done' as const : undefined })) })
   const list = (upto: number): Panel => table('list', ['', 'Subnet'], inside.map((s, i) => ({ cells: i < upto ? [`${i + 1}`, d.names?.[s] ?? s] : ['', ''], tone: i === upto - 1 ? 'now' : undefined })))
-  const l = net(d.title)
+  const l = net(d.heading)
   l.step('Where does a broadcast stop?', 'Shout into one cable. Switches pass the shout on, routers do not. Everything that hears it is one subnet.', [map(null, []), list(0)])
   inside.forEach((s, i) => {
     const cables = d.links.filter((x) => x.subnet === s)

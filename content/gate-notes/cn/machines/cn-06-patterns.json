@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "addressing/patterns",
+  "title": "Why two addresses are missing",
+  "hint": "Set 4 host bits and count again.",
+  "data": {
+    "bits": 3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "title": "The life of an address",
+  "hint": "From 32 bits to a laptop that can send. Open any act.",
+  "acts": [
+    "cn-06-write",
+    "cn-06-patterns",
+    "cn-06-need",
+    "cn-06-hands",
+    "cn-06-split",
+    "cn-06-device"
+  ]
+}
