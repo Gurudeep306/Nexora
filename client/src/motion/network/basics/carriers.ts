@@ -2,7 +2,7 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type PlotPanel } from '../picture.ts'
 import { curve, gap, keyed, nearest, quantize, sine, square, stars, type Key, type Pt, type Star } from '../rules/physical.ts'
-import { bitsOf, bps, signal, tex } from './signals.ts'
+import { bitsOf, bps, large, signal, tex } from './signals.ts'
 import { choice, formula, many, num } from './shared.ts'
 
 const T = String.raw
@@ -66,7 +66,7 @@ export const carriers: Views = {
       n.step(`${shape.m} points: ${shapeName(shape)}`, `The sender may use ${shape.m} different waves. The picture of all of them is the constellation. To name one of ${shape.m} takes ${many(w, 'bit')}.`, [field({ all: true, names: true, lit: [me] }), wave(me, 'w1')], { result: `${many(w, 'bit')} a symbol` })
       if (w > 1) n.step('Neighbours differ in one bit', small ? `${me.bits} and ${near.bits} stand side by side. If noise confuses them, only one bit is wrong. This order is called a Gray code.` : 'Points side by side have names that differ in one bit. If noise confuses them, only one bit is wrong. This is a Gray code.', [field({ all: true, names: true, lit: [me, near] }), wave(near, 'w2')])
       n.step(wrong ? 'Noise throws it over' : 'Noise moves the point', wrong ? 'The receiver takes the nearest point. The noise was longer than half the distance between two points, so it takes the wrong one.' : 'The receiver takes the nearest point. The noise was shorter than half the distance between two points, so it is still the right one.', [field({ all: true, lit: [got], spot: true }), wave({ ...me, ...hit }, 'w3'), formula([['g', T`\frac{\text{distance}}{2} = \now{${num(gap(all) / 2, 2)}} ${wrong ? '<' : '>'} \text{noise } ${num(push, 2)}`]])], { result: wrong ? 'read wrongly' : 'read rightly' })
-      n.step('The bit rate', `${num(d.baud)} symbols a second, ${many(w, 'bit')} in each. Twice as many points give only one bit more.`, [field({ all: true, names: true }), wave(me, 'w1'), formula([['r', T`R = S \log_2 M`], ['v', T`= ${num(d.baud)} \times ${w} = \now{${num(d.baud * w)}}`]])], { result: bps(d.baud * w) })
+      n.step('The bit rate', `${large(d.baud)} symbols a second, ${many(w, 'bit')} in each. Twice as many points give only one bit more.`, [field({ all: true, names: true }), wave(me, 'w1'), formula([['r', T`R = S \log_2 M`], ['v', d.baud >= 1e6 ? T`= ${num(d.baud / 1e6)}\ \text{M} \times ${w} = \now{${num((d.baud * w) / 1e6)}\ \text{M}}` : T`= ${num(d.baud)} \times ${w} = \now{${num(d.baud * w)}}`]])], { result: bps(d.baud * w) })
       return n.done()
     },
   }),

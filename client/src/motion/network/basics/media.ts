@@ -13,14 +13,15 @@ const signed = (x: number) => `${x < 0 ? '−' : '+'}${num(Math.abs(x), 2)}`
 
 export const media: Views = {
   /** The same disturbance on a straight and on a twisted pair. */
-  pair: view<{ volts: number; noise: number; far: number }>({
+  pair: view<{ volts: number; noise: number; far: number; source?: string }>({
     make: (d) => {
+      const source = d.source ?? 'a motor'
       const flat = pair(d.volts, d.noise, d.far, false)
       const twist = pair(d.volts, d.noise, d.far, true)
       const clean = pair(d.volts, 0, d.far, false)
       const draw = (twisted: boolean, noisy: boolean): PlotPanel => {
         const w = (sign: number): Pt[] => (twisted ? curve((x) => sign * 0.5 * Math.cos(2 * Math.PI * x), 0, 4, 120) : [[0, sign * 0.5], [4, sign * 0.5]])
-        return { kind: 'plot', id: 'wires', x: { label: 'along the cable', min: 0, max: 4, ticks: [] }, y: { label: '', min: -1, max: 1.7, ticks: [] }, lines: [{ id: twisted ? 'ta' : 'a', name: 'A', points: w(1), tone: 'now' }, { id: twisted ? 'tb' : 'b', name: 'B', points: w(-1), tone: 'done' }], points: noisy ? [{ id: 'motor', x: 2, y: 1.25, label: 'a motor', tone: 'bad' }] : [], marks: [] }
+        return { kind: 'plot', id: 'wires', x: { label: 'along the cable', min: 0, max: 4, ticks: [] }, y: { label: '', min: -1, max: 1.7, ticks: [] }, lines: [{ id: twisted ? 'ta' : 'a', name: 'A', points: w(1), tone: 'now' }, { id: twisted ? 'tb' : 'b', name: 'B', points: w(-1), tone: 'done' }], points: noisy ? [{ id: 'motor', x: 2, y: 1.25, label: source, tone: 'bad' }] : [], marks: [] }
       }
       const table = (p?: typeof flat, lit = false): TablePanel => ({ kind: 'table', id: 'volts', cols: ['Volts', 'Sent', 'Added', 'Arrives'], rows: [
         { id: 'a', cells: ['Wire A', signed(d.volts), p ? signed(p.a - d.volts) : '', p ? signed(p.a) : ''], tones: [undefined, undefined, p && p !== clean ? 'bad' : undefined, undefined] },
@@ -29,7 +30,7 @@ export const media: Views = {
       ] })
       const n = net('Why the pair is twisted')
       n.step('Two wires, opposite volts', 'The signal goes on wire A and its mirror image on wire B. The receiver looks only at the difference.', [draw(false, false), table()], { result: `${num(2 * d.volts)} volts apart` })
-      n.step('A motor beside a straight pair', 'Wire A lies nearer to it than B, so A picks up more. The difference changes, and the receiver sees a wrong value.', [draw(false, true), table(flat, true)], { result: `${num(flat.a - flat.b, 2)} instead of ${num(2 * d.volts)}` })
+      n.step(`${source[0].toUpperCase()}${source.slice(1)} beside a straight pair`, 'Wire A lies nearer to it than B, so A picks up more. The difference changes, and the receiver sees a wrong value.', [draw(false, true), table(flat, true)], { result: `${num(flat.a - flat.b, 2)} instead of ${num(2 * d.volts)}` })
       n.step('Twist the wires', 'Now each wire is the near one half of the time. Both pick up the same.', [draw(true, true), table(twist)])
       n.step('Subtract', 'What both have in common disappears in the difference. Only the signal is left.', [draw(true, true), table(twist, true), formula([['s', T`(s + \now{d}) - (-s + \now{d}) = 2s`]])], { result: `${num(twist.a - twist.b, 2)} volts, as sent` })
       return n.done()
@@ -72,7 +73,7 @@ export const media: Views = {
       n.step('The angle where it stops', 'The flatter it comes, the more it bends. At one angle the light outside would run along the wall, at 90°. Its sine is 1.', [wall(c, 'c', { edge: true }), along(steep, 's', true), formula([['s', T`n_1 \sin\theta_c = n_2 \times 1`], ['c', T`\theta_c = \sin^{-1}\frac{${d.n2}}{${d.n1}} = \now{${num(c, 1)}^\circ}`]])], { result: `${num(c, 1)}°` })
       const stays = deg > c
       n.step(`${stays ? 'Flat enough' : 'Not flat enough'}: ${deg}°`, stays ? 'No angle outside fits any more. All the light is thrown back, again and again, with no loss at the wall.' : `${deg}° is below ${num(c, 1)}°. A part still leaves at every touch, and soon nothing is left.`, [wall(deg, 'f', { back: true }), along(deg, 'f', true), formula([['c', T`${deg}^\circ ${stays ? '>' : '<'} \now{${num(c, 1)}^\circ}`]])], { result: stays ? 'total internal reflection' : 'light leaks out' })
-      n.step(`${num(km)} km of fibre`, `Light in glass needs ${num((d.n1 * km * 1000) / C, 3)} ms for ${num(km)} km. Through empty space it would be ${num((km * 1000) / C, 3)} ms.`, [wall(deg, 'f', { back: true }), along(deg, 'f', true), formula([['t', T`t = \frac{n_1 d}{c} = \now{${num((d.n1 * km * 1000) / C, 3)}\ \text{ms}}`]])], { result: time((d.n1 * km * 1000) / C) })
+      if (stays) n.step(`${num(km)} km of fibre`, `Light in glass needs ${num((d.n1 * km * 1000) / C, 3)} ms for ${num(km)} km. Through empty space it would be ${num((km * 1000) / C, 3)} ms.`, [wall(deg, 'f', { back: true }), along(deg, 'f', true), formula([['t', T`t = \frac{n_1 d}{c} = \now{${num((d.n1 * km * 1000) / C, 3)}\ \text{ms}}`]])], { result: time((d.n1 * km * 1000) / C) })
       return n.done()
     },
   }),
@@ -84,7 +85,7 @@ export const media: Views = {
       const [km, why] = ({ GEO: [36000, 'One round takes a day, so the satellite stands still over one place. Three of them see almost the whole Earth.'], MEO: [20000, 'One round takes about 12 hours. Navigation satellites fly here.'], LEO: [600, 'One round takes about 97 minutes. A satellite is soon out of sight, so thousands take turns.'] } as Record<string, [number, string]>)[orbit]
       const hop = (km / C) * 1000
       const at = (k: number) => +(k * hop).toFixed(3)
-      const panel = (k: number): TimePanel => ({ kind: 'time', id: 'time', unit: 'ms', span: at(4.15), now: at(k), lanes: [{ id: 'a', name: 'You', x: 0 }, { id: 's', name: orbit, x: 1 }, { id: 'b', name: 'Server', x: 2 }], sends: [['a', 's'], ['s', 'b'], ['b', 's'], ['s', 'a']].map(([from, to], i) => ({ id: `h${i}`, from, to, at: at(i), tt: 0, tp: at(1), name: i < 2 ? 'question' : 'answer', tone: i === k - 1 ? ('now' as const) : ('done' as const) })), braces: k >= 1 ? [{ id: 'up', lane: 's', from: 0, to: at(1), label: time(+hop.toFixed(1)), side: 'left' as const, tone: 'now' as const }] : [] })
+      const panel = (k: number): TimePanel => ({ kind: 'time', id: 'time', unit: 'ms', span: at(4.15), now: at(k), lanes: [{ id: 'a', name: 'A', x: 0 }, { id: 's', name: orbit, x: 1 }, { id: 'b', name: 'B', x: 2 }], sends: [['a', 's'], ['s', 'b'], ['b', 's'], ['s', 'a']].map(([from, to], i) => ({ id: `h${i}`, from, to, at: at(i), tt: 0, tp: at(1), name: i < 2 ? 'question' : 'answer', tone: i === k - 1 ? ('now' as const) : ('done' as const) })) })
       const ms = (k: number) => num(k * hop, 1)
       const eq = Number.isInteger(hop) ? '=' : T`\approx`
       const n = net('Up and down again')
@@ -117,14 +118,15 @@ export const media: Views = {
       const show = (k: number) => {
         const h = k ? run[k - 1] : undefined
         const lost = h ? wrong(h.ampBits) : 0
-        return [draw('amp', 'Amplifiers', h?.amp ?? start, lost > 0), draw('rep', 'Repeaters', h?.rep ?? start, false), { kind: 'table', id: 'count', cols: ['After', 'Amplifiers', 'Repeaters'], rows: run.map((r, i) => ({ id: `h${i}`, cells: [many(i + 1, 'stretch').replace('stretchs', 'stretches'), i < k ? `${wrong(r.ampBits)} wrong` : '', i < k ? `${wrong(r.repBits)} wrong` : ''], tone: i === k - 1 ? ('now' as const) : undefined, tones: i < k && wrong(r.ampBits) ? [undefined, 'bad' as const, undefined] : undefined })) } satisfies TablePanel]
+        return [draw('amp', 'Amplifiers', h?.amp ?? start, lost > 0), draw('rep', 'Repeaters', h?.rep ?? start, !!h && wrong(h.repBits) > 0), { kind: 'table', id: 'count', cols: ['After', 'Amplifiers', 'Repeaters'], rows: run.map((r, i) => ({ id: `h${i}`, cells: [many(i + 1, 'stretch').replace('stretchs', 'stretches'), i < k ? `${wrong(r.ampBits)} wrong` : '', i < k ? `${wrong(r.repBits)} wrong` : ''], tone: i === k - 1 ? ('now' as const) : undefined, tones: i < k ? [undefined, wrong(r.ampBits) ? ('bad' as const) : undefined, wrong(r.repBits) ? ('bad' as const) : undefined] : undefined })) } satisfies TablePanel]
       }
       const n = net('Repeater or amplifier?')
       n.step('Two equal lines', 'Both lines carry the same bits. Each stretch of cable halves the signal and adds noise. At the end of a stretch stands a box.', show(0))
       n.step('After one stretch', 'The amplifier makes the signal as high as before, and the noise with it. The repeater reads each bit and writes it anew.', show(1))
       for (let k = 2; k < d.hops; k++) n.step(`After ${k} stretches`, k === 2 ? 'The amplifier passes on the old noise and adds new. The repeater starts clean each time.' : 'The noise on the amplified line grows with every stretch.', show(k))
       const last = run.at(-1)!
-      n.step(`After ${d.hops} stretches`, `The noise of all stretches has piled up behind the amplifiers: ${many(wrong(last.ampBits), 'bit')} wrong. The repeaters read ${wrong(last.repBits) ? `${many(wrong(last.repBits), 'bit')} wrong` : 'every bit rightly'}.`, show(d.hops), { result: 'repeat bits, do not amplify noise' })
+      const [a, b] = [wrong(last.ampBits), wrong(last.repBits)]
+      n.step(`After ${d.hops} stretches`, `${a ? `The noise of all stretches has piled up behind the amplifiers: ${many(a, 'bit')} wrong.` : 'Noise piles up behind the amplifiers, but no value has crossed the middle yet.'} ${b ? 'A repeater that reads a bit wrongly writes it wrongly, clean and strong. The next one cannot know.' : 'The repeaters read every bit rightly.'}`, show(d.hops), { result: b ? 'a wrong bit stays wrong' : a ? 'repeat bits, do not amplify noise' : 'no bit wrong yet' })
       return n.done()
     },
   }),
