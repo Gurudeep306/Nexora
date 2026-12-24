@@ -6,7 +6,7 @@ title: Fragmentation
 order: 2
 prerequisites: [ip-header]
 pyq_topics: [cn/ip]
-est_minutes: 50
+est_minutes: 48
 difficulty: core
 status: published
 needs_review: false
@@ -17,14 +17,68 @@ sources:
 updated: "2026-12-24"
 ---
 
-Every link has a largest packet, its **MTU**. A longer one is cut into pieces that travel as packets of their own. After this lesson
-you can cut any packet for any path, and read any piece backwards.
+A large truck reaches a street that is too narrow. The goods must go on in small vans. That works only if someone at the other end can tell which boxes belong together, and in which
+order. A router stands at such a street many times a day.
+
+The [header](lesson:ip-header) has three fields that you have only met by name so far: identification, flags and offset. Here you see them at work.
+
+:::why{#why}
+- **The problem:** A packet of 4000 bytes is on its way, and the next link takes at most 1500. The sender could not know that.
+- **The obvious way:** Cut it and send the parts.
+- **Where it hurts:** The parts may arrive in another order, mixed with parts of other packets, and one may be cut a second time. The target holds a heap of bytes and cannot join them.
+- **The idea:** Make each part a full packet of its own, and write on it **which packet** it came from and **at which byte** its data belongs.
+:::
+
+:::terms{#terms}
+- **MTU:** The longest packet a link can carry, with its IP header. Ethernet: 1500 bytes.
+- **Fragment:** One of the pieces. It is a normal packet with its own header.
+- **Identification:** A number that all pieces of one packet share.
+- **Offset:** Where the data of a piece begins in the original, counted in steps of 8 bytes.
+- **MF (more fragments):** 1 when another piece follows, 0 on the last one.
+- **DF (don't fragment):** 1 forbids cutting. A packet that is too long is then dropped.
+:::
 
 Scope: **GATE 2027** (IPv4 fragmentation). One of the surest numerical questions.
 
+## From a truck to vans
+
+:::machine{#fig-pieces spec="cn-07-story-pieces" depth="quick"}
+:::
+
+- Throwing the packet away does not help: the same one comes again.
+- Numbering the pieces breaks at the second cut.
+- The **place in the original** always works, however often it is cut.
+
+## Cut one by hand
+
+4000 bytes, and the link takes 1500. Do it slowly once:
+
+1. Take the header off: 4000 − 20 = **3980** bytes of data. Only data is cut.
+2. Every piece needs a new header, so 1500 − 20 = **1480** bytes of data fit.
+3. First piece: bytes 0 to 1479. Second: 1480 to 2959. Then 3980 − 2960 = **1020** are left.
+4. The offset counts in eights: 0, 1480/8 = 185, 2960/8 = 370.
+5. More follows: yes, yes, no.
+
+Why in eights? The field is 3 bits too short for a byte position, and $2^3 = 8$. So each piece but the last must hold a multiple of 8 bytes.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Tear a long page into strips, and write on each strip the line number at which it begins. You may drop them, mix them, tear one again: with the line numbers you can always lay
+the page out.
+:::
+
+:::world{#world}
+- **Try it on Windows:** `ping -f -l 1472` and an address goes through on Ethernet, with 1473 it does not. 1472 + 8 + 20 = 1500, and `-f` forbids cutting.
+- **VPN:** The tunnel adds its own header, so less room is left. When this goes wrong, small pages load and large ones hang.
+- **Home connections:** Many use PPPoE, which takes 8 bytes. There the MTU is 1492.
+- **TCP avoids it:** It asks for segments that fit. So today you meet fragments mostly with large UDP messages.
+:::
+
 ## How many fragments?
 
-The header is not cut. Every piece needs one of its own, so the room for data is smaller than the MTU.
+**Picture it:** you move 3980 books in boxes, and a box holds 1480. The number of boxes is a division, rounded up. Two things make the box smaller than it looks:
+
+- The header rides inside. An MTU of 1500 gives room for 1480 bytes of data, not 1500.
+- The room is rounded **down** to a multiple of 8, or the next offset could not be written. With MTU 820 all 800 bytes can be used. With MTU 1400 only 1376 of the 1380.
 
 :::machine{#fig-count spec="cn-07-count" depth="quick"}
 :::
@@ -35,6 +89,8 @@ With $D$ bytes of data, header $H$, MTU $M$ and $s = 8\left\lfloor \frac{M-H}{8}
 $$n = 1 + \left\lceil \frac{D-(M-H)}{s} \right\rceil$$
 
 This holds for $D > M-H$; otherwise nothing is cut.
+
+In words: $s$ is what a full piece carries. Fill pieces of $s$ until the rest fits into the last one, which may use the room to the very end.
 
 Exams use $\lceil D/s \rceil$. It is the same unless the last piece can use the bytes that $s$ gave away.
 :::
@@ -136,6 +192,14 @@ D = 2,756, and 2,756 / 1,376 = 2.003.
 
 ## The fields of one fragment
 
+**Picture it:** a piece lies on your desk, alone. What can you learn from its header?
+
+- The offset says how much data stands **before** it.
+- The length says how much is **in** it.
+- MF says whether something comes **after** it.
+
+Before, in, after: with these three the target lays the whole packet out, and also sees whether a hole is left.
+
 :::machine{#fig-cut spec="cn-07-cut" depth="quick"}
 :::
 
@@ -143,6 +207,8 @@ D = 2,756, and 2,756 / 1,376 = 2.003.
 Offset = bytes of data before this piece $/\,8$. MF = 1 on every piece but the last. Total length = header + data of **this** piece.
 The identification is the same on all.
 :::
+
+In words: multiply the offset by 8, and you have the number of the first byte. Add the data of the piece, and you have the first byte of the **next** piece.
 
 ::::example{#ex-cut level="medium" title="All three headers" depth="quick"}
 A packet of 3,820 bytes meets an MTU of 1,400. Give total length, MF and offset of each piece.
@@ -244,6 +310,12 @@ Data: 432 − 32 = 400.
 :::
 
 ## Cut again on the next link
+
+**Picture it:** the vans reach a footpath, and now everything goes on bicycles. The rider unloads **one van at a time**. Nobody waits for the other vans, because they may have taken
+another road.
+
+- So every piece is cut by itself.
+- A small rest is left at the end of each van. These rests give more pieces than one cut would have.
 
 :::machine{#fig-again spec="cn-07-again" depth="quick"}
 :::
@@ -349,6 +421,14 @@ GATE IT 2004, Q87 says “payload, excluding overhead”. So 1,200 and 400 are d
 
 ## What do the headers cost?
 
+**Picture it:** you pay for a truck by weight, and each box weighs something too. With many small boxes you pay mostly for cardboard.
+
+On a link the weight is time: header bytes take as long
+as data bytes, but nobody at the other end wants them.
+
+- One packet: one IP header.
+- Five pieces: five IP headers, but still only **one** TCP header, because that is data for IP.
+
 :::machine{#fig-cost spec="cn-07-cost" depth="quick"}
 :::
 
@@ -357,6 +437,8 @@ A segment of $S$ bytes in $n$ pieces puts $S + nH$ bytes on the link. With $A$ b
 
 $$\text{useful rate} = \frac{A}{S + nH}\, R$$
 :::
+
+In words: which share of the bytes on the link did the application want? The same share of the rate is useful.
 
 ::::example{#ex-cost level="medium" title="200 bytes of data" depth="quick"}
 200 bytes with a TCP header of 20 cross a link with MTU 120 and 100 kbps. How fast does the data arrive?
@@ -443,6 +525,12 @@ The pieces of the open example leave the 100 kbps link and cross one of 64 kbps 
 :::
 
 ## Who cuts, who joins, what if one is lost?
+
+**Picture it:** three of four boxes arrive. Nobody can use a cupboard with a missing side. The target waits a while for the fourth box and then throws all of them away. Who could have done better?
+
+- A router in the middle? It may never see all the pieces, because they can take different ways.
+- IP at the target? It cannot ask for one piece again. IP keeps no copies.
+- Only TCP at the sender notices, and sends **everything** again.
 
 :::machine{#fig-gather spec="cn-07-gather" depth="quick"}
 :::

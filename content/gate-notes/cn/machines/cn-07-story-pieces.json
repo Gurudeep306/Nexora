@@ -1,0 +1,401 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "4000 bytes meet a narrow link",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Router 1",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "q",
+        "part": "router",
+        "name": "Router 2",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "s",
+        "part": "server",
+        "name": "Server",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "r",
+        "label": "4000"
+      },
+      {
+        "a": "r",
+        "b": "q",
+        "label": "1500"
+      },
+      {
+        "a": "q",
+        "b": "s",
+        "label": "820"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A packet of 4000 bytes",
+        "why": "20 bytes of header and 3980 of data. The first link carries it whole. The numbers at the links say how long a packet may be there.",
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "4000",
+            "tone": "seen",
+            "via": [
+              "a"
+            ]
+          }
+        ],
+        "tones": {
+          "r": "now"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [],
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Throw it away?",
+        "why": "That is simple. But the laptop only sees that no answer comes, and sends the same 4000 bytes again.",
+        "tones": {
+          "r": "bad"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "4000",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [],
+            "beside": true
+          }
+        ],
+        "result": "it would never get through"
+      },
+      {
+        "title": "Cut it in three",
+        "why": "1480, 1480 and 1020 bytes of data, each with a header of its own. They may overtake each other. The server then has three pieces and does not know the order.",
+        "packets": [
+          {
+            "id": "x",
+            "at": [
+              "r",
+              "q",
+              0.15
+            ],
+            "name": "?",
+            "tone": "seen",
+            "from": "p"
+          },
+          {
+            "id": "y",
+            "at": [
+              "r",
+              "q",
+              0.5
+            ],
+            "name": "?",
+            "tone": "seen",
+            "from": "p"
+          },
+          {
+            "id": "z",
+            "at": [
+              "r",
+              "q",
+              0.85
+            ],
+            "name": "?",
+            "tone": "seen",
+            "from": "p"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [
+              {
+                "id": "r-?",
+                "cells": [
+                  "?",
+                  "?"
+                ]
+              },
+              {
+                "id": "r-? ",
+                "cells": [
+                  "? ",
+                  "?"
+                ]
+              },
+              {
+                "id": "r-?  ",
+                "cells": [
+                  "?  ",
+                  "?"
+                ]
+              }
+            ],
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Number them 1, 2, 3?",
+        "why": "The next link is narrower still, so Router 2 must cut piece 2 again. What are the new ones called? 3 is taken already.",
+        "tones": {
+          "q": "bad"
+        },
+        "packets": [
+          {
+            "id": "y",
+            "at": [
+              "q",
+              "s",
+              0.05
+            ],
+            "name": "2",
+            "tone": "bad"
+          },
+          {
+            "id": "y2",
+            "at": [
+              "q",
+              "s",
+              0.55
+            ],
+            "name": "2?",
+            "tone": "bad",
+            "from": "y"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [
+              {
+                "id": "r-1",
+                "cells": [
+                  "1",
+                  "?"
+                ]
+              },
+              {
+                "id": "r-2",
+                "cells": [
+                  "2",
+                  "?"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-2?",
+                "cells": [
+                  "2?",
+                  "?"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-3",
+                "cells": [
+                  "3",
+                  "?"
+                ]
+              }
+            ],
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Write where the data belongs",
+        "why": "Piece 2 begins at byte 1480. Cut after 800 bytes, its second half begins at 2280. No other piece has to know about it.",
+        "tones": {
+          "q": "done"
+        },
+        "packets": [
+          {
+            "id": "y",
+            "at": [
+              "q",
+              "s",
+              0.05
+            ],
+            "name": "1480",
+            "tone": "done"
+          },
+          {
+            "id": "y2",
+            "at": [
+              "q",
+              "s",
+              0.55
+            ],
+            "name": "2280",
+            "tone": "done"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [
+              {
+                "id": "r-1",
+                "cells": [
+                  "1",
+                  "0"
+                ]
+              },
+              {
+                "id": "r-2",
+                "cells": [
+                  "2",
+                  "1480"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-2, rest",
+                "cells": [
+                  "2, rest",
+                  "2280"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-3",
+                "cells": [
+                  "3",
+                  "2960"
+                ]
+              }
+            ],
+            "beside": true
+          }
+        ],
+        "result": "this is the offset"
+      },
+      {
+        "title": "Two entries more",
+        "why": "All pieces of one packet carry the same number, so they are not mixed with others. And every piece but the last one says “more follows”.",
+        "tones": {
+          "s": "done"
+        },
+        "packets": [
+          {
+            "id": "e",
+            "at": "s",
+            "name": "whole again",
+            "tone": "done",
+            "via": [
+              "q"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Piece",
+              "Its data begins at"
+            ],
+            "rows": [
+              {
+                "id": "r-1",
+                "cells": [
+                  "1",
+                  "0, more follows"
+                ]
+              },
+              {
+                "id": "r-2",
+                "cells": [
+                  "2",
+                  "1480, more follows"
+                ]
+              },
+              {
+                "id": "r-2, rest",
+                "cells": [
+                  "2, rest",
+                  "2280, more follows"
+                ]
+              },
+              {
+                "id": "r-3",
+                "cells": [
+                  "3",
+                  "2960, the end"
+                ]
+              }
+            ],
+            "beside": true
+          }
+        ],
+        "result": "identification, offset, more fragments"
+      }
+    ]
+  }
+}

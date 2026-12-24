@@ -6,7 +6,7 @@ title: The IPv4 header
 order: 1
 prerequisites: [subnetting]
 pyq_topics: [cn/ip]
-est_minutes: 40
+est_minutes: 50
 difficulty: core
 status: published
 needs_review: false
@@ -17,14 +17,69 @@ sources:
 updated: "2026-12-24"
 ---
 
-Twenty bytes stand in front of every packet. After this lesson you can say what each field is for, who reads it, which ones a router
-changes, and how the header checks itself.
+Tie a label to a parcel and give it to ten strangers, one after the other. None of them knows you, none remembers yesterday's parcel. Everything they may need must stand on the
+label. What do you write on it?
+
+You know [addresses](lesson:ip-addresses) and how a router [uses them](lesson:forwarding). This chapter opens the packet itself.
+
+:::why{#why}
+- **The problem:** A packet crosses perhaps ten routers of different owners. Each one sees it once and forgets it.
+- **The obvious way:** Write the target address in front of the data. That is all a router needs to find the way.
+- **Where it hurts:** Nobody can answer, because the sender is missing. A packet in a circle runs for ever. A single turned bit sends it to a stranger. And a packet that was cut
+  can never be joined again.
+- **The idea:** A label of 20 bytes with one field against each of these troubles: the **IP header**.
+:::
+
+:::terms{#terms}
+- **Packet:** What IP carries: a header and its data. Also called datagram.
+- **Header:** The label in front. Each part of it, with a fixed place and size, is a **field**.
+- **Payload:** The data behind the header. Mostly a TCP segment or a UDP message.
+- **Hop:** One step on the way, from one machine to the next one that reads the IP header.
+- **Hexadecimal:** One digit for 4 bits: 0 to 9, then a to f for 10 to 15.
+:::
 
 Scope: **GATE 2027** (IPv4). Asked almost every year.
 
+## What must stand on the label?
+
+Begin with one entry and wait until something goes wrong.
+
+:::machine{#fig-label spec="cn-07-story-label" depth="quick"}
+:::
+
+- Not one field is there by chance. Each stands against one trouble.
+- Some fields are for the routers, the others only for the target.
+
+## The chapter in one look
+
+Every lesson takes one of these troubles and follows it to the end:
+
+1. This one: the label itself, and who changes what on it.
+2. [Fragmentation](lesson:fragmentation): the packet is too long for the next cable.
+3. [ARP](lesson:arp): the next router is known, but not the address of its network card.
+4. [DHCP](lesson:dhcp): the sender has no address yet.
+5. [ICMP](lesson:icmp): the packet was thrown away, and somebody should say so.
+6. [NAT](lesson:nat): a whole home has only one public address.
+7. [IPv6](lesson:ipv6): the addresses have run out.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+IP is a very simple post office. It reads the label, does one step and forgets. All its memory is on the label, so the label must be complete.
+:::
+
+:::world{#world}
+- **`ping`:** The answer line ends with a TTL, such as TTL=57. That is the counter of the packet that came back.
+- **Wireshark:** This free program shows the packets of your own laptop. Click on “Internet Protocol”, and every field of this lesson stands there with its value.
+- **Nearly every IPv4 packet** begins with the byte `45`. Soon you can say why.
+:::
+
 ## What is in the header?
 
-Do not learn the fields by heart. Ask who needs each one: routers on the way, or the target.
+**Picture it:** you hold the finished label. It is five rows of 4 bytes, and it looks like a lot to learn. Sort it by who asks:
+
+- **How long are you?** Version, header length, total length. The first question of everybody.
+- **Were you cut?** Identification, flags, offset. Only the target joins pieces.
+- **May you go on?** TTL and checksum. Every router looks.
+- **From whom, to whom, for whom?** Source, target, protocol.
 
 :::machine{#fig-fields spec="cn-07-fields" depth="quick"}
 :::
@@ -34,6 +89,9 @@ HLEN counts **4 bytes**, total length counts **1 byte**, the offset counts **8 b
 
 Header = $4 \times \text{HLEN}$, and data = total length $- 4 \times \text{HLEN}$.
 :::
+
+Why such units? HLEN has only 4 bits, so it counts to 15. Counted in bytes, a header could not even be 20 long. Counted in steps of 4 bytes, it reaches 60. The usual header is
+5 steps, so the first byte is `45`: version 4, length 5.
 
 ::::example{#ex-fields level="medium" title="Read the first bytes" depth="quick"}
 A packet begins `46 00 01 f4`. How long are its header and its data?
@@ -142,7 +200,12 @@ A packet has 1,000 bytes of data and an option of 11 bytes. Find HLEN and total 
 
 ## Time to live
 
-Routing tables may disagree for a short time, and then a packet goes round in a circle. TTL ends that.
+**Picture it:** a cable breaks. Router 1 has heard of it, Router 2 has not yet. For some seconds Router 1 sends packets for a town over Router 2, and Router 2 sends them back.
+Each does what its own table says.
+
+- Without help such a packet runs for ever, and new ones join it all the time.
+- No router can notice it, because none remembers the packet.
+- So the packet carries a counter itself. The sender sets it, often to 64 or 128. Every router takes 1 away. At 0 the packet is thrown away.
 
 :::machine{#fig-loop spec="cn-07-loop" depth="quick"}
 :::
@@ -150,6 +213,8 @@ Routing tables may disagree for a short time, and then a packet goes round in a 
 :::theorem{#rule-ttl name="TTL at the target"}
 After $r$ routers: $\text{TTL} = \text{TTL}_0 - r$. The router that reaches 0 drops the packet, so at most $\text{TTL}_0 - 1$ routers can be crossed.
 :::
+
+In words: what is missing at the target is the number of routers on the way. A large start value lets the packet travel far, a small one ends a circle sooner.
 
 ::::example{#ex-ttl level="medium" title="How far away is it?" depth="quick"}
 A packet starts with TTL 64 and arrives with 57. How many routers did it cross? With which TTL would it have died at the last one?
@@ -245,13 +310,25 @@ GATE 2014 (Set 2, Q25) counts the receiver as one more step: 26. A host that is 
 
 ## What does a router change?
 
+**Picture it:** a letter passes ten offices. The address on it stays the same, or it would not arrive. But each office puts its stamp on the envelope.
+
+So compare the label before and
+after a router, and ask for each field: must it change, may it change, or must it never?
+
+- TTL **must** change: that is its job.
+- What follows from TTL must change as well.
+- The addresses must stay. Otherwise the packet is lost, or the answer is.
+
 :::machine{#fig-change spec="cn-07-change" depth="quick"}
 :::
 
 **Rule:** always TTL, and so the checksum. When it cuts: also length, MF and offset. With NAT: also an address. A switch changes
 nothing.
 
-Why the checksum? It covers the header, and TTL is in the header:
+Why the checksum? It is a sum over the whole header, and TTL is a part of the header.
+
+Try the idea on a phone number first: beside 4 7 2 you write the sum of its digits, 13. If one digit
+arrives wrong, the sum does not fit any more.
 
 :::machine{#fig-checksum spec="cn-07-checksum" depth="quick"}
 :::
@@ -259,6 +336,9 @@ Why the checksum? It covers the header, and TTL is in the header:
 :::theorem{#rule-checksum name="The header checksum"}
 Add the header as 16-bit words with 0 in the place of the checksum, bring every carry back to the end, turn all bits round. The receiver adds all words and must get $\mathtt{ffff}$.
 :::
+
+Why turn the bits round? A number and its turned form always add up to all ones. So the receiver need not know which word was the checksum. It adds everything and
+looks for `ffff`.
 
 ::::example{#ex-checksum level="medium" title="Three words by hand" depth="quick"}
 Take only three words: `4500`, `c0a8`, `3c1e`. Work out the checksum.
@@ -355,6 +435,12 @@ The sum falls by 0100, so the checksum rises by 0100.
 :::
 
 ## What does IP promise?
+
+**Picture it:** you send three postcards on three days. The third arrives first, the second never. The post has not made a mistake: it promised to try. IP is the same, and on purpose.
+
+- To promise an order, a router would have to remember which packet came last, for millions of senders.
+- To promise delivery, it would have to keep a copy until somebody says “I have it”.
+- A router that remembers nothing is simple and fast. And the two ends can repair the rest.
 
 :::machine{#fig-promise spec="cn-07-promise" depth="quick"}
 :::
