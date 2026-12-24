@@ -13,25 +13,81 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every count and answer is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "RFC 2453, sections 3.4 to 3.4.4: infinity is 16, split horizon, poisoned reverse, triggered updates, and the loop of three routers that remains."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A link breaks, and a router asks its neighbours for another way. One of them says “I know one, cost 2”. It does not say that
-this way leads **through the router that asks**. You will follow the count that starts here, and see which repair stops it.
+You ask a friend: “Is there still a bus tonight?” The friend says yes. You are glad, until you remember: the friend had it **from you**, yesterday.
+
+In [distance vector routing](lesson:distance-vector) good news spreads quickly and surely. Now a cable breaks. The same routers, with the same honest
+messages, will send packets in circles.
 
 Scope: **GATE 2027**, a part of distance vector routing.
 
+:::why{#why}
+- **The problem:** A cable breaks. The router beside it needs another way at once, and a neighbour offers one.
+- **The obvious way:** Take the offer, as always: link plus report.
+- **Where it hurts:** The offer may be your own old way, told back to you. The neighbour names only a number, not the way behind it. So two routers send every packet to each other, and their costs climb without end.
+- **The idea:** Stop the count at some number. Do not tell a neighbour what you have learnt from it. And let bad news run faster than old numbers.
+:::
+
+:::terms{#terms}
+- **Loop:** Tables that send a packet in a circle. It goes round until its TTL is 0.
+- **Stale:** True when it was said, and false now.
+- **Counting to infinity:** Costs that climb round after round for a place nobody can reach.
+- **Infinity in RIP:** The number 16. It means “no way”.
+- **Triggered update:** A message sent at once when something changes, without waiting for the next round.
+:::
+
+## The sign that sent everybody back
+
+Two villages, one bridge to the town. Both signs are honest. Watch the number 2.
+
+:::machine{#fig-bridge spec="cn-08-story-bridge" depth="quick"}
+:::
+
+- Nobody lied. Upper really did reach the town in 2 hours, as long as the bridge stood.
+- What was missing is one half-sentence: “…**through you**”.
+- Good news is a smaller number, and everyone takes it. Bad news is a larger one, and every old small number looks better.
+
+## Repair it yourself
+
+1. **Believe the best offer, as before.** *Fails:* the two routers count up together, for ever.
+2. **Call some number infinite.** At 16 the count stops. *Fails:* it still takes many rounds, and no real path may be that long.
+3. **Do not tell a neighbour what you have from it.** Then nobody hears its own old way. *Fails:* with three routers in a circle, the rumour takes the way around.
+4. **Shout bad news at once.** Then it mostly comes before the old numbers. *Fails:* mostly is not always.
+
+Each repair helps, and none cures it fully. That is why exams love this topic, and why large networks use [another method](lesson:link-state).
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+An echo. You call into the mountains, a voice answers, and you believe that somebody is there. But the answer is your own call, a little later. A router that
+takes back its own old number has heard an echo.
+:::
+
+:::world{#world}
+- **See a loop:** In `tracert` a loop shows as two addresses that take turns until the list ends.
+- **Ping in a loop:** Windows prints “TTL expired in transit”. The packet did not find the goal, and a router on the circle threw it away.
+- **RIP:** It uses all the repairs above: infinity 16, split horizon and triggered updates.
+- **BGP:** It tells the whole path, not only a number. So an echo is [seen at once](lesson:routing-protocols).
+:::
+
 ## Bad news travels slowly
+
+**Picture it:** two people hold a rope with a price tag for something that is sold out. Each says “I can get it from the other, for one rupee more”. The price goes up and up, and there is nothing to buy.
+
+- After a break, A and B point at each other.
+- In every round each one adds its link to the number of the other.
+- So you need not follow the whole story. Find the **smallest** number, and count the rounds.
 
 :::machine{#fig-count spec="cn-08-count" depth="quick"}
 :::
 
-A and B now point at each other. Each adds its link to the other's number, for ever. This is **counting to infinity**. RIP ends
-it by calling **16** infinite.
+This is **counting to infinity**. RIP ends it by calling **16** infinite.
 
 **Rule:** with links of cost 1 and the destination cut off, the smallest cost left grows by 1 in each round: $\text{after round } k = \text{at the break} + k$.
 
 Everybody writes 1 + the smallest number among its neighbours. So the smallest number itself can only become 1 larger.
+
+A small infinity ends the misery soon. But then no true path may cost as much, so the network must stay small.
 
 ::::example{#ex-count level="medium" title="Four rounds of rumours" depth="quick"}
 A – B – C, all links cost 1. B–C breaks. B takes at once the best offer it remembers: A's old “C at 2”. What do A and B say after 4 rounds?
@@ -127,12 +183,19 @@ In the 2005 question no value for infinity is given, so the count has no end. Wi
 
 ## Who speaks first?
 
-After the break two messages are waiting: the old number of the neighbour, and the news. The first to arrive decides.
+The count does not start after every break. Sometimes nothing happens at all. What decides?
+
+**Picture it:** you want to cancel a party. At the same time a friend invites more people, because they have not heard it yet. If your call comes first, all is well. If their invitation is out first, people come to a dark house.
+
+- After the break two messages are waiting: the **old number** of the neighbour, and the **news**.
+- The first to arrive decides, and it is a matter of clocks and chance.
 
 :::machine{#fig-first spec="cn-08-first" depth="quick"}
 :::
 
 **Rule:** the loop forms exactly when the **stale vector** arrives before the **news**. With independent random senders, that has probability $\frac{r_P}{r_P + r_Q}$, and $1/2$ for equal rates.
+
+Here $r_P$ is how often P sends its old number, and $r_Q$ how often Q sends the news. Who talks more often is more likely to speak first, and nothing else counts.
 
 ::::example{#ex-first level="easy" title="Two rates" depth="quick"}
 P and Q send at random times, P on average 3 times a minute, Q once. Q's link to R fails. How likely is a loop?
@@ -211,7 +274,11 @@ $1/15 \approx$ **0.07**.
 
 ## What does split horizon cure?
 
-A told B a way that leads through B. That word is of no use to B, and after a break it is harmful.
+Better than hoping for the right order: never say the harmful thing.
+
+**Picture it:** you learnt a short cut from Ben. Would you tell Ben about it? He knows it already. And on the day it is closed, your words would make him believe that there is another one.
+
+So A should watch its mouth. A route that leads **through B** is of no use to B, and after a break it does harm. There are two ways to do it:
 
 - **Split horizon:** do not tell a neighbour the routes you use **through it**.
 - **Poison reverse:** tell it these routes with cost **∞**.
@@ -220,6 +287,8 @@ A told B a way that leads through B. That word is of no use to B, and after a br
 :::
 
 **Rule:** both stop every loop of **two** routers. A loop of three or more can still form and count.
+
+Why not three? A learnt the route from C, so A may tell it to B. B learnt it from C too, and may tell A. Each of them says something allowed, and together they build a circle.
 
 ::::example{#ex-horizon level="easy" title="What A tells B" depth="quick"}
 A – B – C, all links cost 1. What does A tell B about C under each rule?

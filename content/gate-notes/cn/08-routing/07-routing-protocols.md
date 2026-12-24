@@ -13,17 +13,75 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every count is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "RFC 2453 (RIP): UDP port 520, updates every 30 s, timeout 180 s, infinity 16. RFC 2328 (OSPF): protocol 89, areas, designated router. RFC 4271 (BGP): TCP port 179, AS_PATH, LOCAL_PREF."
-updated: "2026-12-23"
+  - "The outage of 4 October 2021: Meta Engineering, “More details about the October 4 outage”. Number of networks: G. Huston, “BGP in 2025”, APNIC."
+updated: "2026-12-24"
 ---
 
-Three protocols do nearly all the routing you will be asked about. You will tell them apart by **method, carrier and place**,
-follow a route from one company's network to the next, and see why no router on earth needs the whole map.
+On 4 October 2021, Facebook, Instagram and WhatsApp were gone for about six hours, all over the world. The company's name servers were running all the time. But nobody told the other
+networks any more that their addresses exist, and so **no table on earth** had a way there.
+
+You know the two methods: [distance vector](lesson:distance-vector) and [link state](lesson:link-state). This lesson shows where real networks use them, and why the Internet needs a third.
 
 Scope: **GATE support**. Not named in the 2027 syllabus, but asked in 2014, 2017 and 2023.
 
-An **autonomous system** (AS) is a set of networks under one administration: a provider, a university, a company. RIP and OSPF work **inside** one, BGP works **between** them.
+:::why{#why}
+- **The problem:** The Internet joins about 78,000 networks. Each belongs to somebody else: a provider, a university, a company.
+- **The obvious way:** One method for all, for example one large map with OSPF.
+- **Where it hurts:** The map would be too large for any router, and it would change every second. Worse, companies do not want one common shortest way. Each has its own contracts and its own costs.
+- **The idea:** Cut the world into pieces. Inside a piece, its owner chooses the method. Between the pieces the owners tell each other only which addresses they can reach, and through whom.
+:::
+
+:::terms{#terms}
+- **Autonomous system (AS):** A set of networks under one administration. It has a number of its own.
+- **Inside protocol:** Finds short ways within one AS: RIP or OSPF.
+- **Between protocol:** Carries news from one AS to the next: BGP. Exams call it inter-domain.
+- **Policy:** The wishes of an owner: “rather through this partner, because it is cheaper for us.”
+- **Area:** A part of a large AS whose map stays inside.
+:::
+
+## A letter to Osaka
+
+You post a letter in Pune. Does the office in Pune know the street of your friend in Japan?
+
+:::machine{#fig-letter spec="cn-08-story-letter" depth="quick"}
+:::
+
+- Nobody keeps a list of the whole world. Each office knows its **own city in detail** and the rest in a few rows.
+- Inside a country the post may choose the fastest way. Between countries **contracts** decide.
+- The Internet is cut in the same way. An address has a front part and a rest too, and far routers read [only the front](lesson:cidr).
+
+## From one office to the Internet
+
+Let a network grow, and watch when the old tool breaks.
+
+1. **Ten routers in one office.** Everybody tells the neighbours a list of hop counts, every 30 seconds. This is **RIP**. *Fails:* a hop over a slow line counts as much as one over a fast one, and [bad news is slow](lesson:count-to-infinity).
+2. **Hundreds of routers in one company.** Give each link a cost, and give every router the map. This is **OSPF**. *Fails:* the map gets too large.
+3. **Cut the company into areas.** Each area keeps its map to itself. *Fails:* at the border to another company nobody shares maps or costs.
+4. **Many companies.** Tell each other: “these addresses, by this list of networks”. The list shows loops, and each owner chooses freely. This is **BGP**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+RIP is asking the neighbours. OSPF is a town map at every corner. BGP is diplomacy: no common map, no common price, only promises about who passes on whose
+letters.
+:::
+
+:::world{#world}
+- **Your home router:** It needs none of the three. One row leads everything to the provider.
+- **A campus:** OSPF between the buildings, and BGP or a fixed entry towards the provider.
+- **Look into BGP:** Public “looking glass” pages of providers show the list of AS numbers to any address.
+- **When BGP goes silent:** On that day in 2021 a wrong maintenance command cut the company off from its own data centres. Its name servers noticed, and took back their routes themselves.
+:::
 
 ## Which protocol is it?
+
+**Picture it:** you listen to a cable and catch three messages. One comes every 30 seconds, whether anything happened or not. One comes only after a change, and is then sent on to all. One runs over a connection that has been open for weeks.
+
+You can name them without reading a single word.
+
+Each habit follows from the method:
+
+- **RIP** repeats everything every 30 seconds. A lost message does little harm, so **UDP** is enough.
+- **BGP** says each thing **once**. Nothing may be lost, so it needs **TCP**.
+- **OSPF** floods to the neighbours and asks for its own receipts. It needs neither, and sits on **IP** itself.
 
 | | RIP | OSPF | BGP |
 |---|---|---|---|
@@ -39,8 +97,7 @@ An **autonomous system** (AS) is a set of networks under one administration: a p
 
 **Rule:** RIP on UDP, BGP on TCP, OSPF on IP itself.
 
-The method explains the carrier. RIP repeats everything every 30 seconds, so a lost message does little harm. BGP says each thing
-**once**, so it needs TCP. OSPF floods and acknowledges by itself.
+The numbers are addresses inside a machine: 520 and 179 tell UDP and TCP which program gets the data, and 89 tells IP the same without any port.
 
 ::::example{#ex-which level="easy" title="Three captured packets" depth="quick"}
 Packet 1: IP protocol 89. Packet 2: UDP, port 520. Packet 3: TCP, port 179. Which protocols are they, and which one crosses between two providers?
@@ -134,12 +191,20 @@ $45 - 17 =$ **28**. Check: with 3 routers both counts give 3, and nothing is sav
 
 ## Between networks: the path in BGP
 
-Between companies there is no common cost: a cheap way for one is an expensive one for another. So BGP announces a block of addresses with the **list of ASes** on the way to it.
+OSPF ends at the border of a company. What do two companies tell each other there?
+
+**Picture it:** a parcel firm asks its partner: “can you deliver to Osaka?” The answer “yes, cost 7” says nothing. Seven what? But “yes, by Tokyo Post and Osaka Post” says a lot.
+
+If your own name is on the list, the offer is nonsense. If a firm on it is one you do not trust, you can refuse.
+
+So there is no common cost between companies. BGP announces a block of addresses with the **list of ASes** on the way to it.
 
 :::machine{#fig-paths spec="cn-08-paths" depth="quick"}
 :::
 
 **Rule:** an AS puts its own name in front of the path before it tells a neighbour AS. It does not use a path that already holds its own name.
+
+Compare it with [counting to infinity](lesson:count-to-infinity). There the words “through you” were missing. In BGP they stand in every message.
 
 ::::example{#ex-prepend level="easy" title="What does C hear?" depth="quick"}
 AS A owns a block. The networks stand in a line A – B – C – D. What path does D get, and what if C offers that block back to B?
@@ -220,12 +285,19 @@ It announces “5 3 4 9”.
 
 ## Why routing is split into levels
 
-One flat map of the Internet would be too large to store, to flood and to compute. So a router knows its **own area** in full and every other area as **one row**.
+Paths between companies are settled. One trouble is left, and it is plain size, even inside one company.
+
+**Picture it:** the Pune office again. If it had a row for every street in India, somebody would search for minutes. With one row for each other city the list is short, and a new street in Delhi does not bother Pune at all.
+
+- One flat map would be too large to store, to flood and to compute.
+- So a router knows its **own area** in full and every other area as **one row**.
 
 :::machine{#fig-levels spec="cn-08-levels" depth="quick"}
 :::
 
 **Rule:** with $a$ areas of $m$ networks each, $\text{rows} = m + (a - 1)$ in place of $a \cdot m$.
+
+Read it: the $m$ networks of your own area one by one, and one row for each of the $a - 1$ others. Few large areas make $m$ long, many small ones make $a$ long. The best lies between.
 
 The same idea works twice: OSPF splits an AS into areas around a **backbone area**, and BGP sees a whole AS as one name.
 

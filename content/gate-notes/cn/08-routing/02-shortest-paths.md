@@ -13,17 +13,86 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every path, cost and answer is worked out by _checks/cn/ch08_tricks.py and ch08_practice.py."
   - "Facts checked against Kurose and Ross, Computer Networking, section 5.2, and Tanenbaum and Wetherall, Computer Networks, section 5.2."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A router with a map of the whole network can work out the cheapest way to everybody. You will do it by hand, **one router
-at a time**, and turn the result into a table. Then you will find the links that no packet ever crosses.
+It is five to five, and the post office closes at five. One road is short but leads to a long one. Another is a detour with
+quick roads. **Which way do you take?** A router asks this for every destination it knows.
+
+You can [follow a packet](lesson:forwarding-and-routing) through given tables by now. This lesson finds out what a **good** table says.
 
 Scope: **GATE 2027**, named in the syllabus.
 
+:::why{#why}
+- **The problem:** From one router to another there are many ways. A fast cable and a slow one, two hops and five. Every packet for years will take the way you choose.
+- **The obvious way:** Write down all ways, add up each, and take the best one.
+- **Where it hurts:** With 4 places you have 4 ways. With 10 places that are all joined to each other, there are 109,601 ways between two of them. A network has hundreds of routers.
+- **The idea:** Do not look at ways. Look at **places**, the nearest one first. Once a place is reached in the best way, everything behind it can build on that.
+:::
+
+:::terms{#terms}
+- **Graph:** The drawing of a network: dots for routers, lines for links.
+- **Cost:** A number on a link that says how much we dislike using it: time, money, or simply 1 for each link.
+- **Path:** A chain of links from the start to the destination. Its cost is the sum of its links.
+- **Shortest path:** The path with the smallest sum. It need not have the fewest links.
+- **Neighbour:** A router at the other end of one of your links.
+:::
+
+## What makes one way better than another?
+
+Before any method, find the way with your eyes. Guess first, then play it.
+
+:::machine{#fig-ways spec="cn-08-story-ways" depth="quick"}
+:::
+
+Three things you would try first, and what they do here:
+
+- **The shortest first road** leads to the library, and then a road of 6 waits. A good beginning says nothing about the rest.
+- **The fewest roads** give 5 minutes. A road can be long, so counting roads is not counting minutes.
+- **The sum of all roads** decides: 4 minutes, with three roads.
+
+## Let water do the search
+
+You found the best way by trying all four. That does not work in a large town. So let something else do the search: water runs into every road at
+once, one minute of road each minute.
+
+:::machine{#fig-water spec="cn-08-story-water" depth="quick"}
+:::
+
+- The water reaches the **nearest** place first, then the next nearest. So the places get wet in the order of their distance.
+- The first water at a place has taken the shortest way. Water that comes later has taken a longer one, and changes nothing.
+- When the market is wet, nobody cares about ways any more. Its time, 3 minutes, is all you need to go on from there.
+
+## From water to a method
+
+A computer has no water. But it can jump from one wet place to the next.
+
+1. **Write 0 at the start** and ∞ (not reached yet) everywhere else.
+2. **Which place gets wet next?** The one with the smallest number that is still dry. *Its number is now final.*
+3. **Let the water run on from there.** For each road: number here + road. Is it smaller than what the other end has written? Then write it.
+4. **Go back to step 2** until every place is wet.
+
+This is **Dijkstra's algorithm**, named after Edsger Dijkstra, who published it in 1959.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A wet patch that grows around the start. Inside the patch everything is settled. Only at its edge something can still change, and the next place to join is the
+nearest one outside.
+:::
+
+:::world{#world}
+- **OSPF:** Every router in such a network runs this method itself, with itself as the start. You will meet it in [link state routing](lesson:link-state).
+- **A map app:** It searches a road map with minutes as costs, in the same spirit, with shortcuts for speed. More traffic means a higher cost, and the way changes.
+- **Cheap flights:** Cities are the dots and prices the costs. The cheapest trip often has more stops.
+- **Not with negative costs:** Water cannot arrive before it leaves. If a link could give something back, the method would settle a place too early.
+:::
+
 ## Dijkstra by hand
 
-Keep one row for each router: the cheapest cost known so far, and the router before it. Then repeat two moves.
+**Picture it:** you plan on paper for a router. Its table must say where packets for each of the others go. So for each destination you need two things: how far it is, and over whom you got there.
+
+Keep one row for each router: the cheapest cost known so far, and the router before it.
+
+A router is **open** while its number may still fall, and **final** once the water is there. Repeat two moves.
 
 1. Take the open router with the **smallest cost**. It is final.
 2. Try its links: cost of this router + cost of the link. Write the sum if it is smaller.
@@ -32,6 +101,8 @@ Keep one row for each router: the cheapest cost known so far, and the router bef
 :::
 
 **Rule:** $D(v) = \min\{\,D(v),\ D(u) + c(u, v)\,\}$ for each open neighbour $v$ of the router $u$ that has just become final.
+
+Read it aloud: “$v$ keeps its old number, unless the way over $u$ is cheaper.” $D(v)$ is the best cost to $v$ known so far, and $c(u, v)$ is the cost of the link between them. A number can only fall, never rise.
 
 Why may the cheapest open router be closed? Any other way to it must leave the closed part through some open router, and
 that one already costs at least as much. The rest of the way cannot make it cheaper.
@@ -135,7 +206,13 @@ D becomes $3+5=8$, then $4+3=7$.
 
 ## Which links are never used?
 
-You could work out all paths between all pairs. There is a shorter way: ask each link about **its own two ends**.
+With the best ways known, you can also turn the question round: is there a link that **nobody** needs?
+
+**Picture it:** a narrow old road joins two villages in 6 minutes. A new road over the next village takes 5. Who still drives on the old one?
+
+Not the people of the two villages. And nobody who passes through them either, for they too save a minute on the new road.
+
+So you need not work out all paths between all pairs. Ask each link about **its own two ends**.
 
 :::machine{#fig-idle spec="cn-08-idle" depth="quick"}
 :::
@@ -144,6 +221,8 @@ You could work out all paths between all pairs. There is a shorter way: ask each
 
 If there is one, every path over the link can take that way instead and becomes cheaper. If there is none, the link itself
 is a best path between its ends, so at least they can use it.
+
+Such a link is not useless. It is a spare: when one of the others breaks, it may become the best way.
 
 ::::example{#ex-idle level="medium" title="Four links, four questions" depth="quick"}
 A–B 2, B–C 3, A–C 6, C–D 1. Which links are never used?
