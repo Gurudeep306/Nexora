@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cost",
+  "title": "The shortest legal frame",
+  "data": {"tt": 20, "tp": 10, "fixed": true}
+}

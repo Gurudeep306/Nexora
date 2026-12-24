@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "The frame is lost, and a timer notices",
+  "hint": "Lose the first sending, or two in a row.",
+  "data": {
+    "protocol": "gbn",
+    "window": 1,
+    "bits": 1,
+    "frames": 3,
+    "frameLoss": [
+      "2",
+      "1",
+      "2, 3"
+    ]
+  }
+}

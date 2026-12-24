@@ -23,8 +23,6 @@ Scope: **GATE 2027**, a part of distance vector routing.
 
 ## Bad news travels slowly
 
-**Spot it:** a link or router goes down in a distance vector network, and “what will the cost be after … rounds”.
-
 :::machine{#fig-count spec="cn-08-count" depth="quick"}
 :::
 
@@ -53,6 +51,8 @@ After round 4: **A 6, B 7**. Check: the smallest is $2 + 4 = 6$. The truth is �
 
 Two conventions exist. In one, as here, the router at the break asks its remembered vectors at once. In the other it
 first writes ∞ and waits for the next round. The question says which.
+
+**Spot it:** a link or router goes down in a distance vector network, and “what will the cost be after … rounds”.
 
 :::trick{#trick-smallest-plus title="Smallest number plus rounds" depth="quick"}
 Take the smallest cost right after the break. After $k$ rounds the smallest is that number + $k$, and the direct neighbours of its owner have one more.
@@ -127,8 +127,6 @@ In the 2005 question no value for infinity is given, so the count has no end. Wi
 
 ## Who speaks first?
 
-**Spot it:** a failure, two routers, and “the probability that a loop forms” or “which update is sent first”.
-
 After the break two messages are waiting: the old number of the neighbour, and the news. The first to arrive decides.
 
 :::machine{#fig-first spec="cn-08-first" depth="quick"}
@@ -147,6 +145,8 @@ The next message is from P with probability $3/(3+1)$.
 **0.75**. Check: a silent P (rate 0) gives 0, a silent Q gives 1.
 :::
 ::::
+
+**Spot it:** a failure, two routers, and “the probability that a loop forms” or “which update is sent first”.
 
 :::trick{#trick-first-wins title="Share of the rates" depth="quick"}
 The probability of a loop is the share of the sender with the old number: its rate divided by the sum of both rates.
@@ -211,8 +211,6 @@ $1/15 \approx$ **0.07**.
 
 ## What does split horizon cure?
 
-**Spot it:** “split horizon”, “poison(ed) reverse”, or a claim that distance vector is free of loops.
-
 A told B a way that leads through B. That word is of no use to B, and after a break it is harmful.
 
 - **Split horizon:** do not tell a neighbour the routes you use **through it**.
@@ -234,6 +232,8 @@ Plain: “C at 2”. Split horizon: nothing. Poison reverse: “C at ∞”.
 In both cures, B has nothing to believe when B–C breaks.
 :::
 ::::
+
+**Spot it:** “split horizon”, “poison(ed) reverse”, or a claim that distance vector is free of loops.
 
 :::trick{#trick-loop-of-two title="Look for a circle" depth="quick"}
 Are the routers that lost the way on a circle of three or more? Then the count can still happen. No circle: split horizon cures it.

@@ -27,6 +27,8 @@ interface Run {
   coins?: Record<string, number[]>
   /** The machine the first host's frame is for: is it spoiled there? The other end when left out. */
   to?: string
+  /** Tell the story only up to this moment. */
+  until?: number
 }
 const RULES: Record<string, [name: string, rule: Partial<CableRule>]> = {
   aloha: ['Do not listen', { listen: false, detect: false }],
@@ -57,7 +59,10 @@ function runSteps(data: Run, input: Input) {
     const mine = Object.fromEntries((data.set ?? []).filter((s) => s.host === h.name).map((s) => [s.what, given(input, setting(s), h[s.what])]))
     return { ...h, ...mine, ...(rule.listen === 'p' ? { dice: data.coins?.[h.name] ?? [1] } : {}) }
   })
-  const { events, talks } = cable(hosts, rule)
+  const all = cable(hosts, rule)
+  const until = data.until ?? Infinity
+  const events = all.events.filter((e) => e.t <= until)
+  const talks = all.talks.filter((s) => s.from <= until)
   const span = Math.max(...talks.flatMap((s) => hosts.map((h) => hearing(s, h.x)[1])), ...events.map((e) => e.t)) * 1.04
   const at = (name: string) => hosts.find((h) => h.name === name)!
   const t = (v: number) => `${num(v)} ${unit}`
@@ -85,14 +90,14 @@ function runSteps(data: Run, input: Input) {
     const busy = heard.filter((h) => h.on[0] <= e.t && e.t < h.on[1]).map((h) => h.s.host)
     if (e.kind === 'busy') return [`${e.host} hears that the cable is busy`, rule.listen === 'non' ? `The signal of ${and(busy)} is passing. ${e.host} goes away and comes back after a random time.` : rule.listen === 'p' ? `The signal of ${and(busy)} is passing. When it falls silent, ${e.host} tosses a coin in every slot.` : `The signal of ${and(busy)} is passing. ${e.host} keeps listening and will send the moment it falls silent.`]
     if (e.kind === 'start') {
-      const coming = heard.filter((h) => h.on[0] > e.t)
+      const coming = heard.filter((h) => h.on[0] > e.t && h.s.from < e.t)
       const ended = heard.filter((h) => h.on[1] === e.t)
-      const again = e.try > 1 ? `Try ${e.try}: ` : ''
+      const again = e.try > 1 ? `Try ${e.try}. ` : ''
       if (!rule.listen) return [`${e.host} sends`, busy.length ? `${e.host} does not listen first, so it does not know that ${and(busy)} is on the cable.` : `Its frame is ready, and nobody has to be asked.`]
       if (coming.length) return [`${e.host} starts too`, `${again}${e.host} hears nothing, so it may send. But the signal of ${and(coming.map((c) => c.s.host))} is already on its way and arrives in ${t(Math.min(...coming.map((c) => c.on[0])) - e.t)}.`]
       if (rule.listen === 'p' && heard.length) return [`The coin of ${e.host} says: send`, `The cable is silent. In every slot ${e.host} sends with chance p, and otherwise waits for the next slot.`]
-      if (ended.length) return [`${e.host} sends as soon as it is silent`, `${again}the last bit of ${and(ended.map((c) => c.s.host))} has just passed ${e.host}, so ${e.host} starts at once.`]
-      return [`${e.host} listens, then sends`, `${again}the cable is silent at ${e.host}, so it may send.`]
+      if (ended.length) return [`${e.host} sends as soon as it is silent`, `${again}The last bit of ${and(ended.map((c) => c.s.host))} has just passed ${e.host}, so ${e.host} starts at once.`]
+      return [`${e.host} listens, then sends`, `${again}No signal is passing here, so nothing speaks against sending.`]
     }
     if (e.kind === 'notice') return [`${e.host} notices the collision`, `The signal of ${and(busy)} arrives while ${e.host} is still sending. ${e.host} stops${rule.jam ? ' and sends a short jam, so that every host notices' : ' at once'}.`]
     if (e.kind === 'stop') return [`${e.host} picks slot ${e.pick} of ${e.choices}`, `This frame has met ${e.collisions === 1 ? 'its first collision' : `${e.collisions} collisions`}, so it picks one of 0 to ${e.choices - 1}. It waits ${e.pick} × ${t(rule.slot ?? 2 * (Math.max(...hosts.map((h) => h.x)) - Math.min(...hosts.map((h) => h.x))))}.`]
@@ -105,18 +110,17 @@ function runSteps(data: Run, input: Input) {
     return [`${e.host} has sent its frame`, `No other signal was on the cable with it, so ${goal.name} can read every bit.`]
   }
 
-  const sorted = [...events].sort((a, b) => a.t - b.t)
-  for (let i = 0; i < sorted.length; ) {
-    const same = sorted.filter((e) => e.t === sorted[i].t && e.kind === sorted[i].kind)
+  // What several hosts do at one moment is one step, as long as it is the same thing.
+  const thing = (e: CableEvent) => `${e.t} ${e.kind} ${e.kind === 'stop' ? `${e.pick} ${e.choices}` : ''}`
+  const steps = new Map<string, CableEvent[]>()
+  for (const e of [...events].sort((a, b) => a.t - b.t)) steps.set(thing(e), [...(steps.get(thing(e)) ?? []), e])
+  for (const same of steps.values()) {
     const e = same[0]
     same.filter((x) => x.kind === 'notice').forEach((x) => seen.push({ id: `${x.host}${x.t}`, lane: x.host, at: x.t, label: 'noticed', tone: 'bad' }))
     const [title, reason] = why(e)
     const names = same.map((x) => x.host)
     const both = names.length > 1
-    n.step(both ? title.replace(e.host, and(names)).replace(/\b(hears|starts|sends|listens|notices|picks|has|is)\b/, (v) => ({ hears: 'hear', starts: 'start', sends: 'send', listens: 'listen', notices: 'notice', picks: 'pick', has: 'have', is: 'are' })[v]!) : title, both ? same.map((x) => why(x)[1]).filter((x, k, all) => all.indexOf(x) === k).slice(0, 1).join(' ') : reason, panel(e.t, names, seen))
-    i = sorted.indexOf(same.at(-1)!) + 1
-    // Events of another kind at the same moment keep their own step.
-    if (same.length > 1 && sorted.slice(sorted.indexOf(e), i).length !== same.length) i = sorted.indexOf(e) + same.length
+    n.step(both ? title.replace(e.host, and(names)).replace('then sends', 'then send').replace(/\b(hears|starts|sends|listens|notices|picks|has|is)\b/, (v) => ({ hears: 'hear', starts: 'start', sends: 'send', listens: 'listen', notices: 'notice', picks: 'pick', has: 'have', is: 'are' })[v]!) : title, both ? same.map((x) => why(x)[1]).filter((x, k, all) => all.indexOf(x) === k).slice(0, 1).join(' ') : reason, panel(e.t, names, seen))
   }
   const lost = talks.filter((s) => hosts.some((h) => h.name !== s.host && damage(talks, s, h.x) !== null)).length
   n.step('The whole story', lost ? 'Hatched: places where two signals are on the cable at the same time. Nothing sent there can be read.' : 'No two signals were at one place at the same time, so nothing was lost.', panel(span, [], seen), { result: `${talks.length - lost} of ${talks.length} ${talks.length === 1 ? 'transmission' : 'transmissions'} arrived whole` })

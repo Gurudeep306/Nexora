@@ -24,8 +24,6 @@ tells the protocols apart by their words, their ports and their memory.
 
 ## Which protocol says this?
 
-**Spot it:** a list of commands to match: HEAD, RCPT, HELO, PORT.
-
 :::machine{#fig-words spec="cn-11-app-words" depth="quick"}
 :::
 
@@ -52,6 +50,8 @@ PASV: FTP.
 **HTTP, SMTP, FTP.**
 :::
 ::::
+
+**Spot it:** a list of commands to match: HEAD, RCPT, HELO, PORT.
 
 :::trick{#trick-surest title="Start with the surest word" depth="quick"}
 Match the word that only one protocol can use, strike the options, and go on with the next.
@@ -116,8 +116,6 @@ Not SMTP, not FTP.
 
 ## Transport, port, memory, connections
 
-**Spot it:** “uses UDP”, “stateful”, “multiple TCP connections”, “port”.
-
 Four questions tell the protocols apart. Ask one of them at a time.
 
 :::machine{#fig-facts spec="cn-11-app-facts" depth="quick"}
@@ -137,6 +135,8 @@ Nothing has to be sent again.
 **UDP.** A handshake would take longer than the question.
 :::
 ::::
+
+**Spot it:** “uses UDP”, “stateful”, “multiple TCP connections”, “port”.
 
 :::trick{#trick-restart title="Switch the server off and on" depth="quick"}
 Imagine a restart between two requests. If the client must begin again, the protocol is stateful.
@@ -212,8 +212,6 @@ Zone transfers use TCP.
 
 ## One server, or peers?
 
-**Spot it:** “client-server application”, “P2P”, “distribution time”.
-
 In **client-server**, one side always waits and the other asks. In **peer-to-peer** (P2P) every machine does both: who has a piece passes it on.
 
 :::machine{#fig-share spec="cn-11-app-share" depth="quick"}
@@ -238,6 +236,8 @@ F = 600 Mbit, $u_s$ = 30, u = 3, d = 60 Mbps, N = 10. Find both times.
 **200 s and 100 s.**
 :::
 ::::
+
+**Spot it:** “client-server application”, “P2P”, “distribution time”.
 
 :::trick{#trick-many title="For huge N, only F/u is left" depth="quick"}
 When N is very large, the peers' time comes near F/u and stays below it. The server's time grows without end.
@@ -301,8 +301,6 @@ F = 600 Mbit, $u_s$ = 100, u = 10, d = 12 Mbps, N = 20, with peers. Find the tim
 
 ## Login, counters and clocks
 
-**Spot it:** “remote login”, “network management”, “clock synchronisation”.
-
 Three helpers of every network: **SSH** (TCP 22) works on a far machine, **SNMP** (UDP 161) reads the counters of routers, **NTP** (UDP 123)
 sets clocks. **Telnet** (TCP 23) is the old login without encryption.
 
@@ -323,6 +321,8 @@ Telnet: name, password and every command.
 SSH: only who talks to whom, when and how much.
 :::
 ::::
+
+**Spot it:** “remote login”, “network management”, “clock synchronisation”.
 
 :::trick{#trick-difference title="Counters: difference, then divide" depth="quick"}
 A counter alone says nothing. Take two readings: load = 8 · (difference in bytes) / (time · R).

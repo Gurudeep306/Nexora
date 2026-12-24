@@ -4994,6 +4994,7 @@
       }
     },
     "it-2004-it-81": {
+      "shortcut": "Test with a protocol you know. Stop-and-Wait has $N = M = 1$ and needs 2 numbers. Only $M + N$ gives 2.\n\n- **Works when:** the options are formulas: put in the smallest case.\n- **Fails when:** two options agree in it. Then take Go-Back-N too: $M = 1$ needs $N + 1$.",
       "approach": "To keep old and new frames distinguishable, the sender's outstanding window and the receiver's acceptance window must never overlap in sequence space, so at least $N+M$ numbers are needed.",
       "concepts": [
         "Sliding window ARQ",
@@ -5044,6 +5045,7 @@
       "verification": "Agrees with the known Go-Back-N and Selective Repeat bounds."
     },
     "it-2004-it-82": {
+      "shortcut": "A single host, frame removed first: send 800 µs, last bit round 400 µs, token round 400 µs. $\\frac{8000}{1600} = 5$ Mbps.\n\n- **Works when:** only one host sends, so the token travels the whole ring.\n- **Fails when:** other hosts wait for the token. Then it needs only one hop.",
       "approach": "With a single sender, each frame cycle = transmit the frame, wait for its last bit to come back round the ring (removal), then release the token, which must travel round the ring once to come back.",
       "concepts": [
         "Token ring",
@@ -5099,6 +5101,7 @@
       "verification": "Utilisation $=800/1600=0.5$ of 10 Mbps $=5$ Mbps."
     },
     "it-2004-it-83": {
+      "shortcut": "The window is worth 10 frames of 40 ms: 400 ms of work in a cycle of 840 ms. A little less than half of 20 kbps: 10 kbps.\n\n- **Works when:** the window takes less time than the cycle, and the options are far apart.\n- **Fails when:** the exact rate is asked. It is 9.52 kbps.",
       "approach": "Go-back-N sends a window of n frames per cycle of (frame time + round trip). Throughput = (window × frame bits) / cycle, capped at the link rate.",
       "concepts": [
         "Go-back-N",

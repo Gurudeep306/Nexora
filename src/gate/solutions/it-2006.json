@@ -4162,6 +4162,7 @@
       "verification": "117 in binary 01110101; top three bits 011 → 96, not 64 (010)."
     },
     "it-2006-cs-64": {
+      "shortcut": "Try a moment: at $i = 2N$ all packets of the first $N$ units are acknowledged. So the goodput is $N/2N = 1/2$. Only $1 - N/i$ gives that, and it goes to 1 later, as it must.\n\n- **Works when:** you may put numbers into the options and also check what happens for large $i$.\n- **Fails when:** you test one moment alone. two options agree at the moment you chose. Then test a second moment.",
       "approach": "With window N equal to the RTT in packet times, the sender transmits continuously; a packet sent at time t is acknowledged at t + N. Goodput at the transmitter counts acknowledged packets per unit time.",
       "concepts": [
         "Sliding window",
@@ -4373,6 +4374,7 @@
       "verification": "30 sources on for $T$: $300T$ Mb arrive; link sends $100 \\times 3T = 300T$ Mb per cycle — exactly balanced."
     },
     "it-2006-cs-68": {
+      "shortcut": "Packets ÷ share that arrives: $100/0.8 = 125$.\n\n- **Works when:** every sending is lost with the same chance, and ACKs are not lost.\n- **Fails when:** you add 20%: $100 \\times 1.2 = 120$ forgets that repeats get lost too.",
       "approach": "Each attempt succeeds independently with probability 0.8, so the number of attempts per packet is geometric with mean 1/0.8.",
       "concepts": [
         "Stop-and-wait ARQ",

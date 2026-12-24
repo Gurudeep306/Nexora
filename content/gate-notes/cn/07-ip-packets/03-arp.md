@@ -24,8 +24,6 @@ Scope: **GATE support** (needed for IP and Ethernet questions). Asked in 2019, 2
 
 ## Who has this address?
 
-**Spot it:** “which protocol finds the MAC address?”, or statements about broadcast and reply.
-
 :::machine{#fig-arp spec="cn-07-arp" depth="quick"}
 :::
 
@@ -47,6 +45,8 @@ Asking for 10.1.2.20 would get no answer here.
 For **10.1.1.1**, the gateway.
 :::
 ::::
+
+**Spot it:** “which protocol finds the MAC address?”, or statements about broadcast and reply.
 
 :::trick{#trick-who-knows title="Who knows whose address?" depth="quick"}
 A sender that knows the MAC address writes it into the frame. One that does not must broadcast.
@@ -122,8 +122,6 @@ One on each further link.
 
 ## Which addresses at this hop?
 
-**Spot it:** a path with switches and routers, and “which MAC or IP address does the frame carry here?”
-
 :::machine{#fig-hops spec="cn-07-hops" depth="quick"}
 :::
 
@@ -145,6 +143,8 @@ MAC: from R1’s card on this link to R2’s card on this link.
 **IP X → Y, MAC R1 → R2.**
 :::
 ::::
+
+**Spot it:** a path with switches and routers, and “which MAC or IP address does the frame carry here?”
 
 :::trick{#trick-delete-switches title="Delete the switches" depth="quick"}
 Take switches, hubs and access points out of the drawing. The MAC addresses are those of the two neighbours that are left.

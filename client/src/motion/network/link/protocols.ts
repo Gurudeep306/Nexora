@@ -131,12 +131,12 @@ function ringSteps(k: number, WS: number, WR: number): Lesson {
   const both = old.filter((x) => want.includes(x))
   m.step(`${plural(k, 'bit')}: ${N} numbers`, `After ${N - 1} comes 0 again. So a number means a frame only if its last frame is out of the way.`)
   for (const x of old) m.mark(x, 'focus')
-  m.step(`A sends ${WS === 1 ? 'frame 0' : `frames ${old[0]} to ${old.at(-1)}`}`, `That is a full window of ${WS}. All of them arrive. B answers each one, and every answer is lost.`)
+  m.step(`R1 sends ${WS === 1 ? 'frame 0' : `frames ${old[0]} to ${old.at(-1)}`}`, `That is a full window of ${WS}. All of them arrive. R2 answers each one, and every ACK is lost.`)
   m.calm(false)
   for (const x of want) m.mark(x, 'done')
-  m.step(`B now waits for ${WR === 1 ? want[0] : `${want[0]} to ${want.at(-1)}`}`, `It has everything before that. Its window of ${WR} has moved on, and it takes these numbers for new frames.`)
+  m.step(`R2 now waits for ${WR === 1 ? want[0] : `${want[0]} to ${want.at(-1)}`}`, `It has everything before that. Its window of ${WR} has moved on, and it takes these numbers for new frames.`)
   for (const x of old) m.mark(x, both.includes(x) ? 'error' : 'focus')
-  m.step('A knows nothing and repeats', both.length ? `Old ${plural(both.length, 'frame')} ${list(both)} carry a number that B waits for. B takes old data for new.` : 'No old number is among those B waits for. B sees that they are copies, drops them and answers again.')
+  m.step('R1 knows nothing and repeats', both.length ? `${both.length > 1 ? `The old frames ${list(both)} carry numbers` : `The old frame ${both[0]} carries a number`} that R2 waits for. R2 takes old data for new.` : 'No old number is among those R2 waits for. R2 sees that they are copies, drops them and sends the ACKs again.')
   m.step(both.length ? 'One frame too many' : WS + WR === N ? 'It just fits' : 'It fits', `${WS} + ${WR} = ${WS + WR}, and there are ${N} numbers. The two windows must fit side by side: W_S + W_R ≤ 2^k.`.replace('W_S + W_R ≤ 2^k', 'sender’s window + receiver’s window ≤ 2ᵏ'), { result: both.length ? 'goes wrong' : 'safe' })
   return m.done()
 }
@@ -146,19 +146,19 @@ function ringSteps(k: number, WS: number, WR: number): Lesson {
 function pipeSteps(W: number, a: number): Lesson {
   const c = 1 + 2 * a
   const m = motion({ id: 'link-pipe', eyebrow: 'Efficiency', title: 'Fill the pipe' })
-  const t = m.timeline('t', { lanes: ['first frame', 'A sends'] })
+  const t = m.timeline('t', { lanes: ['first frame', 'R1 sends'] })
   const first = t.bar('Tt', 0, 1, { lane: 0 })
   m.mark(first, 'focus')
   m.step('One frame takes 1 unit to send', 'Measure all times in Tt, the time to send one frame. That keeps one number: a = Tp ÷ Tt.')
   t.bar('there and back', 1, c, { lane: 0 })
-  m.step(`The answer is back at 1 + 2a = ${tidy(c)}`, `The last bit needs a = ${tidy(a)} to get there, and the answer needs ${tidy(a)} to come back. Until then nothing tells A that the frame arrived.`)
+  m.step(`The ACK is back at 1 + 2a = ${tidy(c)}`, `The last bit needs a = ${tidy(a)} to get there, and the ACK needs ${tidy(a)} to come back. Until then nothing tells R1 that the frame arrived.`)
   m.mark(t.bar('1', 0, 1, { lane: 1 }), 'done')
-  m.step('With a window of 1, A now waits', `It sends for 1 and stands still for ${tidy(2 * a)}. It works ${percent(1 / c)} of the time.`)
+  m.step('With a window of 1, R1 now waits', `It sends for 1 and stands still for ${tidy(2 * a)}. It works ${percent(1 / c)} of the time.`)
   const inside = Math.min(W, Math.ceil(c))
   for (let i = 1; i < inside; i++) m.mark(t.bar(String(i + 1), i, i + 1, { lane: 1 }), 'done')
-  if (inside > 1) m.step(`A window of ${W} sends on`, W >= c ? 'Before the last frame of the window is out, the first answer is here. A never has to stop.' : `A sends ${W} frames one after another. Then the window is empty and A waits for the first answer.`)
+  if (inside > 1) m.step(`A window of ${W} sends on`, W >= c ? 'Before the last frame of the window is out, the first ACK is here. R1 never has to stop.' : `R1 sends ${W} frames one after another. Then the window is empty and R1 waits for the first ACK.`)
   const e = efficiency(W, c)
-  m.step(`A is busy ${percent(e)} of the time`, W >= c ? `${W} is at least ${tidy(c)}, so the pipe is full. A larger window cannot make it more than full.` : `${W} units of work in a cycle of ${tidy(c)}: W ÷ (1 + 2a). A full pipe needs a window of ${Math.ceil(c)}.`, { result: percent(e) })
+  m.step(`R1 is busy ${percent(e)} of the time`, W >= c ? `${W} is at least ${tidy(c)}, so the pipe is full. A larger window cannot make it more than full.` : `${W} units of work in a cycle of ${tidy(c)}: W ÷ (1 + 2a). A full pipe needs a window of ${Math.ceil(c)}.`, { result: percent(e) })
   return m.done()
 }
 
@@ -169,7 +169,7 @@ export interface CycleData {
   tries: { name: string; bits: number; rate: number; tp: number; ack?: number; work?: number; head?: number }[]
 }
 const KEYS = ['bits', 'rate', 'tp', 'ack', 'work', 'head'] as const
-const LABELS = ['Data bits', 'Bits per second', 'One way, ms', 'Bits of the answer', 'Handling, ms', 'Header bits']
+const LABELS = ['Data bits', 'Bits per second', 'One way, ms', 'Bits of the ACK', 'Handling, ms', 'Header bits']
 const cycleLines = (t: CycleData['tries'][number]) => KEYS.flatMap((k, i) => (t[k] === undefined ? [] : [`${LABELS[i]}: ${t[k]}`]))
 
 function cycleSteps(text: string): Lesson {
@@ -186,10 +186,10 @@ function cycleSteps(text: string): Lesson {
   const parts: [string, number, string][] = [
     ['send', ms(v.bits + head), `The frame has ${tidy(v.bits + head)} bits${head ? `, ${head} of them header` : ''}. At ${v.rate} bits per second that takes ${tidy(ms(v.bits + head))} ms.`],
     ['cross', v.tp, `The last bit travels ${tidy(v.tp)} ms. A bit's journey does not depend on the size of the frame.`],
-    ...(work ? [['handle', work, `B needs ${tidy(work)} ms to look at the frame.`] as [string, number, string]] : []),
-    ...(v.ack ? [['answer', ms(v.ack), `The answer has ${v.ack} bits: ${tidy(ms(v.ack))} ms.`] as [string, number, string]] : []),
-    ['back', v.tp, `The answer travels the same way back: ${tidy(v.tp)} ms.`],
-    ...(work ? [['handle', work, `A needs ${tidy(work)} ms to look at the answer.`] as [string, number, string]] : []),
+    ...(work ? [['handle', work, `R2 needs ${tidy(work)} ms to look at the frame.`] as [string, number, string]] : []),
+    ...(v.ack ? [['ACK', ms(v.ack), `The ACK has ${v.ack} bits: ${tidy(ms(v.ack))} ms.`] as [string, number, string]] : []),
+    ['back', v.tp, `The ACK travels the same way back: ${tidy(v.tp)} ms.`],
+    ...(work ? [['handle', work, `R1 needs ${tidy(work)} ms to look at the ACK.`] as [string, number, string]] : []),
   ]
   const total = parts.reduce((s, p) => s + p[1], 0)
   const m = motion({ id: 'link-cycle', eyebrow: 'Efficiency', title: 'One cycle of Stop-and-Wait' })
@@ -200,7 +200,7 @@ function cycleSteps(text: string): Lesson {
     m.calm(false)
     clock += takes
     t.mark(t.add([name, tidy(takes), tidy(clock)]), 'active')
-    m.step(name === 'send' ? 'Send the frame' : name === 'cross' ? 'Cross the link' : name === 'back' ? 'Come back' : name === 'answer' ? 'Send the answer' : 'Handle it', why)
+    m.step(name === 'send' ? 'Send the frame' : name === 'cross' ? 'Cross the link' : name === 'back' ? 'Come back' : name === 'ACK' ? 'Send the ACK' : 'Handle it', why)
   }
   m.calm(false)
   t.ids().forEach((id, i) => t.mark(id, i ? 'muted' : 'done'))
@@ -218,8 +218,8 @@ const lossControl = (key: string, label: string, tries: string[]): Control => ({
 export const views: Views = {
   run: view<RunData>({
     controls: (d) => [
-      ...(d.frameLoss ? [lossControl('frames', 'Lose these frame sendings', d.frameLoss)] : []),
-      ...(d.answerLoss ? [lossControl('answers', 'Lose these answers', d.answerLoss)] : []),
+      ...(d.frameLoss ? [lossControl('frames', 'Lost sendings', d.frameLoss)] : []),
+      ...(d.answerLoss ? [lossControl('answers', 'Lost ACKs', d.answerLoss)] : []),
     ],
     make: (d, i) => runSteps(d, counts(i.frames ?? ''), counts(i.answers ?? '')),
   }),

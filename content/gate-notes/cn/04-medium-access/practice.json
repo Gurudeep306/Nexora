@@ -568,5 +568,718 @@
    "ex-sense-late"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A CSMA/CD network runs at 50 Mbps on a 600 m cable. Signals travel at $2.5 \\times 10^8$ m/s. What is the smallest frame size in bits?",
+  "answer": 240,
+  "solution": [
+   "$T_p = 600 / 250 = 2.4$ µs.",
+   "The round trip takes 4.8 µs, and in that time $4.8 \\cdot 50 = 240$ bits go out."
+  ],
+  "concept": "The frame must last a round trip.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "This is one way only: the bits sent before the signal reaches the far end."
+   },
+   {
+    "answer": 300,
+    "why": "This divides by 100, which is right only for a signal speed of $2 \\times 10^8$ m/s."
+   }
+  ],
+  "blocks": [
+   "fig-least",
+   "ex-least"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Signals travel at $2 \\times 10^8$ m/s, and there are no repeaters. In which CSMA/CD networks does a sender always notice a collision?",
+  "options": [
+   {
+    "l": "A",
+    "t": "10 Mbps, 2500 m, frames of 512 bits"
+   },
+   {
+    "l": "B",
+    "t": "100 Mbps, 1000 m, frames of 512 bits"
+   },
+   {
+    "l": "C",
+    "t": "1000 Mbps, 100 m, frames of 1500 bits"
+   },
+   {
+    "l": "D",
+    "t": "1000 Mbps, 200 m, frames of 1500 bits"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The smallest frame in bits is rate in Mbps times metres, divided by 100.",
+   "A: $10 \\cdot 2500 / 100 = 250$, and 512 is enough. B: $100 \\cdot 1000 / 100 = 1000$, and 512 is too short.",
+   "C: $1000 \\cdot 100 / 100 = 1000$, and 1500 is enough. D: $1000 \\cdot 200 / 100 = 2000$, and 1500 is too short."
+  ],
+  "concept": "Compute the smallest frame for each network and compare.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It needs 2000 bits. With 1500 bits only one way is covered."
+   }
+  ],
+  "blocks": [
+   "trick-per-hundred",
+   "ex-least-fooled"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A CSMA/CD network of 1600 m runs at 40 Mbps, and its smallest frame is exactly at the limit. The smallest frame is now made half as long, and the cable gets 400 m longer. The signal speed stays the same. What is the highest rate in Mbps that still works?",
+  "answer": 16,
+  "solution": [
+   "At the limit $R = L v / (2 d)$.",
+   "L changes by $1/2$, and d by $2000 / 1600 = 5/4$.",
+   "$40 \\cdot \\frac{1}{2} \\cdot \\frac{4}{5} = 16$ Mbps."
+  ],
+  "concept": "Compare by factors. Nothing else has to be computed.",
+  "common_wrong": [
+   {
+    "answer": 25,
+    "why": "The cable got longer, so the rate must fall by 4/5 and not rise by 5/4."
+   },
+   {
+    "answer": 20,
+    "why": "This halves the frame but forgets the longer cable."
+   }
+  ],
+  "blocks": [
+   "trick-scale",
+   "ex-unknown-scale"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two hosts are joined by 1000 m of cable with three repeaters on the way. Each repeater adds 0.5 µs. The rate is 100 Mbps, and signals travel at $2 \\times 10^8$ m/s. What is the smallest frame size in bytes?",
+  "answer": [
+   162.5,
+   163
+  ],
+  "solution": [
+   "$T_p = 5 + 3 \\cdot 0.5 = 6.5$ µs.",
+   "$2 \\cdot 6.5 \\cdot 100 = 1300$ bits, which are 162.5 bytes. A whole number of bytes needs 163."
+  ],
+  "concept": "Each repeater is passed twice, once in each direction.",
+  "common_wrong": [
+   {
+    "answer": 143.75,
+    "why": "This counts the repeaters only once: $10 + 1.5$ µs."
+   },
+   {
+    "answer": 125,
+    "why": "This leaves out the repeaters."
+   }
+  ],
+  "blocks": [
+   "fig-relay",
+   "ex-relay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A and B are at the two ends of a CSMA/CD cable, and one way takes 5 µs. A starts to send a long frame at time 0, and B starts at 4 µs. The rate is 100 Mbps. How many bits has A sent when it notices the collision?",
+  "answer": 900,
+  "solution": [
+   "B's first bit reaches A at $4 + 5 = 9$ µs.",
+   "$9 \\cdot 100 = 900$ bits."
+  ],
+  "concept": "A notices at the start of B plus one way.",
+  "common_wrong": [
+   {
+    "answer": 1000,
+    "why": "This is the worst case, a full round trip. B started a little earlier than that."
+   },
+   {
+    "answer": 450,
+    "why": "This is where the two signals meet, at 4.5 µs. Nobody listens there."
+   }
+  ],
+  "blocks": [
+   "fig-station",
+   "trick-notice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-04-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about a station with CSMA/CD are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It stops listening as soon as it starts to send"
+   },
+   {
+    "l": "B",
+    "t": "It can notice a collision only while it is still sending"
+   },
+   {
+    "l": "C",
+    "t": "It sends a jam so that all hosts notice the collision"
+   },
+   {
+    "l": "D",
+    "t": "It waits for an acknowledgement after each frame"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: it keeps listening while it sends, and that is how it notices.",
+   "B: the news of the collision comes from the other signal, which must arrive while it still sends.",
+   "C: the jam keeps the collision on the cable long enough for all to notice.",
+   "D: Ethernet's CSMA/CD has no acknowledgement. A sender that has heard no collision takes the frame as sent."
+  ],
+  "concept": "Listening while sending takes the place of an acknowledgement.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Acknowledgements belong to Wi-Fi, where a sender cannot hear a collision."
+   }
+  ],
+  "blocks": [
+   "fig-station",
+   "trap-jam"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On an Ethernet, A's frame has had 2 collisions and B's frame has had 3. Both now pick a backoff slot. What is the probability that A sends first, without a new collision? (Answer to four decimals.)",
+  "answer": [
+   0.687,
+   0.688
+  ],
+  "solution": [
+   "A picks from 4 slots, B from 8: 32 pairs.",
+   "A picks 0, 1, 2, 3: B may be later in 7, 6, 5, 4 slots. That makes 22 pairs.",
+   "$22 / 32 = 0.6875$."
+  ],
+  "concept": "Count the pairs in which A's slot is smaller.",
+  "common_wrong": [
+   {
+    "answer": 0.8125,
+    "why": "This lets A pick from 2 slots, but its frame has had 2 collisions."
+   },
+   {
+    "answer": 0.84375,
+    "why": "This is $1 - 5/32$. The rule divides by $2n = 16$."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "trick-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about binary exponential backoff on 10 Mbps Ethernet (slot of 51.2 µs) are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After 12 collisions a host picks from 1024 slots"
+   },
+   {
+    "l": "B",
+    "t": "After a collision a host always waits at least one slot"
+   },
+   {
+    "l": "C",
+    "t": "After the 2nd collision a host waits at most 153.6 µs"
+   },
+   {
+    "l": "D",
+    "t": "If two frames have had 3 collisions each, their next picks are equal with probability 1/4"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the exponent stops at 10, so 12 collisions still give 1024 slots.",
+   "B: slot 0 is allowed, so a host may try again at once.",
+   "C: after 2 collisions the largest pick is 3, and $3 \\cdot 51.2 = 153.6$ µs.",
+   "D: two hosts with 3 collisions each tie with $1/8$, not $1/4$."
+  ],
+  "concept": "The window is $0$ to $2^k - 1$ with $k$ at most 10.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "With equal windows of $n$ slots the chance of a tie is $1/n$, and here $n = 8$."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "ex-race-wait"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A and B are the only hosts on an Ethernet, and both always have frames to send. A has won the first three backoff races, with no ties. What is the probability that B wins the fourth race at its first try? (Answer to four decimals.)",
+  "answer": [
+   0.031,
+   0.032
+  ],
+  "solution": [
+   "A has a new frame with 1 collision: 2 slots. B's frame has 4 collisions: 16 slots.",
+   "B is first only when B picks 0 and A picks 1: one pair of $2 \\cdot 16 = 32$.",
+   "$1 / 32 = 0.03125$."
+  ],
+  "concept": "Capture: the loser's window doubles with every lost race.",
+  "common_wrong": [
+   {
+    "answer": 0.0625,
+    "why": "This is the chance of a tie, 1/16."
+   },
+   {
+    "answer": 0.25,
+    "why": "This would be right if B's count started again as well."
+   }
+  ],
+  "blocks": [
+   "fig-capture",
+   "trick-new-frame"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A CSMA/CD network has 1 km of cable, a signal speed of $2 \\times 10^8$ m/s, a rate of 10 Mbps and frames of 1000 bits. With $\\eta = 1 / (1 + 6.44 a)$, what is its efficiency in percent? (Answer to one decimal.)",
+  "answer": [
+   75.5,
+   75.8
+  ],
+  "solution": [
+   "$T_p = 5$ µs and $T_t = 100$ µs, so $a = 0.05$.",
+   "$1 / (1 + 0.322) = 0.756$."
+  ],
+  "concept": "Everything goes through $a = T_p / T_t$.",
+  "common_wrong": [
+   {
+    "answer": 60.8,
+    "why": "This uses the round trip in $a$. The formula has counted it already."
+   },
+   {
+    "answer": 95.2,
+    "why": "This is $1 / (1 + a)$: it forgets the contention."
+   }
+  ],
+  "blocks": [
+   "fig-cost",
+   "ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 100 Mbps CSMA/CD network has 500 m of cable, and signals travel at $2 \\times 10^8$ m/s. Use $\\eta = 1 / (1 + 6.44 a)$. How many bits must a frame have at least for an efficiency of 80%?",
+  "answer": 6440,
+  "solution": [
+   "$1 / \\eta = 1.25$, so $6.44 a = 0.25$.",
+   "$T_p = 2.5$ µs, so $T_t = 6.44 \\cdot 2.5 / 0.25 = 64.4$ µs.",
+   "$64.4 \\cdot 100 = 6440$ bits."
+  ],
+  "concept": "Solve for $a$ first, then for the frame time, then for the bits.",
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "This is the smallest frame for noticing collisions. Its efficiency is only 24%."
+   },
+   {
+    "answer": 805,
+    "why": "This is the size in bytes. The question asks for bits."
+   }
+  ],
+  "blocks": [
+   "fig-cost",
+   "trick-only-a",
+   "ex-cost-least"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Five stations P, Q, R, S, T stand in a row. Each hears only its direct neighbours. Look only at the data frames. Which pairs of transmissions can take place at the same time without a collision?",
+  "options": [
+   {
+    "l": "A",
+    "t": "P to Q and R to S"
+   },
+   {
+    "l": "B",
+    "t": "Q to P and R to S"
+   },
+   {
+    "l": "C",
+    "t": "P to Q and S to T"
+   },
+   {
+    "l": "D",
+    "t": "Q to R and S to T"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Ask each receiver whether it hears the other sender.",
+   "A: Q hears P and also R, the other sender. Collision at Q.",
+   "B: P is far from R, and S is far from Q. Both frames arrive.",
+   "C: Q does not hear S, and T does not hear P.",
+   "D: R hears both Q and S. Collision at R."
+  ],
+  "concept": "Only what the receivers hear matters.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R is hidden from P. Its frame is for S, but Q hears it as well."
+   },
+   {
+    "answer": "C",
+    "why": "This leaves out B. In B the two senders hear each other. Yet no receiver is disturbed: these are exposed stations."
+   }
+  ],
+  "blocks": [
+   "fig-hidden",
+   "fig-exposed",
+   "trick-receivers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three Wi-Fi hosts hear each other and always count correctly. Their backoff counters are 7, 4 and 9, and no new frames arrive. After the frame of the second host has been sent, how many more slots in total are counted down until the last host sends?",
+  "answer": 5,
+  "solution": [
+   "The smallest counter, 4, goes first. The others now show 3 and 5.",
+   "After 3 more slots the next host sends, and the last one shows 2.",
+   "After 2 more slots it sends: $3 + 2 = 5$."
+  ],
+  "concept": "Counters stop while the air is busy, so nothing is counted twice.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "This counts from the beginning. Four of those slots were over before the first frame."
+   },
+   {
+    "answer": 8,
+    "why": "This adds 3 and 5 and forgets that both counters run at the same time."
+   }
+  ],
+  "blocks": [
+   "fig-wifi",
+   "trick-subtract"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In a wireless LAN DIFS is 50 µs, a slot 20 µs and SIFS 10 µs. A frame lasts 600 µs and an ACK 40 µs. A host's counter shows 6. How many microseconds after the air has fallen silent is the ACK received?",
+  "answer": 820,
+  "solution": [
+   "$50 + 6 \\cdot 20 = 170$ µs until the frame starts.",
+   "$600 + 10 + 40 = 650$ µs more until the end of the ACK.",
+   "Together 820 µs."
+  ],
+  "concept": "DIFS, slots, frame, SIFS, ACK.",
+  "common_wrong": [
+   {
+    "answer": 860,
+    "why": "This puts a DIFS before the ACK. A SIFS stands there."
+   },
+   {
+    "answer": 700,
+    "why": "This leaves out the six slots."
+   }
+  ],
+  "blocks": [
+   "fig-wifi",
+   "ex-wifi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A host uses RTS and CTS. SIFS lasts 10 µs, RTS 30 µs, CTS 25 µs, the data frame 500 µs and the ACK 25 µs. A hidden station hears only the CTS. For how many microseconds after the end of the CTS must it stay silent?",
+  "answer": 545,
+  "solution": [
+   "What is still to come: SIFS, frame, SIFS, ACK.",
+   "$10 + 500 + 10 + 25 = 545$ µs."
+  ],
+  "concept": "The announced time runs from the end of the frame that carries it to the end of the ACK.",
+  "common_wrong": [
+   {
+    "answer": 580,
+    "why": "This is the time in the RTS: it still contains a SIFS and the CTS."
+   },
+   {
+    "answer": 510,
+    "why": "This stops at the end of the frame. The ACK has to be protected too."
+   }
+  ],
+  "blocks": [
+   "fig-reserve",
+   "trick-remaining"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A and C are both in range of an access point, but cannot hear each other. A has a long frame for the access point. Which message makes C stay silent while A sends it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The RTS from A"
+   },
+   {
+    "l": "B",
+    "t": "The CTS from the access point"
+   },
+   {
+    "l": "C",
+    "t": "The first bits of A's frame"
+   },
+   {
+    "l": "D",
+    "t": "The ACK from the access point"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "C cannot hear A, so neither the RTS nor the frame reaches it.",
+   "The CTS is sent by the access point, which C does hear. It carries the time to stay silent.",
+   "The ACK comes too late: A's frame is over by then."
+  ],
+  "concept": "The hidden station is warned by the receiver, not by the sender.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The RTS comes from A, and C is out of A's range."
+   },
+   {
+    "answer": "D",
+    "why": "The ACK also comes from the access point, but only after the frame."
+   }
+  ],
+  "blocks": [
+   "fig-reserve"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A master polls 5 stations over a 10 Mbps channel. Each poll costs 100 µs. In every round, 2 stations send a frame of 1000 bytes each, and the other 3 have nothing to send. What is the throughput in Mbps? (Answer to two decimals.)",
+  "answer": [
+   7.55,
+   7.7
+  ],
+  "solution": [
+   "One round has 5 polls and 2 frames: $5 \\cdot 100 + 2 \\cdot 800 = 2100$ µs.",
+   "It carries $2 \\cdot 8000 = 16000$ bits.",
+   "$16000 / 2100 = 7.62$ Mbps."
+  ],
+  "concept": "Silent stations cost a poll as well. Take the whole round.",
+  "common_wrong": [
+   {
+    "answer": 8.89,
+    "why": "This counts only the polls of the two stations that send."
+   },
+   {
+    "answer": 3.81,
+    "why": "This counts only one of the two frames."
+   }
+  ],
+  "blocks": [
+   "fig-poll",
+   "ex-poll-silent"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A token ring has 1.6 km of cable, a rate of 16 Mbps and 32 stations with a delay of 2 bits each. Signals travel at $2 \\times 10^8$ m/s. What is the ring latency in microseconds?",
+  "answer": 12,
+  "solution": [
+   "Cable: $1600 / 200 = 8$ µs.",
+   "Stations: $32 \\cdot 2 = 64$ bits, at 16 Mbps 4 µs.",
+   "Together 12 µs, or 192 bits."
+  ],
+  "concept": "The delay in the stations is given in bits. The rate turns it into time.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is the cable alone."
+   },
+   {
+    "answer": 10,
+    "why": "This takes 1 bit for each station, not 2."
+   }
+  ],
+  "blocks": [
+   "fig-bits",
+   "ex-latency"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A token ring has 20 equally spaced stations, a ring latency of 2 ms and a frame time of 5 ms. A station releases the token only after its whole frame has come back. All stations always have frames. What is the efficiency? (Answer to three decimals.)",
+  "answer": [
+   0.703,
+   0.706
+  ],
+  "solution": [
+   "Hold: $5 + 2 = 7$ ms.",
+   "The way to the next station: $2 / 20 = 0.1$ ms.",
+   "$5 / 7.1 = 0.704$."
+  ],
+  "concept": "One turn is hold plus one hop.",
+  "common_wrong": [
+   {
+    "answer": 0.98,
+    "why": "This is early release: $5 / 5.1$."
+   },
+   {
+    "answer": 0.556,
+    "why": "This adds the whole ring instead of one hop: $5 / 9$."
+   }
+  ],
+  "blocks": [
+   "fig-token",
+   "trick-hold"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In a token ring with early release, all N stations always have frames to send. Which changes, each made alone, raise the efficiency?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Longer frames"
+   },
+   {
+    "l": "B",
+    "t": "A longer ring"
+   },
+   {
+    "l": "C",
+    "t": "A higher transmission rate"
+   },
+   {
+    "l": "D",
+    "t": "More stations on the same ring, with no delay of their own"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "$\\eta = T_t / (T_t + T_p / N)$.",
+   "A: a longer frame raises $T_t$. D: more stations make each hop shorter.",
+   "B: a longer ring raises $T_p$. C: a higher rate lowers $T_t$, and $T_p$ of the cable stays."
+  ],
+  "concept": "Efficiency grows with $T_t$ and falls with the way to the next station.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The throughput in Mbps grows, but a larger share of the time is lost."
+   }
+  ],
+  "blocks": [
+   "fig-token",
+   "ex-token-early"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-07-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A token ring of 4 km has 15 stations, the monitor included. Each may hold the token for 6 µs. Signals travel at $2 \\times 10^8$ m/s. How many microseconds must the monitor wait at least before it takes the token as lost?",
+  "answer": 110,
+  "solution": [
+   "All holds: $15 \\cdot 6 = 90$ µs.",
+   "One trip round the ring: $4000 / 200 = 20$ µs.",
+   "Together 110 µs."
+  ],
+  "concept": "The slowest healthy round is still healthy.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "This forgets that the token has to travel."
+   },
+   {
+    "answer": 26,
+    "why": "This counts only one hold."
+   }
+  ],
+  "blocks": [
+   "fig-lost",
+   "trick-slowest"
+  ],
+  "source": "nexora"
  }
 ]

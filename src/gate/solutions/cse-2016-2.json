@@ -1623,6 +1623,7 @@
       "shortcut": "Who must be able to check? Everybody. So it needs a public key, and only the signer's fits: Anarkali's public key, A.\n\n- **Works when:** the message is only signed.\n- **Fails when:** it is also encrypted. Then Salim's private key comes first."
     },
     "cse-2016-2-cs-24": {
+      "shortcut": "Three options turn one step of CSMA/CD round. A station **does** listen while it sends, **does** stop at a collision, and the jam only spreads the news. Backoff is left: more choices after each collision, so fewer equal picks.\n\n- **Works when:** you know the four steps of a station.\n- **Fails when:** the question is about Wi-Fi, which does not listen while it sends.",
       "approach": "Check each statement against CSMA/CD as used in classic Ethernet.",
       "concepts": [
         "CSMA/CD",
@@ -3486,6 +3487,7 @@
       "verification": "The cross join with the one-row total_avg keeps the row count equal to the number of qualifying districts."
     },
     "cse-2016-2-cs-53": {
+      "shortcut": "“From one node to another” is one way, so the round trip is 80 µs. $80 \\cdot 20 = 1600$ bits, which are 200 bytes.\n\n- **Works when:** the delay given is one way.\n- **Fails when:** the text says round trip. Then 40 µs would not be doubled.",
       "approach": "For CSMA/CD the transmission time of the smallest frame must be at least the round-trip propagation time: L_min = 2 · T_p · B.",
       "concepts": [
         "CSMA/CD",
@@ -3520,6 +3522,7 @@
       "verification": "200 bytes at 20 Mbps take $1600 / (20\\times10^6) = 80\\ \\mu s = 2 \\times 40\\ \\mu s$ ✓."
     },
     "cse-2016-2-cs-54": {
+      "shortcut": "Look at II first, the word **detection** is wrong: Wi-Fi avoids collisions, and RTS and CTS only make them rare and short. So II is false. Only option B leaves it out.\n\n- **Works when:** one wrong word settles a statement, and only one option is left.\n- **Fails when:** several options leave out II. Then check I (channels 1, 6 and 11 do not overlap) and III (each unicast frame gets an ACK).",
       "approach": "Recall 802.11 facts: channels 1, 6, 11 in 2.4 GHz are non-overlapping; RTS/CTS is for collision avoidance; unicast data frames get link-layer ACKs.",
       "concepts": [
         "IEEE 802.11",
@@ -3578,6 +3581,7 @@
       "verification": "Matches the standard 802.11 MAC description (DCF with ACKs, optional RTS/CTS)."
     },
     "cse-2016-2-cs-55": {
+      "shortcut": "$T_t = 64$ ms and the round trip is 300 ms: $1 + 300/64 = 5.7$, so $W = 6$. Three bits count to 6, one more for Selective Repeat: 4.\n\n- **Works when:** both windows are equal, and one bit is added after $W$ was rounded up.\n- **Fails when:** the protocol is Go-Back-N. Then $6 + 1 = 7$ numbers need only 3 bits.",
       "approach": "Find the window that keeps the link busy for one full cycle (Tt + 2Tp), then for Selective Repeat the sequence space must be at least 2 × window.",
       "concepts": [
         "Selective Repeat",

@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/design",
+  "title": "One kilobyte is 8192 bits",
+  "data": {
+    "protocol": "sr",
+    "tries": [
+      {
+        "name": "1 KB",
+        "bits": 8192,
+        "rate": 256000,
+        "tp": 80,
+        "use": 100
+      }
+    ]
+  }
+}

@@ -4764,6 +4764,7 @@
       "verification": "Including the pairs with i = j does not change the mean, since $E[d_i + d_j] = 2 \\cdot 34/15$ either way."
     },
     "it-2007-cs-64": {
+      "shortcut": "One turn: 8000 bits take 800 µs, and the poll 80 µs. $\\frac{8000}{880} = \\frac{100}{11}$ Mbps.\n\n- **Works when:** every polled node has a full frame to send.\n- **Fails when:** some nodes are silent. Then take a whole round with all ten polls.",
       "approach": "Each polling cycle per node sends at most 1000 bytes and then wastes 80 µs on polling. Maximum throughput = bits sent / (transmission time + polling delay).",
       "concepts": [
         "polling",
@@ -5408,6 +5409,7 @@
       "verification": "abaa = a(ba)·a, ababb = a(ba)·bb, baa = b·aa all match C; ab, aba match neither part."
     },
     "it-2007-cs-74": {
+      "shortcut": "One turn = hold + $\\frac{5}{10}$. The key takes early release: hold 3 ms, so $\\frac{3}{3.5} = 0.857$.\n\n- **Works when:** the token goes on as soon as the last bit has left.\n- **Fails when:** the holder must first see its frame return. Hold is then 5 ms, and $\\frac{3}{5.5} = 0.545$ is option A. The question does not state the rule.",
       "approach": "Use the textbook token-ring utilisation with a = t_p/t_t: U = 1/(1 + a/N) when a < 1 and U = 1/(a(1 + 1/N)) when a > 1. Here a > 1.",
       "concepts": [
         "Token ring",
@@ -5460,6 +5462,7 @@
       "verification": "Cycle per station = t_p + t_p/N = 5.5 ms for 3 ms of data: 3/5.5 = 0.545."
     },
     "it-2007-cs-75": {
+      "shortcut": "One turn = hold + one hop: $5 + \\frac{3}{15} = 5.2$ ms. $\\frac{5}{5.2} = 0.961$.\n\n- **Works when:** the frame lasts longer than the ring latency. Then early release and one token give the same.\n- **Fails when:** the frame is shorter than the ring. Then the rule for releasing the token must be known.",
       "approach": "Here a = t_p/t_t < 1, so the station releases the token right after its frame and the token walks 1/N of the ring: U = 1/(1 + a/N).",
       "concepts": [
         "Token ring",

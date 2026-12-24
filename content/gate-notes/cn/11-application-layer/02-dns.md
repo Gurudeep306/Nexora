@@ -27,8 +27,6 @@ answer does not fit and when a whole zone is copied.
 
 ## Who asks whom?
 
-**Spot it:** “iterative”, “recursive”, “local DNS server”, “which server contacts which?”.
-
 No server knows all names. The names form a tree, read from the **right**: root, `com`, `example.com`. Each
 part that is run on its own is a **zone**, and its server knows whom to ask next.
 
@@ -55,6 +53,8 @@ Recursive: it asks only the root, so **1**.
 3 and 1. The number of questions in the whole network is the same.
 :::
 ::::
+
+**Spot it:** “iterative”, “recursive”, “local DNS server”, “which server contacts which?”.
 
 :::trick{#trick-signpost title="Address or signpost?" depth="quick"}
 Look at what the root server sends back. A signpost to the next server means iterative, the final address means recursive.
@@ -115,8 +115,6 @@ Recursive: 1,000 questions and 1,000 answers.
 
 ## How many queries?
 
-**Spot it:** “no records are cached”, “number of query-response pairs”.
-
 The resolver asks **one server for each zone** on the way. So walk down the name from the right and count zones.
 
 :::machine{#fig-count spec="cn-11-dns-count" depth="quick"}
@@ -140,6 +138,8 @@ The last one knows the address of `www`.
 **4 pairs.** With the question of the host to the resolver it would be 5.
 :::
 ::::
+
+**Spot it:** “no records are cached”, “number of query-response pairs”.
 
 :::trick{#trick-count-parts title="Count the parts of the name" depth="quick"}
 The host part has no server, but the root has one. They cancel, so the number of pairs is the number of parts in the name.
@@ -208,8 +208,6 @@ Add 2 ms.
 
 ## What does the cache save?
 
-**Spot it:** “cached”, “TTL”, a second lookup shortly after the first.
-
 The resolver keeps **everything** it hears: addresses, and also which server is responsible for which zone. Each entry
 carries a **TTL**, the seconds it may be used.
 
@@ -230,6 +228,8 @@ Look for the longest known ending. The server of `example.com` is in the cache.
 **1 pair**, with `example.com` only.
 :::
 ::::
+
+**Spot it:** “cached”, “TTL”, a second lookup shortly after the first.
 
 :::trick{#trick-longest-ending title="Cover the known ending" depth="quick"}
 Cover the longest ending of the name whose server is known. Ask that server, then one more for each zone still visible.
@@ -294,8 +294,6 @@ A hit takes 5 ms, a miss 5 + 120 = 125 ms.
 
 ## Which record answers?
 
-**Spot it:** A, AAAA, NS, MX, CNAME, or “which record gives the mail server?”.
-
 A question has a name **and a type**. The server looks for a row where both fit.
 
 :::machine{#fig-records spec="cn-11-dns-records" depth="quick"}
@@ -324,6 +322,8 @@ A of `mail.example.com`: the address.
 **MX, then A.**
 :::
 ::::
+
+**Spot it:** A, AAAA, NS, MX, CNAME, or “which record gives the mail server?”.
 
 :::trick{#trick-right-side title="Look at what must come out" depth="quick"}
 An address comes out of A and AAAA. A **name** comes out of all the others in the table, so one more A question follows if a connection is wanted.
@@ -384,8 +384,6 @@ A of `mail.example.com`: 1 pair.
 
 ## From address to name
 
-**Spot it:** “reverse lookup”, “PTR”, `in-addr.arpa`.
-
 An address has its big part on the **left**, a name on the **right**. Turn the four numbers round and the address can be
 walked like any name, under `in-addr.arpa`.
 
@@ -406,6 +404,8 @@ Turn round: 44, 2, 0, 192.
 **`44.2.0.192.in-addr.arpa`**, type PTR.
 :::
 ::::
+
+**Spot it:** “reverse lookup”, “PTR”, `in-addr.arpa`.
 
 :::trick{#trick-no-forward title="Strike the servers of the forward name" depth="quick"}
 A reverse lookup starts from the address, so the domain is not known yet. Strike every option that asks a server of the domain. In the rest, the first number of the address must come first.

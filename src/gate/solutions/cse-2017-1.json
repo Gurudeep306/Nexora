@@ -3200,6 +3200,7 @@
       "shortcut": "φ = 12 · 16 = 192. Go up: 193 leaves 18 when divided by 35, 385 = 35 · 11 leaves 0. So d = 11.\n\n- **Works when:** the first few multiples of φ are enough.\n- **Fails when:** k gets large. Then use the extended Euclid algorithm."
     },
     "cse-2017-1-cs-45": {
+      "shortcut": "Work in bytes at 1 Mbps: 125 bytes for each ms. The cycle is $1980 + 20 + 2 \\times 125 = 2250$ bytes long, with 1 ms (125 bytes) of way and handling in each direction. Data: $1960/2250 = 87.1\\%$.\n\n- **Works when:** both directions have the same rate, so every time can be written as bytes.\n- **Fails when:** you forget that handling happens twice, once at each end. The accepted range is wide, so 88% (header counted as data) passes too.",
       "approach": "One stop-and-wait cycle = frame transmission + propagation + processing at receiver + ACK transmission + propagation + processing at sender. Efficiency = time spent sending useful (non-overhead) bits ÷ cycle time.",
       "concepts": [
         "Stop-and-wait ARQ",

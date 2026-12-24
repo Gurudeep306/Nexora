@@ -1264,6 +1264,7 @@
       "verification": "seqlib.counter_states_needed gives 8 for this sequence, and ff_count(8) = 3."
     },
     "cse-2015-2-cs-8": {
+      "shortcut": "25% is one part of four, so the wait is three frames long: $2T_p = 3 \\times 8 = 24$ ms and $T_p = 12$ ms.\n\n- **Works when:** the ACK and the handling take no time.\n- **Fails when:** you take the 24 ms for one way. They are the way there and back.",
       "approach": "Stop-and-wait efficiency $\\eta = \\dfrac{T_t}{T_t + 2T_p}$ (ACK transmission time negligible). Compute $T_t$, then solve for $T_p$.",
       "concepts": [
         "Stop-and-wait",

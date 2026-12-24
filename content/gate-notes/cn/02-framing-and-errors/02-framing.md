@@ -23,8 +23,6 @@ GATE support: bit stuffing was asked in 2004 and 2014.
 
 ## Bit stuffing
 
-**Spot it:** “bit stuffing”, a delimiter such as `01111110`, and “the output string” or “the input string”.
-
 The pattern `01111110` is the **flag**. It stands at both ends of a frame. It has six 1s in a row, so data without six 1s in a
 row can never look like it. After every five 1s the sender puts in a 0.
 
@@ -57,6 +55,8 @@ Stuff `0111110111110` for the flag `01111110`.
 `011111001111100`: 13 bits became 15.
 :::
 ::::
+
+**Spot it:** “bit stuffing”, a delimiter such as `01111110`, and “the output string” or “the input string”.
 
 :::trick{#trick-limit title="One fewer than the flag" depth="quick"}
 Count the 1s in a row in the flag. Your limit is one fewer. Mark every full run, put a 0 behind it, and start counting again.
@@ -184,8 +184,6 @@ $12000/5 = 2400$
 
 ## Byte stuffing and byte count
 
-**Spot it:** “flag byte”, “ESC”, “character stuffing”, or a length field in front of each frame.
-
 Some links work with whole bytes. The simplest frame says its own length. But one damaged length cuts every later frame in the wrong place:
 
 :::machine{#fig-lengths spec="cn-02-lengths" depth="quick"}
@@ -214,6 +212,8 @@ F is the flag and E the escape byte. What is sent for the data `A F E B`?
 8 bytes for 4. Without the E before E, the receiver would take the data byte E for a warning.
 :::
 ::::
+
+**Spot it:** “flag byte”, “ESC”, “character stuffing”, or a length field in front of each frame.
 
 :::trick{#trick-count-special title="Count the special bytes" depth="quick"}
 Bytes on the line = 2 + data bytes + how many of them are FLAG or ESC.
@@ -317,8 +317,6 @@ $1024 \times 2/256 = 8$
 
 ## The two classic links: HDLC and PPP
 
-**Spot it:** “HDLC”, “PPP”, “I-frame, S-frame, U-frame”, or “which protocol stuffs bytes”.
-
 Both use the flag `01111110`, `7E` in hexadecimal. HDLC works on bits and can repeat lost frames. PPP, for home
 routers, works on bytes and names what it carries.
 
@@ -345,6 +343,8 @@ This is B's frame 2.
 N(R) says that B has A's frames up to 4 and waits for 5.
 :::
 ::::
+
+**Spot it:** “HDLC”, “PPP”, “I-frame, S-frame, U-frame”, or “which protocol stuffs bytes”.
 
 :::trick{#trick-bits-or-bytes title="HDLC repeats, PPP forgets" depth="quick"}
 HDLC: bit stuffing, numbers, repeats. PPP: byte stuffing, a protocol field, no repeats.

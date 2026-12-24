@@ -24,8 +24,6 @@ you can write the chance of success from the words of the question, and derive b
 
 ## Exactly one sender in a slot
 
-**Spot it:** “each station transmits with probability p in each slot”, “only one station transmits”.
-
 A slot is useful only if **one** host sends **and all the others stay silent**. Watch every pattern that can happen.
 
 :::machine{#fig-one spec="cn-04-one-sender" depth="quick"}
@@ -44,6 +42,8 @@ $0.1 \cdot 0.8 \cdot 0.7 = 0.056$, $\; 0.9 \cdot 0.2 \cdot 0.7 = 0.126$, $\; 0.9
 The cases exclude each other, so add them: **0.398**. Check: it must be below $0.1 + 0.2 + 0.3$.
 :::
 ::::
+
+**Spot it:** “each station transmits with probability p in each slot”, “only one station transmits”.
 
 :::trick{#trick-odds title="All silent, times the odds" depth="quick"}
 Multiply all the silent chances once: $Q$. Then $P = Q \cdot \sum \frac{p_i}{1 - p_i}$. You write one product, not $n$.
@@ -114,8 +114,6 @@ $2 \cdot 0.4 \cdot 0.6 =$ **0.48**. The other 16% are collisions, and $36 + 48 +
 
 ## The best p
 
-**Spot it:** “what value of p maximises”, “maximum efficiency”, “for a large number of stations”.
-
 If all are shy, slots stay empty. If all are eager, they collide. Drag the point to find the top between the two.
 
 :::machine{#fig-best spec="cn-04-best-p" depth="quick"}
@@ -134,6 +132,8 @@ $p = 0.25$
 $P = 4 \cdot 0.25 \cdot 0.75^3 = 0.75^3 =$ **0.422**. Check: it lies between 0.5 for two hosts and 0.368 for very many.
 :::
 ::::
+
+**Spot it:** “what value of p maximises”, “maximum efficiency”, “for a large number of stations”.
 
 :::trick{#trick-one-average title="One sender on average" depth="quick"}
 Do not differentiate. The top is where the average number of senders $n \cdot p$ is 1.
@@ -190,8 +190,6 @@ About **27%** is lost. Half the best $p$ would cost only 18%, so too few senders
 
 ## Pure ALOHA
 
-**Spot it:** “pure ALOHA”, “Poisson”, “frames per second in total, including retransmissions”.
-
 Without slots a host starts at any moment. All frames last one **frame time** $T = \frac{L}{R}$. When is one frame safe?
 
 :::machine{#fig-zone spec="cn-04-zone" depth="quick"}
@@ -219,6 +217,8 @@ $S = 0.5 \cdot e^{-1} = 0.184$
 $\frac{0.184}{0.002 \text{ s}} =$ **92 frames a second**. Check: fewer than the 250 that started.
 :::
 ::::
+
+**Spot it:** “pure ALOHA”, “Poisson”, “frames per second in total, including retransmissions”.
 
 :::trick{#trick-survive title="Starts a second, times survival" depth="quick"}
 Skip $S$. Each start survives with $e^{-2G}$, so $x$ starts a second give $x \cdot e^{-2G}$ frames a second.
@@ -279,8 +279,6 @@ $\frac{1839}{2} = 919.7$, so **919 hosts**.
 
 ## Slotted ALOHA
 
-**Spot it:** “slotted ALOHA”, “a frame can start only at the beginning of a slot”.
-
 Take the same traffic, but let every frame wait for the next tick of a clock.
 
 :::machine{#fig-snap spec="cn-04-snap" depth="quick"}
@@ -301,6 +299,8 @@ $250 \cdot e^{-0.5} = 250 \cdot 0.607$
 **152 frames a second**, against 92 without slots.
 :::
 ::::
+
+**Spot it:** “slotted ALOHA”, “a frame can start only at the beginning of a slot”.
 
 :::trick{#trick-empty title="Empty, good, broken" depth="quick"}
 A slot is empty with $e^{-G}$ and good with $G \, e^{-G}$. The rest is broken. So the empty slots give you $G$.
@@ -357,8 +357,6 @@ $S = 2.30 \cdot 0.1 =$ **0.23**. Yes, overloaded: $G$ is above 1, and fewer star
 
 ## How many tries does it take?
 
-**Spot it:** “average number of transmissions of a frame”, “expected number of attempts”.
-
 Let every try succeed with the same chance $q$. How often must a frame be sent?
 
 :::machine{#fig-tries spec="cn-04-tries" depth="quick"}
@@ -377,6 +375,8 @@ $q = e^{-1} = 0.368$
 $\frac{1}{q} = e =$ **2.72 tries**. Check: 1 start in a slot and 0.368 arrivals, so $\frac{1}{0.368}$ starts for each arrival.
 :::
 ::::
+
+**Spot it:** “average number of transmissions of a frame”, “expected number of attempts”.
 
 :::trick{#trick-ratio title="Tries are G over S" depth="quick"}
 Every arrival costs $\frac{G}{S}$ starts. So the average is $e^{2G}$ in pure and $e^{G}$ in slotted ALOHA.

@@ -5854,6 +5854,7 @@
       "verification": "Recomputed 129 & 31 = 129 − 128 = 1 and 161 & 31 = 161 − 160 = 1."
     },
     "cse-2003-cs-83": {
+      "shortcut": "Mbps · metres / 100: $\\frac{10 \\cdot 2000}{100} = 200$ bits, which are 25 bytes. No option says 25, so the answer is “none”. 200 bytes is the trap: right number, wrong unit.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** the question asks for real Ethernet, where no frame is below 64 bytes.",
       "approach": "In CSMA/CD the frame must still be transmitting when a collision from the far end returns: transmission time ≥ round-trip propagation time.",
       "concepts": [
         "CSMA/CD",
@@ -5912,6 +5913,7 @@
       "verification": "Units: s × bit/s = bits; 200/8 = 25 bytes."
     },
     "cse-2003-cs-84": {
+      "shortcut": "Bytes of a window ÷ cycle: $5000 / 450\\ \\mu s = 11.11 \\times 10^6$ bytes per second. The options write bps for it.\n\n- **Works when:** the window takes less time ($250\\ \\mu s$) than the cycle ($450\\ \\mu s$).\n- **Fails when:** you take $400\\ \\mu s$ or $650\\ \\mu s$ for the cycle. It is one frame and two ways.",
       "approach": "With window W, the sender can push W packets per cycle of (one transmission time + round-trip propagation). If W·Tt is smaller than that cycle, throughput = W·L / (Tt + 2Tp).",
       "concepts": [
         "Sliding window",

@@ -33,8 +33,6 @@ Address **AND** mask is the network address. All host bits 1 is the broadcast ad
 
 ## How many subnets, how many hosts?
 
-**Spot it:** a mask or a prefix length, and “maximum number of hosts”, “subnets for 64 departments”, “last address that can be assigned”.
-
 First the hosts. Each host bit doubles the list of addresses, and two of them are never for a host.
 
 :::machine{#fig-patterns spec="cn-06-patterns" depth="quick"}
@@ -67,6 +65,8 @@ With $s$ borrowed bits and $h$ host bits left: $2^s$ subnets, each with $2^h - 2
 
 :::machine{#fig-block-task spec="cn-06-block-task" depth="quick"}
 :::
+
+**Spot it:** a mask or a prefix length, and “maximum number of hosts”, “subnets for 64 departments”, “last address that can be assigned”.
 
 :::trick{#trick-256 title="256 minus the octet" depth="quick"}
 Take the mask octet that is neither 255 nor 0. 256 minus it is the **step**: networks start at its multiples, and the last address is one before the next multiple.
@@ -166,8 +166,6 @@ only one answer.
 
 ## Are these two on one network?
 
-**Spot it:** two or three hosts, one or two masks, “belong to the same subnet”, “C1 assumes that C2 is…”.
-
 A host puts **its own mask** on both addresses and compares. Same result: it sends directly. Different: it sends to the router.
 
 :::machine{#fig-same spec="cn-06-same" depth="quick"}
@@ -190,6 +188,8 @@ B: its own network is .128, but A's address gives .0. A looks far, so B sends to
 **A says “same network”, B says “another one”.** The two directions take different ways.
 :::
 ::::
+
+**Spot it:** two or three hosts, one or two masks, “belong to the same subnet”, “C1 assumes that C2 is…”.
 
 :::trick{#trick-quotient title="Divide by the step" depth="quick"}
 Divide both octets by the step and drop the rest. Same whole number: same network. The octets before must be equal.
@@ -260,8 +260,6 @@ What is the longest prefix that keeps 198.51.100.10, .17 and .22 on one network?
 
 ## From the broadcast address to the mask
 
-**Spot it:** only a broadcast address is given, and the question is which mask is possible or certain.
-
 In a broadcast address every host bit is 1. So the host part must lie inside the ones at the end.
 
 :::machine{#fig-masks spec="cn-06-masks" depth="quick"}
@@ -284,6 +282,8 @@ Seven ones at the end, then a 0.
 **/25 to /30**, six possibilities.
 :::
 ::::
+
+**Spot it:** only a broadcast address is given, and the question is which mask is possible or certain.
 
 :::trick{#trick-plus-one title="Add one and look at the zeros" depth="quick"}
 The address after a broadcast address starts the next network. The zeros at its end are the most host bits there can be.
@@ -342,8 +342,6 @@ $4096 = 2^{12}$, so **exactly /20**, 255.255.240.0.
 
 ## Count the subnets of a network
 
-**Spot it:** a drawing with routers, or a list of router addresses, and “how many subnets?”, “which gateway?”.
-
 A subnet is what a **broadcast** reaches. A switch passes it on, a router stops it.
 
 :::machine{#fig-drawing spec="cn-06-drawing" depth="quick"}
@@ -362,6 +360,8 @@ Router ports have the addresses 198.51.100.20, .35, .44 and .50, all with /28. H
 **3 subnets:** .16, .32 and .48. Two ports are on the same one.
 :::
 ::::
+
+**Spot it:** a drawing with routers, or a list of router addresses, and “how many subnets?”, “which gateway?”.
 
 :::trick{#trick-count-cables title="Cables, minus what the switches join" depth="quick"}
 Count each switch with all its cables as one. Then add the cables that touch no switch.
@@ -426,8 +426,6 @@ Only .46 is in this range. .50 and .62 are in 48 to 63, and .78 in 64 to 79.
 
 ## Subnets of different size
 
-**Spot it:** “one subnet with 100 hosts and two with 50”, and options with several address and mask pairs.
-
 Round each need plus 2 up to a power of two. Then place the blocks, **largest first**.
 
 :::machine{#fig-share spec="cn-06-share" depth="quick"}
@@ -450,6 +448,8 @@ Three blocks of 64 and one of 32: 224 of 256 addresses.
 **It fits**, and 198.51.100.224/27 stays free.
 :::
 ::::
+
+**Spot it:** “one subnet with 100 hosts and two with 50”, and options with several address and mask pairs.
 
 :::trick{#trick-share-strike title="Strike options in two looks" depth="quick"}
 First look: is a subnet too small for its hosts? Second look: is a start no multiple of its size? Only what is left needs a check for overlap.

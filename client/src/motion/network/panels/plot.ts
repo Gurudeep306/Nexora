@@ -100,7 +100,7 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
         if (p.label) {
           const half = small(p.label) / 2 + 2
           // Over the point, or where no name stands already.
-          const spots: Pt[] = [[x, y - 15], [x, y + 17], [x + half + 9, y], [x - half - 9, y], [x + half + 6, y - 15], [x - half - 6, y - 15]]
+          const spots: Pt[] = [[x, y - 15], [x, y + 17], [x + half + 9, y], [x - half - 9, y], [x + half + 6, y - 15], [x - half - 6, y - 15], [x + half + 6, y + 17], [x - half - 6, y + 17], [x, y - 30], [x, y + 32]]
           const free = spots.map(([a, b]): Pt => [Math.max(left + half, Math.min(width - half, a)), b]).filter(([, b]) => b >= top - 4 && b <= top + h - 6)
           const clear = free.find(([a, b]) => !out.some((o) => {
             if (o.k !== 'text' || !/curve-t|mark-t|point-t/.test(o.cls)) return false

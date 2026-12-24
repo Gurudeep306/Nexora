@@ -2347,7 +2347,7 @@
           "reason": "The two effects again pull in opposite directions; same moderate $a$ as A in the illustration."
         }
       ],
-      "shortcut": "$U$ falls with the bandwidth–delay product $R \\times T_p$ relative to the frame size: maximise both $R$ and $d$.",
+      "shortcut": "Compare only $d \\times R$. The largest product has the lowest utilization: long link, high rate.\n\n- **Works when:** both hosts use Stop-and-Wait with the same frame size.\n- **Fails when:** the throughput is asked. A higher rate lowers the utilization but still raises the throughput a little.",
       "pitfalls": [
         "Thinking a higher rate always helps: it shrinks $T_t$ but not $T_p$, so the sender waits idle for a larger fraction of each cycle.",
         "Picking A because \"slow and long\" sounds worst — the slow rate actually keeps the link busy longer per frame."

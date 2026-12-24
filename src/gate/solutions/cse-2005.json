@@ -1440,6 +1440,7 @@
       "verification": "RFC 826: ARP converts protocol (IP) addresses into 48-bit Ethernet addresses."
     },
     "cse-2005-cs-25": {
+      "shortcut": "Test $n = 1$: two numbers, 0 and 1, allow a window of 1. That leaves $2^{n-1}$ and $2^n - 1$. For $n = 2$ the window 3 goes wrong, so it is $2^{n-1}$.\n\n- **Works when:** both windows are equal, as in selective reject.\n- **Fails when:** the question asks for Go-Back-N. There $2^n - 1$ is right.",
       "approach": "With $n$-bit sequence numbers there are $2^n$ numbers; in selective repeat the sender and receiver windows must not overlap after a wrap-around, so each window can be at most half the sequence space.",
       "concepts": [
         "Selective repeat ARQ",
@@ -5030,6 +5031,7 @@
       "shortcut": "Best data size $= \\sqrt{\\dfrac{MH}{h - 1}} = \\sqrt{\\dfrac{24 \\times 3}{2}} = 6$ bytes. Add the header: $9$, (D).\n\n- **Works when:** the root divides the message, and $h$ counts links: two nodes between make $3$.\n- **Fails when:** the root does not divide the message. Then try the divisors on both sides of it. Option (B) is the trap: $6$ is the data, not the packet."
     },
     "cse-2005-cs-74": {
+      "shortcut": "The round trip is given, so do not double it: $46.4 \\cdot 10 = 464$ bits. The question also states the jam: $464 + 48 = 512$ bits.\n\n- **Works when:** the question gives the length of the jam.\n- **Fails when:** no jam length is given. Then the answer is $2 T_p R$ alone, here 464.",
       "approach": "For CSMA/CD the sender must still be transmitting when a collision indication returns: frame time ≥ RTT, plus the jamming signal that is sent on collision.",
       "concepts": [
         "CSMA/CD",

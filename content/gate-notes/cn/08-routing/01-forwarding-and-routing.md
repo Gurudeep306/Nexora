@@ -28,8 +28,6 @@ The whole chapter is one story. Play it once now. You will meet each act again, 
 
 ## Who does what: routing or forwarding?
 
-**Spot it:** “which function…”, “is it necessary for a router to…”, “when is the table changed?”.
-
 **Routing** writes the tables. Routers exchange messages and work out the ways, in seconds or minutes.
 **Forwarding** reads the table. It takes one packet, looks up its destination and moves it to one link, in microseconds.
 
@@ -53,6 +51,8 @@ Packets are looked up and sent on as always.
 It forwards. A router works without any routing protocol.
 :::
 ::::
+
+**Spot it:** “which function…”, “is it necessary for a router to…”, “when is the table changed?”.
 
 :::trick{#trick-one-packet title="One packet or all packets?" depth="quick"}
 Ask whether the job is done **for this one packet**. If yes, it is forwarding. If the job changes what happens to all later packets, it is routing.
@@ -115,8 +115,6 @@ B sends it back to A.
 
 ## Follow the packet through the tables
 
-**Spot it:** several small tables with “destination” and “next hop”, and the question which way a packet takes.
-
 A table entry names the **next** router, never the whole way. So open one table, make one step, and open the table of the
 router where you now are.
 
@@ -140,6 +138,8 @@ Four routers, three links.
 **3 links.** Whether A had a shorter way does not matter: it follows its table.
 :::
 ::::
+
+**Spot it:** several small tables with “destination” and “next hop”, and the question which way a packet takes.
 
 :::trick{#trick-arrows title="One arrow for each router" depth="quick"}
 Draw one arrow from each router to its next hop **for this destination only**. Arrows that run into the destination deliver; a ring of arrows is a loop.

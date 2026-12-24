@@ -23,8 +23,6 @@ and who does it now.
 
 ## Session: who talks, and from where to go on
 
-**Spot it:** “dialogue control”, “token management”, “synchronisation”, “checkpoint”.
-
 The session layer keeps one **talk** alive, even when the connection below it breaks. It sets **checkpoints**: both sides
 agree what has safely arrived.
 
@@ -45,6 +43,8 @@ all b.
 200 + 7 = **207 pages**. Without checkpoints: 387.
 :::
 ::::
+
+**Spot it:** “dialogue control”, “token management”, “synchronisation”, “checkpoint”.
 
 :::trick{#trick-mod title="Only the remainder is lost" depth="quick"}
 Divide the pages sent by the distance of the checkpoints. The remainder is sent again.
@@ -105,8 +105,6 @@ k = 10: 100 + 5 + 9 = 114 s.
 
 ## Presentation: the same meaning
 
-**Spot it:** “syntax and semantics”, “data representation”, “big endian”, “character code”.
-
 All bits can arrive correctly and still mean something else. The presentation layer agrees on **one form for the wire**.
 
 :::machine{#fig-order spec="cn-11-present-order" depth="quick"}
@@ -131,6 +129,8 @@ The big part is 19.
 **19, then 137.**
 :::
 ::::
+
+**Spot it:** “syntax and semantics”, “data representation”, “big endian”, “character code”.
 
 :::trick{#trick-free title="Count the free places" depth="quick"}
 A first byte with n ones has 7 − n free bits, every further byte has 6.
@@ -189,8 +189,6 @@ A Hindi character takes 3 bytes, an English letter 1.
 
 ## Presentation: smaller and secret
 
-**Spot it:** “compression”, “encryption”, “in which order”.
-
 :::machine{#fig-pack spec="cn-11-present-pack" depth="quick"}
 :::
 
@@ -211,6 +209,8 @@ Write BBBBBBBBAAAA with run lengths. What share of the size is left?
 **One third.**
 :::
 ::::
+
+**Spot it:** “compression”, “encryption”, “in which order”.
 
 :::trick{#trick-worth title="Is packing worth it?" depth="quick"}
 Packing costs L/C and saves (1 − r) L/R. Compare the two; L cancels.
@@ -271,8 +271,6 @@ R = 100: 0.8 + 0.32 = 1.12 s against 0.8 s.
 
 ## Where are these jobs today?
 
-**Spot it:** “which layer is responsible for …”, “which OSI layers are missing in TCP/IP”.
-
 :::machine{#fig-homes spec="cn-11-present-homes" depth="quick"}
 :::
 
@@ -290,6 +288,8 @@ Presentation, session, network.
 **6, 5 and 3.**
 :::
 ::::
+
+**Spot it:** “which layer is responsible for …”, “which OSI layers are missing in TCP/IP”.
 
 :::trick{#trick-form-talk title="Form, talk or path?" depth="quick"}
 Does the job change how data **looks**? Presentation. Does it order the **talk**? Session.

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/poll",
+  "title": "Two silent stations",
+  "data": {"stations": 3, "ask": 250, "tt": 1000, "busy": [true, false, false], "fixed": true}
+}

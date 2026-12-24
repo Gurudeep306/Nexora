@@ -24,8 +24,6 @@ Scope: **GATE support**. Asked in the IT papers of 2005 and 2006.
 
 ## How traceroute finds the way
 
-**Spot it:** traceroute, or packets with TTL 1, 2, 3.
-
 :::machine{#fig-trace spec="cn-07-trace" depth="quick"}
 :::
 
@@ -47,6 +45,8 @@ The target is behind 4 routers. Traceroute sends 3 packets for each TTL. How man
 **12 messages and 15 packets.** The last 3 packets get another answer.
 :::
 ::::
+
+**Spot it:** traceroute, or packets with TTL 1, 2, 3.
 
 :::trick{#trick-type-eleven title="Type 11 comes from the middle" depth="quick"}
 Time exceeded comes from a router on the way. Any other answer means that the target was reached or the packet was stopped.
@@ -118,8 +118,6 @@ GATE IT 2005, Q26: option (C) says “ICMP reply”. The routers send **time exc
 
 ## Which error comes back?
 
-**Spot it:** something goes wrong on the way, and “who reports what?”
-
 :::machine{#fig-trouble spec="cn-07-trouble" depth="quick"}
 :::
 
@@ -149,6 +147,8 @@ Nobody answered its ARP request.
 **The last router**, R2.
 :::
 ::::
+
+**Spot it:** something goes wrong on the way, and “who reports what?”
 
 :::trick{#trick-how-far title="How far did the packet get?" depth="quick"}
 The machine that reports is the one where the packet ended. A port can only be tested by the host itself; everything before is a router.

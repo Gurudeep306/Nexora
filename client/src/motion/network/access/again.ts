@@ -116,6 +116,6 @@ function cost(d: Cost, input: Input) {
 
 export const againViews: Views = {
   dice: view<Race>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'a', label: "Collisions of A's frame", min: 1, max: 3, value: d.a }, { kind: 'number', key: 'b', label: "Collisions of B's frame", min: 1, max: 3, value: d.b }]), make: dice }),
-  capture: view<{ rounds: number }>({ controls: (d) => [{ kind: 'number', key: 'rounds', label: 'Races', min: 2, max: 8, value: d.rounds }], make: capture }),
+  capture: view<{ rounds: number; fixed?: boolean }>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'rounds', label: 'Races', min: 2, max: 8, value: d.rounds }]), make: capture }),
   cost: view<Cost>({ controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'tt', label: 'Frame time, µs', min: 20, max: 1000, value: d.tt, step: 20 } as Control, { kind: 'number', key: 'tp', label: 'One way, µs', min: 1, max: 50, value: d.tp }]), make: cost }),
 }

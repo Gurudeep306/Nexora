@@ -24,8 +24,6 @@ UDP, compute its checksum, and choose between TCP and UDP.
 
 ## What does the transport layer add?
 
-**Spot it:** “over and above the network layer”, “end to end”, “port number”.
-
 :::machine{#fig-ports spec="cn-09-get-port" depth="quick"}
 :::
 
@@ -49,6 +47,8 @@ The server's system reads the destination port.
 Only the **server**. The transport layer lives in the two end machines.
 :::
 ::::
+
+**Spot it:** “over and above the network layer”, “end to end”, “port number”.
 
 :::trick{#trick-must title="Must, or may?" depth="quick"}
 For “must be done by a transport protocol”, test each option with **UDP**. What UDP does not do is not a must.
@@ -116,8 +116,6 @@ Only the client's port can differ: 16384.
 
 ## Which socket gets it?
 
-**Spot it:** several clients of one server, “same port”, “how many sockets”.
-
 A socket is the place where a program and the network meet. The two protocols look for it in different ways.
 
 :::machine{#fig-sockets spec="cn-09-sockets" depth="quick"}
@@ -140,6 +138,8 @@ Two connections, so two sockets.
 UDP: **1**. TCP: **2**, and a third one that listens.
 :::
 ::::
+
+**Spot it:** several clients of one server, “same port”, “how many sockets”.
 
 :::trick{#trick-two-or-four title="Two values or four" depth="quick"}
 Write source and destination of each segment. UDP: cover the source with your hand. TCP: compare everything. Different lines mean different sockets.
@@ -208,8 +208,6 @@ The clients' ports are not the server's ports.
 
 ## Header and checksum
 
-**Spot it:** “UDP length field”, “largest datagram”, “16-bit one's complement sum”.
-
 :::machine{#fig-udp spec="cn-09-udp" depth="quick"}
 :::
 
@@ -259,6 +257,8 @@ FFFF − CAC2 = 353D.
 **353D**. Check: CAC2 + 353D = FFFF.
 :::
 ::::
+
+**Spot it:** “UDP length field”, “largest datagram”, “16-bit one's complement sum”.
 
 :::trick{#trick-hex-sum title="Add in hex, carry at the end" depth="quick"}
 Add all words as ordinary hex numbers. Then add what stands left of the last four digits to those four digits. Subtract from FFFF.
@@ -344,8 +344,6 @@ Only **(ii)**.
 
 ## TCP or UDP?
 
-**Spot it:** a list of applications, or “which statement about TCP is false?”
-
 Ask what the program cannot live without. Then only one protocol is left.
 
 :::machine{#fig-choose spec="cn-09-choose" depth="quick"}
@@ -371,6 +369,8 @@ Voice call and DNS: UDP.
 **TCP, UDP, TCP, UDP**.
 :::
 ::::
+
+**Spot it:** a list of applications, or “which statement about TCP is false?”
 
 :::trick{#trick-late title="Is late worse than lost?" depth="quick"}
 Imagine one packet missing. If the program would rather go on without it, choose UDP. If it must have it, choose TCP.

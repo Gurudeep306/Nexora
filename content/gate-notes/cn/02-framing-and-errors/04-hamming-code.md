@@ -24,8 +24,6 @@ asked for this code in 2021.
 
 ## How many check bits?
 
-**Spot it:** “$m$ data bits, single-bit error correction, how many parity bits”.
-
 Each check says yes or no. With $r$ checks there are $2^r$ answers. One answer must mean “no error”, and each place needs one of its own, the
 check bits too:
 
@@ -54,6 +52,8 @@ $2^5 = 32 \ge 16 + 5 + 1 = 22$
 **5** check bits, 21 bits in all. Check: $2^5 = 32$ answers name 21 places and “no error”, and 10 are left over.
 :::
 ::::
+
+**Spot it:** “$m$ data bits, single-bit error correction, how many parity bits”.
 
 :::trick{#trick-limits title="1, 4, 11, 26, 57" depth="quick"}
 $r$ check bits serve at most $2^r - r - 1$ data bits: 1, 4, 11, 26, 57 for $r = 2, 3, 4, 5, 6$. Take the first number that is large enough.
@@ -145,8 +145,6 @@ $d = 4$
 
 ## Compute a check bit
 
-**Spot it:** data bits are given, and “the codeword” or an unknown check bit is asked.
-
 Count the places from 1. The places 1, 2, 4, 8 … hold the check bits. The data fills the others in order. Now write each place as a sum
 of powers of 2: $7 = 4 + 2 + 1$. So place 7 is watched by the check bits 4, 2 and 1.
 
@@ -179,6 +177,8 @@ check 4 = 0
 From place 1 on: `0110011`. Printed with place 7 first, it is `1100110`.
 :::
 ::::
+
+**Spot it:** data bits are given, and “the codeword” or an unknown check bit is asked.
 
 :::trick{#trick-xor-places title="XOR the places of the 1s" depth="quick"}
 Take the places of all data bits that are 1, and XOR their numbers. The result, in binary, is the check bits.
@@ -288,8 +288,6 @@ $x = 1$, $y = 0$.
 
 ## Find and repair the wrong bit
 
-**Spot it:** a received word, “at most one bit is in error”, “give the correct message”.
-
 The receiver counts every group again. A group that is odd **fails**. A wrong bit makes just those groups fail that watch it, and
 their numbers add up to its place.
 
@@ -322,6 +320,8 @@ $1 + 4 = 5$
 Place 5 is wrong. Sent was `0110011`.
 :::
 ::::
+
+**Spot it:** a received word, “at most one bit is in error”, “give the correct message”.
 
 :::trick{#trick-xor-all title="XOR the places of all 1s" depth="quick"}
 Now with the check bits. The result is 0 for a good word, else the place of the wrong bit.

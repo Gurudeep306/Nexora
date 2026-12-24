@@ -24,8 +24,6 @@ their way and names the protocol of every step.
 
 ## Which protocol on this leg?
 
-**Spot it:** “send and retrieve”, “mail client”, “mail server”, “in a web browser”.
-
 A mail takes three legs: writer to her server, server to server, server to reader. The first two **push** the mail. On
 the last one the reader **pulls** it when he is there.
 
@@ -51,6 +49,8 @@ Loaded to one computer and deleted: POP3.
 **SMTP, SMTP, POP3.**
 :::
 ::::
+
+**Spot it:** “send and retrieve”, “mail client”, “mail server”, “in a web browser”.
 
 :::trick{#trick-push-pull title="Who has the mail?" depth="quick"}
 Look at the side that opens the connection. If it already has the mail, the leg is SMTP. If it wants the mail, POP3 or IMAP.
@@ -121,8 +121,6 @@ The server forgets them.
 
 ## How long is an attachment?
 
-**Spot it:** “MIME”, “Base64”, “size of the encoded message”.
-
 SMTP was made for lines of English text. **MIME** is no protocol: it is a way to **write** other things as such text. Its line
 `Content-Type` names the kind, and Base64 turns bytes into letters.
 
@@ -146,6 +144,8 @@ A picture has 3000 bytes. How many letters does Base64 make?
 **4000 letters**, a third more.
 :::
 ::::
+
+**Spot it:** “MIME”, “Base64”, “size of the encoded message”.
 
 :::trick{#trick-third title="Up to a multiple of 3, then a third more" depth="quick"}
 Round n up to a multiple of 3. Add a third.
@@ -209,8 +209,6 @@ Ignore headers and line breaks.
 
 ## Two connections of FTP
 
-**Spot it:** “control and data”, “out of band”, ports 20 and 21, PORT, PASV.
-
 FTP uses one TCP connection for commands and **another for every file**. So a command can be sent while a file is on its way.
 
 :::machine{#fig-ftp spec="cn-11-ftp-two" depth="quick"}
@@ -240,6 +238,8 @@ Control and one file: 2.
 **6 in all, 2 at a time.**
 :::
 ::::
+
+**Spot it:** “control and data”, “out of band”, ports 20 and 21, PORT, PASV.
 
 :::trick{#trick-one-plus title="One, plus every transfer" depth="quick"}
 Count LIST, RETR and STOR, and add 1.

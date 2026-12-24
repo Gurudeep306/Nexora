@@ -24,8 +24,6 @@ Scope: **GATE 2027** (IPv4 fragmentation). One of the surest numerical questions
 
 ## How many fragments?
 
-**Spot it:** a packet or a message size, and an MTU.
-
 The header is not cut. Every piece needs one of its own, so the room for data is smaller than the MTU.
 
 :::machine{#fig-count spec="cn-07-count" depth="quick"}
@@ -60,6 +58,8 @@ D = 5,008.
 **4 fragments.** Check: 3 × 1,480 = 4,440, and the last one holds 568.
 :::
 ::::
+
+**Spot it:** a packet or a message size, and an MTU.
 
 :::trick{#trick-units-of-eight title="Count in blocks of 8 bytes" depth="quick"}
 Divide the data and the room by 8 first: $b = \lfloor (M-20)/8 \rfloor$ blocks fit. The offsets are then 0, $b$, $2b$, … with no further division.
@@ -136,8 +136,6 @@ D = 2,756, and 2,756 / 1,376 = 2.003.
 
 ## The fields of one fragment
 
-**Spot it:** offset, MF, total length; or a header and the question which bytes it carries.
-
 :::machine{#fig-cut spec="cn-07-cut" depth="quick"}
 :::
 
@@ -169,6 +167,8 @@ Backwards, from one header to the bytes it carries:
 
 :::machine{#fig-piece-task spec="cn-07-piece-task" depth="quick"}
 :::
+
+**Spot it:** offset, MF, total length; or a header and the question which bytes it carries.
 
 :::trick{#trick-two-bits title="MF and offset name the place" depth="quick"}
 MF 1, offset 0: first. MF 1, offset above 0: middle. MF 0, offset above 0: last. Both 0: never cut.
@@ -245,8 +245,6 @@ Data: 432 − 32 = 400.
 
 ## Cut again on the next link
 
-**Spot it:** two or more MTUs on one path.
-
 :::machine{#fig-again spec="cn-07-again" depth="quick"}
 :::
 
@@ -268,6 +266,8 @@ The three pieces of 3,820 bytes (1,376, 1,376 and 1,048 of data) meet an MTU of 
 3 + 3 + 2 = **8**. Cut only once with 700 it would be 6: the small rests cost two extra pieces.
 :::
 ::::
+
+**Spot it:** two or more MTUs on one path.
 
 :::trick{#trick-only-down title="Only a smaller MTU cuts" depth="quick"}
 Go along the path and strike out every MTU that is not smaller than all before it.
@@ -349,8 +349,6 @@ GATE IT 2004, Q87 says “payload, excluding overhead”. So 1,200 and 400 are d
 
 ## What do the headers cost?
 
-**Spot it:** “total overhead”, or “at what rate does the application data arrive?”
-
 :::machine{#fig-cost spec="cn-07-cost" depth="quick"}
 :::
 
@@ -379,6 +377,8 @@ $$\text{useful rate} = \frac{A}{S + nH}\, R$$
 **71.4 kbps.** Check: below 100, as it must be.
 :::
 ::::
+
+**Spot it:** “total overhead”, or “at what rate does the application data arrive?”
 
 :::trick{#trick-cost-per-piece title="One TCP header, many IP headers" depth="quick"}
 Write the bytes on the link as data + 20 + 20n. Then divide.
@@ -444,8 +444,6 @@ The pieces of the open example leave the 100 kbps link and cross one of 64 kbps 
 
 ## Who cuts, who joins, what if one is lost?
 
-**Spot it:** statements about routers, the target, and lost pieces.
-
 :::machine{#fig-gather spec="cn-07-gather" depth="quick"}
 :::
 
@@ -467,6 +465,8 @@ A router should send and forget.
 **Different ways, and no memory.** The target sees all pieces for certain.
 :::
 ::::
+
+**Spot it:** statements about routers, the target, and lost pieces.
 
 :::trick{#trick-ports-first title="The ports are only in the first piece" depth="quick"}
 TCP and UDP headers are data for IP, so they lie in the piece with offset 0.

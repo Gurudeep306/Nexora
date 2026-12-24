@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/hidden",
+  "title": "C sends to D",
+  "data": {"hosts": ["A", "B", "C", "D"], "first": ["A", "B"], "second": ["C", "D"], "range": 1}
+}

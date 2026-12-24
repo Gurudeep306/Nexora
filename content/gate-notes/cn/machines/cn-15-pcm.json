@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/pcm",
+  "title": "From sound to bits",
+  "hint": "Eight samples of a voice, one 1000th of a second in all.",
+  "data": {
+    "what": "A voice",
+    "fmax": 4000,
+    "bits": 8
+  },
+  "wide": true
+}

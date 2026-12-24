@@ -23,8 +23,6 @@ names error detection, and asked for distance in 2017.
 
 ## Minimum distance of a code
 
-**Spot it:** a list of codewords, and “how many errors can be detected” or “corrected”.
-
 The **distance** of two words is the number of places where they differ. The distance $d$ of a code is the **smallest** one among all its
 pairs.
 
@@ -62,6 +60,8 @@ detect $3 - 1 = 2$, correct $\lfloor 2/2 \rfloor = 1$
 Detect **2**, correct **1**. Check: `00001` is 1 away from `00000` and at least 2 away from all others.
 :::
 ::::
+
+**Spot it:** a list of codewords, and “how many errors can be detected” or “corrected”.
 
 :::trick{#trick-same-parity title="All even, or all odd" depth="quick"}
 If all codewords have an even number of 1s, every distance is even. So once you have found a pair at distance 2, stop.
@@ -198,8 +198,6 @@ $d = 4$. With $d = 3$ you may correct one **or** detect two, not both.
 
 ## Parity checks
 
-**Spot it:** “parity” with rows and columns, or a “parity check code”.
-
 One **parity bit** makes the number of 1s even. It misses 2 wrong bits. **Two-way parity** gives a
 parity bit to every row and every column of a block.
 
@@ -229,6 +227,8 @@ Even parity in rows and columns. Received: `10111`, `01101`, `11101`, and the pa
 Row 2, column 3. Flip it: `01001`. Now both counts are even.
 :::
 ::::
+
+**Spot it:** “parity” with rows and columns, or a “parity check code”.
 
 :::trick{#trick-most title="Take the larger count" depth="quick"}
 Count odd rows and odd columns. The larger number is the least number of wrong bits.

@@ -13,6 +13,8 @@ different here: formulas, and a higher bar for animations.
 | Figure files `toc-NN-…`, practice ids `nx-toc-NN-MM-…` | `cn-NN-…`, `nx-cn-NN-MM-…` |
 | Look at figures in `/viz-lab?machine=toc/…` | `/viz-lab?machine=cn/…` |
 
+**The text is held to [`TEACHING.md`](TEACHING.md)**: every lesson and every category starts from the problem, not from the concept.
+
 ## 1. Formulas are made, not given
 
 Every formula of the course is **derived in front of the student**, in a figure, from the picture it was measured on:

@@ -16,6 +16,11 @@ class Figures(dict):
         assert name not in self, name
         self[name] = {"kind": "network", "view": view, "title": title, **({"hint": hint} if hint else {}), "data": data}
 
+    def chain(self, name, title, acts, hint=None):
+        """A big scene: a file that plays other figures one after the other."""
+        assert all(a in self and len(self[a]["title"]) <= 28 for a in acts), acts
+        self[name] = {"kind": "network", "title": title, **({"hint": hint} if hint else {}), "acts": [f"cn-{self.chapter}-{a}" for a in acts]}
+
     def files(self):
         return {f for f in os.listdir(OUT) if f.startswith(f"cn-{self.chapter}-")} if os.path.isdir(OUT) else set()
 

@@ -24,8 +24,6 @@ By the end you can say how many bytes may leave now, what happens at window 0, a
 
 ## How much may I send now?
 
-**Spot it:** “congestion window”, “advertised window”, “LastByteSent”, “LastByteAcked”.
-
 Two limits lie over the same bytes: cwnd for the network, rwnd for the receiver. Bytes already on the way have used up a part.
 
 :::machine{#fig-usable spec="cn-09-usable" depth="quick"}
@@ -48,6 +46,8 @@ cwnd is 8 KB and rwnd is 5 KB. LastByteSent = 20480, LastByteAcked = 17408. How 
 5120 − 3072 = **2048 bytes**. Check: the last byte allowed is 17408 + 5120 = 22528.
 :::
 ::::
+
+**Spot it:** “congestion window”, “advertised window”, “LastByteSent”, “LastByteAcked”.
 
 :::trick{#trick-flight title="Two subtractions" depth="quick"}
 Smaller window, minus bytes in flight. If the answer is among the options twice, once with and once without the flight, read “may send **now**” or “current window” as **with** it.
@@ -110,8 +110,6 @@ Acknowledged up to 2048, sent up to 7168. After a loss cwnd falls to 4 KB; rwnd 
 
 ## What if the program reads slowly?
 
-**Spot it:** “receive buffer”, “the application reads”, “zero window”, “window probe”.
-
 The receive buffer is a tank. Segments fill it, the program empties it, and rwnd is the free part.
 
 :::machine{#fig-reader spec="cn-09-reader" depth="quick"}
@@ -132,6 +130,8 @@ A buffer has 4096 bytes. LastByteRcvd = 5000, LastByteRead = 3000. Which window 
 4096 − 2000 = **2096 bytes**.
 :::
 ::::
+
+**Spot it:** “receive buffer”, “the application reads”, “zero window”, “window probe”.
 
 :::trick{#trick-tank title="In minus out" depth="quick"}
 The tank fills with the difference of the two speeds. Time until window 0 = free room in bits ÷ (speed in − speed out). After that the sender is as slow as the program.
@@ -196,8 +196,6 @@ After about **65.5 ms**. From then on the average speed is 2 Mbps.
 
 ## When is 64 KB too small?
 
-**Spot it:** “window scale option”, “bandwidth–delay product”, “maximum throughput with a window of”.
-
 In one round trip only one window can leave. Compare the time it takes to send it with the RTT.
 
 :::machine{#fig-pipe spec="cn-09-pipe" depth="quick"}
@@ -233,6 +231,8 @@ What does TCP reach without scaling, and which shift fills the link?
 Only **13.1 Mbps** without it; **shift 7** fills the link.
 :::
 ::::
+
+**Spot it:** “window scale option”, “bandwidth–delay product”, “maximum throughput with a window of”.
 
 :::trick{#trick-half-second title="65535 bytes are 524 280 bits" depth="quick"}
 Learn: 64 KB ≈ 0.52 Mbit. Divide by the speed in Mbps: that RTT in seconds is the limit without scaling.
@@ -316,8 +316,6 @@ About **85.9 Gbps**. More than 14 is not allowed, so that old and new sequence n
 
 ## Who prevents tiny segments?
 
-**Spot it:** “silly window syndrome”, “Nagle”, “Clark”, a program that writes byte by byte.
-
 One byte of data travels with 40 bytes of headers. A slow writer makes such packets at the sender:
 
 :::machine{#fig-tiny spec="cn-09-tiny" depth="quick"}
@@ -347,6 +345,8 @@ A key is pressed every 20 ms, ten times. RTT is 100 ms, MSS 1000. How many packe
 **3 packets**, 10 + 3 × 40 = **130 bytes**. Without the rule: 10 packets, 410 bytes.
 :::
 ::::
+
+**Spot it:** “silly window syndrome”, “Nagle”, “Clark”, a program that writes byte by byte.
 
 :::trick{#trick-who-waits title="Who waits for what?" depth="quick"}
 Nagle: the **sender** waits for an **ACK**. Clark: the **receiver** waits for **room**. Delayed ACK: the receiver waits for data of its own that can carry the ACK.

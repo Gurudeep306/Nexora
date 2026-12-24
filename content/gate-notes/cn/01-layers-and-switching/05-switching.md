@@ -33,8 +33,6 @@ nothing by itself.
 
 ## Which kind of switching is this?
 
-**Spot it:** statements about set-up, order, reserved capacity or delay, and “which is true / false?”.
-
 Two questions settle it. Is there a **set-up**? Is capacity **reserved**?
 
 :::machine{#fig-traits spec="cn-01-traits" depth="quick"}
@@ -67,6 +65,8 @@ Datagram, virtual circuit, circuit.
 The connection lives in the two hosts. The routers do not know it, and its packets are IP datagrams that may take different paths.
 TCP puts the bytes in order **at the receiver**.
 :::
+
+**Spot it:** statements about set-up, order, reserved capacity or delay, and “which is true / false?”.
 
 :::trick{#trick-shared-queue title="Shared link, so queue, so varying delay" depth="quick"}
 Reserved capacity means constant delay and waste. Shared capacity means good use, queues, and delays that vary. Test each statement against this one chain.
@@ -140,8 +140,6 @@ Only **(i)**.
 
 ## Follow a virtual circuit number
 
-**Spot it:** tables with in port, in number, out port, out number.
-
 The number (VCI) is valid on **one link** only. Each switch looks it up and writes the next one.
 
 :::machine{#fig-vc spec="cn-01-vc" depth="quick"}
@@ -169,6 +167,8 @@ Fill the two gaps:
 
 :::machine{#fig-vc-task spec="cn-01-vc-task" depth="quick"}
 :::
+
+**Spot it:** tables with in port, in number, out port, out number.
 
 :::trick{#trick-chain-numbers title="Read the tables as dominoes" depth="quick"}
 Put the rows in a line so that the out number of one is the in number of the next, on the two ends of the same link. A row that does not fit belongs to another connection.
@@ -229,8 +229,6 @@ The network can have more, as long as no link carries more than 1024.
 
 ## Which one is faster?
 
-**Spot it:** a set-up time, a message, packets with headers, and both ways are to be compared.
-
 On a circuit nothing is stored, so the message is transmitted **once**, whatever the number of links.
 
 :::machine{#fig-faster spec="cn-01-faster" depth="quick"}
@@ -253,6 +251,8 @@ $10^6$ bits, 3 links of 1 Mbps with 2 ms each. Circuit: set-up 100 ms. Packets: 
 **Packets**, by 39.2 ms.
 :::
 ::::
+
+**Spot it:** a set-up time, a message, packets with headers, and both ways are to be compared.
 
 :::trick{#trick-extras title="Compare only the extras" depth="quick"}
 Both ways send M bits and cross the same wires. Compare the rest: set-up against (all headers + $h - 1$ packets) / R.

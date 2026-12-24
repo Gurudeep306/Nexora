@@ -24,8 +24,6 @@ puts what on the wire, and which one waits.
 
 ## The order of the calls
 
-**Spot it:** “correct order in which a server must invoke”, with bind, listen, accept, recv.
-
 :::machine{#fig-calls spec="cn-09-calls" depth="quick"}
 :::
 
@@ -48,6 +46,8 @@ listen comes after bind.
 **listen**, between bind and accept.
 :::
 ::::
+
+**Spot it:** “correct order in which a server must invoke”, with bind, listen, accept, recv.
 
 :::trick{#trick-needs title="What does it need?" depth="quick"}
 Do not learn the order by heart. Ask of each call what must exist: recv needs a connection, accept a queue, listen a port.
@@ -114,8 +114,6 @@ listen and accept return an error on a UDP socket.
 
 ## Which call does what?
 
-**Spot it:** “which call results in the sending of SYN”, “converts an active socket into a passive one”.
-
 Most calls only change a note in the kernel. Look at the wire in the figure: it stays empty until connect.
 
 :::machine{#fig-get-open spec="cn-09-get-open" depth="quick"}
@@ -147,6 +145,8 @@ No call at that moment: listen, long before, made it possible.
 SYN: **connect**. SYN+ACK: the server's **kernel**.
 :::
 ::::
+
+**Spot it:** “which call results in the sending of SYN”, “converts an active socket into a passive one”.
 
 :::trick{#trick-one-job title="One call, one job" depth="quick"}
 connect: SYN. listen: passive. bind: port. accept: new socket. close: FIN. Match the word in the question.
@@ -216,8 +216,6 @@ hold?
 
 ## connect before accept
 
-**Spot it:** “the server has not executed any accept”, “preempted after listen”.
-
 Who shakes hands, the program or its kernel? The kernel. So the program may be late.
 
 :::machine{#fig-queue spec="cn-09-queue" depth="quick"}
@@ -240,6 +238,8 @@ accept finds it and returns at once, at 500 ms.
 **160 ms** and **500 ms**. The two calls never meet.
 :::
 ::::
+
+**Spot it:** “the server has not executed any accept”, “preempted after listen”.
 
 :::trick{#trick-kernel title="Program or kernel?" depth="quick"}
 Strike out the words “the server program”. Can the server's kernel do it alone? SYN+ACK, ACK, storing data: yes.
@@ -306,8 +306,6 @@ recv returns 300 bytes, and the next recv returns 0: the end.
 
 ## Connected UDP
 
-**Spot it:** “connected UDP socket”, “connect on a UDP socket”.
-
 UDP has no connection. connect on a UDP socket only writes down one other side.
 
 :::machine{#fig-peer spec="cn-09-peer" depth="quick"}
@@ -334,6 +332,8 @@ connect to C works.
 **send** and **connect**; not receiving from C.
 :::
 ::::
+
+**Spot it:** “connected UDP socket”, “connect on a UDP socket”.
 
 :::trick{#trick-note title="connect = a line in a notebook" depth="quick"}
 For UDP, think of a notebook with one line. A new connect writes over it.

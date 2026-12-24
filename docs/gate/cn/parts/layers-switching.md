@@ -26,13 +26,13 @@ compared with the bank.
 Said once, where it first matters: in rates k, M and G are powers of ten; a size in bytes is multiplied by 8. When a
 question defines 1K differently, its own words win.
 
-**One running example:** a laptop sends for a page, and the page crosses two routers. The big scene below follows it. The application part ends the
+**One running example:** a home router passes on a request for a page, and the page crosses two routers. The big scene below follows it. The application part ends the
 course with the same journey, now with every protocol real.
 
 ## The big scene: one page crosses the network
 
 The owner asked for large animations that explain everything in detail (2026-12-23). So this part is **one scene in the
-course's connected network**, not a pile of small pictures: a laptop, two routers and a server, and one page that crosses
+course's connected network**, not a pile of small pictures: a home router, two routers and a server, and one page that crosses
 them. The same three packets run through all six acts, so each act explains something the student has already seen
 happen. A student can play it whole, step it, or zoom into one place; every lesson opens the scene at its own act.
 
@@ -41,7 +41,7 @@ happen. A student can play it whole, step it, or zoom into one place; every less
 
 | Link | Rate | Tt | Tp |
 |---|---|---|---|
-| Laptop to R1 | 10 Mbps | 1 ms | 1 ms |
+| Home router to R1 | 10 Mbps | 1 ms | 1 ms |
 | R1 to R2 | 2 Mbps | 5 ms | 10 ms |
 | R2 to server | 10 Mbps | 1 ms | 2 ms |
 
