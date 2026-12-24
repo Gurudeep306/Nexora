@@ -3,7 +3,7 @@
  "ran": {
   "pl-arrays": "d32c97a93e2f35f8",
   "pl-grids": "fe72ef078487df56",
-  "pl-strings": "33c3203ce033c539",
+  "pl-strings": "977a5e7211d3a978",
   "pl-maps-sets": "113a3651e365d7e8",
   "pl-iteration": "8ffa1345632631df",
   "pl-conditions": "5dea2b426f1fd0e4",
@@ -12,7 +12,7 @@
   "pl-patterns": "506e7d6cbfac4ca6",
   "pl-debugging": "80a98ceb595136d0",
   "pl-errors": "111231ace31de3f5",
-  "pl-files": "dd516b68a888b632",
+  "pl-files": "fe4542880e0a2aca",
   "pl-functions": "e17b31a652ba4316",
   "pl-scope": "79bb3f148311433d",
   "pl-passing": "20615587278c727d",

@@ -380,7 +380,7 @@ bus      25
 Total: 55`,
     },
     'pl-next-language': {
-      note: 'The trap: a function returns everything it prints, not only what follows `return`.',
+      note: 'The trap: a function returns every value it leaves standing, not only what follows `return`.',
       code: `function Get-Sum($a, $b) {
     "adding"
     return $a + $b

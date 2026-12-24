@@ -388,7 +388,7 @@ bus      25
 Total: 55 `,
     },
     'pl-next-language': {
-      note: 'The trap: a short row is repeated to fit a longer one, without a word. To look something up, use `%in%`.',
+      note: 'The trap: a short row is repeated to fit a longer one, often without a warning. To look something up, use `%in%`.',
       code: `print(c(10, 20, 30, 40) + c(1, 2))
 
 days <- c("sat", "mon", "sun", "sat")

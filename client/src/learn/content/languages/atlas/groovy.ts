@@ -452,7 +452,7 @@ Integer
 String`,
     },
     'pl-numbers': {
-      note: '`/` on whole numbers gives an exact decimal. `0.1` is exact too, unlike in Java.',
+      note: '`/` on whole numbers gives a decimal. `0.1` is exact, unlike in Java.',
       code: `println 7 / 2
 println 7.intdiv(2)
 println(-7 % 3)
