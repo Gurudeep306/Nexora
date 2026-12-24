@@ -199,6 +199,10 @@
 }
 
 /* ── Atlas ── */
+:root[data-ui='ink'] .lh-atlas-about { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s5); margin: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--shadow-1); }
+:root[data-ui='ink'] .lh-atlas-about dt { color: var(--text); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .lh-atlas-about dd { margin: var(--s1) 0 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+@container lh (min-width: 640px) { :root[data-ui='ink'] .lh-atlas-about { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 :root[data-ui='ink'] .lh-atlas-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 :root[data-ui='ink'] .lh-atlas-ran { margin: 0; color: var(--text-2); font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] .lh-atlas-jump { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }

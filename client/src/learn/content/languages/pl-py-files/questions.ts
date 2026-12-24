@@ -24,7 +24,7 @@ export const questions: Question[] = [
     id: 'fi-pa-glob', topic: T, page: 'paths', kind: 'fill', difficulty: 'medium',
     title: 'All text files',
     prompt: 'Go through all files in the folder notes that end in .txt.',
-    code: 'for p in Path("notes").[[0]]("[[1]]"):\n    print(p.name)',
+    code: 'd = Path("notes")\nfor p in d.[[0]](\n        "[[1]]"):\n    print(p.name)',
     lang: 'python',
     blanks: [['glob', 'rglob'], ['*.txt']],
     explain: 'The star stands for any text. rglob would look into the folders inside, too.',

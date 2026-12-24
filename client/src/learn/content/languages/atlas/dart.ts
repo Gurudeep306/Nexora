@@ -4,6 +4,11 @@ const dart: AtlasLanguage = {
   ready: true,
   version: 'Dart 3.7',
   line: 'The language of Flutter: one program for phones, the web and the desktop.',
+  about: {
+    why: 'Large web apps were hard to keep in order in JavaScript. Google made Dart in 2011, and Flutter later gave it its real job.',
+    use: 'Phone, web and desktop apps made with Flutter, all from one program.',
+    not: 'Work without Flutter. Few servers and few libraries use Dart.',
+  },
   docs: [
     { label: 'Dart documentation', href: 'https://dart.dev/language' },
     { label: 'Effective Dart', href: 'https://dart.dev/effective-dart' },

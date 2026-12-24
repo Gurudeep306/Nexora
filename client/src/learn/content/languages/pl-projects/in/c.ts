@@ -44,9 +44,11 @@ for (int i = 0; i < size; i++) {
     'pl-proj-clean': prog`
 int clean(char *w) {
   int kept = 0;
-  for (int i = 0; w[i]; i++)
-    if (isalpha(w[i]))
-      w[kept++] = tolower(w[i]);
+  for (int i = 0; w[i]; i++) {
+    unsigned char c = w[i];
+    if (isalpha(c))
+      w[kept++] = tolower(c);
+  }
   w[kept] = '\0';
   return kept;
 }

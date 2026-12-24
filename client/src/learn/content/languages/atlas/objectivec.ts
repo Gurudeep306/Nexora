@@ -4,6 +4,11 @@ const objectivec: AtlasLanguage = {
   ready: true,
   version: 'Apple Clang 17',
   line: `C with objects that send each other messages. Apple's language before Swift.`,
+  about: {
+    why: `In the early 1980s C had no objects. Brad Cox and Tom Love added messages from Smalltalk, and Apple's systems were later built on it.`,
+    use: `Older iPhone and Mac apps, and parts of Apple's own libraries.`,
+    not: `A new app. Swift has been Apple's language for those since 2014. These programs also need a Mac.`,
+  },
   docs: [
     { label: 'Programming with Objective-C', href: 'https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/' },
     { label: 'Google Objective-C style guide', href: 'https://google.github.io/styleguide/objcguide.html' },

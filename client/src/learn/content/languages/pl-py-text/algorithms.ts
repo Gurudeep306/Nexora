@@ -66,7 +66,7 @@ export const search: Algorithm = {
   id: 'pl-py-txt-search',
   title: 'The pattern walks along the text',
   blurb: '\\d+ means: one digit or more. search tries every place, from left to right.',
-  legend: { compare: 'looked at', found: 'part of the match', dim: 'no match starts here' },
+  legend: { compare: 'looked at', window: 'the match', dim: 'no match starts here' },
   inputs: [{ name: 's', label: 'Text', type: 'string', default: 'bus 42b', hint: 'up to 10 characters' }],
   random: () => ({ s: ['bus 42b', 'room7', 'no digits', 'a1b22', 'gate 603'][rint(0, 4)] }),
   code: {},
@@ -80,7 +80,7 @@ export const search: Algorithm = {
       const paint = (from: number, to: number, look: number | null) => {
         A.clear()
         for (let k = 0; k < i; k++) A.role(k, 'dim')
-        for (let k = from; k < to; k++) A.role(k, 'found')
+        A.range(to > from ? [{ from, to: to - 1, role: 'window' }] : [])
         if (look !== null && look < s.length) A.role(look, 'compare')
       }
       while (i < s.length && !digit(s[i])) {

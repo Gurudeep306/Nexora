@@ -40,6 +40,10 @@ export function problems(id, data, known) {
   const out = []
   const say = (stop, what) => out.push(`${id}${stop ? ` ${stop}` : ''}: ${what}`)
   if (!data.line || data.line.length > LIMITS.line) say('', `its line has to be there and at most ${LIMITS.line} characters`)
+  for (const k of ['why', 'use', 'not']) {
+    const t = data.about?.[k]
+    if (!t || t.length > LIMITS.note || !t.endsWith('.')) say('', `about.${k} has to be there, end with a full stop and have at most ${LIMITS.note} characters (it has ${t?.length ?? 0})`)
+  }
   if (!data.docs?.length || data.docs.some((d) => !d.label || !/^https:\/\//.test(d.href))) say('', 'name at least one official source in `docs`')
   const stops = Object.keys(data.stops)
   for (const s of stops) if (!known.includes(s)) say(s, 'is not a stop of the path')

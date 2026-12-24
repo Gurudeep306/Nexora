@@ -80,7 +80,8 @@ print(count)
     zero: {
       code: prog`
 ages = {"asha": 19, "om": 0}
-print(ages.get("om") or "unknown")
+print(ages.get("om")
+      or "unknown")
 `,
       out: 'unknown\n',
     },
@@ -93,7 +94,8 @@ T = TypeVar("T")
 def last(xs: list[T]) -> T:
     return xs[-1]
 
-print(last([4, 9]), last(["zoya", "om"]))
+print(last([4, 9]),
+      last(["zoya", "om"]))
 `,
       out: '9 om\n',
     },
@@ -155,7 +157,10 @@ print(next_age("om"))
       code: prog`
 from collections.abc import Callable
 
-def twice(f: Callable[[int], int], x: int) -> int:
+def twice(
+    f: Callable[[int], int],
+    x: int,
+) -> int:
     return f(f(x))
 
 def double(n: int) -> int:
@@ -163,15 +168,18 @@ def double(n: int) -> int:
 
 print(twice(double(5), 5))
 `,
-      line: 9,
+      line: 12,
       kind: 'compile',
-      shows: "Traceback (most recent call last):\n  File \"main.py\", line 9, in <module>\n    print(twice(double(5), 5))\n          ~~~~~^^^^^^^^^^^^^^\n  File \"main.py\", line 4, in twice\n    return f(f(x))\n             ~^^^\nTypeError: 'int' object is not callable",
+      shows: "Traceback (most recent call last):\n  File \"main.py\", line 12, in <module>\n    print(twice(double(5), 5))\n          ~~~~~^^^^^^^^^^^^^^\n  File \"main.py\", line 7, in twice\n    return f(f(x))\n             ~^^^\nTypeError: 'int' object is not callable",
       match: "TypeError: 'int' object is not callable",
       why: 'double(5) is a number, 10. twice wants the function itself: double, without brackets.',
       fix: prog`
 from collections.abc import Callable
 
-def twice(f: Callable[[int], int], x: int) -> int:
+def twice(
+    f: Callable[[int], int],
+    x: int,
+) -> int:
     return f(f(x))
 
 def double(n: int) -> int:

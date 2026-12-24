@@ -63,21 +63,31 @@ let ending =                      // @tidy3
 format!("{n} {word}{ending}")     // @done
 `,
     'pl-test-fresh': prog`
-static CART: Mutex<Vec<u32>> = …;  // @shared
+static CART: Mutex<Vec<u32>> = …;  // @shared,why
 
 #[test]
 fn one() {
   put(&CART, &[40, 20]);           // @one
-  assert_eq!(total(&CART), 60);
+  assert_eq!(total(&CART), 60);    // @one-check
 }
 #[test]
 fn two() {
   put(&CART, &[5]);                // @two
-  assert_eq!(total(&CART), 5);     // @why
+  assert_eq!(total(&CART), 5);     // @two-check
 }
-
-// better: first in each test
-  let mut cart = Vec::new();       // @fresh
+@@ own
+#[test]
+fn one() {
+  let mut cart = Vec::new();       // @own,fresh
+  cart.extend([40, 20]);           // @one
+  assert_eq!(sum(&cart), 60);      // @one-check
+}
+#[test]
+fn two() {
+  let mut cart = Vec::new();       // @own,fresh
+  cart.push(5);                    // @two
+  assert_eq!(sum(&cart), 5);       // @two-check
+}
 `,
     'pl-test-tool': {
       code: prog`
@@ -361,36 +371,37 @@ fn main() {
     },
     empty: {
       code: prog`
-fn average(marks: &[usize]) -> usize {
+fn show(marks: &[usize]) {
     let sum: usize = marks.iter().sum();
-    sum / marks.len()
+    println!("average {}", sum / marks.len());
 }
 
 fn main() {
-    println!("average {}", average(&[80, 90]));
-    println!("average {}", average(&[]));
+    show(&[80, 90]);
+    show(&[]);
 }
 `,
       line: 3,
       kind: 'runtime',
       shows: 'average 85\nthread \'main\' panicked at main.rs:3:5:\nattempt to divide by zero\n',
       match: 'attempt to divide by zero',
-      why: 'A new class has no marks yet, so it divides by 0. The empty list is an edge, and no test had asked for it.',
+      why: 'With no marks it divides by 0. The empty list is an edge, and no test had asked for it. The repair says so instead of making up a mark.',
       fix: prog`
-fn average(marks: &[usize]) -> usize {
+fn show(marks: &[usize]) {
     let sum: usize = marks.iter().sum();
     if marks.is_empty() {
-        return 0;
+        println!("no marks");
+        return;
     }
-    sum / marks.len()
+    println!("average {}", sum / marks.len());
 }
 
 fn main() {
-    println!("average {}", average(&[80, 90]));
-    println!("average {}", average(&[]));
+    show(&[80, 90]);
+    show(&[]);
 }
 `,
-      out: 'average 85\naverage 0\n',
+      out: 'average 85\nno marks\n',
     },
     self: {
       code: prog`

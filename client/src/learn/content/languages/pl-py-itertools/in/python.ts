@@ -40,8 +40,9 @@ print(fib({=n}))         # @after
   },
   syntax: {
     lazy: [
-      ['from itertools import count, cycle, chain, islice', 'all four hand out values one by one'],
-      '\n\n',
+      'from itertools import (\n    ',
+      ['count, cycle, chain, islice', 'all four hand out values one by one'],
+      ')\n\n',
       ['count(1)', '1, 2, 3 and so on, without end'],
       '\n',
       ['cycle("ab")', 'a, b, a, b, without end'],
@@ -85,21 +86,25 @@ print(fib({=n}))         # @after
       code: prog`
 from itertools import count, islice
 
-numbers = count(1)
-first = list(islice(numbers, 2))
-second = list(islice(numbers, 2))
+nums = count(1)
+first = list(islice(nums, 2))
+second = list(islice(nums, 2))
 print(first, second)
 `,
       out: '[1, 2] [3, 4]\n',
     },
     'how-many': {
       code: prog`
-from itertools import combinations, permutations, product
+from itertools import (
+    combinations, permutations,
+    product)
 
-a = len(list(combinations("ABC", 2)))
-b = len(list(permutations("ABC", 2)))
-c = len(list(product("ABC", repeat=2)))
-print(a, b, c)
+a = combinations("ABC", 2)
+b = permutations("ABC", 2)
+c = product("ABC", repeat=2)
+print(len(list(a)),
+      len(list(b)),
+      len(list(c)))
 `,
       out: '3 6 9\n',
     },
@@ -107,8 +112,10 @@ print(a, b, c)
       code: prog`
 from itertools import groupby
 
-words = ["to", "be", "mango", "cat"]
-for n, group in groupby(words, key=len):
+words = ["to", "be",
+         "mango", "cat"]
+by = groupby(words, key=len)
+for n, group in by:
     print(n, *group)
 `,
       out: '2 to be\n5 mango\n3 cat\n',
@@ -155,8 +162,10 @@ print(*islice(numbers, 3))
 from itertools import combinations
 
 faces = range(1, 7)
-throws = combinations(faces, 2)
-print(sum(a + b == 4 for a, b in throws))
+dice = combinations(faces, 2)
+fours = [t for t in dice
+         if sum(t) == 4]
+print(len(fours))
 `,
       line: 4,
       kind: 'wrong',
@@ -166,8 +175,10 @@ print(sum(a + b == 4 for a, b in throws))
 from itertools import product
 
 faces = range(1, 7)
-throws = product(faces, repeat=2)
-print(sum(a + b == 4 for a, b in throws))
+dice = product(faces, repeat=2)
+fours = [t for t in dice
+         if sum(t) == 4]
+print(len(fours))
 `,
       out: '3\n',
     },
@@ -175,30 +186,37 @@ print(sum(a + b == 4 for a, b in throws))
       code: prog`
 from itertools import groupby
 
-cities = [("MH", "Pune"), ("KA", "Mysuru"), ("MH", "Nashik")]
+cities = [("MH", "Pune"),
+          ("KA", "Mysuru"),
+          ("MH", "Nashik")]
 state = lambda c: c[0]
 count = {}
-for key, group in groupby(cities, key=state):
-    count[key] = len(list(group))
+groups = groupby(cities, state)
+for key, g in groups:
+    count[key] = len(list(g))
 for key, n in count.items():
     print(key, n)
 `,
-      line: [6, 3],
+      line: [8, 3],
       kind: 'wrong',
       shows: 'MH 1\nKA 1\n',
       why: 'MH came in two groups, and the second one overwrote the first. Sort by state, and all of MH stand together.',
       fix: prog`
 from itertools import groupby
 
-cities = [("MH", "Pune"), ("KA", "Mysuru"), ("MH", "Nashik")]
+cities = [("MH", "Pune"),
+          ("KA", "Mysuru"),
+          ("MH", "Nashik")]
 state = lambda c: c[0]
 count = {}
-for key, group in groupby(sorted(cities, key=state, reverse=True), key=state):
-    count[key] = len(list(group))
+cities.sort(key=state)
+groups = groupby(cities, state)
+for key, g in groups:
+    count[key] = len(list(g))
 for key, n in count.items():
     print(key, n)
 `,
-      out: 'MH 2\nKA 1\n',
+      out: 'KA 1\nMH 2\n',
     },
     lists: {
       code: prog`

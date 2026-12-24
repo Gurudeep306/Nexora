@@ -4,6 +4,11 @@ const fsharp: AtlasLanguage = {
   ready: true,
   version: 'F# 9.0',
   line: `Functions first, on .NET: values that don't change and types you rarely write.`,
+  about: {
+    why: 'Don Syme at Microsoft Research brought the ideas of OCaml to .NET, so that functional code could use all its libraries.',
+    use: 'Finance, data work, and rules that must not be wrong, often beside C# programs.',
+    not: 'When you need many examples or a large team. On .NET, most of both use C#.',
+  },
   docs: [
     { label: 'F# documentation', href: 'https://learn.microsoft.com/en-us/dotnet/fsharp/' },
     { label: 'F# style guide', href: 'https://learn.microsoft.com/en-us/dotnet/fsharp/style-guide/' },

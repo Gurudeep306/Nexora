@@ -170,14 +170,14 @@ class Log:
     def __enter__(self):
         return self
 
-    def __exit__(self, kind, error, trace):
+    def __exit__(self, *info):
         return True
 
 try:
     with Log():
         price = int("ten")
 except ValueError:
-    print("the price is no number")
+    print("not a number")
 `,
       line: 6,
       kind: 'wrong',
@@ -188,16 +188,16 @@ class Log:
     def __enter__(self):
         return self
 
-    def __exit__(self, kind, error, trace):
+    def __exit__(self, *info):
         return False
 
 try:
     with Log():
         price = int("ten")
 except ValueError:
-    print("the price is no number")
+    print("not a number")
 `,
-      out: 'the price is no number\n',
+      out: 'not a number\n',
     },
     'no-finally': {
       code: prog`

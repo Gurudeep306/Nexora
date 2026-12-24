@@ -4,6 +4,11 @@ const groovy: AtlasLanguage = {
   ready: true,
   version: 'Groovy 4.0',
   line: 'Java with less to write. Gradle builds and Jenkins pipelines are written in it.',
+  about: {
+    why: `Java needed many lines for small jobs. Groovy (2003) runs beside Java code and leaves out what a script doesn't need.`,
+    use: 'Gradle build files, Jenkins pipelines, and tests with Spock.',
+    not: 'New Android or server projects. Kotlin has mostly taken that place, in Gradle too.',
+  },
   docs: [
     { label: 'Groovy documentation', href: 'https://groovy-lang.org/documentation.html' },
     { label: 'Groovy style guide', href: 'https://groovy-lang.org/style-guide.html' },

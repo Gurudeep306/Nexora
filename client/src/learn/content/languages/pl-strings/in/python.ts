@@ -313,5 +313,11 @@ print(int(a) + int(b))
     squeeze: { idiom: '`"".join(letter for letter, _ in itertools.groupby(s))` does it in one line.', starter: 's = input()\n\n# your code here\n' },
     double: { idiom: 'Try it and catch the `ValueError`. Python programmers do that instead of checking first.', starter: 's = input()\n\n# your code here\n' },
   },
+  questions: {
+    'st-sea-none': { code: 's.find("dog")' },
+    'st-spl-end': { code: 'len("a,b,".split(","))' },
+    'st-bld-place': { code: 's = "jo"\ns[0] = "J"', explain: 'A TypeError: a text never changes in Python. Make a new one: `"J" + s[1:]`.' },
+    'st-prs-abc': { code: 'int("abc")' },
+  },
 }
 export default pack

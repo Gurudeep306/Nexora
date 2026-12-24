@@ -75,7 +75,7 @@ print(total)                 # @after
       code: 'g = [[1, 2, 3], [4, 5, 6]]\nprint(g[1][2])',
       rows: {
         read: { code: 'g[1][2]', look: 'g[1][2]' },
-        zeros: { code: '[[0] * 4 for r in range(3)]', look: 'comprehension', note: 'Makes a new row each time. `[[0] * 4] * 3` repeats one row.' },
+        zeros: { code: '[[0] * 4 for r in range(3)]', look: 'comprehension', note: 'In short for: a loop that appends `[0] * 4` three times. `[[0] * 4] * 3` repeats one row.' },
         rows: { code: 'len(g)', look: 'len' },
         cols: { code: 'len(g[0])', look: 'len' },
       },
@@ -101,7 +101,12 @@ print(total)                 # @after
   labs: {
     table: {
       code: prog`
-g = [[(r + 1) * (c + 1) for c in range(4)] for r in range(3)]
+g = []
+for r in range(3):
+    row = []
+    for c in range(4):
+        row.append((r + 1) * (c + 1))
+    g.append(row)
 for row in g:
     print(*row)
 print("g[2][1] is", g[2][1])
@@ -110,7 +115,9 @@ print("g[2][1] is", g[2][1])
     },
     jagged: {
       code: prog`
-g = [["#"] * (r + 1) for r in range(4)]
+g = []
+for r in range(4):
+    g.append(["#"] * (r + 1))
 places = 0
 for row in g:
     print("".join(row))
@@ -154,7 +161,9 @@ for row in g:
       shows: '7 0 0\n7 0 0\n',
       why: '`* 2` did not make two rows. It made two arrows to **one** row, so a change shows up twice.',
       fix: prog`
-g = [[0] * 3 for r in range(2)]
+g = []
+for r in range(2):
+    g.append([0] * 3)
 g[0][0] = 7
 for row in g:
     print(*row)
@@ -213,6 +222,9 @@ print(total)
     'col-sums': { idiom: '`[sum(col) for col in zip(*g)]`: here `zip(*g)` hands out the columns.', starter: `${read}\n# your code here\n` },
     reshape: { idiom: '`print(*xs[i:i + width])` prints a whole row, for i in steps of width.', starter: 'width, *xs = [int(w) for w in input().split()]\n\n# your code here: print(x, end=" ") stays on the line\n' },
     peak: { idiom: '`max(cells, key=…)` over all (r, c) finds it too, and keeps the first of equal ones.', starter: `${read}\n# your code here\n` },
+  },
+  questions: {
+    'gr-mem-lies': { code: 'g = [[1, 2, 3], [4, 5, 6]]' },
   },
 }
 export default pack

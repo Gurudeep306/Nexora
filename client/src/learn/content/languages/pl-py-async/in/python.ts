@@ -68,8 +68,8 @@ t1.join(); t2.join() # @after
       ['asyncio.run(main())', 'starts the loop, once in a program'],
     ],
     gather: [
-      ['await asyncio.gather(f(1), f(2))', 'all at once; the results in this order'],
-      '\n',
+      ['await asyncio.gather', 'all at once; the results in this order'],
+      '(\n    f(1), f(2))\n',
       ['t = asyncio.create_task(f(3))', 'starts it soon, and goes on'],
       '\n',
       ['await t', 'wait for it later'],
@@ -110,7 +110,8 @@ async def task(name):
     print(name + "2", end=" ")
 
 async def main():
-    await asyncio.gather(task("a"), task("b"))
+    await asyncio.gather(
+        task("a"), task("b"))
 
 asyncio.run(main())
 `,
@@ -125,7 +126,10 @@ async def load(name, wait):
     return name
 
 async def main():
-    print(await asyncio.gather(load("a", 0.2), load("b", 0)))
+    got = await asyncio.gather(
+        load("a", 0.2),
+        load("b", 0))
+    print(got)
 
 asyncio.run(main())
 `,
@@ -140,8 +144,9 @@ def job(n):
     sleep(n / 20)
     return n
 
-with ThreadPoolExecutor(3) as pool:
-    print(list(pool.map(job, [3, 1, 2])))
+with ThreadPoolExecutor() as p:
+    got = p.map(job, [3, 1, 2])
+    print(list(got))
 `,
       out: '[3, 1, 2]\n',
     },
@@ -151,9 +156,11 @@ from concurrent.futures import ThreadPoolExecutor
 from time import perf_counter, sleep
 
 start = perf_counter()
-with ThreadPoolExecutor(4) as pool:
-    list(pool.map(sleep, [0.2] * 4))
-print("under half a second:", perf_counter() - start < 0.5)
+with ThreadPoolExecutor(4) as p:
+    p.map(sleep, [0.2] * 4)
+took = perf_counter() - start
+print("under half a second:",
+      took < 0.5)
 `,
       out: 'under half a second: True\n',
     },
@@ -196,17 +203,21 @@ asyncio.run(main())
     'still-slow': {
       code: prog`
 import asyncio
-from time import perf_counter
+import time
 
 async def load():
     await asyncio.sleep(0.2)
 
 async def main():
-    start = perf_counter()
+    start = time.time()
     a, b = load(), load()
     await a
     await b
-    print("together" if perf_counter() - start < 0.35 else "one by one")
+    took = time.time() - start
+    if took < 0.35:
+        print("together")
+    else:
+        print("one by one")
 
 asyncio.run(main())
 `,
@@ -216,15 +227,20 @@ asyncio.run(main())
       why: 'The two calls start nothing yet. b begins only at its await, after a. gather, or create_task, starts both.',
       fix: prog`
 import asyncio
-from time import perf_counter
+import time
 
 async def load():
     await asyncio.sleep(0.2)
 
 async def main():
-    start = perf_counter()
-    await asyncio.gather(load(), load())
-    print("together" if perf_counter() - start < 0.35 else "one by one")
+    start = time.time()
+    await asyncio.gather(
+        load(), load())
+    took = time.time() - start
+    if took < 0.35:
+        print("together")
+    else:
+        print("one by one")
 
 asyncio.run(main())
 `,
@@ -243,9 +259,10 @@ def sell():
     sleep(0.05)
     boxes = left - 1
 
-threads = [Thread(target=sell) for _ in range(2)]
-for t in threads: t.start()
-for t in threads: t.join()
+a = Thread(target=sell)
+b = Thread(target=sell)
+for t in a, b: t.start()
+for t in a, b: t.join()
 print(boxes)
 `,
       line: [8, 10],
@@ -266,9 +283,10 @@ def sell():
         sleep(0.05)
         boxes = left - 1
 
-threads = [Thread(target=sell) for _ in range(2)]
-for t in threads: t.start()
-for t in threads: t.join()
+a = Thread(target=sell)
+b = Thread(target=sell)
+for t in a, b: t.start()
+for t in a, b: t.join()
 print(boxes)
 `,
       out: '8\n',
@@ -288,7 +306,8 @@ async def work():
     print("work", end=" ")
 
 async def main():
-    await asyncio.gather(clock(), work())
+    await asyncio.gather(
+        clock(), work())
 
 asyncio.run(main())
 `,
@@ -306,11 +325,13 @@ async def clock():
         print("tick", end=" ")
 
 async def work():
-    await asyncio.to_thread(time.sleep, 0.3)
+    await asyncio.to_thread(
+        time.sleep, 0.3)
     print("work", end=" ")
 
 async def main():
-    await asyncio.gather(clock(), work())
+    await asyncio.gather(
+        clock(), work())
 
 asyncio.run(main())
 `,

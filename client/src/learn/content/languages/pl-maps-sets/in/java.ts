@@ -401,5 +401,13 @@ if (m.containsKey(key)) {
     'word-count': { idiom: '`TreeMap` keeps its keys sorted. `HashMap` is faster, without an order to rely on.', starter: main(`${IN}        while (in.hasNext()) {\n            String w = in.next();\n            // your code here\n        }\n`, ['Map', 'Scanner', 'TreeMap']) },
     walk: { idiom: 'A `record` brings its own `equals` and `hashCode`. An array would not.', starter: main(`${IN}        String moves = in.next();\n\n        // your code here: new Point(x, y) is one place\n`, ['HashSet', 'Scanner', 'Set'], POINT) },
   },
+  questions: {
+    'ms-map-none': { code: 'm.get("john")', options: ['It gives 0', 'It throws an exception', 'It gives null'], answer: 2, miss: ['That is what `m.getOrDefault("john", 0)` does.', 'Not here. That may come later, when you count with the null.', ''], explain: 'null means “not there”. Put it into an `int` and the program stops.' },
+    'ms-set-ask': { options: ['s.has(7)', 's.contains(7)', 's.get(7)'], answer: 1, miss: ['A Java set has no has.', '', 'A set has no positions and no values. There is nothing to get.'], explain: '`contains` works for lists too. But there it walks along, and here it takes one step.' },
+    'ms-cnt-walk': { prompt: 'A `HashMap` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The keys lie in their buckets, and the hash decides which. A `LinkedHashMap` keeps the order of adding.' },
+    'ms-cnt-more': { options: ['count.put(w, count.get(w) + 1)', 'count.put(w, 1)', 'count.merge(w, 1, Integer::sum)'], answer: 2, miss: ['The first time, get gives null. Counting with null stops the program.', 'That starts again at 1 every time.', ''], explain: '`merge` puts 1 the first time. After that it adds the 1 to the old number.' },
+    'ms-ord-way': { options: ['new TreeMap<>(m)', 'm.sort()', 'm.keySet()'], answer: 0, miss: ['', 'A map has no sort.', 'Those are the keys, but in no order.'], explain: 'A TreeMap keeps its keys sorted all the time.' },
+    'ms-key-twice': { code: 'Set<int[]> s = new HashSet<>();\ns.add(new int[] {1, 2});\ns.add(new int[] {1, 2});\nSystem.out.println(s.size());', answer: 2, explain: 'An array is only equal to itself, so both stay. A `record` with two fields is compared by its content.' },
+  },
 }
 export default pack

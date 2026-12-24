@@ -4,6 +4,11 @@ const scala: AtlasLanguage = {
   ready: true,
   version: 'Scala 2.13',
   line: `Functions and objects in one language, on Java's machine.`,
+  about: {
+    why: 'Functional languages were elegant, but companies ran on Java. Martin Odersky joined both in 2004, on the same machine Java uses.',
+    use: 'Large data jobs with Apache Spark, and servers with many users.',
+    not: 'Small scripts, or a first language. Compiling takes time, and there is a lot to learn.',
+  },
   docs: [
     { label: 'Tour of Scala', href: 'https://docs.scala-lang.org/tour/tour-of-scala.html' },
     { label: 'Scala style guide', href: 'https://docs.scala-lang.org/style/' },
@@ -194,8 +199,7 @@ n = 3
  required: Int
   println(total(List(10, "20")))
                          ^
-1 error
-`,
+1 error`,
     },
     'pl-errors': {
       note: '`catch` matches the kind of error. `Try` turns the outcome into a value instead.',

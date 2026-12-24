@@ -39,6 +39,8 @@ const fixed: Page = {
       slips: [
         { id: 'stops-early', out: ['4\n1\n', '', '50\n40\n30\n20\n'], say: 'One number is missing each time. Which position does your loop never reach?' },
         { id: 'forwards', out: ['3\n1\n4\n', '7\n', '10\n20\n30\n40\n50\n'], say: 'The order has not changed. Where should i start, and which way should it go?' },
+        { id: 'positions', out: ['2\n1\n0\n', '0\n', '4\n3\n2\n1\n0\n'], say: 'These are the positions, not the numbers that lie there.' },
+        { id: 'last-lost', out: ['1\n3\n', '', '40\n30\n20\n10\n'], say: 'The last number is missing. At which position does it lie, when counting starts at 0?' },
       ],
     },
     {
@@ -53,7 +55,7 @@ const fixed: Page = {
         { id: 'copy', name: 'A second name' },
       ],
     },
-    { t: 'check', ids: ['ar-fix-index', 'ar-fix-last', 'ar-fix-addr', 'ar-fix-copy'] },
+    { t: 'check', ids: ['ar-fix-index', 'ar-fix-last', 'ar-fix-addr', 'ar-fix-second'] },
     {
       t: 'deeper',
       title: 'What is really in the boxes',
@@ -133,7 +135,7 @@ const boundsPage: Page = {
         { id: 'checked', name: 'Ask, then read' },
       ],
     },
-    { t: 'check', ids: ['ar-bnd-js', 'ar-bnd-inside', 'ar-bnd-test', 'ar-bnd-next'] },
+    { t: 'check', ids: ['ar-bnd-three', 'ar-bnd-inside', 'ar-bnd-test', 'ar-bnd-next'] },
     {
       t: 'deeper',
       title: 'Why some languages don’t check',
@@ -186,11 +188,15 @@ const lists: Page = {
         { input: '1 2 3 0 0\n', output: '1\n' },
         { input: '0 4\n', output: '4\n' },
         { input: '9 0\n', output: '' },
+        { input: '1 2 3 4 0\n', output: '1\n2\n3\n' },
       ],
       hints: ['Start with an empty list, `kept`. Walk the numbers one by one.', 'If the number is 0, remove the last of `kept`. Otherwise add the number to the end.', 'An undo with nothing in `kept` must do nothing: check that its length is above 0 first.'],
       slips: [
-        { id: 'only-skips', out: ['5\n8\n3\n', '1\n2\n3\n', '4\n', '9\n'], say: 'The zeros are gone, but the number each one should undo is still there.' },
-        { id: 'from-the-front', out: ['8\n3\n', '3\n', '4\n', ''], say: 'The first number went. Undo takes back the last one.' },
+        { id: 'only-skips', out: ['5\n8\n3\n', '1\n2\n3\n', '4\n', '9\n', '1\n2\n3\n4\n'], say: 'The zeros are gone, but the number each one should undo is still there.' },
+        { id: 'from-the-front', out: ['8\n3\n', '3\n', '4\n', '', '2\n3\n4\n'], say: 'The first number went. Undo takes back the last one.' },
+        { id: 'empties', out: ['3\n', '', '4\n', '', ''], say: 'One 0 threw everything away. It should take back one number only.' },
+        { id: 'two-gone', out: ['3\n', '', '4\n', '', '1\n2\n'], say: 'Each 0 took two numbers away. How many should one undo take?' },
+        { id: 'keeps-zero', out: ['5\n3\n', '1\n', '0\n4\n', '', '1\n2\n3\n'], say: 'A 0 with nothing to undo landed in the list. It is a command, not a number to keep.' },
       ],
     },
     {
@@ -206,7 +212,7 @@ const lists: Page = {
         { id: 'value', name: 'Remove the value 7' },
       ],
     },
-    { t: 'check', ids: ['ar-lst-follow', 'ar-lst-cost', 'ar-lst-moves', 'ar-lst-match'] },
+    { t: 'check', ids: ['ar-lst-follow', 'ar-lst-cost', 'ar-lst-moves', 'ar-lst-add'] },
     {
       t: 'deeper',
       title: 'What each one costs',
@@ -259,11 +265,15 @@ const growth: Page = {
         { input: '4\n', output: '4\n' },
         { input: '5\n', output: '8\n' },
         { input: '100\n', output: '128\n' },
+        { input: '1\n', output: '4\n' },
       ],
       hints: ['You don’t need a list. Two numbers are enough: n and the capacity.', 'While n items don’t fit, double the capacity.', 'n items fit when the capacity is **at least** n, so go on while it is below n.'],
       slips: [
-        { id: 'too-early', out: ['4\n', '8\n', '8\n', '128\n'], say: '4 items fit into 4 places. Only the fifth needs more room.' },
-        { id: 'adds-four', out: ['4\n', '4\n', '8\n', '100\n'], say: 'Small lists look right, but 100 does not. By how much does your room grow each time?' },
+        { id: 'too-early', out: ['4\n', '8\n', '8\n', '128\n', '4\n'], say: '4 items fit into 4 places. Only the fifth needs more room.' },
+        { id: 'adds-four', out: ['4\n', '4\n', '8\n', '100\n', '4\n'], say: 'Small lists look right, but 100 does not. By how much does your room grow each time?' },
+        { id: 'is-n', out: ['3\n', '4\n', '5\n', '100\n', '1\n'], say: 'That is n itself. The capacity only ever goes 4, 8, 16, …' },
+        { id: 'once', out: ['4\n', '4\n', '8\n', '8\n', '4\n'], say: '8 places are not enough for 100 items. How often may the list double?' },
+        { id: 'from-one', out: ['4\n', '4\n', '8\n', '128\n', '1\n'], say: 'With one item you say 1. How much room does the list start with?' },
       ],
     },
     {

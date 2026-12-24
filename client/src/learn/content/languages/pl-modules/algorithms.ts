@@ -29,7 +29,7 @@ export const split: Algorithm = {
       const F = t.files('files', [{ id: 'main', name: w.main }, { id: 'prices', name: w.prices }, { id: 'report', name: w.report }])
       F.put('start', w.start, 'main').put('total', w.total, 'main').put('tax', w.tax, 'main').put('show', w.show, 'main')
       F.link('start', 'total').link('total', 'tax').link('start', 'show')
-      t.step('start', 'Four functions in one file. Arrows show who calls whom.')
+      t.step('start', 'Everything is in one file. Arrows show who calls whom.')
       F.move('total', 'prices').role('total', 'active')
       t.step('total', `${w.total} is about prices, so it moves to ${w.prices}.`)
       F.clear().move('tax', 'prices').role('tax', 'active')
@@ -47,9 +47,9 @@ export const split: Algorithm = {
       t.step('add', `${w.tax} adds 5%. No import needed: it is in the same file.`, { sum, all })
       F.clear().role('show', 'active').link('start', 'show', { role: 'active' })
       t.print(`to pay: ${all}`)
-      t.step('print', 'The same program as before, in three files.', { all })
+      t.step('print', 'The same program as before, in three files.')
       F.clear().role('tax', 'active')
-      t.step('later', `The tax changes next year. One short file to open: ${w.prices}.`, { all })
+      t.step('later', `The tax changes next year. One short file to open: ${w.prices}.`)
     })
   },
 }
@@ -98,7 +98,7 @@ export const build: Algorithm = {
   id: 'pl-mod-build',
   title: 'From files to one program',
   blurb: 'What happens to each file before, or while, the program runs.',
-  legend: { active: 'happening now', done: 'ready, kept' },
+  legend: { active: 'happening now', pick: 'ready, kept' },
   inputs: [],
   code: {},
   run: (_inp, lang = 'python', words = {}) => {
@@ -113,9 +113,9 @@ export const build: Algorithm = {
         F.clear().role('prices', 'active').link('report', 'prices', { role: 'active' })
         t.print('prices ready')
         t.step('prices', `Now ${w.prices} runs, top to bottom, and prints its line.`)
-        F.clear().move('prices', 'kept').role('prices', 'done')
+        F.clear().move('prices', 'kept').role('prices', 'pick')
         t.step('keep', 'It is done, and it is kept under its name.')
-        F.clear().move('report', 'kept').role('report', 'done')
+        F.clear().move('report', 'kept').role('report', 'pick')
         t.step('keep2', `${w.report} is kept too. Back in ${w.main}: it imports ${w.prices}.`)
         t.ask({ q: `Does ${w.prices} run again now?`, answer: 'No', wrong: ['Yes'] })
         F.clear().role('main', 'active').link('main', 'prices', { role: 'active' })
@@ -143,7 +143,7 @@ export const build: Algorithm = {
         t.ask({ q: 'How many files are compiled again?', answer: '2', wrong: ['1', '0'] })
         F.clear().role('lib', 'active').link('main', 'lib', { role: 'active' }).link('prices', 'lib', { role: 'active' })
         t.step('again', 'The crate is the unit, so the crate is compiled again. Other crates are not.')
-        F.clear().role('exe', 'done')
+        F.clear().role('exe', 'pick')
         t.step('done', 'That is why big Rust projects are split into several crates.')
         return
       }
@@ -164,9 +164,9 @@ export const build: Algorithm = {
       t.step('change', `You change ${w.prices} and build again.`)
       t.ask({ q: 'How many files are compiled again?', answer: w.again ? '2' : '1', wrong: [w.again ? '1' : '2', '0'] })
       F.clear().role('pricesOut', 'active').link('prices', 'pricesOut', { role: 'active' })
-      if (!w.again) F.role('mainOut', 'done')
+      if (!w.again) F.role('mainOut', 'pick')
       t.step('again', w.again ?? `Only ${w.pricesOut}. ${w.mainOut} is still good.`)
-      F.clear().role('exe', 'done')
+      F.clear().role('exe', 'pick')
       t.step('done', 'With 1,000 files, that means seconds instead of minutes.')
     })
   },
@@ -182,16 +182,16 @@ export const circle: Algorithm = {
   inputs: [],
   code: {},
   run: (_inp, _lang, words = {}) => {
-    const w: Record<string, string> = { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', start: 'main', sum: 'pay', offer: 'offer', price: 'price', ...words }
+    const w: Record<string, string> = { main: 'main.py', cart: 'cart.py', offers: 'offers.py', prices: 'prices.py', start: 'main', sum: 'pay', offer: 'offer', price: 'price', takes: 'imports', ...words }
     return trace((t) => {
       const F = t.files('files', [{ id: 'main', name: w.main }, { id: 'cart', name: w.cart }, { id: 'offers', name: w.offers }, { id: 'prices', name: w.prices }])
       F.put('start', w.start, 'main').put('sum', w.sum, 'cart').put('price', w.price, 'cart').put('offer', w.offer, 'offers').link('start', 'sum')
       t.step('start', `${w.start} asks the cart what to pay.`)
       F.link('sum', 'offer', { role: 'active' })
-      t.step('there', `${w.sum} needs ${w.offer}, so ${w.cart} imports ${w.offers}.`)
+      t.step('there', `${w.sum} needs ${w.offer}, so ${w.cart} ${w.takes} ${w.offersHead ?? w.offers}.`)
       F.clear().link('offer', 'price', { role: 'active' })
-      t.step('back', `${w.offer} needs ${w.price}, so ${w.offers} imports ${w.cart}. A circle.`)
-      F.clear().role('offer', 'removed').link('sum', 'offer').link('offer', 'price')
+      t.step('back', `${w.offer} needs ${w.price}, so ${w.offers} ${w.takes} ${w.cartHead ?? w.cart}. A circle.`)
+      F.clear().role('sum', 'removed').role('offer', 'removed').link('sum', 'offer').link('offer', 'price')
       t.step('stuck', w.stuck ?? 'Which file is loaded first? Each one waits for the other.')
       t.ask({ q: 'Which one should move out?', answer: w.price, wrong: [w.sum, w.offer] })
       F.clear().role('price', 'active')
