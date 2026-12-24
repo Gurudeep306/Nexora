@@ -1,0 +1,9 @@
+{
+ "kind": "network",
+ "view": "journey/hops",
+ "title": "The request, hop by hop",
+ "data": {
+  "packet": "get"
+ },
+ "wide": true
+}

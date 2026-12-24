@@ -1053,6 +1053,12 @@ Derivations, traps and sources of this chapter: `docs/gate/cn/parts/routing.md`.
 - Needs first: one-click
 - PYQs: 0
 
+| Category | The animation | PYQs |
+|---|---|---|
+| The whole course in one animation | 23 acts on one network, from the first bit to the last of 56 frames | |
+| What changes at each hop? | One packet, every field before and after each hop | |
+| Which one is missing? | Take a protocol away and see which test fails first | |
+
 ## Chapter 14: Revision
 
 ### cn-14-01-cn-revision · The whole subject on one page
