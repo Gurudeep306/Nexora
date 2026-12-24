@@ -4268,7 +4268,8 @@
       "pitfalls": [
         "The question swaps the usual names (private $(e,n)$, public $(d,n)$); the equations are symmetric so it does not matter."
       ],
-      "verification": "$p=3,q=11$: $n=33$, $\\phi=20$, $e=3$, $d=7$ ($21 \\equiv 1 \\bmod 20$). $M=4$: $4^3 \\bmod 33 = 31$, $31^7 \\bmod 33 = 4$ ✓."
+      "verification": "$p=3,q=11$: $n=33$, $\\phi=20$, $e=3$, $d=7$ ($21 \\equiv 1 \\bmod 20$). $M=4$: $4^3 \\bmod 33 = 31$, $31^7 \\bmod 33 = 4$ ✓.",
+      "shortcut": "The exponents fit modulo φ, the messages modulo n. So III is right and II is wrong; I is right and IV is wrong: B.\n\n- **Works when:** you ask of each equation whether it is about exponents or about messages.\n- **Fails when:** an equation mixes both. Then work it out with n = 33."
     },
     "cse-2009-cs-47": {
       "approach": "Sequence numbers must never repeat while an older packet carrying the same number may still be alive. A packet can live 64 s, so the sequence numbers of a connection must move on by at least one every 64 s: minimum rate $= 1/64$ per second.",

@@ -4733,7 +4733,8 @@
           "reason": "Counts only public keys; the $n$ private keys are also keys."
         }
       ],
-      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$)."
+      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$).",
+      "shortcut": "Try n = 3: three pairs, so 3 secret keys; three people with 2 keys each, so 6. A gives 6 and 6, B gives 6 and 3, C gives 3 and 6, D gives 3 and 3.\n\n- **Works when:** public and private keys are both counted.\n- **Fails when:** only the published keys are asked. Then it is n."
     },
     "it-2008-it-71": {
       "approach": "A valid search path for 273 keeps a shrinking interval (low, high): after each node the next key must lie strictly inside the interval, which is updated on the right (node < 273) or left (node > 273).",

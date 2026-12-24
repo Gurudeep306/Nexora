@@ -3343,7 +3343,8 @@
         "number": 97,
         "matchesKey": true
       },
-      "verification": "$97 \\times 31 = 3007$ ✓ and $96 \\times 30 = 2880$ ✓."
+      "verification": "$97 \\times 31 = 3007$ ✓ and $96 \\times 30 = 2880$ ✓.",
+      "shortcut": "p + q = 3007 − 2880 + 1 = 128. The last digit of the product is 7. Primes that add up to 128: 19 + 109, 31 + 97, 61 + 67. 31 · 97 = 3007, so 97.\n\n- **Works when:** n and φ are both given.\n- **Fails when:** the sum has many pairs of primes. Then use (p − q)² = (p + q)² − 4n."
     },
     "cse-2019-cs-55": {
       "approach": "Evaluate each side separately: the left side picks $X$ of P-rows whose $Y$ matches an R-row with $V = V2$; the right side picks $X$ of Q-rows with $T > 2$ whose $Y$ appears in R. Then take the set difference.",

@@ -1,0 +1,369 @@
+[
+ {
+  "id": "nx-cn-12-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each two members of a group share a secret key of their own. The group grows from 20 to 25 people. How many new keys are needed?",
+  "answer": 110,
+  "solution": [
+   "20 people: 20 · 19/2 = 190 keys.",
+   "25 people: 25 · 24/2 = 300 keys.",
+   "300 − 190 = **110**."
+  ],
+  "concept": "One key for each pair: n(n − 1)/2.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This counts only the pairs among the 5 new people."
+   },
+   {
+    "answer": 100,
+    "why": "This counts the pairs of old with new, but not the 10 among the new."
+   }
+  ],
+  "blocks": [
+   "fig-pairs",
+   "ex-keys-leave"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In an RSA system p = 7, q = 11 and the public exponent is e = 13. What is the private exponent d, with 0 < d < φ(n)?",
+  "answer": 37,
+  "solution": [
+   "φ = 6 · 10 = 60.",
+   "61, 121, 181, 241, 301, 361, 421 leave a rest by 13; 481 = 8 · 60 + 1 = 13 · 37.",
+   "d = **37**."
+  ],
+  "concept": "e·d leaves 1 modulo φ(n).",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "This is the inverse modulo n = 77, not modulo φ = 60."
+   }
+  ],
+  "blocks": [
+   "fig-rsa-inverse",
+   "trick-rest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The modulus of an RSA system is n = 221, and φ(n) = 192 is known. What is the difference of the two primes?",
+  "answer": 4,
+  "solution": [
+   "p + q = 221 − 192 + 1 = 30.",
+   "(p − q)² = 30² − 4 · 221 = 16.",
+   "The difference is **4**: 17 and 13."
+  ],
+  "concept": "φ = n − (p + q) + 1.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "This is the sum of the primes."
+   },
+   {
+    "answer": 16,
+    "why": "This is the square of the difference."
+   }
+  ],
+  "blocks": [
+   "fig-ex-rsa-factor",
+   "trick-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The public key of an RSA system is (e, n) = (7, 33). Which number is sent for the message m = 5?",
+  "answer": 14,
+  "solution": [
+   "5² = 25, 5⁴ ≡ 25² = 625 ≡ 31.",
+   "5⁶ ≡ 31 · 25 = 775 ≡ 16, 5⁷ ≡ 16 · 5 = 80 ≡ **14** (mod 33)."
+  ],
+  "concept": "c = mᵉ mod n: square and take the rest.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This takes the power modulo φ = 20."
+   },
+   {
+    "answer": 2,
+    "why": "This is 5 · 7 mod 33. The exponent is a power, not a factor."
+   }
+  ],
+  "blocks": [
+   "fig-rsa",
+   "ex-rsa-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Two parties use Diffie-Hellman with modulus 13 and base 2. Their secrets are 5 and 8. What is their common key?",
+  "answer": 3,
+  "solution": [
+   "A = 2⁵ mod 13 = 6, B = 2⁸ mod 13 = 9.",
+   "K = 9⁵ mod 13 = 6⁸ mod 13 = **3**.",
+   "Shorter: 40 mod 12 = 4, and 2⁴ = 16 leaves 3."
+  ],
+  "concept": "K = g to the ab, modulo p.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This multiplies the two numbers that travel: 6 · 9 mod 13."
+   },
+   {
+    "answer": 4,
+    "why": "This is the exponent 40 mod 12, not the power."
+   }
+  ],
+  "blocks": [
+   "fig-dh",
+   "trick-ab"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Eve watches a Diffie-Hellman exchange with modulus 11 and base 2. She sees the numbers 9 and 6. Which key do the two parties have?",
+  "answer": 5,
+  "solution": [
+   "Powers of 2 modulo 11: 2, 4, 8, 5, 10, 9, 7, 3, 6, 1.",
+   "9 is power 6, and 6 is power 9.",
+   "6 · 9 = 54, 54 mod 10 = 4, 2⁴ = 16 leaves **5**."
+  ],
+  "concept": "With a small modulus the secret exponent is found by trying.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This multiplies the two numbers that travel: 54 mod 11."
+   }
+  ],
+  "blocks": [
+   "ex-dh-eve",
+   "trick-ab"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A hash function gives digests of 20 bits, all equally likely. About 1.18·√N random messages give a collision with probability one half, where N is the number of digests. How many messages is this, rounded to the nearest integer?",
+  "answer": 1208,
+  "solution": [
+   "N = 2²⁰, √N = 2¹⁰ = 1024.",
+   "1.18 · 1024 = 1208.3, so **1208**."
+  ],
+  "concept": "About the square root of the number of digests.",
+  "common_wrong": [
+   {
+    "answer": 618660,
+    "why": "This is about 0.59 · N. The birthday bound uses the root of N."
+   },
+   {
+    "answer": 1048577,
+    "why": "With one message more than digests a collision is certain, not only likely."
+   }
+  ],
+  "blocks": [
+   "fig-birthday",
+   "trick-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Asha signs with RSA. Her public key is (e, n) = (3, 55), her private exponent is d = 27. The digest of her message is 12. Which number is the signature?",
+  "answer": 23,
+  "solution": [
+   "Sign with the private key: 12²⁷ mod 55.",
+   "12² = 144 ≡ 34, 12⁴ ≡ 1 (34² = 1156 = 21 · 55 + 1).",
+   "27 = 6 · 4 + 3, so 12³ = 34 · 12 = 408 ≡ **23**."
+  ],
+  "concept": "signature = digest to the d, modulo n.",
+  "common_wrong": [
+   {
+    "answer": 34,
+    "why": "This is 12² mod 55. The exponent 27 leaves 3 by 4, not 2."
+   },
+   {
+    "answer": 12,
+    "why": "This is the digest itself, not locked."
+   }
+  ],
+  "blocks": [
+   "fig-sign",
+   "ex-rsa-power"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Asha sends Ben the message m together with K(H(m)), where K locks with Asha's private key. Everybody has the public keys. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only Ben can read m"
+   },
+   {
+    "l": "B",
+    "t": "Ben can find out that m was changed on the way"
+   },
+   {
+    "l": "C",
+    "t": "Ben could have made this signature himself"
+   },
+   {
+    "l": "D",
+    "t": "Ben can show a third person that Asha signed m"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "m travels open: everybody can read it, so A is false.",
+   "Ben compares H(m) with the opened signature, so a change shows: B.",
+   "Ben has no key that could make this signature: C is false, and D is true."
+  ],
+  "concept": "A signature gives integrity and proof of the sender, no secrecy.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The message itself is not locked."
+   },
+   {
+    "answer": "C",
+    "why": "A signature needs the private key, and only Asha has it."
+   }
+  ],
+  "blocks": [
+   "fig-sign",
+   "ex-sign-judge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A packet filter reads its rules from the top and stops at the first that fits: (1) deny TCP from outside with SYN = 1 and ACK = 0; (2) allow TCP from outside to port 80; (3) allow all from inside; (4) deny all. Which one of the following is possible?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An outside host opens a connection to a web server inside"
+   },
+   {
+    "l": "B",
+    "t": "An outside host sends a segment with ACK = 1 to port 80 inside"
+   },
+   {
+    "l": "C",
+    "t": "An inside host opens a connection to an outside web server and gets its page"
+   },
+   {
+    "l": "D",
+    "t": "An outside host pings an inside host"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A visit from outside begins with SYN = 1, ACK = 0: rule 1 drops it, so port 80 cannot be reached for a new connection (A).",
+   "The first packet of an inside host passes by rule 3. The answer comes to a high port of this host: rule 2 fits only port 80, so rule 4 drops it (C).",
+   "A packet with ACK = 1 to port 80 passes by rule 2 (B)."
+  ],
+  "concept": "Go through the rules for each single packet, both ways.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Rule 1 stands before rule 2 and drops the first packet."
+   },
+   {
+    "answer": "C",
+    "why": "The answer goes to the port of the client, not to port 80, and rule 4 drops it."
+   },
+   {
+    "answer": "D",
+    "why": "Rule 4 drops ICMP from outside."
+   }
+  ],
+  "blocks": [
+   "fig-firewall",
+   "ex-look-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A browser loads a page over HTTPS with TLS 1.3. The address must first be found with one query that takes one RTT. The page names 3 small images on the same server. The connection stays open, without pipelining. Sending times are ignored and the RTT is 30 ms. How many milliseconds pass until everything is there?",
+  "answer": 210,
+  "solution": [
+   "Address 1, TCP 1, TLS 1, page 1: 4 RTT.",
+   "3 images, one after the other: 3 RTT.",
+   "7 · 30 = **210** ms."
+  ],
+  "concept": "HTTPS adds one round trip for each connection.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "The handshake of TLS was forgotten."
+   },
+   {
+    "answer": 390,
+    "why": "This opens a new connection with a new handshake for every image: 4 + 3 · 3 = 13 RTT."
+   }
+  ],
+  "blocks": [
+   "fig-tls",
+   "ex-tls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-12-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A tunnel puts every IP packet into a new one: 20 bytes of new IP header and 40 bytes of IPsec. The MTU of the path is 1500 bytes. A TCP sender uses headers of 20 bytes for IP and 20 for TCP. What is the largest MSS, in bytes, with which no packet must be cut?",
+  "answer": 1400,
+  "solution": [
+   "Inner packet: 1500 − 20 − 40 = 1440 bytes.",
+   "Minus its own headers: 1440 − 40 = **1400**."
+  ],
+  "concept": "Take off the tunnel first, then the inner headers.",
+  "common_wrong": [
+   {
+    "answer": 1460,
+    "why": "This is the MSS without a tunnel."
+   },
+   {
+    "answer": 1440,
+    "why": "This is the whole inner packet, with its headers."
+   }
+  ],
+  "blocks": [
+   "ex-tls-tunnel"
+  ],
+  "source": "nexora"
+ }
+]

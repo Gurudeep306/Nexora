@@ -3511,7 +3511,8 @@
       "pitfalls": [
         "Mixing up signing (sender private key) with encryption for confidentiality (receiver public key)."
       ],
-      "verification": "Only the holder of K_B^- can create a value that K_B^+ maps back to H(m)."
+      "verification": "Only the holder of K_B^- can create a value that K_B^+ maps back to H(m).",
+      "shortcut": "B signs, so B's private key must appear: K_B with a minus. Only option B has it.\n\n- **Works when:** exactly one option uses the signer's private key.\n- **Fails when:** options also differ in m or H(m). A signature normally locks the digest."
     },
     "cse-2016-1-cs-53": {
       "approach": "Each fragment can carry MTU − header bytes of data, rounded down to a multiple of 8 (fragment offsets are in 8-byte units); divide the original payload by that.",

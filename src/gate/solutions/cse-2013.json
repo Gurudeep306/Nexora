@@ -1349,7 +1349,8 @@
       "pitfalls": [
         "Undoing the layers in the same order they were applied instead of reverse order."
       ],
-      "verification": "Each key used by X is one X possesses (own private, Y's public); each used by Y is one Y possesses (own private, X's public)."
+      "verification": "Each key used by X is one X possesses (own private, Y's public); each used by Y is one Y possesses (own private, X's public).",
+      "shortcut": "Last on, first off. The outer layer must open with Y's private key, so decryption begins with it. Only D has this.\n\n- **Works when:** the options list the keys in order.\n- **Fails when:** two options begin alike. Then check the sender's side: sign with X's private key first."
     },
     "cse-2013-cs-14": {
       "approach": "Count the nodes that process the packet at each layer: hosts and routers all go up to the network layer; data link layer is entered and left once per hop.",
