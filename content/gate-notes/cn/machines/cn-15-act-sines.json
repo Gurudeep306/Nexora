@@ -1,7 +1,7 @@
 {
   "kind": "network",
   "view": "physical/harmonics",
-  "title": "1 The byte as sines",
+  "title": "The byte as sines",
   "data": {
     "rate": 1000,
     "bits": "10110010",
