@@ -946,11 +946,20 @@ export function CodeEditor({
       suggestSelection: 'first',
       wordBasedSuggestions: 'currentDocument',
       occurrencesHighlight: 'singleFile',
-      glyphMargin: true,
       quickSuggestions: { other: 'on', comments: 'off', strings: 'off' },
       tabCompletion: 'on',
       find: { seedSearchStringFromSelection: 'selection', addExtraSpaceOnTop: false },
     })
+    // A narrow box (a phone) gives its width to the code: no icon or fold columns, and line numbers two digits wide.
+    let narrow: boolean | null = null
+    const fitGutter = () => {
+      const now = editor.getLayoutInfo().width < 480
+      if (now === narrow) return
+      narrow = now
+      editor.updateOptions({ glyphMargin: !now, folding: !now, lineNumbersMinChars: now ? 2 : 5, lineDecorationsWidth: now ? 8 : 10 })
+    }
+    fitGutter()
+    editor.onDidLayoutChange(fitGutter)
   }
 
   /** Run the syntax check now and mark what it finds (amber, apart from the judge's errors). */

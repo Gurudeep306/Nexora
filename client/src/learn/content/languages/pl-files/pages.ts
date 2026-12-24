@@ -157,6 +157,7 @@ export const close: Page = {
         { id: 'not-closed', out: ['30\nclosed\n', 'bad line\n', '7\nclosed\n', 'bad line\n'], say: 'After a bad line the file stays open. Which way out goes past your close?' },
         { id: 'partial', out: ['30\nclosed\n', '10\nclosed\n', '7\nclosed\n', '0\nclosed\n'], say: 'It is closed, good. But 10 is not the sum of this file, and nobody is told.' },
         { id: 'too-early', out: ['closed\n30\n', 'closed\nbad line\n', 'closed\n7\n', 'closed\nbad line\n'], say: '“closed” is there, but it comes first. The task wants it last: what has to be printed before you close?' },
+        { id: 'uncaught', out: ['30\nclosed\n', { stops: { python: 'ValueError', js: 'no number', java: 'NumberFormatException', cpp: 'invalid_argument', rust: 'InvalidDigit' } }, '7\nclosed\n', { stops: { python: 'ValueError', js: 'no number', java: 'NumberFormatException', cpp: 'invalid_argument', rust: 'InvalidDigit' } }], say: 'A bad line ends the program, and the line with close is never reached. Which part has to run either way?', langs: ['python', 'js', 'java', 'cpp', 'rust'] },
       ],
     },
     {
@@ -222,6 +223,7 @@ export const missing: Page = {
         { id: 'nothing-saved', out: ['no file\n', '70\n', '90\n', 'no file\n', 'no file\n', '100\n'], say: 'With no file yet, nothing was saved. The first score has nothing to beat, so what should happen to it?' },
         { id: 'zero-lost', out: ['50\n', '70\n', '90\n', '5\n', 'no file\n', '100\n'], say: 'A first score of 0 was not saved. What could the best be before there is any, so that even 0 beats it?' },
         { id: 'as-text', out: ['50\n', '70\n', '90\n', '5\n', '0\n', '90\n'], say: '100 did not beat 90. As texts, 1 comes before 9: what should the two scores be before you compare them?', langs: ['python', 'js'] },
+        { id: 'first-run', out: [{ stops: { python: 'FileNotFoundError', js: 'ENOENT', java: 'NoSuchFileException', rust: 'NotFound' } }, '70\n', '90\n', { stops: { python: 'FileNotFoundError', js: 'ENOENT', java: 'NoSuchFileException', rust: 'NotFound' } }, { stops: { python: 'FileNotFoundError', js: 'ENOENT', java: 'NoSuchFileException', rust: 'NotFound' } }, '100\n'], say: 'It works once there is a best score, but the very first run stops. What does opening do when the file isn’t there?', langs: ['python', 'js', 'java', 'rust'] },
       ],
     },
     {
