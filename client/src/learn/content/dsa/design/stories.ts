@@ -7,7 +7,7 @@ export const desStoryShelf: Algorithm = {
   id: 'des-story-shelf',
   title: 'A small shelf in front of a slow library',
   blurb: 'A book on the shelf takes 1 minute, one from the library takes 10. The shelf is kept in order of last use.',
-  legend: { found: 'on the shelf (1 min)', new: 'fetched (10 min)', removed: 'goes back' },
+  legend: { active: 'the book you need now', removed: 'goes back' },
   inputs: [
     { name: 'asks', label: 'Books you need, in order', type: 'string', default: 'art art bio art law map art bio', hint: 'short names, at most 12' },
     { name: 'cap', label: 'Books that fit', type: 'number', default: '3', min: 1, max: 5 },
@@ -79,7 +79,7 @@ def serve(asks, cap):
       let minutes = 0
       t.step('start', `The shelf is empty and holds ${c}. Without it, all ${a.length} requests would cost ${a.length * 10} minutes.`, { minutes })
       a.forEach((b, i) => {
-        need.clear().role(i, 'active')
+        need.ptr('now', i)
         S.clear()
         const at = S.values().indexOf(b)
         if (at >= 0) {
@@ -87,7 +87,7 @@ def serve(asks, cap):
           const last = S.length - 1
           const cell = S.cells.splice(at, 1)[0]
           S.cells.push(cell)
-          S.role(last, 'found')
+          S.role(last, 'active')
           t.step('hit', at === last ? `The ${b} book is on the shelf: 1 minute. It was already the book used last.` : `The ${b} book is on the shelf: 1 minute. It moves to the right end, because it is now the book used last.`, { minutes })
           return
         }
@@ -98,10 +98,10 @@ def serve(asks, cap):
         }
         minutes += 10
         S.push(b)
-        S.role(S.length - 1, 'new')
+        S.role(S.length - 1, 'active')
         t.step('fetch', `The ${b} book comes from the library: 10 minutes. It joins the right end of the shelf.`, { minutes })
       })
-      need.clear()
+      need.ptr('now', null)
       S.clear()
       t.step('done', `${minutes} minutes instead of ${a.length * 10}. The shelf helps because the same books are asked for again and again.`, { minutes })
     })

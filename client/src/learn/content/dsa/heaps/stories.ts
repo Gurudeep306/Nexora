@@ -7,7 +7,7 @@ export const heapStoryEr: Algorithm = {
   id: 'heap-story-er',
   title: 'An emergency room: who is next?',
   blurb: 'Each number is how urgent a patient is; 1 is the most urgent. "call" means the doctor takes the next one.',
-  legend: { new: 'just arrived', active: 'moving', compare: 'compared with', found: 'called in' },
+  legend: { new: 'just arrived', active: 'moving, or called in', compare: 'compared with' },
   inputs: [{ name: 'log', label: 'What happens', type: 'string', default: '6 4 8 5 2 call 3 call', hint: 'numbers 1 to 99 and call, at most 12' }],
   code: {
     pseudo: `
@@ -101,7 +101,7 @@ def night(log):                       # 0 means "call"
             k = p
           }
         } else if (vals.length) {
-          T.role(ids[0], 'found')
+          T.role(ids[0], 'active')
           const top = vals[0]
           t.step('call', `The doctor is free. The most urgent patient, ${top}, is on top. No search.`, { compared })
           out.push(top)

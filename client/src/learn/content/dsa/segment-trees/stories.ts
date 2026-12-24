@@ -8,7 +8,7 @@ export const segStoryOvers: Algorithm = {
   id: 'seg-story-overs',
   title: 'Runs between two overs: single overs or ready blocks',
   blurb: 'Eight overs of cricket. The tree holds the total of every block of 2, 4 and 8 overs.',
-  legend: { active: 'read now', found: 'a ready block that is used', window: 'the overs asked for' },
+  legend: { active: 'read now', window: 'asked for, or already used', dim: 'not needed' },
   inputs: [
     { name: 'arr', label: 'Runs in overs 1 to 8', type: 'array', default: '6 2 9 4 7 1 12 5', maxLen: 8 },
     { name: 'from', label: 'From over', type: 'number', default: '2', min: 1, max: 8 },
@@ -73,11 +73,11 @@ def ask(v, lo, hi, l, r):                 # @again
     if (a.length !== 8 || a.some((v) => !Number.isInteger(v) || v < 0 || v > 99)) throw new Error('Give exactly 8 whole numbers from 0 to 99.')
     if (!Number.isInteger(l) || !Number.isInteger(r) || l < 1 || r > 8 || l > r) throw new Error('Choose overs from 1 to 8, the first not after the last.')
     return trace((t) => {
-      const T = t.tree('T', { binary: true, label: 'totals of blocks (o3–4 means overs 3 to 4)' })
+      const T = t.tree('T', { binary: true, label: 'totals (3–4 means overs 3 to 4)' })
       const nodes: { id: string; lo: number; hi: number; sum: number }[] = []
       const build = (lo: number, hi: number): string => {
         const sum = a.slice(lo - 1, hi).reduce((x, y) => x + y, 0)
-        const id = T.node(sum, lo === hi ? `o${lo}` : `o${lo}–${hi}`)
+        const id = T.node(sum, lo === hi ? `${lo}` : `${lo}–${hi}`)
         nodes.push({ id, lo, hi, sum })
         if (lo < hi) {
           const m = (lo + hi - 1) / 2
@@ -116,7 +116,7 @@ def ask(v, lo, hi, l, r):                 # @again
           reads++
           used.push(n)
           T.clear()
-          for (const u of used) T.role(u.id, 'found')
+          for (const u of used) T.role(u.id, u === n ? 'active' : 'window')
           t.step('block', lo === hi ? `Over ${lo} stands alone: ${n.sum}. The sum is ${sum}.` : `Overs ${lo} to ${hi} lie completely inside. Their total, ${n.sum}, is ready. The sum is ${sum}.`, { sum, reads })
           return
         }
@@ -125,6 +125,8 @@ def ask(v, lo, hi, l, r):                 # @again
         ask(m + 1, hi)
       }
       ask(1, 8)
+      T.clear()
+      for (const n of nodes) T.role(n.id, used.includes(n) ? 'window' : 'dim')
       t.step('done', `The same answer, ${sum}, from ${used.length} ${used.length === 1 ? 'block' : 'blocks'} instead of ${plain} ${plain === 1 ? 'over' : 'overs'}. For 100,000 values it is a few dozen blocks at most.`, { sum, reads })
     })
   },

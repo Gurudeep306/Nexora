@@ -9,7 +9,7 @@ export const trieStoryContacts: Algorithm = {
   id: 'trie-story-contacts',
   title: 'Typing a name: check every contact, or follow the letters?',
   blurb: 'Six contacts. After each typed letter, the first way checks all names again; the tree takes one step.',
-  legend: { found: 'still fits', dim: 'ruled out', active: 'where the typed letters lead' },
+  legend: { dim: 'ruled out', active: 'where the typed letters lead' },
   inputs: [{ name: 'typed', label: 'You type', type: 'string', default: 'rav', maxLen: 5, hint: 'the contacts are ravi, rani, raj, ria, sam, sara' }],
   code: {
     pseudo: `
@@ -79,7 +79,7 @@ def follow(place, typed):                 # @start
         A.clear()
         checks += NAMES.length
         const fit = NAMES.filter((n) => n.startsWith(p))
-        NAMES.forEach((n, k) => A.role(k, fit.includes(n) ? 'found' : 'dim'))
+        NAMES.forEach((n, k) => A.role(k, fit.includes(n) ? null : 'dim'))
         t.step('scan', `You type "${p[i - 1]}". The list checks all ${NAMES.length} names for "${p}": ${fit.length ? `${fit.join(', ')} ${fit.length === 1 ? 'fits' : 'fit'}` : 'nobody fits'}. That is ${checks} checks so far.`, { checks, steps })
         const to = next.get(place)!.get(p[i - 1])
         if (!to) {

@@ -15,7 +15,7 @@ export const btStoryFolders: Algorithm = {
   id: 'bt-story-folders',
   title: 'Find one file: a long list against folders',
   blurb: 'Six files, twice: once as a flat list, once grouped in folders.',
-  legend: { active: 'looking here now', dim: 'ruled out', found: 'the file' },
+  legend: { active: 'looking here now', dim: 'ruled out' },
   inputs: [{ name: 'file', label: 'File to find', type: 'string', default: 'beach', hint: 'song, live, maths, os, home or beach' }],
   code: {
     pseudo: `
@@ -84,10 +84,11 @@ def find_in_tree(place, path):            # @root
         looks++
         A.clear()
         for (let j = 0; j < i; j++) A.role(j, 'dim')
-        A.role(i, i === at ? 'found' : 'active')
+        A.role(i, 'active')
         t.step(i === at ? 'listhit' : 'list', i === at ? `"${want}" is found after ${looks} ${looks === 1 ? 'look' : 'looks'}. With 50,000 files it could be 50,000 looks.` : `The list: is "${names[i]}" the file? No. The list gives no hint, so read on.`, { looks })
       }
       let steps = 0
+      A.clear()
       T.role(root, 'active')
       t.step('root', 'Now the folders. Start at the top, called the root.', { looks, choices: steps })
       const dir = dirs.find((d) => d.fs.includes(want))!
@@ -101,13 +102,13 @@ def find_in_tree(place, path):            # @root
       t.step('open', `Open ${dir.d}. ${out.map((o) => o.d).join(' and ')} and everything inside them are ruled out without a look.`, { looks, choices: steps })
       steps++
       const hit = dir.kids[dir.fs.indexOf(want)]
-      T.role(dir.id, null).role(hit, 'found').edgeRole(root, dir.id, null).edgeRole(dir.id, hit, 'active')
+      T.role(dir.id, null).role(hit, 'active').edgeRole(root, dir.id, null).edgeRole(dir.id, hit, 'active')
       t.step('found', `Inside ${dir.d} is "${want}". Two choices. In a big disk each choice rules out far more, so the way down stays short.`, { looks, choices: steps })
     })
   },
 }
 
-const SIZES: Record<string, number> = { song: 4, live: 9, maths: 2, os: 3, home: 5, beach: 7 }
+const SIZES: Record<string, number> = { song: 4, live: 9, home: 5, beach: 7 }
 
 export const btStorySize: Algorithm = {
   id: 'bt-story-size',
@@ -154,7 +155,7 @@ def size(place):
       const S = t.stack('S', 'folders still waiting')
       const root = T.node(TOP)
       T.setRoot(root)
-      for (const [d, fs] of FOLDERS) {
+      for (const [d, fs] of FOLDERS.filter(([d]) => d !== 'Notes')) {
         const id = T.node(d)
         T.addChild(root, id)
         for (const f of fs) T.addChild(id, T.node(f))
