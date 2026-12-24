@@ -3792,7 +3792,8 @@
       "pitfalls": [
         "Mixing up slow start (exponential) with congestion avoidance (linear)."
       ],
-      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1."
+      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1.",
+      "shortcut": "Per RTT the window doubles: 1, 2, 4, 8. That is exponential, whatever the name “slow” suggests.\n\n- **Works when:** the growth is seen over round trips.\n- **Fails when:** it is counted per ACK. Then it is +1 each time."
     },
     "cse-2008-cs-57": {
       "approach": "Count host bits from the mask: $255.255.248.0$ has 21 one-bits, leaving 11 host bits; subtract the all-zeros and all-ones addresses.",
@@ -3902,7 +3903,8 @@
       "pitfalls": [
         "Using $C/M$ and forgetting the refill."
       ],
-      "verification": "At $t=2$: tokens available $16+4=20$ Mb = bits sent $10\\times2=20$ Mb."
+      "verification": "At $t=2$: tokens available $16+4=20$ Mb = bits sent $10\\times2=20$ Mb.",
+      "shortcut": "The level falls by 10 − 2 = 8 Mbit per second. 16/8 = 2 s.\n\n- **Works when:** the bucket starts full, and all numbers are in megabits.\n- **Fails when:** the capacity is in bytes. Then times 8 first. 16/10 = 1.6 s is the trap in option A."
     },
     "cse-2008-cs-59": {
       "approach": "After `listen()`, the server kernel completes the TCP three-way handshake itself and queues the connection in the backlog; `accept()` only dequeues it. So the client's `connect()` can succeed even though the server process never ran `accept()`.",

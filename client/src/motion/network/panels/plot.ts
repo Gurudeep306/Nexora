@@ -24,7 +24,9 @@ export const layout: Layout<PlotPanel> = (steps, width) => {
   const ends = Math.max(0, ...steps.flatMap((s) => s.lines.map((l) => (l.name ? small(l.name) + 10 : 0))))
   // The name of a line stands at its end, or above it when that costs too much width.
   const beside = ends > 0 && ends < width * 0.24
-  const right = beside ? ends : 10
+  // The last number under the axis stands half outside the frame of the curves.
+  const last = Math.max(0, ...steps.map((s) => textWidth(say(ticks(s.x).at(-1) ?? 0), 11, true, 500) / 2 + 1))
+  const right = Math.max(beside ? ends : 10, last)
   const top = 24
   const all = width - room - right
   // A true scale: the largest frame of the shape of the two ranges, in the middle.

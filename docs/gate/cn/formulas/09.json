@@ -80,7 +80,7 @@
     "example": "ex-udp-max"
   },
   {
-    "id": "tcp-checksum",
+    "id": "udp-checksum",
     "name": "Internet checksum",
     "tex": "\\text{sum} + \\text{checksum} = \\text{FFFF}",
     "when": "one's complement sum of 16-bit words, carries brought round",

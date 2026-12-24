@@ -4625,7 +4625,8 @@
       "pitfalls": [
         "Treating slow start as flow control because it limits the sender — it limits by the congestion window, not the receiver's window."
       ],
-      "verification": "S2 is false, eliminating A and D; S1 is true, eliminating C."
+      "verification": "S2 is false, eliminating A and D; S1 is true, eliminating C.",
+      "shortcut": "Ask whom each one protects. TCP does both jobs, so S1 is true. UDP does neither: strike S2, and with it A and D. Slow start is about the network only: strike S4, and with it C. Left: B.\n\n- **Works when:** each statement names one mechanism or one protocol.\n- **Fails when:** a statement speaks of the window that is really used. min(cwnd, rwnd) serves both."
     },
     "it-2008-it-69": {
       "approach": "Walk through the TCP state machine for the passive opener (server) and ask what happens when each handshake segment is lost.",

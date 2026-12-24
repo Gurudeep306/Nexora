@@ -6289,7 +6289,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "After a timeout the RTT-$k$ window is $2^{k-1}$ MSS while below ssthresh: $2^{3-1}=4\\ (<6)$.",
+      "shortcut": "Threshold 6, window 1. The RTTs after the timeout have the windows 1, 2, 4: the third is 4, still below 6.\n\n- **Works when:** the first RTT after the timeout uses 1 MSS.\n- **Fails when:** the threshold is smaller than the doubled window. With W = 6 the third would be 3, not 4.",
       "pitfalls": [
         "Treating the loss like 3 duplicate ACKs (fast recovery, cwnd $=6$) — that is only for duplicate-ACK loss detection, not a timeout.",
         "Counting one doubling too many and answering 8 — the first RTT after the timeout already uses cwnd $=1$.",
