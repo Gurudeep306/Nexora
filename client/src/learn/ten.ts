@@ -8,8 +8,8 @@ import { parseInputs } from './engine/inputs.ts'
   minutes and the course words all read them here.
 */
 
-export type StepBlock = Extract<Block, { t: 'start' | 'recipe' | 'worked' | 'use' | 'recap' }>
-export const isStepBlock = (b: Block): b is StepBlock => b.t === 'start' || b.t === 'recipe' || b.t === 'worked' || b.t === 'use' || b.t === 'recap'
+export type StepBlock = Extract<Block, { t: 'opening' | 'start' | 'reason' | 'recipe' | 'worked' | 'tries' | 'use' | 'recap' }>
+export const isStepBlock = (b: Block): b is StepBlock => b.t === 'opening' || b.t === 'reason' || b.t === 'tries' || b.t === 'start' || b.t === 'recipe' || b.t === 'worked' || b.t === 'use' || b.t === 'recap'
 
 /** A sentence in this language; empty when nobody wrote one. */
 export const saidIn = (s: Said, lang?: PlLang): string => (typeof s === 'string' ? s : ((lang && s[lang]) ?? s.any ?? ''))
@@ -19,8 +19,13 @@ export function sentencesOf(b: StepBlock): Said[] {
   switch (b.t) {
     case 'start':
       return [b.scene, ...(b.before ? [b.before] : []), ...(b.trouble ? [b.trouble] : []), b.idea, ...b.like.flatMap(([, thing, place]) => [thing, place]), ...(b.but ? [b.but] : []), ...(b.terms ?? []).flat()]
+    case 'opening':
+      return [...b.points.flatMap(([, label, text]) => [label, text]), ...b.stops.flat()]
+    case 'reason':
     case 'recipe':
       return b.steps.flat()
+    case 'tries':
+      return b.items.flatMap((x) => [x.title, x.ask, ...('work' in x ? x.work : []), x.answer])
     case 'worked':
       return [b.goal, ...('rows' in b ? b.rows.map((r) => r.do) : [])]
     case 'use':
@@ -31,7 +36,20 @@ export function sentencesOf(b: StepBlock): Said[] {
 }
 
 /** The sentences that speak of everyday things only: a course word in them has its ordinary meaning. */
-export const everydayOf = (b: StepBlock): Said[] => (b.t === 'start' ? [b.scene, ...b.like.map(([, thing]) => thing)] : [])
+export function everydayOf(b: StepBlock): Said[] {
+  switch (b.t) {
+    case 'opening':
+    case 'tries':
+      return sentencesOf(b)
+    case 'start':
+      // A term's own name is explained right beside it.
+      return [b.scene, ...(b.before ? [b.before] : []), ...(b.trouble ? [b.trouble] : []), ...b.like.map(([, thing]) => thing), ...(b.terms ?? []).map(([term]) => term)]
+    case 'use':
+      return b.good.map(([where]) => where)
+    default:
+      return []
+  }
+}
 
 export interface ShownRow {
   text: string

@@ -160,7 +160,7 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
         {ai && pageIndex === 0 && <WhatYouNeed topicId={topic.id} />}
         <PackProvider topic={topic.id} page={page.id}>
           <PageSeen key={page.id} end={end} />
-          <CourseWords blocks={page.blocks} on={pl}>
+          <CourseWords blocks={page.blocks} plain={page.plainWords} on={pl}>
           {groupFigures(page.blocks).map((g, i) =>
             g.kind === 'scrolly' ? <ScrollyFigure key={i} viz={g.viz} steps={g.steps} /> : <LessonBlock key={i} b={g.b} bank={bank} />,
           )}

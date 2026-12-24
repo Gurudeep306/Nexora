@@ -130,7 +130,7 @@ const compact: Page = {
     { t: 'syntax', id: 'compact', title: 'A constructor without a list' },
     {
       t: 'recipe',
-      title: 'What belongs into it',
+      title: 'What belongs in it',
       steps: [
         ['Refuse what can never be right.', 'An age below 0 is a mistake, so say it loudly and early.'],
         ['Repair what is only untidy: `name = name.strip()`.', 'You change the parameter. Java stores it afterwards.'],

@@ -134,12 +134,17 @@ blocks now stand around the beats. The order of a page:
 | Step the owner asked for | Block |
 |---|---|
 | 1 real problem, 2 what people did before and what went wrong, 3 intuition, 4 every term | `start`: the opening picture sets each everyday thing beside its place in the program |
+| how one gets to the idea | a story animation (the problem itself, no code), then `reason`: the questions that lead to it |
 | 5 build it up, from the simplest case | `viz`, then `syntax` |
 | 6 the rule, and why each step is there | `recipe` |
-| 7 a worked example | `lab` (predict and run), then `worked`: that run, or the animation's with another input, step by step |
+| 7 a worked example | `lab` (predict and run), then `worked`: that run, or the animation's with another input, step by step; then `tries`: more examples, from other settings |
 | 8 where it is used, and when not | `use` |
 | 9 common mistakes and a recap | `breakit`, then `recap` |
 | 10 the questions | `arrange`, `make`, `bridge`, `check` |
+
+The first page of a stage or a track starts with `opening`: what this whole part is for. The path of thinking, the stories and the
+extra examples came on 2026-12-24, when the owner asked for the quality of the DSA course here too: intuition from scratch, "the way
+we should think, not just the ratification". Under `--strict` every page needs `reason` and `tries`, and every stop a story.
 
 Every page says what one would do without its idea (*before*) and what goes wrong then: "why does it exist" is asked of each page.
 On a page it reads in this order: problem, before, trouble, idea, the picture, the terms.
@@ -174,11 +179,11 @@ Every difference carries one of five labels, in words and with an icon, never co
 ### Limits the checker enforces
 
 - Minutes are worked out from the blocks, never typed by hand.
-- The ten steps: 80 to 420 words a page (120 at least on a stop's first page), at most 24 words a point and 30 for the opening
+- The ten steps: 80 to 560 words a page (120 at least on a stop's first page), at most 24 words a point, 40 for an answer of `reason` and 30 for the opening
   scene. The steps of a worked example don't count towards the total, and what they print is compared with the real run.
 - Outside them, at most **150 words** of always-visible prose per page and **45 words** between two things to look at
   or do. Captions, notes and callouts count; code and folds don't.
-- The first block after `start` is a `viz` with an `ask`. Each page has a `lab` and a `make`; each stop has at least two `arrange`.
+- After `start` (and the story and `reason`) comes a `viz` with an `ask`. `opening`, stories and `tries` don't count as words. Each page has a `lab` and a `make`; each stop has at least two `arrange`.
 - Each `make` has at least two `slips`: a wrong program kept for the checker, the outputs it gives, and the reply. The
   checker runs it and fails if a slip passes the tests or prints something else.
 - Each mistake to find names its wrong line in every language.

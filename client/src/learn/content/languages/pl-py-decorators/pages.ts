@@ -451,7 +451,7 @@ const stack: Page = {
       hints: ['Keep the number on the wrapper: `wrapper.calls = 0`, set in deco.', 'Or a variable in deco, with `nonlocal calls` in the wrapper.', 'If the number has reached n: `return "limit"`.'],
       slips: [
         { id: 'too-late', out: ['a\na\na\nb\nlimit\n', 'b\nb\na\n'], say: 'Each one runs once too often. Compare before you count, and look at the =.' },
-        { id: 'together', out: ['a\na\nlimit\nlimit\nlimit\n', 'b\nlimit\na\n'], say: 'a and b share one number. It belongs into deco, not outside of everything.' },
+        { id: 'together', out: ['a\na\nlimit\nlimit\nlimit\n', 'b\nlimit\na\n'], say: 'a and b share one number. It belongs in deco, not outside of everything.' },
       ],
     },
     { t: 'check', ids: ['de-st-order', 'de-st-keep', 'de-st-choose'] },
