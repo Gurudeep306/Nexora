@@ -389,13 +389,13 @@ for (int i = 0; i < k; i++)
     turns: { idiom: 'C++23 has `std::generator` with `co_yield`. Until your compiler knows it, a lambda will do.', starter: main([], '    int a, b;\n    std::cin >> a >> b;\n    auto first = steps(a);\n\n    // your code here\n    std::cout << first() << "\\n";\n', '// Each call hands out one number. 0 can mean: it is over.\nauto steps(int start) {\n    return [x = start]() mutable {\n        return x;\n    };\n}\n\n') },
   },
   questions: {
-    'it-pro-used': { code: 'std::vector<int> xs = {1, 2, 3};\nauto it = xs.begin();\nint a = 0, b = 0;\nwhile (it != xs.end()) a += *it++;\nwhile (it != xs.end()) b += *it++;\nstd::cout << a << " " << b;' },
+    'it-pro-used': { code: 'std::vector xs = {1, 2, 3};\nauto it = xs.begin();\nauto end = xs.end();\nint a = 0, b = 0;\nwhile (it != end) a += *it++;\nwhile (it != end) b += *it++;\nstd::cout << a << " " << b;' },
     'it-pro-over': { options: ['*it is 0', 'it == xs.end()', 'it is a null pointer'], answer: 1, miss: ['At the end there is no item to read.', '', 'It is a real place, one past the last item.'], explain: 'end() is one past the last item. Never read from it.' },
-    'it-com-read': { code: 'auto odd = [](int x) { return x % 2 == 1; };\nfor (int x : std::views::iota(0, 5) | std::views::filter(odd)) {\n    std::cout << x * 10 << " ";\n}', explain: 'iota(0, 5) is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
-    'it-pip-first': { code: 'std::vector<int> xs = {1, 2, 3, 4};\nauto odd = [](int x) { return x % 2 == 1; };\nfor (int x : xs | std::views::filter(odd)) {\n    std::cout << x * x << "\\n";\n}', explain: 'A view is lazy: it takes one number all the way before it takes the next.' },
-    'it-pip-asks': { code: 'std::vector<int> xs = {1, 2, 3};\nauto line = xs | std::views::transform([](int x) {\n    std::cout << x << "\\n";\n    return x;\n});', explain: 'A view runs only when someone walks over it, with a for loop for example.' },
+    'it-com-read': { code: 'using namespace std::views;\nauto odd = [](int x) {\n    return x % 2 == 1;\n};\nauto xs = iota(0, 5);\nfor (int x : xs | filter(odd)) {\n    std::cout << x * 10 << " ";\n}', explain: 'iota(0, 5) is 0 to 4. 1 and 3 are odd, and ten times that is 10 and 30.' },
+    'it-pip-first': { code: 'using namespace std::views;\nauto odd = [](int x) {\n    return x % 2 == 1;\n};\nauto xs = iota(1, 5);\nfor (int x : xs | filter(odd)) {\n    std::cout << x * x << "\\n";\n}', explain: 'A view is lazy: it takes one number all the way before it takes the next.' },
+    'it-pip-asks': { code: 'using namespace std::views;\nauto show = [](int x) {\n    std::cout << x << "\\n";\n    return x;\n};\nauto a = iota(1, 4);\nauto line = a | transform(show);', explain: 'A view runs only when someone walks over it, with a for loop for example.' },
     'it-gen-call': { code: 'auto x = [] {\n    std::cout << "hi\\n";\n    return 1;\n};', explain: 'x holds the function, and nobody has called it. `x()` would print hi.' },
-    'it-gen-take': { code: 'for (int x : std::views::iota(1) | std::views::take(3)) {\n    std::cout << x << " ";\n}' },
+    'it-gen-take': { code: 'using namespace std::views;\nauto all = iota(1);\nfor (int x : all | take(3)) {\n    std::cout << x << " ";\n}' },
   },
 }
 export default pack

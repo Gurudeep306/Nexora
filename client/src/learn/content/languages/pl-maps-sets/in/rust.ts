@@ -48,7 +48,7 @@ for name in m.keys() {
 `,
     'pl-map-get': prog`
 // hash(key) → bucket   @start,hash
-// then == inside it    @equal
+// then == inside it    @equal,found
 if m.contains_key(key) {
     println!("yes");
 } else {
@@ -396,7 +396,7 @@ fn main() {
     'ms-cnt-walk': { prompt: 'A `HashMap` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The hash holds a secret random number, so the order differs from run to run.' },
     'ms-cnt-more': { options: ['count.insert(w, 1)', 'count[w] += 1', '*count.entry(w).or_insert(0) += 1'], answer: 2, miss: ['That starts again at 1 every time.', 'With [ ] you may only read from a HashMap. It does not compile.', ''], explain: '`or_insert(0)` puts in a 0 when the key is not there, and gives you its place.' },
     'ms-ord-way': { options: ['A BTreeMap', 'A HashMap', 'm.sort()'], answer: 0, miss: ['', 'Its order differs from run to run.', 'A map has no sort. One of the two kinds does not need it.'], explain: 'A BTreeMap keeps its keys sorted all the time.' },
-    'ms-key-twice': { code: 'let s = HashSet::from([(1, 2), (1, 2)]);\nprintln!("{}", s.len());', explain: 'Tuples are compared by what is in them. The two are equal, so one stays.' },
+    'ms-key-twice': { code: 'let mut s = HashSet::new();\ns.insert((1, 2));\ns.insert((1, 2));\nprintln!("{}", s.len());', explain: 'Tuples are compared by what is in them. The two are equal, so one stays.' },
   },
 }
 export default pack

@@ -52,7 +52,7 @@ for (String k : m.keySet())
 `,
     'pl-map-get': prog`
 // key.hashCode() → bucket  @start,hash
-// then equals inside it    @equal
+// then equals inside it    @equal,found
 if (m.containsKey(key)) {
     System.out.println("yes");
 } else {

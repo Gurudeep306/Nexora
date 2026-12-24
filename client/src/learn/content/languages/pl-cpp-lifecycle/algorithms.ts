@@ -144,7 +144,7 @@ export const pass: Algorithm = {
       const S = t.calls('s')
       S.push('main')
       S.object('v', 'items of v', a).ref('v', 'v')
-      const M = t.meter('m', 'items copied', [{ label: 'one copy', value: n }])
+      const M = t.meter('m', 'items copied')
       M.role = 'done'
       t.step('start', `v has ${n} items. How do they get into a function?`)
       S.push('by_copy').object('c', 'items of x', a).ref('x', 'c').role('x', 'active')
