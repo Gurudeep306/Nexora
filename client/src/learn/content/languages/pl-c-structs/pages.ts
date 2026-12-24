@@ -7,8 +7,36 @@ const layout: Page = {
   title: 'Bigger than its parts',
   summary: 'There are gaps between the fields.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Packing a shelf',
+      scene: 'Large boxes may only stand on the marks of a shelf, one mark every four hands. After a small tin, the next large box leaves a gap.',
+      before: 'An early C had no structs. In 1972 Ken Thompson tried to write a system in it, and gave up.',
+      trouble: 'In 1973 structs were there, and the kernel of Unix was written again in C.',
+      idea: 'A struct keeps its fields **in your order**, each where its type may start. What is left between them is a gap.',
+      like: [
+        ['cup', 'A small tin', 'a `char`: 1 byte'],
+        ['box', 'A large box, only on a mark', 'an `int`: 4 bytes, at a multiple of 4'],
+        ['minus', 'The room in between', '**padding**'],
+      ],
+      terms: [
+        ['Struct', 'Several values under one name. Each is a field.'],
+        ['Alignment', 'At which multiples a type may start: 4 for an int here.'],
+        ['Padding', 'Bytes that nobody uses.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-layout', caption: 'Now make a an int, b and c a char.' },
     { t: 'syntax', id: 'layout', title: 'Never add up the sizes yourself' },
+    {
+      t: 'recipe',
+      title: 'How to find the size, and why',
+      steps: [
+        ['Go through the fields in order.', 'The compiler never changes your order.'],
+        ['Before each, go up to a multiple of its alignment.', 'The processor reads it quickest there.'],
+        ['At the end, go up to a multiple of the largest one.', 'In an array, the next struct must start well too.'],
+        ['Large fields first, small ones last, saves room.', 'The small ones then share one gap.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'orders',
@@ -21,7 +49,38 @@ const layout: Page = {
         why: 'The same three fields. In B only two bytes are empty, in A six.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The large one first',
+      goal: 'The same fields, ordered int, char, char. How large is it now?',
+      algo: 'pl-c-str-layout',
+      input: { a: 'int', b: 'char', c: 'char' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Millions of records', '8 bytes instead of 12 is a third less memory.'],
+        ['Reading a file format', 'You must know where each byte lies.'],
+        ['Talking to a device', 'Its manual says which bytes come where.'],
+      ],
+      avoid: [
+        'A few structs: order the fields so that people understand them.',
+      ],
+    },
     { t: 'breakit', id: 'same', title: 'Are they the same?', say: 'Both are B 7, so it should print same.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Adding up the fields instead of `sizeof`.', 'Too little memory, or the wrong place in a file.', 'Always `sizeof(struct Tag)`.'],
+        ['Comparing two structs with `memcmp`.', 'Equal ones count as different: the gaps hold anything.', 'Compare field by field.'],
+      ],
+      points: [
+        'Your order stays, gaps come in between.',
+        'The size is a multiple of the largest alignment.',
+        'Large fields first makes it smaller.',
+        'Never rely on what is in a gap.',
+      ],
+    },
     {
       t: 'make',
       id: 'size',
@@ -62,8 +121,35 @@ const array: Page = {
   title: 'Many of them in a row',
   summary: 'A pointer moves by whole structs.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Flats of one size',
+      scene: 'In a long building all flats have the same rooms in the same places. One step takes you to the next door, not to the next room.',
+      before: 'You could keep one array for the grades and another for the marks.',
+      trouble: 'Sort one and forget the other, and everybody has the marks of someone else.',
+      idea: 'An array of structs is one row of equal blocks. `p + 1` is the **next whole struct**, and `->` picks a field in it.',
+      like: [
+        ['house', 'One flat', 'one struct'],
+        ['steps', 'To the next door', '`p++`'],
+        ['key', 'Into the kitchen', '`p->marks`'],
+      ],
+      terms: [
+        ['`p->x`', 'Follow p to a struct, and take its field x.'],
+        ['Offset', 'How many bytes a field lies behind the start of its struct.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-walk' },
     { t: 'syntax', id: 'array', title: 'An array you can read' },
+    {
+      t: 'recipe',
+      title: 'How to walk over them, and why',
+      steps: [
+        ['Start at the array itself: `p = s`.', 'Its name is the address of the first struct.'],
+        ['Stop when `p` is `s + n`.', 'That is the place just behind the last one.'],
+        ['In the body use `p->marks`.', 'p is an address, so it takes the arrow, not the dot.'],
+        ['Move on with `p++`.', 'The compiler knows the size of the struct and jumps that far.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'offsets',
@@ -76,7 +162,39 @@ const array: Page = {
         why: 'Between them lie three empty bytes.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Only two, step by step',
+      goal: 'Walk over C 64 and A 90.',
+      algo: 'pl-c-str-walk',
+      input: { s: 'C 64 A 90' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Tables', 'One struct is a row, one field a column.'],
+        ['Games', 'All players, all bullets, each with place and speed.'],
+        ['Lists of settings', 'Name and value side by side, ended by an empty one.'],
+      ],
+      avoid: [
+        'You need only one field of millions: an array for that field alone is quicker.',
+        'Rows come and go in the middle all the time: every one behind has to move.',
+      ],
+    },
     { t: 'breakit', id: 'jump', title: 'Three names', say: 'It should print asha, ravi and meena.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `p += sizeof *p`.', 'It leaps over many structs, out of the array.', '`p++`.'],
+        ['Writing `p.marks`.', 'The compiler refuses: p is a pointer.', '`p->marks`, or `(*p).marks`.'],
+      ],
+      points: [
+        'Equal blocks in one row.',
+        'p + 1 is the next struct.',
+        'Arrow for an address, dot for the struct itself.',
+        '`sizeof s / sizeof s[0]` counts them, where s is the array.',
+      ],
+    },
     {
       t: 'make',
       id: 'best',
@@ -116,8 +234,35 @@ const copies: Page = {
   title: 'b = a',
   summary: 'It copies the fields, not what they point to.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A copy of a letter',
+      scene: 'You copy a letter. In it stands: “The photos are in the red folder.” Now there are two letters, and still only one red folder.',
+      before: 'You could copy field by field, by hand.',
+      trouble: 'Add a field next month, and every such copy forgets it.',
+      idea: '`b = a` copies every field. If a field is an **address**, the address is copied, not what lies there.',
+      like: [
+        ['copy', 'The second letter', 'the struct `b`'],
+        ['folder', 'The one red folder', 'the memory both point to'],
+        ['pencil', 'Writing in the folder', 'a change that both see'],
+      ],
+      terms: [
+        ['Shallow copy', 'Only the fields are copied.'],
+        ['Deep copy', 'What they point to is copied as well.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-copy' },
     { t: 'syntax', id: 'copy', title: 'Fill it, copy it' },
+    {
+      t: 'recipe',
+      title: 'How to copy it completely, and why',
+      steps: [
+        ['Copy the fields: `c = d;`.', 'Numbers and arrays inside are done with that.'],
+        ['For each pointer that is owned, ask for new memory.', 'Else both share one block.'],
+        ['Copy the contents over with `memcpy`.', 'The new block is empty or holds old data.'],
+        ['Free both, each once.', 'Two owners, two blocks.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'array-inside',
@@ -130,7 +275,38 @@ const copies: Page = {
         why: 'The 20 letters are part of the struct, so they were copied as well.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another person, step by step',
+      goal: 'Copy `meena`, 31, and then change the copy.',
+      algo: 'pl-c-str-copy',
+      input: { name: 'meena', age: '31' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Undo', 'Keep the old state as a copy before you change it.'],
+        ['Points, colours, dates', 'Structs without pointers: `=` is all you need.'],
+        ['Results', 'A function can return a small struct.'],
+      ],
+      avoid: [
+        'You only want to read: hand over the address.',
+        'An open file or a lock can’t be copied. Keep one, and point to it.',
+      ],
+    },
     { t: 'breakit', id: 'twin', title: 'Two bags', say: 'Only the second bag gets a pen. It should print book, then pen.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Freeing both after `b = a`.', 'A double free: there was one block.', 'One owner, or a deep copy.'],
+        ['Writing `a == b` for structs.', 'The compiler refuses.', 'Compare the fields in a small function.'],
+      ],
+      points: [
+        '`=` copies all fields, also arrays inside.',
+        'An address stays the same address.',
+        'Say for each pointer who owns it.',
+      ],
+    },
     { t: 'arrange', id: 'points', title: 'Only what you name', goal: 'Make a point where only y is given, copy it and change the copy. It prints 0 5, then 7 5.' },
     {
       t: 'make',
@@ -173,8 +349,36 @@ const pass: Page = {
   title: 'By value, or by address',
   summary: 'A star to change it, const to only look.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The form, or a copy of it?',
+      scene: 'An office needs your signature. If they send you a photocopy and you sign it, the form in the office stays unsigned.',
+      before: 'You could hand over each field as a parameter of its own.',
+      trouble: 'The list gets long, two of them are swapped by mistake, and the function still can’t change yours.',
+      idea: 'C always hands over a **copy**. To let a function change your struct, hand over a copy of its **address**.',
+      like: [
+        ['copy', 'A photocopy', '`Box b`'],
+        ['place', 'Where the real form lies', '`Box *b`'],
+        ['eye', 'Look, but don’t write', '`const Box *b`'],
+      ],
+      terms: [
+        ['By value', 'The function gets its own copy.'],
+        ['By address', 'It gets to know where yours lies.'],
+        ['const', 'A promise not to change it, checked by the compiler.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-pass' },
     { t: 'syntax', id: 'pass', title: 'Three ways to take a struct' },
+    {
+      t: 'recipe',
+      title: 'How to choose, and why',
+      steps: [
+        ['Does it change the struct? Then `Box *b`.', 'A change to a copy is lost at the end.'],
+        ['Does it only look? Then `const Box *b`.', 'No large copy, and the first line promises no change.'],
+        ['Is it only two or three numbers? Then `Point p`.', 'A copy is as quick, and nobody can disturb it.'],
+        ['Call with `&` for an address.', 'The `&` in the call warns the reader: this may change.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'cost',
@@ -187,7 +391,38 @@ const pass: Page = {
         why: 'The struct is copied whole. An address has 8 bytes, whatever it leads to.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: 'Start with 10 and 1. Which of the two calls changes main’s struct?',
+      algo: 'pl-c-str-pass',
+      input: { x: '10', y: '1' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The library', '`mktime(&t)` puts your date in order, so it takes the address.'],
+        ['Large data', 'A picture has millions of bytes. Its address has 8.'],
+        ['More than one result', 'The function fills a struct that you bring.'],
+      ],
+      avoid: [
+        'Don’t hand over an address only to save a copy of a few bytes. The copy is simpler.',
+      ],
+    },
     { t: 'breakit', id: 'birthday', title: 'Happy birthday', say: 'asha is 20 and has a birthday. It should print 21.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Changing the parameter and wondering.', 'Nothing has changed in main.', 'Hand over the address, use the arrow.'],
+        ['Returning the address of a struct made in the function.', 'Rubbish or a crash: it is gone.', 'Return the struct itself.'],
+      ],
+      points: [
+        'C copies whatever you pass.',
+        'A star to change, const to look.',
+        'Small structs may go by value.',
+        'An address may be NULL. A copy never is.',
+      ],
+    },
     { t: 'arrange', id: 'grow', title: 'Make the box bigger', goal: 'Write a function that doubles both sides of a box. It prints 6 x 8.' },
     {
       t: 'make',
@@ -230,8 +465,36 @@ const bits: Page = {
   title: 'Fields of a few bits',
   summary: 'As small as the data allows.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Eight switches on one board',
+      scene: 'One board at the door has eight switches. Nobody builds eight boards. Each switch is on or off, and that is all it needs.',
+      before: 'You could take an `int` for each: 12 bytes for one date.',
+      trouble: 'A device or a network packet has only so many bits, and each has its fixed place.',
+      idea: 'A month needs only 4 bits, not 32. Give each field **as many bits as its largest number needs**, side by side.',
+      like: [
+        ['switch', 'One switch', 'one **bit**'],
+        ['grid', 'The board', 'one `unsigned`'],
+        ['tag', 'Which switches belong to the lamp?', 'the width: `month : 4`'],
+      ],
+      terms: [
+        ['Bit-field', 'A field of a struct with a number of bits.'],
+        ['Shift', '`x << 5` moves the bits of x five places up.'],
+        ['Mask', '`x & 15` keeps only the lowest four bits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-bits' },
     { t: 'syntax', id: 'bits', title: 'A number behind the colon' },
+    {
+      t: 'recipe',
+      title: 'How to pack values, and why',
+      steps: [
+        ['Find the largest number of each field.', '31 days, 12 months.'],
+        ['Count its bits: n bits hold 0 to 2ⁿ − 1.', '4 bits reach 15, enough for 12.'],
+        ['Write `unsigned name : bits;`.', 'With a sign, one bit is lost for the minus.'],
+        ['For files and networks, use `<<`, `|` and `&` yourself.', 'Where bit-fields lie is up to the compiler.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'packed',
@@ -244,7 +507,38 @@ const bits: Page = {
         why: 'All 16 bits fit into one unsigned, and that has 4 bytes.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another date, step by step',
+      goal: 'Pack 26 January 2000 into 16 bits.',
+      algo: 'pl-c-str-bits',
+      input: { d: '26', m: '1', y: '0' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The internet', 'Each IPv4 packet begins with one byte: 4 bits version, 4 bits length.'],
+        ['Rights of a file', '`chmod 755`: three bits each for the owner, the group and all others.'],
+        ['Small devices', 'One bit switches one motor.'],
+      ],
+      avoid: [
+        'A handful of values in memory: an `int` each is quicker and simpler.',
+      ],
+    },
     { t: 'breakit', id: 'lift', title: 'Which floor?', say: 'The lift stops on floor 9, so it should print 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Too few bits.', 'The top of the number is cut off: 9 becomes 1.', 'Count the bits of the largest value.'],
+        ['Writing `&d.month`.', 'The compiler refuses: an address leads to a byte, not to a bit.', 'Copy it into a variable.'],
+      ],
+      points: [
+        'n bits hold 2ⁿ different values.',
+        'Bit-fields inside the program, shifts for the outside.',
+        '`|` puts together, `>>` and `&` take apart.',
+        'Always write unsigned.',
+      ],
+    },
     {
       t: 'make',
       id: 'pack',

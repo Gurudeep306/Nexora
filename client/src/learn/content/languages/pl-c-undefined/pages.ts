@@ -7,9 +7,37 @@ const open: Page = {
   title: 'What the rules leave open',
   summary: 'The same program, two answers, both allowed.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What the contract doesn’t say',
+      scene: 'A contract says: “The painter paints all walls.” It says nothing about a wall that falls down. If one does, you can’t point to any line.',
+      before: 'C had to run on very different machines. One went round after the largest number, another stopped.',
+      trouble: 'A rule for all would have made some of them slow. So the standard left such cases open.',
+      idea: 'The rules of C leave some cases **open**. The compiler may take for granted that they never happen, and it need not tell you.',
+      like: [
+        ['page', 'The contract', 'the **standard** of C'],
+        ['question', 'A case it leaves out', '`INT_MAX + 1`'],
+        ['hammer', 'The painter goes on as if nothing were', 'the compiler, with `-O2`'],
+      ],
+      terms: [
+        ['Undefined', 'Anything may happen. The standard asks for nothing.'],
+        ['Unspecified', 'One of several answers, and you are not told which.'],
+        ['Implementation-defined', 'Each compiler decides, and must write it down.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-assume', caption: 'Then try 5.' },
     { t: 'project', id: 'builds', title: 'See it for yourself', say: 'One file, built twice. Only the flag is different.' },
     { t: 'syntax', id: 'open', title: 'Four kinds of rules' },
+    {
+      t: 'recipe',
+      title: 'How to read a doubtful line',
+      steps: [
+        ['Ask: is there a value for which this is not allowed?', 'The largest int, 0, NULL, a place behind the end.'],
+        ['Ask: can that value get here?', 'From a file or a user, any value can.'],
+        ['If so, test **before** the line.', 'Afterwards it has happened, and the test may be gone.'],
+        ['Do not trust a run that went well.', 'Another compiler, or `-O2`, may answer differently.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'below',
@@ -22,7 +50,38 @@ const open: Page = {
         why: 'Unsigned numbers go round like a clock, and the standard says so.',
       },
     },
+    {
+      t: 'worked',
+      title: 'An ordinary number',
+      goal: 'Now x is 41. Do both ways still give different answers?',
+      algo: 'pl-c-und-assume',
+      input: { x: '41' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading old code', '“It worked until we changed the compiler” often starts here.'],
+        ['Fast loops', 'What can’t happen need not be checked. This helps the compiler.'],
+        ['Choosing types', 'Unsigned numbers go round by rule, on every machine.'],
+      ],
+      avoid: [
+        'Never use an open case on purpose, even if your compiler does what you want today.',
+      ],
+    },
     { t: 'breakit', id: 'full', title: 'Is it full?', say: 'x is the largest int there is. It should say full.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Thinking that undefined means “a strange number”.', 'Tests vanish, or lines before it don’t run.', 'Expect anything, and keep it from happening.'],
+        ['Taking unspecified for undefined.', 'You are afraid of `f() + g()`, which is fine.', 'One of two orders. Only don’t depend on it.'],
+      ],
+      points: [
+        'Defined, up to the compiler, one of several, or anything.',
+        'The compiler assumes that you never do it.',
+        'It worked: that proves nothing.',
+        'Ask before, not after.',
+      ],
+    },
     {
       t: 'make',
       id: 'next',
@@ -62,8 +121,35 @@ const numbers: Page = {
   title: 'Sums that do not fit',
   summary: 'Ask before you add.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Is there room in the glass?',
+      scene: 'The glass is nearly full. Do you pour first, and then look at the table? No: you look how much room is left, and then pour.',
+      before: 'You could add first, and then ask whether the sum is below 0.',
+      trouble: 'By then it has happened. The compiler may even take the question out.',
+      idea: 'Work out how large a may be if b is **still to come**: `INT_MAX - b`. That always fits. Only then add.',
+      like: [
+        ['cup', 'How full it can be', '`INT_MAX`'],
+        ['eye', 'How full it may be before you pour', '`INT_MAX - b`'],
+        ['water', 'Pour only if it fits', '`a + b`'],
+      ],
+      terms: [
+        ['Overflow', 'A result that does not fit into its type.'],
+        ['Remainder', 'What is left of a division: `7 % 2` is 1.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-room', caption: 'Then let b be 7.' },
     { t: 'syntax', id: 'numbers', title: 'Questions to ask first' },
+    {
+      t: 'recipe',
+      title: 'Four sums to ask about, and why',
+      steps: [
+        ['Adding: `a > INT_MAX - b`, for numbers not below 0.', 'The room is worked out without going too far.'],
+        ['Multiplying: turn one into a larger type first.', 'The type of the two numbers decides, not that of the result.'],
+        ['Dividing: is the lower number 0?', 'There is no answer, and most PCs stop the program.'],
+        ['Shifting: from 0 to 31 places for an int.', 'More than that is undefined, not 0.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'minus',
@@ -76,7 +162,38 @@ const numbers: Page = {
         why: 'C cuts off the part after the point, and the rest takes the sign of the -7.',
       },
     },
+    {
+      t: 'worked',
+      title: 'When it does fit',
+      goal: 'a is 2147483000 and b is 600. How much room is there?',
+      algo: 'pl-c-und-room',
+      input: { a: '2147483000', b: '600' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Sizes from outside', 'A file says how many items follow. Multiply by their size only after a test.'],
+        ['Prices', 'Paise times number of pieces grows quickly.'],
+        ['The middle of two places', '`low + (high - low) / 2` can’t go too far.'],
+      ],
+      avoid: [
+        'Numbers you know to be small, such as days in a month: a test at every plus only hides the program.',
+      ],
+    },
     { t: 'breakit', id: 'lakh', title: 'One lakh times fifty thousand', say: 'It should print 5000000000. A long has room for it.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing `if (a + b < 0)`.', 'With `-O2` the test may be gone.', '`if (a > INT_MAX - b)`, before the sum.'],
+        ['Expecting −7 / 2 to be −4.', 'It is −3: C goes towards 0.', 'Mind the rest as well: −7 % 2 is −1.'],
+      ],
+      points: [
+        'Room first, then the sum.',
+        'A larger type, before the multiplication.',
+        'Never by 0.',
+        '`-fsanitize=undefined` finds it while it runs.',
+      ],
+    },
     { t: 'arrange', id: 'divide', title: 'Divide, but safely', goal: 'Two divisions of ints are undefined. Refuse them first. It prints 4, no, no.' },
     {
       t: 'make',
@@ -118,8 +235,35 @@ const order: Page = {
   title: 'What comes first?',
   summary: 'One change in each line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two cooks at once',
+      scene: '“Taste the soup and add salt!” you call to two cooks. One tastes, one adds. Did they taste before the salt, or after? You did not say.',
+      before: 'Short lines look clever: `a[i] = i++;` does two things at once.',
+      trouble: 'gcc and another compiler may put the number into different places. Both are right.',
+      idea: 'Within one line, C often leaves open **what comes first**. Change a variable in a line of its own, and there is no question.',
+      like: [
+        ['cup', 'Tasting', 'reading `i`'],
+        ['plus', 'Adding salt', 'changing it: `i++`'],
+        ['ordered', 'First this, then that', 'two **lines**'],
+      ],
+      terms: [
+        ['Side effect', 'What a line does besides giving a value, such as changing i.'],
+        ['Statement', 'One command, up to its `;`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-order' },
     { t: 'syntax', id: 'order', title: 'Where the order is fixed' },
+    {
+      t: 'recipe',
+      title: 'How to keep the order clear',
+      steps: [
+        ['Change a variable once in a statement.', 'Twice, with no order between, is undefined.'],
+        ['If you change it, do not read it elsewhere in the line.', '`a[i] = i++` leaves open which i is meant.'],
+        ['Use `&&`, `||` and `? :` where order matters.', 'They promise: left first. The right side may not run at all.'],
+        ['Calls that depend on each other get a line each.', 'The arguments of a call come in any order.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'and',
@@ -132,7 +276,38 @@ const order: Page = {
         why: 'That is why p != NULL && *p > 0 is safe.',
       },
     },
+    {
+      t: 'worked',
+      title: 'From place 0',
+      goal: 'i is 0. Where does the number go in one order, and where in the other?',
+      algo: 'pl-c-und-order',
+      input: { i: '0' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['`p != NULL && p->x > 0`', 'The right side only runs when it is safe.'],
+        ['`i < n && a[i] != x`', 'First the end, then the item.'],
+        ['Reading two values', '`int x = next();` and then `int y = next();`.'],
+      ],
+      avoid: [
+        '`a[i++] = x;` alone is fine: i is changed once, and read only for that.',
+      ],
+    },
     { t: 'breakit', id: 'tickets', title: 'Two tickets', say: 'i is 5. It should print 5 6.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `f(next(), next())`.', 'The two values may come the other way round.', 'Two lines, two variables.'],
+        ['Thinking that the brackets decide what runs first.', 'They only say what belongs together.', 'A `;` decides, or `&&`.'],
+      ],
+      points: [
+        'One change a line.',
+        '`&&`, `||`, `? :` go from left to right.',
+        'Commas between arguments promise nothing.',
+        '`-Wall` warns about simple cases.',
+      ],
+    },
     {
       t: 'make',
       id: 'shift',
@@ -174,9 +349,36 @@ const catching: Page = {
   title: 'How to catch it',
   summary: 'Ask first, and let a tool look over your shoulder.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The lock after the thief',
+      scene: 'The thief has been in the house. Now you go and lock the door. Whoever sees the open window and the locked door asks: what was that for?',
+      before: 'You could test at the end, or only when something looks wrong.',
+      trouble: 'A broken rule often shows nothing. The answer is right today, and wrong with the next compiler.',
+      idea: 'A test **after** the dangerous line comes too late. Worse: the compiler concludes that it is never needed, and takes it out.',
+      like: [
+        ['door', 'Going in', '`int x = *p;`'],
+        ['lock', 'Locking up afterwards', '`if (p == NULL)`'],
+        ['shield', 'Someone who watches', '`-fsanitize=undefined`'],
+      ],
+      terms: [
+        ['Optimizer', 'The part of the compiler that makes programs quicker, with `-O2`.'],
+        ['assert', 'A test that stops the program if it is not true.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-vanish' },
     { t: 'syntax', id: 'catching', title: 'Tools, and assert' },
     { t: 'project', id: 'ubsan', title: 'Let the program tell you', say: 'Two mistakes, and a normal build that says nothing about either.' },
+    {
+      t: 'recipe',
+      title: 'How to be safe, step by step',
+      steps: [
+        ['Test first, then use.', 'A test on top can’t be taken out.'],
+        ['Compile with `-Wall -Wextra`.', 'Many slips are found without running anything.'],
+        ['Run the tests with `-fsanitize=undefined,address`.', 'It names the line where the rule was broken.'],
+        ['Run them once more with `-O2`.', 'If the answer changes, something was undefined.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ndebug',
@@ -189,7 +391,39 @@ const catching: Page = {
         why: 'assert is a macro, and it becomes nothing. So never change anything inside it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'With the test on top',
+      goal: 'The question now stands before the read. What does the compiler do with it?',
+      algo: 'pl-c-und-vanish',
+      input: { first: 'yes' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Linux, 2009', 'A pointer was read one line before its test. gcc took the test out, and attackers could use the hole.'],
+        ['Every project in C', 'The two sanitizers in all test runs.'],
+        ['`assert`', 'For what must be true if your own program is right.'],
+      ],
+      avoid: [
+        'Never check input with `assert`: with `-DNDEBUG`, all of them are gone.',
+        'A finished program runs without sanitizers. They slow it down.',
+      ],
+    },
     { t: 'breakit', id: 'late', title: 'The first number, if there is one', say: 'There is no list, so it should print -1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Putting work into an assert: `assert(++n > 0)`.', 'With NDEBUG the work is gone too.', 'Work in one line, test in the next.'],
+        ['Blaming the compiler.', 'Days are lost.', 'Look for an open case first. It is nearly always yours.'],
+      ],
+      points: [
+        'Ask, then act.',
+        'Warnings, sanitizers, and a run with -O2.',
+        'They see only what the run does.',
+        'A test after the fact may vanish.',
+      ],
+    },
     { t: 'arrange', id: 'safe', title: 'In a safe order', goal: 'Hand back twice the number behind p, or 0 for a null pointer. It prints 10 and 0.' },
     {
       t: 'make',
