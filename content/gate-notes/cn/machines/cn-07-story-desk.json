@@ -1,0 +1,290 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One public address for two devices",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "phone",
+        "name": "Phone",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "h",
+        "part": "router",
+        "name": "Router",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "s",
+        "part": "server",
+        "name": "Server",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "h"
+      },
+      {
+        "a": "b",
+        "b": "h"
+      },
+      {
+        "a": "h",
+        "b": "s"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The laptop sends as it is",
+        "why": "The packet says: from 192.168.1.10. On the way there nobody looks at this line, so the packet reaches the server.",
+        "notes": {
+          "a": ".1.10 inside",
+          "b": ".1.11 inside"
+        },
+        "tones": {
+          "a": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "s",
+            "name": "from .1.10",
+            "tone": "seen",
+            "via": [
+              "a",
+              "h"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [],
+            "title": "Home router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "But the answer has no way",
+        "why": "Millions of homes have a 192.168.1.10. No router on the Internet knows a way to it. The answer is thrown away.",
+        "tones": {
+          "s": "bad"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "s",
+              "h",
+              0.4
+            ],
+            "name": "to .1.10",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [],
+            "title": "Home router",
+            "beside": true
+          }
+        ],
+        "result": "a private address cannot be answered"
+      },
+      {
+        "title": "Write the public address instead",
+        "why": "The home router has one address that is valid everywhere: 203.0.113.5. It puts this one in the place of the sender. Now the answer comes back to the house.",
+        "tones": {
+          "h": "now"
+        },
+        "notes": {
+          "h": "203.0.113.5"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": "h",
+            "name": "to .113.5",
+            "tone": "seen",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [],
+            "title": "Home router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "And now, for whom is it?",
+        "why": "Laptop and phone both have a page of this server open. The answer only says 203.0.113.5. The router has to guess.",
+        "tones": {
+          "h": "bad"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": "h",
+            "name": "for whom?",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [],
+            "title": "Home router",
+            "beside": true
+          }
+        ],
+        "result": "the address alone is not enough"
+      },
+      {
+        "title": "Give each conversation a number",
+        "why": "The router also replaces the port: 40001 for the laptop, 40002 for the phone. And it writes down which is which.",
+        "tones": {
+          "h": "now"
+        },
+        "packets": [
+          {
+            "id": "x",
+            "at": "s",
+            "name": "from :40001",
+            "tone": "seen",
+            "via": [
+              "a",
+              "h"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [
+              {
+                "id": "r-40001",
+                "cells": [
+                  "40001",
+                  ".10, port 51000"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-40002",
+                "cells": [
+                  "40002",
+                  ".11, port 51000"
+                ]
+              }
+            ],
+            "title": "Home router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "The answer finds the laptop",
+        "why": "It comes to port 40001. One look into the table, and the router writes the old address and port back.",
+        "tones": {
+          "a": "done"
+        },
+        "packets": [
+          {
+            "id": "y",
+            "at": "a",
+            "name": "to .1.10",
+            "tone": "done",
+            "via": [
+              "s",
+              "h"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Port outside",
+              "Belongs to"
+            ],
+            "rows": [
+              {
+                "id": "r-40001",
+                "cells": [
+                  "40001",
+                  ".10, port 51000"
+                ],
+                "tone": "done"
+              },
+              {
+                "id": "r-40002",
+                "cells": [
+                  "40002",
+                  ".11, port 51000"
+                ]
+              }
+            ],
+            "title": "Home router",
+            "beside": true
+          }
+        ],
+        "result": "this is NAT"
+      }
+    ]
+  }
+}

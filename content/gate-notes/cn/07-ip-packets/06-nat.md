@@ -6,7 +6,7 @@ title: NAT
 order: 6
 prerequisites: [ip-header]
 pyq_topics: [cn/support]
-est_minutes: 25
+est_minutes: 35
 difficulty: core
 status: published
 needs_review: false
@@ -17,18 +17,71 @@ sources:
 updated: "2026-12-24"
 ---
 
-Millions of homes use the same private addresses, and each has one public address. **NAT** makes this work with a table and the port numbers.
-After this lesson you can follow a packet out and its answer back in.
+Look up the address of your laptop: 192.168.1.10. Then open a web page that shows “your IP address”: it is a completely different one. Your phone in the same room gets the same answer.
+Who has changed it, and how does each page still find its way to the right screen?
+
+:::why{#why}
+- **The problem:** IPv4 has about 4.3 billion addresses. A home with five devices would need five of them, and there are far too few.
+- **The obvious way:** Use [private addresses](lesson:ip-addresses) at home. They are free, and everybody may use the same ones.
+- **Where it hurts:** Packets go out, but no answer comes back. No router in the world knows which of the millions of 192.168.1.10 is meant.
+- **The idea:** Give the whole home **one** public address. The router puts it on every packet that leaves, and remembers in a table who inside had sent it.
+:::
+
+:::terms{#terms}
+- **Private address:** From 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. Valid only inside.
+- **Public address:** Unique in the whole world.
+- **Port:** A number from 0 to 65,535 that tells the programs on one machine apart.
+- **NAT (Network Address Translation):** Replacing addresses in packets that pass. With ports, as in every home, it is also called NAPT or PAT.
+- **NAT table:** One row for each conversation: inside address and port, and the port used outside.
+:::
 
 Scope: **GATE 2027** (NAT is named in the syllabus). Asked in 2024.
 
+## One address, two devices
+
+:::machine{#fig-desk spec="cn-07-story-desk" depth="quick"}
+:::
+
+- The sender's address does not matter on the way out. It matters for the **answer**.
+- One public address brings the answer to the house. The **port** brings it to the right device.
+
+## Build the table yourself
+
+1. **Replace only the address.** *Fails:* two devices talk to the same server, and the answers cannot be told apart.
+2. **Remember the port of each device too.** *Fails:* laptop and phone may both have chosen port 51000. Each chooses alone.
+3. **Let the router choose a new port** that is still free outside. Now each row has a number of its own.
+4. **Write the row when a packet goes out.** So a stranger who sends first from outside finds no row, and the packet is dropped.
+5. **Delete a row when it is not used for some time.** Otherwise the table fills up.
+
+Point 4 has a price. A server at home cannot be reached. For it you write a row by hand: this is **port forwarding**.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+An office has one postal address and one reception. On each letter that goes out, the reception writes “ref. 40001”. The answer comes back with this number, and a look into the book
+says which desk it is for.
+:::
+
+:::world{#world}
+- **Two addresses:** Compare `ipconfig` with a page that shows your public address. The difference is NAT.
+- **Mobile networks:** Many providers put thousands of phones behind one public address, with a second NAT of their own.
+- **Games and video calls:** Two players at home are both hidden behind a table. A helper server outside brings them together.
+- **Not a firewall by plan:** NAT stops strangers only because no row exists. It does not check what comes in through an existing one.
+:::
+
 ## What does the translator rewrite?
+
+**Picture it:** you are the reception. Two letters lie before you, one on its way out and one that has just come in. For each ask: which of the two names on the envelope is **one of ours**?
+
+- Going out: ours is the **sender**. Write the public address over it, and a number.
+- Coming in: ours is the **receiver**. Look up the number and write the inside address over it.
+- The name of the other side stays in both cases. Nobody may change where a letter goes.
 
 :::machine{#fig-nat spec="cn-07-nat" depth="quick"}
 :::
 
 **Rule:** going **out**, the **source** address and port are replaced. Coming **in**, the **destination** address and port. The other pair is never
 touched. Every change in the IP header changes its checksum, and the TCP or UDP checksum too.
+
+In words: seen from outside, the home router itself seems to be talking. The server never learns that there is a laptop.
 
 A packet from outside that fits no row is dropped.
 

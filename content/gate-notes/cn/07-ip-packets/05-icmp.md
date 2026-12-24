@@ -6,7 +6,7 @@ title: ICMP, ping and traceroute
 order: 5
 prerequisites: [ip-header]
 pyq_topics: [cn/support]
-est_minutes: 30
+est_minutes: 38
 difficulty: core
 status: published
 needs_review: false
@@ -17,18 +17,73 @@ sources:
 updated: "2026-12-24"
 ---
 
-IP drops packets without a word. **ICMP** is how routers and hosts tell the sender what happened. After this lesson you can say which message
-comes back, and from whom.
+A web page does not open. Is it your Wi-Fi, your provider, or the server on the other side of the world? In the browser it all looks the same. Two small commands, `ping` and `tracert`,
+tell you in seconds. How can they know?
+
+IP [promises nothing](lesson:ip-header) and drops packets when it must. This lesson is about the notes that come back.
+
+:::why{#why}
+- **The problem:** A packet is dropped at the seventh of twelve routers. The sender sees only that no answer comes.
+- **The obvious way:** Wait and send again.
+- **Where it hurts:** If the route is missing or the packet is too long, the hundredth try fails like the first. And nobody knows where to look for the fault.
+- **The idea:** The machine that drops the packet knows the reason, and the sender's address is on the label. So it sends a short note back.
+:::
+
+:::terms{#terms}
+- **ICMP (Internet Control Message Protocol):** The rules for these notes. They travel inside IP packets.
+- **Type and code:** Two numbers in the note. The type is the kind of trouble, the code the exact reason.
+- **Echo:** A question that only asks “are you there?”. `ping` sends it.
+- **TTL:** The counter in the IP header that each router lowers by 1.
+- **DF:** The bit that forbids cutting a packet.
+:::
 
 Scope: **GATE support**. Asked in the IT papers of 2005 and 2006.
 
+## A packet vanishes
+
+:::machine{#fig-silence spec="cn-07-story-silence" depth="quick"}
+:::
+
+- Silence has a hundred reasons. A note has one.
+- **Who** writes the note tells you how far the packet came.
+
+## What must stand in such a note?
+
+1. **“Your packet was lost.”** *Not enough:* which one? The laptop has sent thousands.
+2. **Add the beginning of the lost packet:** its IP header and the next 8 bytes. There stand the port numbers, so the laptop finds the program.
+3. **Add the reason as a number:** type and code. A program can then react by itself, for example with shorter packets.
+4. **Send a note for everything that is lost?** *Fails:* the note may be lost too, and a note about the note would follow, without end. So there is never a note about an error note.
+
+ICMP reports. It does not repair: no packet is sent again because of it.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A letter comes back with a stamp: “moved”, “no such house number”, “not enough postage”. The post did not deliver it, but the stamp tells you what to do next.
+:::
+
+:::world{#world}
+- **`ping`:** Sends an echo request once a second and measures the time until the reply. Some servers are told not to answer, so silence does not prove that they are off.
+- **`tracert` (Windows), `traceroute` (Linux):** Lists the routers on the way. Try it with a site in India and one far away, and compare the times.
+- **Three stars `* * *`:** This router sent no note. If later lines appear, it still passes packets on.
+- **Your browser:** “Connection refused” means that the server was reached, but the port is closed.
+:::
+
 ## How traceroute finds the way
+
+**Picture it:** you want to know every station on a road, but no station tells you anything by itself. You only know one rule: a traveller whose food runs out at a station gets a note from there.
+
+- Send one traveller with food for one day. The first station writes.
+- Send one with food for two days. The second station writes.
+- Go on until the answer comes from the goal itself.
+
+The food is TTL. Traceroute turns a protection against circles into a map.
 
 :::machine{#fig-trace spec="cn-07-trace" depth="quick"}
 :::
 
 **Rule:** the packet with TTL $k$ dies at router $k$, and that router answers **type 11**, time exceeded. The target answers something else: **type 3**
 (UDP to a closed port) or **type 0** (ping). That is the sign to stop.
+
+In words: every router on the way answers in the same manner. As soon as the answer is another one, you are there.
 
 ::::example{#ex-trace level="medium" title="Count the messages" depth="quick"}
 The target is behind 4 routers. Traceroute sends 3 packets for each TTL. How many ICMP messages of type 11 come back, and how many packets were sent?
@@ -117,6 +172,11 @@ GATE IT 2005, Q26: option (C) says “ICMP reply”. The routers send **time exc
 :::
 
 ## Which error comes back?
+
+**Picture it:** follow the packet with your finger and stop where it cannot go on. Who holds it at this moment? That machine writes the note.
+
+- **At a router:** it knows ways. It can say “no way”, “too long”, “TTL is 0”, or “the last house does not answer”.
+- **At the target host:** only here are the ports known. Only it can say “no program is waiting at this port”.
 
 :::machine{#fig-trouble spec="cn-07-trouble" depth="quick"}
 :::
