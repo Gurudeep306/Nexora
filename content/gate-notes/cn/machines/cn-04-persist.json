@@ -1,6 +1,6 @@
 {
   "kind": "network",
   "view": "access/cable",
-  "title": "Three hosts wait for silence",
-  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 10}, {"name": "B", "x": 1, "ready": 3, "tt": 5, "dice": [2]}, {"name": "C", "x": 2, "ready": 5, "tt": 5, "dice": [4]}], "rule": {"listen": "one", "slot": 4}, "rules": ["one", "non"]}
+  "title": "Two hosts wait for silence",
+  "data": {"hosts": [{"name": "B", "x": 0, "ready": 3, "tt": 5, "dice": [2]}, {"name": "A", "x": 1, "ready": 0, "tt": 10}, {"name": "C", "x": 2, "ready": 5, "tt": 5, "dice": [4]}], "rule": {"listen": "one", "slot": 4}, "coins": {"B": [1], "C": [0, 1]}, "rules": ["one", "non", "p"]}
 }

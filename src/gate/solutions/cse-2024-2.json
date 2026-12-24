@@ -2349,7 +2349,7 @@
           "reason": "Y is not on X's LAN; the first-hop frame carries R's MAC. Y's MAC appears only on the last hop."
         }
       ],
-      "shortcut": "\"IP: where the packet is going; MAC: which box takes it next (switches don't count).\"",
+      "shortcut": "IP address: the far end, Y. MAC address: the next device with an IP address, R. A switch is never addressed. Only (B) says one of these.\n\n- **Works when:** the packet crosses a router.\n- **Fails when:** Y is in the same subnet as X. Then the MAC address is that of Y, and (D) would be true as well.",
       "pitfalls": [
         "Thinking the first switch is the next hop at layer 2 (option C).",
         "Swapping the roles: taking the router's IP and Y's MAC."
@@ -2818,7 +2818,7 @@
           "reason": "Intermediate routers forward fragments as separate datagrams; reassembling at every hop would be impossible (different paths) and wasteful."
         }
       ],
-      "shortcut": "IPv4: fragment anywhere, reassemble at the destination only. IPv6: fragment at the source only.",
+      "shortcut": "Remember one line: any router cuts, only the target joins. (B) and (C) say it, (A) and (D) say the opposite.\n\n- **Works when:** the question is about IPv4.\n- **Fails when:** it is about **IPv6**. There only the source cuts, and (A) would be true.",
       "pitfalls": [
         "Confusing the IPv4 and IPv6 rules for fragmentation.",
         "Assuming a router that fragmented a datagram must also reassemble it downstream."
@@ -3159,7 +3159,7 @@
           "reason": "TTL is part of the checksummed header, so the checksum must be recomputed at every hop."
         }
       ],
-      "shortcut": "TTL − 1 at every hop ⇒ header changed ⇒ checksum recomputed. Two fields, always.",
+      "shortcut": "**Always** means also when nothing is cut and there is no NAT: TTL, and with it the checksum. Options (C) and (D).\n\n- **Works when:** the question says “always” and “any router”.\n- **Fails when:** the box is a switch. It changes none of the four.",
       "pitfalls": [
         "Choosing the source address because of NAT — NAT is a special device, not every router.",
         "Thinking fragmentation fields (total length, offset, flags) belong in the answer — they change only when a router fragments, not always."

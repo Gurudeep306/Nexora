@@ -209,7 +209,7 @@
   ],
   "blocks": [
    "fig-sign",
-   "ex-rsa-power"
+   "ex-sign"
   ],
   "source": "nexora"
  },

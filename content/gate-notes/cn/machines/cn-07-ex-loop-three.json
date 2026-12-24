@@ -1,8 +1,8 @@
 {
   "kind": "network",
   "view": "packets/loop",
-  "title": "TTL 3 in a circle",
+  "title": "TTL 10 in a circle",
   "data": {
-    "ttl": 3
+    "ttl": 10
   }
 }

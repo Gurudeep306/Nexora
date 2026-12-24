@@ -1,0 +1,25 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The first segment is lost",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      }
+    ],
+    "lose": [
+      1
+    ],
+    "show": [
+      "numbers"
+    ]
+  }
+}

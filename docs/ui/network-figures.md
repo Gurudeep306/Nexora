@@ -92,8 +92,9 @@ export const views: Views = {
 | `unit` | Bars cut into headers and data, one row per layer or fragment | Layer colours |
 | `table` | A table with toned rows and cells | |
 | `formula` | KaTeX lines; `\now{…}` lights a term | Same line id = the line is rewritten in place |
-| `plot` | Curves, points, thresholds | Draw a curve step by step by giving more `points` each step |
+| `plot` | Curves, points, thresholds | Draw a curve step by step by giving more `points` each step. `square: true` gives both axes one scale: circles, angles, constellations |
 | `ruler` | Bytes or numbered frames along their own numbers, with windows and named edges that slide over them | Write it with `sender()` and `receiver()` of `panels/ruler.ts`. `mod: 8` writes 0 again after 7. About ten cells fit in a row on a phone |
+| `states` | A state diagram, and a marker for each machine that glides from state to state | A box has its place on a grid and a `short` name for the phone. `tone` marks the arrow taken |
 
 Order: the leading panel first. `beside: true` puts a panel to the right of the one before it from 640 px on. At most three panels, and at most one of
 them changes shape in a step.

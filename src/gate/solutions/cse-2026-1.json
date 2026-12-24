@@ -2069,7 +2069,7 @@
           "reason": "Simultaneous close (both FINs cross; FIN_WAIT_1 → CLOSING → TIME_WAIT on both sides) is part of the TCP state machine."
         }
       ],
-      "shortcut": "Three facts: three-way open, full-duplex, symmetric close. Only (D) agrees with all three.",
+      "shortcut": "Nothing in TCP belongs to the client alone except the first SYN. Strike every option that forbids the server something, and the two false counts: two-way, half-duplex.\n\n- **Works when:** the options are about closing or about data.\n- **Fails when:** the question is about opening: there the server really waits for the client.",
       "pitfalls": [
         "Mixing up \"half-close\" (one direction closed) with \"half-duplex\".",
         "Assuming the client must close first because the client opened the connection."

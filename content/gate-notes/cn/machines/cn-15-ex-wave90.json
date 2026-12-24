@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/wave",
+  "title": "A quarter earlier",
+  "data": {
+    "hz": 2,
+    "deg": 90
+  }
+}

@@ -1719,6 +1719,7 @@
           "reason": "Changes when the router fragments the datagram."
         }
       ],
+      "shortcut": "Without its source address no answer could come back, so a normal router leaves it alone: option (B). Length changes in a cut, TTL and checksum always.\n\n- **Works when:** the router is “typical”, so without NAT.\n- **Fails when:** the box does NAT. Then the source address is exactly what changes.",
       "verification": "Matches RFC 791 forwarding behaviour and the official GATE key B."
     },
     "cse-2015-1-cs-23": {
@@ -2004,6 +2005,7 @@
       "verification": "Row $(1, 1, 1)$: $(1 \\neq 1) \\neq 1 = 0 \\neq 1 = 1$ and $1 \\neq (1 \\neq 1) = 1 \\neq 0 = 1$."
     },
     "cse-2015-1-cs-29": {
+      "shortcut": "All silent: $Q = 0.9 \\cdot 0.8 \\cdot 0.7 \\cdot 0.6 = 0.3024$. Add the odds: $\\frac19 + \\frac14 + \\frac37 + \\frac23 = 1.456$. The product is 0.440.\n\n- **Works when:** exactly one of several different stations may send.\n- **Fails when:** “at least one sends” is asked. That is $1 - Q = 0.698$.",
       "approach": "A frame goes out without collision in slot 1 exactly when **one** station transmits and the other three stay silent. Add the four disjoint cases.",
       "concepts": [
         "Slotted access",
@@ -2029,7 +2031,6 @@
         "number": 0.4404,
         "matchesKey": true
       },
-      "shortcut": "Let $Q = 0.9 \\cdot 0.8 \\cdot 0.7 \\cdot 0.6 = 0.3024$. The answer is $Q \\sum \\frac{p_i}{1-p_i} = 0.3024\\left(\\tfrac19 + \\tfrac14 + \\tfrac37 + \\tfrac23\\right) = 0.3024 \\times 1.4563 = 0.4404$.",
       "pitfalls": [
         "Adding the probabilities that stations transmit without requiring the others to stay silent.",
         "Computing only the probability that nobody transmits (0.3024)."

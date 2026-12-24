@@ -2131,6 +2131,7 @@
           "reason": "ARP is a link-layer protocol and does not use an IP broadcast address; the broadcast is at the MAC level."
         }
       ],
+      "shortcut": "ARP lies below IP, so “broadcast IP address” and “gateway’s IP address” cannot be the way the question is sent. (C) names the broadcast **MAC** address.\n\n- **Works when:** X and Y are in the same subnet.\n- **Fails when:** Y is on another network. Then X does not ask for Y at all, but for its gateway; the question is still a broadcast.",
       "pitfalls": [
         "Confusing an IP-level broadcast with the link-layer broadcast that ARP uses."
       ],

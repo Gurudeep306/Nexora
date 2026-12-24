@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/wave",
+  "title": "A wheel draws a wave",
+  "hint": "Change the speed or the start of the wheel. Watch what the wave does.",
+  "data": {
+    "hz": 2,
+    "deg": 90,
+    "free": true
+  },
+  "wide": true
+}

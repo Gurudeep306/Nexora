@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/nyquist",
+  "title": "Sixteen levels",
+  "data": {
+    "hz": 5000,
+    "levels": 16
+  }
+}

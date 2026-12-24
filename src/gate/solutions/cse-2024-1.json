@@ -3058,7 +3058,7 @@
           "reason": "SYN uses sequence number $N_P$, so the next expected is $N_P + 1$."
         }
       ],
-      "shortcut": "SYN and FIN each \"cost\" one sequence number; ACK = last sequence number received + 1. ISNs are random.",
+      "shortcut": "A SYN costs one number, so the answer is the number plus 1. First numbers are random, never fixed.\n\n- **Works when:** the segment has only SYN, no data.\n- **Fails when:** the options speak of the numbers a packet viewer shows: those start at 0 for display.",
       "pitfalls": [
         "Choosing (C): the acknowledgement number is the next expected sequence number, not the one just received.",
         "Choosing (B) because packet captures show relative sequence numbers starting at 0."
@@ -3405,6 +3405,7 @@
           "reason": "Address replacement does not change the packet size."
         }
       ],
+      "shortcut": "Going out, the private **source** is replaced. It is in the header, so the checksum changes as well: (A) and (C). (TTL would change too, but it is not offered.)\n\n- **Works when:** the packet goes from inside to outside.\n- **Fails when:** it is the answer coming in. Then the **destination** is replaced: (B) and (C).",
       "pitfalls": [
         "Picking (B) by mixing up the outgoing and incoming directions of NAT.",
         "Forgetting the checksum: any change to a header field forces a checksum update.",
@@ -8049,7 +8050,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Link-1 pieces are 520, 520, 360 data bytes; each exceeds 336, and each is at most $2 \\times 336$, so each splits into 2 → $3 \\times 2 = 6$.",
+      "shortcut": "First link: room 522, down to 520. $1400 = 520 + 520 + 360$. Second link: room 340, down to 336. All three are above 340 and below 672, so each becomes 2: **6**.\n\n- **Works when:** each piece is compared with one and two times the new room.\n- **Fails when:** you cut the original for 360 at once: $1400/336$ gives 5. Routers do not join pieces.",
       "pitfalls": [
         "Fragmenting the original 1400 B directly for the 360 MTU: $\\lceil 1400/336 \\rceil = 5$ — but fragmentation happens hop by hop on the fragments that already exist.",
         "Using 522 or 340 data bytes per fragment — non-last fragments must carry a multiple of 8 bytes.",

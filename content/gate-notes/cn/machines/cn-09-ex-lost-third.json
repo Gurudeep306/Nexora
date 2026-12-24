@@ -1,0 +1,31 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Data repairs the lost third segment",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 150,
+        "who": "client",
+        "do": "send",
+        "bytes": 500
+      }
+    ],
+    "lose": [
+      3
+    ],
+    "show": [
+      "numbers"
+    ]
+  }
+}

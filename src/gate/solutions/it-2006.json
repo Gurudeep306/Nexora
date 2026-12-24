@@ -4472,6 +4472,7 @@
           "reason": "Z replies with TCP RST, not ICMP."
         }
       ],
+      "shortcut": "TCP can say no itself, with RST. UDP has no such message and needs ICMP. So Y (UDP) sends it and Z (TCP) does not: option (A).\n\n- **Works when:** the hosts are up and only the port is closed.\n- **Fails when:** the hosts are off. Then neither answers, and the last router reports “host unreachable” for both.",
       "pitfalls": [
         "\"Opening a UDP connection\" just means sending a datagram — there is no handshake."
       ],
