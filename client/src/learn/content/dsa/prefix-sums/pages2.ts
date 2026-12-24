@@ -1,16 +1,46 @@
 import type { Page } from '../../../types'
 
-/* Prefix sums, lessons 5–7, the cheatsheet and the chapter test. */
+/* Prefix sums, the cheatsheet and the chapter test. */
 
 export const differenceArrays: Page = {
   id: 'difference-arrays',
   title: 'Difference arrays',
   summary: 'Add v to a whole range with two writes, then one prefix pass rebuilds the final array.',
-  minutes: 10,
+  minutes: 13,
   blocks: [
     {
       t: 'md',
       md: `A college books halls: "rooms 3 to 40 get one more booking", ten thousand times. Adding 1 to every room each time is slow. Prefix sums run **backwards** solve it: mark where a change **starts** and where it **stops**, and sort it all out once at the end.`,
+    },
+    {
+      t: 'why',
+      problem: '50 rooms, and 10,000 orders like "add 1 booking to rooms 3 to 40". Only at the end does someone want to see the numbers.',
+      first: 'For each order, walk through the rooms and add 1 to every one.',
+      hurts: 'One order can touch 50 rooms, so 10,000 orders make up to **5 lakh** changes. With 1,00,000 rooms and as many orders, it is 10 billion.',
+      idea: 'Nobody looks until the end, so do not do the work yet. Leave **two notes**: "from here, +1" and "from here, −1 again". One walk at the end obeys them all.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Difference array D', md: 'The notes. D[i] says by how much the value changes when you step onto cell i.' },
+        { term: 'Range update', md: 'One order that changes every cell from l to r.' },
+        { term: 'Offline', md: 'All the updates come first, and the results are read afterwards.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Five rooms, two orders',
+      items: [
+        { title: 'Start', md: 'D = 0 0 0 0 0 0: five rooms and one spare cell.' },
+        { title: 'Add 2 to rooms 1 to 3', md: 'Write **+2** at 1, and **−2** at 4, where it stops.' },
+        { title: 'Add 5 to rooms 0 to 1', md: 'Write **+5** at 0, and **−5** at 2. Now D = 5 2 −5 0 −2 0.' },
+        { title: 'Walk once, adding up', md: '5, 7, 2, 2, 0.' },
+        { title: 'Check room 1', md: 'Both orders cover it: 2 + 5 = **7**. It is right.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `Think of taps along a pipe: at l a tap opens, just after r it closes. Walking along the pipe, you always know how much is flowing.`,
     },
     {
       t: 'viz',
@@ -68,6 +98,14 @@ for (int i = 0; i < n; i++) a[i] = run += D[i];`,
       title: 'No room for r + 1',
       md: 'If D has only n cells, an update ending at r = n − 1 writes D[n] out of bounds. Give D one extra cell (and ignore it at the end).',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Hotel booking', md: '+1 on the arrival day and −1 on the leaving day. The running total is the number of guests each night.' },
+        { place: 'Subtitles and audio', md: '"Louder from second 10 to 25" is stored as a change at 10 and a change back at 25.' },
+        { place: 'Trains', md: 'Passengers get in and out only at stations. Adding those changes gives the crowd on each section.' },
+      ],
+    },
     { t: 'check', ids: ['pre-q-diff-writes', 'pre-q-diff-size', 'pre-q-diff-cost', 'pre-q-diff-predict', 'pre-q-diff-sweep', 'pre-q-diff-when'] },
     {
       t: 'deeper',
@@ -90,11 +128,37 @@ export const prefix2d: Page = {
   id: 'prefix-2d',
   title: '2D prefix sums',
   summary: 'Store the sum of the box above-left of every cell; then any rectangle sum is four lookups.',
-  minutes: 12,
+  minutes: 15,
   blocks: [
     {
       t: 'md',
       md: `A map of India is cut into a grid, each cell holding its population. "How many people live in this rectangle?" Adding every cell is slow when there are millions of questions. Extend prefix sums to two dimensions and each answer takes **four lookups**.`,
+    },
+    {
+      t: 'why',
+      problem: 'A map is a grid of 1,000 × 1,000 cells, each with its population. Users draw rectangles and ask how many people live inside.',
+      first: 'Add every cell of the rectangle.',
+      hurts: 'A large rectangle holds up to **10 lakh** cells. Ten thousand users would wait for 10 billion additions.',
+      idea: 'Kilometre stones again, but for areas. Store at each corner the total of the **whole box up to the top-left**. A rectangle is a big box with the unwanted parts cut off.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'M[r][c]', md: 'The cell in row r and column c.' },
+        { term: 'P[r][c]', md: 'The total of the box made of the first r rows and the first c columns.' },
+        { term: 'Overlap', md: 'Cells that belong to two boxes. If both boxes are removed, these cells are removed twice.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Cut out the bottom-right 2 × 2 of the grid 1 2 3 / 4 5 6 / 7 8 9',
+      items: [
+        { title: 'The whole box', md: '1 + 2 + … + 9 = **45**.' },
+        { title: 'Cut off the top row', md: '1 + 2 + 3 = 6. That leaves 39.' },
+        { title: 'Cut off the left column', md: '1 + 4 + 7 = 12. That leaves 27.' },
+        { title: 'What went wrong?', md: 'The corner **1** is in the top row and in the left column. It was cut off twice.' },
+        { title: 'Give it back once', md: '27 + 1 = **28**. Check: 5 + 6 + 8 + 9 = 28.' },
+      ],
     },
     {
       t: 'viz',
@@ -119,6 +183,12 @@ For a rectangle, take the big box, cut off the strip above and the strip to the 
       t: 'viz',
       algo: 'pre-2d-query',
       caption: 'Four corners of P answer any rectangle of M, whatever its size.',
+    },
+    {
+      t: 'md',
+      md: `## Backwards, in two dimensions
+
+The last lesson left notes at the two **ends** of a range. A rectangle has four **corners**, so it needs four notes. Then one pass over the grid turns all the notes into the final numbers.`,
     },
     {
       t: 'viz',
@@ -170,6 +240,14 @@ long long rect(int r1, int c1, int r2, int c2) {
       title: 'The forgotten corner',
       md: 'Subtracting both strips removes the top-left corner box twice. Leave out `+ P[r1][c1]` and every answer that does not touch row 0 or column 0 comes out too small.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Face detection in cameras', md: 'The Viola–Jones method compares the brightness of boxes, and reads each box from four stored totals.' },
+        { place: 'Rainfall maps', md: 'Total rain over any rectangular district, from one table.' },
+        { place: 'Games', md: '"How many enemies are in this area?" on a map that does not change.' },
+      ],
+    },
     { t: 'check', ids: ['pre-q-2d-meaning', 'pre-q-2d-corner', 'pre-q-2d-rect', 'pre-q-2d-build-cost', 'pre-q-2d-diff', 'pre-q-2d-order'] },
     {
       t: 'deeper',
@@ -192,11 +270,36 @@ export const beyondSums: Page = {
   id: 'beyond-sums',
   title: 'Beyond sums: XOR, counts and products',
   summary: 'Any operation you can undo works like addition: prefix XOR, prefix counts, and products from both sides.',
-  minutes: 10,
+  minutes: 14,
   blocks: [
     {
       t: 'md',
       md: `Prefix sums work because subtraction **undoes** addition. Any operation with an undo works the same way. XOR undoes itself; a count is just a sum of 0s and 1s. With no undo, as for products that may hit zero, a **second pass from the right** saves the day.`,
+    },
+    {
+      t: 'why',
+      problem: 'Many questions about a range do not ask for a sum. How many vowels are in letters 40 to 90? What is the product of all the numbers except this one?',
+      first: 'Loop over the range for every question, as before.',
+      hurts: 'It is slow for the same reason: the same cells are visited again and again.',
+      idea: 'Ask what made the trick work. We removed the front part, because **subtracting undoes adding**. So any operation that can be undone will do, and for the others we come **from both sides**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'XOR (⊕)', md: 'Compares two numbers bit by bit: equal bits give 0, different bits give 1. So 5 ⊕ 3 = 101 ⊕ 011 = 110 = 6.' },
+        { term: 'Undo', md: 'The step that takes you back. For adding it is subtracting. For XOR it is XOR itself: 6 ⊕ 3 = 5.' },
+        { term: 'Suffix', md: 'The last part of a list, read from some position to the end.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Product of all the others, for 3, 1, 4, 2',
+      items: [
+        { title: 'Why not divide?', md: 'The total is 24, and 24 ÷ 4 = 6 is right. But if one value is 0, you would divide by zero.' },
+        { title: 'For the 4, look left', md: '3 × 1 = **3**.' },
+        { title: 'For the 4, look right', md: 'only 2, so **2**.' },
+        { title: 'Multiply', md: '3 × 2 = **6**. The 4 itself was never used, so nothing has to be undone.' },
+      ],
     },
     {
       t: 'viz',
@@ -214,6 +317,12 @@ export const beyondSums: Page = {
       t: 'idea',
       md: 'Prefix arrays work for any operation that can be undone, **and prefix plus suffix arrays cover the ones that cannot**.',
       points: ['XOR: X[r + 1] ⊕ X[l]', 'count: C[r + 1] − C[l]', 'everything except i: prefix[i] combined with suffix[i + 1]'],
+    },
+    {
+      t: 'md',
+      md: `## Counting is adding ones
+
+"How many vowels in this range?" Write 1 for a vowel and 0 for any other letter. The **sum** of the ones is the **count** of the vowels. So nothing new is needed: it is the range sum again.`,
     },
     {
       t: 'viz',
@@ -277,6 +386,14 @@ for (int i = n - 1; i >= 0; i--) { ans[i] *= right; right *= a[i]; }`,
       title: 'Dividing by the total',
       md: 'total ÷ a[i] breaks when a[i] = 0, and under a modulus it needs a modular inverse that may not exist. The prefix–suffix method never divides.',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Backups on several disks', md: 'RAID 5 stores the XOR of the data blocks. If one disk fails, XOR of the rest gives it back.' },
+        { place: 'Search in text', md: 'Counts of each letter up to every position help tools find a word in a very long text quickly.' },
+        { place: 'Sensors', md: 'The highest reading before and after each moment comes from one pass from each side.' },
+      ],
+    },
     { t: 'check', ids: ['pre-q-xor-why', 'pre-q-xor-zero', 'pre-q-count-range', 'pre-q-max-no', 'pre-q-product-zero', 'pre-q-product-30'] },
     {
       t: 'deeper',
@@ -288,7 +405,7 @@ for (int i = n - 1; i >= 0; i--) { ans[i] *= right; right *= a[i]; }`,
 
 **Max, min and gcd** have no inverse: you cannot remove a[0..l − 1] from a maximum. For a *fixed* split (everything left of i, everything right of i) prefix and suffix arrays still work, as in "product except self" or "maximum except self". For arbitrary ranges use a sparse table (O(1) query for max/min/gcd) or a segment tree.
 
-**XOR zero-sum trick.** A subarray has XOR 0 exactly when two prefix XORs are equal, the balance idea from lesson 4 with ⊕ in place of +.`,
+**XOR zero-sum trick.** A subarray has XOR 0 exactly when two prefix XORs are equal, the balance idea from the lesson on balances with ⊕ in place of +.`,
         },
       ],
     },
