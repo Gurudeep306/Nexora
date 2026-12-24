@@ -29,9 +29,11 @@ No circuit in Chapters 2 to 5 could do it. Each of them answers only the questio
 1. **Latches** (this lesson): one bit of memory, made from a loop.
 2. **Flip-flops:** a memory that listens only at one moment.
 3. **Analysis:** what a circuit with several flip-flops will do next.
-4. **Ripple counters** and 5. **synchronous counters:** counting, first cheaply, then well.
+4. **Ripple counters:** counting with as few parts as possible.
+5. **Synchronous counters:** counting fast, in any order you like.
 6. **Shift registers:** bits that move along a row.
-7. **State machines** and 8. **state minimisation:** any behaviour that needs a memory, with as few states as possible.
+7. **State machines:** any behaviour that needs a memory.
+8. **State minimisation:** the same behaviour with fewer states.
 
 :::why{#why-latches title="Why memory needs a loop" depth="quick"}
 - **The problem:** A short press must have a lasting effect. The lamp must know that somebody pressed, after the press is over.
