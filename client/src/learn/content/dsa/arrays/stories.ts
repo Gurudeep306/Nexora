@@ -373,7 +373,7 @@ const cinema = story({
     const C = whole(c, 0, 3, 'a seat')
     const name = (i: number, j: number) => 'ABC'[i] + j
     const G = t.grid('h', [0, 1, 2].map((i) => [0, 1, 2, 3].map((j) => name(i, j))), { label: 'the hall', rowLabels: ['0', '1', '2'], colLabels: ['0', '1', '2', '3'] })
-    const L = t.array('m', Array(12).fill(null), { label: 'memory: one line', dense: true })
+    const L = t.array('m', Array(12).fill(null), { label: 'memory: one line' })
     G.role(R, C, 'active')
     t.step('start', `You want seat ${name(R, C)}: row ${R}, seat ${C}. Memory has no rows, only places 0, 1, 2 and so on.`, { row: R, seat: C })
     for (let i = 0; i < 3; i++) {

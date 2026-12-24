@@ -1,7 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
-import { num, story, whole, wholes } from '../story'
+import { num, story, sup, whole, wholes } from '../story'
 
 /* Recursion — animations of the everyday problem behind a lesson. */
 
@@ -166,7 +166,7 @@ long long tell(int rounds) {           // @start
         t.step('tell', `Round ${r}: ${next.length} people hear it. That is one more than everybody before them together (${before}).`, { round: r, 'new': next.length, 'know it': all })
       }
       for (const p of level) T.role(p, 'done')
-      t.step('total', `After ${D} round${D > 1 ? 's' : ''} ${all} people know it: 2^${D + 1} − 1. The tree is only ${D} deep, and yet it is wide. After 20 rounds it would be ${(2 ** 21 - 1).toLocaleString('en-IN')}.`, { 'know it': all })
+      t.step('total', `After ${D} round${D > 1 ? 's' : ''} ${all} people know it: 2${sup(D + 1)} − 1. The tree is only ${D} deep, and yet it is wide. After 20 rounds it would be ${(2 ** 21 - 1).toLocaleString('en-IN')}.`, { 'know it': all })
     }),
 }
 

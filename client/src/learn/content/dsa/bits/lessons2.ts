@@ -248,7 +248,7 @@ export const countingBits: Page = {
       items: [
         { ask: 'How do I count the 1s?', md: 'Look at the last bit, shift, and repeat. That takes a step for each place, also for the zeros.' },
         { ask: 'Can I jump over the zeros?', md: 'I need a step that goes straight to the lowest 1. What happens to it when I take 1 away?' },
-        { ask: 'Try it: 101000 − 1.', md: '100111. The lowest 1 fell, all below turned over, and all above **stayed**. AND with the old number keeps only what stayed.' },
+        { ask: 'Try it: 101000 − 1.', md: 'It gives 100111. The lowest 1 fell, all below turned over, and all above **stayed**. AND with the old number keeps only what stayed.' },
         { ask: 'I need the count for all numbers up to n. Again each by itself?', md: 'No. i without its last bit is i >> 1. That is a smaller number, and I have its count already. Add the last bit.' },
         { ask: 'And differences between many numbers?', md: 'Don’t compare pairs. Look at one **column**: each 0 differs from each 1 in it. Multiply, then add up the columns.' },
       ],
@@ -275,7 +275,7 @@ export const countingBits: Page = {
         { title: 'Write it', md: '44 = 101100.' },
         { title: '44 & 43', md: '101100 & 101011 = 101000 = 40. One 1 is gone.' },
         { title: '40 & 39', md: '101000 & 100111 = 100000 = 32. Two.' },
-        { title: '32 & 31', md: '0. Three, so the popcount is 3, after 3 steps and not 6.' },
+        { title: '32 & 31', md: 'Now it is 0. Three, so the popcount is 3, after 3 steps and not 6.' },
       ],
     },
     {

@@ -1,7 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
-import { num, story, whole } from '../story'
+import { num, story, sup, whole } from '../story'
 
 /* Math — animations of the everyday problem behind a lesson. */
 
@@ -363,7 +363,7 @@ const chairs = story({
   ],
   play: (t, { n }) => {
     const N = whole(n, 2, 30, 'a number of chairs')
-    const T = t.grid('g', [], { label: 'what was tried', colLabels: ['rows of', 'full rows', 'left over'] })
+    const T = t.grid('g', [], { label: 'chairs in a row, full rows, left over', colLabels: ['row', 'full', 'left'] })
     t.step('start', `${N} chairs. One row of ${N} always works, and says nothing. Can they stand in several equal rows?`, { n: N })
     for (let d = 2; d * d <= N; d++) {
       const q = Math.floor(N / d)
@@ -452,7 +452,7 @@ const doubling = story({
     }
     const parts = use.map((i) => G.rows[i][0])
     t.step('pick', `${B} = ${parts.join(' + ')}. Only these rows are needed.`, { b: B })
-    t.step('done', `${use.map((i) => G.rows[i][1]).join(' + ')} = ${A * B}. Put "square" for "double" and "multiply" for "add", and you have fast power: a^${B} from a^${parts.join(' · a^')}.`, { b: B, answer: A * B })
+    t.step('done', `${use.map((i) => G.rows[i][1]).join(' + ')} = ${A * B}. Put "square" for "double" and "multiply" for "add", and you have fast power: a${sup(B)} from ${parts.map((x) => `a${sup(Number(x))}`).join(' · ')}.`, { b: B, answer: A * B })
   },
 })
 
@@ -545,7 +545,7 @@ const withOne = story({
   blurb: 'All groups of k friends fall into two kinds: with the last friend, or without.',
   inputs: [num('n', 'Friends', 5, 3, 5), num('k', 'Go on the trip', 2, 1, 3)],
   random: () => ({ n: String(rint(4, 5)), k: String(rint(1, 3)) }),
-  legend: { window: 'groups found' },
+  legend: { active: 'the last friend', window: 'groups found' },
   plain: [
     ['start', 'who can go?'],
     ['with', 'the last one comes: choose k − 1 from the others'],
@@ -583,7 +583,7 @@ const clubs = story({
   id: 'math-clubs',
   title: 'Cricket, chess, or both?',
   blurb: 'Two lists of names. Some names stand on both, so adding the lists counts them twice.',
-  inputs: [num('a', 'Play cricket', 7, 1, 9), num('b', 'Play chess', 5, 1, 9), num('c', 'Play both', 3, 0, 9)],
+  inputs: [num('a', 'Play cricket', 5, 1, 9), num('b', 'Play chess', 4, 1, 9), num('c', 'Play both', 2, 0, 9)],
   random: () => {
     const c = rint(1, 3)
     return { a: String(c + rint(1, 4)), b: String(c + rint(1, 3)), c: String(c) }
