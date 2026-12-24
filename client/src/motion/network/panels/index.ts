@@ -3,6 +3,7 @@
   other, `beside` to the right of the one before where both have room.
   To add a kind: its type in ../picture.ts, a file here, one line in KINDS.
 */
+import { textWidth } from '../../layout.ts'
 import type { Panel, PanelKind } from '../picture.ts'
 import { layout as bits } from './bits.ts'
 import { layout as formula } from './formula.ts'
@@ -23,8 +24,18 @@ const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, form
 const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems }
 
 const TITLE = 24
+const TITLE_LINE = 17
 const BELOW = 26
 const BETWEEN = 28
+
+/** A title in as many lines as it needs. */
+const titleLines = (t: string, w: number) =>
+  t.split(' ').reduce<string[]>((ls, word) => {
+    const more = `${ls.at(-1)} ${word}`
+    if (ls.length && textWidth(more, 13, false, 500) * 1.03 <= w) ls[ls.length - 1] = more
+    else ls.push(word)
+    return ls
+  }, [])
 
 export interface NetLayout {
   w: number
@@ -59,7 +70,7 @@ export function layoutNet(steps: Panel[][], width: number): NetLayout {
     if (shown.some((p) => p.kind !== kind)) throw new Error(`the panel “${id}” changes its kind`)
     const lay = KINDS[kind]
     if (!lay) throw new Error(`there is no drawing for a “${kind}” panel yet`)
-    return { id, shown, title: shown.find((p) => p.title)?.title, beside: !!shown[0].beside, on: at.map((a) => (a < 0 ? -1 : 0)), lay }
+    return { id, shown, beside: !!shown[0].beside, on: at.map((a) => (a < 0 ? -1 : 0)), lay }
   })
 
   const out: Item[][] = steps.map(() => [])
@@ -68,18 +79,20 @@ export function layoutNet(steps: Panel[][], width: number): NetLayout {
   let over = 1
   type Run = (typeof runs)[number]
   const put = (r: Run, p: Placed, x: number, w: number) => {
-    const top = y + (r.title ? TITLE : 0)
+    const lines = Math.max(0, ...r.shown.map((s) => (s.title ? titleLines(s.title, w).length : 0)))
+    const above = lines ? TITLE + (lines - 1) * TITLE_LINE : 0
+    const top = y + above
     let n = 0
     steps.forEach((_, i) => {
       if (r.on[i] < 0) return
       const title = r.shown[n].title
-      if (title) out[i].push({ k: 'text', id: `${r.id}.title`, cls: 'nt-title', x, y: y + 7, t: title })
+      if (title) titleLines(title, w).forEach((t, k) => out[i].push({ k: 'text', id: `${r.id}.title${k ? `.${k}` : ''}`, cls: 'nt-title', x, y: y + 7 + k * TITLE_LINE, t }))
       for (const it of p.steps[n]) out[i].push(shift(it, r.id, x, top))
       n++
     })
     over = Math.max(over, p.need / w)
     p.cut?.forEach((c) => cut.add(c))
-    return (r.title ? TITLE : 0) + p.h
+    return above + p.h
   }
   for (let i = 0; i < runs.length; i++) {
     const [a, b] = [runs[i], runs[i + 1]]
