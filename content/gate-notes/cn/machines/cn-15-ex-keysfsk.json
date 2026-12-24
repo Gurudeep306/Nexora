@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/keys",
+  "title": "Which keying is it?",
+  "data": {
+    "bits": "1011",
+    "only": [
+      "fsk"
+    ]
+  }
+}

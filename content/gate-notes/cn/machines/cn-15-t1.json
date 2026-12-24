@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "physical/carrier",
+  "title": "T1: 193 bits, 8000 times",
+  "hint": "F is the framing bit. Each numbered slot holds 8 bits of one voice.",
+  "data": {
+    "system": "T1",
+    "slots": 24,
+    "bits": 8,
+    "extra": 1,
+    "persec": 8000
+  },
+  "wide": true
+}

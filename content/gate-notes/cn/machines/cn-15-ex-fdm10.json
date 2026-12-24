@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/fdm",
+  "title": "Ten radio stations",
+  "data": {
+    "channels": 10,
+    "width": 200,
+    "guard": 20,
+    "unit": "kHz"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "physical/wear",
+  "title": "2 The wire wears it down",
+  "data": {
+    "bits": "10110010",
+    "gain": 0.5,
+    "smear": 0.35,
+    "spread": 0.3,
+    "seed": 3
+  },
+  "wide": true
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/pair",
+  "title": "The neighbour pair talks",
+  "data": {
+    "volts": 2.5,
+    "noise": 1,
+    "far": 0.2
+  }
+}

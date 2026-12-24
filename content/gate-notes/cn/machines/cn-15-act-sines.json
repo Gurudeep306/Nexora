@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/harmonics",
+  "title": "1 The byte as sines",
+  "data": {
+    "rate": 1000,
+    "bits": "10110010",
+    "hz": 1000
+  },
+  "wide": true
+}
