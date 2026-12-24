@@ -23,8 +23,27 @@ Every formula of the course is **derived in front of the student**, in a figure,
 4. One line of numbers, from the reader's own values.
 5. The nearest wrong formula and the case that breaks it (2 Tp forgotten, 1 + 2a against 2a, 2^k against 2^k − 1).
 
-The formula stands in the lesson once more as a **Rule**, with its conditions. No formula appears before its derivation. Each one has an id
-`#rule-…` so the formula sheet can link to it.
+**Every formula has both, without exception** (the owner, 2026-12-23: "proper derivation of each formula … with proper examples"):
+
+- its **derivation** in a figure, as above, and
+- a **worked example** of its own: real units, every step written out, each number traced back to the question's words, and a check that the
+  result is sensible (its units, a limit case, or a second way).
+
+The same holds for a **procedure** that makes a value: how an address, a mask, a checksum, a CRC, a window or a routing table comes about is built
+piece by piece in front of the reader, on a full example, not stated.
+
+**The formula ledger** makes this measurable. Each chapter lists its formulas in `docs/gate/cn/formulas/NN.json`:
+
+```json
+[{ "id": "stop-and-wait-efficiency", "name": "Efficiency of Stop-and-Wait", "tex": "\\eta = \\frac{1}{1 + 2a}",
+   "when": "the acknowledgement's transmission time is negligible", "wrong": "1 / (1 + a): forgets the way back",
+   "lesson": "stop-and-wait", "derive": "fig-efficiency", "example": "ex-efficiency" }]
+```
+
+`derive` is the id of the figure, `example` the id of the worked example, both in that lesson. `_checks/cn/formulas.py` fails when one is missing, or when a
+lesson has a **Rule** with a formula that no entry covers. The formula sheet of the course is made from these files.
+
+The formula stands in the lesson once more as a **Rule**, with its conditions. No formula appears before its derivation.
 
 ## 2. The animation bar
 
