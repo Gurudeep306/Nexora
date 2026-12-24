@@ -3,7 +3,7 @@ import type { AtlasLanguage } from '@/pages/learn-ink/languages/atlas'
 const zig: AtlasLanguage = {
   ready: true,
   version: 'Zig 0.14',
-  line: 'A small modern C: nothing hidden, memory by hand, and code that runs while it compiles.',
+  line: 'A small modern C: nothing happens unseen, and memory is managed by hand.',
   about: {
     why: 'Andrew Kelley was writing music software and wanted a language more practical than C. He presented Zig in 2016.',
     use: 'Programs close to the machine: the TigerBeetle database, the Ghostty terminal, and building C projects.',
@@ -591,7 +591,7 @@ Ravi
 Ravi`,
     },
     'pl-first-program': {
-      note: '`!void` says that `main` can fail, and `try` passes an error on. From Zig 0.15 on, printing is written differently.',
+      note: '`!void`: `main` can fail. `try` passes an error on. Newer versions than 0.14 print in another way.',
       code: `const std = @import("std");
 
 pub fn main() !void {

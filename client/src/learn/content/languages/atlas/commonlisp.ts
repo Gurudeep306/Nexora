@@ -12,7 +12,7 @@ const commonlisp: AtlasLanguage = {
   docs: [
     { label: 'Common Lisp HyperSpec', href: 'https://www.lispworks.com/documentation/HyperSpec/Front/index.htm' },
     { label: 'SBCL manual', href: 'https://www.sbcl.org/manual/' },
-    { label: 'Common Lisp style guide', href: 'https://google.github.io/styleguide/lispguide.xml' },
+    { label: 'Common Lisp style guide', href: 'https://google.github.io/styleguide/lispguide.html' },
     { label: 'Where Common Lisp came from', href: 'https://www.lispworks.com/documentation/HyperSpec/Body/01_ab.htm' },
   ],
   stops: {
