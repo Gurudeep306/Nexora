@@ -182,7 +182,7 @@ const copy: Page = {
       ],
       avoid: [
         'If you only read the text, don’t copy it. Pass its address, as `const char *`.',
-        'If you can’t say how long it may get, ask for memory of the right size: [Dynamic memory](/courses/languages/pl-dynamic-memory).',
+        'If you can’t say how long it may get, ask for memory of the right size: [Dynamic memory](/learn/languages/pl-dynamic-memory).',
       ],
     },
     { t: 'breakit', id: 'seat', title: 'A seat for Asha', say: 'It should print seat A12.' },

@@ -450,7 +450,7 @@ const structs: Page = {
 
 In Java, Python and JavaScript every variable for an object holds an address already. Their \`person.boss.name\` is the \`person->boss->name\` of C, and their null and None are the null pointer.`,
         },
-        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'A big struct is handed to a function as `const struct Big *b`: 8 bytes instead of a full copy, and a promise not to change it.\n\nRead more: Kernighan and Ritchie, 6.4 and 6.5. King, 17.5. [Records that point to records](/courses/languages/pl-c-linked) goes on from here.' }] },
+        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'A big struct is handed to a function as `const struct Big *b`: 8 bytes instead of a full copy, and a promise not to change it.\n\nRead more: Kernighan and Ritchie, 6.4 and 6.5. King, 17.5. [Records that point to records](/learn/languages/pl-c-linked) goes on from here.' }] },
         { t: 'only', langs: ['cpp'], blocks: [{ t: 'md', md: 'For a parameter that is never null, C++ prefers a reference: `void add_minutes(Time& t, int add)`, or `const Big& b` to read only. A pointer then says "there may be none".\n\nRead more: Stroustrup, *A Tour of C++*, 2.2. The [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), F.60.' }] },
       ],
     },
