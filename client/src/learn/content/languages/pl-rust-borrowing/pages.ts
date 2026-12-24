@@ -7,8 +7,36 @@ const look: Page = {
   title: '& lets others look',
   summary: 'An arrow to a value you do not own.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Reading without owning',
+      scene: 'A timetable hangs in the hall. Ten people read it, and nobody takes it home. Afterwards it still hangs there, unchanged.',
+      before: 'With moves alone, a function that only wants to read has to take the value and hand it back.',
+      trouble: 'Every call becomes a round trip, and only one part of the program can read at a time.',
+      idea: '`&v` **lends** the value. Whoever gets it may read, but not change it, and the owner keeps it.',
+      like: [
+        ['page', 'The timetable', 'the value, owned by `v`'],
+        ['eye', 'Someone reads it', '`&v`'],
+        ['people', 'Many read at once', 'many `&` side by side'],
+      ],
+      but: 'Someone could still write on a timetable. Through a `&`, the compiler lets nobody write.',
+      terms: [
+        ['Reference', 'An arrow to a value that belongs to someone else, written `&`.'],
+        ['Borrow', 'To use a value through a reference, without becoming its owner.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-look' },
     { t: 'syntax', id: 'ref', title: 'Lend, look, read' },
+    {
+      t: 'recipe',
+      title: 'How to lend a value for reading',
+      steps: [
+        ['Write `&` in front of the type in the signature.', 'It promises: I only look.'],
+        ['Write `&` in the call too: `spread(&v)`.', 'You see at the call that v is only lent.'],
+        ['Use the value inside as usual.', 'Rust follows the arrow by itself for `.len()` and `[i]`.'],
+        ['Go on with v after the call.', 'It was never given away.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two',
@@ -21,7 +49,38 @@ const look: Page = {
         why: 'A & is a small value like a number, so it is copied. One text, one owner, two readers.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other numbers, step by step',
+      goal: 'Two readers look at the list 8 2 6. Does it change?',
+      algo: 'pl-rust-bor-look',
+      input: { v: '8 2 6' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Most function parameters', 'Whatever a function only reads, it borrows: lists, texts, structs.'],
+        ['Loops', '`for x in &v` walks through the list, and v is still there afterwards.'],
+        ['Printing', '`println!` borrows what it prints. That’s why you can print a text twice.'],
+      ],
+      avoid: [
+        'Single numbers. Copying one is as cheap as pointing to it.',
+        'A function that stores the value. It needs to own it.',
+      ],
+    },
     { t: 'breakit', id: 'behind', title: 'Add a visitor', say: 'It should print 3 visitors.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Forgetting the `&` in the call.', '`mismatched types`: expected a reference, found the list itself', 'Write `spread(&v)`. The help line of the message says so too.'],
+        ['Adding to a number behind a reference with `r += 1`.', '`cannot be applied to type \'&{integer}\'`', 'Read it with a star, `*r + 1`, and store the result in a new variable.'],
+      ],
+      points: [
+        '`&v` is an arrow to v, not a copy.',
+        'Any number of readers at the same time.',
+        'Reading only: to change something, you need the next page.',
+      ],
+    },
     {
       t: 'make',
       id: 'spread',
@@ -68,8 +127,35 @@ const change: Page = {
   title: '&mut lets one change',
   summary: 'One writer, and nobody else at the same time.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One pen for the list',
+      scene: 'A teacher asks a colleague to add grace marks to the class list. The colleague gets the list and the only pen, and hands both back.',
+      before: 'In many languages a function can change whatever you pass to it, and the call looks like any other.',
+      trouble: 'Your list has changed, and you search ten functions to find out which one did it.',
+      idea: '`&mut v` lends the value **with the pen**. One writer at a time, and you see it in the call.',
+      like: [
+        ['list', 'The class list', 'the value, owned by `v`'],
+        ['pencil', 'The only pen', '`&mut v`'],
+        ['undo', 'List and pen come back', 'the loan ends'],
+      ],
+      terms: [
+        ['Mutable', 'May be changed. In Rust you write it: `mut`.'],
+        ['Mutable reference', '`&mut T`: an arrow through which the value may be changed.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-change' },
     { t: 'syntax', id: 'refmut', title: 'mut in three places' },
+    {
+      t: 'recipe',
+      title: 'How to let a function change a value',
+      steps: [
+        ['Make the variable with `let mut`.', 'Without it, nobody may change it, not even its owner.'],
+        ['Write `&mut` in the signature: `list: &mut Vec<i32>`.', 'Everyone sees that this function writes.'],
+        ['Write `&mut v` in the call.', 'So the reader of the call sees it too.'],
+        ['For a single number, write through the star: `*x = 35;`.', 'The star says: the value, not the arrow.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'again',
@@ -82,7 +168,38 @@ const change: Page = {
         why: 'Each call borrows from r and is done when it ends. Then r is free again.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another list, step by step',
+      goal: 'The list 5 9 gets a 7 at the end, through a reference.',
+      algo: 'pl-rust-bor-change',
+      input: { v: '5 9', x: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading input', '`read_line(&mut line)` adds what was typed to your own text.'],
+        ['Sorting', '`v.sort()` borrows the list with `&mut` and puts it in order, in place.'],
+        ['Changing every item', '`for x in &mut v` hands you one item after the other, with the pen.'],
+      ],
+      avoid: [
+        'The function only reads. Then `&` is right, and allows more.',
+        'The result is something new. Hand back a new value; that is easier to follow.',
+      ],
+    },
     { t: 'breakit', id: 'twice', title: 'Two pens', say: 'It should print [1, 2, 3].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Writing `list = &mut other;` to change the list.', 'The caller’s list stays the same.', 'That only turns your arrow. Change the value: `list.push(7)` or `*list = …`.'],
+        ['Forgetting `mut` at `let v`.', '`cannot borrow \'v\' as mutable, as it is not declared as mutable`', 'Write `let mut v`.'],
+      ],
+      points: [
+        '`mut` stands in three places: at the variable, in the signature, in the call.',
+        'While a `&mut` is in use, nobody else may read or write.',
+        '`*x = …` changes the value behind the arrow.',
+      ],
+    },
     { t: 'arrange', id: 'ten', title: 'Ten more for everyone', goal: 'Every number in the list grows by ten. It prints [13, 11].' },
     {
       t: 'make',
@@ -127,8 +244,35 @@ const either: Page = {
   title: 'Many readers or one writer',
   summary: 'The one rule, and what it saves you from.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Many may read, or one may write',
+      scene: 'Six people copy times from a timetable on the wall. Someone takes it down to write a new one. Now they copy from an empty wall.',
+      before: 'In C++ you may keep a pointer into a list and let the list grow.',
+      trouble: 'When it grows, the list may move to a bigger block. The pointer still leads to the old one, which is freed.',
+      idea: 'At any moment there may be **many readers or one writer**, never both. The compiler checks it before the program runs.',
+      like: [
+        ['people', 'Six are reading', 'several `&`'],
+        ['pencil', 'One is writing', 'one `&mut`'],
+        ['cross', 'Both at once', 'refused'],
+      ],
+      terms: [
+        ['Loan', 'The time from the `&` to the last use of the reference.'],
+        ['Data race', 'Two threads at one value at the same time, and one of them writes. The same rule prevents it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-either' },
     { t: 'syntax', id: 'rule', title: 'What may stand side by side' },
+    {
+      t: 'recipe',
+      title: 'What to do when both seem necessary',
+      steps: [
+        ['Find the reader and the writer in your code.', 'The rule is about these two, not about the whole program.'],
+        ['Can the reading be over before the writing begins? Swap the lines.', 'Then they never overlap.'],
+        ['Do you need only a number or a short text? Take a copy.', 'A copy isn’t a loan.'],
+        ['Are you changing a list in a loop over itself? Collect first, change after.', 'The loop reads until its last pass.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'number',
@@ -141,7 +285,37 @@ const either: Page = {
         why: 'v[0] is a number, so first is a copy. No arrow leads into the list, and it may grow.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Other values, step by step',
+      goal: 'first looks at the 6, and then a 2 should go in. What would happen?',
+      algo: 'pl-rust-bor-either',
+      input: { v: '6 8', x: '2' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists that grow', 'No arrow can be left behind when the list moves.'],
+        ['Threads', 'Two threads can’t write to the same value by accident.'],
+        ['Trust in what you read', 'While you hold a `&`, the value can’t change behind your back.'],
+      ],
+      avoid: [
+        'Several owners that all need to write. `RefCell` and `Mutex` check the same rule while the program runs.',
+      ],
+    },
     { t: 'breakit', id: 'grow', title: 'Twice as long', say: 'It should print [1, 2, 1, 2].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Holding two items of one list with `&mut v[0]` and `&mut v[1]`.', '`cannot borrow \'v\' as mutable more than once at a time`', 'Use `v.swap(0, 1)`, or `split_at_mut` for two parts.'],
+        ['Thinking the rule is only about threads.', 'You wonder why a small program is refused.', 'One thread is enough: growing a list you are pointing into is already wrong.'],
+      ],
+      points: [
+        'Many `&`, or one `&mut`.',
+        'It is checked while compiling, and costs nothing while running.',
+        'A copied number isn’t a loan.',
+      ],
+    },
     {
       t: 'make',
       id: 'longest',
@@ -187,8 +361,34 @@ const until: Page = {
   title: 'A loan ends at its last use',
   summary: 'The order of the lines decides.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The room is free when the last one leaves',
+      scene: 'A meeting room is booked until six. At four the last person goes home. Must the next group really wait until six?',
+      before: 'Until 2018, Rust waited for "six": a loan lasted up to the closing brace.',
+      trouble: 'Good programs were refused. People put extra braces around single lines to end a loan earlier.',
+      idea: 'A loan ends at the **last use** of the reference. After that line the value is free again.',
+      like: [
+        ['people', 'The last one leaves', 'the last use of `first`'],
+        ['clock', 'The booking on paper', 'the closing `}`'],
+        ['door', 'The next group goes in', '`v.push(4)`'],
+      ],
+      terms: [
+        ['Last use', 'The last line that reads or writes through a reference.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-until' },
     { t: 'syntax', id: 'span', title: 'From the & to the last use' },
+    {
+      t: 'recipe',
+      title: 'How to see whether two loans overlap',
+      steps: [
+        ['Find the line with the `&`.', 'Here the loan begins.'],
+        ['Find the last line that uses this reference.', 'Here it ends, wherever the brace is.'],
+        ['Look at the lines in between.', 'Only these are closed for writing.'],
+        ['Is there a write among them? Move it down, or move the last use up.', 'Often one swapped line is the whole repair.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'both-ends',
@@ -201,7 +401,37 @@ const until: Page = {
         why: 'Two short loans, with the push between them. They never overlap.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another value, step by step',
+      goal: 'This time a 7 goes in. From which line on is that allowed?',
+      algo: 'pl-rust-bor-until',
+      input: { x: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Look, then change', 'Print the first item, then add another one.'],
+        ['Moving money', 'Read both balances, compare them, and only then write the new ones.'],
+        ['Handing a value on', 'Once the last reader is done, the owner may give the value away.'],
+      ],
+      avoid: [
+        'Don’t try to end a loan with `drop(r)`. Dropping a reference does nothing: what counts is the last use.',
+      ],
+    },
     { t: 'breakit', id: 'give', title: 'Give it away', say: 'It should print Asha, and then 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Printing the reference once more at the very end, to check something.', 'The error comes back, at a line above.', 'That print is the new last use. Print a copy, or print earlier.'],
+        ['Keeping the reference in a list or a struct.', 'The loan lasts as long as that list is used.', 'Store a copy or an index there.'],
+      ],
+      points: [
+        'From the `&` to the last use: that is the loan.',
+        'The order of the lines decides, not the braces.',
+        'Read first, write after.',
+      ],
+    },
     { t: 'arrange', id: 'order', title: 'Read first, then write', goal: 'The program shows the first number, and then adds one. It prints 3, then 3.' },
     {
       t: 'make',
@@ -241,8 +471,36 @@ const message: Page = {
   title: 'What the message tells you',
   summary: 'Three places, and usually the cure as well.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Where does it hurt?',
+      scene: 'A good doctor asks three things: when did it begin, what did you do then, and when did it hurt? With these, the cause is soon clear.',
+      before: 'Without such a check, C lets you run the program. If you are lucky, it says “Segmentation fault”.',
+      trouble: 'No line, no name. Or it goes well a hundred times, and fails at the customer’s.',
+      idea: 'A borrow error names **three places**: lent here, changed here, used again here. Between them lies the mistake.',
+      like: [
+        ['calendar', 'It began here', '`borrow occurs here`'],
+        ['hammer', 'Then this happened', 'the line with `^^^`'],
+        ['bell', 'Here it hurt', '`borrow later used here`'],
+      ],
+      terms: [
+        ['Error code', 'Such as `E0502`. `rustc --explain E0502` shows a longer explanation.'],
+        ['Immutable, mutable', 'In messages: a loan for reading, and a loan for writing.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-message' },
     { t: 'syntax', id: 'parts', title: 'One message, taken apart' },
+    {
+      t: 'recipe',
+      title: 'How to read a borrow error',
+      steps: [
+        ['Read the first line.', 'It names the value and the rule that was broken.'],
+        ['Look for the first mark: where was it lent?', 'That line is usually right.'],
+        ['Look for `later used here`.', 'This is why the loan is still open.'],
+        ['Now choose: use it earlier, copy it, or lend it later.', 'One of these three is nearly always the cure.'],
+        ['Read the `help` line last.', 'It often has the repair, but it doesn’t know what you want to do.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'keep',
@@ -255,7 +513,37 @@ const message: Page = {
         why: 'When you only need the value, copy it out. A copy borrows nothing.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another number, step by step',
+      goal: 'A 5 is pushed this time. Find the three places.',
+      algo: 'pl-rust-bor-message',
+      input: { x: '5' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Changing a big program', 'Change one signature, and the messages lead you to every place that must follow.'],
+        ['Learning', '`rustc --explain` tells the rule behind a code, with an example.'],
+        ['Editors', 'They show the same three marks under your code while you type.'],
+      ],
+      avoid: [
+        'Don’t paste the suggested `.clone()` before you have read the three places. It runs, but may copy for nothing.',
+      ],
+    },
     { t: 'breakit', id: 'score', title: 'Before and after', say: 'It should print before 5, after 9.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Starting with the last message of ten.', 'You repair something that wasn’t broken.', 'Start at the top: the later ones often follow from the first.'],
+        ['Reading only the line with `^^^`.', 'You change the right line and the error moves on.', 'The cause is often the line where it was lent.'],
+      ],
+      points: [
+        'Lent, changed, used again: three places.',
+        'Look at the last use first; moving it is the cheapest cure.',
+        'The code after `error` leads to an explanation.',
+      ],
+    },
     {
       t: 'make',
       id: 'clear',
