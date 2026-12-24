@@ -31,6 +31,16 @@ export const xorTricks: Page = {
       ],
     },
     {
+      t: 'think',
+      items: [
+        { ask: 'How would I look for the single one?', md: 'I would keep a list of all I have seen, and cross out a number when it comes again. For a million numbers that is a long list.' },
+        { ask: 'What do I really need from the list?', md: 'Not the numbers. Only that a second one **undoes** the first.' },
+        { ask: 'Which operation undoes itself?', md: 'A light switch: press twice, and all is as before. XOR does this for every bit.' },
+        { ask: 'But the partners don’t stand side by side.', md: 'They need not. Whether a lamp is on depends only on **how often** it was pressed, not on when.' },
+        { ask: 'When should I think of XOR?', md: 'At "all twice but one", "one is missing", "find what changed", or when something should be undone by the same step.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bit-xor-cancel',
       caption: 'XOR everything in. Each pair flips the same bits twice, so it leaves no trace.',
@@ -155,6 +165,29 @@ void two_singles(const int *a, int n, int *p, int *q) {
         { op: 'Range XOR queries', time: 'O(n + q)', space: 'O(n)' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The single one',
+          ask: '5, 9, 5, 3, 9: XOR all.',
+          work: ['5 ^ 5 = 0 and 9 ^ 9 = 0.', '0 ^ 3.'],
+          answer: '3',
+        },
+        {
+          title: 'The missing number',
+          ask: 'The list holds 0 to 4 but one: 3, 0, 4, 1. Which is missing?',
+          work: ['XOR of 0 to 4: 4.', 'XOR of the list: 3 ^ 0 ^ 4 ^ 1 = 6.', '4 ^ 6.'],
+          answer: '2',
+        },
+        {
+          title: 'A secret message',
+          ask: 'The message is 1011, the key 0110. What is sent, and how is it read?',
+          work: ['1011 ^ 0110 = 1101 is sent.', '1101 ^ 0110 = 1011.'],
+          answer: 'the same key locks and opens',
+        },
+      ],
+    },
     { t: 'viz', algo: 'bit-raid', caption: 'In real use: the spare disk is the XOR of the others.' },
     {
       t: 'world',
@@ -207,6 +240,17 @@ export const countingBits: Page = {
         { term: 'Popcount', md: 'How many 1 bits a number has.' },
         { term: 'Lowest set bit', md: 'The 1 that stands furthest to the right.' },
         { term: 'Hamming distance', md: 'In how many places two numbers differ.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-photo-twins', caption: 'Give both photos numbers that are close: 127 and 128. Are they alike?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I count the 1s?', md: 'Look at the last bit, shift, and repeat. That takes a step for each place, also for the zeros.' },
+        { ask: 'Can I jump over the zeros?', md: 'I need a step that goes straight to the lowest 1. What happens to it when I take 1 away?' },
+        { ask: 'Try it: 101000 − 1.', md: '100111. The lowest 1 fell, all below turned over, and all above **stayed**. AND with the old number keeps only what stayed.' },
+        { ask: 'I need the count for all numbers up to n. Again each by itself?', md: 'No. i without its last bit is i >> 1. That is a smaller number, and I have its count already. Add the last bit.' },
+        { ask: 'And differences between many numbers?', md: 'Don’t compare pairs. Look at one **column**: each 0 differs from each 1 in it. Multiply, then add up the columns.' },
       ],
     },
     {
@@ -366,6 +410,29 @@ long long total_hamming(const int *a, int n) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Count the 1s of 52 with n & (n − 1).',
+          work: ['110100 → 110000 → 100000 → 0.'],
+          answer: '3 steps, so 3',
+        },
+        {
+          title: 'How far apart?',
+          ask: 'In how many bits do 10 and 7 differ?',
+          work: ['1010 ^ 0111 = 1101.'],
+          answer: '3',
+        },
+        {
+          title: 'From the table',
+          ask: 'bits[12] = 2. What are bits[24] and bits[25]?',
+          work: ['24 >> 1 = 12, and the last bit is 0.', '25 >> 1 = 12, and the last bit is 1.'],
+          answer: '2 and 3',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Similar pictures', md: 'Photo apps compare short fingerprints by Hamming distance to find near copies.' },
@@ -417,6 +484,17 @@ export const subsets: Page = {
         { term: 'Mask', md: 'The number that stands for a subset: bit i says whether item i is in.' },
         { term: '2ⁿ', md: 'The number of subsets of n items. Each new item doubles it.' },
         { term: 'Submask', md: 'A choice made only from the items of another mask.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-pizza', caption: 'Read each row as a number, and as a pizza.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I list all choices and forget none?', md: 'For each item there is one question: in or out? So a choice is a row of answers.' },
+        { ask: 'What does such a row look like?', md: '1 0 1. That is a number in binary! So each choice **is** a number, and each number is a choice.' },
+        { ask: 'How do I visit all?', md: 'Count from 0 to 2ⁿ − 1. The loop does not know anything about pizzas, and still can’t miss one.' },
+        { ask: 'What did this save?', md: 'No recursion and no lists to copy. A whole set sits in one variable, and "both sets" is one AND.' },
+        { ask: 'Where is the limit?', md: 'Each further item doubles the work. About 20 items are fine, 40 are not. Look at n in the problem: a small n invites this idea.' },
       ],
     },
     {
@@ -557,6 +635,29 @@ void submasks(int m) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Read a mask',
+          ask: 'Items: pen, book, cup, key (bits 0 to 3). What is mask 10?',
+          work: ['10 = 1010: bits 1 and 3.'],
+          answer: 'book and key',
+        },
+        {
+          title: 'Sets as numbers',
+          ask: 'A = 0110 and B = 0011. What are "in both", "in any" and "only in A"?',
+          work: ['A & B, A | B, A & ~B.'],
+          answer: '0010, 0111, 0100',
+        },
+        {
+          title: 'Is it possible?',
+          ask: 'n = 20 and n = 40: can you try all subsets in a second?',
+          work: ['2²⁰ is about 10 lakh.', '2⁴⁰ is about 1.1 lakh crore.'],
+          answer: '20 yes, 40 no',
+        },
+      ],
+    },
+    {
       t: 'world',
       items: [
         { place: 'Pizza toppings', md: '5 toppings, each yes or no: 32 different pizzas.' },
@@ -608,6 +709,17 @@ export const tricks: Page = {
         { term: 'Sum without carry', md: '`a ^ b`: each column by itself.' },
         { term: 'Greedy from the top', md: 'Decide the highest bit first, since it outweighs all lower ones together.' },
         { term: 'Trie', md: 'A tree in which each step down reads one more bit.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-school-carry', caption: 'Try 999 + 1: how many rounds does the carry need?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Adding without +. Where do I begin?', md: 'Look at how I add on paper. For each column I do two things: write a digit, and remember a carry.' },
+        { ask: 'Can I separate the two jobs?', md: 'Yes. First all digits without any carry. Then all carries, each one place further left. The sum of both rows is still the answer.' },
+        { ask: 'What is each job in binary?', md: 'Digit: 1 when exactly one is 1, so **XOR**. Carry: 1 when both are 1, so **AND**, then one shift.' },
+        { ask: 'But now I have to add the two rows!', md: 'Yes, the same task again. The carries move left each round, so they run out. Then the digits are the answer.' },
+        { ask: 'And other riddles of this kind?', md: 'Do it by hand first, then say each small step with an operator. Tricks are not found by staring, they are **taken apart**.' },
       ],
     },
     {
@@ -727,6 +839,29 @@ int is_pow4(long long n) {
         { op: 'Power of four', time: 'O(1)' },
         { op: 'Largest XOR of two, trie', time: 'O(30 · n)', space: 'O(30 · n)' },
         { op: 'Largest XOR of two, all pairs', time: 'O(n²)' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Add by hand',
+          ask: '6 + 7 with XOR and AND.',
+          work: ['110 ^ 111 = 001. 110 & 111 = 110, shifted 1100.', '0001 ^ 1100 = 1101, and 0001 & 1100 = 0.'],
+          answer: '1101 = 13',
+        },
+        {
+          title: 'The lowest 1',
+          ask: 'What is 40 & −40, and what is it good for?',
+          work: ['40 = 101000. The lowest 1 is worth 8.'],
+          answer: '8; it is the largest power of two that divides 40',
+        },
+        {
+          title: 'The largest XOR',
+          ask: 'Which two of 3, 10, 5, 25 give the largest XOR?',
+          work: ['25 = 11001 has the highest bit. Look for one with opposite bits below.', '25 ^ 5 = 11100 = 28; 25 ^ 3 = 26; 25 ^ 10 = 19.'],
+          answer: '5 and 25, with 28',
+        },
       ],
     },
     {
