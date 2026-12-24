@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Loops: the ring (test, body, update), the ring with its test at the end,
@@ -384,4 +385,4 @@ export const largest: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ring, doRing, forRing, each, jump, nested, largest]
+export const algorithms: Algorithm[] = [...stories, ring, doRing, forRing, each, jump, nested, largest]

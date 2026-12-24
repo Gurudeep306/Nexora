@@ -90,7 +90,7 @@ function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz'
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={own && ((ok) => answered('ask', b.algo, ok))} />}
+      {t && !own && !algo.story ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
       {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )
@@ -288,7 +288,10 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
+    case 'opening':
     case 'start':
+    case 'reason':
+    case 'tries':
     case 'recipe':
     case 'worked':
     case 'use':

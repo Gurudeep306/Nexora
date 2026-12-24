@@ -18,7 +18,7 @@ const ASK_OPTION_CHARS = 32
 const GIVEAWAY = /\b(missing|forgot\w*|never (ends|stops)|forever|too (few|many|early|late|far|short)|off by one|endless|infinite|skipp(ed|ing)|swapped)\b/i
 
 /** Things to look at or do: they break up the words. */
-const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'review', 'move', 'check', 'compare', 'start', 'recipe', 'worked', 'use', 'recap'])
+const BEATS = new Set(['viz', 'syntax', 'bridge', 'lab', 'breakit', 'project', 'arrange', 'make', 'review', 'move', 'check', 'compare', 'opening', 'start', 'reason', 'recipe', 'worked', 'tries', 'use', 'recap'])
 /** Which part of a pack a block's id names. */
 const PART = { syntax: 'syntax', bridge: 'bridge', lab: 'labs', breakit: 'breaks', project: 'projects', arrange: 'arrange', make: 'makes', review: 'reviews', move: 'moves' }
 const LANG_NAME = { python: 'Python', js: 'JavaScript' }
@@ -118,15 +118,15 @@ export function stopFaults(s, langs) {
   return silent.length ? [`no word of the error message for ${[...new Set(silent)].join(', ')}; without one, any crash would get this reply`] : []
 }
 
-export function checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, ten, icons, faultOf, defaultsOf, FOREVER }) {
+export function checkStop({ T, topic, opens, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, ten, icons, faultOf, defaultsOf, FOREVER }) {
   const { isNotHere, animationOf, codeAt, fillInputs, arrangeLine, arrangePieces, arrangeProgram, arrangeWrong, questionIn } = format
   // The rules of the first review came after some stops had joined. A stop that has not started on them gets one
   // warning with the count; one that has, and every stop under --strict (the launch), gets each as an error.
   const asks = topic.pages.flatMap((p) => [...walk(p.blocks, Object.keys(packs))]).map(({ b }) => b.ask)
   const began = strict || [...topic.questions, ...asks].some((q) => q?.miss)
   let owed = 0
-  /** Pages that still have none of the ten steps. */
-  let unstepped = 0
+  /** Pages that still owe some of the ten steps. */
+  const unstepped = new Set()
   const owes = (where, msg) => (began ? err(where, msg) : owed++)
   let labs = 0
   for (const l of covered) if (!packs[l]) err(T, `no in/${l}.ts`)
@@ -157,9 +157,9 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
     const stepped = open_.some((x) => ten.isStepBlock(x.b))
     if (!stepped && p.blocks[0]?.t !== 'viz') err(where, 'the first block must be a viz: show it before saying it')
     if (second)
-      for (const [m, owed] of tenSteps({ page: p, first: p === topic.pages[0], open: open_, langs, ten, words, icons, algorithms: algo, packs, animationOf, fillInputs })) {
+      for (const [m, owed] of tenSteps({ page: p, first: p === topic.pages[0], opens: p === topic.pages[0] ? opens : null, open: open_, langs, ten, words, icons, algorithms: algo, packs, animationOf, fillInputs })) {
         if (!owed || strict) err(where, m)
-        else unstepped++
+        else unstepped.add(p.id)
       }
     if (second) {
       const open = [...walk(p.blocks, langs)].filter((x) => !x.fold).map((x) => x.b)
@@ -168,7 +168,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       const at = (t) => open.flatMap((b, i) => (b.t === t ? [i] : []))
       for (const i of at('bridge')) if (at('make').some((m) => m > i)) err(where, `bridge "${open[i].id}" comes before a make: it goes after the last one (node scripts/languages/second-format.mjs ${T} moves it)`)
       for (const i of at('check')) if (at('bridge').some((m) => m > i)) err(where, 'the check comes after the bridge')
-      const first = algo.get(p.blocks.find((b) => b.t === 'viz')?.algo)
+      const first = algo.get(p.blocks.find((b) => b.t === 'viz' && !algo.get(b.algo)?.story)?.algo)
       if (first) for (const l of langs) if (asksOf(first, l)[0]?.length === 0) err(where, `the first animation, ${first.id}, asks nothing in ${l}: call t.ask(…) before the step to predict`)
     }
     for (const l of langs) {
@@ -226,7 +226,7 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       for (const l of mine) if (packs[l][part]?.[b.id] === undefined) err(where, `${b.t} "${b.id}" is not in in/${l}.ts`)
     }
   }
-  if (unstepped) warn(T, `${unstepped} of ${topic.pages.length} pages still need the ten steps (docs/languages/PLAN.md §5)`)
+  if (unstepped.size) warn(T, `${unstepped.size} of ${topic.pages.length} pages still owe some of the ten steps (docs/languages/PLAN.md §5)`)
   for (const k of ['make', 'arrange']) if (!seen[k]) err(T, `no ${k} in the whole stop`)
   if (second && seen.arrange < 2) err(T, `${seen.arrange} arrange in the whole stop; the second format needs two`)
   for (const l of langs) {
@@ -238,6 +238,25 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
   const onPage = new Set(topic.pages.flatMap((p) => [...walk(p.blocks, langs)]).filter(({ b }) => b.t === 'viz').map(({ b }) => b.algo))
   for (const a of topic.algorithms ?? []) {
     if (!onPage.has(a.id)) err(T, `animation ${a.id} is on no page`)
+    // A story is about the everyday problem: the same picture and plain steps in every language.
+    if (a.story) {
+      const inputs = [defaultsOf(a), ...(a.random ? Array.from({ length: 25 }, () => defaultsOf({ inputs: a.inputs.map((f) => ({ ...f, default: a.random()[f.name] ?? f.default })) })) : [])]
+      try {
+        for (const i of inputs) {
+          const frames = a.run(i)
+          const asked = frames.filter((f) => f.ask).length
+          if (asked > 1) err(T, `story ${a.id} asks ${asked} times in one run; once is enough`)
+          for (const f of frames) {
+            if (!f.note) err(T, `story ${a.id}: a frame with no note (step ${f.step})`)
+            if (!new RegExp(`@${f.step}$`, 'm').test(a.code.pseudo)) err(T, `story ${a.id}: no line for step ${f.step}`)
+          }
+        }
+      } catch (e) {
+        err(T, `story ${a.id} throws: ${e.message}`)
+      }
+      for (const l of langs) if (packs[l].animations[a.id]) err(`${T}/in/${l}`, `${a.id} is a story: it has no code in a language`)
+      continue
+    }
     for (const l of langs) {
       const where = `${T}/in/${l} ${a.id}`
       const own = packs[l].animations[a.id]
@@ -270,7 +289,8 @@ export function checkStop({ T, topic, second, covered, packs, solutions, slips, 
       }
     }
   }
-  for (const a of topic.algorithms ?? []) {
+  if (second && !(topic.algorithms ?? []).some((a) => a.story)) (strict ? err : warn)(T, 'has no story: animate the real problem once in the stop (dsa/story.ts)')
+  for (const a of (topic.algorithms ?? []).filter((x) => !x.story)) {
     for (const l of langs) {
       const where = `${T}/in/${l} ${a.id}`
       let runs

@@ -1,11 +1,12 @@
 import { Fragment, useMemo } from 'react'
-import { ArrowRight, Check, X } from '@/components/icon/lucide'
+import { ArrowRight, Check, ChevronRight, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { getAlgorithm } from '../../engine/registry'
 import { animationOf, fillInputs, type LangPack } from '../../content/languages/pack'
 import { Inline } from '../../md'
 import { rowsOfRun, rowsWritten, saidIn, type ShownRow, type StepBlock } from '../../ten'
-import type { Said } from '../../types'
+import type { Said, TryItem } from '../../types'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/sc/collapsible'
 import { LIKE_ICONS } from './icons'
 import { Beat, useTopicPack } from './packs'
 
@@ -14,6 +15,61 @@ export function StepsBlock({ b }: { b: StepBlock }) {
   const pack = useTopicPack()?.pack ?? null
   const S = ({ s }: { s: Said }) => <Inline text={saidIn(s, pack?.lang)} />
   switch (b.t) {
+    case 'opening':
+      return (
+        <Beat title={b.title} kind="opening">
+          <dl className="pls-opening">
+            {b.points.map(([icon, label, text], i) => (
+              <div key={i}>
+                {LIKE_ICONS[icon] && <Icon icon={LIKE_ICONS[icon]} size={20} />}
+                <dt><S s={label} /></dt>
+                <dd><S s={text} /></dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="pls-sub">Where this part takes you</h3>
+          <ol className="pls-stops">
+            {b.stops.map(([name, then], i) => (
+              <li key={i}><span className="pls-n" aria-hidden="true">{i + 1}</span><p className="pls-act">{name}</p><p className="pls-because"><S s={then} /></p></li>
+            ))}
+          </ol>
+        </Beat>
+      )
+    case 'reason':
+      return (
+        <Beat title={b.title ?? 'How to think of it yourself'} kind="reason">
+          <ol className="pls-reason">
+            {b.steps.map(([ask, answer], i) => (
+              <li key={i}><p className="pls-act"><S s={ask} /></p><p className="pls-because"><S s={answer} /></p></li>
+            ))}
+          </ol>
+        </Beat>
+      )
+    case 'tries':
+      return (
+        <Beat title={b.title ?? 'More examples: try, then open'} kind="tries">
+          <div className="pls-tries">
+            {b.items.map((x, i) => (
+              <Collapsible key={i} className="pls-try">
+                <CollapsibleTrigger className="pls-try-t">
+                  <span><b><S s={x.title} /></b> <span className="pls-try-q"><S s={x.ask} /></span></span>
+                  <Icon icon={ChevronRight} size={16} className="plb-deeper-i" />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pls-try-b">
+                  {'work' in x ? (
+                    <ol className="pls-steps">
+                      {x.work.map((w, k) => <li key={k}><span className="pls-n" aria-hidden="true">{k + 1}</span><p className="pls-because"><S s={w} /></p></li>)}
+                    </ol>
+                  ) : (
+                    pack && <Rows b={x} pack={pack} />
+                  )}
+                  <p className="pls-try-a"><b>Answer:</b> <S s={x.answer} /></p>
+                </CollapsibleContent>
+              </Collapsible>
+            ))}
+          </div>
+        </Beat>
+      )
     case 'start':
       return (
         <Beat title={b.title} kind="start">
@@ -109,7 +165,7 @@ export function StepsBlock({ b }: { b: StepBlock }) {
   }
 }
 
-function Rows({ b, pack }: { b: Extract<StepBlock, { t: 'worked' }>; pack: LangPack }) {
+function Rows({ b, pack }: { b: Extract<StepBlock, { t: 'worked' }> | Extract<TryItem, { algo: string }>; pack: LangPack }) {
   const rows = useMemo<ShownRow[]>(() => {
     if ('rows' in b) return rowsWritten(b.rows, pack.lang)
     const [algo, own] = [getAlgorithm(b.algo), pack.animations[b.algo]]

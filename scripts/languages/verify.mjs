@@ -428,7 +428,7 @@ try {
           if (fs.existsSync(path.join(client, file))) slips[l] = (await server.ssrLoadModule(file)).default
         }
         const runs = (l) => !shapeOnly && !missing.has(l) && (!onlyLang || l === onlyLang)
-        totals.labs += checkStop({ T, topic, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, ten, icons, faultOf, defaultsOf, FOREVER })
+        totals.labs += checkStop({ T, topic, opens: PL_CURRICULUM.find((u) => u.topics[0]?.id === T)?.title, second, covered, packs, solutions, slips, format, err, warn, runs, checks, record, runProgram, runProject, strict, ten, icons, faultOf, defaultsOf, FOREVER })
       }
       console.log(`· ${T}: ${topic.pages.length} pages, ${topic.questions.length} questions, ${(topic.algorithms ?? []).length} animations`)
     }

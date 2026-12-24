@@ -179,7 +179,7 @@ const shared: Page = {
         ['A normal value that a few objects change', 'They write their own over it.'],
       ],
       avoid: [
-        'Collecting things for one object. That belongs into `__init__`.',
+        'Collecting things for one object. That belongs in `__init__`.',
         'As a hiding place for values the whole program needs. A constant in the module is clearer.',
       ],
     },
