@@ -45,13 +45,13 @@ println(sum(grid, dims = 1))`,
       code: `s = "red,green,blue"
 println(split(s, ","))
 println(join(["a", "b"], "-"))
-println(uppercase(s))
+println(lowercase("RED"))
 println(replace(s, "red" => "pink"))
 println(occursin("blue", s))
 println(s[5:9] * "!")`,
       out: `SubString{String}["red", "green", "blue"]
 a-b
-RED,GREEN,BLUE
+red
 pink,green,blue
 true
 green!`,
@@ -225,14 +225,14 @@ checked abc`,
 end
 
 for line in eachline("notes.txt")
-    println(uppercase(line))
+    println("> ", line)
 end
 
 println(read("notes.txt", String) |> length)
 rm("notes.txt")
 println(isfile("notes.txt"))`,
-      out: `FIRST LINE
-SECOND LINE
+      out: `> first line
+> second line
 23
 false`,
     },

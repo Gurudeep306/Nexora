@@ -34,7 +34,7 @@ function CopyCode({ code, name }: { code: string; name: string }) {
       <Button
         variant="ghost"
         size="icon-sm"
-        aria-label={`Copy the ${name} program`}
+        aria-label={`Copy the program: ${name}`}
         onClick={() => void navigator.clipboard?.writeText(code).then(() => setCopied(true), () => undefined)}
       >
         {copied ? <Check /> : <Copy />}

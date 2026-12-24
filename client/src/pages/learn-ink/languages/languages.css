@@ -13,7 +13,7 @@
 :root[data-ui='ink'] .lh-foot a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] .lh-search { inline-size: min(100%, 220px); }
 :root[data-ui='ink'] .lh-anchor,
-:root[data-ui='ink'] .lh-atlas-stop { scroll-margin-block-start: calc(var(--topbar) + var(--s8)); }
+:root[data-ui='ink'] :is(.lh-atlas-stop, .lh-atlas .pm-section-title) { scroll-margin-block-start: calc(var(--topbar) + var(--s8)); }
 
 /* ── Continue ── */
 :root[data-ui='ink'] .lh-next { gap: var(--s5); align-items: stretch; }
