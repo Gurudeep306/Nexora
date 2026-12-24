@@ -14,16 +14,20 @@ export const dags: Page = {
       md: 'Getting dressed: socks before shoes, shirt before tie, trousers before belt. Some pairs have a rule, some don\'t. **Can you line everything up so no rule is broken?** That line is a topological order.',
     },
     {
-      t: 'md',
-      md: `## Order is hidden in the rules
-
-Nobody hands you the full order of getting dressed. You only know small facts: *this before that*. Cooking, building a house and installing software are the same.
-
-- Each fact is about **two** things only.
-- Many pairs have no rule at all. Shirt or socks first? It does not matter.
-- We want **one line** that respects every fact at once.
-
-Draw each task as a dot and each "before" as an arrow. The puzzle is now a graph.`,
+      t: 'why',
+      problem: 'Building a house has hundreds of small rules: foundation before walls, wiring before plaster. The workers need **one list** to follow.',
+      first: 'Write the jobs down in any order, and swap two whenever a rule is broken.',
+      hurts: 'Each swap can break another rule. With 100 jobs you may go round and round, and you cannot tell whether a good list even exists.',
+      idea: 'Draw each job as a dot and each "before" as an arrow. The rules become a graph, and the question becomes: **can the dots stand in a line with every arrow pointing right?**',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Directed graph', md: 'A graph whose edges are arrows: u → v says u comes before v.' },
+        { term: 'Cycle', md: 'Arrows that lead back to where they began. Every job on it waits for itself.' },
+        { term: 'DAG', md: 'Directed acyclic graph: arrows, and no cycle.' },
+        { term: 'Topological order', md: 'A line of all the nodes in which every arrow points forward.' },
+      ],
     },
     {
       t: 'md',
@@ -40,6 +44,17 @@ Let us first learn to **check** a line somebody proposes. Finding one comes next
       md: 'A **DAG** is a directed graph with no cycle. A **topological order** lists its nodes so that every arrow u → v has u before v. A graph has one exactly when it is a DAG.',
       points: ['Most DAGs have many valid orders', 'A cycle means no order at all: each task waits for the next one round the loop', 'Checking an order: store each node\'s position, then test every arrow once, O(V + E)'],
     },
+    {
+      t: 'steps',
+      title: 'By hand: is B A D C E F a valid order?',
+      items: [
+        { title: 'Write the places', md: 'B is at 0, A at 1, D at 2, C at 3, E at 4, F at 5.' },
+        { title: 'Arrow A → C', md: '1 is less than 3, so it points forward.' },
+        { title: 'Arrows B → C and B → D', md: '0 is less than 3 and less than 2. Both are fine.' },
+        { title: 'Arrows C → E, D → E, E → F', md: '3 < 4, 2 < 4 and 4 < 5. All are fine.' },
+        { title: 'Answer', md: 'All six arrows point forward, so it is valid. A B D C E F is valid too, so there can be more than one.' },
+      ],
+    },
     { t: 'code', title: 'Checking a proposed order', code: codeOf(topoOrderCheck) },
     {
       t: 'md',
@@ -48,6 +63,14 @@ Let us first learn to **check** a line somebody proposes. Finding one comes next
 Follow arrows from any node. In a DAG you can never come back to a node, so the walk must stop, at a node with no arrow out: a **sink**. Walk the arrows backwards and you reach a **source**, a node nothing points into. That source can go first.`,
     },
     { t: 'viz', algo: 'topo-sink-walk', caption: 'The walk visits a new node every step, so it ends within n − 1 steps.', ask: [{ at: 'step', nth: 2, q: 'topo-q-walk-ask' }] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Compiling a program', md: 'A file is built after the files it uses.' },
+        { place: 'Spreadsheets', md: 'A cell is worked out after the cells in its formula.' },
+        { place: 'Course plans', md: 'A course is taken after its prerequisites.' },
+      ],
+    },
     {
       t: 'callout',
       kind: 'interview',
@@ -89,14 +112,21 @@ export const kahn: Page = {
       md: 'Which course can you take on day one? One that needs nothing. Pass it, and some other courses now need one thing fewer. **Keep taking whatever is free.**',
     },
     {
-      t: 'md',
-      md: `## The first attempt
-
-Look through the whole task list for one whose needs are all met. Do it. Then look through the whole list again, and again.
-
-It gives a right answer, but it is wasteful. With n tasks you scan the list n times, and on every scan you re-check needs you have already checked. For 10⁵ tasks that is about 10¹⁰ checks.`,
+      t: 'why',
+      problem: 'You have 100,000 jobs and their "before" rules. Produce a valid order.',
+      first: 'Read the list from the top, do the first job that waits for nothing, and start reading again.',
+      hurts: 'The blocked jobs are asked "are you free yet?" on every round. In the worst case that is about 10¹⁰ questions, nearly all answered "no".',
+      idea: 'A job becomes free only when another job **finishes**. So let the finished job tell the jobs that waited for it. Nobody is ever asked again.',
     },
-    { t: 'viz', algo: 'topo-rescan', caption: 'The scan reads the list from the top every time. Watch the counter: most looks find a task that is still blocked.' },
+    {
+      t: 'terms',
+      items: [
+        { term: 'In-degree', md: 'How many arrows come into a node: the number of things it still waits for.' },
+        { term: 'Free', md: 'In-degree 0. It can be done now.' },
+        { term: 'Source', md: 'A node with no arrow coming in. Every DAG has at least one.' },
+      ],
+    },
+    { t: 'viz', algo: 'topo-rescan', caption: 'The obvious way. The scan reads the list from the top every time, and most looks find a task that is still blocked.' },
     {
       t: 'md',
       md: `## Let the finished task tell the others
@@ -115,13 +145,14 @@ When a task becomes free, *something just happened*: the last thing it was waiti
     },
     {
       t: 'steps',
-      title: 'The same idea as steps',
+      title: 'By hand, on the graph above',
       items: [
-        { title: 'Count', md: 'Read every arrow u → v once and add 1 to v\'s waiting count.' },
-        { title: 'Collect the free ones', md: 'Every task with count 0 goes into the queue. In a DAG there is always at least one.' },
-        { title: 'Take one and write it down', md: 'Everything it needed is already written, so it is safe here.' },
-        { title: 'Tell the others', md: 'Lower the count of each task it points to. A count that reaches 0 joins the queue.' },
-        { title: 'Compare at the end', md: 'If fewer than n tasks were written, the rest are stuck behind a loop.' },
+        { title: 'Count', md: 'D 0, A 0, B 2, C 1, E 2, F 1. So D and A are free: the queue is [D, A].' },
+        { title: 'Do D', md: 'Its arrow goes to B, whose count drops from 2 to 1. B is not free yet.' },
+        { title: 'Do A', md: 'B drops to 0 and C drops to 0. Both join: the queue is [B, C].' },
+        { title: 'Do B, then C', md: 'E drops from 2 to 1, then to 0, and joins.' },
+        { title: 'Do E, then F', md: 'F drops to 0 after E and goes last.' },
+        { title: 'Check', md: 'Six written out of six, so there was no loop. The order is D A B C E F.' },
       ],
     },
     { t: 'code', title: "Kahn's algorithm", code: codeOf(topoKahn) },
@@ -139,6 +170,14 @@ The queue picks whichever came first. To get the **alphabetically smallest** ord
 Tasks on a cycle wait for each other, so none of their counts ever reaches 0. The queue empties early and some tasks are never written. **"Fewer than n written" is the cycle test.**`,
     },
     { t: 'viz', algo: 'topo-kahn-cycle', caption: 'B, C and D wait for each other in a loop; E waits behind them.', ask: [{ at: 'pop', nth: 2, q: 'topo-q-cycle-ask' }] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Package installers', md: 'A package is installed once everything it depends on is in place.' },
+        { place: 'Build tools', md: 'Files with nothing left to wait for can be compiled at the same time on several cores.' },
+        { place: 'Kitchens', md: '"Chop" and "boil" can start now. "Mix" waits for both, and starts when the second one ends.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-kahn-first', 'topo-q-kahn-order', 'topo-q-kahn-count', 'topo-q-kahn-cycle-test', 'topo-q-kahn-fill', 'topo-q-unique', 'topo-q-kahn-complexity'] },
     {
       t: 'deeper',
@@ -172,6 +211,21 @@ export const dfsOrder: Page = {
       md: 'To get dressed, start with your shoes and ask what must come first: socks. What comes before socks? Nothing. **Finish the deepest things first, then work your way back up.** That is DFS.',
     },
     {
+      t: 'why',
+      problem: 'You need to publish a set of code libraries. Each must come out after the ones it is built on, and you are already exploring them with DFS.',
+      first: 'Write each node down when DFS first **enters** it.',
+      hurts: 'Say A → C and B → C. DFS from A enters A, then C, and only later B. The list A C B puts C before B, which breaks a rule.',
+      idea: 'Write a node when DFS **leaves** it. By then, everything that must come after it is already on paper. So the list, read backwards, is a valid order.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Enter', md: 'The moment DFS first steps into a node.' },
+        { term: 'Finish', md: 'The moment DFS leaves it, with nothing left to explore from it.' },
+        { term: 'Finish order', md: 'The nodes in the order in which they finished.' },
+      ],
+    },
+    {
       t: 'md',
       md: `## The same goal, from the other end
 
@@ -179,19 +233,22 @@ Kahn asks "who can go **first**?" and works forward. DFS asks "who can go **last
 
 A task that nothing else depends on can safely be put at the very end. Put it there and forget it. Now some other task has nothing left after it, so it takes the second-last place. **The line fills up from right to left.**`,
     },
-    {
-      t: 'md',
-      md: `## Why "finish time" is the right moment
-
-DFS leaves a node only when it has explored everything that node leads to. At that moment, every task that must come *after* it is already placed.
-
-So "DFS leaves u" means exactly "u can now be put in front of everything placed so far". We need no counts and no queue: the order in which calls return *is* the answer, read backwards.`,
-    },
     { t: 'viz', algo: 'topo-dfs', caption: 'A node joins the finish list only when everything it points to is already there.', ask: [{ at: 'finish', nth: 3, q: 'topo-q-dfs-ask' }] },
     {
       t: 'idea',
       md: 'Run DFS from every unvisited node. Write each node down when it **finishes**. For every arrow u → v, v finishes before u, so the **reversed** finish list is a topological order.',
       points: ['Same O(V + E) as Kahn\'s algorithm', 'Writing nodes when entered (preorder) does not work', 'Deep graphs overflow the call stack: use your own stack, or Kahn\'s algorithm'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: A→B, A→C, B→D, C→D, D→E, F→C',
+      items: [
+        { title: 'From A, go deep', md: 'A, B, D, E. E points to nothing, so it finishes first.' },
+        { title: 'Come back up', md: 'D finishes second and B third. Everything after them is already written.' },
+        { title: 'A\'s other arrow', md: 'Into C. D is finished, so C finishes fourth, and then A fifth.' },
+        { title: 'F is still unvisited', md: 'Start there. C is finished, so F finishes sixth.' },
+        { title: 'Read it backwards', md: 'E D B C A F becomes F A C B D E. Check F → C and A → B: both point forward.' },
+      ],
     },
     { t: 'code', title: 'Reverse finish order', code: codeOf(topoDfs) },
     {
@@ -206,13 +263,11 @@ So "DFS leaves u" means exactly "u can now be put in front of everything placed 
 | Recursion | none | deep on long chains |`,
     },
     {
-      t: 'md',
-      md: `## Which one to reach for
-
-- Asked "can all of this be done?" or "how many rounds?": **Kahn**. The counts answer it directly.
-- Already writing a DFS for something else, such as finding a loop or a DP with memory: take the **finish order**, it costs one extra line.
-
-A build tool works this way: to build a file, it first builds what the file needs, and then the file itself.`,
+      t: 'world',
+      items: [
+        { place: 'The `make` tool', md: 'To build a file, it first goes and builds what the file needs, then the file itself.' },
+        { place: 'Loading modules', md: 'When a program imports a module, that module\'s own imports are loaded first.' },
+      ],
     },
     {
       t: 'callout',

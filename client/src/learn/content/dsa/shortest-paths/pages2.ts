@@ -12,22 +12,6 @@ export const floydWarshall: Page = {
       t: 'md',
       md: 'A delivery company with 300 depots wants a table: **the distance from every depot to every other one**. Running Dijkstra 300 times works, but there is a five-line answer.',
     },
-    {
-      t: 'md',
-      md: `## Start with what you have
-
-Write a table. For each pair, put the direct road if there is one, and ∞ if there is none. This table is already right for one narrow rule: **no stops allowed on the way**.
-
-Now relax the rule a little. Say: *you may change at Nagpur.* For every pair (i, j), is i → Nagpur → j better than what the table says? If so, write the better number.`,
-    },
-    {
-      t: 'md',
-      md: `## One new stop at a time
-
-Next allow Bhopal too. The question is again tiny: is i → Bhopal → j better? Both halves are read from the table, and they **already make use of Nagpur wherever that helped**.
-
-When every town has been allowed once, there are no rules left, so the table holds the true shortest distances. We never searched for a route. We only asked, n times over: *does this one extra stop help anybody?*`,
-    },
     { t: 'viz', algo: 'sp-floyd', caption: 'The highlighted row and column belong to the town now allowed as a middle stop. Every improvement adds a cell from that column to a cell from that row.', ask: [{ at: 'k', nth: 3, q: 'sp-q-fw-ask' }] },
     {
       t: 'idea',
@@ -76,14 +60,6 @@ export const dagPaths: Page = {
       t: 'md',
       md: 'Tasks that depend on each other, courses with prerequisites, a project plan. These graphs have **no cycles**. That makes shortest paths easier than in any other graph: no heap, no rounds.',
     },
-    {
-      t: 'md',
-      md: `## Why no cycles makes life easy
-
-In Dijkstra we worry: *could a better route to this node still turn up later?* The heap exists to settle that worry.
-
-In a graph with no loops you can line the nodes up so that every arrow points right. Stand on a node. Everything that can lead into it is on your left, and you have **already walked past all of it**. Nothing new can arrive. So there is no worry, and no heap.`,
-    },
     { t: 'viz', algo: 'sp-dag', caption: 'Nodes are processed left to right in topological order. By the time a node is used, every arrow into it has been relaxed.', ask: [{ at: 'visit', nth: 3, q: 'sp-q-dag-ask' }] },
     {
       t: 'idea',
@@ -91,18 +67,6 @@ In a graph with no loops you can line the nodes up so that every arrow points ri
       points: ['O(V + E), with negative weights', 'Longest path: negate the weights, or use max', 'Counting ties works like in Dijkstra: tie adds, improvement replaces'],
     },
     { t: 'code', title: 'Cheapest routes in a DAG, and how many', code: codeOf(spDag) },
-    {
-      t: 'md',
-      md: `## Pick the lightest tool that works
-
-| The graph | Use | Cost |
-|---|---|---|
-| all steps cost the same | BFS | O(V + E) |
-| costs 0 or 1 | 0-1 BFS | O(V + E) |
-| no cycles, any weights | topological order | O(V + E) |
-| weights 0 or more | Dijkstra | O(E log V) |
-| negative weights | Bellman-Ford | O(V · E) |`,
-    },
     {
       t: 'callout',
       kind: 'interview',
@@ -134,26 +98,6 @@ export const stateGraphs: Page = {
     {
       t: 'md',
       md: 'You have one coupon that halves one flight. Or keys that open doors. Or a fuel tank. "Where am I?" is no longer enough to know your situation. **So make the node say more.**',
-    },
-    {
-      t: 'md',
-      md: `## Two people in the same city are not the same
-
-Both stand in Pune. One still has the half-price coupon and the other has used it. From here on, the best plan for them is **different**. If your program stores only one number for "Pune", it must throw one of them away, and sometimes it throws away the wrong one.
-
-So give them different nodes: *Pune, coupon in hand* and *Pune, coupon used*.`,
-    },
-    {
-      t: 'md',
-      md: `## A map with two floors
-
-Print the city map twice and stack the copies.
-
-- Upper floor: you still have the coupon. Flights cost the full price.
-- Lower floor: the coupon is gone. Flights cost the full price here too.
-- Using the coupon is a **staircase down**: it takes you to the next city, at half price, one floor lower.
-
-There is no staircase up, so the "only once" rule enforces itself. What remains is an ordinary map and an ordinary shortest path.`,
     },
     { t: 'viz', algo: 'sp-coupon', caption: 'Top row: the coupon is still in your pocket. Bottom row (′): it is spent. Spending it is the only way down.', ask: [{ at: 'pop', nth: 5, q: 'sp-q-coupon-ask' }] },
     {

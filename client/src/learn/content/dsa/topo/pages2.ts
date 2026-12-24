@@ -14,15 +14,20 @@ export const schedule: Page = {
       md: 'A university finds that Algorithms needs Data Structures, which needs Discrete Maths, which needs Algorithms. Saying "impossible" is not enough: **show them the loop** so they can fix it.',
     },
     {
-      t: 'md',
-      md: `## From yes or no to a useful answer
-
-So far we could say "this plan is possible" or "it is not". People need more than that:
-
-- **It is impossible. Which rules are fighting?** Somebody has to remove one of them.
-- **It is possible. How long will it take?** Some tasks can run side by side, others cannot.
-
-Both answers are already inside the searches you know. We only have to write down a little more while they run.`,
+      t: 'why',
+      problem: 'A new syllabus has 80 courses. The office needs to know: does it work, and if so, how many semesters does it take?',
+      first: 'Run Kahn\'s algorithm. It says "impossible", or it gives an order.',
+      hurts: '"Impossible" does not say **which** rules to fix. And an order of 80 courses does not say how many can be taken side by side.',
+      idea: 'The searches already know more than they tell. DFS holds the whole loop on its trail, and Kahn\'s queue holds everything that can be taken **together**.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Grey node', md: 'Entered but not finished: it is on the trail right now.' },
+        { term: 'Black node', md: 'Finished. Nothing bad was found beyond it.' },
+        { term: 'Round', md: 'Everything that is free at the same time. Here, one semester.' },
+        { term: 'Critical path', md: 'The chain of tasks that decides the finish day.' },
+      ],
     },
     {
       t: 'md',
@@ -37,6 +42,16 @@ A course you finished checking *earlier* is different. It led nowhere bad, so me
       t: 'idea',
       md: 'To **report** a cycle, run DFS with three colours and keep the current path on a stack. When an arrow u → v reaches a grey v, the cycle is the stack from v up to u, plus that arrow.',
       points: ['White: not seen; grey: on the path; black: finished', 'An arrow to a black node is never a cycle', 'No grey hit at all: the graph is a DAG'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand, on the graph above',
+      items: [
+        { title: 'Walk from A', md: 'A, B, C, E, F, D. All six are grey, because none has finished.' },
+        { title: 'D points to C', md: 'C is grey, so it is still on the trail. That is a loop.' },
+        { title: 'Cut the trail at C', md: 'Drop A and B. What is left is C, E, F, D.' },
+        { title: 'Close it', md: 'Add the last arrow: C → E → F → D → C. Removing any one of these four rules breaks the loop.' },
+      ],
     },
     { t: 'code', title: 'Finding and printing a cycle', code: codeOf(topoCycleReport) },
     {
@@ -54,6 +69,14 @@ Take every free course at once. Courses freed during a semester wait for the nex
 With unlimited workers, a task starts when its **slowest** requirement finishes. Walk a topological order, pushing start times later. The finish day is decided by the longest chain of durations, the **critical path**.`,
     },
     { t: 'viz', algo: 'topo-critical', caption: 'Each node shows start → finish. The critical path has no slack.', ask: [{ at: 'pop', nth: 4, q: 'topo-q-crit-ask' }] },
+    {
+      t: 'world',
+      items: [
+        { place: 'Project planning', md: 'The critical path shows which delay moves the whole deadline, and which does not.' },
+        { place: 'Databases', md: 'When transactions wait for each other in a loop, the database finds the loop and cancels one of them.' },
+        { place: 'Import errors', md: 'A "circular import" message in Python means that modules need each other in a loop.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-grey-black', 'topo-q-print-cycle', 'topo-q-sem-count', 'topo-q-crit-day', 'topo-q-arrow-way', 'topo-q-alien-rule', 'topo-q-alien-prefix'] },
     {
       t: 'deeper',
@@ -86,12 +109,19 @@ export const longestPath: Page = {
       md: 'Finding the **longest** path is one of the hardest problems on a general graph: loops let you wander forever. On a DAG it takes one pass. **The topological order hands you each node after everything that leads into it.**',
     },
     {
-      t: 'md',
-      md: `## What "longest" means in real work
-
-You have 100 tasks and unlimited helpers. How many days? Adding all the durations is wrong, since helpers work side by side. What cannot be squeezed is a **chain**: A before B before C must run one after another. The longest chain decides the finish day.
-
-So "longest path" is not a strange question. It is how project deadlines are worked out.`,
+      t: 'why',
+      problem: 'A project has 100 tasks and plenty of workers. What is the earliest day it can end?',
+      first: 'Follow every chain of tasks from start to end, and take the longest.',
+      hurts: 'Chains branch and join. Thirty places with two ways on already give about a billion chains.',
+      idea: 'Ask each task one small question: **what is the longest chain that ends at me?** The answer comes from the tasks just before it. In topological order they are always answered first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Longest path', md: 'The path with the most arrows, or the largest total of weights.' },
+        { term: 'Predecessor', md: 'A node with an arrow into this one.' },
+        { term: 'Relax', md: 'Offer a node a better value along an arrow. It keeps the better of the two.' },
+      ],
     },
     {
       t: 'md',
@@ -106,6 +136,18 @@ That is easy, **if those earlier nodes already know their answers**. A topologic
       t: 'idea',
       md: '**DP on a DAG**: put the nodes in topological order. Each node\'s answer is built from the answers of the nodes pointing into it, which are already final.',
       points: ['Longest path: len[v] = max(len[u] + 1)', 'Count paths: ways[v] = sum of ways[u]', 'Shortest path, negative weights allowed: dist[v] = min(dist[u] + w)'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: line the nodes up as A B D C E F',
+      items: [
+        { title: 'A', md: 'Nothing comes before it: 0. It offers 1 to B and to D.' },
+        { title: 'B is 1', md: 'It offers 2 to C and to F.' },
+        { title: 'D is 1', md: 'It offers 2 to C, which already has 2, and 2 to E.' },
+        { title: 'C is 2', md: 'It offers 3 to E. That beats E\'s 2.' },
+        { title: 'E is 3', md: 'It offers 4 to F. That beats F\'s 2.' },
+        { title: 'F is 4', md: 'The longest chain has 4 arrows. Walking back gives A, B, C, E, F.' },
+      ],
     },
     { t: 'code', title: 'Longest path in a DAG', code: codeOf(topoLongest) },
     {
@@ -126,7 +168,15 @@ Dijkstra breaks on negative weights. In a DAG, relax each arrow once in topologi
       t: 'callout',
       kind: 'insight',
       title: 'One order, many questions',
-      md: `All three animations walk the nodes in the same order. Only the way of combining changes: **max** for longest, **sum** for counting, **min** for cheapest. Learn the walk once, then ask what each node should collect from the arrows that enter it.`,
+      md: `All three animations walk the nodes in the same order. Only the way of combining changes: **max** for longest, **sum** for counting, **min** for cheapest.`,
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Deadlines', md: 'The longest chain of tasks is the shortest time in which a project can finish.' },
+        { place: 'Processors', md: 'The slowest chain of gates in a chip limits how fast its clock can tick.' },
+        { place: 'Version history', md: 'Commits form a DAG, and tools walk it in order to draw the log.' },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['topo-q-long-why-dag', 'topo-q-long-value', 'topo-q-paths-count', 'topo-q-neg-dijkstra', 'topo-q-dp-direction', 'topo-q-game', 'topo-q-dp-match'] },
     {
