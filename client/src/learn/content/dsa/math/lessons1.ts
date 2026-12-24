@@ -145,6 +145,7 @@ export const gcdLcm: Page = {
         { term: 'Coprime', md: 'Two numbers whose GCD is 1, such as 8 and 15.' },
       ],
     },
+    { t: 'viz', algo: 'math-gcd-tiles', caption: 'Each strip that is left is a smaller floor with the same answer.' },
     {
       t: 'viz',
       algo: 'math-gcd-euclid',
@@ -374,6 +375,7 @@ export const modularArithmetic: Page = {
         { term: 'Overflow', md: 'A result too large for its box in memory. It comes out wrong, often with no warning.' },
       ],
     },
+    { t: 'viz', algo: 'math-mod-week', caption: 'Whole weeks change nothing; only the remainder moves you.' },
     {
       t: 'viz',
       algo: 'math-mod-fermat',
