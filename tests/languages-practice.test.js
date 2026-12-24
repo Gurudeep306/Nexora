@@ -12,8 +12,8 @@ const SETS = fs.readdirSync(DIR).filter((f) => fs.existsSync(path.join(DIR, f, '
 const shape = () => import('../client/src/learn/content/languages/practice/shape.ts')
 const load = async (topic) => (await import(`../client/src/learn/content/languages/practice/${topic}/index.ts`)).default
 
-test('every stop of the first four stages has a set, in every language', () => {
-  const stops = ['first-program', 'variables', 'numbers', 'bits', 'text', 'input-output', 'conditions', 'if', 'loops', 'patterns', 'functions', 'scope', 'passing', 'recursion', 'closures']
+test('every stop of the shared path has a set, in every language', () => {
+  const stops = ['first-program', 'variables', 'numbers', 'bits', 'text', 'input-output', 'conditions', 'if', 'loops', 'patterns', 'functions', 'scope', 'passing', 'recursion', 'closures', 'arrays', 'grids', 'strings', 'maps-sets', 'iteration', 'memory', 'structs', 'debugging', 'errors', 'files', 'modules', 'testing']
   for (const s of stops) assert.ok(SETS.includes(`pl-${s}`), `pl-${s}`)
   for (const s of SETS) for (const part of ['in', 'solutions', 'slips']) assert.deepEqual(fs.readdirSync(path.join(DIR, s, part)).sort(), LANGS.map((l) => `${l}.ts`), `${s}/${part}`)
 })
