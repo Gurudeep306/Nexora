@@ -7,8 +7,36 @@ const same: Page = {
   title: 'Same text, same object?',
   summary: '== and equals are two questions.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two tickets with the same words',
+      scene: 'Two people hold a ticket. Both say “Row 3, seat 2”. Is it the same ticket? No, it is two pieces of paper. Do they say the same? Yes.',
+      before: '`==` answers only one of these questions: is it the same object?',
+      trouble: 'With text it often says yes by luck, and the program breaks later, with text that somebody types.',
+      idea: 'Ask what you mean. **The same text?** is `equals`. **The same object?** is `==`.',
+      like: [
+        ['ticket', 'The piece of paper', 'the String object'],
+        ['letters', 'What is written on it', 'its letters'],
+        ['archive', 'One shared copy of printed words', 'the pool'],
+      ],
+      terms: [
+        ['Literal', 'A text written in the program, in quotes.'],
+        ['Pool', 'The place where Java keeps one object for each literal.'],
+        ['Reference', 'What a variable holds: the way to an object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-pool', caption: 'Give b another word. Count the objects.' },
     { t: 'syntax', id: 'compare', title: 'Compare text' },
+    {
+      t: 'recipe',
+      title: 'How to compare text',
+      steps: [
+        ['Clean it first: `s.strip()`.', 'A space at the end makes two texts different.'],
+        ['Compare with `a.equals(b)`.', 'It goes through the letters.'],
+        ['Capitals don’t matter? `equalsIgnoreCase`.', 'Yes, YES and yes are then the same.'],
+        ['Put the text you know first: `"yes".equals(s)`.', 'It works even if s is null.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'unchanged',
@@ -21,7 +49,42 @@ const same: Page = {
         why: 'A String never changes. Every method hands back a new one: `s = s.toUpperCase();`',
       },
     },
+    {
+      t: 'worked',
+      title: 'A text never changes',
+      goal: 'Follow what s leads to when we ask for capitals.',
+      lab: 'unchanged',
+      rows: [
+        { do: 's leads to the text tea.', now: { s: 'tea' } },
+        { do: '`toUpperCase` makes a new text, TEA. Nobody keeps it.', now: { s: 'tea' } },
+        { do: 's still leads to the old one.', now: { s: 'tea' }, out: 'tea' },
+        { do: 'Now we keep the new one in s.', now: { s: 'TEA' } },
+        { do: 'Print it.', now: { s: 'TEA' }, out: 'TEA' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every answer someone types', 'Commands, yes or no, names.'],
+        ['Keys of a map', 'A text can’t change, so it is always found in its bucket.'],
+      ],
+      avoid: [
+        '`==` on text, even when a test seems to pass: that was the pool.',
+      ],
+    },
     { t: 'breakit', id: 'twin', title: 'The answer was yes', say: 'It should print Welcome.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `s.replace("a", "b");` on its own.', 'Nothing seems to happen.', 'Keep the result: `s = s.replace("a", "b");`.'],
+        ['You compare “yes ” with “yes”.', 'false, though they look alike on the screen.', '`strip()` first.'],
+      ],
+      points: [
+        '`equals` for the text, `==` for the object.',
+        'Text never changes: every method gives a new one.',
+        'Literals share an object, other texts need not.',
+      ],
+    },
     {
       t: 'make',
       id: 'quit',
@@ -63,8 +126,35 @@ const build: Page = {
   title: 'StringBuilder',
   summary: 'A text you can work on.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Whiteboard first, paper last',
+      scene: 'You write a letter word by word. On paper, you copy it all out again for each new word. On a whiteboard you just add, and copy it once.',
+      before: 'A String never changes. `s + word` makes a new text and copies all the letters again.',
+      trouble: 'For 1000 words the first one is copied almost 1000 times.',
+      idea: 'Build on something that **can grow**, and turn it into a String **once**, at the end.',
+      like: [
+        ['pencil', 'The whiteboard', '`StringBuilder`'],
+        ['plus', 'Write one more word', '`append`'],
+        ['page', 'The clean copy', '`toString()`'],
+      ],
+      terms: [
+        ['Immutable', 'It can’t be changed after it is made. Every String is.'],
+        ['Append', 'To add at the end.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-builder', caption: 'Four changes, and never a new object.' },
     { t: 'syntax', id: 'sb', title: 'Build, then toString' },
+    {
+      t: 'recipe',
+      title: 'How to build a text in a loop',
+      steps: [
+        ['Make the builder before the loop.', 'One board for the whole letter.'],
+        ['Append each part inside the loop.', 'The letters go to the end, and nothing is copied out again.'],
+        ['Take off what is too much at the end.', 'Such as the last comma.'],
+        ['Call `toString()` after the loop.', 'Now it is a String that nobody can change.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'chain',
@@ -77,7 +167,43 @@ const build: Page = {
         why: '1 + 2 is 3 before append sees it. Then 1 and 2 are written behind it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A sum, then letters',
+      goal: 'See what append gets, and what it writes.',
+      lab: 'chain',
+      rows: [
+        { do: 'An empty builder.', now: { sb: '' } },
+        { do: '`append(1 + 2)`: Java works out 3 first, then appends it.', now: { sb: '3' } },
+        { do: '`append(1)` writes a 1 behind it. It does not add.', now: { sb: '31' } },
+        { do: '`append(2)`.', now: { sb: '312' } },
+        { do: 'Print it.', now: { sb: '312' }, out: '312' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Text that grows in a loop', 'A page, a report, an answer line by line.'],
+        ['Turning a word round', '`new StringBuilder(s).reverse()`.'],
+      ],
+      avoid: [
+        'One line with a few parts: `a + ", " + b` is clearer, and just as good.',
+        'A list with commas: `String.join`.',
+      ],
+    },
     { t: 'breakit', id: 'char-sum', title: 'First and last letter', say: 'For java, it should print ja.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You compare a builder with a text: `sb.equals("tea")`.', 'Always false: a builder is no String.', '`sb.toString().equals("tea")`.'],
+        ['You call `toString()` in every round.', 'Every letter is copied again and again.', 'Once, after the loop.'],
+      ],
+      points: [
+        '+ in a loop copies again and again.',
+        'append adds at the end.',
+        'toString once, at the end.',
+      ],
+    },
     { t: 'arrange', id: 'spaced', title: 'Letters with a dash', goal: 'Put a dash between the letters: t-e-a.' },
     {
       t: 'make',
@@ -120,8 +246,36 @@ const format: Page = {
   title: 'Columns that line up',
   summary: 'printf and formatted.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A bill you can read',
+      scene: 'Tea 12.5, rice 140, salt 9.25. On a shop bill, all prices end in one line under each other, or nobody can check the sum.',
+      before: 'You count the spaces by hand, and put them between the parts.',
+      trouble: 'With the next, longer name, the columns are crooked again.',
+      idea: 'Give each value a **field with a fixed width**. The value goes in, and spaces fill the rest.',
+      like: [
+        ['grid', 'The columns of the bill', 'the width: `%8s`'],
+        ['coins', 'Always two places after the point', '`%.2f`'],
+        ['receipt', 'The line with gaps', 'the format'],
+      ],
+      terms: [
+        ['Format', 'A text with gaps, each starting with %.'],
+        ['Width', 'How many places a field has at least.'],
+        ['Precision', 'How many digits come after the point.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-fields', caption: 'Try a width of 2 for 4210. Is it cut?' },
     { t: 'syntax', id: 'percent', title: 'Read a format' },
+    {
+      t: 'recipe',
+      title: 'How to write one field',
+      steps: [
+        ['Start with %, end with a letter: d, f or s.', 'It says what goes in: a whole number, a decimal, or a text.'],
+        ['Put the width between them: `%8d`.', 'Spaces fill it up on the left, so the numbers end in one line.'],
+        ['A minus puts the value on the left: `%-8s`.', 'Names look best that way.'],
+        ['For decimals, add the places: `%8.2f`.', 'It rounds to two digits.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'rounding',
@@ -134,7 +288,41 @@ const format: Page = {
         why: 'Java rounds a 5 up here. The number itself is not changed, only its text.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What %.1f does to 2.25',
+      goal: 'Show two decimals with one place after the point.',
+      lab: 'rounding',
+      rows: [
+        { do: '`%.1f` means: a decimal, with one digit after the point.', now: { value: '2.25' } },
+        { do: 'The next digit of 2.25 is a 5, so the 2 before it goes up.', now: { value: '2.25' }, out: '2.3' },
+        { do: '2.35 has a 5 there too: up again.', now: { value: '2.35' }, out: '2.4' },
+        { do: 'The values themselves are still 2.25 and 2.35. Only the text is rounded.', now: { value: '2.35' } },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Bills, tables, logs', 'All that people read in columns.'],
+        ['Numbers with leading zeros', '`%03d` turns 7 into 007.'],
+      ],
+      avoid: [
+        'Calculating with money. Rounding for the eye changes nothing in the number, so the sum may differ from what you see.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-letter', title: 'The average', say: 'It should print Average: 3.5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `%d` and hand over 3.5.', 'An IllegalFormatException while the program runs.', '`%.1f`, or another letter that fits.'],
+        ['The value is longer than its field.', 'It is not cut off. The line gets crooked.', 'Choose the width for the longest value.'],
+      ],
+      points: [
+        '%, width, precision, letter.',
+        'Numbers on the right, names on the left with a minus.',
+        'It shows a number. It does not change it.',
+      ],
+    },
     {
       t: 'make',
       id: 'bill',
@@ -160,8 +348,35 @@ const patterns: Page = {
   title: 'Find by pattern',
   summary: 'Regular expressions in Java.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Every number on the page',
+      scene: 'On a page of notes you look for all room numbers. You don’t know them. You only know what a number looks like: digits in a row.',
+      before: 'By hand: walk letter by letter, remember where the digits began, and see where they end.',
+      trouble: 'Ten lines with three marks to keep, and the end of the text is easy to forget.',
+      idea: 'Don’t say which text. **Describe its shape**, and let Java find what fits.',
+      like: [
+        ['search', 'What a number looks like', 'the pattern `\\d+`'],
+        ['form', 'The page', 'the text'],
+        ['target', 'One that you found', '`m.group()`'],
+      ],
+      terms: [
+        ['Pattern', 'The shape, written in signs. `\\d` is one digit, `+` means one or more.'],
+        ['Match', 'A place in the text that fits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-find', caption: 'Where does the second find begin to look?' },
     { t: 'syntax', id: 'regex', title: 'Small signs, big jobs' },
+    {
+      t: 'recipe',
+      title: 'How to search with a pattern',
+      steps: [
+        ['Write the shape: `\\d+`, digits in a row.', 'In a Java text each backslash is doubled: `"\\\\d+"`.'],
+        ['Make a matcher: `Pattern.compile(p).matcher(text)`.', 'It remembers how far it has come.'],
+        ['Loop on `find()`.', 'Each call goes on to the next match, and says false after the last.'],
+        ['Take the text with `group()`.', 'It is the part that fitted this time.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'matches',
@@ -174,7 +389,41 @@ const patterns: Page = {
         why: 'matches looks at the text as a whole. find is happy with a part.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two calls, two answers',
+      goal: 'Ask the same pattern about “room 12” in two ways.',
+      lab: 'matches',
+      rows: [
+        { do: 'The text has letters, a space and two digits.', now: { text: 'room 12' } },
+        { do: '`matches`: does all of it fit? It starts with r, which is no digit.', now: { text: 'room 12' }, out: 'false' },
+        { do: '`find` looks for a place that fits. It passes “room ”, and stops at 12.', now: { text: 'room 12' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Checking the shape', 'A PIN code: `"\\\\d{6}"`.'],
+        ['Cutting a line', '`split("\\\\s+")` cuts at any number of spaces.'],
+      ],
+      avoid: [
+        'Text with parts inside parts, such as HTML. Use a parser.',
+        'Patterns like `.*.*=.*` on long text: one of that kind took Cloudflare down for 27 minutes in 2019.',
+      ],
+    },
     { t: 'breakit', id: 'dot', title: 'Four numbers', say: 'It should print 4.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `"\\d"` in Java.', 'It does not compile: Java reads the backslash first.', '`"\\\\d"`.'],
+        ['You use `matches` to look for something.', 'It says false as soon as there is any other text.', '`find()`.'],
+      ],
+      points: [
+        'Describe the shape, not the text.',
+        '`matches`: all of it. `find`: somewhere in it.',
+        'Two backslashes in Java for one in the pattern.',
+      ],
+    },
     { t: 'arrange', id: 'pin', title: 'Is the code fine?', goal: 'A code has two capitals, then four digits. Print ok for KA1234.' },
     {
       t: 'make',

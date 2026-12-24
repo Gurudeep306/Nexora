@@ -7,8 +7,37 @@ const buckets: Page = {
   title: 'Straight to the bucket',
   summary: 'HashMap: the key itself says where it is.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The ticket says which hook',
+      scene: 'At a cloakroom you get ticket 47. When you come back, nobody searches the coats. They go straight to hook 47.',
+      before: 'To find a phone number in a plain list, you walk through it from the start.',
+      trouble: 'Twice as many names take twice as long, for each single question.',
+      idea: 'Don’t search for the place. **Work it out from the key**, and go straight there.',
+      like: [
+        ['ticket', 'Your ticket', 'the key'],
+        ['bag', 'Your coat or bag', 'the value'],
+        ['hand', 'The hook', 'the bucket'],
+      ],
+      but: 'Two keys may get the same hook. Then Java compares the few that hang there.',
+      terms: [
+        ['Hash', 'A number worked out from the key. Equal keys always give the same one.'],
+        ['Bucket', 'One place in the map’s array. The hash says which.'],
+        ['null', 'No object at all. `get` gives it for a missing key.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-hash', caption: 'Ask for a word that is not there. How many buckets are opened?' },
     { t: 'syntax', id: 'map', title: 'Put, get, walk' },
+    {
+      t: 'recipe',
+      title: 'How to use one, and why',
+      steps: [
+        ['Choose the key: what will you ask with?', 'A map is quick in one direction only, from key to value.'],
+        ['Store with `put(key, value)`.', 'A second put with the same key replaces the first.'],
+        ['Before you use what `get` gave you, think of null.', 'The key may be missing.'],
+        ['Walk through the pairs with `entrySet()`.', 'You get key and value together, without asking again.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'put-returns',
@@ -21,7 +50,37 @@ const buckets: Page = {
         why: 'put gives back the old value. The first time there was none, so it is null.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three other words',
+      goal: 'Store rice, dal and tea, then find dal.',
+      algo: 'pl-java-map-hash',
+      input: { s: 'rice dal tea', k: 'dal' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['The headers of a web answer', '`HttpHeaders.map()` leads from a header’s name to its values.'],
+        ['The settings of your computer', '`System.getenv()` is a map: PATH leads to its folders.'],
+      ],
+      avoid: [
+        'You need an order. HashMap promises none.',
+        'You ask by value: `containsValue` walks through everything.',
+      ],
+    },
     { t: 'breakit', id: 'wrong-type', title: 'Who has roll number 7?', say: 'It should print Asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You put a second phone number under the same name.', 'The first one is gone, without a word.', 'Let the value be a list, or ask `containsKey` first.'],
+        ['You rely on the order you see today.', 'With one more key, or another Java, it may change.', 'Take a LinkedHashMap or a TreeMap.'],
+      ],
+      points: [
+        'Key to hash, hash to bucket: no search.',
+        'Each key once; put replaces.',
+        'A missing key gives null.',
+      ],
+    },
     {
       t: 'make',
       id: 'translate',
@@ -72,8 +131,36 @@ const same: Page = {
   title: 'equals and hashCode',
   summary: 'Your own class as a key.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The same seat, on two tickets',
+      scene: 'Two cinema tickets both say row 3, seat 2. Two pieces of paper, but one seat. Somebody has sold it twice.',
+      before: 'Every new object counts as different from all others, unless its class says otherwise.',
+      trouble: 'So a set takes the same seat twice, and never finds it again with a new ticket.',
+      idea: 'Your class has to say when two objects **mean the same**, and both methods have to agree on it.',
+      like: [
+        ['grid', 'Go to row 3', '`hashCode` picks the bucket'],
+        ['number', 'Compare the seat numbers there', '`equals` decides inside it'],
+        ['ticket', 'The paper itself', '`==`, the same object'],
+      ],
+      terms: [
+        ['equals', 'Answers: do these two mean the same?'],
+        ['hashCode', 'Gives the number that picks the bucket.'],
+        ['Override', 'To write your own version of a method that every object has.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-same', caption: 'Go through all four: only equals, only hashCode, both, neither.' },
     { t: 'syntax', id: 'both', title: 'Two methods, the same fields' },
+    {
+      t: 'recipe',
+      title: 'How to make a class fit as a key',
+      steps: [
+        ['Choose the fields that count.', 'For a seat: row and number, not who sits there.'],
+        ['Compare exactly those in `equals`.', 'They decide what “the same” means.'],
+        ['Give the same fields to `Objects.hash`.', 'Equal objects must land in the same bucket, or they never meet.'],
+        ['Better still: write a `record`.', 'It has both, made from all its parts.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'record-key',
@@ -86,7 +173,42 @@ const same: Page = {
         why: 'The plain class compares objects, and they are two. A record compares its values.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A class and a record',
+      goal: 'Put the same seat into a set twice, once as a class and once as a record.',
+      lab: 'record-key',
+      rows: [
+        { do: 'The set takes the first Seat.', now: { seats: '1' } },
+        { do: 'Seat has no `equals` of its own, so the second one is a stranger. It goes in too.', now: { seats: '2' } },
+        { do: 'The other set takes the first Place.', now: { seats: '2', places: '1' } },
+        { do: 'A record compares its parts: 3 and 2, the same. The set refuses it.', now: { seats: '2', places: '1' } },
+        { do: 'Print both sizes.', now: { seats: '2', places: '1' }, out: '2 1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Your own keys', 'A cell of a game board, a date with a room, a seat in a cinema.'],
+        ['Finding things in lists', '`contains`, `indexOf` and `remove` all ask `equals`.'],
+      ],
+      avoid: [
+        'A key whose fields change later. It then sits in the wrong bucket, and can’t be found.',
+      ],
+    },
     { t: 'breakit', id: 'only-equals', title: 'Is this seat taken?', say: 'Seat (3, 2) is in the set. It should print true.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `equals(Seat o)`.', 'The set never calls it: it calls `equals(Object o)`.', 'Write `Object`, and `@Override` above it.'],
+        ['You use a field in `hashCode` that `equals` ignores.', 'Equal objects land in different buckets.', 'The same fields in both.'],
+      ],
+      points: [
+        '`hashCode` finds the bucket, `equals` the object.',
+        'Equal objects must have equal hash codes.',
+        'A record gives you both.',
+      ],
+    },
     {
       t: 'make',
       id: 'seats',
@@ -128,8 +250,35 @@ const update: Page = {
   title: 'Update in one line',
   summary: 'merge, computeIfAbsent, getOrDefault.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Counting votes on a blackboard',
+      scene: 'You count votes on a blackboard. Is it a new name? Write it down with one stroke. A known name just gets one more stroke.',
+      before: 'By hand that is three steps: is it there? Then read, add and put. If not, put 1.',
+      trouble: 'Four lines for one stroke, and one forgotten case makes the program stop.',
+      idea: '“New: start. Known: **join them**.” One call does both.',
+      like: [
+        ['pencil', 'A new name with one stroke', 'the value to start with'],
+        ['plus', 'One more stroke', '`Integer::sum`, how to join'],
+        ['clipboard', 'The blackboard', 'the map'],
+      ],
+      terms: [
+        ['Merge', 'To join the old value and the new one.'],
+        ['Default', 'What you get when nothing is there.'],
+        ['Lambda', 'A small function written on the spot, such as `k -> new ArrayList<>()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-merge', caption: 'New key or known key: the same line does both.' },
     { t: 'syntax', id: 'one-line', title: 'Three lines that save an if' },
+    {
+      t: 'recipe',
+      title: 'Which of the three calls?',
+      steps: [
+        ['A number per key: `merge(k, 1, Integer::sum)`.', 'It stores 1, or adds 1 to what is there.'],
+        ['A list per key: `computeIfAbsent(k, x -> new ArrayList<>()).add(w)`.', 'It makes the list only when it is missing, and hands it to you.'],
+        ['Only reading: `getOrDefault(k, 0)`.', 'It changes nothing, and spares you the null.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'grouping',
@@ -142,7 +291,43 @@ const update: Page = {
         why: 'For a new length, a list is made. In both cases the list comes back, and the word is added to it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Words by their length',
+      goal: 'Put each word into the list for its length.',
+      lab: 'grouping',
+      rows: [
+        { do: 'An empty map.', now: { groups: '{}' } },
+        { do: 'fig has 3 letters. There is no list for 3, so make one, and add fig.', now: { groups: '{3=[fig]}' } },
+        { do: 'plum has 4. Again a new list.', now: { groups: '{3=[fig], 4=[plum]}' } },
+        { do: 'egg has 3. The list is there already, so just add.', now: { groups: '{3=[fig, egg], 4=[plum]}' } },
+        { do: 'Print the map.', now: { groups: '{3=[fig, egg], 4=[plum]}' }, out: '{3=[fig, egg], 4=[plum]}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting', 'Votes, words of a text, visits per page.'],
+        ['Adding up per something', '`merge(shop, amount, Integer::sum)`: the takings of each shop.'],
+        ['Grouping', 'Orders by customer, or files by ending.'],
+      ],
+      avoid: [
+        'The new value needs several steps or checks. Then an if is easier to read.',
+      ],
+    },
     { t: 'breakit', id: 'first-count', title: 'Count the letters', say: 'For the word aab, it should print {a=2, b=1}.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `getOrDefault(k, new ArrayList<>()).add(w)`.', 'The map stays empty: the new list was never stored.', 'Use `computeIfAbsent`.'],
+        ['You read `count.get(w)` into an int.', 'A NullPointerException at the first new word.', 'Read with `getOrDefault(w, 0)`.'],
+      ],
+      points: [
+        '`merge` for numbers, `computeIfAbsent` for lists.',
+        '`getOrDefault` only reads.',
+        'No if, no null, no forgotten case.',
+      ],
+    },
     { t: 'arrange', id: 'votes', title: 'Count the votes', goal: 'Count each name, then print how many votes Asha has: 2.' },
     {
       t: 'make',
@@ -170,8 +355,35 @@ const order: Page = {
   title: 'Which one comes first?',
   summary: 'Hash, Linked, Tree: three kinds of order.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Three ways to keep visiting cards',
+      scene: 'You can keep visiting cards in a heap, in the order you got them, or by the alphabet. All three keep every card.',
+      before: 'A plain map gives its pairs in no order you can count on.',
+      trouble: 'A menu or a report comes out jumbled, and may look different tomorrow.',
+      idea: 'Three maps, one set of calls. **One word** after `new` chooses the order.',
+      like: [
+        ['boxes', 'The heap', '`HashMap`: no order'],
+        ['inbox', 'In the order they came', '`LinkedHashMap`'],
+        ['letters', 'By the alphabet', '`TreeMap`: sorted by key'],
+      ],
+      terms: [
+        ['Insertion order', 'The order in which the keys first came in.'],
+        ['Sorted', 'From small to large, or by the alphabet.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-order', caption: 'Give it 1 2 3 4. The HashMap looks sorted now. It isn’t.' },
     { t: 'syntax', id: 'three', title: 'Choose with one word' },
+    {
+      t: 'recipe',
+      title: 'How to choose',
+      steps: [
+        ['Does the order matter to anyone?', 'If not, HashMap is the fastest.'],
+        ['As they came in? Take LinkedHashMap.', 'It costs a little memory for the links.'],
+        ['Sorted by key? Take TreeMap.', 'It keeps the order at every put, so each put is a bit slower.'],
+        ['Change only the word after `new`.', 'All three are a `Map`, so the rest stays.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'again',
@@ -184,7 +396,41 @@ const order: Page = {
         why: 'The place in the line is taken when a key first comes in. A later put changes the value only.',
       },
     },
+    {
+      t: 'worked',
+      title: 'What if a key comes again?',
+      goal: 'Put a, b, and a once more. Does a move to the end?',
+      lab: 'again',
+      rows: [
+        { do: 'a comes first.', now: { m: '{a=1}' } },
+        { do: 'b comes second.', now: { m: '{a=1, b=2}' } },
+        { do: 'a again: its value is replaced, and its place stays.', now: { m: '{a=9, b=2}' } },
+        { do: 'Print it. The first time counts.', now: { m: '{a=9, b=2}' }, out: '{a=9, b=2}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The most recent things', 'LinkedHashMap can keep the order of last use. The API recommends it for such a cache.'],
+        ['Reports', 'A TreeMap prints months, names or prices in order, without sorting.'],
+      ],
+      avoid: [
+        'Sorted by value: no map does that. Put the entries into a list, and sort it.',
+      ],
+    },
     { t: 'breakit', id: 'as-they-came', title: 'In the order of the queue', say: 'Asha, Ravi and Meera came in this order. It should print [Asha, Ravi, Meera].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You sort once, and put the result into a HashMap.', 'The order is lost.', 'Take a LinkedHashMap for it.'],
+        ['You use your own class as a TreeMap key.', 'A ClassCastException: it can’t tell which is smaller.', 'Give the map a Comparator.'],
+      ],
+      points: [
+        'HashMap: none. LinkedHashMap: as they came. TreeMap: sorted.',
+        'A second put keeps the first place.',
+        'The sets have the same three kinds.',
+      ],
+    },
     {
       t: 'make',
       id: 'first-seen',
@@ -223,8 +469,36 @@ const nearest: Page = {
   title: 'TreeMap: who is near?',
   summary: 'Questions only a sorted map can answer.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Which price step?',
+      scene: 'Up to 5 kg a parcel costs one price, from 5 kg the next, from 10 kg the next. Yours weighs 7. Nobody wrote a price for 7.',
+      before: 'With a plain map, a key is there or it isn’t. For the nearest, you walk through all keys.',
+      trouble: 'Or you write a long chain of ifs, and touch it whenever a price changes.',
+      idea: 'The keys are sorted, so the map can answer: **what comes just before or after this?**',
+      like: [
+        ['steps', 'The step you have reached', '`floorKey(7)`: the largest up to 7'],
+        ['flag', 'The next step', '`ceilingKey(7)`'],
+        ['tag', 'The price written on the step', 'the value'],
+      ],
+      terms: [
+        ['Floor', 'The largest key that is not above yours.'],
+        ['Ceiling', 'The smallest key that is not below yours.'],
+        ['Entry', 'A key and its value together.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-floor', caption: 'Try a trip of exactly 10 km, then one of 9.' },
     { t: 'syntax', id: 'near', title: 'Below, above, first, last' },
+    {
+      t: 'recipe',
+      title: 'How to ask for the nearest',
+      steps: [
+        ['Declare it as a `TreeMap`.', 'As a Map, it would not have these calls.'],
+        ['Store only the edges: 0, 5, 10.', 'All values in between need no entry.'],
+        ['Ask `floorEntry(x)` for the step x is on.', 'An exact hit counts too.'],
+        ['Think of null.', 'Below the first key there is no floor, above the last no ceiling.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'four-questions',
@@ -237,7 +511,42 @@ const nearest: Page = {
         why: 'floor and ceiling accept the key itself, lower and higher do not. If there is none, the answer is null.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three questions',
+      goal: 'Ask at an edge, just below it, and past the end.',
+      lab: 'four-questions',
+      rows: [
+        { do: 'Three keys, kept in order.', now: { keys: '10, 20, 30' } },
+        { do: 'Floor of 20: the largest up to 20. 20 itself counts.', out: '20' },
+        { do: 'Lower than 20 is stricter: 20 does not count.', out: '10' },
+        { do: 'Ceiling of 35: nothing from 35 on.', out: 'null' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Steps and slabs', 'Postage by weight, tax by income, grades by points.'],
+        ['Timetables', 'The next bus after 8:40 is `ceilingKey(8:40)`.'],
+        ['A stretch', '`subMap(from, to)` shows all keys in between.'],
+      ],
+      avoid: [
+        'Plain look-up by key: a HashMap is faster.',
+      ],
+    },
     { t: 'breakit', id: 'only-a-map', title: 'The grade for 78 points', say: 'It should print B.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You use `lowerEntry` for the price step.', 'A parcel of exactly 5 kg pays the old price.', '`floorEntry` counts the edge itself.'],
+        ['You call `getValue()` on the answer at once.', 'A NullPointerException below the first key.', 'Store a first edge that nothing is below, such as 0.'],
+      ],
+      points: [
+        'Floor: at or before. Ceiling: at or after.',
+        'Lower and higher leave the edge out.',
+        'Null means: nothing there.',
+      ],
+    },
     { t: 'arrange', id: 'next-train', title: 'The next train', goal: 'Trains leave at 9, 12 and 17. It is 10. Print the hour of the next one: 12.' },
     {
       t: 'make',

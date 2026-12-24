@@ -7,8 +7,37 @@ const pool: Page = {
   title: 'Many hands',
   summary: 'A pool of threads, and futures.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Three cooks and a rail of orders',
+      scene: 'Three cooks work in a kitchen. Orders hang on a rail, and whoever is free takes the next. Nobody hires a new cook for each order.',
+      before: 'With one thread, everything waits in line. One slow job holds up all the others.',
+      trouble: 'With a new thread for each job, 10 000 jobs mean 10 000 threads, and each needs memory of its own.',
+      idea: 'Keep **a few threads**, and give them **many tasks**. For each task, you get a ticket for the result.',
+      like: [
+        ['people', 'The three cooks', 'the threads of the pool'],
+        ['note', 'An order on the rail', 'a task, handed in with `submit`'],
+        ['ticket', 'Your number at the counter', 'the `Future`'],
+      ],
+      terms: [
+        ['Thread', 'One line of work. Several can go on at the same time.'],
+        ['Task', 'A piece of work, written as a lambda.'],
+        ['Pool', 'A few threads that take one task after another.'],
+        ['Future', 'A ticket for a result that is still to come.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-pool', caption: 'Four tasks of length 1. When are they done?' },
     { t: 'syntax', id: 'executor', title: 'Hand in work, get a ticket' },
+    {
+      t: 'recipe',
+      title: 'How to share out work',
+      steps: [
+        ['Cut the work into tasks that don’t need each other.', 'Otherwise they wait, and nothing is won.'],
+        ['Make a pool, in the brackets of a try.', 'At the end it waits for all tasks, and shuts down.'],
+        ['`submit` all of them first.', 'Now they can run side by side.'],
+        ['Only then ask each ticket with `get()`.', '`get` waits. Asked too early, it makes them run one by one.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'run-start',
@@ -21,7 +50,42 @@ const pool: Page = {
         why: 'run() is an ordinary method call. Only start() makes a new thread, which then calls run().',
       },
     },
+    {
+      t: 'worked',
+      title: 'run, or start?',
+      goal: 'Let a thread print its own name, in two ways.',
+      lab: 'run-start',
+      rows: [
+        { do: 'Make a thread called helper. It is not running yet.' },
+        { do: '`t.run()` is a plain call. The one who calls does the work, and that is main.', now: { 'who works': 'main' }, out: 'main' },
+        { do: '`t.start()` lets the new thread go. Now it does the work itself.', now: { 'who works': 'helper' }, out: 'helper' },
+        { do: '`t.join()` waits until the helper is done.' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Heavy work on many cores', 'A thousand photos to shrink: one task for each.'],
+        ['Servers', 'A pool answers many visitors at the same time.'],
+      ],
+      avoid: [
+        'Tiny tasks. Handing them in costs more than doing them.',
+        'Tasks that mostly wait: virtual threads are better.',
+      ],
+    },
     { t: 'breakit', id: 'future', title: 'Six times seven', say: 'It should print 43.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `pool.submit(task).get()` in a loop.', 'Each one is finished before the next one starts.', 'First submit all, then get all.'],
+        ['A task throws, and you never ask its Future.', 'Nobody hears of the error.', 'Call `get()`: it brings the exception.'],
+      ],
+      points: [
+        'Few threads, many tasks.',
+        'submit hands in, get waits.',
+        '`start()`, never `run()`.',
+      ],
+    },
     { t: 'arrange', id: 'halves', title: 'Two halves at once', goal: 'Two tasks, each with half of the sum. Print 5050.' },
     {
       t: 'make',
@@ -48,8 +112,36 @@ const race: Page = {
   title: 'A race',
   summary: 'Two threads, one variable.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Five left on the shelf',
+      scene: 'Two shop assistants read the same note: “5 left”. Each sells one, and each writes 4. Two were sold, but the note has gone down by one.',
+      before: 'With one thread, the lines run one after another, and nobody comes in between.',
+      trouble: 'With two, `sold++` can go wrong. It passes a hundred tests, and fails on the busy day.',
+      idea: '`sold++` is **three steps**: read, add, write. Someone else can slip in between them.',
+      like: [
+        ['note', 'The note on the shelf', 'the shared field `sold`'],
+        ['eye', 'Both read “5”', 'two threads read the old value'],
+        ['pencil', 'Both write “4”', 'one update is lost'],
+      ],
+      terms: [
+        ['Shared', 'More than one thread can reach it.'],
+        ['Race', 'The result depends on who is faster.'],
+        ['Lost update', 'One writes over what the other has just written.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-race', caption: 'Find an order of moves that ends with 2.' },
     { t: 'syntax', id: 'shared', title: 'What is shared, and what is not' },
+    {
+      t: 'recipe',
+      title: 'How to find a race by reading',
+      steps: [
+        ['Look for what several threads can reach.', 'Fields and static fields. Local variables belong to one call.'],
+        ['Of these, which are changed?', 'If all only read, nothing can go wrong.'],
+        ['Look for read, then write.', '`++`, `+=`, “if it’s missing, put it in”.'],
+        ['Ask: what if another thread runs right here?', 'If that breaks it, it is a race, even if the test is green.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'by-hand',
@@ -62,7 +154,43 @@ const race: Page = {
         why: 'Both read 0 and write 1. With real threads this happens now and then, which makes it so hard to find.',
       },
     },
+    {
+      t: 'worked',
+      title: 'By hand, without threads',
+      goal: 'Play two threads yourself. Each one adds 1 to count.',
+      lab: 'by-hand',
+      rows: [
+        { do: 'Nothing counted yet.', now: { count: '0' } },
+        { do: 'The first one reads 0.', now: { count: '0', a: '0' } },
+        { do: 'The second one reads too, before the first has written.', now: { count: '0', a: '0', b: '0' } },
+        { do: 'The first one writes 0 + 1.', now: { count: '1', a: '0', b: '0' } },
+        { do: 'The second one also writes 0 + 1. The first update is lost.', now: { count: '1', a: '0', b: '0' } },
+        { do: 'Two have counted, and the sum is one.', now: { count: '1' }, out: '1' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reading code', 'Each field that two threads can reach is a question to ask.'],
+        ['A true story', 'In the Therac-25, a radiation machine, two tasks shared data. A quick change by the operator went unseen, and people were hurt.'],
+      ],
+      avoid: [
+        'Nothing is shared: each thread works on its own part. Then there is no race.',
+      ],
+    },
     { t: 'breakit', id: 'too-early', title: 'Is it ready?', say: 'A thread works out the answer. It should print 42.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You ran it ten times, and it was right.', 'A race is a matter of luck. Another computer has other luck.', 'Find it by reading.'],
+        ['You make the list `final`, to be safe.', 'Only the variable is fixed. All threads still change the same list.', 'Lock it, or share nothing.'],
+      ],
+      points: [
+        'Shared and changed: look twice.',
+        '`count++` is three steps.',
+        'A green test proves nothing.',
+      ],
+    },
     {
       t: 'make',
       id: 'simulate',
@@ -88,8 +216,37 @@ const lock: Page = {
   title: 'One at a time',
   summary: 'synchronized and Atomic.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One key for one bathroom',
+      scene: 'A flat has one bathroom and one key on a hook. Whoever has the key goes in. The others wait until it hangs there again.',
+      before: 'Two threads read, add and write at the same time, and updates get lost.',
+      trouble: 'It can’t be repaired afterwards: nobody knows what is missing.',
+      idea: 'Whoever changes the shared data must hold **the one key**. Then the three steps can’t be split.',
+      like: [
+        ['key', 'The key', 'the `lock` object'],
+        ['door', 'The bathroom', 'the lines in `synchronized (lock)`'],
+        ['people', 'Those who wait outside', 'the other threads'],
+      ],
+      terms: [
+        ['Lock', 'A key that only one thread can hold at a time.'],
+        ['synchronized', 'Take the key, do these lines, put it back.'],
+        ['Atomic', 'In one step that nobody can split.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-lock', caption: 'Now let B lock another object. What goes wrong?' },
     { t: 'syntax', id: 'locks', title: 'Three ways to be safe' },
+    {
+      t: 'recipe',
+      title: 'How to protect shared data',
+      steps: [
+        ['Name what is shared, and give it one lock.', 'One set of data, one key.'],
+        ['Take that lock everywhere: to read as well as to write.', 'One place without it, and the rest is useless.'],
+        ['Put check and change into the same block.', 'Otherwise it may have changed in between.'],
+        ['Keep the block short.', 'All others are waiting outside.'],
+        ['Only a counter? `AtomicInteger`.', 'It needs no key at all.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'atomic',
@@ -102,7 +259,37 @@ const lock: Page = {
         why: 'incrementAndGet reads, adds and writes as one step. Nobody can get in between.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two different keys',
+      goal: 'Each thread locks, but with another object. Does it help?',
+      algo: 'pl-java-th-lock',
+      input: { s: 'another object' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['An account', 'Is there enough? Then take it away. Both in one block.'],
+        ['Counting visitors', '`AtomicInteger`, or `merge` on a ConcurrentHashMap.'],
+      ],
+      avoid: [
+        'Slow work while you hold the key, such as a call over the network. Everyone waits with you.',
+        'Data that never changes needs no lock.',
+      ],
+    },
     { t: 'breakit', id: 'lock-int', title: 'Lock the counter', say: 'It should print 1.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `synchronized (new Object())`.', 'Everyone has a new key, so all get in at once.', 'One `final` object for all.'],
+        ['Two threads take two locks, in a different order.', 'Each holds what the other needs, and both wait for ever.', 'Always take them in the same order.'],
+      ],
+      points: [
+        'It protects only if all use the same key.',
+        'Check and change belong together.',
+        'Hold it for a short time.',
+      ],
+    },
     { t: 'arrange', id: 'all-done', title: 'Count what is done', goal: 'Run 100 tasks, and wait for all. Print 100.' },
     {
       t: 'make',
@@ -147,8 +334,36 @@ const virtual: Page = {
   title: 'Virtual threads',
   summary: 'A million that wait.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One waiter, twenty tables',
+      scene: 'One waiter looks after twenty tables. That works, because most tables are eating or reading the menu. Nobody stands beside one table and waits.',
+      before: 'Until Java 21, each waiting task held a real thread of the operating system.',
+      trouble: 'A few thousand, and the memory was gone, though nearly all of them only waited.',
+      idea: 'A **virtual thread steps aside** while it waits. Its real thread goes on with another one.',
+      like: [
+        ['person', 'The waiter', 'the real thread, the carrier'],
+        ['table', 'A table', 'a virtual thread'],
+        ['clock', 'They are eating', 'waiting for a file, a server, a `sleep`'],
+      ],
+      terms: [
+        ['Blocking', 'Waiting for an answer, and doing nothing else.'],
+        ['Virtual thread', 'A thread made by Java. It costs very little.'],
+        ['Carrier', 'The real thread that it runs on just now.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-virtual', caption: 'Run it on a pool of 1. How much of the time is wasted?' },
     { t: 'syntax', id: 'cheap', title: 'One for each task' },
+    {
+      t: 'recipe',
+      title: 'How to use them',
+      steps: [
+        ['Ask: do my tasks mostly wait?', 'Only then do they help.'],
+        ['Take `newVirtualThreadPerTaskExecutor()`.', 'It makes a new one for every task. You don’t keep them in a pool.'],
+        ['Write each task from top to bottom, and just wait inside.', 'No tricks are needed: waiting is cheap now.'],
+        ['Limit what must be limited, with a `Semaphore`.', 'The database may stand only 20 at a time.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'ten-thousand',
@@ -161,7 +376,42 @@ const virtual: Page = {
         why: 'They all wait at the same time. While one waits, it needs no real thread.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Ten thousand that wait',
+      goal: 'Start 10 000 tasks that each wait for a tenth of a second.',
+      lab: 'ten-thousand',
+      rows: [
+        { do: 'Look at the clock, and set the counter to 0.', now: { done: '0' } },
+        { do: 'Hand in 10 000 tasks. Each gets a virtual thread of its own.', now: { done: '0' } },
+        { do: 'Each one waits, and steps aside. So they all wait at the same time.', now: { done: '0' } },
+        { do: 'They wake up, and each adds one. The try waits for the last.', now: { done: '10000' } },
+        { do: 'One after another, it would have taken over 16 minutes.', now: { done: '10000' }, out: '10000 done, under 10 seconds: true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web servers', 'Each visitor gets a thread, and most of the time it waits for the database.'],
+        ['Asking many services', 'A hundred answers at once, in simple code.'],
+      ],
+      avoid: [
+        'Heavy computing. They add no cores: take a pool as large as the number of cores.',
+      ],
+    },
     { t: 'breakit', id: 'daemon', title: 'Nothing comes', say: 'It should print sent.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You put virtual threads into a fixed pool.', 'You limit what costs nothing.', 'A new one for each task.'],
+        ['Your main ends right after `startVirtualThread`.', 'Nothing is printed: the program doesn’t wait for them.', '`join()`, or an executor in a try.'],
+      ],
+      points: [
+        'Waiting costs almost nothing.',
+        'One new virtual thread for each task.',
+        'They help with waiting, not with computing.',
+      ],
+    },
     {
       t: 'make',
       id: 'fetch-all',

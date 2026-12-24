@@ -7,8 +7,36 @@ const promises: Page = {
   title: 'A promise',
   summary: 'interface and implements.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Take a photo, play a song',
+      scene: 'A friend needs a photo taken. A camera would do, and so would a phone. You don’t ask what it is. You ask: can it take a photo?',
+      before: 'A class can extend only one other. A phone that is a camera and a player had no place in that tree.',
+      trouble: 'You copied the code, or built a class above everything that could do it all.',
+      idea: 'Write down **only what can be asked for**. Any class may promise it, and may promise several things.',
+      like: [
+        ['clipboard', '“Can take a photo”', '`interface Camera`'],
+        ['phone', 'The phone', '`class Phone implements Camera, Player`'],
+        ['person', 'Whoever needs a photo', 'a method that takes a `Camera`'],
+      ],
+      terms: [
+        ['Interface', 'A list of methods without how they work.'],
+        ['implements', '“I keep this promise.” The compiler checks it.'],
+        ['Abstract method', 'A method with a name, but no body.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-promise', caption: 'Take away off(). What will the compiler say?' },
     { t: 'syntax', id: 'implements', title: 'Say what, then say how' },
+    {
+      t: 'recipe',
+      title: 'How to work with a promise',
+      steps: [
+        ['Write down what the user needs, not what the thing can do.', 'A short promise is easy to keep.'],
+        ['Write classes that implement it.', 'Each has a body, in its own way, for each method.'],
+        ['Let methods take the interface.', 'They work with classes that nobody has written yet.'],
+        ['Choose the class in one place, after `new`.', 'To change it, you change one line.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-hats',
@@ -21,7 +49,40 @@ const promises: Page = {
         why: 'A class extends one class, but implements many interfaces.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One phone, two hats',
+      goal: 'Hand the same phone to someone who wants a camera, and to someone who wants a player.',
+      lab: 'two-hats',
+      rows: [
+        { do: 'Make one phone. It has promised both.', now: { p: 'a Phone' } },
+        { do: '`shoot(p)`: it is a Camera, so it fits. In there, only `photo` can be called.', now: { c: 'the same Phone' }, out: 'click' },
+        { do: '`listen(p)`: it is a Player too. In there, only `play` can be called.', now: { p: 'the same Phone' }, out: 'la la' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Parts you may want to exchange', 'Pay by card or in cash: the shop only knows `Payment`.'],
+        ['for-each', 'It works on every class that implements `Iterable`, yours too.'],
+      ],
+      avoid: [
+        'There is one class, and there will never be another. An interface then only means one more file to open.',
+      ],
+    },
     { t: 'breakit', id: 'not-public', title: 'Switch it on', say: 'It should print on.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You forget one of the methods.', 'It does not compile: the promise is not kept.', 'Write it, or make the class abstract.'],
+        ['You call `new Camera()`.', 'It does not compile: a promise can’t be built.', 'Build a class that keeps it.'],
+      ],
+      points: [
+        'It says what, not how.',
+        'One class above, but as many interfaces as you like.',
+        'Methods ask for the interface.',
+      ],
+    },
     {
       t: 'make',
       id: 'shapes',
@@ -47,8 +108,35 @@ const defaults: Page = {
   title: 'default: a body for all',
   summary: 'How interfaces can grow.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A new rule for the club',
+      scene: 'A club decides: from today, every member needs a badge. The old members have none. Must they all leave? No, the club prints badges for them.',
+      before: 'A new method in an interface broke every class that implemented it.',
+      trouble: 'So nobody dared to add one, even when it was badly needed.',
+      idea: 'The new method **brings its own body**. Old classes get it for free, and may still write their own.',
+      like: [
+        ['clipboard', 'The rules of the club', 'the interface'],
+        ['id', 'The badge from the club', 'the body of the `default` method'],
+        ['star', 'A member with a better badge', 'a class that overrides it'],
+      ],
+      terms: [
+        ['Default method', 'A method in an interface that has a body.'],
+        ['Implement', 'To write the body that the interface asks for.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-default', caption: 'Now make toggle a default method.' },
     { t: 'syntax', id: 'default', title: 'A little code in the interface' },
+    {
+      t: 'recipe',
+      title: 'How to let an interface grow',
+      steps: [
+        ['Write the new method with `default`, and a body.', 'Classes that don’t know it still compile.'],
+        ['Use only the promised methods in it.', 'The interface has no fields to work with.'],
+        ['Override it where a class can do better.', 'A list knows a faster way than “any collection”.'],
+        ['Two defaults clash? Write your own, and pick with `Polite.super.hi()`.', 'Java never guesses.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'who-wins',
@@ -61,7 +149,40 @@ const defaults: Page = {
         why: 'The class always wins. A default is the last resort.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Class against interface',
+      goal: 'Guest gets hi from two sides. Which one wins?',
+      lab: 'who-wins',
+      rows: [
+        { do: 'Guest writes no `hi` of its own.' },
+        { do: 'Its class above, Base, has one. The interface Polite offers a default as well.' },
+        { do: 'A class always wins over a default. So no clash, and no error.', out: 'Base' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Java itself', '`List.sort`, `removeIf` and `forEach` came in Java 8 as defaults. Old lists still worked.'],
+        ['Small helpers', '`Comparator.reversed()` is one: it works for every order you write.'],
+      ],
+      avoid: [
+        'You need to remember something. An interface has no fields for it: take an abstract class.',
+      ],
+    },
     { t: 'breakit', id: 'two-defaults', title: 'Both say hi', say: 'It should print Namaste.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write a body without `default`.', 'It does not compile.', 'Put `default` in front.'],
+        ['You write a default for `equals` or `toString`.', 'It does not compile: every class has those from Object.', 'Write them in the class.'],
+      ],
+      points: [
+        'A default brings a body for everyone.',
+        'The class wins over the interface.',
+        'Two defaults: you have to choose.',
+      ],
+    },
     { t: 'arrange', id: 'both-hands', title: 'Build on the promise', goal: 'isEmpty can be answered for every Bag, from size() alone. Print true.' },
     {
       t: 'make',
@@ -88,8 +209,35 @@ const abstracts: Page = {
   title: 'A plan with a gap',
   summary: 'abstract classes share half an answer.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The form with one gap',
+      scene: 'Every bill of a shop has the same head and the same foot. Only the middle is different. So they print a form with a gap.',
+      before: 'Each kind of page wrote head, middle and foot itself.',
+      trouble: 'Change the foot, and you change it in ten classes. Forget the head in one, and nobody notices.',
+      idea: 'Write the **plan once, with a gap**. Each class below fills only the gap.',
+      like: [
+        ['form', 'The printed form', '`abstract class Page`'],
+        ['pencil', 'The gap', '`abstract void body()`'],
+        ['receipt', 'One bill, filled in', '`class Bill extends Page`'],
+      ],
+      terms: [
+        ['Abstract class', 'A class with gaps. You can’t build it, only classes below it.'],
+        ['final method', 'A method that nobody below may replace.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-plan', caption: 'Print a Letter. Which steps stay the same?' },
     { t: 'syntax', id: 'abstract', title: 'Partly done' },
+    {
+      t: 'recipe',
+      title: 'How to build a plan with a gap',
+      steps: [
+        ['Find what is always the same, and write it above.', 'It is written and mended in one place.'],
+        ['Make the step that differs `abstract`.', 'The compiler then makes each class below fill it.'],
+        ['Write the order into one `final` method.', 'Nobody can leave out a step, or swap two.'],
+        ['Below, write only the gap.', 'The rest comes from above.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'constructor-runs',
@@ -102,7 +250,40 @@ const abstracts: Page = {
         why: 'Bill extends Page, so super() runs the constructor of Page first.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Does its constructor run?',
+      goal: 'You can’t build a Page. Yet its constructor speaks.',
+      lab: 'constructor-runs',
+      rows: [
+        { do: '`new Page()` would not compile. `new Bill()` does.' },
+        { do: 'A Bill has a Page part, and that is built first.', out: 'a new page' },
+        { do: 'A second Bill, and a second Page part.', out: 'a new page' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Java’s own lists', '`AbstractList` wants only `get` and `size` from you. All the rest is written already.'],
+        ['Reports and games', 'Start, play, end: the order is fixed, and one step differs.'],
+      ],
+      avoid: [
+        'There are no shared fields and no fixed order. Then an interface leaves you more freedom.',
+      ],
+    },
     { t: 'breakit', id: 'new-abstract', title: 'Print a page', say: 'It should print Total: 90.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You leave a gap open below.', 'It does not compile: Bill is not abstract, and does not override `body()`.', 'Fill it, or make Bill abstract too.'],
+        ['You make everything abstract.', 'It is only an interface then, but takes up the one place above.', 'Write an interface.'],
+      ],
+      points: [
+        'Shared parts above, the gap below.',
+        'It can’t be built, but its constructor runs.',
+        'Fields or a fixed order: abstract class. Only a promise: interface.',
+      ],
+    },
     {
       t: 'make',
       id: 'drinks',
@@ -146,8 +327,36 @@ const functional: Page = {
   title: 'One method: a function',
   summary: 'What a lambda really is.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Tell me the rule',
+      scene: 'You bring trousers to the tailor. You don’t show a finished pair. You say the rule: two fingers shorter. The tailor uses it on every pair.',
+      before: 'To hand over a piece of code, you wrote a whole class around it.',
+      trouble: 'Five lines of frame for one line of rule.',
+      idea: 'An interface with **one method** needs only its body. A lambda is that body, written on the spot.',
+      like: [
+        ['note', 'The rule, on a slip of paper', 'the lambda `x -> x % 2 == 0`'],
+        ['scissors', 'The tailor', 'the method that takes a `Rule`'],
+        ['repeat', 'Pair after pair', 'each call of `ok(x)`'],
+      ],
+      terms: [
+        ['Functional interface', 'An interface with exactly one abstract method.'],
+        ['Lambda', 'Parameters, an arrow, and the body.'],
+        ['Method reference', '`String::length`: a method that exists already, handed over by name.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-row', caption: 'Is there an x for which both give the same? Try a few.' },
     { t: 'syntax', id: 'lambda', title: 'A lambda fills in one method' },
+    {
+      t: 'recipe',
+      title: 'How to hand over a rule',
+      steps: [
+        ['Look for a ready-made type: `Predicate`, `Function`, `Supplier`.', 'One from Java fits everywhere in Java.'],
+        ['Write the parameters, an arrow and the result.', 'The types are known from the interface.'],
+        ['Call it by the method’s name: `even.ok(4)`.', 'The lambda has no name of its own.'],
+        ['More than three lines? Make it a method.', 'Then it has a name, and you can test it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'own-type',
@@ -160,7 +369,40 @@ const functional: Page = {
         why: 'The lambda becomes the body of ok. 7 is odd.',
       },
     },
+    {
+      t: 'worked',
+      title: 'A rule at work',
+      goal: 'Write the rule once, and ask it twice.',
+      lab: 'own-type',
+      rows: [
+        { do: 'even leads to an object whose `ok` is the lambda. Nothing has run yet.' },
+        { do: '`ok(7)`: x is 7, and 7 % 2 is 1.', now: { x: '7' }, out: 'false' },
+        { do: '`ok(8)`: x is 8, and 8 % 2 is 0.', now: { x: '8' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Lists', '`removeIf`, `sort` and `forEach` all take a rule.'],
+        ['Later', 'What a button does, or a thread: `new Thread(() -> …)`.'],
+      ],
+      avoid: [
+        'It needs two methods, or has to remember something. Then write a class.',
+      ],
+    },
     { t: 'breakit', id: 'captured', title: 'Remember the numbers', say: 'It should print 0, 1 and 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `even(4)`.', 'It does not compile: even is an object, not a method.', '`even.ok(4)`.'],
+        ['You write `s::length` for “the length of each”.', 'It asks this one s only.', '`String::length`.'],
+      ],
+      points: [
+        'One abstract method: a lambda fits.',
+        'It runs when it is called, not when it is written.',
+        'It can read local variables that never change.',
+      ],
+    },
     { t: 'arrange', id: 'negate', title: 'Rules as objects', goal: 'Keep the words that are not short: [apple, mango].' },
     {
       t: 'make',

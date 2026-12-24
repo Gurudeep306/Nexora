@@ -7,8 +7,36 @@ const extending: Page = {
   title: 'One class builds on another',
   summary: 'extends and super.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Like that house, with a garage',
+      scene: 'An architect has a plan for a house. The next family wants the same one, with a garage. Nobody draws the kitchen again.',
+      before: 'Without it, you copy the first class, and add to the copy.',
+      trouble: 'Find a mistake in the kitchen, and you have to mend it in every copy.',
+      idea: 'Write **only what is new**. All the rest comes from the class above.',
+      like: [
+        ['house', 'The first plan', '`class Animal`'],
+        ['plus', '“Like that, with a garage”', '`class Dog extends Animal`'],
+        ['ordered', 'The house is built first, then the garage', '`super(name)` in the first line'],
+      ],
+      terms: [
+        ['Base class', 'The class above, that others build on.'],
+        ['Subclass', 'The class below, that adds something.'],
+        ['super', 'The way up: to the constructor or a method of the base class.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-build', caption: 'How many objects does one new Dog make?' },
     { t: 'syntax', id: 'extends', title: 'A Dog is an Animal' },
+    {
+      t: 'recipe',
+      title: 'How to build on a class',
+      steps: [
+        ['Say the sentence: “a dog is an animal”.', 'If it sounds wrong, use a field instead.'],
+        ['Write `extends`, and add only the new fields and methods.', 'The others are there already.'],
+        ['In the constructor, call `super(…)` first.', 'The lower part must stand before the upper one.'],
+        ['Use it wherever the base class is wanted.', 'A Dog can do all that an Animal can.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'order',
@@ -21,7 +49,43 @@ const extending: Page = {
         why: 'Without a call of your own, Java puts super() in the first line.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three floors',
+      goal: 'Build a Puppy, and see which constructor speaks first.',
+      lab: 'order',
+      rows: [
+        { do: '`new Puppy()` starts at Puppy. Its hidden first line goes up to Dog.' },
+        { do: 'Dog goes up first as well, to Animal.' },
+        { do: 'Animal is at the bottom of the building, so it runs first.', out: 'Animal' },
+        { do: 'Then Dog.', out: 'Dog' },
+        { do: 'Then Puppy itself.', out: 'Puppy' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Kinds of errors', '`NumberFormatException` extends `IllegalArgumentException`. Catch the upper one, and you have both.'],
+        ['A map with an order', '`LinkedHashMap` extends `HashMap`, and adds the links.'],
+      ],
+      avoid: [
+        'You only want some of its code. Then keep it in a field.',
+        'Java’s own Stack extends Vector, and so lets you reach into the middle of the pile.',
+      ],
+    },
     { t: 'breakit', id: 'no-super', title: 'A dog with a name', say: 'It should print Rex.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You read a private field of the base class.', 'It does not compile: private means that class only.', 'Ask through its method, such as `name()`.'],
+        ['You write `extends A, B`.', 'It does not compile: only one class above.', 'Use interfaces for the rest.'],
+      ],
+      points: [
+        '“Is a” must be true.',
+        'Only the new things are written.',
+        'The base part is built first.',
+      ],
+    },
     { t: 'arrange', id: 'bonus', title: 'Pay with a bonus', goal: 'A Manager gets the pay of an Employee plus 500. Print 1500.' },
     {
       t: 'make',
@@ -64,8 +128,35 @@ const dispatch: Page = {
   title: 'Who answers the call?',
   summary: 'Dynamic dispatch, step by step.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Please sign here',
+      scene: 'A courier asks everybody the same: “Please sign here.” Each person signs in their own way. The courier doesn’t need to know how.',
+      before: 'Without it, one method asks: is it a dog? a cat? a cow? And then does the right thing.',
+      trouble: 'For each new animal you have to find all these questions, and add a line.',
+      idea: 'You only say **what** should be done. The **object** knows how, and it answers, not the variable.',
+      like: [
+        ['loud', '“Please sign here”', 'the call `a.speak()`'],
+        ['pencil', 'Each one’s own signature', 'the overridden method'],
+        ['people', 'Whoever opens the door', 'the object, known only at run time'],
+      ],
+      terms: [
+        ['Override', 'The subclass replaces a method of the class above.'],
+        ['Dispatch', 'Finding the method to run: start at the object’s own class, then go up.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-climb', caption: 'Which object makes speak climb the furthest?' },
     { t: 'syntax', id: 'override', title: 'The same method, another answer' },
+    {
+      t: 'recipe',
+      title: 'How to let objects answer',
+      steps: [
+        ['Declare the method in the base class.', 'Only then can you call it on any of them.'],
+        ['Override it below, with `@Override` above it.', 'The compiler then checks name and parameters.'],
+        ['Need the old one as well? `super.speak()`.', 'It runs the version of the class above.'],
+        ['Call it on the base type, in one loop.', 'New kinds fit in without a change to the loop.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'inside',
@@ -78,7 +169,41 @@ const dispatch: Page = {
         why: 'hello comes from Animal. But speak() means this.speak(), and this is a Dog.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Even from inside',
+      goal: 'hello is written in Animal, and calls speak. Whose speak will it be?',
+      lab: 'inside',
+      rows: [
+        { do: 'The object is a Dog.', now: { object: 'a Dog' } },
+        { do: '`hello()`: Dog has none, so go up. Animal’s hello runs.', now: { object: 'a Dog' } },
+        { do: 'It calls `speak()`. The search starts at the object again, not at Animal.', now: { object: 'a Dog' } },
+        { do: 'Dog has a speak of its own, and that one answers.', now: { object: 'a Dog' }, out: 'Hello, Woof' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['println', 'It calls `toString()` on anything you give it, and your class answers.'],
+        ['Shapes, payments, animals', 'One loop asks each for its area, price or sound.'],
+      ],
+      avoid: [
+        'In a constructor: the subclass answers before its own fields are set.',
+      ],
+    },
     { t: 'breakit', id: 'typo', title: 'What does the dog say?', say: 'It should print Woof.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write the sound into an if with `instanceof`.', 'Each new animal means another if, and one is forgotten.', 'Give each class its own `speak`.'],
+        ['You try to override a static or private method.', 'Your version is never asked.', 'Only normal methods ask the object.'],
+      ],
+      points: [
+        'The variable’s type says what you may call.',
+        'The object’s class says what runs.',
+        'Search from the object’s class upwards.',
+      ],
+    },
     {
       t: 'make',
       id: 'tickets',
@@ -120,8 +245,36 @@ const lookalike: Page = {
   title: 'It only looks overridden',
   summary: 'Overloads and fields go by type.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Two people called Ravi',
+      scene: 'Two people called Ravi work in one office. The post room reads the address on the envelope and picks one. It never opens the letter.',
+      before: 'Without overloads, one job needs many names: `printInt`, `printText`, `printChar`.',
+      trouble: 'With them, two methods share a name. Then it is easy to write a second one, and believe you replaced the first.',
+      idea: '**Overloads** are chosen by the compiler, from the types it can read. **Overrides** are chosen while it runs, by the object.',
+      like: [
+        ['mail', 'The address on the envelope', 'the declared type of the argument'],
+        ['people', 'The two Ravis', 'two overloads of `show`'],
+        ['parcel', 'What is really inside', 'the object. Nobody looks.'],
+      ],
+      terms: [
+        ['Overload', 'The same name, with other parameters: one more method.'],
+        ['Override', 'The same name and the same parameters: a replacement.'],
+        ['Declared type', 'The type written in front of the variable.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-overload', caption: 'Now give Point an equals(Object).' },
     { t: 'syntax', id: 'both', title: 'Overload or override?' },
+    {
+      t: 'recipe',
+      title: 'How to tell which one runs',
+      steps: [
+        ['Look at the types as they are written.', 'The compiler knows nothing else.'],
+        ['Pick the overload whose parameters fit best.', 'That choice is fixed before the program starts.'],
+        ['Now look at the object.', 'If its class overrides that very method, its version runs.'],
+        ['Write `@Override` whenever you mean to replace.', 'If it is only an overload, the compiler says so.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'declared',
@@ -134,7 +287,40 @@ const lookalike: Page = {
         why: 'Overloads are chosen while compiling. All that is known then is: o is an Object.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One text, two envelopes',
+      goal: 'Hand the same text over, once as an Object and once as a String.',
+      lab: 'declared',
+      rows: [
+        { do: 'o leads to the text hi. But it is written down as an Object.', now: { o: 'hi' } },
+        { do: '`show(o)`: the compiler reads Object, and picks that one.', now: { o: 'hi' }, out: 'Object' },
+        { do: '`show("hi")`: a text in quotes is a String, so the other one fits better.', out: 'String' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['println', 'It has ten versions: for int, char, String, Object and more.'],
+        ['`@Override`', 'On every method that you replace. It costs one word.'],
+      ],
+      avoid: [
+        'Overloads that do different things. Give them different names.',
+      ],
+    },
     { t: 'breakit', id: 'field', title: 'The sound of the dog', say: 'It should print Woof.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You call `sb.append(c)`, and c is an int with a letter’s code.', 'The number is added, not the letter.', '`append((char) c)`: the type picks the method.'],
+        ['You give a subclass a field with the same name.', 'Now there are two, and the variable’s type decides.', 'Never repeat a field. Use a method.'],
+      ],
+      points: [
+        'Overload: the compiler picks, by the written types.',
+        'Override: the object picks, while it runs.',
+        '`equals` takes an Object.',
+      ],
+    },
     {
       t: 'make',
       id: 'different',
@@ -160,8 +346,35 @@ const downwards: Page = {
   title: 'What are you, really?',
   summary: 'instanceof, and casts.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Glass, or not?',
+      scene: 'At a parcel desk, everything arrives in the same brown boxes. Before they stack one, they ask: is there glass inside?',
+      before: 'You asked for the type, then said it again in a cast, then once more for the variable.',
+      trouble: 'Three times the same name. If one is wrong, the program stops while it runs.',
+      idea: 'Ask, and **get the thing by its real type** in the same breath: `if (a instanceof Dog d)`.',
+      like: [
+        ['box', 'A brown box', 'a variable of type `Object` or `Animal`'],
+        ['question', 'Is there glass inside?', '`instanceof Glass`'],
+        ['hand', 'Take it out, with care', 'the new variable `d`'],
+      ],
+      terms: [
+        ['Cast', '“I know better”: `(Dog) a`. It changes nothing, and fails if it is wrong.'],
+        ['Pattern', 'A test that names the thing when it fits: `Dog d`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-down', caption: 'Is a Puppy a Dog? Is a Dog a Puppy?' },
     { t: 'syntax', id: 'pattern', title: 'Ask and name in one go' },
+    {
+      t: 'recipe',
+      title: 'How to find out what it is',
+      steps: [
+        ['Ask first if you need to know at all.', 'Often a method of the object does it better.'],
+        ['Write `if (a instanceof Dog d)`.', 'Inside the if, d is there, and it is a Dog.'],
+        ['Add conditions with `&&`.', 'd is known right after the test.'],
+        ['Have an answer for “none of them”.', 'Tomorrow, another kind may come.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'null-check',
@@ -174,7 +387,36 @@ const downwards: Page = {
         why: 'So after a yes, the variable is never null. No extra check is needed.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another row of animals',
+      goal: 'Ask each of three animals if it is a Dog.',
+      algo: 'pl-java-in-down',
+      input: { s: 'Cat Puppy Cat' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['In `equals`', 'It is handed any Object, and has to ask first.'],
+        ['Data from outside', 'A JSON value is a text, a number or a list. You find out by asking.'],
+      ],
+      avoid: [
+        'Each kind should do its own thing. Then override a method, and ask nobody.',
+      ],
+    },
     { t: 'breakit', id: 'cast', title: 'Only dogs fetch', say: 'There is a cat in the list. It should print Rex fetches, and nothing else.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You check for null first, then ask `instanceof`.', 'Not wrong, but not needed: null is never an instance.', 'Just ask.'],
+        ['You ask for Animal before Dog.', 'Every dog stops at the first question.', 'The special kind first.'],
+      ],
+      points: [
+        'Ask and name in one step.',
+        'null is never an instance of anything.',
+        'A cast claims, instanceof asks.',
+      ],
+    },
     { t: 'arrange', id: 'long-words', title: 'Long words only', goal: 'Print the texts with more than 3 letters: milk.' },
     {
       t: 'make',

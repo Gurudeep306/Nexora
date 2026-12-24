@@ -7,8 +7,35 @@ const records: Page = {
   title: 'A record is its values',
   summary: 'A whole class in one line.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Any coin will do',
+      scene: 'You lend a friend a 10-rupee coin, and get another one back. Is that fair? Of course. A coin is worth what is written on it.',
+      before: 'A class for two values took dozens of lines: fields, constructor, getters, `equals`, `hashCode` and `toString`.',
+      trouble: 'People left out `equals`, and then a set held the same point twice.',
+      idea: 'A record **is its values**. You name the parts, and Java writes all the rest.',
+      like: [
+        ['coins', 'A 10-rupee coin', '`new Coin(10)`'],
+        ['scale', 'Any other one is worth the same', '`equals` compares the parts'],
+        ['stamp', 'Nobody can change what is on it', 'the parts are final'],
+      ],
+      terms: [
+        ['Component', 'One part of a record, such as x and y of a point.'],
+        ['Compared by value', 'Equal if all the parts are equal.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-value', caption: 'Change one part of q. Are they still equal?' },
     { t: 'syntax', id: 'record', title: 'Write one line, get five things' },
+    {
+      t: 'recipe',
+      title: 'How to write one',
+      steps: [
+        ['Name the thing and its parts: `record Point(int x, int y) {}`.', 'That is the whole class.'],
+        ['Read a part with `p.x()`.', 'It is a method with the name of the part.'],
+        ['Want a changed one? Make a new one.', 'The old one stays right for all who hold it.'],
+        ['Add methods that work things out from the parts.', 'More fields are not allowed: the parts are all it is.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'as-key',
@@ -21,7 +48,42 @@ const records: Page = {
         why: 'equals and hashCode come with the record, so equal points are found.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two points, or three?',
+      goal: 'Put three points into a set, and see how many stay.',
+      lab: 'as-key',
+      rows: [
+        { do: 'The set takes the point (1, 2).', now: { seen: '{(1, 2)}' } },
+        { do: '(1, 2) again. Another object, but the same parts, so the set refuses it.', now: { seen: '{(1, 2)}' } },
+        { do: '(2, 1) has the same numbers in another order. The parts differ, so it goes in.', now: { seen: '{(1, 2), (2, 1)}' } },
+        { do: 'Print the size.', now: { seen: '{(1, 2), (2, 1)}' }, out: '2' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Two results from one method', '`record MinMax(int min, int max) {}` hands back both.'],
+        ['Keys of a map', 'A cell of a board, or a day with a room.'],
+        ['Messages', 'What one part of a program tells another.'],
+      ],
+      avoid: [
+        'Something that changes over time, such as an account. Write a class.',
+      ],
+    },
     { t: 'breakit', id: 'assign', title: 'Move the point', say: 'It should print Point[x=5, y=4].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `p.getX()`.', 'It does not compile.', '`p.x()`.'],
+        ['You give it an array as a part.', 'Two records with the same numbers are not equal: arrays are compared by `==`.', 'Take a List.'],
+      ],
+      points: [
+        'Name the parts, get the rest.',
+        'Equal parts, equal records.',
+        'It never changes. Make a new one.',
+      ],
+    },
     {
       t: 'make',
       id: 'money',
@@ -47,8 +109,35 @@ const compact: Page = {
   title: 'Check it at the door',
   summary: 'The compact constructor.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The guard at the door',
+      scene: 'At a concert, a guard checks each ticket at the door. Inside, nobody asks again: whoever is in has a good ticket.',
+      before: 'Without a check at the door, every method has to ask: is this age possible? Is from before to?',
+      trouble: 'The same check in ten places, and missing in the eleventh.',
+      idea: 'Check **once, at birth**. And copy what others could still change, so it stays right.',
+      like: [
+        ['shield', 'The guard', 'the compact constructor'],
+        ['cross', '“You can’t come in”', '`throw new IllegalArgumentException(…)`'],
+        ['copy', 'The guard keeps a copy', '`List.copyOf(tags)`'],
+      ],
+      terms: [
+        ['Compact constructor', 'The name without brackets. It runs before the parts are stored.'],
+        ['Defensive copy', 'A copy of your own, so that nobody can change it behind your back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-leak', caption: 'Now with List.copyOf. Where does the arrow lead?' },
     { t: 'syntax', id: 'compact', title: 'A constructor without a list' },
+    {
+      t: 'recipe',
+      title: 'What belongs into it',
+      steps: [
+        ['Refuse what can never be right.', 'An age below 0 is a mistake, so say it loudly and early.'],
+        ['Repair what is only untidy: `name = name.strip()`.', 'You change the parameter. Java stores it afterwards.'],
+        ['Copy lists: `tags = List.copyOf(tags)`.', 'The caller still holds the old list, and may change it.'],
+        ['Don’t write `this.name = …`.', 'It is done for you at the end, and would not compile.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'range',
@@ -61,7 +150,41 @@ const compact: Page = {
         why: 'In a compact constructor you change the parameters. The fields are set from them at the end.',
       },
     },
+    {
+      t: 'worked',
+      title: 'The wrong way round',
+      goal: 'Make a range from 9 to 2, and let the constructor put it right.',
+      lab: 'range',
+      rows: [
+        { do: '`new Range(9, 2)`: the compact constructor gets both numbers.', now: { from: '9', to: '2' } },
+        { do: '9 is above 2, so keep the 9 aside.', now: { from: '9', to: '2', t: '9' } },
+        { do: 'Swap the two parameters.', now: { from: '2', to: '9', t: '9' } },
+        { do: 'At its end, Java stores both parts. Print the record.', now: { from: '2', to: '9' }, out: 'Range[from=2, to=9]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Every record with a rule', 'A percentage from 0 to 100, a date range, an email with an @.'],
+        ['Records that hold a list', 'Without a copy, the record can change after all.'],
+      ],
+      avoid: [
+        'Work that may fail for reasons outside, such as asking a server. Do that before, and hand in the result.',
+      ],
+    },
     { t: 'breakit', id: 'shared-list', title: 'Two marks', say: 'The record was made with two marks. It should still print [4, 7].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You print a warning, and go on.', 'The wrong object exists, and does its harm later.', 'Throw.'],
+        ['You repair what you should refuse: age −5 becomes 0.', 'A typing mistake turns into a wrong fact.', 'Repair spaces. Refuse nonsense.'],
+      ],
+      points: [
+        'No brackets after the name.',
+        'Refuse, repair, copy: then Java stores.',
+        'Whoever holds the record can trust it.',
+      ],
+    },
     {
       t: 'make',
       id: 'fractions',
@@ -101,8 +224,35 @@ const enums: Page = {
   title: 'One of a few',
   summary: 'enum: a fixed set of objects.',
   blocks: [
+    {
+      t: 'start',
+      title: 'No purple light',
+      scene: 'A traffic light is red, yellow or green. Nobody has to plan for purple. If someone says “purple”, you know at once it’s a mistake.',
+      before: 'People used numbers or texts: 0, 1, 2 or "RED", "red", "Red".',
+      trouble: 'Then 7 is allowed as well, and so is “gren”. The compiler can’t see that it is nonsense.',
+      idea: 'Write down **all the values there are**. Then nothing else can ever be there.',
+      like: [
+        ['checklist', 'Red, yellow, green', 'the constants of the enum'],
+        ['tag', 'How long each one shines', 'a field with its own value'],
+        ['branch', 'What you do at each colour', 'a `switch`'],
+      ],
+      terms: [
+        ['Constant', 'One of the fixed values, such as `Size.S`.'],
+        ['Exhaustive', 'Every possible value has its case.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-light', caption: 'How often must you call next() to be back where you were?' },
     { t: 'syntax', id: 'enum', title: 'Names, and what they know' },
+    {
+      t: 'recipe',
+      title: 'How to use one',
+      steps: [
+        ['Write all values, in a sensible order.', 'Sorting and `values()` follow that order.'],
+        ['Give each its data: `SMALL(10)`.', 'The price stands beside the size, not in some other list.'],
+        ['Decide with `switch`, without `default`.', 'Add a value later, and the compiler shows you what is missing.'],
+        ['Read from text with `valueOf`, and expect wrong input.', 'It throws if the name doesn’t fit exactly.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sizes',
@@ -115,7 +265,41 @@ const enums: Page = {
         why: 'Enums compare by their ordinal: the order in which you wrote them.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Sorted by size, not by letter',
+      goal: 'Sort L, S and M, and see which order Java takes.',
+      lab: 'sizes',
+      rows: [
+        { do: 'The enum says S, M, L. So S is 0, M is 1 and L is 2.' },
+        { do: 'The list as it came.', now: { xs: '[L, S, M]' } },
+        { do: '`sort(null)` takes the natural order. For an enum, that is the order as written.', now: { xs: '[S, M, L]' } },
+        { do: 'By letter it would have been L, M, S.', now: { xs: '[S, M, L]' }, out: '[S, M, L]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The state of an order', 'NEW, PAID, SENT.'],
+        ['Days of the week', '`DayOfWeek` in Java is an enum, and `date.getDayOfWeek()` gives one.'],
+      ],
+      avoid: [
+        'Values that people add while the program runs, such as cities. Keep them in a list or a database.',
+      ],
+    },
     { t: 'breakit', id: 'value-of', title: 'Read a size', say: 'The user typed small. It should print SMALL.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You store `ordinal()` in a file.', 'Add a value in the middle, and the old files are wrong.', 'Store `name()`.'],
+        ['You compare with a text: `size.equals("S")`.', 'Always false: a Size is no String.', '`size == Size.S`. Here `==` is right.'],
+      ],
+      points: [
+        'All values are written down, and there are no others.',
+        'Each may carry data and methods.',
+        '`==` is fine: each exists only once.',
+      ],
+    },
     { t: 'arrange', id: 'days', title: 'Only the weekend', goal: 'Print the days that are weekend: SAT, then SUN.' },
     {
       t: 'make',
@@ -158,8 +342,36 @@ const families: Page = {
   title: 'A closed family',
   summary: 'sealed, records and switch.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Card, cash or voucher',
+      scene: 'A shop takes cards, cash and vouchers. The till has to handle all three. Now the shop adds a fourth way. Who remembers to teach the till?',
+      before: 'An interface is open to everyone. The compiler can’t know who implements it.',
+      trouble: 'So your switch needs a `default`, and a forgotten case goes in there without a sound.',
+      idea: '**Close the family.** The compiler knows all members, and shows you each switch that forgets one.',
+      like: [
+        ['people', 'All ways to pay', '`sealed … permits`'],
+        ['calculator', 'The till', 'the `switch`'],
+        ['bell', '“You forgot the voucher!”', 'the compiler’s error'],
+      ],
+      terms: [
+        ['sealed', 'Only the named types may belong to it.'],
+        ['permits', 'The list of these types.'],
+        ['Exhaustive', 'Every possible kind has its case.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-sealed', caption: 'Which list of kinds makes the switch complete?' },
     { t: 'syntax', id: 'sealed', title: 'A switch that takes things apart' },
+    {
+      t: 'recipe',
+      title: 'How to build a closed family',
+      steps: [
+        ['Write the interface: `sealed … permits Circle, Rect`.', 'Now the list is complete.'],
+        ['Make each member a record.', 'The switch can then take it apart at once.'],
+        ['Write a `switch` with one case for each.', 'Leave out `default`, or it swallows what you forget.'],
+        ['Put special cases first, with `when`.', 'The first case that fits wins.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'guard',
@@ -172,7 +384,40 @@ const families: Page = {
         why: 'The first case needs r > 10. So it goes on to the next one.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two circles and a square',
+      goal: 'Send three shapes through one switch.',
+      lab: 'guard',
+      rows: [
+        { do: 'Circle(10): a circle, but is r above 10? No. The next case takes it.', now: { s: 'Circle(10)' }, out: 'small' },
+        { do: 'Circle(11): a circle, and r is above 10.', now: { s: 'Circle(11)' }, out: 'big' },
+        { do: 'Square(3): no circle, so both circle cases are passed over.', now: { s: 'Square(3)' }, out: 'square' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Good or bad result', '`Success(value)` or `Failure(reason)`: the caller must handle both.'],
+        ['Formulas', 'A number, a sum or a product: each one a record.'],
+      ],
+      avoid: [
+        'A family that others should extend, such as plug-ins. Leave it open.',
+      ],
+    },
     { t: 'breakit', id: 'gap', title: 'The area of a line', say: 'A line has the area 0. It should print 9, then 0.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You put the case with `when` last.', 'It does not compile: the plain case above takes everything.', 'The special one first.'],
+        ['You add `default`, just to be safe.', 'The compiler no longer warns you about a new kind.', 'Leave it out.'],
+      ],
+      points: [
+        'Nobody else can join.',
+        'The compiler finds the forgotten case.',
+        'Sealed family, records, switch: they belong together.',
+      ],
+    },
     { t: 'arrange', id: 'payment', title: 'How was it paid?', goal: 'Say how it was paid. Print: card 1234.' },
     {
       t: 'make',

@@ -7,8 +7,37 @@ const array: Page = {
   title: 'ArrayList: side by side',
   summary: 'Fast to read, slow to squeeze in.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Friends on a bench',
+      scene: 'Three friends sit side by side on a bench. A fourth wants to sit at the very front, so all the others move over by one.',
+      before: 'An array has a fixed length. For one more item you made a longer one, and copied everything by hand.',
+      trouble: 'It is easy to forget one, or to write past the end.',
+      idea: 'An ArrayList keeps its items **side by side** in an array, and moves and copies for you.',
+      like: [
+        ['number', 'The seat number', 'the position, from 0'],
+        ['people', 'Everybody moves over', '`add(0, x)`'],
+        ['ruler', 'The bench has room for more', 'the capacity'],
+        ['people', 'Three are sitting', 'the size'],
+      ],
+      but: 'When the bench is full, Java takes a longer one, and all move there.',
+      terms: [
+        ['Position', 'The number of an item, counted from 0.'],
+        ['Size', 'How many items are in the list.'],
+        ['Capacity', 'How many would fit before it needs a longer array.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-shift', caption: 'Try position 0, then the last one.' },
     { t: 'syntax', id: 'by-position', title: 'Add, set, remove' },
+    {
+      t: 'recipe',
+      title: 'Which call, and what it costs',
+      steps: [
+        ['Add at the end: `add(x)`.', 'Nobody has to move, so it is quick.'],
+        ['Read or replace: `get(i)`, `set(i, x)`.', 'Position 500 is found at once, without counting.'],
+        ['Squeeze in or take out: `add(i, x)`, `remove(i)`.', 'All items after i move by one place, so near the front it costs most.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'two-inserts',
@@ -21,7 +50,41 @@ const array: Page = {
         why: 'After the 9, position 2 belongs to the 2. It makes room for the 8.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two friends squeeze in',
+      goal: 'Follow each move when 9 goes to position 0, and 8 to position 2.',
+      lab: 'two-inserts',
+      rows: [
+        { do: 'Three items at positions 0, 1 and 2.', now: { xs: '[1, 2, 3]' } },
+        { do: '`add(0, 9)`: all three move over, then 9 sits down in front.', now: { xs: '[9, 1, 2, 3]' } },
+        { do: '`add(2, 8)`: position 2 is now the 2. It and the 3 move over.', now: { xs: '[9, 1, 8, 2, 3]' } },
+        { do: 'Print the list. The second add counted in the new list, not in the old one.', now: { xs: '[9, 1, 8, 2, 3]' }, out: '[9, 1, 8, 2, 3]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Almost every list', 'Results of a search, lines of a file, items in a basket.'],
+        ['Jumping to a place', 'The API promises that `get` and `set` take the same time in a long list as in a short one.'],
+      ],
+      avoid: [
+        'Adding or removing at the front again and again. An ArrayDeque does that without moving anyone.',
+      ],
+    },
     { t: 'breakit', id: 'room-for-three', title: 'Room for three', say: 'It should print [tea].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You read `xs.get(xs.size())`.', 'An IndexOutOfBoundsException: the last position is one less.', '`xs.get(xs.size() - 1)`, or `xs.getLast()`.'],
+        ['You remove by position while counting up.', 'The next item moves into the gap, and is skipped.', 'Count down, or use `removeIf`.'],
+      ],
+      points: [
+        'Items lie side by side, so any position is found at once.',
+        'At the end it is cheap, at the front everyone moves.',
+        'Positions run from 0 to size − 1.',
+      ],
+    },
     { t: 'arrange', id: 'to-the-back', title: 'To the back', goal: 'Asha is first in the list. Move her to the end: [Ravi, Zoya, Asha].' },
     {
       t: 'make',
@@ -72,8 +135,37 @@ const linked: Page = {
   title: 'LinkedList: from node to node',
   summary: 'Fast at both ends, slow to find.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A treasure hunt',
+      scene: 'On a treasure hunt, each note tells you only where the next one is. To reach note 500, you have to follow all those before it.',
+      before: 'In a row of seats, one more person at the front makes everyone move.',
+      trouble: 'With a thousand items, that is a thousand moves for one newcomer.',
+      idea: 'A LinkedList lets each item **know its neighbours**. Joining is cheap. Finding a place is a walk.',
+      like: [
+        ['note', 'One note', 'a node: the item and two links'],
+        ['route', 'Where to go next', 'the link to the next node'],
+        ['flag', 'Start and finish are known', '`addFirst` and `addLast`'],
+      ],
+      but: 'These notes lead both ways, so Java starts from the nearer end.',
+      terms: [
+        ['Node', 'A small object that holds one item and the links to its neighbours.'],
+        ['Link', 'A reference from one node to another.'],
+        ['Iterator', 'A helper that walks along, and remembers where it is.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-walk', caption: 'Which position takes the longest?' },
     { t: 'syntax', id: 'ends', title: 'Both ends, and a cursor' },
+    {
+      t: 'recipe',
+      title: 'How to use one well',
+      steps: [
+        ['Work at the ends: `addFirst`, `removeLast`.', 'Both ends are known, so each is one step.'],
+        ['Walk it with for-each or an iterator.', 'The walk goes from link to link and never starts again.'],
+        ['Change it where the iterator stands.', 'You are there already, and only the neighbours’ links change.'],
+        ['Never write `get(i)` in a loop.', 'Each call begins a new walk from an end.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'steps',
@@ -86,7 +178,45 @@ const linked: Page = {
         why: 'On average 250 arrows for each of the 1000 calls. A for-each loop follows 999.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Counting the links',
+      goal: 'Visit 1000 items, once with get(i) and once in a single walk.',
+      lab: 'steps',
+      rows: [
+        { do: 'Nothing visited yet.', now: { i: '0', arrows: '0' } },
+        { do: '`get(0)` is at the start: no link to follow.', now: { i: '0', arrows: '0' } },
+        { do: '`get(1)` follows one link, `get(2)` two more.', now: { i: '2', arrows: '3' } },
+        { do: '`get(499)` follows 499. The way gets longer up to the middle.', now: { i: '499', arrows: '124750' } },
+        { do: 'After the middle, Java starts from the back, and the way gets shorter again.', now: { i: '999', arrows: '249500' } },
+        { do: 'That was the cost of `get(i)`.', now: { arrows: '249500' }, out: 'with get(i): 249500' },
+        { do: 'One walk only follows the links between 1000 items.', out: 'with for-each: 999' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Inside LinkedHashMap', 'Links from entry to entry keep the order in which the keys came.'],
+        ['One long walk with changes', 'A `ListIterator` adds and removes where it stands, without moving the rest.'],
+      ],
+      avoid: [
+        'Almost everywhere else: an ArrayList reads faster and takes less memory.',
+        'As a queue: the API itself calls ArrayDeque likely faster.',
+      ],
+    },
     { t: 'breakit', id: 'poll-list', title: 'Who is next?', say: 'It should print Asha.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You choose it because you add in the middle.', 'It is still slow: finding the middle is a walk.', 'Take an ArrayList, unless an iterator stands there already.'],
+        ['You walk it with `get(i)`.', 'Fine with ten items, very slow with a million.', 'Use for-each.'],
+      ],
+      points: [
+        'Each node knows only its neighbours.',
+        'Both ends are one step away, the middle is a walk.',
+        'In doubt, take an ArrayList.',
+      ],
+    },
     {
       t: 'make',
       id: 'after-stop',
@@ -126,8 +256,34 @@ const removing: Page = {
   title: 'Removing while you walk',
   summary: 'The loop notices, and stops.',
   blocks: [
+    {
+      t: 'start',
+      title: 'They leave while you count',
+      scene: 'You count the people in a queue, and somebody walks away in the middle of it. Is your count still right? You can’t be sure.',
+      before: 'Without a check, the walk just goes on after a removal.',
+      trouble: 'It skips someone, and nobody notices.',
+      idea: 'So the list **counts its changes**, and the walk compares. If someone else changed the list, it stops with an error.',
+      like: [
+        ['people', 'The queue of people', 'the list'],
+        ['hand', 'You, counting along', 'the iterator'],
+        ['loud', '“Stop, something changed!”', 'ConcurrentModificationException'],
+      ],
+      terms: [
+        ['Iterator', 'The helper that walks through a list. For-each uses one, unseen.'],
+        ['Exception', 'An error that stops the program, unless you catch it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-mod', caption: 'Now try 1 4 5. The mistake is the same, and nothing warns you.' },
     { t: 'syntax', id: 'remove-if', title: 'Two ways that work' },
+    {
+      t: 'recipe',
+      title: 'How to remove safely',
+      steps: [
+        ['Say which items go: `xs.removeIf(x -> x < 0)`.', 'The list does the walk itself, so nothing gets out of step.'],
+        ['Need more than a test? Take the iterator, and call `it.remove()`.', 'It removes, and knows about it.'],
+        ['Never call `xs.remove` inside a for-each over xs.', 'The hidden iterator does not hear of it.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'lucky',
@@ -140,7 +296,41 @@ const removing: Page = {
         why: 'The size is 2 now, and two items were seen, so the loop ends. The 3 is never looked at.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Why no error came',
+      goal: 'Remove 2 while walking over 1, 2, 3, and watch what is missed.',
+      lab: 'lucky',
+      rows: [
+        { do: 'The walk starts at position 0 and reads 1.', now: { x: '1', xs: '[1, 2, 3]' } },
+        { do: 'It reads 2. That is the one to remove.', now: { x: '2', xs: '[1, 3]' } },
+        { do: 'The walk has seen two items, and the list now has two. So it thinks it is done.', now: { x: '2', xs: '[1, 3]' } },
+        { do: '3 was never looked at, and no error came. That is luck, and a trap.', now: { xs: '[1, 3]' }, out: '1 2 [1, 3]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Old entries', 'Remove every session that ran out: one `removeIf` with one test.'],
+        ['Maps too', '`map.values().removeIf(…)` takes out the whole pairs.'],
+      ],
+      avoid: [
+        'You also need the old list. Then build a new one from the items that stay.',
+      ],
+    },
     { t: 'breakit', id: 'in-loop', title: 'Only words with four letters or more', say: 'It should print [milk, rice].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You see no error, so you think it is right.', 'Removing the last but one item ends the walk early.', 'Use `removeIf`, and test with several matches.'],
+        ['You call `it.remove()` before `it.next()`.', 'An IllegalStateException: there is no current item yet.', 'First `next()`, then `remove()`.'],
+      ],
+      points: [
+        'Never change a list behind the back of its walk.',
+        '`removeIf` for a test, `it.remove()` for the rest.',
+        'No error does not mean that it worked.',
+      ],
+    },
     {
       t: 'make',
       id: 'no-minus',
@@ -183,8 +373,35 @@ const sub: Page = {
   title: 'A window: subList',
   summary: 'Part of a list, without a copy.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A frame on a row of photos',
+      scene: 'Five photos lie in a row. You lay a cardboard frame over three of them. The frame holds no photos of its own: it only shows some.',
+      before: 'Without it, you copy the part you need, change it, and copy it back.',
+      trouble: 'Two loops for one small part, and each can be off by one.',
+      idea: '`subList` gives you a **window** onto the same list. What you do in the window happens in the list.',
+      like: [
+        ['square', 'The frame', 'the object that `subList` returns'],
+        ['pages', 'The photos below it', 'the items of `xs`'],
+        ['ruler', 'Where the frame starts and ends', '`from` and `to`'],
+      ],
+      terms: [
+        ['from', 'The first position in the window.'],
+        ['to', 'The first position after it. It is not included.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-sub', caption: 'One line clears a whole range.' },
     { t: 'syntax', id: 'sub', title: 'From here, up to there' },
+    {
+      t: 'recipe',
+      title: 'How to cut a window',
+      steps: [
+        ['Give the first position you want.', 'It is included.'],
+        ['Give the first one you don’t want.', 'So the length is simply `to - from`.'],
+        ['Use it at once: sort it, clear it, walk it.', 'After the list itself grows or shrinks, the window is no longer valid.'],
+        ['To keep the part, copy it: `new ArrayList<>(window)`.', 'The copy has its own items.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'sort-part',
@@ -197,7 +414,41 @@ const sub: Page = {
         why: 'Positions 1, 2 and 3 are sorted in place. The 5 and the 1 are outside.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Sort only the middle',
+      goal: 'Leave the first and last item where they are, and sort the three between.',
+      lab: 'sort-part',
+      rows: [
+        { do: 'Five items, from large to small.', now: { xs: '[5, 4, 3, 2, 1]' } },
+        { do: '`subList(1, 4)` shows positions 1, 2 and 3.', now: { xs: '[5, 4, 3, 2, 1]', window: '[4, 3, 2]' } },
+        { do: 'Sort the window. The items change places in the list itself.', now: { xs: '[5, 2, 3, 4, 1]', window: '[2, 3, 4]' } },
+        { do: 'Print the whole list. 5 and 1 never moved.', now: { xs: '[5, 2, 3, 4, 1]' }, out: '[5, 2, 3, 4, 1]' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Page 2 of the results', 'Ten to a page: `subList(10, 20)`, with the end cut to the size.'],
+        ['Removing a stretch', '`xs.subList(a, b).clear()`, the way the API itself shows.'],
+      ],
+      avoid: [
+        'Keeping a small part for long: the window holds on to the whole list. Copy it.',
+      ],
+    },
     { t: 'breakit', id: 'old-window', title: 'The first two', say: 'It should print [1, 2].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You give the last position as `to`.', 'The last item is missing.', '`to` is one past the last.'],
+        ['You ask for `subList(10, 20)` of 14 items.', 'An IndexOutOfBoundsException.', '`Math.min(20, xs.size())` as the end.'],
+      ],
+      points: [
+        'A window, not a copy.',
+        '`from` is in, `to` is out.',
+        'Use it at once, or copy it.',
+      ],
+    },
     { t: 'arrange', id: 'drop-two', title: 'Without the first two', goal: 'Throw away the first two items, then print what is left: [30, 40].' },
     {
       t: 'make',

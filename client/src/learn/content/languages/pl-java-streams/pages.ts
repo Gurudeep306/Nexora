@@ -7,8 +7,35 @@ const collect: Page = {
   title: 'Into groups',
   summary: 'collect ends a stream in a map.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One bag for each town',
+      scene: 'At a post office, letters are sorted into bags, one for each town. Nobody plans the bags. A town’s first letter opens its bag.',
+      before: 'With a loop, you make the map, look for the group, make its list, and add.',
+      trouble: 'Four lines of housekeeping around one idea, and the idea is hard to see.',
+      idea: 'Say only **what is written on the bag**. The bags are opened, filled and handed to you.',
+      like: [
+        ['mail', 'The letters, one after another', 'the stream'],
+        ['tag', 'The town on the letter', 'the function in `groupingBy`'],
+        ['bag', 'The bag of one town', 'one key, with its list'],
+      ],
+      terms: [
+        ['Stream', 'Items passing by one after another. It stores nothing.'],
+        ['Collector', 'What gathers them at the end: a list, one text, or groups.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-group', caption: 'Which words make a group with only one in it?' },
     { t: 'syntax', id: 'collectors', title: 'Four ways to end' },
+    {
+      t: 'recipe',
+      title: 'How to group',
+      steps: [
+        ['Start the stream: `words.stream()`.', 'The list stays as it is. The stream only reads it.'],
+        ['Say the label: `groupingBy(String::length)`.', 'It is asked once per item, and the answer is the key.'],
+        ['Say what to do with each group, such as `counting()`.', 'Without it, each group is a list.'],
+        ['Order matters? Add `TreeMap::new` in the middle.', 'Otherwise, you get the order of a HashMap.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'counting',
@@ -21,7 +48,42 @@ const collect: Page = {
         why: 'The second collector says what to do with each group. Here: count it.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Three words, two bags',
+      goal: 'Count the words of each length.',
+      lab: 'counting',
+      rows: [
+        { do: 'fig passes by. Its label is 3: a new group.', now: { groups: '{3=1}' } },
+        { do: 'egg has the label 3 too. The group counts one more.', now: { groups: '{3=2}' } },
+        { do: 'plum has the label 4: another group.', now: { groups: '{3=2, 4=1}' } },
+        { do: 'The stream has ended, and collect hands out the map.', now: { groups: '{3=2, 4=1}' }, out: '{3=2, 4=1}' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Reports', 'Sales per month, marks per class, visits per page.'],
+        ['One line of text', '`Collectors.joining(", ")` puts the commas in between, and none at the end.'],
+      ],
+      avoid: [
+        'One plain total: `mapToInt(…).sum()` is enough.',
+        'You change something outside while it runs. Then write a loop.',
+      ],
+    },
     { t: 'breakit', id: 'same-key', title: 'The length of each word', say: 'It should print {tea=3, egg=3}.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You expect an empty group for a length nobody has.', 'The key is missing, and `get` gives null.', 'Ask with `getOrDefault`.'],
+        ['You add to the list from `toList()`.', 'An UnsupportedOperationException.', 'Copy it: `new ArrayList<>(xs)`.'],
+      ],
+      points: [
+        'Label in, map out.',
+        'The second collector says what happens in each group.',
+        'Nothing is changed in the old list.',
+      ],
+    },
     { t: 'arrange', id: 'join', title: 'One line of names', goal: 'Drop the short names, and join the others: Meera, Priya.' },
     {
       t: 'make',
@@ -63,8 +125,35 @@ const one: Page = {
   title: 'One at a time',
   summary: 'What runs when, and only once.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One orange at a time',
+      scene: 'A juice stall doesn’t press the whole sack in the morning. A customer comes, and one orange is pressed. No customer, no work.',
+      before: 'Three loops, one after another: first filter all, then change all, then take the first.',
+      trouble: 'A thousand items are worked on, for the sake of one.',
+      idea: 'The **end** of the chain asks for an item. Only then does one walk through all the steps.',
+      like: [
+        ['person', 'The customer', 'the end: `findFirst`, `toList`, `sum`'],
+        ['steps', 'Wash, cut, press', '`filter`, `map`'],
+        ['bag', 'The sack', 'the source: a list, or `iterate`'],
+      ],
+      terms: [
+        ['Lazy', 'Nothing is done before somebody asks for it.'],
+        ['End of a stream', 'The call that asks for the items, and gives a result.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-one', caption: 'Now set sorted to yes. Who is printed first, and when?' },
     { t: 'syntax', id: 'infinite', title: 'Streams without an end' },
+    {
+      t: 'recipe',
+      title: 'How to read a chain',
+      steps: [
+        ['Look at the end first.', 'It decides how many items are needed at all.'],
+        ['Follow one item through all the steps.', 'Items walk through one by one, not step by step.'],
+        ['For an endless source, add `limit` or `takeWhile`.', 'Otherwise the end never comes.'],
+        ['Need the items twice? Make a second stream.', 'A stream runs only once.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'peek',
@@ -77,7 +166,42 @@ const one: Page = {
         why: '3 is the first above 2. findFirst takes it, and nobody asks for 4 and 5.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Who was looked at?',
+      goal: 'Find the first number above 2, and watch each item walk by.',
+      lab: 'peek',
+      rows: [
+        { do: 'findFirst asks for an item. 1 comes, and is not above 2.', now: { x: '1' }, out: 'saw 1' },
+        { do: 'It asks again. 2 comes, and fails too.', now: { x: '2' }, out: 'saw 2' },
+        { do: '3 comes, and passes the filter.', now: { x: '3' }, out: 'saw 3' },
+        { do: 'findFirst has what it wants. 4 and 5 were never touched.', now: { first: '3' }, out: 'first: 3' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Large files', '`Files.lines` reads line by line, as far as you ask. The whole file never sits in memory.'],
+        ['Search', '`anyMatch` stops at the first hit.'],
+      ],
+      avoid: [
+        'Steps that change things outside. What nobody asks for never runs.',
+        '`sorted` in the middle: it has to wait for all items.',
+      ],
+    },
     { t: 'breakit', id: 'twice', title: 'Count, then print', say: 'It should print 2, then [7, 9].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write only `stream().map(…)`, without an end.', 'Nothing happens at all, and no error comes.', 'Add an end, such as `toList()`.'],
+        ['You write `filter` for an endless stream of growing numbers.', 'It searches on for ever.', '`takeWhile` stops at the first that fails.'],
+      ],
+      points: [
+        'The end asks, then an item walks.',
+        'One item goes through all steps before the next one starts.',
+        'A stream runs once.',
+      ],
+    },
     { t: 'arrange', id: 'doubling', title: 'Powers of two', goal: 'Print the first five powers of two above 10: [16, 32, 64, 128, 256].' },
     {
       t: 'make',
@@ -118,8 +242,35 @@ const flatten: Page = {
   title: 'Lists inside lists',
   summary: 'flatMap opens them all.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Empty all the bags',
+      scene: 'Three friends come from the market, each with a bag. You want to know what there is to cook with. So you empty all bags onto one table.',
+      before: 'With loops: one loop over the bags, a second one inside over the things, and a list to add to.',
+      trouble: 'With `map` alone, you get a list of bags, not a list of things.',
+      idea: 'Each item becomes **many**, and all of them stand in **one row**.',
+      like: [
+        ['bag', 'One shopping bag', 'one item that holds a list'],
+        ['cart', 'Emptying it', 'the function that gives a stream'],
+        ['table', 'The table', 'the one stream that comes out'],
+      ],
+      terms: [
+        ['Nested', 'A list inside a list.'],
+        ['Flat', 'No lists inside, only the items.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-flat', caption: 'Leave one order empty: tea / / milk.' },
     { t: 'syntax', id: 'flat', title: 'One to many' },
+    {
+      t: 'recipe',
+      title: 'map or flatMap?',
+      steps: [
+        ['Ask: what does one item become?', 'One thing, or several?'],
+        ['One thing: `map`.', 'As many come out as went in.'],
+        ['Several: `flatMap`, and give a stream for each.', 'Java joins the streams into one, in order.'],
+        ['Double ones on the table? Add `distinct()`.', 'It lets each one through only once.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'map-or-flat',
@@ -132,7 +283,43 @@ const flatten: Page = {
         why: 'map gives two arrays. flatMap empties both into the stream: four words.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Lines, or words?',
+      goal: 'Count what comes out of map, and what comes out of flatMap.',
+      lab: 'map-or-flat',
+      rows: [
+        { do: 'Two lines go in.', now: { lines: '[to be, or not]' } },
+        { do: 'map: each line becomes one array. Two arrays come out.', now: { a: '2' } },
+        { do: 'flatMap: “to be” becomes the words to and be, on the table.', now: { table: 'to, be' } },
+        { do: '“or not” adds or and not. Four words in one row.', now: { table: 'to, be, or, not', b: '4' } },
+        { do: 'Print both counts.', now: { a: '2', b: '4' }, out: '2 4' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Words of a text', 'Each line becomes its words.'],
+        ['Orders of a shop', 'All items of all orders, to count what sells best.'],
+        ['Nothing or one', 'A function that gives an empty stream makes its item disappear.'],
+      ],
+      avoid: [
+        'One to one: that is `map`.',
+      ],
+    },
     { t: 'breakit', id: 'chars', title: 'Letter by letter', say: 'It should print [a, b, c].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `flatMap(l -> l.split(" "))`.', 'It does not compile: an array is no stream.', '`Arrays.stream(l.split(" "))`.'],
+        ['You need to know which bag a thing came from.', 'After flatMap, that is lost.', 'Join both inside, before they leave the bag.'],
+      ],
+      points: [
+        'map: one becomes one.',
+        'flatMap: one becomes none, one or many.',
+        'The function must give a stream.',
+      ],
+    },
     {
       t: 'make',
       id: 'vocabulary',
@@ -158,8 +345,35 @@ const optional: Page = {
   title: 'Maybe nothing: Optional',
   summary: 'A result that says: I may be empty.',
   blocks: [
+    {
+      t: 'start',
+      title: 'This parcel may be empty',
+      scene: 'You ask a friend for the number of a plumber. Perhaps there is none. A note that says “maybe nothing in here” makes you look first.',
+      before: 'A method that found nothing gave back null. Its type did not say so.',
+      trouble: 'Whoever forgot to check got a NullPointerException, often far away. Tony Hoare, who invented null, calls it his billion-dollar mistake.',
+      idea: 'Put the answer into a **box that may be empty**. The type itself now tells you to look.',
+      like: [
+        ['parcel', 'The box, full or empty', '`Optional<User>`'],
+        ['question', 'And if it is empty?', '`orElse("nobody")`'],
+        ['wrench', 'Work on what is inside', '`map(User::name)`'],
+      ],
+      terms: [
+        ['null', 'A reference that leads to no object.'],
+        ['Optional', 'A box with one value, or with none. It is never null itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-maybe', caption: 'Ask for more than 100. Follow the empty box.' },
     { t: 'syntax', id: 'opt', title: 'Open the box safely' },
+    {
+      t: 'recipe',
+      title: 'How to open the box',
+      steps: [
+        ['Work on it while it is closed: `box.map(User::name)`.', 'If it is empty, nothing happens, and it stays empty.'],
+        ['Open it with a spare: `orElse("nobody")`.', 'Then you always hold a value.'],
+        ['The spare takes work to make? `orElseGet(() -> …)`.', 'It is made only if it is needed.'],
+        ['Must it be there? `orElseThrow()`.', 'Then an empty box stops the program right here.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'eager',
@@ -172,7 +386,42 @@ const optional: Page = {
         why: 'guest() is an argument, so it always runs. `orElseGet(() -> guest())` runs only for an empty box.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Who made a guest?',
+      goal: 'Open a full box twice, and see when the spare is made.',
+      lab: 'eager',
+      rows: [
+        { do: 'The box holds Asha.', now: { user: 'Asha' } },
+        { do: '`orElse(guest())`: Java works out the argument first, needed or not.', now: { user: 'Asha' }, out: 'making a guest' },
+        { do: 'The box is full, so the guest is thrown away.', now: { user: 'Asha' }, out: 'Asha' },
+        { do: '`orElseGet` gets only the recipe. The box is full, so nobody runs it.', now: { user: 'Asha' }, out: 'Asha' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Results of a search', '`findFirst`, `max` and `min` of a stream all give an Optional: there may be none.'],
+        ['Your own look-ups', '`findUser(id)` tells every caller that the user may be missing.'],
+      ],
+      avoid: [
+        'Lists: an empty list already says “nothing”.',
+        'Fields and parameters. It was made for results.',
+      ],
+    },
     { t: 'breakit', id: 'get', title: 'Who has more than 90?', say: 'Nobody has, so it should print nobody.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You write `Optional.of(x)`, and x is null.', 'A NullPointerException.', '`Optional.ofNullable(x)`.'],
+        ['You write `if (box.isPresent()) … box.get()`.', 'It works, but it is the old null check in new clothes.', '`map` and `orElse`, or `ifPresent`.'],
+      ],
+      points: [
+        'The type says: there may be nothing.',
+        '`orElse` always makes the spare, `orElseGet` only if needed.',
+        'For results, not for fields.',
+      ],
+    },
     {
       t: 'make',
       id: 'first-with',

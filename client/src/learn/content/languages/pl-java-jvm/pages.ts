@@ -7,8 +7,36 @@ const bytecode: Page = {
   title: 'What javac makes',
   summary: 'Bytecode, and a stack.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Written once, played anywhere',
+      scene: 'A song is written down as notes, once. Any piano in the world can play it. Nobody writes new notes for each piano.',
+      before: 'A program was compiled for one kind of machine.',
+      trouble: 'For Windows, for a Mac and for a phone, it had to be built and tested again each time.',
+      idea: 'Compile for a machine that **every computer can imitate**. That machine is the JVM, and its language is bytecode.',
+      like: [
+        ['page', 'The sheet of notes', '`Main.class`, the bytecode'],
+        ['pencil', 'Whoever wrote it down', '`javac`'],
+        ['keyboard', 'The piano', 'the JVM on your computer'],
+      ],
+      terms: [
+        ['Bytecode', 'Small, simple commands for the JVM, one byte each, plus their data.'],
+        ['JVM', 'The Java Virtual Machine: a program that plays a computer.'],
+        ['Stack', 'A small pile of values. Commands take from the top, and put back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-bytecode', caption: 'How high does the stack get? Would other numbers change that?' },
     { t: 'syntax', id: 'tools', title: 'Look inside' },
+    {
+      t: 'recipe',
+      title: 'How to read bytecode',
+      steps: [
+        ['Compile: `javac Main.java`.', 'You get a class file.'],
+        ['Look inside: `javap -c Main`.', 'It lists the commands, method by method.'],
+        ['Keep a pile of values in mind.', 'load puts one on, a calculation takes two off and puts one back.'],
+        ['Read line by line.', 'Each command does one very small thing.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'magic',
@@ -21,7 +49,36 @@ const bytecode: Page = {
         why: 'Every class file begins like this, so the JVM knows what it has. The authors liked cafés.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Two other numbers',
+      goal: 'Work out the same sum with 6 and 7, on the pile.',
+      algo: 'pl-java-jv-bytecode',
+      input: { a: '6', b: '7' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['One file for all systems', 'The same `.jar` runs on Windows, Mac and Linux.'],
+        ['Other languages too', 'Kotlin and Scala also compile to bytecode, and can use Java’s classes.'],
+      ],
+      avoid: [
+        'You don’t write it by hand. Reading it helps when you want to know what the compiler made of your line.',
+      ],
+    },
     { t: 'breakit', id: 'init-order', title: 'Room for five', say: 'It should print 5.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You type `java Main.class`.', 'An error: it looks for something else.', 'The name only: `java Main`.'],
+        ['You run a new class file on an old Java.', 'An UnsupportedClassVersionError.', 'Compile with `--release 17`, or install the newer Java.'],
+      ],
+      points: [
+        'javac writes bytecode, the JVM runs it.',
+        'It calculates on a small pile.',
+        'The class file starts with CAFEBABE.',
+      ],
+    },
     { t: 'arrange', id: 'by-hand', title: '10 − 2 · 3 on a stack', goal: 'Do what the bytecode does. Print 4.' },
     {
       t: 'make',
@@ -48,8 +105,37 @@ const jit: Page = {
   title: 'Fast after a while',
   summary: 'The JIT compiler.',
   blocks: [
+    {
+      t: 'start',
+      title: 'By heart after a while',
+      scene: 'The first time, a cook reads every line of the recipe. After the twentieth time, nobody needs the book, and it goes much faster.',
+      before: 'The first Java machines read each command anew, every time.',
+      trouble: 'A loop that ran a million times was read a million times.',
+      idea: 'The JVM **watches what runs often**, and turns just that into the language of your processor.',
+      like: [
+        ['book', 'Reading the recipe', 'interpreting bytecode'],
+        ['repeat', 'Cooked again and again', 'a hot method'],
+        ['rocket', 'By heart', 'machine code'],
+      ],
+      terms: [
+        ['Interpret', 'To read a command, do it, and read the next.'],
+        ['Machine code', 'What the processor itself understands.'],
+        ['JIT', 'Just in time: compiled while the program runs.'],
+        ['Hot', 'Run so often that compiling pays off.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-hot', caption: 'Call log three times as well. What happens on its fourth call?' },
     { t: 'syntax', id: 'measure', title: 'Measure it the right way' },
+    {
+      t: 'recipe',
+      title: 'How to measure fairly',
+      steps: [
+        ['Let the work run many times first.', 'Otherwise you measure the learning, not the work.'],
+        ['Take the time before and after: `System.nanoTime()`.', 'It is made for differences.'],
+        ['Use the result, for example print it.', 'The JIT may leave out work that nobody needs.'],
+        ['Measure several times, or use the tool JMH.', 'One single number says little.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'folded',
@@ -62,7 +148,36 @@ const jit: Page = {
         why: 'Both parts are fixed, so the class file simply says "java". javac does little more than this. The rest is up to the JIT.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another program runs',
+      goal: 'log is called more often this time. Which one gets hot?',
+      algo: 'pl-java-jv-hot',
+      input: { s: 'log tax log log log' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Servers', 'They run for days, so the first slow seconds don’t matter.'],
+        ['Clean code', 'Small methods cost nothing: the JIT puts them into their callers.'],
+      ],
+      avoid: [
+        'Programs that end at once. They are over before anything gets hot.',
+      ],
+    },
     { t: 'breakit', id: 'year', title: 'One year in milliseconds', say: 'It should print 31536000000.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You time a method once, and call it slow.', 'You timed the reading of the recipe.', 'Warm it up first.'],
+        ['You make code ugly to help the compiler.', 'It is often no faster, and always harder to read.', 'Measure first, then change one thing.'],
+      ],
+      points: [
+        'Read first, compiled when hot.',
+        'The first runs are slow, the later ones fast.',
+        'Never judge by the first second.',
+      ],
+    },
     { t: 'arrange', id: 'count-hot', title: 'Which one is hot?', goal: 'Count the calls. Say once when a method reaches 3. Print: compile tax.' },
     {
       t: 'make',
@@ -105,8 +220,36 @@ const garbage: Page = {
   title: 'The garbage collector',
   summary: 'Mark what is alive.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who can still reach it?',
+      scene: 'You clear out a room. From the door you follow every string that is tied to something. What hangs on no string can go.',
+      before: 'In C, you give each piece of memory back yourself, by hand.',
+      trouble: 'Too early, and someone still uses it. Forgotten, and the memory fills up.',
+      idea: 'Don’t look for rubbish. **Mark all that can still be reached**, and clear away the rest.',
+      like: [
+        ['door', 'The door', 'the roots: variables of open calls, static fields'],
+        ['link', 'The strings', 'references'],
+        ['bin', 'What hangs on none', 'garbage, cleared by the JVM'],
+      ],
+      terms: [
+        ['Heap', 'The part of memory where all objects live.'],
+        ['Root', 'A place where the search starts.'],
+        ['Reachable', 'A chain of references leads to it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-mark', caption: 'Add C>D. What does that save?' },
     { t: 'syntax', id: 'roots', title: 'What keeps an object alive' },
+    {
+      t: 'recipe',
+      title: 'How to tell what is garbage',
+      steps: [
+        ['Start at the variables of the calls that are open.', 'And at all static fields.'],
+        ['Follow each reference, and mark what you reach.', 'Each object only once, so circles are no trouble.'],
+        ['What has no mark is garbage.', 'No line of your program can get to it any more.'],
+        ['To let something go, remove the last way to it.', 'You never delete an object yourself.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'still-there',
@@ -119,7 +262,42 @@ const garbage: Page = {
         why: 'Setting null frees nothing. An object goes when the last way to it is gone, and then some time later.',
       },
     },
+    {
+      t: 'worked',
+      title: 'One way is enough',
+      goal: 'Let go of one of two references, and see if the object stays.',
+      lab: 'still-there',
+      rows: [
+        { do: 'An array with a 7. a leads to it.', now: { a: '→ {7}' } },
+        { do: 'b leads to the same array.', now: { a: '→ {7}', b: '→ {7}' } },
+        { do: 'a lets go. b still leads there.', now: { a: 'null', b: '→ {7}' } },
+        { do: '`System.gc()` only suggests a clean-up. And the array can be reached.', now: { a: 'null', b: '→ {7}' } },
+        { do: 'So it is still there.', now: { a: 'null', b: '→ {7}' }, out: '7' },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['All the time, by itself', 'Java, Python, Go and JavaScript all clear up for you.'],
+        ['An old idea', 'John McCarthy’s team chose it for the language Lisp, whose building began in 1958.'],
+      ],
+      avoid: [
+        'Files and connections: they are no memory. Close them yourself.',
+      ],
+    },
     { t: 'breakit', id: 'leak', title: 'Remember the last two', say: 'It should print [c, d].' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You keep everything in a static list, “for later”.', 'It can always be reached, so memory fills up slowly.', 'Take out what you no longer need.'],
+        ['You call `System.gc()` to make the program faster.', 'It is only a hint, and may even cost time.', 'Leave it to the JVM.'],
+      ],
+      points: [
+        'Reachable: alive. Not reachable: garbage.',
+        'Two objects that hold only each other are garbage too.',
+        'You let go. Java clears up.',
+      ],
+    },
     {
       t: 'make',
       id: 'collector',
@@ -147,8 +325,35 @@ const generations: Page = {
   title: 'Young and old objects',
   summary: 'Why new is cheap.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The tray and the cupboard',
+      scene: 'The paper tray on your desk is emptied every evening. The cupboard is cleared once a year. What survives a few evenings goes into the cupboard.',
+      before: 'If each clean-up looks at everything, it takes longer the more you keep.',
+      trouble: 'And most of what it looks at was there last time, and will be there next time.',
+      idea: 'Most objects are needed for **a moment only**. So clean the place for new ones often, the rest rarely.',
+      like: [
+        ['inbox', 'The tray', 'the young part of the heap'],
+        ['archive', 'The cupboard', 'the old part'],
+        ['calendar', 'It survived a few evenings', 'moved to the old part'],
+      ],
+      terms: [
+        ['Young generation', 'Where new objects start. It is cleaned often and quickly.'],
+        ['Old generation', 'Where objects go that have survived several times.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-ages', caption: 'Make all of them small letters. What must be moved then?' },
     { t: 'syntax', id: 'options', title: 'Set it up from outside' },
+    {
+      t: 'recipe',
+      title: 'What this means for your code',
+      steps: [
+        ['Make small objects freely.', 'If they die young, clearing them costs almost nothing.'],
+        ['Keep long only what you need long.', 'What grows old has to be cleaned the slow way.'],
+        ['Program short of memory? Look at `-Xlog:gc` first.', 'It shows how often it cleans, and how much is left.'],
+        ['Then change the size with `-Xmx`.', 'More room means fewer clean-ups.'],
+      ],
+    },
     {
       t: 'lab',
       id: 'four-gb',
@@ -161,7 +366,36 @@ const generations: Page = {
         why: 'Each array is garbage right after its round. The young part is cleared again and again.',
       },
     },
+    {
+      t: 'worked',
+      title: 'Another morning',
+      goal: 'Capital letters live long. Which ones reach the cupboard?',
+      algo: 'pl-java-jv-ages',
+      input: { s: 'A b c D e f g' },
+    },
+    {
+      t: 'use',
+      good: [
+        ['A web server', 'All objects of one request die when the answer is sent.'],
+        ['Streams and records', 'Many small objects for a moment: just what this is made for.'],
+      ],
+      avoid: [
+        'Keeping objects in a pool, only to spare the collector. That makes them old, and is seldom worth it.',
+      ],
+    },
     { t: 'breakit', id: 'reuse', title: 'Saving on new', say: 'Someone wanted to spare the collector. It should print 0 1 2.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['You reuse one array for all rows of a list.', 'All rows show the last values.', 'A new one for each row.'],
+        ['An OutOfMemoryError, and you only raise `-Xmx`.', 'If something is never let go, it just takes longer to fill.', 'Look for what keeps growing.'],
+      ],
+      points: [
+        'Most objects die young.',
+        'Young: often and quickly. Old: rarely.',
+        'Short-lived objects are cheap.',
+      ],
+    },
     {
       t: 'make',
       id: 'young-old',
