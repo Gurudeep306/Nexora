@@ -72,7 +72,7 @@ takes back its own old number has heard an echo.
 
 ## Bad news travels slowly
 
-**Picture it:** two people hold a rope with a price tag for something that is sold out. Each says “I can get it from the other, for one rupee more”. The price goes up and up, and there is nothing to buy.
+**Picture it:** a book is sold out in two shops. Each one says “I can get it from the other shop, for one rupee more”. They ask each other again and again. The price goes up and up, and there is no book.
 
 - After a break, A and B point at each other.
 - In every round each one adds its link to the number of the other.

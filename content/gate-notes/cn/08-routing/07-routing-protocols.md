@@ -86,10 +86,10 @@ Each habit follows from the method:
 | | RIP | OSPF | BGP |
 |---|---|---|---|
 | Method | distance vector | link state | path vector |
-| Computes with | Bellman-Ford | Dijkstra | policy, then short paths |
-| Cost | hops, at most 15 | set by the operator | not one number |
+| Computes with | Bellman-Ford | Dijkstra | policy first |
+| Cost | hops, at most 15 | set by the owner | no number |
 | Carried by | **UDP**, port 520 | **IP** directly, protocol 89 | **TCP**, port 179 |
-| Place | inside an AS | inside an AS, with areas | between ASes |
+| Place | inside an AS | inside, in areas | between ASes |
 | Sends | its table every 30 s | changes, by flooding | changes only |
 
 :::machine{#fig-inside spec="cn-08-inside" depth="quick"}
