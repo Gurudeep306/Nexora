@@ -2321,6 +2321,7 @@
       "verification": "diag(5,5) has Σ A² = 50, rank 2, and largest |λ| = 5."
     },
     "cse-2017-1-cs-32": {
+      "shortcut": "For `1011` the powers from $x^3$ on leave `011, 110, 111, 101, 001, 010, 100`. The 1s of `01011011` are $x^3, x^4, x^6, x^7, x^9$. XOR: `101`.\n\n- **Works when:** the generator is short. The list repeats after 7 powers.\n- **Fails when:** you forget the three zeros. The last bit of the message is $x^3$ and not $x^0$.",
       "approach": "Generator x³+x+1 = 1011 has degree 3: append three 0s to the message, divide modulo 2, and append the 3-bit remainder.",
       "concepts": [
         "CRC",

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "framing/links",
+  "title": "HDLC and PPP, field over field",
+  "data": {}
+}

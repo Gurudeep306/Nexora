@@ -1,0 +1,152 @@
+[
+  {
+    "id": "characters-per-second",
+    "name": "Characters per second on an asynchronous line",
+    "tex": "\\frac{R}{\\text{start} + \\text{data} + \\text{parity} + \\text{stop}}",
+    "when": "every character has its own start and stop bits, and one signal carries one bit",
+    "wrong": "R / 8: forgets start, parity and stop bits",
+    "lesson": "bits-on-the-wire",
+    "derive": "fig-serial",
+    "example": "ex-characters"
+  },
+  {
+    "id": "clock-tolerance",
+    "name": "Largest clock error of an asynchronous receiver",
+    "tex": "e < \\frac{0.5}{N - 0.5}",
+    "when": "the clock is set once, at the start edge, and N counts all bits of the character",
+    "wrong": "0.5 / 8: forgets that start and stop bits are sampled too",
+    "lesson": "bits-on-the-wire",
+    "derive": "fig-clock",
+    "example": "ex-drift"
+  },
+  {
+    "id": "manchester-baud",
+    "name": "Baud of a code with an edge in every bit",
+    "tex": "\\text{baud} = 2 \\times \\text{bit rate}",
+    "when": "Manchester, differential Manchester and RZ",
+    "wrong": "baud = bit rate: true only for NRZ, NRZ-I and AMI",
+    "lesson": "bits-on-the-wire",
+    "derive": "fig-edges",
+    "example": "ex-baud"
+  },
+  {
+    "id": "bit-stuffing-growth",
+    "name": "Most bits that stuffing can add",
+    "tex": "\\left\\lfloor \\frac{n}{k-1} \\right\\rfloor",
+    "when": "the flag has k ones in a row; for 01111110 it is n / 5",
+    "wrong": "n / k: stuffs one bit too late",
+    "lesson": "framing",
+    "derive": "fig-stuff",
+    "example": "ex-worst"
+  },
+  {
+    "id": "byte-stuffing-length",
+    "name": "Bytes on the line with byte stuffing",
+    "tex": "2 + n + s",
+    "when": "s of the n data bytes are FLAG or ESC, with a flag at each end",
+    "wrong": "2 + n + number of flags: an ESC in the data needs an ESC too",
+    "lesson": "framing",
+    "derive": "fig-bytes",
+    "example": "ex-bytes"
+  },
+  {
+    "id": "detect",
+    "name": "Errors that a code detects",
+    "tex": "d - 1",
+    "when": "the receiver repairs nothing",
+    "wrong": "d: d errors can end on another codeword",
+    "lesson": "hamming-distance",
+    "derive": "fig-balls",
+    "example": "ex-four"
+  },
+  {
+    "id": "correct",
+    "name": "Errors that a code corrects",
+    "tex": "\\left\\lfloor \\frac{d-1}{2} \\right\\rfloor",
+    "when": "the receiver takes the nearest codeword",
+    "wrong": "d / 2: for an even d the middle word is equally near to both",
+    "lesson": "hamming-distance",
+    "derive": "fig-balls",
+    "example": "ex-four"
+  },
+  {
+    "id": "correct-and-detect",
+    "name": "Correct t and detect s at the same time",
+    "tex": "d \\ge t + s + 1 \\quad (s \\ge t)",
+    "when": "both are done with the same received word",
+    "wrong": "2t + 1: a word with s errors would be taken for one with t",
+    "lesson": "hamming-distance",
+    "derive": "fig-x-both",
+    "example": "ex-both"
+  },
+  {
+    "id": "least-errors",
+    "name": "Least number of wrong bits in a block with two-way parity",
+    "tex": "\\max(r, c)",
+    "when": "r rows and c columns are odd, and not both numbers are 0",
+    "wrong": "r + c: one flip mends a row and a column at once",
+    "lesson": "hamming-distance",
+    "derive": "fig-x-three-rows",
+    "example": "ex-three-rows"
+  },
+  {
+    "id": "hamming-check-bits",
+    "name": "Check bits of a Hamming code",
+    "tex": "2^r \\ge m + r + 1",
+    "when": "one wrong bit must be repaired",
+    "wrong": "2^r ≥ m + 1: a check bit can be damaged too",
+    "lesson": "hamming-code",
+    "derive": "fig-count",
+    "example": "ex-sixteen"
+  },
+  {
+    "id": "hamming-place",
+    "name": "Place of the wrong bit",
+    "tex": "\\text{place} = \\text{sum of the failed checks}",
+    "when": "at most one bit is wrong and places are counted from 1",
+    "wrong": "counting from the other end of the printed word",
+    "lesson": "hamming-code",
+    "derive": "fig-repair",
+    "example": "ex-repair"
+  },
+  {
+    "id": "crc-frame",
+    "name": "What a CRC sender transmits",
+    "tex": "x^r M \\oplus R = Q \\cdot G",
+    "when": "G has degree r; the division uses XOR",
+    "wrong": "r + 1 zeros: the number of bits of G is not its degree",
+    "lesson": "crc",
+    "derive": "fig-divide",
+    "example": "ex-divide"
+  },
+  {
+    "id": "crc-odd",
+    "name": "Odd numbers of errors are caught",
+    "tex": "(x + 1) \\mid G",
+    "when": "G has an even number of terms",
+    "wrong": "G has an odd number of terms: then G itself is an odd error that passes",
+    "lesson": "crc",
+    "derive": "fig-catches",
+    "example": "ex-terms"
+  },
+  {
+    "id": "crc-burst",
+    "name": "Share of missed bursts",
+    "tex": "\\frac{1}{2^{r-1}} \\text{ for } r + 1 \\text{ bits}, \\quad \\frac{1}{2^r} \\text{ for more}",
+    "when": "G has degree r and ends in 1; bursts of up to r bits are always caught",
+    "wrong": "1 / 2^r for a burst of r + 1 bits: its two ends are fixed, only r − 1 bits are free",
+    "lesson": "crc",
+    "derive": "fig-catches",
+    "example": "ex-sixteen"
+  },
+  {
+    "id": "internet-checksum",
+    "name": "The Internet checksum",
+    "tex": "C = (2^n - 1) - S",
+    "when": "S is the sum of the words, with each carry added at the end",
+    "wrong": "C = S: the bits must be turned round",
+    "lesson": "checksum",
+    "derive": "fig-sum",
+    "example": "ex-three-words"
+  }
+]

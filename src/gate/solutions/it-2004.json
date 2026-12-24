@@ -2624,6 +2624,7 @@
       }
     },
     "it-2004-it-45": {
+      "shortcut": "T1: divide by the bits of one character, $1200/12 = 100$. T2: $1200/8 = 150$ characters in all, times the useful share $30/33$, gives 136.\n\n- **Works when:** the overhead of T2 belongs to the block. The two answers alone point to one option.\n- **Fails when:** a synchronous frame also has bits that do not fill whole characters. Then count the bits of the whole frame.",
       "approach": "Divide the bit rate by the bits needed per information character, including overhead.",
       "concepts": [
         "Asynchronous vs synchronous framing",
@@ -4872,6 +4873,7 @@
       "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$."
     },
     "it-2004-it-80": {
+      "shortcut": "The flag has three 1s, so a 0 goes in after every two. Put it in even when the next bit is a 0: `011 0 1 011 0 0`.\n\n- **Works when:** the flag is a 0 with a run of 1s. The limit is one fewer than the run.\n- **Fails when:** you use the five of `01111110` here. No run in the data is that long, and nothing would be stuffed.",
       "approach": "With flag 0111, the data must never contain 0111, so the transmitter stuffs a 0 after every '011' in the data stream.",
       "concepts": [
         "Bit stuffing",
@@ -5149,6 +5151,7 @@
       "verification": "Efficiency $=10\\cdot40/840=0.476$; $0.476\\times20=9.52$ Kbps."
     },
     "it-2004-it-84": {
+      "shortcut": "XOR the given words in pairs and all three together. `0101011` ⊕ `1110001` = `1011010`, and all three give `0010111`.\n\n- **Works when:** every check asks for an even number of 1s. Then sums of codewords are codewords.\n- **Fails when:** a word is not among the 8 sums. It is out only because 3 data bits give just $2^3 = 8$ words; with more data bits other words could exist.",
       "approach": "A parity-check code is linear: the XOR of any codewords is a codeword. With 3 data bits there are exactly $2^3=8$ codewords, all generated from the three given ones.",
       "concepts": [
         "Linear block codes",
