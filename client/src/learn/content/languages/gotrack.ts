@@ -24,6 +24,20 @@ export const goOpen = (uses: string[], body = '', above = '') => goMain(uses, bo
 export const GO_NUMS = '\txs := []int{}\n\tfor x := 0; ; {\n\t\tif _, err := fmt.Scan(&x); err != nil {\n\t\t\tbreak\n\t\t}\n\t\txs = append(xs, x)\n\t}\n'
 /** Reads words into ws until the input ends. */
 export const GO_WORDS = '\tws := []string{}\n\tfor w := ""; ; {\n\t\tif _, err := fmt.Scan(&w); err != nil {\n\t\t\tbreak\n\t\t}\n\t\tws = append(ws, w)\n\t}\n'
+/** For the part above main: reads one line of values of any type. Needs bufio, os and strings. */
+export const GO_LINE = `var in = bufio.NewScanner(os.Stdin)
+
+// line reads the values of one line of input.
+func line[T any]() []T {
+	xs := []T{}
+	in.Scan()
+	for _, w := range strings.Fields(in.Text()) {
+		var x T
+		fmt.Sscan(w, &x)
+		xs = append(xs, x)
+	}
+	return xs
+}`
 /** Where a task's own lines go. */
 export const GO_TODO = '\n\t// your code here\n'
 
