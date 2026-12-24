@@ -101,7 +101,7 @@
 .nt text.nt-brace-t[data-tone='bad'] { fill: var(--err); }
 
 /* a stream of numbered bytes and its windows (panels/ruler.ts) */
-.nt-ruler-cell { fill: var(--fig-wash); }
+.nt-ruler-cell { fill: var(--fig-wash); stroke: var(--fig-paper); stroke-width: 1px; }
 .nt-ruler-cell[data-tone='now'] { fill: var(--fig-accent); }
 .nt-ruler-cell[data-tone='seen'] { fill: var(--fig-faint); }
 .nt-ruler-cell[data-tone='done'] { fill: var(--fig-line); }

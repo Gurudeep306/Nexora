@@ -43,7 +43,7 @@ export function wire(run: Transfer, o: WireOptions): TimePanel {
     })
     .filter((s) => s.at >= 0)
   return {
-    kind: 'time', id: o.id ?? 'wire', title: o.title, beside: o.beside, unit: 'ms', span: o.to - o.from, now: Math.min(o.now, o.to) - o.from, sends,
+    kind: 'time', id: o.id ?? 'wire', title: o.title, beside: o.beside, unit: 'ms', zero: o.from, span: o.to - o.from, now: Math.min(o.now, o.to) - o.from, sends,
     lanes: [{ id: 'client', name: 'Laptop', x: 0, note: o.notes?.client }, { id: 'server', name: 'Server', x: oneWay, note: o.notes?.server }],
     braces: o.braces?.map((b) => ({ ...b, from: b.from - o.from, to: b.to - o.from })),
     moments: o.moments?.map((m) => ({ ...m, at: m.at - o.from })),

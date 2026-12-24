@@ -89,9 +89,9 @@ const STARTS = RUN.wires.filter((w) => w.kind === 'data').filter((w, i, all) => 
 function grow() {
   const n = net('How fast can the server go?')
   const from = STARTS[0].leaves
-  const to = data(LOST + 5).leaves + sendTime
+  const to = data(LOST + 5).arrives!
   const at = (now: number, hot: Parameters<typeof numbers>[1]): Panel[] => [
-    wire(RUN, { from, to, now, name: segmentName }),
+    wire(RUN, { from, to, now, name: (w) => (w.segment! < LOST - 2 || w.segment === LOST ? segmentName(w) : undefined) }),
     numbers(stateAt(RUN, now), hot),
     curve(RUN, from, to, now, { beside: true, max: 9 }),
   ]
@@ -99,8 +99,8 @@ function grow() {
   const arrived = ackOf(first).arrives!
   n.step('Nobody knows the speed of the path', `The laptop offers room for ${buffer} segments, but a link in the middle may be slow. So the server starts with a congestion window, cwnd, of 1 segment.`, at(from, ['cwnd']))
   n.step('One segment, then silence', 'It may have one segment in flight. It must wait until the ACK for it comes back.', at(arrived - 1, ['flight']))
-  n.step('The ACK lets two go', 'One segment has left the network: that makes room for one. And the ACK is good news, so cwnd grows by 1: room for a second one.', at(data(3).leaves + sendTime, ['cwnd']))
-  n.step('Two ACKs let four go', 'Every ACK does the same: one segment replaces the one that arrived, one is new. So the number doubles in each round trip.', at(data(7).leaves + sendTime, ['cwnd']))
+  n.step('The ACK lets two go', 'One segment has left the network: that makes room for one. And the ACK is good news, so cwnd grows by 1: room for a second one.', at(data(3).arrives!, ['cwnd']))
+  n.step('Two ACKs let four go', 'Every ACK does the same: one segment replaces the one that arrived, one is new. So the number doubles in each round trip.', at(data(7).arrives!, ['cwnd']))
   n.step('Four ACKs let eight go', `1, 2, 4, 8: cwnd has met ssthresh, ${RUN.options.threshold}, and slow start ends here. Look at segment ${LOST}: it does not reach the laptop.`, at(to, ['cwnd', 'ssthresh']), { result: 'You can say why the window doubles' })
   return n.done()
 }
@@ -111,8 +111,8 @@ const HOLE = [LOST - 2, LOST + 7] as const
 function hole() {
   const n = net('One segment is missing')
   const from = data(LOST - 2).leaves
-  const to = need(data(LOST + 5).arrives, 'arrival') + oneWay
-  const ack = (w: Wire) => (w.kind === 'ack' && w.ack! >= seqOf(RUN, LOST) ? `ACK ${num(w.ack!)}` : segmentName(w))
+  const to = need(data(LOST + 5).arrives, 'arrival') + 10
+  const ack = (w: Wire) => (w.kind === 'ack' && w.ack! >= seqOf(RUN, LOST) ? `ACK ${num(w.ack!)}` : [LOST - 1, LOST, LOST + 5].includes(w.segment!) ? segmentName(w) : undefined)
   const at = (k: number, tones: Record<number, Tone> = {}): Panel[] => {
     const now = need(data(k).arrives, 'arrival')
     return [receiverRuler(RUN, stateAt(RUN, now), ...HOLE, { title: 'At the laptop', tones }), wire(RUN, { from, to, now, name: ack })]
@@ -239,10 +239,10 @@ function ask() {
   const to = data(36).leaves + 10
   const name = (w: Wire) => (w === ZERO || w === ANSWER ? `rwnd ${num(w.window!)}` : w === PROBE ? 'probe: 1 byte' : undefined)
   const at = (now: number, o: Partial<Parameters<typeof wire>[1]>, hot: Parameters<typeof numbers>[1] = ['rwnd']): Panel[] => [wire(RUN, { from, to, now, name, ...o }), numbers(stateAt(RUN, now), hot)]
-  const awake = { id: 'read', lane: 'client', at: nap[1], label: 'the program reads', side: 'left' as const }
+  const awake = { id: 'read', lane: 'client', at: nap[1], label: 'reads', side: 'left' as const }
   n.step('Both sides wait', 'The server waits for a window. The laptop has nothing to acknowledge, so it sends nothing.', at(ZERO.arrives! + 100, {}))
   n.step('If the good news got lost …', 'When the program reads again, the laptop may send the new window. But an ACK without data is never sent again if it is lost. Both sides would then wait for ever.', at(nap[1], { moments: [{ ...awake, tone: 'now' }] }))
-  n.step('So the server asks', `It has a timer for this case. ${rto} ms after the window closed it sends one single byte, a window probe.`, at(PROBE.leaves + 1, { moments: [awake], braces: [{ id: 'timer', lane: 'server', from: ZERO.arrives!, to: PROBE.leaves, label: `${rto} ms`, side: 'right' }] }))
+  n.step('So the server asks', `It has a timer for this case. ${rto} ms after the window closed it sends one single byte, a window probe.`, at(PROBE.leaves + 1, { moments: [awake], braces: [{ id: 'timer', lane: 'server', from: ZERO.arrives!, to: PROBE.leaves, label: `${rto}`, side: 'right' }] }))
   n.step('Every probe gets an answer', `The answer is an ACK with today's window: ${num(ANSWER.window!)}. Had it been 0 again, the server would ask again later, and wait longer each time.`, at(ANSWER.arrives!, { moments: [awake] }))
   n.step('It flows again', `cwnd was not touched by all this: ${Math.floor(stateAt(RUN, ANSWER.arrives!).cwnd)} segments leave one after another.`, at(data(36).leaves + sendTime, {}, ['cwnd', 'flight']), { result: 'Zero window: stop, then ask' })
   return n.done()

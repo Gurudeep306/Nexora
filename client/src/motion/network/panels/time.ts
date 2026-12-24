@@ -47,6 +47,7 @@ function data(steps: TimePanel[], i: number): SpaceData {
     states,
     now: p.now ?? null,
     unit: p.unit,
+    zero: p.zero,
   }
 }
 
@@ -111,7 +112,7 @@ export const layout: Layout<TimePanel> = (steps, width) => {
     for (const o of plot.dots) if (seen(o.y)) items.push({ k: 'point', id: id(o.id), x: o.x, y: o.y, tone: p.moments!.find((m) => `${m.id}.dot` === o.id)!.tone })
     if (p.now !== undefined) {
       items.push({ k: 'path', id: id('now'), cls: 'nt-now', d: line([plot.x0 - 6, plot.line], [plot.x1 + 6, plot.line]) })
-      items.push({ k: 'text', id: id('now', 'time'), cls: 'nt-now-time', x: plot.foot ? (plot.x0 + plot.x1) / 2 : 0, y: plot.foot ? plot.bottom + 24 : plot.line, t: clockText(plot, Math.round(p.now * 10) / 10), anchor: plot.foot ? 'middle' : undefined })
+      items.push({ k: 'text', id: id('now', 'time'), cls: 'nt-now-time', x: plot.foot ? (plot.x0 + plot.x1) / 2 : 0, y: plot.foot ? plot.bottom + 24 : plot.line, t: clockText(plot, Math.round(((p.zero ?? 0) + p.now) * 10) / 10), anchor: plot.foot ? 'middle' : undefined })
     }
     return items
   })
