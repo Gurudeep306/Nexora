@@ -18,6 +18,24 @@ laptop ──(Wi-Fi / Ethernet switch)── home router ── R1 ── R2 ─
 R3 gives a second way from R1 to R2, so that routing has something to decide and a broken link something to repair. The
 model does not have it yet.
 
+## What was built (2026-12-24)
+
+Lesson `13-whole-journey/02-whole-network.md`, scene `cn-13-whole`: 23 acts, each a figure of its own
+(`cn-13-act-<name>`), drawn by `client/src/motion/network/journey/`. `RUN` in `common.ts` is the one run that all
+acts read. The figure files are written by `content/gate-notes/_checks/cn/_figs13.py`.
+
+| File | Acts |
+|---|---|
+| `wire.ts` | layers, packets, bits, delays, frames, errors, collision |
+| `address.ts` | dhcp, near (mask, ARP, switch), names (DNS, UDP), nat |
+| `routes.ts` | rumours (distance vector), map (link state), prefix, pieces (fragments), reports (ICMP) |
+| `transport.ts` | connect, windows, full (congestion), locked (HTTPS), others (mail, FTP) |
+| `replay.ts` | first, second: all 56 frames |
+
+`tests/network-finale.test.js` checks that every `cn` item of the syllabus has its acts, that the panels keep their
+places, and that the run ends with its last frame. When a new item enters the syllabus, that test fails until an act
+teaches it. Below is the plan from which it was made; where the two differ, this section is right.
+
 ## The stage
 
 1. **The map**: machines and links, the packet moving, queue lengths at the routers.

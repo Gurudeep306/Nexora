@@ -24,8 +24,6 @@ CRC in 2017, 2021 and 2026.
 
 ## Compute the CRC bits
 
-**Spot it:** “generator polynomial $x^3 + x + 1$”, “CRC”, and “the transmitted message” or “the check bits”.
-
 Write the generator $G$ as bits: $x^3 + x + 1$ is `1011`. Its **degree** $r = 3$ is one less than its number of bits. Put $r$ zeros behind the message and
 divide by $G$. Subtraction is XOR here: no borrow, no carry.
 
@@ -64,6 +62,8 @@ $M$ = `1101`, $G = x^3 + x + 1$. What is transmitted?
 $R$ = `001`, so `1101001` goes out. Check: divided by `1011` it leaves 0.
 :::
 ::::
+
+**Spot it:** “generator polynomial $x^3 + x + 1$”, “CRC”, and “the transmitted message” or “the check bits”.
 
 :::trick{#trick-add-rests title="XOR ready-made remainders" depth="quick"}
 Write down what each single power leaves: for `1011`, $x^3$ leaves `011`, and each next one is shifted, minus $G$ if it overflows: `110`, `111`, `101`, `001`. XOR those of the message's 1s.
@@ -200,8 +200,6 @@ groups of three from the end
 
 ## Which errors does it catch?
 
-**Spot it:** “detects all odd numbers of errors”, “burst of length”.
-
 Write the wrong bits as a word $E$: a 1 where a bit has flipped. The sent frame leaves no remainder, so all that counts is $E$:
 
 **Rule:** an error slips through exactly when $G$ divides $E$.
@@ -240,6 +238,8 @@ $1/2^{15}$
 All up to **16** bits. Missed: 1 in 32768.
 :::
 ::::
+
+**Spot it:** “detects all odd numbers of errors”, “burst of length”.
 
 :::trick{#trick-put-one title="Put 1 for x" depth="quick"}
 Count the terms of $G$. An even number: $x + 1$ is a factor, and every odd number of errors is caught.

@@ -24,8 +24,6 @@ Scope: **GATE 2027** (IP addressing). Classes are older than the CIDR of today, 
 
 ## How an address is made
 
-**Spot it:** bits to turn into dotted decimal, or a number such as 192 to turn into bits. Every mask question needs this.
-
 An address is **one number of 32 bits**. The four numbers with dots are only our way to write it.
 
 :::machine{#fig-write spec="cn-06-write" depth="quick"}
@@ -53,6 +51,8 @@ Now both directions yourself:
 
 :::machine{#fig-octet-task spec="cn-06-octet-task" depth="quick"}
 :::
+
+**Spot it:** bits to turn into dotted decimal, or a number such as 192 to turn into bits. Every mask question needs this.
 
 :::trick{#trick-near-256 title="Near 256, count the zeros" depth="quick"}
 For a large octet subtract the places with a 0 from 255. For a mask octet it is quicker still: 256 minus the last place with a 1.
@@ -123,8 +123,6 @@ border between the two.
 
 ## Which class, and how many networks?
 
-**Spot it:** “class A, B or C”, “number of networks allowed”, an old question with no mask at all.
-
 At first the border was fixed, and the address itself said where: by its **first bits**.
 
 :::machine{#fig-classes spec="cn-06-classes" depth="quick"}
@@ -157,6 +155,8 @@ How many class A networks can be used, and how many hosts fit in one?
 **126** networks with $2^{24} - 2$ = **16,777,214** hosts each.
 :::
 ::::
+
+**Spot it:** “class A, B or C”, “number of networks allowed”, an old question with no mask at all.
 
 :::trick{#trick-class-halves title="Half, half of the rest, half again" depth="quick"}
 Class A takes 1/2 of all addresses, B takes 1/4, C takes 1/8. So you never need the list: the borders are at 128, 192 and 224.
@@ -221,8 +221,6 @@ B: $2^{14} \times 2^{16} = 2^{30}$. C: $2^{21} \times 2^{8} = 2^{29}$.
 
 ## Is this address special?
 
-**Spot it:** 0.0.0.0, 127, 255.255.255.255, 10, 172.16, 192.168, or “can this address be used on the Internet?”.
-
 A few values do not belong to one host. Hold an address against them in this order.
 
 :::machine{#fig-special spec="cn-06-special" depth="quick"}
@@ -248,6 +246,8 @@ In the home network 192.168.1.0/24, what are 192.168.1.0, 192.168.1.255, 127.0.0
 **None of the four can be given to a host.**
 :::
 ::::
+
+**Spot it:** 0.0.0.0, 127, 255.255.255.255, 10, 172.16, 192.168, or “can this address be used on the Internet?”.
 
 :::trick{#trick-first-octet title="Six first octets need a second look" depth="quick"}
 Look at the first octet only: 0, 10, 127, 169, 172, 192, or anything from 224 on. For every other value stop: it is public.
@@ -312,8 +312,6 @@ The broadcast and the multicast address are only destinations.
 
 ## A number nobody else makes
 
-**Spot it:** “globally unique ID”, a clock, some numbers a second, “when does it wrap around?”.
-
 Give every question its own bits: **which host** (the address, 32 bits), **which one in this second** (a counter), **which
 second** (what is left).
 
@@ -339,6 +337,8 @@ Clock: 56 − 32 − 9 = 15 bits.
 After $2^{15}$ = **32,768 seconds**, about 9 hours.
 :::
 ::::
+
+**Spot it:** “globally unique ID”, a clock, some numbers a second, “when does it wrap around?”.
 
 :::trick{#trick-unique-sum title="Round the rate up, then subtract" depth="quick"}
 Turn the rate into bits: 100 needs 7, 1000 needs 10, 4000 needs 12. Subtract it and 32 from the length. The rest is the power of two.

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/piggy",
+  "title": "The data is waiting already",
+  "data": {
+    "ready": 5,
+    "patience": 10
+  }
+}

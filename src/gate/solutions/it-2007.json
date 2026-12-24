@@ -958,7 +958,8 @@
           "reason": "(ii) is true."
         }
       ],
-      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR."
+      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR.",
+      "shortcut": "Two statements fix the timeout to one number: (i) to the first sample, (iii) to a delay that TCP does not know. TCP measures all the time and computes the timeout again after each sample. Only (ii) is true.\n\n- **Works when:** the question is about TCP.\n- **Fails when:** it is about a protocol with a fixed timer, such as Stop-and-Wait in a numerical question."
     },
     "it-2007-cs-14": {
       "approach": "TCP sequence numbers count bytes, and the ACK number is the next in-order byte the receiver expects.",
@@ -1005,7 +1006,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing."
+      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing.",
+      "shortcut": "X: subtract the two SEQ numbers, 290 − 230 = 60. Y: point at the first missing byte, which is 230. No other option has both.\n\n- **Works when:** the segments follow each other and the first one is lost.\n- **Fails when:** the first one arrives and the second is lost: then the ACK is 290."
     },
     "it-2007-cs-15": {
       "approach": "Check each property by definition: a hash compresses an unbounded domain to a fixed size; a block cipher must be invertible on its block space.",

@@ -26,8 +26,6 @@ HTTP runs over **TCP, port 80** (443 when encrypted). The browser sends a reques
 
 ## How many requests, how many connections?
 
-**Spot it:** “embedded images”, “non-persistent”, “minimum number of TCP connections”.
-
 Each file needs its own request. The connection is another matter: a **persistent** one stays open for the next request,
 a **non-persistent** one is closed after each answer.
 
@@ -52,6 +50,8 @@ Connections: 7, or 1.
 **7 requests** in both modes; **7** or **1** connections.
 :::
 ::::
+
+**Spot it:** “embedded images”, “non-persistent”, “minimum number of TCP connections”.
 
 :::trick{#trick-files title="Count files, forget sizes" depth="quick"}
 Count the files: the HTML plus each different object. That is the number of requests, and of non-persistent connections. Sizes and the text of the page do not count.
@@ -121,8 +121,6 @@ First 1 alone, then 3, then 3.
 
 ## How many round trips?
 
-**Spot it:** RTT is given, files are “small”, “negligible transmission time”.
-
 Opening a connection costs one RTT. Asking and receiving costs one more: the request travels with the last ACK of the
 handshake.
 
@@ -153,6 +151,8 @@ Objects: 8, then 2 · 2 = 4, then 4, then 1.
 **10, 6, 6 and 3 RTT.**
 :::
 ::::
+
+**Spot it:** RTT is given, files are “small”, “negligible transmission time”.
 
 :::trick{#trick-two-plus title="Two, plus the rest" depth="quick"}
 Write 2 for the page, then only the objects: 2 for each batch without, 1 for each batch with an open connection.
@@ -227,8 +227,6 @@ Persistent: 100 + 3 · (100 + 80) = 640 ms.
 
 ## True or false about HTTP
 
-**Spot it:** “which statements about HTTP are true?”, HTTP 1.1, methods and codes.
-
 HTTP is text. Read one exchange once, and most statements are decided.
 
 :::machine{#fig-read spec="cn-11-http-read" depth="quick"}
@@ -248,6 +246,8 @@ HEAD asks for the same answer without its body.
 **HEAD.** 200 means the file is there, 404 that it is not.
 :::
 ::::
+
+**Spot it:** “which statements about HTTP are true?”, HTTP 1.1, methods and codes.
 
 :::trick{#trick-carries title="HTTP carries, HTML describes" depth="quick"}
 Ask whether the statement is about bringing a file or about what is in it. Bringing is HTTP. Headings, links and layout are HTML.
@@ -314,8 +314,6 @@ The first starts at 90 ms. The second is ready at 10 ms and waits.
 
 ## What does a cache save?
 
-**Spot it:** “proxy”, “hit ratio”, “If-Modified-Since”, 304.
-
 A **web cache** keeps copies near the users. A fresh copy is given out at once. An old one is checked with a **conditional GET**:
 “send it only if it has changed”.
 
@@ -339,6 +337,8 @@ A hit takes 10 ms, a miss 210 ms, and 60% of the requests are hits. What is the 
 **90 ms.**
 :::
 ::::
+
+**Spot it:** “proxy”, “hit ratio”, “If-Modified-Since”, 304.
 
 :::trick{#trick-miss-share title="Pay the extra only for misses" depth="quick"}
 Every request pays the hit time. Misses pay the difference on top: $T = T_{hit} + (1-h)(T_{miss} - T_{hit})$.

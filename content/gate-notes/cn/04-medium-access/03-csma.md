@@ -24,8 +24,6 @@ helps, and read any protocol that is built on it.
 
 ## Why listening is not enough
 
-**Spot it:** “carrier sense”, “vulnerable period of CSMA”, “still collide although both listen”.
-
 A cable that is silent **here** may be in use **there**. Let B listen earlier or later, and watch what it knows.
 
 :::machine{#fig-front spec="cn-04-front" depth="quick"}
@@ -52,6 +50,8 @@ $T_p = \frac{600}{200} = 3$ µs
 **3 µs.** Check: pure ALOHA has a danger zone of $2 \cdot 100 = 200$ µs, so listening helps a great deal here.
 :::
 ::::
+
+**Spot it:** “carrier sense”, “vulnerable period of CSMA”, “still collide although both listen”.
 
 :::trick{#trick-look-at-a title="Look at a first" depth="quick"}
 Compare the propagation delay with the frame: $a = \frac{T_p}{T_t}$. Far below 1, listening helps. Above 1, a frame has left the sender before the far end hears it, so silence says little.
@@ -110,8 +110,6 @@ At 10 Mbps a frame lasts 100 µs. At 1000 Mbps it lasts 1 µs.
 
 ## When is the channel free?
 
-**Spot it:** “1-persistent”, “non-persistent”, “p-persistent”.
-
 B and C want to send while A is sending. Both hear A, and both wait. What do they do when A stops? Choose the rule.
 
 :::machine{#fig-persist spec="cn-04-persist" depth="quick"}
@@ -138,6 +136,8 @@ $3 \cdot 0.25 \cdot 0.75^2$
 **0.422.** With 1-persistent hosts it would be 0: all three send at once.
 :::
 ::::
+
+**Spot it:** “1-persistent”, “non-persistent”, “p-persistent”.
 
 :::trick{#trick-waiting title="Keep n · p below 1" depth="quick"}
 After a frame, the hosts that wait start on average $n \cdot p$ frames in the first slot. Above 1, a collision is what you must expect.
@@ -198,8 +198,6 @@ $\frac{0.5}{0.5 + 0.25} =$ **2/3**.
 
 ## Read an unusual protocol
 
-**Spot it:** a protocol told in words: “senses the medium for 5 units of time, then starts transmitting”.
-
 Do not look for its name. Draw P's first bit on its way, and ask what Q has heard at the moment it wants to start. Move Q away until it just escapes.
 
 :::machine{#fig-sense spec="cn-04-sense" depth="quick"}
@@ -222,6 +220,8 @@ $\frac{d}{25} \le 6$
 $d \le$ **150 m**. Check: at 150 m the bit arrives at 6, in the last moment of listening.
 :::
 ::::
+
+**Spot it:** a protocol told in words: “senses the medium for 5 units of time, then starts transmitting”.
 
 :::trick{#trick-last-moment title="Only two moments count" depth="quick"}
 Write down when P's first bit **arrives** at Q, and when Q would **start**. Compare. Cross out the frame length and all else.

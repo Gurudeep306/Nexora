@@ -829,7 +829,8 @@
           "reason": "1500 bytes is the Ethernet MTU, a link-layer limit."
         }
       ],
-      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments."
+      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments.",
+      "shortcut": "Ask whose limit each number is. 1500 is Ethernet, 65535 is one IP packet. The program only fills a stream, and a stream has no size.\n\n- **Works when:** the transport is TCP.\n- **Fails when:** it is UDP: one write is one datagram, at most 65507 bytes with IPv4."
     },
     "cse-2008-cs-15": {
       "approach": "Use the quantifier duality $\\forall t\\,P\\equiv\\neg\\exists t\\,\\neg P$, keeping the range $t\\in r$ unchanged.",
@@ -995,7 +996,8 @@
           "reason": "`connect` sends the SYN."
         }
       ],
-      "verification": "A tcpdump trace shows the SYN at the moment the client calls `connect`."
+      "verification": "A tcpdump trace shows the SYN at the moment the client calls `connect`.",
+      "shortcut": "One call, one job: socket makes, bind names, listen waits, **connect calls**. Only the one who calls sends SYN.\n\n- **Works when:** the socket is a TCP socket.\n- **Fails when:** it is UDP: there connect sends nothing."
     },
     "cse-2008-cs-18": {
       "approach": "The expression returns $\\max(x,y,z)$; pick the option whose maximum is 4 — but trace each, since ties can change which branch runs.",
@@ -3955,7 +3957,8 @@
       "pitfalls": [
         "Believing accept() performs the handshake."
       ],
-      "verification": "Consistent with POSIX/BSD semantics: completed connections wait in the listen queue."
+      "verification": "Consistent with POSIX/BSD semantics: completed connections wait in the listen queue.",
+      "shortcut": "Ask if the server's kernel can do it alone. After listen it can: it answers the SYN and keeps the connection in the queue. So connect returns successfully.\n\n- **Works when:** listen was called and the queue has room.\n- **Fails when:** listen was not called: then RST and an error."
     },
     "cse-2008-cs-60": {
       "approach": "All three parameters alias the same variable `c` except `x`, which is a copy. Trace `c` through the function, reading `z = *ppz` as the intended `**ppz` (as printed it would assign a pointer to an int).",

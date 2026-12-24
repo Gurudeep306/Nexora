@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/karn",
+  "title": "The first copy was lost",
+  "data": {
+    "truth": "second"
+  }
+}

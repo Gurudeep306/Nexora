@@ -24,8 +24,6 @@ IP header carries this sum.
 
 ## Add words, wrap the carry
 
-**Spot it:** “checksum” with words of 8 or 16 bits, “one's complement”, or hexadecimal words to add.
-
 Cut the data into words of $n$ bits and add them. A carry that falls out at the front is added again at the end. Then turn every bit round:
 
 :::machine{#fig-sum spec="cn-02-sum" depth="quick"}
@@ -61,6 +59,8 @@ Find the checksum of `8A3C 9512 4001`.
 `A0AF`. Check: `5F50 + A0AF = FFFF`.
 :::
 ::::
+
+**Spot it:** “checksum” with words of 8 or 16 bits, “one's complement”, or hexadecimal words to add.
 
 :::trick{#trick-late title="Wrap once, at the end" depth="quick"}
 Add all words as ordinary numbers. Then cut off what stands before the last 16 bits and add it. Turn the bits round.
@@ -180,8 +180,6 @@ Both checksums are `B5C4`.
 
 ## Checksum or CRC: who uses what?
 
-**Spot it:** “which field does an Ethernet frame have”, “which part of the packet does the checksum cover”.
-
 The same damage, tested twice:
 
 :::machine{#fig-both spec="cn-02-both" depth="quick"}
@@ -216,6 +214,8 @@ It does not fit.
 Only the **TCP checksum**, at the receiving host.
 :::
 ::::
+
+**Spot it:** “which field does an Ethernet frame have”, “which part of the packet does the checksum cover”.
 
 :::trick{#trick-hardware title="Links divide, the Internet adds" depth="quick"}
 Is it a frame on a link? CRC. Is it IPv4, UDP or TCP? Checksum.

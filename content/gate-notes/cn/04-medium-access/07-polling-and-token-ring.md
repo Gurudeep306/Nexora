@@ -23,8 +23,6 @@ Hosts that never compete never collide. Somebody has to say whose turn it is: a 
 
 ## Polling
 
-**Spot it:** “uses polling”, “a polling delay of”, “maximum throughput of the channel”.
-
 A master asks one station after the other. Whoever is asked may send one frame. Look at how much of a turn is useful.
 
 :::machine{#fig-poll spec="cn-04-poll" depth="quick"}
@@ -43,6 +41,8 @@ $T_t = 1000$ µs, so one turn lasts 1250 µs.
 $\frac{1000}{1250} \cdot 10 =$ **8 Mbps** for all stations together, 0.4 Mbps for each.
 :::
 ::::
+
+**Spot it:** “uses polling”, “a polling delay of”, “maximum throughput of the channel”.
 
 :::trick{#trick-turn title="Bits over the time of one turn" depth="quick"}
 Skip the efficiency. Divide the bits of one turn by the time of that turn: bits per µs are Mbps.
@@ -101,8 +101,6 @@ At most **100 µs**.
 
 ## Bits on the ring
 
-**Spot it:** “1-bit delay at each station”, “equivalent to how many metres”, “ring latency”.
-
 At 10 Mbps a new bit leaves every 0.1 µs. By then the one before has moved on by 20 m. So a bit on a cable has a **length**.
 
 :::machine{#fig-bits spec="cn-04-ring-bits" depth="quick"}
@@ -121,6 +119,8 @@ $\frac{1000}{200} + \frac{20}{4} = 5 + 5 = 10$ µs
 **10 µs**, or $10 \cdot 4 =$ **40 bits**.
 :::
 ::::
+
+**Spot it:** “1-bit delay at each station”, “equivalent to how many metres”, “ring latency”.
 
 :::trick{#trick-bit-length title="200 over the Mbps" depth="quick"}
 With $v = 2 \times 10^8$ m/s, one bit is $\frac{200}{R}$ metres long, with $R$ in Mbps.
@@ -179,8 +179,6 @@ $\frac{2000}{40} =$ **50 stations**.
 
 ## Efficiency of a token ring
 
-**Spot it:** “token ring with N stations, equally spaced”, “maximum utilization”, “releases the token after”.
-
 Whoever has the token sends one frame, then lets the token go. **When** it lets go decides the formula.
 
 :::machine{#fig-token spec="cn-04-token" depth="quick"}
@@ -205,6 +203,8 @@ Turns of $4 + 0.6$, $6 + 0.6$ and $10 + 0.6$ ms
 $\frac{4}{4.6} =$ **0.870**, $\frac{4}{6.6} =$ **0.606**, $\frac{4}{10.6} =$ **0.377**.
 :::
 ::::
+
+**Spot it:** “token ring with N stations, equally spaced”, “maximum utilization”, “releases the token after”.
 
 :::trick{#trick-hold title="Hold, plus one hop" depth="quick"}
 Do not learn three formulas. Write the hold for the rule in the question, add $\frac{T_p}{N}$, and divide $T_t$ by it.
@@ -273,8 +273,6 @@ For $T_t \ge T_p$, early release and one token agree. For $T_t < T_p$ they diffe
 
 ## When is the token lost?
 
-**Spot it:** “the monitoring station should wait before assuming that the token is lost”.
-
 If the token gets destroyed, nobody may send. One station, the **monitor**, watches. It must not lose patience too early.
 
 :::machine{#fig-lost spec="cn-04-lost" depth="quick"}
@@ -293,6 +291,8 @@ $20 \cdot 5 + \frac{3000}{200}$
 $100 + 15 =$ **115 µs**.
 :::
 ::::
+
+**Spot it:** “the monitoring station should wait before assuming that the token is lost”.
 
 :::trick{#trick-slowest title="Everybody takes the longest time" depth="quick"}
 Imagine the slowest round in which nothing is wrong. All holds, then one trip round the ring.

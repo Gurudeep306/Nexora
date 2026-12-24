@@ -1264,6 +1264,7 @@
       "verification": "seqlib.counter_states_needed gives 8 for this sequence, and ff_count(8) = 3."
     },
     "cse-2015-2-cs-8": {
+      "shortcut": "25% is one part of four, so the wait is three frames long: $2T_p = 3 \\times 8 = 24$ ms and $T_p = 12$ ms.\n\n- **Works when:** the ACK and the handling take no time.\n- **Fails when:** you take the 24 ms for one way. They are the way there and back.",
       "approach": "Stop-and-wait efficiency $\\eta = \\dfrac{T_t}{T_t + 2T_p}$ (ACK transmission time negligible). Compute $T_t$, then solve for $T_p$.",
       "concepts": [
         "Stop-and-wait",
@@ -2057,7 +2058,8 @@
       "pitfalls": [
         "Swapping listen and accept — accept only works on a listening socket."
       ],
-      "verification": "Matches the standard man-page order socket/bind/listen/accept/recv."
+      "verification": "Matches the standard man-page order socket/bind/listen/accept/recv.",
+      "shortcut": "accept needs the queue of listen, and listen needs the port of bind. So bind, listen, accept. Only one option has that order.\n\n- **Works when:** the server uses TCP.\n- **Fails when:** it uses UDP: then listen and accept do not exist, only bind and recvfrom."
     },
     "cse-2015-2-cs-21": {
       "approach": "Use two facts: decidable languages are closed under complement, and NP ⊆ EXP ⊆ decidable.",
@@ -3253,7 +3255,8 @@
         "Forgetting to convert the 65535-byte window to bits (or the bandwidth to bytes).",
         "Taking the maximum shift as 16."
       ],
-      "verification": "$65535 \\times 8 = 524280$ bits and $524280 / 1048560 = 0.5$ s exactly."
+      "verification": "$65535 \\times 8 = 524280$ bits and $524280 / 1048560 = 0.5$ s exactly.",
+      "shortcut": "65535 bytes are 524 280 bits, and 1048560 is exactly twice that. So one window lasts half a second: α = 500. The largest shift is 14, which gives β = 65535 × 2¹⁴.\n\n- **Works when:** the window is the full 16-bit field.\n- **Fails when:** you divide bytes by bits per second. That gives 63 ms, the trap in A and B."
     },
     "cse-2015-2-cs-35": {
       "approach": "Solve the grammar's set equations bottom-up with Arden's theorem ($X = AX + B \\Rightarrow X = A^*B$): substitute $X_2$ into $X_1$, solve $X_1$, then prefix the 1 for $X_0$.",

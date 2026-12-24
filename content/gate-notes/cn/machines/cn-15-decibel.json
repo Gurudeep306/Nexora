@@ -2,7 +2,7 @@
   "kind": "network",
   "view": "physical/decibel",
   "title": "Decibels add",
-  "hint": "Losses and gains of the parts, one after another.",
+  "hint": "Losses and gains of the parts, one after another. Two digits are enough.",
   "data": {
     "start": 100,
     "parts": [

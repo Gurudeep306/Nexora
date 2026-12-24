@@ -23,8 +23,6 @@ Scope: **GATE 2027**, named in the syllabus.
 
 ## Dijkstra by hand
 
-**Spot it:** a picture with costs on the links, and “shortest path from…”, “in which order…”, “the table of router A”.
-
 Keep one row for each router: the cheapest cost known so far, and the router before it. Then repeat two moves.
 
 1. Take the open router with the **smallest cost**. It is final.
@@ -63,6 +61,8 @@ C: $3+1=4$, better than 7. C is final at 4.
 B 1, A 3, C 4. The path to C is S – B – A – C, so **all three entries of S name B**. Check: $1 + 2 + 1 = 4$.
 :::
 ::::
+
+**Spot it:** a picture with costs on the links, and “shortest path from…”, “in which order…”, “the table of router A”.
 
 :::trick{#trick-cost-order title="The order is the order of the costs" depth="quick"}
 Routers become final from the cheapest to the dearest. So find the final costs in any way you like and sort them: that is the order.
@@ -135,8 +135,6 @@ D becomes $3+5=8$, then $4+3=7$.
 
 ## Which links are never used?
 
-**Spot it:** “how many links will never carry data”, “which links remain unused after the tables are stable”.
-
 You could work out all paths between all pairs. There is a shorter way: ask each link about **its own two ends**.
 
 :::machine{#fig-idle spec="cn-08-idle" depth="quick"}
@@ -162,6 +160,8 @@ A–B: $2 < 9$. B–C: $3 < 8$. A–C: $6 > 5$.
 Only **A–C**: the way over B costs 5.
 :::
 ::::
+
+**Spot it:** “how many links will never carry data”, “which links remain unused after the tables are stable”.
 
 :::trick{#trick-own-ends title="Ask only the two ends" depth="quick"}
 For each link that looks dear, find the best way between its own ends without it. Cheaper: never used. No need to look at other pairs.

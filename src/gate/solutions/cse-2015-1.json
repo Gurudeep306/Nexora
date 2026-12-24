@@ -1499,7 +1499,8 @@
       "pitfalls": [
         "Thinking TCP numbers segments. It numbers bytes."
       ],
-      "verification": "Matches the official GATE key B."
+      "verification": "Matches the official GATE key B.",
+      "shortcut": "Attack “always” and “never” first. A segment of 1000 bytes breaks I; a program that stops reading breaks III. RTO = SRTT + 4 · RTTVAR is never below SRTT, so II stands. IV is the rule of the window. False: I and III.\n\n- **Works when:** one case is enough to break a statement.\n- **Fails when:** the statement says “can” or “may”. Then one case makes it true."
     },
     "cse-2015-1-cs-20": {
       "approach": "Concept tested: **the counting sequence of a Johnson counter**. The complement of the last stage enters the first, so from 0000 the register fills with 1s from the left and then with 0s; read each state with the first stage as the MSB.",
@@ -3879,6 +3880,7 @@
       "shortcut": "Say each machine in words. M: ends in $a$. N: ends in $b$. No string does both, so the intersection is empty, and its minimal DFA has 1 state.\n\n- **Works when:** the question asks for the **intersection**.\n- **Fails when:** it asks for the union. That is every string except $\\varepsilon$, with 2 states."
     },
     "cse-2015-1-cs-53": {
+      "shortcut": "One half means: the frame fills the round trip. $64$ kbps are 8 bytes in a ms, and $8 \\times 40 = 320$ bytes.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** the target is another one. For 80% the frame must be four times as long as for 50%.",
       "approach": "Stop-and-wait utilisation is $U = \\dfrac{T_t}{T_t + 2T_p}$. Set $U \\ge 0.5$, solve for $T_t$, convert to bits and bytes.",
       "concepts": [
         "Stop-and-wait ARQ",

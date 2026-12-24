@@ -1,0 +1,63 @@
+{
+  "kind": "network",
+  "view": "physical/compare",
+  "title": "Which medium?",
+  "hint": "Reach is one stretch without a repeater or amplifier. Typical values.",
+  "data": {
+    "cols": [
+      "Medium",
+      "Reach",
+      "Rate",
+      "Weak point"
+    ],
+    "rows": [
+      {
+        "name": "Twisted pair",
+        "why": "Cheap and in every building. One stretch of an Ethernet cable is 100 m at most.",
+        "cells": [
+          "Twisted pair",
+          "100 m",
+          "10 Gbps",
+          "loss"
+        ]
+      },
+      {
+        "name": "Coaxial cable",
+        "why": "A wire inside a tube of metal. The tube keeps disturbances out, so it reaches farther. It brings cable television and Internet to homes.",
+        "cells": [
+          "Coaxial cable",
+          "500 m",
+          "1 Gbps",
+          "thick"
+        ]
+      },
+      {
+        "name": "Fibre",
+        "why": "Glass instead of metal. Light loses very little, motors do not disturb it, and many colours share one fibre.",
+        "cells": [
+          "Fibre",
+          "80 km",
+          "10 Tbps",
+          "price"
+        ]
+      },
+      {
+        "name": "Radio",
+        "why": "No cable at all, but all share the same air, walls weaken it, and anyone near can listen.",
+        "cells": [
+          "Wi-Fi",
+          "50 m",
+          "1 Gbps",
+          "shared"
+        ]
+      }
+    ],
+    "ask": {
+      "name": "Two buildings, 2 km, 10 Gbps",
+      "why": "Twisted pair, coaxial cable and Wi-Fi do not reach that far in one stretch. Distance decides first, then the rate, then the price.",
+      "row": 2,
+      "result": "fibre"
+    }
+  },
+  "wide": true
+}

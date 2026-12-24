@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "tcp/pipe",
+  "title": "A long way round",
+  "data": {
+    "rate": 2000000,
+    "window": 16000,
+    "rtt": 500,
+    "top": 600,
+    "fixed": true
+  }
+}

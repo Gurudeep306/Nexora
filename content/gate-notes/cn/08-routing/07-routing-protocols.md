@@ -25,8 +25,6 @@ An **autonomous system** (AS) is a set of networks under one administration: a p
 
 ## Which protocol is it?
 
-**Spot it:** statements with RIP, OSPF or BGP and the words “uses”, “runs over”, “inter-domain”.
-
 | | RIP | OSPF | BGP |
 |---|---|---|---|
 | Method | distance vector | link state | path vector |
@@ -59,6 +57,8 @@ Packet 1: IP protocol 89. Packet 2: UDP, port 520. Packet 3: TCP, port 179. Whic
 OSPF, RIP, BGP. **BGP** runs between providers.
 :::
 ::::
+
+**Spot it:** statements with RIP, OSPF or BGP and the words “uses”, “runs over”, “inter-domain”.
 
 :::trick{#trick-carriers title="U, T or nothing" depth="quick"}
 RIP: **U**DP, because it repeats. BGP: **T**CP, because it says things once. OSPF: neither. A statement with OSPF and a transport protocol is false.
@@ -134,8 +134,6 @@ $45 - 17 =$ **28**. Check: with 3 routers both counts give 3, and nothing is sav
 
 ## Between networks: the path in BGP
 
-**Spot it:** “AS path”, “inter-domain”, or how BGP avoids loops.
-
 Between companies there is no common cost: a cheap way for one is an expensive one for another. So BGP announces a block of addresses with the **list of ASes** on the way to it.
 
 :::machine{#fig-paths spec="cn-08-paths" depth="quick"}
@@ -158,6 +156,8 @@ B does not use “C B A”.
 D gets **C B A**. B refuses it, so no loop can form this way.
 :::
 ::::
+
+**Spot it:** “AS path”, “inter-domain”, or how BGP avoids loops.
 
 :::trick{#trick-own-name title="Look for your own name" depth="quick"}
 To see whether an AS may use an offered path, look for its own name in the list. Found: refused. Not found: allowed, and then policy decides.
@@ -220,8 +220,6 @@ It announces “5 3 4 9”.
 
 ## Why routing is split into levels
 
-**Spot it:** “hierarchical routing”, areas or regions, and “how many entries does the table have”.
-
 One flat map of the Internet would be too large to store, to flood and to compute. So a router knows its **own area** in full and every other area as **one row**.
 
 :::machine{#fig-levels spec="cn-08-levels" depth="quick"}
@@ -246,6 +244,8 @@ $4 + 2$.
 **6** in place of 12. Check: one area of 12 would give $12 + 0$. The price: a path into another area may be longer than the best one.
 :::
 ::::
+
+**Spot it:** “hierarchical routing”, areas or regions, and “how many entries does the table have”.
 
 :::trick{#trick-equal-parts title="Make both parts equal" depth="quick"}
 For $n$ networks the rows are $n/a + a - 1$. The sum is smallest when both parts are equal: $a = \sqrt{n}$.

@@ -1,0 +1,8 @@
+{
+ "kind": "network",
+ "view": "journey/missing",
+ "title": "Silence behind the gateway",
+ "data": {
+  "fixed": "NAT"
+ }
+}

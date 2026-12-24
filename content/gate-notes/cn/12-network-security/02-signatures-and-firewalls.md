@@ -23,8 +23,6 @@ see, and puts all parts together in HTTPS.
 
 ## Hashes
 
-**Spot it:** “message digest”, “fixed length”, “collision”, SHA-1, MD5.
-
 A **hash function** makes a short **digest** of fixed length from a message of any length. It needs no key.
 
 :::machine{#fig-digest spec="cn-12-digest" depth="quick"}
@@ -46,6 +44,8 @@ The ninth finds no free value.
 **9 messages.** About 1.18 · √8, so 4, are enough for an even chance.
 :::
 ::::
+
+**Spot it:** “message digest”, “fixed length”, “collision”, SHA-1, MD5.
 
 :::trick{#trick-half title="Halve the bits" depth="quick"}
 A clash among n-bit digests takes about 2 to the n/2 tries.
@@ -108,8 +108,6 @@ How many messages give a clash with chance ½?
 
 ## Sign and check
 
-**Spot it:** “digitally signed”, “verification”, “K⁻ and K⁺”.
-
 A **signature** is the digest, locked with the sender's private key.
 
 :::machine{#fig-sign spec="cn-12-sign" depth="quick"}
@@ -131,6 +129,8 @@ Asha's public key is (3, 33). Ben gets a message with digest 27 and the signatur
 **Yes**, both digests are 27.
 :::
 ::::
+
+**Spot it:** “digitally signed”, “verification”, “K⁻ and K⁺”.
 
 :::trick{#trick-last title="Last on, first off" depth="quick"}
 Write the sender's keys in order. The receiver undoes them backwards, each with its partner key.
@@ -197,8 +197,6 @@ Asha needs only 2 to the n/2.
 
 ## What can the box in the middle see?
 
-**Spot it:** “layer-4 firewall”, “sniffing at R2”, “cannot block”.
-
 A device reads the headers up to its own layer. A **firewall** decides by them which packets may pass.
 
 :::machine{#fig-look spec="cn-12-look" depth="quick"}
@@ -220,6 +218,8 @@ Three stand in layers 3 and 4.
 **All but the web page.**
 :::
 ::::
+
+**Spot it:** “layer-4 firewall”, “sniffing at R2”, “cannot block”.
 
 :::trick{#trick-header title="Is it in a header?" depth="quick"}
 Name the header field that the wish needs. No field up to layer 4, no blocking.
@@ -282,8 +282,6 @@ None can be opened.
 
 ## TLS, IPsec and the VPN
 
-**Spot it:** HTTPS, “certificate”, “tunnel”.
-
 **TLS** stands between TCP and HTTP and uses every part of this chapter. **IPsec** locks one layer lower. A **VPN** is a tunnel: a
 locked packet inside a new one.
 
@@ -306,6 +304,8 @@ RTT 40 ms, TLS 1.3, address known.
 **120 ms.** Plain HTTP: 80 ms.
 :::
 ::::
+
+**Spot it:** HTTPS, “certificate”, “tunnel”.
 
 :::trick{#trick-right title="Everything to its right" depth="quick"}
 Write the headers from outside to inside and set the lock. All to its right is hidden, all to its left is open.

@@ -2307,7 +2307,8 @@
       "pitfalls": [
         "Calling TCP message-oriented (that describes UDP datagrams / SCTP)."
       ],
-      "verification": "SACK-permitted is TCP option kind 4 and SACK is kind 5."
+      "verification": "SACK-permitted is TCP option kind 4 and SACK is kind 5.",
+      "shortcut": "Three key words: full duplex is true, SACK exists as an option, and TCP is a **byte** stream, not a message stream. Only I.\n\n- **Works when:** the statements are about TCP.\n- **Fails when:** they are about SCTP or UDP: those do keep message borders."
     },
     "cse-2015-3-cs-23": {
       "approach": "Rewrite set difference as intersection with complement: $X \\setminus Y = X \\cap Y'$ and $Y' \\setminus X' = Y' \\cap X$ — identical. Refute the rest with counterexamples.",
@@ -2608,6 +2609,7 @@
       "verification": "$4608 / 384 = 12$ ✓."
     },
     "cse-2015-3-cs-28": {
+      "shortcut": "$1 + 2a = 201$ and one number more: 202. The next power of two is $256 = 2^8$.\n\n- **Works when:** the protocol is Go-Back-N and the link is to be busy all the time.\n- **Fails when:** it is Selective Repeat. Then the window is doubled: 402 numbers, 9 bits.",
       "approach": "Full utilisation needs window $N \\ge 1 + 2a$ ($a = T_p/T_t$); Go-Back-N needs at least $N + 1$ sequence numbers.",
       "concepts": [
         "Go-Back-N",

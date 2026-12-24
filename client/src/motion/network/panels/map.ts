@@ -68,6 +68,9 @@ export const layout: Layout<MapPanel> = (steps, width) => {
   /** Links on which a packet stops somewhere in the run, with its width: their labels stand clear of it. */
   const busy = new Map<string, number>()
   for (const p of steps.flatMap((s) => s.packets ?? [])) if (typeof p.at !== 'string') for (const k of [`${p.at[0]}.${p.at[1]}`, `${p.at[1]}.${p.at[0]}`]) busy.set(k, Math.max(busy.get(k) ?? 0, pieces(p).reduce((a, g) => a + g.w, 0)))
+  /** The widest packet that stands at a machine: it covers the end of a wire that comes from above. */
+  const standing = new Map<string, number>()
+  for (const p of steps.flatMap((s) => s.packets ?? [])) if (typeof p.at === 'string') standing.set(p.at, Math.max(standing.get(p.at) ?? 0, pieces(p).reduce((a, g) => a + g.w, 0)))
   /** The camera: how a point of the whole map stands in this step's view. */
   const camera = (focus?: string[]) => {
     const seen = (focus ?? []).map((f) => spots.get(f)).filter((s) => s !== undefined)
@@ -101,7 +104,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
         const [p, q] = [moved(a), moved(b)]
         return [edge(p, [q.x, q.y]), edge(q, [p.x, p.y])]
       }
-      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here, busy.get(`${l.a}.${l.b}`) ?? 0, width))
+      for (const l of s.links) out.push(...linkItems(l, ends(l.a, l.b), here, busy.get(`${l.a}.${l.b}`) ?? 0, Math.max(standing.get(l.a) ?? 0, standing.get(l.b) ?? 0), width))
       for (const n of s.nodes) {
         if (!here.has(n.id)) continue
         const p = moved(n.id)
@@ -120,7 +123,7 @@ export const layout: Layout<MapPanel> = (steps, width) => {
   }
 }
 
-function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number, width: number): Item[] {
+function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number, standing: number, width: number): Item[] {
   if (!here.has(l.a) && !here.has(l.b)) return []
   // Only one end in view: the wire runs a little way towards the other.
   const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
@@ -141,9 +144,12 @@ function linkItems(l: MapLink, [a, b]: [Pt, Pt], here: Set<string>, busy: number
     out.push({ k: 'path', id: `${id}.bar`, cls: 'nt-cross', tone: 'bad', d: line([c[0] - uy * 8, c[1] + ux * 8], [c[0] + uy * 8, c[1] - ux * 8]) })
   }
   const upright = Math.abs(uy) > Math.abs(ux)
-  const aside = Math.max(9, busy ? busy / 2 + 6 : 0)
-  const fits = m[0] + aside + labelW(l.label ?? '') <= width
-  if (l.label && here.has(l.a) && here.has(l.b)) out.push({ k: 'text', id: `${id}.label`, cls: 'nt-label', tone: l.tone, t: l.label, ...(upright ? { x: m[0] + (fits ? aside : 9), y: m[1] } : { x: m[0], y: m[1] + (busy ? PKT / 2 + 9 : 11), anchor: 'middle' as const }) })
+  // Beside the packets on an upright wire, at the side that has room; over them on a level one, since a pile grows down.
+  const wide = Math.max(busy, standing)
+  const aside = Math.max(9, wide ? wide / 2 + 6 : 0)
+  const need = labelW(l.label ?? '') + aside
+  const side = m[0] + need <= width ? { x: m[0] + aside } : m[0] - need >= 0 ? { x: m[0] - aside, anchor: 'end' as const } : { x: m[0] + 9 }
+  if (l.label && here.has(l.a) && here.has(l.b)) out.push({ k: 'text', id: `${id}.label`, cls: 'nt-label', tone: l.tone, t: l.label, ...(upright ? { ...side, y: m[1] } : { x: m[0], y: busy ? m[1] - PKT / 2 - 9 : m[1] + 11, anchor: 'middle' as const }) })
   l.ports?.forEach((port, i) => {
     if (port === undefined || !here.has(i ? l.b : l.a)) return
     const c: Pt = i ? [q[0] - ux * 9, q[1] - uy * 9] : [p[0] + ux * 9, p[1] + uy * 9]

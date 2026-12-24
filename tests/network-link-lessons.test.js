@@ -29,7 +29,8 @@ function play(name, spec, input, own) {
 for (const file of fs.readdirSync(DIR).filter((f) => /^cn-0[23]-/.test(f))) {
   test(file, () => {
     const spec = JSON.parse(fs.readFileSync(new URL(file, DIR), 'utf8'))
-    const acts = spec.acts ?? [spec]
+    // A big scene names the files of its acts.
+    const acts = spec.acts?.map((n) => JSON.parse(fs.readFileSync(new URL(`${n}.json`, DIR), 'utf8'))) ?? [spec]
     for (const act of acts) {
       assert.ok(act.title.length <= (spec.acts ? 28 : 80), act.title)
       assert.ok(!act.hint || act.hint.length <= 160, act.hint)

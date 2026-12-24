@@ -34,8 +34,6 @@ A faster gate does not shorten the road. That one sentence answers many question
 
 ## Transmission or propagation?
 
-**Spot it:** a size, a rate, a distance and a speed, and the question asks for one or both delays.
-
 :::machine{#fig-link spec="cn-01-link" depth="quick"}
 :::
 
@@ -58,6 +56,8 @@ $T_p$ = 2 × 10⁶ / (2 × 10⁸) s = 10 ms.
 **1.2 ms and 10 ms.** Here the wire costs more than the sending.
 :::
 ::::
+
+**Spot it:** a size, a rate, a distance and a speed, and the question asks for one or both delays.
 
 :::trick{#trick-five-us title="5 µs for each kilometre" depth="quick"}
 In cable and fibre the signal makes $2 \times 10^8$ m/s. That is 200 km in a millisecond, or 5 µs for each km. Multiply, and no powers of ten are needed.
@@ -138,8 +138,6 @@ At the moment the last bit leaves the sender, where is the first bit: (i) if $T_
 
 ## When has the whole packet arrived?
 
-**Spot it:** “completely receive”, “reception of the last bit”, “time to deliver”.
-
 A packet has arrived when its **last** bit has. That bit first waits for all the others to leave, then it travels.
 
 :::machine{#fig-space spec="cn-01-space" depth="quick"}
@@ -162,6 +160,8 @@ B has the packet after 13 ms.
 **18.8 ms.**
 :::
 ::::
+
+**Spot it:** “completely receive”, “reception of the last bit”, “time to deliver”.
 
 :::trick{#trick-last-bit title="Follow only the last bit" depth="quick"}
 Forget the packet. Ask when the last bit leaves, and add one propagation.
@@ -226,8 +226,6 @@ $8 \times 9 \times 10^{12}$ / 36,000.
 
 ## How many bits are on the wire?
 
-**Spot it:** “bandwidth-delay product”, “bits in transit”, “length of a bit”.
-
 A long wire holds many bits at once, like a pipe holds water.
 
 :::machine{#fig-wire spec="cn-01-wire" depth="quick"}
@@ -252,6 +250,8 @@ $10^9 \times 5 \times 10^{-3}$.
 **5,000,000 bits**, about 625 kB.
 :::
 ::::
+
+**Spot it:** “bandwidth-delay product”, “bits in transit”, “length of a bit”.
 
 :::trick{#trick-bit-length title="Length of a bit, then divide" depth="quick"}
 At $2 \times 10^8$ m/s a bit is 200 m long at 1 Mbps, 20 m at 10 Mbps and 2 m at 100 Mbps. The wire's length over the bit's length is the number of bits.
@@ -309,8 +309,6 @@ $T_p$ = 1.5 ms, so the wire holds 1500 bits.
 
 ## Which delay grows with the traffic?
 
-**Spot it:** “traffic intensity”, “average queuing delay”, packets that arrive at the same time.
-
 Transmission, propagation and processing are the same for you at night and at noon. **Queuing** is not.
 
 :::machine{#fig-load spec="cn-01-load" depth="quick"}
@@ -329,6 +327,8 @@ $900 \times 8000$ = 7.2 Mbit.
 $I$ = 7.2 / 8 = **0.9**. It holds, but with long queues.
 :::
 ::::
+
+**Spot it:** “traffic intensity”, “average queuing delay”, packets that arrive at the same time.
 
 :::trick{#trick-half-of-rest title="All at once: half of the others" depth="quick"}
 When N equal packets arrive together, the average wait is $(N - 1) / 2$ transmissions, because the first waits 0 and the last $N - 1$.

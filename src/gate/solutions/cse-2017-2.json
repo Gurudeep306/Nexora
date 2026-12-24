@@ -1657,7 +1657,8 @@
       "pitfalls": [
         "Applying TCP rules (connect may be called only once) to UDP."
       ],
-      "verification": "This is standard Linux/BSD behaviour as documented in the connect(2) man page and in Stevens, UNP §8.11–8.12."
+      "verification": "This is standard Linux/BSD behaviour as documented in the connect(2) man page and in Stevens, UNP §8.11–8.12.",
+      "shortcut": "Think of a notebook with one line for the other side. I: several at the same time do not fit. II: a new connect writes over the line.\n\n- **Works when:** the socket is a UDP socket.\n- **Fails when:** it is a TCP socket: a second connect on a connected one gives an error."
     },
     "cse-2017-2-cs-19": {
       "approach": "Follow the referential actions: deleting a T1 row triggers T2’s ON DELETE action on rows whose S references it; only a cascade into T2 could, in turn, cascade back to T1.",

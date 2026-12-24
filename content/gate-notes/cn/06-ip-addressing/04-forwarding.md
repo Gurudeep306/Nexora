@@ -33,8 +33,6 @@ No row names the web server itself. A row for its **network** is enough, and the
 
 ## Which way out?
 
-**Spot it:** a table with prefixes or masks and interfaces, and one destination address.
-
 A row matches when **address AND mask** gives the network of the row. If several match, the **longest prefix** wins: it says the
 most about this address.
 
@@ -69,6 +67,8 @@ The last row holds .32 to .63. 77 is not among them.
 
 :::machine{#fig-forward-task spec="cn-06-forward-task" depth="quick"}
 :::
+
+**Spot it:** a table with prefixes or masks and interfaces, and one destination address.
 
 :::trick{#trick-longest-first title="Longest first, then stop" depth="quick"}
 Read the rows from the longest prefix to the shortest. The first one that holds the address is the answer.
@@ -156,8 +156,6 @@ Rows: 10.1.0.0/16 → A, 10.1.64.0/18 → B, 10.1.96.0/19 → C. Where does 10.1
 
 ## How many addresses go this way?
 
-**Spot it:** “how many addresses are forwarded to R1?”, or packets to several hosts and one next hop to count.
-
 A longer prefix cuts a hole into the block around it. Look at the bars from above: only the topmost counts.
 
 :::machine{#fig-owns spec="cn-06-owns" depth="quick"}
@@ -183,6 +181,8 @@ The first two go to R2.
 The last two go to R1: **200 packets**.
 :::
 ::::
+
+**Spot it:** “how many addresses are forwarded to R1?”, or packets to several hosts and one next hop to count.
 
 :::trick{#trick-cut-line title="Cut the line at every border" depth="quick"}
 Write the starts and ends of all blocks as one line of numbers. Each piece between two borders has one owner: its longest row. Then sort the hosts into the pieces.

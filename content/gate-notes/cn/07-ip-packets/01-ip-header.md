@@ -24,8 +24,6 @@ Scope: **GATE 2027** (IPv4). Asked almost every year.
 
 ## What is in the header?
 
-**Spot it:** a field and a question about it, or a header in hexadecimal.
-
 Do not learn the fields by heart. Ask who needs each one: routers on the way, or the target.
 
 :::machine{#fig-fields spec="cn-07-fields" depth="quick"}
@@ -57,6 +55,8 @@ HLEN has 4 bits, so options have a limit too:
 
 :::machine{#fig-options spec="cn-07-options" depth="quick"}
 :::
+
+**Spot it:** a field and a question about it, or a header in hexadecimal.
 
 :::trick{#trick-first-byte title="Look at the second hexadecimal digit" depth="quick"}
 A normal IPv4 packet begins with `45`. The second digit times 4 is the header length.
@@ -142,8 +142,6 @@ A packet has 1,000 bytes of data and an option of 11 bytes. Find HLEN and total 
 
 ## Time to live
 
-**Spot it:** a TTL value and a number of routers, or “why does this field exist?”
-
 Routing tables may disagree for a short time, and then a packet goes round in a circle. TTL ends that.
 
 :::machine{#fig-loop spec="cn-07-loop" depth="quick"}
@@ -168,6 +166,8 @@ Seven routers take 7.
 **7 routers**, and a packet that starts with **TTL 7** dies at the seventh. Check: with 8 it arrives with 1.
 :::
 ::::
+
+**Spot it:** a TTL value and a number of routers, or “why does this field exist?”
 
 :::trick{#trick-routers-only title="Count only what opens the IP header" depth="quick"}
 Mark the routers on the path and count them. Switches, hubs and access points do not lower TTL.
@@ -245,8 +245,6 @@ GATE 2014 (Set 2, Q25) counts the receiver as one more step: 26. A host that is 
 
 ## What does a router change?
 
-**Spot it:** “which fields are modified?”, or a header before and after a box.
-
 :::machine{#fig-change spec="cn-07-change" depth="quick"}
 :::
 
@@ -281,6 +279,8 @@ ffff − 41c7 = be38.
 **`be38`.** Check: 41c7 + be38 = ffff.
 :::
 ::::
+
+**Spot it:** “which fields are modified?”, or a header before and after a box.
 
 :::trick{#trick-always title="Ask: always, or may?" depth="quick"}
 “Always modified” leaves TTL and checksum. “May be modified” adds length, flags and offset. The addresses stay, unless there is NAT.
@@ -356,8 +356,6 @@ The sum falls by 0100, so the checksum rises by 0100.
 
 ## What does IP promise?
 
-**Spot it:** true or false statements about IP.
-
 :::machine{#fig-promise spec="cn-07-promise" depth="quick"}
 :::
 
@@ -382,6 +380,8 @@ Data: the TCP or UDP checksum.
 **IP, TCP, TCP or UDP.**
 :::
 ::::
+
+**Spot it:** true or false statements about IP.
 
 :::trick{#trick-remember title="Would a router have to remember?" depth="quick"}
 If a promise needs a memory of earlier packets, IP does not give it.

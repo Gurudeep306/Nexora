@@ -1,0 +1,232 @@
+[
+  {
+    "id": "stop-and-wait-efficiency",
+    "name": "Efficiency of Stop-and-Wait",
+    "tex": "\\eta = \\frac{T_t}{T_t + 2T_p} = \\frac{1}{1 + 2a}, \\quad a = \\frac{T_p}{T_t}",
+    "when": "one frame is out at a time, nothing is lost, the ACK takes no time",
+    "wrong": "1 / (1 + a): the ACK needs the way back too",
+    "lesson": "stop-and-wait",
+    "derive": "fig-one",
+    "example": "ex-short-link"
+  },
+  {
+    "id": "stop-and-wait-cycle",
+    "name": "Cycle with an ACK and handling",
+    "tex": "T_t + 2T_p + T_{ack} + 2T_{work}",
+    "when": "the question gives the size of the ACK or a handling time; handling counts once at each end",
+    "wrong": "T_t + 2T_p although the ACK has a size",
+    "lesson": "stop-and-wait",
+    "derive": "fig-parts",
+    "example": "ex-with-ack"
+  },
+  {
+    "id": "stop-and-wait-throughput",
+    "name": "Throughput of Stop-and-Wait",
+    "tex": "\\frac{L}{\\text{cycle}} = \\eta R",
+    "when": "L holds only the data bits when the header is not to count",
+    "wrong": "L / T_t: that is the rate of the link",
+    "lesson": "stop-and-wait",
+    "derive": "fig-one",
+    "example": "ex-slow-back"
+  },
+  {
+    "id": "smallest-frame",
+    "name": "Smallest frame for an efficiency",
+    "tex": "L \\ge \\frac{\\eta}{1 - \\eta} \\cdot 2T_p \\cdot R",
+    "when": "Stop-and-Wait, the ACK takes no time; for one half it is L = 2 T_p R",
+    "wrong": "one T_p: only half of the wait",
+    "lesson": "stop-and-wait",
+    "derive": "fig-size",
+    "example": "ex-three-quarters"
+  },
+  {
+    "id": "length-in-frames",
+    "name": "The ratio a",
+    "tex": "a = \\frac{T_p}{T_t} = \\frac{d \\cdot R}{v \\cdot L}",
+    "when": "one value of a holds for every link with the same product",
+    "wrong": "T_t / T_p",
+    "lesson": "stop-and-wait",
+    "derive": "fig-curve",
+    "example": "ex-faster-and-larger"
+  },
+  {
+    "id": "average-sendings",
+    "name": "Average sendings of a frame",
+    "tex": "\\frac{1}{1 - p}",
+    "when": "each sending is lost with the same chance p, independent of the others; with lost ACKs 1 − p is the chance that both get through",
+    "wrong": "1 + p: repeats get lost too",
+    "lesson": "stop-and-wait",
+    "derive": "fig-lose-frame",
+    "example": "ex-ninety"
+  },
+  {
+    "id": "stop-and-wait-loss",
+    "name": "Stop-and-Wait with losses",
+    "tex": "\\eta = \\frac{1 - p}{1 + 2a}",
+    "when": "the timer is 2 T_p, so a lost frame costs one cycle",
+    "wrong": "1/(1 + 2a) − p",
+    "lesson": "stop-and-wait",
+    "derive": "fig-lose-frame",
+    "example": "ex-lossy-link"
+  },
+  {
+    "id": "window-efficiency",
+    "name": "Efficiency of a sliding window",
+    "tex": "\\eta = \\min\\left(1, \\frac{W}{1 + 2a}\\right)",
+    "when": "nothing is lost, the ACK takes no time",
+    "wrong": "W / (1 + 2a) above 1: a link cannot be more than busy",
+    "lesson": "sliding-window",
+    "derive": "fig-fill",
+    "example": "ex-four-frames"
+  },
+  {
+    "id": "window-throughput",
+    "name": "Throughput of a sliding window",
+    "tex": "\\min\\left(R, \\frac{W L}{T_t + 2T_p}\\right)",
+    "when": "nothing is lost",
+    "wrong": "W L / 2T_p: forgets the time of the frame itself",
+    "lesson": "sliding-window",
+    "derive": "fig-fill",
+    "example": "ex-four-frames"
+  },
+  {
+    "id": "full-window",
+    "name": "Smallest window for a busy link",
+    "tex": "W \\ge 1 + 2a",
+    "when": "rounded up to a whole frame",
+    "wrong": "2a: forgets the first frame; 1 + a: forgets the way back",
+    "lesson": "sliding-window",
+    "derive": "fig-pipe",
+    "example": "ex-sixteen"
+  },
+  {
+    "id": "window-for-share",
+    "name": "Smallest window for a wanted use",
+    "tex": "W = \\lceil \\eta\\,(1 + 2a) \\rceil",
+    "when": "the target is an efficiency η",
+    "wrong": "rounding 1 + 2a up before multiplying",
+    "lesson": "sliding-window",
+    "derive": "fig-fill",
+    "example": "ex-sixty"
+  },
+  {
+    "id": "numbers-bits",
+    "name": "Bits for N different numbers",
+    "tex": "k = \\lceil \\log_2 N \\rceil",
+    "when": "N is W, W + 1 or 2W, as the protocol asks",
+    "wrong": "log2 rounded to the nearest",
+    "lesson": "sliding-window",
+    "derive": "fig-ring",
+    "example": "ex-twenty-one"
+  },
+  {
+    "id": "no-repeat",
+    "name": "Bits so that no number comes back within T",
+    "tex": "2^k \\ge \\frac{R \\cdot T}{\\text{bits of one numbered unit}}",
+    "when": "every byte (8 bits) or every frame (L bits) has its own number",
+    "wrong": "counting bits when bytes are numbered",
+    "lesson": "sliding-window",
+    "derive": "fig-ring",
+    "example": "ex-thirty-seconds"
+  },
+  {
+    "id": "piggyback-cycle",
+    "name": "Cycle with piggybacked ACKs",
+    "tex": "2T_t + 2T_p, \\quad W \\ge 2 + 2a",
+    "when": "the ACK rides on a data frame of the same size that starts at once",
+    "wrong": "T_t + 2T_p: the frame that carries the ACK must arrive whole",
+    "lesson": "sliding-window",
+    "derive": "fig-piggy",
+    "example": "ex-both-busy"
+  },
+  {
+    "id": "go-back-n-window",
+    "name": "Largest window of Go-Back-N",
+    "tex": "W \\le 2^k - 1",
+    "when": "the receiver has a window of 1",
+    "wrong": "2^k: after lost ACKs an old number looks new",
+    "lesson": "go-back-n",
+    "derive": "fig-largest",
+    "example": "ex-three-safe"
+  },
+  {
+    "id": "go-back-n-bits",
+    "name": "Bits for Go-Back-N",
+    "tex": "k = \\lceil \\log_2 (W + 1) \\rceil",
+    "when": "W is the sender's window, already rounded up",
+    "wrong": "log2 W: one number must stay free",
+    "lesson": "go-back-n",
+    "derive": "fig-design",
+    "example": "ex-forty-one"
+  },
+  {
+    "id": "go-back-n-resend",
+    "name": "Sendings that one loss adds",
+    "tex": "W",
+    "when": "at least W − 1 more frames follow the lost one, and no repeat is lost",
+    "wrong": "1: that is Selective Repeat",
+    "lesson": "go-back-n",
+    "derive": "fig-gbn",
+    "example": "ex-ten-frames"
+  },
+  {
+    "id": "window-frame-time",
+    "name": "Frame for a wanted use with a window",
+    "tex": "T_t = \\frac{2T_p\\,\\eta}{W - \\eta}",
+    "when": "a window of W frames and an efficiency η of at most 1",
+    "wrong": "2 T_p η / W: only nearly right, for a large W",
+    "lesson": "go-back-n",
+    "derive": "fig-rate",
+    "example": "ex-frame-for-half"
+  },
+  {
+    "id": "go-back-n-loss",
+    "name": "Go-Back-N with losses",
+    "tex": "\\eta = \\frac{1 - p}{1 + 2ap}",
+    "when": "W ≥ 1 + 2a and a timer of 2 T_p, so a loss costs 1 + 2a frame times",
+    "wrong": "1 − p: that is Selective Repeat",
+    "lesson": "go-back-n",
+    "derive": "fig-x-loss-cost",
+    "example": "ex-one-in-ten"
+  },
+  {
+    "id": "two-windows",
+    "name": "Two windows and the numbers",
+    "tex": "W_S + W_R \\le 2^k",
+    "when": "always, for every protocol of this family",
+    "wrong": "max(W_S, W_R) ≤ 2^k: old and new numbers must not touch",
+    "lesson": "selective-repeat",
+    "derive": "fig-half",
+    "example": "ex-six-numbers"
+  },
+  {
+    "id": "selective-repeat-window",
+    "name": "Largest window of Selective Repeat",
+    "tex": "W \\le 2^{k-1}",
+    "when": "both windows are equal",
+    "wrong": "2^k − 1: that is Go-Back-N",
+    "lesson": "selective-repeat",
+    "derive": "fig-half",
+    "example": "ex-three-bits"
+  },
+  {
+    "id": "selective-repeat-bits",
+    "name": "Bits for Selective Repeat",
+    "tex": "k = 1 + \\lceil \\log_2 W \\rceil",
+    "when": "both windows are equal, W already rounded up",
+    "wrong": "log2 W: no room for the receiver's window",
+    "lesson": "selective-repeat",
+    "derive": "fig-bits",
+    "example": "ex-sixty-percent"
+  },
+  {
+    "id": "selective-repeat-loss",
+    "name": "Selective Repeat with losses",
+    "tex": "\\eta = 1 - p",
+    "when": "the window is so large that the sender never stops for a missing ACK",
+    "wrong": "(1 − p) W / (1 + 2a) above 1 − p",
+    "lesson": "selective-repeat",
+    "derive": "fig-three",
+    "example": "ex-three-shares"
+  }
+]

@@ -24,8 +24,6 @@ Scope: **GATE 2027** (NAT is named in the syllabus). Asked in 2024.
 
 ## What does the translator rewrite?
 
-**Spot it:** a private and a public address, a table, or “which fields are modified?”
-
 :::machine{#fig-nat spec="cn-07-nat" depth="quick"}
 :::
 
@@ -49,6 +47,8 @@ NAT has the public address 203.0.113.5 and gives port 40001 to 192.168.1.10:5100
 Inside, the answer goes to **192.168.1.10:51000**. The server never saw this address.
 :::
 ::::
+
+**Spot it:** a private and a public address, a table, or “which fields are modified?”
 
 :::trick{#trick-inside-end title="Only the inside end changes" depth="quick"}
 Mark the end that stands inside. Its address and port are replaced in both directions: it is the source going out, and the destination coming in.

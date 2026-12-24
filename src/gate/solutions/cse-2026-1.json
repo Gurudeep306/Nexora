@@ -5644,7 +5644,7 @@
           "reason": "$W = 1 + a = 11$ counts only the one-way delay."
         }
       ],
-      "shortcut": "$a = T_p / T_t = 100 / 10 = 10$, and 100% utilisation needs $W \\ge 1 + 2a = 21$.",
+      "shortcut": "$a = 100/10 = 10$, so $W = 1 + 2a = 21$.\n\n- **Works when:** the ACK takes no time and the link is to be busy all the time.\n- **Fails when:** you forget the frame itself ($2a = 20$, option C) or the way back ($1 + a = 11$, option D).",
       "pitfalls": [
         "Using $2a$ instead of $1 + 2a$.",
         "Mixing kbps with bytes: the frame size is given in bits."

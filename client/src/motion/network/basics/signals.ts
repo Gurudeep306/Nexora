@@ -2,12 +2,16 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { net, type PlotPanel, type TablePanel } from '../picture.ts'
 import { alias, curve, fromDb, levels, middle, nyquist, partial, PER_BIT, read, shannon, sine, square, toDb, wear, type Pt } from '../rules/physical.ts'
-import { choice, formula, many, num, number, whole } from './shared.ts'
+import { choice, formula, many, num, number, time, whole } from './shared.ts'
 
 const T = String.raw
 /** 3400 Hz, 4 kHz, 1 MHz. */
 export const hertz = (x: number) => (x >= 1e9 ? `${num(x / 1e9)} GHz` : x >= 1e6 ? `${num(x / 1e6)} MHz` : x >= 1e4 || (x >= 1000 && x % 1000 === 0) ? `${num(x / 1000)} kHz` : `${num(x)} Hz`)
 export const bps = (x: number, d = 2) => (x >= 1e9 ? `${num(x / 1e9, d)} Gbps` : x >= 1e6 ? `${num(x / 1e6, d)} Mbps` : x >= 1000 ? `${num(x / 1000, d)} kbps` : `${num(x, d)} bps`)
+/** 2 million instead of 2000000, in a sentence. */
+export const large = (x: number) => (x >= 1e6 ? `${num(x / 1e6)} million` : num(x))
+/** A true minus sign in a sentence. */
+export const minus = (s: string) => s.replace(/^-/, '−')
 export const tex = (s: string) => s.replace(/^([\d.−-]+) (.*)$/, (_, n, u) => String.raw`${n}\ \text{${u}}`)
 export const bitsOf = (s: string) => {
   const b = [...s.replace(/\s/g, '')]
@@ -74,10 +78,11 @@ export const signals: Views = {
       const passed = parts.filter((k) => k <= most)
       const seen = most ? curve(partial(piece, most), 0, bits.length, bits.length * PER_BIT).map((p) => p[1]) : []
       const good = passed.length > 0 && read(seen.slice(0, bits.length * PER_BIT)).every((b, i) => b === bits[i])
+      const simple = read(curve(partial(piece, shown[0]), 0, bits.length, bits.length * PER_BIT).map((p) => p[1]).slice(0, bits.length * PER_BIT)).every((b, i) => b === bits[i])
       const n = net('Bits are made of sines')
-      n.step('The bits', `${bps(d.rate)}: each bit lasts one ${num(d.rate)}th of a second. The pattern repeats after ${many(turn, 'bit')}, so its slowest wave makes ${num(f1)} turns a second.`, [line(0), table(0), formula([['f', T`f_1 = \frac{\text{bit rate}}{${turn}} = ${tex(hertz(f1))}`]])])
-      n.step('One sine alone', 'Round, but already high where the bit is 1 and low where it is 0.', [line(shown[0]), table(shown[0])])
-      n.step('Add a faster, smaller one', `${hertz(shown[1] * f1)} joins. The tops become flatter and the edges steeper.`, [line(shown[1]), table(shown[1])])
+      n.step('The bits', `${bps(d.rate)}: each bit lasts ${time(1000 / d.rate)}. The pattern repeats after ${many(turn, 'bit')}, so its slowest sine has ${hertz(f1)}.`, [line(0), table(0), formula([['f', T`f_1 = \frac{\text{bit rate}}{${turn}} = ${tex(hertz(f1))}`]])])
+      n.step('One sine alone', simple ? 'Round, but already high where the bit is 1 and low where it is 0.' : 'Round, and far from the bits. One slow wave cannot follow them.', [line(shown[0]), table(shown[0])])
+      n.step(simple ? 'Add a faster, smaller one' : 'Add the next, faster one', `${hertz(shown[1] * f1)} joins. ${simple ? 'The tops become flatter and the edges steeper.' : 'The sum begins to follow the bits.'}`, [line(shown[1]), table(shown[1])])
       n.step('Four sines', 'Every further sine sharpens the edges. For perfect corners you would need endless many.', [line(shown[2]), table(shown[2])])
       n.step(`A wire of ${hertz(d.hz)}`, passed.length === 0 ? `It lets no frequency above ${hertz(d.hz)} pass, and even the slowest sine is faster. Nothing of the bits arrives.` : `It lets no frequency above ${hertz(d.hz)} pass. The corners go round.${good ? ' In the middle of each bit the height still tells 1 from 0.' : ' Some bits can no longer be told apart.'}`, [line(most && passed.length ? most : 0, !good), table(0, most), formula([['b', T`B = ${tex(hertz(d.hz))}`]])], { result: good ? 'round, but readable' : 'lost' })
       return n.done()
@@ -95,7 +100,7 @@ export const signals: Views = {
         const w = Math.log2(m)
         const groups = Array.from({ length: S }, (_, i) => Array.from({ length: w }, (_, k) => all[(i * w + k) % all.length]).join(''))
         const h = groups.map((g) => (2 * parseInt(g, 2)) / (m - 1) - 1)
-        return signal('s', groups.map(() => 0), [{ id: 'line', points: h.flatMap((v, i): Pt[] => [[i, +v.toFixed(3)], [i + 1, +v.toFixed(3)]]), tone: 'now' }], { names: groups, marks: Array.from({ length: m }, (_, i) => ({ id: `l${i}`, axis: 'y' as const, at: +((2 * i) / (m - 1) - 1).toFixed(3), label: '', tone: 'seen' as const })), tall: 1.7 })
+        return signal('s', groups.map(() => 0), [{ id: 'line', points: h.flatMap((v, i): Pt[] => [[i, +v.toFixed(3)], [i + 1, +v.toFixed(3)]]), tone: 'now' }], { names: groups, marks: m > 16 ? [] : Array.from({ length: m }, (_, i) => ({ id: `l${i}`, axis: 'y' as const, at: +((2 * i) / (m - 1) - 1).toFixed(3), label: '', tone: 'seen' as const })), tall: 1.7 })
       }
       n.step('A symbol is one state', `The line changes ${num(d.baud)} times a second and holds each state in between. One state is one symbol, so this is ${num(d.baud)} baud.`, [draw(d.levels[0]), table(-1)])
       d.levels.forEach((m, i) => n.step(`${m} levels: ${many(Math.log2(m), 'bit')}`, i === 0 ? `With ${m} possible heights a symbol tells one of ${m} things. That takes ${many(Math.log2(m), 'bit')}.` : `The line changes as often as before. But one of ${m} heights says more: ${Math.log2(m)} bits, because 2 to the power ${Math.log2(m)} is ${m}.`, [draw(m), table(i), formula([['r', T`${num(d.baud)} \times \log_2 ${m} = \now{${num(d.baud * Math.log2(m))}}`]])]))
@@ -115,7 +120,7 @@ export const signals: Views = {
       const table = (): TablePanel => ({ kind: 'table', id: 'read', cols: ['', ...bits.map(() => ' ')], rows: [{ id: 'sent', cells: ['sent', ...bits.map(String)] }, { id: 'got', cells: ['read', ...got.map(String)], tones: [undefined, ...got.map((_, i) => (wrong.includes(i) ? ('bad' as const) : undefined))] }] })
       const n = net('What the wire does')
       n.step('Sent', 'High for 1, low for 0. Clean edges, full strength.', [draw(0)])
-      n.step('Attenuation: weaker', `The wire turns part of the energy into heat. After this stretch the height is ${num(100 * d.gain)}% of what was sent.`, [draw(1)])
+      n.step(d.gain < 1 ? 'Attenuation: weaker' : 'Hardly any loss', d.gain < 1 ? `The wire turns part of the energy into heat. After this stretch the height is ${num(100 * d.gain)}% of what was sent.` : 'A short stretch takes away so little that the height is still what was sent.', [draw(1)])
       n.step('Distortion: smeared', 'Fast sines suffer more than slow ones and do not arrive together. So the edges lean over, and one bit runs into the next.', [draw(2)])
       n.step('Noise: strangers join', 'Warm electrons, motors and other wires add their own voltage. It is random, so nobody can subtract it.', [draw(3)])
       n.step('The receiver looks once', `In the middle of each bit it asks: above the line or below? ${wrong.length ? `The noise pushed ${wrong.length === 1 ? 'one value' : `${wrong.length} values`} to the wrong side.` : 'All values are on the right side.'}`, [draw(3, true), table()], { result: wrong.length ? `${many(wrong.length, 'bit')} wrong` : 'all right' })
@@ -126,14 +131,17 @@ export const signals: Views = {
   decibel: view<{ start: number; parts: { name: string; db: number }[] }>({
     make: (d) => {
       const at = d.parts.reduce<number[]>((a, p) => [...a, a.at(-1)! + p.db], [0])
-      const mw = (db: number) => num(d.start * fromDb(db), 3)
-      const table = (upTo: number): TablePanel => ({ kind: 'table', id: 'rows', cols: ['After', 'dB', 'Factor', 'Power'], rows: [{ id: 'r', cells: ['start', '', '', `${num(d.start)} mW`] }, ...d.parts.map((p, i) => ({ id: `r${i}`, cells: [p.name, `${p.db > 0 ? '+' : '−'}${Math.abs(p.db)}`, i <= upTo ? `× ${num(fromDb(p.db), 3)}` : '', i <= upTo ? `${mw(at[i + 1])} mW` : ''], tone: i === upTo ? ('now' as const) : undefined }))] })
+      // Two digits are what one reckons with: −3 dB is a half.
+      const two = (x: number) => num(+x.toPrecision(2), 6)
+      const mw = (db: number) => two(d.start * fromDb(db))
+      const like = (x: number) => (Math.abs(+x.toPrecision(2) / x - 1) < 1e-9 ? '=' : T`\approx`)
+      const table = (upTo: number): TablePanel => ({ kind: 'table', id: 'rows', cols: ['After', 'dB', 'Factor', 'mW'], rows: [{ id: 'r', cells: ['start', '', '', num(d.start)] }, ...d.parts.map((p, i) => ({ id: `r${i}`, cells: [p.name, `${p.db > 0 ? '+' : '−'}${Math.abs(p.db)}`, i <= upTo ? two(fromDb(p.db)) : '', i <= upTo ? mw(at[i + 1]) : ''], tone: i === upTo ? ('now' as const) : undefined }))] })
       const plot = (upTo: number): PlotPanel => ({ kind: 'plot', id: 'level', x: { label: 'along the way', min: 0, max: d.parts.length, ticks: [] }, y: { label: 'dB against the start', min: Math.min(...at) - 3, max: Math.max(...at) + 3 }, lines: [{ id: 'l', points: at.slice(0, upTo + 2).map((v, i): Pt => [i, v]), tone: 'now' }], points: [{ id: 'p', x: upTo + 1, y: at[upTo + 1], tone: 'now' }] })
       const n = net('Decibels')
-      n.step('Compare two powers', `Take the ratio, its logarithm to the base 10, and ten times that. Half the power is ${num(toDb(0.5), 1)} dB, a tenth is −10 dB.`, [table(-1), plot(-1), formula([['d', T`\text{dB} = 10 \log_{10} \now{\frac{P_2}{P_1}}`]])])
-      d.parts.forEach((p, i) => n.step(`${p.name}: ${p.db > 0 ? '+' : '−'}${Math.abs(p.db)} dB`, `${p.db < 0 ? 'A loss.' : 'A gain.'} The power is multiplied by ${num(fromDb(p.db), 3)}. In decibels you simply ${p.db < 0 ? `take away ${-p.db}` : `add ${p.db}`}.`, [table(i), plot(i), formula([['f', T`10^{${p.db}/10} = \now{${num(fromDb(p.db), 3)}}`]])]))
+      n.step('Compare two powers', `Take the ratio, its logarithm to the base 10, and ten times that. Half the power is ${minus(num(toDb(0.5), 1))} dB, a tenth is −10 dB.`, [table(-1), plot(-1), formula([['d', T`\text{dB} = 10 \log_{10} \now{\frac{P_2}{P_1}}`]])])
+      d.parts.forEach((p, i) => n.step(`${p.name}: ${p.db > 0 ? '+' : '−'}${Math.abs(p.db)} dB`, `${p.db < 0 ? 'A loss.' : 'A gain.'} The power is multiplied by ${two(fromDb(p.db))}. In decibels you simply ${p.db < 0 ? `take away ${-p.db}` : `add ${p.db}`}.`, [table(i), plot(i), formula([['f', T`10^{${p.db}/10} ${like(fromDb(p.db))} \now{${two(fromDb(p.db))}}`]])]))
       const all = at.at(-1)!
-      n.step('Add them all', 'A logarithm turns products into sums. So the whole way is one sum of small numbers.', [table(d.parts.length - 1), plot(d.parts.length - 1), formula([['s', T`${d.parts.map((p, i) => (i && p.db > 0 ? `+ ${p.db}` : String(p.db))).join(' ')} = \now{${num(all)}}\ \text{dB}`], ['p', T`${num(d.start)} \times 10^{${num(all)}/10} = ${mw(all)}\ \text{mW}`]])], { result: `${num(all)} dB, ${mw(all)} mW` })
+      n.step('Add them all', 'A logarithm turns products into sums. So the whole way is one sum of small numbers.', [table(d.parts.length - 1), plot(d.parts.length - 1), formula([['s', T`${d.parts.map((p, i) => (i && p.db > 0 ? `+ ${p.db}` : String(p.db))).join(' ')} = \now{${num(all)}}\ \text{dB}`], ['p', T`${num(d.start)} \times 10^{${num(all)}/10} ${like(d.start * fromDb(all))} ${mw(all)}\ \text{mW}`]])], { result: `${minus(num(all))} dB, ${mw(all)} mW` })
       return n.done()
     },
   }),
@@ -159,7 +167,7 @@ export const signals: Views = {
       n.step('One look in each turn', 'The channel carries nothing faster than this wave. We look once in each turn and always see the same height. A flat line would look the same.', [show(1, true)])
       n.step('Four looks in three turns', 'Better, but a wave that turns only once in that time goes through the same points. We still cannot tell which one it was.', [show(4 / 3, true)])
       n.step('Two looks in each turn', 'Top, bottom, top, bottom. No slower wave does that. Two looks a turn catch everything the channel can carry, and more looks find nothing new.', [show(2, false), formula([['s', T`\text{looks a second} = \now{2B}`]])])
-      n.step('So two symbols a turn', `Now send: one symbol for the upper half, one for the lower. A channel of ${hertz(d.hz)} has ${num(d.hz)} turns a second.`, [symbols(2), formula([['s', T`2B = 2 \times ${num(d.hz)} = \now{${num(2 * d.hz)}}`], ['t', T`\text{symbols a second}`]])])
+      n.step('So two symbols a turn', `Now send: one symbol for the upper half, one for the lower. A channel of ${hertz(d.hz)} has ${large(d.hz)} turns a second.`, [symbols(2), formula([['s', T`2B = 2 \times ${num(d.hz)} = \now{${num(2 * d.hz)}}`], ['t', T`\text{symbols a second}`]])])
       n.step(`${m} levels`, `${m === 2 ? 'With two heights a symbol is one bit.' : `Each symbol picks one of ${m} heights, and that is ${w} bits.`} Without noise nothing stops you from taking more.`, [m === 2 ? symbols(2) : symbols(m), formula([['s', T`C = 2B \now{\log_2 M}`], ['t', T`= ${num(2 * d.hz)} \times ${w} = ${num(nyquist(d.hz, m))}`]])], { result: bps(nyquist(d.hz, m)) })
       return n.done()
     },
@@ -172,6 +180,7 @@ export const signals: Views = {
       const snr = fromDb(db)
       const m = levels(snr)
       const whole = Math.max(1, Math.floor(m + 1e-9))
+      const unit = d.hz >= 1e6 ? T`${num(d.hz / 1e6)}\ \text{M}` : num(d.hz)
       const [top, low] = [Math.sqrt(snr + 1), 1]
       const y = { label: 'volts', min: +(-top * 1.15).toFixed(3), max: +(top * 1.15).toFixed(3), ticks: [] as number[] }
       const hiss = wear([1, 1, 1, 1, 1, 1], { gain: 0, spread: 1, seed: 7 }).map((v) => Math.max(-1, Math.min(1, v * 0.6)))
@@ -186,7 +195,7 @@ export const signals: Views = {
       n.step('Signal and noise', 'Powers add, so what arrives stays inside the root of S + N.', [{ kind: 'plot', id: 'v', x, y, lines: [{ id: 'l', points: sent(true), tone: 'now' }], marks: band(0, +top.toFixed(3), 's', '√(S + N)') }])
       n.step('How many levels fit?', `Each level needs its own strip, as high as the noise. ${whole < 2 ? 'Not even two fit in one look, so a single look cannot carry a bit.' : `About ${num(m, 1)} strips fit. Closer, and the noise would carry one level into the next.`}`, [{ kind: 'plot', id: 'v', x, y, lines: [{ id: 'l', points: sent(true), tone: 'now' }], marks: whole <= 12 ? Array.from({ length: whole + 1 }, (_, i) => ({ id: `e${i}`, axis: 'y' as const, at: +((2 * i - whole) * low).toFixed(3), label: '' })) : [] }, formula([['m', T`M = \frac{\sqrt{S+N}}{\sqrt{N}} = \now{\sqrt{1 + \tfrac{S}{N}}}`]])])
       n.step('Put it into 2B log M', 'The root is a half in the logarithm, and it cancels the 2. This is Shannon’s limit. No clever sender passes it.', [{ kind: 'plot', id: 'v', x, y, lines: [{ id: 'l', points: sent(true), tone: 'now' }] }, formula([['a', T`2B \log_2 \sqrt{1 + \tfrac{S}{N}}`], ['c', T`C = \now{B \log_2\left(1 + \tfrac{S}{N}\right)}`]])])
-      n.step('With numbers', `${hertz(d.hz)} and ${db} dB. ${snr > 20 ? `For a large ratio the 1 hardly counts, and each 3 dB more give one more bit for every hertz.` : 'Here the 1 still counts.'}`, [{ kind: 'plot', id: 'v', x, y, lines: [{ id: 'l', points: sent(true), tone: 'now' }] }, formula([['c', T`C = ${num(d.hz)} \times \log_2 ${num(1 + snr, 1)}`], ['v', T`= ${num(d.hz)} \times ${num(Math.log2(1 + snr), 2)} = ${tex(bps(shannon(d.hz, snr)))}`]])], { result: `at most ${bps(shannon(d.hz, snr))}` })
+      n.step('With numbers', `${hertz(d.hz)} and ${db} dB. ${snr > 20 ? `For a large ratio the 1 hardly counts, and each 3 dB more give one more bit for every hertz.` : 'Here the 1 still counts.'}`, [{ kind: 'plot', id: 'v', x, y, lines: [{ id: 'l', points: sent(true), tone: 'now' }] }, formula([['c', T`C = ${unit} \times \log_2 ${num(1 + snr, 1)}`], ['v', T`= ${unit} \times ${num(Math.log2(1 + snr), 2)} = ${tex(bps(shannon(d.hz, snr)))}`]])], { result: `at most ${bps(shannon(d.hz, snr))}` })
       return n.done()
     },
   }),
@@ -201,13 +210,13 @@ export const signals: Views = {
       const best = Math.floor(cross + 1e-9)
       const max = Math.max(10, k)
       const y = { label: unit === 1e6 ? 'Mbps' : 'kbps', min: 0, max: +((1.1 * 2 * d.hz * max) / unit).toFixed(3) }
-      const plot = (o: { s?: boolean; at?: number; ok?: boolean; mark?: boolean }): PlotPanel => ({ kind: 'plot', id: 'p', x: { label: 'bits in a symbol', min: 0, max, ticks: [0, 2, 4, 6, 8, 10] }, y, lines: [{ id: 'n', name: 'Nyquist', points: [[0, 0], [max, +((2 * d.hz * max) / unit).toFixed(4)]] }, ...(o.s ? [{ id: 's', name: 'Shannon', points: [[0, +(C / unit).toFixed(4)], [max, +(C / unit).toFixed(4)]] as Pt[], tone: 'now' as const }] : [])], points: o.at === undefined ? [] : [{ id: 'you', x: o.at, y: +((2 * d.hz * o.at) / unit).toFixed(4), tone: o.ok ? 'now' : 'bad', label: bps(2 * d.hz * o.at), ...(d.free ? { drag: 'bits' } : {}) }], marks: o.mark ? [{ id: 'c', axis: 'x', at: +cross.toFixed(3), label: num(cross, 2) }] : [] })
+      const plot = (o: { s?: boolean; at?: number; you?: boolean; ok?: boolean; mark?: boolean }): PlotPanel => ({ kind: 'plot', id: 'p', x: { label: 'bits in a symbol', min: 0, max, ticks: [0, 2, 4, 6, 8, 10] }, y, lines: [{ id: 'n', name: 'Nyquist', points: [[0, 0], [max, +((2 * d.hz * max) / unit).toFixed(4)]] }, ...(o.s ? [{ id: 's', name: 'Shannon', points: [[0, +(C / unit).toFixed(4)], [max, +(C / unit).toFixed(4)]] as Pt[], tone: 'now' as const }] : [])], points: o.at === undefined ? [] : [{ id: o.you ? 'you' : 'best', x: o.at, y: +((2 * d.hz * o.at) / unit).toFixed(4), tone: o.ok ? 'now' : 'bad', ...(d.free && o.you ? { drag: 'bits' } : {}) }], marks: o.mark ? [{ id: 'c', axis: 'x', at: +cross.toFixed(3), label: num(cross, 2) }] : [] })
       const n = net('Which limit holds?')
-      n.step('Nyquist rises', `More levels put more bits into each of the ${num(2 * d.hz)} symbols a second. Nyquist knows nothing of noise, so this line has no end.`, [plot({}), formula([['n', T`2B \log_2 M`]])])
+      n.step('Nyquist rises', `More levels put more bits into each of the ${large(2 * d.hz)} symbols a second. Nyquist knows nothing of noise, so this line has no end.`, [plot({}), formula([['n', T`2B \log_2 M`]])])
       n.step('Shannon does not', `Levels do not appear in his formula. With ${d.db} dB the ceiling is ${bps(C)}, however clever the symbols are.`, [plot({ s: true }), formula([['s', T`B \log_2\left(1 + \tfrac{S}{N}\right)`]])])
       n.step('Where they meet', 'Up to here a symbol can be filled. Beyond it, the levels are closer than the noise allows.', [plot({ s: true, mark: true }), formula([['e', T`\log_2 M = \frac{C}{2B} = \now{${num(cross, 2)}}`]])])
       n.step(best < 1 ? 'Less than one bit' : `Whole bits: ${best}`, best < 1 ? 'Even two levels ask for more than the ceiling. One bit must be spread over several symbols.' : `M is a power of two, so go down to ${many(best, 'bit')}: ${2 ** best} levels. One bit more would pass the ceiling.`, [best < 1 ? plot({ s: true, mark: true }) : plot({ s: true, mark: true, at: best, ok: true }), formula([['e', best < 1 ? T`C < 2B` : T`M = 2^{${best}} = \now{${2 ** best}}`]])], { result: best < 1 ? 'below 1 bit a symbol' : `${2 ** best} levels, ${bps(2 * d.hz * best)}` })
-      if (d.free || k !== best) n.step(`Your choice: ${many(k, 'bit')}`, k <= cross ? `${2 ** k} levels stay under the ceiling. The rate is what Nyquist says.` : `${2 ** k} levels ask for ${bps(2 * d.hz * k)}. The noise mixes them up, and Shannon’s ceiling holds.`, [plot({ s: true, mark: true, at: k, ok: k <= cross }), formula([['e', T`\min(${num((2 * d.hz * k) / unit, 2)},\ ${num(C / unit, 2)}) = \now{${num(Math.min(2 * d.hz * k, C) / unit, 2)}}`]])], { result: k <= cross ? bps(2 * d.hz * k) : `not above ${bps(C)}` })
+      if (d.free || k !== best) n.step(`Your choice: ${many(k, 'bit')}`, k <= cross ? `${2 ** k} levels stay under the ceiling. The rate is what Nyquist says.` : `${2 ** k} levels ask for ${bps(2 * d.hz * k)}. The noise mixes them up, and Shannon’s ceiling holds.`, [plot({ s: true, mark: true, at: k, you: true, ok: k <= cross }), formula([['e', T`\min(${num((2 * d.hz * k) / unit, 2)},\ ${num(C / unit, 2)}) = \now{${num(Math.min(2 * d.hz * k, C) / unit, 2)}}`]])], { result: k <= cross ? bps(2 * d.hz * k) : `not above ${bps(C)}` })
       return n.done()
     },
   }),

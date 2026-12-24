@@ -24,8 +24,6 @@ CSMA/CD needs a host that hears a collision while it sends. A radio cannot: its 
 
 ## Hidden and exposed stations
 
-**Spot it:** “stations in a row, each hears only its neighbours”, “hidden terminal”, “may both transmit at the same time?”.
-
 On a cable all hosts hear the same. In the air each one hears only what is near. Yet a sender listens where **it** stands.
 
 :::machine{#fig-hidden spec="cn-04-hidden" depth="quick"}
@@ -49,6 +47,8 @@ A hears neither C nor D. B hears A and C.
 C and D are out of A's hearing, but only **C** spoils the frame at B.
 :::
 ::::
+
+**Spot it:** “stations in a row, each hears only its neighbours”, “hidden terminal”, “may both transmit at the same time?”.
 
 :::trick{#trick-receivers title="Ask the two receivers" depth="quick"}
 For two talks $S_1 \to R_1$ and $S_2 \to R_2$ ask only this: does $R_1$ hear $S_2$? Does $R_2$ hear $S_1$? Two times no: both may send.
@@ -108,8 +108,6 @@ A now hears C, and D now hears B.
 
 ## The 802.11 cycle
 
-**Spot it:** “DIFS”, “SIFS”, “contention window”, “backoff counter”, “unicast frames are ACKed”.
-
 Everyone who waited would start at the same moment, and no one would notice the collision. So in Wi-Fi hosts pick a random number **before** they send.
 
 :::machine{#fig-wifi spec="cn-04-wifi" depth="quick"}
@@ -128,6 +126,8 @@ $34 + 3 \cdot 9 + 200 + 16 + 24$
 **301 µs.** For 200 µs of data, 101 µs go to the rules.
 :::
 ::::
+
+**Spot it:** “DIFS”, “SIFS”, “contention window”, “backoff counter”, “unicast frames are ACKed”.
 
 :::trick{#trick-subtract title="Subtract the smallest" depth="quick"}
 Write down all counters. The smallest one sends. Subtract it from all the others, and go on.
@@ -190,8 +190,6 @@ SIFS is the **shorter** one. That is why an ACK gets the air before any new fram
 
 ## RTS and CTS
 
-**Spot it:** “RTS/CTS”, “network allocation vector”, “solves the hidden terminal problem”.
-
 The hidden station cannot hear the sender. But it can hear the **receiver**. So let the receiver say that a frame is coming.
 
 :::machine{#fig-reserve spec="cn-04-reserve" depth="quick"}
@@ -210,6 +208,8 @@ $3 \cdot 16 + 24 + 200 + 24$
 **296 µs.** The CTS announces less: one gap and itself are over by then.
 :::
 ::::
+
+**Spot it:** “RTS/CTS”, “network allocation vector”, “solves the hidden terminal problem”.
 
 :::trick{#trick-remaining title="Announce only what is left" depth="quick"}
 The time in a frame counts from the **end of that frame** to the end of the ACK. So list what is still to come, and add.

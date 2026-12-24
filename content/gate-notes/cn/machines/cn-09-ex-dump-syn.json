@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/dump",
+  "title": "A SYN from the wire",
+  "data": {
+    "dumps": [
+      {
+        "name": "SYN",
+        "hex": "D4 31 01 BB 00 00 27 10 00 00 00 00 70 02 FA F0 11 22 00 00 02 04 05 B4 01 03 03 07"
+      }
+    ]
+  }
+}

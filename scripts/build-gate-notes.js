@@ -60,6 +60,11 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {
+  // The opening of a lesson (docs/teaching/FLOW.md): why the idea exists, the words needed, where it is met.
+  // Each holds one list; every item starts with its label in bold: "- **The problem:** …".
+  why: { attrs: { title: "text" } },
+  terms: { attrs: { title: "text" } },
+  world: { attrs: { title: "text" } },
   intuition: { attrs: { title: "text" } },
   definition: { attrs: { term: "text" } },
   theorem: { attrs: { name: "text" } },
@@ -1239,7 +1244,7 @@ function loadSubject(dir, id, ctx) {
     if (fs.existsSync(chMetaFile)) {
       const j = readJson(chMetaFile, report);
       if (j) {
-        for (const k of Object.keys(j.value || {})) if (!["title", "summary"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary)`);
+        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow)`);
         if (j.value.title !== undefined) {
           if (isStr(j.value.title, 80)) chapter.title = j.value.title;
           else report.error(chMetaFile, lineOf(j.raw, /"title"/), "title must be a string");

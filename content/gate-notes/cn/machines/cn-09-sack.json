@@ -1,0 +1,22 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "SACK names what is here",
+  "hint": "The ACK stays at the hole; the option adds the blocks behind it.",
+  "data": {
+    "first": 1001,
+    "sizes": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "lost": [
+      2,
+      5
+    ],
+    "sack": true
+  }
+}

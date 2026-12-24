@@ -168,7 +168,7 @@ function divisionOn(m: ReturnType<typeof motion>, word: string, g: string, title
   if (zeros) paint(row, word.length - zeros, word.length, 'focus')
   const { steps, rest } = divide(word, g)
   let skipped = 0
-  const xor = m.grid('xor', [[...g].map(() => null), [...g], [...g].map(() => null)], { title: 'One subtraction', rowHeads: ['bits', 'G', '⊕'] })
+  const xor = m.grid('xor', [[...g].map(() => null), [...g], [...g].map(() => null)], { title: 'One XOR', rowHeads: ['bits', 'G', '⊕'] })
   xor.s.dense = true
   return {
     row, rest,
@@ -195,7 +195,7 @@ function crcSteps(message: string, g: string): Lesson {
   const r = degreeOf(g)
   const m = motion({ id: 'link-crc', eyebrow: 'CRC', title: 'Work out the check bits' })
   const { frame } = crc(message, g)
-  const d = divisionOn(m, message + '0'.repeat(r), g, 'Message, then room for the check', r)
+  const d = divisionOn(m, message + '0'.repeat(r), g, 'Message + check', r)
   m.step(`Make room: ${plural(r, 'zero')}`, `G = ${g} is ${polynomial(g)}. Its degree is ${r}, one less than its number of bits, so ${plural(r, 'zero')} go behind the message.`)
   d.play()
   m.step(`The remainder is ${d.rest}`, `Nothing is left in front, so G cannot be taken away again. The last ${plural(r, 'bit')} are the remainder, with its leading zeros.`)

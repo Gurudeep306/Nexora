@@ -41,7 +41,7 @@ export interface Seg {
 
 /* ------------------------------------------------------------------- map */
 
-export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud'
+export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud' | 'person' | 'house' | 'post' | 'shop' | 'tower' | 'satellite'
 export interface MapNode {
   id: string
   part: Part

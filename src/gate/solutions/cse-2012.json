@@ -2098,7 +2098,8 @@
       "pitfalls": [
         "Choosing SMTP because it is \"the e-mail protocol\" — read the word *transport layer*."
       ],
-      "verification": "SMTP (RFC 5321) is defined over a TCP connection on port 25."
+      "verification": "SMTP (RFC 5321) is defined over a TCP connection on port 25.",
+      "shortcut": "Read the layer first: SMTP is an application, IP is the network layer. Two are left, and a letter may not have holes: TCP.\n\n- **Works when:** the question asks for the transport layer.\n- **Fails when:** it asks which protocol carries the mail: then SMTP is right."
     },
     "cse-2012-cs-23": {
       "approach": "A Class C address starts with bits 110, and its network part is the first 24 bits, so 24 − 3 = 21 bits are free to number networks.",

@@ -4893,6 +4893,7 @@
       "verification": "Units: 1e9 bit/s × 10 µs = 10⁴ bits."
     },
     "it-2005-cs-72": {
+      "shortcut": "One half means: the frame is as long as the round trip. $4$ bits in a ms $\\times\\ 40$ ms $= 160$ bits.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** you stop at the number 160. The options have it as bits and as bytes.",
       "approach": "Stop-and-wait efficiency is $T_t/(T_t+2T_p)$ when the ACK time is negligible; set it ≥ 1/2 and solve for the frame length.",
       "concepts": [
         "Stop-and-wait",
@@ -4995,7 +4996,8 @@
       "pitfalls": [
         "Taking the receiver window alone; the sender is limited by min(cwnd, rwnd)."
       ],
-      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048."
+      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048.",
+      "shortcut": "Smaller window minus bytes in flight: min(4096, 6144) − (10240 − 8192) = 4096 − 2048 = 2048 bytes.\n\n- **Works when:** “current window” means what may still leave now, as here.\n- **Fails when:** the question asks for the most that may be unacknowledged. Then it is min(cwnd, rwnd) = 4096."
     },
     "it-2005-cs-74": {
       "approach": "Total probability: condition on which link is taken; the packet survives a link only if all L bits are error-free.",

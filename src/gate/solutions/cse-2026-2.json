@@ -8116,7 +8116,7 @@
         "number": 30,
         "matchesKey": true
       },
-      "shortcut": "$7.5 \\times 10^8 \\approx 0.7 \\times 2^{30}$ → 30 bits; the BDP ($\\approx 3.75 \\times 10^5$ B $< 2^{19}$) needs far fewer.",
+      "shortcut": "Bytes in 60 s: $7.5 \\times 10^8$. $2^{30} \\approx 1.07 \\times 10^9$ is enough, $2^{29}$ is half of that and too small: 30 bits. The round trip of 30 ms holds far fewer bytes.\n\n- **Works when:** numbers count bytes, and the time without a repeat is much longer than the round trip.\n- **Fails when:** frames are numbered, or the time is shorter than a round trip. Then the window decides.",
       "pitfalls": [
         "Forgetting that sequence numbers count **bytes**, not bits ($6 \\times 10^9$ bits would give 33).",
         "Using one-way delay or ignoring the 60-s condition (gives 18–19).",

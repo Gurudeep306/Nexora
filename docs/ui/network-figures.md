@@ -34,6 +34,11 @@ to copy is `network/views/example.ts`; the files are `cn/machines/cn-00-….json
 - `"rest": "last"` rests on the finished picture (reduced motion, print). `"wide": true` for a figure that is never folded away:
   it may need 328 px instead of 238 px.
 
+## A story without code
+
+`"view": "story/tell"` plays a scene on the map from the figure file alone: the real problem a lesson opens with, or a first idea that fails.
+How to write one, and the drawings from outside a network: `docs/gate/cn/TEACHING.md` §3.
+
 ## A big scene
 
 ```json

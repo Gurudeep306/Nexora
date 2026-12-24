@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "One frame is lost, and the window goes again",
+  "hint": "Lose the 1st sending, or two of them. Count the sendings first.",
+  "data": {
+    "protocol": "gbn",
+    "window": 4,
+    "bits": 3,
+    "frames": 7,
+    "frameLoss": [
+      "3",
+      "1",
+      "2, 8"
+    ]
+  }
+}

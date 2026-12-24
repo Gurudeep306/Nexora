@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "The same loss without a number",
+  "data": {
+    "protocol": "gbn",
+    "window": 1,
+    "bits": 0,
+    "frames": 3,
+    "answerLoss": [
+      "1"
+    ]
+  }
+}

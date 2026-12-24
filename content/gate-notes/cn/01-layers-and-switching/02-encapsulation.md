@@ -24,8 +24,6 @@ Scope: **GATE 2027** (principles of layering).
 
 ## What is the unit called here?
 
-**Spot it:** “PDU”, “protocol data unit”, or segment, datagram and frame as options.
-
 Going down, each layer puts its header before what it was given and **never looks inside**. With each header the unit gets a
 new name.
 
@@ -53,6 +51,8 @@ What is the unit called when (1) TCP gives it to IP, (2) IP gives it to Ethernet
 Segment, packet, frame.
 :::
 ::::
+
+**Spot it:** “PDU”, “protocol data unit”, or segment, datagram and frame as options.
 
 :::trick{#trick-outer-header title="The outermost header gives the name" depth="quick"}
 Look at the first header on the wire side. Its layer names the unit.
@@ -133,8 +133,6 @@ So the **MAC addresses change** at every router and the **IP addresses stay** (o
 
 ## How often is each layer visited?
 
-**Spot it:** “how many times does the packet visit the network layer and the data link layer?”
-
 Walk along the path and count what each machine does with the packet.
 
 :::machine{#fig-visits spec="cn-01-visits" depth="quick"}
@@ -161,6 +159,8 @@ Data link: 2 × 4 = 8.
 :::trap{#trap-router-once title="A router is one machine with two links"}
 In by one link, out by another: that is **two** visits to data link and **one** to network. Counting one each gives r + 2 for both.
 :::
+
+**Spot it:** “how many times does the packet visit the network layer and the data link layer?”
 
 :::trick{#trick-link-ends title="Count link ends, not machines" depth="quick"}
 Draw the path. Data link visits are the ends of the links: twice the number of links. Network visits are the machines that route or are hosts.
@@ -227,8 +227,6 @@ A packet visited the network layer 5 times and the data link layer 12 times. How
 
 ## Which field, and how long?
 
-**Spot it:** a table of fields and lengths in bits.
-
 A field is as long as what it must count or name. Learn it together with **the machine that reads it**.
 
 :::machine{#fig-fields spec="cn-01-fields" depth="quick"}
@@ -247,6 +245,8 @@ The port field has 16 bits: $2^{16}$ = 65,536.
 **65,536**, from 0 to 65,535.
 :::
 ::::
+
+**Spot it:** a table of fields and lengths in bits.
 
 :::trick{#trick-odd-length title="The odd length settles it" depth="quick"}
 Among the lengths in a matching question, 48 belongs only to a MAC address and 128 only to IPv6. Fix those first.
@@ -307,8 +307,6 @@ How many bits of an Ethernet frame with UDP over IPv4 are MAC addresses, IP addr
 
 ## How much of the wire is payload?
 
-**Spot it:** “overhead”, “efficiency”, “percentage of the bandwidth used for data”.
-
 Headers travel like data and take the same time. The useful share is data over everything.
 
 :::machine{#fig-share spec="cn-01-share" depth="quick"}
@@ -335,6 +333,8 @@ About **9.45 Mbps**.
 :::trap{#trap-preamble title="The preamble is not in the 18 bytes"}
 Before each frame Ethernet sends 8 bytes of preamble. Headers and check are 14 + 4 = 18. Count the 8 only if the question speaks of them.
 :::
+
+**Spot it:** “overhead”, “efficiency”, “percentage of the bandwidth used for data”.
 
 :::trick{#trick-one-over title="Work with the waste" depth="quick"}
 If the headers are small beside the data, the waste is about O / D. Subtract it from 1.

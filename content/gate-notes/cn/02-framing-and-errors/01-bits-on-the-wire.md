@@ -24,8 +24,6 @@ lesson stands on it.
 
 ## Characters per second on a serial line
 
-**Spot it:** “asynchronous”, “baud”, “one stop bit”, and a number of characters or bytes per second.
-
 An asynchronous line sends each character by itself. Around the data go a **start bit** (0), maybe a **parity bit**, and
 one or two **stop bits** (1).
 
@@ -60,6 +58,8 @@ $8/12 = 66.7\%$
 **300** characters per second, 66.7% data.
 :::
 ::::
+
+**Spot it:** “asynchronous”, “baud”, “one stop bit”, and a number of characters or bytes per second.
 
 :::trick{#trick-start-bit title="Add the start bit yourself" depth="quick"}
 Write 1 for the start bit first. Then add data, parity and stop bits, and divide.
@@ -174,8 +174,6 @@ $300 \times 0.96 = 288$
 
 ## What are start and stop bits for?
 
-**Spot it:** “the purpose of a start bit”, “padded with a 0 and a 1”, or “write the complete bit stream”.
-
 Sender and receiver have two separate clocks, and no wire between them carries the time. The start bit is a fall from the
 resting level 1 to 0. The receiver sets its clock at this edge, for **every character** anew.
 
@@ -200,6 +198,8 @@ $9.5\,e < 0.5$
 $e < 5.26\%$. The parity bit is another matter: it is there for errors.
 :::
 ::::
+
+**Spot it:** “the purpose of a start bit”, “padded with a 0 and a 1”, or “write the complete bit stream”.
 
 :::trick{#trick-edges title="0 in front, 1 at the end" depth="quick"}
 Write 0, the data, the parity bit, then the stop bits as 1s.
@@ -302,8 +302,6 @@ $17 - 2 = 15$
 
 ## Read a line code
 
-**Spot it:** a waveform, “Manchester”, “NRZ”, “4B/5B”, or “bit rate and baud rate”.
-
 A **line code** says how bits become levels. A good one gives the receiver enough edges to keep its clock, and an average
 of zero, because a steady level cannot pass a transformer. First, three codes with one level per bit:
 
@@ -333,6 +331,8 @@ Four bit cells are low-high, high-low, high-low, low-high. Which bits are they i
 `1001`. In the other convention the same wave means `0110`, so look for the convention first.
 :::
 ::::
+
+**Spot it:** a waveform, “Manchester”, “NRZ”, “4B/5B”, or “bit rate and baud rate”.
 
 :::trick{#trick-boundary title="A missing edge means a change" depth="quick"}
 In Manchester code, look between two cells. An edge there: the two bits are equal. No edge: they differ. So one known bit gives all others.
