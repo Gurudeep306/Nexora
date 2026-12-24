@@ -1432,6 +1432,7 @@
           "reason": "Exactly what ARP does: IP address → MAC address on the local link."
         }
       ],
+      "shortcut": "The name says it: *address resolution* starts with the address you have. A sender has the IP address of the next hop and lacks the MAC address: option (D).\n\n- **Works when:** the question is about ARP.\n- **Fails when:** it is about **RARP**. That goes from MAC to IP, option (C).",
       "pitfalls": [
         "Do not confuse ARP (IP→MAC) with RARP (MAC→IP)."
       ],

@@ -1717,6 +1717,7 @@
           "reason": "Changes when the router fragments the datagram."
         }
       ],
+      "shortcut": "Without its source address no answer could come back, so a normal router leaves it alone: option (B). Length changes in a cut, TTL and checksum always.\n\n- **Works when:** the router is “typical”, so without NAT.\n- **Fails when:** the box does NAT. Then the source address is exactly what changes.",
       "verification": "Matches RFC 791 forwarding behaviour and the official GATE key B."
     },
     "cse-2015-1-cs-23": {

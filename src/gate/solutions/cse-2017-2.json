@@ -1718,6 +1718,7 @@
         "number": 9,
         "matchesKey": true
       },
+      "shortcut": "15 words of 4 bytes are 60. Minus 20 fixed and 3 for the option itself: 37. $\\lfloor 37/4 \\rfloor = 9$.\n\n- **Works when:** Record Route is the only option.\n- **Fails when:** each router also writes its time (the timestamp option). Then a slot has 8 bytes and there are 4 bytes in front: $\\lfloor 36/8 \\rfloor = 4$.",
       "pitfalls": [
         "Dividing 40 by 4 and answering 10, forgetting the 3-byte option header."
       ],

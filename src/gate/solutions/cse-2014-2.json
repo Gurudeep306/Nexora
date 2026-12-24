@@ -1937,6 +1937,7 @@
         "number": 26,
         "matchesKey": true
       },
+      "shortcut": "Count what opens the IP header: 5 routers, and R itself as the question counts it. $32 - 5 - 1 = 26$.\n\n- **Works when:** the key counts the receiver as well, as here.\n- **Fails when:** the question asks for TTL **on the last link**, or says that a host does not lower it. Then it is $32 - 5 = 27$.",
       "pitfalls": [
         "Decrementing TTL at LAN bridges/switches or token-ring stations — they are not network-layer devices.",
         "The answer 27 (routers only) is a common alternative reading; the official key is 26."

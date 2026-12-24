@@ -1724,6 +1724,7 @@
           "reason": "Resolves MAC to IP addresses."
         }
       ],
+      "shortcut": "DNS: name to IP. ARP: IP to MAC. RARP: MAC to IP. DHCP translates nothing, it lends an address: option (C).\n\n- **Works when:** every other protocol can be written as “from … to …”.\n- **Fails when:** the question asks which one **gives a host its IP address**. RARP was once used for that as well.",
       "verification": "Standard protocol roles."
     },
     "cse-2016-1-cs-25": {
@@ -3540,6 +3541,7 @@
         "number": 13,
         "matchesKey": true
       },
+      "shortcut": "Room $100 - 20 = 80$, a multiple of 8. $980/80 = 12.25$, so 13.\n\n- **Works when:** the room is already a multiple of 8.\n- **Fails when:** it is not. With MTU 98 the room is 78, but only 72 can be used, and it takes 14 pieces.",
       "pitfalls": [
         "Dividing the whole 1000 B (including the original header) by 80.",
         "Using 100 B of data per fragment, ignoring each fragment's own header."

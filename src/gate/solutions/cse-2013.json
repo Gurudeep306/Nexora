@@ -2852,6 +2852,7 @@
           "reason": "Offset is in 8-byte units, and M = 0 means last, not middle."
         }
       ],
+      "shortcut": "M = 0 with an offset means last, so (B) and (D) fall. The last byte is $2400 + (400 - 40) - 1 = 2759$: option (C).\n\n- **Works when:** MF and offset are given.\n- **Fails when:** you take 20 for the header. HLEN 10 means 40 bytes; with 20 it would be 2,779.",
       "pitfalls": [
         "HLEN counts 4-byte words; offset counts 8-byte units."
       ],

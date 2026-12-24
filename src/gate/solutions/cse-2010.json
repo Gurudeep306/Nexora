@@ -1505,6 +1505,7 @@
           "reason": "Exactly why TTL exists."
         }
       ],
+      "shortcut": "A field that only falls can neither rank packets nor speed them up. It can only end something: loops, option (D).\n\n- **Works when:** one option names loops.\n- **Fails when:** the question asks for priority. That is the service field (type of service).",
       "verification": "RFC 791 describes TTL as an upper bound on datagram lifetime."
     },
     "cse-2010-cs-16": {

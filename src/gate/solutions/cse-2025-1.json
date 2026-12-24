@@ -6695,7 +6695,7 @@
         "number": 7,
         "matchesKey": true
       },
-      "shortcut": "Fragments after Router-1: $\\lceil 15000/4976 \\rceil = 4$ (three full + 72). Each full 4976 needs $\\lceil 4976/2976 \\rceil = 2$ at Router-2, the small one 1: $3 \\times 2 + 1 = 7$.",
+      "shortcut": "First cut: room 4,980, down to 4,976. $15000 = 3 \\times 4976 + 72$. Then room 2,980, down to 2,976: each large piece becomes 2, the 72 bytes stay whole. $3 \\times 2 + 1 = 7$.\n\n- **Works when:** you follow the small rest of 72 bytes as a piece of its own.\n- **Fails when:** you cut the original for 3,000 at once: $15000/2976$ gives 6. The rest of the first cut costs one more.",
       "pitfalls": [
         "Fragmenting the original message directly for the smallest MTU: $\\lceil 15000/2976 \\rceil = 6$. Fragments created at Router-1 are not reassembled, so Router-2 works on them one by one.",
         "Forgetting the 20-byte header (treating 5000 and 3000 as pure data): Router-1 makes 3 fragments of 5000, Router-2 splits each into 3000 + 2000, giving 6 — wrong.",

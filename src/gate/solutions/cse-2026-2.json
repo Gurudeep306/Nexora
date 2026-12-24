@@ -2297,7 +2297,7 @@
           "reason": "HTTP runs over a TCP connection to the web server's address — unicast only."
         }
       ],
-      "shortcut": "Broadcast is needed when a host does not yet know whom to ask — DHCP (and ARP); TCP-based protocols can never broadcast.",
+      "shortcut": "SMTP, FTP and HTTP use TCP, and a TCP connection has exactly two ends. So none of them can broadcast. DHCP uses UDP: option (C).\n\n- **Works when:** the other protocols run over TCP.\n- **Fails when:** another protocol over UDP is in the list. DNS uses UDP too, but it asks one known server and need not broadcast.",
       "pitfalls": [
         "Thinking SMTP \"broadcasts\" a mail to many recipients — it delivers separate copies over unicast TCP connections."
       ],

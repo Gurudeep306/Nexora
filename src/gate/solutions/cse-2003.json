@@ -1729,6 +1729,7 @@
           "reason": "False: the source-route options (strict/loose) let the sender set the route."
         }
       ],
+      "shortcut": "Look for the option with an absolute word: “cannot set the route”. The options field has source routing, so (D) is false.\n\n- **Works when:** one statement forbids something that an option of IP allows.\n- **Fails when:** the statement speaks of the default case. Without that option the routers do decide alone.",
       "verification": "RFC 791 defines options type 131 (LSRR) and 137 (SSRR)."
     },
     "cse-2003-cs-28": {
