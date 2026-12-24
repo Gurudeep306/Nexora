@@ -357,7 +357,7 @@ const ternary: Page = {
     {
       t: 'worked',
       title: 'Now a is the bigger one',
-      goal: 'The same line with 20 and 12.',
+      goal: 'The same question with 20 and 12.',
       algo: 'pl-if-choose',
       input: { a: '20' },
     },
@@ -388,7 +388,7 @@ const ternary: Page = {
         { any: 'A question, a value for yes, a value for no.', go: 'The usual value first, then an if that changes it.' },
         'The result is one value.',
         'For values, not for work.',
-        'One choice in a line, not two.',
+        { any: 'One choice in a line, not two.', go: 'For more than two values, write a chain.' },
       ],
     },
     {

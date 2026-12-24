@@ -49,7 +49,7 @@ const streams: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'From the key to the greeting',
       goal: 'Somebody types Asha and presses Enter.',
       lab: 'greet',
       rows: [
@@ -160,7 +160,7 @@ const lines: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Two reads, one after the other',
       goal: 'Two cities come in. The second is printed first.',
       lab: 'swap',
       rows: [
@@ -245,7 +245,7 @@ const numbers: Page = {
       title: 'Digits are not yet a number',
       scene: 'Two parcels weigh 12 and 30 kilos. You read the weights out over the phone, and your friend writes them down. Can the paper add them?',
       before: 'You could use what was typed just as it is.',
-      trouble: { any: '12 and 30 are only characters then. Put together they read `1230`.', c: '12 and 30 are only characters then. Adding them adds their codes.', cpp: '12 and 30 are only characters then. Adding them adds their codes.', rust: '12 and 30 are only characters then, and the compiler won’t add those.' },
+      trouble: { any: '12 and 30 are only characters then. Put together they read `1230`.', c: '12 and 30 are only characters then, and the compiler won’t add two texts.', rust: '12 and 30 are only characters then, and the compiler won’t add those.' },
       idea: 'What is typed is **text**. Cut it at the spaces, and turn each piece into a number before you calculate.',
       like: [
         ['phone', '“One, two. Three, zero.”', 'the **text** `12 30`'],
@@ -275,7 +275,7 @@ const numbers: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'From five characters to 42',
       goal: 'The input is one line: `12 30`.',
       lab: 'add',
       rows: [
@@ -299,7 +299,7 @@ const numbers: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Expecting “12 kg” to be a number.', { any: 'An error, or no number at all.', c: 'You get 12, and “kg” waits for the next read.', cpp: 'You get 12, and “kg” waits for the next read.' }, 'Cut off everything that isn’t part of the number.'],
+        ['Expecting “12 kg” to be a number.', { any: 'An error, or no number at all.', c: 'You get 12, and “kg” waits for the next read.', cpp: 'You get 12, and “kg” waits for the next read.', go: 'You get 12, and “kg” waits for the next read.', java: 'You get 12, and “kg” waits for the next read.' }, 'Cut off everything that isn’t part of the number.'],
         ['Reading 72.5 as a whole number.', { any: 'An error, or 72 with the rest left over.', js: 'Nothing in JavaScript: `Number` reads both kinds.' }, { any: 'Use the decimal type.', js: 'In other languages, use the decimal type.' }],
       ],
       points: [
@@ -376,7 +376,7 @@ const printing: Page = {
       steps: [
         ['Find the longest value that can come.', 'It decides the width.'],
         ['Print every value with this width.', 'One rule for all lines, so nothing has to be counted by hand.'],
-        ['Numbers to the right, names to the left.', 'Numbers are compared by their last digit, names by their first letter.'],
+        ['Numbers to the right, names to the left.', 'Ones stand under ones, so the larger number shows at once. Names are read from the first letter.'],
         ['Look at the spaces, too.', 'You can’t see one at the end of a line, but another program can.'],
       ],
     },
@@ -388,7 +388,7 @@ const printing: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Where the two spaces come from',
       goal: 'Print 42 in a field of four places.',
       lab: 'brackets',
       rows: [
@@ -507,7 +507,7 @@ const fast: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'In at once, out at once',
       goal: 'The input is `5 7`. Only the way in and out is new.',
       lab: 'template',
       rows: [

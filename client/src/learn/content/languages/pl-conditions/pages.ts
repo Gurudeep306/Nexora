@@ -48,7 +48,7 @@ const booleans: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'One number, two answers',
       goal: 'Two questions about the same 72 marks.',
       lab: 'store',
       rows: [
@@ -478,7 +478,7 @@ const truthiness: Page = {
     },
     {
       t: 'worked',
-      title: 'The same program, step by step',
+      title: 'Value by value',
       goal: { any: 'Which of these counts as true?', java: 'Two values, two full questions.', go: 'Two values, two full questions.', rust: 'Two values, two full questions.', c: 'Two numbers, stored as a yes or a no.', cpp: 'Two numbers, stored as a yes or a no.' },
       lab: 'truthy',
       rows: [

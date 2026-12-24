@@ -70,7 +70,7 @@ const idea: Page = {
         ['Answers from a user', 'You don’t know the value while writing, so you write its name.'],
       ],
       avoid: [
-        'The value is used once and explains itself. `print(3 + 4)` needs no name.',
+        'The value is used once and explains itself. To print 3 + 4 you need no name.',
       ],
     },
     { t: 'breakit', id: 'quoted', title: 'How old is Asha?', say: 'It should print 19.' },
@@ -293,7 +293,7 @@ const types: Page = {
       t: 'use',
       good: [
         ['Forms and databases', 'Every column has a type, so nobody can enter “abc” as an age.'],
-        ['Finding mistakes early', { any: 'The compiler refuses a sum of a text and a number before the program runs.', python: 'Editors read type hints and warn you while you type.', js: 'Editors read type hints and warn you while you type.' }],
+        ['Finding mistakes early', { any: 'The compiler refuses a sum of a text and a number before the program runs.', java: 'Put a text where a whole number belongs, and the compiler refuses before the program runs.', cpp: 'Put a text where a whole number belongs, and the compiler refuses before the program runs.', c: 'Put a text where a whole number belongs, and the compiler complains before the program runs.', python: 'Editors read type hints and warn you while you type.', js: 'Editors read type hints and warn you while you type.' }],
       ],
       avoid: [
         'Numbers that are names: a phone number, a PIN code, a roll number. Keep them as text.',
