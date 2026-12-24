@@ -1,0 +1,132 @@
+[
+  {
+    "id": "octet-value",
+    "name": "Value of an octet",
+    "tex": "x = \\sum_{i=0}^{7} b_i\\, 2^i",
+    "when": "the bits are numbered from the end, starting at 0",
+    "wrong": "starting the places at 2 in place of 1: every octet comes out twice as large",
+    "lesson": "ip-addresses",
+    "derive": "fig-write",
+    "example": "ex-write"
+  },
+  {
+    "id": "class-networks",
+    "name": "Networks in a class",
+    "tex": "N = 2^{\\,\\text{network bits} - \\text{fixed bits}}",
+    "when": "classes A, B and C; for class A take 2 away for networks in use",
+    "wrong": "2^(network bits): counts first bits that cannot change",
+    "lesson": "ip-addresses",
+    "derive": "fig-classes",
+    "example": "ex-class-b"
+  },
+  {
+    "id": "unique-wrap",
+    "name": "Wrap-around time of a unique number",
+    "tex": "T = 2^{\\,n - 32 - \\lceil \\log_2 r \\rceil}\\ \\text{s}",
+    "when": "an IPv4 address, a clock in seconds and a counter for r numbers a second",
+    "wrong": "2^(n − 32) / r: one counter that runs on, without a clock",
+    "lesson": "ip-addresses",
+    "derive": "fig-unique",
+    "example": "ex-unique"
+  },
+  {
+    "id": "hosts-per-subnet",
+    "name": "Hosts in a subnet",
+    "tex": "H = 2^{h} - 2",
+    "when": "h is at least 2; the first and the last address are not for hosts",
+    "wrong": "2^h: counts the network and the broadcast address",
+    "lesson": "subnetting",
+    "derive": "fig-patterns",
+    "example": "ex-hosts"
+  },
+  {
+    "id": "subnets",
+    "name": "Number of subnets",
+    "tex": "S = 2^{s}",
+    "when": "all subnet numbers may be used, as today",
+    "wrong": "2^s − 2: the rule of old books",
+    "lesson": "subnetting",
+    "derive": "fig-split",
+    "example": "ex-split-b"
+  },
+  {
+    "id": "mask-step",
+    "name": "Step of a mask",
+    "tex": "\\text{step} = 256 - \\text{mask octet}",
+    "when": "the octet of the mask that is neither 255 nor 0",
+    "wrong": "taking the step for the number of hosts",
+    "lesson": "subnetting",
+    "derive": "fig-mask",
+    "example": "ex-hosts-26"
+  },
+  {
+    "id": "masks-of-broadcast",
+    "name": "Shortest prefix for a broadcast address",
+    "tex": "p \\ge 32 - t",
+    "when": "t ones stand at the end of the broadcast address",
+    "wrong": "p = 32 − t as the only answer: longer prefixes fit too",
+    "lesson": "subnetting",
+    "derive": "fig-masks",
+    "example": "ex-masks"
+  },
+  {
+    "id": "block-size",
+    "name": "Addresses in a block",
+    "tex": "|{/p}| = 2^{32-p}",
+    "when": "the block starts at a multiple of this size",
+    "wrong": "2^p: counts networks, not addresses",
+    "lesson": "cidr",
+    "derive": "fig-cidr-why",
+    "example": "ex-front"
+  },
+  {
+    "id": "share-of-block",
+    "name": "Prefix of a part",
+    "tex": "\\tfrac{1}{2^k}\\text{ of }/p = /(p+k)",
+    "when": "the parts are halves, quarters, eighths",
+    "wrong": "/(p − k): this block is larger, not smaller",
+    "lesson": "cidr",
+    "derive": "fig-align",
+    "example": "ex-cut"
+  },
+  {
+    "id": "join-blocks",
+    "name": "Joining two blocks",
+    "tex": "/p + /p = /(p-1)\\ \\text{ when } a \\bmod 2^{33-p} = 0",
+    "when": "neighbours of one size; a is the first address of the first block",
+    "wrong": "joining any two neighbours: .1.0/24 and .2.0/24 do not join",
+    "lesson": "cidr",
+    "derive": "fig-join",
+    "example": "ex-join"
+  },
+  {
+    "id": "route-owns",
+    "name": "Addresses a route serves",
+    "tex": "2^{32-p} - \\sum_{\\text{directly inside}} 2^{32-q}",
+    "when": "longest prefix match; only the blocks directly inside are taken away",
+    "wrong": "taking away nested blocks twice",
+    "lesson": "forwarding",
+    "derive": "fig-owns",
+    "example": "ex-owns-nested"
+  },
+  {
+    "id": "prefix-for-need",
+    "name": "Prefix for N hosts",
+    "tex": "p = 32 - \\lceil \\log_2(N + 2) \\rceil",
+    "when": "N counts computers and router ports",
+    "wrong": "log2(N) without the 2: 256 hosts do not fit in a /24",
+    "lesson": "address-assignment",
+    "derive": "fig-need",
+    "example": "ex-need"
+  },
+  {
+    "id": "blocks-in-block",
+    "name": "Blocks in a block",
+    "tex": "2^{\\,q-p}\\ \\text{blocks } /q \\text{ in a } /p",
+    "when": "all parts have one size",
+    "wrong": "2^(32−q): counts the addresses of one part",
+    "lesson": "address-assignment",
+    "derive": "fig-hands",
+    "example": "ex-hands"
+  }
+]

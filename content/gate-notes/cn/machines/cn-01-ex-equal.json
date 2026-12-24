@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/link",
+  "title": "Both delays are 100 µs",
+  "data": {
+    "bytes": 1250,
+    "mbps": 100,
+    "km": 20
+  }
+}

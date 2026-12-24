@@ -1,0 +1,27 @@
+{
+ "kind": "network",
+ "view": "apps/count",
+ "title": "Two pictures and an advertisement",
+ "data": {
+  "page": "S1",
+  "pages": [
+   {
+    "name": "Page",
+    "objects": [
+     {
+      "name": "a.png",
+      "server": "S1"
+     },
+     {
+      "name": "ad.js",
+      "server": "S2"
+     },
+     {
+      "name": "b.png",
+      "server": "S1"
+     }
+    ]
+   }
+  ]
+ }
+}

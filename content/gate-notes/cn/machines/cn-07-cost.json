@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "packets/cost",
+  "title": "What the headers cost",
+  "hint": "Send less data at a time. What happens to the rate?",
+  "data": {
+    "app": 200,
+    "mtu": 120,
+    "kbps": 100
+  }
+}

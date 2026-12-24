@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "layers/queue",
+  "title": "The same packets twice",
+  "data": {
+    "tries": [
+      "6 0 6 0",
+      "0 0 6 6"
+    ],
+    "out": 3
+  }
+}

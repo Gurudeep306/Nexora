@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/align",
+  "title": "Four steps of the third octet",
+  "data": {
+    "provider": "172.16.0.0/16",
+    "tries": [
+      "172.16.12.0/22",
+      "172.16.10.0/22"
+    ]
+  }
+}

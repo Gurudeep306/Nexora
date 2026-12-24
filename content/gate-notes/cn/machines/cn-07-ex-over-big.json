@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/overhead",
+  "title": "A full packet",
+  "data": {
+    "data": 1440
+  }
+}

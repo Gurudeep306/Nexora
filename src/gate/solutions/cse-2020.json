@@ -2281,7 +2281,8 @@
       "pitfalls": [
         "Answering 1 (that is persistent HTTP) or counting the text separately from the HTML file."
       ],
-      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6."
+      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6.",
+      "shortcut": "Count files: one HTML file, which holds the text, and five images. Six files, one connection each: 6.\n\n- **Works when:** the mode is non-persistent and the cache is empty.\n- **Fails when:** the mode is persistent. Then count servers: 1 here."
     },
     "cse-2020-cs-26": {
       "approach": "Use Rice's theorem for non-trivial properties of L(M); a question about a bounded number of steps is decidable by direct simulation.",
@@ -3283,6 +3284,7 @@
           "reason": "I is misaligned and IV is outside the ISP space."
         }
       ],
+      "shortcut": "/21 has the step 8. 84 leaves a rest, so I is out. 144 is 128 or more, outside a /17 that starts at 0, so IV is out. Left: II and III, option (B).\n\n- **Works when:** the block sizes are equal and large enough.\n- **Fails when:** one option is smaller. A /22 from 64 starts well, but has only 1022 hosts for 1500 computers.",
       "pitfalls": [
         "A block like 84.0/21 would have host bits set in its network address — it is not a legal prefix."
       ],

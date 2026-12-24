@@ -1,0 +1,27 @@
+{
+ "kind": "network",
+ "view": "apps/count",
+ "title": "A text and three pictures",
+ "data": {
+  "page": "S1",
+  "pages": [
+   {
+    "name": "Page",
+    "objects": [
+     {
+      "name": "1.png",
+      "server": "S1"
+     },
+     {
+      "name": "2.png",
+      "server": "S1"
+     },
+     {
+      "name": "3.png",
+      "server": "S1"
+     }
+    ]
+   }
+  ]
+ }
+}

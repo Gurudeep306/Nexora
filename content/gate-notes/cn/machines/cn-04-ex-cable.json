@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/slots",
+  "title": "Twice the cable",
+  "data": {"hosts": 8, "bits": 200, "rate": 10, "length": 2000, "fixed": true}
+}

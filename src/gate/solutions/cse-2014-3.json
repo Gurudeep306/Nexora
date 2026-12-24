@@ -2273,7 +2273,8 @@
           "reason": "A correct pair: MAC controls access to a shared channel."
         }
       ],
-      "verification": "Forouzan lists synchronisation of bits under the physical layer."
+      "verification": "Forouzan lists synchronisation of bits under the physical layer.",
+      "shortcut": "Look for the word **bit**. Whatever concerns single bits, their timing or their shape, is the physical layer's work. Bit synchronization next to the data link layer is the wrong pair: (B).\n\n- **Works when:** the pair speaks of bits. Frame, packet and process point to data link, network and transport.\n- **Fails when:** it says **frame** synchronization. Finding where a frame starts is data link work."
     },
     "cse-2014-3-cs-24": {
       "shortcut": "Find five 1s in a row and strike the next bit. One bit goes, so the answer has 10 bits: `0111110101`.\n\n- **Works when:** you go from the output back to the input, and the flag is `01111110`.\n- **Fails when:** the bit after five 1s is a 1. That is a flag or an error, and no data comes out.",
@@ -2475,6 +2476,7 @@
         "number": 1,
         "matchesKey": true
       },
+      "shortcut": "As ranges of the second octet: /12 holds 16 to 31, /14 holds 28 to 31, /16 holds 19, /15 holds 22 and 23. 23 is in the first and the last. The longer one is /15: interface **1**.\n\n- **Works when:** all prefixes end in the same octet.\n- **Fails when:** you take /16 because it is the longest in the table. It must also hold the address.",
       "pitfalls": [
         "Taking the first match (/12, interface 3) instead of the longest."
       ],
@@ -2505,6 +2507,7 @@
         "number": 256,
         "matchesKey": true
       },
+      "shortcut": "1000 numbers a second need 10 bits, because $2^{10} = 1024$. $50 - 32 - 10 = 8$ bits are left for the seconds: $2^8 = 256$.\n\n- **Works when:** the clock counts seconds and its field is separate from the counter.\n- **Fails when:** the clock ticks faster, say every 0.1 s. Then a tick holds 100 numbers (7 bits), 11 bits are left, and it is $2^{11}$ ticks = 204.8 s.",
       "pitfalls": [
         "Using 9 bits for the counter: $2^9 = 512 < 1000$."
       ],

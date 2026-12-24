@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/visits",
+  "title": "A switch on the way",
+  "data": {
+    "routers": 2,
+    "before": 1,
+    "fixed": true
+  }
+}

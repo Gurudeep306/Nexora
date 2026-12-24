@@ -1,0 +1,148 @@
+{
+  "kind": "network",
+  "view": "addressing/drawing",
+  "title": "Count the subnets of our network",
+  "hint": "A router ends a subnet, a switch does not.",
+  "data": {
+    "heading": "Every cable has its subnet",
+    "nodes": [
+      {
+        "id": "pc",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ph",
+        "part": "phone",
+        "name": "Phone",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "sw",
+        "part": "switch",
+        "name": "Switch",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "h",
+        "part": "router",
+        "name": "Home router",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "r1",
+        "part": "router",
+        "name": "R1",
+        "at": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "dns",
+        "part": "dns",
+        "name": "DNS",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "r3",
+        "part": "router",
+        "name": "R3",
+        "at": [
+          4,
+          2
+        ]
+      },
+      {
+        "id": "r2",
+        "part": "router",
+        "name": "R2",
+        "at": [
+          5,
+          1
+        ]
+      },
+      {
+        "id": "web",
+        "part": "server",
+        "name": "Web server",
+        "at": [
+          6,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "pc",
+        "b": "sw",
+        "subnet": "home"
+      },
+      {
+        "a": "ph",
+        "b": "sw",
+        "subnet": "home"
+      },
+      {
+        "a": "sw",
+        "b": "h",
+        "subnet": "home"
+      },
+      {
+        "a": "h",
+        "b": "r1",
+        "subnet": "access"
+      },
+      {
+        "a": "r1",
+        "b": "dns",
+        "subnet": "dns"
+      },
+      {
+        "a": "r1",
+        "b": "r2",
+        "subnet": "a"
+      },
+      {
+        "a": "r1",
+        "b": "r3",
+        "subnet": "b"
+      },
+      {
+        "a": "r3",
+        "b": "r2",
+        "subnet": "c"
+      },
+      {
+        "a": "r2",
+        "b": "web",
+        "subnet": "web"
+      }
+    ],
+    "names": {
+      "home": "Home network",
+      "access": "Home router to R1",
+      "dns": "R1 to the DNS server",
+      "a": "R1 to R2",
+      "b": "R1 to R3",
+      "c": "R3 to R2",
+      "web": "R2 to the web server"
+    }
+  }
+}

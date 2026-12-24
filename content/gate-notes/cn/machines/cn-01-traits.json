@@ -1,0 +1,19 @@
+{
+  "kind": "network",
+  "view": "layers/trait",
+  "title": "What tells the three apart",
+  "hint": "Set-up and reservation settle every other line.",
+  "data": {
+    "traits": [
+      "setup",
+      "reserved",
+      "path",
+      "order",
+      "address",
+      "store",
+      "delay",
+      "death"
+    ]
+  },
+  "wide": true
+}

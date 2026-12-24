@@ -4068,7 +4068,7 @@
           "reason": "A /22 block must start at a third octet that is a multiple of 4; masking $10.12.2.0$ with /22 gives $10.12.0.0$, the same oversized block as (C)."
         }
       ],
-      "shortcut": "Block size $= 512 = 2^9 \\Rightarrow /23$, and $2$ is a multiple of $512/256 = 2$ in the third octet, so the block starts exactly at $10.12.2.0$.",
+      "shortcut": "Third octet 2 to 3: two values, $2 \\times 256 = 2^9$ addresses, so the prefix is /23. Only option (A) has it.\n\n- **Works when:** the range is known to be one block.\n- **Fails when:** the start is not tested. 10.12.3.0 to 10.12.4.255 has the same size, but no prefix describes it.",
       "pitfalls": [
         "Choosing /22 because the range touches two /24s — two /24s make a /23, four make a /22.",
         "Ignoring alignment: a prefix like $10.12.1.0/23$ would not even be a valid network address."

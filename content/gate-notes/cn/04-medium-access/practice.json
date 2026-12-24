@@ -1,0 +1,196 @@
+[
+ {
+  "id": "nx-cn-04-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Ten hosts share a 100 Mbps bus of 3 km with TDM. Each host has one slot per cycle, long enough for 1500 bits and for the end-to-end propagation delay. The signal travels at $2 \\times 10^8$ m/s. What is the throughput of one host in Mbps?",
+  "answer": 5,
+  "solution": [
+   "The burst takes $1500 / 100 = 15$ µs.",
+   "The last bit needs $3000 / 200 = 15$ µs to leave the cable, so a slot is 30 µs.",
+   "A cycle is 300 µs, and $1500 / 300 = 5$ Mbps."
+  ],
+  "concept": "A slot is the burst and one propagation delay.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This is $100 / 10$, the fair share without the tail of each slot."
+   },
+   {
+    "answer": 3.33,
+    "why": "This counts the propagation delay twice. The signal has to leave the cable, not to come back."
+   }
+  ],
+  "blocks": [
+   "fig-slots",
+   "ex-slots"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A TDM bus gives every host one slot per cycle: one burst and one end-to-end propagation delay. Which changes, each made alone, raise the share of time in which bits are being sent?",
+  "options": [
+   {
+    "l": "A",
+    "t": "More bits in each slot"
+   },
+   {
+    "l": "B",
+    "t": "A shorter cable"
+   },
+   {
+    "l": "C",
+    "t": "A higher transmission rate"
+   },
+   {
+    "l": "D",
+    "t": "One more host"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The share is $T_t / (T_t + T_p) = 1 / (1 + a)$ with $a = T_p / T_t$.",
+   "A: more bits, so $T_t$ grows and $a$ falls. B: less cable, so $T_p$ falls.",
+   "C: the same bits are out sooner, so $T_t$ falls and the tail weighs more.",
+   "D: a cycle has one more slot, but every slot looks as before."
+  ],
+  "concept": "Only the burst against the tail counts, not the number of hosts.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A higher rate sends more bits a second, but the wasted tail takes the same time, so the share falls."
+   },
+   {
+    "answer": "D",
+    "why": "More hosts lower the rate of each host, not the used share."
+   }
+  ],
+  "blocks": [
+   "trick-slot-share",
+   "ex-slots-burst"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four hosts share an 8 Mbps channel. Only host A has something to send: three frames of 1000 bytes, all ready at time 0. With TDM, each slot holds exactly one frame, propagation is ignored, and A owns the first slot of every cycle. With FDM, there are four equal bands. How many milliseconds earlier does A finish with TDM?",
+  "answer": 3,
+  "solution": [
+   "At 8 Mbps, 8000 bits take 1 ms, so a slot is 1 ms and a cycle 4 ms.",
+   "TDM: A sends in the slots that start at 0, 4 and 8 ms, and is ready at 9 ms.",
+   "FDM: a band has 2 Mbps, so 24000 bits take 12 ms.",
+   "$12 - 9 = 3$ ms."
+  ],
+  "concept": "A band is slow all the time, and a slot is fast but rare.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The two ways end together only when the last slot of the cycle is counted. A is ready before the three empty slots pass."
+   },
+   {
+    "answer": 9,
+    "why": "This compares FDM with a channel that A has for itself."
+   }
+  ],
+  "blocks": [
+   "fig-bands",
+   "ex-bands-busy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Four stations have the chip patterns A (+1 +1 +1 +1), B (+1 −1 +1 −1), C (+1 +1 −1 −1) and D (+1 −1 −1 +1). A station sends its pattern for the bit 1, the opposite for the bit 0, and nothing when it is silent. The received signal is (−1 +1 −3 −1). Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A sent the bit 0"
+   },
+   {
+    "l": "B",
+    "t": "B sent the bit 1"
+   },
+   {
+    "l": "C",
+    "t": "C sent the bit 1"
+   },
+   {
+    "l": "D",
+    "t": "D was silent"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: $-1 + 1 - 3 - 1 = -4$, so A sent 0.",
+   "B: $-1 - 1 - 3 + 1 = -4$, so B sent 0.",
+   "C: $-1 + 1 + 3 + 1 = 4$, so C sent 1.",
+   "D: $-1 - 1 + 3 - 1 = 0$, so D was silent."
+  ],
+  "concept": "Multiply by the pattern and add. The sign is the bit, and 0 is silence.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The sum for B is −4. A negative sum is the bit 0."
+   }
+  ],
+  "blocks": [
+   "fig-codes",
+   "ex-codes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-cn-04-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A station uses the chip pattern (+1 +1 −1 +1). Which pattern can a second station use so that the two do not disturb each other?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(+1 −1 −1 −1)"
+   },
+   {
+    "l": "B",
+    "t": "(+1 +1 +1 +1)"
+   },
+   {
+    "l": "C",
+    "t": "(−1 −1 +1 −1)"
+   },
+   {
+    "l": "D",
+    "t": "(+1 −1 −1 +1)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Orthogonal patterns agree in half of the places: here in two of four.",
+   "A agrees in places 1 and 3. B agrees in three places, C in none, D in three."
+  ],
+  "concept": "Orthogonal means that half of the chips agree.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The opposite pattern is not orthogonal: it is the first station's own bit 0."
+   }
+  ],
+  "blocks": [
+   "trick-ortho"
+  ],
+  "source": "nexora"
+ }
+]

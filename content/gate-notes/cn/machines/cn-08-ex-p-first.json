@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "routing/first",
+ "title": "The old number is first",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "P Q",
+     "Q R"
+    ]
+   }
+  ],
+  "who": "P"
+ }
+}

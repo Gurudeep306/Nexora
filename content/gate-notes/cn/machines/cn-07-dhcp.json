@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "packets/dhcp",
+  "title": "Four messages for an address",
+  "hint": "Put a second DHCP server on the link.",
+  "data": {}
+}

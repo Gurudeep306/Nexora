@@ -263,6 +263,17 @@ export interface RulerPanel extends Base {
   edges?: { id: string; name: string; at: number; side?: 'start' | 'end'; tone?: Tone }[]
 }
 
+/** A state diagram with a marker for each machine in it. */
+export interface StatesPanel extends Base {
+  kind: 'states'
+  /** The id is the name; `short` is used where the names do not fit beside each other. */
+  boxes: { id: string; short?: string; at: [col: number, row: number]; tone?: Tone }[]
+  /** `bend`: round the boxes in between. */
+  arrows: { a: string; b: string; bend?: boolean; tone?: Tone }[]
+  /** `name` is one letter; two markers in one state stand side by side. */
+  markers: { id: string; name: string; at: string; side?: 'left' | 'right'; tone?: Tone }[]
+}
+
 /* ------------------------------------------------------ formula and curve */
 
 /** KaTeX lines. `\now{…}` lights the term this step is about. A line that changes keeps its id. */
@@ -294,7 +305,36 @@ export interface PlotPanel extends Base {
   marks?: { id: string; axis: 'x' | 'y'; at: number; label: string; tone?: Tone }[]
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel
+/** One stretch of time on a row. */
+export interface LaneBar {
+  id: string
+  row: string
+  from: number
+  to: number
+  /** Written inside when it fits, else `short`, else nothing. */
+  name?: string
+  short?: string
+  tone?: Tone
+  /** Hatched: a collision. */
+  hatch?: boolean
+}
+/** Rows of bars over one clock that runs to the right: slots, frames, counters, who holds what. */
+export interface LanesPanel extends Base {
+  kind: 'lanes'
+  rows: { id: string; name: string; tone?: Tone }[]
+  bars: LaneBar[]
+  /** The time from the left end to the right one; the same on every step of a run. */
+  span: number
+  unit?: string
+  /** Times written under the rows; about five round ones when left out. */
+  ticks?: number[]
+  /** A bracket with a name over one row. */
+  braces?: { id: string; row: string; from: number; to: number; label: string; tone?: Tone }[]
+  /** The present moment: what lies to the right of it has not happened and is not drawn. */
+  now?: number
+}
+
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */

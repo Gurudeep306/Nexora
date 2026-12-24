@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "layers/rack",
+  "title": "Mail, files and pages",
+  "data": {
+    "protocols": [
+      "SMTP",
+      "FTP",
+      "HTTP"
+    ]
+  }
+}

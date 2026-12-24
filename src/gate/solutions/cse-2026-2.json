@@ -2211,7 +2211,7 @@
           "reason": "Uses the fastest link (2 Mbps) instead of the slowest: $32 \\times 10^6 / 2 \\times 10^6 = 16$."
         }
       ],
-      "shortcut": "Throughput of a path = rate of its slowest link: $32 \\text{ Mb} / 0.5 \\text{ Mbps} = 64$ s.",
+      "shortcut": "Only the slowest link counts: $32$ Mbit at $0.5$ Mbps $= 64$ s, (B).\n\n- **Works when:** the file flows as a stream of many small packets, so the links work at the same time.\n- **Fails when:** every router stores the whole file first. Then the times add: $16 + 64 + 32 = 112$ s.",
       "pitfalls": [
         "Treating the file as one message stored and forwarded whole at each router: that gives $16 + 64 + 32 = 112$ s, which is not an option — the question wants the steady-state throughput view.",
         "Forgetting the factor 8 between bytes and bits (gives 8 s)."
@@ -4000,7 +4000,7 @@
         "number": 4094,
         "matchesKey": true
       },
-      "shortcut": "Third octet $240 = 256 - 16$, so the block spans $16$ values of the third octet: $16 \\times 256 = 4096$ addresses, minus 2 → $4094$.",
+      "shortcut": "256 − 240 = 16, so a network takes 16 values of the third octet. $16 \\times 256 - 2 = 4094$.\n\n- **Works when:** the mask octet that is neither 255 nor 0 is the third.\n- **Fails when:** it is the last octet. Then there is no factor 256: under 255.255.255.240 it is 16 − 2 = 14.",
       "pitfalls": [
         "Answering 4096 by forgetting the network and broadcast addresses.",
         "Counting host bits as 4 (from 240 alone) and forgetting the fully-zero last octet."

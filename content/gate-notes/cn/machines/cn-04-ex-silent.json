@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/codes",
+  "title": "Listening to a silent host",
+  "data": {"bits": "1-0", "want": 1}
+}

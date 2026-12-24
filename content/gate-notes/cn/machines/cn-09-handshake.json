@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Three segments open a connection",
+  "hint": "An ACK number is always the next number wanted.",
+  "data": {
+    "show": [
+      "numbers",
+      "segments"
+    ],
+    "set": [
+      "client",
+      "server",
+      "bytes"
+    ],
+    "result": "Three segments: SYN, SYN+ACK, ACK"
+  }
+}
