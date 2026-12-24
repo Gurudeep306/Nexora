@@ -38,7 +38,8 @@ for (name, sum) in sums {
     'pl-proj-clean': prog`
 fn clean(w: &str) -> String {
   w.to_lowercase().chars()
-    .filter(|c| c.is_alphabetic())
+    .filter(
+      char::is_ascii_lowercase)
     .collect()
 }
 

@@ -94,7 +94,7 @@ export const ring: Algorithm = {
   id: 'pl-test-ring',
   title: 'Red, green, tidy',
   blurb: 'A test that fails, code that makes it pass, and a look back.',
-  legend: { active: 'now', removed: 'the new test fails', found: 'all tests pass' },
+  legend: { active: 'now', removed: 'the new test fails', pick: 'all tests pass' },
   inputs: [],
   code: {},
   run: () =>
@@ -115,18 +115,18 @@ export const ring: Algorithm = {
       t.step('start', 'The idea: plural(3, "pen") gives "3 pens". Not a line of it is written.')
       R.pass(1).go('red', 'removed').count(1)
       t.step('red1', 'First the test. It fails, of course: there is no plural yet.')
-      R.go('green', 'found')
+      R.go('green', 'pick')
       t.step('green1', 'The least that passes: always give back "3 pens". Really!')
       R.go('tidy')
       t.step('tidy1', 'Nothing to tidy yet.')
       t.ask({ q: 'Which number shows that it is not finished?', answer: '5', wrong: ['3'], why: 'It would answer "3 pens" to five as well.' })
       R.pass(2).go('red', 'removed').count(2)
       t.step('red2', 'The next test: 5 pens. The answer is "3 pens". Red.')
-      R.go('green', 'found')
+      R.go('green', 'pick')
       t.step('green2', 'Now the number and the word come from outside. Both tests pass.')
       R.pass(3).go('red', 'removed').count(3)
       t.step('red3', 'What about one? It says "1 pens". Red.')
-      R.go('green', 'found')
+      R.go('green', 'pick')
       t.step('green3', 'A special case for 1. All three pass.')
       R.go('tidy')
       t.step('tidy3', 'Two lines build nearly the same text. One is enough, and the tests still pass.')
@@ -153,15 +153,17 @@ export const fresh: Algorithm = {
     const order = num(inp.first, 1, 1, 2) === 1 ? two : [two[1], two[0]]
     const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
     return trace((t) => {
-      let C = t.array('cart', [], { label: 'one cart for both', inline: true })
+      // Three places, drawn empty as well: the cart itself is what the picture is about.
+      const cart = (id: string, label: string) => t.grid(id, [['', '', '']], { label })
+      let C = cart('cart', 'one cart for both')
       const G = t.grid('results', two.map(() => ['', '']), { rowLabels: two.map((x) => `${x.name}: wants ${sum(x.put)}`), colLabels: ['shared', 'own'], dense: true })
       t.step('shared', 'Two tests, and one cart that both of them use.')
       let inCart: number[] = []
       const run = (x: (typeof two)[number], col: number, ask: boolean) => {
         C.clear()
         x.put.forEach((v) => {
-          C.push(v)
-          C.role(C.length - 1, 'active')
+          C.set(0, inCart.length, v)
+          C.role(0, inCart.length, 'active')
           inCart.push(v)
         })
         t.step(x.step, `${x.name} puts in ${x.put.join(' and ')}.`)
@@ -172,7 +174,7 @@ export const fresh: Algorithm = {
         const r = two.indexOf(x)
         G.set(r, col, got === want ? 'ok' : got)
         if (got !== want) G.role(r, col, 'removed')
-        t.step(x.step, got === want ? `The total is ${got}. ${x.name} passes.` : `The total is ${got}, not ${want}: the other test’s prices are still in it.`)
+        t.step(`${x.step}-check`, got === want ? `The total is ${got}. ${x.name} passes.` : `The total is ${got}, not ${want}: the other test’s prices are still in it.`)
       }
       run(order[0], 0, false)
       run(order[1], 0, true)
@@ -180,8 +182,9 @@ export const fresh: Algorithm = {
       t.step('why', `Nothing is wrong with ${order[1].name}. It only ran second.`)
       order.forEach((x, i) => {
         t.drop(C)
-        C = t.array(`own${i}`, [], { label: `a new cart for ${x.name}`, inline: true })
+        C = cart(`own${i}`, `a new cart for ${x.name}`)
         inCart = []
+        if (i === 0) t.step('own', 'So the line moves: each test begins with an empty cart of its own.')
         run(x, 1, false)
       })
       C.clear()
