@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Text in Java: which strings are one object, a StringBuilder that changes in
@@ -166,4 +167,4 @@ export const find: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [pool, builder, fields, find]
+export const algorithms: Algorithm[] = [...stories, pool, builder, fields, find]

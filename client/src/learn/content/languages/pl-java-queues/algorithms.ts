@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { words } from '../javaInput'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * ArrayDeque and PriorityQueue: a row of slots used as a ring, two ways to put
@@ -249,4 +250,4 @@ export const topk: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ring, ends, heap, topk]
+export const algorithms: Algorithm[] = [...stories, ring, ends, heap, topk]

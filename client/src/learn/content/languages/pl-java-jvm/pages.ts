@@ -25,6 +25,16 @@ const bytecode: Page = {
         ['Stack', 'A small pile of values. Commands take from the top, and put back.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Why can any piano play the song?', 'Because the notes don’t speak of one piano. They speak of tones, and each piano knows how to make them.'],
+        ['What is the trouble with processors?', 'Each kind has its own language. What one understands is nonsense to another.'],
+        ['Can I write for all of them at once?', 'Not directly. But I can invent a simple machine, and write for that one only.'],
+        ['Who plays that machine, then?', 'A program on each computer. It has to be written once for each kind of computer, and then every song works.'],
+        ['What are the notes in Java?', 'Small commands for the invented machine. The machine is the **JVM**, and the notes are **bytecode**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-bytecode', caption: 'How high does the stack get? Would other numbers change that?' },
     { t: 'syntax', id: 'tools', title: 'Look inside' },
     {
@@ -55,6 +65,30 @@ const bytecode: Page = {
       goal: 'Work out the same sum with 6 and 7, on the pile.',
       algo: 'pl-java-jv-bytecode',
       input: { a: '6', b: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'On the pile',
+          ask: 'The commands are: push 2, push 5, push 3, sub, mul. What is left on the pile?',
+          work: ['2, 5, 3 lie there, with 3 on top.', 'sub takes 3 and 5, and puts back 5 − 3: 2.', 'mul takes 2 and 2, and puts back 4.'],
+          answer: '4: that was 2 × (5 − 3). The pile needs no brackets.',
+        },
+        {
+          title: 'Which file do you send?',
+          ask: 'A friend with a Mac wants your program. You use Windows. Which file is enough?',
+          work: ['`Main.java` would first have to be compiled.', '`Main.class` holds bytecode, and that is the same everywhere.', 'The friend needs a JVM for the Mac.'],
+          answer: '`Main.class`, or a `.jar` with several of them.',
+        },
+        {
+          title: 'Nothing times something',
+          ask: 'In the animation, set a to 0. Are there fewer commands?',
+          algo: 'pl-java-jv-bytecode',
+          input: { a: '0', b: '4' },
+          answer: 'No. The commands were written before anyone knew the numbers.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -124,6 +158,17 @@ const jit: Page = {
         ['Hot', 'Run so often that compiling pays off.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-jv-story-cook', caption: 'Cook it 3 times, then 6 times. When was the learning worth it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why not learn every recipe by heart first?', 'Because it takes time, and most recipes are cooked once. The guests would wait for nothing.'],
+        ['Why not read from the book for ever?', 'Because one dish is ordered a hundred times a day. Reading it each time is a waste.'],
+        ['Which ones are worth learning?', 'Those that come again and again. I only know them after I have watched for a while.'],
+        ['So what is the best plan?', 'Start at once, with the book. Count. What comes often, learn while you go on cooking.'],
+        ['Who does this in Java?', 'The JVM. It turns what is often called into machine code, while the program runs: the **JIT compiler**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-hot', caption: 'Call log three times as well. What happens on its fourth call?' },
     { t: 'syntax', id: 'measure', title: 'Measure it the right way' },
     {
@@ -154,6 +199,30 @@ const jit: Page = {
       goal: 'log is called more often this time. Which one gets hot?',
       algo: 'pl-java-jv-hot',
       input: { s: 'log tax log log log' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A clock that lies',
+          ask: 'You time a method once: 900 microseconds. After many calls, it takes 20. Which number is right?',
+          work: ['The first call was read command by command.', 'Later, it runs as machine code.', 'Both are true, for different moments.'],
+          answer: 'For a server that runs for days, the second. For a program that ends at once, the first.',
+        },
+        {
+          title: 'Two ways to sort',
+          ask: 'Way A is timed first, then way B, in one program. B is twice as fast. Do you believe it?',
+          work: ['While A ran, the JVM was still learning.', 'B came later, when much was known by heart.', 'Swap them, and perhaps A wins.'],
+          answer: 'Not yet. Warm both up first, or measure with JMH.',
+        },
+        {
+          title: 'The first quick one',
+          ask: 'In the animation, take `log log log log tax`. Which call is the first quick one?',
+          algo: 'pl-java-jv-hot',
+          input: { s: 'log log log log tax' },
+          answer: 'The fourth `log`. The third one made it hot. `tax` is slow again: it has to earn it too.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -238,6 +307,16 @@ const garbage: Page = {
         ['Reachable', 'A chain of references leads to it.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['When may an object be thrown away?', 'When nobody will ever use it again. But who can see the future?'],
+        ['Is there something I can check today?', 'Yes: can anyone still get to it? If no way leads there, nobody can ever use it.'],
+        ['Is it enough to ask if someone points at it?', 'No. Two objects may point at each other, and still nobody else knows them. They keep each other, and are lost.'],
+        ['Where do I begin, then?', 'At the door: with the variables that are in use right now. From there I follow each string, and mark what I reach.'],
+        ['And the rest?', 'All that has no mark is rubbish, without looking at it. This is the **garbage collector**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-mark', caption: 'Add C>D. What does that save?' },
     { t: 'syntax', id: 'roots', title: 'What keeps an object alive' },
     {
@@ -273,6 +352,30 @@ const garbage: Page = {
         { do: 'a lets go. b still leads there.', now: { a: 'null', b: '→ {7}' } },
         { do: '`System.gc()` only suggests a clean-up. And the array can be reached.', now: { a: 'null', b: '→ {7}' } },
         { do: 'So it is still there.', now: { a: 'null', b: '→ {7}' }, out: '7' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two friends',
+          ask: '`a.friend = b; b.friend = a; a = null; b = null;` Can the two be cleared away?',
+          work: ['They still point at each other.', 'But from main, no way leads to either of them.'],
+          answer: 'Yes. Counting the arrows would keep them for ever. Following them from the door does not.',
+        },
+        {
+          title: 'It is never cleared',
+          ask: 'A static list collects each visitor, “just for now”. Why does the memory fill up?',
+          work: ['A static field is one of the doors.', 'All that is in the list can be reached from there.', 'So the collector has to keep it all.'],
+          answer: 'You must take them out of the list. Java clears only what you have let go.',
+        },
+        {
+          title: 'One more arrow',
+          ask: 'In the animation, add `C>D`. Who is saved?',
+          algo: 'pl-java-jv-mark',
+          input: { s: 'A>B B>C C>D D>E E>D' },
+          answer: 'D, and with it E. One string from the door is enough.',
+        },
       ],
     },
     {
@@ -342,6 +445,17 @@ const generations: Page = {
         ['Old generation', 'Where objects go that have survived several times.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-jv-story-desk', caption: 'Take only zeros: a normal day for a program. What does the cupboard get?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which papers do I throw out most?', 'Those of today: a slip, a bill, a note. What is a year old will probably stay another year.'],
+        ['Then why search the whole office each evening?', 'I shouldn’t. Most of the rubbish lies in the tray, and the tray is small.'],
+        ['What about the few things I still need?', 'They stay in the tray for a while. If they are still needed after some evenings, they go to the cupboard.'],
+        ['And the cupboard?', 'It fills up slowly, so I go through it seldom.'],
+        ['Is this true for objects too?', 'Very much so: most live only for a moment. So the memory has a **young** and an **old generation**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-jv-ages', caption: 'Make all of them small letters. What must be moved then?' },
     { t: 'syntax', id: 'options', title: 'Set it up from outside' },
     {
@@ -372,6 +486,30 @@ const generations: Page = {
       goal: 'Capital letters live long. Which ones reach the cupboard?',
       algo: 'pl-java-jv-ages',
       input: { s: 'A b c D e f g' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A web page',
+          ask: 'A server builds a page from 5000 small objects, sends it, and needs none of them again. Is that bad?',
+          work: ['All 5000 die before the next clean-up.', 'Clearing the young part costs work only for what survives.', 'Here, nothing survives.'],
+          answer: 'No. That is just what the young part is made for.',
+        },
+        {
+          title: 'Saved from the bin',
+          ask: 'Somebody keeps all used objects in a list, “to use them again”. What does the collector think of that?',
+          work: ['They can be reached, so they stay.', 'After a few rounds, they are moved to the old part.', 'There, clearing is slow and seldom.'],
+          answer: 'It makes cheap objects dear. Let them go.',
+        },
+        {
+          title: 'All die young',
+          ask: 'In the animation, take only small letters. What has to be moved?',
+          algo: 'pl-java-jv-ages',
+          input: { s: 'a b c d e' },
+          answer: 'Nothing. The young part is simply empty again.',
+        },
+      ],
     },
     {
       t: 'use',

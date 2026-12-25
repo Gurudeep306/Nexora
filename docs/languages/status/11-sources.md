@@ -11,6 +11,7 @@ Written 2026-12-24, one line per page. How they were checked:
 
 **collections**
 
+- family, the opening (Java began in 1991, for consumer devices with different processors): [The Prehistory of Java](https://ibiblio.org/java/slides/hope/02.html), read on 2026-12-25
 - family: [Files](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html), [System getenv](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#getenv()), [ZoneId](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/ZoneId.html)
 - interface: [Collections sort](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html#sort(java.util.List)), [ProcessBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html), [ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html)
 - boxes: [Integer getInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#getInteger(java.lang.String)), [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html), [docs.oracle.com autoboxing](https://docs.oracle.com/javase/1.5.0/docs/guide/language/autoboxing.html)

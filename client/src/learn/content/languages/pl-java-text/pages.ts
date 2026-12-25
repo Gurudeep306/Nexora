@@ -25,6 +25,16 @@ const same: Page = {
         ['Reference', 'What a variable holds: the way to an object.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What can I ask about two tickets?', 'Two things. Do they say the same? And is it the same piece of paper?'],
+        ['Which do I nearly always mean?', 'The first. If somebody types “yes”, I want to know what it says, not where it is stored.'],
+        ['Which one does == answer?', 'The second: is it the same object? For ints there is no difference. For texts there is.'],
+        ['Why does it sometimes work anyway?', 'Java keeps texts written in the program only once, and shares them. Then both answers are yes, by luck.'],
+        ['And with text that someone types?', 'That is always a new object. So for texts, ask what you mean: **equals**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-pool', caption: 'Give b another word. Count the objects.' },
     { t: 'syntax', id: 'compare', title: 'Compare text' },
     {
@@ -60,6 +70,30 @@ const same: Page = {
         { do: 's still leads to the old one.', now: { s: 'tea' }, out: 'tea' },
         { do: 'Now we keep the new one in s.', now: { s: 'TEA' } },
         { do: 'Print it.', now: { s: 'TEA' }, out: 'TEA' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A space too many',
+          ask: 'Someone types `"tea "`, with a space. Is it equal to `"tea"`?',
+          work: ['`equals` goes letter by letter.', 'After the a, one text ends, and the other has a space.'],
+          answer: 'No. `strip()` first, then compare.',
+        },
+        {
+          title: 'Changed, or not?',
+          ask: '`String s = "hi"; s.repeat(2);` What does s say now?',
+          work: ['`repeat` makes a new text: hihi.', 'Nobody keeps it.', 's still leads to the old one.'],
+          answer: '`hi`. Write `s = s.repeat(2)`.',
+        },
+        {
+          title: 'Two words',
+          ask: 'In the animation, give b the word `milk`. How many objects are there?',
+          algo: 'pl-java-tx-pool',
+          input: { k: 'milk' },
+          answer: 'One more than before. Only equal literals share one.',
+        },
       ],
     },
     {
@@ -143,6 +177,17 @@ const build: Page = {
         ['Append', 'To add at the end.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-tx-story-letter', caption: 'Go from 3 words to 6. How does each of the two sums grow?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why must paper be copied out again?', 'Because this kind of paper can’t be changed. A String is like that: each change makes a new one.'],
+        ['Is that bad?', 'Not for one change. It keeps everyone safe who holds the same text.'],
+        ['When does it hurt?', 'In a loop. The first word is copied for the second, again for the third, and so on.'],
+        ['What do I need while I am still writing?', 'Something I can add to without copying: a whiteboard. Nobody else looks at it yet.'],
+        ['And when I am done?', 'I make one clean copy that nobody can change. The whiteboard is a **StringBuilder**, the copy is `toString()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-builder', caption: 'Four changes, and never a new object.' },
     { t: 'syntax', id: 'sb', title: 'Build, then toString' },
     {
@@ -178,6 +223,30 @@ const build: Page = {
         { do: '`append(1)` writes a 1 behind it. It does not add.', now: { sb: '31' } },
         { do: '`append(2)`.', now: { sb: '312' } },
         { do: 'Print it.', now: { sb: '312' }, out: '312' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Count the letters copied',
+          ask: 'You build `abcd` with `s = s + c`, letter by letter. How many letters are written in all?',
+          work: ['a: 1 letter. ab: 2 letters.', 'abc: 3 letters. abcd: 4 letters.'],
+          answer: '10 for a text of 4. With `append`, it is 4, and 4 more for `toString()`.',
+        },
+        {
+          title: 'Just one line',
+          ask: '`String s = name + ", " + city;` Should this be a StringBuilder?',
+          work: ['It is one line, and no loop.', 'Java joins all parts in one go.'],
+          answer: 'No. Here `+` is clearer, and just as good.',
+        },
+        {
+          title: 'Another start',
+          ask: 'In the animation, start with `one`. Is there ever a second builder?',
+          algo: 'pl-java-tx-builder',
+          input: { s: 'one' },
+          answer: 'No. All four changes happen on the same object.',
+        },
       ],
     },
     {
@@ -264,6 +333,17 @@ const format: Page = {
         ['Precision', 'How many digits come after the point.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-tx-story-bill', caption: 'Make the salt cost 260. How many free places are left?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is a crooked bill hard to check?', 'Because ones don’t stand under ones. The eye adds in columns.'],
+        ['What would I do by hand?', 'Count: this price has 4 signs, the longest has 6, so two spaces in front. Then again for each line.'],
+        ['Which part of that never changes?', 'The width of the column. The number of spaces follows from it.'],
+        ['So what do I have to say?', 'How wide the field is, which side the value goes to, and how many places after the point.'],
+        ['How do I write that down?', 'As a line with gaps, such as `%8.2f`. Such a line is called a **format**, and Java fills in values and spaces.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-fields', caption: 'Try a width of 2 for 4210. Is it cut?' },
     { t: 'syntax', id: 'percent', title: 'Read a format' },
     {
@@ -298,6 +378,30 @@ const format: Page = {
         { do: 'The next digit of 2.25 is a 5, so the 2 before it goes up.', now: { value: '2.25' }, out: '2.3' },
         { do: '2.35 has a 5 there too: up again.', now: { value: '2.35' }, out: '2.4' },
         { do: 'The values themselves are still 2.25 and 2.35. Only the text is rounded.', now: { value: '2.35' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'File names in order',
+          ask: 'Photos are called 1, 2, … 10. Sorted as text, 10 comes before 2. How do you fix the names?',
+          work: ['Text is sorted sign by sign, and 1 comes before 2.', 'If all have three places, 002 comes before 010.', '`%03d` fills up with zeros.'],
+          answer: '`"%03d".formatted(2)` gives 002.',
+        },
+        {
+          title: 'A clock',
+          ask: 'It is 9 hours and 5 minutes. How do you print 09:05?',
+          work: ['Both numbers need two places, with zeros.', 'The colon just stands between the gaps.'],
+          answer: '`"%02d:%02d".formatted(9, 5)`.',
+        },
+        {
+          title: 'Too narrow',
+          ask: 'In the animation, give 4210 a width of 2. What is cut off?',
+          algo: 'pl-java-tx-fields',
+          input: { n: '4210', w: '2' },
+          answer: 'Nothing. A width is the least there is, never the most.',
+        },
       ],
     },
     {
@@ -365,6 +469,17 @@ const patterns: Page = {
         ['Match', 'A place in the text that fits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-tx-story-notes', caption: 'Try a line with no number, or one that ends with a number.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I look for?', 'Room numbers. I can’t list them, because I don’t know which ones are there.'],
+        ['How do I know one when I see it?', 'By its shape: digits, one right after the other. As soon as something else comes, it is over.'],
+        ['What would a loop have to remember?', 'Whether I am inside a number, where it began, and what to do if the line ends there. All that is easy to get wrong.'],
+        ['Is there a shorter way to say the shape?', 'Yes. One sign for “a digit”, and one for “one or more of these”: `\\d+`.'],
+        ['And who does the walking?', 'Java. I hand over the shape, called a **pattern** or a regular expression, and ask for the next place that fits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-tx-find', caption: 'Where does the second find begin to look?' },
     { t: 'syntax', id: 'regex', title: 'Small signs, big jobs' },
     {
@@ -398,6 +513,30 @@ const patterns: Page = {
         { do: 'The text has letters, a space and two digits.', now: { text: 'room 12' } },
         { do: '`matches`: does all of it fit? It starts with r, which is no digit.', now: { text: 'room 12' }, out: 'false' },
         { do: '`find` looks for a place that fits. It passes “room ”, and stops at 12.', now: { text: 'room 12' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A number plate',
+          ask: 'A plate looks like `KA05`: two capital letters, then two digits. How do you say that shape?',
+          work: ['A capital letter: `[A-Z]`. Two of them: `[A-Z]{2}`.', 'Two digits: `\\d{2}`.'],
+          answer: '`[A-Z]{2}\\d{2}`. In Java text, write `"[A-Z]{2}\\\\d{2}"`.',
+        },
+        {
+          title: 'Too many spaces',
+          ask: 'The text is `a   b c`, with three spaces after a. What does `split("\\\\s+")` give?',
+          work: ['`\\s` is a space, `+` takes as many as there are.', 'So three spaces are one border.'],
+          answer: 'a, b and c. With `split(" ")` you would get two empty texts as well.',
+        },
+        {
+          title: 'One digit at the end',
+          ask: 'In the animation, take `x7`. How often does `find` say yes?',
+          algo: 'pl-java-tx-find',
+          input: { s: 'x7' },
+          answer: 'Once, for 7. The next call finds nothing more, and says no.',
+        },
       ],
     },
     {

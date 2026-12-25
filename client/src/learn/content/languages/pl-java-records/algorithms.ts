@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { different, exact } from '../javaInput'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Records, enums and sealed types: values compared part by part, a list that
@@ -153,4 +154,4 @@ export const sealed: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [value, leak, light, sealed]
+export const algorithms: Algorithm[] = [...stories, value, leak, light, sealed]

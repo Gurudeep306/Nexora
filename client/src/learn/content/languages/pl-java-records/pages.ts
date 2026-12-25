@@ -24,6 +24,16 @@ const records: Page = {
         ['Compared by value', 'Equal if all the parts are equal.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is another coin just as good?', 'Because a coin is only what is written on it. There is nothing else to know about it.'],
+        ['Is that so for everything?', 'No. My account is not yours, even if both hold 100. An account goes on living, and changes.'],
+        ['Which things are like coins?', 'A point, a date, a sum of money, the name and price of an item. Same parts, same thing.'],
+        ['What do they all need?', 'A place for each part, a way to read them, and a fair comparison. It is always the same code.'],
+        ['Then why should I write it?', 'I shouldn’t. I name the parts in one line, Java writes the rest, and nothing can change later: a **record**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-value', caption: 'Change one part of q. Are they still equal?' },
     { t: 'syntax', id: 'record', title: 'Write one line, get five things' },
     {
@@ -58,6 +68,30 @@ const records: Page = {
         { do: '(1, 2) again. Another object, but the same parts, so the set refuses it.', now: { seen: '{(1, 2)}' } },
         { do: '(2, 1) has the same numbers in another order. The parts differ, so it goes in.', now: { seen: '{(1, 2), (2, 1)}' } },
         { do: 'Print the size.', now: { seen: '{(1, 2), (2, 1)}' }, out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Record or class?',
+          ask: 'You store a shopping basket. Things are put in and taken out all day. Which one fits?',
+          work: ['Is it only its values? Two baskets with the same things belong to two people.', 'It changes all the time.', 'A record never changes.'],
+          answer: 'A class. The items in the basket can be records.',
+        },
+        {
+          title: 'Two answers',
+          ask: 'A method should give back the smallest **and** the largest number. How?',
+          work: ['A method gives back one value.', 'So make one value with two parts.'],
+          answer: '`record MinMax(int min, int max) {}`, and `return new MinMax(lo, hi);`.',
+        },
+        {
+          title: 'One part differs',
+          ask: 'In the animation, give q a y of 5. Are the two equal?',
+          algo: 'pl-java-re-value',
+          input: { z: '5' },
+          answer: 'No. All parts must be equal, not most of them.',
+        },
       ],
     },
     {
@@ -126,6 +160,17 @@ const compact: Page = {
         ['Defensive copy', 'A copy of your own, so that nobody can change it behind your back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-re-story-guard', caption: 'Try 1 and 50, then 0 and 51. Mistakes like to sit at the edge.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where could a ticket be checked?', 'At the bar, at the seat, at the toilet. Or once, where everyone has to pass.'],
+        ['Why is the door the best place?', 'Whoever is inside has passed it. All others can rely on that, and ask nothing.'],
+        ['Where is the door of an object?', 'Where it is made. There is no other way in, and a record can’t change afterwards.'],
+        ['What can the guard do?', 'Send away what can’t be right. Straighten what is only untidy. And keep a copy of what others could still change.'],
+        ['Do I have to write out the whole constructor?', 'No. The storing is always the same, so Java does it. I write only the check: a **compact constructor**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-leak', caption: 'Now with List.copyOf. Where does the arrow lead?' },
     { t: 'syntax', id: 'compact', title: 'A constructor without a list' },
     {
@@ -160,6 +205,30 @@ const compact: Page = {
         { do: '9 is above 2, so keep the 9 aside.', now: { from: '9', to: '2', t: '9' } },
         { do: 'Swap the two parameters.', now: { from: '2', to: '9', t: '9' } },
         { do: 'At its end, Java stores both parts. Print the record.', now: { from: '2', to: '9' }, out: 'Range[from=2, to=9]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An email address',
+          ask: 'A record `Email(String text)`. Someone types `"  Asha@Mail.in "`. What do you repair, what do you refuse?',
+          work: ['Spaces at the ends are only untidy: `strip()`.', 'Capitals don’t matter here: `toLowerCase()`.', 'No @ in it? That can’t be repaired.'],
+          answer: 'Repair the first two, and throw for the third. Every `Email` you meet later is clean.',
+        },
+        {
+          title: 'Percent',
+          ask: '`record Percent(int value)`: which numbers do you let in?',
+          work: ['Below 0 makes no sense here.', 'Above 100: for a share of something, neither.', '0 and 100 themselves are fine.'],
+          answer: '0 to 100: `if (value < 0 || value > 100) throw …`.',
+        },
+        {
+          title: 'With a copy',
+          ask: 'In the animation, let the record keep `List.copyOf(all)`. What does the later add change?',
+          algo: 'pl-java-re-leak',
+          input: { s: 'List.copyOf(all)' },
+          answer: 'Only the list outside. The record has one of its own.',
+        },
       ],
     },
     {
@@ -241,6 +310,16 @@ const enums: Page = {
         ['Exhaustive', 'Every possible value has its case.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['How many colours does the light have?', 'Three. Everybody knows them, and nobody adds one on a Tuesday.'],
+        ['What if I use a text for it?', 'A text can be anything. “gren” is a perfectly good text, only not a colour of the light.'],
+        ['And a number?', '7 is a perfectly good number. And who remembers if 1 was yellow or green?'],
+        ['What do I really want to say?', 'It is one of these three, and nothing else exists.'],
+        ['Can the compiler hold me to that?', 'Yes, if the values are written down as a type of their own: an **enum**. A wrong name then doesn’t compile.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-light', caption: 'How often must you call next() to be back where you were?' },
     { t: 'syntax', id: 'enum', title: 'Names, and what they know' },
     {
@@ -275,6 +354,30 @@ const enums: Page = {
         { do: 'The list as it came.', now: { xs: '[L, S, M]' } },
         { do: '`sort(null)` takes the natural order. For an enum, that is the order as written.', now: { xs: '[S, M, L]' } },
         { do: 'By letter it would have been L, M, S.', now: { xs: '[S, M, L]' }, out: '[S, M, L]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Enum or not?',
+          ask: 'Which of these are good enums: the days of the week, the pupils of a class, the suits of a card game?',
+          work: ['Days: seven, for ever.', 'Suits: four, for ever.', 'Pupils: they come and go, while the program runs.'],
+          answer: 'Days and suits. Pupils belong in a list.',
+        },
+        {
+          title: 'A price for each size',
+          ask: 'S costs 10, M 12, L 15. Where do you write the prices?',
+          work: ['In a `switch`, in each place that needs them? Then they are written many times.', 'Beside the size itself, they are written once.'],
+          answer: '`S(10), M(12), L(15)`, with a field `price`.',
+        },
+        {
+          title: 'Once round',
+          ask: 'In the animation, start at RED, and call `next` three times. Where are you?',
+          algo: 'pl-java-re-light',
+          input: { s: 'RED', k: '3' },
+          answer: 'Back at RED: three colours, three steps.',
+        },
       ],
     },
     {
@@ -360,6 +463,17 @@ const families: Page = {
         ['Exhaustive', 'Every possible kind has its case.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-re-story-till', caption: 'Type a list with card and cash only. When may the shop open?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What goes wrong at the till?', 'Somebody adds a way to pay, and the till is in another file. Nothing reminds them of it.'],
+        ['Who could remind them?', 'The compiler, if it knew all ways to pay. It would go through the till, and see that one is missing.'],
+        ['Why doesn’t it know them?', 'An interface is open. Anybody can add a class that implements it, even next year, in another program.'],
+        ['What if I close the list?', 'Then “all” means something. These three, written down, and no others.'],
+        ['And what do I get for that?', 'A `switch` over them needs no “otherwise”. The one I forget is an error I can read: a **sealed** type.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-re-sealed', caption: 'Which list of kinds makes the switch complete?' },
     { t: 'syntax', id: 'sealed', title: 'A switch that takes things apart' },
     {
@@ -393,6 +507,30 @@ const families: Page = {
         { do: 'Circle(10): a circle, but is r above 10? No. The next case takes it.', now: { s: 'Circle(10)' }, out: 'small' },
         { do: 'Circle(11): a circle, and r is above 10.', now: { s: 'Circle(11)' }, out: 'big' },
         { do: 'Square(3): no circle, so both circle cases are passed over.', now: { s: 'Square(3)' }, out: 'square' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An answer from a server',
+          ask: 'It is either the data or an error text. How do you make sure that nobody forgets the error?',
+          work: ['Two members: `Ok(String data)` and `Failed(String why)`.', 'The family is closed: `sealed interface Answer permits Ok, Failed`.', 'A `switch` must then have both.'],
+          answer: 'Whoever looks at the answer has to handle the error, or it doesn’t compile.',
+        },
+        {
+          title: 'Why no default?',
+          ask: 'The switch has all the cases, and someone adds `default -> 0` “to be safe”. What is lost?',
+          work: ['Today, nothing changes.', 'Tomorrow a new kind is added.', 'It goes into `default`, and counts as 0, without a sound.'],
+          answer: 'The warning. Leave `default` out, so that the compiler can speak.',
+        },
+        {
+          title: 'A complete list',
+          ask: 'In the animation, permit only `Circle, Square`. Is the switch complete?',
+          algo: 'pl-java-re-sealed',
+          input: { s: 'Circle, Square' },
+          answer: 'Yes. Each member of the family has its case.',
+        },
       ],
     },
     {
