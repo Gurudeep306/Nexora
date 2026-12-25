@@ -13,11 +13,11 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455`; fresh look with the ten steps, `9fd7a3ac` |
 | [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c`; fresh look with the ten steps, `9fd7a3ac` |
 | [09.md](09.md) | the C++ track | PR 844, `99d6bc75` |
-| [10.md](10.md) | the Python track | launch branch, `c46d7ebfd`; all twelve lines at `9fd7a3ac` |
-| [11.md](11.md) | the Java track | launch branch, `9fd7a3ac` |
+| [10.md](10.md) | the Python track | launch branch, `c46d7ebfd`; all twelve lines at `9fd7a3ac`; the corrections at `b25e34d5` |
+| [11.md](11.md) | the Java track | launch branch, `9fd7a3ac`; the corrections at `b25e34d5` |
 | [12.md](12.md) | the C track | launch branch, `9fd7a3ac`; again at PR 846, `05f64291` |
-| [13.md](13.md) | the JavaScript track | launch branch, `9fd7a3ac` |
-| [14.md](14.md) | the Go track | launch branch, `9fd7a3ac` |
+| [13.md](13.md) | the JavaScript track | launch branch, `9fd7a3ac`; the corrections at `b25e34d5` |
+| [14.md](14.md) | the Go track | launch branch, `9fd7a3ac`; the corrections at `b25e34d5` |
 | [15.md](15.md) | the Rust track | launch branch, `a2b014db`; again at PR 845, `10e45c13` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
 | [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
