@@ -538,7 +538,7 @@ export const halve: Page = {
         },
         {
           title: 'Guess my number',
-          ask: 'I think of a number from 1 to 100. You guess, and I say “higher”, “lower” or “yes”. How many guesses do you need at most?',
+          ask: 'My number is from 1 to 100. To each guess I say “higher”, “lower” or “yes”. How many guesses at most?',
           work: ['Guess 50. Half of the numbers are gone, whatever I say.', 'Guess the middle of the rest: 100 becomes 50, 25, 12, 6, 3, 1.', 'With 1, 2, 3 and so on, it could take 100 guesses.'],
           answer: '7. A guess in the middle is worth the most, whichever answer comes.',
         },

@@ -75,10 +75,10 @@ const piles = story({
   ],
   play: (t, v) => {
     const xs = wholes(v.amounts, 1, 999, 5, 5)
-    const R = t.grid('receipts', [[...KINDS], [...xs]], { label: 'the receipts', dense: true, rowLabels: ['kind', 'rupees'], colLabels: KINDS.map(() => '') })
+    const R = t.grid('receipts', [[...KINDS], [...xs]], { label: 'the receipts', dense: true, rowLabels: ['kind', 'cost'], colLabels: KINDS.map(() => '') })
     t.step('again', 'All five for food, all five for the bus, all five for tea: 15 looks for 5 receipts. And did you think of every kind?')
     const kinds = [...new Set(KINDS)]
-    const P = t.grid('piles', [[...kinds], kinds.map(() => '')], { label: 'the piles', dense: true, rowLabels: ['pile', 'rupees'], colLabels: kinds.map(() => '') })
+    const P = t.grid('piles', [[...kinds], kinds.map(() => '')], { label: 'the piles', dense: true, rowLabels: ['pile', 'sum'], colLabels: kinds.map(() => '') })
     t.step('start', 'Better: take each receipt once, and ask where it belongs.')
     const sums = new Map<string, number>()
     KINDS.forEach((k, i) => {
