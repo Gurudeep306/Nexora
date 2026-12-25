@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed } from '../own'
+import { stories } from './stories'
 
 /*
  * Embedding: how Go looks for a name, level by level; two names on the same
@@ -156,4 +157,4 @@ export const wrap: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [promote, depth, parent, wrap]
+export const algorithms: Algorithm[] = [...stories, promote, depth, parent, wrap]

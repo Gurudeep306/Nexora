@@ -25,6 +25,18 @@ const okPage: Page = {
         ['Zero value', 'What a type has when nobody has set it: 0, an empty text, false.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-mp-story-price', caption: 'Ask for jam, then for egg. The number alone is the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know?', 'The price of water. I hope for a number.'],
+        ['What can a 0 tell me?', 'Two things: it costs nothing, or it is not on the list. One number can’t say both.'],
+        ['Could a special number stand for “not here”?', '−1, for example. Then everyone must know the rule. And for a temperature or a balance, −1 is a real value.'],
+        ['What is missing, then?', 'A second answer beside the number: a yes or a no.'],
+        ['Who knows that answer?', 'Whoever looked. The search has found the name or not, so it can tell me both at once.'],
+        ['How do I take both?', 'With two names on the left: `p, ok := price[k]`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-ok', caption: 'Look up cake. It gives 0 as well. What is different?' },
     { t: 'syntax', id: 'ok', title: 'One lookup, two results' },
     {
@@ -58,6 +70,30 @@ const okPage: Page = {
         { do: 'm has a type, but no table: it is nil.', now: { m: 'nil' } },
         { do: 'Look up "x". It is not there, so v gets the zero value.', now: { v: '0', ok: 'false' } },
         { do: 'Print both, and the number of keys. Reading a nil map is allowed.', now: { v: '0', ok: 'false' }, out: '0 false 0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Winter',
+          ask: '`temp` holds Leh with 0 and Delhi with 14. What do `temp["Leh"]` and `temp["Pune"]` give?',
+          work: ['Leh is a key, and its value is 0.', 'Pune is not a key. The map gives the zero value of int, which is 0.', 'With a second name you get true for Leh and false for Pune.'],
+          answer: '0 for both. Only `ok` tells the cold city from the missing one.',
+        },
+        {
+          title: 'The guest list',
+          ask: '`invited` is a map from names to bool and holds only asha, with true. What does `invited["om"]` give?',
+          work: ['om is not a key.', 'The zero value of bool is false.', '“Not on the list” and “not invited” mean the same here.'],
+          answer: 'false, and that is right. Here one answer is enough.',
+        },
+        {
+          title: 'Something nobody sells',
+          ask: 'Ask the price list of the animation for cake. What are v and ok?',
+          algo: 'pl-go-mp-ok',
+          input: { k: 'cake' },
+          answer: 'v is 0 again, as for water. But ok is false: cake is not sold.',
+        },
       ],
     },
     {
@@ -137,6 +173,18 @@ const zeroPage: Page = {
         ['nil slice', 'A slice without an array. Its len is 0, and append works on it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-mp-story-boxes', caption: 'A box appears when the first word needs it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens to every word?', 'It goes into the box for its length. The first word and the tenth are treated alike.'],
+        ['Why is the first one a problem, then?', 'Its box is not there yet. Nothing else is different.'],
+        ['What do I get when I ask for a missing box?', 'No error. The map gives the zero value of its type, and for a slice that is an empty one.'],
+        ['Can I put a word into an empty slice?', 'Yes. append takes it and gives back a slice with one word.'],
+        ['Is the box on the shelf now?', 'Not yet. I only hold it in my hand, so I store it under its length.'],
+        ['Must I still ask whether it is new?', 'No. Read, add and store are one line for every word: `groups[n] = append(groups[n], w)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-group', caption: 'Type words of the same length, then words that all differ.' },
     { t: 'syntax', id: 'group', title: 'The line that groups' },
     {
@@ -171,6 +219,30 @@ const zeroPage: Page = {
         { do: 'm["a"] += 2 reads 0 for the missing key, adds 2, and stores it.', now: { keys: '1' } },
         { do: 'Print m["b"]. It is not there, so you get 0.', now: { keys: '1' }, out: '0' },
         { do: 'Print the number of keys. Looking for "b" did not put it in.', now: { keys: '1' }, out: '1 key' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Counting votes',
+          ask: 'The votes are red, blue, red. The map is empty, and each vote does `count[v]++`. What is in it?',
+          work: ['red is missing and reads as 0. It becomes 1.', 'blue is missing and reads as 0. It becomes 1.', 'red is 1 already. It becomes 2.'],
+          answer: 'red 2 and blue 1, without a line for the first vote.',
+        },
+        {
+          title: 'Buses by the hour',
+          ask: 'Buses leave at 8:10, 8:40 and 9:05. Group the minutes by the hour.',
+          work: ['The key is the hour.', '8 is missing: an empty slice, then `[10]`.', '8 is there: `[10]` becomes `[10 40]`.', '9 is missing: an empty slice, then `[5]`.'],
+          answer: 'Under 8 stands `[10 40]`, under 9 stands `[5]`.',
+        },
+        {
+          title: 'All of one length',
+          ask: 'The words are now tea, egg and oil. How many keys does the map get?',
+          algo: 'pl-go-mp-group',
+          input: { w: 'tea egg oil' },
+          answer: 'One, the 3. Its slice holds all three words.',
+        },
       ],
     },
     {
@@ -251,6 +323,18 @@ const orderPage: Page = {
         ['range', 'Walks through all entries, one after another.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-mp-story-cards', caption: 'Another start, another order. The wall stays the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the box of cards good at?', 'Finding the card of one name at once. Nobody arranged it for reading from front to back.'],
+        ['Which order do I want on the wall?', 'The names from a to z. The box does not know that, so I have to say it.'],
+        ['Can I put the box itself in order?', 'No. But a row of names can be put in order. And with a name, I find its card.'],
+        ['So what do I take out?', 'Only the names. Then I put them in order, once.'],
+        ['And the points?', 'I walk along the names, and the box gives me the card for each.'],
+        ['How is that written?', 'The names in order are `slices.Sorted(maps.Keys(m))`. Inside the loop, `m[k]` is the card.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-order', caption: 'Change what chance says. Which part of the output changes?' },
     { t: 'syntax', id: 'sorted', title: 'From a map to a sorted walk' },
     {
@@ -284,6 +368,30 @@ const orderPage: Page = {
         { do: 'Make an empty map.', now: { keys: 'none' } },
         { do: 'Put in c, then a, then b.', now: { keys: 'c, a, b' } },
         { do: 'Println sorts the keys for you before it prints. range does not do that.', now: { keys: 'c, a, b' }, out: 'map[a:1 b:2 c:3]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The timetable',
+          ask: 'A map holds 9: maths, 11: art, 10: music. Print the lessons in the order of the day.',
+          work: ['The keys come out in any order, say 11, 9, 10.', 'Sorted, they are 9, 10, 11.', 'Look up each of them in the map.'],
+          answer: 'maths, music, art.',
+        },
+        {
+          title: 'The bill',
+          ask: 'A map holds what three friends owe: 40, 25 and 60. Must you sort the names to add it up?',
+          work: ['range may give 60 first, then 40, then 25. The sum is 125.', 'Any other order gives 125, too.'],
+          answer: 'No. A sum is the same in any order, so range alone is right.',
+        },
+        {
+          title: 'Another first name',
+          ask: 'In the animation, range begins somewhere else. What changes in the sorted output?',
+          algo: 'pl-go-mp-order',
+          input: { s: '0' },
+          answer: 'Nothing. Only the walk over the map itself looks different.',
+        },
       ],
     },
     {
@@ -366,6 +474,17 @@ const valuesPage: Page = {
         ['Record', 'Several values under one name, each in its own field. In Go: a struct.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-mp-story-copy', caption: 'Watch the card in the drawer, not the one in the hand.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I get when I take a record out of the map?', 'A copy, as with every `=` in Go.'],
+        ['If I change it, who sees that?', 'Only I do. The map still has its own one.'],
+        ['Can I change the one in the map directly?', 'Go refuses `cards["asha"].stamps++`. A map may move its values when it grows, so none of them has a fixed place.'],
+        ['What does a map let me do, then?', 'Read a whole value, and store a whole value under a key. Nothing in between.'],
+        ['Is that enough?', 'Yes. Three steps: take out with `c := cards[k]`, change c, and put it back with `cards[k] = c`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-mp-copy', caption: 'Watch the map while c changes.' },
     { t: 'syntax', id: 'back', title: 'Change a record in a map' },
     {
@@ -400,6 +519,29 @@ const valuesPage: Page = {
         { do: 'b := a copies no entries. Both names stand for one map.', now: { 'len(a)': '1', 'len(b)': '1' } },
         { do: 'Put y in through b.', now: { 'len(a)': '2', 'len(b)': '2' } },
         { do: 'Print the length through a. It sees the new key.', now: { 'len(a)': '2', 'len(b)': '2' }, out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two pens sold',
+          ask: '`stock["pen"]` is a record with count 5 and price 10. You sell two. What are the steps?',
+          work: ['`p := stock["pen"]` gives a copy with 5 and 10.', '`p.count -= 2` makes it 3 in the copy.', '`stock["pen"] = p` stores the whole record.'],
+          answer: 'The map says 3 now. The price is still 10, because it travelled along.',
+        },
+        {
+          title: 'A new customer',
+          ask: 'There is no card for om. You take the same three steps for om. What happens?',
+          work: ['Reading gives the zero value: a card with 0 stamps.', 'The copy gets one stamp.', 'Storing it creates the key om.'],
+          answer: 'om has a card with 1 stamp. A new name needs no extra line.',
+        },
+        {
+          title: 'Pointers in the map',
+          ask: 'Now the map holds pointers to cards. May you write `cards["asha"].stamps++`?',
+          work: ['The map gives a copy of the pointer.', 'The copy leads to the same card.', 'So the stamp lands on the real one.'],
+          answer: 'Yes, and nothing has to go back. But for a missing name the pointer is nil, and the line panics.',
+        },
       ],
     },
     {

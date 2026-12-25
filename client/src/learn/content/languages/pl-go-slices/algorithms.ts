@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Slices: a window on an array, an append that writes into it, a slice that
@@ -167,4 +168,4 @@ export const filter: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [window, append, call, filter]
+export const algorithms: Algorithm[] = [...stories, window, append, call, filter]

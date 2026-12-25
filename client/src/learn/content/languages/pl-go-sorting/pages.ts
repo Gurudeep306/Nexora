@@ -23,6 +23,18 @@ const sortPage: Page = {
         ['In place', 'The items move in their own array. No second one is made.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-so-story-papers', caption: 'One table, one pile. Look where the papers lie at the end.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have on the table?', 'One pile, and no room for a second one. I don’t need one either.'],
+        ['What would I do by hand?', 'Take the next paper, and push it to its place among those that are in order already.'],
+        ['What must I know for that?', 'Only which of two is the smaller one. For numbers and texts, Go knows that itself.'],
+        ['Where do the papers lie in the end?', 'On the same table. The old order is gone.'],
+        ['Who else looks at this table?', 'Everyone who has a slice of the same array. If someone needs the old order, I copy it first.'],
+        ['So what do I write?', '`slices.Sort(xs)`, with nothing on the left. There is no new slice to keep.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-sort', caption: 'Give it numbers that are sorted already. How many move?' },
     { t: 'syntax', id: 'sort', title: 'Sort, and look at the ends' },
     {
@@ -57,6 +69,30 @@ const sortPage: Page = {
         { do: 'Capitals have smaller numbers than small letters, so Zoo goes first.', now: { ws: '[Zoo file10 file9]' } },
         { do: 'file1 and file9 differ at the fifth letter. 1 is smaller than 9, whatever follows.', now: { ws: '[Zoo file10 file9]' } },
         { do: 'Print the slice. It is sorted itself.', now: { ws: '[Zoo file10 file9]' }, out: '[Zoo file10 file9]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three medals',
+          ask: 'Four runners need 52, 48, 61 and 50 seconds. Which times win a medal?',
+          work: ['Sort them: 48, 50, 52, 61.', 'The smallest time is the best.', 'The first three are `xs[:3]`.'],
+          answer: '48, 50 and 52.',
+        },
+        {
+          title: 'Which numbers were drawn?',
+          ask: 'The draw gives 7, 3, 7, 1, 3. Print each number once.',
+          work: ['Sort: 1, 3, 3, 7, 7.', 'Now equal ones stand side by side.', 'Compact keeps the first of each group.'],
+          answer: '`[1 3 7]`. Before sorting, Compact would have found nothing to remove.',
+        },
+        {
+          title: 'In order already',
+          ask: 'The animation gets 1, 2, 3. What moves?',
+          algo: 'pl-go-so-sort',
+          input: { xs: '1, 2, 3' },
+          answer: 'Nothing. Each item is only compared with its left neighbour.',
+        },
       ],
     },
     {
@@ -136,6 +172,18 @@ const comparePage: Page = {
         ['Comparison', 'A function that says of two items which comes first.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-so-story-scales', caption: 'The scales only ever see two parcels.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does sorting need to know?', 'The same thing again and again: here are two, which one stands first?'],
+        ['Can Go answer that for players?', 'No. By points, by name or by age? Only I know what the list is for.'],
+        ['What can I give to Go, then?', 'My rule. It gets two items and says which one goes first.'],
+        ['Are yes and no enough for an answer?', 'No. Two can also be equal. So there are three answers: before, equal, after.'],
+        ['How can one number say three things?', 'Below 0, exactly 0, above 0. Like a pair of scales: down on one side, level, down on the other.'],
+        ['How do the two come together?', 'The rule is a function, and `slices.SortFunc(xs, rule)` calls it for each pair it needs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-compare', caption: 'Try three words of the same length. What does it return?' },
     { t: 'syntax', id: 'func', title: 'The comparing function' },
     {
@@ -169,6 +217,30 @@ const comparePage: Page = {
         { do: 'Three numbers.', now: { xs: '[4 1 8]' } },
         { do: 'Is a before b for 8 and 4? Compare(4, 8) is −1, so 8 goes first.', now: { xs: '[8 4 1]' } },
         { do: 'Print them: the largest is in front.', now: { xs: '[8 4 1]' }, out: '[8 4 1]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The cheapest first',
+          ask: 'bread costs 30, tea 20 and jam 45. The rule is `cmp.Compare(a.price, b.price)`. What is the order?',
+          work: ['tea and bread: 20 and 30 give −1, so tea goes first.', 'bread and jam: 30 and 45 give −1, so bread goes first.'],
+          answer: 'tea, bread, jam.',
+        },
+        {
+          title: 'The last train first',
+          ask: 'Trains leave at 9, 17 and 12. The rule is `cmp.Compare(b, a)`. What is the order?',
+          work: ['The larger one should stand first, so b comes before a in the call.', 'a is 9 and b is 17: the call compares 17 with 9 and gives 1.', 'Above 0 means that a goes behind b.'],
+          answer: '17, 12, 9. Only two letters of the rule changed places.',
+        },
+        {
+          title: 'All of one length',
+          ask: 'The words are now fig, egg and oil. What does the rule say?',
+          algo: 'pl-go-so-compare',
+          input: { w: 'fig egg oil' },
+          answer: 'Always 0, because it only looks at the length. No word moves.',
+        },
       ],
     },
     {
@@ -250,6 +322,18 @@ const tiesPage: Page = {
         ['Stable', 'Equal items keep the order they had before.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-so-story-runners', caption: 'The name is asked only when the times are equal.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What decides first?', 'The points. If they differ, nothing else matters.'],
+        ['And if they are the same?', 'Then the first question answers 0. That means: ask me something else.'],
+        ['What do I ask next?', 'The name, so that people find themselves on the list.'],
+        ['When do I have enough questions?', 'When no two items can be equal any more, or when their order does not matter.'],
+        ['Which of the answers counts?', 'The first one that is not 0. All behind it are ignored.'],
+        ['How do I write that?', '`cmp.Or(…)` returns the first value that is not 0. The comparisons stand in it, the most important one first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-ties', caption: 'Give all three the same points. Who decides now?' },
     { t: 'syntax', id: 'or', title: 'Two keys' },
     {
@@ -284,6 +368,30 @@ const tiesPage: Page = {
         { do: 'Sort them by the alphabet.', now: { ws: '[date egg fig kiwi]' } },
         { do: 'Now by length. Equal lengths keep their order: egg before fig, date before kiwi.', now: { ws: '[egg fig date kiwi]' } },
         { do: 'Print them.', now: { ws: '[egg fig date kiwi]' }, out: '[egg fig date kiwi]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The league table',
+          ask: 'Delhi has 12 points and 3 goals, Goa 12 and 5, Pune 14 and 1. More is better. Who stands where?',
+          work: ['Points first: Pune has 14 and leads.', 'Delhi and Goa both have 12. That decides nothing.', 'Goals next: 5 is more than 3, so Goa goes first.'],
+          answer: 'Pune, Goa, Delhi. The single goal of Pune was never looked at.',
+        },
+        {
+          title: 'Class, then name',
+          ask: 'Om is in 7B, Asha in 7B, Ravi in 7A. Sort by class, then by name.',
+          work: ['7A stands before 7B, so Ravi leads.', 'Asha and Om are in the same class.', 'The name decides: Asha before Om.'],
+          answer: 'Ravi, Asha, Om.',
+        },
+        {
+          title: 'No tie at all',
+          ask: 'The points are now 9, 8 and 7. How often does the name decide?',
+          algo: 'pl-go-so-ties',
+          input: { p: '9, 8, 7' },
+          answer: 'Never. The second question is there, but no answer needs it.',
+        },
       ],
     },
     {
@@ -364,6 +472,18 @@ const searchPage: Page = {
         ['Binary search', 'Look in the middle, drop one half, and repeat.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-so-story-book', caption: 'How many names does each look rule out?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the middle tell me?', 'I see M and I want Rao. R comes after M, so Rao is not in the front half.'],
+        ['Why can I be so sure?', 'Because the book is in order. Otherwise the middle would say nothing about the rest.'],
+        ['What is left to do?', 'The back half. It is in order as well, so I ask the same question again.'],
+        ['How often can I halve a million names?', 'After 10 looks about a thousand are left, after 20 only one.'],
+        ['And if the name is not in the book?', 'In the end nothing is left. But then I know between which two it would stand.'],
+        ['What is this called, and what does it give me?', '**Binary search**. It gives a place, and a yes or a no: `i, found := slices.BinarySearch(xs, x)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-so-search', caption: 'Look for 1, then for 99. Where would they go?' },
     { t: 'syntax', id: 'search', title: 'Two results' },
     {
@@ -398,6 +518,30 @@ const searchPage: Page = {
         { do: 'The middle is a 5. But an earlier one may stand on the left, so it goes on there.', now: { xs: '[2 5 5 5 9]' } },
         { do: 'At place 0 stands a 2, which is too small. So the first 5 is at place 1.', now: { i: '1', found: 'true' } },
         { do: 'Print both answers.', now: { i: '1', found: 'true' }, out: '1 true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Guess my number',
+          ask: 'I think of a number from 1 to 100 and say “larger” or “smaller”. How many guesses do you need at most?',
+          work: ['Always take the middle. After the first guess, at most 50 numbers are left.', 'Then at most 25, 12, 6, 3, and 1.', 'That one needs a last guess.'],
+          answer: 'Seven.',
+        },
+        {
+          title: 'How many passed?',
+          ask: 'The marks are sorted: 28, 35, 40, 40, 71. How many have 40 or more?',
+          work: ['Search for 40. You get place 2, the first of the two.', 'Everything from there on is 40 or more.', 'There are 5 marks, and 2 stand before that place.'],
+          answer: '3, after a single search.',
+        },
+        {
+          title: 'Smaller than all',
+          ask: 'Search for 0 in the animation. Where does it end?',
+          algo: 'pl-go-so-search',
+          input: { x: '0' },
+          answer: 'At place 0, and found is false. A 0 would have to stand in front of all others.',
+        },
       ],
     },
     {

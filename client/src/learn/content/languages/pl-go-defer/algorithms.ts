@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * defer, panic and recover: calls that wait on a pile, arguments that are
@@ -183,4 +184,4 @@ export const recover: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [order, args, panic, recover]
+export const algorithms: Algorithm[] = [...stories, order, args, panic, recover]

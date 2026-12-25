@@ -24,6 +24,18 @@ const readerPage: Page = {
         ['Scanner', 'A helper that cuts what it reads into lines.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-da-story-book', caption: 'Only one page is ever open. Look for ali, who comes once.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need from each page?', 'Whether the name stands on it, and the number of the page.'],
+        ['Must I keep a page that I have read?', 'No. Once I have my answer, I can forget it.'],
+        ['So how much must fit into my head?', 'One page and my note. It does not matter how thick the book is.'],
+        ['Who turns the pages?', 'Somebody who gives me the next piece when I ask, and says so when there is none.'],
+        ['What is a good piece of text?', 'A line. You can see where it ends, so nobody has to know its length beforehand.'],
+        ['What is that in Go?', 'A **reader** with a scanner on it. `for in.Scan()` goes from line to line, and `in.Text()` is the line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-reader', caption: 'Then type gopher, which has six letters.' },
     { t: 'syntax', id: 'scanner', title: 'Line by line, or all of it' },
     {
@@ -58,6 +70,30 @@ const readerPage: Page = {
         { do: 'The next line is empty. It is still a line, so Scan says true.', now: { line: '""' }, out: '""' },
         { do: 'The last line has no line break behind it. It counts as well.', now: { line: '"b"' }, out: '"b"' },
         { do: 'Now nothing is left. Scan says false, and the loop ends.', now: { line: '"b"' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The longest line',
+          ask: 'The lines are tea, coffee and milk. What must you keep in memory to find the longest?',
+          work: ['Keep the longest so far. At the start that is nothing.', 'tea has 3 letters: keep it. coffee has 6: keep that instead.', 'milk has 4: nothing changes.'],
+          answer: 'One line at a time, and the best so far: coffee.',
+        },
+        {
+          title: 'A meter without an end',
+          ask: 'A meter sends the temperature every second, for years. You want the highest so far. Do you read everything first?',
+          work: ['There is no end, so “first read everything” never finishes.', 'Read one value, compare it, and forget it.'],
+          answer: 'No. This way you have an answer after every second.',
+        },
+        {
+          title: 'It fits exactly',
+          ask: 'The animation reads tea, and buf has 3 places. How many times does it read?',
+          algo: 'pl-go-da-reader',
+          input: { s: 'tea' },
+          answer: 'Twice. The second time gives 0 and `io.EOF`. Only then is it sure that nothing follows.',
+        },
       ],
     },
     {
@@ -140,6 +176,18 @@ const writerPage: Page = {
         ['Flush', 'To empty the buffer and really write what is in it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-da-story-post', caption: 'What happens to the letters that don’t fill the bag?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What costs the time, the letter or the drive?', 'The drive. One more letter in the bag costs almost nothing.'],
+        ['How do I drive less often?', 'I collect letters, and take many of them at once.'],
+        ['When do I drive off?', 'When the bag is full. That happens by itself.'],
+        ['What if the last letters don’t fill it?', 'Then nobody drives. They would stay in the bag for good.'],
+        ['Who has to think of them?', 'I do. At the end there is one more drive, whether the bag is full or not.'],
+        ['What are the two in Go?', 'The bag is a `bufio.Writer`, and the last drive is `w.Flush()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-writer', caption: 'Type three words of one letter. When does the screen change?' },
     { t: 'syntax', id: 'fprint', title: 'Print to anything' },
     {
@@ -174,6 +222,30 @@ const writerPage: Page = {
         { do: 'Round 1 writes 1 and a semicolon into b. The screen stays empty.', now: { b: '1;' } },
         { do: 'Rounds 2 and 3 go on at the end.', now: { b: '1;2;3;' } },
         { do: 'Only now a line is printed, with all of it.', now: { b: '1;2;3;' }, out: 'in the builder: 1;2;3;' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many drives?',
+          ask: 'There are 10 letters, and the bag holds 4. How often does the postman drive?',
+          work: ['After 4 and after 8 letters the bag is full: two drives.', '2 letters are left over.', 'They need a drive of their own.'],
+          answer: 'Three times. Without the last one, two people wait for their letters.',
+        },
+        {
+          title: 'A text that grows',
+          ask: 'You add one letter to a text 1000 times, with `+=`. How many letters are copied?',
+          work: ['Each `+=` makes a new text and copies the old one into it.', 'That is 0 letters, then 1, then 2, and at the end 999.', 'The sum is 999 times 1000, halved.'],
+          answer: '499,500. A `strings.Builder` keeps spare room, and copies only a few thousand.',
+        },
+        {
+          title: 'Three short words',
+          ask: 'The animation writes only a, b and c. When do they reach the screen?',
+          algo: 'pl-go-da-writer',
+          input: { w: 'a b c' },
+          answer: 'Only with Flush. The buffer was never full, so they would have stayed there.',
+        },
       ],
     },
     {
@@ -256,6 +328,18 @@ const timePage: Page = {
         ['Duration', 'A length of time. Inside, it is a number of nanoseconds.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-da-story-ticket', caption: 'Type 0, and the same ticket means another day.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is unclear about 03/04?', 'Which of the two is the day. The numbers don’t say it.'],
+        ['What would make it clear?', 'One day that I know, written in the same way. If 2 January is written 02/01, then the day comes first.'],
+        ['Could Go take such an example?', 'Yes, if everybody always uses the same moment. Then each number in it means one thing.'],
+        ['Which moment is good for that?', 'One where no number comes twice: month 1, day 2, hour 3 in the afternoon, minute 4, second 5, year 6.'],
+        ['And when Go has read two dates?', 'Then I can subtract them. Go knows the months and the leap years.'],
+        ['What do I write?', 'The example is the layout: `time.Parse("2006-01-02", s)`. The time between two dates is `b.Sub(a)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-layout', caption: 'Now try DD.MM, as other languages have it.' },
     { t: 'syntax', id: 'time', title: 'Moments, and the time between' },
     {
@@ -290,6 +374,30 @@ const timePage: Page = {
         { do: 'Println writes it with hours, minutes and seconds.', now: { d: '90 min' }, out: '1h30m0s' },
         { do: 'Hours gives a decimal number.', now: { d: '90 min' }, out: '1.5' },
         { do: 'Inside is only a number: the nanoseconds.', now: { d: '90 min' }, out: '5400000000000' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Another way to write it',
+          ask: 'A letter is dated 24.12.2026. Which layout reads that?',
+          work: ['The day comes first: 02.', 'Then come the month, 01, and the year, 2006.', 'The dots stay as they are.'],
+          answer: '`02.01.2006`.',
+        },
+        {
+          title: 'The night train',
+          ask: 'It leaves at 22:30 and takes 9 hours and 45 minutes. When does it arrive?',
+          work: ['`start.Add(9*time.Hour + 45*time.Minute)`', 'Nine hours later it is 7:30, on the next day.', '45 minutes more make 8:15.'],
+          answer: 'At 8:15 on the next day. Go changes the date by itself.',
+        },
+        {
+          title: 'Only the clock',
+          ask: 'The layout of the animation is now `15:04`. What comes out?',
+          algo: 'pl-go-da-layout',
+          input: { l: '15:04' },
+          answer: '09:05. 15 stands for the hour, from 0 to 23, and 04 for the minute.',
+        },
       ],
     },
     {
@@ -373,6 +481,18 @@ const marshalPage: Page = {
         ['Tag', 'A note behind a field, for packages such as json.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-da-story-form', caption: 'One line of your notes never leaves the house.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who reads what I send?', 'A program that I don’t know. Perhaps it is written in another language.'],
+        ['Does it know my record?', 'No. It knows neither my types nor my memory. All it can read is text.'],
+        ['What must the text say?', 'The name of each value. Otherwise nobody knows whether 11 is an age or a price.'],
+        ['What about a comma inside a name?', 'Texts stand in quotes. A comma between the quotes separates nothing.'],
+        ['Should everything go out?', 'No, some things are only for me. Go sends just the fields that begin with a capital letter.'],
+        ['Who writes all that for me?', '`json.Marshal(v)`. The form is called **JSON**, and the names in it come from the tags.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-marshal', caption: 'Change the age from 0 to 11.' },
     { t: 'syntax', id: 'tags', title: 'A record with tags' },
     {
@@ -406,6 +526,30 @@ const marshalPage: Page = {
         { do: 'Three prices, put in as tea, egg, milk.', now: { price: 'tea, egg, milk' } },
         { do: 'Marshal sorts the keys of a map, so the output is always the same.', now: { price: 'tea, egg, milk' } },
         { do: 'Print the bytes as a text.', now: { price: 'tea, egg, milk' }, out: '{"egg":7,"milk":3,"tea":4}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A list inside',
+          ask: 'A trip has the Name goa and the Days 3 and 5, with the tags name and days. What does the JSON look like?',
+          work: ['A record becomes braces, with a name before each value.', 'A slice becomes square brackets.', 'Texts get quotes, numbers do not.'],
+          answer: '`{"name":"goa","days":[3,5]}`',
+        },
+        {
+          title: 'The password',
+          ask: 'A user has the fields Name and password. What goes out?',
+          work: ['Name begins with a capital letter: it goes out.', 'password begins with a small one: json can’t see it.'],
+          answer: 'Only the name. Nothing warns you, and here that is just right.',
+        },
+        {
+          title: 'Om is 7',
+          ask: 'The animation gets om and 7. Which fields are in the text now?',
+          algo: 'pl-go-da-marshal',
+          input: { n: 'om', a: '7' },
+          answer: 'name and age. 7 is not empty, so omitempty lets it through. pin stays at home.',
+        },
       ],
     },
     {
@@ -484,6 +628,18 @@ const unmarshalPage: Page = {
         ['house', 'Where your list lies', 'the **address** `&p`'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-da-story-order', caption: 'Then leave the count empty: type 0.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know before the order comes?', 'Which lines I need: the item and the count. And that one piece is meant if nobody writes a count.'],
+        ['So what do I prepare?', 'A list of my own, with the 1 in it already.'],
+        ['How do I read the form?', 'Line by line. Does my list have a line with this name? Then I copy the value.'],
+        ['And a line that my list does not have?', 'I skip it. It was not meant for me.'],
+        ['And a line of mine that the form leaves out?', 'Nobody touches it. So the 1 that I had planned stays.'],
+        ['Who does the copying, and what does it need?', '`json.Unmarshal(data, &p)`. It needs the place where my list lies, not a copy of the list.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-da-unmarshal', caption: 'Put the 12 in quotes. What do you get now?' },
     { t: 'syntax', id: 'unmarshal', title: 'Into a record' },
     {
@@ -518,6 +674,30 @@ const unmarshalPage: Page = {
         { do: 'The JSON has a name. It goes into the field with this tag.', now: { Name: 'asha', Points: '5' } },
         { do: 'There are no points in the JSON, so the 5 stays.', now: { Name: 'asha', Points: '5' } },
         { do: 'Print both, and err: nothing went wrong.', now: { Name: 'asha', Points: '5' }, out: 'asha 5 <nil>' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Settings with a zero',
+          ask: 'Your record starts with volume 5 and dark true. The file says `{"volume":0}`. What do you get?',
+          work: ['volume is in the file, so its 0 replaces the 5.', 'dark is not in the file, so it stays true.'],
+          answer: 'volume 0 and dark true. A 0 that is written there counts.',
+        },
+        {
+          title: 'Without the &',
+          ask: 'Someone writes `json.Unmarshal(data, p)`. What happens?',
+          work: ['It would get a copy of p, and could never reach the real one.', 'So it does nothing and returns an error.'],
+          answer: 'p stays as it was, and err speaks of a non-pointer. Look at err, or you will wonder why p is empty.',
+        },
+        {
+          title: 'A text in place of a number',
+          ask: 'In the animation, 12 now stands in quotes. What are Points and err?',
+          algo: 'pl-go-da-unmarshal',
+          input: { p: '"12"' },
+          answer: 'Points stays 0, and err says that a string does not fit an int.',
+        },
       ],
     },
     {

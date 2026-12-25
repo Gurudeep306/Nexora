@@ -24,6 +24,18 @@ const methodPage: Page = {
         ['Receiver', 'The value before the dot. Inside the method, it has a name.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-me-story-frames', caption: 'Then make the small one 5 wide and 3 high.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who knows how wide a frame is?', 'The frame itself. Its width and its height are in it already.'],
+        ['So what do I hand over?', 'The frame, in one piece. Not two numbers that I could mix up.'],
+        ['What should the function be called?', 'Just area. What it is the area of can be seen from what I hand over.'],
+        ['A circle has an area, too. Can both have this name?', 'Yes, if each function belongs to a type. Then nobody mixes them up.'],
+        ['How does Go know the type?', 'The value gets a place of its own in the header, in front of the name.'],
+        ['And how do I call it?', 'The value stands in front there, too: `box.area()`. A function that is tied to a type like this is a **method**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-method', caption: 'Change the box. Which name does area use for it?' },
     { t: 'syntax', id: 'method', title: 'The receiver' },
     {
@@ -58,6 +70,30 @@ const methodPage: Page = {
         { do: 'box.double() makes a new, larger rect. It has no name.', now: { box: '{3 4}', 'new one': '{6 8}' } },
         { do: 'area is asked of the new one: 6 times 8.', now: { box: '{3 4}', 'new one': '{6 8}' }, out: '48' },
         { do: 'box itself has not changed.', now: { box: '{3 4}' }, out: '{3 4}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Can the account pay?',
+          ask: 'An account has the balance 500. `canPay(x int) bool` is one of its methods. What do `a.canPay(300)` and `a.canPay(700)` say?',
+          work: ['a stands before the dot, so the method sees the balance, 500.', '300 is not more than 500.', '700 is more.'],
+          answer: 'true, then false. Nobody had to hand over the balance.',
+        },
+        {
+          title: 'Warm or hot?',
+          ask: '`celsius` is a type with a method `fahrenheit`: times 9, divided by 5, plus 32. What does `celsius(30).fahrenheit()` give?',
+          work: ['30 stands before the dot, so the method works with 30.', '30 times 9 is 270, and a fifth of that is 54.', '54 plus 32 is 86.'],
+          answer: '86. Even a number can stand before the dot, as a later page shows.',
+        },
+        {
+          title: 'A square',
+          ask: 'In the animation, the box is now 5 wide and 5 high. What is a?',
+          algo: 'pl-go-me-method',
+          input: { w: '5', h: '5' },
+          answer: '25. The method did not change, only the value before the dot.',
+        },
       ],
     },
     {
@@ -140,6 +176,18 @@ const receiverPage: Page = {
         ['Pointer', 'A value that holds an address: where something else lies.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-me-story-plates', caption: 'One plate goes on the photo, one on the pile.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the cook want?', 'One more plate in the kitchen, not on a picture of the kitchen.'],
+        ['What does a method get from the value before the dot?', 'A copy, as with every argument in Go.'],
+        ['Is a copy enough for reading?', 'Yes. How many plates there are can be seen on a photo, too.'],
+        ['Is it enough for a change?', 'No. The change lands in the copy, and the copy is gone when the method ends.'],
+        ['What do I hand over, then?', 'Not the value itself, but the place where it lies.'],
+        ['How do I write that?', 'With a star: `func (s *stack) push(x int)`. The receiver is now a **pointer**. The call is still `s.push(7)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-receiver', caption: 'Watch c.n in main. When does it change?' },
     { t: 'syntax', id: 'receivers', title: 'One star' },
     {
@@ -175,6 +223,30 @@ const receiverPage: Page = {
         { do: 'peek gets a copy. The copy becomes 2 and is thrown away.', now: { 'c.n': '1' } },
         { do: 'up again, on c itself.', now: { 'c.n': '2' } },
         { do: 'Print it.', now: { 'c.n': '2' }, out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The lamp',
+          ask: '`func (l lamp) press()` turns the field on to true. You call `l.press()` once. Is the lamp on?',
+          work: ['The method gets a copy of the lamp.', 'In the copy, on becomes true.', 'The method ends, and nobody has touched the real lamp.'],
+          answer: 'No. With `(l *lamp)` in the header, it is on.',
+        },
+        {
+          title: 'Three methods',
+          ask: 'An account has deposit, withdraw and balance. Which of them get a pointer?',
+          work: ['deposit and withdraw change the account, so they need one.', 'balance only reads. A copy would do.', 'But if one method has a pointer, give it to all.'],
+          answer: 'All three: two because they change something, and one to match them.',
+        },
+        {
+          title: 'From zero',
+          ask: 'The counter of the animation starts at 0. What is c.n at the end?',
+          algo: 'pl-go-me-receiver',
+          input: { n: '0' },
+          answer: '1. Two methods added one, but only one of them reached the counter.',
+        },
       ],
     },
     {
@@ -257,6 +329,18 @@ const typesPage: Page = {
         ['Underlying type', 'What a type is inside. For `type clock int`, that is int.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-me-story-clock', caption: 'The same number, once bare and once as a time.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is wrong with 545?', 'Nothing, as a number. But it does not say what it counts.'],
+        ['Who knows what it means?', 'Only I do. For Go it is an int, and Go adds it to any other int.'],
+        ['Would a good name help?', 'A little. But the name stays behind when the value goes into a function.'],
+        ['What travels along with the value?', 'Its type. So the meaning has to be in the type.'],
+        ['Do I have to build something large for that?', 'No. Underneath it stays an int, and I can still add and compare.'],
+        ['What do I write?', '`type clock int`. That is **a type of its own**, and it may have methods, such as String.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-types', caption: 'Start with Su. What comes next?' },
     { t: 'syntax', id: 'types', title: 'New types from old ones' },
     {
@@ -290,6 +374,30 @@ const typesPage: Page = {
         { do: 'a is 2 metres, b is 10 feet. They are two different types.', now: { a: '2', b: '10' } },
         { do: 'a + b would not compile. So b is asked for its metres: 10 × 0.3048.', now: { a: '2', b: '10', 'b in metres': '3.048' } },
         { do: 'Now both are metres, and can be added.', now: { a: '2', b: '10', 'b in metres': '3.048' }, out: '5.048' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rupees and kilos',
+          ask: '`type rupees int` and `type kilos int`. Is `rupees(50) + kilos(3)` allowed?',
+          work: ['Both are made from int.', 'But they are two different types.', 'A + wants the same type on both sides.'],
+          answer: 'No. The compiler refuses it, and that is why you made two types.',
+        },
+        {
+          title: 'The traffic light',
+          ask: '`type light int`, with 0 for red, 1 for green, 2 for yellow. What is `(l + 1) % 3` after yellow?',
+          work: ['yellow is 2.', '2 plus 1 is 3.', '3 % 3 is 0.'],
+          answer: 'red. And the result is a light again, not a plain int.',
+        },
+        {
+          title: 'The end of the week',
+          ask: 'The animation starts with Su. Which day comes next?',
+          algo: 'pl-go-me-types',
+          input: { d: 'Su' },
+          answer: 'Mo. The method next knows that the week starts again. A plain int would go on to 7.',
+        },
       ],
     },
     {
@@ -372,6 +480,18 @@ const makePage: Page = {
         ['Constructor', 'In many languages, a special function that makes a value. Go uses an ordinary one.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-me-story-bag', caption: 'The limit is set before the first thing goes in.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is in a new bag if nobody does anything?', 'Zero values: a limit of 0, and a map that is nil.'],
+        ['Can I use such a bag?', 'No. Nothing fits under a limit of 0, and writing into a nil map ends in a panic.'],
+        ['Could everyone prepare their own?', 'They could. But one day, somebody forgets a line.'],
+        ['Where should these lines stand, then?', 'In one place that everybody goes through.'],
+        ['What do I have to tell that place?', 'Only what it can’t know: the limit. The empty map it makes by itself.'],
+        ['What is that place in Go?', 'An ordinary function that returns a finished value: `newBag(limit)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-me-make', caption: 'Now write &shop{} instead. Where does it stop?' },
     { t: 'syntax', id: 'new', title: 'A function that returns a ready value' },
     {
@@ -405,6 +525,30 @@ const makePage: Page = {
         { do: 'b is made with var alone. All its fields are zero.', now: { b: 'empty' } },
         { do: 'WriteString works at once: an empty Builder is a good Builder.', now: { b: 'go' } },
         { do: 'Print its length and its text.', now: { b: 'go' }, out: '2 go' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A new player',
+          ask: 'Each player has a name, and all begin with 3 lives. What does `newPlayer` take?',
+          work: ['The name is different each time: that is a parameter.', 'The 3 lives are the same for all: the function sets them.'],
+          answer: 'Only the name: `newPlayer("asha")`. If it is 5 lives one day, you change one line.',
+        },
+        {
+          title: 'Do you need one?',
+          ask: 'A counter has one field, n, and should begin at 0. Do you write `newCounter`?',
+          work: ['`var c counter` sets n to 0.', '0 is the right beginning.', 'There is no map and no rule to prepare.'],
+          answer: 'No. A type that works when it is empty is the best kind.',
+        },
+        {
+          title: 'Without newShop',
+          ask: 'In the animation, the shop is now made with `&shop{}`. What happens?',
+          algo: 'pl-go-me-make',
+          input: { how: '&shop{}' },
+          answer: 'The map is nil, so the first `add` ends in a panic. It happens there, not where the shop was made.',
+        },
       ],
     },
     {

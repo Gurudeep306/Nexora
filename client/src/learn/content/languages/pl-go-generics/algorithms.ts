@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed } from '../own'
+import { stories } from './stories'
 
 /*
  * Generics: how Go finds T, which types a constraint lets in, a stack for any
@@ -171,4 +172,4 @@ export const convert: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [func, constraints, types, convert]
+export const algorithms: Algorithm[] = [...stories, func, constraints, types, convert]

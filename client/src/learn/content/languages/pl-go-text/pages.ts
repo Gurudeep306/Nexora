@@ -25,6 +25,18 @@ const runesPage: Page = {
         ['UTF-8', 'The rule that says how a character becomes one to four bytes.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-tx-story-printer', caption: 'Then try Asha: with plain letters, both ways agree.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to show?', 'The last two letters, as a person counts them.'],
+        ['What does the memory hold?', 'Not letters. It holds small numbers from 0 to 255, one behind the other.'],
+        ['Is one letter one such number?', 'For a to z, yes. But é needs two, न needs three and an emoji four. So a cut can go through the middle of a letter.'],
+        ['Can anyone see where a letter begins?', 'Yes. The first number of each letter says how many belong together.'],
+        ['Who puts them together for me?', '`range` does. It hands me one whole letter at a time, and the place where it begins.'],
+        ['And if I want the last two?', 'Then I make a row of whole letters first, the **runes** of the text, and cut there: `[]rune(s)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-runes', caption: 'Try tea, then नम. How far apart are the places?' },
     { t: 'syntax', id: 'runes', title: 'By byte, or by letter' },
     {
@@ -58,6 +70,30 @@ const runesPage: Page = {
         { do: 's is the text Go: two bytes.', now: { s: 'Go' } },
         { do: 's[0] is the first byte. Println shows a byte as a number.', now: { s: 'Go' }, out: '71' },
         { do: 'string(…) asks for the character with this number.', now: { s: 'Go' }, out: 'G' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Five bytes left',
+          ask: 'A message has room for 5 more bytes. Does नम fit?',
+          work: ['न takes three bytes, and म takes three.', 'Together that is 6 bytes, though they are only 2 letters.', '`len("नम")` says 6.'],
+          answer: 'No, it is one byte too long.',
+        },
+        {
+          title: 'The first letter',
+          ask: 'You want the first letter of Élan. Is `s[0]` right?',
+          work: ['É takes two bytes.', '`s[0]` is only the first of them, the number 195.', '`[]rune(s)[0]` is the whole É.'],
+          answer: 'No. It works for Asha, and breaks a name like this one.',
+        },
+        {
+          title: 'A shorter word',
+          ask: 'The animation gets né. How many rounds does range make, and what is len?',
+          algo: 'pl-go-tx-runes',
+          input: { s: 'né' },
+          answer: 'Two rounds, one for each letter. But len is 3.',
+        },
       ],
     },
     {
@@ -139,6 +175,18 @@ const cutPage: Page = {
         ['Separator', 'The piece of text between two parts, such as a comma.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-tx-story-train', caption: 'Then type 0: a train without a marker.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I look for on the label?', 'Not a letter with a number. I look for one sign, the =.'],
+        ['What does that sign tell me?', 'Where the name ends, and where the value begins.'],
+        ['What if it comes twice, as in pin=2=0?', 'The first one separates. Any other belongs to the value.'],
+        ['And if it is not there at all?', 'Then there is nothing to separate. I want to be told, and not get a wrong piece.'],
+        ['So how many answers do I need?', 'Three: what stands before it, what stands after it, and whether it was there.'],
+        ['Who gives me all three?', 'The function `strings.Cut`: `k, v, ok := strings.Cut(line, "=")`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-cut', caption: 'Try a text without =, and one that begins with it.' },
     { t: 'syntax', id: 'strings', title: 'Four you will use every day' },
     {
@@ -172,6 +220,30 @@ const cutPage: Page = {
         { do: 'Split cuts at every comma. There is none, so the whole text is one piece.', now: { 'len(a)': '1' } },
         { do: 'Fields collects words. There is none, so it has nothing.', now: { 'len(a)': '1', 'len(b)': '0' } },
         { do: 'Print both numbers.', now: { 'len(a)': '1', 'len(b)': '0' }, out: '1 0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A mail address',
+          ask: 'Take `asha@mail.in` apart: who, and where?',
+          work: ['The sign is the @.', 'asha stands before it, mail.in after it.', 'The sign was there, so ok is true.'],
+          answer: '`strings.Cut(s, "@")` gives asha, mail.in and true.',
+        },
+        {
+          title: 'Too many spaces',
+          ask: 'Between tea and milk stand three spaces. Do you take `strings.Split` or `strings.Fields`?',
+          work: ['Split cuts at every single space. There are empty pieces between two spaces.', 'Fields takes a run of spaces as one gap.'],
+          answer: '`strings.Fields(s)`. It gives just tea and milk.',
+        },
+        {
+          title: 'No sign at all',
+          ask: 'The text of the animation is now only pin. What are k, v and ok?',
+          algo: 'pl-go-tx-cut',
+          input: { s: 'pin' },
+          answer: 'k is the whole text, v is empty, and ok is false. The program goes on.',
+        },
       ],
     },
     {
@@ -259,6 +331,18 @@ const convertPage: Page = {
         ['Bit', 'One place in a binary number, 0 or 1.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-tx-story-forms', caption: 'A number, or a note. Never a guess.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What did people write into the box?', 'Signs, not a number. 12 on paper is the sign 1 and the sign 2.'],
+        ['How do signs become a number?', 'From left to right: ten times what I have, plus the new digit. First 1, then 12.'],
+        ['What can go wrong on the way?', 'A sign that is no digit, or no sign at all. Or so many digits that the number does not fit.'],
+        ['Which number do I give then?', 'None is honest. A 0 would look like a real answer.'],
+        ['So what do I give back?', 'Two things: the number, and a note that says whether it worked.'],
+        ['How does that look in Go?', '`n, err := strconv.Atoi(s)`. The note is err. I look at it first, and only then at n.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-parse', caption: 'Then try 127, 128 and 1x.' },
     { t: 'syntax', id: 'strconv', title: 'There and back' },
     {
@@ -292,6 +376,30 @@ const convertPage: Page = {
         { do: 'rune(65) is the character with the number 65. As a text, that is A.', now: { a: 'A' } },
         { do: 'Itoa writes the number down with its digits.', now: { a: 'A', b: '65' } },
         { do: 'Print both.', now: { a: 'A', b: '65' }, out: 'A 65' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A space in front',
+          ask: 'Someone types a space and then 42. What does Atoi say?',
+          work: ['The first sign is a space, and that is no digit.', 'So err is set, and n is 0.', '`strings.TrimSpace` takes the space away first.'],
+          answer: 'An error. Once it is trimmed, you get 42.',
+        },
+        {
+          title: 'A shade of red',
+          ask: 'In the colour `ff8000`, the red part is ff, in base 16. Which number is that?',
+          work: ['In base 16, f stands for 15.', 'The first sign gives 15.', 'The second one: 16 times 15, plus 15.'],
+          answer: '255. `strconv.ParseInt("ff", 16, 64)` does the same.',
+        },
+        {
+          title: 'A letter in between',
+          ask: 'The animation reads 1x. What are n and err?',
+          algo: 'pl-go-tx-parse',
+          input: { s: '1x' },
+          answer: 'n is 0, though a 1 was read. err names the reason, so ask err.',
+        },
       ],
     },
     {
@@ -371,6 +479,18 @@ const verbsPage: Page = {
         ['Verb', 'The letter after %: it says how the value is shown.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-tx-story-bill', caption: 'First without gaps, then with them. Where do the prices end?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should all lines have in common?', 'The price ends at the same place, however long the name is.'],
+        ['What changes from line to line?', 'Only the name and the price. All the rest stays.'],
+        ['So what can I write down once?', 'One line with two gaps. Everything that stays is in it already.'],
+        ['What must a gap know?', 'How wide it is, and on which side its value stands. For a price, also how many digits come after the point.'],
+        ['And if the value is shorter than the gap?', 'Then spaces fill it up. I never count them myself.'],
+        ['How do I write such a gap?', 'As a verb: `%-8s` for the name on the left, `%7.2f` for the price on the right.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-tx-verbs', caption: 'Type a name that is longer than 6 letters.' },
     { t: 'syntax', id: 'verbs', title: 'The verbs worth knowing' },
     {
@@ -405,6 +525,30 @@ const verbsPage: Page = {
         { do: '%v shows the values alone.', now: { s: '{asha 11}' }, out: '{asha 11}' },
         { do: '%+v adds the names of the fields.', now: { s: '{asha 11}' }, out: '{name:asha age:11}' },
         { do: '%T shows the type instead of the value.', now: { s: '{asha 11}' }, out: 'main.student' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Ticket numbers',
+          ask: 'Tickets should show 007, 042 and 120. Which gap do you write?',
+          work: ['The number is three wide.', 'What is missing is filled up with zeros, not with spaces.', 'So a 0 stands before the width.'],
+          answer: '`%03d`.',
+        },
+        {
+          title: 'The name is too long',
+          ask: 'The gap is `%-5s|` and the name is Ravindra. What is printed?',
+          work: ['The gap is 5 wide, and the name has 8 letters.', 'A width says how much at least, not at most.', 'Nothing is cut off.'],
+          answer: '`Ravindra|`. For at most 5 letters, write `%-5.5s`.',
+        },
+        {
+          title: 'Eight letters, three digits',
+          ask: 'The animation gets biscuits and 120. What happens to the first gap?',
+          algo: 'pl-go-tx-verbs',
+          input: { w: 'biscuits', p: '120' },
+          answer: 'It grows from 6 to 8, because no letter may be lost. The price still has its two digits.',
+        },
       ],
     },
     {
