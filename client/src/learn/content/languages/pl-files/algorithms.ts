@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Files: what is written waits in memory until the file is closed, a file read
@@ -186,4 +187,4 @@ export const find: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [save, read, shut, find]
+export const algorithms: Algorithm[] = [...stories, save, read, shut, find]

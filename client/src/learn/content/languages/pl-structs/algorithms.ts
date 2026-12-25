@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Records and enums: loose variables become one record, t = s for a record, a
@@ -179,4 +180,4 @@ export const light: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [snap, copy, scan, light]
+export const algorithms: Algorithm[] = [...stories, snap, copy, scan, light]

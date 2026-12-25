@@ -213,8 +213,8 @@ fn main() {
     let mut c = a.clone();    // a second list
     let b = &mut a;           // borrows a: the same list
     b[0] = 9;
-    show(b);
     c[1] = 7;
+    show(b);
     show(&a);
     show(&c);
 }

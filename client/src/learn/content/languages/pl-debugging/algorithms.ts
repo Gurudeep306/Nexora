@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Debugging: a crash and the list of calls behind it, a failing list made
@@ -220,4 +221,4 @@ export const table: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [crash, shrink, freeze, halves, table]
+export const algorithms: Algorithm[] = [...stories, crash, shrink, freeze, halves, table]

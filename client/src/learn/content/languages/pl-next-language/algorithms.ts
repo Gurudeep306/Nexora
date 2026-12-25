@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { PL_LANGS, plInfo, type PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * The four places where the same line does something else in another language:
@@ -211,4 +212,4 @@ export const missing: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [groups, shared, bytes, missing]
+export const algorithms: Algorithm[] = [...stories, groups, shared, bytes, missing]
