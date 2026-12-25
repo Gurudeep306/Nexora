@@ -6,7 +6,7 @@ const { execSync } = require('node:child_process')
 const path = require('node:path')
 
 test('no two source files differ only in the case of their names', () => {
-  const files = execSync('git ls-files client/src src scripts tests', { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split('\n').filter(Boolean)
+  const files = execSync('git ls-files client/src src scripts tests', { cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean)
   const seen = new Map()
   const clashes = []
   for (const f of files) {
