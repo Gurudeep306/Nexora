@@ -19,7 +19,7 @@ const signs = story({
   plain: [
     ['start', 'two signs hang on the wall'],
     ['add', 'Ila: they are amounts, so add them'],
-    ['hang', 'Om: they are signs, so push them together'],
+    ['hang', 'Om: they are signs, so side by side'],
     ['done', 'ask what was meant'],
   ],
   play: (t, v) => {

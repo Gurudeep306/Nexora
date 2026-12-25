@@ -61,7 +61,7 @@ const kettle = story({
     ['on', 'put the kettle on'],
     ['other', 'meanwhile: something for the table'],
     ['stare', 'meanwhile: look at the kettle'],
-    ['pour', 'it whistles: pour, just there you were'],
+    ['pour', 'it whistles: pour, where you stopped'],
     ['after', 'now the rest of the table'],
     ['done', 'sit down'],
   ],
@@ -112,17 +112,17 @@ const parcel = story({
   play: (t, v) => {
     const who = oneOf(v.who, ['van', 'depot', 'shop', 'nobody'])
     const stops = [...ROAD, 'office']
-    const G = t.grid('g', [stops.map(() => '')], { rowLabels: ['parcel'], colLabels: stops, dense: true })
+    const G = t.grid('g', stops.map(() => ['']), { rowLabels: stops, colLabels: ['parcel'], dense: true })
     G.set(0, 0, 'back')
     G.role(0, 0, 'active')
     t.step('door', 'Nobody opens. The one at the door can’t solve this, so the parcel goes back.')
     const end = who === 'nobody' ? 4 : ROAD.indexOf(who)
     for (let i = 1; i <= end; i++) {
       G.clear()
-      for (let k = 0; k < i; k++) G.role(0, k, 'done')
+      for (let k = 0; k < i; k++) G.role(k, 0, 'done')
       const last = i === end
-      G.set(0, i, last ? (who === 'nobody' ? 'trouble' : 'taken') : 'passes')
-      G.role(0, i, last && who === 'nobody' ? 'compare' : 'active')
+      G.set(i, 0, last ? (who === 'nobody' ? 'trouble' : 'taken') : 'passes')
+      G.role(i, 0, last && who === 'nobody' ? 'compare' : 'active')
       t.step(last ? (who === 'nobody' ? 'top' : 'take') : 'pass', last ? (who === 'nobody' ? 'It lies at the head office. Nobody had been told to take it, so now there is trouble for all.' : `The ${who} says: “That is for me.” They call you and find another day.`) : `The ${stops[i]} only deals with parcels on their way out. It is passed on.`)
     }
     G.clear()

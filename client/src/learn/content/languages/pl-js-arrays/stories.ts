@@ -66,7 +66,7 @@ const houses = story({
     const no = wholes(v.no, 1, 99, 3, 5)
     const words = [...no].sort()
     const far = (a: number[]) => a.slice(1).reduce((s, x, i) => s + Math.abs(x - a[i]), 0)
-    const D = t.array('drawer', [], { label: 'the drawer, front to back', bars: true, index: false, capacity: no.length })
+    const D = t.array('drawer', [], { label: 'the drawer, front to back', index: false, capacity: no.length })
     t.step('start', `${no.length} letters: for the houses ${no.join(', ')}.`)
     const held: number[] = []
     for (const x of no) {

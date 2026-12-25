@@ -107,28 +107,24 @@ const lists = story({
   ],
   play: (t, v) => {
     const both = oneOf(v.q, ['both', 'only']) === 'both'
-    const A = t.array('a', ASHA, { label: 'Asha invites', index: false, dense: true })
-    const R = t.array('r', KNOWN, { label: 'Ravi invites', index: false, dense: true })
-    const S = t.array('s', [], { label: both ? 'on both' : 'only on Asha’s', index: false, dense: true, capacity: 2 })
+    const G = t.grid('g', [ASHA, KNOWN, ['', '', '', '']], { rowLabels: ['Asha', 'Ravi', 'sheet'], colLabels: ['1', '2', '3', '4'], dense: true })
+    const sheet: string[] = []
     t.step('start', both ? 'Who is invited by both of them?' : 'Who is invited by Asha alone?')
     ASHA.forEach((x, i) => {
-      A.clear()
-      R.clear()
-      S.clear()
-      A.role(i, 'active')
+      G.clear()
+      G.role(0, i, 'active')
       const at = KNOWN.indexOf(x)
-      if (at >= 0) R.role(at, 'compare')
+      if (at >= 0) G.role(1, at, 'compare')
       const keep = at >= 0 === both
       if (keep) {
-        S.push(x)
-        S.role(S.length - 1, 'pick')
+        G.set(2, sheet.length, x)
+        G.role(2, sheet.length, 'pick')
+        sheet.push(x)
       }
       t.step(at >= 0 ? 'yes' : 'no', `${x}: ${at >= 0 ? 'on Ravi’s list, too' : 'not on Ravi’s list'}. ${keep ? 'Onto the sheet.' : 'Leave it out.'}`)
     })
-    A.clear()
-    R.clear()
-    S.clear()
-    t.step('done', `${S.values().join(' and ')}. ${both ? 'For “only Asha”, you would keep the others.' : 'For “both”, you would keep the others.'} The looking is the same.`)
+    G.clear()
+    t.step('done', `${sheet.join(' and ')}. ${both ? 'For “only Asha”, you would keep the others.' : 'For “both”, you would keep the others.'} The looking is the same.`)
   },
 })
 

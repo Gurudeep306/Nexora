@@ -92,7 +92,7 @@ const plug = story({
   ],
   random: () => ({ tags: Array.from({ length: rint(2, 4) }, () => ['old', 'new', 'none'][rint(0, 2)]).join(' '), usual: ['old', 'new'][rint(0, 1)] }),
   plain: [
-    ['start', 'some lamps, and sockets of the new kind'],
+    ['start', 'some lamps, and new sockets'],
     ['tag', 'there is a tag: believe it'],
     ['usual', 'no tag: it is what is usual here'],
     ['new', '    new plug: put it in'],
@@ -144,7 +144,7 @@ const build = story({
   play: (t, v) => {
     const want = PARTS.indexOf(oneOf(v.want, PARTS.slice(0, 3)))
     const later = oneOf(v.later, ['yes', 'no']) === 'yes'
-    const G = t.grid('g', [['', 'floor', 'walls', ''], ['', '', '', '']], { rowLabels: ['rests on', 'state'], colLabels: PARTS, dense: true })
+    const G = t.grid('g', [['', 'floor', 'walls', ''], ['', '', '', '']], { rowLabels: ['needs', 'built'], colLabels: PARTS, dense: true })
     t.step('start', `You say: “I would like the ${PARTS[want]}.” Nothing has been built up to now.`)
     for (let i = want; i > 0; i--) {
       G.clear()
