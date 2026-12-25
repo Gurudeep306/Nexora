@@ -1,4 +1,5 @@
 import { assembleTopic } from '../../assemble'
+import { algorithmsIntro } from './algorithms-intro'
 import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { exchangeArguments, greedyChoice, intervalScheduling, jumpsGas } from './pages1'
@@ -13,5 +14,5 @@ export default assembleTopic({
   pages: [greedyChoice, exchangeArguments, intervalScheduling, jumpsGas, huffman, greedySweeps, greedyFails, cheatsheet, chapterTest],
   questions,
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2],
+  algorithms: [...algorithmsIntro, ...algorithms1, ...algorithms2],
 })
