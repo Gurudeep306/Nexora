@@ -1,0 +1,386 @@
+{
+ "version": 1,
+ "title": "A guard with five fingers",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "A guard puts up a finger for everybody who goes in and takes one down for everybody who comes out. At closing time the hall must be empty.",
+ "elements": [
+  {
+   "id": "g",
+   "type": "icon",
+   "icon": "hand",
+   "label": "5 fingers",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Hall",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 218,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "2",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "3",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "4",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 386,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "5",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three people go in. Three fingers are up, and the guard knows exactly how many are inside.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three inside, three fingers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two more. All fingers are up. The memory of this guard is full.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Five inside, memory full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A sixth person goes in. No finger is left. From now on five inside and six inside look the same to the guard.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "5 and 6 look the same"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Later five people come out. The guard thinks the hall is empty, and one person is still in there. A guard with a hundred fingers fails at the hundred and first.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One is still inside"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If the rule said “never more than five inside”, five fingers would do. So the question is not how hard it looks, but whether the memory has a limit.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Is there a limit?"
+     }
+    }
+   ]
+  }
+ ]
+}

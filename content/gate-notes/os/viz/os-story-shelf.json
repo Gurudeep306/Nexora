@@ -1,0 +1,384 @@
+{
+ "version": 1,
+ "title": "A shelf between kitchen and dining room",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "The cook puts plates on a shelf with three places. The waiter takes them away. They work at different speeds.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "kitchen",
+   "label": "Cook",
+   "cx": 80,
+   "cy": 100,
+   "r": 28,
+   "narrow": {
+    "cx": 60,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "w",
+   "icon": "user",
+   "label": "Waiter",
+   "cx": 560,
+   "cy": 100,
+   "r": 28,
+   "narrow": {
+    "cx": 280,
+    "cy": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "s0",
+   "label": "",
+   "size": 13,
+   "x": 200,
+   "y": 65,
+   "w": 70,
+   "h": 70,
+   "narrow": {
+    "x": 40,
+    "y": 130,
+    "w": 80,
+    "h": 66
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p0",
+   "icon": "food",
+   "hidden": true,
+   "cx": 235,
+   "cy": 100,
+   "r": 20,
+   "narrow": {
+    "cx": 80,
+    "cy": 163
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "",
+   "size": 13,
+   "x": 290,
+   "y": 65,
+   "w": 70,
+   "h": 70,
+   "narrow": {
+    "x": 130,
+    "y": 130,
+    "w": 80,
+    "h": 66
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p1",
+   "icon": "food",
+   "hidden": true,
+   "cx": 325,
+   "cy": 100,
+   "r": 20,
+   "narrow": {
+    "cx": 170,
+    "cy": 163
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "",
+   "size": 13,
+   "x": 380,
+   "y": 65,
+   "w": 70,
+   "h": 70,
+   "narrow": {
+    "x": 220,
+    "y": 130,
+    "w": 80,
+    "h": 66
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p2",
+   "icon": "food",
+   "hidden": true,
+   "cx": 415,
+   "cy": 100,
+   "r": 20,
+   "narrow": {
+    "cx": 260,
+    "cy": 163
+   }
+  },
+  {
+   "type": "box",
+   "id": "e",
+   "label": "empty = 3",
+   "size": 15,
+   "mono": true,
+   "x": 170,
+   "y": 170,
+   "w": 130,
+   "h": 44,
+   "narrow": {
+    "x": 15,
+    "y": 225,
+    "w": 145
+   }
+  },
+  {
+   "type": "box",
+   "id": "f",
+   "label": "full = 0",
+   "size": 15,
+   "mono": true,
+   "x": 350,
+   "y": 170,
+   "w": 130,
+   "h": 44,
+   "narrow": {
+    "x": 180,
+    "y": 225,
+    "w": 145
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two numbers belong to the shelf: how many places are empty, and how many are full. The shelf is empty, so the waiter has nothing to take, and sleeps on full.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The waiter waits for a plate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cook takes one empty place, puts a plate on it, and adds one to full. That wakes the waiter.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "label": "empty = 2"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "full = 1"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One place less, one plate more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cook is quick. Two more plates follow, before the waiter has come. The shelf is full.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "label": "empty = 0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "label": "full = 3"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The shelf is full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next dish is ready, but empty is 0. The cook must wait. Without this number, the plate would fall on the floor.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The cook waits for a place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The waiter takes a plate and adds one to empty. That wakes the cook.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "empty = 1"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "label": "full = 2"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One plate less, one place more"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each waits for something different, so each has a semaphore of their own. A third one, mutex, makes sure that only one hand is on the shelf at a time.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "e",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One semaphore for each reason to wait"
+     }
+    }
+   ]
+  }
+ ]
+}

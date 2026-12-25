@@ -13,6 +13,33 @@ export const timedMocks: Page = {
       md: `A coding round gives you 45 to 60 minutes for one or two problems. Practise against a clock, or the clock will surprise you on the day.`,
     },
     {
+      t: 'why',
+      problem: 'You can solve medium problems at home. In the round you have 45 minutes, and someone is watching.',
+      first: 'Solve more problems, without a clock, until you feel ready.',
+      hurts: 'At home nobody sees that you spent 40 minutes on an idea that did not work. In the round, that is the whole interview.',
+      idea: 'Rehearse the real thing. Give **each part its own minutes**, so that you notice early when you are behind, while something can still be done.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Mock', md: 'A rehearsal under the same rules as the real round.' },
+        { term: 'Time budget', md: 'How many minutes each part may take.' },
+        { term: 'Editorial', md: 'The written solution. In a mock it stays closed until the end.' },
+        { term: 'Monotonic stack', md: 'A stack whose values only fall, or only rise, from bottom to top.' },
+      ],
+    },
+    { t: 'viz', algo: 'int-clock', caption: 'Two parts are late. When is it still possible to do something about it?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I run out of time, although I can solve the problem?', md: 'Because I look for the best way for too long. While I search, the clock does not feel real.' },
+        { ask: 'When would I like to know that I am behind?', md: 'As early as possible. So I need marks on the way: what should be ready at minute 5, 10 and 20?' },
+        { ask: 'What do I do when I am behind?', md: 'Choose something smaller. A slow program that works is worth more than half a fast one.' },
+        { ask: 'What must never be cut?', md: 'The last minutes for a test. Many programs fail because of one small thing that one run would have shown.' },
+        { ask: 'So how do I practise?', md: 'With a real clock, and the same parts every time. Afterwards write down **which part** took too long, and practise that one.' },
+      ],
+    },
+    {
       t: 'md',
       md: `| Minutes | Do this |
 |---|---|
@@ -36,6 +63,17 @@ export const timedMocks: Page = {
     {
       t: 'md',
       md: `**Running a mock here.** Pick two problems from the timed set at the end of this page, one medium and one hard. Set a 45-minute timer, close the editorial, and talk aloud as if someone were listening. Afterwards, write one line: what slowed you down? That line is what you practise next.`,
+    },
+    {
+      t: 'steps',
+      title: 'A mock in small: temperatures 30 32 35 31 29 33 37 34',
+      items: [
+        { title: 'Minutes 0 to 5', md: '"For each day, how many days until a warmer one. What if none comes? Then 0."' },
+        { title: 'Minutes 5 to 10', md: '"The brute force looks ahead from each day. In the worst case that is O(n²)."' },
+        { title: 'Minutes 10 to 20', md: '"The days still waiting get colder and colder. A warm day answers the latest ones first, so I use a stack."' },
+        { title: 'Minutes 20 to 35', md: 'Write it. On day 5, with 33°, the days with 29° and 31° get their answers: 1 and 2.' },
+        { title: 'Minutes 35 to 45', md: 'Trace day 6. Its 37° answers 33° (1 day) and 35° (4 days). Then try a single day.' },
+      ],
     },
     {
       t: 'code',
@@ -96,6 +134,39 @@ export const timedMocks: Page = {
     free(st);
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Pilots', md: 'They practise emergencies in a simulator, so that the first real one is not the first one.' },
+        { place: 'Exams', md: 'People who have sat full papers against the clock know which question to leave.' },
+        { place: 'Speakers', md: 'A talk that was never timed nearly always runs over.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two problems in 45 minutes',
+          ask: 'One is medium and one is hard. It is minute 25, and the medium one is almost ready. What do you do?',
+          work: [
+            'Finish it and test it: about 5 minutes, so minute 30.',
+            '15 minutes are left for the hard one.',
+            'That is enough to say the slow way, its cost, and to write it.',
+          ],
+          answer: 'finish and test the first one, then the slow way for the second',
+        },
+        {
+          title: 'Read your own notes',
+          ask: 'Four mocks. "Improve" took 18, 21, 9 and 19 minutes, with 10 planned. All other parts were in time. What do you practise next?',
+          work: [
+            'Coding and testing are fine.',
+            'The time goes into finding the idea.',
+            'So practise only that: 10 minutes for each problem, name the method, do not write code.',
+          ],
+          answer: 'finding the pattern, without coding',
+        },
+      ],
     },
     { t: 'check', ids: ['int-q-time-split', 'int-q-stuck-minutes', 'int-q-mock-review', 'int-q-stack-cost'] },
     {

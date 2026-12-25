@@ -1,0 +1,761 @@
+{
+ "version": 1,
+ "title": "The seat belt chime",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 360,
+  "height": 296
+ },
+ "intro": "A car must decide when to ring its seat belt chime. Three sensors each report one fact: yes is 1, no is 0.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Should the car's warning chime ring?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Should the chime ring?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ie",
+   "type": "icon",
+   "cx": 60,
+   "cy": 74,
+   "r": 22,
+   "icon": "key",
+   "tone": "muted",
+   "narrow": {
+    "cx": 40,
+    "cy": 68,
+    "r": 20
+   }
+  },
+  {
+   "id": "te",
+   "type": "text",
+   "x": 94,
+   "y": 62,
+   "text": "engine on",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 74,
+    "y": 56,
+    "size": 13
+   }
+  },
+  {
+   "id": "ve",
+   "type": "box",
+   "x": 94,
+   "y": 74,
+   "w": 34,
+   "h": 28,
+   "mono": true,
+   "label": "0",
+   "size": 16,
+   "narrow": {
+    "x": 74,
+    "y": 68
+   }
+  },
+  {
+   "id": "ip",
+   "type": "icon",
+   "cx": 60,
+   "cy": 144,
+   "r": 22,
+   "icon": "seat",
+   "tone": "muted",
+   "narrow": {
+    "cx": 40,
+    "cy": 138,
+    "r": 20
+   }
+  },
+  {
+   "id": "tp",
+   "type": "text",
+   "x": 94,
+   "y": 132,
+   "text": "someone in the seat",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "tp-n",
+   "type": "text",
+   "x": 74,
+   "y": 126,
+   "text": "person in seat",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "vp",
+   "type": "box",
+   "x": 94,
+   "y": 144,
+   "w": 34,
+   "h": 28,
+   "mono": true,
+   "label": "0",
+   "size": 16,
+   "narrow": {
+    "x": 74,
+    "y": 138
+   }
+  },
+  {
+   "id": "ib",
+   "type": "icon",
+   "cx": 60,
+   "cy": 214,
+   "r": 22,
+   "icon": "lock",
+   "tone": "muted",
+   "narrow": {
+    "cx": 40,
+    "cy": 208,
+    "r": 20
+   }
+  },
+  {
+   "id": "tb",
+   "type": "text",
+   "x": 94,
+   "y": 202,
+   "text": "belt fastened",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 74,
+    "y": 196,
+    "size": 13
+   }
+  },
+  {
+   "id": "vb",
+   "type": "box",
+   "x": 94,
+   "y": 214,
+   "w": 34,
+   "h": 28,
+   "mono": true,
+   "label": "0",
+   "size": 16,
+   "narrow": {
+    "x": 74,
+    "y": 208
+   }
+  },
+  {
+   "id": "gn",
+   "type": "gate",
+   "x": 280,
+   "y": 210,
+   "w": 48,
+   "h": 36,
+   "kind": "not",
+   "narrow": {
+    "x": 126,
+    "y": 204,
+    "w": 40
+   }
+  },
+  {
+   "id": "ga",
+   "type": "gate",
+   "x": 400,
+   "y": 122,
+   "w": 70,
+   "h": 72,
+   "kind": "and",
+   "inputs": 3,
+   "narrow": {
+    "x": 208,
+    "y": 116,
+    "w": 56
+   }
+  },
+  {
+   "id": "we",
+   "type": "line",
+   "points": [
+    [
+     128,
+     88
+    ],
+    [
+     370,
+     88
+    ],
+    [
+     370,
+     140.0
+    ],
+    [
+     400.0,
+     140.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      108,
+      82
+     ],
+     [
+      190,
+      82
+     ],
+     [
+      190,
+      134.0
+     ],
+     [
+      208.0,
+      134.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wp",
+   "type": "line",
+   "points": [
+    [
+     128,
+     158
+    ],
+    [
+     400.0,
+     158.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      108,
+      152
+     ],
+     [
+      208.0,
+      152.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wb",
+   "type": "line",
+   "points": [
+    [
+     128,
+     228
+    ],
+    [
+     280.0,
+     228.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      108,
+      222
+     ],
+     [
+      126.0,
+      222.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wn",
+   "type": "line",
+   "points": [
+    [
+     328.0,
+     228.0
+    ],
+    [
+     370,
+     228.0
+    ],
+    [
+     370,
+     176.0
+    ],
+    [
+     400.0,
+     176.0
+    ]
+   ],
+   "tone": "success",
+   "narrow": {
+    "points": [
+     [
+      166.0,
+      222.0
+     ],
+     [
+      190,
+      222.0
+     ],
+     [
+      190,
+      170.0
+     ],
+     [
+      208.0,
+      170.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bell",
+   "type": "icon",
+   "cx": 566,
+   "cy": 150,
+   "r": 32,
+   "icon": "bell",
+   "tone": "muted",
+   "label": "quiet",
+   "size": 14,
+   "narrow": {
+    "cx": 324,
+    "cy": 144,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "wo",
+   "type": "line",
+   "points": [
+    [
+     470.0,
+     158.0
+    ],
+    [
+     530,
+     158.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      264.0,
+      152.0
+     ],
+     [
+      298,
+      152.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 282,
+   "text": "Three facts go in, one decision comes out",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 278,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You sit down in a parked car. The engine is off, so nobody needs a warning. The chime stays quiet.",
+   "patches": [
+    {
+     "id": "ve",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "vp",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "we",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "muted",
+      "label": "quiet"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "engine 0, person 1, belt 0: quiet",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You start the engine without the belt. The small circle turns “belt 0” into 1, so all three wires are 1: it rings.",
+   "patches": [
+    {
+     "id": "ve",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vp",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "we",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "danger",
+      "label": "ringing"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "engine 1, person 1, belt 0: ring",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You fasten the belt. Its wire turns to 1, the circle makes that 0, and one 0 is enough to stop the chime.",
+   "patches": [
+    {
+     "id": "ve",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vp",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "we",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "muted",
+      "label": "quiet"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "engine 1, person 1, belt 1: quiet",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The seat beside you is empty. Its belt is open too, but there is no person to warn. Quiet again.",
+   "patches": [
+    {
+     "id": "ve",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vp",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "we",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wp",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "muted",
+      "label": "quiet"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "engine 1, person 0, belt 0: quiet",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three facts give 2 × 2 × 2 = 8 situations, and the chime rings in exactly one. A list of all 8 is a truth table.",
+   "patches": [
+    {
+     "id": "ve",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vp",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "vb",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "we",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wp",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wn",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "danger",
+      "label": "ringing"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 situations, 1 of them rings",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

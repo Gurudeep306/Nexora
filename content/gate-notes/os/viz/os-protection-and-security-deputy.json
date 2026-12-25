@@ -8,7 +8,7 @@
     "height": 430,
     "below": 560
   },
-  "intro": "A user program calls the compiler with two file names. The compiler runs with the CALLER's authority and writes to both \u2014 including a file the caller could never open directly.",
+  "intro": "A user calls the compiler with two file names. The compiler has a right of its own to write into 'billing', because it notes there who used it. The user has no such right.",
   "elements": [
     {
       "id": "user",
@@ -109,7 +109,7 @@
   ],
   "steps": [
     {
-      "caption": "The user program calls compile(\"myprog.c\", \"billing\") \u2014 or a tricked argument makes the compiler open the sensitive file 'billing'. The call itself is legitimate.",
+      "caption": "The user calls compile(\"myprog.c\", \"billing\"). The second name should be the output file. The user has chosen the accounting file instead.",
       "patches": [
         {
           "id": "c1",
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "caption": "The compiler runs with the USER's authority (its protection domain), so when it opens the output file, the kernel checks the USER's rights \u2014 not the compiler's own.",
+      "caption": "The compiler opens the output file to write into it. The kernel now asks: who is opening this file? The answer is the compiler, not the user.",
       "patches": [
         {
           "id": "comp",
@@ -138,13 +138,13 @@
         {
           "id": "note",
           "set": {
-            "text": "compiler uses the caller's domain for checks"
+            "text": "the kernel checks the compiler's rights"
           }
         }
       ]
     },
     {
-      "caption": "The kernel asks: may the current domain write 'billing'? In this example the user actually holds write on billing \u2014 the check passes and the compiler writes the user's data into it (red path).",
+      "caption": "May the compiler write into 'billing'? Yes, it needs this right for its own notes. The check passes, and the output overwrites the accounts (red path).",
       "patches": [
         {
           "id": "c2",
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "caption": "The deputy was CONFUSED: the compiler did the writing, but the authority checked was the user's. If the user can trick the compiler into naming a file the user may not touch, the OS happily allows it.",
+      "caption": "The deputy was CONFUSED. It worked for the user, but with its own rights. The user reached a file they could never have opened directly.",
       "patches": [
         {
           "id": "note",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "caption": "Fix 1 \u2014 capabilities: the compiler receives only the tickets for the two files it should touch; it has no ticket for anything else, so the kernel denies everything else no matter what name is passed.",
+      "caption": "Fix 1: capabilities. The user hands over a ticket for the output file, and the compiler uses this ticket for writing. The user has no ticket for 'billing', so there is none to hand over.",
       "patches": [
         {
           "id": "note",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "caption": "Fix 2 \u2014 least privilege: run the compiler in a domain with write ONLY on a scratch area, never on billing. Then the check fails even if the name is tampered.",
+      "caption": "Fix 2: least privilege. While it writes the output, the compiler gives up its right to 'billing'. Then the check fails, whatever name was passed.",
       "patches": [
         {
           "id": "note",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "caption": "Fix 3 \u2014 audit: the compiler can log every file it opens along with the invoking user. If a write to 'billing' appears from an unexpected caller, the log exposes the deputy attack after the fact.",
+      "caption": "Fix 3: a log. The compiler notes every file it opens and for whom. This does not prevent the attack, but it shows it afterwards.",
       "patches": [
         {
           "id": "note",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "caption": "Summary: the confused deputy is the canonical argument for capabilities and least privilege \u2014 never let a more-privileged program choose objects using a less-privileged caller's authority.",
+      "caption": "To remember: a program with more rights than its caller must not use them on a file that the caller has named. Use the caller's right for the caller's file.",
       "patches": [
         {
           "id": "note",

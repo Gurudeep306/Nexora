@@ -1,0 +1,250 @@
+{
+ "version": 1,
+ "title": "A list that knows what is still to come",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "The rules: S may become a S b, or vanish. The input is ab. The row of cells is the list, and only its first entry counts.",
+ "elements": [
+  {
+   "id": "i",
+   "type": "icon",
+   "icon": "keyboard",
+   "label": "Input: ab",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "l",
+   "type": "icon",
+   "icon": "list",
+   "label": "List: to come",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "S",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The list says S. That is not a letter but a task, so replace it by its parts: a, S, b. Nothing has been read yet.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "a"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "S"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Split the task"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a letter stands first. The input begins with a too. Read it and cross it out.",
+   "patches": [
+    {
+     "id": "i",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Input: b"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "S"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "a fits a"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S again. This time it vanishes. The machine may choose, and one good choice is enough.",
+   "patches": [
+    {
+     "id": "i",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "b"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "S vanishes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "b stands first, and b comes in the input. Read it. The list is empty and the input is over.",
+   "patches": [
+    {
+     "id": "i",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Input: over"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both empty: accept"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nothing here was invented for this grammar. Split a task, match a letter: the same two moves run every grammar.",
+   "patches": [
+    {
+     "id": "i",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Expand or match"
+     }
+    }
+   ]
+  }
+ ]
+}

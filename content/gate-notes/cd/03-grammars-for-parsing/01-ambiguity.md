@@ -14,11 +14,31 @@ sources:
   - "Nexora's own text, examples and figures. Every tree count, every shortest string and every repair is worked out by _checks/cd/ch03_lessons.py, ch03_examples.py and ch03_tricks.py."
   - "PYQs: src/gate/questions.json (cd/parsing, toc/cfg); every key derived again in _checks/cd/ch03_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapter 4; Cooper and Torczon, Engineering a Compiler, chapter 3."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A parser does more than say yes or no. It builds a tree, and the tree decides what the machine will
-do. If one line of code has two trees, it has two meanings.
+“I saw the man with the telescope.” Who has the telescope? The words are clear and the sentence is correct, and still it says two things. Between people you simply ask back.
+
+A compiler cannot ask back. It gets `8 - 3 - 2` and must produce one answer. This chapter is about writing rules so exact that every program has one meaning, and this lesson shows how rules can fail at that.
+
+:::why{#why-ambiguity}
+- **The problem:** the scanner delivers a row of words. The compiler must know which words belong together, or it calculates the wrong thing.
+- **The obvious way:** describe the language in plain sentences. “An expression is a number, or two expressions with a minus between them.”
+- **Where it hurts:** by this sentence `8 - 3 - 2` may be read as (8 - 3) - 2 = 3 or as 8 - (3 - 2) = 7. Both readings obey the rule.
+- **The idea:** write the rules as a **grammar**, and check that every program can be built in only one way. If a program can be built in two, repair the rules.
+:::
+
+:::viz{#story-telescope-viz spec="cd-story-telescope" mode="animate"}
+:::
+
+:::terms{#terms-ambiguity}
+- **Grammar:** a list of rules that builds all correct programs and nothing else.
+- **Rule:** `E → E - E` reads “an E may be an E, a minus and another E”. A bar `|` means “or”.
+- **Variable:** a name that still has to be replaced, such as `E`.
+- **Token:** a finished word from the scanner, such as `id` or `-`. It is never replaced.
+- **Derivation:** the replacements one after another, from the start variable to the finished row of tokens.
+- **Parse tree:** the same thing as a picture. Each variable stands above what replaced it.
+:::
 
 :::machine{#fig-values spec="cd-03-two-values" depth="quick"}
 :::
@@ -31,7 +51,31 @@ We say **variable** where exam papers write “non-terminal”, and **token** fo
 hands the parser tokens such as `id`, `+` and `if`.
 :::
 
+## Build one string by hand
+
+Take the two rules `E → E - E` and `E → num`, and build `8 - 3 - 2`.
+
+1. Start with `E`. It must become something with a minus: `E - E`.
+2. One of the two E's must bring the second minus. **Which one?** Nothing tells you.
+3. Choose the left one: `E - E - E`, where the first two belong together. The numbers go in: (8 - 3) - 2 = **3**.
+4. Go back and choose the right one. The row looks the same: `E - E - E`. But now the last two belong together: 8 - (3 - 2) = **7**.
+
+The row of tokens is the same both times. The **tree** is different, and the machine calculates from the tree, lowest part first. So one line of code would have two values, depending on a choice nobody wrote down.
+
+That is all “ambiguous” means: at some place the rules leave a choice open that changes the tree. The next section shows how to find such a string quickly.
+
+:::world{#world-ambiguity}
+- **C and Java:** their rules for `if` without `else` are written with care, so that an `else` has one owner.
+- **`a - b - c` in every common language:** is defined to group from the left, exactly to close the choice you just met.
+- **Yacc and Bison:** warn about “shift/reduce conflicts” when a grammar leaves such a choice open.
+- **Maths notation:** people argue on the internet about `6 / 2(1 + 2)`, because no agreed rule says how strongly the missing `*` binds.
+:::
+
 ## Find a string with two trees
+
+**Picture it:** you suspect that a road sign can be read in two ways. You do not need to study all signs in the country.
+
+Find **one** driver whom it sends to two places, and your point is proved. For a grammar that driver is one short string.
 
 **Spot it:** “construct all parse trees”, “is the grammar ambiguous?”, “has two leftmost derivations”.
 
@@ -196,6 +240,8 @@ The list means the same each time, but a parser still meets a choice at every co
 
 ## Spot an ambiguous grammar at sight
 
+**Picture it:** a doctor sees some illnesses from the doorway. The full examination comes only when the look says nothing. Ambiguous grammars also show themselves: a variable that can grow at both of its ends leaves open which end grew first.
+
 **Spot it:** four small grammars, “which is/are ambiguous?”
 
 Do not list strings for every option. Look at where a variable **comes back**. Three signs give a
@@ -339,6 +385,10 @@ Four pairs: `a·bc`, `a·c`, `ab·bc`, `ab·c`.
 
 ## The dangling else
 
+**Picture it:** “If it rains, if you have time, call me, otherwise write.” When do you write: when it rains but you have no time, or when it does not rain?
+
+The word “otherwise” hangs in the air, and in a program it hangs in the same place.
+
 **Spot it:** a rule for `if` without `else` and one with it; “which if does the else belong to?”
 
 Two ifs and one else: the else fits both. The grammar allows both trees, so the program has two
@@ -470,6 +520,8 @@ Not ambiguous, but **no repair** of the old grammar. Ada and the Unix shell chos
 :::
 
 ## What repairing changes, and what it does not
+
+**Picture it:** a sign says “Exit left or right to the same hall”. You repair it by removing one arrow, not by closing the hall. Everyone still arrives. Only the doubt is gone. A repaired grammar must also let every old program through.
 
 **Spot it:** “the disambiguated version of G”, “an equivalent unambiguous grammar”.
 

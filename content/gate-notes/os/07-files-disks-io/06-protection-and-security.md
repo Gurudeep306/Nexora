@@ -22,51 +22,58 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a large apartment building at night. The watchman at the gate checks every visitor against a
-list — that is **authentication**. Once inside, each resident's key opens only their own flat and the
-common lift — that is **protection**: the building's rules decide who may touch what. If a resident
-leaves their key under the mat and a burglar uses it, no lock was broken — the *policy* failed. And
-the burglar himself, wearing a uniform and carrying a clipboard, walking in through the front door
-because the watchman trusted the costume — that is a **security** failure: an attack on the whole
-system, not just one door. This lesson is about all three layers: the rules that say who may do what
-(protection domains and the access matrix), the ways those rules are stored and checked (ACLs and
-capabilities), and the attacks and defences around them (authentication, buffer overflows, malware).
+You arrive at a hotel. At the reception you show your passport. You get a card that opens your room and the gym. It does not open the kitchen, and it does not open the room next door.
 
-The GATE syllabus does not list protection and security as its own item — this lesson is marked
-**beyond GATE** — but the ideas appear inside other syllabus items: the dual-mode and privileged
-instructions of the processes lesson, the protection bits in page-table entries of the memory
-lessons, and the permission bits of the file lesson. GATE has never asked a question tagged
-`os/files` about protection domains, ACLs or capabilities in the years in our bank, so this lesson
-embeds no PYQ; the practice set below is our own. Everything here still matters for interviews,
-for GATE's "beyond syllabus" understanding of how an OS keeps users apart, and for the security
-chapters of every standard textbook.
+A cook's card opens the kitchen but no guest room. If you lose your card, the reception makes it worthless in a second.
+
+Many people under one roof, and everybody can go only where they should. A computer has the same task, with programs and files in the place of guests and doors.
+
+:::why{#why-protection}
+- **The problem:** many users and programs share one computer. A mistake in one, or a nasty one, must not harm the others.
+- **The obvious way:** trust everybody. That works until the first mistake.
+- **A better way:** write down for each one what they may do with each thing, and check it **at every access**.
+- **The idea behind it all:** give everyone only the rights they need for their work, and no more. Then every accident stays small.
+:::
+
+:::viz{#story-hotel-viz spec="os-story-hotel" mode="animate"}
+:::
+
+:::terms{#terms-protection}
+- **Authentication:** proving who you are.
+- **Authorisation:** what you are then allowed to do.
+- **Object:** a thing that is protected, such as a file or a device.
+- **Domain:** the set of rights a process has at the moment.
+- **ACL:** a list at the *object*: who may use it.
+- **Capability:** a ticket held by the *user* of the object.
+- **Setuid:** a program that runs with the rights of its owner.
+:::
+
+:::world{#world-protection}
+- **Your phone** asks: "May this app use the camera?" The app gets one right, and not all.
+- **`sudo` on Linux:** you work as a normal user, and take more rights only for one command.
+- **Sharing a document by link** is like a capability: whoever has the link gets in. Sharing with named persons is an ACL.
+- **A code by SMS** in addition to the password: two different proofs are harder to steal than one.
+:::
+
+This lesson goes **beyond the GATE syllabus**, so it has no past questions. But you know its parts already: user and kernel mode, the protection bits of a page, and the rights of a file. Here they get one common picture. It is also a favourite topic in interviews.
+
+
 
 ## Where this fits
 
-This is the last lesson of the files, disks and I/O chapter. The [file-system lesson](lesson:file-systems)
-showed the permission bits stored in each file's record (`rw-r--r--` and friends); this lesson opens
-that record up and shows the general machinery underneath: domains, the access matrix, ACLs,
-capabilities, and the Unix id model that makes those bits work. The memory-management chapter's
-page-table protection bits and the processes chapter's user/kernel mode are the same idea at
-different places in the machine — here we study the idea itself.
-
-:::table{#radar title="GATE radar: protection and security" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 0 — the topic is beyond the GATE syllabus; no `os/files` question in our bank (1991–2026) is tagged protection, access matrix, capability, ACL or security |
-| Nearest PYQs (other lessons) | Dual-mode/protection questions live in the processes lesson; page-table protection-bit questions in the memory lessons; permission-bit questions in the file-system lesson |
-| What examiners still test elsewhere | That privileged instructions need kernel mode; that page-table entries carry permission bits; that file modes decide access |
-| What this lesson adds | The full university treatment: domains, access matrix, ACLs, capabilities, lock-key, revocation, least privilege, authentication, malware classes, defence in depth |
-:::
+- **You can already:** read `rw-r--r--` ([file systems](lesson:file-systems)), and explain protection bits in a page table and user and kernel mode.
+- **What is still missing:** the general idea of which these are three examples.
+- **What you get here:** the access matrix and two ways to store it, how rights are given and taken back, how a password is kept, and the best-known attacks.
 
 ## What protection is, and what it is not
 
 :::intuition{#prot-analogy title="The watchman's rule book" depth="standard"}
-A building is only as safe as its rule book. The rule book says which keys open which doors, who may
-lend a key, and what happens when someone misbehaves. The locks are just hardware; the *rule book*
-is the policy. In a computer, **protection** is that rule book: the mechanisms that control which
-process may access which resource, and how. **Security** is the wider promise that the whole system —
-hardware, OS, network, users — is safe from attackers. Protection is a part of security.
+Two words are often mixed up.
+
+- **Protection** is about the rules *inside*: which card opens which door.
+- **Security** is wider: is the whole hotel safe? Also from somebody who climbs through a window, steals a card, or puts on a uniform and says "I am the plumber".
+
+Good locks do not help if the reception gives a card to anybody who asks. You need both.
 :::
 
 :::definition{#prot-goals term="Protection and its goals" depth="standard"}
@@ -86,27 +93,22 @@ operations, and the OS checks every access against the rules. The goals are:
 security is the goal.
 :::
 
-A **resource** (also called an **object**) is anything that must be protected: files, directories,
-memory segments, CPU time, devices, and even other processes (you can "access" a process by
-switching to its domain or sending it a signal). An **access right** is one allowed operation on
-one object: read, write, execute, print, delete, switch. A **domain** is the environment a process
-is running in — the set of rights it currently holds.
+- **Object** (or resource): anything that must be protected. Files, memory, devices, and other processes too.
+- **Access right:** one allowed action on one object, such as read, write, execute, print or delete.
+- **Domain:** all the rights that a process has at the moment.
 
 :::note{#prot-gate-note title="Why this matters" depth="quick"}
-GATE does not ask about protection directly in `os/files`, but it tests the same machinery where it
-appears: privileged instructions require kernel mode (processes lesson), page-table entries carry
-permission bits (memory lessons), file modes decide access (file-system lesson). The word to
-remember is **least surprise**: the OS enforces the owner's rules, never the process's wishes.
-*Common mistake:* thinking "the process is trusted, so let it" — every real breach starts there.
+GATE asks about the same machinery in other places: privileged instructions need kernel mode, page-table entries carry protection bits, and the mode of a file decides who may read it.
+
+*Common mistake:* "this program is trusted, so let it through". The OS checks **every** access against the rules, no matter who asks.
 :::
 
 ## Protection domains
 
 :::intuition{#domain-analogy title="Security zones in a factory" depth="standard"}
-A factory has zones: the shop floor (any worker), the chemical store (only certified staff), the
-server room (only IT admins). A worker carries a badge; the badge says which zones it opens. You do
-not check the worker's job title at every door — you check the badge. A **protection domain** is
-that badge: the set of (object, right) pairs the current process may use, checked at every access.
+At a door in the hotel nobody asks "are you a cook?". The door only looks at the **card**. If the cook has a day off and carries a guest's card, the kitchen stays closed.
+
+A **protection domain** is such a card: a list of pairs (object, right). The process holds it at the moment, and it is checked at each access.
 :::
 
 :::definition{#domain-def term="Protection domain" depth="standard"}
@@ -127,10 +129,9 @@ D2 holds `r` on `report` and `code` and `p` (print) on `printer`. D3 holds only 
 `p` on `printer`. When D1 switches to D2, the process loses its write rights immediately — the same
 process, a different badge.
 
-**Why it matters:** domains are how the OS isolates users from each other on one machine, and how a
-privileged helper (a compiler, a mail agent) can be given *exactly* the rights it needs and no more.
-*Common mistake:* thinking a process "is" privileged — privilege is not a property of the process
-but of its current domain, and it can change with a switch.
+**Why it matters:** with domains, a helper program such as a mail service can have *exactly* the rights it needs.
+
+*Common mistake:* saying that a process "is" privileged. Its **current domain** is, and that can change while it runs.
 
 ::::example{#ex-domains level="easy" title="Reading the domains of the animation" depth="quick"}
 Using the three domains of the animation, answer: (a) may a process in D3 write `report`? (b) may a
@@ -178,9 +179,7 @@ may do, instantly, with no change to the process's code.
 ## The access matrix
 
 :::intuition{#matrix-analogy title="The master chart on the watchman's wall" depth="standard"}
-Instead of writing each resident's rights on their badge, the watchman keeps one big chart: rows are
-residents (domains), columns are doors (objects), and each cell lists the rights. Checking an access
-is one glance at one cell. That chart is the **access matrix**.
+Let us write down everything in one big table. One row for each card, one column for each door, and in each field what this card may do there. "May the cook enter the pool?" Row *cook*, column *pool*, look. This table is the **access matrix**.
 :::
 
 :::definition{#matrix-def term="Access matrix" depth="standard"}
@@ -240,9 +239,11 @@ row — the next sections show how to store and hand out such rows safely.
 ## Copy, owner and control rights
 
 :::intuition{#rights-analogy title="Lending a key, owning a flat" depth="standard"}
-Some keys may be copied (the watchman can stamp a duplicate), the flat's **owner** may hand out or
-take back keys, and the building manager (**control**) may edit who lives where. Without rules about
-copying, one leaked key spreads forever; without an owner, nobody can fix a mistake.
+Who may *change* the table? Three special rights take care of that:
+
+- **copy:** you may pass on a right that you have;
+- **owner:** for this object, you may give and take rights;
+- **control:** you may change the row of another domain.
 :::
 
 The basic matrix has only plain rights. Three extensions make it manageable (Silberschatz's model):
@@ -303,10 +304,12 @@ domain's row.
 ## Storing the matrix: global table, ACLs and capability lists
 
 :::intuition{#storage-analogy title="One big chart vs sticky notes on each door" depth="standard"}
-The watchman can keep the master chart on the wall (one global table), or stick a list of allowed
-people on each door (per-object lists), or hand each resident a keyring (per-domain lists). Same
-information, three storage shapes — and very different costs when the building is big and mostly
-empty.
+The table is huge, and nearly all its fields are empty: a guest has rights for two doors out of three hundred. So nobody stores it as a table. You can cut it in two ways:
+
+- **by columns:** each door has a list of who may enter. These are **access-control lists**.
+- **by rows:** each person carries their own keys. These are **capabilities**.
+
+The information is the same. What is easy and what is hard is not.
 :::
 
 Silberschatz lists three classic implementations of the access matrix, plus the lock-key scheme:
@@ -321,12 +324,13 @@ Silberschatz lists three classic implementations of the access matrix, plus the 
 :::viz{#storage-viz spec="os-protection-and-security-storage" mode="animate" depth="standard"}
 :::
 
-The animation computes the storage cost of a teaching model: 120 domains × 800 objects = 96 000
-cells. Dense storage at 2 bytes per cell costs 192 000 B ≈ 187.5 KiB. But only 2 400 cells are
-non-empty (2.5 %), so a sparse list of triples at 12 bytes per entry costs 2 400 × 12 = 28 800 B ≈
-28.1 KiB — a 85 % saving. The break-even point is 192 000 / 12 = 16 000 entries: past that, the
-dense matrix is smaller. Real systems are extremely sparse, which is why ACLs and capability lists
-(not the raw matrix) are what you actually meet.
+The animation works out how much is saved, for 120 domains and 800 objects:
+
+- **As a full table:** 96,000 fields × 2 bytes = 192,000 bytes ≈ 187.5 KiB.
+- **Only the 2,400 fields in use** (2.5 %), with 12 bytes each: 28,800 bytes ≈ 28.1 KiB. That is 85 % less.
+- **Equal** at 192,000 / 12 = 16,000 entries. Only above that would the full table be smaller.
+
+Real systems are far below that.
 
 **Why it matters:** the representation decides which questions are cheap. ACLs make per-object
 questions cheap ("who may read this file?"); capability lists make per-domain questions cheap ("what
@@ -336,9 +340,9 @@ that the break-even uses entries, not cells.
 ### Access-control lists
 
 :::definition{#acl-def term="Access-control list (ACL)" depth="standard"}
-The **ACL of object O** is the column M[·, O]: a list of (domain, rights) pairs stored with O. To
-check an access by domain D on O, the kernel scans O's ACL for an entry naming D and checks whether
-the right is in it. **Default-deny**: if D has no entry, the access is denied.
+The **ACL of object O** is the column of O: a list of pairs (domain, rights), kept with the object. When D wants something from O, the kernel looks for D in this list and checks the right.
+
+**Default deny:** if D is not in the list, the answer is no.
 :::
 
 :::viz{#acl-viz spec="os-protection-and-security-acl" mode="animate" depth="standard"}
@@ -377,20 +381,21 @@ Both are single-list scans — the matrix direction you store is the question yo
 ### Capability lists
 
 :::definition{#caps-def term="Capability" depth="standard"}
-A **capability** (or **ticket**) is an unforgeable reference to an object together with a set of
-rights: (id, object, rights). A domain holds a **capability list** of the tickets it owns. An
-operation op on O is allowed exactly when the domain presents a ticket for O whose rights contain
-op. The kernel validates the ticket itself — the domain cannot forge or edit it, because the list
-lives in kernel memory and tickets are created only by the kernel.
+A **capability** (or **ticket**) is a reference to an object together with rights: (id, object, rights). Each domain has a list of its tickets.
+
+- **Check:** the domain shows a ticket for O. Does it contain this right? Then it is allowed.
+- **It cannot be forged.** The list is in the kernel's memory, and only the kernel makes tickets. A process can only say "use my ticket number 7".
 :::
 
 :::viz{#caps-viz spec="os-protection-and-security-caps" mode="animate" depth="standard"}
 :::
 
-In the animation, D1 holds tickets #7 (report: rw) and #9 (printer: p), D2 holds #8 (report: r), D3
-holds none. Of the four requests, D1's #7 write on report is allowed, D2's #8 read is allowed, D2
-presenting #7 is denied (not in D2's list — a ticket is valid only in the list it was issued to), and
-D3 presenting anything is denied (empty list).
+In the animation, D1 has the tickets #7 (report: rw) and #9 (printer: p), D2 has #8 (report: r), and D3 has none.
+
+- D1 writes the report with #7: **allowed**.
+- D2 reads the report with #8: **allowed**.
+- D2 shows #7: **denied**. That ticket is not in D2's list.
+- D3 shows anything: **denied**. Its list is empty.
 
 **Why it matters:** capabilities answer "may this process do X?" without consulting any central
 table, and they can be *passed* to other processes — which is both their power (delegation) and
@@ -438,9 +443,7 @@ the original ticket allows it.
 ## The lock-key mechanism
 
 :::intuition{#lockkey-analogy title="Changing the locks, not the keys" depth="standard"}
-In a hotel, each door has a lock with a bit pattern, and each key card carries a matching pattern. To
-ban a guest, the front desk changes the door's lock — every old card for that door stops working at
-once, without hunting down the cards.
+Now a mixture of both. Each door has a lock with a pattern, and each card has a pattern. If they are the same, the door opens. If a guest must not come in any more, change the lock of the *door*. All old cards are worthless at once, and you do not have to look for them.
 :::
 
 :::definition{#lockkey-def term="Lock-key mechanism" depth="standard"}
@@ -453,11 +456,12 @@ previously issued keys then fail — revocation in one step.
 :::viz{#lock-key-viz spec="os-protection-and-security-lock-key" mode="animate" depth="standard"}
 :::
 
-In the animation, `report`'s lock is `1011` and `printer`'s is `0110`. Tickets: C1 (key 1011, report,
-rw), C2 (key 0011, report, r), C3 (key 0110, printer, p). C1 writing report succeeds (keys match);
-C2 reading report fails — its key `0011` does not equal the lock `1011`; C3 printing succeeds; C2 on
-printer fails (wrong object, and wrong key). Note that C2's key `0011` is a *subset* of the lock bits
-— subset is not enough, the key must be equal.
+In the animation, the lock of `report` is `1011` and that of `printer` is `0110`. The tickets are C1 (key 1011, report, rw), C2 (key 0011, report, r) and C3 (key 0110, printer, p).
+
+- C1 writes the report: **allowed**, the patterns are equal.
+- C2 reads the report: **denied**, because `0011` is not `1011`. Similar is not enough.
+- C3 prints: **allowed**.
+- C2 at the printer: **denied**. Wrong object and wrong key.
 
 **Why it matters:** lock-key gives cheap, immediate, system-wide revocation (change the lock) at the
 cost of key comparison. *Common mistake:* treating key match as bitwise-subset — it is equality.
@@ -478,17 +482,18 @@ Only k1 opens A and only k3 opens B. A key that is a subset of the lock bits sti
 ## Revocation of rights
 
 :::intuition{#revocation-analogy title="Taking back the guest key" depth="standard"}
-A guest's key to the club must stop working the day they are expelled. With a list on the door (ACL)
-you cross their name out and the next knock fails. With key cards (capabilities) the card in their
-pocket keeps working until you change the lock — so you change the lock, and every old card dies.
+Giving a right is easy. Taking it back is harder.
+
+- With a **list at the door** you cross out the name. The next try fails.
+- With **cards**, the card is in somebody's pocket, and perhaps they made copies. You must do something at the door that makes all of them worthless.
 :::
 
 :::definition{#revocation-def term="Revocation" depth="standard"}
-**Revocation** is withdrawing a right already granted. With ACLs, deleting the entry takes effect at
-the very next check — immediate. With capabilities, a copied ticket remains valid until the system
-invalidates it; the standard trick is a **generation number** stored in the object and stamped on
-each ticket: bump the object's generation and all old tickets fail at once. With lock-key, change
-the lock.
+**Revocation** means taking back a right.
+
+- **ACL:** delete the entry. It works at the next check.
+- **Capabilities:** the tickets may be anywhere. The usual trick is a **generation number** in the object and on each ticket. Raise the number in the object, and all old tickets are invalid.
+- **Lock and key:** change the lock.
 :::
 
 :::viz{#revocation-viz spec="os-protection-and-security-revocation" mode="animate" depth="standard"}
@@ -519,37 +524,34 @@ After (a): ticket still works. After (b): ticket dead.
 ## The confused deputy
 
 :::intuition{#deputy-analogy title="The trusted clerk with the master keyring" depth="standard"}
-You hand your master keyring to a clerk to file one document. The clerk uses YOUR keys — so if
-someone convinces the clerk to open the vault "just to check", the vault opens, because the check
-used your authority, not the clerk's. The clerk was *confused* about whose authority it was acting
-under.
+A hotel guest without any right to the office says to the cleaner, who has a master key: "Please put this envelope on the desk in *that* room." The cleaner opens the door, because their *own* key fits, and does not notice that the guest could never have gone there.
+
+The cleaner is not bad, only **confused**: working for the guest, but with the cleaner's rights.
 :::
 
 :::definition{#deputy-def term="The confused deputy" depth="standard"}
-The **confused deputy** is a privileged program that performs an operation on an object chosen by a
-less-privileged caller, while the kernel checks the *caller's* rights. If the caller can steer the
-object choice (e.g. by passing a file name), it can make the privileged program access something the
-caller itself could not. The fix is to never mix authorities: pass explicit **capabilities** for the
-allowed objects, or run the helper in a domain that simply lacks the right (least privilege).
+A **confused deputy** is a program with *more* rights than its caller, which uses them on an object that the *caller* has chosen. The kernel checks the rights of the program that opens the file, the deputy, and says yes. So the caller reaches something they could never have opened themselves.
+
+**The cure:** do not mix the two sources of rights. Let the caller hand over a **capability** for the object, so that the caller's own right is used. Or let the helper have only the rights it really needs.
 :::
 
 :::viz{#deputy-viz spec="os-protection-and-security-deputy" mode="animate" depth="standard"}
 :::
 
 The animation shows the classic compiler example: the user calls `compile("myprog.c", "billing")`;
-the compiler runs with the user's domain, opens the output file, and the kernel checks the *user's*
-rights — so a tampered name can redirect a privileged write.
+the compiler has a right of its own to write into `billing`, so the kernel says yes, although the user has no
+right to that file.
 
 **Why it matters:** this one pattern explains why modern systems use capabilities, sandboxes and
 least-privilege helpers. *Common mistake:* assuming "the program is trusted, so its file choices are
-safe" — the program's choices are inputs, and must be constrained by *its* rights, not the caller's.
+safe" — the program's choices are inputs, and must be checked against the rights of whoever *supplied* them.
 
 ::::example{#ex-deputy-fix level="medium" title="Two fixes, one conclusion" depth="standard"}
 A setuid-root mail helper writes to `/var/mail/$USER` where $USER comes from the caller. Name the
 attack and the two standard fixes.
 
 :::step{why="The caller can set $USER to a victim's name (or a path) and the root helper writes there — confused deputy."}
-Attack: caller-controlled object name + caller's-authority check.
+Attack: the caller chooses the file name, and the kernel checks the helper's (root's) rights.
 :::
 
 :::step{why="Fixes: the helper keeps its own privilege domain with write only to the spool (least privilege), or it receives a capability for exactly one file; plus it validates/normalises the name."}
@@ -565,9 +567,7 @@ after opening the fixed path.
 ## The principle of least privilege
 
 :::intuition{#least-analogy title="The office keyring" depth="standard"}
-Nobody in an office needs the master key to the whole building. The mailroom clerk needs the mailroom
-key only; the accountant, the accounts room only. If a keyring is stolen, the damage is exactly the
-rooms that keyring opens — so give every person the smallest keyring that lets them work.
+The cleaner of the second floor needs the rooms of the second floor. If this key is lost, *one* floor is in danger, and not the whole hotel. So for every key, ask: what is the least that is enough to do the work?
 :::
 
 :::definition{#least-def term="Principle of least privilege" depth="standard"}
@@ -617,10 +617,11 @@ browsers run renderers in sandboxed, low-privilege processes.
 ## Unix access control in practice: the three user ids
 
 :::intuition{#uid-analogy title="Three cards in the wallet" depth="standard"}
-Unix gives every process three identity cards: the **real** id (who you actually are), the
-**effective** id (whose rights are checked right now), and the **saved** id (a spare that lets a
-privileged program toggle). A setuid-root program is a normal user whose effective card is swapped
-for root's — temporarily.
+How does this look in Unix? You may change your own password, but it is kept in a file that only root may write. So the program `passwd` must have more rights than you, for a moment. For this, each process carries three user ids:
+
+- the **real** one: who started it;
+- the **effective** one: whose rights are checked now;
+- the **saved** one: kept, so that the program can switch between them.
 :::
 
 The file lesson's permission bits are checked against exactly one id: the **effective** user id
@@ -729,9 +730,7 @@ against those bits, which is why the answer is `yes` here (the caller owns the f
 ## Authentication: proving who you are
 
 :::intuition{#auth-analogy title="The gate list at a wedding" depth="standard"}
-The gatekeeper does not care what you claim — they check the invitation list (something you know),
-the personal invitation card (something you have), or your face (something you are). A computer
-authenticates the same three ways.
+Rules are worth nothing if anybody can say "I am the manager". How can you prove who you are? In only three ways: with something you **know** (a password), something you **have** (a phone, a card), or something you **are** (a fingerprint).
 :::
 
 :::definition{#auth-def term="Authentication factors" depth="standard"}
@@ -757,9 +756,10 @@ as "impossible" — over many accounts and attempts, small probabilities happen.
 ### Password storage: hashing, salt, work factor
 
 :::intuition{#pw-analogy title="The locker with a one-way combination" depth="standard"}
-You never store the combination itself; you store a fingerprint of it that cannot be reversed. If
-two users pick the same password, their fingerprints must still differ — so each gets a random
-**salt** mixed in. And to make guessing slow, the fingerprint is computed thousands of times.
+A website must check your password, but it should not *know* it. If its list is stolen, all passwords would be known. So it stores only a **hash**, a value from which one cannot calculate back.
+
+- Two people with the same password would have the same hash. So a random **salt** is mixed in for each.
+- A thief can try out millions of passwords. So the hash is made **slow** on purpose.
 :::
 
 :::definition{#passwords-def term="Salted, slow password hashes" depth="standard"}
@@ -812,28 +812,28 @@ $5 / 10^6 = 5 \times 10^{-6} = 0.0005\%$.
 ## Common attacks at overview level
 
 :::intuition{#attack-analogy title="The burglar's toolkit" depth="standard"}
-Burglars come in kinds: the one who dresses as staff (trojan), the one who hides in a delivered
-parcel (virus), the one who walks in through a door left open (worm), and the one who smashes a
-window (buffer overflow). Naming the kind tells you the defence.
+Attackers have a few well-known ways, and each has a name:
+
+- one uses a **mistake in a program**, like a window that does not close (buffer overflow);
+- one looks like something useful, and you let it in yourself (**Trojan horse**);
+- one hides in another program and spreads with it (**virus**);
+- one travels through the network without any help (**worm**).
+
+If you know the way, you know where the lock must be.
 :::
 
 ### The buffer overflow
 
 :::definition{#buffer-def term="Buffer overflow" depth="standard"}
-A **buffer overflow** happens when a program writes more bytes into a fixed-size buffer than it
-holds. The extra bytes spill into whatever is next in memory — often a saved return address — and
-can redirect the program to attacker-chosen code. The classic cause is unbounded copies like
-`strcpy` into a stack buffer.
+A **buffer overflow** happens when a program writes more bytes into a buffer than fit. The rest lands in whatever comes next in memory. On the stack this can be the **return address**, and then the attacker decides where the program goes on. The classic cause is copying without a limit, such as `strcpy` into an array on the stack.
 :::
 
 :::viz{#buffer-viz spec="os-protection-and-security-buffer" mode="animate" depth="standard"}
 :::
 
-The animation writes the 8-character string `"security"` into `char buf[8]`: the 8 characters fill
-`buf[0..7]`, and the terminating NUL — the 9th byte — lands one byte past the buffer. `snprintf(buf,
-8, ...)` instead stores only `"securit"` (7 chars + NUL) and *returns 8*, telling the caller the
-full length it would have needed — which the program can check (that is exactly what the C program
-above prints).
+The animation copies `"security"` into `char buf[8]`. The 8 letters fill `buf[0..7]`. But a C string also has a zero byte at the end, the **9th** byte, and it lands outside.
+
+`snprintf(buf, 8, ...)` stops in time. It stores `"securit"` and the zero byte. It also *returns 8*, the length it would have needed, so the program can notice that something was cut off.
 
 **Why it matters:** buffer overflows are the most common exploit primitive; the OS-level defences
 are the **NX bit** (stack not executable), **ASLR** (randomised addresses), and **stack canaries**
@@ -901,19 +901,22 @@ that erases the database on the developer's last day.
 ## Defence in depth
 
 :::intuition{#defense-analogy title="The castle, not the single wall" depth="standard"}
-A castle is not one wall: it has a moat, a gatehouse, guards, locked doors inside, and a plan to
-rebuild if it falls. Each layer slows the attacker; the defenders win if any one layer holds.
+No single lock is perfect. So a good hotel has several: the reception, the card, the safe in the room, the camera in the corridor. Somebody who gets past one still stands in front of the next. For computers this is called **defence in depth**.
 :::
 
 :::viz{#defense-viz spec="os-protection-and-security-defense" mode="animate" depth="standard"}
 :::
 
-The six layers of the animation: **verify at the source** (only trusted software, no unexpected
-macros), **build safely** (bounds checks, memory-safe code), **harden at run time** (canaries, NX,
-ASLR), **limit privilege** (small uid/capability sets — least privilege), **observe** (logs, alerts),
-and **recover** (tested, separated backups). These map one-to-one onto the mechanisms of this
-lesson: the access matrix and Unix ids limit privilege; NX/ASLR/canaries answer the buffer overflow;
-source checks and monitoring answer malware.
+The six layers in the animation:
+
+1. **Check the source:** install only software you trust.
+2. **Build safely:** check limits, use safe languages.
+3. **Harden the running program:** canaries, NX, ASLR.
+4. **Limit the rights:** least privilege.
+5. **Watch:** logs and alarms.
+6. **Recover:** backups that are kept apart and have been tested.
+
+Layers 2 and 3 answer the buffer overflow, 1 and 5 malware, and 4 is the access matrix of this lesson.
 
 **Why it matters:** no single defence stops every attack; the principle is that an attacker must
 beat *all* layers while the defender needs only one to hold. *Common mistake:* relying on one
@@ -934,13 +937,18 @@ Every mechanism of the lesson belongs to a layer; together they are the defence.
 
 ## GATE questions on this lesson
 
-No question in our bank with subject `os` and topic `os/files` (1991–2026) is about protection,
-access matrices, ACLs, capabilities or security — this topic sits beyond the GATE syllabus, so this
-lesson embeds no `:::pyq`. The nearest GATE questions test the same machinery where it appears in
-syllabus topics: dual-mode and privileged instructions (the processes lesson), page-table protection
-bits (the memory-management lessons) and file permission bits (the file-system lesson). If you are
-revising for GATE, spend the time there; this lesson is for depth, interviews and the complete
-course.
+:::table{#radar title="GATE radar: protection and security" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 0 — the topic is beyond the GATE syllabus; no `os/files` question in our bank (1991–2026) is tagged protection, access matrix, capability, ACL or security |
+| Nearest PYQs (other lessons) | Dual-mode/protection questions live in the processes lesson; page-table protection-bit questions in the memory lessons; permission-bit questions in the file-system lesson |
+| What examiners still test elsewhere | That privileged instructions need kernel mode; that page-table entries carry permission bits; that file modes decide access |
+| What this lesson adds | The full university treatment: domains, access matrix, ACLs, capabilities, lock-key, revocation, least privilege, authentication, malware classes, defence in depth |
+:::
+
+There is no past question on this topic: it lies outside the GATE syllabus. Related questions are about user and kernel mode (Chapter 1), the protection bits of pages (Chapter 5) and the rights of files (this chapter).
+
+If you are short of time before the exam, study those first. This lesson is for a complete picture and for interviews.
 
 ## Practice
 
@@ -1003,7 +1011,7 @@ Our own questions in GATE formats (MCQ / MSQ / NAT, marks 1–2), all re-derived
   until the break-even entry count; lock-key adds equality-checked keys so changing a lock revokes
   all old keys at once.
 - **Revocation**: ACLs revoke immediately; capabilities need a generation bump. The **confused
-  deputy** shows why a privileged program must not use the caller's authority — pass capabilities or
+  deputy** shows why a privileged program must not use its *own* rights on a file named by the caller — pass capabilities or
   drop privilege (**least privilege**: only the rights needed, nothing more).
 - Unix checks the **effective** uid (real = identity, saved = toggle); setuid binaries swap the
   effective id to the file's owner; `setuid()` from root is a permanent drop.

@@ -1,0 +1,714 @@
+{
+ "version": 1,
+ "title": "One byte in four codes",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 360,
+  "height": 374
+ },
+ "intro": "The byte 0100 0001 in the middle, and four devices that will each read it in their own way.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One byte, four readers",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180.0,
+    "size": 15
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 156,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 32,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 196,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 68,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 236,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 104,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 276,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 140,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 324,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 184,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 364,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 220,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b6",
+   "type": "box",
+   "x": 404,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 256,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "b7",
+   "type": "box",
+   "x": 444,
+   "y": 48,
+   "w": 36,
+   "h": 38,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 292,
+    "y": 46,
+    "w": 32
+   }
+  },
+  {
+   "id": "r0",
+   "type": "icon",
+   "cx": 92,
+   "cy": 150,
+   "r": 26,
+   "icon": "calculator",
+   "tone": "muted",
+   "label": "calculator",
+   "size": 14,
+   "narrow": {
+    "cx": 95,
+    "cy": 142,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 92,
+   "y": 216,
+   "text": "",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 95,
+    "y": 200,
+    "size": 18
+   }
+  },
+  {
+   "id": "r1",
+   "type": "icon",
+   "cx": 244,
+   "cy": 150,
+   "r": 26,
+   "icon": "chat",
+   "tone": "muted",
+   "label": "text message",
+   "size": 14,
+   "narrow": {
+    "cx": 265,
+    "cy": 142,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 244,
+   "y": 216,
+   "text": "",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 265,
+    "y": 200,
+    "size": 18
+   }
+  },
+  {
+   "id": "r2",
+   "type": "icon",
+   "cx": 396,
+   "cy": 150,
+   "r": 26,
+   "icon": "clock",
+   "tone": "muted",
+   "label": "clock display",
+   "size": 14,
+   "narrow": {
+    "cx": 95,
+    "cy": 260,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 396,
+   "y": 216,
+   "text": "",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 95,
+    "y": 318,
+    "size": 18
+   }
+  },
+  {
+   "id": "r3",
+   "type": "icon",
+   "cx": 548,
+   "cy": 150,
+   "r": 26,
+   "icon": "gauge",
+   "tone": "muted",
+   "label": "angle sensor",
+   "size": 14,
+   "narrow": {
+    "cx": 265,
+    "cy": 260,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "v3",
+   "type": "text",
+   "x": 548,
+   "y": 216,
+   "text": "",
+   "size": 20,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 265,
+    "y": 318,
+    "size": 18
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 258,
+   "text": "Which reader is right?",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 354,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The calculator reads plain binary: the 1s are worth 64 and 1, so this is the number 65.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "text": "65",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "binary: 64 + 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A text message looks 65 up in the ASCII table and shows the letter A.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "text": "A",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "ASCII: 65 is A",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A clock display reads four bits for each digit: 0100 is 4 and 0001 is 1. It shows 41.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "text": "41",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "BCD: 0100 is 4, 0001 is 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An angle sensor uses Gray code, where neighbours differ in one bit. This pattern is position 126.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "text": "126",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Gray code: 01000001 is binary 01111110",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four are right. The bits never say what they mean; the writer and the reader must share a code.",
+   "patches": [
+    {
+     "id": "r0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Same bits, four dictionaries",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

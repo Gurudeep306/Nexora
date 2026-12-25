@@ -1,4 +1,5 @@
 {
   "title": "Turing machines and language classes",
-  "summary": "How a Turing machine works, what it can decide, and how to place any language in its smallest class."
+  "summary": "How a Turing machine works, what it can decide, and how to place any language in its smallest class.",
+  "flow": true
 }

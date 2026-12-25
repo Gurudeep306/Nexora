@@ -6,17 +6,62 @@ export const greedyChoice: Page = {
   id: 'greedy-choice',
   title: 'The greedy choice',
   summary: 'Make the best-looking move, never take it back, and prove that this is safe.',
-  minutes: 12,
+  minutes: 20,
   blocks: [
     {
       t: 'md',
       md: 'A shopkeeper owes you ₹2,789. Without a second thought they reach for a ₹2,000 note, then ₹500, then ₹200… They never go back and change a note. Do they always hand over the fewest notes?',
     },
     {
+      t: 'why',
+      title: 'Why this chapter exists',
+      problem: 'Many problems ask for the best of a huge number of plans: the fewest notes, the most meetings, the least waiting. You have to build that plan from many small decisions.',
+      first: 'List every possible plan, measure each one, and keep the best.',
+      hurts: 'The number of plans explodes. Just 20 yes-or-no decisions make over 10 lakh plans, and 40 make over a lakh crore.',
+      idea: 'Look for a rule that settles **one decision at a time**, for good. If the rule is right, you build a single plan, and it is already the best one.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Plan', md: 'One complete set of decisions, such as the exact notes handed over.' },
+        { term: 'Optimal', md: 'The best possible. No other plan beats it, though another may tie with it.' },
+        { term: 'Greedy', md: 'Taking what looks best at this moment, without looking further ahead.' },
+        { term: 'Safe choice', md: 'A choice that still leaves some optimal plan open to you.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'gr-pay-plans',
+      caption: 'This is the obvious way: list every pile. Watch where the winner sits in the list.',
+    },
+    {
+      t: 'md',
+      md: '**The road through this chapter.** First the idea itself, then the tool that proves a greedy rule right (exchange arguments). Then the famous families: meetings, jumps and fuel, joining the smallest, and one-pass scans. The last lesson shows greedy going wrong, so you learn when not to trust it.',
+    },
+    {
+      t: 'steps',
+      title: 'Pay ₹380 by hand',
+      items: [
+        { title: 'Look at the whole amount', md: '₹500 is too big, so it cannot help. ₹200 is the largest note that fits.' },
+        { title: 'Hand over ₹200', md: '₹180 is still owed. The same question comes back, with a smaller number.' },
+        { title: 'Hand over ₹100, then ₹50, ₹20 and ₹10', md: 'The amount owed goes 180, 80, 30, 10, 0.' },
+        { title: 'Count', md: 'Five notes. At no point did you go back and change one.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'gr-coins',
       caption: 'Watch the amount still owed. Each step takes the largest note that fits.',
       ask: [{ at: 'skip', nth: 1, q: 'gr-q-next-note' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What makes listing slow?', md: 'Every note is a new question, and the answers multiply. We want to answer one question for good.' },
+        { ask: 'Which question first?', md: 'Look at the best pile above. It used the biggest note that fits. Could a best pile do without it?' },
+        { ask: 'What if I refuse the ₹50?', md: 'Without the ₹50, you need ₹20s and ₹10s to cover those 50 rupees. That is at least three notes instead of one.' },
+        { ask: 'So what is the method?', md: 'Take the biggest note that fits, never take it back, and ask the same question about the rest. Choosing like this is called **greedy**.' },
+      ],
     },
     {
       t: 'md',
@@ -39,6 +84,16 @@ export const greedyChoice: Page = {
     {
       t: 'md',
       md: 'Another example. Children want cookies; child i is happy with a cookie of size at least `g[i]`. Each child gets at most one cookie. How many children can be made happy?',
+    },
+    {
+      t: 'steps',
+      title: 'Three children need 1, 2 and 3. The cookies are 1, 1 and 2',
+      items: [
+        { title: 'Start with the easiest child', md: 'Need 1, cookie 1: happy.' },
+        { title: 'Next cookie: 1', md: 'The next child needs 2. Everyone after needs even more, so this cookie helps nobody. Leave it.' },
+        { title: 'Next cookie: 2', md: 'It fits the child who needs 2: happy.' },
+        { title: 'No cookies left', md: 'Two happy children. The child who needs 3 could never be served, because no cookie is that big.' },
+      ],
     },
     {
       t: 'viz',
@@ -101,6 +156,21 @@ int content_children(int *g, int n, int *s, int m) {
       kind: 'pitfall',
       md: 'Most greedy bugs are in the **sort**: the wrong key, the wrong direction, or a tie broken the wrong way. Say the order out loud before you code it.',
     },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Boats', ask: 'People weigh 40, 60, 70 and 80 kg. A boat holds 120 kg and at most two people. How many boats?', work: ['Take the heaviest, 80. The lightest, 40, fits with them: 120.', 'Next heaviest is 70. The lightest left is 60, and 130 is too much, so 70 goes alone.', '60 goes alone.'], answer: '3 boats' },
+        { title: 'Pocket money', ask: 'You have ₹100. Pens cost ₹40, ₹10, ₹30, ₹25 and ₹50. How many can you buy?', work: ['Each pen counts the same, so the cheapest one always leaves the most money.', 'Buy 10, 25 and 30. That is ₹65, and ₹35 is left.', 'The next pen costs ₹40, which is too much.'], answer: '3 pens' },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Billing counters', md: 'A cashier gives change this way without thinking about it.' },
+        { place: 'File compression', md: 'ZIP files use Huffman codes, which are built by a greedy rule. You meet it in lesson 5.' },
+        { place: 'Road and cable networks', md: 'The cheapest set of links that joins every town can be built greedily, shortest safe link first.' },
+      ],
+    },
     { t: 'check', ids: ['gr-q-greedy-def', 'gr-q-safe-choice', 'gr-q-cookie-waste', 'gr-q-notes-count'] },
     {
       t: 'deeper',
@@ -134,17 +204,61 @@ export const exchangeArguments: Page = {
   id: 'exchange-arguments',
   title: 'Exchange arguments',
   summary: 'Prove a greedy order is best: any other order has a pair you can swap without making things worse.',
-  minutes: 14,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
-      md: 'Five people queue at one photocopier, needing 6, 2, 8, 1 and 4 minutes. Each person waits until everyone ahead is done. In what order should they go so the total waiting is smallest?',
+      md: 'Five people queue at one photocopier, needing 6, 2, 8, 1 and 4 minutes. Each person waits until everyone ahead is done. In what order should they go so that the waiting, added over all five, is smallest?',
+    },
+    {
+      t: 'why',
+      problem: 'You have a set of jobs and one machine. The total work is fixed, but the **order** decides how long people wait.',
+      first: 'Try every order, add up the waiting for each, and pick the smallest.',
+      hurts: '5 people can stand in 120 orders. 10 people already have over 36 lakh, and 20 people have more orders than any computer can try.',
+      idea: 'Don\'t compare whole queues. Compare **two neighbours**. If swapping them always helps when they stand the wrong way round, you know what the best queue must look like.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Waiting time', md: 'The minutes a person stands in the queue before their own job starts.' },
+        { term: 'Deadline', md: 'The time by which a job should be finished.' },
+        { term: 'Lateness', md: 'How far past its deadline a job finishes. A job on time has lateness 0 here.' },
+        { term: 'Exchange', md: 'Swapping one piece of a plan for another, to see whether the plan gets worse.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'gr-queue-orders',
+      caption: 'Compare the total of each queue. What do the good queues have in front?',
+    },
+    {
+      t: 'md',
+      md: 'Six orders are easy to check. For 20 people it is hopeless, so look at only two of them.',
+    },
+    {
+      t: 'steps',
+      title: 'Feel it with two people: jobs of 5 and 1 minutes',
+      items: [
+        { title: 'Long job first', md: 'The 5-minute person waits 0. The 1-minute person waits 5. Total waiting: 5.' },
+        { title: 'Short job first', md: 'The 1-minute person waits 0. The 5-minute person waits 1. Total waiting: 1.' },
+        { title: 'What changed?', md: 'The copier works 6 minutes either way. Only the waiting moved, from 5 down to 1.' },
+        { title: 'Everyone else', md: 'People ahead of the pair wait as before. People behind also wait as before, since the pair still takes 6 minutes. So the swap touches only these two.' },
+      ],
     },
     {
       t: 'viz',
       algo: 'gr-exchange',
       caption: 'Find a longer job right before a shorter one and swap them. Watch the total wait only ever go down.',
       ask: [{ at: 'find', nth: 2, q: 'gr-q-swap-gain' }],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Must I compare whole queues?', md: 'There are too many. A smaller question is easier: what does one small change do?' },
+        { ask: 'What is the smallest change?', md: 'Swap two people who stand next to each other. Nobody else notices it.' },
+        { ask: 'Does the swap help?', md: 'With a 6 before a 2, it saves 4 minutes. A long job before a short one always loses time.' },
+        { ask: 'What does that say about the best queue?', md: 'It cannot contain a long job right before a short one. Only the sorted queue is like that. Proving a rule by such a swap is an **exchange argument**.' },
+      ],
     },
     {
       t: 'md',
@@ -213,6 +327,15 @@ long long total_wait(long long *d, int n) {
       md: 'The same tool works with deadlines. Each job has a length and a deadline; lateness is how far past its deadline a job ends. To make the **worst** lateness smallest, run jobs in order of deadline.',
     },
     {
+      t: 'steps',
+      title: 'Two tasks: A takes 2 hours, due at 6. B takes 3 hours, due at 3',
+      items: [
+        { title: 'A first, because it is shorter', md: 'A ends at 2. B ends at 5, which is 2 hours late.' },
+        { title: 'B first, because it is due first', md: 'B ends at 3, on time. A ends at 5, on time.' },
+        { title: 'What we learn', md: 'Shortest first was the right order for waiting, but not for lateness. A new goal needs its own swap test.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'gr-lateness',
       caption: 'Jobs run one after another by deadline. A job\'s finishing cell is marked as a fault when it ends past its deadline.',
@@ -227,6 +350,21 @@ long long total_wait(long long *d, int n) {
       t: 'callout',
       kind: 'interview',
       md: 'Interviewers often ask "why does your sort order work?" Answer with the swap: "if two neighbours were the other way round, swapping them changes the cost by this much, which is never negative."',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Largest number', ask: 'Join 9, 34 and 3 into the largest possible number.', work: ['Compare neighbours by joining them both ways.', '343 against 334: 34 goes before 3.', '934 against 349: 9 goes before 34.'], answer: '9343' },
+        { title: 'Two tasks, one fee', ask: 'Each hour of waiting costs task A ₹2 and task B ₹9. A takes 1 hour, B takes 3. Who goes first?', work: ['A first: B waits 1 hour, which costs ₹9.', 'B first: A waits 3 hours, which costs ₹6.', 'The swap compares fee × length across the pair: 9 × 1 against 2 × 3.'], answer: 'B first, for ₹6' },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Operating systems', md: 'Running the shortest job first gives the least average waiting time. Real systems must guess the lengths, because they are not known in advance.' },
+        { place: 'Real-time systems', md: 'Running the task with the earliest deadline first is a standard scheduling rule.' },
+        { place: 'Your own exam week', md: 'Working in order of deadline keeps the worst delay as small as it can be.' },
+      ],
     },
     { t: 'check', ids: ['gr-q-spt-why', 'gr-q-edf-key', 'gr-q-concat-order', 'gr-q-job-slot', 'gr-q-exchange-steps'] },
     {
@@ -264,17 +402,64 @@ export const intervalScheduling: Page = {
   id: 'interval-scheduling',
   title: 'Interval scheduling',
   summary: 'Earliest finish first, and its cousins: fewest arrows and fewest clips to cover a line.',
-  minutes: 14,
+  minutes: 22,
   blocks: [
     {
       t: 'md',
       md: 'One seminar hall, eight talk requests, each with a start and end time. Talks cannot overlap. Which talks do you accept to fit the most of them?',
     },
     {
+      t: 'why',
+      problem: 'One hall, many requests. Each request has a fixed start and end, and two talks cannot share the hall. You want to say yes to as many people as possible.',
+      first: 'Take the talk that starts first, then the next that fits. Or take the shortest talks first. Both sound fair.',
+      hurts: 'The first talk may run all day and block ten others. A short talk may sit across the join of two good ones and cost you both.',
+      idea: 'Ask what a yes really costs. It costs the hall **until that talk ends**. So accept the talk that gives the hall back soonest.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Interval', md: 'A stretch of time, or of a line, with a start and an end.' },
+        { term: 'Overlap', md: 'Two intervals overlap when one starts before the other has ended.' },
+        { term: 'Half-open, written [9, 10)', md: 'It includes 9 but not 10, so a talk ending at 10 and one starting at 10 fit together.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'gr-hall-day',
+      caption: 'Two sensible rules on the same day. Watch when the hall becomes free again.',
+    },
+    {
+      t: 'md',
+      md: 'Now do the same by hand, and look closely at why one long talk does so much harm.',
+    },
+    {
+      t: 'steps',
+      title: 'Three talks: P is 9 to 12, Q is 10 to 11, R is 11 to 13',
+      items: [
+        { title: 'Earliest start', md: 'P starts first. Take it, and Q and R both clash with it. One talk.' },
+        { title: 'Look at the ends instead', md: 'Q ends at 11, P at 12, R at 13.' },
+        { title: 'Take Q', md: 'The hall is free again at 11. P needed the hall from 9 to 12, which clashes with Q, so it is out.' },
+        { title: 'Take R', md: 'It starts at 11, just when the hall is free. Two talks, and no choice gives three.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'gr-activity',
       caption: 'Meetings are sorted by end. Each step outlines one meeting\'s start and end; taken meetings settle, clashing ones fade.',
       ask: [{ at: 'try', nth: 4, q: 'gr-q-take-d' }],
+    },
+    {
+      t: 'md',
+      md: 'The rule "earliest end" may look like a lucky guess. Here is a way to reach it.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a chosen talk cost?', md: 'It blocks the hall until it ends. Nothing before its end can be used again.' },
+        { ask: 'What is left for the others?', md: 'Only the time after that end. So one number describes the whole situation: when the hall is free.' },
+        { ask: 'What do we want of that number?', md: 'As small as possible, to leave the most room.' },
+        { ask: 'So what is the method?', md: 'Of all the talks that fit, take the one that ends first, again and again. This is **interval scheduling by earliest end**.' },
+      ],
     },
     {
       t: 'idea',
@@ -339,6 +524,16 @@ int max_meetings(Iv *iv, int n) {
       t: 'md',
       md: '**The mirror problem.** Balloons are ranges; an arrow at x bursts every balloon containing x. The fewest arrows? Sort by end and shoot at the end of the first balloon not yet burst.',
     },
+    {
+      t: 'steps',
+      title: 'Three balloons: [1, 4], [3, 6] and [7, 9]',
+      items: [
+        { title: 'Where must the first arrow go?', md: 'The first balloon has to be burst, so somewhere from 1 to 4.' },
+        { title: 'How far right can it go?', md: 'At 4 it still hits the first balloon, and it reaches the most others.' },
+        { title: 'Shoot at 4', md: 'It bursts [1, 4] and [3, 6].' },
+        { title: 'Shoot at 9', md: 'The last balloon needs its own arrow. Two arrows in all.' },
+      ],
+    },
     { t: 'viz', algo: 'gr-arrows', caption: 'Each arrow goes at the earliest end still unburst. The marked rows burst together.' },
     {
       t: 'md',
@@ -349,6 +544,21 @@ int max_meetings(Iv *iv, int n) {
       t: 'callout',
       kind: 'pitfall',
       md: 'Read whether ends are **open or closed**. Meetings [1, 3) and [3, 5) fit together; balloons [1, 3] and [3, 5] share the point 3. That one character decides `>=` versus `>`.',
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Badminton court', ask: 'Bookings are 6 to 8, 7 to 9, 8 to 10 and 9 to 11. How many can one court take?', work: ['The earliest end is 8: take 6 to 8.', '7 to 9 clashes. 8 to 10 starts just as the court is free: take it.', '9 to 11 clashes.'], answer: '2 bookings' },
+        { title: 'How many to cancel', ask: 'Bookings are 1 to 4, 2 to 3 and 3 to 5. What is the fewest to cancel so that none clash?', work: ['Keep as many as possible, then cancel the rest.', 'By end: take 2 to 3, refuse 1 to 4, take 3 to 5.', '2 of the 3 stay.'], answer: 'cancel 1' },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Room and court booking', md: 'Fitting the most bookings into one room or one badminton court.' },
+        { place: 'One machine, many orders', md: 'Each order needs the machine for a fixed slot, and you want to serve the most customers.' },
+        { place: 'Video highlights', md: 'Covering a whole match with the fewest recorded clips is the covering version, later in this lesson.' },
+      ],
     },
     { t: 'check', ids: ['gr-q-sort-key-interval', 'gr-q-erase-count', 'gr-q-arrows-count', 'gr-q-closed-open', 'gr-q-cover-rule'] },
     {
@@ -384,17 +594,64 @@ export const jumpsGas: Page = {
   id: 'jumps-gas',
   title: 'Jump and gas-station problems',
   summary: 'Walk once, carry the farthest reach or the fuel in the tank, and act only when forced.',
-  minutes: 13,
+  minutes: 21,
   blocks: [
     {
       t: 'md',
-      md: 'Squares in a row; from square i you may jump forward up to a[i] squares. Starting on square 0, can you reach the last one? Trying every path explodes. One number is enough.',
+      md: 'Stones cross a river in a line. The number on each stone says how far forward you may jump from it, at most. Starting on the first stone, can you reach the last one? (In the pictures, each stone is a square.)',
+    },
+    {
+      t: 'why',
+      problem: 'You move along a line, and every stop limits how far you can go next. You want to know whether the end can be reached, and in how few moves.',
+      first: 'From each stone, try every allowed jump, and from there every jump again, until some path arrives.',
+      hurts: 'Each stone multiplies the paths. With 30 stones and just two choices on each, that is around 100 crore paths, and most of them visit the same stones again.',
+      idea: 'How you got to a stone does not matter. Only **the farthest stone reached so far** matters, and that is a single number to carry as you walk.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Reach', md: 'The farthest square you can get to, using any square you have already reached.' },
+        { term: 'Prefix', md: 'The front part of a row: square 0 up to some square, with no gaps.' },
+        { term: 'Tank', md: 'The fuel left in the car. It rises at a station and falls on the road.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'gr-river-paths',
+      caption: 'Count the paths, then look at how often the same stone is used.',
+    },
+    {
+      t: 'md',
+      md: 'The number of paths grows fast, yet there are only a few stones. So ask about stones, not about paths.',
+    },
+    {
+      t: 'steps',
+      title: 'Walk over 1 2 0 3',
+      items: [
+        { title: 'Square 0 holds 1', md: 'You can reach square 1. Reach is 1.' },
+        { title: 'Square 1 holds 2', md: 'From here you can reach square 3. Reach becomes 3.' },
+        { title: 'Square 2 holds 0', md: 'It adds nothing: 2 + 0 = 2 is less than 3. But you are not stuck, because you never had to land here.' },
+        { title: 'Square 3 is the last', md: 'Reach is 3, so yes. One number did the work of all the paths.' },
+      ],
     },
     {
       t: 'viz',
       algo: 'gr-jump',
       caption: 'The shaded band is every square we can reach so far. It only grows.',
       ask: [{ at: 'extend', nth: 4, q: 'gr-q-jump-stuck' }],
+    },
+    {
+      t: 'md',
+      md: 'The walk uses one number. Here is how you could arrive at it without being told.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do two paths to one stone share?', md: 'Everything that comes after. So only "can I stand here?" matters.' },
+        { ask: 'Which stones can I stand on?', md: 'If I can reach stone 5, I could also have stopped earlier. So there are never gaps before it.' },
+        { ask: 'How do I describe "all stones up to 5"?', md: 'With one number: 5. That is the reach.' },
+        { ask: 'So what is the method?', md: 'Look at each stone inside the reach once. If it jumps past the reach, the reach grows. This is the **farthest reach** walk.' },
+      ],
     },
     {
       t: 'idea',
@@ -472,10 +729,35 @@ export const jumpsGas: Page = {
       md: '**Gas stations on a circle.** Station i gives `gas[i]` fuel; driving to the next costs `cost[i]`. From which station can you go all the way round? Drive from a start; the moment the tank goes negative, restart just after that station.',
     },
     {
+      t: 'steps',
+      title: 'Three stations: fuel 1, 5, 3 and cost 3, 2, 4',
+      items: [
+        { title: 'What each station leaves', md: '1 − 3 = −2, then 5 − 2 = +3, then 3 − 4 = −1. The sum is 0, so a full round is possible.' },
+        { title: 'Start at station 0', md: 'The tank falls to −2 at once. Station 0 cannot be the start.' },
+        { title: 'Start at station 1', md: 'The tank goes 3, then 2, then 0. We are round.' },
+        { title: 'Why skip whole stretches?', md: 'If a trip fails, any station inside it would start with less fuel than we had there. It fails too.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'gr-gas',
       caption: 'Each box is gas − cost. A negative tank rules out every station since the last start.',
       ask: [{ at: 'drive', nth: 1, q: 'gr-q-gas-start' }],
+    },
+    {
+      t: 'examples',
+      items: [
+        { title: 'Phone battery', ask: 'Five charging points stand in a line. From them you can move at most 1, 3, 1, 0 and 2 points ahead. Can you reach the last one?', work: ['Point 0: the reach is 1.', 'Point 1: 1 + 3 = 4, and the last point is number 4.'], answer: 'yes' },
+        { title: 'Fewest hops', ask: 'Towers can pass a message 2, 3, 1, 1 and 1 towers ahead. How many hops from the first to the last of the five?', work: ['One hop reaches towers 1 and 2.', 'From tower 1, 3 more towers ahead is tower 4, the last one.'], answer: '2 hops' },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Planning refills', md: 'Fuel stops, charging stops and water points on a trek all ask how far you can get before the next one.' },
+        { place: 'Watering a garden', md: 'Choosing the fewest taps that cover a whole row uses the same farthest-reach walk.' },
+        { place: 'Relay links', md: 'Passing a signal down a line of towers in the fewest hops, when each tower has its own range.' },
+      ],
     },
     { t: 'check', ids: ['gr-q-reach-prefix', 'gr-q-jumps-bfs', 'gr-q-gas-total', 'gr-q-gas-skip', 'gr-q-jump-fill'] },
     {

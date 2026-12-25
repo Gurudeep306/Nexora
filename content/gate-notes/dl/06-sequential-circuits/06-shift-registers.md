@@ -19,27 +19,49 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Counters and registers, lesson 3 of 3.* A **register** is a row of flip-flops that holds a word. A
-**shift register** is a register whose flip-flops are wired in a chain, so that at every clock edge each
-bit moves one place along. That one idea does a surprising amount of work: it turns a serial stream of
-bits into a parallel word and back again, it delays a signal by an exact number of clocks, and, once the
-end of the chain is fed back to its beginning, it becomes a counter. This lesson builds the shift register
-from D flip-flops, counts exactly how many clocks it takes to load and to empty one (a count that is easy
-to get wrong), adds parallel load and the four-mode **universal** register, and shows how a RAM with a counter
-can pretend to be a 1024-stage shift register. Then it closes the loop three ways: the **ring counter** (the
-last output fed straight back), the **Johnson counter** (the last output fed back inverted) and the
-**linear feedback shift register**, or **LFSR** (an XOR of some stages fed back), and studies the state
-cycles each one makes, including the cycles nobody wanted.
+A sign has four lamps, and only one wire for data runs to it. All four lamps must show the pattern
+1 0 1 1. How can one wire carry four different bits? One after another, of course. But then something at
+the sign must **catch each bit and make room for the next**.
+
+:::why{#why-shift title="Why shift registers exist" depth="quick"}
+- **The problem:** Inside a machine, bits travel side by side, 8 or 32 at once. Between machines there is often only one wire.
+- **The obvious way:** Run one wire for each bit.
+- **Where it hurts:** A sign with 1,000 lamps would need 1,000 wires, and thick cables are expensive and break.
+- **The idea:** Put the flip-flops in a row. At each tick every one copies its left neighbour, and a new bit enters at the start. After four ticks the whole word is in place, over a single wire.
+:::
+
+:::viz{#world-sign spec="world-lamps-on-one-wire" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-shift depth="quick"}
+- **Register:** a row of flip-flops that holds one word.
+- **Shift register:** a register in which every bit moves one place at each tick.
+- **Serial and parallel:** one bit after another over one wire, or all bits at once over many.
+- **Ring counter:** the last output is joined to the first input, so the pattern goes round.
+- **Johnson counter:** the same ring, but the bit is flipped on its way back.
+- **LFSR:** an XOR of some stages is fed back. It gives a long sequence that looks random.
+:::
+
+By the end of this lesson you can:
+
+- count exactly how many clocks it takes to load and to empty a register, which is easy to get wrong;
+- add parallel load, and read a **universal** register with its four modes;
+- find the cycles of ring counters, Johnson counters and LFSRs, also the ones nobody wanted.
 
 ## Where this fits
 
-[Lesson 2](lesson:flip-flops) gave us the D flip-flop, which simply copies $D$ to $Q$ at the clock edge.
-[Lesson 3](lesson:sequential-analysis) taught the analysis procedure: next-state equations, state table, a trace
-from the given start, and the cycles every autonomous circuit falls into. In a shift register every next-state
-equation is just "copy your neighbour", so this lesson uses that procedure constantly without spelling it out. [Lesson 4](lesson:ripple-counters)
-named the three ways to code a counter's states (binary, one-hot and Johnson) and promised that the last two
-are shift registers; here they are. The sentence to keep: **in a shift register every stage copies the stage
-before it on the same clock edge, so the only freedom left is what you feed into the first stage.**
+[Lesson 2](lesson:flip-flops) gave us the D flip-flop, which simply copies $D$ to $Q$ at the
+clock edge. [Lesson 3](lesson:sequential-analysis) taught the analysis procedure: next-state
+equations, state table, a trace from the given start, and the cycles every autonomous circuit
+falls into.
+
+In a shift register every next-state equation is just "copy your neighbour", so this lesson uses
+that procedure constantly without spelling it out. [Lesson 4](lesson:ripple-counters) named the
+three ways to code a counter's states (binary, one-hot and Johnson) and promised that the last
+two are shift registers; here they are.
+
+The sentence to keep: **in a shift register every stage copies the stage before it on the same
+clock edge, so the only freedom left is what you feed into the first stage.**
 
 :::table{#radar title="GATE radar: shift registers, ring and Johnson counters, LFSRs" depth="quick"}
 | What | Detail |
@@ -60,22 +82,26 @@ Picture a line of people passing buckets of water from a well to a fire. Each pe
 the whistle blows, everybody hands their bucket to the person on their right at the same moment, and the first
 person takes a new bucket from the well. The last person's bucket goes onto the fire.
 
-Three things about the brigade are worth noticing before we build it. First, everybody moves **together**,
-on the whistle: nobody passes a bucket early, and nobody takes one twice. Second, a bucket that enters at the
-well needs one whistle per person to reach the fire, so the line is a **delay**. Third, at any moment you can
-walk along the line and look into every bucket at once (that is "parallel out"), or stand at the end and watch
-them arrive one at a time ("serial out"). A shift register is this brigade with D flip-flops as the people and
-the clock edge as the whistle.
+Three things about the brigade are worth noticing before we build it. First, everybody moves
+**together**, on the whistle: nobody passes a bucket early, and nobody takes one twice. Second, a
+bucket that enters at the well needs one whistle per person to reach the fire, so the line is a
+**delay**.
+
+Third, at any moment you can walk along the line and look into every bucket at once (that is
+"parallel out"), or stand at the end and watch them arrive one at a time ("serial out"). A shift
+register is this brigade with D flip-flops as the people and the clock edge as the whistle.
 :::
 
 :::definition{#shift-def term="Shift register" depth="standard"}
-An $n$-bit **shift register** is a chain of $n$ edge-triggered D flip-flops $Q_1, Q_2, \dots, Q_n$ on **one
-common clock**, wired so that each stage copies the one before it:
-$$D_1 = SI \ (\text{the serial input}), \qquad D_i = Q_{i-1} \quad (i = 2, \dots, n).$$
-The **serial output** is $SO = Q_n$, the end of the chain; the **parallel outputs** are all of
-$Q_1 \dots Q_n$. We write the contents left to right as $Q_1Q_2\dots Q_n$, with the serial input entering
-on the **left**, so at every active edge the word moves one place to the **right**: the new bit lands in $Q_1$,
-every bit moves one stage on, and the old $Q_n$ falls off the end.
+An $n$-bit **shift register** is a chain of $n$ edge-triggered D flip-flops
+$Q_1, Q_2, \dots, Q_n$ on **one common clock**, wired so that each stage copies the one before
+it: $$D_1 = SI \ (\text{the serial input}), \qquad D_i = Q_{i-1} \quad (i = 2, \dots, n).$$ The
+**serial output** is $SO = Q_n$, the end of the chain; the **parallel outputs** are all of
+$Q_1 \dots Q_n$.
+
+We write the contents left to right as $Q_1Q_2\dots Q_n$, with the serial input entering on the
+**left**, so at every active edge the word moves one place to the **right**: the new bit lands in
+$Q_1$, every bit moves one stage on, and the old $Q_n$ falls off the end.
 
 Because every flip-flop samples its input at the same edge, each one takes the value its neighbour had
 **before** the edge (the synchronous discipline of [Lesson 3](lesson:sequential-analysis)). That is why the
@@ -87,18 +113,21 @@ iterating those equations (or a version with something more interesting in place
 **not** contain: there is no gate between the stages, so a shift register is as fast as a single flip-flop,
 whatever $n$ is.
 
-One small point before we count clocks. The two ends of the chain are often drawn the other way round
-(the input on the right, shifting left), and GATE questions use both. Nothing in the theory changes, but every
-trace must start by asking **where the bits enter and which bit enters first**. We come back to this in a trap.
+One small point before we count clocks. The two ends of the chain are often drawn the other way
+round (the input on the right, shifting left), and GATE questions use both.
+
+Nothing in the theory changes, but every trace must start by asking **where the bits enter and
+which bit enters first**. We come back to this in a trap.
 
 :::theorem{#shift-delay name="An n-stage shift register delays every bit by exactly n clocks" depth="standard"}
-Feed an $n$-stage shift register, starting from any contents, with a serial stream $b_1, b_2, b_3, \dots$, where
-$b_k$ is the value at $SI$ when edge $k$ arrives. Then after edge $k$ the stage $Q_i$ holds $b_{k-i+1}$ (for
-$k \ge i$). In particular the serial output after edge $k$ is
-$$SO = Q_n = b_{k-n+1},$$
-so each bit appears at the output $n - 1$ edges after the edge that took it in, and is present there during the
-$n$-th clock period after the one in which it was applied. For an $n$-bit word $b_1 \dots b_n$ entered into a
-register that holds older data:
+Feed an $n$-stage shift register, starting from any contents, with a serial stream
+$b_1, b_2, b_3, \dots$, where $b_k$ is the value at $SI$ when edge $k$ arrives. Then after edge
+$k$ the stage $Q_i$ holds $b_{k-i+1}$ (for $k \ge i$).
+
+In particular the serial output after edge $k$ is $$SO = Q_n = b_{k-n+1},$$ so each bit appears
+at the output $n - 1$ edges after the edge that took it in, and is present there during the
+$n$-th clock period after the one in which it was applied. For an $n$-bit word $b_1 \dots b_n$
+entered into a register that holds older data:
 
 - the **first** bit reaches the output after edge $n$;
 - the **last** bit reaches the output after edge $2n - 1$, so all $n$ bits have been seen at the output after
@@ -119,8 +148,8 @@ gives $SO = b_{k-n+1}$.
 output when $k - n + 1 = n$, i.e. after edge $2n - 1$. At edge $2n$ the output stage takes $b_{n+1}$, a bit that is
 not part of the word, and every other stage holds a later bit still; so after $2n$ edges the word has left. ∎
 
-**Check by simulation.** `seqlib.shift_right` run on a cleared 4-bit register with the word 1, 1, 0, 1 followed by
-zeros puts the first bit at $Q_4$ after clock 4, the last after clock 7, and leaves 0000 after clock 8.
+**Check by simulation.** A simulated 4-bit register, cleared and then fed the word 1, 1, 0, 1 followed by
+zeros, puts the first bit at $Q_4$ after clock 4, the last after clock 7, and leaves 0000 after clock 8.
 :::
 
 Notice the asymmetry hiding in the theorem: **loading** an $n$-bit word takes $n$ clocks, but **reading** it out
@@ -136,9 +165,11 @@ total is $2n - 1$, not $2n$. The table below gives the four ways of using a regi
 | PIPO (parallel in, parallel out) | one load clock | all outputs | a plain storage register (a buffer) | 1 |
 :::
 
-A PISO and a SIPO are the two halves of every serial link: the transmitter loads a word and shifts it out, the
-receiver shifts it in and reads it in parallel. A SIPO is the plain chain with every $Q_i$ brought out; a PISO adds a
-**load** path to every stage (next section). The animation shows the SISO and SIPO views together: a 4-bit register
+A PISO and a SIPO are the two halves of every serial link: the transmitter loads a word and
+shifts it out, the receiver shifts it in and reads it in parallel.
+
+A SIPO is the plain chain with every $Q_i$ brought out; a PISO adds a **load** path to every
+stage (next section). The animation shows the SISO and SIPO views together: a 4-bit register
 receiving the word 1011, least significant bit first.
 
 :::viz{#shift-register-march-viz spec="shift-register-march" mode="animate" depth="standard"}
@@ -149,15 +180,19 @@ first bit, the 1 that entered at clock 1, is sitting at $Q_4$, the serial output
 is done; a receiver reading serially has seen only one bit, and needs clocks 5, 6 and 7 for the other three.
 
 :::trick{#trick-shift-table title="Write the register as a row and slide it" depth="standard"}
-To trace any shift register, write its contents as a row of bits in the order of the chain, write the incoming
-bits as a queue on the input side, and at each clock **slide the whole row one place**: the next queued bit drops
-into the first cell, the bit in the last cell drops out. For a 4-bit register holding 1101 with the inputs 1, 0, 0
-arriving on the left: 1101 → **1**110 → **0**111 → **0**011. Three slides, three answers, no equations.
+To trace any shift register, write its contents as a row of bits in the order of the chain, write
+the incoming bits as a queue on the input side, and at each clock **slide the whole row one
+place**: the next queued bit drops into the first cell, the bit in the last cell drops out.
 
-**Why it works:** the state equations of a shift register are exactly "each cell takes its left neighbour's old
-value", which is a slide. **When it fails:** as soon as there is logic between the stages (an XOR in the middle, as
-in GATE 2006) or the first stage's input depends on the state (feedback). Then the slide still moves most bits, but
-the cells fed by gates must be computed from the **old** row before you slide.
+For a 4-bit register holding 1101 with the inputs 1, 0, 0 arriving on the left: 1101 → **1**110 →
+**0**111 → **0**011. Three slides, three answers, no equations.
+
+**Why it works:** the state equations of a shift register are exactly "each cell takes its left
+neighbour's old value", which is a slide.
+
+**When it fails:** as soon as there is logic between the stages (an XOR in the middle, as in GATE
+2006) or the first stage's input depends on the state (feedback). Then the slide still moves most
+bits, but the cells fed by gates must be computed from the **old** row before you slide.
 :::
 
 :::trap{#trap-shift-count title="How many clocks does a 4-bit SISO need? (4, 7 or 8, depending on the question)" depth="standard"}
@@ -259,9 +294,12 @@ the word with its MSB on the left.
 :::
 
 :::answer
-The word **1011** is available on the parallel outputs after **4 clocks**, with $Q_1$ = MSB and $Q_4$ = LSB. That is
-why a receiver that wants the MSB on the left must be sent the LSB first (or must shift the other way). If clock 5
-arrives before the receiver reads, the word is already damaged: the LSB falls off and a new bit enters.
+The word **1011** is available on the parallel outputs after **4 clocks**, with $Q_1$ = MSB and
+$Q_4$ = LSB. That is why a receiver that wants the MSB on the left must be sent the LSB first (or
+must shift the other way).
+
+If clock 5 arrives before the receiver reads, the word is already damaged: the LSB falls off and
+a new bit enters.
 :::
 ::::
 
@@ -313,25 +351,41 @@ shifts after a parallel load. The expected wrong answer to (b) is 8, which mixes
 :::
 ::::
 
+:::world{#world-shift depth="quick"}
+- **USB, SATA and PCI Express:** all of them send bits one after another. At each end a shift register turns words into a stream, and back.
+- **LED signs:** cheap chips such as the 74HC595 are 8-bit shift registers with outputs for lamps. You can chain many of them on the same few wires.
+- **Finding damaged data:** the CRC check of a network packet is worked out by a shift register with XOR feedback, one bit at a time.
+- **When not to use one:** a long delay line made of flip-flops moves every bit at every tick, which costs power. The RAM trick below leaves the bits where they are.
+:::
+
 ## Parallel load and the universal shift register
 
 :::intuition{#load-intuition title="A railway switch in front of every flip-flop" depth="standard"}
-A plain shift register has one source for each stage: its left neighbour. To load a word in parallel we need a
-**second** source, the data line for that stage, and a way to choose between the two. That is a 2-to-1 multiplexer
-([multiplexers](lesson:multiplexers)), and it acts like a railway switch in front of each flip-flop: one control line
-throws every switch at once, to "load" or to "shift". Add more tracks (hold, shift the other way) and a bigger switch
-(a 4-to-1 MUX), and the same register can do four different things on each clock.
+A plain shift register has one source for each stage: its left neighbour. To load a word in
+parallel we need a **second** source, the data line for that stage, and a way to choose between
+the two.
+
+That is a 2-to-1 multiplexer ([multiplexers](lesson:multiplexers)), and it acts like a railway
+switch in front of each flip-flop: one control line throws every switch at once, to "load" or to
+"shift".
+
+Add more tracks (hold, shift the other way) and a bigger switch (a 4-to-1 MUX), and the same
+register can do four different things on each clock.
 :::
 
 :::definition{#piso term="Parallel-in/serial-out (PISO) register with LOAD/SHIFT′" depth="standard"}
-A 3-bit PISO register built from D flip-flops $Q_A, Q_B, Q_C$ (shifting from $A$ towards $C$), with parallel data inputs
-$A, B, C$, a serial input $S$ and a control $L = \text{LOAD}/\overline{\text{SHIFT}}$ ($L = 1$: load, $L = 0$: shift), puts a
-2-to-1 AND-OR steering network in front of every $D$ input:
-$$D_A = L\,A + \overline{L}\,S, \qquad D_B = L\,B + \overline{L}\,Q_A, \qquad D_C = L\,C + \overline{L}\,Q_B.$$
-The serial output is $Q_C$. With $L = 1$ one clock edge copies $A, B, C$ into the three stages; with $L = 0$ each edge
-shifts the word one place towards $Q_C$ while $S$ enters at $Q_A$. One inverter makes $\overline{L}$ for all three stages,
-so the whole steering network is 6 AND gates, 3 OR gates and 1 inverter (or three 2-to-1 MUXes). All three flip-flops share
-one clock: the control decides **what** is clocked in, never **when**.
+A 3-bit PISO register built from D flip-flops $Q_A, Q_B, Q_C$ (shifting from $A$ towards $C$),
+with parallel data inputs $A, B, C$, a serial input $S$ and a control
+$L = \text{LOAD}/\overline{\text{SHIFT}}$ ($L = 1$: load, $L = 0$: shift), puts a 2-to-1 AND-OR
+steering network in front of every $D$ input: $$D_A = L\,A + \overline{L}\,S, \qquad D_B = L\,B +
+\overline{L}\,Q_A, \qquad D_C = L\,C + \overline{L}\,Q_B.$$ The serial output is $Q_C$.
+
+With $L = 1$ one clock edge copies $A, B, C$ into the three stages; with $L = 0$ each edge shifts
+the word one place towards $Q_C$ while $S$ enters at $Q_A$.
+
+One inverter makes $\overline{L}$ for all three stages, so the whole steering network is 6 AND
+gates, 3 OR gates and 1 inverter (or three 2-to-1 MUXes). All three flip-flops share one clock:
+the control decides **what** is clocked in, never **when**.
 :::
 
 The animation runs the 3-bit PISO: a load of $ABC = 101$, then three shifts with $S = 0, 1, 1$.
@@ -339,17 +393,24 @@ The animation runs the 3-bit PISO: a load of $ABC = 101$, then three shifts with
 :::viz{#piso-load-shift-viz spec="piso-load-shift" mode="animate" depth="standard"}
 :::
 
-Notice the order in which the word comes out: $Q_C$ shows $C$ immediately after the load, then $B$ after the first shift,
-then $A$ after the second. The bit nearest the output end leaves first. And notice that the serial input keeps flowing in
-behind the word: after the third shift the register holds $110$, which is just $S$'s last three values (the first $S$ bit, 0,
-has reached $Q_C$). A PISO can therefore be chained: the serial output of one register feeds the serial input of the next,
-and the pair behaves as one 6-bit register.
+Notice the order in which the word comes out: $Q_C$ shows $C$ immediately after the load, then
+$B$ after the first shift, then $A$ after the second.
+
+The bit nearest the output end leaves first. And notice that the serial input keeps flowing in
+behind the word: after the third shift the register holds $110$, which is just $S$'s last three
+values (the first $S$ bit, 0, has reached $Q_C$).
+
+A PISO can therefore be chained: the serial output of one register feeds the serial input of the
+next, and the pair behaves as one 6-bit register.
 
 :::definition{#universal-register term="Bidirectional and universal shift registers" depth="standard"}
-A **bidirectional** shift register can shift either way: each stage's $D$ input chooses, through a 2-to-1 MUX controlled by
-a mode bit, between its left neighbour (shift right, serial input $SI_R$ entering at the left end) and its right neighbour
-(shift left, serial input $SI_L$ entering at the right end). Reading the register as a binary number with the MSB on the left,
-a shift left with 0 entering **doubles** it and a shift right with 0 entering **halves** it (dropping the remainder).
+A **bidirectional** shift register can shift either way: each stage's $D$ input chooses, through
+a 2-to-1 MUX controlled by a mode bit, between its left neighbour (shift right, serial input
+$SI_R$ entering at the left end) and its right neighbour (shift left, serial input $SI_L$
+entering at the right end).
+
+Reading the register as a binary number with the MSB on the left, a shift left with 0 entering
+**doubles** it and a shift right with 0 entering **halves** it (dropping the remainder).
 
 A 4-bit **universal** shift register puts a **4-to-1 MUX** in front of each stage, with two common select lines $S_1S_0$:
 
@@ -370,10 +431,12 @@ A PISO is a universal register that uses only two of the four modes (load and sh
 one. The universal register is the general case that all the others are drawn from.
 
 :::derivation{#jk-as-d of="a JK stage wired as a D stage" depth="standard"}
-Registers are sometimes built from JK flip-flops. Drive a JK stage with $J = x$ and $K = \overline{x}$ (one inverter, or the
-true and complement outputs of the previous stage). The JK characteristic equation of [Lesson 2](lesson:flip-flops) gives
-$$Q^+ = J\,\overline{Q} + \overline{K}\,Q = x\,\overline{Q} + x\,Q = x.$$
-So the stage simply copies $x$: it is a D stage with $D = x$. In a JK shift register each stage has $J_i = Q_{i-1}$ and
+Registers are sometimes built from JK flip-flops. Drive a JK stage with $J = x$ and
+$K = \overline{x}$ (one inverter, or the true and complement outputs of the previous stage).
+
+The JK characteristic equation of [Lesson 2](lesson:flip-flops) gives $$Q^+ = J\,\overline{Q} +
+\overline{K}\,Q = x\,\overline{Q} + x\,Q = x.$$ So the stage simply copies $x$: it is a D stage
+with $D = x$. In a JK shift register each stage has $J_i = Q_{i-1}$ and
 $K_i = \overline{Q_{i-1}}$, which is exactly $D_i = Q_{i-1}$.
 
 **Sanity check.** $x = 1$: $J = 1, K = 0$, the "set" row, $Q^+ = 1$. $x = 0$: $J = 0, K = 1$, the "reset" row, $Q^+ = 0$. The
@@ -390,11 +453,16 @@ $K = \overline{x}$ is a D stage.
 ## A RAM that behaves like a shift register
 
 :::intuition{#ram-intuition title="A conveyor belt you never move" depth="standard"}
-A 1024-stage shift register moves 1024 bits at every clock. That is a lot of wiring and a lot of flip-flops switching. But
-nobody looking only at the two ends can tell whether the bits really move. Imagine a circular shelf of 1024 pigeonholes and a
-clerk who walks round it, one pigeonhole per clock: at each hole the clerk first takes out the old letter and hands it to the
-outside world, then puts in the new letter that just arrived. A letter put in a hole is taken out again exactly when the clerk
-next comes round, 1024 clocks later. From outside, that is a 1024-clock delay line, and the letters never moved at all; only
+A 1024-stage shift register moves 1024 bits at every clock. That is a lot of wiring and a lot of
+flip-flops switching. But nobody looking only at the two ends can tell whether the bits really
+move.
+
+Imagine a circular shelf of 1024 pigeonholes and a clerk who walks round it, one pigeonhole per
+clock: at each hole the clerk first takes out the old letter and hands it to the outside world,
+then puts in the new letter that just arrived.
+
+A letter put in a hole is taken out again exactly when the clerk next comes round, 1024 clocks
+later. From outside, that is a 1024-clock delay line, and the letters never moved at all; only
 the clerk did. The clerk is a **counter**, the shelf is a **RAM**.
 :::
 
@@ -408,28 +476,43 @@ shift clock:
 2. **Write**: READ/$\overline{\text{WRITE}} = 0$; the serial input bit is written into the same location $M[\text{ctr}]$.
 3. **Increment**: the counter advances to the next address (1023 wraps to 0).
 
-The three sub-steps are produced from the shift clock by a small control circuit (for example a 2-bit sequencer, or the two
-phases of the clock). The serial input bit written at shift $j$ is read out at shift $j + 1024$, the next time the counter
-returns to that address, so the circuit is a SISO register of 1024 bits. (Strictly, the output flip-flop holds the bit that has
-just **left** a 1024-stage chain, one clock behind that chain's last stage $Q_{1024}$; by the delay theorem that makes it a 1025-stage
-chain if you count the output flip-flop as a stage. Taking $D_{out}$ directly, with the RAM reading the next address between shifts,
-gives $Q_{1024}$ itself. Either is accepted as a 1024-bit register.)
+The three sub-steps are produced from the shift clock by a small control circuit (for example a
+2-bit sequencer, or the two phases of the clock).
+
+The serial input bit written at shift $j$ is read out at shift $j + 1024$, the next time the
+counter returns to that address, so the circuit is a SISO register of 1024 bits.
+
+(Strictly, the output flip-flop holds the bit that has just **left** a 1024-stage chain, one
+clock behind that chain's last stage $Q_{1024}$. By the delay theorem that makes it a 1025-stage
+chain if you count the output flip-flop as a stage.
+
+Taking $D_{out}$ directly, with the RAM
+reading the next address between shifts, gives $Q_{1024}$ itself. Either is accepted as a
+1024-bit register.)
 :::
 
-Why does this work, and why must the order be read **then** write? The counter visits each address once every 1024 shifts.
-Between two visits to address $a$, nothing else touches $M[a]$. So whatever is written into $M[a]$ at shift $j$ is still there
-at shift $j + 1024$, and the read that comes **before** the write at that shift hands it to the output just before the new bit
-replaces it. Compared with a chain of flip-flops, the bit's **position** in the "register" is now coded by the difference
-between the counter and the address where it sits, instead of by which flip-flop holds it.
+Why does this work, and why must the order be read **then** write? The counter visits each
+address once every 1024 shifts.
 
-The check script runs this design against a real 1024-stage `seqlib.shift_right` chain on a random stream of 3000 bits: the
+Between two visits to address $a$, nothing else touches $M[a]$. So whatever is written into
+$M[a]$ at shift $j$ is still there at shift $j + 1024$, and the read that comes **before** the
+write at that shift hands it to the output just before the new bit replaces it.
+
+Compared with a chain of flip-flops, the bit's **position** in the "register" is now coded by the
+difference between the counter and the address where it sits, instead of by which flip-flop holds
+it.
+
+We ran this design next to a simulated chain of 1024 flip-flops on a random stream of 3000 bits: the
 bit that leaves the chain at each clock equals the bit the RAM reads out, every time.
 
 :::aside{#ram-cost title="What the RAM version saves, and what it costs" depth="deep"}
-The RAM design replaces 1024 clocked flip-flops with one memory array, a 10-bit counter and a little control: far less hardware
-and power, which is how long delay lines (video line buffers, audio echo) are really built. The price is speed (two memory cycles
-per shift instead of one flip-flop delay) and the loss of parallel outputs. The same idea, a pointer that moves instead of the data,
-is the circular buffer of software queues.
+The RAM design replaces 1024 clocked flip-flops with one memory array, a 10-bit counter and a
+little control: far less hardware and power, which is how long delay lines (video line buffers,
+audio echo) are really built.
+
+The price is speed (two memory cycles per shift instead of one flip-flop delay) and the loss of
+parallel outputs. The same idea, a pointer that moves instead of the data, is the circular buffer
+of software queues.
 :::
 
 :::note{#recap-ram title="Recap" depth="quick"}
@@ -516,10 +599,12 @@ read at shift $j + 1024$, when the counter is back at $a$, just before being ove
 :::
 
 :::answer
-Counter-addressed RAM, **read, then write, then increment** at every shift: the output is the input delayed by **1024 shifts**. The
-simulation agrees, bit for bit, with the bit that **leaves** a 1024-flip-flop chain at each clock (the output flip-flop is the one
-extra stage, as the definition explains). The design uses 1 RAM, 1 counter, 1 output flip-flop and a little control,
-instead of 1024 flip-flops.
+Counter-addressed RAM, **read, then write, then increment** at every shift: the output is the
+input delayed by **1024 shifts**.
+
+The simulation agrees, bit for bit, with the bit that **leaves** a 1024-flip-flop chain at each
+clock (the output flip-flop is the one extra stage, as the definition explains). The design uses
+1 RAM, 1 counter, 1 output flip-flop and a little control, instead of 1024 flip-flops.
 :::
 ::::
 
@@ -536,19 +621,25 @@ The bit stored 1024 shifts ago is destroyed unread; the output is always the cur
 :::
 
 :::answer
-The "1024-bit register" becomes a **wire** (a delay of 0 shifts, or 1 if you count the output flip-flop): the simulation's output stream
-equals its input stream. The order of the sub-steps is the whole design; the counter and the RAM only provide the storage. Notice
-that a chain of D flip-flops never has this problem, because all of its stages sample the **old** values at the same edge.
+The "1024-bit register" becomes a **wire** (a delay of 0 shifts, or 1 if you count the output
+flip-flop): the simulation's output stream equals its input stream.
+
+The order of the sub-steps is the whole design; the counter and the RAM only provide the storage.
+Notice that a chain of D flip-flops never has this problem, because all of its stages sample the
+**old** values at the same edge.
 :::
 ::::
 
 ## Ring counters
 
 :::intuition{#ring-intuition title="A single token passed round a table" depth="standard"}
-Seat four people round a table and give one of them a token. At every whistle, whoever holds the token passes it to the left.
-The token visits every seat in turn and comes back after four whistles. If you want to know "which quarter of the cycle are we
-in", you need no arithmetic: just look at who holds the token. Join the two ends of a shift register and load a single 1, and you
-have built this table.
+Seat four people round a table and give one of them a token. At every whistle, whoever holds the
+token passes it to the left. The token visits every seat in turn and comes back after four
+whistles.
+
+If you want to know "which quarter of the cycle are we in", you need no arithmetic: just look at
+who holds the token. Join the two ends of a shift register and load a single 1, and you have
+built this table.
 :::
 
 :::definition{#ring-counter term="Ring counter" depth="standard"}
@@ -567,10 +658,15 @@ $$1000 \to 0100 \to 0010 \to 0001 \to 1000 \quad (n = 4).$$
 :::
 
 :::trap{#trap-ring-sync title="Ring and Johnson counters are synchronous counters" depth="standard"}
-The expected wrong answer is "asynchronous": ring and Johnson counters are easy to file next to ripple counters, because the data
-visibly passes from one flip-flop to the next. They are **synchronous**: every flip-flop receives the **same clock**, and the stages are linked only through their $D$ (or $J$/$K$) inputs.
-The data passes from stage to stage, but the clock does not. Compare [Lesson 4](lesson:ripple-counters), where the output of one
-stage **is** the clock of the next. As a consequence a ring counter changes all its outputs one $t_{pd}$ after the edge, with no
+The expected wrong answer is "asynchronous": ring and Johnson counters are easy to file next to
+ripple counters, because the data visibly passes from one flip-flop to the next. They are
+**synchronous**: every flip-flop receives the **same clock**, and the stages are linked only
+through their $D$ (or $J$/$K$) inputs.
+
+The data passes from stage to stage, but the clock does not. Compare
+[Lesson 4](lesson:ripple-counters), where the output of one stage **is** the clock of the next.
+
+As a consequence a ring counter changes all its outputs one $t_{pd}$ after the edge, with no
 transient states, which is exactly why its outputs can be used as glitch-free timing signals.
 :::
 
@@ -578,21 +674,31 @@ A plain ring counter that powers up in the wrong pattern stays wrong forever (ro
 repair replaces the feedback by a gate that inserts a 1 only when every stage except the last is 0.
 
 :::aside{#ring-self-start title="A self-starting ring counter" depth="deep"}
-In a 4-bit ring counter, replace $D_1 = Q_4$ by $D_1 = \overline{Q_1 + Q_2 + Q_3}$ (a NOR of every output except the last). On the
-correct cycle this gives the same result: in 0001 the NOR is 1 and in 1000, 0100 and 0010 it is 0. From any other state, the
-NOR keeps feeding 0s while there is a 1 among the first three stages, which pushes the extra 1s off the end, and feeds a 1 as soon as
-they are all 0. Simulating all 16 start states, every one enters the cycle 1000 → 0100 → 0010 → 0001 within **3** clocks (the worst
-are 1100, 1101, 1110 and 1111). For 3 bits the gate is $\overline{Q_1 + Q_2}$ and the worst case is 2 clocks.
+In a 4-bit ring counter, replace $D_1 = Q_4$ by $D_1 = \overline{Q_1 + Q_2 + Q_3}$ (a NOR of
+every output except the last). On the correct cycle this gives the same result: in 0001 the NOR
+is 1 and in 1000, 0100 and 0010 it is 0.
+
+From any other state, the NOR keeps feeding 0s while there is a 1 among the first three stages,
+which pushes the extra 1s off the end, and feeds a 1 as soon as they are all 0.
+
+Simulating all 16 start states, every one enters the cycle 1000 → 0100 → 0010 → 0001 within **3**
+clocks (the worst are 1100, 1101, 1110 and 1111). For 3 bits the gate is $\overline{Q_1 + Q_2}$
+and the worst case is 2 clocks.
 :::
 
 GATE 2014 asked about a circuit that behaves like a ring counter without being built as one.
 
 :::definition{#counter-decoder-ring term="A counter plus a decoder is a ring counter" depth="standard"}
-Feed the outputs of an $n$-bit binary counter into an $n$-to-$2^n$ decoder ([decoders](lesson:decoders-encoders)). In counter state
-$c$ exactly one decoder output, line $c$, is 1. At the next clock the counter goes to $c + 1$ (mod $2^n$), so the 1 moves to line
-$c + 1$; after line $2^n - 1$ it returns to line 0. The $k = 2^n$ decoder outputs therefore show exactly the sequence of a **$k$-bit
-ring counter**: one 1 circulating through $k$ positions, one per clock. The circuit uses only $n$ flip-flops instead of $k$, at the
-price of the decoder (and of decoding glitches if the counter is a ripple counter, [Lesson 4](lesson:ripple-counters)).
+Feed the outputs of an $n$-bit binary counter into an $n$-to-$2^n$ decoder
+([decoders](lesson:decoders-encoders)). In counter state $c$ exactly one decoder output, line
+$c$, is 1.
+
+At the next clock the counter goes to $c + 1$ (mod $2^n$), so the 1 moves to line $c + 1$; after
+line $2^n - 1$ it returns to line 0. The $k = 2^n$ decoder outputs therefore show exactly the
+sequence of a **$k$-bit ring counter**: one 1 circulating through $k$ positions, one per clock.
+
+The circuit uses only $n$ flip-flops instead of $k$, at the price of the decoder (and of decoding
+glitches if the counter is a ripple counter, [Lesson 4](lesson:ripple-counters)).
 :::
 
 :::note{#recap-ring title="Recap" depth="quick"}
@@ -603,11 +709,16 @@ Not self-starting; a NOR of the first $n - 1$ outputs as feedback (or a preset) 
 ## Johnson (twisted-ring) counters
 
 :::intuition{#johnson-intuition title="Fill the line with 1s, then empty it" depth="standard"}
-Change one wire of the ring counter: feed back the **complement** of the last stage instead of the stage itself. Start from all 0s.
-The last stage is 0, so a 1 is fed in; the 1s march in from the left until the register is full of 1s. Now the last stage is 1, so
-0s are fed in, and they march in until the register is empty again. One round trip takes $n$ clocks to fill and $n$ to empty: $2n$
-states from $n$ flip-flops, twice as many as the ring counter, for the price of nothing (the complement output $\overline{Q}$ is free
-on every flip-flop).
+Change one wire of the ring counter: feed back the **complement** of the last stage instead of
+the stage itself. Start from all 0s.
+
+The last stage is 0, so a 1 is fed in; the 1s march in from the left until the register is full
+of 1s. Now the last stage is 1, so 0s are fed in, and they march in until the register is empty
+again.
+
+One round trip takes $n$ clocks to fill and $n$ to empty: $2n$ states from $n$ flip-flops, twice
+as many as the ring counter, for the price of nothing (the complement output $\overline{Q}$ is
+free on every flip-flop).
 :::
 
 :::definition{#johnson term="Johnson (twisted-ring, switch-tail) counter" depth="standard"}
@@ -630,10 +741,15 @@ between the two ends). A 2-input AND of the two bits that sit on either side of 
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Gate | $\overline{Q_1}\,\overline{Q_4}$ | $Q_1\overline{Q_2}$ | $Q_2\overline{Q_3}$ | $Q_3\overline{Q_4}$ | $Q_1Q_4$ | $\overline{Q_1}Q_2$ | $\overline{Q_2}Q_3$ | $\overline{Q_3}Q_4$ |
 
-Each of these eight gates is 1 in exactly one of the eight cycle states (the check script evaluates all eight gates on all eight cycle states). **Why it works:**
-the cycle states are "1s then 0s" or "0s then 1s", and the boundary position plus its direction identifies the state; two adjacent
-bits are enough to see both. **When it fails:** on the unused states: $Q_1\overline{Q_2}$ is also 1 in 1001, 1010 and 1011, so if the
-counter ever strays off its cycle, several gates fire at once. A binary counter needs an $n$-input gate per state instead.
+Each of these eight gates is 1 in exactly one of the eight cycle states (a program
+evaluates all eight gates on all eight cycle states).
+
+**Why it works:** the cycle states are "1s then 0s" or "0s then 1s", and the boundary position
+plus its direction identifies the state; two adjacent bits are enough to see both.
+
+**When it fails:** on the unused states: $Q_1\overline{Q_2}$ is also 1 in 1001, 1010 and 1011, so
+if the counter ever strays off its cycle, several gates fire at once. A binary counter needs an
+$n$-input gate per state instead.
 :::
 
 The Johnson counter's 2N states are the good news. The bad news is the other $2^n - 2n$ patterns, and the theorem says what they do.
@@ -659,7 +775,7 @@ permutation, and a permutation splits the states into disjoint cycles: every sta
 predecessor. A state off the main cycle can therefore never reach it (its successors stay on its own cycle). For $n \ge 3$,
 $2^n - 2n > 0$, so such states exist. ∎
 
-**Check by simulation.** `seqlib.autonomous_cycles` with `johnson_step` finds the cycle lengths 4 for $n = 2$ (self-starting), 6 + 2
+**Check by simulation.** Following every state of a Johnson counter gives the cycle lengths 4 for $n = 2$ (self-starting), 6 + 2
 for $n = 3$, 8 + 8 for $n = 4$, 10 + 10 + 10 + 2 for $n = 5$ and 12 × 5 + 4 for $n = 6$: always one main cycle of $2n$ and the
 remaining $2^n - 2n$ states on other cycles.
 :::
@@ -678,9 +794,13 @@ Two different slips cost marks on Johnson counters.
 
 1. **The size.** An $N$-flip-flop Johnson counter has **2N** states, so a mod-$2N$ counter needs $N$ flip-flops (and a mod-10 Johnson
    counter needs 5, not 10). It is easy to give a Johnson counter the ring counter's count; the ring counter is the one with $N$ states. The expected wrong answers are $N$ (ring), $2^N$ (binary) and $2^N - 1$ (LFSR).
-2. **"How many states before returning?"** GATE 2025 asked for the number of distinct states a 4-bit Johnson counter "will go through
-   before returning back to the initial state". The cycle has 8 states. If you count the initial state as one of those it goes through,
-   the answer is **8**; if you count only the states after it, **7**. The official key accepts **7 to 8** for exactly this reason.
+2. **"How many states before returning?"** GATE 2025 asked for the number of distinct states a
+   4-bit Johnson counter "will go through before returning back to the initial state". The cycle
+   has 8 states.
+
+   If you count the initial state as one of those it goes through, the answer is **8**; if you
+   count only the states after it, **7**. The official key accepts **7 to 8** for exactly this
+   reason.
 
 And a third, subtler point from the same question: the circuit is "initialized with some value", not necessarily 0000. That does not change
 the answer, because for $n = 4$ **both** cycles have 8 states: from any start the counter returns after 8 clocks. For $n = 5$ it would matter
@@ -690,13 +810,18 @@ the answer, because for $n = 4$ **both** cycles have 8 states: from any start th
 GATE 1993 drew the Johnson counter with JK flip-flops, which is where the "JK stage as a D stage" derivation pays off.
 
 :::definition{#johnson-jk term="The Johnson counter built from JK flip-flops" depth="standard"}
-A Johnson counter can be built with JK stages: stage $i \ge 2$ has $J_i = Q_{i-1}$ and $K_i = \overline{Q_{i-1}}$, and the first stage has
-$J_1 = \overline{Q_n}$ and $K_1 = Q_n$ (the last stage's outputs crossed over). Each stage has $K = \overline{J}$, so it is a D stage
-with $D = J$: $Q_i^+ = Q_{i-1}$ and $Q_1^+ = \overline{Q_n}$. With 3 stages from 000 it counts
-$$000 \to 100 \to 110 \to 111 \to 011 \to 001 \to 000,$$
-a **mod-6** counter, and the two leftover states 010 and 101 swap with each other on their own cycle. The arrangement is a shift register
-(each stage copies the previous one) **and** a counter: the twisted feedback is what turns the shift register into a counter.
-If the cross-over at the first stage is undone ($J_1 = Q_n$, $K_1 = \overline{Q_n}$), the same chain is a ring counter instead.
+A Johnson counter can be built with JK stages: stage $i \ge 2$ has $J_i = Q_{i-1}$ and
+$K_i = \overline{Q_{i-1}}$, and the first stage has $J_1 = \overline{Q_n}$ and $K_1 = Q_n$ (the
+last stage's outputs crossed over).
+
+Each stage has $K = \overline{J}$, so it is a D stage with $D = J$: $Q_i^+ = Q_{i-1}$ and
+$Q_1^+ = \overline{Q_n}$. With 3 stages from 000 it counts $$000 \to 100 \to 110 \to 111 \to 011
+\to 001 \to 000,$$ a **mod-6** counter, and the two leftover states 010 and 101 swap with each
+other on their own cycle.
+
+The arrangement is a shift register (each stage copies the previous one) **and** a counter: the
+twisted feedback is what turns the shift register into a counter. If the cross-over at the first
+stage is undone ($J_1 = Q_n$, $K_1 = \overline{Q_n}$), the same chain is a ring counter instead.
 :::
 
 :::note{#recap-johnson title="Recap" depth="quick"}
@@ -745,11 +870,14 @@ $Q_1^+ = \overline{Q_4}$, $Q_{i}^+ = Q_{i-1}$.
 :::
 
 :::answer
-**0, 8, 12, 14, 15, 7, 3, 1, 0** (GATE 2015, option D). Option A, 0, 1, 3, 7, 15, 14, 12, 8, 0, is the same counter **shifting the other
-way** (1s entering at the least significant end); it is a Johnson sequence too, and the key follows the standard drawing, which shifts
-right from the most significant stage. Options B and C are not shift sequences at all: B steps 3 → 5 (011 → 101) and C steps 2 → 4
-(0010 → 0100), and each of those changes two bits, which a Johnson counter never does in one clock. B also has 9 states and C has 8 states
-of which none is 1111.
+**0, 8, 12, 14, 15, 7, 3, 1, 0** (GATE 2015, option D). Option A, 0, 1, 3, 7, 15, 14, 12, 8, 0,
+is the same counter **shifting the other way** (1s entering at the least significant end); it is
+a Johnson sequence too, and the key follows the standard drawing, which shifts right from the
+most significant stage.
+
+Options B and C are not shift sequences at all: B steps 3 → 5 (011 → 101) and C steps 2 → 4 (0010
+→ 0100), and each of those changes two bits, which a Johnson counter never does in one clock. B
+also has 9 states and C has 8 states of which none is 1111.
 :::
 ::::
 
@@ -793,10 +921,12 @@ Six states: a mod-6 (Johnson) counter. Structurally, every stage copies its neig
 :::
 
 :::answer
-**Mod-6 counter** (option c) and **shift register** (option a); the key is (a) and (c). A strict reading would give only (c), the function
-the circuit performs from 000. (a) is accepted because the arrangement **is** a shift register (a twisted-ring shift register), the
-shift-register counter of this section. Mod-3 would need a 3-stage ring counter; mod-2 is the 2-cycle 010 ↔ 101, which needs a different
-start state.
+**Mod-6 counter** (option c) and **shift register** (option a); the key is (a) and (c). A strict
+reading would give only (c), the function the circuit performs from 000.
+
+(a) is accepted because the arrangement **is** a shift register (a twisted-ring shift register),
+the shift-register counter of this section. Mod-3 would need a 3-stage ring counter; mod-2 is the
+2-cycle 010 ↔ 101, which needs a different start state.
 :::
 ::::
 
@@ -839,39 +969,58 @@ In 1010: $Q_1\overline{Q_2} = 1$ (decodes "1000"), $Q_3\overline{Q_4} = 1$ (deco
 :::
 
 :::answer
-It cycles through the 8 **unused** states forever and never reaches 0000; the decoding gates misfire, several at a time. A Johnson counter
-must be cleared at power-up, or given a correcting feedback: for 4 bits, $D_3 = Q_2(Q_1 + Q_3)$ in place of $D_3 = Q_2$ agrees with
-$Q_2$ on all eight cycle states and steers every stray state into the main cycle (the self-start check of
-[Lesson 5](lesson:synchronous-counter-design), run on all 16 states, confirms it; the worst stray state needs 5 clocks).
+It cycles through the 8 **unused** states forever and never reaches 0000; the decoding gates
+misfire, several at a time.
+
+A Johnson counter must be cleared at power-up, or given a correcting feedback: for 4 bits,
+$D_3 = Q_2(Q_1 + Q_3)$ in place of $D_3 = Q_2$ agrees with $Q_2$ on all eight cycle states and
+steers every stray state into the main cycle (the self-start check of
+[Lesson 5](lesson:synchronous-counter-design), run on all 16 states, confirms it; the worst stray
+state needs 5 clocks).
 :::
 ::::
 
 ## Shift registers with feedback logic and LFSRs
 
 :::intuition{#feedback-intuition title="A recipe that writes its own next line" depth="standard"}
-Ring and Johnson counters feed back one wire. Nothing stops us from feeding back **any** function of the stages: the register then
-remembers the last $n$ bits it produced and computes the next bit from them. The register becomes a little machine that writes a long
-sequence one bit at a time, each bit determined by the $n$ before it. With an XOR as the function the machine has a beautiful property:
-for the right choice of inputs to the XOR, the sequence runs through every non-zero pattern before repeating, which makes it look random.
+Ring and Johnson counters feed back one wire. Nothing stops us from feeding back **any** function
+of the stages: the register then remembers the last $n$ bits it produced and computes the next
+bit from them.
+
+The register becomes a little machine that writes a long sequence one bit at a time, each bit
+determined by the $n$ before it.
+
+With an XOR as the function the machine has a beautiful property: for the right choice of inputs
+to the XOR, the sequence runs through every non-zero pattern before repeating, which makes it
+look random.
 :::
 
 :::definition{#feedback-shift term="Shift register with feedback logic" depth="standard"}
-A **feedback shift register** is a shift register whose serial input is a combinational function of its own stages (and possibly an
-external input): $D_1 = f(Q_1, \dots, Q_n, x)$, $D_i = Q_{i-1}$. Ring ($f = Q_n$) and Johnson ($f = \overline{Q_n}$) counters are the
-simplest cases. Analysing one is the procedure of [Lesson 3](lesson:sequential-analysis): compute $f$ from the **old** state, then shift.
-Gates may also sit **inside** the chain (for example $D_2 = Q_1 \oplus Q_3$); then that stage is computed from the old state too.
+A **feedback shift register** is a shift register whose serial input is a combinational function
+of its own stages (and possibly an external input): $D_1 = f(Q_1, \dots, Q_n, x)$,
+$D_i = Q_{i-1}$. Ring ($f = Q_n$) and Johnson ($f = \overline{Q_n}$) counters are the simplest
+cases.
+
+Analysing one is the procedure of [Lesson 3](lesson:sequential-analysis): compute $f$ from the
+**old** state, then shift. Gates may also sit **inside** the chain (for example
+$D_2 = Q_1 \oplus Q_3$); then that stage is computed from the old state too.
 
 Traced as a number, a register that shifts towards its most significant bit doubles the value and adds the new bit:
 $\text{next} = (2v \bmod 2^n) + f$. That one line answers most "state sequence" questions without drawing the register.
 :::
 
 :::definition{#lfsr term="Linear feedback shift register (LFSR)" depth="standard"}
-An **LFSR** is a feedback shift register whose feedback is the XOR of some chosen stages, the **taps**:
-$D_1 = Q_{t_1} \oplus Q_{t_2} \oplus \dots$ (and, with a serial input, $\oplus\, x$). Because XOR of zeros is 0, the all-zero state maps to
-itself. With well-chosen taps, an $n$-bit LFSR started in any non-zero state runs through **all $2^n - 1$ non-zero states** before repeating:
-a **maximal-length** LFSR. For 3 bits the taps $Q_2, Q_3$ work ($D_1 = Q_2 \oplus Q_3$, 7 states); for 4 bits $Q_3, Q_4$ work
-($D_1 = Q_3 \oplus Q_4$, 15 states). The serial output of a maximal LFSR is a **pseudo-random** bit sequence of period $2^n - 1$, used for
-test patterns, scramblers, and in the CRC circuits that check data on disks and networks.
+An **LFSR** is a feedback shift register whose feedback is the XOR of some chosen stages, the
+**taps**: $D_1 = Q_{t_1} \oplus Q_{t_2} \oplus \dots$ (and, with a serial input, $\oplus\, x$).
+Because XOR of zeros is 0, the all-zero state maps to itself.
+
+With well-chosen taps, an $n$-bit LFSR started in any non-zero state runs through **all $2^n - 1$
+non-zero states** before repeating: a **maximal-length** LFSR. For 3 bits the taps $Q_2, Q_3$
+work ($D_1 = Q_2 \oplus Q_3$, 7 states); for 4 bits $Q_3, Q_4$ work ($D_1 = Q_3 \oplus Q_4$, 15
+states).
+
+The serial output of a maximal LFSR is a **pseudo-random** bit sequence of period $2^n - 1$, used
+for test patterns, scramblers, and in the CRC circuits that check data on disks and networks.
 :::
 
 :::theorem{#lfsr-max name="An n-bit LFSR has at most 2ⁿ − 1 states in a non-zero cycle" depth="standard"}
@@ -902,36 +1051,57 @@ The animation runs the GATE 2001 circuit: three D flip-flops in a chain $Q_0 \to
 :::
 
 :::trap{#trap-lfsr-zero title="An LFSR at 0…0 is stuck" depth="standard"}
-Every state of a maximal LFSR is on its one big cycle **except 0…0**, which is a cycle of length 1 on its own. If the register is cleared
-at power-up (a natural thing to do for every other register in this lesson) the LFSR never leaves 0…0 and produces a constant 0. That is why
-LFSRs are **seeded** with a non-zero value, and why "how many states does a 4-bit maximal LFSR go through" is **15**, not 16. The expected
-wrong answers are 16 (all states) and, after clearing it, "15" when the true answer from 0000 is **1**. ([Lesson 3](lesson:sequential-analysis)
-met the same self-loop in the 1996 circuit.)
+Every state of a maximal LFSR is on its one big cycle **except 0…0**, which is a cycle of length
+1 on its own.
+
+If the register is cleared at power-up (a natural thing to do for every other register in this
+lesson) the LFSR never leaves 0…0 and produces a constant 0. That is why LFSRs are **seeded**
+with a non-zero value, and why "how many states does a 4-bit maximal LFSR go through" is **15**,
+not 16.
+
+The expected wrong answers are 16 (all states) and, after clearing it, "15" when the true answer
+from 0000 is **1**. ([Lesson 3](lesson:sequential-analysis) met the same self-loop in the 1996
+circuit.)
 :::
 
 :::definition{#lfsr-input term="An LFSR with a serial input" depth="standard"}
-If an external input $x$ is XORed into the feedback, $D_1 = x \oplus (\text{taps})$, the register no longer runs on its own: its state after
-a string of inputs depends on the whole string. This is a close relative of the circuit that computes a **CRC**: a CRC divider uses the
-same parts, but puts the XORs **inside** the chain, at the generator polynomial's taps, and after the message has been shifted in that register
-holds the remainder (the check bits). The plain version here, with the input XORed into the feedback at the front, is the scrambler form: its
-register holds the last $n$ bits of the fed-back stream, not the remainder. In GATE IT 2007 the register holds
-0110, the single tap is the last stage, and each clock does $Q_1^+ = x \oplus Q_4$ and shifts right. The trace is the same slide as before,
-with one XOR computed from the old row first.
+If an external input $x$ is XORed into the feedback, $D_1 = x \oplus (\text{taps})$, the register
+no longer runs on its own: its state after a string of inputs depends on the whole string.
+
+This is a close relative of the circuit that computes a **CRC**: a CRC divider uses the same
+parts, but puts the XORs **inside** the chain, at the generator polynomial's taps, and after the
+message has been shifted in that register holds the remainder (the check bits).
+
+The plain version here, with the input XORed into the feedback at the front, is the scrambler
+form: its register holds the last $n$ bits of the fed-back stream, not the remainder.
+
+In GATE IT 2007 the register holds 0110, the single tap is the last stage, and each clock does
+$Q_1^+ = x \oplus Q_4$ and shifts right. The trace is the same slide as before, with one XOR
+computed from the old row first.
 :::
 
 :::aside{#sequence-generator title="Shift-register sequence generators" depth="deep"}
-To make a circuit that outputs a given periodic bit sequence, use a shift register as the memory of the last $n$ output bits and choose its
-feedback so that each window of $n$ bits produces the next bit. This works when the $n$-bit windows of the cyclic sequence are all
-**different** (otherwise one window would need two different next bits). A sequence of period $N$ therefore needs at least
-$\lceil \log_2 N \rceil$ stages, and often more. For the period-7 sequence 1011100 the 2-bit windows repeat (11 appears twice) but the
-3-bit windows 101, 011, 111, 110, 100, 001, 010 are all different, so 3 stages suffice. In fact no logic design is needed: the 3-bit maximal
-LFSR with $D_1 = Q_2 \oplus Q_3$, seeded with 101, emits exactly 1011100 at its serial output, again and again.
+To make a circuit that outputs a given periodic bit sequence, use a shift register as the memory
+of the last $n$ output bits and choose its feedback so that each window of $n$ bits produces the
+next bit.
+
+This works when the $n$-bit windows of the cyclic sequence are all **different** (otherwise one
+window would need two different next bits). A sequence of period $N$ therefore needs at least
+$\lceil \log_2 N \rceil$ stages, and often more.
+
+For the period-7 sequence 1011100 the 2-bit windows repeat (11 appears twice) but the 3-bit
+windows 101, 011, 111, 110, 100, 001, 010 are all different, so 3 stages suffice. In fact no
+logic design is needed: the 3-bit maximal LFSR with $D_1 = Q_2 \oplus Q_3$, seeded with 101,
+emits exactly 1011100 at its serial output, again and again.
 :::
 
 :::note{#recap-feedback title="Recap" depth="quick"}
-Feedback shift register: $D_1 = f(\text{state}, x)$, everything else shifts; compute $f$ from the old state. LFSR: $f$ is an XOR of taps;
-0…0 is a fixed point; at most $2^n - 1$ states per cycle, exactly that for maximal taps. Seed it non-zero. With a serial input XORed in, its
-state depends on the whole input string (a CRC divider is the same idea with the XORs inside the chain).
+Feedback shift register: $D_1 = f(\text{state}, x)$, everything else shifts; compute $f$ from the
+old state. LFSR: $f$ is an XOR of taps; 0…0 is a fixed point; at most $2^n - 1$ states per cycle,
+exactly that for maximal taps.
+
+Seed it non-zero. With a serial input XORed in, its state depends on the whole input string (a
+CRC divider is the same idea with the XORs inside the chain).
 :::
 
 ### Worked examples: feedback registers
@@ -943,7 +1113,7 @@ A 4-bit LFSR shifts right with $D_1 = Q_3 \oplus Q_4$. Starting from 1000, list 
 1000: $0 \oplus 0 = 0$ → 0100. 0100: $0 \oplus 0 = 0$ → 0010. 0010: $1 \oplus 0 = 1$ → 1001. 1001: $0 \oplus 1 = 1$ → 1100.
 :::
 
-:::step{why="Keep going until 1000 returns (the check script does all of it)."}
+:::step{why="Keep going until 1000 returns (a program does all of it)."}
 … 0110, 1011, 0101, 1010, 1101, 1110, 1111, 0111, 0011, 0001, and then back to 1000.
 :::
 
@@ -993,9 +1163,12 @@ Inputs, clock 1 to 9: 1, 0, 0, 1, 1, 0, 0, 0, 0.
 :::
 
 :::answer
-**010** (GATE 2006, option C). The tail is the insight: with the input at 0, the states 100 and 010 swap at every clock. The first of the four
-trailing zeros takes 111 to 100, and the other three swap it three times, an odd number, so the register ends at 010. Feeding the string last
-bit first gives 111, which is not even an option: the trap on data order in action.
+**010** (GATE 2006, option C). The tail is the insight: with the input at 0, the states 100 and
+010 swap at every clock. The first of the four trailing zeros takes 111 to 100, and the other
+three swap it three times, an odd number, so the register ends at 010.
+
+Feeding the string last bit first gives 111, which is not even an option: the trap on data order
+in action.
 :::
 ::::
 
@@ -1042,19 +1215,29 @@ circuit visits all eight states, 0 → 1 → 2 → 5 → 3 → 7 → 6 → 4 →
 
 ## Try it: the register simulator
 
-The counter tab of the Counter & FSM Simulator runs the same register models as this lesson's checks. In the **Circuit** menu choose
-**Ring counter** (the tab opens on it), **Johnson (twisted ring)** or **LFSR**, then a width of 2 to 5 flip-flops and any initial state, and step
-the clock: the readout shows each state, and the full state graph of all $2^n$ states shows every cycle. For the ring and Johnson counters the
-**main cycle** is always the intended one, the cycle through the standard start (a single 1 for the ring, all 0s for Johnson), whatever initial
-state you pick; every other cycle is listed as a lock-out cycle, so the unwanted cycles are visible at a glance.
+The counter tab of the Counter & FSM Simulator runs the same register models as this lesson's
+checks.
+
+In the **Circuit** menu choose **Ring counter** (the tab opens on it), **Johnson (twisted ring)**
+or **LFSR**, then a width of 2 to 5 flip-flops and any initial state, and step the clock: the
+readout shows each state, and the full state graph of all $2^n$ states shows every cycle.
+
+For the ring and Johnson counters the **main cycle** is always the intended one, the cycle
+through the standard start (a single 1 for the ring, all 0s for Johnson), whatever initial state
+you pick; every other cycle is listed as a lock-out cycle, so the unwanted cycles are visible at
+a glance.
 
 Try a 4-bit Johnson counter from 0000, and then from 0100: the second run moves round the red lock-out cycle 0100 → 1010 → 1101 → …, exactly the
 edge case above, while the main cycle through 0000 stays highlighted and is never reached. Then try a 4-bit ring counter from 1100.
 
-The lab names the cells $Q_{n-1} \dots Q_0$ from the left, while this lesson numbers them $Q_1 \dots Q_n$ from the left, so translate the taps:
-for 4 bits this lesson's $Q_3, Q_4$ (the maximal taps) are the lab's **Q1, Q0**. For the LFSR, tick the taps (the cells XORed into the new leftmost
-bit) or press **Maximal-length taps**. The **Serial input** takes a bit string that is fed one bit per clock, first character first, so IT 2007 can be
-run as it is: 4 bits, initial state 0110, only the rightmost cell (the lab's Q0) as a tap, serial input 101101, six clocks, and the register ends at
+The lab names the cells $Q_{n-1} \dots Q_0$ from the left, while this lesson numbers them
+$Q_1 \dots Q_n$ from the left, so translate the taps: for 4 bits this lesson's $Q_3, Q_4$ (the
+maximal taps) are the lab's **Q1, Q0**. For the LFSR, tick the taps (the cells XORed into the new
+leftmost bit) or press **Maximal-length taps**.
+
+The **Serial input** takes a bit string that is fed one bit per clock, first character first, so
+IT 2007 can be run as it is: 4 bits, initial state 0110, only the rightmost cell (the lab's Q0)
+as a tap, serial input 101101, six clocks, and the register ends at
 0110. A 3-bit LFSR with maximal taps from 000 shows the stuck state; from 100 it runs the GATE 2001 sequence with the bits written in the opposite
 order (the lab's leftmost cell is its most significant bit, whereas GATE 2001 reads $Q_2$, the far end of the chain, as the most significant bit).
 

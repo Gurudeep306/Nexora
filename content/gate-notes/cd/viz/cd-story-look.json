@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "title": "Look at the guest first",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A waiter clears a table. The guest has finished the first dish, and more dishes may follow.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "gu",
+   "icon": "user",
+   "label": "Guest",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "wa",
+   "icon": "user",
+   "label": "Waiter",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ca",
+   "icon": "notebook",
+   "label": "Menu card",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "d",
+   "label": "dish",
+   "size": 16,
+   "x": 65,
+   "y": 136,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 12,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "n",
+   "label": "next: ?",
+   "size": 16,
+   "x": 365,
+   "y": 136,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 174,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "sh",
+   "label": "wait for more",
+   "size": 15,
+   "x": 65,
+   "y": 206,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 12,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "rd",
+   "label": "write the bill",
+   "size": 15,
+   "x": 365,
+   "y": 206,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 174,
+    "w": 154
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 350
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "LR(0) is a waiter who never looks. The dish is finished, so the bill comes, whatever the guest wants.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No look: two orders at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "SLR(1) looks into the menu card first. It says what can come after a complete meal: nothing but the good-bye.",
+   "patches": [
+    {
+     "id": "ca",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "What can follow a complete meal?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guest says “and”. That can never come after a complete meal. So the meal is not complete: wait for more.",
+   "patches": [
+    {
+     "id": "gu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "label": "next: and",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "and: go on (shift)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guest gets up and says good-bye. That is on the list. Now the bill is right.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "label": "next: good-bye"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "good-bye: finish (reduce)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a parser the meal is the variable, the card is its FOLLOW set, and the word of the guest is the next token.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "label": "T, on the stack"
+     }
+    },
+    {
+     "id": "n",
+     "set": {
+      "label": "next token"
+     }
+    },
+    {
+     "id": "ca",
+     "set": {
+      "label": "FOLLOW(E)"
+     }
+    },
+    {
+     "id": "sh",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rd",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Reduce only on FOLLOW"
+     }
+    }
+   ]
+  }
+ ]
+}

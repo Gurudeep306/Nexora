@@ -14,12 +14,58 @@ sources:
   - "Nexora's own text, examples and figures. Every set, path and answer is worked out by _checks/cd/ch12_lessons.py, ch12_tricks.py and ch12_practice.py."
   - "PYQs: src/gate/questions.json (cd/optimization); every key derived again in _checks/cd/ch12_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 9.2, and Cooper and Torczon, Engineering a Compiler, chapters 8 and 9."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A compiler asks one question again and again: **will anybody still read this value?** If the answer is
-no, its register is free and the line that wrote it is useless. This lesson answers the question for
-every variable, in any flow graph.
+You clear your desk. A note says “call Asha at 5”. It is 4, so you keep it. Another says “buy milk”, and the milk is in the fridge already. Into the bin. For each note you asked one thing: **will I still need it?**
+
+A compiler asks this about every value, at every line. In one block that is easy. But programs have branches and loops, and the answer lies further on, behind crossings. This chapter is about questions whose answer must **travel along the arrows**.
+
+:::why{#why-liveness}
+- **The problem:** a processor has few registers. A value that nobody reads again should give its place free, and one that is still needed must stay.
+- **The obvious way:** follow every possible way from this line onward and look for a read.
+- **Where it hurts:** with 20 branches in a row there are more than a million ways, and with a loop there is no end to them.
+- **The idea:** let each block ask only its **neighbours**. “What do you still need when you start?” If the blocks pass these answers on until nothing changes, everybody knows, without following a single whole way.
+:::
+
+:::viz{#story-desk-viz spec="cd-story-desk" mode="animate"}
+:::
+
+:::terms{#terms-liveness}
+- **Read and write:** `x = y + 1` reads y and writes x.
+- **Live:** somebody may still read this value. **Dead:** nobody will.
+- **Path:** one possible way along the arrows of the flow graph.
+- **IN and OUT:** what is true at the entrance of a block, and at its exit.
+- **Union (∪):** everything that is in at least one of the sets.
+- **Data-flow analysis:** working out facts by passing sets along the arrows until they stay the same.
+:::
+
+## Walk backwards through three lines
+
+```
+1  t = a + b
+2  u = t * 2
+3  return u + a
+```
+
+The question looks at the future. So the last line is the best place to begin, because there the future is short.
+
+1. **After line 3** nothing is needed. The set is empty.
+2. **Before line 3:** it reads u and a. Needed: `{u, a}`.
+3. **Before line 2:** it writes u. So the u of before is worthless: take u out. It reads t: put t in. Needed: `{a, t}`.
+4. **Before line 1:** it writes t, take it out. It reads a and b, put them in. Needed: `{a, b}`.
+
+One small step per line: **take out what is written, put in what is read.** You never looked further than one line.
+
+What about a branch? Suppose two blocks come after this one. The left one needs x, the right one y.
+
+You do not know which way the program takes. So keep both: `{x, y}`. You would rather keep a note too long than throw away one you need.
+
+:::world{#world-liveness}
+- **Editor warnings:** “the value assigned to `x` is never used” is the answer of a liveness analysis. Often it points to a real mistake.
+- **Register allocation:** every compiler that keeps variables in registers needs to know when a register becomes free. That is Chapter 13.
+- **Garbage collectors:** can free an object earlier if the variable that pointed to it is dead.
+:::
 
 ## A value is live while somebody may still read it
 
@@ -33,6 +79,10 @@ Two things to notice. The question looks **forward**, to what comes later. And *
 is enough, whatever the other paths do.
 
 ## Is this variable live here?
+
+**Picture it:** you stand in a corridor with a full water bottle and wonder whether to carry it on.
+
+If on **some** way somebody will drink before it is refilled, keep it. If on every way it is refilled first or nobody drinks, pour it out.
 
 **Spot it:** “live at the end of B2”, “live at statement S”, a few variables and one or two places.
 
@@ -131,6 +181,8 @@ After: {a, k}. Before: {k}. No line **below** B2 reads k, and still k is live.
 :::
 
 ## Compute IN and OUT for every block
+
+**Picture it:** a rumour runs through a village, from house to house. After a few evenings nobody hears anything new. Then you can stop, for one more evening would change nothing. The sets of the blocks settle in the same way.
 
 **Spot it:** a flow graph and a table of `IN[B]` and `OUT[B]`, or “live at the exit of every block”.
 
@@ -262,6 +314,8 @@ Round 2: `OUT[B2]` = {u, v, w}, so `IN[B2]` = {v, w, x}.
 
 ## The equations themselves
 
+**Picture it:** you hand a bag to someone at the door. What leaves your hand is what arrives in theirs, no more and no less. Between two lines that follow each other there is only such a door.
+
 **Spot it:** no numbers, only “which relation holds between IN and OUT?”.
 
 Inside a block no other statement runs between S1 and S2. The place after S1 **is** the place before S2.
@@ -353,6 +407,8 @@ S: `x = x + 1` with OUT(S) = {x}. Then IN(S) = {x} ∪ ({x} − {x}) = {x}.
 :::
 
 ## What liveness is used for
+
+**Picture it:** a car park with 3 places serves 30 cars a day, because they are not there at the same time. To know whether 3 are enough, you need arrival and departure of each car. Liveness gives these two times for every value.
 
 **Spot it:** “which analysis is used for register assignment?”, “which lines are dead code?”.
 

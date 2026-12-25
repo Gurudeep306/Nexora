@@ -1,4 +1,5 @@
 {
   "title": "Intermediate code",
-  "summary": "The form between the source program and the machine: syntax trees, postfix, three-address code, jumps for conditions and loops, and single assignment."
+  "summary": "The form between the source program and the machine: syntax trees, postfix, three-address code, jumps for conditions and loops, and single assignment.",
+  "flow": true
 }

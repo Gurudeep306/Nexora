@@ -17,22 +17,56 @@ sources:
 updated: "2026-12-22"
 ---
 
-Every regular expression can be turned into an NFA by a fixed rule: one small machine for each symbol,
-and one way to join machines for each operator. GATE then asks the reverse: which
-drawn machine fits this expression?
+You type a search pattern, and a moment later the computer has read a whole book with it. It cannot read a recipe as you do. It needs circles and arrows. Who draws them?
+A rule so simple that a program follows it.
+
+:::why{#why-regex-to-automaton}
+- **The problem:** people like to write expressions, and computers can run automata. Something must translate.
+- **The obvious way:** think about each expression and draw a clever machine.
+- **Where it hurts:** that needs an idea every time. A program has no ideas, and a pattern can be long.
+- **The idea:** an expression is built from small parts with three operations. So build one tiny machine for each symbol, and give **one fixed way to join machines** for each operation. Then the machine grows exactly as the expression did.
+:::
+
+:::viz{#story-track-viz spec="toc-04-story-track" mode="animate"}
+:::
+
+:::terms{#terms-regex-to-automaton}
+- **ε-arrow:** a move that reads nothing. It is the piece of track that joins two machines.
+- **Operator:** one of the three signs: union, concatenation, star.
+- **Inside out:** begin with the innermost bracket and work towards the whole expression.
+- **Thompson's construction:** the set of joining rules, named after Ken Thompson, who published it in 1968 for searching in text.
+- **What may still come:** all endings that would complete the string read so far.
+:::
+
+:::world{#world-regex-to-automaton}
+- **Pattern search:** Thompson used it in a text editor, and search tools still work with this idea.
+- **Scanner generators:** you hand them expressions for names and numbers, and they hand you a finished automaton.
+- **Not everywhere:** some programming languages match by trying one way after the other. For a few patterns this gets extremely slow, and the automaton does not.
+:::
 
 ## Thompson's construction
+
+**Picture it:** a box of toy railway track. Every piece has one plug in front and one behind. So any two pieces fit together, and whole layouts fit together as single pieces do.
 
 **Spot it:** “construct an NFA for…”, or a drawn NFA full of $\varepsilon$-arrows.
 
 An **NFA** may have several arrows for one symbol, and $\varepsilon$-arrows that read nothing. It accepts
 when at least one path ends in an accepting state. Build from the inside of the expression outwards.
 
+**Build $(ab)^*$ from its parts:**
+
+1. One small machine for a: start, arrow a, end. The same for b.
+2. *Then:* the end of the first and the start of the second become one state. Now it reads `ab`.
+3. *Again:* an ε-arrow from the end back to the start. Now it also reads `abab`.
+4. *Or not at all:* an ε-arrow past everything. Now it reads $\varepsilon$ too.
+
 :::regex{#fig-thompson spec="toc-04-thompson" depth="quick"}
 :::
 
 **Rule:** a symbol costs 2 states, each two-way union 2 more, each star 2 more. Joining two parts end
 to end saves one state.
+
+You never have to look inside a part again. It has one way in and one way out, and that is all the next step needs.
 
 :::trap{#trap-star title="A star needs two extra arrows" depth="quick"}
 The arrow **back** allows another round. The arrow **past** allows no round. Without the arrow past,
@@ -150,6 +184,8 @@ $(a+b)^*$ makes the same strings with $6 + 2 = 8$ states.
 
 ## Which machine fits?
 
+**Picture it:** four keys, one lock. You do not measure the keys. You try each one, and the wrong ones stop turning very soon.
+
 **Spot it:** one expression and four drawn machines, or one machine and four expressions.
 
 Do not turn the expression into a machine. **Run short strings and drop every machine that gives a
@@ -256,10 +292,19 @@ S. The strings $\varepsilon$, `ba` and `ab` drop the other three.
 
 ## Straight to the smallest DFA
 
+**Picture it:** you follow a recipe with a finger on the line. If somebody asks “what is still to do?”, you read from your finger to the end. Two cooks at different places with the same rest to do
+are at the same point.
+
 **Spot it:** “the minimum number of states of a DFA for this expression”.
 
 Skip the NFA. Ask after each symbol: **what may still come?** The answer is again an expression. Two
 prefixes with the same answer share one state, so the DFA is the smallest from the beginning.
+
+**By hand for $a(a+b)$:**
+
+- At the start still to come: $a(a+b)$. That is state 1.
+- After a: $a+b$. State 2. After b at the start: nothing can help. State 3, the dead one.
+- After a and one more symbol: $\varepsilon$, we may stop. State 4.
 
 :::regex{#fig-direct spec="toc-04-direct" depth="quick"}
 :::
@@ -393,6 +438,8 @@ Latest is a: you may stop. Latest is b: an a must still come.
 :::
 
 ## Now build one
+
+Write under every circle what may still come. If two circles have the same text, you have drawn one too many.
 
 Use the same question for each state: what may still come?
 

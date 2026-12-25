@@ -17,10 +17,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-A regular grammar is a finite machine written as rules. A variable is a state, a rule is an arrow. Once
-you see that, four kinds of GATE question become questions about a small machine.
+Two people write a message together, one symbol at a time. After each symbol the writer says who goes on. A note on the wall tells each of them what they may write and to whom they may pass the pen.
+That note is a grammar.
+
+:::why{#why-regular-grammars}
+- **The problem:** an automaton **checks** a string that is already there. Often you want rules that **make** the right strings, as the rules of a language make sentences.
+- **The obvious way:** list examples and hope that everyone sees the pattern.
+- **Where it hurts:** examples end, the language does not. And two readers may see two patterns.
+- **The idea:** write rules of the form “this name may be replaced by that”. If each rule writes a symbol and hands over to one other name, a name behaves exactly like a **state**, and a rule like an **arrow**.
+:::
+
+:::viz{#story-pen-viz spec="toc-04-story-pen" mode="animate"}
+:::
+
+:::terms{#terms-regular-grammars}
+- **Variable (non-terminal):** a name such as S or A that is still going to be replaced. Written with a capital letter.
+- **Terminal:** a real symbol of the string, such as a or 0. It stays.
+- **Rule (production) $S \to aA$:** S may be replaced by a, followed by A.
+- **Start variable:** the one you begin with, mostly S.
+- **$\mid$:** “or”. $S \to aA \mid b$ is two rules on one line.
+- **To derive, to generate:** to use rules until no variable is left.
+:::
+
+:::world{#world-regular-grammars}
+- **Language manuals:** the names and numbers of a programming language are often printed as such rules.
+- **Text generators:** a chain of “after this word one of those may follow” makes simple sentences.
+- **The next step:** if a rule may put symbols on both sides of a variable, it can match brackets. That is the grammar of chapter 6.
+:::
 
 ## Grammar to machine, and back
+
+**Picture it:** the pen goes from hand to hand. Who holds it now is the state. What they write is the symbol on the arrow.
 
 **Spot it:** transitions $\delta(A,a)=B$ on one side and rules $A \to aB$ on the other.
 
@@ -29,6 +56,14 @@ a from A to B. $A \to \varepsilon$ makes A accepting. $A \to a$ goes to one extr
 
 :::regex{#fig-machine spec="toc-04-grammar-machine" depth="quick"}
 :::
+
+**Make one string by hand** with $S \to 0S \mid 1A$ and $A \to 0A \mid \varepsilon$:
+
+- S writes 0 and keeps the pen: $0S$.
+- S writes 1 and passes it to A: $01A$.
+- A writes 0 and keeps it: $010A$. Then A stops: `010`.
+
+The machine with the states S and A runs through `010` in the same way: S, S, A, A, and A accepts.
 
 In a **left-linear** grammar, $A \to Ba$, the string grows at its right end behind the variable. The arrow
 runs from B to A, and the start variable is the state that accepts.
@@ -168,6 +203,8 @@ $\delta(B,a)$ is printed twice. Read the first one as $\delta(B,b)=B$. Then opti
 
 ## Which language does it make?
 
+**Picture it:** you know the pen rules, and you want to say what kind of message comes out. Ask each writer: “what do I know about the message when the pen reaches me?”
+
 **Spot it:** a few rules and four descriptions in words or set notation.
 
 Say what each variable **remembers**, as you do for a state. The variable at the end of the string is the
@@ -289,6 +326,8 @@ $(a+b)^*ab$
 
 ## How many states does its DFA need?
 
+**Picture it:** a runner on a round track. The runner starts, does some laps, and leaves by the exit. The length of the run is: way to the exit, plus some full laps.
+
 **Spot it:** a grammar with **one terminal** and “minimum number of states of the DFA”.
 
 With only a's, a string is only a length. Substitute the rules until one loop is left: how many a's does
@@ -407,6 +446,9 @@ $\max(4, 0+1) = 4$ states. The start is the accepting state.
 
 ## Is the language regular at all?
 
+**Picture it:** you put on layers in the cold, a shirt, a jumper, a coat, and take off just as many at home. Somebody has to remember how many there were. If no such debt grows, a
+finite memory is enough.
+
 **Spot it:** two grammars and “which of them generates a regular language?”
 
 Look at what stands **behind** the variable each time a rule calls itself. If symbols pile up there and
@@ -509,6 +551,8 @@ No. The b in the middle makes the two sides comparable.
 :::
 
 ## Now write one
+
+Give every variable a meaning before you write its rules.
 
 Use one line for each variable. Both right-linear and left-linear answers are accepted.
 

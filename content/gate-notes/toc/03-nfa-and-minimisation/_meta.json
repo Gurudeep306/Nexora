@@ -1,4 +1,5 @@
 {
   "title": "NFA and minimisation",
-  "summary": "Machines that guess, how to turn them into a DFA, how to combine two DFAs, and how to shrink one to its smallest size."
+  "summary": "Machines that guess, how to turn them into a DFA, how to combine two DFAs, and how to shrink one to its smallest size.",
+  "flow": true
 }

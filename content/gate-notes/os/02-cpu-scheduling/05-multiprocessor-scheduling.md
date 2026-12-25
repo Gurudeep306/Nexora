@@ -23,68 +23,72 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every scheduler in the earlier lessons of this chapter had one CPU to hand out. Real machines have many. A
-phone has eight cores, a laptop has eight to sixteen hardware threads, and a server can have two hundred.
-With more than one CPU the scheduler has new questions to answer. It still has to decide **which** process
-runs next, but now it must also decide **where**: on which CPU. And the answer to "where" turns out to
-matter as much as the answer to "which", because each CPU has its own caches, and a process that moves
-leaves its warm cache behind.
+Your phone probably has eight cores. So it can really run eight things at the same instant. With one CPU, the scheduler asked one question: **who** is next? Now there is a second one: **where**?
 
-This lesson is part of the complete course and goes beyond the GATE syllabus, which covers scheduling on a
-single CPU. GATE has asked about it only once (a 2007 matching question on gang scheduling, fair-share
-scheduling and rate-monotonic scheduling), but every operating system you will use is a multiprocessor
-operating system, and the ideas here (affinity, load balancing, hardware threads, fairness by virtual time)
-are what real schedulers spend most of their code on. We study how the work is organised (one shared queue
-or one queue per CPU), why a process should usually stay on the same CPU, how load is balanced by pushing
-and pulling processes, what hardware threads change, why parallel programs need their threads scheduled
-together, how Linux shares a CPU fairly using a virtual clock, and finally a clean piece of theory: how well
-the greedy rule "give the next job to the first free CPU" can do, and why sorting the jobs longest first
-makes it much better.
+It sounds harmless, but it changes a lot. Each core has its own small, fast memory, the cache. A process that moves to another core leaves everything it had close at hand behind, like a student who changes desks in the middle of an exam.
+
+:::why{#why-multiprocessor}
+- **The problem:** eight cores and many ready processes. Every core should be busy, and no process should be slowed down.
+- **The obvious way:** one common line. Any free core takes the next process, as in a bank.
+- **Where it hurts:** all cores fight over the one line, and a process lands on a different core each time, where nothing of its data is in the cache.
+- **The idea:** give each core its own line and let processes stay. Move one only when a core has nothing to do and another has too much.
+:::
+
+:::viz{#story-cores-viz spec="os-story-cores" mode="animate"}
+:::
+
+:::terms{#terms-multiprocessor}
+- **Core:** a complete CPU on the chip. A chip has several.
+- **Cache:** a small, fast memory next to a core, with copies of data used recently. It is "warm" when it holds what you need, and "cold" when it does not.
+- **Migration:** moving a process from one core to another.
+- **Load:** how much work is waiting at a core.
+- **Lock:** a rule that only one core at a time may change something shared.
+- **To spin:** to wait by checking again and again, without giving up the CPU.
+:::
+
+:::world{#world-multiprocessor}
+- **Phones:** many have a few fast cores and several slow, thrifty ones. The scheduler also chooses which kind suits a job.
+- **`taskset` on Linux:** ties a program to the cores you name.
+- **Task Manager and `htop`:** they show one graph or bar for each logical CPU, and you can watch the load being spread.
+- **Cloud servers:** containers get their share of the CPU through weights, as in the fair scheduler below.
+:::
+
+This lesson is part of the complete course and goes **beyond the GATE syllabus**. GATE asked about it once (2007, a matching question). But every operating system you will use works this way. The path:
+
+1. One shared line, or one line per core?
+2. Why a process should stay (**affinity**), and when it should move (**load balancing**).
+3. What the hardware adds: hardware threads and memory that is near or far.
+4. Threads that need each other (**gang scheduling**).
+5. Fairness: between users, and by a virtual clock, as in Linux.
+6. A clean piece of theory: how good is "give the next job to the first free CPU"?
 
 ## Where this fits
 
-This lesson builds on [scheduling basics](lesson:scheduling-basics): ready queues, the dispatcher, Gantt
-charts, waiting and turnaround time, and the criteria for judging a schedule. It uses FCFS and the idea
-of running short jobs first, which the SJF/SRTF lesson of this chapter develops for one CPU, and the idea of
-time slices from the round-robin lesson. The next lesson, on real-time scheduling, takes up
-rate-monotonic and earliest-deadline-first scheduling, which the PYQ below also mentions. Later chapters
-use the same ideas: spin locks and why spinning is wasteful (Chapter 3, synchronisation), and caches, the
-TLB and memory placement (Chapters 5 and 6, memory). The hardware side (caches, cache misses, multicore
-chips) is taught in [Computer Organisation](/courses/coa).
-
-:::table{#radar title="GATE radar: multiprocessor scheduling" depth="quick"}
-| What | Detail |
-|:--|:--|
-| Syllabus status | Beyond the GATE CSE syllabus (complete course only) |
-| PYQs mapped to this lesson | 1 (2007) |
-| Marks | 1 one-mark matching question |
-| Pattern | Match a scheduling policy to what it is for: gang → thread scheduling, fair share → guaranteed scheduling, rate monotonic → real time (2007) |
-| What examiners test | The purpose of each named policy, not its mechanics |
-| What interviews and university exams test | Shared vs per-CPU queues, affinity, push and pull migration, SMT, CFS and vruntime, list scheduling and LPT |
-:::
+- **You can already:** use ready queues, the dispatcher and Gantt charts, and you know FCFS, short jobs first and time slices.
+- **What is still missing:** what changes when there is more than one CPU.
+- **What comes next:** real-time scheduling, with rate-monotonic scheduling, which the past question below also mentions.
+- **Related:** spin locks (Chapter 3), the TLB and memory (Chapters 5 and 6), and caches in [Computer Organisation](/courses/coa).
 
 ## From one CPU to many
 
 :::intuition{#mp-intuition title="Many counters, one line or many lines?" depth="standard"}
-Think of a bank with several counters. One way to run it is a single line: whoever is at the front goes to
-the next free counter. Nobody waits while a counter is free, and nobody is stuck behind a slow customer
-when another counter is open. The other way is one line per counter, like a supermarket. Each line is
-simpler to manage and cashiers do not compete for the same line, but you can be stuck in a slow line while
-the next cashier has nobody. Now add one more detail: each cashier keeps notes about the customers they
-served before, and a returning customer is served faster by the same cashier. Suddenly the single line,
-which sends you to a random counter each time, looks less good. Multiprocessor scheduling is the art of
-balancing exactly these three forces: no idle CPU while work waits, no fighting over one shared queue, and
-keeping each process near the cache that already knows it.
+Think of a place with several counters.
+
+- **One line for all,** as in a bank: nobody waits while a counter is free, and nobody is stuck behind a slow customer.
+- **One line per counter,** as in a supermarket: simpler, and the cashiers do not get in each other's way. But you can be stuck while the next cashier has nobody.
+
+Now add one detail: each cashier **keeps notes** on their customers and serves them faster when they return. Suddenly the single line, which sends you to any counter, looks worse.
+
+Three wishes pull in different directions: no idle CPU, no fighting over one queue, and every process near the cache that knows it.
 :::
 
 First, two ways to organise the operating system itself on several CPUs.
 
 :::definition{#amp-smp term="Asymmetric and symmetric multiprocessing" depth="standard"}
-In **asymmetric multiprocessing (AMP)** one CPU, the **master**, runs the kernel: it makes all
-scheduling decisions, handles I/O and system calls, and hands user work to the other CPUs, which run only
-user code. In **symmetric multiprocessing (SMP)** every CPU runs the kernel and **schedules itself**: when a
-CPU needs work, it runs the scheduler code on its own and picks a process. Every mainstream operating system
-today (Linux, Windows, macOS, Android, iOS) is SMP.
+- **Asymmetric multiprocessing (AMP):** one CPU, the **master**, runs the kernel. It makes all scheduling decisions, handles I/O and system calls, and hands user work to the other CPUs.
+- **Symmetric multiprocessing (SMP):** every CPU runs the kernel and **schedules itself**. When a CPU needs work, it runs the scheduler code and picks a process.
+
+Linux, Windows, macOS, Android and iOS are all SMP.
 :::
 
 AMP is simple: only one CPU ever touches the kernel's data, so there are no races inside the kernel. Its
@@ -92,11 +96,12 @@ weakness is that the master becomes a bottleneck as CPUs are added, since every 
 through it.
 
 :::trap{#trap-asymmetric title="Two meanings of asymmetric" depth="quick"}
-Silberschatz (Section 5.5.5) also discusses **heterogeneous multiprocessing**: chips whose cores are not
-all alike, such as phone chips with a few fast, power-hungry "big" cores and several slow, efficient
-"little" ones. Some writers call such chips asymmetric too. That is a statement about the **hardware**. AMP
-in the sense above is about the **software**: who runs the kernel. A heterogeneous chip normally runs an
-SMP operating system that also decides which kind of core suits each task.
+Do not confuse this with **heterogeneous multiprocessing** (Silberschatz, Section 5.5.5): chips whose cores are not all alike, such as phone chips with a few fast "big" cores and several thrifty "little" ones. Some writers call these asymmetric too.
+
+- That is a statement about the **hardware**.
+- AMP is a statement about the **software**: who runs the kernel.
+
+A phone with big and little cores normally runs an SMP operating system.
 :::
 
 ::::example{#ex-amp-master level="easy" title="When does the master become the bottleneck?" depth="standard"}
@@ -137,10 +142,10 @@ describes unequal hardware, which is a different matter.
 An SMP scheduler still keeps ready processes in a ready queue. The question is how many queues there are.
 
 :::definition{#shared-queue term="Single shared ready queue" depth="standard"}
-With a **single shared ready queue** (OSTEP calls it single-queue multiprocessor scheduling), all ready
-processes of the system wait in one queue. Whenever any CPU becomes free, it runs the scheduler, which takes
-a process from this queue under the usual policy (FCFS, SJF, priority, round robin). Because several CPUs
-can reach for the queue at the same moment, it must be protected by a **lock**.
+With a **single shared ready queue** (single-queue multiprocessor scheduling in OSTEP), all ready processes wait in one queue.
+
+- Whenever a CPU becomes free, it runs the scheduler and takes a process under the usual policy.
+- Several CPUs may reach for the queue at the same moment, so it must be protected by a **lock**.
 :::
 
 The animation runs five processes on two CPUs sharing one FCFS queue. Watch how no CPU is ever idle while
@@ -149,10 +154,9 @@ a process waits.
 :::viz{#global-queue-viz spec="os-mp-global-queue" mode="animate" depth="standard"}
 :::
 
-To draw a Gantt chart for several CPUs we keep one row per CPU and add one tie rule to the rules of
-Lesson 1: **when several CPUs are free at the same moment, the lowest-numbered CPU chooses first**. A
-process is still waiting whenever it is in the ready queue, and $\text{WT} = \text{CT} - \text{AT} -
-\text{BT}$ still holds for each process, whatever CPU it ran on.
+To draw a Gantt chart for several CPUs, keep one row per CPU and add one tie rule: **when several CPUs are free at the same moment, the lowest-numbered one chooses first**.
+
+A process is waiting whenever it is in the ready queue. $\text{WT} = \text{CT} - \text{AT} - \text{BT}$ still holds for each process, whatever CPU it ran on.
 
 ::::example{#ex-global-fcfs level="easy" title="FCFS with one shared queue on two CPUs" depth="standard"}
 Processes P1 to P5 arrive at 0, 1, 2, 3, 5 with bursts 6, 4, 3, 5, 2. Two CPUs share one FCFS queue. Draw
@@ -202,10 +206,9 @@ P1 0, P2 0, P3 $6-2 = 4$, P4 $7-3 = 4$, P5 0. Average $= 8/5 = 1.6$.
 :::
 
 :::answer
-Average waiting 1.6 (better than FCFS's 1.8), but the last process ends at 12 instead of 11. On one CPU the
-finishing time does not depend on the order; on several CPUs it does, because the order decides how
-well the work is spread. Lowering average waiting and finishing everything early are now **different**
-goals. We return to this with list scheduling at the end of the lesson.
+Average waiting is 1.6 (better than 1.8 for FCFS), but the last process ends at 12 instead of 11.
+
+On one CPU the finishing time does not depend on the order. On several it does, because the order decides how well the work is spread. Low average waiting and finishing everything early are now **different** goals. We return to this at the end of the lesson.
 :::
 ::::
 
@@ -252,11 +255,13 @@ handful of CPUs and hopeless for a large server.
 :::
 
 :::definition{#per-cpu-queues term="Per-CPU ready queues" depth="standard"}
-With **per-CPU ready queues** (OSTEP: multi-queue multiprocessor scheduling) each CPU has its own ready
-queue and schedules only from it. A new process is placed in one CPU's queue, and a process that wakes up
-goes back to the queue of the CPU it ran on before. A CPU normally takes only its own lock, so CPUs do not
-contend, and processes naturally stay where their cache is warm. Linux, Windows and the BSDs all use
-per-CPU queues.
+With **per-CPU ready queues** (multi-queue multiprocessor scheduling in OSTEP), each CPU has its own ready queue and schedules only from it.
+
+- A new process is placed into one CPU's queue.
+- A process that wakes up normally goes back to the CPU it ran on before.
+- A CPU normally takes only its own lock, so CPUs do not get in each other's way, and caches stay warm.
+
+Linux, Windows and the BSDs all use per-CPU queues.
 :::
 
 Per-CPU queues fix all three problems of the shared queue, but create a new one: **load imbalance**. One
@@ -283,20 +288,19 @@ become unbalanced, so they need load balancing.
 ## Processor affinity: why a process should stay put
 
 :::intuition{#affinity-intuition title="A warm cache is worth waiting for, up to a point" depth="standard"}
-While a process runs on a CPU, that CPU's caches fill with the process's instructions and data. If the
-process stops for a moment and then runs again on the **same** CPU, much of that is still there, and it
-starts at full speed. If it runs on a **different** CPU, the new CPU's cache has none of it: every first
-access misses, and the process crawls until the cache has been refilled from memory. Moving is like a
-student who changes desks in the middle of an exam and has to carry all their papers across.
+While a process runs on a CPU, that CPU's caches fill with its instructions and data.
+
+- **It stops and runs again on the same CPU:** much of it is still there. It starts at full speed.
+- **It runs on a different CPU:** nothing is there. Every first access must go to main memory, and the process crawls until the cache is filled again.
+
+It is the student changing desks: the exam is the same, but all the papers must be carried across.
 :::
 
 :::definition{#affinity term="Processor affinity (soft and hard)" depth="standard"}
-**Processor affinity** is a process's preference for the CPU it is running on, because that CPU's caches
-hold its working data. With **soft affinity** the operating system tries to keep a process on the same CPU
-but may move it, for example to balance load. With **hard affinity** the process (or the administrator)
-restricts it to a set of CPUs, and the scheduler never runs it elsewhere. On Linux hard affinity is set
-with the `sched_setaffinity()` system call (or the `taskset` command); Windows and other systems have
-similar calls.
+**Processor affinity** is a process's preference for the CPU it is running on, because that CPU's caches hold its data.
+
+- **Soft affinity:** the OS tries to keep the process there, but may move it, for example to balance the load.
+- **Hard affinity:** the process or the administrator names a set of CPUs, and the scheduler never runs it elsewhere. On Linux this is `sched_setaffinity()` or the `taskset` command.
 :::
 
 Per-CPU queues give soft affinity almost for free: a process that wakes up goes back to its own CPU's
@@ -335,10 +339,9 @@ schedulers cannot know either number exactly; Linux, for example, treats a task 
 **cold cache**, not the switch itself. The common mistake is to charge a fixed switch cost, as on one CPU.
 
 :::trap{#trap-affinity-free title="Migration is not free just because switching is" depth="standard"}
-In the single-CPU lessons a context switch had a fixed cost and nothing else. On a multiprocessor the main
-cost of moving a process is **indirect**: the cold cache (and TLB) on the new CPU, paid as slower running
-for some time afterwards. Questions and textbooks that say "migration has a cost" mean this, even though
-the move itself is just relinking a PCB into another queue.
+With one CPU, a context switch had a fixed cost, and that was all. With several, the main cost of moving a process is **indirect**: the cold cache and TLB on the new CPU. It is paid as slower running for some time afterwards.
+
+This is what "migration has a cost" means. The move itself only links a PCB into another queue.
 :::
 
 :::note{#recap-affinity title="Recap" depth="quick"}
@@ -356,17 +359,16 @@ load balancing: the queue balances itself.
 :::
 
 :::definition{#push-pull term="Push migration and pull migration" depth="standard"}
-In **push migration** a balancer task runs periodically, compares the loads of the CPUs, and **pushes**
-processes from overloaded CPUs to less loaded ones. In **pull migration** a CPU that has run out of work
-**pulls** (steals) a waiting process from a busy CPU's queue. The two are not alternatives: Linux and
-FreeBSD use both, pulling whenever a CPU is about to go idle and pushing periodically to correct slower
-drift. Pull migration is also called **work stealing**.
+- **Push migration:** a balancer runs from time to time, compares the loads, and **pushes** processes from busy CPUs to less busy ones.
+- **Pull migration** (or **work stealing**): a CPU that has run out of work **pulls** a waiting process from a busy CPU's queue.
+
+You do not have to choose. Linux and FreeBSD use both: they pull when a CPU is about to go idle, and push now and then to correct slow drift.
 :::
 
-Our simulator uses these rules (stated so the examples can be checked): a CPU whose own queue is empty
-pulls the job at the **back** of the queue with the most waiting work (that job would wait longest, and its
-data is least likely to be in its home cache); the push balancer runs every few time units and, while two
-queues differ by two or more jobs, moves the back job of the longest queue to the shortest.
+Our simulator uses these rules, stated so that you can check the examples:
+
+- A CPU whose own queue is empty pulls the job at the **back** of the queue with the most waiting work. That job would wait longest, and its data is least likely to be in its home cache.
+- The push balancer runs every few time units. While two queues differ by two or more jobs, it moves the back job of the longest queue to the shortest.
 
 :::viz{#pull-viz spec="os-mp-pull-migration" mode="animate" depth="standard"}
 :::
@@ -434,10 +436,11 @@ better than 14 without balancing.
 :::
 
 :::trick{#trick-migration title="When is stealing worth it?" depth="standard"}
-Compare **wait at home** with **refill cost on the new CPU**: steal only if the wait is longer than the
-refill. Worked use: in the example above, D waits 12 units at home but the refill is 1, so stealing wins
-(2 < 12); B's situation is closer and the cold run shows it staying home. The mistake students make is
-counting the refill as waiting time — it is running time, so it never enters WT.
+Compare the **wait at home** with the **refill cost on the new CPU**. Steal only if the wait is longer.
+
+*Worked use:* in the example above, D would wait 12 units at home, and with stealing 2. The refill costs 1. So stealing wins.
+
+The usual mistake is to count the refill as waiting time. It is running time, so it never enters WT.
 :::
 
 ::::example{#ex-push level="medium" title="Push migration that counts jobs" depth="standard"}
@@ -482,37 +485,35 @@ A modern chip puts several **cores** on one die, and each core may run more than
 To see why, we need one fact about memory.
 
 :::intuition{#stall-intuition title="A core spends much of its time waiting for memory" depth="standard"}
-When a core needs data that is not in its cache, it has to fetch it from main memory, which takes on the
-order of a hundred nanoseconds: hundreds of clock cycles in which the core has nothing to do. This wait is a
-**memory stall**. A program with poor locality can spend half or more of its time stalled. Hardware threads
-are a way to fill those stalls with useful work from another thread, just as multiprogramming fills I/O
-waits with another process.
+When a core needs data that is not in its cache, it must fetch it from main memory. That takes roughly a hundred nanoseconds: hundreds of clock cycles with nothing to do. This is a **memory stall**, and some programs spend half their time in it.
+
+You know the trick already. Multiprogramming fills the waits for a *disk* with another process. Hardware threads fill the waits for *memory* with another thread.
 :::
 
 :::definition{#smt term="Hardware threads (chip multithreading, SMT, hyper-threading)" depth="standard"}
-A core with **hardware threads** keeps several sets of architectural state (registers, program counter)
-and can switch between them in hardware, in a cycle or a few. When one thread stalls on memory, the core
-runs another. To the operating system each hardware thread looks like a separate CPU, a **logical CPU**: a
-chip with 4 cores and 2 hardware threads per core appears as 8 CPUs. Intel calls this **hyper-threading**;
-the general term is **simultaneous multithreading (SMT)** or **chip multithreading**.
+A core with **hardware threads** keeps several sets of registers and program counters, and can switch between them in a cycle or a few.
+
+- When one thread waits for memory, the core runs another.
+- To the OS each hardware thread looks like a separate CPU, a **logical CPU**. A chip with 4 cores and 2 hardware threads per core appears as 8 CPUs.
+- Names: **simultaneous multithreading (SMT)**, **chip multithreading**, and Intel's **hyper-threading**.
 :::
 
-Silberschatz (Section 5.5.2) distinguishes two styles. **Coarse-grained** multithreading runs one thread
-until it hits a long stall, then switches; the switch has to flush the pipeline, so it costs some cycles.
-**Fine-grained** (interleaved) multithreading switches between threads at the granularity of single
-instructions, with hardware built so that switching costs almost nothing. True SMT goes further and issues
-instructions from several threads in the same cycle on a superscalar core.
+There are different styles (Silberschatz, Section 5.5.2):
+
+- **Coarse-grained:** run one thread until it hits a long stall, then switch. The pipeline must be flushed, so a switch costs some cycles.
+- **Fine-grained** (interleaved): switch at the level of single instructions, with hardware that makes this almost free.
+- **True SMT:** issue instructions from several threads in the *same* cycle, on a superscalar core.
 
 :::viz{#smt-viz spec="os-mp-smt" mode="animate" depth="standard"}
 :::
 
 :::derivation{#smt-util of="smt" depth="standard"}
-Let each thread compute $c$ cycles and then stall $s$ cycles, again and again, and let a switch to another
-thread cost $w$ cycles. One thread alone keeps the core busy $c$ out of every $c + s$ cycles. With $k$
-threads, two limits apply. Each thread can start a new compute phase at most once per $c + s + w$ cycles
-(compute, stall, and the switch back to it), so the $k$ threads together supply at most $kc$ cycles of work
-per $c + s + w$. And the core itself can do at most $c$ cycles of work per $c + w$, because every compute
-phase is preceded by a switch. So in the long run
+Let each thread compute $c$ cycles and then stall $s$ cycles, again and again. A switch to another thread costs $w$ cycles. One thread alone keeps the core busy $c$ out of every $c + s$ cycles. With $k$ threads there are two limits:
+
+- **The threads:** each can start a new compute phase at most once per $c + s + w$ cycles (compute, stall, switch back). Together they supply at most $kc$ cycles of work per $c + s + w$.
+- **The core:** a switch comes before every compute phase, so it does at most $c$ cycles of work per $c + w$.
+
+So in the long run
 
 $$U = \min\left(\frac{kc}{c + s + w},\ \frac{c}{c + w}\right),$$
 
@@ -558,12 +559,12 @@ switch cost from Lesson 1.
 ::::
 
 :::definition{#two-level term="Two levels of scheduling on a multithreaded core" depth="standard"}
-A multithreaded multicore system is scheduled at **two levels**. The operating system decides which
-software thread runs on each hardware thread (logical CPU), using everything in this chapter. The core
-decides, cycle by cycle, which of its hardware threads uses the pipeline (for example round robin among
-the threads that are not stalled). The two levels interact: an OS that knows the topology can place two
-busy threads on **different** cores rather than on two hardware threads of the same core, because hardware
-threads share their core's pipeline and caches.
+Such a system is scheduled at **two levels**:
+
+1. **The operating system** decides which software thread runs on each logical CPU, with everything from this chapter.
+2. **The core** decides, cycle by cycle, which of its hardware threads uses the pipeline.
+
+The two affect each other. An OS that knows the chip puts two busy threads on **different** cores, not on two hardware threads of one core, because those share a pipeline and caches.
 :::
 
 **Why it matters:** interviewers love "does hyper-threading double performance?" — the answer is no, because
@@ -571,10 +572,9 @@ the threads share the pipeline; only stalled cycles are filled. The mistake is t
 independent cores.
 
 :::trap{#trap-logical-cpu title="8 logical CPUs are not 8 cores" depth="quick"}
-Two hardware threads on one core share its execution units. If both threads compute without stalling,
-together they run only a little faster than one. A scheduler that treats all logical CPUs as equal can put
-two heavy threads on one core while another core idles. This is why Linux groups CPUs into "scheduling
-domains" (hardware threads of a core, cores of a chip, chips of a NUMA node) and balances level by level.
+Two hardware threads on one core share its execution units. If both compute without stalling, together they are only a little faster than one.
+
+A scheduler that treats all logical CPUs as equal may put two heavy threads on one core while another core idles. So Linux groups CPUs into "scheduling domains" (threads of a core, cores of a chip, chips of a node) and balances level by level.
 :::
 
 :::note{#recap-smt title="Recap" depth="quick"}
@@ -586,18 +586,16 @@ OS threads onto logical CPUs, and hardware threads onto the pipeline.
 ## NUMA: memory has a location too
 
 :::definition{#numa term="NUMA (non-uniform memory access)" depth="standard"}
-In a **NUMA** machine the CPUs and the memory are split into **nodes**. Each node has some CPUs and some
-memory; a CPU reaches its own node's memory quickly (**local** access) and other nodes' memory more slowly,
-across an interconnect (**remote** access). Large servers with several processor chips are NUMA machines.
-A **NUMA-aware** scheduler keeps each thread on the node that holds its memory, and the memory allocator
-gives a thread memory on the node where it runs (Linux's default is "first touch": a page is placed on the
-node of the CPU that first writes it).
+In a **NUMA** machine the CPUs and the memory are split into **nodes**. Large servers with several processor chips are built like this.
+
+- A CPU reaches its own node's memory quickly (**local** access), and another node's more slowly (**remote** access).
+- A **NUMA-aware** scheduler keeps each thread on the node that holds its memory.
+- The memory allocator helps: Linux by default places a page on the node of the CPU that first touches it ("first touch").
 :::
 
-So in a NUMA machine, migration has a second cost beyond the cold cache: after moving to another node, a
-thread's memory stays behind, and **every** access to it becomes remote until the pages are moved too.
-Load balancing and NUMA placement pull in opposite directions, and NUMA-aware schedulers balance inside a
-node first and move threads between nodes only for a large imbalance.
+So here a move has a second cost beyond the cold cache. The thread's memory stays behind, and **every** access that reaches memory is remote until the pages are moved too.
+
+Balancing the load and keeping memory near pull in opposite directions. So NUMA-aware schedulers balance inside a node first, and move threads between nodes only when the difference is large.
 
 :::viz{#numa-viz spec="os-mp-numa" mode="animate" depth="standard"}
 :::
@@ -633,10 +631,7 @@ balance within a node before balancing across nodes.
 
 ## Gang scheduling: parallel programs need their threads together
 
-So far every process was independent: when it runs, and next to what, does not matter to it. Parallel
-programs are different. Their threads cooperate: they wait for each other at barriers, exchange
-messages, and take locks that other threads of the same program hold. That changes what a good schedule
-looks like.
+So far every process was independent of its neighbours. The threads of a parallel program are not. They wait for each other, exchange messages, and take locks that a partner holds. Can a schedule that keeps every CPU busy still be a bad one? Yes, and here is why.
 
 :::intuition{#gang-intuition title="A phone call needs both people on the line" depth="standard"}
 Two threads that must exchange a result every millisecond are like two people working over a phone call.
@@ -644,28 +639,26 @@ If one is on the line and the other is not, the first just waits, holding the ph
 an hour of their own at different times achieves nothing. They need the **same** hour.
 :::
 
-A thread that waits for a partner often does not block; it **spins**: it loops, checking a lock or a flag,
-because on a multiprocessor the partner is expected to answer within microseconds and blocking would cost
-two context switches (Chapter 3 studies spin locks). Spinning is efficient only if the partner is
-**actually running**. If the partner has been descheduled, the spinner burns its whole time slice for
-nothing, and so does the partner later when the roles swap.
+You ring a friend with a quick question. If they pick up, it takes ten seconds. If they are away, you hold a ringing phone for nothing.
+
+- A thread that expects an answer within microseconds often does not block. It **spins**: it checks again and again, because blocking would cost two context switches.
+- That is sensible only if the partner is **running right now**.
+- If the partner is not, the spinner burns its whole time slice. Later the roles swap, and it happens again.
 
 :::definition{#gang-scheduling term="Gang scheduling (co-scheduling)" depth="standard"}
-**Gang scheduling** schedules the threads (or processes) of one parallel job as a unit, a **gang**: all of
-them run at the same time on different CPUs, and their time slices start and end together. When the slice
-ends, every thread of the gang is descheduled and another gang takes the CPUs. Ousterhout introduced the
-idea as **co-scheduling** (1982); Tanenbaum (Section 8.1.4) and Stallings (Section 10.1) describe it as a
-policy for **thread scheduling** on multiprocessors.
+**Gang scheduling** treats the threads of one parallel job as a unit, a **gang**. All of them run at the same time on different CPUs, and their time slices start and end together. Then another gang takes the CPUs.
+
+Ousterhout introduced the idea as **co-scheduling** (1982). Tanenbaum (Section 8.1.4) and Stallings (Section 10.1) describe it as a policy for **thread scheduling** on multiprocessors.
 :::
 
 :::viz{#gang-spin-viz spec="os-mp-gang-spin" mode="animate" depth="standard"}
 :::
 
 ::::example{#ex-gang-spin level="gate" title="Independent time slicing versus gangs" depth="standard"}
-Two CPUs. Jobs A and B have two threads each (A1, A2, B1, B2). A job makes one round of progress in a
-time slot only if both its threads run in that slot; a thread running without its partner spins for the
-whole slot. Compare four slots of (a) independent scheduling, where CPU 0 alternates A1, B1 and CPU 1
-alternates B2, A2, and (b) gang scheduling, where the slots alternate between the gangs A and B.
+Two CPUs. Jobs A and B have two threads each (A1, A2, B1, B2). A job makes one round of progress in a time slot only if both its threads run in that slot. A thread without its partner spins for the whole slot. Compare four slots of
+
+- (a) independent scheduling: CPU 0 alternates A1, B1 and CPU 1 alternates B2, A2;
+- (b) gang scheduling: the slots alternate between the gangs A and B.
 
 :::step{why="(a) List what runs in each slot."}
 Slots: (A1, B2), (B1, A2), (A1, B2), (B1, A2). No slot has both threads of the same job.
@@ -718,12 +711,12 @@ that happen to fit (here D could also have filled a hole in slot 2 or 3), or wit
 :::
 ::::
 
-Stallings (Section 10.1) places gang scheduling among four approaches to scheduling the threads of
-parallel programs: **load sharing** (a global queue of threads, any free CPU takes any thread; simple, but
-threads of one program rarely run together), **gang scheduling**, **dedicated processor assignment** (a
-program gets a set of CPUs for its whole run, one per thread, and nobody else uses them; no switching at
-all, at the cost of CPUs idling when its threads block) and **dynamic scheduling** (the program itself
-changes how many threads it uses as CPUs come and go).
+Stallings (Section 10.1) names four ways to schedule the threads of parallel programs:
+
+- **Load sharing:** one global queue, and any free CPU takes any thread. Simple, but threads of one program rarely run together.
+- **Gang scheduling:** all threads of a program at the same time.
+- **Dedicated processor assignment:** a program gets its own CPUs, one per thread, for its whole run. No switching, but a CPU idles when its thread blocks.
+- **Dynamic scheduling:** the program changes its number of threads as CPUs come and go.
 
 **Why it matters in GATE:** the 2007 matching question pairs gang scheduling with **thread scheduling** —
 the mistake is pairing it with real-time or with guaranteed shares; a gang says nothing about deadlines
@@ -747,12 +740,10 @@ All the policies so far are fair to **processes**: round robin gives each ready 
 the people who pay for a machine are users and groups, not processes.
 
 :::definition{#fair-share term="Fair-share scheduling" depth="standard"}
-**Fair-share scheduling** divides CPU time among **users** or **groups** (not processes) according to
-shares agreed in advance, and then divides each user's portion among that user's processes. A user who
-starts more processes does not get more CPU; each of their processes simply gets less. It is a form of
-**guaranteed scheduling**: the system promises each user a definite fraction of the CPU (Tanenbaum,
-Section 2.4.3, describes guaranteed scheduling as promising each of $n$ users $1/n$ of the CPU, and then
-keeping that promise by always running whoever is furthest below their promised share).
+**Fair-share scheduling** divides CPU time among **users** or **groups** by agreed shares, and then divides each user's part among their processes.
+
+- A user who starts more processes does not get more CPU. Each of the processes gets less.
+- It is a form of **guaranteed scheduling**: each user is promised a definite fraction. Tanenbaum (Section 2.4.3) describes promising each of $n$ users $1/n$ of the CPU, and always running whoever is furthest below the promise.
 :::
 
 ::::example{#ex-fair-share level="easy" title="Per-process fairness versus per-user fairness" depth="quick"}
@@ -799,27 +790,26 @@ The mistake is to think more processes means more CPU — under per-process fair
 it only splits the same share thinner.
 
 :::note{#rms-pointer title="A note on rate-monotonic scheduling" depth="quick"}
-The 2007 GATE question below also names **rate-monotonic scheduling**. It is not a multiprocessor policy:
-it is the classic **real-time** policy for periodic tasks, which gives each task a fixed priority by its
-period (the shorter the period, the higher the priority). The next lesson, on real-time scheduling, treats
-it in full, with its utilisation test. For matching questions it is enough to know that rate monotonic
-belongs with real-time scheduling, gang scheduling with thread scheduling and fair share with guaranteed
-shares.
+The 2007 GATE question also names **rate-monotonic scheduling**. That is a **real-time** policy: each periodic task gets a fixed priority, and a shorter period means a higher one. The next lesson treats it fully. For matching questions remember three pairs:
+
+- rate monotonic → real-time scheduling
+- gang → thread scheduling
+- fair share → guaranteed shares
 :::
 
 ## Fairness by virtual time: Linux's Completely Fair Scheduler
 
-Fair share says **what** fraction each party should get. How does a scheduler deliver an exact fraction,
-cheaply, with thousands of tasks? Linux's **Completely Fair Scheduler (CFS)**, used from kernel 2.6.23
-(2007) until 6.6 (2023), gives an elegant answer. (Since 6.6 Linux uses EEVDF, "earliest eligible virtual
-deadline first", which keeps the same virtual-runtime idea and adds a deadline to each task's slice; we
-study CFS because the books do and because the core idea is the same.)
+Fair share says **what** fraction each should get. How do you deliver it exactly and cheaply with thousands of tasks? Linux's **Completely Fair Scheduler (CFS)** found an elegant way. It was used from kernel 2.6.23 (2007) until 6.6 (2023).
+
+Since 6.6 Linux uses EEVDF ("earliest eligible virtual deadline first"). It keeps the idea of virtual runtime and adds a deadline to each task's slice. We study CFS because the books do, and because the core idea is the same.
 
 :::intuition{#cfs-intuition title="Give the CPU to whoever is furthest behind" depth="standard"}
-Imagine a perfect CPU that could run all $n$ ready tasks at once, each at $1/n$ of its speed. That is
-perfectly fair, and impossible. CFS imitates it: it keeps, for each task, a count of how much CPU time it
-has had, and always runs the task that has had the **least**. Whoever has fallen furthest behind the ideal
-catches up next, so no task ever drifts far from its fair share.
+Imagine a perfect CPU that runs all $n$ ready tasks at once, each at $1/n$ of its speed. That is perfectly fair, and impossible. CFS imitates it with a notebook:
+
+1. For each task, write down how much CPU time it has had.
+2. Always run the task that has had the **least**.
+
+Whoever has fallen furthest behind catches up next, so nobody drifts far from the fair share.
 :::
 
 :::definition{#vruntime term="Virtual runtime (vruntime) and weight" depth="standard"}
@@ -834,12 +824,11 @@ speed. CFS always runs the runnable task with the **smallest vruntime**.
 :::
 
 :::definition{#cfs-rbtree term="The red-black tree and min_vruntime" depth="standard"}
-CFS keeps the runnable tasks of each CPU in a **red-black tree** ordered by vruntime (a self-balancing
-binary search tree, taught in DSA). The next task to run is the **leftmost** node, which the kernel keeps
-cached, so picking is $O(1)$; inserting a task that becomes runnable is $O(\log n)$. The queue also tracks
-**min_vruntime**, the smallest vruntime among its tasks (never moving backwards). A task that is new, or
-wakes after a long sleep, is placed at about min_vruntime, not at 0: otherwise it would hold the CPU until
-its tiny vruntime caught up with everyone else's.
+CFS keeps the runnable tasks of each CPU in a **red-black tree** ordered by vruntime (a self-balancing search tree, taught in DSA).
+
+- The next task is the **leftmost** node. The kernel remembers it, so picking is $O(1)$. Inserting a task is $O(\log n)$.
+- The queue also tracks **min_vruntime**, the smallest vruntime among its tasks, which never moves backwards.
+- A new task, or one that wakes after a long sleep, is placed at about min_vruntime, not at 0. Otherwise it would hold the CPU until it had caught up with everybody.
 :::
 
 The animation runs our simplified model: a tick of 1 ms, weights in units of a nice-0 task, and the task
@@ -873,10 +862,10 @@ $\text{vruntime} = \text{CPU time}/\text{weight}$.
 ::::
 
 :::theorem{#cfs-proportional name="Equal virtual runtimes mean proportional shares" depth="standard"}
-If tasks $1, \dots, n$ with weights $w_1, \dots, w_n$ (relative to nice 0) all start with vruntime 0 and,
-after some time, all have the same vruntime $v$, then task $i$ has received $w_i v$ CPU time, and its
-share of the CPU time used so far is $w_i / \sum_j w_j$. More generally, if the vruntimes stay within
-$\delta$ of each other, each task's CPU time is within $w_i \delta$ of its exact proportional share.
+Let tasks $1, \dots, n$ with weights $w_1, \dots, w_n$ (relative to nice 0) all start with vruntime 0. Suppose that after some time all have the same vruntime $v$.
+
+- Then task $i$ has received $w_i v$ of CPU time, and its share so far is $w_i / \sum_j w_j$.
+- More generally, if every vruntime is within $\delta$ of $v$, each task's CPU time is within $w_i \delta$ of $w_i v$.
 :::
 
 :::proof{#cfs-proportional-proof of="cfs-proportional" depth="standard"}
@@ -901,19 +890,17 @@ $10 \times 1024/335 \approx 30.57$ ms.
 :::
 
 :::answer
-About 75.3 % and 24.7 %; T5's vruntime grows by about 30.57 ms for 10 ms of real running, so it has to
-wait about three times as long as T0 before it is "behind" again. Neighbouring nice levels differ by a
-factor of about 1.25 in weight (nice 0 against nice 1 is 1024 against 820, about 55.5 % against 44.5 %),
-which is the "about 10 % of CPU per nice level" rule of thumb.
+About 75.3 % and 24.7 %. T5's vruntime grows by about 30.57 ms for 10 ms of real running, so it must wait about three times as long as T0 before it is "behind" again.
+
+Neighbouring nice levels differ by a factor of about 1.25 in weight. Nice 0 against nice 1 is 1024 against 820, about 55.5 % against 44.5 %. That is the rule of thumb "about 10 % of CPU per nice level".
 :::
 ::::
 
 ::::example{#ex-cfs-slice level="medium" title="How long does each task run?" depth="standard"}
-CFS does not literally switch every tick. It aims to run every runnable task once within a **target
-latency** period, giving each task a slice in proportion to its weight. Take a target latency of 12 ms (our
-number; the kernel's default is a few milliseconds and grows with the number of CPUs) and three tasks with
-weights 1024, 1024 and 2048. Find each slice. What happens with 40 equal tasks if the minimum slice
-(minimum granularity) is 0.75 ms?
+CFS does not switch at every tick. It aims to run every runnable task once within a **target latency**, giving each a slice in proportion to its weight.
+
+- Take a target latency of 12 ms (our number; the kernel's own is a few milliseconds and grows with the number of CPUs) and three tasks with weights 1024, 1024 and 2048. Find each slice.
+- What happens with 40 equal tasks if the smallest allowed slice (minimum granularity) is 0.75 ms?
 
 :::step{why="Slice = target latency × w / Σw."}
 Σw = 4096: slices $12 \times 1024/4096 = 3$, 3 and $12 \times 2048/4096 = 6$ ms.
@@ -930,10 +917,9 @@ context switches.
 :::
 ::::
 
-On a multiprocessor CFS keeps one red-black tree **per CPU** (per-CPU queues, as in the earlier section),
-and fairness across CPUs comes from load balancing, which measures each CPU's load as the sum of the
-weights of its tasks. Groups of tasks (control groups) are scheduled as entities with their own weights,
-which is how CFS provides fair-share scheduling between users or containers.
+On several CPUs, CFS keeps one red-black tree **per CPU**. Fairness across CPUs comes from load balancing, which measures a CPU's load by the weights of its tasks.
+
+Groups of tasks can also be scheduled as one unit with its own weight. That is how CFS gives fair shares to users or containers.
 
 :::viz{#cfs-nice-viz spec="os-mp-cfs-nice" mode="animate" depth="standard"}
 :::
@@ -945,11 +931,12 @@ the heavy task). The mistake is to start simulating tick by tick; equal vruntime
 :::
 
 :::trap{#trap-vruntime-zero title="A new task does not start at vruntime 0" depth="standard"}
-If a task that has just arrived started with vruntime 0 while the others had run for hours, it would be
-"behind" by hours and would keep the CPU until it caught up: a long freeze for everyone else. CFS places
-new and long-sleeping tasks near **min_vruntime**. In our trace, D arrives at time 8 when the others are at
-2, so D starts at 2 and shares the CPU at once. Questions that ask "which task runs next after a new task
-arrives" are testing this rule.
+Suppose a new task started with vruntime 0 while the others had run for hours. It would be "behind" by hours, and it would keep the CPU until it caught up. Everybody else would freeze.
+
+- So CFS places new and long-sleeping tasks near **min_vruntime**.
+- In our trace, D arrives at time 8 when the others are at 2. So D starts at 2 and shares the CPU at once.
+
+"Which task runs next after a new one arrives?" is a question about this rule.
 :::
 
 :::note{#recap-cfs title="Recap" depth="quick"}
@@ -965,11 +952,9 @@ Think of packing boxes of known sizes into m identical vans: every box goes in w
 its last box is loaded, and you want the last van to leave as early as possible. That is exactly the
 makespan problem — boxes are jobs, vans are CPUs.
 
-The last part of the lesson is a clean model that the operating-systems books mention briefly and the
-theory of scheduling studies in depth. We have $m$ identical CPUs and $n$ independent jobs, all present at
-time 0, with known lengths $p_1, \dots, p_n$. No job is split or moved once started. Goal: make the
-**makespan**, the time at which the last job finishes, as small as possible. (This is exactly a batch of
-jobs on a shared queue, as in the first section.)
+One more question about "where", this time with a clean answer. We have $m$ identical CPUs and $n$ independent jobs, all present at time 0, with known lengths $p_1, \dots, p_n$. No job is split or moved once it has started.
+
+Goal: make the **makespan**, the time when the last job finishes, as small as possible.
 
 :::definition{#list-scheduling term="List scheduling and LPT" depth="standard"}
 **List scheduling** takes the jobs in some fixed order (the list) and gives each job, in turn, to the CPU
@@ -1209,14 +1194,27 @@ A modern general-purpose kernel combines every idea in this lesson.
 :::
 
 :::trap{#trap-more-cpus title="More CPUs do not divide every time by m" depth="quick"}
-Doubling the CPUs halves the makespan only if the work splits evenly. A single long job sets a floor
-($\max p$), migration and remote memory add costs, and a shared queue's lock can make things slower.
-Graham also showed that list scheduling has **anomalies**: with dependencies between jobs, adding a CPU
-or shortening a job can make the makespan **longer**. Never assume a multiprocessor result by dividing a
-single-CPU one by $m$.
+Doubling the CPUs halves the makespan only if the work splits evenly.
+
+- A single long job sets a floor ($\max p$).
+- Migration and remote memory add costs, and a shared queue's lock can slow everything down.
+- Graham also found **anomalies**: when jobs depend on each other, adding a CPU or shortening a job can make the makespan **longer**.
+
+Never get a multiprocessor result by dividing a single-CPU one by $m$.
 :::
 
 ## GATE question on this lesson
+
+:::table{#radar title="GATE radar: multiprocessor scheduling" depth="quick"}
+| What | Detail |
+|:--|:--|
+| Syllabus status | Beyond the GATE CSE syllabus (complete course only) |
+| PYQs mapped to this lesson | 1 (2007) |
+| Marks | 1 one-mark matching question |
+| Pattern | Match a scheduling policy to what it is for: gang → thread scheduling, fair share → guaranteed scheduling, rate monotonic → real time (2007) |
+| What examiners test | The purpose of each named policy, not its mechanics |
+| What interviews and university exams test | Shared vs per-CPU queues, affinity, push and pull migration, SMT, CFS and vruntime, list scheduling and LPT |
+:::
 
 This PYQ (GATE CSE 2007, 1 mark) tests the **purpose** of three named policies — revise the gang-scheduling
 section, the fair-share definition and the note on rate-monotonic, and watch the walkthrough below before

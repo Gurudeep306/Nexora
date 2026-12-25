@@ -15,6 +15,47 @@ export const buildFromTraversals: Page = {
       md: `A friend reads a tree to you over the phone twice: once in preorder, once in inorder. Can you draw it? Yes, if the values are distinct. Preorder's **first** value is the root. Find it in the inorder list: everything to its left is the left subtree.`,
     },
     {
+      t: 'why',
+      problem: 'You have a tree on paper and want to send it as a plain list of numbers. A friend must rebuild exactly the same tree.',
+      first: 'Send its preorder: 1 2.',
+      hurts: 'Is the 2 on the left or on the right of the 1? Both trees have the preorder 1 2. One list is **not enough**.',
+      idea: 'Send inorder as well. Preorder tells you **who the root is**. Inorder tells you **who stands left and right** of it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Preorder', md: 'Root, then left part, then right part. So the root comes first.' },
+        { term: 'Inorder', md: 'Left part, then root, then right part. So the root separates the two.' },
+        { term: 'Distinct', md: 'No value appears twice. Otherwise the root’s place in inorder is unclear.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-phone',
+      caption: 'The first list is the same for both trees. The second one tells them apart.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does preorder tell me for sure?', md: 'The first value is the root. After that comes the left side, then the right side, but not where one ends.' },
+        { ask: 'What is missing?', md: 'Who belongs to the left side. Inorder says it: everybody before the root.' },
+        { ask: 'Now I know both groups. What next?', md: 'Each group is again a preorder and an inorder of a smaller tree. The same question.' },
+        { ask: 'What was slow?', md: 'Searching the root in the inorder list each time. A hash map value → position answers at once.' },
+        { ask: 'So what is the method?', md: 'Take the next root from preorder, split at its place in inorder, **recurse on both parts**. O(n).' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Preorder 3 9 20 15 7, inorder 9 3 15 20 7',
+      items: [
+        { title: 'The root', md: 'The first in preorder: 3.' },
+        { title: 'Split', md: 'In inorder, 9 is left of 3, and 15 20 7 are right of it.' },
+        { title: 'The left side', md: 'Only 9. Done.' },
+        { title: 'The right side', md: 'The next in preorder is 20, so it is the root there. In inorder, 15 is left of it and 7 is right.' },
+        { title: 'The finished tree', md: '3 has children 9 and 20. 20 has children 15 and 7.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bt-build-pre-in',
       caption: 'The orange box is the inorder range of the current call. Preorder is read left to right, one value per node, and never goes back.',
@@ -97,6 +138,42 @@ struct Node* build(int* pre, int lo, int hi) {
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three values',
+          ask: 'Preorder 2 1 3, inorder 1 2 3. What is the tree?',
+          work: ['The root is 2.', 'Before 2: 1. After 2: 3.'],
+          answer: '2 with children 1 and 3',
+        },
+        {
+          title: 'A chain',
+          ask: 'Preorder 1 2 3, inorder 3 2 1. What is the tree?',
+          work: ['Root 1, everything before it: all on the left.', 'Root 2, again 3 on its left.'],
+          answer: '1, left 2, left 3',
+        },
+        {
+          title: 'From the back',
+          ask: 'Postorder 9 15 7 20 3. Which value is the root, and why?',
+          work: ['Postorder writes the node after both sides.'],
+          answer: '3, the last one',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Reading code', md: 'A parser gets one flat line of text and rebuilds the tree of its meaning.' },
+        { place: 'Puzzles and exams', md: 'A frequent question in interviews and in GATE.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'The slow and the fast way',
+      md: 'Searching the root in inorder every time costs O(n) per node. Note all positions in a hash map once, and each split is O(1).',
+    },
     { t: 'check', ids: ['bt-q-build-post', 'bt-q-build-which-pairs', 'bt-q-build-dup', 'bt-q-build-cost'] },
     {
       t: 'deeper',
@@ -128,6 +205,48 @@ export const serialise: Page = {
     {
       t: 'md',
       md: `You need to save a tree to a file and load it tomorrow, or send it to another computer. A preorder list alone is not enough: \`1 2\` could be 2 on the left or on the right. Write a **#** for every missing child and the string describes exactly one tree.`,
+    },
+    {
+      t: 'why',
+      problem: 'A quiz app keeps a tree in memory. When it closes, memory is lost. The tree must go into a file and come back tomorrow.',
+      first: 'Write the values in preorder. That is a list, and files like lists.',
+      hurts: 'The shape is gone: `1 2` fits two different trees. And the addresses in the links mean nothing after a restart.',
+      idea: 'Write down **the empty places too**. With a mark for every missing child, the text fits exactly one tree.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Serialise', md: 'Turn a structure in memory into text or bytes.' },
+        { term: 'Deserialise', md: 'Build the structure again from that text.' },
+        { term: 'Marker', md: 'A sign such as # that says "no child here".' },
+        { term: 'Token', md: 'One piece of the text: a value or a marker.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-flat',
+      caption: 'Look at the # signs: each one closes a side, so reading back leaves no choice.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can a file hold?', md: 'A line of text. A tree has a shape, and links are only addresses in memory.' },
+        { ask: 'Which order is easy to read back?', md: 'Preorder: the first item is the root, so the reader can begin at once.' },
+        { ask: 'Where does the reader get stuck?', md: 'After a value: does its left side begin, or is there none? The text does not say.' },
+        { ask: 'What must I add?', md: 'A sign for "nothing here". Then each value is followed by exactly two sides.' },
+        { ask: 'So what is the method?', md: 'Write preorder **with marks for empty places**, and read it with the same recursion: **serialise and deserialise**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Save the tree: 1 on top, 2 on its right, nothing on its left',
+      items: [
+        { title: 'Write the root', md: '1' },
+        { title: 'Its left side is empty', md: '1 #' },
+        { title: 'Its right child', md: '1 # 2' },
+        { title: 'The 2 has no children', md: '1 # 2 # #' },
+        { title: 'Read it back', md: 'Take 1. Next is #, so the left is empty. Next is 2, on the right. Its two # close it. The same tree, with no doubt.' },
+      ],
     },
     {
       t: 'viz',
@@ -219,6 +338,37 @@ struct Node* des(void) {          /* reads tokens from stdin */
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Write it',
+          ask: '4 with a left child 2, nothing else. What is the text?',
+          work: ['4, then its left side: 2 # #.', 'Then its right side: #.'],
+          answer: '4 2 # # #',
+        },
+        {
+          title: 'Read it',
+          ask: '7 # 9 # #. What is the tree?',
+          work: ['7 is the root. Its left is empty.', 'Its right is 9, with two empty sides.'],
+          answer: '7 with a right child 9',
+        },
+        {
+          title: 'How long is it?',
+          ask: 'A tree has 5 nodes. How many # signs?',
+          work: ['5 nodes have 10 sides.', '4 of them hold a child.'],
+          answer: '6, always one more than nodes',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Sending data', md: 'JSON is a tree written as text, so that another computer can rebuild it.' },
+        { place: 'Saved games', md: 'The state in memory is serialised to a file.' },
+        { place: 'Comparing', md: 'Two trees are equal exactly when their texts are equal.' },
+      ],
+    },
     { t: 'check', ids: ['bt-q-ser-write', 'bt-q-ser-markers', 'bt-q-ser-ambiguous', 'bt-q-ser-dup'] },
     {
       t: 'deeper',
@@ -248,6 +398,47 @@ export const morris: Page = {
     {
       t: 'md',
       md: `Inorder needs to come back to a node after finishing its left subtree. Recursion remembers the way back on a stack. Morris leaves a **trail**: before going left, it ties a temporary string from the last node of the left subtree back to the current node.`,
+    },
+    {
+      t: 'why',
+      problem: 'A tiny device must print a tree in sorted order, but it has almost no free memory.',
+      first: 'Use recursion or your own stack to remember the way back.',
+      hurts: 'In a tree that is one long chain, the stack holds all n nodes: as much memory as the tree’s own links.',
+      idea: 'More than half of the links in a tree are **empty**. Borrow an empty one, tie a thread to the place you must return to, and untie it afterwards.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Inorder predecessor', md: 'The node printed just before this one: from the left child, go right as far as you can.' },
+        { term: 'Thread', md: 'A borrowed link that leads back up.' },
+        { term: 'O(1) memory', md: 'Only a few variables, however big the tree is.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'bt-scene-thread',
+      caption: 'The thread leads back up. It is untied as soon as it was used.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the stack for?', md: 'Only for one question: "where do I go back to when the left side is finished?"' },
+        { ask: 'Which node am I on at that moment?', md: 'On the last node of the left side: the one farthest right there.' },
+        { ask: 'What does that node have to spare?', md: 'Its right link is empty. It could hold the way back.' },
+        { ask: 'How do I notice that I am coming back?', md: 'I look for the last node of the left side again, and find a thread that points to me. Then the left side is done.' },
+        { ask: 'So what is the method?', md: 'Tie the thread, go left; when you find it again, untie it, print, go right: **Morris traversal**, with O(1) extra memory.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The tree 2, with children 1 and 3',
+      items: [
+        { title: 'Stand on 2', md: 'It has a left side. The last node printed there is 1, whose right link is empty.' },
+        { title: 'Tie', md: 'Let 1.right point to 2. Go left to 1.' },
+        { title: 'Stand on 1', md: 'No left side. Print 1. Go right: the thread takes us back to 2.' },
+        { title: 'Stand on 2 again', md: 'The thread is there, so the left side is done. Untie it, print 2, go right.' },
+        { title: 'Stand on 3', md: 'Print 3. Output: 1 2 3, and the tree is as it was.' },
+      ],
     },
     {
       t: 'viz',
@@ -323,6 +514,36 @@ export const morris: Page = {
     return k;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Who gets the thread?',
+          ask: '5 has a left child 2, and 2 has a right child 4. Which node gets the thread to 5?',
+          work: ['Go left to 2, then right as far as possible: 4.'],
+          answer: '4',
+        },
+        {
+          title: 'How often is a link walked?',
+          ask: 'Looking for the last node twice per node sounds slow. Why is it still O(n)?',
+          work: ['Each search walks along right links of one left side.', 'A link belongs to only one such search, walked twice.'],
+          answer: 'at most about 2 extra walks per link',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Threaded trees', md: 'The idea of using empty links for the way back is as old as 1960.' },
+        { place: 'Interviews', md: 'It is the usual follow-up: "Now do it without a stack."' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'When not to use it',
+      md: 'It changes the tree while it walks. If another part of the program reads the tree at the same time, use a stack.',
     },
     { t: 'check', ids: ['bt-q-morris-first', 'bt-q-morris-preorder', 'bt-q-morris-when'] },
     {

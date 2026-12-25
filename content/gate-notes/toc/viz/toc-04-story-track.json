@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "title": "Machines that plug together",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 236,
+  "below": 560
+ },
+ "intro": "Every piece of toy track has one plug in front and one behind. Build a track that makes the train read ab any number of times.",
+ "elements": [
+  {
+   "id": "tr",
+   "type": "icon",
+   "icon": "train",
+   "label": "Train",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 229,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "in",
+   "size": 15,
+   "narrow": {
+    "x": 79,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 276,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "a",
+   "size": 15,
+   "narrow": {
+    "x": 126,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "b",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 370,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "out",
+   "size": 15,
+   "narrow": {
+    "x": 220,
+    "y": 116
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 202,
+   "narrow": {
+    "x": 170,
+    "y": 184
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 238,
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One piece for a, one for b. Each has one way in and one way out, and nothing else matters from outside.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two small pieces"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Plug the end of a to the start of b. The two pieces are now one longer piece, again with one way in and one way out.",
+   "patches": [
+    {
+     "id": "tr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "reads ab"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "then: ab"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Lay a track from the end back to the start. The train may go round once more.",
+   "patches": [
+    {
+     "id": "line",
+     "set": {
+      "text": "reads ab, abab, ababab"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "again: a track back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And a track past the whole piece. Now the train may skip it and read nothing.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "reads ε too"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "or not at all: a track past"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The result is one piece with one way in and one way out. So it can be plugged into the next, bigger track. No cleverness was needed.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "ε, ab, abab, …"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The machine for (ab)*"
+     }
+    }
+   ]
+  }
+ ]
+}

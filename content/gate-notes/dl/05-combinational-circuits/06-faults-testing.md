@@ -18,24 +18,49 @@ sources:
 updated: "2026-10-19"
 ---
 
-A circuit that has been designed correctly can still be built wrongly. A wire can be broken, a
-transistor can be shorted, a gate output can be welded to the supply rail. When a chip comes off the
-production line, nobody can open it and look; all a tester can do is apply input patterns and watch the
-outputs. This lesson asks the testing questions GATE asks: what does a broken wire do to the logic,
-how many different breakages are possible, which input pattern exposes a given breakage, and why some
-breakages can never be seen at all. The answers rest on one simple model, the **stuck-at fault**, and
-one simple idea: a fault is visible only if an input **excites** it and the circuit **carries** the
-damage to the output.
+A fire alarm has been quiet for a whole year. Is that good news? Perhaps there was no fire. Or perhaps the
+wire from the smoke sensor broke in January. **From outside, both look the same.** An inspector comes,
+presses the test button, hears the bell and goes home happy, and the broken wire is still broken.
+
+A chip has the same trouble, with millions of wires and nobody who can look inside.
+
+:::why{#why-testing title="Why testing needs a plan" depth="quick"}
+- **The problem:** A chip leaves the factory. You can only put values on its inputs and watch its outputs.
+- **The obvious way:** Try every input pattern and compare it with the right answer.
+- **Where it hurts:** With 64 inputs that is $2^{64}$ patterns. At a billion a second it takes more than 500 years.
+- **The idea:** Think of one broken wire at a time. Choose an input that **tries to change** that wire, and that **lets the difference reach** the output. A few well-chosen patterns then find almost every fault.
+:::
+
+:::viz{#world-alarm spec="world-silent-fire-alarm" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-testing depth="quick"}
+- **Stuck-at-0, stuck-at-1:** a wire that always shows 0, or always 1, whatever is put on it.
+- **Test vector:** one input pattern, together with the output that a good circuit gives.
+- **Activation:** trying to put the opposite value on the broken wire.
+- **Propagation:** keeping the other inputs out of the way, so that the difference reaches the output.
+- **Undetectable fault:** a fault that no input can show. It means that the wire was not needed.
+:::
+
+By the end of this lesson you can:
+
+- count all possible stuck-at faults of a circuit, single and multiple;
+- find a test for a given wire, and prove when none exists;
+- choose a small set of tests that covers every fault.
 
 ## Where this fits
 
-[Chapter 2, Lesson 6](lesson:gate-circuit-analysis) taught you to evaluate a circuit line by line for a
-given input. Testing is the same evaluation done twice, once for the good circuit and once for a
-broken copy, and compared. The rules for getting a signal through a gate use the **controlling values**
-of [Chapter 2, Lesson 1](lesson:logic-gates). You have already met a stuck output once: in
-[Chapter 3, Lesson 1](lesson:kmaps), GATE 1997 asked on how many rows an output stuck at 0 is wrong. And
-the redundant consensus term that [Chapter 3, Lesson 4](lesson:two-level-implementation) added to cure a
-hazard comes back here as the classic line whose fault no test can find.
+[Chapter 2, Lesson 6](lesson:gate-circuit-analysis) taught you to evaluate a circuit line by line
+for a given input. Testing is the same evaluation done twice, once for the good circuit and once
+for a broken copy, and compared.
+
+The rules for getting a signal through a gate use the **controlling values** of
+[Chapter 2, Lesson 1](lesson:logic-gates). You have already met a stuck output once: in
+[Chapter 3, Lesson 1](lesson:kmaps), GATE 1997 asked on how many rows an output stuck at 0 is
+wrong.
+
+And the redundant consensus term that [Chapter 3, Lesson 4](lesson:two-level-implementation)
+added to cure a hazard comes back here as the classic line whose fault no test can find.
 
 :::table{#radar title="GATE radar: stuck-at faults and test inputs" depth="quick"}
 | What | Detail |
@@ -51,12 +76,15 @@ hazard comes back here as the classic line whose fault no test can find.
 ## The stuck-at fault model
 
 :::intuition{#fault-intuition title="A stuck switch" depth="standard"}
-Imagine a light switch on the wall that is jammed in the ON position. You walk past it every day with
-the lamp on and notice nothing, because the lamp is on exactly when you want it on. You discover the
-fault only on the evening you try to switch the lamp **off** and it refuses. Two things had to happen:
-you had to try to set the switch to the value it is stuck away from, and you had to be looking at a lamp
-that actually depends on that switch. If the lamp were also wired through a second switch that happened
-to be open, you would see darkness either way and learn nothing.
+Imagine a light switch on the wall that is jammed in the ON position. You walk past it every day
+with the lamp on and notice nothing, because the lamp is on exactly when you want it on.
+
+You discover the fault only on the evening you try to switch the lamp **off** and it refuses. Two
+things had to happen: you had to try to set the switch to the value it is stuck away from, and
+you had to be looking at a lamp that actually depends on that switch.
+
+If the lamp were also wired through a second switch that happened to be open, you would see
+darkness either way and learn nothing.
 
 That is the whole of testing in one picture. A stuck line shows itself only when the input tries to
 drive it to the other value (we call this **activation**), and only if the rest of the circuit lets that
@@ -82,18 +110,21 @@ behave, at the level of 0s and 1s, like some line stuck at a constant, so one mo
 defects. (Which value a given short or open produces depends on the technology; the model does not care.)
 :::
 
-Two remarks before we count. First, a fan-out stem and its branches are **different lines**: if input $A$
-feeds two gates, a break in the branch to the first gate leaves the second gate reading the true $A$,
-which is a different fault from a break before the split. Second, the faulty circuit is still a
-combinational circuit; it simply computes a different function, and testing is about finding an input on
-which the two functions differ.
+Two remarks before we count. First, a fan-out stem and its branches are **different lines**: if
+input $A$ feeds two gates, a break in the branch to the first gate leaves the second gate reading
+the true $A$, which is a different fault from a break before the split.
+
+Second, the faulty circuit is still a combinational circuit; it simply computes a different
+function, and testing is about finding an input on which the two functions differ.
 
 :::intuition{#fault-count-intuition title="Every line is a dial with three settings" depth="standard"}
-Picture each line of the circuit as a dial with three positions: **working**, **stuck at 0**, **stuck at
-1**. The good circuit is the one setting with every dial on "working". Any other setting of the dials
-is some fault. A single fault turns exactly one dial away from "working"; a multiple fault turns any
-number of them. Counting faults is then just counting dial settings, and the one trap is to forget
-that "working" is a position too.
+Picture each line of the circuit as a dial with three positions: **working**, **stuck at 0**,
+**stuck at 1**. The good circuit is the one setting with every dial on "working". Any other
+setting of the dials is some fault.
+
+A single fault turns exactly one dial away from "working"; a multiple fault turns any number of
+them. Counting faults is then just counting dial settings, and the one trap is to forget that
+"working" is a position too.
 :::
 
 :::definition{#fault-count term="Counting faults" depth="standard"}
@@ -248,33 +279,47 @@ Count lines carefully (stems and branches separately). Single faults: $2N$. Mult
 per line, minus the good circuit: $3^N - 1$; exactly $k$ faulty lines: $\binom{N}{k} 2^k$.
 :::
 
+:::world{#world-testing depth="quick"}
+- **Chip factories:** every chip is run through a long list of such patterns on a test machine before it is sold. Programs work out the list from the circuit drawing.
+- **Your computer at power-on:** it writes and reads patterns in memory. A cell that always answers 0 shows up when a 1 was written.
+- **Testing software:** it is the same two steps. A test must **reach** the faulty line, and the wrong value must **show** in a result that you check.
+- **What the model leaves out:** real faults can also be slow gates, or two wires touching. Stuck-at tests happen to catch many of those as well, but not all.
+:::
+
 ## Detecting a fault: activation and propagation
 
 :::intuition{#detect-intuition title="Two runs side by side" depth="standard"}
-Put the good circuit and the faulty circuit next to each other and feed both the same input. If their
-outputs agree, that input tells you nothing about the fault. If they disagree, the tester sees a wrong
-output and the chip is rejected. So "finding a test" means finding an input on which the two circuits
-disagree. Thinking about it line by line, two things must happen. The stuck line must be asked to carry
-the value it cannot carry, otherwise both circuits have the same value there and stay identical. And the
-difference created on that line must travel to the output without being swallowed by a gate whose other
-input already decides the answer.
+Put the good circuit and the faulty circuit next to each other and feed both the same input. If
+their outputs agree, that input tells you nothing about the fault.
+
+If they disagree, the tester sees a wrong output and the chip is rejected. So "finding a test"
+means finding an input on which the two circuits disagree. Thinking about it line by line, two
+things must happen.
+
+The stuck line must be asked to carry the value it cannot carry, otherwise both circuits have the
+same value there and stay identical. And the difference created on that line must travel to the
+output without being swallowed by a gate whose other input already decides the answer.
 :::
 
 :::definition{#test-vector term="Test vector" depth="standard"}
-An input vector $t$ **detects** (is a **test** for) a fault $\alpha$ if the good circuit and the circuit with
-$\alpha$ give different outputs on $t$: $f(t) \ne f_\alpha(t)$. A fault is **detectable** if some input
-detects it, and **undetectable** otherwise. A **test set** for a list of faults is a set of inputs that
-contains a test for every detectable fault in the list.
+An input vector $t$ **detects** (is a **test** for) a fault $\alpha$ if the good circuit and the
+circuit with $\alpha$ give different outputs on $t$: $f(t) \ne f_\alpha(t)$.
+
+A fault is **detectable** if some input detects it, and **undetectable** otherwise. A **test
+set** for a list of faults is a set of inputs that contains a test for every detectable fault in
+the list.
 
 With several outputs $f_1, \dots, f_r$, the tester watches all of them, so $t$ is a test if **any**
 output differs: $f_j(t) \ne f_{j,\alpha}(t)$ for at least one $j$.
 :::
 
 :::definition{#activation term="Activation (exciting the fault)" depth="standard"}
-To activate line $p$ s-a-$v$, choose inputs that make $p$ equal to $\overline{v}$ in the good circuit:
-drive the line to the **opposite** of its stuck value. Then the good circuit has $\overline{v}$ on $p$ and
-the faulty circuit has $v$: a difference exists, written $D$ (good 1, faulty 0) or $\overline{D}$ (good 0,
-faulty 1). If $p = v$ in the good circuit, the fault is not activated, both circuits are identical on every
+To activate line $p$ s-a-$v$, choose inputs that make $p$ equal to $\overline{v}$ in the good
+circuit: drive the line to the **opposite** of its stuck value. Then the good circuit has
+$\overline{v}$ on $p$ and the faulty circuit has $v$: a difference exists, written $D$ (good 1,
+faulty 0) or $\overline{D}$ (good 0, faulty 1).
+
+If $p = v$ in the good circuit, the fault is not activated, both circuits are identical on every
 line, and the input cannot be a test.
 
 For a primary input, activation is direct: to test input $A$ s-a-0, set $A = 1$. For a gate output, work
@@ -296,18 +341,21 @@ A gate with a side input at its **controlling value** (0 into an AND or NAND, 1 
 output by itself, so the difference dies there: the path is **blocked**.
 :::
 
-Why non-controlling values? With every side input at 1, an AND gate computes exactly its path input, and a
-NAND computes its complement; with every side input at 0, an OR computes its path input and a NOR its
-complement. In each case the gate's output is a one-to-one function of the path input, so a difference
-going in is a difference coming out. Inverting gates turn $D$ into $\overline{D}$, which is still a
+Why non-controlling values? With every side input at 1, an AND gate computes exactly its path
+input, and a NAND computes its complement; with every side input at 0, an OR computes its path
+input and a NOR its complement.
+
+In each case the gate's output is a one-to-one function of the path input, so a difference going
+in is a difference coming out. Inverting gates turn $D$ into $\overline{D}$, which is still a
 difference: the tester sees a wrong output either way.
 
 :::intuition{#boolean-difference-intuition title="Wiggle the line and watch the output" depth="standard"}
-Grab line $p$ and wiggle it between 0 and 1 while the inputs stay put. If the output wiggles too, $p$
-is in charge on that row: whatever $p$ carries, the output reports it. If the output sits still, some
-other signal has already decided the answer and $p$ is invisible there. The Boolean difference marks
-exactly the rows where the output wiggles, so it is the precise version of "the path from $p$ is
-open".
+Grab line $p$ and wiggle it between 0 and 1 while the inputs stay put. If the output wiggles too,
+$p$ is in charge on that row: whatever $p$ carries, the output reports it.
+
+If the output sits still, some other signal has already decided the answer and $p$ is invisible
+there. The Boolean difference marks exactly the rows where the output wiggles, so it is the
+precise version of "the path from $p$ is open".
 :::
 
 :::definition{#boolean-difference term="The Boolean difference" depth="standard"}
@@ -381,10 +429,12 @@ input; (3) go back to the primary inputs and find values that produce all those 
 only one path, step 2 makes every gate on that path a one-to-one function of its path input, so the
 Boolean difference is 1 (condition 2).
 
-**When it fails:** (a) the requirements of steps 1 and 3 contradict each other (then try another path, or
-the fault may be undetectable, as in IT 2007); (b) the line reaches the output by **two** paths that meet
-again (reconvergent fan-out): sensitising one path is not enough, because the other path may carry a
-difference too and cancel it. Then compute $\partial f / \partial p$ directly (edge case below).
+**When it fails:** (a) the requirements of steps 1 and 3 contradict each other (then try another
+path, or the fault may be undetectable, as in IT 2007); (b) the line reaches the output by
+**two** paths that meet again (reconvergent fan-out): sensitising one path is not enough, because
+the other path may carry a difference too and cancel it.
+
+Then compute $\partial f / \partial p$ directly (edge case below).
 :::
 
 :::trick{#trick-noncontrolling title="Side inputs: 1 for AND/NAND, 0 for OR/NOR" depth="quick"}
@@ -399,11 +449,13 @@ depends on the faulty line.
 
 :::trap{#trap-mask title="A test for one fault can be masked by another" depth="standard"}
 A vector found for a single fault is a test for that fault **alone**. In the 1994 circuit,
-$ABC = 111$ detects $p$ s-a-1 (good 1, faulty 0). If $C$ is also stuck at 0, the second NAND sees a 0 and
-outputs 1 in both runs: the same vector now shows nothing. One fault has **masked** the other. That is why
-test sets are generated for single faults and multiple faults are only "usually" caught: there is no
-general guarantee that a complete single-fault test set detects every multiple fault. The examiner's wrong
-answer is "this vector tests $p$ s-a-1, so it detects every fault involving $p$ s-a-1".
+$ABC = 111$ detects $p$ s-a-1 (good 1, faulty 0). If $C$ is also stuck at 0, the second NAND sees
+a 0 and outputs 1 in both runs: the same vector now shows nothing.
+
+One fault has **masked** the other. That is why test sets are generated for single faults and
+multiple faults are only "usually" caught: there is no general guarantee that a complete
+single-fault test set detects every multiple fault. The examiner's wrong answer is "this vector
+tests $p$ s-a-1, so it detects every fault involving $p$ s-a-1".
 :::
 
 ### Worked examples: finding a test
@@ -535,11 +587,13 @@ reaches the OR along both paths and cancels. The branch fault is a different fau
 :::
 ::::
 
-The animation replays the failed attempt on $111$. Follow the two copies of the fault effect: $D$ (good
-1, faulty 0) leaves the stem straight into $g_1$, while the inverter turns the other copy into
-$\overline{D}$ (good 0, faulty 1) on its way into $g_2$. At the OR gate one input falls as the other rises,
-so the output is 1 in both runs and the difference is gone. That is what "reconvergent fan-out" means in
-practice, and why the Boolean difference, not a single sensitised path, is the safe test.
+The animation replays the failed attempt on $111$. Follow the two copies of the fault effect: $D$
+(good 1, faulty 0) leaves the stem straight into $g_1$, while the inverter turns the other copy
+into $\overline{D}$ (good 0, faulty 1) on its way into $g_2$.
+
+At the OR gate one input falls as the other rises, so the output is 1 in both runs and the
+difference is gone. That is what "reconvergent fan-out" means in practice, and why the Boolean
+difference, not a single sensitised path, is the safe test.
 
 :::viz{#fault-reconvergent-viz spec="fault-reconvergent" mode="animate" depth="standard"}
 :::
@@ -554,27 +608,32 @@ fan-out.
 ## Undetectable faults and redundancy
 
 :::intuition{#undetectable-intuition title="When the lamp never depends on the switch" depth="standard"}
-Back to the jammed switch. Suppose that every time you flip it off, some other switch in the same circuit
-happens to be off too, so the lamp is dark whether your switch works or not. Then you can never find out
-that it is jammed. But look at it from the other side: if the lamp is dark in every situation in which your
-switch would matter, the switch is not doing anything useful. You could replace it by a piece of wire
-fixed in the ON position and nobody would notice. A fault you can never see lives on a line you never
-needed.
+Back to the jammed switch. Suppose that every time you flip it off, some other switch in the same
+circuit happens to be off too, so the lamp is dark whether your switch works or not.
+
+Then you can never find out that it is jammed. But look at it from the other side: if the lamp is
+dark in every situation in which your switch would matter, the switch is not doing anything
+useful.
+
+You could replace it by a piece of wire fixed in the ON position and nobody would notice. A fault
+you can never see lives on a line you never needed.
 :::
 
 :::definition{#undetectable term="Undetectable faults" depth="standard"}
-A fault is **undetectable** if no input vector detects it: the faulty circuit gives the same output as the
-good circuit on every row. By the test condition, $p$ s-a-$v$ is undetectable exactly when no input has both
-$p = \overline{v}$ and $\partial f / \partial p = 1$. The typical reason is a **conflict**: the inputs needed to
-activate the fault force some side input on every path to its controlling value, so the difference is
-blocked wherever it goes.
+A fault is **undetectable** if no input vector detects it: the faulty circuit gives the same
+output as the good circuit on every row. By the test condition, $p$ s-a-$v$ is undetectable
+exactly when no input has both $p = \overline{v}$ and $\partial f / \partial p = 1$.
+
+The typical reason is a **conflict**: the inputs needed to activate the fault force some side
+input on every path to its controlling value, so the difference is blocked wherever it goes.
 :::
 
 :::theorem{#redundant-undetectable name="Undetectable means redundant" depth="standard"}
-Line $p$ s-a-$v$ is undetectable **if and only if** the circuit with $p$ permanently tied to the constant
-$v$ computes the same function as the original circuit. In that case $p$ is **redundant**: it can be
-replaced by the constant $v$, the gates it feeds can be simplified, and the logic that drove it (if it
-drives nothing else) can be removed.
+Line $p$ s-a-$v$ is undetectable **if and only if** the circuit with $p$ permanently tied to the
+constant $v$ computes the same function as the original circuit.
+
+In that case $p$ is **redundant**: it can be replaced by the constant $v$, the gates it feeds can
+be simplified, and the logic that drove it (if it drives nothing else) can be removed.
 :::
 
 :::proof{#proof-redundant-undetectable of="undetectable means redundant" depth="standard"}
@@ -590,20 +649,26 @@ can detect the fault. Hence an irredundant circuit (one in which no line can be 
 changing $f$) has every single stuck-at fault detectable.
 :::
 
-Two consequences matter in practice. First, undetectable faults are a sign of wasted logic. Removing the
-redundant lines one at a time, and re-checking after each removal (one removal can change the status of
-another line: two lines can each be redundant without being removable together), ends with a smaller
-circuit in which every single fault is detectable. Second, they are not harmless. A redundant line is
-sometimes added on purpose, for example the consensus term that removes a static hazard, and an
-undetectable fault on it can sit there unnoticed and later mask another fault, or bring the hazard back.
+Two consequences matter in practice. First, undetectable faults are a sign of wasted logic.
+Removing the redundant lines one at a time, and re-checking after each removal (one removal can
+change the status of another line: two lines can each be redundant without being removable
+together), ends with a smaller circuit in which every single fault is detectable.
+
+Second, they are not harmless. A redundant line is sometimes added on purpose, for example the
+consensus term that removes a static hazard, and an undetectable fault on it can sit there
+unnoticed and later mask another fault, or bring the hazard back.
 
 :::trap{#trap-none-of-above title="An option that activates the fault is not yet a test" depth="standard"}
 When a question asks "which input detects the fault?" and lists vectors plus "none of the above",
-examiners expect you to pick the vector that **activates** the fault, because that is the half of the work
-students remember. In IT 2007, both $X_1X_2X_3X_4 = 0111$ and $1111$ set $T = 1$ against its stuck value
-0, so they look right. But the same $X_4 = 1$ forces the OR gate to 1, and a 1 is the controlling value of the
-NOR that $T$ feeds: the NOR outputs 0 in both runs. Check propagation for every option, and if activation
-and propagation demand opposite values of one input, the answer really is "none of the above".
+examiners expect you to pick the vector that **activates** the fault, because that is the half of
+the work students remember.
+
+In IT 2007, both $X_1X_2X_3X_4 = 0111$ and $1111$ set $T = 1$ against its stuck value 0, so they
+look right. But the same $X_4 = 1$ forces the OR gate to 1, and a 1 is the controlling value of
+the NOR that $T$ feeds: the NOR outputs 0 in both runs.
+
+Check propagation for every option, and if activation and propagation demand opposite values of
+one input, the answer really is "none of the above".
 :::
 
 ### Worked examples: undetectable faults
@@ -678,10 +743,12 @@ $f = \overline{o} = X_1X_2X_3\overline{X_4}$ either way, and the AND gate is red
 :::
 ::::
 
-The animation shows the conflict as it happens. To activate $T$ s-a-0 the input must put $X_3 = X_4 = 1$.
-Watch where $X_4$ goes: into the AND gate (that is what activates the fault) and also into the OR gate,
-where a 1 is the controlling value, so $o = 1$. The NOR now has a 1 on its other input and outputs 0
-whatever $T$ carries. One input bit both opens the fault and closes the only path out.
+The animation shows the conflict as it happens. To activate $T$ s-a-0 the input must put
+$X_3 = X_4 = 1$. Watch where $X_4$ goes: into the AND gate (that is what activates the fault) and
+also into the OR gate, where a 1 is the controlling value, so $o = 1$.
+
+The NOR now has a 1 on its other input and outputs 0 whatever $T$ carries. One input bit both
+opens the fault and closes the only path out.
 
 :::viz{#fault-blocked-viz spec="fault-blocked" mode="animate" depth="standard"}
 :::
@@ -722,19 +789,23 @@ no undetectable single faults.
 ## Test sets and equivalent faults
 
 :::intuition{#test-set-intuition title="One test, many faults" depth="standard"}
-A tester does not apply one vector per fault: a chip has thousands of lines, and every vector costs time.
-Luckily one vector usually detects several faults at once. In the 1994 circuit the single vector $111$
-detects $A$ s-a-0, $B$ s-a-0 and $p$ s-a-1 together, and these three faults are in fact indistinguishable,
-because each one makes $p = 1$ for good. The aim is a small set of vectors that between them catch every
-detectable fault, and the first step is to notice which faults are really the same fault.
+A tester does not apply one vector per fault: a chip has thousands of lines, and every vector
+costs time. Luckily one vector usually detects several faults at once.
+
+In the 1994 circuit the single vector $111$ detects $A$ s-a-0, $B$ s-a-0 and $p$ s-a-1 together,
+and these three faults are in fact indistinguishable, because each one makes $p = 1$ for good.
+
+The aim is a small set of vectors that between them catch every detectable fault, and the first
+step is to notice which faults are really the same fault.
 :::
 
 :::definition{#test-sets term="Complete and minimum test sets" depth="standard"}
 A test set is **complete** for single stuck-at faults if it contains at least one test for every
-detectable single fault. A **minimum** test set is a complete one with the fewest vectors. Finding one is a
-covering problem, exactly like choosing prime implicants: list the tests of every fault, then pick the fewest
-vectors that hit every list. Faults with a **single** test force that vector into the set, just as an
-essential prime implicant is forced into the cover.
+detectable single fault. A **minimum** test set is a complete one with the fewest vectors.
+
+Finding one is a covering problem, exactly like choosing prime implicants: list the tests of
+every fault, then pick the fewest vectors that hit every list. Faults with a **single** test
+force that vector into the set, just as an essential prime implicant is forced into the cover.
 :::
 
 :::definition{#fault-equivalence term="Equivalent faults" depth="standard"}
@@ -749,10 +820,12 @@ for the other, and no test can tell them apart. Equivalence lets you keep one fa
 | OR | every input s-a-1 ≡ output s-a-1 |
 | NOR | every input s-a-1 ≡ output s-a-0 |
 
-**Why:** a controlling value on any input forces the output, so an input stuck at the controlling value
-makes the output stuck at the value it forces. For an AND, a 0 on any input gives output 0 on every row;
-for a NAND it gives 1. An input stuck at the non-controlling value is **not** equivalent to anything else:
-it is the one fault that only the "walking" vector for that input can see.
+**Why:** a controlling value on any input forces the output, so an input stuck at the controlling
+value makes the output stuck at the value it forces. For an AND, a 0 on any input gives output 0
+on every row; for a NAND it gives 1.
+
+An input stuck at the non-controlling value is **not** equivalent to anything else: it is the one
+fault that only the "walking" vector for that input can see.
 
 **Count:** an $n$-input AND gate has $n + 1$ lines and $2(n + 1)$ single faults; the $n$ input s-a-0 faults
 and the output s-a-0 collapse into one class, leaving $n + 2$ classes.
@@ -781,11 +854,13 @@ search over all subsets of rows gives 3, 4 and 5 for $n = 2, 3, 4$, and finds no
 
 :::intuition{#dominance-intuition title="A fault that rides along with another" depth="standard"}
 Equivalent faults are twins: exactly the same tests. Often the relation is one-sided. Take an AND
-gate. Every test for "input $x_1$ stuck at 1" ends with the gate's output flipping from 0 to 1 and that
-flip reaching the output. But "the gate's output stuck at 1" produces exactly that flip on that row. So
-whenever you catch the input fault you catch the output fault for free, while the output fault has
-other tests too. The output fault rides along: test for the input fault, and the output fault comes
-with it.
+gate. Every test for "input $x_1$ stuck at 1" ends with the gate's output flipping from 0 to 1
+and that flip reaching the output. But "the gate's output stuck at 1" produces exactly that flip
+on that row.
+
+So whenever you catch the input fault you catch the output fault for free, while the output fault
+has other tests too. The output fault rides along: test for the input fault, and the output fault
+comes with it.
 :::
 
 :::definition{#fault-dominance term="Fault dominance" depth="standard"}
@@ -801,12 +876,14 @@ detectable.
 | OR | output s-a-0 dominates every input s-a-0 |
 | NOR | output s-a-1 dominates every input s-a-0 |
 
-**Why (AND):** a test for input $x_i$ s-a-1 has $x_i = 0$ and every other input 1, so the good output is
-0 and the faulty output is 1, and that change reaches the circuit output. The output stuck at 1 makes
-exactly the same change on the same row, and nothing else differs, so the row detects it too. The
-condition "feeds only this gate" matters: if $x_i$ also fanned out elsewhere, its fault could show
-through another path that the output fault does not touch. The other three rows follow by swapping 0
-and 1 (OR, NOR) or by the output inversion, which changes no comparison (NAND, NOR).
+**Why (AND):** a test for input $x_i$ s-a-1 has $x_i = 0$ and every other input 1, so the good
+output is 0 and the faulty output is 1, and that change reaches the circuit output. The output
+stuck at 1 makes exactly the same change on the same row, and nothing else differs, so the row
+detects it too.
+
+The condition "feeds only this gate" matters: if $x_i$ also fanned out elsewhere, its fault could
+show through another path that the output fault does not touch. The other three rows follow by
+swapping 0 and 1 (OR, NOR) or by the output inversion, which changes no comparison (NAND, NOR).
 
 **Example:** in the 1994 circuit, $f$ s-a-0 (tests $000, 010, 100, 110, 111$) dominates $C$ s-a-1 (tests
 $000, 010, 100$) and $p$ s-a-1 (test $111$).
@@ -817,19 +894,25 @@ The **fault coverage** of a test set is the fraction of the faults in the list t
 
 $$\text{coverage} = \frac{\text{faults detected}}{\text{faults in the list}} \times 100\%.$$
 
-A complete test set for the single stuck-at faults of an irredundant circuit has 100% coverage. The
-number depends on the list: counted over all $2N$ single faults or over the collapsed classes, the same
-test set can give different percentages, so a coverage figure should say which list it uses.
-Undetectable faults can never be covered, which is one more reason to remove redundant lines.
+A complete test set for the single stuck-at faults of an irredundant circuit has 100% coverage.
+
+The number depends on the list: counted over all $2N$ single faults or over the collapsed
+classes, the same test set can give different percentages, so a coverage figure should say which
+list it uses. Undetectable faults can never be covered, which is one more reason to remove
+redundant lines.
 :::
 
 :::intuition{#checkpoint-intuition title="Guard the entrances, and the whole building is guarded" depth="standard"}
 Equivalence and dominance say that a gate's output faults are always "explained" by faults on its
-inputs. Now follow that backwards through the circuit: each gate's output fault is explained by an
-input fault, that input is the output of an earlier gate, and so on, until you reach lines that are
-not the outputs of anything you can collapse into: the primary inputs and the branches where a wire
-splits. Those are the **checkpoints**. If your tests catch every fault on the checkpoints, the chain of
-explanations says they catch everything.
+inputs.
+
+Now follow that backwards through the circuit: each gate's output fault is explained by an input
+fault, that input is the output of an earlier gate, and so on, until you reach lines that are not
+the outputs of anything you can collapse into: the primary inputs and the branches where a wire
+splits. Those are the **checkpoints**.
+
+If your tests catch every fault on the checkpoints, the chain of explanations says they catch
+everything.
 :::
 
 :::theorem{#checkpoint-theorem name="The checkpoint theorem" depth="standard"}
@@ -881,10 +964,12 @@ are all detectable, every non-checkpoint fault has such a checkpoint fault $c$, 
 :::trap{#trap-checkpoint title="Using the checkpoint theorem where it does not apply" depth="standard"}
 Two cases break it, and examiners like both.
 
-- **XOR gates.** An XOR has no controlling value, so its output faults are neither equivalent to nor
-  dominate any input fault. For $f = a \oplus b$ the set $\{00, 11\}$ detects all four input faults
-  ($a$ s-a-0 and $b$ s-a-0 on $11$, $a$ s-a-1 and $b$ s-a-1 on $00$), but **not** $f$ s-a-0, which needs a
-  row with $f = 1$ ($01$ or $10$). The edge-case example below gives the XOR its own two-vector set for
+- **XOR gates.** An XOR has no controlling value, so its output faults are neither equivalent to
+  nor dominate any input fault.
+
+  For $f = a \oplus b$ the set $\{00, 11\}$ detects all four input faults ($a$ s-a-0 and $b$
+  s-a-0 on $11$, $a$ s-a-1 and $b$ s-a-1 on $00$), but **not** $f$ s-a-0, which needs a row with
+  $f = 1$ ($01$ or $10$). The edge-case example below gives the XOR its own two-vector set for
   this reason.
 - **An undetectable checkpoint fault.** The theorem assumes the test set detects **every** checkpoint
   fault. In a redundant circuit some checkpoint fault may have no test at all; then the hypothesis fails,
@@ -897,14 +982,17 @@ complete test set for it.
 
 :::aside{#testing-beyond-aside title="Exhaustive testing and bridging faults" depth="deep"}
 **Exhaustive testing.** Applying all $2^n$ input rows detects every detectable fault, single or
-multiple, because a detectable fault has, by definition, some row on which the outputs differ. It
-is the trivial upper bound, and it is hopeless for large $n$: a 32-input block would need over four
-billion vectors. Compare one $n$-input AND gate: $2^n$ rows against the $n + 1$ that suffice.
+multiple, because a detectable fault has, by definition, some row on which the outputs differ.
+
+It is the trivial upper bound, and it is hopeless for large $n$: a 32-input block would need over
+four billion vectors. Compare one $n$-input AND gate: $2^n$ rows against the $n + 1$ that
+suffice.
 
 **Bridging faults.** Two lines shorted together behave like a wired AND or a wired OR of the two
-signals: each line then depends on the other. That is not one line stuck at a constant, so it lies
-outside the stuck-at model, and tests for stuck-at faults catch many bridges but not all of them.
-GATE has not asked about them.
+signals: each line then depends on the other.
+
+That is not one line stuck at a constant, so it lies outside the stuck-at model, and tests for
+stuck-at faults catch many bridges but not all of them. GATE has not asked about them.
 :::
 
 ### Worked examples: test sets
@@ -1052,12 +1140,14 @@ controlling values make every input's s-a-(non-controlling) fault need its own v
 ::::
 
 :::note{#recap-test-sets title="Recap" depth="quick"}
-Pick the fewest vectors that hit every fault's test list; single-test faults force their vector. An
-$n$-input AND/NAND needs exactly $n + 1$ tests (walking zeros plus all-1s), OR/NOR the dual. Faults that
-force the same constant on a gate's output are equivalent and need only one test between them; an output
-fault that dominates an input fault comes free with it. Coverage = detected / listed faults. By the
-checkpoint theorem, catching every fault on the primary inputs and fan-out branches catches every
-single fault (not with XOR gates).
+Pick the fewest vectors that hit every fault's test list; single-test faults force their vector.
+An $n$-input AND/NAND needs exactly $n + 1$ tests (walking zeros plus all-1s), OR/NOR the dual.
+
+Faults that force the same constant on a gate's output are equivalent and need only one test
+between them; an output fault that dominates an input fault comes free with it.
+
+Coverage = detected / listed faults. By the checkpoint theorem, catching every fault on the
+primary inputs and fan-out branches catches every single fault (not with XOR gates).
 :::
 
 ## GATE questions on this lesson

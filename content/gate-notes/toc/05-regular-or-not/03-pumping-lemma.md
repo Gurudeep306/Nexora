@@ -17,10 +17,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-You can already see that $a^nb^n$ is not regular. The pumping lemma turns that feeling into a proof. It
-is a game with four moves, and GATE asks who chooses what.
+A town has four places. You take a walk of four steps, so you stand at five places, one after another. Then you have been somewhere twice. You walked in a circle, and nobody could stop you from walking it again.
+
+:::why{#why-pumping-lemma}
+- **The problem:** you feel that $a^nb^n$ has no DFA. A feeling is not a proof, and an exam wants the proof.
+- **The obvious way:** show for every DFA that it fails.
+- **Where it hurts:** there are infinitely many DFAs. You cannot test them one by one.
+- **The idea:** find something that **every** DFA has in common. It has finitely many states, so a long string must visit one of them twice. The piece in between can be repeated or left out, and the machine does not notice. If the language does notice, the machine is wrong.
+:::
+
+:::viz{#story-walk-viz spec="toc-05-story-walk" mode="animate"}
+:::
+
+:::terms{#terms-pumping-lemma}
+- **Lemma:** a small proved statement that is used as a tool.
+- **Pigeonhole:** if five letters go into four boxes, some box gets two.
+- **Pumping length $p$:** from this length on, a string must contain a repeatable piece. The number of states is always large enough.
+- **To pump:** to repeat a piece, or to leave it out.
+- **$y^i$:** the piece y written i times. $i = 0$ means that it is gone.
+:::
+
+:::world{#world-pumping-lemma}
+- **Limits of tools:** it shows that no finite automaton checks matching brackets, so compilers need something stronger there.
+- **Same thought elsewhere:** in any program with finitely many configurations, a run that is long enough repeats one of them.
+- **Not for “yes”:** the lemma never proves that a language **is** regular. For that you give a machine.
+:::
 
 ## Why long strings repeat
+
+**On a small machine:** it has $p = 3$ states and reads `abb`, three symbols. It stands on four states: the start, and one after each symbol. Three names for four places, so one name comes twice.
+
+The string is now in three parts: $x$ leads to the repeated state, $y$ goes round, $z$ goes on to the end.
 
 A DFA with $p$ states reads $p$ symbols and stands on $p + 1$ states along the way. So some state comes
 **twice**. The part read in between is a loop: leave it out or walk it again, and the string still ends
@@ -37,7 +64,18 @@ If $L$ is regular, there is a $p$ such that every $s \in L$ with $|s| \ge p$ can
 3. $xy^iz \in L$ for every $i \ge 0$.
 :::
 
+**Read the three conditions in plain words:**
+
+1. The circle comes early, within the first $p$ symbols, because by then a state has repeated.
+2. The circle is real: at least one symbol long.
+3. You may walk it 0, 1, 2 or any number of times, and the string stays accepted.
+
 ## Prove that a language is not regular
+
+**Picture it:** a seller says: “my machine recognises your language.” You ask how many states it has, and give it a string.
+
+- The seller shows where the machine goes round. You repeat that piece.
+- Now you have a string that the machine accepts and your language does not contain. The claim is finished.
 
 **Spot it:** “use the pumping lemma”, “prove that $L$ is not regular”.
 
@@ -54,6 +92,12 @@ You must beat **every** legal cut.
 
 :::pattern{#fig-game spec="toc-05-game" depth="quick"}
 :::
+
+**The whole proof for $a^nb^n$, slowly:**
+
+- The seller says $p$. You answer with $s = a^pb^p$, so that the first $p$ symbols are all a.
+- The seller cuts. Wherever that is, $y$ lies in the first $p$ symbols, so it is a few a's.
+- You write $y$ twice. Now there are more a's than b's, and the string is not in the language.
 
 **Rule:** pick $s$ so that its first $p$ symbols are all the same letter. Then $y$ can hold only that
 letter.
@@ -169,6 +213,8 @@ $a^pba^pb$ wins against every cut, $a^{2p}$ does not.
 
 ## The smallest pumping length
 
+**Picture it:** how long must a walk be before it is **certain** to contain a circle that you may repeat? Not every language needs as many steps as its machine has states.
+
 **Spot it:** “which can be a pumping length?”, usually for $\{a^{r+sk}\} \cup \{b^{t+uk}\}$.
 
 Test a candidate $p$ against the strings of length at least $p$. One stuck string rules it out.
@@ -281,6 +327,8 @@ A DFA with $n$ states shows that $p = n$ **works**. A smaller $p$ may work as we
 :::
 
 ## Passing the lemma proves nothing
+
+**Picture it:** every dog has four legs. This animal has four legs. Is it a dog? No legs at all would prove that it is not one. Four legs prove nothing.
 
 **Spot it:** “$L$ satisfies the pumping lemma. Then $L$ is…”
 
@@ -396,9 +444,16 @@ $x_i = ca^i$ with the ending $b^i$.
 
 ## Empty, finite or infinite?
 
+**Picture it:** if your walk may contain a circle, you can make it as long as you like. If no way to the goal has a circle, there are only finitely many ways.
+
 **Spot it:** “a DFA with $n$ states accepts a string of length…”, “is $L$ infinite?”
 
 The same loop answers this too. A language is infinite when an accepted string can use a loop.
+
+**Why those numbers?**
+
+- Without a circle, a run visits each of the $n$ states at most once, so it reads fewer than $n$ symbols.
+- A longer string has a circle. Take circles out one at a time, each at most $n$ long, and you land between $n$ and $2n - 1$.
 
 :::pattern{#fig-endless spec="toc-05-endless" depth="quick"}
 :::
@@ -498,6 +553,8 @@ At most $12 - 1$ symbols.
 :::
 
 ## Your turn
+
+Before you cut, look for a piece whose number of repeats nobody checks.
 
 Now sit on the other side. For which language can you save the string?
 

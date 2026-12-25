@@ -1,0 +1,424 @@
+{
+ "version": 1,
+ "title": "Ask the clerk, or read the board",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "All day long people ask the same two things: from which station, and in which direction?",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "users",
+   "label": "Travellers",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ck",
+   "icon": "user",
+   "label": "Clerk",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "bd",
+   "icon": "list",
+   "label": "Board",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "h0",
+   "label": " ",
+   "size": 14,
+   "x": 27,
+   "y": 125,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h1",
+   "label": "north",
+   "size": 14,
+   "x": 227,
+   "y": 125,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h2",
+   "label": "south",
+   "size": 14,
+   "x": 427,
+   "y": 125,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 228,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "a0",
+   "label": "Agra",
+   "size": 14,
+   "x": 27,
+   "y": 175,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "a1",
+   "label": "?",
+   "size": 14,
+   "x": 227,
+   "y": 175,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "a2",
+   "label": "?",
+   "size": 14,
+   "x": 427,
+   "y": 175,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 228,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b0",
+   "label": "Pune",
+   "size": 14,
+   "x": 27,
+   "y": 225,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "?",
+   "size": 14,
+   "x": 227,
+   "y": 225,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "?",
+   "size": 14,
+   "x": 427,
+   "y": 225,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 228,
+    "w": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 345
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The clerk works out every answer anew, even when the same question comes a minute later.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ck",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The same thinking, again and again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But there are only a few questions: two stations, two directions. Four answers cover everything.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only 2 times 2 questions"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the clerk works each one out once and writes it down. One place stays empty: no train goes there.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "label": "platform 1"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "label": "platform 4"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "platform 2"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "no train"
+     }
+    },
+    {
+     "id": "bd",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ck",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Fill every cell once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From now on nobody thinks. Row Agra, column south: platform 4.",
+   "patches": [
+    {
+     "id": "ck",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Look it up"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The parser has the same board. A row is the variable on its stack, a column is the next token, and a cell holds a rule. An empty cell means a syntax error.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "label": "variable S"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "variable A"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "label": "token a"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "label": "token b"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "label": "rule 1"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "label": "rule 2"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "rule 3"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Variable and token give the rule"
+     }
+    }
+   ]
+  }
+ ]
+}

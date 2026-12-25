@@ -1,0 +1,702 @@
+{
+ "version": 1,
+ "title": "Where does the story go on?",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 340,
+  "height": 350,
+  "below": 560
+ },
+ "intro": "A notebook with 12 pages is shared by several people. You begin to write a story on it.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 35
+   }
+  },
+  {
+   "type": "box",
+   "id": "s0",
+   "label": "",
+   "size": 14,
+   "x": 32,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "text": "0",
+   "size": 12,
+   "tone": "muted",
+   "x": 55,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 26,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "",
+   "size": 14,
+   "x": 80,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 40,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "text": "1",
+   "size": 12,
+   "tone": "muted",
+   "x": 103,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 52,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "",
+   "size": 14,
+   "x": 128,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 66,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "text": "2",
+   "size": 12,
+   "tone": "muted",
+   "x": 151,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 78,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s3",
+   "label": "",
+   "size": 14,
+   "x": 176,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 92,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "text": "3",
+   "size": 12,
+   "tone": "muted",
+   "x": 199,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 104,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s4",
+   "label": "",
+   "size": 14,
+   "x": 224,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 118,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "text": "4",
+   "size": 12,
+   "tone": "muted",
+   "x": 247,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 130,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s5",
+   "label": "",
+   "size": 14,
+   "x": 272,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 144,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n5",
+   "text": "5",
+   "size": 12,
+   "tone": "muted",
+   "x": 295,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 156,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s6",
+   "label": "",
+   "size": 14,
+   "x": 320,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 170,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n6",
+   "text": "6",
+   "size": 12,
+   "tone": "muted",
+   "x": 343,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 182,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s7",
+   "label": "",
+   "size": 14,
+   "x": 368,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 196,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n7",
+   "text": "7",
+   "size": 12,
+   "tone": "muted",
+   "x": 391,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 208,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s8",
+   "label": "",
+   "size": 14,
+   "x": 416,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 222,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n8",
+   "text": "8",
+   "size": 12,
+   "tone": "muted",
+   "x": 439,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 234,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s9",
+   "label": "",
+   "size": 14,
+   "x": 464,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 248,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n9",
+   "text": "9",
+   "size": 12,
+   "tone": "muted",
+   "x": 487,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 260,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s10",
+   "label": "",
+   "size": 14,
+   "x": 512,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 274,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n10",
+   "text": "10",
+   "size": 12,
+   "tone": "muted",
+   "x": 535,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 286,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "s11",
+   "label": "",
+   "size": 14,
+   "x": 560,
+   "y": 62,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 300,
+    "y": 60,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n11",
+   "text": "11",
+   "size": 12,
+   "tone": "muted",
+   "x": 583,
+   "y": 126,
+   "anchor": "middle",
+   "narrow": {
+    "x": 312,
+    "y": 120
+   }
+  },
+  {
+   "type": "box",
+   "id": "l",
+   "label": "",
+   "size": 14,
+   "hidden": true,
+   "x": 195,
+   "y": 160,
+   "w": 250,
+   "h": 46,
+   "narrow": {
+    "x": 45,
+    "y": 155
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 260,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 315
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Pages 0, 1, 5, 6 and 10 belong to others. Your first two parts go on pages 3 and 4, side by side. You only have to remember: begins at 3, length 2.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "x"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "2"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "start 3, length 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "All in one piece"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Contiguous"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now comes part 3. The next page would be 5, and it is taken. You would have to move the whole story to another place.",
+   "patches": [
+    {
+     "id": "s5",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "No room to grow"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The neighbour is in the way"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Another way: go on at any free page, and write at the bottom of page 4: \"continued on page 9\".",
+   "patches": [
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "3"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "label": "page 4 says: go to 9",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Any free page will do"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Linked"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part 4 goes to page 2, and page 9 says so. To find part 4 you must read all the notes on the way: 3, 4, 9, 2.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "4"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "label": "3, then 4, then 9, then 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "4 pages read to reach part 4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Easy to grow, slow to jump"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The third way: keep one page, here page 8 (marked L), only for a list of your pages. Now you can jump.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "L"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "list: 3, 4, 9, 2",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One page just for the list"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Indexed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Part 4? Look at line 4 of the list and go to page 2. Two steps for every part, near or far. Unix files work with such lists.",
+   "patches": [
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "2 pages read to reach part 4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Grow and jump, for one extra page"
+     }
+    }
+   ]
+  }
+ ]
+}

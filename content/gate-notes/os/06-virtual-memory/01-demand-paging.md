@@ -21,49 +21,57 @@ sources:
 updated: "2026-12-03"
 ---
 
-Imagine a small neighbourhood shop with a tiny front counter but a huge warehouse across the street.
-You only keep on the counter the goods customers actually ask for. When someone asks for something that
-is in the warehouse, the shopkeeper walks across the street, brings it back, puts it on the counter, and
-hands it over. The walk is slow, but it happens rarely — and the shop can sell far more different goods
-than its counter could ever hold. **Virtual memory** works exactly like that: main memory is the counter,
-the disk (the **swap space**) is the warehouse, and **demand paging** is the rule "bring a page in only
-when it is touched". A **page fault** is the moment the shopkeeper has to walk across the street — and
-this lesson is about that walk, step by step, because GATE loves to test exactly what happens and what
-it costs.
+You are studying at a small desk with room for three books. You own fifty. The others stand on a shelf in the next room.
+
+Does the small desk stop you? Not really. You take the book you need, and when you need another one, you walk over and get it. The walk is slow, but most of the time you work with the books in front of you.
+
+A computer does the same. Memory is the desk, the disk is the shelf, and a program may be far larger than the memory. That is **virtual memory**.
+
+:::why{#why-demand-paging}
+- **The problem:** programs are large, and many of them run at once. Together they do not fit into memory.
+- **The obvious way:** load each program completely before it starts. Then few programs fit, the start is slow, and most of what was loaded is never used.
+- **What helps us:** at any moment, a program works with only a few of its pages.
+- **The idea:** load nothing in advance. Bring in a page at the moment it is touched. The page table has a bit that says "not here", and then the OS goes and gets it.
+:::
+
+:::viz{#story-desk-viz spec="os-story-desk" mode="animate"}
+:::
+
+:::terms{#terms-demand-paging}
+- **Virtual memory:** each process may use a large address space of its own, although only part of it is in RAM.
+- **Demand paging:** a page is loaded when it is first used, not before.
+- **Page fault:** the page that was asked for is not in memory.
+- **Valid bit:** the mark in the page table: here, or not here.
+- **Swap space:** the part of the disk where pages wait.
+- **Dirty bit:** the mark that a page was changed since it was loaded.
+- **Victim:** the page that has to leave to make room.
+:::
+
+:::world{#world-demand-paging}
+- **A big app opens fast:** only the pages for the first screen are loaded. The rest comes when you use it.
+- **A computer with too little RAM:** when you go back to a program you left an hour ago, it needs a moment. Its pages are coming back from the disk.
+- **`fork()` on Linux:** parent and child share their pages until one of them writes.
+- **Video on the internet:** the player loads what you will see next, not the whole film. This is related, but it loads a little ahead.
+:::
+
+**The path.** What virtual memory promises. Then the main event, the **page fault**, step by step. Then its price, and why it must be so rare. After that: dirty pages, sharing after `fork()`, how many frames each process gets, and the swap space.
 
 ## Where this fits
 
-This lesson assumes the paging model from the memory-management chapter: a virtual address is a
-**VPN + offset**, and a **page table** maps each VPN to a frame. It is the first lesson of the
-virtual-memory chapter. The next lessons add page replacement (what to evict when no frame is free) and
-thrashing (what happens when a process does not get enough frames). Everything numeric here — every
-fault count, every effective access time, every allocation share — is computed by
-`content/gate-notes/_checks/os/oslib_c6_01.py` and re-derived in
-`content/gate-notes/_checks/os/ch6_l01_demand-paging.py`.
-
-:::table{#radar title="GATE radar: demand paging and page faults" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 14 (1991, 1995 ×2, 1997, 1998, 1999, 2001 ×2, 2004, 2005 ×2, 2006, 2008 IT ×2) |
-| Marks | 9 one-mark and 5 two-mark |
-| Pattern 1 | Pure demand paging fault counts from an address trace (1 frame): 1995, IT-2007 |
-| Pattern 2 | Effective access/instruction time with page faults: 1998, 2005 |
-| Pattern 3 | The valid/invalid and dirty bits in the PTE: IT-2008 |
-| Pattern 4 | What limits the address space; swap space: 1991, 1995, 2001, 2005 |
-| Pattern 5 | Frame allocation and the minimum frames: 2004 |
-| Pattern 6 | What virtual memory is good for / its false claims: 1999, 2001, 2006, 1997 |
-| What examiners test | That a V=0 reference traps; that the first reference in pure demand paging always faults; rare × huge in EMAT; faults discovered only on the TLB-miss path; dirty victims pay a write-back; fork copies lazily (CoW); VA space > RAM < disk |
-:::
+- **You can already:** split an address into page number and offset, and find the frame in the page table ([paging](lesson:paging)).
+- **What is still missing:** so far every page had to be in memory.
+- **What comes next:** when memory is full, somebody has to leave. *Who?* is the next lesson. And if a process gets too few frames, there is trouble: that is the lesson after it.
 
 ## What virtual memory is
 
 :::intuition{#vm-analogy title="The shop with the warehouse" depth="standard"}
-A shop with a small counter but a big warehouse can stock thousands of items: only the popular ones sit
-on the counter, the rest wait in the warehouse. Customers rarely notice the difference — until they ask
-for a warehouse item, and then they wait. A program works the same way: its **virtual address space**
-can be much larger than physical memory, because only the pages it is actively using need to be in
-frames; the rest live on disk in the swap space. The program is written as if all of its memory were
-present — that illusion is virtual memory.
+What does the program notice of all this? Nothing, except now and then a short wait. It was written as if all its memory were there, one long row of addresses from 0 upwards.
+
+- Pages in use are in **frames**, like the books on the desk.
+- The others are on the **disk**, like the books on the shelf.
+- The OS moves them, and the program does not know.
+
+This illusion of a large private memory is **virtual memory**.
 :::
 
 :::definition{#vm-def term="Virtual memory" depth="standard"}
@@ -74,11 +82,12 @@ disk (in the **swap space**) and brought in on demand.
 :::
 
 :::definition{#addr-space term="What limits the virtual address space" depth="standard"}
-The size of the virtual address space is limited by the **addressing scheme** of the CPU — the number of
-address lines, i.e. the length of the MAR and the width of a virtual address (a 32-bit CPU gives
-$2^{32}$ bytes) — and by the **available secondary storage** (swap space on disk). It is **not** limited
-by the amount of main memory: that is the whole point of virtual memory. So the correct ordering is:
-virtual address space **larger than** physical memory, and **smaller than** secondary storage.
+What limits the virtual address space?
+
+- **The width of an address.** A 32-bit CPU can name $2^{32}$ bytes and no more (GATE speaks of the address lines, or the MAR).
+- **The room on the disk**, since pages that are not in memory must be kept somewhere.
+
+It is **not** limited by the size of the main memory. That is the whole point. So the expected order is: main memory < virtual memory ≤ what the disk can hold.
 :::
 
 **Why it matters in GATE:** 1991 and 1995 both test this ordering; the classic wrong answer is "limited
@@ -89,7 +98,7 @@ A system has a 32-bit virtual address space, 16 MB of RAM and a 1 TB disk with a
 Order the virtual address space, the physical memory and the secondary storage by size.
 
 :::step{why="32-bit VA = 2^32 B = 4 GB. RAM = 16 MB = 2^24 B. Disk = 1 TB."}
-$2^{24} < 2^{32} \\ll 2^{40}$.
+$2^{24} < 2^{32} \ll 2^{40}$.
 :::
 
 :::answer
@@ -108,18 +117,16 @@ available secondary storage, never by main memory.
 ## Demand paging: load a page only when it is touched
 
 :::intuition{#demand-analogy title="The exam hall that fills as students arrive" depth="standard"}
-An exam hall has 50 desks but 200 students registered. Instead of preparing all 200 desks, the invigilator
-hands out a desk only when a student actually sits down. The first student to arrive always gets a fresh
-desk; a student returning to their desk finds it already there. **Demand paging** is the same rule for
-pages: no page is loaded into a frame until the first reference to it. That first reference always
-faults.
+When do you fetch a book? You could carry all fifty over in the morning, just in case. Or you could start with an **empty desk** and fetch a book when you need it for the first time.
+
+The second way is **demand paging**. Its rule is simple: the *first* use of a page always costs a walk. After that the page is there, until it is sent away.
 :::
 
 :::definition{#demand-paging term="Demand paging" depth="standard"}
-In **demand paging**, a page is brought into main memory only when a reference to it is made. Pages are
-never loaded in advance. The page table carries a **valid/invalid bit** (V) per entry: **valid = 1**
-means the page is in a frame (the entry holds the frame number); **valid = 0** means the page is not in
-memory — a reference to it causes a **page fault**.
+In **demand paging**, a page is brought into memory only when it is referenced, never in advance. Each page-table entry has a **valid/invalid bit** (V):
+
+- **V = 1:** the page is in a frame, and the entry holds the frame number.
+- **V = 0:** the page is not in memory. A reference to it causes a **page fault**.
 :::
 
 :::definition{#pure-demand term="Pure demand paging" depth="standard"}
@@ -129,11 +136,13 @@ fetch) therefore always faults.
 :::
 
 :::definition{#valid-bit term="Valid/invalid bit (V)" depth="standard"}
-Each page-table entry carries a **valid/invalid bit**: **V = 1** means the page is in a frame and the
-entry's frame number is meaningful; **V = 0** means the page is not in memory. The OS sets V = 1 when it
-loads a page (page-fault handler) and V = 0 when it evicts the page. A reference to a V = 0 page raises a
-page-fault trap; a V = 1 page translates immediately. The V bit answers "is the page in memory?" — the
-dirty bit answers "was it written?", the R/W bits answer "may I write?".
+Each bit in the entry answers one question:
+
+- **V:** is the page in memory? The OS sets it to 1 when it loads the page, and to 0 when it takes the page out.
+- **D** (dirty): was the page changed?
+- **R/W:** may I write to it?
+
+A reference to a page with V = 0 traps. With V = 1, the translation goes on at once.
 :::
 
 Watch the whole path of one reference — valid entry, then an invalid one that traps:
@@ -154,11 +163,11 @@ V=0. It cannot: the MMU only raises a trap; the OS does the disk I/O.
 Pages are 1 KB (1024 bytes). For byte address 5000, find the page number and the offset.
 
 :::step{why="Page size 2^10: the offset is addr mod 1024, the page is floor(addr / 1024)."}
-Offset $= 5000 \\bmod 1024 = 904$; page $= \\lfloor 5000/1024 \\rfloor = 4$.
+Offset $= 5000 \bmod 1024 = 904$; page $= \lfloor 5000/1024 \rfloor = 4$.
 :::
 
 :::answer
-Page 4, offset 904. Check: $4 \\times 1024 + 904 = 4096 + 904 = 5000$. Only page 4 is translated; the
+Page 4, offset 904. Check: $4 \times 1024 + 904 = 4096 + 904 = 5000$. Only page 4 is translated; the
 offset 904 passes through unchanged.
 :::
 ::::
@@ -209,29 +218,31 @@ fault. With one frame, faults = page changes in the trace.
 ## The page fault, step by step
 
 :::intuition{#fault-analogy title="The missing textbook" depth="standard"}
-You are reading chapter 4 of a book that is not on your desk. You raise your hand (the trap), the teacher
-notes where you stopped (saves your state), checks that chapter 4 is really yours (legality check), finds
-a free shelf spot or moves an old book to the store (frame allocation / victim), fetches the book from
-the store (disk read — the slow part), shelves it and marks the catalogue (updates the PTE), then tells
-you to continue (retry). You re-read the same sentence, and this time it is on your desk.
+You read "see page 12 of the atlas". The atlas is not on the desk. What do you do?
+
+1. Put a finger on the line where you stopped.
+2. Look whether you own an atlas at all.
+3. Make room on the desk. If you wrote in the book that leaves, keep those notes.
+4. Walk to the shelf and get the atlas. *This takes the time.*
+5. Go back to your line and **read it again**. Now it works.
+
+The OS does precisely this.
 :::
 
 :::definition{#fault-trap term="Page fault" depth="standard"}
-A **page fault** occurs when a memory reference finds the page's valid bit = 0. The MMU raises a
-**page-fault trap** (an interrupt) and control passes to the OS's page-fault handler, which loads the
-page and makes the instruction retry. A page fault is NOT an error — it is the normal mechanism of
-demand paging. (An *illegal* address — outside the process's address space, or a protection violation —
-is a different trap and usually kills the process.)
+A **page fault** occurs when a reference finds the valid bit = 0. The MMU raises a trap, the OS loads the page, and the instruction is tried again.
+
+A page fault is **not an error**. It is how demand paging works. An *illegal* address is something else: one that does not belong to the process, or a write to a page that may only be read. That normally ends the process.
 :::
 
 :::definition{#fault-steps term="Steps of the page-fault handler" depth="standard"}
-On a page fault the OS: (1) traps to kernel mode and **saves the process state** (registers, PC);
-(2) checks the page table that the access is **legal** (the VPN is within the process's space) — if not,
-the process is killed; (3) finds a **free frame**, or picks a **victim** frame and, if the victim is
-**dirty**, writes it back to disk first; (4) starts a **disk read** of the missing page into the frame;
-(5) blocks the process until the I/O finishes (the CPU runs other processes meanwhile); (6) **updates
-the PTE** (valid = 1, frame number, reference bit); (7) **restores** the process state and **retries the
-faulting instruction** — which now finds V=1 and completes.
+1. The trap switches to kernel mode, and the **state of the process is saved**.
+2. Is the access **legal**? If not, the process is ended.
+3. Find a **free frame**, or choose a **victim**. If the victim is **dirty**, write it to the disk first.
+4. Start the **disk read** of the missing page into this frame.
+5. The process is **blocked** until the disk is ready. The CPU runs others meanwhile.
+6. **Update the page table:** frame number, V = 1.
+7. When the process gets the CPU again, its state is restored and it **repeats the same instruction**.
 :::
 
 Follow the handler line by line as it services one fault:
@@ -240,16 +251,14 @@ Follow the handler line by line as it services one fault:
 :::
 
 :::definition{#fault-service term="Page-fault service time" depth="standard"}
-The **page-fault service time** is the total time from the faulting reference to the successful retry:
-trap overhead + (write-back of a dirty victim, if any) + the disk read of the page + PTE update and
-retry. It is dominated by the disk I/O — typically **1–10 ms**, while a normal memory access is
-**~100 ns**. A page fault is therefore roughly 10,000–100,000 times more expensive than a normal access.
+The **page-fault service time** is everything from the failed reference to the successful retry: the trap, writing back a dirty victim if there is one, reading the page, and updating the table.
+
+The disk takes nearly all of it. On a hard disk that is some milliseconds, while a memory access takes about 100 ns. So one page fault costs as much as 10,000 to 100,000 normal accesses.
 :::
 
-**Why it matters in GATE:** 2024's MMU question (in the paging lesson) and many fault questions hinge on
-"the MMU raises a trap when the page is not found" — the trap, not a hardware disk read, is what the MMU
-does. *Common mistake:* saying the faulting instruction is skipped or that the OS restarts the whole
-process — it retries the same instruction.
+**Why it matters in GATE:** who does what? The MMU only **raises a trap** when the page is not there (2024). Reading the disk is the work of the OS.
+
+*Common mistake:* the instruction is not skipped, and the process does not start again from the beginning. The **same instruction** is repeated.
 
 ::::example{#ex-trace-3frames level="medium" title="A reference string through 3 frames" depth="standard"}
 Reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2 with 3 initially empty frames. Count the faults
@@ -284,20 +293,19 @@ independently: V=0 -> page fault; V=1 but write forbidden -> protection fault.
 ## Page-fault cost and effective access time
 
 :::intuition{#emat-analogy title="One slow customer in a fast queue" depth="standard"}
-A photocopy shop serves most customers in 20 seconds, but one in a million asks for a 10-minute print job
-from the back room. The average service time is not 20 seconds — it is 20 seconds plus (1/1,000,000) x
-10 minutes = 20 s + 0.6 ms. The rare event must be multiplied by its probability BEFORE you decide it is
-negligible. Effective access time is exactly this average.
+How rare must a page fault be? Suppose a normal access takes 1 second, on a human scale. Then a page fault with a hard disk takes about a **day**. If it happens once in a thousand accesses, the average is not "about a second". It is more than a minute.
+
+So the average must be calculated, not guessed: how often × how expensive, for both cases.
 :::
 
 :::definition{#emat-fault term="Effective access time with page faults" depth="standard"}
 If a fraction $p$ of memory references fault, a non-faulting access costs the memory time $t_m$, and a
 faulting access costs the page-fault service time $t_f$ (which includes re-doing the access), then
 
-$$\\text{EMAT} = (1-p)\\, t_m + p\\, t_f.$$
+$$\text{EMAT} = (1-p)\, t_m + p\, t_f.$$
 
 If the question says the fault time is *additional* to the access (the access is repeated after the page
-arrives), use the additive form $\\text{EMAT} = (1-p)\\,t_m + p\\,(t_f + t_m)$. Read the wording.
+arrives), use the additive form $\text{EMAT} = (1-p)\,t_m + p\,(t_f + t_m)$. Read the wording.
 :::
 
 :::derivation{#emat-deriv of="emat-fault" depth="standard"}
@@ -317,7 +325,7 @@ When the question is per **instruction** rather than per access: an instruction 
 page fault adds $j$ more, and on average one fault occurs every $k$ instructions. Then the fault rate per
 instruction is $1/k$ and the effective instruction time is
 
-$$i + \\frac{j}{k}.$$
+$$i + \frac{j}{k}.$$
 
 The fault cost is *shared* over the $k$ instructions — not charged in full to one of them, and not
 multiplied by $k$.
@@ -325,18 +333,18 @@ multiplied by $k$.
 
 **Why it matters in GATE:** 1998 tests exactly $i + j/k$; 2000 (in the TLB lesson) and 2011 test the same
 rare × huge arithmetic per access; 2005 tests that more RAM means fewer faults and hence faster
-averages. *Common mistake:* answering $i + j\\,k$ or $(i+j)/k$ — always divide the event cost by the
+averages. *Common mistake:* answering $i + j\,k$ or $(i+j)/k$ — always divide the event cost by the
 event's period.
 
 ::::example{#ex-emat-1e-5 level="medium" title="One fault in 100,000 accesses" depth="standard"}
 Memory access 100 ns, page-fault service 8 ms, one fault per $10^5$ accesses. EMAT?
 
 :::step{why="Convert units first: 8 ms = 8 x 10^6 ns. p = 10^-5."}
-$p\\, t_f = 10^{-5} \\times 8 \\times 10^6 = 80$ ns.
+$p\, t_f = 10^{-5} \times 8 \times 10^6 = 80$ ns.
 :::
 
 :::step{why="Normal path: (1 - 10^-5) x 100 ≈ 100 ns."}
-$\\text{EMAT} \\approx 100 + 80 = 180$ ns.
+$\text{EMAT} \approx 100 + 80 = 180$ ns.
 :::
 
 :::answer
@@ -349,7 +357,7 @@ A memory access takes 1 µs. A page fault takes an **additional** 10 ms, after w
 normally. The hit ratio is 99.99 %. Average access time?
 
 :::step{why="10 ms = 10^4 µs; p = 10^-4. Because the fault is ADDITIONAL, the fault path costs t_f + t_m."}
-$\\text{EMAT} = 0.9999 \\times 1 + 0.0001 \\times (10^4 + 1)$ µs.
+$\text{EMAT} = 0.9999 \times 1 + 0.0001 \times (10^4 + 1)$ µs.
 :::
 
 :::answer
@@ -363,7 +371,7 @@ An instruction takes 5 µs of CPU time; a page fault adds 8 ms; on average one f
 instructions. Effective instruction time?
 
 :::step{why="Fault rate per instruction = 1/1000. 8 ms = 8000 µs. j/k = 8000/1000 = 8 µs."}
-$\\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
+$\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
 :::
 
 :::answer
@@ -372,20 +380,18 @@ $\\text{effective} = 5 + 8000/1000 = 5 + 8 = 13$ µs.
 ::::
 
 :::trick{#trick-rare title="Shortcut: rare x huge, multiply first" depth="standard"}
-For any tiny probability, compute $p \\times t_{event}$ FIRST and compare with the normal cost. If they
+For any tiny probability, compute $p \times t_{event}$ FIRST and compare with the normal cost. If they
 are comparable (as here: 80 ns vs 100 ns), the rare event dominates the average. *Worked use:* GATE
-2011's one-in-a-million fault: $10^{-6} \\times 10$ ms $= 10$ ns vs a 20 ns access — comparable, so
+2011's one-in-a-million fault: $10^{-6} \times 10$ ms $= 10$ ns vs a 20 ns access — comparable, so
 EMAT ≈ 30 ns, not 20 ns.
 :::
 
 ### Faults with a TLB: only the miss path can fault
 
 :::definition{#tlb-fault term="TLB and page faults together" depth="standard"}
-A TLB entry caches a translation that was valid when loaded, so a **TLB hit implies the page is in
-memory** — it can never fault. The valid bit lives in the PTE, which is consulted only on a **TLB
-miss**. Therefore, with TLB hit ratio $h$ and fault probability $p$ (of miss-path references):
+A **TLB hit** means that the page is in memory. So a hit can never fault. Only after a **miss** does the MMU look into the page table and see the valid bit. With TLB hit ratio $h$ and fault probability $p$ among the misses:
 
-$$\\text{EMAT} = h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m) + (1-h)\\,p\\,t_f.$$
+$$\text{EMAT} = h(t_{tlb}+t_m) + (1-h)(t_{tlb}+2t_m) + (1-h)\,p\,t_f.$$
 
 The fault term is multiplied by $(1-h)$ — faults are discovered only on the miss path.
 :::
@@ -395,7 +401,7 @@ The fault term is multiplied by $(1-h)$ — faults are discovered only on the mi
 
 **Why it matters in GATE:** 2020 (TLB lesson) chains TLB hit/miss × fault × dirty; the rule "a TLB hit
 cannot fault, so multiply the fault rate by the miss share" is the step students forget. *Common
-mistake:* adding $p\\,t_f$ for ALL references instead of only the TLB-miss references.
+mistake:* adding $p\,t_f$ for ALL references instead of only the TLB-miss references.
 
 ::::example{#ex-tlb-fault level="medium" title="EMAT with TLB and faults" depth="standard"}
 TLB lookup 10 ns, memory access 50 ns, TLB hit ratio 0.9, and 1 % of the TLB-miss references fault.
@@ -406,7 +412,7 @@ Base $= 54 + 11 = 65$ ns.
 :::
 
 :::step{why="Fault term: only the miss share can fault: 0.1 x 0.01 x 10^6 ns = 1000 ns."}
-$\\text{EMAT} = 65 + 1000 = 1065$ ns.
+$\text{EMAT} = 65 + 1000 = 1065$ ns.
 :::
 
 :::answer
@@ -418,18 +424,18 @@ only 0.1 % of all references.
 ### Dirty pages pay a write-back
 
 :::intuition{#dirty-analogy title="The annotated vs the pristine book" depth="standard"}
-When the librarian must clear a shelf, a pristine book is simply dropped (its content is still in the
-store's master copy), but a book full of your annotations must first be copied back to the master —
-extra work. The **dirty bit** records "this page was written since it was loaded", so only annotated
-pages pay the write-back.
+A book has to leave the desk. If you have only read it, you may simply drop your copy, since the original is on the shelf. If you wrote notes in it, the notes would be lost, so you must carry it back first. That is a second walk.
+
+The **dirty bit** remembers which case it is.
 :::
 
 :::definition{#dirty-bit term="Dirty bit and write-back" depth="standard"}
-The **dirty bit** (D) in a PTE is set by the hardware on every **write** to the page. When the page must
-be evicted, a dirty page is first **written back** to disk (swap space) — an extra disk write — while a
-clean page is dropped for free. On the fault path, if a fraction $q$ of victims are dirty, the average
-fault cost is $t_f + q\\,t_w$ where $t_w$ is the write-back time, giving
-$\\text{EMAT} = (1-p)t_m + p\\,(t_f + q\\,t_w)$.
+The hardware sets the **dirty bit** (D) at every **write** to the page. When the page has to leave:
+
+- **clean:** the copy on the disk is still correct, so the frame is simply reused;
+- **dirty:** it must first be **written back**, which costs an extra disk write.
+
+If a fraction $q$ of the victims is dirty and a write takes $t_w$, the average fault costs $t_f + q\,t_w$, and $\text{EMAT} = (1-p)t_m + p\,(t_f + q\,t_w)$.
 :::
 
 :::definition{#write-back term="Write-back" depth="standard"}
@@ -450,11 +456,11 @@ Memory access 20 ns; fault service 10 ms; fault rate $10^{-6}$; half of the faul
 the write-back costs 5 ms. EMAT?
 
 :::step{why="Average fault cost = t_f + q t_w = 10^7 + 0.5 x 5x10^6 = 10^7 + 2.5x10^6 = 1.25x10^7 ns."}
-$p \\times$ fault cost $= 10^{-6} \\times 1.25 \\times 10^7 = 12.5$ ns.
+$p \times$ fault cost $= 10^{-6} \times 1.25 \times 10^7 = 12.5$ ns.
 :::
 
 :::answer
-EMAT $\\approx 20 + 12.5 = 32.5$ ns.
+EMAT $\approx 20 + 12.5 = 32.5$ ns.
 :::
 ::::
 
@@ -463,11 +469,11 @@ An access costs $M = 100$ units when the page is present and $D = 10^7$ units wh
 measured average is $X = 200$ units. What is the fault rate?
 
 :::step{why="Solve X = (1-p) M + p D for p: X - M = p (D - M)."}
-$p = (200 - 100)/(10^7 - 100) = 100/9999900 \\approx 1.0001 \\times 10^{-5}$.
+$p = (200 - 100)/(10^7 - 100) = 100/9999900 \approx 1.0001 \times 10^{-5}$.
 :::
 
 :::answer
-$p = (X-M)/(D-M) \\approx 10^{-5}$ — one fault per ~100,000 accesses. The numerator must vanish when
+$p = (X-M)/(D-M) \approx 10^{-5}$ — one fault per ~100,000 accesses. The numerator must vanish when
 $X = M$ (no faults); that check kills the wrong options.
 :::
 ::::
@@ -475,18 +481,19 @@ $X = M$ (no faults); that check kills the wrong options.
 ## Copy-on-write: fork without copying
 
 :::intuition{#cow-analogy title="Two students sharing lecture notes — until one writes in them" depth="standard"}
-Two students share one set of lecture notes. As long as both only READ, one physical copy serves both.
-The moment one wants to annotate, the shop makes a photocopy for that student and the other keeps the
-original. Sharing first, copying on first write, is **copy-on-write (CoW)** — and it is how `fork()`
-works.
+You and a friend share one set of lecture notes. As long as you both only *read*, one copy is enough. When your friend wants to write in it, a copy is made of **that one page**, and only then.
+
+`fork()` makes a child with the same memory as its parent. Often the child calls `exec` right away and needs none of it. So why copy everything in advance? Share first, copy when somebody writes: **copy-on-write**.
 :::
 
 :::definition{#cow term="Copy-on-write (CoW)" depth="standard"}
-On `fork()`, the child gets a **copy of the parent's page table**, but the entries point to the **same
-frames**; each shared frame's **reference count** is incremented and the pages are marked **read-only
-(copy-on-write)**. The first **write** to a shared page traps (a CoW fault); the OS then allocates a fresh
-frame, copies the page, updates the writer's PTE, and decrements the refcount. Pages nobody writes are
-never copied.
+At `fork()`, the child gets a **copy of the page table**, and its entries point to the **same frames**. All these pages are marked **read-only**, and each frame counts how many use it. When one of the two writes to such a page:
+
+1. the write traps;
+2. the OS takes a new frame and copies this one page;
+3. the writer's entry now points to the copy, and the write is repeated.
+
+A page that nobody writes to is never copied.
 :::
 
 :::note{#fork-cow title="fork() in one line" depth="quick"}
@@ -545,20 +552,20 @@ One write -> one CoW fault -> one fresh frame with a copy of that page.
 ## Frame allocation: how many frames per process
 
 :::intuition{#alloc-analogy title="Dividing 100 library carrels between two study groups" depth="standard"}
-A library has 100 carrels and two study groups, one of 10 students and one of 30. Splitting 50/50 wastes
-carrels on the small group while the big one queues; giving carrels in the ratio 10:30 (25 and 75) matches
-demand. The third decision is the rule for taking a carrel back: anyone's (global) or only your own
-group's (local).
+There are 100 frames and two processes: a small one with 10 pages and a large one with 30. Who gets how many? Half and half would be 50 each, and the small one could not even use them. In proportion to size it would be 25 and 75.
+
+And when a process needs one more frame, may it take one from the other? This too has to be decided.
 :::
 
 :::definition{#frame-alloc term="Frame allocation" depth="standard"}
-With $F$ frames and $n$ processes, **equal allocation** gives each process $F/n$ frames; **proportional
-allocation** gives each a share in proportion to its address-space size (largest-remainder rounding so
-the shares sum to $F$). Replacement can be **global** (a faulting process may take any frame, so
-allocations drift) or **local** (a process evicts only its own pages, so its allocation is fixed and its
-fault rate predictable). Every process also has a **minimum** number of frames, determined by the
-**instruction set architecture** — e.g. an instruction whose operand can straddle a page boundary needs
-enough frames for both pages.
+With $F$ frames and $n$ processes:
+
+- **Equal allocation:** each gets $F/n$.
+- **Proportional allocation:** each gets a share according to its size, rounded so that the sum is $F$.
+- **Global replacement:** a process may take a frame from any other. The shares change over time.
+- **Local replacement:** a process gives up only its own pages. Its share stays the same.
+
+There is also a **minimum** for each process. It is set by the **instruction set**: all the pages that one instruction can touch must fit at the same time.
 :::
 
 :::note{#alloc-schemes title="The two allocation schemes" depth="quick"}
@@ -595,17 +602,15 @@ Equal 50/50; proportional 25/75. With sizes 10/30/60 the proportional split of 1
 ## Swap space: the warehouse across the street
 
 :::intuition{#swap-analogy title="The store room behind the shop" depth="standard"}
-The shop's counter holds only what is selling now; everything else lives in the store room across the
-street, in a reserved area that belongs to the shop (not to the mall's shared storage). Pages that do not
-fit in memory are kept in exactly such a reserved disk area — the **swap space**.
+Where do pages wait that have no place in memory? In a part of the disk that is kept only for this: the **swap space**. It is not a folder with files. It is more like the shelf in the next room, where only your own books stand.
 :::
 
 :::definition{#swap-space term="Swap space" depth="standard"}
-The **swap space** is a reserved region of the **disk** used to hold paged-out process pages — it stores
-process data, not files, HTML or drivers. It resides on disk, never in RAM or ROM. To back a virtual
-address space of $V$ bytes with $R$ bytes of RAM, the swap area must hold at least $V - R$ bytes of
-pages in the worst case. Pages are swapped **out** on eviction (written back if dirty) and swapped
-**in** only when a fault references them — the basic model never prefetches from swap.
+The **swap space** is a reserved area of the **disk** for the pages of processes. It is not in RAM or ROM.
+
+- **Size:** to back $V$ bytes of virtual memory with $R$ bytes of RAM, at least $V - R$ bytes are needed in the worst case.
+- **Out:** when a page is evicted. It is written only if it is dirty or has no copy on the disk yet.
+- **In:** only when a fault asks for it. The basic model never loads in advance.
 :::
 
 :::viz{#viz-swap spec="os-demand-paging-swap" mode="animate" depth="standard"}
@@ -619,7 +624,7 @@ A machine has a 32-bit virtual address space and 16 MB of RAM. What is the minim
 back the whole virtual space?
 
 :::step{why="VA = 2^32 B = 4 GB; RAM = 2^24 B = 16 MB. Worst case: every page not in RAM must be on disk."}
-Swap $\\ge 2^{32} - 2^{24} = 4\\,\\text{GB} - 16\\,\\text{MB} = 4080$ MB.
+Swap $\ge 2^{32} - 2^{24} = 4\,\text{GB} - 16\,\text{MB} = 4080$ MB.
 :::
 
 :::answer
@@ -631,19 +636,15 @@ working-set excess, not the whole VA space.
 ## The 64-bit case
 
 :::intuition{#bits64-analogy title="A city with 2^52 possible house numbers" depth="standard"}
-A 64-bit address can name $2^{64}$ bytes — more houses than there are atoms on Earth. Obviously no one
-builds a directory listing every house: the directory itself is paged, and only the neighbourhoods in
-use get directory pages. That is why 64-bit systems need demand paging and multilevel page tables — a
-flat page table would not fit in the universe.
+With 64 bits you can name $2^{64}$ bytes, about 18 billion gigabytes. No computer has so much memory, and no program needs it. The address space is like a country with an endless number of house numbers, where only a few streets have been built. So we must not spend memory on the empty land, not even for lists of it.
 :::
 
 :::definition{#vm-64bit term="The 64-bit address space" depth="standard"}
-A 64-bit virtual address with 4 KB pages has $2^{52}$ pages. A flat page table with 8-byte entries would
-need $2^{52} \\times 8 = 2^{55}$ bytes = 32 PB for **one** process — impossible. Real 64-bit systems use
-fewer address bits in practice (48-bit VA on x86-64: still a 512 GB flat table — impossible), so page
-tables are **sparse and multilevel**, and demand paging loads even page-table pages on demand. The
-virtual space is limited by the address lines (MAR) and the swap space; the physical space is limited by
-the installed RAM.
+With 64-bit addresses and 4 KB pages there are $2^{52}$ pages. A flat page table with 8-byte entries would take $2^{52} \times 8 = 2^{55}$ bytes = 32 PB, for **one** process.
+
+Real x86-64 machines mostly use 48 bits. A flat table would still take 512 GB. So the tables are **multilevel** and exist only where something is in use.
+
+The virtual space is limited by the address width and the swap space, the physical space by the RAM that is installed.
 :::
 
 :::viz{#viz-64bit spec="os-demand-paging-64bit" mode="animate" depth="standard"}
@@ -653,7 +654,7 @@ the installed RAM.
 4 KB pages, 8-byte PTEs. Size of one flat page table for 32-bit, 48-bit and 64-bit virtual spaces?
 
 :::step{why="Entries = 2^(VA bits - 12); size = entries x 8 B."}
-32-bit: $2^{20} \\times 8 = 8$ MB. 48-bit: $2^{36} \\times 8 = 2^{39}$ B = 512 GB. 64-bit: $2^{52} \\times 8 = 2^{55}$ B = 32 PB.
+32-bit: $2^{20} \times 8 = 8$ MB. 48-bit: $2^{36} \times 8 = 2^{39}$ B = 512 GB. 64-bit: $2^{52} \times 8 = 2^{55}$ B = 32 PB.
 :::
 
 :::answer
@@ -665,19 +666,20 @@ and demand paging are mandatory beyond 32 bits.
 ## Why virtual memory: advantages and limits
 
 :::definition{#vm-advantages term="What virtual memory buys" depth="standard"}
-Virtual memory gives: (1) **programs larger than physical memory** can run; (2) each process a
-**protected, private address space** (isolation between users — removing VM makes efficient multi-user
-support impossible); (3) **more multiprogramming** (more processes fit, since only their active pages
-are resident); (4) loaders/linkers free from physical placement. It does **not** make memory access
-faster on average — it is slower (extra translation, occasional faults) — and it does **not** reduce
-context-switch overhead; if anything it adds to it.
+What virtual memory brings:
+
+- programs can be **larger than the physical memory**;
+- each process has a **private, protected address space**;
+- **more processes** fit, because only their active pages are in memory;
+- a program can be placed anywhere, which makes linking and loading easier.
+
+What it does **not** bring: a single memory access does not get faster. On average it gets slower, through translation and faults. And a context switch does not get cheaper.
 :::
 
 :::definition{#locality term="Locality of reference" depth="standard"}
-**Locality of reference** is the empirical rule that a process's references cluster in a small set of
-pages over any short window (the pages of the current loop, function and data). It is what makes demand
-paging work: the resident working set serves almost all references, so faults stay rare. A reference is
-*likely to be to one of the pages used in the last few references* — not guaranteed to be.
+Why does it work so well? Because of **locality of reference**: in any short time, a program touches only a few of its pages, those of the current loop, function and data. If they are in memory, almost nothing else is needed.
+
+It is a tendency and not a law. The next reference is *likely* to go to a page used a moment ago, but it does not have to.
 :::
 
 **Why it matters in GATE:** 1999 (advantages: protected address spaces + programs larger than memory),
@@ -686,6 +688,20 @@ paging work: the resident working set serves almost all references, so faults st
 it is the opposite; its wins are capacity, protection and multiprogramming.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: demand paging and page faults" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 14 (1991, 1995 ×2, 1997, 1998, 1999, 2001 ×2, 2004, 2005 ×2, 2006, 2008 IT ×2) |
+| Marks | 9 one-mark and 5 two-mark |
+| Pattern 1 | Pure demand paging fault counts from an address trace (1 frame): 1995, IT-2007 |
+| Pattern 2 | Effective access/instruction time with page faults: 1998, 2005 |
+| Pattern 3 | The valid/invalid and dirty bits in the PTE: IT-2008 |
+| Pattern 4 | What limits the address space; swap space: 1991, 1995, 2001, 2005 |
+| Pattern 5 | Frame allocation and the minimum frames: 2004 |
+| Pattern 6 | What virtual memory is good for / its false claims: 1999, 2001, 2006, 1997 |
+| What examiners test | That a V=0 reference traps; that the first reference in pure demand paging always faults; rare × huge in EMAT; faults discovered only on the TLB-miss path; dirty victims pay a write-back; fork copies lazily (CoW); VA space > RAM < disk |
+:::
 
 Each question below is preceded by one line on what it tests and which section/scene to revise; the
 numeric and trace questions get their own animated walkthrough first.
@@ -835,9 +851,9 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - **Page fault**: MMU traps; the OS saves state, checks legality, finds a free frame or evicts a victim
   (writing it back if **dirty**), reads the page from disk, sets V=1, restores and **retries** the
   instruction. Service time ~ms vs ~100 ns per access.
-- **EMAT** $= (1-p)t_m + p\\,t_f$ (or additive if the fault is "additional"); per instruction
-  $i + j/k$. With a TLB, faults are discovered only on the **miss path**: add $(1-h)\\,p\\,t_f$. Rare ×
-  huge — multiply first. Dirty fraction $q$ adds $q\\,t_w$ per fault.
+- **EMAT** $= (1-p)t_m + p\,t_f$ (or additive if the fault is "additional"); per instruction
+  $i + j/k$. With a TLB, faults are discovered only on the **miss path**: add $(1-h)\,p\,t_f$. Rare ×
+  huge — multiply first. Dirty fraction $q$ adds $q\,t_w$ per fault.
 - **Copy-on-write**: `fork()` copies the page table, shares frames (refcount up, read-only); the first
   write traps and copies just that page.
 - **Frame allocation**: equal ($F/n$) vs proportional (by size); replacement **global** vs **local**;
@@ -853,7 +869,7 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - Forgetting that in pure demand paging the FIRST reference to every page faults, including the very
   first instruction fetch.
 - Mixing units (ns vs ms) inside one EMAT sum — convert everything to one unit first.
-- Treating a one-in-a-million fault as negligible without multiplying: $10^{-6} \\times 10$ ms = 10 ns
+- Treating a one-in-a-million fault as negligible without multiplying: $10^{-6} \times 10$ ms = 10 ns
   is often comparable to the whole normal access.
 - Using the additive fault form when the question means the fault replaces the access (and vice versa) —
   read "additional" carefully.

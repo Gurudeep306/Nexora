@@ -1,0 +1,478 @@
+{
+ "version": 1,
+ "title": "Weighing with a few weights",
+ "width": 640,
+ "height": 304,
+ "narrow": {
+  "width": 360,
+  "height": 304
+ },
+ "intro": "The seller has an old balance and four weights. He wants the weight of the sack as a number, in as few tries as he can.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four weights: 8, 4, 2 and 1 kg. How heavy is the sack?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "How heavy is the sack?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "ls",
+   "type": "text",
+   "x": 48,
+   "y": 62,
+   "text": "the sack",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 28,
+    "size": 13
+   }
+  },
+  {
+   "id": "sack",
+   "type": "box",
+   "x": 48,
+   "y": 74,
+   "w": 387.6,
+   "h": 34,
+   "tone": "info",
+   "fill": "info",
+   "label": "? kg",
+   "size": 16,
+   "narrow": {
+    "x": 28,
+    "w": 216.6,
+    "size": 14
+   }
+  },
+  {
+   "id": "lw",
+   "type": "text",
+   "x": 48,
+   "y": 132,
+   "text": "our weights",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 28,
+    "size": 13
+   }
+  },
+  {
+   "id": "w8",
+   "type": "box",
+   "x": 48,
+   "y": 144,
+   "w": 272,
+   "h": 34,
+   "hidden": true,
+   "label": "8",
+   "size": 16,
+   "narrow": {
+    "x": 28,
+    "w": 152,
+    "size": 14
+   }
+  },
+  {
+   "id": "w4",
+   "type": "box",
+   "x": 320,
+   "y": 144,
+   "w": 136,
+   "h": 34,
+   "hidden": true,
+   "label": "4",
+   "size": 16,
+   "narrow": {
+    "x": 180,
+    "w": 76,
+    "size": 14
+   }
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 320,
+   "y": 144,
+   "w": 68,
+   "h": 34,
+   "hidden": true,
+   "label": "2",
+   "size": 16,
+   "narrow": {
+    "x": 180,
+    "w": 38,
+    "size": 14
+   }
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 388,
+   "y": 144,
+   "w": 34,
+   "h": 34,
+   "hidden": true,
+   "label": "1",
+   "size": 16,
+   "narrow": {
+    "x": 218,
+    "w": 19,
+    "size": 14
+   }
+  },
+  {
+   "id": "h8",
+   "type": "text",
+   "x": 221.0,
+   "y": 208,
+   "text": "8 kg",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 96.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b8",
+   "type": "box",
+   "x": 192,
+   "y": 220,
+   "w": 58,
+   "h": 38,
+   "mono": true,
+   "label": "?",
+   "size": 18,
+   "narrow": {
+    "x": 72,
+    "w": 48,
+    "size": 17
+   }
+  },
+  {
+   "id": "h4",
+   "type": "text",
+   "x": 285.0,
+   "y": 208,
+   "text": "4 kg",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 150.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 256,
+   "y": 220,
+   "w": 58,
+   "h": 38,
+   "mono": true,
+   "label": "?",
+   "size": 18,
+   "narrow": {
+    "x": 126,
+    "w": 48,
+    "size": 17
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 349.0,
+   "y": 208,
+   "text": "2 kg",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 204.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 320,
+   "y": 220,
+   "w": 58,
+   "h": 38,
+   "mono": true,
+   "label": "?",
+   "size": 18,
+   "narrow": {
+    "x": 180,
+    "w": 48,
+    "size": 17
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 413.0,
+   "y": 208,
+   "text": "1 kg",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 258.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 384,
+   "y": 220,
+   "w": 58,
+   "h": 38,
+   "mono": true,
+   "label": "?",
+   "size": 18,
+   "narrow": {
+    "x": 234,
+    "w": 48,
+    "size": 17
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 284,
+   "text": "Try the biggest weight first",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Put on 8 kg. The sack is still heavier, so 8 stays. Write 1.",
+   "patches": [
+    {
+     "id": "w8",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b8",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 is not too much: keep it",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 4 kg. That makes 12, which is more than the sack. Take it off again, and write 0.",
+   "patches": [
+    {
+     "id": "w4",
+     "set": {
+      "hidden": false,
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "label": "0",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "12 is too much: take 4 off",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 2 kg. That makes 10. The sack is still heavier, so 2 stays.",
+   "patches": [
+    {
+     "id": "w4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "8 + 2 = 10: keep it",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 1 kg. That makes 11, and it stays. Four tries gave four bits: 1011, which is 11.",
+   "patches": [
+    {
+     "id": "w1",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "1011 = 8 + 2 + 1 = 11 kg",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The sack weighs a little more, 11.4 kg. We have no smaller weight, so that rest is lost. More and smaller weights lose less.",
+   "patches": [
+    {
+     "id": "ls",
+     "set": {
+      "text": "the sack, really 11.4 kg",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "sack",
+     "set": {
+      "label": "11.4 kg",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Lost: 0.4 kg, always less than 1 kg",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And back again? Read 1011, put on 8, 2 and 1. That rebuilds 11 kg from the bits, but not the lost rest.",
+   "patches": [
+    {
+     "id": "w8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sack",
+     "set": {
+      "label": "11.4 kg",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "ls",
+     "set": {
+      "text": "the sack, long gone",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "lw",
+     "set": {
+      "text": "rebuilt from the bits: 11 kg",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Bits to weight is the easy direction",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -19,25 +19,58 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 1 of 3.* Every circuit in Chapters 2 to 5 had a simple promise: tell me the
-inputs now and I will tell you the outputs now. Nothing that happened a second ago mattered. That
-promise is exactly what a computer cannot live with. A register must still hold a number after the
-wires that wrote it have moved on; a counter must know where it was to know where to go next. This
-chapter is about circuits that **remember**, and this first lesson finds the one ingredient that makes
-memory possible: **feedback**, a wire that carries a circuit's output back into its own input. We will
-learn to decide, for any loop, whether it settles, remembers or oscillates; build the classic one-bit
-memories, the **SR latch** from NOR gates and from NAND gates; meet the input pair that is "forbidden"
-and see, gate delay by gate delay, the **race** it causes; and tame the latch with an enable input,
-ending with the **D latch** and the multiplexer-with-feedback that GATE 2023 asked about.
+In a bus you press "stop" for half a second. The lamp in front of the driver lights up, and it **stays
+on** after you let go, until the driver has stopped and cleared it. Nobody is holding the button. So who
+is keeping the lamp on?
+
+No circuit in Chapters 2 to 5 could do it. Each of them answers only the question "what are the inputs
+**now**?". This chapter builds circuits that **remember**, and it takes eight steps:
+
+1. **Latches** (this lesson): one bit of memory, made from a loop.
+2. **Flip-flops:** a memory that listens only at one moment.
+3. **Analysis:** what a circuit with several flip-flops will do next.
+4. **Ripple counters:** counting with as few parts as possible.
+5. **Synchronous counters:** counting fast, in any order you like.
+6. **Shift registers:** bits that move along a row.
+7. **State machines:** any behaviour that needs a memory.
+8. **State minimisation:** the same behaviour with fewer states.
+
+:::why{#why-latches title="Why memory needs a loop" depth="quick"}
+- **The problem:** A short press must have a lasting effect. The lamp must know that somebody pressed, after the press is over.
+- **The obvious way:** Wire the button to the lamp, through any gates you like.
+- **Where it hurts:** When the finger leaves the button, every gate falls back to its old output within nanoseconds. Gates have no past.
+- **The idea:** Take the lamp's own signal and lead it **back to the input**. Now the lamp keeps itself on. A second button breaks the loop when the job is done.
+:::
+
+:::viz{#world-bus spec="world-bus-stop-request" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-latches depth="quick"}
+- **Feedback:** a wire that carries an output back to an input of the same circuit.
+- **State:** what the circuit remembers at this moment. Here it is one bit, $Q$.
+- **Stable:** the loop agrees with itself, so nothing changes until an input does.
+- **Set and reset:** make the stored bit 1, and make it 0.
+- **Latch:** a one-bit memory built from a loop of gates.
+- **Enable:** an input that opens or closes the door in front of the latch.
+:::
+
+By the end of this lesson you can:
+
+- decide for any loop of gates whether it settles, remembers or swings for ever;
+- build the **SR latch** from NOR or NAND gates, and follow the race after its "forbidden" input, delay by delay;
+- build the **D latch** and the multiplexer with feedback that GATE 2023 asked about.
 
 ## Where this fits
 
-[Chapter 2, Lesson 6](lesson:gate-circuit-analysis) taught you to evaluate a gate circuit line by line
-and to count its propagation delay. Every circuit there was **acyclic**: you could order the gates so
-that each one's inputs were already known. In [Chapter 5, Lesson 1](lesson:combinational-design) we
-warned that a loop of gates breaks that rule and turns a circuit into a memory. This lesson is that warning taken
-seriously. The latches built here are the raw material of [Lesson 2](lesson:flip-flops), where two of
-them are combined into an edge-triggered flip-flop, and of everything after it in this chapter:
+[Chapter 2, Lesson 6](lesson:gate-circuit-analysis) taught you to evaluate a gate circuit line by
+line and to count its propagation delay. Every circuit there was **acyclic**: you could order the
+gates so that each one's inputs were already known.
+
+In [Chapter 5, Lesson 1](lesson:combinational-design) we warned that a loop of gates breaks that
+rule and turns a circuit into a memory. This lesson is that warning taken seriously.
+
+The latches built here are the raw material of [Lesson 2](lesson:flip-flops), where two of them
+are combined into an edge-triggered flip-flop, and of everything after it in this chapter:
 registers, counters and state machines are all flip-flops plus combinational logic.
 
 :::table{#radar title="GATE radar: feedback, latches and races" depth="quick"}
@@ -54,16 +87,22 @@ registers, counters and state machines are all flip-flops plus combinational log
 ## Feedback: how a circuit remembers
 
 :::intuition{#memory-intuition title="A doorbell and a light switch" depth="standard"}
-A doorbell rings only while you press the button. Let go and it stops: the bell has no idea that anyone
-ever pressed it. That is a combinational circuit, output now = function of input now. A light switch is
-different. Flip it up and walk away: the light stays on. Flip it down and walk away: it stays off. The
+A doorbell rings only while you press the button. Let go and it stops: the bell has no idea that
+anyone ever pressed it. That is a combinational circuit, output now = function of input now. A
+light switch is different.
+
+Flip it up and walk away: the light stays on. Flip it down and walk away: it stays off. The
 switch **remembers the last thing you did to it**, even though nobody is touching it now.
 
-How could gates, which only ever compute "output = function of inputs", behave like the switch? The
-trick is to let a gate **see its own output**. If an OR gate's output is wired back to one of its inputs,
-then once the output becomes 1, the gate is told "one of your inputs is 1", so it keeps saying 1, which
-keeps telling it that an input is 1, and so on, forever. The circuit is now holding itself up by its own
-bootstraps: the 1 is stored in the loop. Everything in this lesson is a careful version of that picture.
+How could gates, which only ever compute "output = function of inputs", behave like the switch?
+The trick is to let a gate **see its own output**.
+
+If an OR gate's output is wired back to one of its inputs, then once the output becomes 1, the
+gate is told "one of your inputs is 1", so it keeps saying 1, which keeps telling it that an
+input is 1, and so on, forever.
+
+The circuit is now holding itself up by its own bootstraps: the 1 is stored in the loop.
+Everything in this lesson is a careful version of that picture.
 :::
 
 :::definition{#feedback-def term="Feedback and sequential circuits" depth="standard"}
@@ -77,10 +116,12 @@ outputs are a function of its present inputs alone ([Chapter 5, Lesson 1](lesson
 proves that).
 :::
 
-Notice what changes when we close a loop. In an acyclic circuit we can always compute the output: start
-from the inputs and work forward. In a loop there is no "forward": to compute $Q$ we need $Q$. So the
-question "what is the output?" turns into a different question, "which values of $Q$ are **consistent**
-with themselves?". Those consistent values are the circuit's possible resting states.
+Notice what changes when we close a loop. In an acyclic circuit we can always compute the output:
+start from the inputs and work forward.
+
+In a loop there is no "forward": to compute $Q$ we need $Q$. So the question "what is the
+output?" turns into a different question, "which values of $Q$ are **consistent** with
+themselves?". Those consistent values are the circuit's possible resting states.
 
 :::definition{#stable-state term="Loop function and stable state" depth="standard"}
 Cut the feedback wire. On one side of the cut the circuit receives a value $Q$ (the **present state**,
@@ -163,27 +204,35 @@ output fed back. The block computes $aQ + ab + bQ$, which is the **majority** of
 :::
 
 :::trick{#trick-cut-loop title="Cut, try 0, try 1" depth="standard"}
-For a one-wire loop you never need timing diagrams to find the stable states: cut the loop and evaluate
-the circuit twice per input row, once with $Q = 0$ and once with $Q = 1$. A value that comes back unchanged
-is stable. **Why it works:** a stable state is by definition a value that reproduces itself, and with one
-loop wire there are only two candidates. **When it fails:** with two or more loop wires (the latches
-below) you must try every combination of the loop wires, $2^k$ of them, and you also need timing to
-decide what happens when no combination is stable or when several gates change at once.
+For a one-wire loop you never need timing diagrams to find the stable states: cut the loop and
+evaluate the circuit twice per input row, once with $Q = 0$ and once with $Q = 1$. A value that
+comes back unchanged is stable.
+
+**Why it works:** a stable state is by definition a value that reproduces itself, and with one
+loop wire there are only two candidates.
+
+**When it fails:** with two or more loop wires (the latches below) you must try every combination
+of the loop wires, $2^k$ of them, and you also need timing to decide what happens when no
+combination is stable or when several gates change at once.
 :::
 
 :::trap{#trap-odd-ring title="An odd number of inversions round the loop" depth="standard"}
-If every input is held and the signal passes through an **odd** number of inversions on its way round
-the loop, then $f = \overline{Q}$ and no state is stable: the circuit oscillates. The simplest case is a
-ring of an odd number $k$ of inverters, the **ring oscillator**. A change travels round the ring in
-$k\,t_{pd}$, comes back inverted, and must travel round again before the node returns to its first value,
-so the period is $2k\,t_{pd}$ (derived below).
+If every input is held and the signal passes through an **odd** number of inversions on its way
+round the loop, then $f = \overline{Q}$ and no state is stable: the circuit oscillates.
 
-Examiners use the same idea in disguise. GATE 1993 asked when a two-state machine "should have a stable
-state". The figure is missing from the paper; as usually reproduced, the machine leaves state 1 when
-$a = 0$ and leaves state 2 when $b = 0$. With $a = b = 0$ it hops between the two states for ever, an
-oscillation with no stable state; any 1 on $a$ or $b$ stops it in one state: $a + b = 1$. The tempting wrong
-answer is the oscillating condition itself, $\overline{a + b} = 1$, picked by a student who reads "both
-inputs 0" as "nothing is happening, so it must be resting".
+The simplest case is a ring of an odd number $k$ of inverters, the **ring oscillator**. A change
+travels round the ring in $k\,t_{pd}$, comes back inverted, and must travel round again before
+the node returns to its first value, so the period is $2k\,t_{pd}$ (derived below).
+
+Examiners use the same idea in disguise. GATE 1993 asked when a two-state machine "should have a
+stable state". The figure is missing from the paper; as usually reproduced, the machine leaves
+state 1 when $a = 0$ and leaves state 2 when $b = 0$.
+
+With $a = b = 0$ it hops between the two states for ever, an oscillation with no stable state;
+any 1 on $a$ or $b$ stops it in one state: $a + b = 1$.
+
+The tempting wrong answer is the oscillating condition itself, $\overline{a + b} = 1$, picked by
+a student who reads "both inputs 0" as "nothing is happening, so it must be resting".
 :::
 
 :::derivation{#ring-period of="the period of a ring oscillator" depth="standard"}
@@ -201,11 +250,14 @@ One period is one rise plus one fall of the same node, which took two trips roun
 
 $$T = 2k\,t_{pd}, \qquad f = \frac{1}{2k\,t_{pd}}.$$
 
-**Why "two trips" and not one.** After one trip the node has changed, but in the opposite direction; a period is
-not complete until the waveform repeats, which needs the second, re-inverting trip. **Sanity check.** $k = 1$
-is a single inverter (or the NOR gate of the 1993 model below with $a = b = 0$) driving itself: $T = 2t_{pd}$, so
-the output changes every gate delay, which is exactly what the gate-delay simulation shows ($Q$ = 0, 1, 0, 1, …
-one value per delay). And $k = 3$, $t_{pd} = 1$ ns gives $T = 6$ ns, the worked example further down.
+**Why "two trips" and not one.** After one trip the node has changed, but in the opposite
+direction; a period is not complete until the waveform repeats, which needs the second,
+re-inverting trip.
+
+**Sanity check.** $k = 1$ is a single inverter (or the NOR gate of the 1993 model below with
+$a = b = 0$) driving itself: $T = 2t_{pd}$, so the output changes every gate delay, which is
+exactly what the gate-delay simulation shows ($Q$ = 0, 1, 0, 1, … one value per delay). And
+$k = 3$, $t_{pd} = 1$ ns gives $T = 6$ ns, the worked example further down.
 :::
 
 :::note{#recap-feedback title="Recap" depth="quick"}
@@ -295,10 +347,12 @@ $Y = 0$ by any 0 on $A$, $B$ or $C$.
 ::::
 
 ::::example{#ex-fb-1993 level="gate" title="Edge case: a NOR gate fed back on itself (the 1993 idea as a gate loop)" depth="standard"}
-GATE 1993 gave a two-state machine with inputs $a$ and $b$ (figure missing from the paper) and asked for the
-restriction on the inputs under which it has a stable state. Here is our own gate-level version of the same
-idea: a 3-input NOR gate has inputs $a$, $b$ and its own output $Q$. What restriction on the inputs makes the
-circuit have a stable state? Then check the answer against the two-state machine.
+GATE 1993 gave a two-state machine with inputs $a$ and $b$ (figure missing from the paper) and
+asked for the restriction on the inputs under which it has a stable state.
+
+Here is our own gate-level version of the same idea: a 3-input NOR gate has inputs $a$, $b$ and
+its own output $Q$. What restriction on the inputs makes the circuit have a stable state? Then
+check the answer against the two-state machine.
 
 :::step{why="Cut the loop to get an ordinary function of the inputs and Q."}
 $Q^+ = \overline{a + b + Q}$.
@@ -314,10 +368,13 @@ every gate delay.
 :::
 
 :::step{why="The paper's machine is a state diagram, not a gate, so we read its stable states straight off the arcs: a state is stable when no arc leaves it for the present input."}
-As usually reproduced, the 1993 machine leaves state 1 when $a = 0$ and leaves state 2 when $b = 0$. For
-$ab = 00$ both states have an arc out, so it hops 1, 2, 1, 2, … for ever: no stable state. For $ab = 10$ state 1
-has no arc out (stable) and state 2 leaves for state 1; for $ab = 01$ state 2 is stable; for $ab = 11$ both are.
-So a stable state exists exactly when $a + b = 1$, the same condition as the NOR loop.
+As usually reproduced, the 1993 machine leaves state 1 when $a = 0$ and leaves state 2 when
+$b = 0$. For $ab = 00$ both states have an arc out, so it hops 1, 2, 1, 2, … for ever: no stable
+state.
+
+For $ab = 10$ state 1 has no arc out (stable) and state 2 leaves for state 1; for $ab = 01$ state
+2 is stable; for $ab = 11$ both are. So a stable state exists exactly when $a + b = 1$, the same
+condition as the NOR loop.
 :::
 
 :::answer
@@ -327,18 +384,30 @@ oscillate only for $a = b = 0$, so the 1993 key (B, $a + b = 1$) does not depend
 :::
 ::::
 
+:::world{#world-latches depth="quick"}
+- **Bouncing buttons:** a metal contact jumps several times in the first milliseconds of a press. An SR latch turns that into one clean change.
+- **Fast memory in a processor:** each bit of the cache sits in a small loop of two inverters. It holds as long as there is power.
+- **Machine start and stop:** in a workshop, a green button starts a motor and a red one stops it. The holding wire around the green button is this same loop.
+- **What a latch cannot do:** switch the power off, and the loop is dead and the bit is lost. Also, while its door is open, every wobble at the input goes straight through.
+:::
+
 ## The SR latch
 
 :::intuition{#sr-intuition title="Two people holding each other up" depth="standard"}
-Picture two people standing back to back, each told: "stand up unless your partner is standing". If A
-stands, B sits; B sitting lets A keep standing. That arrangement is stable. The opposite arrangement
-(B up, A down) is just as stable. So the pair has **two** resting states and stays in whichever one it
-is in: a memory of one bit.
+Picture two people standing back to back, each told: "stand up unless your partner is standing".
+If A stands, B sits; B sitting lets A keep standing. That arrangement is stable.
 
-To make it useful we need a way to choose the state. Give the pair two buttons: **Set** holds B down, so A
-stands; **Reset** holds A down, so B stands. Press nothing and the pair keeps its state. Press both and
-both are held down at once, which breaks the "exactly one is standing" rule; let both buttons go at the
-same instant and both try to stand at once, see each other standing, both sit, and so on. That is the forbidden input and its race, and we will watch it happen gate by gate.
+The opposite arrangement (B up, A down) is just as stable. So the pair has **two** resting states
+and stays in whichever one it is in: a memory of one bit.
+
+To make it useful we need a way to choose the state. Give the pair two buttons: **Set** holds B
+down, so A stands; **Reset** holds A down, so B stands. Press nothing and the pair keeps its
+state.
+
+Press both and both are held down at once, which breaks the "exactly one is standing" rule; let
+both buttons go at the same instant and both try to stand at once, see each other standing, both
+sit, and so on. That is the forbidden input and its race, and we will watch it happen gate by
+gate.
 :::
 
 :::definition{#sr-nor term="The NOR SR latch" depth="standard"}
@@ -352,11 +421,13 @@ $S = R = 0$ leaves the latch holding its last value. There are two loop wires ($
 but in normal use they carry complementary values, which is why the second one is named $\overline{Q}$.
 :::
 
-Why does it work? A 1 is the **controlling** value of a NOR gate: one 1 on any input forces the output to
-0, whatever the other input is. So $S = 1$ forces $\overline{Q} = 0$; then gate 1 sees $R = 0$ and
-$\overline{Q} = 0$, so $Q = 1$. With $S = R = 0$ each NOR simply inverts the other's output, and the two
-inverters in a ring form an **even** loop: two stable states, $Q\overline{Q} = 10$ and $01$, exactly the
-memory case of the theorem.
+Why does it work? A 1 is the **controlling** value of a NOR gate: one 1 on any input forces the
+output to 0, whatever the other input is. So $S = 1$ forces $\overline{Q} = 0$; then gate 1 sees
+$R = 0$ and $\overline{Q} = 0$, so $Q = 1$.
+
+With $S = R = 0$ each NOR simply inverts the other's output, and the two inverters in a ring form
+an **even** loop: two stable states, $Q\overline{Q} = 10$ and $01$, exactly the memory case of
+the theorem.
 
 The latch has **two** loop wires, so the "cut, try 0, try 1" trick becomes "cut both, try all four". It is worth
 doing once by hand, because every row of the latch's table, including the forbidden one, falls out of it.
@@ -376,11 +447,16 @@ $\overline{Q}{}^+ = \overline{S + Q}$. A pair is stable when the gates reproduce
 Each entry is two NOR evaluations. For example, $SR = 00$ from $Q\overline{Q} = 00$: $Q^+ = \overline{0 + 0} = 1$ and
 $\overline{Q}{}^+ = \overline{0 + 0} = 1$, so the gates produce 11, which differs from 00: not stable.
 
-**Reading the table.** For $SR = 00$ two pairs reproduce themselves, which is the memory; the pairs 00 and 11 are
-not stable and turn into each other (00 → 11 → 00), and that two-cycle is exactly the race we meet below. For
-$SR = 01$ and $10$ there is one stable pair, the reset and set states. For $SR = 11$ the only stable pair is 00, so
-the forbidden input is perfectly stable, it just is not a pair of complements. **Sanity check.** The fixed points
-found by `seqlib.fixed_points` on the two-NOR netlist are exactly the last column.
+**Reading the table.** For $SR = 00$ two pairs reproduce themselves, which is the memory; the
+pairs 00 and 11 are not stable and turn into each other (00 → 11 → 00), and that two-cycle is
+exactly the race we meet below.
+
+For $SR = 01$ and $10$ there is one stable pair, the reset and set states. For $SR = 11$ the only
+stable pair is 00, so the forbidden input is perfectly stable, it just is not a pair of
+complements.
+
+**Sanity check.** We let a program try every stable pattern of the two NOR gates. It finds
+exactly the last column.
 :::
 
 :::table{#sr-table title="Characteristic table of the NOR SR latch" depth="standard"}
@@ -421,11 +497,12 @@ pair, and then the moment that pair is released.
 :::
 
 :::definition{#forbidden term="The forbidden input" depth="standard"}
-For a NOR latch, $S = R = 1$ is called **forbidden** (or "not allowed", "invalid"). While it is applied, both
-gates see a controlling 1 and **both outputs are 0**, so $Q$ and $\overline{Q}$ are no longer complements
-and the name $\overline{Q}$ is a lie. That state is perfectly stable while the inputs are held. The real
-problem is what happens **next**: if both inputs return to 0 at the same moment, the next state cannot be
-predicted.
+For a NOR latch, $S = R = 1$ is called **forbidden** (or "not allowed", "invalid"). While it is
+applied, both gates see a controlling 1 and **both outputs are 0**, so $Q$ and $\overline{Q}$ are
+no longer complements and the name $\overline{Q}$ is a lie.
+
+That state is perfectly stable while the inputs are held. The real problem is what happens
+**next**: if both inputs return to 0 at the same moment, the next state cannot be predicted.
 :::
 
 To say exactly what "cannot be predicted" means we need to be precise about how a gate delays a signal, because
@@ -435,15 +512,18 @@ two models of delay, and they disagree about such short pulses.
 :::note{#delay-models title="Two ways a gate can delay a signal" depth="standard"}
 - **Transport delay** $d$: the output is the input waveform shifted later by $d$, exactly. Every pulse gets through,
   however short. It is the simplest model and the one a hand trace "one gate delay per column" uses.
-- **Inertial delay** $d$: the output also follows the input $d$ later, but a pulse **shorter than $d$ is swallowed**. A
-  real gate behaves like this because its output node has capacitance: a brief input change starts to charge or
-  discharge it, and if the input changes back before the output has crossed the switching threshold, the output
-  never makes the swing.
+- **Inertial delay** $d$: the output also follows the input $d$ later, but a pulse **shorter than
+  $d$ is swallowed**.
 
-For a combinational circuit the choice changes only how many glitches you see. For a latch it can change the final
-**state**, because a glitch that gets through goes round the loop and is stored. The release race below is exactly
-such a case: one gate produces a pulse one delay long, and whether that pulse survives decides between "settles"
-and "keeps oscillating".
+  A real gate behaves like this because its output node has capacitance: a brief input change
+  starts to charge or discharge it, and if the input changes back before the output has crossed
+  the switching threshold, the output never makes the swing.
+
+For a combinational circuit the choice changes only how many glitches you see. For a latch it can
+change the final **state**, because a glitch that gets through goes round the loop and is stored.
+
+The release race below is exactly such a case: one gate produces a pulse one delay long, and
+whether that pulse survives decides between "settles" and "keeps oscillating".
 :::
 
 :::theorem{#race-theorem name="The release race of an SR latch" depth="standard"}
@@ -479,10 +559,10 @@ is decided by which gate is faster, which a designer cannot control. ∎
 
 With ideal **transport** delays (every pulse is passed on, however short) the unequal case also keeps oscillating:
 the $\overline{Q}$ gate's 1, computed before it saw the new $Q$, does get out, and the pair then cycles 00, 10, 11, 00, …
-for ever (`seqlib.latch_run` with `inertial=False` and delays 1 and 2). In neither model can the designer predict
+for ever (we ran this case too, with delays 1 and 2). In neither model can the designer predict
 the final state, which is the only conclusion GATE needs.
 
-**Check by simulation.** `seqlib.latch_run` drives the NOR latch with $SR$ = 11 then 00: with equal delays the
+**Check by simulation.** We drove a simulated NOR latch with $SR$ = 11 and then 00. With equal delays the
 outputs read 00, 11, 00, 11 for as long as the simulation runs; with delays 1 and 2 (inertial) they settle at
 10, and with 2 and 1 at 01.
 :::
@@ -542,11 +622,13 @@ turn into oscillation and unequal delays (inertial gates) turn into an unpredict
 ## The NAND latch
 
 :::intuition{#nand-intuition title="The same latch, with the levels flipped" depth="standard"}
-A NAND gate is a NOR gate seen in a mirror that swaps 0 and 1 (De Morgan: $\overline{ab} = \overline{a} +
-\overline{b}$). So a pair of cross-coupled NAND gates must behave like a NOR latch with **every input and every
-level inverted**. Where the NOR latch is woken by a 1, the NAND latch is woken by a **0**: its inputs are
-"active low", and when both inputs are idle they sit at 1. The forbidden pair flips too, from 11 to 00, and
-the outputs it forces flip from 00 to 11.
+A NAND gate is a NOR gate seen in a mirror that swaps 0 and 1 (De Morgan:
+$\overline{ab} = \overline{a} + \overline{b}$). So a pair of cross-coupled NAND gates must behave
+like a NOR latch with **every input and every level inverted**.
+
+Where the NOR latch is woken by a 1, the NAND latch is woken by a **0**: its inputs are "active
+low", and when both inputs are idle they sit at 1. The forbidden pair flips too, from 11 to 00,
+and the outputs it forces flip from 00 to 11.
 :::
 
 :::definition{#nand-latch term="The NAND SR latch (active-low inputs)" depth="standard"}
@@ -581,18 +663,25 @@ the question to see whether the inputs are active low.
 :::
 
 :::trick{#trick-active-low title="NAND latch: think “0 does the work”" depth="standard"}
-For a NAND latch, read each input as "is this button pressed?" with **pressed = 0**. $\overline{S} = 0$ presses set,
-$\overline{R} = 0$ presses reset, 11 presses nothing (hold), 00 presses both (forbidden, and both outputs go to 1
-because a pressed NAND input forces a 1). **Why it works:** 0 is the controlling value of NAND, exactly as 1 is
-of NOR. **When it fails:** if a question has already put inverters in front of a NAND latch (a "NAND latch with
-active-high S and R"), the external inputs are active high again and the NOR table applies to them.
+For a NAND latch, read each input as "is this button pressed?" with **pressed = 0**.
+$\overline{S} = 0$ presses set, $\overline{R} = 0$ presses reset, 11 presses nothing (hold), 00
+presses both (forbidden, and both outputs go to 1 because a pressed NAND input forces a 1).
+
+**Why it works:** 0 is the controlling value of NAND, exactly as 1 is of NOR.
+
+**When it fails:** if a question has already put inverters in front of a NAND latch (a "NAND
+latch with active-high S and R"), the external inputs are active high again and the NOR table
+applies to them.
 :::
 
 :::trap{#trap-nand-00 title="“Indeterminate” is not the answer to S = R = 0 on a NAND latch" depth="standard"}
-GATE 2004 asked what happens when both inputs of a NAND latch are 0, and offered "indeterminate states" next
-to "Q = 1, Q′ = 1". While 00 is applied the state is completely **determinate**: both NANDs see a 0 and both
-output 1. "Indeterminate" describes what happens **after** 00 is released to 11, which the question did not
-ask. The mirror trap waits on the NOR latch: $S = R = 1$ gives $Q = Q' = 0$, not "indeterminate".
+GATE 2004 asked what happens when both inputs of a NAND latch are 0, and offered "indeterminate
+states" next to "Q = 1, Q′ = 1".
+
+While 00 is applied the state is completely **determinate**: both NANDs see a 0 and both output
+1. "Indeterminate" describes what happens **after** 00 is released to 11, which the question did
+not ask. The mirror trap waits on the NOR latch: $S = R = 1$ gives $Q = Q' = 0$, not
+"indeterminate".
 
 GATE IT 2007 asked which input **sequence** may lead to oscillation. The sequence must go **into** the
 forbidden state and then **leave** it with both inputs changing together: 00, 11. The sequences 01 → 10 and
@@ -696,20 +785,26 @@ after 00 → 11 the outputs never settle.
 ## Gated latches and the D latch
 
 :::intuition{#gated-intuition title="A door in front of the buttons" depth="standard"}
-A bare SR latch reacts the instant its inputs change. In a big system we want the opposite: let the inputs
-wobble while the logic in front of them settles, and only then let the latch look. So we put a door in front of
-the buttons. While the door (the **enable** or **clock** input) is shut, pressing $S$ or $R$ does nothing and the
-latch holds; while it is open, the latch behaves like a normal SR latch. And if we arrange the two buttons so that
-exactly one of them is always pressed, the forbidden combination can never happen: that is the **D latch**, a
-latch that simply copies one data input while the door is open.
+A bare SR latch reacts the instant its inputs change. In a big system we want the opposite: let
+the inputs wobble while the logic in front of them settles, and only then let the latch look. So
+we put a door in front of the buttons.
+
+While the door (the **enable** or **clock** input) is shut, pressing $S$ or $R$ does nothing and
+the latch holds; while it is open, the latch behaves like a normal SR latch.
+
+And if we arrange the two buttons so that exactly one of them is always pressed, the forbidden
+combination can never happen: that is the **D latch**, a latch that simply copies one data input
+while the door is open.
 :::
 
 :::definition{#gated-latch term="Gated (clocked) SR latch" depth="standard"}
-A **gated SR latch** adds an enable input $C$ (also called clock, $G$ or $EN$): the latch receives $S \cdot C$ and
-$R \cdot C$ instead of $S$ and $R$. With $C = 0$ both internal inputs are 0 and the latch holds; with $C = 1$ it
-follows the SR table. A common realisation uses four NAND gates: two input NANDs compute $\overline{S\,C}$ and
-$\overline{R\,C}$ and drive a NAND latch, which wants active-low inputs, so the external $S$ and $R$ are active high
-again.
+A **gated SR latch** adds an enable input $C$ (also called clock, $G$ or $EN$): the latch
+receives $S \cdot C$ and $R \cdot C$ instead of $S$ and $R$. With $C = 0$ both internal inputs
+are 0 and the latch holds; with $C = 1$ it follows the SR table.
+
+A common realisation uses four NAND gates: two input NANDs compute $\overline{S\,C}$ and
+$\overline{R\,C}$ and drive a NAND latch, which wants active-low inputs, so the external $S$ and
+$R$ are active high again.
 
 Characteristic equation: $Q^+ = C(S + \overline{R}Q) + \overline{C}\,Q$, with $SR = 0$ whenever $C = 1$ (derived
 next).
@@ -745,13 +840,16 @@ A **D latch** is a gated SR latch with $S = D$ and $R = \overline{D}$ (one inver
 Because $S$ and $R$ are complements, $S = R = 1$ can never occur: **the D latch has no forbidden input**.
 :::
 
-Two practical points follow from the definition, and both come back in Lesson 2. First, **which value is held**:
-the latch keeps the value $D$ had as $C$ fell, so whatever logic drives $D$ must have finished settling a little
-before that moment. Second, **what can go wrong**: if $D$ changes at the very instant $C$ falls, the inner SR latch
-is being told "set" and "reset" in quick succession just as its inputs are disconnected, the same symmetric push as
-the release race, and the held value is not guaranteed. Lesson 2 turns "a little before" and "a little after" into
-the setup and hold times. The D latch removed the forbidden **input**; it did not remove the race at the closing
-**instant**.
+Two practical points follow from the definition, and both come back in Lesson 2. First, **which
+value is held**: the latch keeps the value $D$ had as $C$ fell, so whatever logic drives $D$ must
+have finished settling a little before that moment.
+
+Second, **what can go wrong**: if $D$ changes at the very instant $C$ falls, the inner SR latch
+is being told "set" and "reset" in quick succession just as its inputs are disconnected, the same
+symmetric push as the release race, and the held value is not guaranteed.
+
+Lesson 2 turns "a little before" and "a little after" into the setup and hold times. The D latch
+removed the forbidden **input**; it did not remove the race at the closing **instant**.
 
 :::theorem{#d-latch-theorem name="Characteristic equation of the D latch" depth="standard"}
 $$Q^+ = C\,D + \overline{C}\,Q.$$
@@ -772,21 +870,26 @@ The equation $Q^+ = C\,D + \overline{C}\,Q$ is the equation of a **2:1 multiplex
 $D$ and data input 0 equal to $Q$. So a multiplexer whose output is fed back to its own data input 0 **is** a D latch.
 
 :::definition{#mux-latch term="The multiplexer latch" depth="standard"}
-Take a 2:1 MUX, $Y = \overline{S}\,I_0 + S\,I_1$. Wire its output $Y$ back to $I_0$ and the data $D$ to $I_1$. Then
-$Y^+ = S\,D + \overline{S}\,Y$: a D latch enabled by $S$ (transparent while $S = 1$, holding while $S = 0$). Swapping the
-two data inputs gives a latch enabled by $\overline{S}$. The MUX latch is how latches are often built inside FPGAs and
-standard-cell libraries, and it is the circuit of GATE 2023.
+Take a 2:1 MUX, $Y = \overline{S}\,I_0 + S\,I_1$. Wire its output $Y$ back to $I_0$ and the data
+$D$ to $I_1$. Then $Y^+ = S\,D + \overline{S}\,Y$: a D latch enabled by $S$ (transparent while
+$S = 1$, holding while $S = 0$).
+
+Swapping the two data inputs gives a latch enabled by $\overline{S}$. The MUX latch is how
+latches are often built inside FPGAs and standard-cell libraries, and it is the circuit of GATE
+2023.
 :::
 
 :::viz{#mux-latch-viz spec="mux-latch" mode="animate" depth="standard"}
 :::
 
 :::trap{#trap-dff-vs-latch title="A level-sensitive circuit is a latch, not a flip-flop" depth="standard"}
-GATE 2023 offered both "D flip-flop" and "D latch" for the MUX circuit. The MUX passes $D$ **for as long as**
-$S = 1$, so a change of $D$ in the middle of that interval reaches $Q$ at once: the circuit is **level-sensitive**
-(transparent), which is the definition of a latch. A flip-flop changes only at a clock **edge** and ignores $D$ at
-all other times; one MUX cannot do that (it takes two latches, Lesson 2). The other two options are combinational
-blocks, which have no memory at all: a half adder and a demultiplexer have no feedback.
+GATE 2023 offered both "D flip-flop" and "D latch" for the MUX circuit. The MUX passes $D$ **for
+as long as** $S = 1$, so a change of $D$ in the middle of that interval reaches $Q$ at once: the
+circuit is **level-sensitive** (transparent), which is the definition of a latch.
+
+A flip-flop changes only at a clock **edge** and ignores $D$ at all other times; one MUX cannot
+do that (it takes two latches, Lesson 2). The other two options are combinational blocks, which
+have no memory at all: a half adder and a demultiplexer have no feedback.
 :::
 
 :::note{#recap-gated title="Recap" depth="quick"}
@@ -883,11 +986,13 @@ captured $D$ at $t = 0$ (a 0) and ignored the pulse entirely; Lesson 2 builds on
 ## Latch versus flip-flop
 
 :::intuition{#lvf-intuition title="An open window versus a camera" depth="standard"}
-A latch is a **window**: while it is open you see everything that happens outside, as it happens. A flip-flop is a
-**camera**: it records the scene at the instant of the click and shows that photo until the next click, however much
-the scene moves in between. Both store one bit; they differ only in **when** they listen. That difference matters as
-soon as a storage element's output feeds, through some logic, back into its own input, which is what every counter
-and state machine does.
+A latch is a **window**: while it is open you see everything that happens outside, as it happens.
+A flip-flop is a **camera**: it records the scene at the instant of the click and shows that
+photo until the next click, however much the scene moves in between.
+
+Both store one bit; they differ only in **when** they listen. That difference matters as soon as
+a storage element's output feeds, through some logic, back into its own input, which is what
+every counter and state machine does.
 :::
 
 :::definition{#latch-vs-ff term="Latch and flip-flop" depth="standard"}
@@ -900,38 +1005,55 @@ Symbols: a flip-flop's clock pin carries a small triangle (the dynamic indicator
 :::
 
 :::note{#erratum-x6 title="Careful with drawings that mix the two" depth="standard"}
-Some notes draw a gated SR latch (the clock simply ANDed with S and R) with the triangle of an edge-triggered device,
-or call a D flip-flop "transparent". Both are mistakes: a clock ANDed into the inputs gives a level-sensitive latch
-whatever symbol is drawn, and a flip-flop is never transparent. Edge triggering needs either two latches in a
+Some notes draw a gated SR latch (the clock simply ANDed with S and R) with the triangle of an
+edge-triggered device, or call a D flip-flop "transparent".
+
+Both are mistakes: a clock ANDed into the inputs gives a level-sensitive latch whatever symbol is
+drawn, and a flip-flop is never transparent. Edge triggering needs either two latches in a
 master–slave pair or a dedicated edge-detecting structure (Lesson 2).
 :::
 
 :::aside{#transparency-problem title="Why a transparent latch cannot drive its own input" depth="deep"}
-Suppose we try to build a counter bit from a D latch: $D = \overline{Q}$, so that each clock pulse should flip the bit
-once. While $C = 1$ the latch is transparent, so $Q$ becomes $\overline{Q}$ one propagation delay later; but $D$ is wired to
-$\overline{Q}$, so $D$ changes again, and $Q$ follows again, and so on. During one enable pulse of width $t_w$ the bit flips
-about $t_w / t_{pd}$ times, and its final value depends on the exact pulse width. That is the **race-around** problem,
-which Lesson 2 analyses for the JK latch and solves with edge triggering: if the storage element listens only at an
-instant, its own changing output cannot be heard until the next instant.
+Suppose we try to build a counter bit from a D latch: $D = \overline{Q}$, so that each clock
+pulse should flip the bit once. While $C = 1$ the latch is transparent, so $Q$ becomes
+$\overline{Q}$ one propagation delay later; but $D$ is wired to $\overline{Q}$, so $D$ changes
+again, and $Q$ follows again, and so on.
+
+During one enable pulse of width $t_w$ the bit flips about $t_w / t_{pd}$ times, and its final
+value depends on the exact pulse width. That is the **race-around** problem, which Lesson 2
+analyses for the JK latch and solves with edge triggering: if the storage element listens only at
+an instant, its own changing output cannot be heard until the next instant.
 :::
 
-You can drive an SR or D latch by hand in the Live Lab below: choose the SR or D latch (trigger "level latch"), set
-the enable's period, toggle the inputs tick by tick, and watch the transparency and the forbidden $S = R = 1$ (flagged in
-the violation list, with $Q$ and $\overline{Q}$ both drawn at 0 for the SR latch) on the timing diagram. The "SR forbidden,
-then released" preset shows the release.
+You can drive an SR or D latch by hand in the Live Lab below:
+
+1. Choose the SR or D latch (trigger "level latch") and set the enable's period.
+2. Toggle the inputs tick by tick, and watch the latch follow its input while the door is open.
+3. Try the forbidden $S = R = 1$. The violation list flags it, and for the SR latch $Q$ and
+   $\overline{Q}$ are both drawn at 0.
+
+The "SR forbidden, then released" preset shows the release.
 
 :::lab{#lab-latch lab="flipflop-scope" tab="scope" depth="standard"}
 :::
 
 :::aside{#metastability-preview title="What a real latch does when the race is close" depth="deep"}
-The release race is not only a textbook curiosity. A latch is a pair of high-gain inverters in a ring, and between its
-two stable states there is a third, **balanced** point where both outputs sit half-way between 0 and 1. A perfectly
-symmetric push (both inputs released at once, or an input that changes just as the latch closes) can leave the latch
-near that point. It then drifts away from it slowly, at a rate set by the gain of the gates, and settles in one of the
-two stable states after a time that has no fixed upper bound. This is **metastability**. It is why Lesson 2 insists
-that an input must be stable for a **setup time** before a clock edge and a **hold time** after it: those windows keep
-the storage element away from the balanced point. The ideal 0/1 simulations in this lesson show the symmetric case as an
-endless oscillation; real gates show it as an unpredictable, and sometimes slow, decision.
+The release race is not only a textbook curiosity. A latch is a pair of high-gain inverters in a
+ring, and between its two stable states there is a third, **balanced** point where both outputs
+sit half-way between 0 and 1.
+
+A perfectly symmetric push (both inputs released at once, or an input that changes just as the
+latch closes) can leave the latch near that point.
+
+It then drifts away from it slowly, at a rate set by the gain of the gates, and settles in one of
+the two stable states after a time that has no fixed upper bound. This is **metastability**.
+
+It is why Lesson 2 insists that an input must be stable for a **setup time** before a clock edge
+and a **hold time** after it: those windows keep the storage element away from the balanced
+point.
+
+The ideal 0/1 simulations in this lesson show the symmetric case as an endless oscillation; real
+gates show it as an unpredictable, and sometimes slow, decision.
 :::
 
 :::note{#recap-lvf title="Recap" depth="quick"}

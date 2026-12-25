@@ -1,0 +1,437 @@
+{
+ "version": 1,
+ "title": "A note in the pocket",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "The guide wants to speak to people of the group. The list of seats hangs in the office. Every walk takes 100 seconds.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "user",
+   "label": "Guide",
+   "cx": 320,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "o",
+   "icon": "list",
+   "label": "List in the office",
+   "cx": 100,
+   "cy": 90,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 150
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "bus",
+   "label": "Seats",
+   "cx": 540,
+   "cy": 90,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 150
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "e1",
+   "hidden": true,
+   "from": "g",
+   "to": "o"
+  },
+  {
+   "type": "arrow",
+   "id": "e2",
+   "hidden": true,
+   "from": "g",
+   "to": "b"
+  },
+  {
+   "type": "text",
+   "id": "nh",
+   "text": "The note",
+   "size": 13,
+   "tone": "muted",
+   "x": 320,
+   "y": 160,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 225
+   }
+  },
+  {
+   "type": "box",
+   "id": "m0",
+   "label": "empty",
+   "size": 14,
+   "x": 205,
+   "y": 175,
+   "w": 112,
+   "h": 44,
+   "narrow": {
+    "x": 48,
+    "y": 240,
+    "w": 118
+   }
+  },
+  {
+   "type": "box",
+   "id": "m1",
+   "label": "empty",
+   "size": 14,
+   "x": 325,
+   "y": 175,
+   "w": 112,
+   "h": 44,
+   "narrow": {
+    "x": 174,
+    "y": 240,
+    "w": 118
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 255,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 330
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 310,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 405
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The guide wants friend 2. First walk: to the office. The list says: seat 9.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "100 seconds, and nothing said yet"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One walk for the list"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second walk: to seat 9. Two walks for one short talk. With paging, every memory access would be like this.",
+   "patches": [
+    {
+     "id": "o",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "100 + 100 = 200 seconds"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One walk for the visit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guide writes down what the list said and keeps the note in a pocket.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "2: seat 9"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The TLB"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A little later it is friend 2 again. One look at the note is enough. Only the walk to the seat is left.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 + 100 = 101 seconds"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A hit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now friend 5. The name is not on the note, so the guide has to go to the office after all. The answer goes on the note for next time.",
+   "patches": [
+    {
+     "id": "o",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "5: seat 3"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 + 100 + 100 = 201 seconds"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A miss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Since people often ask for the same few friends, nearly every look is a hit. With 9 hits out of 10, the average is 111 seconds and not 200.",
+   "patches": [
+    {
+     "id": "o",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "e1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "0.9 x 101 + 0.1 x 201 = 111"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Short list, big effect"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the guide takes over another group. It has a friend 2 as well, on a different seat. The old note would now be wrong. Throw it away, or write the group on each line.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "e2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "m0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "2: seat 9?"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "5: seat 3?"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Another group"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Flush it, or add an ASID"
+     }
+    }
+   ]
+  }
+ ]
+}

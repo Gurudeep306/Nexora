@@ -21,29 +21,58 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a single-lane bridge with a toll booth at each end. A car enters from the north and another from the south; each now holds its half of the bridge and needs the other half, and neither can reverse. The traffic police have exactly four options: make a rule that such a situation can never arise (a barrier that lets only one direction in at a time), check every crossing request before allowing it and refuse the ones that could lead to a jam, post an officer who watches for a jam and tows a car out if one forms, or simply ignore the possibility because jams on this bridge have never once happened in fifty years. Those four options are the four ways an operating system can handle deadlock: **prevention**, **avoidance**, **detection with recovery**, and **ignoring it (the ostrich algorithm)**. This lesson is the first two, in depth, plus the comparison with the other two — because GATE mostly asks "which scheme prevents deadlock, and which condition does it break?"
+Back to the bridge with one lane, where two cars met in the middle. The town council wants to do something. Four proposals are on the table:
+
+- Put up a barrier that lets only one direction in at a time.
+- Let a guard ask every driver for their plans, and hold back the risky ones.
+- Do nothing at first, but send a tow truck when there is a jam.
+- Do nothing at all. In fifty years there has been one jam.
+
+None of them is silly. An operating system has the same four choices, and this lesson is about choosing well.
+
+:::why{#why-prevention}
+- **The problem:** deadlocks are possible, and we do not want them.
+- **The obvious way:** check every request with the Banker's algorithm.
+- **Where it hurts:** the check needs everyone's maximum in advance, and it costs time at every request. Real programs do not know their maximum.
+- **The idea:** a deadlock needs four conditions *together*. Find a **simple rule** that makes just one of them impossible. Then nothing needs to be checked while the program runs.
+:::
+
+:::viz{#story-bridge-viz spec="os-story-bridge" mode="animate"}
+:::
+
+:::terms{#terms-prevention}
+- **Prevention:** a rule under which one of the four conditions can never hold.
+- **Avoidance:** look at each request and refuse those that lead into a dangerous state.
+- **Detection and recovery:** let it happen, notice it, and repair it.
+- **Lock order:** a fixed numbering of the locks. Everyone takes them in rising order.
+- **Timestamp:** the starting time of a process. A smaller one means older.
+- **Claim edge:** a dashed arrow for "I may ask for this later".
+:::
+
+:::world{#world-prevention}
+- **The Linux kernel:** its programmers follow written lock orders, and a tool called *lockdep* warns when somebody breaks one.
+- **Databases:** they let deadlocks happen, find them and roll back one transaction. For them this is the cheaper way.
+- **Your laptop:** for most resources of ordinary programs, the OS does nothing. If two threads of an app block each other, you close the app.
+- **Your own code:** one fixed lock order is the habit that helps most.
+:::
+
+GATE mostly asks: "Which scheme prevents deadlock, and *which condition does it break*?" Keep that question in mind on every page.
 
 ## Where this fits
 
-The first lesson of this chapter ([deadlock](lesson:deadlock)) gave the four Coffman conditions and the resource-allocation graph; the second ([bankers-algorithm](lesson:bankers-algorithm)) gave avoidance for multiple instances (the Banker's algorithm) and detection. This lesson completes the picture: **prevention** (design rules so one condition can never hold), **avoidance for single instances** (claim edges and the cycle test), the timestamp and priority schemes that use preemption, and the honest comparison of all four strategies including the ostrich. Everything here uses the vocabulary of processes, resources, request edges and assignment edges from the first lesson.
-
-:::table{#radar title="GATE radar: deadlock prevention and avoidance" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 10 (1997 ×2, 2000, 2004, 2008, 2013, 2015, 2021, IT-2004, IT-2005) |
-| Marks | 8 two-mark MCQ/MSQ, 2 DESC parts (1997, 3+2 marks) |
-| Pattern 1 | Which of these schemes is/isn't valid prevention, and which Coffman condition it breaks: 2000, 2015 |
-| Pattern 2 | Prevention vs avoidance statements: 2008 |
-| Pattern 3 | Lock/resource ordering in code or in a P-order list: 2004, 2013 |
-| Pattern 4 | Timestamp schemes (wait-die / wound-wait): deadlock-free? starvation-free? 1997 ×2, IT-2004 |
-| Pattern 5 | Preemption by priority (snatching): IT-2005; the OWNRESOURCE scheme: 2021 |
-| What examiners test | a scheme is valid iff it breaks ≥ 1 Coffman condition by rule; ordering needs a total order (increasing, decreasing, or larger-than-held all work); wait-die/wound-wait are deadlock-free but can starve; grant-iff-safe is avoidance, not prevention; preemption needs restorable state; ostrich = ignore |
-:::
+- **You can already:** name the four conditions and read the graphs ([deadlock](lesson:deadlock)), and use the [Banker's algorithm](lesson:bankers-algorithm) for avoidance and detection.
+- **What is still missing:** rules that work *without* a check at every request.
+- **What you get here:** prevention, condition by condition; schemes with timestamps and priorities; avoidance for single instances with claim edges; and an honest comparison of all four ways.
 
 ## The four strategies at a glance
 
 :::intuition{#four-intuition title="Four doors out of the locked room" depth="standard"}
-A deadlock is a locked room with four locks. Prevention removes one lock permanently by changing the rules of the room. Avoidance keeps all four locks but checks every request against a plan of who can still get out. Detection leaves the room alone and sends someone to look through the keyhole from time to time, breaking in if needed. The ostrich pretends the room has no locks. All four are legitimate engineering choices; they differ in what they cost.
+Look at the four proposals from the council again, and give them their names:
+
+- **The barrier** is **prevention**. A rule makes the jam impossible.
+- **The guard** is **avoidance**. Nothing is forbidden in general, but every request is judged.
+- **The tow truck** is **detection and recovery**. Cheap, until something happens.
+- **Doing nothing** is the **ostrich algorithm**, named after the bird that is said to put its head in the sand.
 :::
 
 :::definition{#strategies-def term="The four deadlock-handling strategies" depth="standard"}
@@ -59,13 +88,21 @@ A deadlock is a locked room with four locks. Prevention removes one lock permane
 **Why it matters in GATE:** 2008's question is exactly this taxonomy — one statement misattributes the safe-state test to prevention. *Common mistake:* saying "prevention checks each request for safety" — that is avoidance; prevention never looks at the current state, it only enforces rules.
 
 :::trick{#strategy-test title="The one-question test for any scheme" depth="standard"}
-Ask: *"Does this scheme, by its rule alone, make at least one Coffman condition impossible?"* If yes, it is prevention. If it instead evaluates the current state (or the resulting state) against a safety test, it is avoidance. If it runs after the fact, it is detection. If it does nothing, it is the ostrich. *Worked use (GATE 2000 Q23):* "release all before requesting a new one" makes hold-and-wait impossible → prevention. "Never request after releasing any resource" makes nothing impossible (you can still hold R1 and request R2 before ever releasing) → not prevention. Answer C.
+Ask: *"does the rule alone make at least one of the four conditions impossible?"*
+
+- Yes → **prevention**.
+- It judges the current state with a safety test → **avoidance**.
+- It acts after the fact → **detection**. It does nothing → **ostrich**.
+
+*Worked use (GATE 2000 Q23):* "Release all before requesting a new one" makes hold-and-wait impossible, so it is prevention. "Never request after releasing any resource" makes nothing impossible: you can hold R1 and ask for R2 before you ever release. The answer is C.
 :::
 
 ## Prevention: break one condition by rule
 
 :::intuition{#prevention-intuition title="Four locks, remove one" depth="standard"}
-The Coffman conditions from the first lesson are four locks on the same door. Prevention picks one lock and removes it permanently, by a rule every process must follow. Remove any one lock and the door can always be opened — deadlock becomes impossible. The price is that the rule restricts what processes may do, so resource utilisation drops and starvation becomes possible (prevention never promises fairness).
+A deadlock needs four conditions at once, so it is enough to remove **one**, and it does not matter which. Go through them one by one and ask two things: *can* a rule remove it, and *what does the rule cost*?
+
+Every such rule limits what processes may do. Resources may lie unused, and somebody may have to wait very long.
 :::
 
 :::definition{#prevention-def term="Deadlock prevention" depth="standard"}
@@ -76,18 +113,34 @@ We now go through the four conditions one at a time. For each: the rule, why it 
 
 ### Breaking mutual exclusion
 
-Some resources are inherently non-shareable — a printer, a lock — so mutual exclusion cannot be removed for them. For others it can: a printer can be **spooled** (many processes write to a disk file; only the daemon prints), which removes mutual exclusion at the cost of disk space and indirection. In GATE, mutual exclusion is treated as unavoidable for the resources deadlock questions are about, so prevention never attacks this condition.
+**Can we make the thing shareable?** Sometimes.
+
+- **A file that is only read:** many can use it at once.
+- **A printer:** it can be **spooled**. Processes write to a disk file, and only one program, the printer daemon, ever holds the printer.
+- **A lock:** no. Keeping others out is its whole purpose.
+
+So this condition usually cannot be removed. GATE's questions mostly take it as given and attack one of the other three.
 
 **Why it matters in GATE:** if an option claims "deadlock is prevented by allowing several processes to share the resource", it is wrong for locks and printers. *Common mistake:* proposing sharing as a general prevention scheme.
 
 ### Breaking hold and wait
 
 :::intuition{#nohw-intuition title="The shop with a single counter" depth="standard"}
-Imagine a shop whose rule is: a customer may take items from the shelves only after paying for everything they have already picked up. Then no customer ever stands at the counter holding unpaid items while asking for more — the "hold and wait" situation cannot occur. The shop is quieter (fewer items held in hands), and a customer whose full list is not in stock waits at the door holding nothing.
+**Can we forbid waiting with full hands?** Think of a cook who needs a pan and a stove.
+
+- Without a rule, the cook takes the pan and then waits for a stove, and nobody else can use the pan.
+- With the rule "both or nothing", the cook stands with empty hands until pan *and* stove are free.
+
+Whoever waits holds nothing, so nobody can be waiting for them. The price: the pan may lie there unused, although somebody could have used it.
 :::
 
 :::definition{#nohw-def term="All-or-nothing acquisition (and its variant)" depth="standard"}
-To break **hold and wait**, a process must request **all** the resources it will ever need **before it starts** (or before it requests any new one). If any requested resource is unavailable, the process gets **none** of them — it may release what it holds and try again later, but it never holds while waiting. The variant "release everything before requesting a new resource" achieves the same: at every request, the process holds nothing.
+There are two forms of the rule:
+
+- **All at once:** a process asks for **all** the resources it will need before it starts. If one of them is missing, it gets **none**.
+- **Release first:** before it asks for anything new, it gives back everything it holds.
+
+In both cases the process holds nothing at the moment it waits.
 :::
 
 :::viz{#nohw-viz spec="os-prevention-and-avoidance-nohw" mode="animate" depth="standard"}
@@ -142,7 +195,10 @@ All-or-nothing (or release-all-before-request) breaks hold-and-wait: a process n
 ### Breaking no preemption: preemption, rollback, timestamps
 
 :::intuition{#preempt-intuition title="The tow truck" depth="standard"}
-If cars on the one-lane bridge could be towed off it, no jam could persist: the police tow one car, the bridge clears. Preemption means the system may **take a resource away** from its holder. It only works for resources whose state can be saved and restored — CPU time and memory qualify; a lock or a printer do not.
+**Can we take things away?** With a tow truck on the bridge, no jam lasts. Here too the kind of resource decides:
+
+- **CPU and memory:** yes. Their state can be saved and put back later.
+- **A half-printed page or a lock in the middle of an update:** no. Taking it away would leave a mess, unless the work can be undone, as databases can do.
 :::
 
 :::definition{#no-preempt-def term="Preemption-based prevention" depth="standard"}
@@ -159,17 +215,24 @@ To break **no preemption**, the system allows a waiting process to take a resour
 :::
 
 :::theorem{#ts-thm name="Timestamp schemes are deadlock-free" depth="standard"}
-Under both wait-die and wound-wait, every wait-for edge points from one timestamp to a strictly different one, all in the same direction along the total order of timestamps. Hence the wait-for graph is acyclic, no circular wait can form, and the system is deadlock-free. Neither scheme is automatically starvation-free: wait-die can kill the same young process repeatedly; wound-wait (without an extra fairness rule) can wound the same young holder repeatedly.
+Under both wait-die and wound-wait, every arrow "waits for" goes in the **same direction of age**: always old to young, or always young to old. So the arrows can never close a circle, and there is no deadlock.
+
+What about starvation? It depends on the restart. If a killed process keeps its **old timestamp**, it grows older than all newcomers, and one day nobody can kill it. If it gets a **new** timestamp each time, it can be killed again and again.
 :::
 
 :::proof{#ts-proof of="ts-thm" depth="standard"}
-Wait-die: only an older requester waits for a younger holder, so every wait edge goes from a smaller to a larger timestamp. Wound-wait: only a younger requester waits for an older holder, so every wait edge goes from a larger to a smaller timestamp. In both cases, following wait edges moves monotonically along the total order, so no cycle exists. A cycle in the wait-for graph is necessary for deadlock, so deadlock is impossible. For starvation: in wait-die a young requester is killed every time it asks an older holder, and nothing bounds the number of kills; in wound-wait the same applies to a young holder. ∎
+Wait-die: only an older requester waits for a younger holder, so every wait edge goes from a smaller to a larger timestamp. Wound-wait: only a younger requester waits for an older holder, so every wait edge goes from a larger to a smaller timestamp. In both cases the timestamps along a path of waits only rise, or only fall. So no path can return to its start. A cycle in the wait-for graph is necessary for deadlock, so deadlock is impossible. For starvation: in both schemes the process that is killed is the younger of the two. If it restarts with a new timestamp, it is young again, and nothing limits the number of kills. If it keeps its timestamp, only finitely many processes are older; once they have finished it is the oldest and is never killed again. ∎
 :::
 
-**Why it matters in GATE:** IT-2004 asks exactly this for its kill-the-older-requester variant: deadlock-free but not starvation-free (option A). 1997 Q75 adds the "smallest timestamp first" release rule and asks whether deadlock/starvation can occur — with that rule both answers are No. *Common mistake:* answering "both deadlock-free and starvation-free" for a bare timestamp scheme.
+**Why it matters in GATE:** look closely at *who* is killed, and *with which timestamp* it comes back.
+
+- **1997 Q75** is wound-wait with the same timestamp, and the oldest waiter is served first: no deadlock, no starvation.
+- **IT-2004** turns the rule round and kills the **older** requester. Growing older does not help it, so it can starve: deadlock-free but not starvation-free (option A).
+
+*Common mistake:* saying "timestamps, so no starvation" without checking these two things.
 
 ::::example{#ex-waitdie level="medium" title="Who dies under wait-die?" depth="standard"}
-P_a has TS=4 and holds R. P_b has TS=9 and requests R. Later P_c (TS=2) requests R while P_b holds it after getting it... — keep it simple: P_b (TS=9) requests R held by P_a (TS=4). What happens? Then P_a (TS=4) requests S held by P_b (TS=9). What happens?
+P_a has TS=4 and holds R. P_b has TS=9 and holds S. First P_b requests R. Later P_a requests S, which the restarted P_b has got again. What happens each time?
 
 :::step{why="Wait-die: younger requester dies. TS 9 > 4, so P_b is younger: P_b dies and restarts; no wait edge."}
 P_b is killed (restarted with TS=9).
@@ -180,7 +243,7 @@ P_a waits. The only wait edge climbs the timestamp order, so the graph stays acy
 :::
 
 :::answer
-P_b dies; P_a waits. Wait edges only go from older to younger, so no cycle — deadlock-free. But P_b can be killed again and again: starvation is possible.
+P_b dies; P_a waits. Wait edges only go from older to younger, so no cycle — deadlock-free. P_b may be killed several times, but it keeps TS=9. New processes get larger numbers, so one day P_b is the oldest and is not killed any more. (With a new timestamp each time, it could starve.)
 :::
 ::::
 
@@ -196,7 +259,7 @@ P_y waits. Wait edges only go from younger to older — acyclic, deadlock-free.
 :::
 
 :::answer
-P_x wounds P_y and takes R; P_y then waits for P_x. No deadlock is possible; without a fairness rule, P_y can be wounded repeatedly (starvation).
+P_x wounds P_y and takes R; P_y then waits for P_x. No deadlock is possible. P_y keeps TS=9, so only the few processes older than it can ever wound it. (With a new timestamp at each restart, it could be wounded for ever.)
 :::
 ::::
 
@@ -228,7 +291,7 @@ The wound-wait rules of 1997 Q75 plus: when a process releases a resource, the w
 :::
 
 :::answer
-Both answers are No (1997 Q75 (a) and (b)). Without the release rule, (b) could be Yes.
+Both answers are No (1997 Q75 (a) and (b)). If the resource could go to any waiter instead of the oldest, (b) could be Yes.
 :::
 ::::
 
@@ -263,7 +326,11 @@ With two processes and snatching allowed, deadlock is impossible **iff one proce
 
 #### The OWNRESOURCE scheme (2021)
 
-GATE 2021 Set-2 Q43 wraps preemption in a global lock: to own a resource, a process acquires a global lock L; if the resource is busy, it **terminates the current owner**, takes the released resources, acquires the resource, and restarts the owner.
+GATE 2021 Set-2 Q43 puts preemption behind one global lock L. To own a resource, a process
+
+1. acquires L;
+2. if the resource is busy, **terminates the current owner** and takes what it held;
+3. acquires the resource, and restarts the former owner.
 
 :::viz{#pyq2021-viz spec="os-prevention-and-avoidance-pyq-2021" mode="animate" depth="standard"}
 :::
@@ -299,7 +366,9 @@ Preemption-based prevention (rollback, wait-die, wound-wait, priority snatching,
 ### Breaking circular wait: resource ordering
 
 :::intuition{#order-intuition title="The numbered queue at the post office" depth="standard"}
-At a post office, counters are numbered 1, 2, 3. The rule: you may only go to a HIGHER-numbered counter than any counter you are currently occupying. Then nobody can ever form a circle of people each waiting for the next — to close a circle you would eventually need to go to a lower-numbered counter, which is forbidden. Numbering the resources gives the same guarantee.
+**Can we make the circle itself impossible?** Yes, and this is the rule used most in practice. Give every resource a number. You may only ask for a number **higher** than any you hold.
+
+Try to build a circle now. I hold 1 and want 2. You hold 2 and want 3. To close the circle, somebody must hold 3 and want 1. But that means going down, and it is forbidden. A circle would have to climb for ever.
 :::
 
 :::definition{#ordering-def term="Resource ordering (total order on resource types)" depth="standard"}
@@ -393,7 +462,9 @@ Number the resource types; allow requests only in one fixed direction along the 
 ## Avoidance with claim edges (single-instance resources)
 
 :::intuition{#claim-intuition title="The declared shopping list" depth="standard"}
-Before entering a crowded market, you write down the maximum of every item you might buy. The market manager can then see at a glance whether your list, combined with everyone else's current bags, could lead to a standoff — and can refuse a request that would. That declared maximum is a **claim edge**.
+Sometimes a rule for everyone is too strict. If processes can say in advance what they *might* need, we can look ahead, as the banker does.
+
+With **one instance** of each resource we do not even need tables. A drawing is enough: add a dashed arrow for everything a process may still ask for, a **claim edge**. Then look for a cycle, *before* saying yes.
 :::
 
 :::definition{#claim-def term="Claim edges and the single-instance avoidance test" depth="standard"}
@@ -416,7 +487,12 @@ For a system where every resource type has exactly one instance, the current sta
 :::viz{#claim-viz spec="os-prevention-and-avoidance-claim" mode="animate" depth="standard"}
 :::
 
-**Why it matters in GATE:** claim-edge questions ask you to read the graph with dashed claim edges and decide safe/unsafe, or to test whether a request may be granted. *Common mistake:* forgetting that a claim edge on a resource the process already holds is drawn as an assignment edge, not a second edge — and forgetting that a request for a resource you hold is a self-loop, i.e. a deadlock with yourself.
+**Why it matters in GATE:** you get a graph with dashed claim edges and must say safe or unsafe, or whether a request may be granted.
+
+*Common mistakes:*
+
+- drawing a second edge for a resource the process already holds. It has one edge, the assignment edge;
+- forgetting that a process that asks for a resource it already holds waits for itself.
 
 ::::example{#ex-claim-read level="easy" title="Safe or unsafe?" depth="quick"}
 Single-instance R1, R2. R1→P1, R2→P2 (assignments). Claims: P1 claims {R1, R2}, P2 claims {R2}. Is the state safe?
@@ -471,7 +547,11 @@ The cycle test is only valid for single-instance types; for multiple instances, 
 ::::
 
 :::trick{#claim-trick title="Read a claim graph in three moves" depth="standard"}
-1. Draw assignment edges (solid, R→P) and request edges (dashed, P→R) for the current state. 2. Add dashed claim edges P→R for everything else in the declared maximum. 3. Cycle ⇒ unsafe; a request is grantable iff converting it to an assignment edge keeps the graph acyclic. *Worked use:* the ex-claim-cycle state has the cycle P1→R2→P2→R1→P1, so it is unsafe even though nobody is currently requesting anything.
+1. Draw what is so now: assignment edges R→P and request edges P→R, both solid.
+2. Add a dashed claim edge P→R for everything else in the stated maximum.
+3. A cycle means unsafe. A request may be granted only if the graph stays without a cycle after the edge is turned into an assignment edge.
+
+*Worked use:* the state in ex-claim-cycle has the cycle P1→R2→P2→R1→P1. So it is unsafe, although nobody is asking for anything right now.
 :::
 
 :::note{#recap-claim title="Recap" depth="quick"}
@@ -481,7 +561,13 @@ Claim edges = declared maxima. Single instance: cycle in the claim graph ⇔ uns
 ## Prevention vs avoidance vs detection vs the ostrich
 
 :::intuition{#compare-intuition title="Four budgets for the same risk" depth="standard"}
-A shop can prevent shoplifting by locking every item (prevention — nobody can steal, but shopping is slow), check every customer's bag at the door against what they declared they might buy (avoidance — only risky bags are checked), post a guard who patrols and catches thieves after the fact (detection — cheap until something is stolen), or install no cameras at all because the shop has never been robbed (ostrich). Same risk, four budgets.
+Which of the four is best? Ask three questions about your system:
+
+- How often would a deadlock really happen?
+- How bad would it be?
+- What does it cost to rule it out?
+
+For a flight computer, a strict rule is worth its price. For a text editor that freezes once a year, a restart is cheaper than a check at every lock.
 :::
 
 :::viz{#compare-viz spec="os-prevention-and-avoidance-compare" mode="animate" depth="standard"}
@@ -535,7 +621,7 @@ Ignoring is right when the expected loss from a rare deadlock is smaller than th
 
 ## Prevention in real code: two POSIX programs
 
-Prevention is a discipline in code, not a kernel data structure. Here are two small, complete POSIX programs; the lesson's check compiles both with `gcc -Wall -Werror -pthread` and asserts their exact output.
+In your own programs, prevention is not a function you call. It is a habit you keep. Here are two small, complete POSIX programs that show it. The check script compiles both with `gcc -Wall -Werror -pthread` and compares their exact output.
 
 The first uses **resource ordering**: both threads always lock `m[0]` before `m[1]`, so one of them always gets both locks or neither — the cycle can never form.
 
@@ -637,6 +723,19 @@ It must release A because waiting for B while holding A is hold-and-wait; togeth
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: deadlock prevention and avoidance" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 10 (1997 ×2, 2000, 2004, 2008, 2013, 2015, 2021, IT-2004, IT-2005) |
+| Marks | 8 two-mark MCQ/MSQ, 2 DESC parts (1997, 3+2 marks) |
+| Pattern 1 | Which of these schemes is/isn't valid prevention, and which Coffman condition it breaks: 2000, 2015 |
+| Pattern 2 | Prevention vs avoidance statements: 2008 |
+| Pattern 3 | Lock/resource ordering in code or in a P-order list: 2004, 2013 |
+| Pattern 4 | Timestamp schemes (wait-die / wound-wait): deadlock-free? starvation-free? 1997 ×2, IT-2004 |
+| Pattern 5 | Preemption by priority (snatching): IT-2005; the OWNRESOURCE scheme: 2021 |
+| What examiners test | a scheme is valid iff it breaks ≥ 1 Coffman condition by rule; ordering needs a total order (increasing, decreasing, or larger-than-held all work); wait-die/wound-wait are deadlock-free but can starve; grant-iff-safe is avoidance, not prevention; preemption needs restorable state; ostrich = ignore |
+:::
 
 Each question below says what it tests and which section/scene to revise. Walkthrough scenes precede the questions they illustrate.
 
@@ -766,6 +865,6 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 - **Breaking no-preemption:** preemption with checkpoint/rollback, wait-die and wound-wait timestamps, priority snatching, OWNRESOURCE-style termination. All make the wait-for graph acyclic (deadlock-free) but can starve or live-lock; they need restorable resource state.
 - **Breaking circular wait:** resource ordering — number all types, request only higher (or only lower, or only larger-than-held) than everything held; any total order works. Request edges then move one way, so no cycle. In code: one global lock order for every process.
 - **Avoidance with claim edges (single instance):** declare the maximum claim; a cycle in the claim graph ⇔ unsafe; grant a request iff converting it to an assignment edge creates no cycle. Multiple instances: the Banker's algorithm (previous lesson).
-- **GATE keys:** valid prevention ⇔ breaks ≥ 1 condition (2000: C; 2015: D); grant-iff-safe is avoidance, not prevention (2008: A); lock order (2004: D; 2013: B); timestamp schemes deadlock-free but starvation-prone (IT-2004: A; 1997 with the release rule: No, No); snatching needs one process higher on ALL resources (IT-2005: C); OWNRESOURCE: A, B, C (2021).
-- **Common mistakes:** partial grants under all-or-nothing; "increasing numbers only" as the sole valid order; calling a timestamp scheme starvation-free; applying the cycle test to multi-instance types; treating live-lock as deadlock; trylock without releasing the first lock.
+- **GATE keys:** valid prevention ⇔ breaks ≥ 1 condition (2000: C; 2015: D); grant-iff-safe is avoidance, not prevention (2008: A); lock order (2004: D; 2013: B); timestamp schemes are deadlock-free; starvation depends on who is killed and with which timestamp it returns (IT-2004 kills the older: A; 1997 wound-wait: No, No); snatching needs one process higher on ALL resources (IT-2005: C); OWNRESOURCE: A, B, C (2021).
+- **Common mistakes:** partial grants under all-or-nothing; "increasing numbers only" as the sole valid order; deciding about starvation without checking who is killed and which timestamp it keeps; applying the cycle test to multi-instance types; treating live-lock as deadlock; trylock without releasing the first lock.
 :::

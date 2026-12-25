@@ -1,0 +1,177 @@
+{
+ "version": 1,
+ "title": "What it is, and what it does",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 162,
+  "below": 560
+ },
+ "intro": "A device takes a word, and a lamp goes on if it says yes. You may open it and look at the wiring.",
+ "elements": [
+  {
+   "id": "y",
+   "type": "icon",
+   "icon": "user",
+   "label": "You",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "d",
+   "type": "icon",
+   "icon": "cpu",
+   "label": "The device",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 144
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "How many parts does it have? Open it and count. That is about the device itself, and it always ends.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "5 parts"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Count the parts: easy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Does the lamp go on for 101 within 50 steps? Put 101 in, count to 50, and look. That ends too.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "label": "50 steps, then look"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A step limit: easy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Does it ever say yes to 101? Put it in and wait. If the lamp goes on, you know. If not, you wait and wait.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "101: …"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Yes can be seen"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Does it never say yes to anything? You would have to wait for the end of all words. No moment comes at which you know.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "All words: …"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Never can’t be seen"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The first two are about the device or a limit. The last two are about what it does, and no method answers them for all devices. That is Rice’s theorem.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "The device"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Is it about what it does?"
+     }
+    }
+   ]
+  }
+ ]
+}

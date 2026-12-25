@@ -21,6 +21,7 @@ const CM = 'comparators'
 const CT = 'chapter-test'
 
 export const questions: Question[] = [
+  mcq('sb-q-why-dictionary', 'why-sort', 'easy', 'What order gives', 'All the words of a dictionary are shuffled. What have you lost?', ['The ability to tell from one page in which direction to go on', 'Some of the words', 'The meanings', 'Nothing important'], 0, 'No word and no meaning is gone. But in a sorted book each page tells you whether your word lies before or after it. Without order a page says nothing about the others.'),
   /* ── Why sort ── */
   mcq('sb-q-sorted-stop', WS, 'easy', 'Where the check stops', 'a = 2 4 4 7 9 8 11. The sorted check compares neighbours from the left. At which pair does it stop?', ['(9, 8)', '(4, 4)', '(8, 11)', 'It never stops: the array is sorted'], 0, '2 ≤ 4, 4 ≤ 4 and 4 ≤ 7 and 7 ≤ 9 are fine (equal neighbours are allowed). 9 > 8 is the first pair out of order, so the answer is "not sorted" and nothing after it is checked.'),
   num('sb-q-why-dupes', WS, 'easy', 'Distinct after sorting', 'Sorted: 1 2 2 2 5 5 8. How many distinct values are there?', 4, 'Count the positions where a value differs from its left neighbour, plus one for the first value: 1, 2, 5 and 8.'),

@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "title": "What does the order cost?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "Delivery costs 50 rupees, and you buy 3 meals for 20 each. You write 50 + 20 * 3.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "tr",
+   "icon": "truck",
+   "label": "Delivery 50",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "fo",
+   "icon": "food",
+   "label": "20 each",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ct",
+   "icon": "cart",
+   "label": "3 meals",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "50",
+   "size": 17,
+   "x": 27,
+   "y": 138,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "p",
+   "label": "+",
+   "size": 17,
+   "x": 147,
+   "y": 138,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 77,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "b",
+   "label": "20",
+   "size": 17,
+   "x": 267,
+   "y": 138,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 142,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "t",
+   "label": "*",
+   "size": 17,
+   "x": 387,
+   "y": 138,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 207,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "c",
+   "label": "3",
+   "size": 17,
+   "x": 507,
+   "y": 138,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 272,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "w",
+   "label": "(50 + 20) * 3 = 210",
+   "size": 14,
+   "mono": true,
+   "hidden": true,
+   "x": 60,
+   "y": 220,
+   "w": 240,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 235,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "r",
+   "label": "50 + (20 * 3) = 110",
+   "size": 14,
+   "mono": true,
+   "hidden": true,
+   "x": 340,
+   "y": 220,
+   "w": 240,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 290,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Read the line from left to right, like a cheap calculator: first 50 + 20, then times 3.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "From left to right"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That gives 210. You would pay the delivery three times. Something went wrong, though every step was calculated correctly.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "tr",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "210: delivery paid three times"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The 20 belongs to the 3, because it is the price of one meal. So the times sign must take the 20 before the plus can.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "tr",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ct",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "20 belongs to * first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First 20 * 3 = 60, then 50 + 60 = 110. This is what precedence means: the stronger operator takes the number between two operators.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "110: the right bill"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiler has never bought a meal. It only follows the tree. So we write a grammar in which * always ends up below +.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ct",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Put the rule into the grammar"
+     }
+    }
+   ]
+  }
+ ]
+}

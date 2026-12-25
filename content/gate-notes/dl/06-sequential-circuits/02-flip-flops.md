@@ -19,27 +19,50 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 2 of 3.* [Lesson 1](lesson:latches) built a one-bit memory from two
-cross-coupled gates and then hit a wall: a latch is **transparent** while it is enabled, so if its
-output feeds back into its own input (as in every counter, register and state machine), the bit can
-change again and again during one enable pulse. This lesson builds the storage element that makes those loops safe,
-the **flip-flop**, which listens to its inputs only at one instant, the **edge** of a clock. We will
-build one from two latches (the **master–slave** pair), meet the four flip-flop types GATE uses (SR,
-JK, D and T) with their characteristic equations, see why a level-sensitive JK misbehaves
-(**race-around**), learn the **excitation tables** that run every design problem backwards, convert any
-flip-flop into any other, and finish with the timing rules (setup, hold, clock-to-Q, maximum clock
-frequency) and the method for reading the timing-diagram questions that GATE loves.
+A token display shows 5. You press "next" once, and it jumps to 9. The button is fine, and so is the
+counter's arithmetic. The trouble is that your finger stayed down for a tenth of a second, and for the
+circuit that is a very long time. It went on counting for as long as you pressed.
+
+How do you tell a circuit: **once per press, however long the press is**?
+
+:::why{#why-flip-flops title="Why flip-flops exist" depth="quick"}
+- **The problem:** In a counter, the new value is worked out from the old one and stored in the same place. That must happen exactly once per tick.
+- **The obvious way:** Use the latch of [Lesson 1](lesson:latches), and open it with the clock.
+- **Where it hurts:** The latch is open the whole time the clock is 1. The new value runs round the loop and is counted again, and again.
+- **The idea:** Listen only at the **moment** when the clock changes, not while it is high. Two latches in a row do that: one door closes before the other opens.
+:::
+
+:::viz{#world-press spec="world-one-press-one-count" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-flip-flops depth="quick"}
+- **Clock:** a signal that keeps switching between 0 and 1. It is the common beat of the circuit.
+- **Edge:** the moment of the change. Rising is from 0 to 1, falling is from 1 to 0.
+- **Flip-flop:** a one-bit memory that looks at its input only at an edge.
+- **$Q$ and $Q^+$:** the stored bit now, and the bit after the next edge.
+- **Characteristic table:** given the inputs, what will $Q^+$ be? The **excitation table** asks the reverse.
+- **Setup and hold time:** how long the input must stay still before and after the edge.
+:::
+
+By the end of this lesson you can:
+
+- build a flip-flop from two latches, and use the four types SR, JK, D and T;
+- explain why a level-sensitive JK runs wild (**race-around**), and turn any type into any other;
+- find the highest clock frequency of a circuit, and read the timing diagrams that GATE loves.
 
 ## Where this fits
 
 [Lesson 1](lesson:latches) ended with two promises: that a latch is a window and a flip-flop is a
-camera, and that a transparent latch cannot drive its own input without racing. This lesson keeps both
-promises. [Lesson 3](lesson:sequential-analysis) analyses circuits with the characteristic equations
-of this lesson, [Lesson 5](lesson:synchronous-counter-design) designs counters with its excitation
+camera, and that a transparent latch cannot drive its own input without racing. This lesson keeps
+both promises.
+
+[Lesson 3](lesson:sequential-analysis) analyses circuits with the characteristic equations of
+this lesson, [Lesson 5](lesson:synchronous-counter-design) designs counters with its excitation
 tables, and registers ([Lesson 6](lesson:shift-registers)) and state machines
-([Lesson 7](lesson:finite-state-machines)) rely on its timing rules. The one sentence to keep: **a
-flip-flop's next state is computed from the inputs just before the active edge, and it appears just
-after it.**
+([Lesson 7](lesson:finite-state-machines)) rely on its timing rules.
+
+The one sentence to keep: **a flip-flop's next state is computed from the inputs just before the
+active edge, and it appears just after it.**
 
 :::table{#radar title="GATE radar: flip-flops, edges and timing" depth="quick"}
 | What | Detail |
@@ -56,38 +79,47 @@ after it.**
 ## Edge triggering: a camera, not a window
 
 :::intuition{#edge-intuition title="A camera shutter" depth="standard"}
-Think of a photographer at a race. The runners move all the time, but the photo shows only where they
-were **at the click**. What happened a second before the click, or a second after, is not in the photo,
-and the photo does not change until the next click, however much the runners move. A flip-flop is that
-camera: the clock edge is the click, the inputs are the scene, and the output is the photo, held until
-the next click.
+Think of a photographer at a race. The runners move all the time, but the photo shows only where
+they were **at the click**.
+
+What happened a second before the click, or a second after, is not in the photo, and the photo
+does not change until the next click, however much the runners move.
+
+A flip-flop is that camera: the clock edge is the click, the inputs are the scene, and the output
+is the photo, held until the next click.
 
 A latch, in contrast, is a window: while it is open you see everything, as it happens. That is a
-disaster when the scene **is** you, as for a storage element whose output returns to its own input: you
-see your reflection change, react, see it change again. The camera breaks that loop, because the
-flip-flop's new output cannot get into the photo until the next click.
+disaster when the scene **is** you, as for a storage element whose output returns to its own
+input: you see your reflection change, react, see it change again.
+
+The camera breaks that loop, because the flip-flop's new output cannot get into the photo until
+the next click.
 :::
 
 :::definition{#edge-def term="Edge-triggered flip-flop" depth="standard"}
 A clock signal $CLK$ has two kinds of **edges**: a **rising** (positive) edge, where it goes from 0 to 1,
 and a **falling** (negative) edge, where it goes from 1 to 0.
 
-A **positive-edge-triggered flip-flop** looks at its data inputs only at the rising edges of its clock.
-At each rising edge it computes its next state $Q^+$ from the inputs and the present state **as they were
-just before the edge**, and its output $Q$ takes that value a short time after the edge (the clock-to-Q
-delay, defined later). Between edges, whatever the inputs do, $Q$ does not change. A
-**negative-edge-triggered** flip-flop does the same at falling edges.
+A **positive-edge-triggered flip-flop** looks at its data inputs only at the rising edges of its
+clock. At each rising edge it computes its next state $Q^+$ from the inputs and the present state
+**as they were just before the edge**, and its output $Q$ takes that value a short time after the
+edge (the clock-to-Q delay, defined later).
+
+Between edges, whatever the inputs do, $Q$ does not change. A **negative-edge-triggered**
+flip-flop does the same at falling edges.
 
 Symbols: a small triangle (the **dynamic indicator**) on the clock pin marks an edge-triggered input; a
 bubble in front of the triangle means the falling edge is the active one. A plain clock pin with no
 triangle is a level-sensitive enable, which is a latch.
 :::
 
-Two phrases in the definition carry the whole lesson. **"Just before the edge"** tells you which value of
-the inputs counts: if an input changes at the edge, the value it had before the change is the one that is
-sampled (we will make this precise with the setup and hold times). **"A short time after the edge"** tells
-you when the output moves: never before the edge, and never in the middle of a clock period. Together
-they mean a flip-flop's output is a staircase that can only step at active edges.
+Two phrases in the definition carry the whole lesson. **"Just before the edge"** tells you which
+value of the inputs counts: if an input changes at the edge, the value it had before the change
+is the one that is sampled (we will make this precise with the setup and hold times).
+
+**"A short time after the edge"** tells you when the output moves: never before the edge, and
+never in the middle of a clock period. Together they mean a flip-flop's output is a staircase
+that can only step at active edges.
 
 The animation drives a D latch and a positive-edge-triggered D flip-flop with the **same** clock and the
 **same** data waveform. Watch the clock's high phases: the latch output follows every wiggle of D while
@@ -102,19 +134,31 @@ flip-flop output does not. And a change of D that is undone before the next risi
 flip-flop at all, a GATE trap we meet again at the end of the lesson.
 
 :::trap{#trap-level-vs-edge title="Reading a flip-flop as if it were a latch" depth="standard"}
-The most common error in a timing-diagram question is to let a flip-flop's output follow its input
-during the clock's high phase, as a latch would. If the clock pin has a triangle, the output can change
-**only** just after an active edge, and it takes the value of the input **just before** that edge. A
-student who lets Q follow D while CLK = 1 picks the option whose output rises in the middle of a clock
-pulse; examiners always include that option. The opposite error also happens: treating a gated latch (a
-clock ANDed with the inputs, no triangle) as edge-triggered and ignoring a change in the middle of the
-enable pulse, which a latch does pass through.
+The most common error in a timing-diagram question is to let a flip-flop's output follow its
+input during the clock's high phase, as a latch would.
+
+If the clock pin has a triangle, the output can change **only** just after an active edge, and it
+takes the value of the input **just before** that edge.
+
+A student who lets Q follow D while CLK = 1 picks the option whose output rises in the middle of
+a clock pulse; examiners always include that option.
+
+The opposite error also happens: treating a gated latch (a clock ANDed with the inputs, no
+triangle) as edge-triggered and ignoring a change in the middle of the enable pulse, which a
+latch does pass through.
 :::
 
 :::note{#recap-edge title="Recap" depth="quick"}
 A flip-flop samples its inputs at an active edge (rising or falling) and changes its output only just
 after that edge; between edges it ignores its inputs. A latch is transparent for the whole time its
 enable is active. Read inputs just before the edge; move outputs just after it.
+:::
+
+:::world{#world-flip-flops depth="quick"}
+- **Every register of a processor:** at each clock edge thousands of flip-flops take a new value at the same moment. Between the edges the gates have time to work it out.
+- **"3 GHz":** it means three billion edges per second. The slowest path, plus setup time and flip-flop delay, must fit between two of them.
+- **Data on a wire:** a receiver takes a bit at the clock edge, in the middle of the bit, where the signal is steady.
+- **When an input ignores the clock:** a key press may come exactly at the edge. The flip-flop may then hesitate for a while. So such signals go through two flip-flops in a row first.
 :::
 
 ## Building an edge from two latches: master–slave
@@ -124,13 +168,16 @@ An airlock on a spaceship has two doors, and the rule is that they are **never o
 To go out, you open the inner door, step in, close it, and only then open the outer door. At no moment is
 there an open path from the inside of the ship to space.
 
-Two latches can be arranged the same way. The first latch, the **master**, is open while the clock is 1;
-the second, the **slave**, is open while the clock is 0. While the clock is 1 the master follows the input,
-but the slave is closed, so nothing reaches the output. When the clock falls, the master closes (keeping
-whatever it had at that instant) and the slave opens, copying the master to the output. While the clock is
-0 the master is closed, so even though the slave is open, the output cannot change. The only moment at
-which information passes from input to output is the falling edge: the airlock has turned two windows into
-a camera.
+Two latches can be arranged the same way. The first latch, the **master**, is open while the
+clock is 1; the second, the **slave**, is open while the clock is 0.
+
+While the clock is 1 the master follows the input, but the slave is closed, so nothing reaches
+the output. When the clock falls, the master closes (keeping whatever it had at that instant) and
+the slave opens, copying the master to the output.
+
+While the clock is 0 the master is closed, so even though the slave is open, the output cannot
+change. The only moment at which information passes from input to output is the falling edge: the
+airlock has turned two windows into a camera.
 :::
 
 :::definition{#master-slave term="Master–slave flip-flop" depth="standard"}
@@ -142,11 +189,15 @@ master's output drives the slave, whose output is $Q$.
 - At the falling edge: the master closes and holds the input's last value; the slave opens and copies it.
 - While $CLK = 0$: the master holds; the slave is transparent but its input (the master) is constant.
 
-With D latches this gives a D flip-flop whose active edge is the **falling** edge. Swapping which latch gets
-the inverted clock gives a rising-edge flip-flop. In a **master–slave JK** flip-flop the master is a gated JK
-latch whose J and K inputs are additionally gated by the slave's outputs ($J$ with $\overline{Q}$, $K$ with $Q$), so
-that it can only move toward the complement of the present $Q$. A master–slave **SR** or **D** flip-flop has no such
-gating: its master simply follows $S$, $R$ or $D$ while the clock is high.
+With D latches this gives a D flip-flop whose active edge is the **falling** edge. Swapping which
+latch gets the inverted clock gives a rising-edge flip-flop.
+
+In a **master–slave JK** flip-flop the master is a gated JK latch whose J and K inputs are
+additionally gated by the slave's outputs ($J$ with $\overline{Q}$, $K$ with $Q$), so that it can
+only move toward the complement of the present $Q$.
+
+A master–slave **SR** or **D** flip-flop has no such gating: its master simply follows $S$, $R$
+or $D$ while the clock is high.
 :::
 
 :::theorem{#ms-theorem name="A master–slave D flip-flop samples at the falling edge" depth="standard"}
@@ -178,7 +229,7 @@ closed" is not defined: the master latch closes on a changing input, which is th
 place. Real flip-flops therefore require $D$ to be stable for a setup time before the edge and a hold time after
 it; we make that precise in the timing section.
 
-**Sanity check.** The animation below and `seqlib.scope` in mode `ms` show it on a waveform: the master trace
+**Sanity check.** The animation below shows it on a waveform: the master trace
 copies $D$ throughout each high phase, and $Q$ steps only at the falling edges, to the master's last value.
 :::
 
@@ -189,19 +240,28 @@ The master–slave picture explains every property you need: why the output chan
 input must be stable around that edge, and the one oddity of the old pulse-triggered JK flip-flop, described next.
 
 :::aside{#ones-catching title="Pulse triggering and 1s-catching" depth="deep"}
-In a master–slave **JK** flip-flop the master is a gated SR latch whose set input is $J\,\overline{Q}\,CLK$ and whose
-reset input is $K\,Q\,CLK$ ($Q$ being the slave's output). While the clock is high, the slave holds $Q$, so if
-$Q = 0$ the master can only be **set** (by $J$) and if $Q = 1$ it can only be **reset** (by $K$). Once it has
-moved, nothing during the rest of the high phase can move it back, because the input that would undo it is
-blocked by the same unchanged $Q$.
+In a master–slave **JK** flip-flop the master is a gated SR latch whose set input is
+$J\,\overline{Q}\,CLK$ and whose reset input is $K\,Q\,CLK$ ($Q$ being the slave's output).
 
-The consequence is called **1s-catching**: if $Q = 0$ and $J$ rises to 1 for even a brief glitch while the clock is
-high, then returns to 0 before the clock falls, the master has already been set and the slave copies a 1 at the
-falling edge. An edge-triggered JK would have sampled $J = 0$ at the edge and stayed at 0. Such a flip-flop is
-called **pulse-triggered** rather than edge-triggered: its inputs must be stable for the whole high phase, not
-just around the edge. `seqlib.scope` (mode `ms`) reproduces it: a JK with $Q = 0$, $K = 0$ and a one-tick pulse on
-$J$ in the middle of the high phase ends the clock cycle with $Q = 1$. The cure is the true edge-triggered design,
-or a master–slave D flip-flop (a D master has no gating by $Q$ and simply follows $D$).
+While the clock is high, the slave holds $Q$, so if $Q = 0$ the master can only be **set** (by
+$J$) and if $Q = 1$ it can only be **reset** (by $K$).
+
+Once it has moved, nothing during the rest of the high phase can move it back, because the input
+that would undo it is blocked by the same unchanged $Q$.
+
+The consequence is called **1s-catching**: if $Q = 0$ and $J$ rises to 1 for even a brief glitch
+while the clock is high, then returns to 0 before the clock falls, the master has already been
+set and the slave copies a 1 at the falling edge.
+
+An edge-triggered JK would have sampled $J = 0$ at the edge and stayed at 0. Such a flip-flop is
+called **pulse-triggered** rather than edge-triggered: its inputs must be stable for the whole
+high phase, not just around the edge.
+
+A simulation shows the same: a JK with $Q = 0$, $K = 0$ and a one-tick pulse on $J$
+in the middle of the high phase ends the clock cycle with $Q = 1$.
+
+The cure is the true edge-triggered design, or a master–slave D flip-flop (a D master has no
+gating by $Q$ and simply follows $D$).
 :::
 
 :::note{#recap-ms title="Recap" depth="quick"}
@@ -278,25 +338,33 @@ $$Q^+ = D.$$
 
 $$Q^+ = T\,\overline{Q} + \overline{T}\,Q = T \oplus Q.$$
 
-**Sanity check.** Put the special inputs in. JK with $J = K = 1$: $Q^+ = \overline{Q} + 0 = \overline{Q}$, a toggle. JK
-with $J = K = 0$: $Q^+ = 0 + Q = Q$, hold. T with $T = 0$: $0 \oplus Q = Q$; with $T = 1$: $1 \oplus Q = \overline{Q}$. The JK
-equation with $K = \overline{J}$ becomes $J\,\overline{Q} + J\,Q = J$: a JK with $K = \overline{J}$ is a D flip-flop, and with
-$J = K = T$ it becomes $T\overline{Q} + \overline{T}Q$, a T flip-flop. `seqlib.char_table` tries every row of all four types
-and agrees with all four equations.
+**Sanity check.** Put the special inputs in. JK with $J = K = 1$:
+$Q^+ = \overline{Q} + 0 = \overline{Q}$, a toggle. JK with $J = K = 0$: $Q^+ = 0 + Q = Q$, hold.
+T with $T = 0$: $0 \oplus Q = Q$; with $T = 1$: $1 \oplus Q = \overline{Q}$.
+
+The JK equation with $K = \overline{J}$ becomes $J\,\overline{Q} + J\,Q = J$: a JK with
+$K = \overline{J}$ is a D flip-flop, and with $J = K = T$ it becomes
+$T\overline{Q} + \overline{T}Q$, a T flip-flop. Trying every row of all four
+types by program agrees with all four equations.
 :::
 
 :::note{#erratum-d400 title="Two misprints to recognise" depth="standard"}
-Some notes print the D flip-flop's characteristic equation with the present state in it. It has none: the
-next state of a D flip-flop is the input itself, $Q_{n+1} = D$, for $Q_n = 0$ and $Q_n = 1$ alike. That is what
-makes a D flip-flop a **delay** element: the output during clock period $n + 1$ is the input of period $n$.
-The second misprint concerns the T flip-flop and is a trap in its own right, below.
+Some notes print the D flip-flop's characteristic equation with the present state in it. It has
+none: the next state of a D flip-flop is the input itself, $Q_{n+1} = D$, for $Q_n = 0$ and
+$Q_n = 1$ alike.
+
+That is what makes a D flip-flop a **delay** element: the output during clock period $n + 1$ is
+the input of period $n$. The second misprint concerns the T flip-flop and is a trap in its own
+right, below.
 :::
 
 :::trap{#trap-t-next title="The T flip-flop's next state is T ⊕ Q, not T" depth="standard"}
-Writing $Q^+ = T$ for a T flip-flop (as a few notes do) turns it into a D flip-flop. The T input does not say
-**what** the bit should be; it says **whether to flip it**. With $T = 1$ the next state is the complement of
-the present one, so it is 0 when $Q = 1$; with $T = 0$ the bit keeps its value, which is 1 when $Q = 1$. Both rows
-contradict $Q^+ = T$. The correct equation is
+Writing $Q^+ = T$ for a T flip-flop (as a few notes do) turns it into a D flip-flop. The T input
+does not say **what** the bit should be; it says **whether to flip it**.
+
+With $T = 1$ the next state is the complement of the present one, so it is 0 when $Q = 1$; with
+$T = 0$ the bit keeps its value, which is 1 when $Q = 1$. Both rows contradict $Q^+ = T$. The
+correct equation is
 
 $$Q^+ = T \oplus Q.$$
 
@@ -380,12 +448,17 @@ count, the trap is the D flip-flop: it takes the **old** $P$, not the newly togg
 ::::
 
 :::trap{#trap-2000-parity title="Two cycles give (0, 1): count the edges, then use the period" depth="standard"}
-The pair $(P, Q)$ has **period 2**: $(0, 1) \to (1, 0) \to (0, 1) \to \dots$ So the answer flips with the parity of the
-number of cycles, and every wrong count lands on another option. Two cycles (or any even number) give $(0, 1)$, the
-initial state, which is option D; a copy of this question that lost the word "three" ("after the clock cycles")
-invites exactly that two-cycle reading. One cycle gives $(1, 0)$ like three. And letting the D flip-flop see the **new** $P$ at the
-same edge gives $(1, 1)$, option B. For any "after $n$ clock cycles" question, find the period of the state sequence
-first and reduce $n$ modulo it: here $3 \bmod 2 = 1$, so the answer is the state after one cycle.
+The pair $(P, Q)$ has **period 2**: $(0, 1) \to (1, 0) \to (0, 1) \to \dots$ So the answer flips
+with the parity of the number of cycles, and every wrong count lands on another option.
+
+Two cycles (or any even number) give $(0, 1)$, the initial state, which is option D; a copy of
+this question that lost the word "three" ("after the clock cycles") invites exactly that
+two-cycle reading.
+
+One cycle gives $(1, 0)$ like three. And letting the D flip-flop see the **new** $P$ at the same
+edge gives $(1, 1)$, option B. For any "after $n$ clock cycles" question, find the period of the
+state sequence first and reduce $n$ modulo it: here $3 \bmod 2 = 1$, so the answer is the state
+after one cycle.
 :::
 
 ::::example{#ex-char-tqbar level="gate" title="Edge case: a T flip-flop with T = Q̄" depth="standard"}
@@ -410,10 +483,12 @@ with $D = \overline{Q}$ does ($Q^+ = \overline{Q}$), and what a T flip-flop with
 ## Race-around: why a JK must be edge-triggered
 
 :::intuition{#race-intuition title="A light switch that flips itself" depth="standard"}
-Imagine a switch that flips whenever its button is pressed, with the button held down for as long as a door is
-open. Each flip takes a moment; the switch flips, finds the button still pressed, flips again, and keeps going.
-When the door closes it is on after an odd number of flips and off after an even number, which depends on exactly
-how long the door was open and how long one flip takes.
+Imagine a switch that flips whenever its button is pressed, with the button held down for as long
+as a door is open. Each flip takes a moment; the switch flips, finds the button still pressed,
+flips again, and keeps going.
+
+When the door closes it is on after an odd number of flips and off after an even number, which
+depends on exactly how long the door was open and how long one flip takes.
 
 That is the JK latch with $J = K = 1$. The "toggle" instruction depends on the present output; a
 level-sensitive latch keeps obeying it as long as the clock is high, and every time it obeys, the present
@@ -421,13 +496,17 @@ output changes and the instruction applies again.
 :::
 
 :::definition{#race-around term="Race-around" depth="standard"}
-Consider a **level-triggered** JK latch (a gated JK whose enable is the clock, with no master–slave or edge
-mechanism), with $J = K = 1$ and propagation delay $t_{pd}$ (the time from an input change to the output
-change). While $CLK = 1$ the latch computes $Q^+ = \overline{Q}$ from its **present output**; one $t_{pd}$ later
-$Q$ has flipped, the latch sees the new $Q$, and starts another flip. The output **toggles repeatedly** for as
-long as the clock is high. This is **race-around**. The final state at the end of the clock pulse depends on
-the pulse width $t_w$ and on $t_{pd}$, so the circuit is useless as a counter element. A level-triggered T latch
-with $T = 1$ (and a D latch with $D = \overline{Q}$, Lesson 1) has the same problem.
+Consider a **level-triggered** JK latch (a gated JK whose enable is the clock, with no
+master–slave or edge mechanism), with $J = K = 1$ and propagation delay $t_{pd}$ (the time from
+an input change to the output change).
+
+While $CLK = 1$ the latch computes $Q^+ = \overline{Q}$ from its **present output**; one $t_{pd}$
+later $Q$ has flipped, the latch sees the new $Q$, and starts another flip. The output **toggles
+repeatedly** for as long as the clock is high. This is **race-around**.
+
+The final state at the end of the clock pulse depends on the pulse width $t_w$ and on $t_{pd}$,
+so the circuit is useless as a counter element. A level-triggered T latch with $T = 1$ (and a D
+latch with $D = \overline{Q}$, Lesson 1) has the same problem.
 :::
 
 :::theorem{#race-around-theorem name="How many times a level JK toggles" depth="standard"}
@@ -456,7 +535,7 @@ were already switching), which is why we count starts, not completions inside th
 The count is 1 exactly when $\lceil t_w / t_{pd} \rceil = 1$, i.e. $0 < t_w \le t_{pd}$; for $t_w > t_{pd}$ it is at
 least 2. ∎
 
-**Sanity check.** `seqlib.scope` in mode `latch` with the clock high for $w$ ticks and $t_{pd} = 4$ ticks gives
+**Sanity check.** A simulation with the clock high for $w$ ticks and $t_{pd} = 4$ ticks gives
 1, 1, 1, 1 toggles for $w = 1 \dots 4$, then 2 for $w = 5 \dots 8$, 3 for $w = 9 \dots 12$: exactly
 $\lceil w / 4 \rceil$.
 :::
@@ -469,11 +548,14 @@ at the falling edge.
 :::
 
 :::note{#erratum-x5 title="Which way round is the race-around condition?" depth="standard"}
-Some notes state the race-around condition backwards, as if it occurred when the propagation delay is longer
-than the pulse. The direction follows from the theorem: race-around happens when the clock pulse is **longer**
-than the propagation delay, $t_w > t_{pd}$, because only then can a second toggle start before the clock falls.
-The classic "cure by narrow pulses" asks for $t_w \le t_{pd} < T$ (pulse no longer than the delay, period longer),
-which is hard to guarantee across temperature and supply voltage. The two reliable cures are structural:
+Some notes state the race-around condition backwards, as if it occurred when the propagation
+delay is longer than the pulse. The direction follows from the theorem: race-around happens when
+the clock pulse is **longer** than the propagation delay, $t_w > t_{pd}$, because only then can a
+second toggle start before the clock falls.
+
+The classic "cure by narrow pulses" asks for $t_w \le t_{pd} < T$ (pulse no longer than the
+delay, period longer), which is hard to guarantee across temperature and supply voltage. The two
+reliable cures are structural:
 
 - **master–slave**: the slave holds $Q$ for the whole high phase, so the master sees a constant $Q$ and can make at
   most one move; $Q$ changes once, at the falling edge;
@@ -578,11 +660,13 @@ with $D = \overline{Q}$ changes exactly once per clock whatever the pulse width.
 ## Excitation tables: running the table backwards
 
 :::intuition{#exc-intuition title="Asking for directions instead of following them" depth="standard"}
-A characteristic table answers "I have these inputs; where does the bit go?". Design asks the opposite: "I need
-the bit to go from here to there; which inputs will do it?". Often there is more than one correct answer. To take a JK flip-flop
-from 0 to 1 you can **set** it ($J = 1, K = 0$) or **toggle** it ($J = 1, K = 1$): $K$ does not matter. That freedom is
-written as a don't-care, x, and those don't-cares are the reason JK flip-flops give the simplest logic in counter
-design.
+A characteristic table answers "I have these inputs; where does the bit go?". Design asks the
+opposite: "I need the bit to go from here to there; which inputs will do it?". Often there is
+more than one correct answer.
+
+To take a JK flip-flop from 0 to 1 you can **set** it ($J = 1, K = 0$) or **toggle** it
+($J = 1, K = 1$): $K$ does not matter. That freedom is written as a don't-care, x, and those
+don't-cares are the reason JK flip-flops give the simplest logic in counter design.
 :::
 
 :::derivation{#excitation of="the excitation tables" depth="standard"}
@@ -600,8 +684,8 @@ $S = 0, R = 1$. $1 \to 1$: hold (00) or set (10): $S = x$, $R = 0$. ($S = R = 1$
 **T.** $T = Q \oplus Q^+$: 1 exactly when the bit must change.
 
 **Sanity check.** Each entry can be read off the characteristic equations: for JK with $Q = 0$, $Q^+ = J$, so $J$ must
-equal $Q^+$ and $K$ is free; with $Q = 1$, $Q^+ = \overline{K}$, so $K = \overline{Q^+}$ and $J$ is free. `seqlib.excitation`
-tries all input combinations for every transition and returns exactly these tables.
+equal $Q^+$ and $K$ is free; with $Q = 1$, $Q^+ = \overline{K}$, so $K = \overline{Q^+}$ and $J$ is free. A program that
+tries all input combinations for every transition returns exactly these tables.
 :::
 
 :::table{#excitation-table title="Excitation tables" depth="standard"}
@@ -614,12 +698,18 @@ tries all input combinations for every transition and returns exactly these tabl
 :::
 
 :::trick{#trick-excitation title="JK excitation: the bit you need, then x" depth="standard"}
-For a JK flip-flop, look at the present state. If $Q = 0$, only $J$ matters and it must be the **next** state: $J = Q^+$,
-$K = x$. If $Q = 1$, only $K$ matters and it must be the **complement** of the next state: $J = x$, $K = \overline{Q^+}$. So the
-table is "the bit you need, then x" in the top half and "x, then the bit that resets" in the bottom half. **Why it
-works:** with $Q = 0$ the JK equation reduces to $Q^+ = J$, and with $Q = 1$ to $Q^+ = \overline{K}$. **When it fails:** for SR
-the $0 \to 1$ and $1 \to 0$ rows have no don't-care (set and reset are the only ways), so do not carry the x pattern over
-to SR.
+For a JK flip-flop, look at the present state. If $Q = 0$, only $J$ matters and it must be the
+**next** state: $J = Q^+$, $K = x$.
+
+If $Q = 1$, only $K$ matters and it must be the **complement** of the next state: $J = x$,
+$K = \overline{Q^+}$. So the table is "the bit you need, then x" in the top half and "x, then the
+bit that resets" in the bottom half.
+
+**Why it works:** with $Q = 0$ the JK equation reduces to $Q^+ = J$, and with $Q = 1$ to
+$Q^+ = \overline{K}$.
+
+**When it fails:** for SR the $0 \to 1$ and $1 \to 0$ rows have no don't-care (set and reset are
+the only ways), so do not carry the x pattern over to SR.
 :::
 
 The excitation table turns a state diagram into flip-flop inputs. This is the core step of counter and state-machine
@@ -645,10 +735,12 @@ Excitation = characteristic table backwards. JK: $0 \to 0$ (0, x), $0 \to 1$ (1,
 ## Converting one flip-flop into another
 
 :::intuition{#conv-intuition title="A translator in front of the flip-flop" depth="standard"}
-Your parts bin holds only D flip-flops and the design calls for a JK. Put a small combinational **translator** in front of
-the D: it listens to $J$, $K$ and $Q$, works out where a real JK would go, and tells the D to go there. We already have both
-tools: the **characteristic table** of the flip-flop we want (where should the bit go?) and the **excitation table** of the
-one we have (which input sends it there?).
+Your parts bin holds only D flip-flops and the design calls for a JK. Put a small combinational
+**translator** in front of the D: it listens to $J$, $K$ and $Q$, works out where a real JK would
+go, and tells the D to go there.
+
+We already have both tools: the **characteristic table** of the flip-flop we want (where should
+the bit go?) and the **excitation table** of the one we have (which input sends it there?).
 :::
 
 :::definition{#conversion term="The conversion method" depth="standard"}
@@ -671,8 +763,8 @@ $$D = J\,\overline{Q} + \overline{K}\,Q.$$
 
 The translator is one AND–OR pair with an inverter on $K$ and the flip-flop's own $\overline{Q}$ and $Q$ fed back.
 
-**Sanity check.** $J = K = 1$: $D = \overline{Q}$, the toggle. $J = 1, K = 0$: $D = \overline{Q} + Q = 1$, set. `seqlib.convert("JK", "D")`
-minimises the eight rows and returns $JQ' + K'Q$.
+**Sanity check.** $J = K = 1$: $D = \overline{Q}$, the toggle. $J = 1, K = 0$: $D = \overline{Q} + Q = 1$, set. Minimising
+the eight rows by program returns $JQ' + K'Q$.
 :::
 
 :::derivation{#t-from-d of="a T flip-flop from a D flip-flop" depth="standard"}
@@ -847,10 +939,14 @@ else:
 - **Preset** (PRE, also called set): forces $Q = 1$ immediately.
 - **Clear** (CLR, also called reset): forces $Q = 0$ immediately.
 
-On most symbols and chips they are **active low**, drawn with a bubble and written $\overline{PRE}$, $\overline{CLR}$: a 0 on the
-pin forces the output, and 1 lets the flip-flop work normally. Internally they are extra inputs on the output latch (for
-example a third input on each NAND of the slave), which is why they inherit the latch's forbidden combination: both active at
-once ($\overline{PRE} = \overline{CLR} = 0$ for active-low pins) drives $Q = \overline{Q} = 1$ and is not allowed.
+On most symbols and chips they are **active low**, drawn with a bubble and written
+$\overline{PRE}$, $\overline{CLR}$: a 0 on the pin forces the output, and 1 lets the flip-flop
+work normally.
+
+Internally they are extra inputs on the output latch (for example a third input on each NAND of
+the slave), which is why they inherit the latch's forbidden combination: both active at once
+($\overline{PRE} = \overline{CLR} = 0$ for active-low pins) drives $Q = \overline{Q} = 1$ and is
+not allowed.
 :::
 
 :::table{#preset-table title="Active-low preset and clear" depth="standard"}
@@ -863,11 +959,15 @@ once ($\overline{PRE} = \overline{CLR} = 0$ for active-low pins) drives $Q = \ov
 :::
 
 :::note{#erratum-c345 title="Preset forces a 1" depth="standard"}
-At least one set of notes states that preset makes the output 0. It does the opposite: **preset** puts a 1 in the flip-flop
-(it "pre-sets" it) and **clear** puts a 0 in it. Remember it with the words: you *set* a bit to 1 and *clear* it to 0, and
-preset is an early set. A related confusion is the bubble: an active-low preset is still a preset; the bubble says the pin
-acts when it is 0, not that it produces a 0. In a gate-level check (`seqlib.fixed_points` on a NAND output latch with a third
-input for $\overline{PRE}$), $\overline{PRE} = 0$ has the single stable state $Q = 1$.
+At least one set of notes states that preset makes the output 0. It does the opposite: **preset**
+puts a 1 in the flip-flop (it "pre-sets" it) and **clear** puts a 0 in it.
+
+Remember it with the words: you *set* a bit to 1 and *clear* it to 0, and preset is an early set.
+A related confusion is the bubble: an active-low preset is still a preset; the bubble says the
+pin acts when it is 0, not that it produces a 0.
+
+In a gate-level check (a NAND output latch with a third input for
+$\overline{PRE}$), $\overline{PRE} = 0$ has the single stable state $Q = 1$.
 :::
 
 A **synchronous** clear, by contrast, is ordinary logic in front of the input (for example $D = \overline{\text{CLR}} \cdot
@@ -882,11 +982,13 @@ not allowed. A synchronous clear acts only at the next edge.
 ## Timing parameters: setup, hold and clock-to-Q
 
 :::intuition{#timing-intuition title="Holding still for the photo" depth="standard"}
-A shutter is not infinitely fast, so a photographer asks you to hold still **a little before** the click and **a little
-after** it. A flip-flop asks the same: the input must be steady for a short time before the edge (the **setup time**) and
-after it (the **hold time**). Move inside that window and the photo blurs: the flip-flop may capture the old value, the new
-one, or hover between 0 and 1 for a while (metastability). And the photo takes a moment to develop: the output appears a
-little after the click (the **clock-to-Q delay**).
+A shutter is not infinitely fast, so a photographer asks you to hold still **a little before**
+the click and **a little after** it. A flip-flop asks the same: the input must be steady for a
+short time before the edge (the **setup time**) and after it (the **hold time**).
+
+Move inside that window and the photo blurs: the flip-flop may capture the old value, the new
+one, or hover between 0 and 1 for a while (metastability). And the photo takes a moment to
+develop: the output appears a little after the click (the **clock-to-Q delay**).
 :::
 
 :::definition{#timing-params term="Setup time, hold time, clock-to-Q delay" depth="standard"}
@@ -931,7 +1033,7 @@ symmetric situation of the release race. Lesson 1 showed that the outcome then d
 may settle on either value, and a loop that starts very near its balanced point takes arbitrarily long to leave it. So no
 particular value can be promised. ∎
 
-**Check by simulation.** `seqlib.scope` applies exactly this rule tick by tick: a change of an input at tick $c$ flags a setup
+**Check by simulation.** The timing simulation applies exactly this rule tick by tick: a change of an input at tick $c$ flags a setup
 violation at edge $t$ when $t - t_{su} < c < t$ and a hold violation when $t \le c < t + t_h$, and the state becomes unknown (X).
 A change at $c = t$ with $t_h = 0$ flags nothing, and the old value is sampled.
 :::
@@ -964,24 +1066,32 @@ The hold inequality does not contain $T$: a hold violation cannot be fixed by sl
 short path.
 
 **Sanity check.** With $t_{cq} = 5$ ns, $t_{logic,max} = 12$ ns and $t_{su} = 3$ ns: $T \ge 20$ ns, $f_{max} = 50$ MHz. Running at
-$T = 18$ ns would put the data's arrival (17 ns) inside the setup window (15 to 18 ns) of the next edge, and `seqlib.sample` flags
+$T = 18$ ns would put the data's arrival (17 ns) inside the setup window (15 to 18 ns) of the next edge, and the simulation flags
 that edge; at $T = 20$ ns it flags nothing.
 :::
 
 :::trap{#trap-edge-change title="An input that changes exactly at the edge" depth="standard"}
-GATE 2001 drew an input X that rises **exactly at** a rising clock edge, with setup time 20 ns and hold time 0. The tempting
-reading is "X is 1 at the edge, so the flip-flop captures 1". It does not. With $t_h = 0$ the sampling window is the 20 ns
-**before** the edge; during that window X was 0, steadily. The flip-flop captures the **old** value 0, and the new 1 is seen only
-at the next edge. (If the hold time were positive, the same picture would be a hold violation and the captured value would be
-unknown; neither reading gives "1 at this edge".) The rule to remember: **at an edge, every input has the value it had just
-before the edge.**
+GATE 2001 drew an input X that rises **exactly at** a rising clock edge, with setup time 20 ns
+and hold time 0. The tempting reading is "X is 1 at the edge, so the flip-flop captures 1". It
+does not.
+
+With $t_h = 0$ the sampling window is the 20 ns **before** the edge; during that window X was 0,
+steadily. The flip-flop captures the **old** value 0, and the new 1 is seen only at the next
+edge.
+
+(If the hold time were positive, the same picture would be a hold violation and the captured
+value would be unknown; neither reading gives "1 at this edge".) The rule to remember: **at an
+edge, every input has the value it had just before the edge.**
 :::
 
 :::aside{#metastability title="Metastability, briefly" depth="deep"}
-A violated window can leave the internal loop near the balanced point between 0 and 1 (Lesson 1). The time to leave it is
-unbounded, but the chance of still being undecided falls exponentially with the time allowed. So inputs from outside the clock
-domain (a button, another chip) pass through two flip-flops in series, a **synchroniser**: the second samples the first a whole
-period later, when it has almost surely resolved. GATE asks only that you recognise a change inside the window as an unreliable
+A violated window can leave the internal loop near the balanced point between 0 and 1 (Lesson 1).
+The time to leave it is unbounded, but the chance of still being undecided falls exponentially
+with the time allowed.
+
+So inputs from outside the clock domain (a button, another chip) pass through two flip-flops in
+series, a **synchroniser**: the second samples the first a whole period later, when it has almost
+surely resolved. GATE asks only that you recognise a change inside the window as an unreliable
 sample.
 :::
 
@@ -1056,9 +1166,13 @@ not care: $D_1 = X\,\overline{Q_0}$ is 0 before edge 6 ($\overline{Q_0} = 0$) an
 :::
 
 :::answer
-Y is a single pulse, high from edge 2 to edge 3 (GATE 2001, option A). The tick-by-tick simulation with a 10 ns tick, a 40 ns clock
-and $t_{su}$ = 2 ticks gives the same Y and flags a setup violation on $D_0$ at edge 6 only, which does not reach Y. The circuit is a **rising-edge detector**: Y marks
-the first clock period after X has become 1. Options that start Y at edge 1 read X as 1 at the edge where it changes.
+Y is a single pulse, high from edge 2 to edge 3 (GATE 2001, option A).
+
+The tick-by-tick simulation with a 10 ns tick, a 40 ns clock and $t_{su}$ = 2 ticks gives the
+same Y and flags a setup violation on $D_0$ at edge 6 only, which does not reach Y. The circuit
+is a **rising-edge detector**: Y marks the first clock period after X has become 1.
+
+Options that start Y at edge 1 read X as 1 at the edge where it changes.
 :::
 ::::
 
@@ -1089,10 +1203,13 @@ their own clock-to-Q delay.
 ## Reading timing diagrams
 
 :::intuition{#diagram-intuition title="Stop-motion" depth="standard"}
-A timing-diagram question shows waveforms that move continuously, and the temptation is to read them continuously. But a
-circuit of edge-triggered flip-flops lives in **stop-motion**: nothing it stores changes except at the active edges, and at each
-edge every flip-flop takes one frame of the inputs (the frame just before the edge). So read the diagram as a flip-book: one
-frame per active edge, and between frames the stored values are frozen.
+A timing-diagram question shows waveforms that move continuously, and the temptation is to read
+them continuously. But a circuit of edge-triggered flip-flops lives in **stop-motion**: nothing
+it stores changes except at the active edges, and at each edge every flip-flop takes one frame of
+the inputs (the frame just before the edge).
+
+So read the diagram as a flip-book: one frame per active edge, and between frames the stored
+values are frozen.
 :::
 
 :::definition{#timing-diagram-method term="The edge-by-edge method" depth="standard"}
@@ -1109,28 +1226,39 @@ the inputs of period $i$: a D flip-flop's output in period $i + 1$ is its D inpu
 :::
 
 :::trick{#trick-before-edge title="Read the input just left of the edge" depth="standard"}
-Put your pencil on the active edge and look one hair to the **left**. Whatever every input is there is what the flip-flops use.
-**Why it works:** that is the setup window, where a well-behaved input must be stable. **When it fails:** if the input changes
-inside the setup window (closer to the edge than $t_{su}$, but not exactly at it), the value is not guaranteed; a question that
-does this on purpose is asking about a violation, not a value.
+Put your pencil on the active edge and look one hair to the **left**. Whatever every input is
+there is what the flip-flops use.
+
+**Why it works:** that is the setup window, where a well-behaved input must be stable.
+
+**When it fails:** if the input changes inside the setup window (closer to the edge than
+$t_{su}$, but not exactly at it), the value is not guaranteed; a question that does this on
+purpose is asking about a violation, not a value.
 :::
 
 :::trap{#trap-same-edge title="Two flip-flops on one edge both see old values" depth="standard"}
-When flip-flop A feeds flip-flop B and both are clocked by the same edge, B does **not** see A's new output at that edge. At the
-edge both sample at once, and A's new value appears only $t_{cq}$ later, by which time B has already sampled. So B always takes
-A's **old** value. This is what makes a chain of D flip-flops a shift register (each bit moves one stage per clock, not all the
-way through), and it is the trap in GATE 2000: the D flip-flop takes the JK's value from **before** the toggle. A student who
-lets B see A's new value gets $(P, Q) = (1, 1)$ after one cycle, an option that was offered.
+When flip-flop A feeds flip-flop B and both are clocked by the same edge, B does **not** see A's
+new output at that edge. At the edge both sample at once, and A's new value appears only $t_{cq}$
+later, by which time B has already sampled.
+
+So B always takes A's **old** value. This is what makes a chain of D flip-flops a shift register
+(each bit moves one stage per clock, not all the way through), and it is the trap in GATE 2000:
+the D flip-flop takes the JK's value from **before** the toggle.
+
+A student who lets B see A's new value gets $(P, Q) = (1, 1)$ after one cycle, an option that was
+offered.
 :::
 
 The last idea uses both edges of one clock. A signal that changes only at falling edges of a clock of period $T$ is at fastest a
 square wave of period $2T$, so a delay of one clock period $T$ is half its period: 180°.
 
 :::theorem{#phase-delay name="Delaying a signal by one clock period with two edges" depth="standard"}
-Let a signal $f$ change only at falling edges of a clock of period $T$ with 50% duty cycle. A positive-edge D flip-flop with
-$D = f$ followed by a negative-edge D flip-flop (or a positive-edge one clocked by $\overline{CLK}$) whose input is the first
-flip-flop's $Q$ produces $f$ delayed by exactly $T$ (plus the clock-to-Q delay), with no setup or hold problem. For the fastest
-such $f$ (period $2T$) this is a 180° phase delay.
+Let a signal $f$ change only at falling edges of a clock of period $T$ with 50% duty cycle.
+
+A positive-edge D flip-flop with $D = f$ followed by a negative-edge D flip-flop (or a
+positive-edge one clocked by $\overline{CLK}$) whose input is the first flip-flop's $Q$ produces
+$f$ delayed by exactly $T$ (plus the clock-to-Q delay), with no setup or hold problem. For the
+fastest such $f$ (period $2T$) this is a 180° phase delay.
 :::
 
 :::proof{#proof-phase of="the two-edge delay" depth="standard"}
@@ -1143,7 +1271,7 @@ samples at the next falling edge, $t_k + T$; $Q_1$ has been stable since $t_k + 
 value and $Q_2 = f(t_k)$ from $t_k + T$ on. Every change of $f$ reappears exactly $T$ later. The fastest $f$ has period $2T$, and
 $T / 2T = 1/2$ of a period is $180°$. ∎
 
-**Check by simulation.** `seqlib.scope` with a 4-tick clock and $f$ changing at falling edges: the output equals $f$ shifted by 4
+**Check by simulation.** With a 4-tick clock and $f$ changing at falling edges, the output equals $f$ shifted by 4
 ticks (one clock period) plus the 1-tick clock-to-Q delay, for every edge.
 :::
 
@@ -1199,11 +1327,16 @@ $A_0 \dots A_5$ matches option A every time and each other option at least once 
 ::::
 
 ::::example{#ex-dia-2006 level="gate" title="A 180° phase delay (GATE 2006 pattern)" depth="standard"}
-A 50% duty-cycle clock of period $T$ drives D flip-flops; a waveform $f$ changes only at the clock's negative edges. Which
-arrangement delays $f$ by 180°: (A) $\overline{f}$ into a flip-flop clocked by $\overline{CLK}$, its $\overline{Q}$ into a flip-flop on
-$CLK$; (B) $\overline{f}$ into a flip-flop on $CLK$, its $Q$ into one on $\overline{CLK}$; (C) $f$ into a flip-flop on $CLK$, its $Q$
-into one on $\overline{CLK}$; (D) $f$ into a flip-flop on $\overline{CLK}$, its $\overline{Q}$ into one on $CLK$? (All flip-flops are
-positive-edge; clocking by $\overline{CLK}$ makes the falling edge active.)
+A 50% duty-cycle clock of period $T$ drives D flip-flops; a waveform $f$ changes only at the
+clock's negative edges.
+
+Which arrangement delays $f$ by 180°: (A) $\overline{f}$ into a flip-flop clocked by
+$\overline{CLK}$, its $\overline{Q}$ into a flip-flop on $CLK$; (B) $\overline{f}$ into a
+flip-flop on $CLK$, its $Q$ into one on $\overline{CLK}$; (C) $f$ into a flip-flop on $CLK$, its
+$Q$ into one on $\overline{CLK}$; (D) $f$ into a flip-flop on $\overline{CLK}$, its
+$\overline{Q}$ into one on $CLK$?
+
+(All flip-flops are positive-edge; clocking by $\overline{CLK}$ makes the falling edge active.)
 
 :::step{why="180° of the fastest f, whose period is 2T, is a delay of exactly one clock period T with no inversion."}
 We need a circuit whose output is $f$, not $\overline{f}$, delayed by $T$.
@@ -1214,9 +1347,12 @@ B gives $\overline{f}$ delayed: wrong. D gives $\overline{f}$ (one inversion, th
 :::
 
 :::step{why="A flip-flop clocked at the negative edge samples f exactly when f changes, the edge-change problem."}
-In A the first flip-flop samples $\overline{f}$ at the falling edge, the very instant $f$ changes: with zero hold it takes the old value
-(and the total delay becomes $1.5T$, 270°); with any hold time it is a violation. In C the first flip-flop samples at the rising
-edge, half a period after $f$ changed, and the second at the falling edge, half a period later: by the theorem, a clean delay of $T$.
+In A the first flip-flop samples $\overline{f}$ at the falling edge, the very instant $f$
+changes: with zero hold it takes the old value (and the total delay becomes $1.5T$, 270°); with
+any hold time it is a violation.
+
+In C the first flip-flop samples at the rising edge, half a period after $f$ changed, and the
+second at the falling edge, half a period later: by the theorem, a clean delay of $T$.
 :::
 
 :::answer
@@ -1252,11 +1388,13 @@ must be stretched to cover an edge).
 
 ## Try it: the Flip-flop Scope
 
-The scope tab runs the same tick-by-tick model as this lesson's checks: pick a flip-flop, a trigger and the setup/hold windows,
-draw the inputs, and watch the output and any violations. Try a JK latch with $J = K = 1$ (the two race-around presets)
-and compare periods 6 and 8: 3 toggles versus 4 per pulse with $t_{pd} = 1$ tick, so the latch ends each pulse inverted
-in one case and where it started in the other, and the result depends on the pulse width. Then switch the trigger to
-master–slave and watch it toggle once per clock.
+The scope tab runs the same tick-by-tick model as this lesson's checks: pick a flip-flop, a
+trigger and the setup/hold windows, draw the inputs, and watch the output and any violations.
+
+Try a JK latch with $J = K = 1$ (the two race-around presets) and compare periods 6 and 8: 3
+toggles versus 4 per pulse with $t_{pd} = 1$ tick, so the latch ends each pulse inverted in one
+case and where it started in the other, and the result depends on the pulse width. Then switch
+the trigger to master–slave and watch it toggle once per clock.
 
 :::lab{#lab-scope lab="flipflop-scope" tab="scope" depth="standard"}
 :::
