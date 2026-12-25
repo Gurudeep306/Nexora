@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/two",
+  "title": "How many rounds behind?",
+  "data": {
+    "loss": "dup3",
+    "at": 8,
+    "n": 14,
+    "threshold": 8,
+    "fixed": true
+  }
+}

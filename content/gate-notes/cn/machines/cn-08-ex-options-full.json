@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/options",
+  "title": "The tenth router",
+  "data": {
+    "routers": 12
+  }
+}

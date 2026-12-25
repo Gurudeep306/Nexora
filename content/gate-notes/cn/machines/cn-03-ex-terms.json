@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/catches",
+  "title": "Four terms: every odd number of errors is caught",
+  "data": {
+    "generators": [
+      "11101"
+    ]
+  }
+}

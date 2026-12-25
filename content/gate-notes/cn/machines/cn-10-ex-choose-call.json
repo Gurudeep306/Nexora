@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/choose",
+  "title": "A voice call",
+  "data": {
+    "app": "call"
+  }
+}

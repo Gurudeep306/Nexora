@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "window/one",
+  "title": "One frame, its ACK, and the formula between them",
+  "hint": "Make the frame longer, then the link longer. Say the efficiency before the last step.",
+  "data": {}
+}

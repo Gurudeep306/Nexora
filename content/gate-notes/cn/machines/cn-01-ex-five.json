@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "layers/best",
+  "title": "Five links",
+  "data": {
+    "m": 1600,
+    "head": 100,
+    "hops": 5,
+    "at": 200
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/repair",
+  "title": "Nothing behind it",
+  "data": {
+    "lost": "s6",
+    "fixed": true
+  }
+}

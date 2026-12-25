@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "layers/ways",
+  "title": "Two ways, two speeds",
+  "data": {
+    "way": "datagram"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "Routers that think",
+  "data": {
+    "n": 3,
+    "hops": 3,
+    "bits": 1000,
+    "link": {
+      "mbps": 1,
+      "ms": 1
+    },
+    "proc": 0.5
+  }
+}

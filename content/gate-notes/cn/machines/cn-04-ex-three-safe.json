@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/numbers",
+  "title": "Three out of four numbers",
+  "data": {
+    "bits": 2,
+    "sender": 3,
+    "receiver": 1
+  }
+}

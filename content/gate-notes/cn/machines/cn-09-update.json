@@ -1,0 +1,31 @@
+{
+ "kind": "network",
+ "view": "routing/update",
+ "title": "One update at one router",
+ "hint": "Column by column add the link, then take the smallest of each row.",
+ "data": {
+  "router": "R",
+  "links": {
+   "X": 4,
+   "Y": 1,
+   "Z": 3
+  },
+  "said": {
+   "X": {
+    "S": 2,
+    "T": 1,
+    "U": 6
+   },
+   "Y": {
+    "S": 7,
+    "T": 5,
+    "U": 3
+   },
+   "Z": {
+    "S": 4,
+    "T": 1,
+    "U": 9
+   }
+  }
+ }
+}

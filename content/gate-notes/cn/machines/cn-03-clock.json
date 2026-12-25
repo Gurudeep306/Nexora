@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/clock",
+  "title": "Two clocks that do not agree",
+  "hint": "Find the largest error at which the last bit is still read rightly.",
+  "data": {
+    "data": "10110010",
+    "drift": 6
+  }
+}

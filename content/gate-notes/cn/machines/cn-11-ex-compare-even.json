@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "congestion/compare",
+  "title": "Even data",
+  "data": {
+    "arrivals": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "size": 4,
+    "rate": 2,
+    "fixed": true
+  }
+}

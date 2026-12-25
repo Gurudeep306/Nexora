@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/two-msl",
+  "title": "Two lifetimes of two minutes",
+  "data": {
+    "msl": 120
+  }
+}

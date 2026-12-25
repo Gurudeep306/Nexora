@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "title": "Every kind of panel",
+  "hint": "Examples for authors.",
+  "acts": [
+    "cn-00-wrap",
+    "cn-00-hop",
+    "cn-00-crc",
+    "cn-00-curve",
+    "cn-00-wait",
+    "cn-00-ruler"
+  ]
+}

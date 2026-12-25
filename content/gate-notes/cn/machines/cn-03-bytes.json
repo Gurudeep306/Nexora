@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/bytes",
+  "title": "An escape byte before every special byte",
+  "hint": "Type A to Z. F is the flag, E the escape byte. Say the length first.",
+  "data": {
+    "tries": [
+      "A F E B",
+      "A B C",
+      "E E E"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/nat",
+  "title": "A packet that nobody asked for",
+  "data": {
+    "stranger": true
+  }
+}

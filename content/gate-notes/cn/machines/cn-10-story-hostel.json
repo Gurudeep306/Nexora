@@ -1,0 +1,196 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One address, many rooms",
+  "hint": "What does the address not say?",
+  "data": {
+    "nodes": [
+      {
+        "id": "post",
+        "part": "post",
+        "name": "Post",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "gate",
+        "part": "house",
+        "name": "Hostel gate",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "a",
+        "part": "person",
+        "name": "Room 101",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "person",
+        "name": "Room 102",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "person",
+        "name": "Room 103",
+        "at": [
+          2,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "post",
+        "b": "gate"
+      },
+      {
+        "a": "gate",
+        "b": "a"
+      },
+      {
+        "a": "gate",
+        "b": "b"
+      },
+      {
+        "a": "gate",
+        "b": "c"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A letter for “Hostel 5, College Road”",
+        "why": "The post finds the house. Its work is done there.",
+        "notes": {
+          "gate": "Hostel 5"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "post",
+              "gate",
+              0.5
+            ],
+            "name": "?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "At the gate nobody knows whose it is",
+        "why": "300 people live at this address. The address has found the house, not the person.",
+        "result": "the address is not enough",
+        "notes": {
+          "gate": "for whom?"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "gate",
+            "name": "?",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "First idea: give everyone a copy",
+        "why": "Each one opens it and throws it away if it is not theirs. Much work, and everybody reads everything.",
+        "packets": [
+          {
+            "id": "x",
+            "at": [
+              "gate",
+              "a",
+              0.5
+            ],
+            "name": "?",
+            "tone": "bad"
+          },
+          {
+            "id": "y",
+            "at": [
+              "gate",
+              "b",
+              0.5
+            ],
+            "name": "?",
+            "tone": "bad"
+          },
+          {
+            "id": "z",
+            "at": [
+              "gate",
+              "c",
+              0.5
+            ],
+            "name": "?",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Better: write the room on it as well",
+        "why": "Hostel 5, room 102. The post still looks only at the house. The gate looks only at the room.",
+        "notes": {
+          "gate": "Hostel 5"
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": [
+              "post",
+              "gate",
+              0.5
+            ],
+            "name": "102",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The gate hands it to the right door",
+        "why": "One small number more, and one person gets it.",
+        "result": "house, then room",
+        "notes": {
+          "b": "my letter"
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": [
+              "gate",
+              "b",
+              0.55
+            ],
+            "name": "102",
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "title": "Your laptop is such a house",
+        "why": "Its rooms are the running programs. The room number is called a port. IP brings the packet to the house, the transport layer to the door.",
+        "notes": {
+          "gate": "IP address",
+          "a": "browser",
+          "b": "music",
+          "c": "chat"
+        },
+        "packets": []
+      }
+    ]
+  }
+}

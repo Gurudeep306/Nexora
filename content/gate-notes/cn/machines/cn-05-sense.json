@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/sense",
+  "title": "Does Q hear P in time?",
+  "data": {"d": 80, "v": 10, "begin": 0, "listen": 5, "max": 100}
+}

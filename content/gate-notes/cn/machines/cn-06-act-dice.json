@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/dice",
+  "title": "Try again, but not together",
+  "data": {"a": 1, "b": 1, "fixed": true}
+}

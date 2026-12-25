@@ -1,0 +1,362 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Which way to the post office?",
+ "hint": "The numbers are minutes. Guess before you go on.",
+ "data": {
+  "nodes": [
+   {
+    "id": "S",
+    "part": "house",
+    "name": "Home",
+    "at": [
+     0,
+     0.5
+    ]
+   },
+   {
+    "id": "A",
+    "part": "shop",
+    "name": "Market",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "part": "house",
+    "name": "Library",
+    "at": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "C",
+    "part": "post",
+    "name": "Post office",
+    "at": [
+     2,
+     0.5
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "S",
+    "b": "A",
+    "label": "4"
+   },
+   {
+    "a": "S",
+    "b": "B",
+    "label": "1"
+   },
+   {
+    "a": "A",
+    "b": "B",
+    "label": "2"
+   },
+   {
+    "a": "A",
+    "b": "C",
+    "label": "1"
+   },
+   {
+    "a": "B",
+    "b": "C",
+    "label": "6"
+   }
+  ],
+  "steps": [
+   {
+    "title": "A way is a chain of roads",
+    "why": "The post office closes soon. Each road has its minutes. A way costs the sum of its roads.",
+    "tones": {
+     "S": "now"
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Start with the shortest road?",
+    "why": "The library is only 1 minute away. But from there the road to the post office takes 6.",
+    "links": {
+     "S>B": {
+      "tone": "now"
+     },
+     "B>C": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [
+       {
+        "id": "l",
+        "cells": [
+         "Library",
+         "2",
+         "7"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "1 + 6 = 7"
+   },
+   {
+    "title": "Take as few roads as you can?",
+    "why": "Over the market it is two roads as well, and faster.",
+    "links": {
+     "S>A": {
+      "tone": "now"
+     },
+     "A>C": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [
+       {
+        "id": "l",
+        "cells": [
+         "Library",
+         "2",
+         "7"
+        ]
+       },
+       {
+        "id": "m",
+        "cells": [
+         "Market",
+         "2",
+         "5"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "4 + 1 = 5"
+   },
+   {
+    "title": "A detour that wins",
+    "why": "First the library, then the market, then the post office. Three roads, and all of them short.",
+    "links": {
+     "S>B": {
+      "tone": "now"
+     },
+     "A>B": {
+      "tone": "now"
+     },
+     "A>C": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [
+       {
+        "id": "l",
+        "cells": [
+         "Library",
+         "2",
+         "7"
+        ]
+       },
+       {
+        "id": "m",
+        "cells": [
+         "Market",
+         "2",
+         "5"
+        ]
+       },
+       {
+        "id": "lm",
+        "cells": [
+         "Library, Market",
+         "3",
+         "4"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "1 + 2 + 1 = 4"
+   },
+   {
+    "title": "The last way",
+    "why": "Market, library, post office. Now every way has been tried.",
+    "links": {
+     "S>A": {
+      "tone": "now"
+     },
+     "A>B": {
+      "tone": "now"
+     },
+     "B>C": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [
+       {
+        "id": "l",
+        "cells": [
+         "Library",
+         "2",
+         "7"
+        ]
+       },
+       {
+        "id": "m",
+        "cells": [
+         "Market",
+         "2",
+         "5"
+        ]
+       },
+       {
+        "id": "lm",
+        "cells": [
+         "Library, Market",
+         "3",
+         "4"
+        ]
+       },
+       {
+        "id": "ml",
+        "cells": [
+         "Market, Library",
+         "3",
+         "12"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "4 + 2 + 6 = 12"
+   },
+   {
+    "title": "Only the sum counts",
+    "why": "Neither the first road nor the number of roads told you the winner. Trying everything did, but it does not work for a large town.",
+    "links": {
+     "S>B": {
+      "tone": "done"
+     },
+     "A>B": {
+      "tone": "done"
+     },
+     "A>C": {
+      "tone": "done"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Ways to the post office",
+      "cols": [
+       "Way over",
+       "Roads",
+       "Minutes"
+      ],
+      "rows": [
+       {
+        "id": "l",
+        "cells": [
+         "Library",
+         "2",
+         "7"
+        ]
+       },
+       {
+        "id": "m",
+        "cells": [
+         "Market",
+         "2",
+         "5"
+        ]
+       },
+       {
+        "id": "lm",
+        "cells": [
+         "Library, Market",
+         "3",
+         "4"
+        ],
+        "tone": "done"
+       },
+       {
+        "id": "ml",
+        "cells": [
+         "Market, Library",
+         "3",
+         "12"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "4 minutes"
+   }
+  ]
+ }
+}

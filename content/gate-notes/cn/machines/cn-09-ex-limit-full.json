@@ -1,0 +1,22 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "Both brakes on the same network",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "A B",
+     "A C",
+     "A D",
+     "B C",
+     "B D",
+     "C D"
+    ]
+   }
+  ],
+  "limit": true,
+  "from": "A"
+ }
+}

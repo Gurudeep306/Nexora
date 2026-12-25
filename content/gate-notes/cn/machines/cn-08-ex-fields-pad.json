@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/fields",
+  "title": "A packet shorter than its frame",
+  "data": {
+    "total": 30
+  }
+}

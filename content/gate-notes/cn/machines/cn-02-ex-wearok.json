@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/wear",
+  "title": "The same noise, a stronger signal",
+  "data": {
+    "bits": "10110010",
+    "gain": 1,
+    "smear": 0.35,
+    "spread": 0.3,
+    "seed": 3
+  }
+}

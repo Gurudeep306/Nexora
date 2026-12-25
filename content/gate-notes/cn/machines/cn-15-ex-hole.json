@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/doubt",
+  "title": "A block with a hole",
+  "data": {
+    "about": [
+      "hole"
+    ]
+  }
+}

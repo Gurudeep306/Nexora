@@ -29,6 +29,15 @@ export type Block =
   | { t: 'viz'; algo: string; initial?: Record<string, string>; caption?: string; ask?: { at: string; nth?: number; q: string }[] }
   /** The one thing to remember: a sentence (inline Markdown) and up to three short points. */
   | { t: 'idea'; md: string; points?: string[] }
+  /**
+   * Why the idea exists, in four beats (docs/teaching/FLOW.md): a real problem,
+   * the obvious way, where that way hurts, and the idea that fixes it. Inline Markdown.
+   */
+  | { t: 'why'; title?: string; problem: string; first: string; hurts: string; idea: string }
+  /** The words a beginner needs before the lesson uses them, each in plain language. */
+  | { t: 'terms'; items: { term: string; md: string }[] }
+  /** Where the idea is met in the real world, one line per place. */
+  | { t: 'world'; items: { place: string; md: string }[] }
   /** A closed "Go deeper" fold: proofs, derivations, edge cases, variants, details, history, sources. */
   | { t: 'deeper'; title: string; blocks: Block[] }
   | { t: 'code'; title?: string; code: Partial<Record<Lang, string>>; note?: string }
@@ -163,6 +172,8 @@ export interface TopicMeta {
   pages: number
   /** 2: the second lesson format, which turns its checks on (DSA: docs/dsa/LESSON-FORMAT.md; languages: content/languages/AUTHORING.md). */
   format?: 2
+  /** The chapter follows the teaching flow (docs/teaching/FLOW.md): every lesson opens with why, words and steps, and check-learn checks it. */
+  flow?: true
 }
 
 export interface SyllabusEntry {

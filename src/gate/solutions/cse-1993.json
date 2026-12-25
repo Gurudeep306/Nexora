@@ -1077,6 +1077,7 @@
       }
     },
     "cse-1993-ii-a-6-4": {
+      "shortcut": "Add the start bit yourself: $1 + 8 + 2 = 11$ bits for each character. Then $2400/11 = 218$.\n\n- **Works when:** the line is asynchronous. Every character has a start bit, named or not.\n- **Fails when:** the line is synchronous. There no character has a start bit, and $2400/8 = 300$ characters go through, less the sync characters.",
       "approach": "In asynchronous transmission each character is framed by 1 start bit and the stop bits, so bits per character $=1+8+2=11$; characters per second $=\\lfloor2400/11\\rfloor$ (taking 1 baud = 1 bit/s).",
       "concepts": [
         "Asynchronous serial framing",

@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/walk",
+ "title": "One question from the host, many from the resolver",
+ "data": {
+  "names": [
+   "mail.example.org"
+  ]
+ }
+}

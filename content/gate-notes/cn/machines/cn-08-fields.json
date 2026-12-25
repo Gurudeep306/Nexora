@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/fields",
+  "title": "The IPv4 header, by reader",
+  "hint": "Change the size and see which field follows.",
+  "data": {
+    "total": 1500
+  }
+}

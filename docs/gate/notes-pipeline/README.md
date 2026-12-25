@@ -16,7 +16,8 @@ The four subjects to build now, in this order:
 The rules for animations and Live Labs are in [`animations.md`](animations.md).
 The prompt for the agent that does the work is in [`VIBE_PROMPT.md`](VIBE_PROMPT.md).
 **Theory of Computation does not follow §0's length and example counts:** the owner asked for
-short, to-the-point lessons (2026-12-22). Its bar is in [`toc.md`](toc.md). Compiler Design follows it ([`cd.md`](cd.md)).
+short, to-the-point lessons (2026-12-22). Its bar is in [`toc.md`](toc.md). Compiler Design follows it ([`cd.md`](cd.md)),
+and Computer Networks follows both ([`cn.md`](cn.md)).
 **Discrete Mathematics has its own job book and prompt:** [`dm.md`](dm.md) and
 [`VIBE_PROMPT_DM.md`](VIBE_PROMPT_DM.md). Use those for `dm`.
 

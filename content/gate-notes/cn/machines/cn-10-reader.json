@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/reader",
+  "title": "A buffer that empties slowly",
+  "hint": "Change how fast the program reads, and when it starts.",
+  "data": {
+    "read": 1,
+    "wake": 1
+  }
+}

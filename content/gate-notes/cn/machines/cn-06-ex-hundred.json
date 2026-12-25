@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/counting",
+  "title": "100 machines, 24 ports",
+  "data": {"machines": 100, "ports": 24, "fixed": true}
+}

@@ -1,0 +1,31 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "The same break under three rules",
+ "hint": "Switch the rule, and then the network.",
+ "data": {
+  "nets": [
+   {
+    "name": "Triangle with a tail",
+    "lines": [
+     "A B",
+     "B C",
+     "A C",
+     "C D"
+    ]
+   },
+   {
+    "name": "Line",
+    "lines": [
+     "A C",
+     "C D"
+    ]
+   }
+  ],
+  "to": "D",
+  "lost": [
+   "C",
+   "D"
+  ]
+ }
+}

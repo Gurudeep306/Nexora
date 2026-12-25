@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "layers/rack",
+  "title": "Both ride in IP",
+  "data": {
+    "protocols": [
+      "ICMP",
+      "TCP"
+    ]
+  }
+}

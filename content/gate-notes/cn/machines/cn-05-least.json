@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/least",
+  "title": "The smallest frame",
+  "data": {"length": 1000, "rate": 100}
+}

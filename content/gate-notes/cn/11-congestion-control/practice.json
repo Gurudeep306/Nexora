@@ -1,0 +1,642 @@
+[
+  {
+    "id": "nx-cn-11-01-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A TCP sender has cwnd = 24 KB and rwnd = 10 KB. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "At most 10 KB may be on the way without an ACK."
+      },
+      {
+        "l": "B",
+        "t": "At the moment flow control limits the sender."
+      },
+      {
+        "l": "C",
+        "t": "A larger cwnd would make the transfer faster."
+      },
+      {
+        "l": "D",
+        "t": "rwnd was found by the sender through probing."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "The smaller window counts: min(24, 10) = 10 KB, so (A).",
+      "The 10 KB come from the receiver, so flow control is the brake: (B).",
+      "(C) is false: cwnd is not the smaller one.",
+      "(D) is false: the receiver writes rwnd into each ACK. The sender probes for cwnd."
+    ],
+    "concept": "min(cwnd, rwnd); the smaller one names the brake.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Only the smaller window decides."
+      },
+      {
+        "answer": "D",
+        "why": "That describes cwnd."
+      }
+    ],
+    "blocks": [
+      "fig-narrow",
+      "ex-narrow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A TCP sender is in slow start with cwnd = 5 MSS and ssthresh = 64 MSS. Six new ACKs arrive, each for one segment. What is cwnd now, in MSS?",
+    "answer": 11,
+    "solution": [
+      "In slow start each ACK adds 1 MSS.",
+      "5 + 6 = 11."
+    ],
+    "concept": "Count the ACKs.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This doubles the window. Doubling belongs to a round of 5 ACKs, but 6 came."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "trick-per"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Every segment is acknowledged by itself, and nothing is lost. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In slow start cwnd grows by 1 MSS per ACK."
+      },
+      {
+        "l": "B",
+        "t": "In slow start cwnd grows by 1 MSS per RTT."
+      },
+      {
+        "l": "C",
+        "t": "In congestion avoidance cwnd grows by about 1 MSS per RTT."
+      },
+      {
+        "l": "D",
+        "t": "In congestion avoidance cwnd doubles per RTT."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A) is the rule of slow start; per RTT this doubles the window, so (B) is false.",
+      "(C): w ACKs with 1/w each make one segment per RTT, so (D) is false."
+    ],
+    "concept": "Watch the unit: per ACK or per RTT.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "True per ACK, false per RTT, except for cwnd = 1."
+      },
+      {
+        "answer": "D",
+        "why": "Doubling belongs to slow start."
+      }
+    ],
+    "blocks": [
+      "fig-grow",
+      "trick-per"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP connection starts with cwnd = 1 MSS. MSS is 1 KB, ssthresh is 24 KB, and rwnd is 64 KB. Nothing is lost. What is cwnd in KB after 10 round trips?",
+    "answer": 29,
+    "solution": [
+      "1, 2, 4, 8, 16, 24: five round trips, the last doubling is cut off at 24.",
+      "Five more round trips add 1 KB each: 24 + 5 = 29."
+    ],
+    "concept": "Double up to ssthresh exactly, then add.",
+    "common_wrong": [
+      {
+        "answer": 37,
+        "why": "Here the doubling went on to 32 before it stopped."
+      },
+      {
+        "answer": 28,
+        "why": "This counts the first window as a round trip."
+      }
+    ],
+    "blocks": [
+      "fig-climb",
+      "ex-climb",
+      "trick-turning"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP sender starts with cwnd = 2 KB, which is one MSS. ssthresh is 16 KB, RTT is 30 ms, rwnd is large. After how many ms does cwnd reach 28 KB for the first time?",
+    "answer": 270,
+    "solution": [
+      "In MSS: start 1, ssthresh 8, target 14.",
+      "1 to 8 takes 3 RTTs, 8 to 14 takes 6 RTTs.",
+      "9 × 30 = 270 ms."
+    ],
+    "concept": "Turn KB into MSS first.",
+    "common_wrong": [
+      {
+        "answer": 450,
+        "why": "This adds 1 KB per RTT instead of 1 MSS = 2 KB."
+      },
+      {
+        "answer": 300,
+        "why": "This counts windows, not the round trips between them."
+      }
+    ],
+    "blocks": [
+      "fig-climb",
+      "ex-climb-time",
+      "trick-turning"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "TCP is in slow start from one segment, with a very large ssthresh and no loss. Segments are numbered from 1. In which round is segment 300 sent, if the first round is round 1?",
+    "answer": 9,
+    "solution": [
+      "256 ≤ 300 < 512, and 256 = 2⁸.",
+      "Eight round trips have passed, so it is round 9.",
+      "Check: after 8 rounds 2⁸ − 1 = 255 segments have left, after 9 rounds 511."
+    ],
+    "concept": "Round = exponent + 1.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "This is the number of RTTs before the round, not its number."
+      }
+    ],
+    "blocks": [
+      "fig-ladder",
+      "trick-power"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-01-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server sends a file of 100 segments. cwnd starts at 1 segment, ssthresh is 16 segments, nothing is lost. How many rounds are needed to send the whole file?",
+    "answer": 9,
+    "solution": [
+      "Slow start: 1 + 2 + 4 + 8 = 15 segments in 4 rounds.",
+      "Round 5 sends 16, then 17, 18, 19: totals 31, 48, 66, 85.",
+      "Round 9 may send 20; the last 15 segments fit."
+    ],
+    "concept": "Add up the windows, and watch for ssthresh.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "2⁷ − 1 = 127 would be enough if the doubling never stopped."
+      },
+      {
+        "answer": 8,
+        "why": "After 8 rounds 85 segments have left."
+      }
+    ],
+    "blocks": [
+      "fig-ladder",
+      "fig-climb"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A TCP connection has cwnd = 40 MSS when its retransmission timer runs out. No other loss follows. After how many round trips, counted from the moment when cwnd is 1 MSS, does cwnd reach 25 MSS?",
+    "answer": 10,
+    "solution": [
+      "ssthresh = 40/2 = 20 MSS, cwnd = 1 MSS.",
+      "1, 2, 4, 8, 16, 20: five round trips.",
+      "20 to 25: five more. Together 10."
+    ],
+    "concept": "Double up to half, then ones.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "Here 16 was doubled past the threshold or the cut-off step was forgotten."
+      },
+      {
+        "answer": 24,
+        "why": "This adds one per round trip from the start."
+      }
+    ],
+    "blocks": [
+      "fig-timeout",
+      "ex-timeout",
+      "trick-half-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "TCP starts with cwnd = 1 MSS in round 1 and ssthresh = 16 MSS. The retransmission timer runs out for a segment of round 7. Slow start then begins in round 8. What is cwnd in round 13, in MSS?",
+    "answer": 10,
+    "solution": [
+      "Rounds 1 to 7: 1, 2, 4, 8, 16, 17, 18.",
+      "Timeout at 18: ssthresh = 9.",
+      "Rounds 8 to 13: 1, 2, 4, 8, 9, 10."
+    ],
+    "concept": "The threshold comes from the window at the loss.",
+    "common_wrong": [
+      {
+        "answer": 17,
+        "why": "This still uses the old threshold of 16 after the loss."
+      },
+      {
+        "answer": 9,
+        "why": "That is round 12."
+      }
+    ],
+    "blocks": [
+      "fig-timeout",
+      "ex-timeout-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about TCP Tahoe and TCP Reno are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "After three duplicate ACKs Reno goes on with half the window."
+      },
+      {
+        "l": "B",
+        "t": "After a timeout Reno goes on with half the window."
+      },
+      {
+        "l": "C",
+        "t": "After three duplicate ACKs Tahoe starts with cwnd = 1 MSS."
+      },
+      {
+        "l": "D",
+        "t": "Both set ssthresh to half the window at a loss."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Three duplicates: Reno halves (A), Tahoe goes to 1 (C).",
+      "Timeout: both go to 1, so (B) is false.",
+      "The threshold is halved in every case: (D)."
+    ],
+    "concept": "Sign, version, threshold.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A timeout is the strong sign for both."
+      }
+    ],
+    "blocks": [
+      "fig-two",
+      "trick-bottom"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three duplicate ACKs arrive when cwnd is 32 MSS. How many round trips earlier does Reno reach 32 MSS again than Tahoe? Both begin with their new window at the same time, and nothing more is lost.",
+    "answer": 4,
+    "solution": [
+      "ssthresh = 16 in both.",
+      "Reno: 16 to 32 takes 16 round trips.",
+      "Tahoe: 1, 2, 4, 8, 16 takes 4, then 16 more: 20.",
+      "20 − 16 = 4."
+    ],
+    "concept": "The lag is exactly the slow start.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "This is the time Reno needs, not the difference."
+      }
+    ],
+    "blocks": [
+      "fig-two",
+      "ex-two-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The window of a long TCP transfer moves between 10 and 20 segments of 1000 bytes, like a saw. The RTT is 80 ms. What is the average throughput in Mbps?",
+    "answer": 1.5,
+    "solution": [
+      "Average window: (10 + 20)/2 = 15 segments = 120 000 bits.",
+      "120 000 bits / 0.08 s = 1 500 000 bits per second.",
+      "1.5 Mbps."
+    ],
+    "concept": "Average window per RTT.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This uses the top of the saw, 20 segments, all the time."
+      },
+      {
+        "answer": 0.1875,
+        "why": "These are megabytes per second."
+      }
+    ],
+    "blocks": [
+      "fig-tooth",
+      "ex-tooth",
+      "trick-three-quarters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "On a long TCP transfer the share of lost segments falls to a quarter. RTT and MSS stay the same, and the line is not the limit. What happens to the average throughput?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It stays the same."
+      },
+      {
+        "l": "B",
+        "t": "It becomes √2 times as high."
+      },
+      {
+        "l": "C",
+        "t": "It doubles."
+      },
+      {
+        "l": "D",
+        "t": "It becomes four times as high."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Throughput is proportional to 1/√p.",
+      "√(1/4) = 1/2, and 1 / (1/2) = 2."
+    ],
+    "concept": "Speed goes with one over the root of p.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That would be 1/p, without the root."
+      }
+    ],
+    "blocks": [
+      "fig-tooth",
+      "ex-tooth-loss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-02-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Two TCP connections with the same RTT share a line. At first one sends 10 and the other 90 segments per RTT. Whenever the line is full, both halve; otherwise both add the same. After how many common losses is the difference below 6 segments for the first time?",
+    "answer": 4,
+    "solution": [
+      "Difference at the start: 80.",
+      "After each loss it is halved: 40, 20, 10, 5.",
+      "5 < 6 after the fourth loss."
+    ],
+    "concept": "Only the halving changes the gap.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "After three losses the gap is still 10."
+      }
+    ],
+    "blocks": [
+      "fig-fair",
+      "ex-fair",
+      "trick-gap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket holds 2 MB (1 MB = 10⁶ bytes) and is full. Tokens arrive at 8 Mbps, and the line carries 40 Mbps. For how many seconds can data leave at the full rate of the line?",
+    "answer": 0.5,
+    "solution": [
+      "2 MB = 16 Mbit.",
+      "The level falls by 40 − 8 = 32 Mbit per second.",
+      "16 / 32 = 0.5 s."
+    ],
+    "concept": "Same units, then divide by the difference.",
+    "common_wrong": [
+      {
+        "answer": 0.4,
+        "why": "This is C/M and forgets the tokens that drip in."
+      },
+      {
+        "answer": 0.0625,
+        "why": "This divides megabytes by megabits."
+      }
+    ],
+    "blocks": [
+      "fig-burst",
+      "ex-burst-units",
+      "trick-minus"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A line has 50 Mbps. A customer with an agreed rate of 10 Mbps shall be able to send at the full rate of the line for 0.2 s after a long silence. How large must the token bucket be, in MB (1 MB = 10⁶ bytes)?",
+    "answer": 1,
+    "solution": [
+      "C = S · (M − ρ) = 0.2 × (50 − 10) = 8 Mbit.",
+      "8 Mbit = 1 MB."
+    ],
+    "concept": "Solve the burst rule for C.",
+    "common_wrong": [
+      {
+        "answer": 1.25,
+        "why": "This is S · M: some of the tokens drip in during the burst and need no place."
+      },
+      {
+        "answer": 8,
+        "why": "This is in Mbit."
+      }
+    ],
+    "blocks": [
+      "fig-burst",
+      "ex-burst-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A full token bucket holds 5 MB. Tokens arrive at 2 MB per second, the output rate is at most 22 MB per second. What is the shortest time in seconds to send 20 MB?",
+    "answer": 7.5,
+    "solution": [
+      "Burst: 5/(22 − 2) = 0.25 s, that is 5.5 MB, less than 20.",
+      "So T = (20 − 5)/2 = 7.5 s.",
+      "Check: 0.25 + (20 − 5.5)/2 = 0.25 + 7.25."
+    ],
+    "concept": "The bucket pays for C, the drip for the rest.",
+    "common_wrong": [
+      {
+        "answer": 7.25,
+        "why": "This leaves out the burst itself."
+      },
+      {
+        "answer": 10,
+        "why": "This is D/ρ and forgets the full bucket."
+      }
+    ],
+    "blocks": [
+      "fig-output",
+      "ex-output",
+      "trick-pays"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket has a capacity of 250 KB (1 KB = 1000 bytes) and a fill rate of 2 Mbps. The line has 10 Mbps. How many megabits can leave within 1 second at most?",
+    "answer": 4,
+    "solution": [
+      "250 KB = 2 Mbit.",
+      "The line allows 10 × 1 = 10 Mbit, the tokens 2 + 2 × 1 = 4 Mbit.",
+      "The smaller one counts: 4 Mbit."
+    ],
+    "concept": "min(Mt, C + ρt).",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This looks at the line only."
+      },
+      {
+        "answer": 2,
+        "why": "This is the average rate; a full bucket adds its contents."
+      }
+    ],
+    "blocks": [
+      "fig-most",
+      "ex-most-one"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about leaky and token buckets are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The output of a leaky bucket never exceeds its rate."
+      },
+      {
+        "l": "B",
+        "t": "A token bucket lets a burst through after a silence."
+      },
+      {
+        "l": "C",
+        "t": "When a token bucket is full, arriving data is thrown away."
+      },
+      {
+        "l": "D",
+        "t": "A leaky bucket saves the unused rate for later."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "(A) and (B) are what the two are made for.",
+      "(C): when the token bucket is full, new tokens are thrown away, not data.",
+      "(D) is what the token bucket does."
+    ],
+    "concept": "Ask what is inside the bucket.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Tokens overflow, not data."
+      },
+      {
+        "answer": "D",
+        "why": "That is the token bucket."
+      }
+    ],
+    "blocks": [
+      "fig-compare",
+      "ex-compare",
+      "trick-inside"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-11-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A token bucket holds 10 tokens and is full. One token pays for one packet, and 2 tokens arrive per second. At time 0 there are 14 packets waiting. The line is so fast that sending takes no time. After how many seconds has the last packet left?",
+    "answer": 2,
+    "solution": [
+      "10 packets leave at once with the saved tokens.",
+      "4 packets are left and need 4 new tokens: 4/2 = 2 s."
+    ],
+    "concept": "(D − C)/ρ with packets instead of bytes.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "This is 14/2 and forgets the full bucket."
+      }
+    ],
+    "blocks": [
+      "fig-output",
+      "ex-output",
+      "trick-pays"
+    ],
+    "source": "nexora"
+  }
+]

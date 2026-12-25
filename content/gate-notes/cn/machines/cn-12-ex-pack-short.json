@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/pack",
+ "title": "Nothing to pack",
+ "data": {
+  "tries": [
+   "NETWORK"
+  ]
+ }
+}

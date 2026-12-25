@@ -9,6 +9,10 @@ The owner's brief: simple enough for anyone, not text heavy, many
 animations and questions, nothing missing. So the picture carries the idea and
 the words are short; the full rigour is kept, folded under "Go deeper".
 
+> **Every lesson also follows [`docs/teaching/FLOW.md`](../teaching/FLOW.md)** (2026-12-24). It adds the opening
+> (`why`, `terms`), an example worked by hand (`steps`) before the code, and `world`, and raises the limits of §3
+> for chapters with `flow: true`. Where the two differ, the flow wins.
+
 ---
 
 ## 1. The rhythm of a lesson

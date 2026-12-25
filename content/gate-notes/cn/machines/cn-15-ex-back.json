@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/hops",
+  "title": "The way back",
+  "data": {
+    "trips": [
+      "back"
+    ]
+  }
+}

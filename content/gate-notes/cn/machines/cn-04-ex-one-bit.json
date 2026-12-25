@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/ring",
+  "title": "Two numbers are enough for one frame at a time",
+  "data": {
+    "bits": 1,
+    "sender": 1,
+    "receiver": 1
+  }
+}
