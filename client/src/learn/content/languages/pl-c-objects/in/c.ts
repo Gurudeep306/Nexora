@@ -499,35 +499,44 @@ int main(void) {
       starter: prog`
 #include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 
-typedef struct { int n, items[3]; } Stack;
+// what stack.h says
+typedef struct Stack Stack;
+Stack *stack_create(void);
+void stack_push(Stack *s, int x);
+bool stack_pop(Stack *s, int *x);    // false if it is empty
 
-bool stack_push(Stack *s, int x) {
+bool stack_top(Stack *s, int *x) {
     // your code here
-    return s->n == x;
-}
-
-bool stack_pop(Stack *s, int *x) {
-    // your code here
-    return s->n == *x;
+    return s == NULL && x == NULL;
 }
 
 int main(void) {
-    Stack s = {0};
-    int x;
-    while (scanf("%d", &x) == 1) {
-        if (x != 0) {
-            if (!stack_push(&s, x)) printf("full\n");
-        } else if (stack_pop(&s, &x)) {
-            printf("%d\n", x);
-        } else {
-            printf("empty\n");
-        }
-    }
+    Stack *s = stack_create();
+    int n, x = 0, left = 0;
+    if (s == NULL || scanf("%d", &n) != 1) return 1;
+    for (int i = 0; i < n && scanf("%d", &x) == 1; i++) stack_push(s, x);
+    x = 0;
+    if (stack_top(s, &x)) printf("top %d\n", x);
+    else printf("empty\n");
+    while (stack_pop(s, &x)) left++;
+    printf("%d left\n", left);
+    free(s);
     return 0;
 }
+
+// what stack.c says
+struct Stack { int n, items[100]; };
+Stack *stack_create(void) { return calloc(1, sizeof(Stack)); }
+void stack_push(Stack *s, int x) { if (s->n < 100) s->items[s->n++] = x; }
+bool stack_pop(Stack *s, int *x) {
+    if (s->n == 0) return false;
+    *x = s->items[--s->n];
+    return true;
+}
 `,
-      idiom: 'Success comes back, and the value goes through a pointer. So every int can be a value.',
+      idiom: 'A function built only from what stack.h offers still works when the inside of stack.c changes.',
     },
     create: {
       starter: prog`

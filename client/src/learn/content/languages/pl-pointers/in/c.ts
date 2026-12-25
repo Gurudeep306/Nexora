@@ -286,7 +286,7 @@ int main(void) {
       kind: 'runtime',
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
-      why: 'x is gone when seven ends, so its address is worth nothing. Hand back the number itself.',
+      why: 'x is gone when seven ends. gcc saw it, warned, and hands back a null pointer here. In a longer program the address would look fine. Hand back the number itself.',
       fix: prog`
 #include <stdio.h>
 

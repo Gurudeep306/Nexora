@@ -114,7 +114,7 @@ const macros: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Calling `SQ(i++)`.', 'i goes up twice: the text stands there twice.', 'A function, or change i in a line of its own.'],
+        ['A space in `#define SQ (x) …`.', 'Now SQ takes nothing, and the text begins with `(x)`.', 'No space between the name and the bracket.'],
         ['Writing `#define MAX = 100`.', 'The compiler complains in a line that looks right.', 'No equals sign. `gcc -E` shows what it reads.'],
       ],
       points: [
@@ -148,7 +148,7 @@ const macros: Page = {
       blocks: [
         {
           t: 'md',
-          md: `Nearly always. For a number, write \`enum { MAX = 100 };\` or a const variable. For a small function, write a \`static inline\` function: it is just as fast, checks its types, and works out its argument once. \`SQ(i++)\` would add to i twice.
+          md: `Nearly always. For a number, write \`enum { MAX = 100 };\` or a const variable. For a small function, write a \`static inline\` function: it is just as fast, checks its types, and works out its argument once.
 
 Macros stay for what only text can do: switching code on and off with \`#ifdef\`, include guards, and \`assert\`, which wants the line number and the words of your test.
 
@@ -555,14 +555,14 @@ const makefile: Page = {
       t: 'tries',
       items: [
         {
-          title: 'A line that is missing',
-          ask: 'The rule says `main.o: main.c`, but main.c includes prices.h. You change prices.h and type make. What happens?',
+          title: 'But I did change it!',
+          ask: 'You change a price in main.c and type make. It says “up to date”. What did you forget?',
           work: [
-            'make knows nothing about prices.h.',
-            'main.c is older than main.o.',
-            'So main.o is left alone.',
+            'make looks at the times of the files on the disk.',
+            'Your change is only in the editor so far.',
+            'So main.c is still older than main.o.',
           ],
-          answer: 'It keeps the old version, and the program may do strange things. `gcc -MMD` writes these lines for you.',
+          answer: 'To save the file. make sees times, not what you meant.',
         },
         {
           title: 'Only the kitchen changed',
@@ -596,7 +596,7 @@ const makefile: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['A header is missing in the rule.', 'make says all is well, and the program behaves strangely.', '`gcc -MMD` writes the lists for you.'],
+        ['Compiling one file by hand, with other options.', 'The parts of the program are built in different ways.', 'Always go through make, with the options in one variable.'],
         ['A file called `clean` in the folder.', '`make clean` does nothing: it is “up to date”.', 'Write `.PHONY: clean`.'],
       ],
       points: [
