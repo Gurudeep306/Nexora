@@ -572,5 +572,8 @@ public class Main {
 `,
     },
   },
+  questions: {
+    'err-says': { options: ['It throws an exception', 'It hands back an error beside the number', 'It hands back a box: either the number or an error', 'It hands back something that looks like an answer, without a word'], explain: '`Integer.parseInt` has no number to hand back, so it throws. Without somebody to catch it, the program stops.' },
+  },
 }
 export default pack

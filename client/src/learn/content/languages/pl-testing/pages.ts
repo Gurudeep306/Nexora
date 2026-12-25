@@ -216,7 +216,7 @@ const edges: Page = {
     {
       t: 'worked',
       title: 'Another limit, step by step',
-      goal: 'The limit is now 2000 g. Which weight tells the two versions apart?',
+      goal: 'Another shop takes 40 for everything up to 2000 g. Which weight tells the two versions apart?',
       algo: 'pl-test-edges',
       input: { limit: '2000' },
     },

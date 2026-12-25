@@ -83,13 +83,13 @@ const SHELVES = ['weekday', 'weekday', 'weekday', 'weekday', 'weekday', 'weekend
 const shelves = story({
   id: 'pl-if-story-shelves',
   title: 'A shelf for every number',
-  blurb: 'A card with a number goes to the shelf with that number. No question about the others.',
+  blurb: 'A card with a number goes to the shelf with that number, and to no other.',
   legend: { active: 'the shelf', found: 'its sign', removed: 'no such shelf' },
   inputs: [{ name: 'cards', label: 'Numbers on the cards (1 to 4 numbers, 1 to 9)', type: 'array', default: '6 2 9', maxLen: 4 }],
   random: () => ({ cards: [rint(6, 7), rint(1, 5), rint(1, 9)].join(' ') }),
   plain: [
     ['start', 'seven shelves, and a box for the rest'],
-    ['go', 'read the number, go to that shelf'],
+    ['go', 'read the number, find that shelf'],
     ['rest', 'no such shelf: the box for the rest'],
     ['done', 'no card is left over'],
   ],
@@ -100,7 +100,7 @@ const shelves = story({
     for (const c of cards) {
       const r = c <= 7 ? c - 1 : 7
       G.clear().role(r, 0, c <= 7 ? 'active' : 'removed').role(r, 1, 'found')
-      if (c <= 7) t.step('go', `A card says ${c}. Go to shelf ${c}: ${SHELVES[r]}. Nobody asked “is it 1? is it 2?” on the way.`)
+      if (c <= 7) t.step('go', `A card says ${c}. It belongs on shelf ${c}: ${SHELVES[r]}.`)
       else t.step('rest', `A card says ${c}. There is no shelf ${c}, so it goes into the box: not a day.`)
     }
     G.clear()

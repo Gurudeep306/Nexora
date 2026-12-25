@@ -51,15 +51,11 @@ const fresh = raised(marks);
 console.log(marks.join(" "));
 console.log(fresh.join(" "));
 `,
-  total: prog`
-function total(n) {
-  let sum = 0;
-  for (let i = 1; i <= n; i++) sum += i;
-  return sum;
-}
-
-const n = Number(require("fs").readFileSync(0, "utf8"));
-console.log(total(n));
+  fits: prog`
+const [stack, frame, calls] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+const fit = Math.floor(stack / frame);
+console.log(fit);
+console.log(calls <= fit ? "fits" : "too deep");
 `,
 }
 export default solutions

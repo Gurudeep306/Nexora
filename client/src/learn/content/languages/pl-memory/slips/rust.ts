@@ -25,9 +25,10 @@ const slips: PackSlips = {
     'copy-only': swap(right.raised, ['m + 10', '*m']),
     'wrong-list': swap(right.raised, ['raised(marks: &[i32])', 'raised(marks: &mut [i32])'], ['    let mut fresh = Vec::new();\n    for m in marks {\n        fresh.push(m + 10);\n    }', '    let fresh = marks.to_vec();\n    for m in marks.iter_mut() {\n        *m += 10;\n    }'], ['let marks: Vec', 'let mut marks: Vec'], ['raised(&marks)', 'raised(&mut marks)']),
   },
-  total: {
-    'stops-early': swap(right.total, ['1..=n', '1..n']),
-    'only-last': swap(right.total, ['sum += i', 'sum = i']),
+  fits: {
+    full: swap(right.fits, ['calls <= fit', 'calls < fit']),
+    'one-more': swap(right.fits, ['stack / frame', 'stack / frame + 1']),
+    bytes: swap(right.fits, ['calls <= fit', 'calls <= stack']),
   },
 }
 export default slips

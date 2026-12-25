@@ -493,6 +493,7 @@ public class Main {
     },
   },
   questions: {
+    'enm-cover': { prompt: 'A program handles RED, GREEN and YELLOW in many places, each with a switch that gives a value and has no default. Now BLINKING is added. What does the language say?', answer: 0, miss: ['', 'The compiler does speak up. A switch that gives a value must cover all choices.', 'No choice is ever changed for you.', 'You may add as many as you like.'], explain: 'A switch that gives a value must cover all choices. So each forgotten place becomes an error, and you go through them one by one.' },
     'rec-field': { options: ['`s.mark()`', '`mark.s()`', '`s[mark]`'], explain: 'First the record, then a dot, then the field. A `record` adds brackets; the plain field of a class is `s.mark`.' },
     'rec-out': { code: prog`
 record Point(int x, int y) {}

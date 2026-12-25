@@ -507,23 +507,27 @@ fn main() {
 }
 `,
     },
-    total: {
-      idiom: '`(1..=n).sum()` says it in one line.',
+    fits: {
+      idiom: '`/` between two whole numbers drops the rest, and that is just what you need here.',
       starter: prog`
-fn total(n: u64) -> u64 {
-    // add 1 to n with a loop
-    n
-}
-
 fn main() {
     let mut line = String::new();
     std::io::stdin().read_line(&mut line).unwrap();
-    println!("{}", total(line.trim().parse().unwrap()));
+    let n: Vec<u32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    let (stack, frame, calls) = (n[0], n[1], n[2]);
+    let fit = 0;  // how many frames fit?
+    println!("{fit}");
+    println!("fits");  // or too deep?
 }
 `,
     },
   },
   questions: {
+    'mem-dep-catch': { answer: 2, miss: ['This is no panic. Nothing can catch it.', 'No call is ever skipped quietly.', ''], explain: 'The program is ended on the spot. So the depth has to be right from the start, or you write a loop.' },
+    'mem-cln-after': { title: 'Using it too late', prompt: 'A program calls `drop(a)` and then reads `a[0]`. What happens?', options: ['It reads the old number', 'It reads 0', 'The compiler refuses it', 'It stops while running'], answer: 2, miss: ['It would, if it were allowed to run.', 'Nobody clears a block when it is freed.', '', 'It never gets that far.'], explain: 'drop takes a away from you, so the name can’t be used any more. The mistake is found before the program runs.' },
+    'mem-cln-match': { prompt: 'A Vec is a local variable, and nobody has moved it. When is its block freed?', options: ['When you call free', 'At the closing brace of its owner', 'When a collector next runs', 'Only when the program ends'], miss: ['The compiler puts that in for you.', '', 'Rust has no collector.', 'Then every call would leave a block behind.'], explain: 'The room ends, the owner goes, and it takes its block along.' },
+    'mem-obj-which': { title: 'What happens to a?', prompt: 'a is a Vec of three numbers. What does `let b = a;` do?', options: ['It copies every number', 'It hands the list to b, and a can’t be used any more', 'It makes b an empty list', 'It lets both names lead to one list'], miss: ['For that you have to write `a.clone()`.', '', 'b has the three numbers now.', 'Two owners of one list are not allowed.'], explain: 'The list has one owner, and now that is b. This is called a move.' },
+    'mem-heap-who': { answer: 1, miss: ['You never have to. The compiler puts that in for you.', '', 'Nothing runs beside your program to look for old blocks.', 'Only an Rc counts. A Vec or a Box is the only owner.'], explain: 'Every block has one owner. When the owner’s room ends, the block goes back.' },
     'mem-stk-local': { code: prog`
 fn tick() -> i32 {
     let mut n = 10;

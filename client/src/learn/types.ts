@@ -86,7 +86,7 @@ export type Block =
   /** A program to predict, then run. */
   | { t: 'lab'; id: string; title: string; ask: Ask; stdin?: string }
   /** A common mistake: tap the line that is wrong, run it, read the real message, see the fix. `title` and `say` never give it away. */
-  | { t: 'breakit'; id: string; title: string; say?: string; stdin?: string }
+  | { t: 'breakit'; id: string; title: string; /** What should come out, so that the reader can tell what is wrong. */ say?: Said; stdin?: string }
   /** A program of several files: read each one, then the commands that build and run it and what they really print. */
   | { t: 'project'; id: string; title: string; say?: string }
   /** Shuffled lines to put in order, some with a blank to fill. */

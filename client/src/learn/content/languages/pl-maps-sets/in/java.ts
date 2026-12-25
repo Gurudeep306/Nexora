@@ -402,6 +402,7 @@ if (m.containsKey(key)) {
     walk: { idiom: 'A `record` brings its own `equals` and `hashCode`. An array would not.', starter: main(`${IN}        String moves = in.next();\n\n        // your code here: new Point(x, y) is one place\n`, ['HashSet', 'Scanner', 'Set'], POINT) },
   },
   questions: {
+    'ms-ord-cost': { prompt: 'A search tree holds about 1,000,000 keys, and it isn’t lopsided: left and right are about equally large everywhere. About how many comparisons does it take to find one?' },
     'ms-map-none': { code: 'm.get("john")', options: ['It gives 0', 'It throws an exception', 'It gives null'], answer: 2, miss: ['That is what `m.getOrDefault("john", 0)` does.', 'Not here. That may come later, when you count with the null.', ''], explain: 'null means “not there”. Put it into an `int` and the program stops.' },
     'ms-set-ask': { options: ['s.has(7)', 's.contains(7)', 's.get(7)'], answer: 1, miss: ['A Java set has no has.', '', 'A set has no positions and no values. There is nothing to get.'], explain: '`contains` works for lists too. But there it walks along, and here it takes one step.' },
     'ms-cnt-walk': { prompt: 'A `HashMap` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The keys lie in their buckets, and the hash decides which. A `LinkedHashMap` keeps the order of adding.' },

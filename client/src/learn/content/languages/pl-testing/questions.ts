@@ -61,9 +61,9 @@ export const questions: Question[] = [
     kind: 'numeric',
     difficulty: 'medium',
     title: 'Three prices',
-    prompt: 'Up to 500 g costs 40, up to 2000 g costs 70, above that 100. You test both sides of every limit. How many tests is that?',
-    answer: 4,
-    explain: 'There are two limits: 500 and 501, then 2000 and 2001. Three prices have two places where they meet.',
+    prompt: 'Up to 500 g costs 40, up to 2000 g costs 70, above that 100. You test every limit as on this page: below it, on it and above it. How many tests is that?',
+    answer: 6,
+    explain: 'Three prices meet in two places, so there are two limits: 499, 500 and 501, then 1999, 2000 and 2001.',
   },
   {
     id: 'te-list',

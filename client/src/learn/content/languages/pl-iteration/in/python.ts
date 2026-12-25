@@ -200,7 +200,7 @@ def numbers():
     n = 1
     while True:
         looked += 1
-        yield n
+        yield n    # hands out n and waits: see the next page
         n += 1
 
 squares = (n * n for n in numbers() if n % 2 == 1)

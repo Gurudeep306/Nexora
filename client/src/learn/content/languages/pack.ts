@@ -189,6 +189,7 @@ export interface LangPack {
 }
 
 export interface QuestionIn {
+  title?: string
   code?: string
   prompt?: string
   options?: string[]

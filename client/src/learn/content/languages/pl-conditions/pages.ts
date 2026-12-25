@@ -546,7 +546,7 @@ const shortCircuit: Page = {
         'The right side does work that must always happen, such as counting a visitor. Do that on a line of its own.',
       ],
     },
-    { t: 'breakit', id: 'order', title: 'Is 10 / x at least 2?', stdin: '0\n' },
+    { t: 'breakit', id: 'order', title: 'A guard at the door', say: { any: 'x is 0. It should print `false`, and not stop.', c: 'x is 0. It should print `0`, and not stop.', cpp: 'x is 0. It should print `0`, and not stop.', python: 'x is 0. It should print `False`, and not stop.', js: 'There is no name yet. It should print `false`, and not stop.' }, stdin: '0\n' },
     {
       t: 'recap',
       mistakes: [
@@ -688,7 +688,7 @@ const truthiness: Page = {
         '0 is a proper answer, such as 0 degrees or 0 marks. Ask whether there is a value, not whether it is zero.',
       ],
     },
-    { t: 'breakit', id: 'truthy', title: 'Yes or no?' },
+    { t: 'breakit', id: 'truthy', title: 'Yes or no?', say: { any: 'count is 3. It should print `true`.', c: 'Nobody typed a name. It should print `0`.', cpp: 'Nobody typed a name. It should print `0`.', python: 'The answer was the word False. It should print `False`.', js: 'The cart is empty. It should print `false`.' } },
     {
       t: 'recap',
       mistakes: [

@@ -100,19 +100,14 @@ int main(void) {
     return 0;
 }
 `,
-  total: prog`
+  fits: prog`
 #include <stdio.h>
 
-long long total(int n) {
-    long long sum = 0;
-    for (int i = 1; i <= n; i++) sum += i;
-    return sum;
-}
-
 int main(void) {
-    int n;
-    if (scanf("%d", &n) != 1) return 1;
-    printf("%lld\n", total(n));
+    int stack, frame, calls;
+    if (scanf("%d %d %d", &stack, &frame, &calls) != 3) return 1;
+    int fit = stack / frame;
+    printf("%d\n%s\n", fit, calls <= fit ? "fits" : "too deep");
     return 0;
 }
 `,

@@ -307,14 +307,15 @@ const switchMatch: Page = {
         ['archive', '“All others”', { any: '`default`', python: '`_`, the last case', rust: '`_`, the last case' }],
       ],
     },
-    { t: 'viz', algo: 'pl-if-story-shelves', caption: 'Nobody walks along all the shelves. The number on the card says where to go.' },
+    { t: 'viz', algo: 'pl-if-story-shelves', caption: 'One card, one shelf. The number on the card says which.' },
     {
       t: 'reason',
       steps: [
-        ['What do I do with a card that says 6?', 'I go to shelf 6. I don’t stop at 1, 2 and 3 to ask whether it belongs there.'],
+        ['What do I do with a card that says 6?', 'It goes on shelf 6, and on no other. One number, one place.'],
         ['Why does that work here, and not with the bus fares?', 'Because the cards have a few exact values. “Under 18” is not a place where I could put a shelf.'],
         ['Do I need seven shelves for two signs?', 'I need the numbers, but some can share. 6 and 7 get the same sign.'],
         ['What do I do with a 9?', 'There is no such shelf. So I put a box beside them, for everything that fits nowhere.'],
+        ['Does the program look at the other cases too?', { any: 'It tries them from the top, and the first that fits wins. What you save is writing the same question seven times.', c: 'No. It goes straight to the case with that number, however long the list is.', cpp: 'No. It goes straight to the case with that number, however long the list is.', java: 'No. It goes straight to the case with that number, however long the list is.' }],
         ['What is this called in a program?', { any: 'A **switch**: one value, a list of **cases**, and a **default** for the rest.', python: 'A **match**: one value, a list of **cases**, and `_` for the rest.', rust: 'A **match**: one value, a list of **cases**, and `_` for the rest.' }],
       ],
     },
@@ -377,7 +378,7 @@ const switchMatch: Page = {
         { any: 'Ranges such as 60 to 74. A chain with `<` or `>=` says that more simply.', rust: 'A single yes-or-no question. An `if` says that more simply.' },
       ],
     },
-    { t: 'breakit', id: 'stop', title: 'One place, one line' },
+    { t: 'breakit', id: 'stop', title: 'The case that fits', say: { any: 'place is 2. It should print `silver`, and nothing else.', python: 'day is 6. It should print `weekend`.', go: 'day is 6. It should print `weekend`, and then `done`.' } },
     {
       t: 'recap',
       mistakes: [
@@ -518,7 +519,7 @@ const ternary: Page = {
         'The two sides do something, such as printing or saving. That is work, and it belongs in a normal if.',
       ],
     },
-    { t: 'breakit', id: 'half', title: 'A single item' },
+    { t: 'breakit', id: 'half', title: 'A single item', say: 'It should print `1 item`.' },
     {
       t: 'recap',
       mistakes: [

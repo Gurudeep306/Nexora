@@ -258,7 +258,7 @@ export const copies: Page = {
           ask: 'The animation tried 95. Try a lower mark, 40. What does the first record say?',
           algo: 'pl-rec-copy',
           input: { mark: '40' },
-          answer: { any: 'No. The copy may hold anything, and the first record keeps its own mark.', rust: 'There is no first one any more: the record moved to `t`. A `clone` would have kept both.', java: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.', python: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.', js: 'Where it is shared, yes: the 40 shows under both names. Only a new record leaves the first one alone.' },
+          answer: { any: 'Its old mark, not 40. The copy may hold anything, and the first record keeps its own.', rust: 'There is no first one any more: the record moved to `t`. A `clone` would have kept both.', java: '40, where it is shared: the change shows under both names. Only a new record leaves the first one alone.', python: '40, where it is shared: the change shows under both names. Only a new record leaves the first one alone.', js: '40, where it is shared: the change shows under both names. Only a new record leaves the first one alone.' },
         },
       ],
     },
@@ -277,7 +277,7 @@ export const copies: Page = {
       ],
       avoid: ['Copying a record when the real one should change. The copy gets the new value, and it is thrown away.'],
     },
-    { t: 'breakit', id: 'copies', title: 'A change to one student', say: 'The change should reach one student, and no other.' },
+    { t: 'breakit', id: 'copies', title: 'A change to one student', say: { any: 'There should be two students. It should print `Asha Ravi`.', c: 'Asha gets 5 marks more. It should print `87`.', cpp: 'Asha gets 5 marks more. It should print `87`.', go: 'Asha gets 5 marks more. It should print `87`.', rust: 'Only the copy gets 95. It should print `Asha 82`, and under it `Asha 95`.' } },
     {
       t: 'recap',
       mistakes: [
@@ -584,7 +584,7 @@ export const enums: Page = {
       ],
       avoid: ['New choices appear while the program runs, such as cities or customers: use text.', 'There are only yes and no: a true-or-false value is enough.'],
     },
-    { t: 'breakit', id: 'enums', title: 'What does the light say?', say: 'The light changes, and the program says what to do.' },
+    { t: 'breakit', id: 'enums', title: 'What does the light say?', say: { any: 'After yellow comes red. It should print `stop`.', java: 'The light is yellow. It should print `slow down`.', python: 'The light is green. It should print its name, `GREEN`.', js: 'The light is green. It should print `go`.', rust: 'Three lights, three lines. It should print `stop`, `go` and `slow down`.' } },
     {
       t: 'recap',
       mistakes: [

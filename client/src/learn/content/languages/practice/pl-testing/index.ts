@@ -37,7 +37,7 @@ const set: PracticeSet = {
       tests: [
         { input: '0.3 0.30000000000000004\n', output: 'ok\n' },
         { input: '2.5 2.6 2.6 2.5\n', output: 'FAIL\nFAIL\n' },
-        { input: '1 1\n', output: 'ok\n' },
+        { input: '1 1 1 1.02 3 2.95\n', output: 'ok\nFAIL\nFAIL\n' },
         { input: '100 99.995 100 100.005\n', output: 'ok\nok\n' },
         { input: '-2 2 -0.5 -0.501\n', output: 'FAIL\nok\n' },
       ],
@@ -51,8 +51,9 @@ const set: PracticeSet = {
         use: 'NumPy has a function for it: `isclose` says whether numbers are equal within a small distance.',
       },
       slips: [
-        { id: 'exactly', out: ['FAIL\n', 'FAIL\nFAIL\n', 'ok\n', 'FAIL\nFAIL\n', 'FAIL\nFAIL\n'], say: 'You ask for exactly the same number. Numbers with a decimal point are often off by a tiny bit.' },
-        { id: 'one-way', out: ['ok\n', 'ok\nFAIL\n', 'ok\n', 'ok\nok\n', 'ok\nok\n'], say: 'Too large is found, too small is not, or the other way round. A difference below 0 is far away too.' },
+        { id: 'exactly', out: ['FAIL\n', 'FAIL\nFAIL\n', 'ok\nFAIL\nFAIL\n', 'FAIL\nFAIL\n', 'FAIL\nFAIL\n'], say: 'You ask for exactly the same number. Numbers with a decimal point are often off by a tiny bit.' },
+        { id: 'one-way', out: ['ok\n', 'ok\nFAIL\n', 'ok\nok\nFAIL\n', 'ok\nok\n', 'ok\nok\n'], say: 'Too large is found, too small is not, or the other way round. A difference below 0 is far away too.' },
+        { id: 'too-wide', out: ['ok\n', 'FAIL\nFAIL\n', 'ok\nok\nok\n', 'ok\nok\n', 'FAIL\nok\n'], say: '1 and 1.02 are 0.02 apart, and that is too far. How many zeros has your limit?' },
       ],
     },
     {
