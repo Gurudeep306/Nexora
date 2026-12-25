@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Grids: picking a row and then a column, a grid laid out in memory (one
@@ -163,4 +164,4 @@ export const walk: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [cell, line, walk]
+export const algorithms: Algorithm[] = [...stories, cell, line, walk]
