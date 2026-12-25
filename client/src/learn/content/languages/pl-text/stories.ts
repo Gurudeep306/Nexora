@@ -55,7 +55,7 @@ const sms = story({
   id: 'pl-text-story-sms',
   title: 'How much fits into one SMS?',
   blurb: `One message is a strip of ${ROOM} little squares. English letters take 7 each, Hindi letters 16.`,
-  legend: { active: 'being counted', found: 'it fits', removed: 'too long' },
+  legend: { active: 'being counted', pick: 'it fits', removed: 'too long' },
   inputs: [num('n', 'Letters in your message', 100, 1, 200)],
   random: () => ({ n: String([40, 70, 71, 120, 160, 161][rint(0, 5)]) }),
   plain: [
@@ -71,7 +71,7 @@ const sms = story({
       const need = n * each
       G.set(r, 1, need)
       G.set(r, 2, need <= ROOM ? 'fits' : 'too long')
-      G.clear().role(r, 1, 'active').role(r, 2, need <= ROOM ? 'found' : 'removed')
+      G.clear().role(r, 1, 'active').role(r, 2, need <= ROOM ? 'pick' : 'removed')
       return need
     }
     t.step('start', `Your message has ${n} letter${n === 1 ? '' : 's'}. The strip is the same in every language.`)

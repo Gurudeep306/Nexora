@@ -120,7 +120,7 @@ const seats = story({
   id: 'pl-var-story-seats',
   title: 'A new bus with more seats',
   blurb: 'The same number stands in three places. Which of them do you forget?',
-  legend: { write: 'changed', removed: 'still the old number', found: 'the one notice' },
+  legend: { write: 'changed', removed: 'still the old number', pick: 'the one notice' },
   inputs: [num('now', 'Seats in the new bus', 50, 41, 90), num('miss', 'The place you forget', 3, 1, 3)],
   random: () => ({ now: String(rint(42, 80)), miss: String(rint(1, 3)) }),
   plain: [
@@ -146,7 +146,7 @@ const seats = story({
     G.clear()
     PLACES.forEach((_, i) => G.set(i, 0, 'see notice'))
     const N = t.array('notice', [40], { label: 'notice: seats in the bus', index: false })
-    N.role(0, 'found')
+    N.role(0, 'pick')
     t.step('notice', 'Now begin again. One notice holds the number, and the three places only point to it.')
     N.set(0, now)
     N.clear()

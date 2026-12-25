@@ -28,20 +28,20 @@ const bus = story({
     ages.forEach((a, i) => {
       G.clear().role(i, 0, 'active')
       for (let k = 0; k < i; k++) G.role(k, 2, 'done')
-      t.step('ask', `Age ${a}. Under 5? ${a < 5 ? 'Yes' : a === 5 ? 'No, exactly 5 is not under 5' : 'No'}.`, { till })
+      t.step('ask', `Age ${a}. Under 5? ${a < 5 ? 'Yes' : a === 5 ? 'No, exactly 5 is not under 5' : 'No'}.`)
       G.set(i, 1, a < 5 ? 'free' : 20)
       G.role(i, 1, 'write')
-      if (a < 5) t.step('free', 'So “free”, and the line about 20 is not for them.', { till })
+      if (a < 5) t.step('free', 'So “free”, and the line about 20 is not for them.')
       else {
         till += 20
-        t.step('pay', 'So 20, and the line about “free” is not for them.', { till })
+        t.step('pay', 'So 20, and the line about “free” is not for them.')
       }
       G.set(i, 2, 'yes')
       G.clear().role(i, 2, 'done')
-      t.step('on', 'Whichever way it went, the passenger gets on.', { till })
+      t.step('on', 'Whichever way it went, the passenger gets on.')
     })
     G.clear()
-    t.step('done', `${till} in the till. Everyone went exactly one of the two ways: never both, never neither.`, { till })
+    t.step('done', `${till} in the till. Everyone went exactly one of the two ways: never both, never neither.`)
   },
 })
 
@@ -141,7 +141,7 @@ const cinema = story({
   id: 'pl-if-story-cinema',
   title: 'At the cinema door',
   blurb: 'First the ticket. Only those who have one are asked for their age.',
-  legend: { active: 'asked now', dim: 'never asked', found: 'comes in', removed: 'does not come in' },
+  legend: { active: 'asked now', dim: 'never asked', pick: 'comes in', removed: 'does not come in' },
   inputs: [num('from', 'The film is for ages from', 18, 6, 18)],
   random: () => ({ from: String([6, 12, 16, 18][rint(0, 3)]) }),
   plain: [
@@ -169,7 +169,7 @@ const cinema = story({
       const ok = age >= from
       G.set(i, 2, age)
       G.set(i, 3, ok ? 'come in' : 'too young')
-      G.clear().role(i, 2, 'active').role(i, 3, ok ? 'found' : 'removed')
+      G.clear().role(i, 2, 'active').role(i, 3, ok ? 'pick' : 'removed')
       if (ok) t.step('enter', `Now the age: ${age}. That is ${from} or more: “come in”.`)
       else t.step('young', `Now the age: ${age}. That is below ${from}: “sorry, too young”. Another ticket would not help.`)
     })

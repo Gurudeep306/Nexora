@@ -163,7 +163,7 @@ const bricks = story({
   id: 'pl-io-story-bricks',
   title: 'Bricks across the road',
   blurb: 'The bricks weigh nothing in this story. Only the walking takes time.',
-  legend: { active: 'on the cart', found: 'on the other side' },
+  legend: { active: 'on the cart', pick: 'on the other side' },
   inputs: [num('bricks', 'Bricks', 10, 1, 20), num('cart', 'The cart holds', 4, 1, 10)],
   random: () => ({ bricks: String(rint(6, 20)), cart: String(rint(3, 8)) }),
   plain: [
@@ -181,23 +181,23 @@ const bricks = story({
     let here = bricks
     let there = 0
     let trips = 0
-    t.step('start', `${bricks} bricks. With your hands, one at a time, that is ${bricks} trip${bricks === 1 ? '' : 's'}.`, { trips })
+    t.step('start', `${bricks} bricks. With your hands, one at a time, that is ${bricks} trip${bricks === 1 ? '' : 's'}.`)
     while (here > 0) {
       const load = Math.min(cart, here)
       here -= load
       G.set(0, 0, here)
       G.set(0, 1, load)
       G.clear().role(0, 1, 'active')
-      if (load < cart) t.step('last', `Only ${load} left for the cart. Don’t wait for more: what stays on the cart never arrives.`, { trips })
-      else t.step('load', `Put ${load} on the cart. That is done standing still.`, { trips })
+      if (load < cart) t.step('last', `Only ${load} left for the cart. Don’t wait for more: what stays on the cart never arrives.`)
+      else t.step('load', `Put ${load} on the cart. That is done standing still.`)
       there += load
       trips++
       G.set(0, 1, 0)
       G.set(0, 2, there)
-      G.clear().role(0, 2, 'found')
-      t.step('walk', `Walk across. ${there} of ${bricks} are there after ${trips} trip${trips === 1 ? '' : 's'}.`, { trips })
+      G.clear().role(0, 2, 'pick')
+      t.step('walk', `Walk across. ${there} of ${bricks} are there after ${trips} trip${trips === 1 ? '' : 's'}.`)
     }
-    t.step('done', trips < bricks ? `${trips} trip${trips === 1 ? '' : 's'} and not ${bricks}. The same bricks, and far less walking.` : `${trips} trip${trips === 1 ? '' : 's'}: the cart saved nothing here. It pays off only when there is a lot to carry.`, { trips })
+    t.step('done', trips < bricks ? `${trips} trip${trips === 1 ? '' : 's'} and not ${bricks}. The same bricks, and far less walking.` : `${trips} trip${trips === 1 ? '' : 's'}: the cart saved nothing here. It pays off only when there is a lot to carry.`)
   },
 })
 

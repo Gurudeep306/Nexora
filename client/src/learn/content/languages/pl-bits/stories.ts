@@ -18,14 +18,14 @@ const fingers = story({
   plain: [
     ['start', 'all fingers down: that is 0'],
     ['one', 'one more, and the 1 is down: put it up'],
-    ['carry', 'one more, and it is up: fold it, try the next'],
+    ['carry', 'one more, and it is up: fold it, go on'],
     ['done', 'add what the raised fingers are worth'],
   ],
   play: (t, v) => {
     const upto = whole(v.upto, 1, 12, 'a number')
     const G = t.grid('hand', [WORTH, WORTH.map(() => '')], { rowLabels: ['worth', 'finger'] })
     const up = (n: number, i: number) => Math.floor(n / WORTH[i]) % 2 === 1
-    t.step('start', 'Five fingers, all down. The count is 0.', { count: 0 })
+    t.step('start', 'Five fingers, all down. The count is 0.')
     for (let n = 1; n <= upto; n++) {
       G.clear()
       WORTH.forEach((_, i) => {
@@ -37,11 +37,11 @@ const fingers = story({
       })
       const raised = WORTH.filter((_, i) => up(n, i))
       const sum = raised.length > 1 ? `${raised.join(' + ')} is ${n}` : `only the ${n} is up`
-      t.step(n % 2 ? 'one' : 'carry', n % 2 ? `The finger worth 1 is free. Put it up: ${sum}.` : `The 1 is up already. Fold it, and carry on to the next that is down: ${sum}.`, { count: n })
+      t.step(n % 2 ? 'one' : 'carry', n % 2 ? `The finger worth 1 is free. Put it up: ${sum}.` : `The 1 is up already. Fold it, and carry on to the next that is down: ${sum}.`)
     }
     G.clear()
     WORTH.forEach((_, i) => up(upto, i) && G.role(0, i, 'found').role(1, i, 'found'))
-    t.step('done', `${WORTH.filter((_, i) => up(upto, i)).join(' + ')} = ${upto}. With all five up you reach 31, and every number has its own hand.`, { count: upto })
+    t.step('done', `${WORTH.filter((_, i) => up(upto, i)).join(' + ')} = ${upto}. With all five up you reach 31, and every number has its own hand.`)
   },
 })
 
@@ -106,21 +106,21 @@ const slide = story({
       })
     }
     put(null)
-    t.step('start', `Here is ${n}. The last digit counts ones, the one before it tens.`, { number: n })
+    t.step('start', `Here is ${n}. The last digit counts ones, the one before it tens.`)
     for (let k = 0; k < times; k++) {
       n *= 10
       put('active')
       G.role(0, 3, 'write')
-      t.step('left', `Every digit moves one place to the left, and a 0 fills the gap: ${n}. Ten times as much.`, { number: n })
+      t.step('left', `Every digit moves one place to the left, and a 0 fills the gap: ${n}. Ten times as much.`)
     }
     n /= 10
     put('active')
-    t.step('right', `Cut the last 0 off, and everything moves back: ${n}. A tenth, and nothing was lost.`, { number: n })
+    t.step('right', `Cut the last 0 off, and everything moves back: ${n}. A tenth, and nothing was lost.`)
     while (n % 10 === 0) n /= 10
     const last = n % 10
     put(null)
     G.role(0, 3, 'removed')
-    t.step('done', `But cut the last digit off ${n}, and the ${last} falls away: ${Math.floor(n / 10)} is left. No 0 behind it brings the ${last} back.`, { number: n })
+    t.step('done', `But cut the last digit off ${n}, and the ${last} falls away: ${Math.floor(n / 10)} is left. No 0 behind it brings the ${last} back.`)
   },
 })
 
@@ -129,7 +129,7 @@ const cover = story({
   id: 'pl-bit-story-cover',
   title: 'One switch in the dark',
   blurb: 'A strip of card lies over the switches. It has one hole, so the finger can’t hit the wrong one.',
-  legend: { found: 'the hole', write: 'just switched', dim: 'covered' },
+  legend: { pick: 'the hole', write: 'just switched', dim: 'covered' },
   inputs: [num('at', 'Switch off number', 3, 1, 5)],
   random: () => ({ at: String(rint(1, 5)) }),
   plain: [
@@ -146,7 +146,7 @@ const cover = story({
     const was = on[at]
     const G = t.grid('row', ROOMS.map((r, i) => [r, on[i] ? 'on' : 'off', '']), { colLabels: ['room', 'lamp', 'card'] })
     t.step('start', `You want the ${ROOMS[at]} lamp off, and nobody else may notice.`)
-    ROOMS.forEach((_, i) => (G.set(i, 2, i === at ? 'hole' : 'cover'), G.role(i, 2, i === at ? 'found' : 'dim')))
+    ROOMS.forEach((_, i) => (G.set(i, 2, i === at ? 'hole' : 'cover'), G.role(i, 2, i === at ? 'pick' : 'dim')))
     t.step('cut', `The card gets one hole, at the ${ROOMS[at]}. Making it needs no look at the lamps.`)
     ROOMS.forEach((_, i) => i !== at && G.role(i, 0, 'dim').role(i, 1, 'dim'))
     t.step('lay', 'Lay it on. Four switches are covered, so four lamps are safe.')
