@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Doing several things at once: one worker that never waits, three waits that
@@ -219,4 +220,4 @@ export const gil: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [loop, gather, race, gil]
+export const algorithms: Algorithm[] = [...stories, loop, gather, race, gil]

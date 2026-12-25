@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Special methods: which one print asks for, how a set finds an object, who
@@ -187,4 +188,4 @@ export const seq: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [show, hash, plus, seq]
+export const algorithms: Algorithm[] = [...stories, show, hash, plus, seq]

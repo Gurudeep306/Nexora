@@ -26,6 +26,18 @@ const up: Page = {
         ['Override', 'To write a method again in the child, so that it hides the parent’s.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-inh-story-rules', caption: 'Look for “area”. It stands in both places.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do a circle and a square share?', 'A name, a colour, and the way they are shown. Those lines would be the same twice.'],
+        ['What happens to lines that stand twice?', 'One day one of them is changed and the other is not. Then they disagree.'],
+        ['So where should they stand?', 'Once, in a place for all shapes. A circle must be able to point there.'],
+        ['And what is special about a circle?', 'How to work out its area. Only that stands with the circle.'],
+        ['Something stands in both. Which one counts?', 'The nearer one. I look at the circle first, and go up only if I find nothing.'],
+        ['What is this pointing upwards called?', '**Inheritance**: `class Circle(Shape)`. Writing something of your own over it is called **overriding**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-up', caption: 'Try bark, eat and fly, too.' },
     { t: 'syntax', id: 'child', title: 'The parent in brackets' },
     {
@@ -56,6 +68,30 @@ const up: Page = {
       goal: 'Now the dog should bark. How far up must Python go?',
       algo: 'pl-py-inh-up',
       input: { m: 'bark' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Bus and car',
+          ask: 'Both have wheels and can drive. A bus also has stops. What goes where?',
+          work: ['Wheels and driving are the same: into the parent, `Vehicle`.', 'The stops are only for the bus: into `Bus(Vehicle)`.', '`Car(Vehicle)` may even be empty: `pass`.'],
+          answer: 'One parent with the shared things, and two short children.',
+        },
+        {
+          title: 'Who is asked from inside?',
+          ask: '`Shape.show` prints `self.area()`. You call it on a circle. Which `area` runs?',
+          work: ['`show` is found in the parent.', 'But `self` is still the circle. So the search for `area` begins at the circle.'],
+          answer: 'The circle’s. The parent can use what only the children know.',
+        },
+        {
+          title: 'No such thing',
+          ask: 'Ask the dog to fly. Where does Python look?',
+          algo: 'pl-py-inh-up',
+          input: { m: 'fly' },
+          answer: 'In Dog, in Animal, and at last in `object`. Then there is an `AttributeError`.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +174,18 @@ const sup: Page = {
         ['`super()`', 'Gives access to the methods of the next class up, for the same object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-inh-story-cake', caption: 'How many bowls are there?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want in my child class?', 'Everything the parent does, and one thing more.'],
+        ['If I write the method again, what happens to the old one?', 'Python finds mine first, and stops. The one of the parent doesn’t run at all.'],
+        ['Should I copy its lines, then?', 'No. If the parent changes, my copy stays old.'],
+        ['What do I need instead?', 'A way to say: “now do it as the one above me does”. Then I add my own part.'],
+        ['On which object does that work?', 'On the same one. It is one cake in one bowl, and two recipes put something in.'],
+        ['How do I write it?', '`super().__init__(name)`. **`super()`** means: the next one above, for this same object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-super', caption: 'Two methods, one object.' },
     { t: 'syntax', id: 'super', title: 'Ask the parent' },
     {
@@ -168,6 +216,30 @@ const sup: Page = {
       goal: 'Who writes which value into Leo’s object?',
       algo: 'pl-py-inh-super',
       input: { n: 'Leo', s: 'music' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A savings account',
+          ask: '`Account.pay(n)` adds n and writes a line in the book. A savings account also gives 1 rupee extra. How?',
+          work: ['Call the old way first: `super().pay(n)`. It adds and writes the line.', 'Then your own line: `self.money += 1`.'],
+          answer: 'Two lines. The book is still written by the parent.',
+        },
+        {
+          title: 'A polite greeting',
+          ask: '`Person.hello()` returns “I am Asha”. A teacher should add “, your teacher”. What must you not forget?',
+          work: ['`super().hello()` gives a text back.', 'Without a name for it, that text is lost.', '`return super().hello() + ", your teacher"`'],
+          answer: 'The `return`. Take what the parent gives, and hand it on.',
+        },
+        {
+          title: 'Short names',
+          ask: 'Make a teacher Om for art. In which order are the values set?',
+          algo: 'pl-py-inh-super',
+          input: { n: 'Om', s: 'art' },
+          answer: 'First name, by `Person`. Then subject, by `Teacher`.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -252,6 +324,18 @@ const mro: Page = {
         ['Mixin', 'A small class with one ability, made to be mixed in with others.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-inh-story-office', caption: 'Does a desk know who comes next?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I want small abilities that can be mixed. What is the problem?', 'If each mixture is a class of its own, three abilities already need seven.'],
+        ['What if a class could have several parents?', 'Then I pick what I need: `class Title(Stars, Upper, Text)`.'],
+        ['Two parents have the same method. Which one runs?', 'There must be an order, and it has to be clear before anything runs.'],
+        ['What would be a good order?', 'Children before their parents, and from left to right. Everyone stands in the line exactly once.'],
+        ['How do all of them get their turn?', 'Each one does its part and says “pass it on”. The next in line may even be a class it has never heard of.'],
+        ['What is the line called?', 'The **MRO**, the method resolution order. And `super()` really means: the next one in this line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-mro', caption: 'B does not even know C, and still hands over to it.' },
     { t: 'syntax', id: 'two', title: 'Several parents' },
     {
@@ -282,6 +366,30 @@ const mro: Page = {
       goal: 'The object is made from B now. Who is in the line?',
       algo: 'pl-py-inh-mro',
       input: { c: 'B' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Milk and sugar',
+          ask: '`class Tea(Milk, Sugar, Drink)`. Each adds its word and passes on. In which order are the methods called?',
+          work: ['The line is Tea, Milk, Sugar, Drink.', 'Each one calls `super()`, so the next has its turn.', 'Drink stands last, and doesn’t pass on.'],
+          answer: 'Tea, Milk, Sugar, Drink. Swap the first two parents, and Sugar comes before Milk.',
+        },
+        {
+          title: 'The desk that keeps it',
+          ask: 'In the same class, `Milk` forgets to call `super()`. Who doesn’t get a turn?',
+          work: ['Tea calls Milk.', 'Milk does its part and stops.', 'Sugar and Drink would come next.'],
+          answer: 'Sugar and Drink. There is no error, so look for a missing `super()`.',
+        },
+        {
+          title: 'The other parent',
+          ask: 'Now the object is made from C. Who is in the line?',
+          algo: 'pl-py-inh-mro',
+          input: { c: 'C' },
+          answer: 'C and A. B is not a parent of C, so it isn’t in the line.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -364,6 +472,18 @@ const has: Page = {
         ['`isinstance(x, C)`', 'Asks: is x made from C, or from a child of C?'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-inh-story-player', caption: 'Which button is missing, and why is that good?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the player need?', 'A row of songs: add one at the end, take one from the front.'],
+        ['A list can do that. Why not make the player a kind of list?', 'Because it would get **everything** a list can do, also sorting it and clearing it.'],
+        ['Is a player a list at all?', 'Say it aloud: “A player is a list of songs.” No. “A player **has** a list of songs.” Yes.'],
+        ['How do I write “has”?', 'I keep the list as a value inside: `self._songs`.'],
+        ['And how do others get to it?', 'Only through methods I write. Each one hands the work on to the list.'],
+        ['What are the two ways called?', '“Is a” is **inheritance**. “Has a” is **composition**. If in doubt, take the second.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-inh-has', caption: 'Look at the arrow from the car to the engine.' },
     { t: 'syntax', id: 'ask', title: 'Ask what something is' },
     {
@@ -394,6 +514,30 @@ const has: Page = {
       goal: 'A car with an engine of 120. Who answers when you ask the car?',
       algo: 'pl-py-inh-has',
       input: { k: '120' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is a, or has a?',
+          ask: 'Decide for each: a manager and an employee, a house and a door, a team and its players.',
+          work: ['A manager **is an** employee: inherit.', 'A house is no door. It **has** one: a value.', 'A team is no player. It **has** a list of them.'],
+          answer: 'One time inheritance, two times composition.',
+        },
+        {
+          title: 'Another way to send',
+          ask: 'A shop sends its bills by mail. Soon it should also be able to use SMS. How would you build it?',
+          work: ['The shop **has a** sender: `self.sender = sender`.', 'To send, it calls `self.sender.send(text)`.', 'For SMS you hand in another object with a `send`.'],
+          answer: 'The class `Shop` isn’t touched at all.',
+        },
+        {
+          title: 'A small engine',
+          ask: 'The engine has 10. Does the car have to know that?',
+          algo: 'pl-py-inh-has',
+          input: { k: '10' },
+          answer: 'No. It only says “start” to the engine it has.',
+        },
+      ],
     },
     {
       t: 'use',

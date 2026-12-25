@@ -24,6 +24,18 @@ const names: Page = {
         ['Mutable', 'Can be changed: lists, dicts, sets. Numbers, texts and tuples can’t.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-obj-story-person', caption: 'How many people are there, at each step?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does `b = a` copy?', 'Not the list. It would take long with a million items, and Python never does that by itself.'],
+        ['What does it do, then?', 'It gives the same list a second name. Two labels, one thing.'],
+        ['How would I notice?', 'Change it through one name, and look at it through the other.'],
+        ['But `b = [0]` didn’t change a. Why?', 'That line changes no list. It takes the label b off, and ties it to something else.'],
+        ['So which lines change the object?', 'Those that do something **to** it: `b.append(9)`, `b[0] = 5`. A plain `b = …` only moves the name.'],
+        ['In one sentence?', '**Names point, objects change.**'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-names', caption: 'append and = look alike. The arrows show the difference.' },
     { t: 'syntax', id: 'is', title: 'The same, or equal?' },
     {
@@ -54,6 +66,30 @@ const names: Page = {
       goal: 'Put 7 in, through the name b. What does a show?',
       algo: 'pl-py-obj-names',
       input: { x: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Handing it over',
+          ask: '`def add_om(names): names.append("Om")`. You call it with your list. Does your list have Om in it afterwards?',
+          work: ['`names` is one more label for your list.', '`append` changes the list itself.', 'When the function ends, only the label goes away.'],
+          answer: 'Yes. If the function had said `names = names + ["Om"]`, no.',
+        },
+        {
+          title: 'Two empty lists',
+          ask: '`a = []`, `b = []`, `c = a`. Which are equal, and which are the same?',
+          work: ['All three are empty, so `a == b` and `a == c` are True.', '`[]` made a new list each time: `a is b` is False.', '`c = a` made none: `a is c` is True.'],
+          answer: 'All are equal. Only a and c are the same.',
+        },
+        {
+          title: 'Put in a 0',
+          ask: 'b gets a 0 at the end. What does a show?',
+          algo: 'pl-py-obj-names',
+          input: { x: '0' },
+          answer: '[1, 2, 0]. It was one list when the 0 went in.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,18 @@ const copies: Page = {
         ['Deep copy', 'A copy of all levels.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-obj-story-cupboard', caption: 'When do the two lists begin to disagree, and when don’t they?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I want to try something out, and keep the old state. What do I need?', 'Two lists. A second name is not enough.'],
+        ['What does `copy` give me?', 'A new outer list. Each place in it points to the same thing as before.'],
+        ['When is that enough?', 'When the things inside can’t change: numbers and texts. Then I can only exchange them, and that happens in my own list.'],
+        ['When is it not enough?', 'When there are lists inside. I can reach into them, and there both copies meet.'],
+        ['What would be safe?', 'To copy what is inside, too, and what is inside that. All the way down.'],
+        ['What are the two called?', 'A **shallow copy**, one level, and a **deep copy**, all levels.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-copy', caption: 'Write deepcopy and compare the arrows.' },
     { t: 'syntax', id: 'copy', title: 'Ways to copy' },
     {
@@ -169,6 +217,30 @@ const copies: Page = {
       goal: 'The same steps, and now the mark becomes 95. What does a show?',
       algo: 'pl-py-obj-copy',
       input: { k: 'deepcopy', x: '95' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Undo in a game',
+          ask: 'The board is a list of three rows. Before each move you keep a copy. Is `board[:]` enough?',
+          work: ['`board[:]` has three places, and they point to the same three rows.', 'A move writes into a row.', 'So the “old” board shows the move as well.'],
+          answer: 'No. `[row[:] for row in board]` copies each row.',
+        },
+        {
+          title: 'A row of zeros',
+          ask: '`board = [[0] * 3] * 3`, then `board[0][0] = 1`. How many ones do you see?',
+          work: ['`[0] * 3` makes one row.', '`* 3` puts **the same** row in three places.', 'Writing into it shows up three times.'],
+          answer: 'Three. `[[0] * 3 for _ in range(3)]` makes three rows.',
+        },
+        {
+          title: 'Zero, and one level',
+          ask: 'With `copy`, the mark becomes 0. What does a say?',
+          algo: 'pl-py-obj-copy',
+          input: { k: 'copy', x: '0' },
+          answer: 'a has the 0 too. Its name is still om.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -253,6 +325,18 @@ const count: Page = {
         ['Weak reference', 'An arrow that isn’t counted.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-obj-story-light', caption: 'Try “in in out”. Is the light off?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When may an object be thrown away?', 'When nobody can use it any more. Not earlier.'],
+        ['Who can use it?', 'Whoever has a way to it: a name, a place in a list, a value in another object.'],
+        ['Do I have to search the program for them?', 'That would take long. It is enough to know **how many** there are.'],
+        ['When does the number change?', 'When a name begins to point there, one more. When it points elsewhere or ends, one less.'],
+        ['And at 0?', 'Nobody can ever ask for it again. So it can go at once, and its memory is free.'],
+        ['What is it called?', '**Reference counting**. You never call it, Python does it with every `=`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-count', caption: 'The count is kept inside each object.' },
     { t: 'syntax', id: 'life', title: 'Watch it live and go' },
     {
@@ -283,6 +367,23 @@ const count: Page = {
       goal: 'Now b lets go of the film before a does. When is it gone?',
       algo: 'pl-py-obj-count',
       input: { o: 'b' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Inside a function',
+          ask: 'A function makes a list with a million numbers and returns their sum. What happens to the list?',
+          work: ['One name points to it, and that name lives in the function.', 'The function ends, and the name is gone: 0.'],
+          answer: 'It is removed right there. You don’t have to do anything.',
+        },
+        {
+          title: 'Why is it still there?',
+          ask: 'You write `del photo`, but the memory doesn’t shrink. The photo also stands in the list `album`.',
+          work: ['Two arrows point to the photo: the name, and a place in the list.', '`del` takes away one of them. One is left.'],
+          answer: '`del` removes a name, not an object. Take it out of the album, too.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -368,6 +469,18 @@ const ring: Page = {
         ['Garbage', 'Objects that no name can reach any more.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-obj-story-hall', caption: 'Why does counting not help here?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When does counting go wrong?', 'When an object is only held by something that should itself be gone.'],
+        ['How can that be?', 'Asha’s object names Ravi, and Ravi’s names Asha. Each is held by the other, so each count stays at 1.'],
+        ['Does anybody need the two?', 'No. No name in the program leads to them. They only hold each other.'],
+        ['So which question should be asked?', 'Not “how many point to it?”, but “can one get there from the program?”'],
+        ['Why not always ask that?', 'It means walking through many objects, and that takes time. So Python does it only now and then.'],
+        ['Who does it?', 'The **garbage collector**. Counting does the daily work, the collector finds the rings.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-obj-ring', caption: 'Two arrows in a circle.' },
     { t: 'syntax', id: 'gc', title: 'The collector' },
     {
@@ -398,6 +511,30 @@ const ring: Page = {
       goal: 'Om and Zoya are friends, and both names let go. Who finds them?',
       algo: 'pl-py-obj-ring',
       input: { p: 'Om', q: 'Zoya' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A list in itself',
+          ask: '`a = []`, then `a.append(a)`, then `del a`. Who removes the list?',
+          work: ['Two arrows: the name, and the place inside the list.', '`del a` takes one away. The count stays at 1.', 'The list only holds itself.'],
+          answer: 'The collector. The smallest ring has one object in it.',
+        },
+        {
+          title: 'A family tree',
+          ask: 'Each child names its mother, and each mother has a list of her children. Is that a ring?',
+          work: ['From mother to child, and back from child to mother. Yes.', 'It works, and the collector cleans up some day.', 'If it should go at once, let the way back be weak: `weakref`.'],
+          answer: 'Yes, a ring for each child.',
+        },
+        {
+          title: 'Two others',
+          ask: 'Zoya and Ravi are friends. How many objects does the collector find?',
+          algo: 'pl-py-obj-ring',
+          input: { p: 'Zoya', q: 'Ravi' },
+          answer: 'The names don’t matter: it is the same ring.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed } from '../own'
+import { stories } from './stories'
 
 /*
  * with: the door that always closes, what __exit__ does with an error, and a
@@ -128,4 +129,4 @@ export const halves: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [door, swallow, halves]
+export const algorithms: Algorithm[] = [...stories, door, swallow, halves]

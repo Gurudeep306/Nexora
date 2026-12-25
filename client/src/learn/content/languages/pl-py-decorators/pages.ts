@@ -25,6 +25,18 @@ const wrap: Page = {
         ['Wrapper', 'The new function around the old one.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dec-story-gift', caption: 'Watch the tag, not the paper.' },
+    {
+      t: 'reason',
+      steps: [
+        ['I want to add something to ten functions. What stays the same?', 'The extra. What differs is only the function in the middle.'],
+        ['Can I write the extra once, and leave the middle open?', 'Yes, if the middle is a value that is handed in. In Python a function is a value like any other.'],
+        ['What does my helper do with it?', 'It makes a new function: first the extra, then the old one, then perhaps more extra.'],
+        ['Why make a new one, and not just call the old one?', 'Because nothing should happen yet. It should happen later, each time somebody calls.'],
+        ['How do the callers get the new one?', 'The old name must point to it: `hello = loud(hello)`. Then nobody has to change a call.'],
+        ['What is the short way to write this line?', '`@loud` above the function. The helper is called a **decorator**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-wrap', caption: 'Follow the arrow of the name hello.' },
     { t: 'syntax', id: 'at', title: 'The long and the short way' },
     {
@@ -55,6 +67,30 @@ const wrap: Page = {
       goal: 'hello now gives “yes”. Where does the name point, and what is printed?',
       algo: 'pl-py-dec-wrap',
       input: { w: 'yes' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Say when you are finished',
+          ask: 'Every function of a program should print “done” at the end. What does the wrapper do?',
+          work: ['It calls the old function and keeps the result.', 'It prints “done”.', 'It gives the result back.'],
+          answer: 'Call, print, return, in this order. If you return first, “done” is never printed.',
+        },
+        {
+          title: 'When does it run?',
+          ask: '`loud` prints “wrapping” in its first line. The program only defines `hello` with `@loud`, and never calls it. What do you see?',
+          work: ['The line `@loud` calls `loud(hello)`, right when `hello` is defined.', '`wrapper` runs only when `hello` is called.'],
+          answer: '“wrapping”, once. Wrapping happens at the start, not at the call.',
+        },
+        {
+          title: 'One letter',
+          ask: 'hello returns “a”. What is printed?',
+          algo: 'pl-py-dec-wrap',
+          input: { w: 'a' },
+          answer: 'A! The wrapper doesn’t care how long the text is.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -142,6 +178,18 @@ const args: Page = {
         ['`**kwargs`', 'All arguments with a name, as a dict.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dec-story-bag', caption: 'Buy nothing at all. Does it still work?' },
+    {
+      t: 'reason',
+      steps: [
+        ['My wrapper stands where the old function stood. What will people hand to it?', 'Whatever the old function wanted: nothing, one thing, or five, some of them with names.'],
+        ['Can I write that as parameters?', 'Not as fixed ones. The wrapper should fit functions I haven’t even seen.'],
+        ['What do I want to do with these values?', 'Nothing. I only hand them on.'],
+        ['So what would be enough?', 'A bag. Everything goes in on one side, and comes out in the same order on the other.'],
+        ['What comes back from the inside?', 'A result, and that isn’t mine either. I must hand it back, too.'],
+        ['How is the bag written?', '**`*args`** takes the values without a name, **`**kwargs`** those with one. The same signs in the call unpack them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-args', caption: 'Packed at the door, unpacked behind it.' },
     { t: 'syntax', id: 'pattern', title: 'The pattern to copy' },
     {
@@ -172,6 +220,30 @@ const args: Page = {
       goal: 'total(15, n=4): what is packed, and what comes back?',
       algo: 'pl-py-dec-args',
       input: { a: '15', n: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long did it take?',
+          ask: 'A decorator `timed` should print how many seconds a function needs. Which functions may it be used on?',
+          work: ['Look at the clock, call `f(*args, **kwargs)`, look at the clock again.', 'Print the difference, and return the result.', 'It never looks into the bag.'],
+          answer: 'On all of them.',
+        },
+        {
+          title: 'Who are you?',
+          ask: 'After decorating, `total.__name__` says “wrapper”. Why, and what helps?',
+          work: ['The name `total` points to the wrapper now, and that is what it is called.', '`@wraps(f)` copies name and help text over from f.'],
+          answer: 'One line above the wrapper, and it says “total” again.',
+        },
+        {
+          title: 'Nothing to pay',
+          ask: 'The price is 0, and n is 5. What comes back?',
+          algo: 'pl-py-dec-args',
+          input: { a: '0', n: '5' },
+          answer: '0. It is a result like any other, and has to be returned.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -261,6 +333,18 @@ const params: Page = {
         ['Closure', 'An inner function that remembers the variables around it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dec-story-wish', caption: 'At which moment is the number said? When is it used?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I want `twice` and `three_times`. What is different between them?', 'One number. So there should be one thing that takes the number.'],
+        ['But a decorator takes the function. Where does the number go?', 'It can’t take both at once: after `@` comes one thing, and Python hands it the function.'],
+        ['What if I say the number before that?', 'Then `repeat(3)` has to run first, and what it gives back must be a decorator.'],
+        ['So how many functions are that?', 'Three. One hears the number, one takes the function, one runs at each call.'],
+        ['How does the innermost one still know the number?', 'A function keeps the names it saw where it was made. That is a **closure**.'],
+        ['What stands above my function in the end?', '`@repeat(3)`: first the call, then the wrapping. This is a decorator **with a setting**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-params', caption: 'Each floor knows what the ones above it got.' },
     { t: 'syntax', id: 'three', title: 'Three functions inside each other' },
     {
@@ -291,6 +375,30 @@ const params: Page = {
       goal: '@repeat(2): which function runs when?',
       algo: 'pl-py-dec-params',
       input: { k: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Only for some',
+          ask: '`@needs("admin")` should let only admins call a function. Which of the three functions knows what?',
+          work: ['The outermost hears “admin”.', 'The middle one takes the function.', 'The innermost sees who calls, compares with “admin”, and only then calls f.'],
+          answer: 'Setting, function, call: always these three.',
+        },
+        {
+          title: 'Forgotten brackets',
+          ask: 'Someone writes `@repeat` above `knock`, without a number. What is `n` now?',
+          work: ['Python hands the function to what stands after the `@`.', 'That is `repeat` itself, so n is the function `knock`.', '`knock` is now `deco`, which wants a function.'],
+          answer: 'The function. The error comes only when `knock()` is called.',
+        },
+        {
+          title: 'Once only',
+          ask: 'What does `@repeat(1)` change?',
+          algo: 'pl-py-dec-params',
+          input: { k: '1' },
+          answer: 'One knock, as without it. All three functions still run.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -383,6 +491,18 @@ const stack: Page = {
         ['State', 'What a wrapper remembers from one call to the next, such as a number.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dec-story-coat', caption: 'Turn the order round, and look from outside.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I put a decorator on something that has one already?', 'Yes. What comes out of the first one is a function again.'],
+        ['Which one is put on first?', 'The one next to the function. The other one wraps the result.'],
+        ['So how do I read two lines with `@`?', 'From the bottom up, as you dress: the shirt first, then the coat.'],
+        ['And when it is called?', 'The other way round. The call meets the outermost one first, and it may even stop there.'],
+        ['Does the order matter, then?', 'Often. A guard must be outside, otherwise someone gets past.'],
+        ['What is the rule to remember?', '`@a` above `@b` means **`a(b(f))`**. Wrapped from the inside, met from the outside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dec-stack', caption: 'Turn the order around, and look at the ends.' },
     { t: 'syntax', id: 'stack', title: 'Read from the bottom' },
     {
@@ -413,6 +533,30 @@ const stack: Page = {
       goal: 'star on top, bold below, and the word chai. What does the text look like?',
       algo: 'pl-py-dec-stack',
       input: { o: 'star', u: 'bold', w: 'chai' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Counter and cache',
+          ask: '`@count` counts calls, `@cache` remembers answers. You want to know how often the work is **really** done. Which one is on top?',
+          work: ['With `@count` on top, every call is counted, also those the cache answers.', 'With `@cache` on top, only what gets past it reaches the counter.'],
+          answer: '`@cache` on top, `@count` below it.',
+        },
+        {
+          title: 'Where does the count live?',
+          ask: 'A decorator counts calls. The number must last from one call to the next. Where do you keep it?',
+          work: ['A name inside the wrapper begins anew each time.', 'The wrapper itself stays, and it is an object: `wrapper.calls = 0`.', 'Each call adds 1 to that.'],
+          answer: 'On the wrapper. From outside, read `hello.calls`.',
+        },
+        {
+          title: 'The same one twice',
+          ask: 'Two times star, and the word is tea. What does it look like?',
+          algo: 'pl-py-dec-stack',
+          input: { o: 'star', u: 'star', w: 'tea' },
+          answer: 'Two coats of stars around the word. The second doesn’t know that there is one already.',
+        },
+      ],
     },
     {
       t: 'use',

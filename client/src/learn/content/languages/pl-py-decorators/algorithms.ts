@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Decorators: a name that points to a wrapper, arguments that travel through it,
@@ -174,4 +175,4 @@ export const stack: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [wrap, args, params, stack]
+export const algorithms: Algorithm[] = [...stories, wrap, args, params, stack]
