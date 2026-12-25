@@ -26,6 +26,17 @@ const ifElse: Page = {
         ['Block', 'Lines that belong together. They all run, or none of them does.'],
       ],
     },
+    { t: 'viz', algo: 'pl-if-story-bus', caption: 'Three passengers, two ways. Change their ages.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is different from one passenger to the next?', 'Only the price. Everybody shows up, and everybody gets on.'],
+        ['What decides the price?', 'One question: under 5? It has two answers, so there are two ways.'],
+        ['Can both ways be right for one person?', 'No. Somebody pays or rides free. So when I take one way, I have to leave the other out.'],
+        ['Where do the two ways meet again?', 'At the door of the bus. What comes after it is the same for both, so I say it once.'],
+        ['How do I tell a program to leave lines out?', 'With a question in front of them: **if**. The lines for the no stand under **else**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-gate', caption: 'One road runs, the other is skipped. Try 39.' },
     { t: 'syntax', id: 'if', title: 'An if and its else' },
     {
@@ -50,6 +61,30 @@ const ifElse: Page = {
       id: 'branch',
       title: 'Which lines run?',
       ask: { q: 'marks is 35. What does it print?', options: ['`fail`, then `needs 5 more`', '`pass`, then `done`', '`fail`, then `needs 5 more`, then `done`', '`pass`, then `fail`, then `done`'], answer: 2, miss: ['`done` stands after the if statement, so it runs too.', '35 is below 40, so the answer is no.', '', 'Only one of the two blocks can run.'], why: '35 is not at least 40, so only the else block runs, both lines of it. "done" stands after the if and always runs.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An umbrella',
+          ask: '“If it rains, take an umbrella. Then lock the door.” It is dry. What do you do?',
+          work: ['The question: does it rain? No.', 'The umbrella belongs to the yes, so leave it.', 'Locking the door comes after the question.'],
+          answer: 'You only lock the door. An `if` without `else` does nothing on a no.',
+        },
+        {
+          title: 'Exactly the pass mark',
+          ask: 'Which way does 40 go?',
+          algo: 'pl-if-gate',
+          input: { marks: '40' },
+          answer: 'The way of the yes. Always try the value on the edge, here 40, and the one beside it, 39.',
+        },
+        {
+          title: 'Two questions or an else?',
+          ask: 'A purse has 100. Two separate ifs: “At least 100? Spend 50.” “Less than 100? Borrow 20.” What happens?',
+          work: ['First: 100 is at least 100. Spend 50, and 50 are left.', 'Second: 50 is less than 100. Borrow 20.', 'Both ran, because the first changed the purse.'],
+          answer: '70 in the end, and a debt nobody wanted. With `else`, only one of the two can run.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -131,6 +166,18 @@ const chains: Page = {
         ['bin', 'Nothing fitted', 'the last `else`'],
       ],
     },
+    { t: 'viz', algo: 'pl-if-story-fares', caption: 'Read the board as you would at the bus stop. Try 3, then 70.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I read the fares on the board?', 'From the top. I stop at the first line that fits me.'],
+        ['Why don’t I read on?', 'Because I pay one fare. The line below might fit too: a child of 3 is also under 18.'],
+        ['What do I know when I reach the third line?', 'That the first two said no. So I am at least 18, and nobody has to say it.'],
+        ['May I mix the lines?', 'No. With “under 60” at the top, every child would stop there and pay in full.'],
+        ['And if no line fits?', 'Then the last one takes me, the one without a question.'],
+        ['How is that written?', 'As a **chain**: `if`, then more questions tied on with else, and a last `else`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-ladder', caption: 'The first yes wins. Try 95, 40 and 12.' },
     { t: 'syntax', id: 'chain', title: 'One more question' },
     {
@@ -155,6 +202,30 @@ const chains: Page = {
       id: 'order',
       title: 'The easiest question first',
       ask: { q: 'marks is 82. What does it print?', options: ['`B`', '`D`', '`D`, then `C`, then `B`', '`F`'], answer: 1, miss: ['82 is above 75, but that question is never reached.', '', 'One yes ends the chain. The rest is skipped.', '`F` needs a no from every question.'], why: 'The first yes wins, and 82 is at least 40. The questions below are never asked: start with the hardest one.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Shirt sizes',
+          ask: 'Under 90 cm is S, under 100 is M, under 110 is L, otherwise XL. What size is 100?',
+          work: ['Under 90? No.', 'Under 100? No, 100 is not under 100.', 'Under 110? Yes.'],
+          answer: 'L. The edge belongs to the next step down, because every question says “under”.',
+        },
+        {
+          title: 'All the way down',
+          ask: 'How many questions does the chain ask for 12 marks?',
+          algo: 'pl-if-ladder',
+          input: { marks: '12' },
+          answer: 'All of them, and each says no. Then the last `else` gives the grade.',
+        },
+        {
+          title: 'A line nobody reaches',
+          ask: 'A chain asks: above 0? above 100? otherwise. For which number does the second line run?',
+          work: ['A number above 100 is above 0 as well.', 'So it stops at the first line.', 'A number that gets past it is 0 or less, and not above 100.'],
+          answer: 'For none. Turn the two around: the narrow question goes first.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -236,6 +307,17 @@ const switchMatch: Page = {
         ['archive', '“All others”', { any: '`default`', python: '`_`, the last case', rust: '`_`, the last case' }],
       ],
     },
+    { t: 'viz', algo: 'pl-if-story-shelves', caption: 'Nobody walks along all the shelves. The number on the card says where to go.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do with a card that says 6?', 'I go to shelf 6. I don’t stop at 1, 2 and 3 to ask whether it belongs there.'],
+        ['Why does that work here, and not with the bus fares?', 'Because the cards have a few exact values. “Under 18” is not a place where I could put a shelf.'],
+        ['Do I need seven shelves for two signs?', 'I need the numbers, but some can share. 6 and 7 get the same sign.'],
+        ['What do I do with a 9?', 'There is no such shelf. So I put a box beside them, for everything that fits nowhere.'],
+        ['What is this called in a program?', { any: 'A **switch**: one value, a list of **cases**, and a **default** for the rest.', python: 'A **match**: one value, a list of **cases**, and `_` for the rest.', rust: 'A **match**: one value, a list of **cases**, and `_` for the rest.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-jump', caption: 'Watch how it finds its case. Try 1, 2 and 5.' },
     { t: 'syntax', id: 'case', title: 'One case' },
     {
@@ -260,6 +342,30 @@ const switchMatch: Page = {
       id: 'days',
       title: 'Two days, one block',
       ask: { q: 'day is 6. What does it print?', options: ['`weekend`', '`weekday`', '`weekend`, then `weekday`', 'nothing at all'], answer: 0, miss: ['', '6 is on the list, so the case for the rest is not used.', 'Only one block runs.', '6 is on the list, so its block runs.'], why: '6 and 7 share one block, and only that block runs.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Switch or chain?',
+          ask: 'Which fits better: the colour of a traffic light, or the weight of a parcel?',
+          work: ['The light has three exact values: red, yellow, green.', 'A weight can be anything: 1.2 kg, 1.25 kg.', 'It needs “up to 2 kg”, and that is a range.'],
+          answer: 'The light gets cases, the parcel a chain of questions.',
+        },
+        {
+          title: 'Straight to third place',
+          ask: 'Which case runs for 3, and what happens to the others?',
+          algo: 'pl-if-jump',
+          input: { place: '3' },
+          answer: 'Only the case for 3. The others are not run, before it or behind it.',
+        },
+        {
+          title: 'Keys of a game',
+          ask: 'W goes up, S goes down, and any other key does nothing. How many cases do you write, and what about w?',
+          work: ['One for W, one for S, one for all the rest.', 'w is another character than W, so it lands with the rest.', 'Let W and w share a case, and S and s too.'],
+          answer: 'Three. A case fits only when the value is exactly the same.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -342,6 +448,17 @@ const ternary: Page = {
         ['tag', 'The word on the label', { any: 'the **result**, one of the two', go: 'the variable `word`' }],
       ],
     },
+    { t: 'viz', algo: 'pl-if-story-cart', caption: 'One question picks one word. Try 0: what do you say for none?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What changes in the sentence?', 'The number, and one word: “item” or “items”. The rest is always the same.'],
+        ['What decides the word?', 'One question: is it exactly 1? Not “more than one?”, because 0 also says “items”.'],
+        ['Do I need two different actions?', 'No. I do the same thing in both cases: I say the sentence. Only a **value** is different.'],
+        ['Then do I need two blocks?', { any: 'Not really. The question could stand right in the place where the word belongs.', go: 'One is enough. I begin with “items”, and change it when there is exactly one.' }],
+        ['Is there a form for that?', { any: 'Yes, the **conditional expression**. With `? :` it is also called the **ternary**, because it has three parts.', python: 'Yes, the **conditional expression**: value, `if`, question, `else`, other value. Three parts, so people also say **ternary**.', rust: 'Yes. In Rust an `if` with an `else` is itself a value. Other languages have a sign for it, the **ternary**.', go: 'Many languages have one, the **ternary**. Go leaves it out on purpose: one way to write a choice is enough.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-choose', caption: 'Watch the line shrink to one value. Try a at 20.' },
     { t: 'syntax', id: 'choose', title: 'Item or items?' },
     {
@@ -366,6 +483,30 @@ const ternary: Page = {
       id: 'plural',
       title: 'None of them',
       ask: { q: 'count is 0. What does it print?', options: ['`0 item`', '`1 item`', '`0 items`', '`items`'], answer: 2, miss: ['`item` is for exactly 1. 0 is not 1.', 'Nothing changes count.', '', 'The number is printed as well.'], why: 'The question is "is it exactly 1?". 0 is not, so the second value is chosen.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Morning or evening',
+          ask: 'A greeting says “Good morning” before 12, otherwise “Good evening”. What is the question, and what are the two values?',
+          work: ['The question: `hour < 12`.', 'The value for a yes: `morning`. For a no: `evening`.', '“Good” is the same in both, so it stays outside.'],
+          answer: 'Only the last word is chosen. The smaller the part that is chosen, the easier the line is to read.',
+        },
+        {
+          title: 'The same number twice',
+          ask: 'a is 12 and b is 12. Which one is taken as the larger?',
+          algo: 'pl-if-choose',
+          input: { a: '12', b: '12' },
+          answer: 'The result is 12 either way. When both are equal it doesn’t matter which one you take.',
+        },
+        {
+          title: 'Is this a choice of values?',
+          ask: '“If the door is open, close it and ring the bell, otherwise go home.” Would you write that as one value?',
+          work: ['On a yes there are two things to do.', 'Nothing here is a value to store or to print.'],
+          answer: 'No. This is work, so write an if with two blocks.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -448,6 +589,17 @@ const clearBranches: Page = {
         ['door', 'Three ways it can end', 'three **messages**'],
       ],
     },
+    { t: 'viz', algo: 'pl-if-story-cinema', caption: 'Three people, three endings. Give Ravi a ticket and see what he is asked next.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the first thing the doorman wants to see?', 'The ticket. Without it nothing else matters today.'],
+        ['When does he ask for the age?', 'Only after a ticket. So the second question lives behind the yes of the first.'],
+        ['Why not ask both at once?', 'Then a no would be only a no. The visitor wants to know what to do: buy a ticket, or come back in some years.'],
+        ['How many ways out are there?', 'No ticket. A ticket but too young. A ticket and old enough. Three, each with its own sentence.'],
+        ['How does that look in a program?', 'An `if` inside the block of another: a **nested** if.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-if-nested', caption: 'Three endings, one path. Try ticket 0, then age 18.' },
     { t: 'syntax', id: 'both', title: 'Two ifs in one' },
     {
@@ -472,6 +624,30 @@ const clearBranches: Page = {
       id: 'nested',
       title: 'At the door',
       ask: { q: 'There is a ticket, and age is 12. What does it print?', options: ['`come in`', '`too young`', '`buy a ticket`', '`too young`, then `buy a ticket`'], answer: 1, miss: ['The ticket is fine, but 12 is below 18.', '', 'That belongs to the outer question, and its answer was yes.', 'The two elses belong to different questions. Only one is reached.'], why: 'There is a ticket, so the outer else is out. Inside, 12 is not at least 18.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'No ticket, and old enough',
+          ask: 'Somebody is 40 and has no ticket. Is the age looked at?',
+          algo: 'pl-if-nested',
+          input: { ticket: '0', age: '40' },
+          answer: 'No. The outer question ends it, and the message is about the ticket.',
+        },
+        {
+          title: 'Sending a message',
+          ask: 'A phone sends a message only with a signal and with money on the card. How many different messages does the user need?',
+          work: ['No signal: “no network”.', 'Signal, but no money: “please top up”.', 'Both: “sent”.'],
+          answer: 'Three. If both failures said “not sent”, one “and” would do.',
+        },
+        {
+          title: 'Turned round',
+          ask: 'How can the cinema do it without a question inside a question?',
+          work: ['No ticket? Say so, and finish with this person.', 'Whoever is still here has one. Under 18? Say so, and finish.', 'Whoever is still here may go in.'],
+          answer: 'Deal with every no first and leave. The good case then stands at the end, with nothing around it.',
+        },
+      ],
     },
     {
       t: 'use',

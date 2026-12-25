@@ -28,6 +28,17 @@ const integers: Page = {
         ['Overflow', 'A result too large for its type.'],
       ],
     },
+    { t: 'viz', algo: 'pl-num-story-counter', caption: 'Three more people walk in, and the wheels run out. Start at 0 to see an ordinary day.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does the counter not show 10000?', 'That number has five digits, and there are four wheels. No wheel is broken. One is missing.'],
+        ['Who decided that there are four?', 'Whoever built it, before anyone walked in. They asked how large the number would ever get, and guessed.'],
+        ['Is a number in a computer built like that?', { any: 'Very often. It gets a fixed row of switches, because then every sum is equally quick.', python: 'In most languages, yes: a fixed row of switches, because then every sum is equally quick. Python adds switches when they are needed.', js: 'Yes. It gets a fixed row of switches, because then every sum is equally quick. JavaScript’s row is exact up to about 9 quadrillion.' }],
+        ['Can I hear when it runs out?', { any: 'Usually not. The counter in the story rang no bell either. It simply showed a wrong number.', python: 'In those languages usually not. The counter in the story rang no bell either.', rust: 'In a test run, yes: the program stops. In a finished build it goes on with a wrong number, like the counter.' }],
+        ['So what do I ask before I choose?', 'How large can it ever get? Every fixed size has a largest value, and going past it is called **overflow**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-limit', caption: 'Most languages give a whole number a fixed number of bits, so there is a largest one.' },
     { t: 'syntax', id: 'big', title: 'A number that needs more room' },
     {
@@ -60,6 +71,29 @@ const integers: Page = {
         { do: { any: 'n holds the largest number of its type.', js: 'n holds the largest number JavaScript counts exactly.', python: 'n holds the largest 32-bit number.' } },
         { do: { any: 'Add 1. There is no room for a larger number, so the count starts again at the other end.', rust: 'Add 1 with `wrapping_add`: the count starts again at the other end. A plain `+` would stop a test run here.', c: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', cpp: 'Add 1. There is no room, and this type has no numbers below 0, so it starts again at 0.', js: 'Add 1. This number is still right; the next one would not be.', python: 'Add 1. Python takes more room, and the answer is right.' } },
         { do: { any: 'Print it. No error, no warning.', python: 'Print it.', rust: 'Print it.' }, out: { any: '-2147483648', c: '0', cpp: '0', js: '9007199254740992', python: '2147483648' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One byte for an age',
+          ask: 'One byte holds the numbers 0 to 255. Is that enough for a person’s age? For the pages of a book?',
+          work: ['Nobody has reached 130, so 255 is plenty for an age.', 'Many books have more than 255 pages.'],
+          answer: 'Yes for the age, no for the pages. The size is chosen for the largest case, not the usual one.',
+        },
+        {
+          title: 'Seconds in a century',
+          ask: 'A year has about 31.5 million seconds. Do the seconds of 100 years fit into 32 bits, about 2.1 billion?',
+          work: ['100 times 31.5 million is 3150 million.', 'That is 3.15 billion, more than 2.1 billion.', '64 bits hold about 9 quintillion. That is far more.'],
+          answer: 'No. After about 68 years the room is used up, so take 64 bits.',
+        },
+        {
+          title: 'The other end',
+          ask: 'A counter with four wheels shows 0000, and you turn it back by one. What does it show?',
+          work: ['The last wheel goes from 0 back to 9 and pulls its neighbour along.', 'That one goes from 0 to 9 too, and so do the others.'],
+          answer: '9999. There is an edge at the bottom as well, and the counter jumps there in the same way.',
+        },
       ],
     },
     {
@@ -167,6 +201,16 @@ const division: Page = {
         ['hand', 'Sweets left in your hand: 2', '`17 % 5`, the **remainder**'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I really want to know?', 'Not 3.4. I want to know how many bags I can close, and what stays in my hand.'],
+        ['Could I find out without dividing?', 'Yes: take five sweets away again and again, and count the bags. 17, 12, 7, 2.'],
+        ['When do I stop?', 'When there are fewer than five. So what is left is always smaller than a bag.'],
+        ['What has this given me?', 'Two numbers at once: 3 bags and 2 sweets. Neither tells the whole story without the other.'],
+        ['Does a computer have both?', { any: 'Yes, one sign for each: `/` for the bags and `%` for the rest. Together they are **whole division with a remainder**.', python: 'Yes, one sign for each: `//` for the bags and `%` for the rest. Together they are **whole division with a remainder**.', js: 'Yes: `Math.trunc(17 / 5)` for the bags and `%` for the rest. Together they are **whole division with a remainder**.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-share', caption: 'Whole division counts the full bags. The remainder is what doesn\'t fill one.' },
     { t: 'md', md: 'The remainder sign is `%`. It has nothing to do with percent.' },
     { t: 'syntax', id: 'divide', title: 'Both answers' },
@@ -200,6 +244,30 @@ const division: Page = {
         { do: '4 fits into 23 five times: 5 × 4 is 20.', out: '5' },
         { do: '23 − 20 leaves 3.', out: '3' },
         { do: 'Check: 5 × 4 + 3 is 23.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A film of 135 minutes',
+          ask: 'How many hours and minutes is that?',
+          work: ['An hour is a bag of 60 minutes.', '60 fits into 135 twice. That is 120.', '135 − 120 leaves 15.'],
+          answer: '2 hours and 15 minutes: the division gives the hours, the remainder the minutes.',
+        },
+        {
+          title: 'Odd or even?',
+          ask: 'House numbers on the left are even, on the right odd. On which side is 87?',
+          work: ['Put 87 into pairs: 43 pairs make 86.', 'One is left over.', 'An even number would leave nothing.'],
+          answer: 'On the right. `87 % 2` is 1, so 87 is odd.',
+        },
+        {
+          title: 'Fewer sweets than a bag',
+          ask: 'You have 3 sweets, and a bag takes 5. What are the two answers?',
+          algo: 'pl-num-share',
+          input: { sweets: '3', bag: '5' },
+          answer: '0 bags, and 3 left. When the number is smaller than the bag, everything is remainder.',
+        },
       ],
     },
     {
@@ -284,6 +352,18 @@ const floats: Page = {
         ['Binary', 'Numbers written with only 0 and 1.'],
       ],
     },
+    { t: 'viz', algo: 'pl-num-story-third', caption: 'More paper makes the gap smaller. Try 1 digit, then 6.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Did I calculate badly?', 'No. Every 3 is right. The paper ended before the number did.'],
+        ['Does that happen with every number?', 'Not with a half: 0.5, and it is over. It happens when dividing never comes out even.'],
+        ['The computer writes with only 0 and 1. Which numbers come out even there?', 'Halves, quarters, eighths and what you can add from them. A tenth is not among them.'],
+        ['So what does it do with 0.1?', 'What I did with one third. It writes as many places as it has room for, then stops.'],
+        ['Is the number useless then?', 'No, it is off by far less than a billionth. But “exactly equal?” is the wrong question to ask of it.'],
+        ['What is such a number called?', 'A **floating-point number**: a decimal kept in limited room, nearly right, and rarely exact.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-stored', caption: 'Decimals are stored in binary with limited room, so most are a tiny bit off.' },
     { t: 'md', md: 'The value stays a little off. You choose how many digits to show. `==` asks: are both sides the same?' },
     { t: 'syntax', id: 'round-print', title: 'Show two digits' },
@@ -318,6 +398,29 @@ const floats: Page = {
         { do: 'So is b.', now: { a: '0.1', b: '0.2' } },
         { do: 'The sum is 0.30000000000000004. The stored 0.3 is a little smaller.' },
         { do: 'They differ, so the answer is no.', out: { any: 'false', python: 'False', c: '0', cpp: '0' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which of these is exact?',
+          ask: 'Think in halves. Which can be kept without an error: 0.5, 0.75, 0.2?',
+          work: ['0.5 is one half. Exact.', '0.75 is a half and a quarter. Exact.', '0.2 is one fifth, and halves never add up to a fifth.'],
+          answer: '0.5 and 0.75. That is why some sums look perfect and others don’t.',
+        },
+        {
+          title: 'A price in paise',
+          ask: 'A pen costs 0.10 rupees, and you buy three. How do you get exactly 0.30?',
+          work: ['Count in paise: one pen is 10.', '3 × 10 is 30, a whole number, with no error.', 'Only when you print it, write 30 paise as 0.30.'],
+          answer: 'Calculate with whole paise. Then nothing has to be cut off.',
+        },
+        {
+          title: 'Close enough?',
+          ask: 'Two ways to the same sum give 2.4999999999999996 and 2.5. You allow a difference of 0.001. Are they equal for you?',
+          work: ['Take one from the other. What remains is far below 0.001.', 'So the difference is an error of the storage, not of the sum.'],
+          answer: 'Yes. You ask “how far apart?” and not “the same?”.',
+        },
       ],
     },
     {
@@ -403,6 +506,18 @@ const operators: Page = {
         ['Operator', 'A sign that does something with values, such as `+`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-num-story-delivery', caption: 'Two careful people, one line, two answers.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Did one of the two calculate wrongly?', 'No. Both added and multiplied without a mistake. They only began in different places.'],
+        ['Which one is right about the bill?', 'The second. Delivery is paid once, the price for each book. So the price and the number belong together.'],
+        ['How could the line itself say that?', 'We could agree that “times” always binds more tightly than “plus”. Then nobody has to know about the books.'],
+        ['And if I want it the other way round?', 'Then I need a sign that says “these first”. Brackets do that.'],
+        ['What about 10 − 4 − 3, with two equal signs?', 'Neither binds more tightly, so take them as we read: from the left.'],
+        ['What is this agreement called?', 'The **order of operations**, or precedence. Every sign has a rank, and brackets go before all of them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-order', caption: 'As in maths: brackets, then * and /, then + and -.' },
     { t: 'syntax', id: 'order', title: 'Read it in the right order' },
     {
@@ -435,6 +550,29 @@ const operators: Page = {
         { do: '10 − 4 − 3: the same rank, so from the left. 10 − 4 is 6, and 6 − 3 is 3.', out: '3' },
         { do: '2 + 6 × 5: `*` goes first, and gives 30.' },
         { do: 'Then 2 + 30.', out: '32' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The average of three marks',
+          ask: 'Why does `70 + 80 + 90 / 3` not give the average?',
+          work: ['`/` goes before `+`, so 90 / 3 is worked out first: 30.', 'Then 70 + 80 + 30 is 180.', 'With brackets: (70 + 80 + 90) is 240, and a third of that is 80.'],
+          answer: 'Only the 90 was divided. Write `(70 + 80 + 90) / 3`.',
+        },
+        {
+          title: 'Two signs of the same rank',
+          ask: 'What is `100 / 10 * 2`: 5 or 20?',
+          work: ['`/` and `*` have the same rank, so go from the left.', '100 / 10 is 10.', 'Then 10 × 2 is 20.'],
+          answer: '20. For 5 you would have to write `100 / (10 * 2)`.',
+        },
+        {
+          title: 'Brackets that change nothing',
+          ask: 'Is `25 + (40 * 2)` different from `25 + 40 * 2`?',
+          work: ['Without brackets, `*` goes first anyway.', 'With them, it goes first as well.'],
+          answer: 'Both are 105. The brackets are for the reader, and that is a good reason to keep them.',
+        },
       ],
     },
     {
@@ -515,6 +653,18 @@ const conversions: Page = {
         ['Convert', 'Make a value of another type from a value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-num-story-rupees', caption: 'Two fair ways to a whole number, and often two results. Try 49 paise, then 50.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I need?', 'An amount with paise, and a till that takes only full rupees.'],
+        ['Can the amount stay as it is?', 'No. There is no place for the paise in a full number. Something has to go.'],
+        ['How can it go?', 'I can drop the paise without looking at them. Or I can look, and take the rupee that is nearer.'],
+        ['Is one of the two always right?', 'No. For “how many full rupees?” I drop them. For “about how much?” the nearer one is fairer.'],
+        ['And “72.5” on a form, is that a number yet?', 'No, four characters. Somebody has to read it as a number first. That is a change of kind as well.'],
+        ['What is this change called?', 'A **conversion**. It makes a new value of another type, and you say what may be lost: **cut** or **round**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },
     {
@@ -547,6 +697,29 @@ const conversions: Page = {
         { do: 'Two decimal numbers, one on each side of zero.', now: { x: '3.99', y: '-3.99' } },
         { do: 'Cut .99 off x: 3. It got smaller.' },
         { do: 'Cut .99 off y: −3. It got larger. Both moved towards 0.', out: '3 -3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Buses for a school trip',
+          ask: '130 children, 40 to a bus: that is 3.25 buses. How many do you order?',
+          work: ['Cut: 3 buses. Ten children stay at home.', 'Nearest: 3 as well.', 'Neither fits. Here every part of a bus needs a whole one.'],
+          answer: '4. Sometimes you have to go **up**. Ask what the number is for, then choose.',
+        },
+        {
+          title: 'Age from a decimal',
+          ask: 'Somebody is 17.9 years old. Are they 17 or 18 at the door?',
+          work: ['Rounding says 18.', 'But a birthday is not nearly reached, it is reached or not.'],
+          answer: '17. Ages are cut, never rounded.',
+        },
+        {
+          title: 'Too early, too late',
+          ask: 'Two items cost 1.60 each. Round every price, or round the sum?',
+          work: ['Round first: 2 + 2 is 4.', 'Add first: 3.20, and that rounds to 3.'],
+          answer: 'Round the sum: 3. The other way added an error for each item.',
+        },
       ],
     },
     {

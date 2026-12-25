@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Bits and bitwise operators: five pictures. Every number is drawn as the row
@@ -204,4 +205,4 @@ export const colour: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [row, combine, shift, masks, colour]
+export const algorithms: Algorithm[] = [...stories, row, combine, shift, masks, colour]

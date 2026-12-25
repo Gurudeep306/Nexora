@@ -44,6 +44,17 @@ const booleans: Page = {
         ['Boolean', 'The type of such an answer. It has two values.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cond-story-report', caption: 'One look at the marks, one tick, three readers. Try 39, then 40.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many of them need the marks themselves?', 'None. The report card, the message and the prize list only need to know: enough, or not.'],
+        ['Who should work that out?', 'One of them, once. If three people check, they can disagree.'],
+        ['What do I write down, then?', 'Not 72. I write the answer: a tick, or no tick.'],
+        ['How many different answers can there be?', 'Two. “A little” or “perhaps” can’t come out of “at least 40?”.'],
+        ['Can a program keep something that is only yes or no?', 'Yes. It is a type of its own with two values, true and false: a **boolean**. The question is a **condition**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-question', caption: 'Ask a question, keep the answer. Try 39 and 40.' },
     { t: 'syntax', id: 'store', title: 'Keep an answer' },
     {
@@ -73,6 +84,30 @@ const booleans: Page = {
         { do: 'Is 72 above 90? No. `topper` keeps that one.', now: { marks: '72' } },
         { do: 'Print `passed`.', now: { marks: '72' }, out: { any: 'true', python: 'True', c: '1' } },
         { do: 'Print `topper`.', now: { marks: '72' }, out: { any: 'false', python: 'False', c: '0' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which are yes-or-no questions?',
+          ask: 'Three questions about a phone: how full is the battery? Is it charging? Is the battery below 20 percent?',
+          work: ['“How full” is answered with a number.', '“Is it charging” has two answers.', '“Below 20” has two as well, although it looks at a number.'],
+          answer: 'The second and the third. A number goes in, and a yes or a no comes out.',
+        },
+        {
+          title: 'Exactly on the pass mark',
+          ask: 'A student has 40 marks. What is kept, a yes or a no?',
+          algo: 'pl-cond-question',
+          input: { marks: '40' },
+          answer: 'Yes. “At least 40” takes 40 in.',
+        },
+        {
+          title: 'The answer gets old',
+          ask: 'You stored `is_open` at 9 in the morning. At night you read it again. Is the shop open?',
+          work: ['The stored value is still yes.', 'It was true at 9. Nobody has asked since.'],
+          answer: 'You can’t tell. A stored answer belongs to its moment, so ask again.',
+        },
       ],
     },
     {
@@ -155,6 +190,17 @@ const comparison: Page = {
         ['pin', 'Exactly 13 today', 'the **edge**: in or out?'],
       ],
     },
+    { t: 'viz', algo: 'pl-cond-story-tickets', caption: 'Five people, two edges. Change the ages and stand somebody on an edge.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does “13 to 19” mean at the counter?', 'Everybody who is 13, 14 and so on, up to 19. Those two are in as well.'],
+        ['Can one question check that?', 'No. “13 or more” lets a man of 60 in. “19 or less” lets a baby in.'],
+        ['So how many do I need?', 'One for each end. Only when both say yes is it a youth ticket.'],
+        ['Where could I go wrong?', 'Only at 13 and at 19. In the middle, any way of saying it gives the right answer.'],
+        ['How do I say that the edge is in?', 'With “or equal”. These signs are **comparisons**: `<` and `>` leave the edge out, `<=` and `>=` take it in.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-range', caption: 'A range has two ends, so it takes two questions. Try 2, 3 and 8.' },
     { t: 'syntax', id: 'six', title: 'Six questions about two values' },
     { t: 'syntax', id: 'range', title: 'From 3 to 7' },
@@ -180,6 +226,30 @@ const comparison: Page = {
       id: 'edges',
       title: 'Standing on the edge',
       ask: { q: 'x is 10. What do the three lines print?', options: ['`true`, then `true`, then `false`', '`false`, then `true`, then `true`', '`false`, then `true`, then `false`', '`false`, then `false`, then `true`'], answer: 2, miss: ['10 is not below 10. It stands right on the edge.', '`!=` asks whether they differ, and 10 is 10.', '', '`<=` includes the edge itself.'], why: '10 is not below 10, but it is "below or equal". And it is not different from 10.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three ways to say it',
+          ask: 'Which sign fits: “at most 5 bags”, “under 5 bags”, “more than 5 bags”?',
+          work: ['At most 5: 5 is still allowed, so `<=`.', 'Under 5: 5 is too many, so `<`.', 'More than 5: 5 is not enough, so `>`.'],
+          answer: '`<=`, `<` and `>`. Ask each time: is 5 itself in?',
+        },
+        {
+          title: 'Standing on the first edge',
+          ask: 'The range goes from 3 to 7, and x is 3. In or out?',
+          algo: 'pl-cond-range',
+          input: { x: '3' },
+          answer: 'In. The first question says “3 or more”, and 3 is exactly that.',
+        },
+        {
+          title: 'Too hot or too cold',
+          ask: 'A fridge should have 2 to 6 degrees. When does the alarm ring?',
+          work: ['Fine means: at least 2 and at most 6.', 'The alarm is the opposite: below 2, or above 6.', 'At 2 and at 6 it is silent.'],
+          answer: 'At `t < 2` or `t > 6`. In the opposite the edges change sides, and “and” becomes “or”.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -261,6 +331,17 @@ const logic: Page = {
         ['switch', '“Unless it is a century”', '**not**: the answer turned round'],
       ],
     },
+    { t: 'viz', algo: 'pl-cond-story-years', caption: 'Four years, one rule. Put in the year you were born.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I say the rule in one breath?', 'Every fourth year. But not a century. But every fourth century again. Three small questions.'],
+        ['Which one goes first?', '“Does it divide by 4?” If not, I am finished. The others only matter after a yes.'],
+        ['What does the second one do?', 'It takes a yes away. So the sentence is “by 4, and **not** a century”.'],
+        ['And the third?', 'It gives the yes back. It is another way in: “**or** by 400”.'],
+        ['So what did I use to join them?', 'Three small words: **and**, **or**, **not**. They make one answer out of several, and are called **logical operators**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-leap', caption: 'Every fourth year is a leap year, but a century only every 400 years. Try 2000 and 2024.' },
     { t: 'syntax', id: 'logic', title: 'Free at the weekend, unless there is an exam' },
     {
@@ -285,6 +366,30 @@ const logic: Page = {
       id: 'not',
       title: 'What does not hold on to?',
       ask: { q: 'It is neither raining nor cold. What does it print?', options: ['`false`, then `true`', '`true`, then `true`', '`false`, then `false`', '`true`, then `false`'], answer: 0, miss: ['', 'Without brackets, `!` flips rain only. Then && still needs cold.', '`!` flips the whole answer in the second line, from false to true.', 'The two lines are the wrong way round.'], why: '! grabs only what touches it. Without brackets it flips rain alone; with them, the whole answer.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The third question at work',
+          ask: 'Is 2000 a leap year? Follow the rule to its end.',
+          algo: 'pl-cond-leap',
+          input: { y: '2000' },
+          answer: 'Yes. It is a century, but it divides by 400, and one yes on the side of the “or” is enough.',
+        },
+        {
+          title: 'May I go out and play?',
+          ask: '“You may go if your homework is done and it isn’t raining.” The homework is done, and it rains. May you?',
+          work: ['Homework: yes.', 'Raining: yes, so “not raining” is no.', '“And” needs two yeses.'],
+          answer: 'No. One no is enough to stop an “and”.',
+        },
+        {
+          title: 'Tea or coffee?',
+          ask: 'At breakfast you are asked “tea or coffee?”, and you want both. Does a program’s “or” allow that?',
+          work: ['People often mean: one of them, not both.', 'For a program, “or” means: at least one.'],
+          answer: 'Yes. Two yeses are a yes. If you mean “only one of them”, you have to say so.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -371,6 +476,17 @@ const shortCircuit: Page = {
         ['Guard', 'A question that makes the next one safe.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cond-story-party', caption: 'Nobody came, and nobody tried to share. Put 5 children and look again.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know in the end?', 'Whether each child gets at least two sweets.'],
+        ['When does that question make no sense?', 'When no child is there. Ten sweets shared among nobody has no answer.'],
+        ['So what must I know before I share?', 'That somebody came. That question is always safe to ask.'],
+        ['If nobody came, do I still need the second one?', 'No. “Somebody came **and** gets two” is a no already, whatever the second would say.'],
+        ['Does the computer see that too?', 'Yes. It asks from left to right and stops when the answer is clear: **short-circuiting**. The safe question in front is a **guard**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-short', caption: 'With x at 0, the right side goes dark. Try 5 to wake it up.' },
     { t: 'syntax', id: 'guard', title: 'A guard and what it guards' },
     {
@@ -395,6 +511,30 @@ const shortCircuit: Page = {
       id: 'guard',
       title: 'Is it safe?',
       ask: { q: 'What happens when it runs?', options: ['`true`, then `still running`', '`false`, then `still running`', 'it crashes: division by zero'], answer: 1, miss: ['x is 0, so the first question already says no.', '', 'It would, with the sides swapped. The guard goes first.'], why: 'x != 0 is false, so && already knows the answer. The division never runs.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Looking for a coat',
+          ask: '“Is it warm, or do I have my coat?” It is warm. Do you still go and look for the coat?',
+          work: ['With “or”, one yes is enough.', 'The first question gave it.'],
+          answer: 'No. An “or” stops at the first yes, as an “and” stops at the first no.',
+        },
+        {
+          title: 'The first letter of a name',
+          ask: 'You want to know: does the name begin with A? The name may be empty. Which question goes first?',
+          work: ['An empty name has no first letter, so looking at it can fail.', '“Is there at least one letter?” is always safe.'],
+          answer: 'First “is it not empty”, then “is the first letter an A”, joined with “and”.',
+        },
+        {
+          title: 'One child',
+          ask: 'What happens when x is 1? Is the right side asked?',
+          algo: 'pl-cond-short',
+          input: { x: '1' },
+          answer: 'Yes. 1 is not 0, so the guard opens and 10 / 1 is worked out.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -474,6 +614,18 @@ const truthiness: Page = {
         ['coins', 'No money at all', { any: '**0** counts as false', java: 'ask: `count != 0`', go: 'ask: `count != 0`', rust: 'ask: `count != 0`' }],
       ],
     },
+    { t: 'viz', algo: 'pl-cond-story-form', caption: '“Filled in?” is not the same as “what does it say?”.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have in my hand?', 'A text: “Asha”, or nothing at all. It is not a yes and not a no.'],
+        ['What do I want to know?', 'Is something there? That is a question **about** the text, and it has two answers.'],
+        ['Could I leave the question out?', { any: 'Between people, yes: “name?” and everybody understands. A computer needs a rule for it.', java: 'Between people, yes: “name?” and everybody understands. This language wants the question itself.', go: 'Between people, yes: “name?” and everybody understands. This language wants the question itself.', rust: 'Between people, yes: “name?” and everybody understands. This language wants the question itself.' }],
+        ['What would be a sensible rule?', '“Nothing there” is a no, “something there” is a yes. It looks only at whether, not at what.'],
+        ['Then what about someone who writes “no”?', 'Something is there. By that rule it is a yes, and that surprises people.'],
+        ['What is this called?', { any: '**Truthiness**: what a value counts as when it stands where a yes or a no belongs.', java: '**Truthiness**. Here only a boolean may stand where a yes or a no belongs, so write the question.', go: '**Truthiness**. Here only a boolean may stand where a yes or a no belongs, so write the question.', rust: '**Truthiness**. Here only a boolean may stand where a yes or a no belongs, so write the question.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-cond-truthy', caption: 'Guess each one before you press next.' },
     { t: 'syntax', id: 'empty', title: 'Did they type anything?' },
     {
@@ -501,6 +653,29 @@ const truthiness: Page = {
         { do: { python: 'The number 0 counts as false.', js: 'The number 0 counts as false.', java: 'The count is −1. Is it different from 0? Yes.', go: 'The count is −1. Is it different from 0? Yes.', rust: 'The count is −1. Is it different from 0? Yes.', c: '0 turns into false.', cpp: '0 turns into false.' }, out: { python: 'False', js: 'false', java: 'true', go: 'true', rust: 'true', c: '0', cpp: 'false' } },
         { do: { python: 'The text “0” has one character in it, so it isn’t empty: true.', js: 'The text “0” has one character in it, so it isn’t empty: true.', java: 'The name is empty. Is there anything in it? No.', go: 'The name is empty. Is there anything in it? No.', rust: 'The name is empty. Is there anything in it? No.', c: '−1 is not 0, so it turns into true.', cpp: '−1 is not 0, so it turns into true.' }, out: { python: 'True', js: 'true', java: 'false', go: 'false', rust: 'false', c: '1', cpp: 'true' } },
         { do: { python: 'The list has nothing in it: false.', js: 'The list is empty. In JavaScript every list counts as true.', java: 'So only a full question tells a yes from a no.', go: 'So only a full question tells a yes from a no.', rust: 'So only a full question tells a yes from a no.', c: 'So only 0 means no. Every other number means yes.', cpp: 'So only 0 means no. Every other number means yes.' }, out: { python: 'False', js: 'true' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An empty wallet and an overdraft',
+          ask: 'A balance can be 50, 0 or −20. You want to know: is there money left? Is “not zero” the right question?',
+          work: ['50: not zero, and there is money. Right.', '0: zero, and there is none. Right.', '−20: not zero, but there is no money. Wrong.'],
+          answer: 'No. Ask `balance > 0`.',
+        },
+        {
+          title: 'A space in the field',
+          ask: 'Someone presses the space bar once in the name field. Is it empty?',
+          work: ['A space is a character, with a code of its own.', 'So the text has the length 1.'],
+          answer: 'No. Take the spaces off first, then ask whether it is empty.',
+        },
+        {
+          title: 'Zero is an answer too',
+          ask: 'A form asks “how many brothers and sisters?”, and somebody writes 0. Has the field been filled in?',
+          work: ['There is something in it: the character 0.', 'As a number it is zero, and that easily counts as “nothing”.'],
+          answer: 'Yes. Ask “is the text empty?” before you make a number of it. Zero is not the same as no answer.',
+        },
       ],
     },
     {

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import type { PlLang } from '../langs'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Numbers and arithmetic: five pictures. What happens past the largest number
@@ -200,4 +201,4 @@ export const convert: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [limit, share, stored, order, convert]
+export const algorithms: Algorithm[] = [...stories, limit, share, stored, order, convert]

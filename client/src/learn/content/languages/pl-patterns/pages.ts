@@ -27,6 +27,17 @@ const rowsColumns: Page = {
         ['Column', 'What stands one under the other.'],
       ],
     },
+    { t: 'viz', algo: 'pl-pat-story-floor', caption: 'Look at what repeats in a row, and what repeats after it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do my hands do again and again?', 'Lay a tile, move one to the right. Four times, and the row is full.'],
+        ['Is that all that repeats?', 'No. The whole row repeats too. Three times I do “a row”.'],
+        ['When may I move down?', 'After the fourth tile, not after each one. So moving down belongs to the row, not to the tile.'],
+        ['Where do I begin in the new row?', 'At the left wall again. The count of tiles starts afresh, the count of rows goes on.'],
+        ['How do I say that to a program?', 'With a loop for the rows, and inside it a loop for the tiles. That is a **nested loop**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-rect', caption: 'Watch the two counters. Try 1 row, then 1 column.' },
     { t: 'syntax', id: 'put', title: 'Print and stay on the line' },
     {
@@ -51,6 +62,30 @@ const rowsColumns: Page = {
       id: 'rect',
       title: 'Which number is which?',
       ask: { q: 'What does it print?', options: ['`**`, then `**`, then `**`, then `**`', '`****`, then `****`', '`********`'], answer: 1, miss: ['Rows and columns are swapped: the outer loop makes 2 rows.', '', 'The line ends after every row.'], why: 'The outer loop makes 2 rows. For each one the inner loop prints 4 stars, and then the line ends.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A clock',
+          ask: 'The minute hand counts 0 to 59, then the hour goes on by one. Which one is the inner loop?',
+          work: ['The minutes run through completely in every hour.', 'The hour changes only once in that time.', 'In a day the minutes are counted 24 × 60 times, so 1440 times.'],
+          answer: 'The minutes. The fast one is always inside.',
+        },
+        {
+          title: 'One long row',
+          ask: 'What do 1 row and 5 columns look like? And how often does the outer loop run?',
+          algo: 'pl-pat-rect',
+          input: { rows: '1', cols: '5' },
+          answer: 'Five stars side by side. The outer loop runs once, the inner one five times.',
+        },
+        {
+          title: 'Every pair of clothes',
+          ask: 'You have 3 shirts and 2 pairs of trousers. How many ways to dress, and what do the loops look like?',
+          work: ['Take a shirt. Try both trousers with it.', 'Take the next shirt. Try both again.', '3 times 2 is 6.'],
+          answer: '6. The outer loop takes a shirt, the inner one the trousers. Rows and columns are not only for pictures.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -132,6 +167,17 @@ const triangles: Page = {
         ['cone', 'The whole photo', 'a **triangle**'],
       ],
     },
+    { t: 'viz', algo: 'pl-pat-story-chairs', caption: 'One sentence tells every row how long it is. Try 6 rows.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many chairs in row 3?', 'Three. I didn’t count them. I only read the number of the row.'],
+        ['And in row 20?', 'Twenty. So there is a rule, and it is a sentence about the number of the row.'],
+        ['What stays the same from row to row?', 'The work: put chairs side by side, then go back one row. Only “how many” changes.'],
+        ['Who knows how many?', 'The outer loop. It has just counted which row it is.'],
+        ['So where do I put the rule?', 'Into the end of the inner loop. It runs up to `r`, not to a fixed number. The shape is a **triangle**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-triangle', caption: 'See how long each row gets. Try n at 1 and 5.' },
     { t: 'syntax', id: 'upto', title: 'As far as the row number' },
     {
@@ -156,6 +202,30 @@ const triangles: Page = {
       id: 'down',
       title: 'What if c starts at r?',
       ask: { q: 'What does it print?', options: ['`***`, then `**`, then `*`', '`*`, then `**`, then `***`', '`***`, then `***`, then `***`'], answer: 0, miss: ['', 'That needs a row that grows. Here c starts later each time.', 'c starts at r, not at 1, so the rows differ.'], why: 'The inner loop starts at r and ends at 3. Every row starts one later, so it has one star less.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many stars altogether?',
+          ask: 'A triangle has 4 rows: 1, 2, 3 and 4 stars. How many is that, without counting one by one?',
+          work: ['Take a second one and turn it upside down.', 'Put together, they are 4 rows of 5.', 'That is 20, and one triangle is half of it.'],
+          answer: '10. For n rows it is n × (n + 1) / 2.',
+        },
+        {
+          title: 'Everybody shakes hands',
+          ask: '5 people come one after the other, and each shakes hands with everybody who is there. How many handshakes?',
+          work: ['The first finds nobody: 0.', 'Then 1, 2, 3 and 4.', '0 + 1 + 2 + 3 + 4 is 10.'],
+          answer: '10. It is a triangle again, with the rule `r - 1` for person r.',
+        },
+        {
+          title: 'The smallest triangle',
+          ask: 'What does it draw for n = 1?',
+          algo: 'pl-pat-triangle',
+          input: { n: '1' },
+          answer: 'One star. The rule is right for the first row, and here the first is also the last.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -239,6 +309,18 @@ const spaces: Page = {
         ['undo', 'Back to the left edge', 'the **end of the line**'],
       ],
     },
+    { t: 'viz', algo: 'pl-pat-story-title', caption: 'Every line begins at the left edge, also the ones in the middle.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where does the typewriter begin a line?', 'At the left edge, always. I can’t tell it “start in the middle”.'],
+        ['Then how does a word get there?', 'Something has to stand in front of it. Spaces can’t be seen, but they push.'],
+        ['How many of them?', 'What is free in the line, and half of that goes in front.'],
+        ['What happens when the word gets longer?', 'Two letters more, one at each side. So one space less in front.'],
+        ['So what do I know about a row before I print it?', 'Two numbers: how many spaces, how many stars. One goes down while the other goes up.'],
+        ['How does the program use them?', 'With two inner loops, one after the other. The shape they give is a **pyramid**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-pyramid', caption: 'The dots are spaces. Try n at 4.' },
     { t: 'syntax', id: 'spaces', title: 'The loop for the spaces' },
     {
@@ -263,6 +345,30 @@ const spaces: Page = {
       id: 'lean',
       title: 'Which way does it lean?',
       ask: { q: 'What shape does it print?', options: ['A triangle leaning on the left edge', 'A pyramid with its top in the middle', 'A triangle leaning on the right edge', 'A square'], answer: 2, miss: ['The spaces come first and push the stars away from that edge.', 'A pyramid needs 1, 3, 5 stars. Here it is 1, 2, 3.', '', 'The rows have 1, 2 and 3 stars.'], why: 'Each row has n - r spaces and then r stars. Together they are always 3 wide, so every row ends in the same place.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One row on its own',
+          ask: 'A pyramid has 6 rows. How many spaces and how many stars are in row 4?',
+          work: ['Spaces: 6 − 4 is 2.', 'Stars: 2 × 4 − 1 is 7.'],
+          answer: '2 and 7. You need no other row for that.',
+        },
+        {
+          title: 'Upside down',
+          ask: 'A funnel with 3 rows has 5 stars, then 3, then 1. How many spaces does each row have?',
+          work: ['Row 1 begins at the edge: 0.', 'Row 2 is one star shorter on each side: 1.', 'Row 3: 2.'],
+          answer: '0, 1 and 2, so `r - 1`. Count three rows, and you see the rule.',
+        },
+        {
+          title: 'Only the top',
+          ask: 'What is left of the pyramid for n = 1?',
+          algo: 'pl-pat-pyramid',
+          input: { n: '1' },
+          answer: 'One star and no space. The first loop runs 0 times, and that is fine.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -343,6 +449,17 @@ const numbers: Page = {
         ['calculator', 'Where they meet: 56', '`r * c`, in a fixed **width**'],
       ],
     },
+    { t: 'viz', algo: 'pl-pat-story-table', caption: 'Read the row, read the column, write the product. Then go on.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What stands in the square of row 7 and column 8?', '56. I didn’t look at its neighbours, only at its row and its column.'],
+        ['Is that so for every square?', 'Yes. So the table is not a hundred facts, but one rule and a hundred places.'],
+        ['Who knows the place while the table is written?', 'The two loops. They have to count rows and columns anyway.'],
+        ['Then what do I print where the star was?', 'The sum: row times column. The counters were there all the time, and now they show.'],
+        ['Why do the columns still lean?', '7 is one digit long, 56 is two. Every square needs the same room: a fixed **width**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-numbers', caption: 'The counters write the table. Try n at 5.' },
     { t: 'syntax', id: 'width', title: 'A number in 4 places' },
     {
@@ -367,6 +484,30 @@ const numbers: Page = {
       id: 'digits',
       title: 'Row or column?',
       ask: { q: 'What does it print?', options: ['`1`, then `22`, then `333`', '`1`, then `12`, then `123`', '`1`, then `23`, then `456`'], answer: 1, miss: ['That is r printed again and again. Here it prints c.', '', 'c starts at 1 again on every row.'], why: 'It prints c, the column, and c starts again at 1 on every row. Printing r would give 1, 22, 333.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Number the seats',
+          ask: 'A hall has rows of 10. Seat 1 is in row 1, column 1. Which number has row 3, column 4?',
+          work: ['Two full rows stand in front: 2 × 10 is 20.', 'Then 4 more in this row.'],
+          answer: '24. The rule is `(r - 1) * 10 + c`.',
+        },
+        {
+          title: 'A table of sums',
+          ask: 'You print `r + c` for two dice, 1 to 6 each. How often does 7 appear?',
+          work: ['Row 1 has it in column 6, row 2 in column 5.', 'So it goes on, down to row 6 and column 1.', 'It is there once in every row.'],
+          answer: '6 times of 36. The table shows why 7 is the most common throw.',
+        },
+        {
+          title: 'The smallest table',
+          ask: 'What is in the table for n = 2?',
+          algo: 'pl-pat-numbers',
+          input: { n: '2' },
+          answer: '1, 2, 2, 4. The 2 is there twice, because 1 × 2 and 2 × 1 are the same.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -448,6 +589,18 @@ const frames: Page = {
         ['box', 'Wood or empty', 'a star or a **space**'],
       ],
     },
+    { t: 'viz', algo: 'pl-pat-story-frame', caption: 'You step on every square, also on those that stay empty.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How would I lay the frame by hand?', 'I would walk along the edge. But a program prints from left to right and can’t go back up.'],
+        ['So where does it have to go?', 'Over every square, row by row. That walk I have already: two loops.'],
+        ['What changes from square to square?', 'Only one thing: is it on the edge?'],
+        ['How do I know, when I see just one square?', 'By its place. First or last row, first or last column: one yes is enough.'],
+        ['And in the middle, may I just do nothing?', 'No. The next star would move to the left. An empty square is a space, and I print it.'],
+        ['What is the trick called?', 'It has no big name: **two loops and an if**. The walk is always the same, and the question is the picture.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-pat-frame', caption: 'Each cell gets one question. Try n at 5, then 2.' },
     { t: 'syntax', id: 'edges', title: 'Is this cell on an edge?' },
     {
@@ -472,6 +625,30 @@ const frames: Page = {
       id: 'count',
       title: 'Count before you run',
       ask: { q: 'How many stars does it print?', options: ['16', '8', '12', '4'], answer: 2, miss: ['That is the full square. The four cells inside are spaces.', 'That is the top and bottom rows alone. The sides have stars too.', '', 'Those are the empty cells inside.'], why: 'Two full rows of 4 and two rows with 2 stars each: 8 + 4 = 12.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A chessboard',
+          ask: 'Row 1 begins dark, light, dark, and row 2 begins light. What is the question for “dark”?',
+          work: ['Row 1, column 1: the sum is 2. Dark.', 'Row 1, column 2: 3. Light. Row 2, column 2: 4. Dark.', 'Dark is where the sum is even.'],
+          answer: '`(r + c) % 2 == 0`. The two loops are the same as for the frame.',
+        },
+        {
+          title: 'A plus sign',
+          ask: 'In a 5 by 5 square, only the middle row and the middle column get a star. What is the question?',
+          work: ['The middle of 1 to 5 is 3.', 'The row is 3, or the column is 3.', 'One yes is enough, so join them with “or”.'],
+          answer: '`r == 3` or `c == 3`. That gives 9 stars: 5 and 5, with the middle counted once.',
+        },
+        {
+          title: 'A frame with no room inside',
+          ask: 'What does the frame look like for n = 2?',
+          algo: 'pl-pat-frame',
+          input: { n: '2' },
+          answer: 'Four stars, nothing empty. With two rows, each is the first or the last.',
+        },
+      ],
     },
     {
       t: 'use',

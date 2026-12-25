@@ -28,6 +28,17 @@ const streams: Page = {
         ['Output', 'What it gives back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-io-story-machine', caption: 'Send other people to other cities. Nobody opens the machine.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same for every traveller?', 'The machine, the question, and how a ticket looks.'],
+        ['What is different?', 'One thing: the city. And the builder could not know it when the machine was made.'],
+        ['So where can the city come from?', 'From the traveller, at the moment they stand there. The machine has to ask and wait.'],
+        ['What does it do with the answer?', 'It remembers it under a name, “where to”, and puts that into the ticket. It never needs to know the name of the traveller.'],
+        ['What are these two ways called?', 'What goes into a running program is its **input**. What it gives back is its **output**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-streams', caption: 'Type another name and run it again.' },
     { t: 'syntax', id: 'read-line', title: 'Read one line' },
     {
@@ -56,6 +67,30 @@ const streams: Page = {
         { do: 'The program starts, reaches the read, and waits.' },
         { do: '`Asha` comes in and gets a name.', now: { name: 'Asha' } },
         { do: 'The value goes into the gap in the sentence.', now: { name: 'Asha' }, out: 'Hello, Asha!' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What is input, what is output?',
+          ask: 'A calculator: you press 6 × 7 and see 42. A lift: you press 4 and it goes up. Name both parts.',
+          work: ['Calculator: the keys go in, 42 comes out.', 'Lift: the button goes in, the ride comes out.'],
+          answer: 'Whatever you give is input, whatever you get is output. It doesn’t have to be text.',
+        },
+        {
+          title: 'The same program, another name',
+          ask: 'Follow the greeting once more, now with Om. Which steps are different?',
+          algo: 'pl-io-streams',
+          input: { name: 'Om' },
+          answer: 'None. The steps are the same, only the value is another one. That is the whole point.',
+        },
+        {
+          title: 'Fixed or read?',
+          ask: 'A ticket program knows the price, 20, and needs the number of people. Which of them should be read?',
+          work: ['The price is the same for everybody today: store it once.', 'The number of people changes with every group: read it.'],
+          answer: 'Only the number of people. Read what you can’t know beforehand.',
+        },
       ],
     },
     {
@@ -139,6 +174,17 @@ const lines: Page = {
         ['keyboard', 'Enter, pressed after each line', 'the **line end**, `\\n`'],
       ],
     },
+    { t: 'viz', algo: 'pl-io-story-clerk', caption: 'The clerk doesn’t count letters. The mark says where to stop.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What arrives when someone fills in the form?', 'One row of keys, in the order they were pressed. Enter is one of them.'],
+        ['How do I know where the first name ends?', 'Not by its length, because that is different each time. By the Enter that follows it.'],
+        ['Is the Enter part of the name?', 'No. It is a sign between two lines. If I keep it, the name is one character too long.'],
+        ['Where does the second look begin?', 'Behind the mark. What I have taken is gone, so the next look finds the next line.'],
+        ['What is this way of reading called?', { any: 'Reading **line by line**. Each read takes everything up to the next `\\n`.', js: 'Reading **line by line**. In JavaScript you often take in everything and cut it at each `\\n`.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-lines', caption: 'Enter is a character too. Some languages hand it to you, others drop it.' },
     { t: 'syntax', id: 'trim', title: 'Clean ends' },
     {
@@ -167,6 +213,29 @@ const lines: Page = {
         { do: 'The first line goes into a.', now: { a: 'Pune' } },
         { do: 'The next line goes into b.', now: { a: 'Pune', b: 'Goa' } },
         { do: 'Print b, a space, then a.', now: { a: 'Pune', b: 'Goa' }, out: 'Goa Pune' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A shopping list',
+          ask: 'The input has three lines: `milk`, `rice`, `tea`. You read twice. What have you got, and what is still waiting?',
+          work: ['The first read takes `milk`.', 'The second takes `rice`.', 'Nobody asked for the third line.'],
+          answer: '`milk` and `rice`. `tea` waits for a third read, and no one complains.',
+        },
+        {
+          title: 'A name with a space',
+          ask: 'The line is `Asha Rao`. You read one line. Do you get `Asha` or the whole name?',
+          work: ['A line ends at Enter.', 'The space in the middle is a character like any other.'],
+          answer: 'The whole name. A space ends a word, not a line.',
+        },
+        {
+          title: 'Only Enter was pressed',
+          ask: 'Someone leaves the line empty and presses Enter. What does your variable hold?',
+          work: ['Everything up to the mark is taken.', 'There was nothing in front of the mark.'],
+          answer: 'An empty text, once the line end is off. That is an answer too, so think about what your program does with it.',
+        },
       ],
     },
     {
@@ -253,6 +322,18 @@ const numbers: Page = {
         ['scale', 'Two weights you can add', 'the **numbers** 12 and 30'],
       ],
     },
+    { t: 'viz', algo: 'pl-io-story-phone', caption: 'Watch the 1 become a 12 when the 2 is heard.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my friend hear?', 'Single sounds: one, two, a pause, three, zero. Not twelve and thirty.'],
+        ['How do they know that “one, two” is one number?', 'There was no pause between them. The pause says: this number is finished.'],
+        ['How do “one, two” become twelve?', 'The 1 moves up to the tens when another digit follows. Ten times the old, plus the new.'],
+        ['When can they add?', 'Only when both numbers are ready. Adding the sounds makes no sense.'],
+        ['Is it the same for a program?', 'Yes. The keyboard sends characters, and a space is the pause. First cut, then convert.'],
+        ['What is that work called?', 'Cutting a text into pieces is **splitting**. Making a number from its digits is **parsing**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-numbers', caption: 'Spaces and line ends stand between the numbers. They are not part of them.' },
     { t: 'syntax', id: 'read-int', title: 'Read one number' },
     { t: 'syntax', id: 'read-two', title: 'Two numbers on one line' },
@@ -283,6 +364,29 @@ const numbers: Page = {
         { do: 'The first piece becomes a number.', now: { a: '12' } },
         { do: 'So does the second.', now: { a: '12', b: '30' } },
         { do: 'Now + adds.', now: { a: '12', b: '30' }, out: '42' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three on one line',
+          ask: 'The line is `5 12 100`. How many characters are there, and how many numbers?',
+          work: ['1 digit, a space, 2 digits, a space, 3 digits: 8 characters.', 'Two spaces cut the line into three pieces.'],
+          answer: '8 characters, 3 numbers.',
+        },
+        {
+          title: 'A number you don’t convert',
+          ask: 'The input is a PIN code, `0420`. Should it become a number?',
+          work: ['As a number it would be 420, and the 0 is gone.', 'Nobody adds PIN codes.'],
+          answer: 'No, leave it as text. Convert only what you calculate with.',
+        },
+        {
+          title: 'It looks like a number',
+          ask: 'Which of these can become a whole number: `42`, `-7`, `4 2`, `12a`?',
+          work: ['`42` and `-7`: yes, a minus in front is allowed.', '`4 2` has a space: these are two numbers.', '`12a` has a letter in it: as a whole it is no number.'],
+          answer: 'The first two. Look at the whole piece, not only at its beginning.',
+        },
       ],
     },
     {
@@ -368,6 +472,17 @@ const printing: Page = {
         ['receipt', 'The neat column on the bill', 'the printed **lines**'],
       ],
     },
+    { t: 'viz', algo: 'pl-io-story-bill', caption: 'Add a price with four digits, and every line gets wider.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why can’t I add these numbers up quickly?', 'The 7 stands above the 3 of 365. But it is a 7 of the ones, and the 3 is a 3 of the hundreds.'],
+        ['What should stand under what?', 'Ones under ones. So the last digits have to be in one column.'],
+        ['How far does each number move, then?', 'As far as it is shorter than the longest. 7 has one digit, 365 has three: two empty squares.'],
+        ['Must I count that for each line?', 'No. If I say “every line is three squares wide”, the empty squares follow by themselves.'],
+        ['What is that called?', 'Printing with a fixed **width**. The computer fills up with spaces, on the left for numbers.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-width', caption: 'Tables, bills and scoreboards line up because every value gets the same width.' },
     { t: 'syntax', id: 'width', title: 'Give it a width' },
     {
@@ -395,6 +510,29 @@ const printing: Page = {
         { do: '42 has two digits. The field has four places.' },
         { do: 'Two are left over, so two spaces go in front.' },
         { do: 'The brackets show where the field begins and ends.', out: '[  42]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many spaces?',
+          ask: 'You print 8, 64 and 1200 with a width of 6. How many spaces stand in front of each?',
+          work: ['8 has 1 digit: 6 − 1 is 5.', '64 has 2: 4 spaces.', '1200 has 4: 2 spaces.'],
+          answer: '5, 4 and 2. Each line is 6 places long.',
+        },
+        {
+          title: 'Names and marks',
+          ask: 'A list has `Om` and `Ravindra`, each with marks. Which width for the names, and on which side do they stand?',
+          work: ['The longest name has 8 letters.', 'Names are read from the front, so they start at the left.', 'The spaces come behind them, and then the marks.'],
+          answer: 'At least 8, at the left. Behind `Om` come six spaces, so the marks begin in the same column.',
+        },
+        {
+          title: 'Too long for its place',
+          ask: 'What happens when 12345 is printed with a width of 3?',
+          work: ['It needs five places.', 'Cutting it would print a wrong number.'],
+          answer: 'All five digits appear, and the column is crooked in that line. A width is the least room, not the most.',
+        },
       ],
     },
     {
@@ -486,6 +624,17 @@ const fast: Page = {
         ['Operating system', 'The program that runs all the others, such as Linux or Windows.'],
       ],
     },
+    { t: 'viz', algo: 'pl-io-story-bricks', caption: 'Give the cart room for 1 brick, with 5 bricks. Now it helps nobody.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What costs time here?', 'Not the bricks. Lifting ten or one on to the cart hardly matters. The way across does.'],
+        ['How often do I walk?', 'Once for every load. With one brick at a time, as often as there are bricks.'],
+        ['How can I walk less and carry the same?', 'Wait on this side until the cart is full. Then one walk moves many.'],
+        ['What do I have to remember at the end?', 'The last load. It may be half empty, and it still has to go, or those bricks never arrive.'],
+        ['What are the bricks and the road in a program?', 'The bricks are pieces of text, the road is the way to the operating system. The cart is a **buffer**, and the last trip is the **flush**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-io-buffer', caption: 'The trip is what costs time, not the text. So send one full box.' },
     { t: 'syntax', id: 'fast', title: 'The fast way' },
     {
@@ -514,6 +663,29 @@ const fast: Page = {
         { do: 'The input is taken in as one piece, and cut at the space.', now: { a: '5', b: '7' } },
         { do: 'Work as always: 5 × 7 is 35.', now: { a: '5', b: '7' } },
         { do: 'The answer goes into the buffer, and the buffer goes out.', now: { a: '5', b: '7' }, out: '35' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Post for one street',
+          ask: 'A postman has 60 letters for one street, two hours away. He takes one letter at a time. How long does he travel?',
+          work: ['Each letter: two hours there and two back.', '60 × 4 is 240 hours.', 'With one bag it would be 4 hours.'],
+          answer: '240 hours or 4. Putting a letter into the box took seconds either way.',
+        },
+        {
+          title: 'How many trips?',
+          ask: 'A program prints 1000 lines of 40 bytes. The buffer holds 8000 bytes. How many trips are that?',
+          work: ['1000 × 40 is 40000 bytes.', '8000 fits into 40000 five times.'],
+          answer: '5 trips and not 1000.',
+        },
+        {
+          title: 'When waiting is wrong',
+          ask: 'A program prints “Are you sure?” and waits for an answer. Should that text stay in the buffer?',
+          work: ['The buffer is not full, so nothing would be sent.', 'The person sees nothing, and the program waits for them.'],
+          answer: 'No. Before a program waits for a person, everything must be on the screen: flush first.',
+        },
       ],
     },
     {

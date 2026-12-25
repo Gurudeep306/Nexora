@@ -27,6 +27,17 @@ const chars: Page = {
         ['Code', 'The number a character is kept as. A is 65.'],
       ],
     },
+    { t: 'viz', algo: 'pl-text-story-caesar', caption: 'Write your own word, and choose how far each letter moves. Try ZOO.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find the letter three after H?', 'I say the alphabet: I, J, K. I am counting, although these are letters.'],
+        ['Why does that work?', 'Because the letters have a fixed order. Each has a place: A is the first, H the eighth.'],
+        ['A place is a number. Can I calculate with it?', 'Yes. Eighth plus three is the eleventh, and the eleventh is K. No list of pairs is needed.'],
+        ['How would a machine do it?', 'It keeps only numbers anyway. So everyone agreed on one number for every letter, digit and sign, in order.'],
+        ['What is that number called?', 'The **code** of a character. A is 65, B is 66. A letter in memory **is** its code.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-text-codes', caption: 'Type your own word, in English letters and digits. The next page has all the others.' },
     { t: 'syntax', id: 'code', title: 'The number behind a letter' },
     {
@@ -55,6 +66,30 @@ const chars: Page = {
         { do: 'The code of A is 65.' },
         { do: 'Two places further: 65 + 2 is 67.' },
         { do: '67 is the code of C. Turn it back and print it.', out: 'C' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How far apart?',
+          ask: 'How many letters is it from C to J?',
+          work: ['C is 67 and J is 74.', '74 − 67 is 7.'],
+          answer: '7. Taking one code from another gives the distance.',
+        },
+        {
+          title: 'From small to capital',
+          ask: 'a is 97 and A is 65. Which number turns a small letter into its capital? Try it on h, 104.',
+          work: ['97 − 65 is 32. The two alphabets lie 32 apart.', '104 − 32 is 72.', '72 is H.'],
+          answer: 'Take away 32. It works for all 26, because both alphabets are in the same order.',
+        },
+        {
+          title: 'Letters that are digits',
+          ask: 'Look at the codes of the text `10`. Is the number 10 among them?',
+          algo: 'pl-text-codes',
+          input: { word: '10' },
+          answer: 'No: 49 and 48. The text has two characters, and neither of them is the number ten.',
+        },
       ],
     },
     {
@@ -149,6 +184,18 @@ const unicode: Page = {
         ['UTF-8', 'The usual way to write those numbers as bytes.'],
       ],
     },
+    { t: 'viz', algo: 'pl-text-story-sms', caption: 'Put 70, then 71. One more Hindi letter, and it no longer fits.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Is a Hindi letter longer than an English one?', 'Not on the page. But the phone has to say **which** letter it is, and that takes room.'],
+        ['How many different signs can 7 squares tell apart?', 'Each square is yes or no, so 7 of them give 128 cases. Enough for English letters, digits and signs.'],
+        ['And for all the scripts of the world?', 'Those are well over a hundred thousand signs. No short row of squares can name them all.'],
+        ['Should every letter take the long row, then?', 'That would be fair, and wasteful: an English text would become four times as long, for nothing.'],
+        ['Is there a way between?', 'Yes: a short row for the common ones, and a longer one for the rest. The first piece says how many follow.'],
+        ['What are these two ideas called?', '**Unicode** gives every character its number. **UTF-8** writes that number in one to four bytes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-text-utf8', caption: 'UTF-8 uses one byte for English letters and up to four for the rest.' },
     { t: 'syntax', id: 'length', title: 'Ask for the length' },
     { t: 'syntax', id: 'bytes', title: 'Count the bytes' },
@@ -172,6 +219,29 @@ const unicode: Page = {
         { do: 'Take the word apart: न, म, स, the sign that joins, त, and the sign for e. That is six.' },
         { do: 'In UTF-8 each of the six takes three bytes. 6 × 3 is 18.' },
         { do: { any: 'This language counts bytes, so it says 18.', python: 'Python counts the numbers and not the bytes, so it says 6.', java: 'Each of the six fits into one unit of two bytes, so it says 6.', js: 'Each of the six fits into one unit of two bytes, so it says 6.' }, out: { any: '18', python: '6', java: '6', js: '6' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many bytes?',
+          ask: 'In UTF-8, an English letter takes 1 byte, é takes 2, न takes 3 and 😀 takes 4. How many has `Café`?',
+          work: ['C, a and f: 3 bytes.', 'é: 2 bytes.'],
+          answer: '5 bytes for 4 characters.',
+        },
+        {
+          title: 'A name field with 10 bytes',
+          ask: 'A form keeps names in 10 bytes. Asha fits. Does आशा fit? It has 3 characters.',
+          work: ['Each of the three takes 3 bytes.', '3 × 3 is 9.', 'One more letter, and it would be 12.'],
+          answer: 'Just about: 9 of 10. A field counted in bytes is unfair to most languages of the world.',
+        },
+        {
+          title: 'Cut in the middle',
+          ask: 'A program keeps the first 4 bytes of नम, which has 6. What is left?',
+          work: ['न takes bytes 1 to 3. It is complete.', 'Byte 4 is only the first third of म.'],
+          answer: 'One letter and a broken piece, usually shown as �. Cut between characters, never inside one.',
+        },
       ],
     },
     {
@@ -261,6 +331,17 @@ const literals: Page = {
         ['Escape', 'A backslash with the character after it. The two are kept as one character.'],
       ],
     },
+    { t: 'viz', algo: 'pl-text-story-dictation', caption: 'Put 0, and your friend writes down the word itself.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does my friend not know what I mean?', 'Because “quote” sounds the same, whether I mean the word or the sign.'],
+        ['Has the computer the same problem?', 'Yes. For it, a quote means “the text ends here”. It can’t see that I meant one inside the text.'],
+        ['Could I use another sign at the ends?', 'Then that one could not be in the text. The trouble only moves.'],
+        ['What did the knock do?', 'It meant nothing itself. It only said: take the next thing in the other way.'],
+        ['What can be the knock on a keyboard?', 'A sign that is rare in ordinary texts. The **backslash** `\\` was chosen. With the next character it is an **escape**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-text-escape', caption: 'A backslash and the character after it are kept as one.' },
     { t: 'syntax', id: 'escape', title: 'A path in a text' },
     {
@@ -283,6 +364,29 @@ const literals: Page = {
         { do: 'Four characters are typed between the quotes: a, `\\`, t, b.' },
         { do: '`\\` and t belong together. They are one character, a tab.' },
         { do: 'So a, the tab and b are kept.', out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A path on Windows',
+          ask: 'You write `"C:\\new"` for a folder. What is printed?',
+          work: ['`\\n` belongs together: it is a new line.', 'So `C:` is printed, then a new line, then `ew`.', 'For a real backslash, write two: `"C:\\\\new"`.'],
+          answer: 'Two lines, and no folder. The knock was heard, although you didn’t mean one.',
+        },
+        {
+          title: 'Count what is kept',
+          ask: 'How many characters are kept for `"\\"Hi\\""`?',
+          work: ['The outer quotes only mark the ends.', '`\\"` is one character. H and i are two more. Then `\\"` again.'],
+          answer: '4: a quote, H, i, a quote. Eight signs were typed.',
+        },
+        {
+          title: 'Quotes with nothing between them',
+          ask: 'How long is the text `""`?',
+          work: ['The first quote opens the text.', 'The second closes it at once.'],
+          answer: '0. It is a real text, called the empty text. It is only very short.',
+        },
       ],
     },
     {
@@ -370,6 +474,17 @@ const joining: Page = {
         ['link', 'Gluing two strips of paper', '**joining** two texts'],
       ],
     },
+    { t: 'viz', algo: 'pl-text-story-forms', caption: 'Six gaps are filled. The words between them are never written again.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same in all 300 sentences?', 'The words “scored” and “of 100”, the spaces and the full stop. Only two things change.'],
+        ['Then what do I have to write each time?', 'Those two. The rest can be there already, printed once.'],
+        ['How do I show where they belong?', 'With a gap in the sentence. I see the whole line, and where the name will stand.'],
+        ['The marks are a number. Can a number stand in a text?', 'Not as it is. 92 is an amount; on paper I need the two characters 9 and 2. It has to become text first.'],
+        ['What is this called?', 'Putting texts side by side is **joining**. A sentence with gaps that are filled is **formatting**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-text-join', caption: 'A number has to become text before it can be joined to one.' },
     { t: 'syntax', id: 'template', title: 'A text with gaps' },
     {
@@ -392,6 +507,29 @@ const joining: Page = {
         { do: 'a holds a text: the character 1.', now: { a: '1' } },
         { do: 'b holds a text too.', now: { a: '1', b: '2' } },
         { do: 'Two texts are put side by side. Nobody adds them up.', now: { a: '1', b: '2' }, out: '12' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A file name',
+          ask: 'You want `photo_7.jpg` from the word `photo`, the number 7 and the ending `jpg`. Which pieces do you join?',
+          work: ['`photo`, then your own `_`.', 'Then 7 as text, then your own `.`, then `jpg`.'],
+          answer: 'Five pieces. The `_` and the `.` are easily forgotten, because they are nobody’s value.',
+        },
+        {
+          title: '5 and 5',
+          ask: 'What do you get for the numbers 5 and 5, and for the texts `"5"` and `"5"`, when you put them together?',
+          work: ['Numbers are added: 10.', 'Texts are put side by side: 55.'],
+          answer: '10 and `55`. What you keep decides what “together” means.',
+        },
+        {
+          title: 'Joining nothing',
+          ask: 'What is `Asha` joined with an empty text?',
+          work: ['Everything of the first text is taken.', 'Then nothing is added behind it.'],
+          answer: '`Asha`. The empty text is for joining what 0 is for adding.',
+        },
       ],
     },
     {
@@ -477,6 +615,18 @@ const changing: Page = {
         ['search', 'Reading two cards letter by letter', '**comparing** two texts'],
       ],
     },
+    { t: 'viz', algo: 'pl-text-story-card', caption: 'The first card still exists. That is why the new one has to be sent.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is wrong on the card?', 'One letter. The other four are fine.'],
+        ['Why not change just that one?', { any: 'Others may hold the same card. If mine changed, theirs would too, and nobody told them.', c: 'The card is printed. In a program, a text in quotes is printed too: it is part of the program itself.', cpp: 'The card is printed. In a program, a text in quotes is printed too: it is part of the program itself.', rust: 'The card is printed. In a program, a text in quotes is printed too: it is part of the program itself.' }],
+        ['What can I do instead?', { any: 'Make a second one: the part before, the right letter, the part after.', c: 'Take a copy that is mine alone. There I may change what I like.', cpp: 'Take a copy that is mine alone. There I may change what I like.', rust: 'Take a copy that is mine alone. There I may change what I like.' }],
+        ['How do I know whether two cards say the same?', 'I read them letter by letter. At the first difference I know: they are not the same.'],
+        ['And which of two names comes first in a list?', 'The same walk. The first letter that differs decides, by its code.'],
+        ['What is the word for a text that can’t change?', { any: '**Immutable**. You work with new texts, and compare them by their letters.', c: '**Immutable**, or read-only. A text in quotes is; your own copy is not.', cpp: '**Immutable**, or read-only. A text in quotes is; your own copy is not.', rust: '**Immutable**, or read-only. A text in quotes is; your own `String` can change.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-text-change', caption: 'In Java, Python, JavaScript and Go a text never changes. In C, C++ and Rust your own can.' },
     { t: 'syntax', id: 'equal', title: 'Are they the same?' },
     {
@@ -504,6 +654,29 @@ const changing: Page = {
         { do: 'Look at the first letters only: Z and a.' },
         { do: 'Their codes are 90 and 97.' },
         { do: '90 is smaller, so `Zebra` comes first. The other letters don’t matter any more.', out: { any: 'true', python: 'True', c: '1' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Where the difference is',
+          ask: 'Which comes first, `car` or `cat`? And how many letters did you have to look at?',
+          work: ['c and c: the same. a and a: the same.', 'r and t: r has the smaller code.'],
+          answer: '`car`, after three letters. Equal beginnings decide nothing.',
+        },
+        {
+          title: 'One word inside the other',
+          ask: 'Which comes first, `sun` or `sunday`?',
+          work: ['s, u and n are the same.', 'Now `sun` is over, and `sunday` still has letters.'],
+          answer: '`sun`. Whoever ends first comes first, as in a dictionary.',
+        },
+        {
+          title: '10 before 9?',
+          ask: 'Two texts, `"10"` and `"9"`. Which comes first?',
+          work: ['Compare the first characters: 1 and 9.', '1 has the smaller code, and the rest is never looked at.'],
+          answer: '`"10"`. As texts they are sorted by characters, not by size. Turn them into numbers first.',
+        },
       ],
     },
     {
