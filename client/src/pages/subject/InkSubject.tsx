@@ -114,7 +114,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     return { mastered, total: nodes.length, next }
   }, [nodes])
 
-  const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search, offered) }, { replace: true })
+  const go = (t: SubjectTab) => navigate({ search: tabSearch(t, location.search) }, { replace: true })
   // One Lessons tab (the old "skills" words still open it).
   useVoiceAction({ id: 'subject.lessons', title: 'Open the lessons', group: 'Subject', say: { en: ['open the lessons', 'show the lessons', 'open the skills', 'show the skills'], hi: ['लेसन खोलो', 'स्किल्स खोलो'] }, risk: 'safe', run: () => go(offered.lessons ? 'lessons' : 'skills') })
 
@@ -168,7 +168,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     )
   }
 
-  const tabs = tabsFor(offered).map((t) => ({ label: TAB_LABEL[t], to: tabSearch(t, location.search, offered) || location.pathname, current: t === tab }))
+  const tabs = tabsFor(offered).map((t) => ({ label: TAB_LABEL[t], to: tabSearch(t, location.search), current: t === tab }))
   const description = nexus.subject?.description ?? ''
   const firstLine = description.split(/(?<=\.)\s/)[0] ?? ''
   const hasPyq = !!cluster?.gate?.pyq
