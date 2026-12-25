@@ -717,7 +717,7 @@ const rules: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing only the destructor.', 'The copy still compiles, and the block is deleted twice.', 'Write all five, or use a vector.'],
+        ['Forgetting the old block in an assignment written by hand.', 'All looks right, but each assignment leaks one block.', 'Copy the new one first, then delete the old one.'],
         ['Forgetting `a = a` in an assignment written by hand.', 'The block is deleted before it is copied.', 'Copy first, then swap.'],
       ],
       points: [
@@ -730,7 +730,7 @@ const rules: Page = {
       t: 'make',
       id: 'deep',
       title: 'A copy of its own',
-      task: '`Box` keeps its int behind a pointer. Write its **copy constructor and destructor**, so that the copy has its own int. The input is a value for a, then a new one for b.',
+      task: '`Box` keeps its int behind a pointer. Write its **copy constructor and destructor**, so that the copy has its own int. The input is a value for a, then a new one for b. The assignment counts as written: `= delete` forbids it.',
       tests: [
         { input: '5 9\n', output: 'b starts with 5\n5 9\n' },
         { input: '-1 0\n', output: 'b starts with -1\n-1 0\n' },

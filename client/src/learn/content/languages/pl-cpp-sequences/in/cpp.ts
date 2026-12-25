@@ -278,18 +278,18 @@ int main() {
     std::cout << v[0] << "\n";
 }
 `,
-      line: 6,
+      line: [6, 5],
       kind: 'compile',
       shows: 'main.cpp:6:7: error: ‘class std::vector<int>’ has no member named ‘push_front’; did you mean ‘push_back’?',
       match: 'has no member named ‘push_front’',
-      why: 'It is left out on purpose, because it would shift every item. `insert` works, slowly. A deque has push_front.',
+      why: 'It is left out on purpose, because it would shift every item. A deque has it: there, nobody moves.',
       fix: prog`
+#include <deque>
 #include <iostream>
-#include <vector>
 
 int main() {
-    std::vector<int> v = {10, 20};
-    v.insert(v.begin(), 5);
+    std::deque<int> v = {10, 20};
+    v.push_front(5);
     std::cout << v[0] << "\n";
 }
 `,

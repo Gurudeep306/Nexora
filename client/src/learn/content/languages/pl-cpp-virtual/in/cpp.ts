@@ -26,9 +26,8 @@ for (const auto& s : shapes) {    // @start,next
 `,
     'pl-cpp-vir-table': prog`
 struct Shape {
-  virtual double area() const = 0;
-  virtual std::string name() const
-  { return "shape"; }
+  virtual double area() const
+  { return 0; }
 };                               // @tables
 struct Circle : Shape {
   double r;                      // @make
@@ -389,7 +388,7 @@ int main() {
   },
   arrange: {
     family: {
-      before: '#include <iostream>\n#include <memory>\n#include <vector>\n\nstruct Shape {\n    virtual ~Shape() = default;\n    virtual const char* name() const = 0;\n};\nstruct Square : Shape {\n    const char* name() const override { return "square"; }\n};\nstruct Circle : Shape {\n    const char* name() const override { return "circle"; }\n};\n\nint main() {',
+      before: '#include <iostream>\n#include <memory>\n#include <vector>\n\nstruct Shape {\n    virtual ~Shape() = default;\n    virtual const char* name() const { return "shape"; }\n};\nstruct Square : Shape {\n    const char* name() const override { return "square"; }\n};\nstruct Circle : Shape {\n    const char* name() const override { return "circle"; }\n};\n\nint main() {',
       lines: ['    std::vector<std::unique_ptr<{{Shape|Square}}>> all;', '    all.push_back(std::make_unique<{{Square|Shape}}>());', '    all.push_back(std::make_unique<Circle>());', '    for (const auto& s : all) {', '        std::cout << s{{->|.}}name() << "\\n";', '    }'],
       after: '}',
       out: 'square\ncircle\n',
@@ -409,6 +408,10 @@ int main() {
     steps: {
       starter: '#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\n\nstruct Step {\n    virtual ~Step() = default;\n    virtual int run(int x) const { return x; }\n};\n\n// write Add and Mul here\n\nint main() {\n    int x, n;\n    std::string what;\n    std::cin >> x;\n    std::vector<std::unique_ptr<Step>> steps;\n    while (std::cin >> what >> n) {\n        // make the step\n    }\n    // send x through all steps\n    std::cout << x << "\\n";\n}\n',
       idiom: 'For small steps like these, a `std::vector<std::function<int(int)>>` with lambdas is shorter.',
+    },
+    'hand-table': {
+      starter: '#include <iostream>\n#include <string>\n\nstruct Table {\n    int (*area)(int);\n    int (*around)(int);\n};\n\nstruct Shape {\n    const Table* vptr;\n    int size;\n};\n\nint square_area(int a) { return a * a; }\nint square_around(int a) { return 4 * a; }\nint circle_area(int r) { return 3 * r * r; }\nint circle_around(int r) { return 6 * r; }\n\n// write the two tables here\n\nint main() {\n    std::string kind;\n    int size;\n    while (std::cin >> kind >> size) {\n        Shape s = {nullptr, size};\n        // give s the table of its kind\n        // then call both functions through s.vptr\n        std::cout << s.size << "\\n";\n    }\n}\n',
+      idiom: 'Write `virtual`, and the compiler makes the tables and sets the pointers. It never forgets one.',
     },
     fence: {
       starter: '#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\n\nstruct Bed {\n    virtual ~Bed() = default;\n    virtual int length() const = 0;\n};\n\n// write the two beds here\n\nint main() {\n    std::vector<std::unique_ptr<Bed>> beds;\n    for (std::string kind; std::cin >> kind; ) {\n        // read the sizes and make the bed\n    }\n    int total = 0;\n    std::cout << total << "\\n";\n}\n',

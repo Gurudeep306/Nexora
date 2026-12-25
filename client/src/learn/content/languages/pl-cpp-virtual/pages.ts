@@ -108,6 +108,10 @@ const dispatch: Page = {
         'The kinds are few and fixed. `std::variant` keeps them by value, without pointers.',
       ],
     },
+    {
+      t: 'md',
+      md: '`std::unique_ptr<Shape>` is a pointer that **owns** its object and deletes it by itself. `std::make_unique<Circle>()` makes both. A `std::vector<Shape>` would slice the shapes, so a list holds such pointers. The next topic explains them: [smart pointers](/learn/languages/pl-cpp-raii).',
+    },
     { t: 'breakit', id: 'by-value', title: 'A list of shapes', say: 'It should print square circle.' },
     {
       t: 'recap',
@@ -138,7 +142,23 @@ const dispatch: Page = {
         { id: 'always-woof', out: ['meow\nwoof\nmeow\n', 'woof\nwoof\n', 'woof\n'], say: 'Unknown animals bark. For anything that is not a cat or a dog, make a plain Animal.' },
       ],
     },
-    { t: 'check', ids: ['vir-di-who', 'vir-di-need', 'vir-di-word'] },
+    {
+      t: 'make',
+      id: 'steps',
+      title: 'A chain of steps',
+      task: 'Read a start number, then steps such as `add 5` or `mul 2`. Derive `Add` and `Mul` from `Step`, and send the number through all of them, in order.',
+      tests: [
+        { input: '3 add 5 mul 2\n', output: '16\n' },
+        { input: '3 mul 2 add 5\n', output: '11\n' },
+        { input: '7\n', output: '7\n' },
+      ],
+      hints: ['Each step keeps its own number, given to its constructor.', '`int run(int x) const override { return x + n; }`', 'Collect them in the vector of `std::unique_ptr<Step>`, then call `x = s->run(x)` for each.'],
+      slips: [
+        { id: 'backwards', out: ['11\n', '16\n', '7\n'], say: 'The steps ran from last to first. Try both orders on paper: 3 add 5 mul 2 is 16.' },
+        { id: 'unchanged', out: ['3\n', '3\n', '7\n'], say: 'The number comes out as it went in: only the run of the base class was called.' },
+      ],
+    },
+    { t: 'check', ids: ['vir-di-who', 'vir-di-need', 'vir-di-word', 'inh-sl-down'] },
   ],
 }
 
@@ -264,18 +284,18 @@ const table: Page = {
     },
     {
       t: 'make',
-      id: 'steps',
-      title: 'A chain of steps',
-      task: 'Read a start number, then steps such as `add 5` or `mul 2`. Derive `Add` and `Mul` from `Step`, and send the number through all of them, in order.',
+      id: 'hand-table',
+      title: 'Build the table yourself',
+      task: 'Read shapes: `square 3` or `circle 1`. Make **one table for each kind**, and give every shape the address of its table. Print its area and the way around it, both called **through the table**. For circles, pi is 3 here.',
       tests: [
-        { input: '3 add 5 mul 2\n', output: '16\n' },
-        { input: '3 mul 2 add 5\n', output: '11\n' },
-        { input: '7\n', output: '7\n' },
+        { input: 'square 3\ncircle 1\n', output: '9 12\n3 6\n' },
+        { input: 'circle 2\n', output: '12 12\n' },
+        { input: 'square 5\nsquare 1\n', output: '25 20\n1 4\n' },
       ],
-      hints: ['Each step keeps its own number, given to its constructor.', '`int run(int x) const override { return x + n; }`', 'Collect them in the vector of `std::unique_ptr<Step>`, then call `x = s->run(x)` for each.'],
+      hints: ['A table is an object: `const Table square_table = {square_area, square_around};`', 'Only the place where the shape is made looks at the kind: `s.vptr = &circle_table;`', 'The call reads the table: `s.vptr->area(s.size)`.'],
       slips: [
-        { id: 'backwards', out: ['11\n', '16\n', '7\n'], say: 'The steps ran from last to first. Try both orders on paper: 3 add 5 mul 2 is 16.' },
-        { id: 'unchanged', out: ['3\n', '3\n', '7\n'], say: 'The number comes out as it went in: only the run of the base class was called.' },
+        { id: 'one-table', out: ['9 12\n1 4\n', '4 8\n', '25 20\n1 4\n'], say: 'The circles answer like squares. Whose table does their vptr lead to?' },
+        { id: 'slots-swapped', out: ['12 9\n6 3\n', '12 12\n', '20 25\n4 1\n'], say: 'Area and way around changed places. The first entry of a table is area, in every table.' },
       ],
     },
     { t: 'check', ids: ['vir-ta-count', 'vir-ta-price', 'vir-ta-slot'] },
@@ -411,7 +431,7 @@ const abstract: Page = {
       t: 'recap',
       mistakes: [
         ['Trying to make one: `Shape s;`.', 'It does not compile, and the message names the open promise.', 'Make a Square, and look at it as a Shape&.'],
-        ['Leaving out `override`.', 'One wrong letter makes a new function, and the promise stays open.', 'Write it every time.'],
+        ['Calling a promised function in the constructor of the base.', 'There is no derived part yet that could answer: undefined behaviour.', 'Call it when the object is complete.'],
       ],
       points: [
         '`= 0` means: every class must bring its own.',
@@ -554,7 +574,7 @@ const destructor: Page = {
       good: [
         ['Every class with virtual functions', 'The C++ Core Guidelines ask for it in C.35.'],
         ['Lists of mixed objects', 'A `std::vector<std::unique_ptr<Shape>>` deletes each one through Shape.'],
-        ['Compilers know it too', '`g++ -Wall` warns about a `delete` that could go wrong like this.'],
+        ['Compilers know it too', '`g++ -Wall` warns if the class has a virtual function already. With none, as below, it says nothing.'],
       ],
       avoid: [
         'The class is not made to be derived from, like a point. A virtual destructor would only make it larger.',

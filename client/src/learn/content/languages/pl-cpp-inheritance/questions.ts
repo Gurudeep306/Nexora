@@ -70,13 +70,11 @@ export const questions: Question[] = [
     explain: 'All items of a vector have one type and one size. Families go into a `std::vector<std::unique_ptr<Animal>>`.',
   },
   {
-    id: 'inh-sl-down', topic: T, page: 'slicing', kind: 'mcq', difficulty: 'hard',
-    title: 'Is there a Dog behind it?',
-    prompt: '`Animal& a` may refer to a Dog. How do you find out safely, when Animal has a virtual function?',
-    options: ['`(Dog&)a`', '`dynamic_cast<Dog*>(&a)`, which gives nullptr if it is no Dog', '`a.tricks`'],
-    miss: ['It believes you, even when it is a Cat.', '', 'The compiler sees an Animal, and an Animal has no tricks.'],
-    answer: 1,
-    explain: 'The first one asks nothing and simply believes you. If you need this often, a virtual function is the better way.',
+    id: 'inh-sl-twice', topic: T, page: 'slicing', kind: 'text', difficulty: 'medium',
+    title: 'One copy, one reference',
+    prompt: 'A Dog has an age, and it comes from Animal. What does this print?\n\n```cpp\nDog d;\nd.age = 1;\nAnimal a = d;\nAnimal& r = d;\nd.age = 5;\nstd::cout << a.age << " " << r.age;\n```',
+    accept: ['1 5'],
+    explain: 'a is an Animal of its own, made when the dog was 1. r is the dog itself, so it sees the 5.',
   },
   {
     id: 'inh-ha-which', topic: T, page: 'has-a', kind: 'match', difficulty: 'easy',

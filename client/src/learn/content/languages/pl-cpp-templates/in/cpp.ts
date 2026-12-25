@@ -94,8 +94,6 @@ std::cout << x;               // @after
       '\n',
       ['static_assert(n == 25);', 'if this is false, there is no program'],
       '\n\n',
-      ['template <>', 'a version for one single type'],
-      '\nstd::string name<int>() { return "int"; }\n\n',
       ['if constexpr (sizeof(T) == 1)', 'only the branch that fits is compiled'],
       ' { }',
     ],
@@ -153,6 +151,23 @@ int main() {
 }
 `,
       out: 'whole whole fraction \n',
+    },
+    'early-late': {
+      code: prog`
+#include <array>
+#include <iostream>
+
+constexpr int seats(int rows) { return rows * 4; }
+
+int main() {
+    std::array<int, seats(3)> bus{};
+    static_assert(seats(3) == 12);
+    int rows = 5;
+    rows++;
+    std::cout << bus.size() << " " << seats(rows) << "\n";
+}
+`,
+      out: '12 24\n',
     },
     special: {
       code: prog`
@@ -340,8 +355,8 @@ int main() {
       idiom: 'Few types: plain overloads. A whole family of types: a concept. A small difference inside: `if constexpr`.',
     },
     prime: {
-      starter: '#include <iostream>\n#include <string>\n\nconstexpr bool prime(int n) {\n    // your code here\n    return n > 1000;\n}\n\nint main() {\n    std::string gap;\n    for (int n; std::cin >> n; ) {\n        std::cout << gap << (prime(n) ? "yes" : "no");\n        gap = " ";\n    }\n    std::cout << "\\n";\n}\n',
-      idiom: 'Put `static_assert(prime(7) && !prime(9));` below it: a test on every build, for free.',
+      starter: '#include <iostream>\n#include <string>\n\nconstexpr bool prime(int n) {\n    // your code here\n    return n > 1000;\n}\nstatic_assert(prime(1009));   // run by the compiler\n\nint main() {\n    std::string gap;\n    for (int n; std::cin >> n; ) {\n        std::cout << gap << (prime(n) ? "yes" : "no");\n        gap = " ";\n    }\n    std::cout << "\\n";\n}\n',
+      idiom: 'Add the edges to the test: `static_assert(prime(7) && !prime(9) && !prime(1));`. It runs on every build, for free.',
     },
   },
 }

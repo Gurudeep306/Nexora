@@ -541,10 +541,10 @@ const index: Page = {
           answer: '34.',
         },
         {
-          title: 'Why the &?',
-          ask: '`int& operator()(int r, int c)` returns a reference. What goes wrong with `g(1, 2) = 5;` if the & is missing?',
-          work: ['Without &, the function returns a copy of the number.', 'A copy that nobody keeps can’t be assigned to.', 'With &, it is the cell itself.'],
-          answer: 'It does not compile.',
+          title: 'Back from the number',
+          ask: 'A chess board has 8 columns and lies in one long vector. Which row and column is place 19?',
+          work: ['How many whole rows fit into 19? 19 / 8 = 2.', 'What is left over? 19 % 8 = 3.', 'Check it: 2 × 8 + 3 = 19.'],
+          answer: 'Row 2, column 3.',
         },
         {
           title: 'The last cell',

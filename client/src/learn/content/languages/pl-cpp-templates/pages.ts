@@ -143,7 +143,7 @@ const functions: Page = {
     { t: 'check', ids: ['tem-fu-when', 'tem-fu-count', 'tem-fu-deduce'] },
     {
       t: 'deeper',
-      title: 'Why templates live in headers',
+      title: 'Templates in headers, and one type that is special',
       blocks: [
         {
           t: 'md',
@@ -155,6 +155,19 @@ Many types mean many functions, and so a larger program and longer compile times
 
 Read more: Meyers, *Effective Modern C++*, Item 1, and *Effective C++*, Item 44. [eel.is/c++draft/temp](https://eel.is/c++draft/temp).`,
         },
+        { t: 'md', md: 'One type may need a text of its own. `template <>` and then `name<int>()` is a version for int alone. It is called a **specialisation**, and it goes before the general one.' },
+          {
+            t: 'lab',
+            id: 'special',
+            title: 'One type is special',
+            ask: {
+              q: 'name<int> has a version of its own. What is printed for int, then for long?',
+              options: ['int int', 'int something', 'something something'],
+              miss: ['long is another type, even where it has the same size.', '', 'For int, the special version goes first.'],
+              answer: 1,
+              why: 'A specialisation fits exactly one type. All others use the general text.',
+            },
+          },
       ],
     },
   ],
@@ -235,10 +248,10 @@ const classes: Page = {
       t: 'tries',
       items: [
         {
-          title: 'Which lines work?',
-          ask: '`Block<int, 3> a; Block<int, 3> b; Block<int, 4> c;` Which work: `a = b;`, `a = c;`?',
-          work: ['a and b have the same type, so this is a plain copy.', 'c has another number, so it is another class.', 'There is no rule for copying one into the other.'],
-          answer: 'Only `a = b;`.',
+          title: 'A week of temperatures',
+          ask: 'One temperature for each day of a week, each a double. What do you write in `Block<…>`, and how many bytes is it?',
+          work: ['The type of one value comes first: double.', 'Then how many: 7.', 'A double has 8 bytes here: 7 × 8.'],
+          answer: '`Block<double, 7>`, with 56 bytes.',
         },
         {
           title: 'Read the type',
@@ -521,26 +534,26 @@ const early: Page = {
     },
     {
       t: 'lab',
-      id: 'special',
-      title: 'One type is special',
+      id: 'early-late',
+      title: 'Early and late',
       ask: {
-        q: 'name<int> has a version of its own. What is printed for int, then for long?',
-        options: ['int int', 'int something', 'something something'],
-        miss: ['long is another type, even where it has the same size.', '', 'For int, the special version goes first.'],
-        answer: 1,
-        why: 'A specialisation fits exactly one type. All others use the general text.',
+        q: 'seats gives 4 places for each row. It is used for a size, and for a number that changes. What is printed?',
+        options: ['12 24', '3 24', 'It does not compile'],
+        miss: ['', '3 is the number of rows. The size of bus is what seats makes of it.', 'The size is known in time: the compiler runs seats(3) itself.'],
+        answer: 0,
+        why: 'seats(3) runs while compiling, or it could not be a size. seats(rows) runs later, like any function.',
       },
     },
     {
       t: 'worked',
       title: 'The same program, step by step',
-      goal: 'One pattern for all types, and one just for int.',
-      lab: 'special',
+      goal: 'One function, used by the compiler and by the running program.',
+      lab: 'early-late',
       rows: [
-        { do: 'The general pattern says "something" for every type.' },
-        { do: 'Then there is a version written for int alone.' },
-        { do: '`name<int>()`: the version for int fits exactly, so it is taken.' },
-        { do: '`name<long>()`: long is not int. The general one is taken.', out: 'int something' },
+        { do: 'While compiling: the size of bus is `seats(3)`. The compiler runs the function and writes 12 there.' },
+        { do: 'Still while compiling: `static_assert` checks that it is 12. It is, so there is a program.' },
+        { do: 'Now the program runs. rows starts at 5 and goes up by one.', now: { rows: '6' } },
+        { do: '`seats(rows)` is an ordinary call: 6 × 4 = 24.', out: '12 24' },
       ],
     },
     {
@@ -597,7 +610,7 @@ const early: Page = {
       t: 'make',
       id: 'prime',
       title: 'Prime or not',
-      task: 'Write `constexpr bool prime(int n)`. main prints `yes` or `no` for each number it reads.',
+      task: 'Write `constexpr bool prime(int n)`. main prints `yes` or `no` for each number it reads. The `static_assert` below it lets **the compiler** call prime as well, so leave the `constexpr` there.',
       tests: [
         { input: '7 8 9 1 2\n', output: 'yes no no no yes\n' },
         { input: '25 97\n', output: 'no yes\n' },

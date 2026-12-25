@@ -74,7 +74,7 @@ export const copy: Algorithm = {
       S.object('ha', 'items of a', a).ref('a', 'ha')
       const M = t.meter('m', 'items copied', [{ label: 'all', value: n }])
       M.role = 'done'
-      t.step('start', `a is a vector. Its ${n} items lie in a block of their own.`)
+      t.step('start', `a is a vector. ${n === 1 ? 'Its one item lies in a block of its own.' : `Its ${n} items lie in a block of their own.`}`)
       S.object('hb', 'items of b', a.map(() => '·')).ref('b', 'hb').role('b', 'active')
       t.step('room', 'b gets a new block, just as large.')
       S.clear()
@@ -113,7 +113,7 @@ export const move: Algorithm = {
       S.object('h', 'the items', a).ref('a', 'h')
       const M = t.meter('m', 'items copied', [{ label: 'a copy would be', value: n }])
       M.role = 'done'
-      t.step('start', `a owns a block with ${n} items.`)
+      t.step('start', `a owns a block with ${n} item${n === 1 ? '' : 's'}.`)
       S.role('a', 'compare')
       t.step('allow', 'std::move(a) moves nothing yet. It only says: you may take what a has.')
       S.clear().ref('b', 'h').role('b', 'active')
@@ -147,10 +147,10 @@ export const pass: Algorithm = {
       S.object('v', 'items of v', a).ref('v', 'v')
       const M = t.meter('m', 'items copied')
       M.role = 'done'
-      t.step('start', `v has ${n} items. How do they get into a function?`)
+      t.step('start', `v has ${n === 1 ? '1 item. How does it' : `${n} items. How do they`} get into a function?`)
       S.push('by_copy').object('c', 'items of x', a).ref('x', 'c').role('x', 'active')
       M.add(n)
-      t.step('copy', `x is a new vector, so all ${n} items are copied.`)
+      t.step('copy', `x is a new vector, so ${n === 1 ? 'its one item is' : `all ${n} items are`} copied.`)
       S.pop().drop('c')
       t.step('copy-end', 'The function ends, and the copy is thrown away again.')
       S.push('by_ref').ref('x', 'v').role('x', 'active')
