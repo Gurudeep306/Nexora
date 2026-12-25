@@ -119,7 +119,7 @@ const show = story({
   plain: [
     ['start', 'three empty chairs'],
     ['sit', 'a chair is free: sit down'],
-    ['swap', 'better than the weakest one: take that chair'],
+    ['swap', 'better than the weakest: take that chair'],
     ['home', 'not better: go home'],
     ['done', 'the best three are left'],
   ],
