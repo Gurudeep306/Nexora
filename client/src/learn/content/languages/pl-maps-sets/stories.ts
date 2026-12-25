@@ -20,11 +20,11 @@ const office = story({
   inputs: [{ name: 'who', label: 'Whose letter? (a name from a to e)', type: 'string', default: 'amit' }],
   random: () => ({ who: pick([...PUPILS, 'bob', 'carl']) }),
   plain: [
-    ['start', 'five boxes, one for each first letter'],
-    ['box', 'the first letter says which box: open it'],
+    ['start', 'a box for each first letter'],
+    ['box', 'the first letter says which box'],
     ['other', 'compare the name: not this one'],
     ['found', 'compare the name: this is it'],
-    ['none', 'nothing more in the box: there is no letter'],
+    ['none', 'no more in the box: none'],
   ],
   play: (t, v) => {
     const who = String(v.who ?? '').trim().toLowerCase()
@@ -58,27 +58,27 @@ const guests = story({
   inputs: [{ name: 'visitors', label: 'House numbers of the visitors (2 to 7, from 1 to 6)', type: 'array', default: '3 1 3 2 1', maxLen: 7 }],
   random: () => ({ visitors: rarr(rint(4, 7), 1, 6).join(' ') }),
   plain: [
-    ['start', 'a sheet with a place for each house'],
-    ['new', 'no stamp there: stamp it, one house more'],
-    ['again', 'a stamp is there: this house has been here'],
-    ['done', 'how many places have a stamp?'],
+    ['start', 'a sheet: a place for each house'],
+    ['new', 'no stamp: stamp it, one more'],
+    ['again', 'a stamp: it was here before'],
+    ['done', 'how many have a stamp?'],
   ],
   play: (t, v) => {
     const xs = wholes(v.visitors, 1, 6, 2, 7)
-    const V = t.array('visitors', xs, { label: 'the visitors', index: false })
-    const S = t.grid('sheet', [['', '', '', '', '', '']], { label: 'the sheet', colLabels: ['1', '2', '3', '4', '5', '6'] })
+    const V = t.array('visitors', xs, { label: 'the visitors', index: false, dense: true })
+    const S = t.grid('sheet', [[1, 2, 3, 4, 5, 6], ['', '', '', '', '', '']], { label: 'houses, and a stamp under each', dense: true })
     let houses = 0
     t.step('start', `${xs.length} visitors, and no stamp yet.`, { houses })
     xs.forEach((x, k) => {
       V.clear()
       S.clear()
       V.role(k, 'active')
-      const was = S.rows[0][x - 1] !== ''
+      const was = S.rows[1][x - 1] !== ''
       if (!was) {
-        S.set(0, x - 1, 'here')
+        S.set(1, x - 1, '✓')
         houses++
       }
-      S.role(0, x - 1, was ? 'found' : 'new')
+      S.role(1, x - 1, was ? 'found' : 'new')
       t.step(was ? 'again' : 'new', was ? `House ${x}: there is a stamp already. The number of houses stays ${houses}.` : `House ${x}: no stamp yet, so this is the first from there. Stamp it.`, { houses })
     })
     V.clear()
@@ -97,9 +97,9 @@ const signs = story({
   random: () => ({ message: pick(['kmkpkm', 'zzxyzx', 'abcab', 'ttt']) }),
   plain: [
     ['start', 'an empty sheet'],
-    ['new', 'a sign you haven’t seen: a new line, one mark'],
-    ['more', 'a sign you know: one mark more in its line'],
-    ['done', 'which line has the most marks?'],
+    ['new', 'a new sign: new line, one mark'],
+    ['more', 'a known sign: one mark more'],
+    ['done', 'which has the most marks?'],
   ],
   play: (t, v) => {
     const xs = [...String(v.message ?? '').trim().toLowerCase()]
@@ -134,9 +134,9 @@ const door = story({
   inputs: [{ name: 'names', label: 'Names, as they came (2 to 5)', type: 'string', default: 'ravi asha meena' }],
   random: () => ({ names: pick(['ravi asha meena', 'zoya dev amit tom', 'esha bina']) }),
   plain: [
-    ['start', 'the sheets, in the order they came'],
-    ['take', 'of those still on the table, take the first in the alphabet'],
-    ['done', 'the table is empty: anyone can find a name'],
+    ['start', 'the sheets, as they came'],
+    ['take', 'hang up the first from a to z'],
+    ['done', 'done: anyone can find a name'],
   ],
   play: (t, v) => {
     const names = [...new Set(String(v.names ?? '').toLowerCase().split(/[\s,]+/).filter(Boolean))]
@@ -177,8 +177,8 @@ const board = story({
   plain: [
     ['start', 'a board, and one piece on it'],
     ['sum', 'the label says row + column'],
-    ['wrong', 'someone asks: does this place fit the label?'],
-    ['both', 'the label says the row and the column'],
+    ['wrong', 'someone asks: does it fit?'],
+    ['both', 'the label says row and column'],
     ['right', 'someone asks again'],
   ],
   play: (t, v) => {

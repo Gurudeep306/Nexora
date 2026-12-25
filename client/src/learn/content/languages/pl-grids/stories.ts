@@ -18,9 +18,9 @@ const wall = story({
   inputs: [num('a', 'First number', 3, 1, 4), num('b', 'Second number', 2, 1, 5)],
   random: () => ({ a: String(rint(1, 4)), b: String(rint(1, 5)) }),
   plain: [
-    ['start', 'the table: four rows, five columns'],
-    ['row', 'go down to the row of the first number'],
-    ['along', 'go along it to the second number'],
+    ['start', 'the table on the wall'],
+    ['row', 'go down to the first number'],
+    ['along', 'go along to the second number'],
     ['turn', 'and the other way round?'],
   ],
   play: (t, v) => {
@@ -50,17 +50,17 @@ const stamps = story({
   random: () => ({ row: String(rint(1, 3)), place: String(rint(1, 4)) }),
   plain: [
     ['start', 'a sheet: 3 rows of 4 stamps'],
-    ['cut', 'cut off a row, lay it at the end of the strip'],
+    ['cut', 'lay a row at the end'],
     ['rows', 'skip the full rows before yours'],
-    ['more', 'skip the stamps before yours in its own row'],
+    ['more', 'skip those before it in its row'],
   ],
   play: (t, v) => {
     const row = whole(v.row, 1, 3, 'a row') - 1
     const place = whole(v.place, 1, 4, 'a stamp') - 1
-    const sheet = [0, 1, 2].map((r) => upTo(4).map((c) => r * 4 + c))
+    const sheet = [0, 1, 2].map((r) => upTo(4).map((c) => 'ABCDEFGHIJKL'[r * 4 + c - 1]))
     const G = t.grid('sheet', sheet, { label: 'the sheet', dense: true })
     const S = t.array('strip', upTo(12).map(() => ''), { label: 'the strip', dense: true })
-    t.step('start', `Your stamp is number ${place + 1} in row ${row + 1}: the one with ${sheet[row][place]} on it.`)
+    t.step('start', `Your stamp is number ${place + 1} in row ${row + 1}: the ${sheet[row][place]}.`)
     sheet.forEach((stampsHere, r) => {
       G.clear()
       stampsHere.forEach((x, c) => {
@@ -90,14 +90,14 @@ const shelves = story({
   random: () => ({ books: String(rint(3, 5)), way: String(rint(1, 2)) }),
   plain: [
     ['start', 'two long shelves, far apart'],
-    ['here', 'count a book on the shelf where you stand'],
-    ['run', 'run to the other shelf, and count one there'],
-    ['done', 'the total, and how often you ran'],
+    ['here', 'count a book where you stand'],
+    ['run', 'run to the other, count one'],
+    ['done', 'the total, and your runs'],
   ],
   play: (t, v) => {
     const n = whole(v.books, 2, 5, 'a number of books')
     const shelfFirst = whole(v.way, 1, 2, 'a way') === 1
-    const G = t.grid('shelves', [0, 1].map(() => upTo(n).map(() => 'book')), { label: 'two shelves', rowLabels: ['first', 'second'] })
+    const G = t.grid('shelves', [0, 1].map(() => upTo(n).map(() => 'book')), { label: 'two shelves', rowLabels: ['1', '2'] })
     t.step('start', shelfFirst ? 'You stand at the first shelf. You will finish it before you leave.' : 'You stand at the first shelf. You will take the first book of each, then the second of each.', { counted: 0, runs: 0 })
     const way = shelfFirst ? [0, 1].flatMap((r) => upTo(n).map((c) => [r, c - 1])) : upTo(n).flatMap((c) => [0, 1].map((r) => [r, c - 1]))
     let runs = 0

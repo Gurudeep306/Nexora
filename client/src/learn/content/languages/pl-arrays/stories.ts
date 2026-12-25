@@ -22,10 +22,10 @@ const days = story({
   ],
   random: () => ({ parcels: rarr(5, 1, 20).join(' '), day: String(rint(1, 5)), right: String(rint(21, 40)) }),
   plain: [
-    ['start', 'the days hang side by side, the first one here'],
-    ['skip', 'skip the days before the one you want'],
+    ['start', 'the days hang side by side'],
+    ['skip', 'skip the days before yours'],
     ['there', 'here it is'],
-    ['write', 'cross out the old count, write the right one'],
+    ['write', 'cross out, write the right one'],
   ],
   play: (t, v) => {
     const parcels = wholes(v.parcels, 0, 99, 3, 7)
@@ -54,11 +54,11 @@ const usher = story({
   inputs: [num('ticket', 'Number on the ticket', 5, -2, 7)],
   random: () => ({ ticket: String(rint(-1, 6)) }),
   plain: [
-    ['start', 'five seats, with the numbers 0 to 4'],
+    ['start', 'five seats, numbers 0 to 4'],
     ['low', 'is the number below 0?'],
     ['high', 'is it past the last seat?'],
     ['seat', 'neither: go to that seat'],
-    ['stop', 'else: stay outside, there is no such seat'],
+    ['stop', 'else: there is no such seat'],
   ],
   play: (t, v) => {
     const ticket = whole(v.ticket, -2, 7, 'a ticket')
@@ -87,10 +87,10 @@ const queue = story({
   ],
   random: () => ({ names: 'Asha Ravi Meena', behind: String(rint(0, 3)) }),
   plain: [
-    ['start', 'the queue, first person on the left'],
-    ['squeeze', 'a friend squeezes in: all behind step back'],
-    ['leave', 'the first is served: all others step up'],
-    ['join', 'someone joins at the end: nobody moves'],
+    ['start', 'the first person is on the left'],
+    ['squeeze', 'one squeezes in: some step back'],
+    ['leave', 'the first leaves: all step up'],
+    ['join', 'one joins at the end'],
     ['done', 'add up the steps'],
   ],
   play: (t, v) => {
@@ -132,9 +132,9 @@ const shelf = story({
   random: () => ({ books: String(rint(5, 8)), plan: String(rint(1, 2)) }),
   plain: [
     ['start', 'a shelf with room for 2 books'],
-    ['move', 'full: buy a longer one, carry all books over'],
-    ['put', 'put the new book in the free place'],
-    ['done', 'how many books did you carry?'],
+    ['move', 'full: buy a longer one, carry'],
+    ['put', 'put the new book in'],
+    ['done', 'how many did you carry?'],
   ],
   play: (t, v) => {
     const books = whole(v.books, 1, 8, 'a number of books')

@@ -27,10 +27,10 @@ const finger = story({
   ],
   random: () => pick([{ line: 'the cat sat', word: 'at' }, { line: 'red bus', word: 'bus' }, { line: 'a big dog', word: 'pig' }]),
   plain: [
-    ['start', 'put the finger under the first letter'],
-    ['no', 'does the word begin here? no: one letter on'],
-    ['yes', 'does the word begin here? yes: stop'],
-    ['none', 'too few letters are left: it isn’t there'],
+    ['start', 'finger under the first letter'],
+    ['no', 'begins here? no: one letter on'],
+    ['yes', 'begins here? yes: stop'],
+    ['none', 'too few letters left: not there'],
   ],
   play: (t, v) => {
     const line = letters(v.line, 'the line', 1, 11)
@@ -66,7 +66,7 @@ const stamp = story({
     ['start', 'the date on the form'],
     ['first', 'make the first cut'],
     ['second', 'make the second cut'],
-    ['label', 'put a copy of the piece on the label'],
+    ['label', 'copy the piece onto the label'],
   ],
   play: (t, v) => {
     // Whichever cut is typed first, the left one is made first.
@@ -96,10 +96,10 @@ const form = story({
   ],
   random: () => ({ line: pick(['ravi,19,,Pune', 'asha,,98450,Goa', ',20,98451,Agra']), empty: String(rint(0, 1)) }),
   plain: [
-    ['start', 'four boxes: name, age, phone, town'],
-    ['fill', 'write the next piece into the next box'],
-    ['gap', 'an empty piece: that box stays empty'],
-    ['drop', 'an empty piece, left out: no box is used up'],
+    ['start', 'name, age, phone, town'],
+    ['fill', 'write the piece into the box'],
+    ['gap', 'empty piece: box stays empty'],
+    ['drop', 'empty piece: leave it out'],
     ['done', 'read what the form says'],
   ],
   play: (t, v) => {
@@ -107,7 +107,7 @@ const form = story({
     if (pieces.length !== 4 || pieces.some((s) => s.length > 6)) throw new Error('Use three commas, and at most 6 characters between them.')
     const keep = whole(v.empty, 0, 1, 'a choice') === 1
     const names = ['name', 'age', 'phone', 'town']
-    const G = t.grid('form', [names, ['', '', '', '']], { label: 'the form', rowLabels: ['box', 'says'] })
+    const G = t.grid('form', [names, ['', '', '', '']], { label: 'the form' })
     t.step('start', `The line is ${pieces.join(',')}. Three commas, so four pieces.`)
     let box = 0
     for (const piece of pieces) {
@@ -144,7 +144,7 @@ const again = (s: { id: string; title: string; blurb: string; what: string; labe
       ['start', 'nothing is there yet'],
       ['again', s.all],
       ['next', s.next],
-      ['done', 'how much was done again and again?'],
+      ['done', 'how much was done again?'],
     ],
     play: (t, v) => {
       const n = whole(v.pieces, 1, 6)
@@ -175,8 +175,8 @@ const letter = again({
   what: 'Words in the letter',
   label: 'the letter so far',
   most: ['Dear', 'Ravi', 'come', 'home', 'soon', 'Asha'],
-  all: 'take a fresh sheet, copy all words so far',
-  next: 'write the next word behind them',
+  all: 'fresh sheet: copy all so far',
+  next: 'write the next word',
   first: 'An empty sheet, and a pencil.',
   step: (k) => `A fresh sheet. First copy ${k === 1 ? 'the word' : `the ${k} words`} you had already.`,
   end: (sum, n) => `${n} word${n === 1 ? '' : 's'} written, and ${sum} copied again. ${n < 3 ? 'With more words, the copying takes over.' : 'On one single sheet you would have copied none.'}`,
@@ -189,8 +189,8 @@ const road = again({
   what: 'Strokes to paint',
   label: 'the line on the road',
   most: ['—', '—', '—', '—', '—', '—'],
-  all: 'walk past all the strokes, from the can to the end',
-  next: 'paint the next stroke there',
+  all: 'walk from the can to the end',
+  next: 'paint the next stroke',
   first: 'The can stands at the start of the road.',
   step: (k) => `Back at the can. Walk past ${k === 1 ? 'the first stroke' : `all ${k} strokes`} to find the end.`,
   end: (sum, n) => `${n} stroke${n === 1 ? '' : 's'} painted, and ${sum} walked past. ${n < 3 ? 'With more strokes, the walking takes over.' : 'Carry the can along, and you walk past none.'}`,
@@ -206,7 +206,7 @@ const price = story({
   random: () => ({ price: String(pick([407, 25, 1300, 860, 7])) }),
   plain: [
     ['start', 'nothing heard yet: 0'],
-    ['ten', 'another digit: what you had is worth ten times as much'],
+    ['ten', 'one more digit: times ten'],
     ['add', 'add the new digit'],
     ['done', 'silence: that was the price'],
   ],

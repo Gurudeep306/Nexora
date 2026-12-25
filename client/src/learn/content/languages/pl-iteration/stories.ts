@@ -18,9 +18,9 @@ const doctor = story({
   inputs: [num('people', 'People in the waiting room', 3, 0, 5)],
   random: () => ({ people: String(rint(0, 5)) }),
   plain: [
-    ['start', 'the door is shut: nobody knows how many wait'],
-    ['comes', 'call “next, please”: someone comes'],
-    ['nobody', 'call “next, please”: nobody comes, so go home'],
+    ['start', 'nobody knows how many wait'],
+    ['comes', '“next, please”: someone comes'],
+    ['nobody', '“next, please”: nobody, go home'],
   ],
   play: (t, v) => {
     const n = whole(v.people, 0, 5, 'a number of people')
@@ -52,17 +52,17 @@ const staple = story({
   ],
   random: () => ({ marks: rarr(3, 40, 99).join(' '), tie: String(rint(0, 1)) }),
   plain: [
-    ['start', 'names on one sheet, marks on another'],
+    ['start', 'names here, marks there'],
     ['tie', 'staple each name to its mark'],
-    ['sort', 'put the marks in order, best first'],
-    ['done', 'does each name still have its own mark?'],
+    ['sort', 'sort the marks, best first'],
+    ['done', 'still the right marks?'],
   ],
   play: (t, v) => {
     const marks = wholes(v.marks, 0, 100, 3, 3)
     const tie = whole(v.tie, 0, 1, 'a choice') === 1
     const names = ['ravi', 'asha', 'meena']
     const own = new Map(names.map((n, i) => [n, marks[i]]))
-    const G = t.grid('sheets', [names, marks], { label: 'the two sheets', rowLabels: ['name', 'mark'] })
+    const G = t.grid('sheets', [[...names], [...marks]], { label: 'the two sheets', rowLabels: ['name', 'mark'] })
     t.step('start', `The first name belongs to the first mark: ravi has ${marks[0]}.`)
     if (tie) {
       for (let c = 0; c < 3; c++) for (let r = 0; r < 2; r++) G.role(r, c, 'window')
@@ -97,11 +97,11 @@ const sale = story({
   inputs: [{ name: 'prices', label: 'Prices (2 to 5 numbers)', type: 'array', default: '250 80 100', maxLen: 5 }],
   random: () => ({ prices: Array.from({ length: rint(3, 5) }, () => rint(4, 30) * 10).join(' ') }),
   plain: [
-    ['start', 'the old prices, and a sum of 0'],
-    ['out', 'first person: below 100, not in the sale'],
-    ['in', 'first person: 100 or more, let it through'],
-    ['tag', 'second person: write a tag, 10 less'],
-    ['add', 'third person: add the new price to the sum'],
+    ['start', 'old prices, and a sum of 0'],
+    ['out', '1st: below 100, not in the sale'],
+    ['in', '1st: 100 or more, through'],
+    ['tag', '2nd: write a tag, 10 less'],
+    ['add', '3rd: add it to the sum'],
     ['done', 'nothing left: say the sum'],
   ],
   play: (t, v) => {
@@ -141,9 +141,9 @@ const mirror = story({
   inputs: [num('above', 'Above which number?', 99, 9, 990)],
   random: () => ({ above: String([99, 135, 250, 57, 996 - 10 * rint(1, 9)][rint(0, 4)]) }),
   plain: [
-    ['start', 'no number is written down yet'],
-    ['no', 'take the next number: the ends differ'],
-    ['yes', 'take the next number: the ends agree, stop'],
+    ['start', 'nothing is written down yet'],
+    ['no', 'next number: the ends differ'],
+    ['yes', 'next number: they agree, stop'],
   ],
   play: (t, v) => {
     const above = whole(v.above, 9, 990)
@@ -178,8 +178,8 @@ const friend = story({
   plain: [
     ['start', 'keep 0 and 1 in mind, and wait'],
     ['say', 'a nod: say the first number'],
-    ['ready', 'the second moves up, their sum comes behind it; wait'],
-    ['done', 'no more nods: nothing more happens'],
+    ['ready', 'move up, add; wait again'],
+    ['done', 'no more nods: nothing happens'],
   ],
   play: (t, v) => {
     const nods = whole(v.nods, 0, 8, 'a number of nods')
