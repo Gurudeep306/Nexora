@@ -49,7 +49,7 @@ const cellar = story({
   id: 'pl-go-gc-story-cellar',
   title: 'Tidying the cellar',
   blurb: 'Ask in the house what is still wanted, and mark it. All the rest can go.',
-  legend: { active: 'marked now' },
+  legend: { write: 'has a mark' },
   inputs: [num('owner', 'The box has an owner: 1, or not: 0', 0, 0, 1)],
   random: () => ({ owner: String(rint(0, 1)) }),
   plain: [
@@ -64,11 +64,11 @@ const cellar = story({
     const G = t.graph(
       'g',
       [
-        { id: 'house', label: 'house', x: 16, y: 10 },
-        { id: 'bike', label: 'bike', x: 3, y: 0 },
-        { id: 'pump', label: 'pump', x: 0, y: 20 },
-        { id: 'box', label: 'box', x: 29, y: 0 },
-        { id: 'lid', label: 'lid', x: 32, y: 20 },
+        { id: 'house', label: 'house', x: 14, y: 8 },
+        { id: 'bike', label: 'bike', x: 0, y: 0 },
+        { id: 'pump', label: 'pump', x: 0, y: 16 },
+        { id: 'box', label: 'box', x: 28, y: 0 },
+        { id: 'lid', label: 'lid', x: 28, y: 16 },
       ],
       [{ from: 'house', to: 'bike' }, ...(own ? [{ from: 'house', to: 'box' }] : []), { from: 'bike', to: 'pump' }, { from: 'box', to: 'lid' }, { from: 'lid', to: 'box' }],
       { directed: true },
@@ -76,8 +76,7 @@ const cellar = story({
     t.step('start', 'An arrow means: “I need this”. The bike needs its pump. The box needs its lid, and the lid its box.')
     t.step('ask', own ? 'You ask in the house. They want the bike, and the box.' : 'You ask in the house. They want the bike. Nobody mentions the box.')
     const mark = (id: string, say: string) => {
-      G.clear()
-      G.role(id, 'active').note(id, '✓')
+      G.role(id, 'write')
       t.step('mark', say)
     }
     mark('bike', 'The bike gets a mark.')
@@ -86,7 +85,6 @@ const cellar = story({
       mark('box', 'The box gets a mark.')
       mark('lid', 'The box needs its lid: a mark for the lid. The lid needs the box, which has one already.')
     }
-    G.clear()
     if (own) {
       t.step('look', 'Everything has a mark. Nothing goes today.')
       return
