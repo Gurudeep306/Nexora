@@ -19,11 +19,11 @@ const tiles = story({
   inputs: [num('a', 'First room, metres a side', 3, 1, 5), num('b', 'Second room, metres a side', 4, 1, 5)],
   random: () => ({ a: String(rint(1, 5)), b: String(rint(1, 5)) }),
   plain: [
-    ['card', 'write the way of working on a card, once'],
-    ['ask', 'a customer brings one number: the side'],
-    ['work', '    follow the card with that number'],
-    ['back', '    the answer goes back to the customer'],
-    ['done', 'the card stays, ready for the next one'],
+    ['card', 'write the work on a card, once'],
+    ['ask', 'a customer says one number'],
+    ['work', '    follow the card with it'],
+    ['back', '    give the answer back'],
+    ['done', 'the card stays for the next one'],
   ],
   play: (t, v) => {
     const sides = [whole(v.a, 1, 5, 'a side'), whole(v.b, 1, 5, 'a side')]
@@ -33,14 +33,14 @@ const tiles = story({
       C.clear()
       C.role(i, 0, 'active')
       if (i) C.role(0, 1, 'done')
-      t.step('ask', `The ${i ? 'second' : 'first'} customer says: ${metres(s)} a side. That is all we need to know.`, { side: s })
+      t.step('ask', `The ${i ? 'second' : 'first'} customer says: ${metres(s)} a side. That is all we need to know.`)
       const F = t.grid('floor', Array.from({ length: s }, () => Array.from({ length: s }, () => '▪')), { label: 'the floor' })
-      t.step('work', `${many(s, 'row')} with ${many(s, 'tile')} in each. That makes ${s * s}.`, { side: s })
+      t.step('work', `${many(s, 'row')} with ${many(s, 'tile')} in each. That makes ${s * s}.`)
       C.clear()
       C.set(i, 1, s * s)
       C.role(i, 1, 'write')
       if (i) C.role(0, 1, 'done')
-      t.step('back', `“${s * s}”, says the shop. What the customer does with it is not our business.`, { side: s })
+      t.step('back', `“${s * s}”, says the shop. What the customer does with it is not our business.`)
       t.drop(F)
     })
     C.clear()
@@ -55,30 +55,30 @@ const laddus = story({
   title: 'Packing laddus',
   blurb: 'Two numbers go in. When the packing is over, two answers are there at once.',
   legend: { write: 'the box just filled', done: 'full', pick: 'left over' },
-  inputs: [num('all', 'Laddus', 17, 0, 24), num('size', 'Laddus in a box', 5, 2, 6)],
+  inputs: [num('all', 'Laddus', 17, 0, 24), num('size', 'Laddus in a box', 5, 4, 9)],
   random: () => {
-    const size = rint(3, 6)
+    const size = rint(4, 6)
     return { all: String(rint(size, size * 4)), size: String(size) }
   },
   plain: [
-    ['start', 'you are told two things: how many, and the box size'],
-    ['enough', 'are there enough left for a whole box?'],
+    ['start', 'told: how many, and the box size'],
+    ['enough', 'enough left for a whole box?'],
     ['fill', '    yes: fill one more box'],
-    ['rest', 'no: what still lies there is left over'],
-    ['done', 'hand over both: the full boxes and the rest'],
+    ['rest', 'no: the rest is left over'],
+    ['done', 'hand over both answers'],
   ],
   play: (t, v) => {
     const all = whole(v.all, 0, 24, 'a number of laddus')
-    const size = whole(v.size, 2, 6, 'a box size')
+    const size = whole(v.size, 4, 9, 'a box size')
     const L = t.array('left', [all], { label: 'on the table', index: false })
-    const B = t.array('boxes', [], { label: 'full boxes', capacity: Math.max(1, Math.floor(all / size)), index: false })
+    const B = t.array('boxes', [], { label: 'full boxes', capacity: Math.max(1, Math.floor(all / size)), index: false, dense: true })
     let left = all
-    t.step('start', `${many(all, 'laddu')}, and boxes for ${size}. Say them in that order: ${size} laddus in boxes of ${all} would be another job.`, { boxes: 0, left })
+    t.step('start', `${many(all, 'laddu')}, and boxes for ${size}. Say them in that order: ${size} laddus in boxes of ${all} would be another job.`)
     let boxes = 0
     while (left >= size) {
       if (boxes < 2) {
         B.clear()
-        t.step('enough', `${left} on the table. Enough for a box of ${size}? Yes.`, { boxes, left })
+        t.step('enough', `${left} on the table. Enough for a box of ${size}? Yes.`)
       }
       left -= size
       boxes++
@@ -87,13 +87,13 @@ const laddus = story({
       B.clear()
       for (let k = 0; k < boxes - 1; k++) B.role(k, 'done')
       B.role(boxes - 1, 'write')
-      t.step('fill', `Box ${boxes} is full. ${left} ${left === 1 ? 'is' : 'are'} left on the table.`, { boxes, left })
+      t.step('fill', `Box ${boxes} is full. ${left} ${left === 1 ? 'is' : 'are'} left on the table.`)
     }
     B.clear()
     for (let k = 0; k < boxes; k++) B.role(k, 'done')
     L.role(0, 'pick')
-    t.step('rest', `${left} ${left === 1 ? 'is' : 'are'} not enough for a box. So ${left} left over.`, { boxes, left })
-    t.step('done', `Full boxes: ${boxes}. Left over: ${left}. Both were found by the same packing, so hand over both.`, { boxes, left })
+    t.step('rest', `${left} ${left === 1 ? 'is' : 'are'} not enough for a box. So ${left} left over.`)
+    t.step('done', `Full boxes: ${boxes}. Left over: ${left}. Both were found by the same packing, so hand over both.`)
   },
 })
 
@@ -114,10 +114,10 @@ const letter = story({
   random: () => ({ times: String(rint(1, 4)) }),
   plain: [
     ['start', 'begin with the letter'],
-    ['stop', 'something else is needed first: leave this as it is, put the new job on top'],
-    ['finish', 'the job on top is finished: take it away'],
-    ['on', '    go on with the one below, exactly where you stopped'],
-    ['done', 'the letter, started first, is finished last'],
+    ['stop', 'needed first: a new job, on top'],
+    ['finish', 'the top job is finished: off it goes'],
+    ['on', '    go on with the one below'],
+    ['done', 'started first, finished last'],
   ],
   play: (t, v) => {
     const times = whole(v.times, 1, 4, 'a number of interruptions')
@@ -132,16 +132,16 @@ const letter = story({
     for (let i = 1; i <= times; i++) {
       P.push(JOBS[i][0])
       paint()
-      t.step('stop', `${JOBS[i][1]} The ${JOBS[i - 1][0]} has to wait.`, { waiting: i })
+      t.step('stop', `${JOBS[i][1]} The ${JOBS[i - 1][0]} has to wait.`)
     }
     for (let i = times; i >= 1; i--) {
       if (i === times) t.ask({ q: 'The job on top is finished now. What do you go on with?', answer: JOBS[i - 1][0], wrong: ['something new', ...(i > 1 ? ['letter'] : ['nothing'])].filter((x) => x !== JOBS[i - 1][0]) })
       P.pop()
       paint()
-      t.step(i === times ? 'finish' : 'on', `The ${JOBS[i][0]} is done and off the pile. Back to the ${JOBS[i - 1][0]}, at the place where you left it.`, { waiting: i - 1 })
+      t.step(i === times ? 'finish' : 'on', `The ${JOBS[i][0]} is done and off the pile. Back to the ${JOBS[i - 1][0]}, at the place where you left it.`)
     }
     P.pop()
-    t.step('done', `The letter is finished too. It was started first and finished last.`, { waiting: 0 })
+    t.step('done', `The letter is finished too. It was started first and finished last.`)
   },
 })
 
@@ -150,27 +150,28 @@ const rooms = story({
   id: 'pl-fn-story-rooms',
   title: 'One question, two sums',
   blurb: 'Every customer asks “How many tiles?”. The numbers they bring decide which sum is right.',
-  legend: { compare: 'does it fit?', active: 'this one', dim: 'not this one' },
+  legend: { compare: 'does it fit?', pick: 'this one', dim: 'not this one' },
   inputs: [{ name: 'room', label: 'The room: one number, or two', type: 'array', default: '6 4', maxLen: 2 }],
   random: () => ({ room: rint(0, 1) ? String(rint(2, 9)) : `${rint(2, 9)} ${rint(2, 9)}` }),
   plain: [
-    ['ask', 'the customer asks for tiles and names the room'],
-    ['count', 'how many numbers did they say?'],
+    ['ask', 'the customer names the room'],
+    ['count', 'how many numbers were said?'],
     ['one', '    one: the side, times itself'],
     ['two', '    two: length times width'],
-    ['done', 'the same question, answered with the sum that fits'],
+    ['done', 'one question, the sum that fits'],
   ],
   play: (t, v) => {
     const room = wholes(v.room, 1, 20, 1, 2)
     const R = t.array('room', room, { label: 'what the customer says, in metres', index: false })
-    const S = t.grid('sums', [['one number', 'side × side'], ['two numbers', 'length × width']], { label: 'two sums we know', colLabels: ['given', 'the sum'] })
+    const S = t.grid('sums', [[''], ['']], { label: 'two sums we know', rowLabels: ['side × side', 'length × width'], colLabels: ['tiles'] })
     t.step('ask', `“How many tiles for ${room.length === 1 ? `a room of ${room[0]}` : `a room of ${room[0]} by ${room[1]}`}?”`)
     S.role(0, 0, 'compare').role(1, 0, 'compare')
     t.step('count', `The question does not say which sum to use. The numbers do: there ${room.length === 1 ? 'is one' : 'are two'}.`)
     S.clear()
     const at = room.length - 1
-    S.role(at, 1, 'active').role(1 - at, 0, 'dim').role(1 - at, 1, 'dim')
     const [a, b = a] = room
+    S.set(at, 0, a * b)
+    S.role(at, 0, 'pick').role(1 - at, 0, 'dim')
     t.step(at ? 'two' : 'one', at ? `So it is length times width: ${a} × ${b} = ${a * b}.` : `So all sides are equal: ${a} × ${a} = ${a * a}.`)
     R.clear()
     t.step('done', `${a * b} tiles. ${at ? 'With one number' : 'With two numbers'} the same question would have led to the other sum.`)
@@ -186,33 +187,32 @@ const tax = story({
   inputs: [num('usual', 'The usual percent', 18, 0, 40), num('special', 'Percent on the milk label', 0, 0, 40)],
   random: () => ({ usual: String([5, 12, 18, 28][rint(0, 3)]), special: String([0, 5][rint(0, 1)]) }),
   plain: [
-    ['start', 'write the usual percent in one place: on the till'],
+    ['start', 'the usual percent is on the till'],
     ['look', 'does the label say a percent?'],
     ['usual', '    nothing there: take the usual one'],
-    ['own', '    something there: take that, even if it is 0'],
-    ['done', 'every label is read, and nobody typed the usual percent'],
+    ['own', '    a number there: take it, even 0'],
+    ['done', 'nobody typed the usual percent'],
   ],
   play: (t, v) => {
     const usual = whole(v.usual, 0, 40, 'a percent')
     const special = whole(v.special, 0, 40, 'a percent')
     const goods: [string, number, number | null][] = [['soap', 100, null], ['milk', 200, special], ['pens', 300, null]]
-    const G = t.grid('goods', goods.map(([, price, own]) => [price, own ?? '', '', '']), { label: 'on the counter', rowLabels: goods.map(([n]) => n), colLabels: ['price', 'on the label', 'percent', 'to pay'] })
-    t.step('start', `The usual percent is ${usual}. It stands on the till, once.`, { usual })
+    const G = t.grid('goods', goods.map(([, price, own]) => [price, own ?? '', '']), { label: 'on the counter', rowLabels: goods.map(([n]) => n), colLabels: ['price', 'percent', 'to pay'] })
+    t.step('start', `The usual percent is ${usual}. It stands on the till, once.`)
     goods.forEach(([name, price, own], i) => {
       G.clear()
-      for (let k = 0; k < i; k++) G.role(k, 3, 'done')
+      for (let k = 0; k < i; k++) G.role(k, 2, 'done')
       G.role(i, 1, 'active')
-      t.step('look', own === null ? `The ${name}: the label says nothing about tax.` : `The ${name}: the label says ${own} percent.`, { usual })
+      t.step('look', own === null ? `The ${name}: the label says nothing about tax.` : `The ${name}: the label says ${own} percent.`)
       const p = own ?? usual
-      G.set(i, 2, p)
-      G.set(i, 3, price + (price * p) / 100)
-      G.role(i, 1, null)
-      G.role(i, 2, own === null ? 'pick' : 'active')
-      t.step(own === null ? 'usual' : 'own', own === null ? `Nothing was said, so the usual ${usual} steps in. To pay: ${price + (price * p) / 100}.` : own === 0 ? `0 was said, and 0 is an answer. No tax: ${price} to pay.` : `${own} was said, so ${own} it is, and not the usual one. To pay: ${price + (price * p) / 100}.`, { usual })
+      G.set(i, 1, p)
+      G.set(i, 2, price + (price * p) / 100)
+      G.role(i, 1, own === null ? 'pick' : 'active')
+      t.step(own === null ? 'usual' : 'own', own === null ? `Nothing was said, so the usual ${usual} steps in. To pay: ${price + (price * p) / 100}.` : own === 0 ? `0 was said, and 0 is an answer. No tax: ${price} to pay.` : `${own} was said, so ${own} it is, and not the usual one. To pay: ${price + (price * p) / 100}.`)
     })
     G.clear()
-    for (let k = 0; k < goods.length; k++) G.role(k, 3, 'done')
-    t.step('done', `If the usual percent changes, one number on the till changes. No label, and no cashier, has to know.`, { usual })
+    for (let k = 0; k < goods.length; k++) G.role(k, 2, 'done')
+    t.step('done', `If the usual percent changes, one number on the till changes. No label, and no cashier, has to know.`)
   },
 })
 
