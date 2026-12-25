@@ -9,7 +9,7 @@ const garden = story({
   id: 'pl-c-srt-story-garden',
   title: 'The same walk, another note',
   blurb: 'The gardener’s walk never changes. Only the note in the hand does.',
-  legend: { active: 'standing here', found: 'does the task here', dim: 'nothing to do' },
+  legend: { active: 'standing here', pick: 'does the task here', dim: 'nothing to do' },
   inputs: [{ name: 'cm', label: 'Plants, height in cm (2 to 5 numbers)', type: 'array', default: '15 60 40', maxLen: 5 }],
   random: () => ({ cm: rarr(rint(3, 4), 5, 90).join(' ') }),
   plain: [
@@ -37,7 +37,7 @@ const garden = story({
         P.clear()
         was.forEach((y, k) => P.role(k, y ? 'done' : 'dim'))
         const yes = test(x)
-        P.role(i, yes ? 'found' : 'active')
+        P.role(i, yes ? 'pick' : 'active')
         t.step(yes ? 'yes' : 'no', yes ? `${x} cm. The note says yes. ${act}, and walk on.` : `${x} cm. The note says no. Walk on.`)
         was.push(yes)
       })
@@ -105,18 +105,18 @@ const office = story({
   ],
   play: (t, v) => {
     const day = wholes(v.day, 1, 31, 2, 4)
-    const O = t.array('office', day.map((_, i) => `form ${'ABCD'[i]}`), { label: 'what the office sees', index: false })
-    const Y = t.array('you', day, { label: 'what you read: the day', index: false })
+    const O = t.array('office', day.map((_, i) => 'ABCD'[i]), { label: 'the forms', index: false, dense: true })
+    const Y = t.array('you', day, { label: 'the day on each', index: false, dense: true })
     let asked = 0
-    t.step('start', `${day.length} forms in a language nobody in the office can read. They can still sort them.`, { questions: 0 })
+    t.step('start', `${day.length} forms in a language nobody in the office can read. They can still sort them.`)
     for (let i = 1; i < day.length; i++)
       for (let j = i; j > 0; j--) {
         O.clear().role(j - 1, 'compare').role(j, 'compare')
         Y.clear()
-        t.step('ask', `“${O.get(j - 1)} or ${O.get(j)}, which goes first?”`, { questions: ++asked })
+        t.step('ask', `Question ${++asked}: “Form ${O.get(j - 1)} or ${O.get(j)}, which goes first?”`)
         const [x, y] = [Number(Y.get(j - 1)), Number(Y.get(j))]
         if (x <= y) {
-          t.step('stay', x === y ? `Both say day ${x}, so it makes no difference. They stay as they lie.` : `You read ${x} and ${y}. “As they lie.”`, { questions: asked })
+          t.step('stay', x === y ? `Both say day ${x}, so it makes no difference. They stay as they lie.` : `You read ${x} and ${y}. “As they lie.”`)
           break
         }
         O.clear()
@@ -124,12 +124,12 @@ const office = story({
         Y.swap(j - 1, j)
         O.role(j - 1, 'active')
         Y.role(j - 1, 'active')
-        t.step('swap', `You read ${x} and ${y}. “The other one first.” They swap the two forms.`, { questions: asked })
+        t.step('swap', `You read ${x} and ${y}. “The other one first.” They swap the two forms.`)
       }
     O.clear()
     Y.clear()
     for (let k = 0; k < day.length; k++) O.role(k, 'done')
-    t.step('done', `Sorted after ${asked === 1 ? 'one question' : `${asked} questions`}. The office never learned what a day is.`, { questions: asked })
+    t.step('done', `Sorted after ${asked === 1 ? 'one question' : `${asked} questions`}. The office never learned what a day is.`)
   },
 })
 
@@ -139,7 +139,7 @@ const book = story({
   id: 'pl-c-srt-story-book',
   title: 'A word in the dictionary',
   blurb: 'Open the book in the middle. One look, and half of it is out.',
-  legend: { compare: 'the page you opened', dim: 'can’t be here', found: 'found' },
+  legend: { compare: 'the page you opened', dim: 'can’t be here', pick: 'found' },
   inputs: [{ name: 'w', label: 'Look for', type: 'string', default: 'lid', hint: `${BOOK.join(', ')}, or another word` }],
   random: () => ({ w: ['ant', 'fan', 'lid', 'tub', 'dog', 'sun'][rint(0, 5)] }),
   plain: [
@@ -158,25 +158,25 @@ const book = story({
       B.clear()
       BOOK.forEach((_, k) => (k < lo || k >= hi) && B.role(k, 'dim'))
     }
-    t.step('start', `Where is “${w}”? The words are in order, so no page has to be guessed.`, { looks })
+    t.step('start', `Where is “${w}”? The words are in order, so no page has to be guessed.`)
     while (lo < hi) {
       const m = (lo + hi) >> 1
       paint()
       B.role(m, 'compare')
-      t.step('open', `Open in the middle: “${BOOK[m]}”.`, { looks: ++looks })
+      t.step('open', `Look ${++looks}: open in the middle: “${BOOK[m]}”.`)
       if (BOOK[m] === w) {
         paint()
-        B.role(m, 'found')
-        t.step('found', `Found, after ${looks === 1 ? 'one look' : `${looks} looks`}. Page by page it would have been ${m + 1}.`, { looks })
+        B.role(m, 'pick')
+        t.step('found', `Found, after ${looks === 1 ? 'one look' : `${looks} looks`}. Page by page it would have been ${m + 1}.`)
         return
       }
       const before = w < BOOK[m]
       if (before) hi = m
       else lo = m + 1
       paint()
-      t.step(before ? 'left' : 'right', `“${w}” comes ${before ? 'before' : 'after'} “${BOOK[m]}”. So this page is out, and everything ${before ? 'behind' : 'in front of'} it too.`, { looks })
+      t.step(before ? 'left' : 'right', `“${w}” comes ${before ? 'before' : 'after'} “${BOOK[m]}”. So this page is out, and everything ${before ? 'behind' : 'in front of'} it too.`)
     }
-    t.step('none', `No page is left. ${looks} looks were enough to be sure that “${w}” is not in the book.`, { looks })
+    t.step('none', `No page is left. ${looks} looks were enough to be sure that “${w}” is not in the book.`)
   },
 })
 

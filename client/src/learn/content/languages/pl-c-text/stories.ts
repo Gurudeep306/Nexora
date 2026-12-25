@@ -13,7 +13,7 @@ const train = story({
   id: 'pl-c-txt-story-train',
   title: 'A train in the dark',
   blurb: 'Nobody told you how long it is. Only the lamp at its end can say that it is over.',
-  legend: { active: 'passing now', done: 'counted', found: 'the lamp', dim: 'not part of it' },
+  legend: { active: 'passing now', done: 'counted', pick: 'the lamp', dim: 'not part of it' },
   inputs: [num('n', 'Coaches', 3, 0, 5)],
   random: () => ({ n: String(rint(1, 5)) }),
   plain: [
@@ -25,24 +25,24 @@ const train = story({
   ],
   play: (t, v) => {
     const n = whole(v.n, 0, 5, 'a number of coaches')
-    const T = t.array('track', [...Array.from({ length: n }, () => 'coach'), 'lamp', ...Array.from({ length: 5 - n }, () => 'dark')], { label: 'what passes you', index: false })
+    const T = t.array('track', [...Array.from({ length: n }, () => '■'), '★', ...Array.from({ length: 5 - n }, () => '')], { label: 'what passes you: ■ coach, ★ lamp', index: false, dense: true })
     const paint = (seen: number) => {
       T.clear()
       for (let k = 0; k < seen; k++) T.role(k, 'done')
     }
-    t.step('start', 'You hear a train. How long is it? Nobody has told you.', { counted: 0 })
+    t.step('start', 'You hear a train. How long is it? Nobody has told you.')
     for (let i = 0; i < n; i++) {
       paint(i)
       T.role(i, 'active')
-      t.step('look', 'Something passes. Does it carry a lamp?', { counted: i })
-      t.step('coach', `No lamp. That makes ${s(i + 1, 'coach', 'coaches')}. More must follow.`, { counted: i + 1 })
+      t.step('look', 'Something passes. Does it carry a lamp?')
+      t.step('coach', `No lamp. That makes ${s(i + 1, 'coach', 'coaches')}. More must follow.`)
     }
     paint(n)
-    T.role(n, 'found')
-    t.step('lamp', 'Here is the lamp. Whatever is on the track behind it is not this train.', { counted: n })
+    T.role(n, 'pick')
+    t.step('lamp', 'Here is the lamp. Whatever is on the track behind it is not this train.')
     paint(n)
     for (let k = n + 1; k <= 5; k++) T.role(k, 'dim')
-    t.step('done', n ? `${s(n, 'coach', 'coaches')}. The lamp told you when to stop, and it is not a coach itself.` : 'Only a lamp, and no coach. Even a train of length 0 has an end you can see.', { counted: n })
+    t.step('done', n ? `${s(n, 'coach', 'coaches')}. The lamp told you when to stop, and it is not a coach itself.` : 'Only a lamp, and no coach. Even a train of length 0 has an end you can see.')
   },
 })
 
@@ -106,26 +106,21 @@ const shops = story({
   play: (t, v) => {
     const a = letters(v.a, 'Laxmi', 7)
     const b = letters(v.b, 'Laxmi', 7)
-    const S = t.array('street', ['3 Lake Road', '8 Hill Road'], { label: 'the addresses', index: false })
-    const A = t.array('a', [...a], { label: 'sign in Lake Road', dense: true, index: false })
-    const B = t.array('b', [...b], { label: 'sign in Hill Road', dense: true, index: false })
+    const S = t.array('street', ['Lake Road', 'Hill Road'], { label: 'the addresses', index: false, dense: true })
+    const wide = Math.max(a.length, b.length)
+    const G = t.grid('signs', [a, b].map((w) => Array.from({ length: wide }, (_, k) => w[k] ?? '')), { label: 'the two signs', rowLabels: ['Lake', 'Hill'], dense: true })
     t.step('start', 'Two shops. A letter came for one of them. Is it one shop or two?')
     S.role(0, 'compare').role(1, 'compare')
     t.step('street', 'The addresses differ, so these are two shops. That took one look, and nobody read a sign.')
     S.clear()
     const same = (n: number) => {
-      A.clear()
-      B.clear()
-      for (let k = 0; k < n; k++) {
-        A.role(k, 'done')
-        B.role(k, 'done')
-      }
+      G.clear()
+      for (let k = 0; k < n; k++) G.role(0, k, 'done').role(1, k, 'done')
     }
     let i = 0
     while (i < a.length && i < b.length && a[i] === b[i]) {
       same(i)
-      A.role(i, 'compare')
-      B.role(i, 'compare')
+      G.role(0, i, 'compare').role(1, i, 'compare')
       t.step('letter', `Letter ${i + 1}: ${a[i]} and ${b[i]}. The same, so read on.`)
       i++
     }
@@ -134,8 +129,8 @@ const shops = story({
       t.step('same', `Both signs end here. The same name, ${a}, on two different shops. Both answers are right.`)
       return
     }
-    if (i < a.length) A.role(i, 'removed')
-    if (i < b.length) B.role(i, 'removed')
+    if (i < a.length) G.role(0, i, 'removed')
+    if (i < b.length) G.role(1, i, 'removed')
     t.step('differ', i < a.length && i < b.length ? `Letter ${i + 1}: ${a[i]} and ${b[i]}. Different, so the names are too. The rest need not be read.` : `One sign ends, the other goes on. So the names are different.`)
   },
 })
@@ -196,7 +191,7 @@ const ribbon = story({
     const w = wholes(v.w, 1, 3, 1, 4)
     const all = w.flatMap((n, i) => [...Array.from({ length: n }, () => '═'), ...(i < w.length - 1 ? ['●'] : [])])
     const R = t.array('ribbon', all, { label: 'the ribbon', dense: true, index: false })
-    t.step('start', `One ribbon with ${s(w.length - 1, 'dot')} on it.`, { pieces: 0 })
+    t.step('start', `One ribbon with ${s(w.length - 1, 'dot')} on it.`)
     let at = 0
     const cuts: number[] = []
     w.forEach((n, i) => {
@@ -207,12 +202,12 @@ const ribbon = story({
         R.set(at + n, '✂')
         R.role(at + n, 'removed')
         cuts.push(at + n)
-        t.step('cut', `Cut at the dot. A piece of ${s(n, 'hand')} is free, and you know where to go on.`, { pieces: i + 1 })
-      } else t.step('last', `No dot follows. What is left, ${s(n, 'hand')}, is the last piece.`, { pieces: i + 1 })
+        t.step('cut', `Cut at the dot. A piece of ${s(n, 'hand')} is free, and you know where to go on.`)
+      } else t.step('last', `No dot follows. What is left, ${s(n, 'hand')}, is the last piece.`)
       at += n + 1
     })
     R.clear()
-    t.step('done', w.length > 1 ? `${w.length} pieces. The dots are gone, and so is the long ribbon. If you still needed it, you had to copy it first.` : 'No dot, so no cut. The ribbon is one piece, as before.', { pieces: w.length })
+    t.step('done', w.length > 1 ? `${w.length} pieces. The dots are gone, and so is the long ribbon. If you still needed it, you had to copy it first.` : 'No dot, so no cut. The ribbon is one piece, as before.')
   },
 })
 

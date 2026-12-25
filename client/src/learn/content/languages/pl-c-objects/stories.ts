@@ -58,11 +58,11 @@ const machine = story({
     const F = t.array('front', ['ticket', 'cancel'], { label: 'outside: two buttons', index: false })
     const I = t.array('in', ['belt', 'motor', 'gears'], { label: 'inside: behind a locked door', index: false })
     let sold = 0
-    t.step('start', 'Two buttons are all that a customer sees. The rest is behind a door with a lock.', { sold })
+    t.step('start', 'Two buttons are all that a customer sees. The rest is behind a door with a lock.')
     const day = () => {
       for (let i = 0; i < n; i++) {
         F.clear().role(0, 'active')
-        t.step('press', 'A customer presses “ticket”, and a ticket comes out. How? The customer need not know.', { sold: ++sold })
+        t.step('press', `A customer presses “ticket”, and ticket ${++sold} comes out. How? The customer need not know.`)
       }
       F.clear()
     }
@@ -74,10 +74,10 @@ const machine = story({
         I.role(k, 'write')
       }
     })
-    t.step('night', 'At night a mechanic opens the door. The belt and the gears go, a chip and a roll come in.', { sold })
+    t.step('night', 'At night a mechanic opens the door. The belt and the gears go, a chip and a roll come in.')
     I.clear()
     day()
-    t.step('done', 'The same button, on both days. Because nobody could reach inside, nobody had to be told.', { sold })
+    t.step('done', 'The same button, on both days. Because nobody could reach inside, nobody had to be told.')
   },
 })
 
@@ -100,21 +100,21 @@ const stall = story({
   play: (t, v) => {
     const n = whole(v.n, 2, 5, 'a number of things')
     const S = t.stack('stall', 'the stall, bottom to top')
-    t.step('start', 'An empty place on the market.', { there: 0 })
+    t.step('start', 'An empty place on the market.')
     for (let i = 0; i < n; i++) {
       S.push(THINGS[i])
       S.clear()
       S.role(i, 'active')
-      t.step('up', `The ${THINGS[i]}.${i ? ` It needs the ${THINGS[i - 1]} under it.` : ' Everything else will stand on it.'}`, { there: i + 1 })
+      t.step('up', `The ${THINGS[i]}.${i ? ` It needs the ${THINGS[i - 1]} under it.` : ' Everything else will stand on it.'}`)
     }
     S.clear()
-    t.step('open', 'Ready. Nobody could have begun with the last thing.', { there: n })
+    t.step('open', 'Ready. Nobody could have begun with the last thing.')
     for (let i = n - 1; i >= 0; i--) {
       S.pop()
       S.clear()
-      t.step('down', i ? `Off goes the ${THINGS[i]}, the top one. Pull at the ${THINGS[i - 1]} first, and all falls down.` : `The ${THINGS[0]} is the last to go.`, { there: i })
+      t.step('down', i ? `Off goes the ${THINGS[i]}, the top one. Pull at the ${THINGS[i - 1]} first, and all falls down.` : `The ${THINGS[0]} is the last to go.`)
     }
-    t.step('done', `${n} things came, ${n} things went, in the opposite order. The place is as you found it.`, { there: 0 })
+    t.step('done', `${n} things came, ${n} things went, in the opposite order. The place is as you found it.`)
   },
 })
 

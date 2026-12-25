@@ -112,17 +112,26 @@ const letter = story({
   ],
   play: (t, v) => {
     const n = whole(v.photos, 1, 9, 'a number of photos')
-    const S = t.calls('s')
-    S.object('a', 'the letter', { date: '1 May', photos: '' }).object('red', 'red folder', [`${n} photos`]).far('red').aim('a', 'photos', 'red', null)
+    const L = t.grid('letters', [['1 May', 'red'], ['', '']], { rowLabels: ['letter', 'copy'], colLabels: ['date', 'photos in'], dense: true })
+    const F = t.grid('folders', [[n, '']], { rowLabels: ['photos'], colLabels: ['red folder', 'blue folder'], dense: true })
     t.step('start', `The date stands in the letter. For the photos it only says where to look: in the red folder.`)
-    S.object('b', 'the copy', { date: '1 May', photos: '' }).aim('b', 'photos', 'red', 'active')
+    L.set(1, 0, '1 May')
+    L.set(1, 1, 'red')
+    L.role(1, 1, 'active')
     t.step('copy', 'The copy has the same words. So it leads to the same folder.')
-    S.clear().put('b', 'date', '2 May')
+    L.clear()
+    L.set(1, 0, '2 May')
+    L.role(1, 0, 'write')
     t.step('write', 'Change the date on the copy. The first letter still says 1 May.')
     const left = n - 1 === 1 ? '1 photo' : `${n - 1} photos`
-    S.clear().put('red', 0, left)
+    L.clear()
+    F.set(0, 0, n - 1)
+    F.role(0, 0, 'write')
     t.step('folder', `Now somebody with the copy takes a photo out. Whoever reads the first letter finds only ${left} as well.`)
-    S.clear().object('blue', 'blue folder', [left]).far('blue').aim('b', 'photos', 'blue')
+    F.clear()
+    F.set(0, 1, n - 1)
+    L.set(1, 1, 'blue')
+    L.role(1, 1, 'write')
     t.step('own', 'To be free of each other, the copy needs a folder of its own, and must name that one.')
   },
 })
@@ -191,7 +200,7 @@ const switches = story({
     let k = 1
     let signs = 2
     S.role(0, 'active')
-    t.step('one', `You want ${n} different signs. One switch gives two: on, and off.`, { switches: k })
+    t.step('one', `You want ${n} different signs. One switch gives two: on, and off.`)
     while (signs < n) {
       signs *= 2
       k++
@@ -199,10 +208,10 @@ const switches = story({
       S.clear()
       for (let i = 0; i < k - 1; i++) S.role(i, 'done')
       S.role(k - 1, 'active')
-      t.step('more', `${signs / 2} is less than ${n}. One more switch: every old sign now comes in two kinds, so ${signs}.`, { switches: k })
+      t.step('more', `${signs / 2} is less than ${n}. One more switch: every old sign now comes in two kinds, so ${signs}.`)
     }
     S.clear()
-    t.step('done', `${signs} is enough for ${n}. ${k === 1 ? 'One switch does' : `${k} switches do`} it${signs > n ? `, and ${signs - n === 1 ? 'one sign is' : `${signs - n} signs are`} never used` : ', and not one sign is left over'}.`, { switches: k })
+    t.step('done', `${signs} is enough for ${n}. ${k === 1 ? 'One switch does' : `${k} switches do`} it${signs > n ? `, and ${signs - n === 1 ? 'one sign is' : `${signs - n} signs are`} never used` : ', and not one sign is left over'}.`)
   },
 })
 

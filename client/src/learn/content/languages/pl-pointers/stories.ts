@@ -64,16 +64,14 @@ const streets = story({
   play: (t, v) => {
     const k = whole(v.k, 1, 4, 'a number of houses')
     const doors = ['A', 'B', 'C', 'D', 'E']
-    const N = t.array('narrow', doors, { label: 'narrow houses, 5 metres each', index: false, dense: true, address: { base: 0, size: 5 } })
-    const W = t.array('wide', doors, { label: 'wide houses, 20 metres each', index: false, dense: true, address: { base: 0, size: 20 } })
-    N.ptr('you', 0)
-    W.ptr('you', 0)
-    t.step('start', `The number above each house says at which metre it begins. The way: ${k} ${k === 1 ? 'house' : 'houses'} further.`)
+    const N = t.grid('narrow', [doors, doors.map((_, i) => i * 5)], { label: 'narrow houses, 5 metres each', rowLabels: ['door', 'metre'], dense: true })
+    const W = t.grid('wide', [doors, doors.map((_, i) => i * 20)], { label: 'wide houses, 20 metres each', rowLabels: ['door', 'metre'], dense: true })
+    t.step('start', `Under each door stands the metre where the house begins. The way: ${k} ${k === 1 ? 'house' : 'houses'} further.`)
     const walk = (S: typeof N, id: string, m: number) => {
       for (let i = 1; i <= k; i++) {
         S.clear()
-        for (let q = 0; q < i; q++) S.role(q, 'done')
-        S.role(i, 'active').ptr('you', i)
+        for (let q = 0; q < i; q++) S.role(0, q, 'done')
+        S.role(0, i, 'active')
         t.step(id, `One house further is ${m} metres here. You are at door ${doors[i]}, metre ${i * m}.`)
       }
     }
@@ -90,7 +88,7 @@ const friend = story({
   id: 'pl-ptr-story-friend',
   title: 'Two bad answers',
   blurb: 'You ask three people for the address of a friend. Look at the slip before you go.',
-  legend: { active: 'looked at now', found: 'your friend', removed: 'somebody else' },
+  legend: { active: 'looked at now', pick: 'your friend', removed: 'somebody else' },
   inputs: [num('who', '0 good slip, 1 empty slip, 2 old address', 2, 0, 2)],
   random: () => ({ who: String(rint(0, 2)) }),
   plain: [
@@ -113,7 +111,7 @@ const friend = story({
     H.role(k ? 0 : 1, 'active')
     t.step('go', `There is an address on it, so you go to ${k ? 'house 4' : 'house 7'}.`)
     H.clear()
-    H.role(k ? 0 : 1, k ? 'removed' : 'found')
+    H.role(k ? 0 : 1, k ? 'removed' : 'pick')
     t.step('meet', k ? 'Your friend did live here, until last year. Now it is a bank. The slip looked just as good as a right one.' : 'Your friend opens the door. But nothing on the slip could have promised that.')
   },
 })
@@ -124,7 +122,7 @@ const boss = story({
   id: 'pl-ptr-story-boss',
   title: '“Ask my boss”',
   blurb: 'Everybody knows just one thing about the others: who is their own boss.',
-  legend: { active: 'you ask here', done: 'asked before', found: 'at the top' },
+  legend: { active: 'you ask here', done: 'asked before', pick: 'at the top' },
   inputs: [num('from', '0 start with Asha, 1 Ravi, 2 Meena, 3 Om', 0, 0, 3)],
   random: () => ({ from: String(rint(0, 2)) }),
   plain: [
@@ -145,7 +143,7 @@ const boss = story({
     }
     G.clear()
     for (let k = from; k < 3; k++) G.role(k, 0, 'done')
-    G.role(3, 0, 'found')
+    G.role(3, 0, 'pick')
     t.step('top', `${PEOPLE[3]} says: “I have none.” ${from === 3 ? 'You were at the top from the start.' : 'That is the top. Each one knew only the next step, and that was enough.'}`)
   },
 })

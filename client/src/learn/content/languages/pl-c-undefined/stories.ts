@@ -11,7 +11,7 @@ const contract = story({
   id: 'pl-c-und-story-contract',
   title: 'What the contract doesn’t say',
   blurb: 'Two painters, the same contract. As long as everything is in it, they do the same.',
-  legend: { active: 'happens now', found: 'the same', removed: 'different' },
+  legend: { active: 'happens now', pick: 'the same', removed: 'different' },
   inputs: [num('case', '0 a dry wall, 1 a wet wall, 2 a wall that fell down', 2, 0, 2)],
   random: () => ({ case: String(rint(0, 2)) }),
   plain: [
@@ -25,8 +25,8 @@ const contract = story({
     const k = whole(v.case, 0, 2, 'a case')
     const walls = ['dry wall', 'wet wall', 'fallen wall']
     const says = ['paint it', 'wait a day', 'nothing']
-    const G = t.grid('g', walls.map((w, i) => [w, says[i]]), { colLabels: ['what they find', 'the contract says'] })
-    const P = t.array('p', ['', ''], { label: 'what the two painters do', index: false })
+    const G = t.grid('g', walls.map((w, i) => [w, says[i]]), { colLabels: ['they find', 'contract'], dense: true })
+    const P = t.array('p', ['', ''], { label: 'what the two painters do', index: false, dense: true })
     t.step('read', 'Two cases are in the contract. For a wall that has fallen down, there is not a word.')
     G.role(k, 0, 'active')
     t.step('find', `This time they find a ${walls[k]}.`)
@@ -49,7 +49,7 @@ const glass = story({
   id: 'pl-c-und-story-glass',
   title: 'Is there room in the glass?',
   blurb: 'Once you pour first and look afterwards. Once you look first.',
-  legend: { active: 'in the glass', removed: 'on the table', found: 'room that is left' },
+  legend: { active: 'in the glass', removed: 'on the table', pick: 'room that is left' },
   inputs: [num('now', 'Spoons in the glass already', 6, 0, 8), num('pour', 'Spoons to pour', 4, 1, 6)],
   random: () => ({ now: String(rint(3, 8)), pour: String(rint(1, 5)) }),
   plain: [
@@ -63,8 +63,8 @@ const glass = story({
     const now = whole(v.now, 0, 8, 'spoons')
     const pour = whole(v.pour, 1, 6, 'spoons')
     const over = Math.max(0, now + pour - 8)
-    const G = t.grid('g', [[now, 0]], { colLabels: ['in the glass', 'on the table'] })
-    const R = t.array('room', [''], { label: 'room left in the glass', index: false })
+    const G = t.grid('g', [[now, 0]], { colLabels: ['glass', 'table'] })
+    const R = t.array('room', [''], { label: 'room left', index: false })
     t.step('start', `The glass holds 8 spoons, and ${now} are in it. You want to pour ${pour} more.`)
     G.set(0, 0, now + pour - over)
     G.set(0, 1, over)
@@ -77,7 +77,7 @@ const glass = story({
     G.set(0, 0, now)
     G.set(0, 1, 0)
     R.set(0, 8 - now)
-    R.role(0, 'found')
+    R.role(0, 'pick')
     t.step('room', `The second way, from the start. Pour nothing yet. 8 take away ${now} leaves room for ${8 - now}.`)
     R.clear()
     if (!over) {
@@ -106,7 +106,7 @@ const soup = story({
   play: (t, v) => {
     const salt = whole(v.salt, 0, 6, 'pinches of salt')
     const add = whole(v.add, 1, 3, 'pinches to add')
-    const G = t.grid('g', [[salt, ''], [salt, '']], { rowLabels: ['kitchen A', 'kitchen B'], colLabels: ['in the soup', 'tasted'] })
+    const G = t.grid('g', [[salt, ''], [salt, '']], { rowLabels: ['kitchen A', 'kitchen B'], colLabels: ['soup', 'tasted'] })
     t.step('call', `Two kitchens, the same soup with ${salt} pinches of salt, the same call: “Taste it and add ${add}!”`)
     G.set(0, 1, salt)
     G.role(0, 1, 'active')

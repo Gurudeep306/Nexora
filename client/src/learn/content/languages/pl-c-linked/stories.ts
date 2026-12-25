@@ -43,8 +43,8 @@ const bench = story({
   title: 'Somebody new wants to be first',
   blurb: 'Once on a bench, where everybody sits side by side. Once in a chain of hands.',
   legend: { active: 'moves now', write: 'new' },
-  inputs: [num('n', 'Children already there', 4, 1, 5)],
-  random: () => ({ n: String(rint(2, 5)) }),
+  inputs: [num('n', 'Children already there', 3, 1, 4)],
+  random: () => ({ n: String(rint(2, 4)) }),
   plain: [
     ['start', 'the bench: first place taken'],
     ['shift', 'from the back: move up one'],
@@ -53,42 +53,42 @@ const bench = story({
     ['done', 'compare who had to move'],
   ],
   play: (t, v) => {
-    const n = whole(v.n, 1, 5, 'a number of children')
-    const kids = ['A', 'B', 'C', 'D', 'E'].slice(0, n)
-    const B = t.array('bench', [...kids, ''], { label: 'the bench', index: false })
-    const C = t.list('chain', kids, { label: 'the chain', showHead: false })
+    const n = whole(v.n, 1, 4, 'a number of children')
+    const kids = ['A', 'B', 'C', 'D'].slice(0, n)
+    const B = t.array('bench', [...kids, ''], { label: 'the bench', index: false, dense: true })
+    const C = t.grid('chain', [['', ...kids], ['', ...kids.slice(1), '–']], { label: 'the chain', rowLabels: ['child', 'hand on'], dense: true })
     let moves = 0
-    t.step('start', 'N wants to be the first, on the bench and in the chain. The bench has one free place, at its far end.', { moved: moves })
+    t.step('start', 'N wants to be the first, on the bench and in the chain. The bench has one free place, at its far end.')
     for (let i = n; i > 0; i--) {
       B.clear()
       B.set(i, kids[i - 1])
       B.set(i - 1, '')
       B.role(i, 'active')
-      t.step('shift', `${kids[i - 1]} moves up by one place.`, { moved: ++moves })
+      t.step('shift', `${kids[i - 1]} moves up by one place. That makes ${++moves}.`)
     }
     B.clear()
     B.set(0, 'N')
     B.role(0, 'write')
-    t.step('sit', `Now N can sit down. ${moves === 1 ? 'One child' : `${moves} children`} had to get up for it.`, { moved: moves })
+    t.step('sit', `Now N can sit down. ${moves === 1 ? 'One child' : `${moves} children`} had to get up for it.`)
     B.clear()
-    const old = C.head
-    const id = C.add('N', 0)
-    C.link(id, old).setHead(id).role(id, 'write')
-    t.step('chain', 'In the chain, N puts a hand on the shoulder of A. Done: N is the first.', { moved: moves })
+    C.set(0, 0, 'N')
+    C.set(1, 0, 'A')
+    C.role(1, 0, 'write')
+    t.step('chain', 'In the chain, N puts a hand on the shoulder of A. Done: N is the first.')
     C.clear()
-    t.step('done', `On the bench ${moves === 1 ? 'one child' : `all ${moves}`} moved, in the chain nobody. With a thousand children it would be a thousand, and still nobody.`, { moved: moves })
+    t.step('done', `On the bench ${moves === 1 ? 'one child' : `all ${moves}`} moved, in the chain nobody. With a thousand children it would be a thousand, and still nobody.`)
   },
 })
 
-const NAMES = ['Asha', 'Ravi', 'Meena', 'Om', 'Tara']
+const NAMES = ['Asha', 'Ravi', 'Meena', 'Om']
 /** remove: who holds whose shoulder. */
 const leave = story({
   id: 'pl-c-lnk-story-leave',
   title: 'One leaves the line',
   blurb: 'Each child has a hand on the shoulder of the next one. The teacher holds the first.',
   legend: { active: 'wants to go', write: 'takes the next shoulder', removed: 'gone' },
-  inputs: [num('who', 'Who leaves, from 1', 3, 1, 5)],
-  random: () => ({ who: String(rint(1, 5)) }),
+  inputs: [num('who', 'Who leaves, from 1', 2, 1, 4)],
+  random: () => ({ who: String(rint(1, 4)) }),
   plain: [
     ['start', 'everybody holds the next one'],
     ['ask', 'one goes: who holds them now?'],
@@ -97,10 +97,10 @@ const leave = story({
     ['done', 'the line is whole'],
   ],
   play: (t, v) => {
-    const k = whole(v.who, 1, 5, 'a place in the line') - 1
+    const k = whole(v.who, 1, 4, 'a place in the line') - 1
     const who = ['teacher', ...NAMES]
-    const G = t.grid('g', who.map((_, i) => [NAMES[i] ?? 'nobody']), { rowLabels: who, colLabels: ['holds'] })
-    t.step('start', `The line: ${NAMES.join(', ')}. ${NAMES[4]} is the last and holds nobody.`)
+    const G = t.grid('g', who.map((_, i) => [NAMES[i] ?? 'nobody']), { rowLabels: who, colLabels: ['holds'], dense: true })
+    t.step('start', `The line: ${NAMES.join(', ')}. ${NAMES[3]} is the last and holds nobody.`)
     G.role(k + 1, 0, 'active')
     t.step('ask', `${NAMES[k]} wants to go. Only one hand is on ${NAMES[k]}: that of ${k ? NAMES[k - 1] : 'the teacher'}.`)
     const next = NAMES[k + 1] ?? 'nobody'
@@ -122,7 +122,7 @@ const guess = story({
   id: 'pl-c-lnk-story-guess',
   title: 'Guess my number',
   blurb: 'From 1 to 64. Every question throws away one side.',
-  legend: { active: 'changed by the answer', found: 'the number' },
+  legend: { active: 'changed by the answer', pick: 'the number' },
   inputs: [num('secret', 'The secret number', 37, 1, 64)],
   random: () => ({ secret: String(rint(1, 64)) }),
   plain: [
@@ -135,7 +135,7 @@ const guess = story({
     const x = whole(v.secret, 1, 64, 'a secret number')
     let [lo, hi, asked] = [1, 64, 0]
     const R = t.grid('g', [[lo, hi, 64]], { colLabels: ['from', 'to', 'possible'] })
-    t.step('start', 'Any of 64 numbers. One after the other, that could take 64 questions.', { questions: 0 })
+    t.step('start', 'Any of 64 numbers. One after the other, that could take 64 questions.')
     while (lo < hi) {
       const m = (lo + hi + 1) >> 1
       const yes = x < m
@@ -146,11 +146,11 @@ const guess = story({
       R.set(0, 1, hi)
       R.set(0, 2, hi - lo + 1)
       R.role(0, yes ? 1 : 0, 'active')
-      t.step(yes ? 'below' : 'above', `“Is it below ${m}?” ${yes ? 'Yes' : 'No'}. So ${lo === hi ? `only ${lo} is left` : `it is one of ${lo} to ${hi}`}.`, { questions: ++asked })
+      t.step(yes ? 'below' : 'above', `Question ${++asked}: “Is it below ${m}?” ${yes ? 'Yes' : 'No'}. So ${lo === hi ? `only ${lo} is left` : `it is one of ${lo} to ${hi}`}.`)
     }
     R.clear()
-    for (let c = 0; c < 2; c++) R.role(0, c, 'found')
-    t.step('done', `It is ${x}, after ${asked} questions. Each one led to a smaller side, and the other side was never looked at again.`, { questions: asked })
+    for (let c = 0; c < 2; c++) R.role(0, c, 'pick')
+    t.step('done', `It is ${x}, after ${asked} questions. Each one led to a smaller side, and the other side was never looked at again.`)
   },
 })
 

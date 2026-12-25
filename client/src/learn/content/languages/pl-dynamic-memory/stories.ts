@@ -126,7 +126,7 @@ const book = story({
     G.role(0, 1, 'active')
     t.step('who', `All ${n + 1} held the same book. If each one thinks “somebody else will go”, nobody goes. So look at the card.`)
     G.clear()
-    G.set(0, 2, 'returned')
+    G.set(0, 2, 'back')
     G.role(0, 2, 'active')
     t.step('back', 'You have the card, so you take it back. Once, and after the last friend has read it.')
   },

@@ -11,7 +11,7 @@ const trip = story({
   id: 'pl-c-num-story-trip',
   title: 'Buses for a school trip',
   blurb: 'The sum gives a number with a point. You can only order whole buses.',
-  legend: { active: 'filled now', done: 'full', found: 'not full, but needed' },
+  legend: { active: 'filled now', done: 'full', pick: 'not full, but needed' },
   inputs: [num('kids', 'Children', 37, 1, 90), num('seats', 'Seats in a bus', 20, 15, 40)],
   random: () => ({ kids: String(rint(20, 85)), seats: String(rint(4, 7) * 5) }),
   plain: [
@@ -45,7 +45,7 @@ const trip = story({
       W.set(0, 0)
       B.clear()
       for (let k = 0; k < full; k++) B.role(k, 'done')
-      B.role(full, 'found')
+      B.role(full, 'pick')
       t.step('rest', `${rest === 1 ? 'One child is' : `${rest} children are`} left. That is no full bus, but it takes a whole one.`)
     }
     B.clear()
@@ -100,7 +100,7 @@ const clocks = story({
   id: 'pl-c-num-story-clocks',
   title: 'One message, three clocks',
   blurb: 'In January. The clocks disagree, and yet it is one moment.',
-  legend: { active: 'read now', found: 'the same for all' },
+  legend: { active: 'read now', pick: 'the same for all' },
   inputs: [num('hour', 'Hours since the year began, in London', 20, 5, 90)],
   random: () => ({ hour: String(rint(5, 90)) }),
   plain: [
@@ -111,8 +111,8 @@ const clocks = story({
   ],
   play: (t, v) => {
     const hour = whole(v.hour, 5, 90, 'hours')
-    const G = t.grid('g', CITIES.map(() => ['', '']), { rowLabels: CITIES.map(([c]) => c), colLabels: ['day', 'clock'] })
-    const C = t.array('count', ['?'], { label: 'hours since the agreed moment', index: false })
+    const G = t.grid('g', CITIES.map(() => ['', '']), { rowLabels: CITIES.map(([c]) => c), colLabels: ['day', 'clock'], dense: true })
+    const C = t.array('count', ['?'], { label: 'hours since the agreed moment', index: false, dense: true })
     t.step('start', 'A message arrives. When was that? Ask in three cities.')
     CITIES.forEach(([city, off], r) => {
       const min = hour * 60 + off
@@ -126,7 +126,7 @@ const clocks = story({
     })
     G.clear()
     C.set(0, hour)
-    C.role(0, 'found')
+    C.role(0, 'pick')
     t.step('count', `Now count the hours since the year began in London. That is ${hour}, and every city gets the same number.`)
     C.clear()
     t.step('done', 'Three clocks, one count. The count can be compared and subtracted. The clock is for reading.')
@@ -154,21 +154,21 @@ const packs = story({
     const cards = (p: number) => [0, 1, 2].map((i) => CARDS[(p * 3 + i * 7 + 1) % 10])
     const G = t.grid('g', [['', '', ''], ['', '', ''], ['', '', '']], { rowLabels: ['today', 'tomorrow', 'day 3'] })
     const next = (pack + 1) % 10
-    t.step('take', `Somebody shuffled this pack long ago and wrote ${pack} on it. Take it.`, { pack })
+    t.step('take', `Somebody shuffled this pack long ago and wrote ${pack} on it. Take it.`)
     cards(pack).forEach((c, i) => {
       G.clear()
       G.set(0, i, c)
       G.role(0, i, 'active')
-      t.step('deal', i ? `The next one is ${c}.` : `The first card is ${c}. Who would have guessed?`, { pack })
+      t.step('deal', i ? `The next one is ${c}.` : `The first card is ${c}. Who would have guessed?`)
     })
     G.clear()
     cards(pack).forEach((c, i) => G.set(1, i, c))
     G.role(0, 0, 'compare').role(1, 0, 'compare')
-    t.step('again', `The next day, pack ${pack} again: ${cards(pack).join(', ')}. Every card is the same.`, { pack })
+    t.step('again', `The next day, pack ${pack} again: ${cards(pack).join(', ')}. Every card is the same.`)
     G.clear()
     cards(next).forEach((c, i) => G.set(2, i, c))
-    t.step('other', `On the third day, pack ${next}: ${cards(next).join(', ')}. Another number, other cards.`, { pack: next })
-    t.step('done', 'The dealing was never left to chance. The number of the pack was the only surprise.', { pack: next })
+    t.step('other', `On the third day, pack ${next}: ${cards(next).join(', ')}. Another number, other cards.`)
+    t.step('done', 'The dealing was never left to chance. The number of the pack was the only surprise.')
   },
 })
 
