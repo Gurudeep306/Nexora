@@ -94,8 +94,8 @@ const list = story({
   title: 'One list, two phones',
   blurb: 'Two people look at one list. A copy on paper is a list of its own.',
   legend: { active: 'changed now', done: 'has it' },
-  inputs: [num('at', 'Which item is struck out first?', 1, 1, 4)],
-  random: () => ({ at: String(rint(1, 4)) }),
+  inputs: [num('at', 'Which item is struck out first?', 1, 1, 3)],
+  random: () => ({ at: String(rint(1, 3)) }),
   plain: [
     ['shared', 'one list, and two phones show it'],
     ['change', 'one of you strikes an item out'],
@@ -105,19 +105,19 @@ const list = story({
     ['done', 'ask first: the list, or a copy?'],
   ],
   play: (t, v) => {
-    const at = whole(v.at, 1, 4, 'an item') - 1
-    const items = ['tea', 'oil', 'egg', 'jam']
+    const at = whole(v.at, 1, 3, 'an item') - 1
+    const items = ['tea', 'oil', 'jam']
     const L = t.array('list', items, { label: 'the list, online', index: false })
-    const S = t.grid('phones', [[items.length], [items.length]], { label: 'who sees how many items?', rowLabels: ['your phone', 'other phone'], colLabels: ['items'] })
+    const S = t.grid('phones', [[items.length, items.length]], { label: 'items on each phone', colLabels: ['yours', 'other'], dense: true })
     t.step('shared', 'There is one list. Both phones only show it, neither has a list of its own.')
     const gone = items[at]
     L.set(at, '–')
     L.role(at, 'active')
     t.step('change', `On the other phone somebody strikes out the ${gone}.`)
-    S.set(0, 0, 3)
-    S.set(1, 0, 3)
-    S.role(0, 0, 'done').role(1, 0, 'done')
-    t.step('both', `Your phone shows 3 items too. Nobody sent you anything: it is the same list.`)
+    S.set(0, 0, 2)
+    S.set(0, 1, 2)
+    S.role(0, 0, 'done').role(0, 1, 'done')
+    t.step('both', `Your phone shows 2 items too. Nobody sent you anything: it is the same list.`)
     L.clear()
     S.clear()
     const left = items.filter((_, i) => i !== at)
@@ -125,7 +125,7 @@ const list = story({
     t.step('paper', 'Now somebody copies the list onto paper. From now on there are two lists.')
     P.set(0, '–')
     P.role(0, 'active')
-    t.step('alone', `The ${left[0]} is struck out on the paper. Both phones still show 3 items.`)
+    t.step('alone', `The ${left[0]} is struck out on the paper. Both phones still show 2 items.`)
     P.clear()
     t.step('done', 'The same action, and two outcomes. What decides is whether you hold the list or a copy.')
   },
