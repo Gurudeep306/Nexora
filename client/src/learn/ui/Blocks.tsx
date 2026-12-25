@@ -72,12 +72,15 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
   )
 }
 
+/** Stories never look at the language they are given. */
+const STORY_LANG = 'python' as const
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
 function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null; bank?: Map<string, Question> }) {
   const algo = getAlgorithm(b.algo)
   const t = useTopicPack()
   const answered = useAnswered()
-  const own = t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
+  // A story is the same picture and the same plain steps in every language, so it waits for no pack.
+  const own = t && algo?.story ? { lang: STORY_LANG, code: algo.code.pseudo ?? '', words: {} } : t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
   // Pause and predict: each question stops the animation; a right answer plays on.
   const ask = b.ask
@@ -90,7 +93,7 @@ function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz'
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      {t && !own && !algo.story ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
+      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
       {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )

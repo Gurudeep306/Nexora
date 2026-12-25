@@ -12,8 +12,8 @@ const SETS = fs.readdirSync(DIR).filter((f) => fs.existsSync(path.join(DIR, f, '
 const shape = () => import('../client/src/learn/content/languages/practice/shape.ts')
 const load = async (topic) => (await import(`../client/src/learn/content/languages/practice/${topic}/index.ts`)).default
 
-test('every stop of the first four stages has a set, in every language', () => {
-  const stops = ['first-program', 'variables', 'numbers', 'bits', 'text', 'input-output', 'conditions', 'if', 'loops', 'patterns', 'functions', 'scope', 'passing', 'recursion', 'closures']
+test('every stop of the shared path has a set, in every language', () => {
+  const stops = ['first-program', 'variables', 'numbers', 'bits', 'text', 'input-output', 'conditions', 'if', 'loops', 'patterns', 'functions', 'scope', 'passing', 'recursion', 'closures', 'arrays', 'grids', 'strings', 'maps-sets', 'iteration', 'memory', 'structs', 'debugging', 'errors', 'files', 'modules', 'testing']
   for (const s of stops) assert.ok(SETS.includes(`pl-${s}`), `pl-${s}`)
   for (const s of SETS) for (const part of ['in', 'solutions', 'slips']) assert.deepEqual(fs.readdirSync(path.join(DIR, s, part)).sort(), LANGS.map((l) => `${l}.ts`), `${s}/${part}`)
 })
@@ -34,6 +34,15 @@ test('a set is two like the lesson, one mixed and one hard, and no two problems 
 
 test('printing the example does not pass, once a program can read', async () => {
   for (const s of SETS) for (const p of (await load(s)).problems) if (p.tests[0].input) assert.ok(p.tests.some((t) => t.output.trim() !== p.tests[0].output.trim()), `${s}/${p.id}`)
+})
+
+test('the later stops say what to keep and where it is used, in a few words', async () => {
+  const LATER = ['arrays', 'grids', 'strings', 'maps-sets', 'iteration', 'memory', 'structs', 'debugging', 'errors', 'files', 'modules', 'testing'].map((s) => `pl-${s}`)
+  const words = (md) => md.replace(/[*#>_`|-]/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  for (const s of SETS) for (const p of (await load(s)).problems) {
+    if (LATER.includes(s)) assert.ok(p.after, `${s}/${p.id}`)
+    for (const line of p.after ? [p.after.idea, p.after.use] : []) assert.ok(line.trim() && words(line) <= 27, `${s}/${p.id}: ${words(line)} words`)
+  }
 })
 
 test('the server takes the progress and the answers of every problem', async () => {
