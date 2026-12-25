@@ -93,7 +93,7 @@ A folder may hold any number of things. Here we allow **at most two**, because m
       t: 'steps',
       title: 'Read this tree: 8 on top, 3 and 10 below it, 1 and 6 below the 3',
       items: [
-        { title: 'Find the root', md: '8. Nothing is above it.' },
+        { title: 'Find the root', md: 'The root is 8. Nothing is above it.' },
         { title: 'Find the children', md: '8 has 3 on the left and 10 on the right. 3 has 1 and 6.' },
         { title: 'Find the leaves', md: '1, 6 and 10 have nothing below them.' },
         { title: 'Count depth', md: '8 is at depth 0, 3 and 10 at depth 1, 1 and 6 at depth 2.' },
