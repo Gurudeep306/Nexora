@@ -91,9 +91,9 @@ Box<{=s}> b = …;            // @type
   bridge: {},
   labs: {
     inferred: { code: java('System.out.println(twice(7));\nSystem.out.println(twice("hi"));', { uses: 'util.List', helpers: 'static <T> List<T> twice(T x) {\n    return List.of(x, x);\n}' }), out: '[7, 7]\n[hi, hi]\n' },
-    dates: {
-      code: java('System.out.println(max(List.of(\n        LocalDate.of(2027, 2, 6), LocalDate.of(2026, 12, 24))));\nSystem.out.println(max(List.of("fig", "tea", "dal")));', { uses: 'time.LocalDate util.List', helpers: 'static <T extends Comparable<? super T>> T max(List<T> xs) {\n    T best = xs.get(0);\n    for (T x : xs) if (x.compareTo(best) > 0) best = x;\n    return best;\n}' }),
-      out: '2027-02-06\ntea\n',
+    either: {
+      code: java('System.out.println(max(List.of("fig", "tea", "dal")));\nSystem.out.println(max(List.of(7, 12, 3)));', { uses: 'util.List', helpers: 'static <T extends Comparable<T>> T max(List<T> xs) {\n    T best = xs.get(0);\n    for (T x : xs) if (x.compareTo(best) > 0) best = x;\n    return best;\n}' }),
+      out: 'tea\n12\n',
     },
     'array-trap': {
       code: java('Number[] a = new Integer[1];\ntry {\n    a[0] = 3.5;\n} catch (ArrayStoreException e) {\n    System.out.println(e);\n}'),

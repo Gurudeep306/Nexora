@@ -322,7 +322,7 @@ const walk: Page = {
 
 In package.json, \`"exports"\` says which files of a package others may import. All others stay private.
 
-Import with \`node:fs\` rather than \`fs\`: then nobody can slip in a package of the same name.
+Import with \`node:fs\` rather than \`fs\`: a reader sees at once that nothing has to be installed. Some newer ones, such as \`node:test\` and \`node:sqlite\`, exist only with \`node:\`.
 
 In a browser there is no search. \`import "tea"\` works only with an *import map* in the page, or a bundler such as Vite that does the searching beforehand.
 
@@ -344,7 +344,7 @@ const which: Page = {
       t: 'start',
       title: 'Two kinds of plug',
       scene: 'You bring a lamp from abroad. The current is the same, but the plug is different. With an adapter it works. You must only know which plug you hold.',
-      before: 'JavaScript had no modules at first. Node came with its own: `require`.',
+      before: 'JavaScript had no modules at first. Node took one that others had just designed: `require`.',
       trouble: 'In 2015 the language got `import`. Since then there are two, and mixing them up gives puzzling errors.',
       idea: 'Look at the file: **`.cjs` means `require`, `.mjs` means `import`**. For `.js`, `package.json` decides.',
       like: [
@@ -485,7 +485,7 @@ const which: Page = {
       blocks: [
         {
           t: 'md',
-          md: `\`require\` is an ordinary function, invented for Node in 2009. It reads the file and runs it, there and then. \`import\` came into the language in 2015. It is not a call but part of the file's head: tools can read it without running anything. That is why bundlers can leave out what nobody uses.
+          md: `\`require\` is an ordinary function. It comes from CommonJS, begun in 2009 for JavaScript outside the browser, and Node took it over. It reads the file and runs it, there and then. \`import\` came into the language in 2015. It is not a call but part of the file's head: tools can read it without running anything. That is why bundlers can leave out what nobody uses.
 
 Mixing them:
 

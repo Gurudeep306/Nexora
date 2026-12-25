@@ -39,7 +39,7 @@ runtime.GC()           // @found,after
 `,
     'pl-go-gc-pace': prog`
 // $ GOGC={=gogc} ./server   @start,goal
-var keep [{=live} << 20]byte
+var keep = make([]byte, {=live}<<20)
 
 func main() {
 	for {

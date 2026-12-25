@@ -358,7 +358,7 @@ const groups: Page = {
       ask: {
         q: 'The words are grouped by their length. How many lines are printed?',
         options: ['2', '3', '4'],
-        miss: ['cat and pen both have 3 letters, but mango stands between them.', '', 'to and be stand side by side, so they share one group.'],
+        miss: ['to and be share a group. mango and cat have different lengths, so they are two more.', '', 'to and be stand side by side, so they share one group.'],
         answer: 1,
         why: 'Lengths 2 2, then 5, then 3: three groups.',
       },

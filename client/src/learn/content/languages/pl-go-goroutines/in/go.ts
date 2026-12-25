@@ -192,7 +192,7 @@ fmt.Println(out)         // @after
       shows: 'panic: no milk\n',
       match: 'panic: no milk',
       why: 'The recover belongs to main. The panic is in another goroutine, and there nobody catches it. So the whole program ends.',
-      fix: [['	defer func() {\n		if r := recover(); r != nil {\n			fmt.Println("job failed")\n		}\n	}()\n	go job()\n', '	go func() {\n		defer func() {\n			if r := recover(); r != nil {\n				fmt.Println("job failed")\n			}\n		}()\n		job()\n	}()\n']],
+      fix: [['"time"', '"sync"'], ['	defer func() {\n		if r := recover(); r != nil {\n			fmt.Println("job failed")\n		}\n	}()\n	go job()\n	time.Sleep(50 * time.Millisecond)\n', '	var wg sync.WaitGroup\n	wg.Add(1)\n	go func() {\n		defer wg.Done()\n		defer func() {\n			if r := recover(); r != nil {\n				fmt.Println("job failed")\n			}\n		}()\n		job()\n	}()\n	wg.Wait()\n']],
       out: 'job failed\nmain goes on\n',
     }),
     three: goMistake({
