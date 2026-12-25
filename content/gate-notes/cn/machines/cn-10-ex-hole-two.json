@@ -1,0 +1,20 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "Two holes, one after the other",
+  "data": {
+    "first": 0,
+    "sizes": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "lost": [
+      2,
+      5
+    ]
+  }
+}

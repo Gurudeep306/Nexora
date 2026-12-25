@@ -1,0 +1,383 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Three departments inside one network",
+  "data": {
+    "nodes": [
+      {
+        "id": "out",
+        "part": "router",
+        "name": "Town campus",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Campus router",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "o",
+        "part": "switch",
+        "name": "Exam office",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "l",
+        "part": "switch",
+        "name": "Labs",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "h",
+        "part": "switch",
+        "name": "Hostel",
+        "at": [
+          2,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "out",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "o"
+      },
+      {
+        "a": "r",
+        "b": "l"
+      },
+      {
+        "a": "r",
+        "b": "h"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Numbers as they came",
+        "why": "The machines got 172.16.0.1, 172.16.0.2 and so on in the order they were bought. The router has to list every single one.",
+        "tones": {
+          "r": "bad"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.0.1",
+                "cells": [
+                  "172.16.0.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.0.2",
+                "cells": [
+                  "172.16.0.2",
+                  "hostel"
+                ]
+              },
+              {
+                "id": "r-172.16.0.3",
+                "cells": [
+                  "172.16.0.3",
+                  "labs"
+                ]
+              },
+              {
+                "id": "r-3,000 more rows",
+                "cells": [
+                  "3,000 more rows",
+                  "?"
+                ],
+                "tone": "bad"
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ],
+        "result": "one row for each machine"
+      },
+      {
+        "title": "Give each department a number",
+        "why": "The campus owns 16 host bits. It uses the first 8 of them for the department: 1 is the office, 2 the labs, 3 the hostel. The last 8 count the machines.",
+        "notes": {
+          "o": "number 1",
+          "l": "number 2",
+          "h": "number 3"
+        },
+        "tones": {
+          "r": "now"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.1",
+                "cells": [
+                  "172.16.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.2",
+                "cells": [
+                  "172.16.2",
+                  "labs"
+                ]
+              },
+              {
+                "id": "r-172.16.3",
+                "cells": [
+                  "172.16.3",
+                  "hostel"
+                ]
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ],
+        "result": "three rows"
+      },
+      {
+        "title": "Outside, nothing has changed",
+        "why": "A packet for 172.16.2.7 starts in the town. The router there knows one row, 172.16. It has never heard of departments, and nobody had to ask it.",
+        "notes": {
+          "out": "172.16: campus"
+        },
+        "tones": {
+          "out": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "out",
+              "r",
+              0.4
+            ],
+            "name": "to 172.16.2.7",
+            "tone": "seen"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.1",
+                "cells": [
+                  "172.16.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.2",
+                "cells": [
+                  "172.16.2",
+                  "labs"
+                ]
+              },
+              {
+                "id": "r-172.16.3",
+                "cells": [
+                  "172.16.3",
+                  "hostel"
+                ]
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Inside, one number more is read",
+        "why": "The campus router reads three numbers: 172.16.2. That is the row of the labs.",
+        "notes": {
+          "out": ""
+        },
+        "tones": {
+          "r": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "to 172.16.2.7",
+            "tone": "seen",
+            "via": [
+              "out"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.1",
+                "cells": [
+                  "172.16.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.2",
+                "cells": [
+                  "172.16.2",
+                  "labs"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-172.16.3",
+                "cells": [
+                  "172.16.3",
+                  "hostel"
+                ]
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Delivered to the labs",
+        "why": "There the 7 finds the machine. Office and hostel heard nothing.",
+        "tones": {
+          "l": "done"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "l",
+            "name": "to 172.16.2.7",
+            "tone": "done",
+            "via": [
+              "r"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.1",
+                "cells": [
+                  "172.16.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.2",
+                "cells": [
+                  "172.16.2",
+                  "labs"
+                ]
+              },
+              {
+                "id": "r-172.16.3",
+                "cells": [
+                  "172.16.3",
+                  "hostel"
+                ]
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "This is a subnet",
+        "why": "A network cut into parts by its owner. The border moved from bit 16 to bit 24, but only inside the campus.",
+        "tones": {
+          "r": "done"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Address starts with",
+              "Way"
+            ],
+            "rows": [
+              {
+                "id": "r-172.16.1",
+                "cells": [
+                  "172.16.1",
+                  "office"
+                ]
+              },
+              {
+                "id": "r-172.16.2",
+                "cells": [
+                  "172.16.2",
+                  "labs"
+                ]
+              },
+              {
+                "id": "r-172.16.3",
+                "cells": [
+                  "172.16.3",
+                  "hostel"
+                ]
+              }
+            ],
+            "title": "Campus router",
+            "beside": true
+          }
+        ],
+        "result": "inside: /24, outside: /16"
+      }
+    ]
+  }
+}

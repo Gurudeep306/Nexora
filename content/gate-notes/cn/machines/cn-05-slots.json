@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "access/slots",
+  "title": "Fixed slots",
+  "hint": "The slot ends when the last bit has left the cable.",
+  "data": {"hosts": 8, "bits": 200, "rate": 10, "length": 1000}
+}

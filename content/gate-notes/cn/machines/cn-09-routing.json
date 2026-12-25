@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "title": "How a network finds its ways",
+ "acts": [
+  "cn-09-act-learn",
+  "cn-09-act-deliver",
+  "cn-09-act-break",
+  "cn-09-act-map",
+  "cn-09-act-plan"
+ ]
+}

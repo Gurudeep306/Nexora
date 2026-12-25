@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/dhcp",
+ "title": "An address of its own",
+ "data": {},
+ "wide": true
+}

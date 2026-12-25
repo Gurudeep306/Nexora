@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/sockets",
+  "title": "The same packets, two rules",
+  "hint": "Switch between UDP and TCP."
+}

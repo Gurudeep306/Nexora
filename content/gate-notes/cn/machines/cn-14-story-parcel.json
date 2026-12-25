@@ -1,0 +1,137 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "One parcel, three trucks",
+ "hint": "What stays on the parcel, and what is new for each truck?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "a",
+    "part": "post",
+    "name": "Depot 1",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "b",
+    "part": "post",
+    "name": "Depot 2",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "ben",
+    "part": "house",
+    "name": "Ben",
+    "at": [
+     3,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "a"
+   },
+   {
+    "a": "a",
+    "b": "b"
+   },
+   {
+    "a": "b",
+    "b": "ben"
+   }
+  ],
+  "steps": [
+   {
+    "title": "The label says Ben",
+    "why": "Asha writes sender and receiver on the parcel. She does not know the way, only the nearest depot.",
+    "result": "the label is for the whole trip",
+    "notes": {
+     "you": "to Ben"
+    },
+    "packets": []
+   },
+   {
+    "title": "First truck",
+    "why": "The driver has a sheet of his own: from Asha to depot 1. He does not care for Ben at all.",
+    "notes": {
+     "you": "sheet 1"
+    },
+    "packets": [
+     {
+      "id": "p",
+      "at": [
+       "you",
+       "a",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Depot 1 reads the label",
+    "why": "It throws the old sheet away, looks for the next depot, and writes a new sheet: depot 1 to depot 2.",
+    "notes": {
+     "a": "sheet 2"
+    },
+    "packets": [
+     {
+      "id": "p",
+      "at": [
+       "a",
+       "b",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "The last truck",
+    "why": "Again a new sheet. The label is still the one that Asha wrote.",
+    "notes": {
+     "b": "sheet 3"
+    },
+    "packets": [
+     {
+      "id": "p",
+      "at": [
+       "b",
+       "ben",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Ben opens it",
+    "why": "Three sheets came and went. One label and the things inside stayed the same all the way.",
+    "result": "a sheet for each leg, a label for the trip",
+    "notes": {
+     "ben": "from Asha"
+    },
+    "packets": []
+   }
+  ]
+ }
+}

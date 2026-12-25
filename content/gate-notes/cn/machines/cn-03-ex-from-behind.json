@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/hamming",
+  "title": "The same word with place 1 first",
+  "data": {
+    "data": [
+      "0110"
+    ],
+    "wrong": [
+      "6"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/wire",
+  "title": "One way holds half of it",
+  "data": {
+    "bytes": 1500,
+    "mbps": 10,
+    "km": 2000
+  }
+}

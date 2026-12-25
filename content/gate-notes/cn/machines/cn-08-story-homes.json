@@ -1,0 +1,186 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Two homes want to talk directly",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "x",
+        "part": "router",
+        "name": "Home A",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "n",
+        "part": "cloud",
+        "name": "Internet",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "y",
+        "part": "router",
+        "name": "Home B",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "laptop",
+        "name": "Ravi",
+        "at": [
+          4,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "x"
+      },
+      {
+        "a": "x",
+        "b": "n"
+      },
+      {
+        "a": "n",
+        "b": "y"
+      },
+      {
+        "a": "y",
+        "b": "b"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Both are behind NAT",
+        "why": "Asha and Ravi want to send each other a film. Both have the address 192.168.1.10, each at home.",
+        "notes": {
+          "a": "192.168.1.10",
+          "b": "192.168.1.10"
+        }
+      },
+      {
+        "title": "Asha calls first",
+        "why": "Her packet can only go to the public address of Home B. The router there finds no row in its table: nobody inside has asked for this. It drops the packet.",
+        "tones": {
+          "y": "bad"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "y",
+            "name": "film",
+            "tone": "bad",
+            "via": [
+              "a",
+              "x",
+              "n"
+            ]
+          }
+        ],
+        "result": "no row, no entry"
+      },
+      {
+        "title": "Ravi calls first",
+        "why": "The same at the other end. Each door opens only from the inside.",
+        "tones": {
+          "x": "bad"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": "x",
+            "name": "film",
+            "tone": "bad",
+            "via": [
+              "b",
+              "y",
+              "n"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The usual way out",
+        "why": "Both call a third machine in the middle, and it passes everything on. That works, but it costs a server and a longer way.",
+        "tones": {
+          "n": "now"
+        },
+        "packets": [
+          {
+            "id": "p1",
+            "at": [
+              "a",
+              "x",
+              0.5
+            ],
+            "name": "film",
+            "tone": "seen"
+          },
+          {
+            "id": "q1",
+            "at": [
+              "b",
+              "y",
+              0.5
+            ],
+            "name": "call",
+            "tone": "seen"
+          }
+        ]
+      },
+      {
+        "title": "What if addresses were not short?",
+        "why": "Then each device could have one of its own, valid in the whole world. No table, no guessing.",
+        "notes": {
+          "a": "2001:db8:a::10",
+          "b": "2001:db8:b::10"
+        },
+        "tones": {
+          "a": "now"
+        },
+        "result": "this is IPv6"
+      },
+      {
+        "title": "Asha sends to Ravi",
+        "why": "The packet carries Ravi's own address from start to end. The routers only pass it on. Home B may still have a firewall, but now that is a choice.",
+        "tones": {
+          "b": "done"
+        },
+        "packets": [
+          {
+            "id": "z",
+            "at": "b",
+            "name": "film",
+            "tone": "done",
+            "via": [
+              "a",
+              "x",
+              "n",
+              "y"
+            ]
+          }
+        ],
+        "result": "end to end again"
+      }
+    ]
+  }
+}

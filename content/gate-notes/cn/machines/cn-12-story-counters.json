@@ -1,0 +1,146 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Every counter has its own words",
+ "hint": "What must both sides have agreed on before?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "t",
+    "part": "shop",
+    "name": "Tickets",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "c",
+    "part": "shop",
+    "name": "Canteen",
+    "at": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "p",
+    "part": "post",
+    "name": "Parcels",
+    "at": [
+     2,
+     2
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "t"
+   },
+   {
+    "a": "you",
+    "b": "c"
+   },
+   {
+    "a": "you",
+    "b": "p"
+   }
+  ],
+  "steps": [
+   {
+    "title": "“Two to Delhi, please”",
+    "why": "At the ticket counter these four words are enough. Nobody has to explain what they mean.",
+    "notes": {
+     "t": "2 tickets"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "t",
+       0.5
+      ],
+      "name": "2 Delhi",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "The same words in the canteen",
+    "why": "They arrive perfectly. But here they mean nothing. Good hearing is not yet understanding.",
+    "result": "arrived, not understood",
+    "notes": {
+     "c": "?"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "c",
+       0.5
+      ],
+      "name": "2 Delhi",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "People ask back. Programs cannot",
+    "why": "The canteen would say “sorry?” and laugh. A program stops at the first word that it does not expect.",
+    "notes": {
+     "c": "stops"
+    },
+    "packets": []
+   },
+   {
+    "title": "So each counter hangs up a list",
+    "why": "Which words exist, in which order they come, and how the answer looks. That list is a protocol.",
+    "notes": {
+     "t": "own list",
+     "c": "own list",
+     "p": "own list"
+    },
+    "packets": [],
+    "tones": {
+     "t": "done",
+     "c": "done",
+     "p": "done"
+    }
+   },
+   {
+    "title": "And a number over each window",
+    "why": "You go to the right window before you speak. In a network, this number is the port.",
+    "result": "right window, right words",
+    "notes": {
+     "t": "window 1",
+     "c": "window 2",
+     "p": "window 3"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "c",
+       0.5
+      ],
+      "name": "2 rotis",
+      "tone": "now"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/tunnel",
+  "title": "IPv6 across an IPv4 network",
+  "data": {
+    "mtu": 1500
+  }
+}

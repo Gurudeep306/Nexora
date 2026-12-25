@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/group",
+  "title": "A group on Ethernet",
+  "data": {
+    "groups": [
+      "224.129.1.5"
+    ]
+  }
+}

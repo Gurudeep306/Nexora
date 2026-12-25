@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/need",
+  "title": "A very small office",
+  "data": {
+    "tries": [
+      "30"
+    ]
+  }
+}

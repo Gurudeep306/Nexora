@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/range",
+  "title": "A range that is no single block",
+  "hint": "Each time the largest block that may start here.",
+  "data": {
+    "tries": [
+      "198.51.100.32 198.51.100.159",
+      "198.51.100.10 198.51.100.31",
+      "198.51.100.0 198.51.100.127"
+    ]
+  }
+}

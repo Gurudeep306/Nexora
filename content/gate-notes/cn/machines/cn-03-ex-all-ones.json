@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "0000 and FFFF count the same",
+  "hint": "Play both and compare the results.",
+  "data": {
+    "words": [
+      "0000 4A3B",
+      "FFFF 4A3B"
+    ]
+  }
+}

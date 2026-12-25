@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/shannon",
+  "title": "As much noise as signal",
+  "data": {
+    "hz": 4000,
+    "db": 0
+  }
+}

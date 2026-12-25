@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/pcm",
+  "title": "Music on a CD",
+  "data": {
+    "what": "Music",
+    "fmax": 20000,
+    "rate": 44100,
+    "bits": 16,
+    "channels": 2
+  }
+}

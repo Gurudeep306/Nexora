@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "apps/ftp",
+ "title": "A talk and a file, apart",
+ "hint": "Change who opens the data connection. Then add a firewall.",
+ "data": {}
+}

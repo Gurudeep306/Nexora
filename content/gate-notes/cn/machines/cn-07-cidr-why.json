@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/need",
+  "title": "Why classes were given up",
+  "data": {
+    "tries": [
+      "2000",
+      "300",
+      "5000"
+    ]
+  }
+}

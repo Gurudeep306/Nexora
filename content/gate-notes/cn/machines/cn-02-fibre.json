@@ -1,0 +1,19 @@
+{
+  "kind": "network",
+  "view": "physical/fibre",
+  "title": "Light stays in the glass",
+  "hint": "Choose an angle, measured from the upright line. Red light is lost.",
+  "data": {
+    "n1": 1.5,
+    "n2": 1.45,
+    "deg": 80,
+    "tries": [
+      60,
+      70,
+      80,
+      85
+    ],
+    "km": 100
+  },
+  "wide": true
+}

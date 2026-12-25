@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/class",
+  "title": "Just below and just above a border",
+  "data": {
+    "tries": [
+      "191.255.255.255",
+      "192.0.0.0",
+      "127.255.255.255",
+      "223.255.255.255"
+    ]
+  }
+}

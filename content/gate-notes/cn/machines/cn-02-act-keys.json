@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/keys",
+  "title": "Through the air on a wave",
+  "data": {
+    "bits": "10110010"
+  },
+  "wide": true
+}

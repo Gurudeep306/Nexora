@@ -1,0 +1,161 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "The sign that sent everybody back",
+ "hint": "Where does the number 2 come from?",
+ "data": {
+  "nodes": [
+   {
+    "id": "A",
+    "part": "house",
+    "name": "Upper village",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "part": "house",
+    "name": "Middle village",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "C",
+    "part": "shop",
+    "name": "Town",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "A",
+    "b": "B",
+    "label": "1 h"
+   },
+   {
+    "a": "B",
+    "b": "C",
+    "label": "1 h"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Both signs are true",
+    "why": "Middle is 1 hour from the town. Upper is 2 hours away, and its way leads through Middle.",
+    "notes": {
+     "A": "Town: 2 h",
+     "B": "Town: 1 h"
+    }
+   },
+   {
+    "title": "The bridge falls",
+    "why": "Middle sees it at once and wipes its sign clean. It asks around: does anybody know a way to the town?",
+    "notes": {
+     "B": "Town: ?"
+    },
+    "tones": {
+     "B": "now"
+    },
+    "links": {
+     "B>C": {
+      "state": "cut",
+      "label": ""
+     }
+    }
+   },
+   {
+    "title": "Upper answers",
+    "why": "“I do. 2 hours.” That is what its sign says. It does not add: “through you”.",
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "A",
+       "B",
+       0.6
+      ],
+      "name": "2 h",
+      "tone": "bad"
+     }
+    ],
+    "tones": {
+     "A": "now"
+    },
+    "links": {
+     "B>C": {
+      "state": "cut",
+      "label": ""
+     }
+    }
+   },
+   {
+    "title": "Middle believes it",
+    "why": "1 hour to Upper and 2 hours from there. A new sign goes up.",
+    "notes": {
+     "B": "Town: 3 h, by Upper"
+    },
+    "tones": {
+     "B": "bad"
+    },
+    "links": {
+     "B>C": {
+      "state": "cut",
+      "label": ""
+     }
+    },
+    "result": "1 + 2 = 3 h"
+   },
+   {
+    "title": "A driver follows the signs",
+    "why": "At Upper the sign says: to Middle. At Middle it says: to Upper. The driver goes back and forth.",
+    "packets": [
+     {
+      "id": "d",
+      "at": "B",
+      "name": "driver",
+      "tone": "bad",
+      "via": [
+       "A"
+      ]
+     }
+    ],
+    "links": {
+     "B>C": {
+      "state": "cut",
+      "label": ""
+     },
+     "A>B": {
+      "tone": "bad"
+     }
+    },
+    "result": "a loop"
+   },
+   {
+    "title": "The numbers climb",
+    "why": "Upper hears that Middle now needs 3, and corrects its own sign to 4. Then Middle writes 5. Nobody ever learns that the town is cut off.",
+    "notes": {
+     "A": "Town: 4 h",
+     "B": "Town: 5 h, by Upper"
+    },
+    "tones": {
+     "A": "bad",
+     "B": "bad"
+    },
+    "links": {
+     "B>C": {
+      "state": "cut",
+      "label": ""
+     }
+    },
+    "result": "3, 4, 5, …"
+   }
+  ]
+ }
+}

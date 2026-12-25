@@ -1,0 +1,162 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "A letter for someone who is not at home",
+ "hint": "Who is always there, and who is not?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "a",
+    "part": "post",
+    "name": "Your post office",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "b",
+    "part": "post",
+    "name": "Their post office",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "friend",
+    "part": "person",
+    "name": "Your friend",
+    "at": [
+     3,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "a"
+   },
+   {
+    "a": "a",
+    "b": "b"
+   },
+   {
+    "a": "b",
+    "b": "friend"
+   }
+  ],
+  "steps": [
+   {
+    "title": "You carry it there yourself",
+    "why": "Your friend is not at home. You walk back with the letter and try again tomorrow. Perhaps then you have no time.",
+    "result": "both must be there at once",
+    "notes": {
+     "friend": "away"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "b",
+       "friend",
+       0.6
+      ],
+      "name": "letter",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "A box that is always open",
+    "why": "Your friend's post office takes letters day and night. Now your friend may be away.",
+    "notes": {
+     "b": "box, always open"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": "b",
+      "name": "letter",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "And if that office cannot be reached?",
+    "why": "The road is closed today. You do not want to stand there and wait. So you hand the letter to your own post office.",
+    "notes": {
+     "a": "keeps trying",
+     "you": "done"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "you",
+       "a",
+       0.5
+      ],
+      "name": "letter",
+      "tone": "now"
+     }
+    ],
+    "links": {
+     "a>b": {
+      "state": "blocked"
+     }
+    }
+   },
+   {
+    "title": "Your office brings it to theirs",
+    "why": "It tries again until the road is open. You are asleep by now.",
+    "notes": {
+     "you": "asleep",
+     "a": ""
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "a",
+       "b",
+       0.5
+      ],
+      "name": "letter",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Your friend fetches it",
+    "why": "The office does not know when your friend comes home. So here it is the friend who asks: “anything for me?”",
+    "result": "pushed, pushed, then fetched",
+    "notes": {
+     "friend": "back home"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "b",
+       "friend",
+       0.5
+      ],
+      "name": "letter",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

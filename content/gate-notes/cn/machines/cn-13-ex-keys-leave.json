@@ -1,0 +1,8 @@
+{
+ "kind": "network",
+ "view": "security/pairs",
+ "title": "Four people",
+ "data": {
+  "n": 4
+ }
+}

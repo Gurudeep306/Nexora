@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/holes",
+  "title": "Several losses in one window",
+  "hint": "Change the number of losses.",
+  "data": {
+    "losses": 3
+  }
+}

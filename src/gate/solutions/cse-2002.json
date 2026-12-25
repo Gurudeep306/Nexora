@@ -545,6 +545,7 @@
       "verification": "Even HLT is fetched, incrementing PC before the processor halts."
     },
     "cse-2002-a-11": {
+      "shortcut": "A 0 in front and 1s behind are a start bit and stop bits. Their only job is to keep the receiver in step.\n\n- **Works when:** the padding is the same for every byte. Bits that never change can say nothing about the data.\n- **Fails when:** the added bit depends on the data, as a parity bit does. Then it is there for errors.",
       "approach": "In asynchronous (start-stop) transmission the leading 0 is the start bit and the trailing 1s are stop bits; they let the receiver re-synchronise on every byte.",
       "concepts": [
         "Asynchronous transmission",

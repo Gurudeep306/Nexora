@@ -1,0 +1,9 @@
+{
+ "kind": "network",
+ "view": "routing/lan",
+ "title": "Pairs on one LAN",
+ "hint": "Bright lines are pairs that keep in step.",
+ "data": {
+  "routers": 5
+ }
+}

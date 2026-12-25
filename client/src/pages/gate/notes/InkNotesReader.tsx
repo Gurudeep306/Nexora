@@ -41,7 +41,7 @@ const ExplainVideos = lazy(() => import('@/explain/ExplainVideos').then((m) => (
 const SectionExplain = lazy(() => import('@/explain/SectionExplain').then((m) => ({ default: m.SectionExplain })))
 
 const BLOCK_LABEL: Record<string, string> = {
-  intuition: 'Intuition', definition: 'Definition', theorem: 'Theorem', proof: 'Proof', derivation: 'Derivation',
+  why: 'Why it exists', terms: 'Words you need', world: 'Where you meet it', intuition: 'Intuition', definition: 'Definition', theorem: 'Theorem', proof: 'Proof', derivation: 'Derivation',
   example: 'Example', check: 'Check', trick: 'Trick', trap: 'Trap', table: 'Table', machine: 'Animation', strings: 'Animation', pattern: 'Animation', summary: 'Summary', note: 'Note', aside: 'Aside',
 }
 function conceptTitles(lesson: Lesson): Record<string, string> {

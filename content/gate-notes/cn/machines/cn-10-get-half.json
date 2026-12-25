@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-half",
+  "title": "Fast recovery",
+  "hint": "cwnd goes on from half of what was in flight."
+}

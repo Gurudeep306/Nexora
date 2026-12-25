@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/unknown",
+  "title": "Four numbers, one rule",
+  "data": {"bits": 1000, "rate": 100, "length": 1000, "speed": 200, "find": "bits"}
+}

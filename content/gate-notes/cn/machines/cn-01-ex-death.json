@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "layers/trait",
+  "title": "Where the state lives",
+  "data": {
+    "traits": [
+      "path",
+      "death"
+    ]
+  }
+}
