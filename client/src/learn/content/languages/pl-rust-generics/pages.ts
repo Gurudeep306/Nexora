@@ -25,6 +25,18 @@ const one: Page = {
         ['Monomorphization', 'The long word for it: the compiler makes one version for each type that is used.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-gen-story-jam', caption: 'How many recipes are written, and how many jams are cooked?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is different between the three functions?', 'Only the type of the numbers. Every other line is the same.'],
+        ['Then why did I write it three times?', 'Because I had to say a type, before I knew who would call it.'],
+        ['Who knows the type?', 'Whoever calls. They hold the list in their hand.'],
+        ['Can I leave a blank and let the caller fill it in?', 'Yes, if I write the same blank at every place where the type stands. Then all of them are filled in alike.'],
+        ['Is it slower with a blank?', 'No. It is filled in before the program runs, and each type gets a finished version of its own.'],
+        ['What is this blank called?', 'A **type parameter**, `<T>`. The function with it is **generic**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-one' },
     { t: 'syntax', id: 'fn', title: 'A function with a T' },
     {
@@ -55,6 +67,30 @@ const one: Page = {
       goal: 'Called with char, f64 and char. How many versions are made?',
       algo: 'pl-rust-gen-one',
       input: { s: 'char f64 char' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Swap the pair',
+          ask: 'You have (3, "tea") and want ("tea", 3), for any two types. What is the signature?',
+          work: ['The two types may differ, so two blanks: A and B.', 'A pair of A and B goes in.', 'A pair of B and A comes out.'],
+          answer: '`fn swap<A, B>(p: (A, B)) -> (B, A)`. The signature nearly says how it is done.',
+        },
+        {
+          title: 'What is T here?',
+          ask: "`fn first<T: Copy>(v: &[T]) -> T` is called with `&['a', 'b']` and with `&[1.5]`. What is T each time?",
+          work: ['The list goes in, so T can be read from its items.', 'First they are letters, then numbers with a point.'],
+          answer: '`char`, then `f64`. You don’t have to write it.',
+        },
+        {
+          title: 'Twice the same',
+          ask: 'It is called with f64 and once more with f64. How many copies are built?',
+          algo: 'pl-rust-gen-one',
+          input: { s: 'f64 f64' },
+          answer: 'One. A copy belongs to a type, not to a call.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -141,6 +177,18 @@ const bounds: Page = {
         ['`where`', 'A place after the signature for long bounds.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-gen-story-licence', caption: 'Who is turned away at the door, and what does the trip look like for the others?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my function do with a T?', 'It compares two of them. Without that it can’t find the largest.'],
+        ['Can every type be compared?', 'No. Which of two pens is larger? Nobody has said.'],
+        ['When should this be noticed?', 'As early as possible: at the call, by the one who brought the wrong type. Not deep inside my function.'],
+        ['So where must the condition stand?', 'In the signature. That is the only thing the caller reads.'],
+        ['What do I get in return?', 'Certainty. Inside I may compare, since nobody without this ability gets in.'],
+        ['What is this condition called?', 'A **bound**: `T: PartialOrd`. T may be anything, as long as it can do this.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-bounds' },
     { t: 'syntax', id: 'ways', title: 'Three ways to write it' },
     {
@@ -171,6 +219,30 @@ const bounds: Page = {
       goal: 'f64, Pen and i32 knock at the door. Who gets in?',
       algo: 'pl-rust-gen-bounds',
       input: { s: 'f64 Pen i32' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Print it twice',
+          ask: '`fn twice<T>(x: T)` should print x two times with `{}`. Which bound does it need?',
+          work: ['The body uses `{}`, and `{}` needs `Display`.', 'It only looks at x, so it needs no `Clone` or `Copy`.'],
+          answer: '`T: Display`, and nothing more. The body says which bounds you need.',
+        },
+        {
+          title: 'Is it in the list?',
+          ask: 'A generic `count(v, x)` counts how often x is in v. It uses `==`. Which bound?',
+          work: ['Equal or not: `PartialEq`.', 'Larger or smaller is never asked, so no `PartialOrd`.'],
+          answer: '`T: PartialEq`. With a smaller demand, more types may use it.',
+        },
+        {
+          title: 'Only the difficult ones',
+          ask: 'String and Pen ask for `largest`. Are they refused for the same reason?',
+          algo: 'pl-rust-gen-bounds',
+          input: { s: 'String Pen' },
+          answer: 'No. A String lacks only `Copy`. Pen has neither of the two.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -254,6 +326,17 @@ const struct: Page = {
         ['`impl<T>`', 'A block of methods that holds for every T.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a stack do with its items?', 'It puts them on top and takes them off. It never looks inside.'],
+        ['Then why does it have to know their type?', 'To know how much room each takes, and so that nobody puts a letter among numbers.'],
+        ['Do I have to decide that when I write the stack?', 'No, only when I make one. Until then the type can stay a blank.'],
+        ['Where does the blank go?', 'On the struct itself: a stack of **some** T. The field and the methods use the same T.'],
+        ['What do I get when I take something off?', 'A T again. With a stack of numbers it is surely a number, so I need no check.'],
+        ['How do I write it?', '**`struct Stack<T>`**, and `impl<T> Stack<T>` for its methods.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-struct' },
     { t: 'syntax', id: 'stack', title: 'T in the struct, and in the impl' },
     {
@@ -284,6 +367,30 @@ const struct: Page = {
       goal: 'x and 5 and y and 2: which one goes on which stack?',
       algo: 'pl-rust-gen-struct',
       input: { s: 'x 5 y 2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Old and new',
+          ask: 'A struct should remember a value and the one before it, for any type. What are its fields?',
+          work: ['The value now: `now: T`.', 'The one before may not exist yet: `before: Option<T>`.', 'Both have the same T.'],
+          answer: '`struct Change<T> { now: T, before: Option<T> }`',
+        },
+        {
+          title: 'Does this compile?',
+          ask: '`let mut s = Vec::new(); s.push(1); s.push("two");`',
+          work: ['The first push fixes T: a whole number.', 'The second brings a text.', '`mismatched types`, in the line of the second push.'],
+          answer: 'No. One list has one T.',
+        },
+        {
+          title: 'Only letters',
+          ask: 'x, y and z are pushed. What does the stack of numbers say to `pop`?',
+          algo: 'pl-rust-gen-struct',
+          input: { s: 'x y z' },
+          answer: '`None`. The letters all went to the other stack.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -368,6 +475,17 @@ const number: Page = {
         ['Array', '`[T; N]`: exactly N items, side by side, without the heap.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What makes two egg boxes different?', 'The number of places. All else is the same.'],
+        ['When is that number known?', 'When the box is made. It never changes after that.'],
+        ['What is known beforehand, who can check it?', 'The compiler. It can say “this is a box for 6” before a single egg is there.'],
+        ['Where does the number have to stand for that?', 'In the type. What stands in an ordinary field is known only while the program runs.'],
+        ['What do I get for it?', 'The exact size is fixed. So the places can lie in the struct itself, without a trip to the heap.'],
+        ['How do I write a number into a type?', 'As a parameter like T, but with `const`: **`struct Last<const N: usize>`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-gen-number' },
     { t: 'syntax', id: 'const', title: 'const N: usize' },
     {
@@ -398,6 +516,30 @@ const number: Page = {
       goal: 'Keep the last 2 of four numbers. Which cell is written over?',
       algo: 'pl-rust-gen-number',
       input: { a: '7 2 5 9', n: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A board',
+          ask: 'A game board has W columns and H rows. Which field holds it, and what is the type of a chess board?',
+          work: ['A row has W cells: `[u8; W]`.', 'There are H rows: `[[u8; W]; H]`.', 'Chess has 8 of each.'],
+          answer: '`Board<8, 8>`, with 64 cells in the struct itself.',
+        },
+        {
+          title: 'Where does the next one go?',
+          ask: 'N is 3 and at is 2. After writing, where is at? How do you work it out?',
+          work: ['The next cell would be 3, but there are only 0, 1 and 2.', '`(at + 1) % N` is 3 % 3, so 0.'],
+          answer: '0. The rest of a division leads back to the front by itself.',
+        },
+        {
+          title: 'Not full yet',
+          ask: 'N is 5, but only two numbers come. What stands in the other cells?',
+          algo: 'pl-rust-gen-number',
+          input: { a: '4 8', n: '5' },
+          answer: 'Zeros. An array always has all its cells, so count separately how many are real.',
+        },
+      ],
     },
     {
       t: 'use',

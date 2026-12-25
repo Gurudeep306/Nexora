@@ -8,6 +8,35 @@ const grow: Page = {
   summary: 'A Vec grows by moving to a bigger block.',
   blocks: [
     {
+      t: 'opening',
+      title: 'Why Rust exists, and where this track leads',
+      points: [
+        ['house', 'It began with a lift', 'In 2006 Graydon Hoare came home to a lift that was out of order. Its software had crashed. He began to design Rust.'],
+        ['question', 'The choice before Rust', 'C and C++ are fast, but one memory mistake can let attackers in. Java and Python avoid that with a helper that runs along.'],
+        ['bulb', 'What Rust does instead', 'The **compiler** checks the memory rules before the program runs. So it is fast **and** safe, with no helper running along.'],
+        ['gauge', 'Does it work?', 'In Android, Google estimates about 1000 times fewer memory-safety holes per line in Rust than in its C and C++ code.'],
+        ['rocket', 'What it is good at', 'Parts that must be fast and must not fail: browsers, the Linux kernel, servers, command-line tools.'],
+        ['scale', 'What it asks of you', 'The compiler refuses more at first, and its messages take practice. You fix at your desk what would otherwise fail at a user’s.'],
+      ],
+      stops: [
+        ['Vec and slices', 'You can keep a list that grows, and look at a part of it.'],
+        ['String and &str', 'You can build texts and take them apart, in any script.'],
+        ['HashMap and BTreeMap', 'You can count, group, and find things by name.'],
+        ['Iterators', 'You can say what you want from a list, without counting places.'],
+        ['Option, Result and ?', 'You can treat a missing value or an error as an ordinary answer.'],
+        ['Structs and impl', 'You can make types of your own, with rules nobody can get around.'],
+        ['Enums and match', 'You can say “one of these”, and the compiler finds the case you forgot.'],
+        ['Traits', 'You can let different types keep the same promise.'],
+        ['Generics', 'You can write a function once, for many types.'],
+        ['Trait objects', 'You can choose the method while the program runs.'],
+        ['Ownership', 'You know who gives memory back, and why nobody has to remember it.'],
+        ['Borrowing', 'You can lend a value, and read the compiler’s messages about it.'],
+        ['Lifetimes', 'You can say how long a reference is good.'],
+        ['Box, Rc and RefCell', 'You can build trees, and share one value between owners.'],
+        ['Threads', 'You can use several cores at once, without data races.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'When the table gets too small',
       scene: 'Six friends sit at a table for six. A seventh comes. They all move to a table for twelve, and the next few find a seat at once.',
@@ -23,6 +52,18 @@ const grow: Page = {
         ['Vec', 'A list that can grow, said “vector”. Its items lie side by side on the heap.'],
         ['Length', 'How many items are in it now.'],
         ['Capacity', 'How many fit in before it has to move.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-rust-vec-story-table', caption: 'Watch how rarely anyone has to get up. Try 8 friends.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What don’t I know when I begin?', 'How many will come. So whatever size I choose now can turn out too small.'],
+        ['Can I just put one more chair at the end?', 'Not if someone sits there already. In memory too, the place behind a list may belong to something else.'],
+        ['So what happens when it is full?', 'Everyone moves to a bigger place. That is the expensive moment: each item has to go along.'],
+        ['How much bigger should the new place be?', 'With one more place each time, the next arrival makes everyone move again. With **twice** the places, there is peace for a long while.'],
+        ['Which two numbers must I remember then?', 'How many are here, and how many fit. The next one needs a move only when both are equal.'],
+        ['Who does the counting and moving?', 'A list that keeps spare room, watches both numbers and moves by itself: a **`Vec`**.'],
       ],
     },
     { t: 'viz', algo: 'pl-rust-vec-grow' },
@@ -55,6 +96,30 @@ const grow: Page = {
       goal: 'There is room for two. What happens at the third?',
       algo: 'pl-rust-vec-grow',
       input: { a: '6 2 9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Coins in a purse',
+          ask: 'Room for 4 at first, doubled when full. You push 9 coins. How often does the list move, with how many items?',
+          work: ['Coins 1 to 4 fit.', 'Coin 5: room for 8, and 4 items move.', 'Coins 6 to 8 fit.', 'Coin 9: room for 16, and 8 items move.'],
+          answer: 'Two moves, 12 items in all. That is little more than one per push.',
+        },
+        {
+          title: 'You know the number',
+          ask: 'A class has 60 pupils. You write `Vec::with_capacity(60)` and push 60 names. How often does the list move?',
+          work: ['`with_capacity(60)` asks for room for at least 60 at once.', 'The length is still 0: room is not items.', 'Each push finds a free place, up to the 60th.'],
+          answer: 'Never. If you know the number, say it first.',
+        },
+        {
+          title: 'Exactly full',
+          ask: 'Four numbers go in, and at the end the block is full. How often did it move?',
+          algo: 'pl-rust-vec-grow',
+          input: { a: '5 9 2 6' },
+          answer: 'Once, at the third number. Being full costs nothing: only the **next** push would move it again.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +204,16 @@ const slices: Page = {
         ['Range', '`1..4` means 1, 2, 3. The end is left out.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need for the average of one week?', 'Seven numbers that lie side by side in the list. Nothing else of the month matters.'],
+        ['Do I need my own copy of them?', 'No. I only read them, and they lie there already.'],
+        ['What must I say so that someone finds them?', 'Where the first one is. But that alone doesn’t say where to stop.'],
+        ['What happens if I keep the end apart from the start?', 'The two can stop matching. Then someone reads beyond the part, and gets numbers that mean something else.'],
+        ['How do I keep them together?', 'As one value: a start **and** a length, checked at every access. That is a **slice**, `&v[a..b]`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-vec-slice' },
     { t: 'syntax', id: 'ranges', title: 'Which part?' },
     {
@@ -169,6 +244,29 @@ const slices: Page = {
       goal: 'Cut out a part, split the list, and walk through it in pairs.',
       algo: 'pl-rust-vec-slice',
       input: { a: '4 7 1 3 0 8' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Pages of a book',
+          ask: 'You want the pages at places 10 to 14 of a list, both included. What do you write, and how long is the slice?',
+          work: ['The start is 10.', 'The end is left out, so it must be one further: 15.', 'The length is the end minus the start: 15 − 10.'],
+          answer: '`&pages[10..15]`, with 5 pages. Or `&pages[10..=14]`, which takes the end in.',
+        },
+        {
+          title: 'Did the price go up?',
+          ask: 'The prices are 40, 42, 41, 45. How many times is a price higher than the one just before it?',
+          work: ['Look at neighbours, two at a time: `prices.windows(2)`.', 'The pairs are (40, 42), (42, 41), (41, 45).', 'In the first and the last pair the second number is higher.'],
+          answer: 'Twice. Four numbers have three pairs of neighbours.',
+        },
+        {
+          title: 'An empty part',
+          ask: 'v has 3 items. What are `&v[3..]` and `&v[4..]`?',
+          work: ['From place 3 on: that is just behind the last item. Nothing is left, and that is allowed.', 'Place 4 lies outside the list, so it can’t be a start.'],
+          answer: '`&v[3..]` is an empty slice. `&v[4..]` stops the program.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -254,6 +352,16 @@ const change: Page = {
         ['Linear', 'Twice as many items, twice as much work.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a list promise about its places?', 'They are numbered without a gap. Place 0, 1, 2, and so on, each with an item.'],
+        ['What is wrong right after I take one from the middle?', 'There is a gap. One place has nothing in it, and the list isn’t allowed to stay that way.'],
+        ['Which ways are there to close a gap?', 'Everyone behind it moves up one place. Or a single one, from the end, comes and fills it.'],
+        ['What does each way cost me?', 'Moving up costs one step for each item behind the gap. Filling costs one step, but the order is no longer the same.'],
+        ['So what must I ask before I choose?', 'Does the order matter? If yes, **`remove`**. If not, **`swap_remove`**. And at the end of the list there is no gap at all: `pop`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-vec-change' },
     { t: 'syntax', id: 'edit', title: 'Six ways to change it' },
     {
@@ -284,6 +392,30 @@ const change: Page = {
       goal: 'Take out place 0 in two ways. Compare what moves.',
       algo: 'pl-rust-vec-change',
       input: { a: '4 8 6 1', k: '0' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A song at the top',
+          ask: 'A playlist has 500 songs. You add one at place 0, and another at the end. How many songs move each time?',
+          work: ['Place 0: all 500 stand behind it, so all move back by one.', 'At the end nobody stands behind it.'],
+          answer: '500 against none. (The end can cost a move to a bigger block, but rarely.)',
+        },
+        {
+          title: 'Old messages',
+          ask: 'Ages in days: 3, 40, 12, 55, 8. Delete all older than 30, and keep the order. Which tool?',
+          work: ['With `remove` in a loop, the later places shift under your counter.', '`ages.retain(|&d| d <= 30)` asks once for each item.', 'It keeps 3, 12 and 8, and closes all gaps in one pass.'],
+          answer: '`retain`, and the list is 3, 12, 8.',
+        },
+        {
+          title: 'The one before the last',
+          ask: 'Take out place 2 of four numbers. How many move with `remove`, and how many with `swap_remove`?',
+          algo: 'pl-rust-vec-change',
+          input: { a: '7 3 9 5', k: '2' },
+          answer: 'One each time. This close to the end, both do the same.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +499,18 @@ const sort: Page = {
         ['Stable', 'Items that count as equal keep the order they had.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-vec-story-book', caption: 'Each look rules out half of what is left. Try a letter that is not there.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does one look tell me in a list without order?', 'Only whether this one is it. About all the others I know nothing.'],
+        ['What more would I know if the list were in order?', 'Whether to go on to the left or to the right. The other side is out, without a look at it.'],
+        ['Where should I look to rule out the most?', 'In the middle. Then half is gone, whichever way the answer goes.'],
+        ['How long can that go on?', 'A million, half a million, a quarter: after 20 halvings one is left.'],
+        ['What if it isn’t there?', 'Then nothing is left between left and right. But that very spot is where it belongs, and that is worth knowing.'],
+        ['What must I do first, then?', 'Put the list in order, **once**: `sort`. After that each question is a **binary search**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-vec-sorted' },
     { t: 'syntax', id: 'order', title: 'Which order?' },
     {
@@ -397,6 +541,30 @@ const sort: Page = {
       goal: 'Is 4 in the list? And if not, where does it belong?',
       algo: 'pl-rust-vec-sorted',
       input: { a: '8 2 6 2 9', x: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Guess my number',
+          ask: 'I think of a number from 1 to 100. I answer “higher” or “lower”. How many guesses do you need at most?',
+          work: ['Guess the middle each time. After one guess at most 50 are left.', 'Then at most 25, 12, 6, 3, 1.', 'The last one still needs its guess.'],
+          answer: '7, if you always take the middle. 1, 2, 3 and so on would take up to 100.',
+        },
+        {
+          title: 'How many passed?',
+          ask: 'Marks in order: 22, 35, 40, 40, 71, 90. How many are below 40, without looking at each?',
+          work: ['The marks below 40 all stand at the front.', '`marks.partition_point(|&m| m < 40)` finds where they end, by halving.', 'That is place 2, and in front of place 2 stand two marks.'],
+          answer: '2. So 4 have passed.',
+        },
+        {
+          title: 'Smaller than all',
+          ask: 'Where does 1 belong in the sorted list?',
+          algo: 'pl-rust-vec-sorted',
+          input: { a: '6 4 8 4', x: '1' },
+          answer: 'At the front: `Err(0)`. That is a useful answer, not a failure.',
+        },
+      ],
     },
     {
       t: 'use',

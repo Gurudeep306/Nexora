@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { oneOf, typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Smart pointers: a list out of Boxes, a count of owners, a rule that is
@@ -157,4 +158,4 @@ export const weak: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [box, rc, refcell, weak]
+export const algorithms: Algorithm[] = [...stories, box, rc, refcell, weak]

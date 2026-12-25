@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Trait objects: the table behind a call, one list for many types, how to
@@ -179,4 +180,4 @@ export const steps: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [table, list, choice, steps]
+export const algorithms: Algorithm[] = [...stories, table, list, choice, steps]

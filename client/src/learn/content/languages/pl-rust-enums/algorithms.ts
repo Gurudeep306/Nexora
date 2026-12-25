@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Enums and match: a value that is one of several and carries its own data, a
@@ -179,4 +180,4 @@ export const state: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [data, cases, patterns, state]
+export const algorithms: Algorithm[] = [...stories, data, cases, patterns, state]

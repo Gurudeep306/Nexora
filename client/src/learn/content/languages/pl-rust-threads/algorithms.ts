@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Threads: a list that moves into a thread and a result that comes back, a
@@ -185,4 +186,4 @@ export const safe: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [spawn, mutex, channel, safe]
+export const algorithms: Algorithm[] = [...stories, spawn, mutex, channel, safe]

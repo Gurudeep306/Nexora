@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Lifetimes: an arrow that would outlive its value, a result as short-lived as
@@ -179,4 +180,4 @@ export const back: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [outlive, shorter, rules, record, back]
+export const algorithms: Algorithm[] = [...stories, outlive, shorter, rules, record, back]

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Borrowing: several readers, one writer, why not both, where a loan ends, and
@@ -187,4 +188,4 @@ export const message: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [look, change, either, until, message]
+export const algorithms: Algorithm[] = [...stories, look, change, either, until, message]

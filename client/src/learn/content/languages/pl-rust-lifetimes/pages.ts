@@ -24,6 +24,18 @@ const outlive: Page = {
         ['Dangling reference', 'An arrow to a value that no longer exists. Rust doesn’t let one arise.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-lif-story-house', caption: 'The note stays in the pocket. On which day does it stop being true?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a note with an address promise?', 'That something is there. It can’t know what happens to the house.'],
+        ['When does the promise break?', 'When the house is gone, and somebody still uses the note.'],
+        ['Is it bad to have an old note?', 'Not in itself. It is only bad to follow it.'],
+        ['What would I have to compare, to be sure?', 'Two times: until when the house stands, and until when the note is used.'],
+        ['Can I see both in the text of a program?', 'Yes. The house stands up to the brace of its owner. The note is used up to the last line that reads it.'],
+        ['Who compares them?', 'The compiler. The time in which an arrow is good is called its **lifetime**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-outlive' },
     { t: 'syntax', id: 'times', title: 'Two times to compare' },
     {
@@ -54,6 +66,29 @@ const outlive: Page = {
       goal: 'The same block, with snow. Where may r still be read?',
       algo: 'pl-rust-lif-outlive',
       input: { w: 'snow' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which one is good?',
+          ask: 'In a block, `let s = String::from("hi"); r = &s;` and `let n = 5; k = n;`. After the block, which can be read, r or k?',
+          work: ['r is an arrow to s, and s ended at the brace.', 'k is a number of its own, a copy of n.'],
+          answer: 'Only k. A copy needs nobody else to stay alive.',
+        },
+        {
+          title: 'How do you repair it?',
+          ask: 'r should be read after the block. s is made inside. Two ways?',
+          work: ['Let s live longer: make it outside, before the block.', 'Or let the text itself come out: `r = s;` gives it away instead of lending it.'],
+          answer: 'Move the owner out, or move the value out. Nothing else helps.',
+        },
+        {
+          title: 'A list that forgets',
+          ask: '`let first = &v[0]; drop(v); println!("{first}");` Is there a block missing? What is wrong?',
+          work: ['`drop(v)` ends v right there, like a brace.', 'first leads into v, and is read afterwards.'],
+          answer: 'Refused: v may not go while it is lent. An end needn’t be a brace.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -135,6 +170,18 @@ const write: Page = {
         ['Lifetime parameter', 'A name for a time, such as `\'a`, said “tick a”. It stands in `<…>`, right after the name.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-lif-story-books', caption: 'Two books, two owners, and one of them leaves first. Until when is it safe to read on?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when I get a book passed on?', 'That it belongs to one of two people. Not to which.'],
+        ['Until when may I read it?', 'If I knew the owner: until they leave. I don’t, so I have to be careful.'],
+        ['Which day is safe in any case?', 'The day on which the first of the two leaves. Up to then, both are still here.'],
+        ['Why can’t the compiler look which one it is?', 'That may depend on the input, a different one each time. It reads the signature, not the future.'],
+        ['What must the signature tell it, then?', 'From which inputs the result may come. Whoever isn’t named doesn’t matter.'],
+        ['How do I write that?', "With the same **tag** on them: `'a` at the inputs in question, and at the result."],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-shorter' },
     { t: 'syntax', id: 'tick', title: 'A name for a time' },
     {
@@ -165,6 +212,30 @@ const write: Page = {
       goal: 'sun and cloud: which one is longer, and until when may r be read?',
       algo: 'pl-rust-lif-shorter',
       input: { x: 'sun', y: 'cloud' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who gets a tag?',
+          ask: "`fn pick(a: &str, b: &str, n: usize) -> &str` gives back the first n letters of a. b is only printed. Where does `'a` go?",
+          work: ['The result leads into a: both get the tag.', 'b has nothing to do with the result.', 'n is a number, not an arrow.'],
+          answer: "`fn pick<'a>(a: &'a str, b: &str, n: usize) -> &'a str`",
+        },
+        {
+          title: 'Does a tag help?',
+          ask: "x ends in line 5, and the result is read in line 8. Can you write `'a` somewhere so that it works?",
+          work: ['A tag only **says** how long something is good.', 'It doesn’t keep x alive for one line more.'],
+          answer: 'No. Make x live longer, or hand back a `String`.',
+        },
+        {
+          title: 'Both equally long',
+          ask: 'The words are tea and pie. Which does it hand back, and what does the compiler say of the result?',
+          algo: 'pl-rust-lif-shorter',
+          input: { x: 'tea', y: 'pie' },
+          answer: 'One of them, by the rule in the body. For the compiler nothing changes: good only while both are.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -250,6 +321,17 @@ const rules: Page = {
         ['Method', 'A function called with a dot. Its first input is `&self`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['When is there nothing to ask?', 'When there is only one possible answer. One arrow goes in, one comes out: where else could it lead?'],
+        ['What do I have to write then?', 'Nothing that says more than what everyone can see already.'],
+        ['And in a method of a struct?', 'Mostly it hands out a part of the struct itself. So that is a good guess when nothing is written.'],
+        ['When does guessing become dangerous?', 'When two are possible. A wrong guess would blame the wrong line later.'],
+        ['What should the compiler do then?', 'Ask, instead of choosing by itself. I know the answer, since I wrote the function.'],
+        ['What is this filling in called?', "**Elision**: three small rules. Where they end, I write `'a` myself."],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-rules' },
     { t: 'syntax', id: 'filled', title: 'Short, and what it means' },
     {
@@ -280,6 +362,29 @@ const rules: Page = {
       goal: 'The first function is now called start. Follow the rules line by line.',
       algo: 'pl-rust-lif-rules',
       input: { f: 'start' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Written or not?',
+          ask: "Which one needs an `'a`? `fn a(s: &str) -> usize`, `fn b(s: &str) -> &str`, `fn c(s: &str, t: &str) -> &str`",
+          work: ['a gives a number: there is no arrow in the result.', 'b has one arrow in: it comes from there.', 'c has two in: it could be either.'],
+          answer: 'Only c.',
+        },
+        {
+          title: 'The rule guesses wrong',
+          ask: '`fn find(&self, word: &str) -> &str` hands back a part of word. What does the compiler assume?',
+          work: ['With `&self`, the result is taken to lead into self.', 'But the body gives back word, so the two don’t agree.'],
+          answer: "It refuses. Say it yourself: `word: &'a str` and `-> &'a str`.",
+        },
+        {
+          title: 'What stands there really?',
+          ask: 'Write out `fn last(v: &[i32]) -> &i32`, as the compiler reads it.',
+          work: ['One arrow goes in, and it gets a tag.', 'The result gets the same one.'],
+          answer: "`fn last<'a>(v: &'a [i32]) -> &'a i32`",
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +472,17 @@ const records: Page = {
         ['Field', 'One of these values, read with a dot: `card.name`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What is a bookmark worth without its book?', 'Nothing. It holds no text, only a place.'],
+        ['Does the bookmark know that?', 'By its look, no. It is whole and handsome, and yet it leads nowhere.'],
+        ['Where should it be noted that it depends on a book?', 'On the bookmark itself, so that everyone who gets one sees it.'],
+        ['What must be checked then?', 'That no bookmark is used after its book is gone. The same comparison as for a single arrow.'],
+        ['What if the thing should stand on its own?', 'Then it needs the text itself, not a place in it. That costs a copy and brings peace.'],
+        ['How is the note on the bookmark written?', "With `'a` in the type: **`struct Card<'a>`**. A card with a `String` needs none."],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-record' },
     { t: 'syntax', id: 'field', title: "'a in a type" },
     {
@@ -397,6 +513,30 @@ const records: Page = {
       goal: 'Tara’s card points into the line. What may not happen while it’s used?',
       algo: 'pl-rust-lif-record',
       input: { w: 'Tara' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Own or borrow?',
+          ask: 'A program reads a line, takes it apart, prints two parts, and reads the next line. Card with `&str` or with `String`?',
+          work: ['The card lives only as long as the line.', 'After printing, nobody needs it any more.'],
+          answer: '`&str`. Nothing is copied, and the card ends before the line does.',
+        },
+        {
+          title: 'A list of members',
+          ask: 'The same card, but you collect all of them and print them at the end. Each line is read into the same variable.',
+          work: ['The next line writes over the last one.', 'All the old cards would lead into it.'],
+          answer: '`String` in the card. What outlives its line must own its text.',
+        },
+        {
+          title: 'A shorter name',
+          ask: 'The name is Om. The card ends before the text or after it?',
+          algo: 'pl-rust-lif-record',
+          input: { w: 'Om' },
+          answer: 'Before it. The order is what matters, not how long the name is.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -480,6 +620,17 @@ const back: Page = {
         ['Local variable', 'A variable made inside a function. It ends with the call.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What is left when a function ends?', 'Its result. All that it made for itself is cleared away.'],
+        ['What if the result is an arrow to something cleared away?', 'Then it was wrong before anyone could read it.'],
+        ['Which arrows are still good after the call?', 'Those that lead to something that was there before: what the caller brought along.'],
+        ['Is there anything that is always there?', 'Yes. Texts in quotes are part of the program itself. They were there before it started.'],
+        ['And if I have built something new?', 'Then I give away the thing itself. The caller becomes its owner, and it isn’t cleared away.'],
+        ['How do I write these three?', "`&str` from an input, **`&'static str`** for a text in the program, **`String`** for something new."],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-lif-back' },
     { t: 'syntax', id: 'static', title: 'From start to end' },
     {
@@ -510,6 +661,30 @@ const back: Page = {
       goal: 'n is 7 now. Which text is fixed, and which one is built?',
       algo: 'pl-rust-lif-back',
       input: { n: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three functions',
+          ask: 'What is the type? A weekday’s name (1 to 7); the first word of a line; a greeting with a name.',
+          work: ['Weekdays are seven fixed texts in the program.', 'The first word is a part of the input.', 'The greeting is built anew each time.'],
+          answer: "`&'static str`; `&str` from the input; `String`.",
+        },
+        {
+          title: 'Sometimes new, sometimes not',
+          ask: 'A function gives back "none", or a text it has built. What is the type?',
+          work: ['One type must do for both.', 'The fixed text can become a `String`: `"none".to_string()`.', 'The other way round it wouldn’t work.'],
+          answer: '`String`. The small copy hurts nobody.',
+        },
+        {
+          title: 'Zero',
+          ask: 'n is 0. Which of the two texts does the program carry with it, and which one is made?',
+          algo: 'pl-rust-lif-back',
+          input: { n: '0' },
+          answer: 'The size word is in the program. The label with the 0 is built at the call.',
+        },
+      ],
     },
     {
       t: 'use',

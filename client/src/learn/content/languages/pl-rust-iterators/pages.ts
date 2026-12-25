@@ -24,6 +24,18 @@ const next: Page = {
         ['Item', 'One of the things it hands out.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-it-story-tickets', caption: 'You never count the roll. You only press, and listen.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to do with a list, most of the time?', 'Something with each item, one after another. The numbers of the places are only a means to that.'],
+        ['What do I need for that?', 'The next item. And a sign that there is no next one.'],
+        ['Who has to remember how far I am?', 'Not me. If the thing I ask keeps the place itself, I can’t get it wrong.'],
+        ['Does it matter what is behind it?', 'No. A list, the letters of a text, a file: if it can answer “next?”, I can walk through it.'],
+        ['What are the two answers?', '“Here is one”, or “that was all”. In Rust: `Some(item)` or `None`.'],
+        ['What do I call such a thing?', 'An **iterator**. Its one question is `next()`, and a `for` loop asks it until `None`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-it-next' },
     { t: 'syntax', id: 'loop', title: 'What a for loop does' },
     {
@@ -54,6 +66,30 @@ const next: Page = {
       goal: 'How often is next called for a list of two?',
       algo: 'pl-rust-it-next',
       input: { a: '6 1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'First and rest',
+          ask: 'A file begins with a heading, then come the numbers. How do you treat the heading on its own?',
+          work: ['Make the iterator by hand: `let mut lines = text.lines();`', '`let head = lines.next();` takes the heading.', '`for l in lines` goes on behind it. The iterator knows its place.'],
+          answer: 'Call `next` once yourself, and give the rest to the loop.',
+        },
+        {
+          title: 'Every third step',
+          ask: 'Which numbers does `(1..10).step_by(3)` hand out, and how often is `next` called by a loop?',
+          work: ['It begins at 1 and goes on by 3: 1, 4, 7.', '10 is not in the range.', 'After 7, one more call gets `None`.'],
+          answer: '1, 4, 7. Three items, four calls.',
+        },
+        {
+          title: 'The same number twice',
+          ask: 'The list is 8 8. Does the second call notice that it had this number already?',
+          algo: 'pl-rust-it-next',
+          input: { a: '8 8' },
+          answer: 'No. `Some(8)`, `Some(8)`, then `None`. The iterator remembers a place, not a value.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -144,6 +180,18 @@ const lazy: Page = {
         ['Lazy', 'Working only when asked.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-it-story-cook', caption: 'One cook works ahead, the other waits for an order. Try 0 orders.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want at the end?', 'Two large squares. Not a million of them.'],
+        ['Who knows how much is needed?', 'Only the end of the chain. The first step has no idea, so it shouldn’t decide.'],
+        ['So who should start the work?', 'The end. It asks the step before it for one item, and that one asks the step before it.'],
+        ['What goes through the steps, then?', 'One item at a time, all the way. No list has to be kept in between.'],
+        ['When does it stop?', 'As soon as the end has enough and doesn’t ask again. Whatever is left is never touched.'],
+        ['What is such a chain?', 'A plan that waits to be asked: it is **lazy**. `map` and `filter` write the plan, `collect` or `sum` asks.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-it-lazy' },
     { t: 'syntax', id: 'links', title: 'Links, and one end' },
     {
@@ -174,6 +222,30 @@ const lazy: Page = {
       goal: 'Two squares above 10 are wanted. Which numbers are never looked at?',
       algo: 'pl-rust-it-lazy',
       input: { a: '5 1 6 2 9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first long word',
+          ask: 'A text has 10,000 words. You want the first with more than 8 letters. It is word 12. How many are looked at?',
+          work: ['`words.iter().find(|w| w.len() > 8)`', 'find asks for one word after another.', 'Word 12 fits, so it asks no further.'],
+          answer: '12. The other 9,988 are never touched.',
+        },
+        {
+          title: 'Without an end',
+          ask: '`(1..)` never ends. What does `(1..).map(|n| n * n).take(4).sum::<i32>()` do?',
+          work: ['take(4) asks four times, and then says `None`.', 'So only 1, 4, 9 and 16 are worked out.', '1 + 4 + 9 + 16.'],
+          answer: '30. An endless plan is fine, as long as someone stops asking.',
+        },
+        {
+          title: 'Not enough of them',
+          ask: 'Two squares above 10 are wanted, but only one number gives one. When does it stop?',
+          algo: 'pl-rust-it-lazy',
+          input: { a: '1 2 5 3 1' },
+          answer: 'At the end of the list. Now every number is looked at, because take never gets its second.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -259,6 +331,17 @@ const ways: Page = {
         ['`into_iter()`', 'The same as `v`: hands out the items themselves.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What can I want from each item?', 'To read it, to change it where it is, or to have it for myself.'],
+        ['What is left of the list after reading?', 'All of it. It was only shown round.'],
+        ['And after changing?', 'The same list, with new values in the same places.'],
+        ['And if I take the items away?', 'Nothing is left. A list whose items belong to someone else can’t be used any more.'],
+        ['Should the reader have to study the body to find out?', 'No. It should stand in the first line of the loop.'],
+        ['How do I write it there?', 'With the sign in front of the list: **`&v`** to read, **`&mut v`** to change, **`v`** to take.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-it-ways' },
     { t: 'syntax', id: 'three', title: 'Three loops, three types' },
     {
@@ -288,6 +371,30 @@ const ways: Page = {
       goal: 'Add up, double, use up. What is in v after each loop?',
       algo: 'pl-rust-it-ways',
       input: { a: '2 6' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Raise all prices by 5',
+          ask: 'prices is `vec![20, 35]`. Which loop, and what is in the body?',
+          work: ['They change, and the list is needed afterwards: `for p in &mut prices`.', 'p is an arrow to the number, so write through it: `*p += 5;`'],
+          answer: 'The list is then `[25, 40]`.',
+        },
+        {
+          title: 'From names to badges',
+          ask: 'names is a list of `String`. Each goes into a new struct `Badge { name }`. names is not needed again.',
+          work: ['The badge should own its text.', '`for name in names` hands over each `String` itself.', 'With `&names` you would have to clone each one.'],
+          answer: '`for name in names`. The texts move, and nothing is copied.',
+        },
+        {
+          title: 'A zero in it',
+          ask: 'The list is 0 5. What does each of the three loops leave behind?',
+          algo: 'pl-rust-it-ways',
+          input: { a: '0 5' },
+          answer: 'First `[0, 5]`, then `[0, 10]`, then nothing. The 0 was doubled as well; you just can’t see it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -375,6 +482,17 @@ const fold: Page = {
         ['Collect', 'To gather all items into a list, a map or a text.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the till remember between two items?', 'Only the sum so far. Not which items they were.'],
+        ['What does it show before the first item?', '0. That is also the right answer for an empty basket.'],
+        ['What happens at each item?', 'The old value and the new price become the new value. The same rule each time.'],
+        ['Does it have to be adding?', 'No. “Keep the larger one” finds the largest. “Times ten, plus the digit” builds a number.'],
+        ['What are the parts that change from task to task?', 'Two: the start, and the rule. The walking through is always the same.'],
+        ['Who takes just these two?', '**`fold(start, rule)`**. The most common ones have names of their own: `sum`, `max`, `count`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-it-fold' },
     { t: 'syntax', id: 'ends', title: 'Ends for a chain' },
     {
@@ -405,6 +523,30 @@ const fold: Page = {
       goal: 'From the digits 5, 1 and 9 to one number.',
       algo: 'pl-rust-it-fold',
       input: { a: '5 1 9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Multiply them all',
+          ask: 'What does `[2, 3, 4].iter().fold(1, |acc, n| acc * n)` give? Why does it not start at 0?',
+          work: ['1 · 2 is 2. 2 · 3 is 6. 6 · 4 is 24.', 'From 0, everything would stay 0.'],
+          answer: '24. The start must be the value that changes nothing: 1 for times, 0 for plus.',
+        },
+        {
+          title: 'Are all of them paid?',
+          ask: 'paid is `[true, false, true]`. How do you ask whether all are paid? How many are looked at?',
+          work: ['`paid.iter().all(|p| *p)` asks one after another.', 'The second is false, so the answer is fixed.'],
+          answer: 'false, after two looks. `all` and `any` stop as soon as they know.',
+        },
+        {
+          title: 'Zeros in front',
+          ask: 'The digits are 0, 0 and 5. Which number comes out?',
+          algo: 'pl-rust-it-fold',
+          input: { a: '0 0 5' },
+          answer: '5. Zeros in front change nothing, since 0 · 10 + 0 is still 0.',
+        },
+      ],
     },
     {
       t: 'use',

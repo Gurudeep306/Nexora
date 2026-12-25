@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Iterators: one call to next at a time, a chain in which every number goes the
@@ -165,4 +166,4 @@ export const fold: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [next, lazy, ways, fold]
+export const algorithms: Algorithm[] = [...stories, next, lazy, ways, fold]

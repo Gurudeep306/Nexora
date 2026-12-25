@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed } from '../own'
+import { stories } from './stories'
 
 /*
  * Option, Result and ?: a value that may not be there, a chain that a None
@@ -177,4 +178,4 @@ export const reason: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [option, chain, question, reason]
+export const algorithms: Algorithm[] = [...stories, option, chain, question, reason]

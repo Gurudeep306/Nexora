@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed } from '../own'
+import { stories } from './stories'
 
 /*
  * String and &str: who owns the letters, how letters become bytes, building a
@@ -170,4 +171,4 @@ export const apart: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [owned, utf8, build, apart]
+export const algorithms: Algorithm[] = [...stories, owned, utf8, build, apart]

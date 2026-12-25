@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Structs and impl: what self leads to, three kinds of self, a value that can
@@ -167,4 +168,4 @@ export const drop: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [method, selves, door, drop]
+export const algorithms: Algorithm[] = [...stories, method, selves, door, drop]

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * HashMap and BTreeMap: what insert and get hand back, counting and grouping
@@ -185,4 +186,4 @@ export const order: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [insert, entry, group, order]
+export const algorithms: Algorithm[] = [...stories, insert, entry, group, order]

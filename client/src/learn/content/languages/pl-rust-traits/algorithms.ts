@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Traits: one call and two answers, a method that comes for free, a comparison
@@ -160,4 +161,4 @@ export const std: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [define, defaults, derive, std]
+export const algorithms: Algorithm[] = [...stories, define, defaults, derive, std]
