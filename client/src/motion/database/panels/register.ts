@@ -1,0 +1,13 @@
+/* The panels of this course, given to the shared stage. Imported for its effect by DatabaseFigure.tsx and spec.ts. To add a kind:
+   its type in ../picture.ts, a file here, one line below, an example in ../views/example.ts. */
+import { addPanels } from '../../network/panels/index.ts'
+import { layout as er, erProblems } from './er.ts'
+import { layout as fds, fdsProblems } from './fds.ts'
+import { layout as graph, graphProblems } from './graph.ts'
+import { keysProblems, layout as keys } from './keys.ts'
+import { layout as pages, pagesProblems } from './pages.ts'
+import { layout as plan, planProblems } from './plan.ts'
+import { layout as relations, relationsProblems } from './relations.ts'
+import { layout as schedule, scheduleProblems } from './schedule.ts'
+
+addPanels({ er, fds, graph, keys, pages, plan, relations, schedule }, { er: erProblems, fds: fdsProblems, graph: graphProblems, keys: keysProblems, pages: pagesProblems, plan: planProblems, relations: relationsProblems, schedule: scheduleProblems })

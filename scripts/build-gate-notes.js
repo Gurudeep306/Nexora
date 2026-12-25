@@ -1232,9 +1232,9 @@ function loadSubject(dir, id, ctx) {
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
-  // A big scene of the Computer Networks course carries its acts, which are figures of this folder.
+  // A big scene of the Computer Networks or Databases course carries its acts, which are figures of this folder.
   for (const [name, spec] of subject.machines) {
-    if (spec.kind !== "network" || !spec.acts) continue;
+    if (!["network", "database"].includes(spec.kind) || !spec.acts) continue;
     const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
     for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
     subject.machines.set(name, full);

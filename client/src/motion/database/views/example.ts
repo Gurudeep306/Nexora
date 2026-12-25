@@ -1,0 +1,138 @@
+/*
+  Examples to copy: one short figure for each panel of this course (docs/ui/database-figures.md).
+  /viz-lab?machine=dbms/db-00-example plays them as a scene.
+*/
+import { view, type Views } from '../../compiler/view.ts'
+import { table } from '../college.ts'
+import { db, type AnyPanel, type ErPanel, type FdsPanel, type KeysPanel, type Op, type PagesPanel, type PlanPanel, type Relation } from '../picture.ts'
+import { closure, fds, show } from '../rules/fd.ts'
+
+export const views: Views = {
+  /** Panel `relations`: a row meets its partner, and the pair becomes a new row. */
+  join: view({
+    make: () => {
+      const d = db('A join, row by row')
+      const rows = ['1', '3', '4']
+      const dept = { 1: 'CS', 3: 'EE', 4: 'ME' } as Record<string, string>
+      const S = (now?: string) => table('student', { cols: ['roll', 'name', 'dept_id'], rows, tones: now ? { [now]: 'now' } : {} })
+      const D = (now?: string) => table('department', { cols: ['dept_id', 'building'], tones: now ? { [now]: 'now' } : {} })
+      const names = Object.fromEntries(S().rows.map((r) => [r.id, r.cells]))
+      const homes = Object.fromEntries(D().rows.map((r) => [r.id, r.cells]))
+      const R = (n: number): Relation => ({
+        id: 'result', name: 'student ⋈ department', cols: ['roll', 'name', 'dept_id', 'building'],
+        rows: rows.slice(0, n).map((r, i) => ({ id: r, cells: [...names[r], homes[dept[r]][1]], from: i === n - 1 ? [`student.${r}`, `department.${dept[r]}`] : undefined, tone: i === n - 1 ? 'now' : undefined })),
+      })
+      const show_ = (n: number, now?: string): AnyPanel[] => [{ id: 'rel', kind: 'relations', tables: [S(now), D(now && dept[now]), R(n)], arrows: now ? [{ id: 'match', from: `student.${now}.dept_id`, to: `department.${dept[now]}`, tone: 'now' }] : [] }]
+      d.step('Two tables', 'A student row knows only the code of the department. The building stands in the other table.', show_(0))
+      rows.forEach((r, i) => d.step(`${names[r][1]} finds ${dept[r]}`, 'The two rows agree in dept_id, so they are written side by side as one row. The shared column is written once.', show_(i + 1, r), { result: `${i + 1} ${i ? 'rows' : 'row'}` }))
+      return d.done()
+    },
+  }),
+  /** Panel `er`: a diagram that grows, with every kind of symbol. */
+  er: view({
+    make: () => {
+      const d = db('An ER diagram grows')
+      const all: ErPanel['nodes'] = [
+        { id: 'student', part: 'entity', name: 'Student', at: [0, 1], small: [0.5, 1] },
+        { id: 'roll', part: 'key', name: 'roll', at: [-0.5, 0], small: [0, 0], from: 'student' },
+        { id: 'phone', part: 'multi', name: 'phone', at: [0.5, 0], small: [1, 0], from: 'student' },
+        { id: 'age', part: 'derived', name: 'age', at: [0, 2], small: [1.4, 1], from: 'student' },
+        { id: 'takes', part: 'rel', name: 'takes', at: [1.5, 1], small: [0.5, 2], from: 'student' },
+        { id: 'course', part: 'entity', name: 'Course', at: [3, 1], small: [0.5, 3], from: 'takes' },
+        { id: 'has', part: 'idrel', name: 'has', at: [3, 2], small: [0.5, 4], from: 'course' },
+        { id: 'section', part: 'weak', name: 'Section', at: [3, 3], small: [0.5, 5], from: 'course' },
+        { id: 'no', part: 'partial', name: 'number', at: [1.6, 3], small: [0.5, 6], from: 'section' },
+      ]
+      const links: ErPanel['links'] = [
+        { a: 'student', b: 'roll' }, { a: 'student', b: 'phone' }, { a: 'student', b: 'age' },
+        { a: 'student', b: 'takes', label: 'M' }, { a: 'course', b: 'takes', label: 'N' },
+        { a: 'course', b: 'has', label: '1' }, { a: 'section', b: 'has', label: 'N', total: true }, { a: 'section', b: 'no' },
+      ]
+      const at = (n: number): AnyPanel[] => {
+        const nodes = all.slice(0, n)
+        const has = new Set(nodes.map((x) => x.id))
+        return [{ id: 'er', kind: 'er', nodes: nodes.map((x, i) => ({ ...x, tone: i === n - 1 ? 'now' : undefined })), links: links.filter((l) => has.has(l.a) && has.has(l.b)) }]
+      }
+      d.step('An entity', 'A rectangle is a kind of thing that the database stores.', at(1))
+      d.step('Its attributes', 'Ovals say what is known about it: a key, one with several values, one that is worked out.', at(4))
+      d.step('A relationship', 'A diamond joins two entities. M and N say how many of each side may meet.', at(6))
+      d.step('A weak entity', 'A section is only known through its course, so its lines are double and its number is only part of a key.', at(9))
+      return d.done()
+    },
+  }),
+  /** Panel `keys`: a leaf splits, and a copy of a key goes up. */
+  split: view({
+    make: () => {
+      const d = db('A leaf splits')
+      const at = (nodes: KeysPanel['nodes'], root: string, path?: string[]): AnyPanel[] => [{ id: 'tree', kind: 'keys', slots: 3, root, nodes, path }]
+      const k = (...v: number[]) => v.map((x) => ({ v: x }))
+      const up = { id: 'up17', v: 17 }
+      d.step('Insert 24', 'The root sends 24 to the right: it is not smaller than 17.', at([{ id: 'r', keys: [up], children: ['a', 'b'], tone: 'now' }, { id: 'a', keys: k(5, 11), next: 'b' }, { id: 'b', keys: k(17, 20, 29) }], 'r', ['r>b']))
+      d.step('The leaf is too full', 'Three keys fit in a node, and now there are four.', at([{ id: 'r', keys: [up], children: ['a', 'b'] }, { id: 'a', keys: k(5, 11), next: 'b' }, { id: 'b', keys: [{ v: 17 }, { v: 20 }, { v: 24, tone: 'now' }, { v: 29 }], tone: 'bad', note: 'too full' }], 'r'))
+      d.step('It splits in the middle', 'Half of the keys move to a new leaf. The first key of the new leaf is copied up as the signpost.', at([{ id: 'r', keys: [up, { id: 'up24', v: 24, tone: 'now', from: '24' }], children: ['a', 'b', 'c'] }, { id: 'a', keys: k(5, 11), next: 'b' }, { id: 'b', keys: k(17, 20), next: 'c' }, { id: 'c', keys: k(24, 29) }], 'r', ['r>c']))
+      return d.done()
+    },
+  }),
+  /** Panel `plan`: a selection moves down an operator tree. */
+  push: view({
+    make: () => {
+      const d = db('Select early')
+      const at = (nodes: PlanPanel['nodes'], root: string): AnyPanel[] => [{ id: 'plan', kind: 'plan', root, nodes }]
+      d.step('As it was written', 'Join first, then throw most rows away: 12 rows are built, 3 are kept.', at([
+        { id: 'pi', label: 'π title', note: '3 rows', children: ['sigma'] }, { id: 'sigma', label: 'σ roll = 1', note: '3 rows', children: ['join'], tone: 'now' }, { id: 'join', label: '⋈ course_id', note: '12 rows', children: ['e', 'c'] }, { id: 'e', label: 'enrolled' }, { id: 'c', label: 'course' },
+      ], 'pi'))
+      d.step('The selection moves down', 'It reads only roll, which stands in enrolled. So it may go first, and the join meets 3 rows in place of 12.', at([
+        { id: 'pi', label: 'π title', note: '3 rows', children: ['join'] }, { id: 'join', label: '⋈ course_id', note: '3 rows', children: ['sigma', 'c'] }, { id: 'sigma', label: 'σ roll = 1', note: '3 rows', children: ['e'], tone: 'now' }, { id: 'e', label: 'enrolled' }, { id: 'c', label: 'course' },
+      ], 'pi'))
+      return d.done()
+    },
+  }),
+  /** Panels `schedule` and `graph`: conflicts draw a precedence graph. */
+  conflict: view({
+    make: () => {
+      const d = db('Conflicts draw a graph')
+      const ops: Op[] = [{ id: 'r1', t: 'T1', text: 'R(X)' }, { id: 'w2', t: 'T2', text: 'W(X)' }, { id: 'r2', t: 'T2', text: 'R(Y)' }, { id: 'w1', t: 'T1', text: 'W(Y)' }]
+      const at = (n: number): AnyPanel[] => {
+        const all = [{ a: 'r1', b: 'w2', edge: { a: 'T1', b: 'T2', label: 'X' } }, { a: 'r2', b: 'w1', edge: { a: 'T2', b: 'T1', label: 'Y' } }].slice(0, n)
+        const now = all.at(-1)
+        const tone = n === 2 ? 'bad' as const : 'now' as const
+        return [
+          { id: 's', kind: 'schedule', ts: [{ id: 'T1' }, { id: 'T2' }], ops: ops.map((o) => ({ ...o, tone: o.id === now?.a || o.id === now?.b ? 'now' : undefined })), arrows: all.map(({ a, b }) => ({ a, b, tone: a === now?.a ? 'now' as const : undefined })) },
+          { id: 'g', kind: 'graph', beside: true, title: 'Who must come first', nodes: [{ id: 'T1' }, { id: 'T2' }], edges: all.map((c) => ({ ...c.edge, tone: n === 2 || c === now ? tone : undefined })) },
+        ]
+      }
+      d.step('Two transactions', 'Time runs down. Both touch X and Y, and one of them writes.', at(0))
+      d.step('First conflict: X', 'T1 read X before T2 wrote it, so T1 must come before T2.', at(1))
+      d.step('Second conflict: Y', 'Here T2 comes first. Each must come before the other: a circle, so no order of the two gives the same result.', at(2), { result: 'not conflict serializable' })
+      return d.done()
+    },
+  }),
+  /** Panel `pages`: a block is read into the buffer, changed there, and written back. */
+  buffer: view({
+    make: () => {
+      const d = db('Through the buffer')
+      const cells = (at: number, tone?: 'now') => [1, 2, 3].map((i) => ({ id: `c${i}`, v: at * 3 + i, tone: i === 2 ? tone : undefined }))
+      const disk = [0, 1, 2, 3].map((b) => ({ id: `b${b}`, name: `Block ${b}`, cells: cells(b) }))
+      const at = (frames: PagesPanel['places'][number]['pages'], lit?: number): AnyPanel[] => [{ id: 'p', kind: 'pages', size: 3, places: [{ id: 'mem', name: 'Buffer in memory', frames: 2, pages: frames }, { id: 'disk', name: 'Disk', pages: disk.map((b, i) => ({ ...b, tone: i === lit ? 'now' : undefined })) }] }]
+      d.step('Record 8 is wanted', 'It stands in block 2 on the disk. Work happens only in memory, and memory is empty.', at([], 2))
+      d.step('The whole block is copied', 'A disk hands out blocks, never single records. Its neighbours 7 and 9 come along.', at([{ id: 'f0', name: 'Block 2', cells: cells(2, 'now'), tone: 'now', from: 'disk.b2' }], 2), { result: '1 block read' })
+      d.step('Record 9 costs nothing', 'It is already here. This is why neighbours that are used together should be stored together.', at([{ id: 'f0', name: 'Block 2', cells: cells(2).map((c) => ({ ...c, tone: c.v === 9 ? 'now' as const : undefined })), tone: 'seen' }]), { result: 'still 1 block read' })
+      return d.done()
+    },
+  }),
+  /** Panel `fds`: the closure of a set grows. */
+  closure: view({
+    make: () => {
+      const d = db('A set grows')
+      const all = ['A', 'B', 'C', 'D', 'E']
+      const rules = fds('A -> B; B -> C; CD -> E')
+      const at = (set: string[], fired: number, gives: string[]): AnyPanel[] => {
+        const p: FdsPanel = { id: 'f', kind: 'fds', attrs: all.map((a) => ({ id: a, tone: gives.includes(a) ? 'now' : set.includes(a) ? 'done' : undefined })), fds: rules.map((f, i) => ({ id: `f${i}`, ...f, tone: i === fired ? 'now' : undefined })) }
+        return [p]
+      }
+      d.step('Start with A', 'Every attribute gives itself.', at(['A'], -1, []))
+      for (const m of closure(['A'], rules).moves) d.step(`${show(rules[m.fd].left)} is inside, so ${show(m.gives)} comes in`, 'The whole left side of the arrow is in the set, so its right side joins.', at(m.set, m.fd, m.gives), { result: `{${m.set.join(', ')}}` })
+      return d.done()
+    },
+  }),
+}

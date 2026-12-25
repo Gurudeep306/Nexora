@@ -1,0 +1,91 @@
+/*
+  Nexora Motion, database: the shapes that only this course has. Ink, quiet lines and one accent (motion.css --fig-*), as in
+  ../network/network.css, whose stage, tables and formulas are used here. One key for tones: now, seen, done, bad, gone.
+*/
+.nt :is(.db-node, .db-op, .db-opn, .db-page, .db-attr, .db-round, .db-er, .db-er-in) { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.5px; stroke-linejoin: round; }
+.nt :is(.db-node, .db-op, .db-opn, .db-page, .db-attr, .db-round, .db-er)[data-tone='seen'] { fill: var(--fig-wash); }
+.nt :is(.db-node, .db-op, .db-opn, .db-page, .db-attr, .db-round, .db-er)[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt :is(.db-node, .db-op, .db-opn, .db-page, .db-attr, .db-round, .db-er)[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 14%, var(--fig-paper)); stroke: var(--err); stroke-width: 2.25px; }
+.nt :is(.db-node, .db-op, .db-opn, .db-page, .db-attr, .db-round, .db-er)[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+.nt :is(.db-node, .db-op, .db-page, .db-er)[data-tone='done'] { fill: var(--fig-wash); stroke: var(--fig-ink); stroke-width: 2.25px; }
+.nt :is(.db-attr, .db-opn, .db-round)[data-tone='done'] { fill: var(--fig-line); stroke: var(--fig-line); }
+.nt text:is(.db-attr-t, .db-opn-t, .db-round-t)[data-tone='done'] { fill: var(--fig-on-ink); }
+
+/* tables with rows that move */
+.nt text.db-table { font-size: 12.5px; font-weight: 600; }
+.nt text.db-table[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.db-col { fill: var(--text-2); }
+.nt text.db-col[data-tone='now'] { fill: var(--fig-accent); font-weight: 600; }
+.nt text.db-col[data-tone='bad'] { fill: var(--err); }
+.nt text.db-null { font-size: 11px; font-style: italic; fill: var(--fig-index); }
+.db-under { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.db-under.db-dots { stroke-dasharray: 2.5 2.5; }
+.db-cell { fill: var(--fig-faint); }
+.db-cell[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 26%, var(--fig-paper)); }
+.db-cell[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 24%, var(--fig-paper)); }
+.db-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.db-strike { fill: none; stroke: var(--fig-quiet); stroke-width: 1.25px; }
+
+/* arrows */
+.db-arrow { fill: none; stroke: var(--fig-quiet); stroke-width: 1.4px; stroke-linecap: round; }
+.db-arrow.db-strong { stroke: var(--fig-line); stroke-width: 1.75px; }
+.db-arrow.db-next { stroke-dasharray: 4 3; }
+.nt .db-head { fill: var(--fig-line); }
+.nt .db-arrow[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt .db-head[data-tone='now'] { fill: var(--fig-accent); }
+.nt .db-arrow[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2.25px; }
+.nt .db-arrow[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt .db-head[data-tone='bad'] { fill: var(--err); }
+.nt .db-arrow[data-tone='gone'] { stroke: var(--fig-faint); }
+.nt .db-head[data-tone='gone'] { fill: var(--fig-faint); }
+
+/* ER diagrams */
+.nt .db-er.db-dashed { stroke-dasharray: 5 4; }
+.nt .db-er-in { fill: none; stroke-width: 1.1px; }
+.nt .db-er-in[data-tone='now'] { stroke: var(--fig-accent); }
+.nt .db-er-in[data-tone='bad'] { stroke: var(--err); }
+.nt text.db-er-name { font-size: 12.5px; font-weight: 600; }
+.nt text:is(.db-er-name, .db-er-word)[data-tone='gone'] { fill: var(--fig-quiet); }
+.db-link { fill: none; stroke: var(--fig-line); stroke-width: 1.4px; }
+.nt .db-link[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt .db-link[data-tone='bad'] { stroke: var(--err); }
+.nt .db-link[data-tone='gone'] { stroke: var(--fig-faint); }
+.nt text.db-card { font-weight: 600; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; stroke-linejoin: round; }
+.nt text.db-card[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.db-card[data-tone='bad'] { fill: var(--err); }
+
+/* nodes, pages, frames */
+.db-slot { fill: none; stroke: var(--fig-faint); stroke-width: 1px; }
+.db-key { fill: var(--fig-faint); }
+.db-key[data-tone='now'] { fill: var(--fig-accent); }
+.db-key[data-tone='done'] { fill: var(--fig-line); }
+.db-key[data-tone='bad'] { fill: var(--err); }
+.db-key[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.db-key-t { font: 600 12.5px var(--fig-mono); }
+.nt text.db-key-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt text.db-note { font-size: 11px; fill: var(--text-2); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+.nt text.db-note[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.db-note[data-tone='bad'] { fill: var(--err); }
+.nt text.db-place { font-size: 12.5px; font-weight: 600; }
+.db-frame { fill: none; stroke: var(--fig-faint); stroke-width: 1.25px; stroke-dasharray: 4 3; }
+
+/* operator trees, graphs, schedules */
+.nt .db-op.db-base { fill: var(--fig-wash); stroke: none; }
+.nt .db-op.db-base[data-tone='now'] { stroke: var(--fig-accent); fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); }
+.nt text:is(.db-op-t, .db-round-t) { font-weight: 600; }
+.nt text.db-tx { font-size: 12.5px; font-weight: 600; }
+.nt text.db-tx[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.db-tx[data-tone='bad'] { fill: var(--err); }
+.nt text.db-opn-t { font: 600 12px var(--fig-mono); }
+
+/* dependencies */
+.nt text.db-attr-t { font-size: 12.5px; font-weight: 600; }
+.db-fd { fill: none; stroke: var(--fig-line); stroke-width: 1.5px; stroke-linecap: round; }
+.db-dot { fill: var(--fig-line); }
+.nt :is(.db-fd)[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt .db-dot[data-tone='now'] { fill: var(--fig-accent); }
+.nt .db-fd:is([data-tone='seen'], [data-tone='gone']) { stroke: var(--fig-faint); }
+.nt .db-dot:is([data-tone='seen'], [data-tone='gone']) { fill: var(--fig-faint); }
+.nt .db-head[data-tone='seen'] { fill: var(--fig-faint); }
+.nt .db-fd[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt .db-dot[data-tone='bad'] { fill: var(--err); }

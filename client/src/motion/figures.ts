@@ -19,6 +19,7 @@ import { compilerProblems } from './compiler/spec.ts'
 import type { CompilerSpec } from './compiler/view.ts'
 import { networkProblems } from './network/spec.ts'
 import type { NetworkSpec } from './network/view.ts'
+import { databaseProblems } from './database/spec.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
@@ -33,6 +34,8 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   compiler: compilerProblems,
   // Computer Networks: panels and big scenes (docs/ui/network-figures.md).
   network: networkProblems,
+  // Databases: the same shell with panels of its own (docs/ui/database-figures.md).
+  database: databaseProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
