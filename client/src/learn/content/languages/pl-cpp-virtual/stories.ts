@@ -145,7 +145,10 @@ const hall = story({
     D.clear()
     while (D.values().length) D.remove(0)
     for (let i = 0; i < 3; i++) C.role(i, 'active')
-    t.step('last', 'Then the staff clear the chairs, as they always do. Nothing is left behind.')
+    t.step('last', 'Then the staff clear the chairs, as they always do.')
+    C.clear()
+    while (C.values().length) C.remove(0)
+    t.step('last', 'The hall is empty. Nothing is left behind.')
   },
 })
 

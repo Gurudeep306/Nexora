@@ -35,7 +35,7 @@ const till = story({
       G.set(2, 1, p - 100)
       G.set(2, 0, 1)
       G.role(2, 0, 'write')
-      t.step('carry', `That is more than a rupee holds. One rupee is carried over, and ${p - 100} paise stay.`)
+      t.step('carry', `A hundred paise are a rupee. So one rupee is carried over, and ${p - 100} paise stay.`)
     } else t.step('none', 'Under a hundred, so nothing is carried.')
     G.clear()
     G.set(2, 0, 3 + over)

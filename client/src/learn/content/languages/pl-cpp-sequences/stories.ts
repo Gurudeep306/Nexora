@@ -103,7 +103,7 @@ const stop = story({
     G.role(2, 1, 'new')
     t.step('back', 'Mia joins at the back. There is space beside Raj.')
     G.clear()
-    t.step('group', 'Someone with a baby may go to the front. No space before Om, so a new group starts ahead of his.')
+    t.step('group', 'Someone with a baby may go to the front. No space before Om, so a new group starts in front.')
     const names = ['Eva', 'Ben', 'Joe']
     for (let i = 0; i < babies; i++) {
       G.clear()

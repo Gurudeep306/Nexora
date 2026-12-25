@@ -85,6 +85,7 @@ const house = story({
       t.step('pull', `Now it is pulled down. On top is ${parts[i]}: that goes ${i === parts.length - 1 ? 'first' : i ? 'next' : 'last'}.`)
       S.pop()
     }
+    S.clear()
     t.step('gone', 'All gone, in exactly the opposite order. No part ever hung in the air.')
   },
 })

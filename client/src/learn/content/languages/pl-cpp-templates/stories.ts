@@ -47,7 +47,7 @@ const cutter = story({
       S.clear()
       S.push(d)
       S.role(i, 'done')
-      t.step('cut', `Press it into the ${d} dough: a ${d} star.`)
+      t.step('cut', `Press it into the ${d} dough: ${d === 'oat' ? 'an' : 'a'} ${d} star.`)
     })
     S.clear()
     O.role(0, 'write')

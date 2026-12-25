@@ -117,7 +117,7 @@ const slip = story({
       })
       P.clear()
       yes.forEach((k) => P.role(k, 'done'))
-      t.step('answer', `The pile is through. The helper brings back ${n}.`)
+      t.step('answer', `The pile is finished. The helper brings back ${n}.`)
     }
     ask(`The slip says: “Is it ${pass} or more?” The helper takes it to the pile.`, (m) => m >= pass)
     ask('A new slip: “Is it below 30?” The same helper, the same walk.', (m) => m < 30)
