@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Arrays and lists: finding an item by its address, asking for one that isn't
@@ -243,4 +244,4 @@ export const grow: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [index, bounds, insert, grow]
+export const algorithms: Algorithm[] = [...stories, index, bounds, insert, grow]
