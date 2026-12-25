@@ -17,11 +17,11 @@ const tag = story({
   inputs: [num('price', 'Price on the tag', 80, 2, 500)],
   random: () => ({ price: String(rint(2, 50) * 10) }),
   plain: [
-    ['tag', 'the shop has a tag with the price'],
+    ['tag', 'the shop has a price tag'],
     ['copy', 'copy the number onto a note'],
     ['change', 'change the number on the note'],
-    ['ask', 'the shop looks at the tag: nothing has changed'],
-    ['store', 'to change it, the shop writes the new number on the tag'],
+    ['ask', 'the tag in the shop: no change'],
+    ['store', 'only writing on the tag changes it'],
   ],
   play: (t, v) => {
     const price = whole(v.price, 2, 500, 'a price')
@@ -53,12 +53,12 @@ const cars = story({
   inputs: [num('a', 'Number of the car in place A', 12, 1, 99), num('b', 'Number of the car in place B', 47, 1, 99)],
   random: () => ({ a: String(rint(1, 49)), b: String(rint(50, 99)) }),
   plain: [
-    ['start', 'each car stands in the other one’s place'],
-    ['stuck', 'straight in? no, the place is taken'],
+    ['start', 'both cars stand wrong'],
+    ['stuck', 'straight in? the place is taken'],
     ['out', 'the first car waits on the road'],
     ['move', 'the second car takes the free place'],
     ['in', 'the waiting car takes the other one'],
-    ['done', 'three moves, and both stand right'],
+    ['done', 'three moves, both stand right'],
   ],
   play: (t, v) => {
     const a = whole(v.a, 1, 99, 'a number')
@@ -98,15 +98,15 @@ const list = story({
   random: () => ({ at: String(rint(1, 4)) }),
   plain: [
     ['shared', 'one list, and two phones show it'],
-    ['change', 'one of you strikes something out'],
-    ['both', '    both phones show it: there is only one list'],
-    ['paper', 'someone copies the list onto paper'],
-    ['alone', '    a change on the paper stays on the paper'],
-    ['done', 'before you change something: is it the list, or a copy?'],
+    ['change', 'one of you strikes an item out'],
+    ['both', '    both phones show it'],
+    ['paper', 'someone copies it onto paper'],
+    ['alone', '    a change there stays there'],
+    ['done', 'ask first: the list, or a copy?'],
   ],
   play: (t, v) => {
     const at = whole(v.at, 1, 4, 'an item') - 1
-    const items = ['milk', 'rice', 'soap', 'eggs']
+    const items = ['tea', 'oil', 'egg', 'jam']
     const L = t.array('list', items, { label: 'the list, online', index: false })
     const S = t.grid('phones', [[items.length], [items.length]], { label: 'who sees how many items?', rowLabels: ['your phone', 'other phone'], colLabels: ['items'] })
     t.step('shared', 'There is one list. Both phones only show it, neither has a list of its own.')
@@ -140,11 +140,11 @@ const notes = story({
   inputs: [{ name: 'pages', label: 'Pages, in your own order (2 to 5 numbers)', type: 'array', default: '7 3 9 4', maxLen: 5 }],
   random: () => ({ pages: Array.from({ length: rint(3, 5) }, () => rint(1, 40)).join(' ') }),
   plain: [
-    ['yours', 'your notes lie there in your own order'],
-    ['read', 'a friend reads them: nothing changes'],
-    ['want', 'the friend would like them sorted'],
-    ['copy', '    so the friend makes a copy first'],
-    ['sort', '    and sorts the copy'],
+    ['yours', 'your notes, in your own order'],
+    ['read', 'a friend reads: nothing changes'],
+    ['want', 'the friend wants them sorted'],
+    ['copy', '    so: copy them first'],
+    ['sort', '    then sort the copy'],
     ['back', 'your notes: still in your order'],
   ],
   play: (t, v) => {
@@ -181,17 +181,17 @@ const badge = story({
   inputs: [{ name: 'name', label: 'Name on the badge (up to 6 letters)', type: 'string', default: 'Ash' }],
   random: () => ({ name: ['Ash', 'Rit', 'Min', 'Nish'][rint(0, 3)] }),
   plain: [
-    ['old', 'the badge is printed: these letters are fixed'],
-    ['print', 'print a new badge: the old letters first'],
+    ['old', 'the badge is printed, and fixed'],
+    ['print', 'print a new one: the old letters'],
     ['add', '    then the new letter'],
-    ['wait', 'the old badge is still on the jacket'],
-    ['swap', 'only now: put the new one on the jacket'],
+    ['wait', 'the old one is still on the jacket'],
+    ['swap', 'now put the new one on'],
   ],
   play: (t, v) => {
     const name = word(v.name, 6)
-    const O = t.array('jacket', name.split(''), { label: 'on the jacket', index: false })
+    const O = t.array('jacket', name.split(''), { label: 'on the jacket', index: false, dense: true })
     t.step('old', `The badge says “${name}”. It should say “${name}a”, but nothing can be added to plastic.`)
-    const N = t.array('new', name.split(''), { label: 'from the printer', index: false, capacity: name.length + 1 })
+    const N = t.array('new', name.split(''), { label: 'from the printer', index: false, capacity: name.length + 1, dense: true })
     t.step('print', `A new badge is printed. First the ${name.length === 1 ? 'letter' : `${name.length} letters`} of the old one.`)
     N.push('a')
     N.role(name.length, 'write')
@@ -213,17 +213,17 @@ const board = story({
   inputs: [{ name: 'text', label: 'Text on the board (up to 7 letters)', type: 'string', default: 'SALE' }, num('marks', 'Exclamation marks to add', 1, 1, 4)],
   random: () => ({ text: ['SALE', 'OPEN', 'TEA', 'WELCOME'][rint(0, 3)], marks: String(rint(1, 3)) }),
   plain: [
-    ['start', 'the text, then a sign that says: ends here'],
-    ['add', 'put the next letter where the end sign is'],
-    ['end', '    and the end sign one slot further'],
-    ['full', '    no slot left for it: stop'],
-    ['done', 'whoever looks at the board sees it'],
+    ['start', 'the text, then the end sign'],
+    ['add', 'the letter goes on the end sign'],
+    ['end', '    the end sign goes one further'],
+    ['full', '    no slot left for that: stop'],
+    ['done', 'everyone sees the same board'],
   ],
   play: (t, v) => {
     const text = word(v.text, 7)
     const marks = whole(v.marks, 1, 4, 'a number of marks')
     const cells = Array.from({ length: 8 }, (_, i) => text[i] ?? (i === text.length ? '■' : ''))
-    const B = t.array('board', cells, { label: 'the board in the shop' })
+    const B = t.array('board', cells, { label: 'the board in the shop', dense: true })
     let end = text.length
     B.role(end, 'pick')
     t.step('start', `“${text}” takes ${text.length} of 8 slots. The black sign behind it says where the text ends.`)
@@ -255,28 +255,28 @@ const letter = story({
   title: 'Signing a photocopy',
   blurb: 'What is written on the copy stays there. To sign the letter, somebody needs the letter itself.',
   legend: { write: 'just written' },
-  inputs: [{ name: 'text', label: 'Last word of the letter (up to 6 letters)', type: 'string', default: 'Bye' }],
-  random: () => ({ text: ['Bye', 'Thanks', 'Yours', 'Love'][rint(0, 3)] }),
+  inputs: [{ name: 'text', label: 'Last word of the letter (up to 3 letters)', type: 'string', default: 'Bye' }],
+  random: () => ({ text: ['Bye', 'Yes', 'No', 'Ok'][rint(0, 3)] }),
   plain: [
     ['letter', 'your letter lies on your desk'],
-    ['copy', 'a photocopy goes to a colleague'],
+    ['copy', 'a colleague gets a photocopy'],
     ['sign', '    the colleague signs it'],
     ['desk', 'your letter: no signature'],
-    ['self', 'so hand over the letter itself, and it gets signed'],
+    ['self', 'hand over the letter: now it works'],
   ],
   play: (t, v) => {
-    const text = word(v.text, 6)
+    const text = word(v.text, 3)
     const L = t.array('letter', [text], { label: 'your letter', index: false, capacity: 2 })
     t.step('letter', `Your letter ends with “${text}”. A signature is missing.`)
     const C = t.array('copy', [text], { label: 'the photocopy', index: false, capacity: 2 })
     t.step('copy', 'The colleague gets a photocopy. Every word is on it, but it is another sheet.')
-    C.push('Asha')
+    C.push('Ani')
     C.role(1, 'write')
     t.step('sign', 'The colleague signs the sheet in their hand: the photocopy.')
     C.clear()
     t.step('desk', `Your letter still ends with “${text}”. Nobody has written on it.`)
     t.drop(C)
-    L.push('Asha')
+    L.push('Ani')
     L.role(1, 'write')
     t.step('self', 'This time you hand over the letter itself. Now the signature is where you want it.')
   },
