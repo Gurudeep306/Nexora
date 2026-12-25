@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Scope and lifetime. A scope is a room: names appear when it is entered and
@@ -233,4 +234,4 @@ export const lookup: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [blocks, globals, shadow, life, lookup]
+export const algorithms: Algorithm[] = [...stories, blocks, globals, shadow, life, lookup]

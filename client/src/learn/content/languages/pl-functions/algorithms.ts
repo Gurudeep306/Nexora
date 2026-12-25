@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Defining and calling functions: a call becomes its result, arguments go to
@@ -381,4 +382,4 @@ export const defaults: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [call, args, stack, overload, defaults]
+export const algorithms: Algorithm[] = [...stories, call, args, stack, overload, defaults]
