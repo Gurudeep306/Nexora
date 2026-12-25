@@ -11,6 +11,24 @@ const idea: Page = {
   summary: 'Give a value a name, read it, change it. A copy does not follow.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['list', 'What you can do already', 'Print lines in a fixed order. The program says the same thing every day.'],
+        ['question', 'What is missing', 'A shop’s program has to know **today’s** price and **this** customer’s name. It must be able to keep something.'],
+        ['tag', 'Keeping', 'Give a value a name, and use it later.'],
+        ['calculator', 'Working', 'Calculate with numbers, and put texts together.'],
+        ['keyboard', 'Listening', 'Take in what a person types, and answer them.'],
+      ],
+      stops: [
+        ['Variables, values and types', 'You can keep a value under a name and change it.'],
+        ['Numbers and arithmetic', 'You can calculate, and you know where computers calculate differently from people.'],
+        ['Bits and bitwise operators', 'You can see how a number is really kept, and work with its switches.'],
+        ['Characters and strings', 'You can take texts apart and put them together, in any language of the world.'],
+        ['Reading input and printing output', 'You can write one program that answers everybody.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why values need names',
       scene: 'You have 7 apples and buy 5 more. To answer “how many now?”, someone must remember the 7. A program forgets every value it doesn’t keep.',
@@ -26,6 +44,17 @@ const idea: Page = {
         ['Variable', 'A name together with the value it has now.'],
         ['Value', 'One piece of data, such as 7 or a word.'],
         ['Assign', 'Store a value under a name. The sign for it is `=`.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-var-story-apples', caption: 'Watch the label, and watch the note. Only one of them is kept up to date.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need for the answer?', 'The number from before. If nobody kept it, there is nothing to add 5 to.'],
+        ['Where should I keep it?', 'In one place where everybody finds it. With two copies, one would soon be wrong.'],
+        ['How do I find that place again?', 'By a word written on it. “Apples” tells me which number this is.'],
+        ['The number will change. Does the word?', 'No. It is still about apples, whether there are 7 or 12. So I ask for the word, and get the number of now.'],
+        ['What do I call a word with a number behind it?', 'A **variable**: a name, and the value it has at this moment.'],
       ],
     },
     { t: 'viz', algo: 'pl-var-copy', caption: 'A variable is a name for a value. The value can change while the program runs.' },
@@ -61,6 +90,29 @@ const idea: Page = {
         { do: 'Give b the value a has at this moment.', now: { a: '5', b: '5' } },
         { do: 'Store 9 under a. Nobody tells b.', now: { a: '9', b: '5' } },
         { do: 'Print both.', now: { a: '9', b: '5' }, out: '9 5' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The score of a game',
+          ask: 'The score starts at 0. You win 10 points, then 5 more. What does the name `score` hold after each?',
+          work: ['At the start: 0.', 'After the first win: 0 + 10, so 10. The 0 is gone.', 'After the second: 10 + 5, so 15.'],
+          answer: '0, then 10, then 15. One name all the time, and only the last value is there.',
+        },
+        {
+          title: 'Yesterday’s temperature',
+          ask: 'Today is 31. You store `yesterday = today`. Tomorrow you store 28 under `today`. What does `yesterday` say?',
+          work: ['`yesterday` took the value that `today` had at that moment: 31.', 'Later 28 goes into `today`. Nothing touches `yesterday`.'],
+          answer: '31. That is exactly what you want here: the copy stays behind on purpose.',
+        },
+        {
+          title: 'The name in quotes',
+          ask: '`apples` holds 7. What is printed for `apples`, and what for `"apples"`?',
+          work: ['Without quotes it is a name, so its value is looked up.', 'In quotes it is a text of six letters, and nobody looks anything up.'],
+          answer: '7, and then the word apples. Two small signs decide.',
+        },
       ],
     },
     {
@@ -140,6 +192,17 @@ const declare: Page = {
       ],
       but: 'Pouring empties the first glass. Storing only copies: the first variable keeps its value.',
     },
+    { t: 'viz', algo: 'pl-var-story-glasses', caption: 'Try it without the third glass first: put 0.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want at the end?', 'The juice on the left, the tea on the right. Nothing lost.'],
+        ['What stops me from pouring straight across?', 'The other glass is full. What I pour in takes the place of what was there.'],
+        ['Which of the two am I about to lose?', 'The one in the glass I pour into. So that one has to be somewhere else before I begin.'],
+        ['Is one empty glass enough?', 'Yes. As soon as one drink is safe, its glass is free for the other. Then the free glass takes the first one back.'],
+        ['What does that tell me about `=`?', 'Storing **replaces**. To swap two variables, save one of them in a third: `temp`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-swap', caption: 'Storing a value replaces the old one. To swap two, keep one safe first.' },
     { t: 'md', md: '`*` means times. The right side is always worked out first. Only then is the result stored on the left.' },
     { t: 'syntax', id: 'update', title: 'A name on both sides' },
@@ -174,6 +237,30 @@ const declare: Page = {
         { do: 'The right side is 3 + 4. Store 7.', now: { x: '7' } },
         { do: 'The right side is 7 × 2. Store 14.', now: { x: '14' } },
         { do: 'Print the last value.', now: { x: '14' }, out: '14' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same line, three times',
+          ask: 'x starts at 2. The line `x = x * 3` runs three times. What is x after each?',
+          work: ['The right side is 2 × 3. Store 6.', 'Now the right side is 6 × 3. Store 18.', 'Then 18 × 3. Store 54.'],
+          answer: '6, 18, 54. The line never changes. The x it reads does.',
+        },
+        {
+          title: 'Swapping two equal values',
+          ask: 'What does the swap from the animation do when both are 4?',
+          algo: 'pl-var-swap',
+          input: { a: '4', b: '4' },
+          answer: '4 and 4, as before. Every step was still done, and nothing special had to be written for it.',
+        },
+        {
+          title: 'Two lines, two orders',
+          ask: 'x is 10. Is “add 2, then double” the same as “double, then add 2”?',
+          work: ['Add first: 12. Then double: 24.', 'Double first: 20. Then add: 22.'],
+          answer: 'No: 24 and 22. Each line starts from what the line above left behind.',
+        },
       ],
     },
     {
@@ -255,6 +342,17 @@ const types: Page = {
         ['switch', 'In stock: yes or no', 'a **boolean**: true or false'],
       ],
     },
+    { t: 'viz', algo: 'pl-var-story-card', caption: 'The same question fits one line of the card and makes no sense for another.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to do with these four lines?', 'Work out what three pens cost, find a name, and say whether there are any left.'],
+        ['Can I do the same with all of them?', 'No. The price can be multiplied. The name can’t, though it can be spelled.'],
+        ['How do I know what is allowed?', 'I look at what kind of thing it is. A person sees that at once. A computer sees only a row of switches in both cases.'],
+        ['So what must be kept along with the value?', 'Its kind. Then the computer knows how to read the switches, and which work makes sense.'],
+        ['What is the kind of a value called?', 'Its **type**: whole number, decimal number, text, or true and false.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-types', caption: 'A type says what kind of value it is, and so what you can do with it.' },
     { t: 'syntax', id: 'typed', title: 'A decimal number' },
     {
@@ -287,6 +385,29 @@ const types: Page = {
         { do: 'No quotes: two whole numbers and a plus. Work it out.', out: '2' },
         { do: 'Quotes: five characters of text. Print them as they are.', out: '1 + 1' },
         { do: 'Same signs on the page. The type decided what happened.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A bus and its ticket',
+          ask: 'Choose a type: the number of seats, the price 12.50, the bus number `47B`, and “is it full?”.',
+          work: ['Seats are counted, and there are no half seats: a whole number.', '12.50 has a fraction: a decimal.', '`47B` has a letter in it, and nobody adds bus numbers: text.', '“Is it full?” is yes or no: true or false.'],
+          answer: 'Whole, decimal, text, true or false. The question is always: what will I do with it?',
+        },
+        {
+          title: 'A phone number',
+          ask: 'A number starts with 0: 0441234567. Why is it a text, although it has only digits?',
+          work: ['Kept as a number, it would be 441234567. A 0 in front means nothing to a number.', 'Would you ever add two phone numbers? No.'],
+          answer: 'Text keeps every character, the 0 too. Digits alone don’t make it a number.',
+        },
+        {
+          title: 'Nothing, in three types',
+          ask: 'Is `0` the same as `"0"`, and the same as an empty text `""`?',
+          work: ['`0` is a number. You can add 5 to it.', '`"0"` is a text with one character in it.', '`""` is a text with no character at all.'],
+          answer: 'Three different values. They look alike to us, and their types keep them apart.',
+        },
       ],
     },
     {
@@ -381,6 +502,17 @@ const constants: Page = {
         ['Constant', 'A name whose value stays the same for the whole run.'],
       ],
     },
+    { t: 'viz', algo: 'pl-var-story-seats', caption: 'One of three places is always the one you forget. Choose which.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many times is this number written?', 'Three times. But there is only one fact behind it: how many seats the bus has.'],
+        ['What happens on the day the fact changes?', 'I have to find every copy. The two I change are right, and the third one lies.'],
+        ['Could I search for every 40 and change it?', 'No. Another 40 may be a price or a number of minutes. A bare number doesn’t say what it means.'],
+        ['What if there were only one copy?', 'Then nothing could be forgotten. The other places would have to point to it, by a name that says what it is.'],
+        ['And if someone changes it by mistake?', 'The program should never do that while it runs, so I lock it. A locked name for a fixed value is a **constant**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-locked', caption: 'A constant keeps its first value. Most languages guard it for you.' },
     { t: 'syntax', id: 'constant', title: 'Make a constant' },
     {
@@ -413,6 +545,29 @@ const constants: Page = {
         { do: 'The price is stored once.', now: { PRICE: '50' } },
         { do: '50 × 2.', now: { PRICE: '50' }, out: '100' },
         { do: '50 × 5, from the same name.', now: { PRICE: '50' }, out: '250' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Days in a week',
+          ask: '`7` stands in five places: three times for days, twice for the price of a pen. The pen now costs 8. What helps?',
+          work: ['With bare numbers you read all five and decide each time.', 'With `DAYS_IN_WEEK` and `PEN_PRICE` nobody has to decide.', 'You change the line with the pen.'],
+          answer: 'Two names for the two meanings. The same number is not the same fact.',
+        },
+        {
+          title: 'What stays, and what doesn’t?',
+          ask: 'Which should be a constant: the pass mark, the marks of a student, the number of minutes in an hour?',
+          work: ['The pass mark is set before the program runs and stays: yes.', 'The marks are different for each student: no.', 'Minutes in an hour never change: yes.'],
+          answer: 'The first and the last. Ask: could this change while the program runs?',
+        },
+        {
+          title: 'A constant made from another',
+          ask: 'A bus has 40 seats, and 10 people may stand. Should you write `MAX_PEOPLE = 50`?',
+          work: ['50 is a second copy of the 40, only hidden.', 'With 52 seats, `MAX_PEOPLE` would still say 50.', 'Write `SEATS + STANDING` instead.'],
+          answer: 'Better work it out from the two. Then one change is enough here as well.',
+        },
       ],
     },
     {
@@ -493,6 +648,17 @@ const names: Page = {
         ['cross', 'A label the shelf does not allow', 'a name with a **space** or a digit in front'],
       ],
     },
+    { t: 'viz', algo: 'pl-var-story-boxes', caption: 'The coats are in box C, so A and B are opened for nothing. Put them in box 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What was wrong with A, B and C?', 'Nothing, for the boxes. They kept everything safe. But the letters didn’t answer my question.'],
+        ['What was my question?', '“What is inside?” If the label doesn’t say it, I have to open the box.'],
+        ['When does that hurt?', 'Not on the day I pack. A year later, or when someone else looks, every label costs time.'],
+        ['Does the same happen in a program?', 'Yes. A program is written once and read many times. Each `x` sends the reader off to look what it holds.'],
+        ['So what is a good name?', 'One that answers “what is inside?” by itself: `best_score`, not `b`. A **clear name** is for the reader; the computer takes both.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-var-names', caption: 'The computer has three rules for names. The rest is for people.' },
     { t: 'syntax', id: 'name', title: 'A name that explains itself' },
     {
@@ -526,6 +692,29 @@ const names: Page = {
         { do: 'Store 64 under the small one. The first is not touched.', now: { SCORE: '100', score: '64' } },
         { do: 'Print the small one.', now: { SCORE: '100', score: '64' }, out: '64' },
         { do: 'Print the capital one.', now: { SCORE: '100', score: '64' }, out: '100' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Guess the meaning',
+          ask: 'You read `t = p * n`. Then you read `total = price * count`. What do you know after each?',
+          work: ['The first says: two things are multiplied. Which things?', 'The second says the same, and also what for.'],
+          answer: 'The same sum for the computer. Only the second one can be checked by a reader.',
+        },
+        {
+          title: 'Allowed or not?',
+          ask: 'Which names does the computer accept: `row2`, `2row`, `last_name`, `last name`?',
+          work: ['`row2`: letters, then a digit. Fine.', '`2row` starts with a digit. No.', '`last_name`: the line `_` is allowed.', '`last name` has a space, so it is two words. No.'],
+          answer: 'The first and the third. The two others stop the program before it begins.',
+        },
+        {
+          title: 'When a short name is right',
+          ask: 'A program works with the point (3, 5) on a map. Are `x` and `y` bad names here?',
+          work: ['Everybody knows what x and y mean for a point.', '`horizontal_position` says no more, and takes longer to read.'],
+          answer: 'No, they are good ones. A name is too short only when the reader has to ask.',
+        },
       ],
     },
     {

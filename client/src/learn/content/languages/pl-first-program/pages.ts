@@ -11,6 +11,21 @@ const runs: Page = {
   summary: 'A CPU can\'t read text.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this whole course is for',
+      points: [
+        ['chip', 'A computer is quick, not clever', 'It does millions of small steps a second. It never wonders what you meant.'],
+        ['form', 'So someone writes the steps', 'That is programming: saying **exactly** what to do, in an order that works.'],
+        ['languages', 'Why there are many languages', 'Each was made for some kind of work. The ideas below them are nearly all the same.'],
+        ['route', 'How you learn here', 'First the everyday problem, then the idea, then the code. You try each one yourself.'],
+      ],
+      stops: [
+        ['Your first program', 'You can write a small program, run it, and read what the computer says when it goes wrong.'],
+        ['After that: Values', 'You can keep numbers and text, and work with them.'],
+        ['Then: Decide and repeat', 'You can let the program choose, and do things again and again.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why programs need translating',
       scene: 'You want a computer to greet every visitor with one line on its screen. You can write that wish in letters. The machine inside understands only numbers.',
@@ -28,6 +43,17 @@ const runs: Page = {
         ['Program', 'Instructions for a computer, written down in a file.'],
         ['Compiler', 'A program that translates your file before it runs.'],
         ['Print', 'Put text on the screen. No paper is involved.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-run-story-list', caption: 'The same problem between two people. Put a word in the list that isn’t in the book.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'A wish, written in my own words. I want a machine to carry it out.'],
+        ['Can the machine read my words?', 'No. It works with numbers only, and I would not like to write in those.'],
+        ['Must one of us learn the other’s language?', 'No. The shopkeeper and I didn’t either. Someone who knows both can stand between us.'],
+        ['What may that someone never do?', 'Guess. A wrong guess would do something I never asked for. Better to stop and tell me which word is unclear.'],
+        ['Who does this work for a computer?', 'Another program. I write **source code**, a **compiler or interpreter** translates it, and the CPU carries it out.'],
       ],
     },
     { t: 'viz', algo: 'pl-run-pipeline', caption: 'Your file is translated on its way to the CPU, the part that does the work.' },
@@ -63,6 +89,29 @@ const runs: Page = {
         { do: 'The file is saved. So far it is only text.' },
         { do: 'You give the command, and the file is translated.' },
         { do: 'The result is carried out: the greeting is sent to the screen.', out: 'Hello, world!' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A recipe in a language you can’t read',
+          ask: 'You get a recipe in Japanese. You can cook, but you can’t read it. What are the three parts here?',
+          work: ['The recipe is what somebody wrote: the program.', 'You are the one who does the work: the CPU.', 'Between you, somebody has to turn Japanese into your language.'],
+          answer: 'A translator is missing. A good recipe and a good cook are not enough.',
+        },
+        {
+          title: 'Changed, but not run again',
+          ask: 'You print `Hello`, see it, and change the text to `Good morning`. The screen still shows `Hello`. Why?',
+          work: ['The screen shows what the last run printed.', 'You changed the file. Nobody has read it since.', 'Save it, and give the command again.'],
+          answer: 'The old output belongs to the old text. Run it again, and `Good morning` appears.',
+        },
+        {
+          title: 'One letter wrong',
+          ask: 'A friend reads “prnt” and knows you mean “print”. What does the translator do?',
+          work: ['It looks the word up, as in the book of the story.', 'There is no such word.', 'It doesn’t guess, so it stops and names the place.'],
+          answer: 'An error, and nothing useful is printed. Annoying, but safer than a wrong guess.',
+        },
       ],
     },
     {
@@ -145,6 +194,17 @@ const anatomy: Page = {
         ['Output', 'Everything a program prints.'],
       ],
     },
+    { t: 'viz', algo: 'pl-run-story-ticket', caption: 'Hand the slips over as 1 2 3, then in an order of your own.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should be on the paper at the end?', 'Three lines: the train, where it leaves from, where it goes.'],
+        ['Does the helper know that?', 'No. The helper sees one slip at a time and copies it. What the whole should be is only in my head.'],
+        ['So who is responsible for the order?', 'I am. What I hand over first stands at the top.'],
+        ['And how does the helper know where to begin?', 'We need a fixed starting place. Otherwise the first slip might be any of them.'],
+        ['What have I written, then?', 'A list of **statements**, done one after another, from a fixed start to the end. That is the shape of every small program.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-line-by-line', caption: 'A program is a list of instructions, run one at a time from top to bottom.' },
     { t: 'md', md: 'Tap each piece to see what it is for.' },
     { t: 'syntax', id: 'program', title: 'The smallest whole program' },
@@ -179,6 +239,29 @@ const anatomy: Page = {
         { do: 'Only now the second one runs.', out: 'From: Pune' },
         { do: 'The title was written last, so it is printed last.', out: 'NexoraGuru Express' },
         { do: 'Nothing is left to do. The program ends.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Tea, in the wrong order',
+          ask: 'The steps are: pour the water into the cup, boil the water, drink. What does a machine do?',
+          work: ['It pours cold water into the cup.', 'It boils water. The kettle is empty by now.', 'It drinks cold water.'],
+          answer: 'Exactly the three steps, in that order. No step is wrong. The order is.',
+        },
+        {
+          title: 'A bill with four lines',
+          ask: 'You want: the shop’s name, an empty line, `Tea 20`, `Thank you`. In which order do you write the prints?',
+          work: ['Read the paper from the top.', 'The name comes first, then the empty line. It is a line too, so it needs a print of its own.', 'Then `Tea 20`, then `Thank you`.'],
+          answer: 'In the order you read them: four lines, four statements.',
+        },
+        {
+          title: 'The same statement twice',
+          ask: 'A program prints `Bye`, then `Bye` again. How many lines appear?',
+          work: ['The first statement runs: one line.', 'The second one looks the same. The computer doesn’t care, it runs it too.'],
+          answer: 'Two. It never leaves out a line because it was there before.',
+        },
       ],
     },
     {
@@ -274,6 +357,17 @@ const printing: Page = {
         ['Newline', 'A character you can’t see. It moves the cursor to the next line.'],
       ],
     },
+    { t: 'viz', algo: 'pl-run-story-typewriter', caption: 'Three pieces, one line. Now pull the lever after piece 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Three pieces were typed. Why do they share a line?', 'Because each began where the last one had stopped. Nothing told the paper to move up.'],
+        ['What decides where the next letter lands?', 'Only the place where the tip stands now. Not which piece the letter belongs to.'],
+        ['So how do I get a new line?', 'I have to ask for it. On the typewriter I pull the lever.'],
+        ['There is no lever on a keyboard. What can take its place?', 'Something that travels with the text. If the lever were a character like any other, I could put it exactly where I want it.'],
+        ['What is that called?', 'The place of the tip is the **cursor**. The lever is the **newline** character, written `\\n`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-print-cursor', caption: 'The cursor marks where the next character lands. Only a newline moves it down.' },
     { t: 'md', md: 'Text goes in quotes. A sum without quotes is worked out first.' },
     { t: 'syntax', id: 'value', title: 'Text and a number together' },
@@ -307,6 +401,29 @@ const printing: Page = {
         { do: 'The first print sends seven letters and no newline. The cursor waits behind the g.' },
         { do: 'The dots land right there.' },
         { do: 'The last word follows, and now the line is ended.', out: 'Loading...done' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two prices that stick together',
+          ask: 'One print sends `40`, the next sends `25`, and neither ends its line. What is on the screen?',
+          work: ['`40` lands at the start, and the cursor waits behind the 0.', '`25` lands right there.'],
+          answer: '`4025`. It looks like one large number. A newline or a space between them was forgotten.',
+        },
+        {
+          title: 'One text, three lines',
+          ask: 'What does the text `Tea\\nMilk\\nSugar` look like on the screen?',
+          work: ['`Tea` is written. Then comes a newline: down, and to the left edge.', '`Milk`, and again a newline.', '`Sugar` follows on the third line.'],
+          answer: 'Three lines from one text. The two newlines are not seen, only what they do.',
+        },
+        {
+          title: 'Nothing but a newline',
+          ask: 'The line is over, and you print one more newline. What do you see?',
+          work: ['The cursor stands at the start of a new line.', 'The newline moves it down once more, before anything was written there.'],
+          answer: 'An empty line. That is how you leave space between two parts.',
+        },
       ],
     },
     {
@@ -399,6 +516,17 @@ const layout: Page = {
         ['dot', 'The full stop of a sentence', { any: 'the **semicolon**', python: 'the end of the line', go: 'the end of the line' }],
       ],
     },
+    { t: 'viz', algo: 'pl-run-story-stops', caption: 'The line is still there, and the bus drives past it. Cross out another one.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to keep, and what should change?', 'The stop should not be made today. But I want to remember it, and why it is off.'],
+        ['What if I erase it?', 'Then the bus does the right thing, and next month nobody knows what stood there.'],
+        ['Who reads this list, really?', 'Two readers: the driver, who acts on it, and people like me, who have to understand it later.'],
+        ['How can one paper serve both?', 'With a sign that says: this is not for the driver. What stands behind the sign is passed over, and people still read it.'],
+        ['What is that in a program?', 'A **comment**. The computer skips it from the mark to the end of the line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-skip-comments', caption: 'Everything after a comment mark is for people. The computer skips it.' },
     { t: 'md', md: 'A **statement** is one complete instruction. A **comment** explains why it is there.' },
     { t: 'syntax', id: 'comment', title: 'A statement and a note' },
@@ -432,6 +560,29 @@ const layout: Page = {
         { do: 'A statement. It runs.', out: 'Pune' },
         { do: 'The line begins with a comment mark. Skip it all.' },
         { do: 'A statement again. The note behind it is skipped.', out: 'Mumbai' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which note helps?',
+          ask: 'Beside a line that prints 40 stand two notes: “prints 40” and “the bus has 40 seats since May”. Which do you keep?',
+          work: ['The first one says what the line says already.', 'The second says where the 40 comes from. No code can tell you that.'],
+          answer: 'The second. A good comment holds what the code can’t say.',
+        },
+        {
+          title: 'Finding the bad line',
+          ask: 'A program has three prints, and one gives an error. How do you find it without erasing anything?',
+          work: ['Put a comment mark in front of the last print, and run.', 'Still an error? Take the mark away and put it in front of another one.', 'When the error is gone, the line behind the mark is the one.'],
+          answer: 'Switch the lines off one at a time. Nothing is lost while you search.',
+        },
+        {
+          title: 'A mark inside the quotes',
+          ask: { any: 'A text says `"see // below"`. Is the end of it skipped?', python: 'A text says `"seat # 12"`. Is the end of it skipped?' },
+          work: ['Between quotes, everything is text and nothing has a meaning of its own.', 'So the mark is only another character there.'],
+          answer: 'No, it is printed as it stands. A comment begins only outside the quotes.',
+        },
       ],
     },
     {
@@ -519,6 +670,17 @@ const errors: Page = {
         ['Error message', 'What the computer says when it can’t go on: where, and why.'],
       ],
     },
+    { t: 'viz', algo: 'pl-run-story-change', caption: 'No step fails, and the answer is wrong. Change the prices, and look at the last step.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Did the machine do anything it should not?', 'No. It took one price away and added the other, just as it was told.'],
+        ['Then where is the mistake?', 'In what it was told. The sum I wrote is not the sum I meant.'],
+        ['Could the machine have warned me?', 'Only if it could not go on: a word it doesn’t know, or a step nobody can do. Both sums look fine to it.'],
+        ['When would I hear from it, then?', 'Before it starts, if it can’t read my text. While it runs, if a step is impossible. And otherwise not at all.'],
+        ['What does that mean for me?', 'Three kinds of mistake: an error **before** the run, an error **during** it, and a **wrong answer**. The last one only I can find.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-three-gates', caption: 'A mistake can stop you before the run, during it, or not at all.' },
     { t: 'md', md: 'An error message is an address and a reason. Below, `total` is a name for a sum: the next lesson explains names.' },
     { t: 'syntax', id: 'message', title: 'A real message, taken apart' },
@@ -553,6 +715,29 @@ const errors: Page = {
         { do: 'Work from left to right. First 100 − 30 is 70.' },
         { do: 'Then 70 + 20 is 90. The second price was added.' },
         { do: '90 is printed. By hand it is 50, so the sum is wrong, not the computer.', out: 'Change: 90' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which of the three?',
+          ask: 'A quote is missing at the end of a text. When do you hear about it?',
+          work: ['Where does the text end now? Nobody can say.', 'So the program can’t be read as it stands.', 'The translator stops and shows you the line.'],
+          answer: 'Before that program prints anything. This is the friendliest kind: it even names the place.',
+        },
+        {
+          title: 'Sharing among nobody',
+          ask: 'A program shares 10 sweets among the guests. Today there are 0 guests. When do you notice?',
+          work: ['The text is fine, so the program starts.', 'With 5 guests it works, with 2 as well.', 'With 0 there is no answer to give.'],
+          answer: 'While it runs, and only on such a day. Many languages stop there with an error. Others go on with an odd value.',
+        },
+        {
+          title: 'The average that is too large',
+          ask: 'The average of 4 and 8 is 6. A program halved only the 8, and says 8. Which kind is that?',
+          work: ['It ran to the end, without a message.', 'By hand: 4 + 8 is 12, and half of 12 is 6.', 'The program worked out 4 + 4 instead.'],
+          answer: 'A wrong answer. You saw it only because you knew the right one, so test with numbers you can check.',
+        },
       ],
     },
     {
