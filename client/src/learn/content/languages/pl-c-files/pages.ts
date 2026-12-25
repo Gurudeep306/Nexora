@@ -25,6 +25,18 @@ const buffer: Page = {
         ['`FILE *`', 'What fopen hands you. All other file functions want it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-fil-story-market', caption: 'The walk is the dear part, not the writing.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Many small pieces of text in a file: a number here, a word there.'],
+        ['What does it cost to send one piece?', 'A request to the operating system. It has to stop my program, look after the disk, and come back.'],
+        ['Does a longer piece cost much more?', 'Hardly. The request itself is the expensive part, not the letters in it.'],
+        ['So how do I save requests?', 'Send many pieces together. Until then they have to wait somewhere, and memory is right here.'],
+        ['When must they be sent, at the latest?', 'When the place is full, when somebody needs to see them, and before the program ends.'],
+        ['What is that waiting place called?', 'A **buffer**. `fprintf` fills it, `fflush` and `fclose` empty it into the file.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-buf' },
     { t: 'syntax', id: 'buffer', title: 'Three ways to empty it' },
     {
@@ -55,6 +67,38 @@ const buffer: Page = {
       goal: 'Write `we`, `like` and `tea`. When does the file get its first letter?',
       algo: 'pl-c-fil-buf',
       input: { w: 'we like tea' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Letters to print',
+          ask: 'The buffer holds 4000 letters. You print 10000 letters, one by one. How many trips to the disk?',
+          work: [
+            'After 4000 letters it is full: first trip.',
+            'After 8000 the second one.',
+            '2000 are left over, and they leave with fclose.',
+          ],
+          answer: '3 trips, not 10000.',
+        },
+        {
+          title: 'The battery dies',
+          ask: 'A program writes `score 90` with fprintf and then waits for a key. The phone goes off. What is in the file?',
+          work: [
+            'fprintf filled the buffer only.',
+            'Nobody called fflush or fclose.',
+            'Memory is lost when the power is.',
+          ],
+          answer: 'Nothing. Before a long wait, flush.',
+        },
+        {
+          title: 'One small word',
+          ask: 'Is there a trip for a single word too?',
+          algo: 'pl-c-fil-buf',
+          input: { w: 'ok' },
+          answer: 'Yes, one: at fclose. It always sends what is left, however little it is.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +181,18 @@ const lines: Page = {
         ['stdin', 'What comes from the keyboard, or from a file sent into the program.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-fil-story-sand', caption: 'Try a heap of exactly 10 kg.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'One line that somebody typed, spaces and all.'],
+        ['How long will it be?', 'I can’t know. But I have to make the array before I read.'],
+        ['What should happen with a line that is too long?', 'It must not run over the end of my array. And it should not be thrown away either.'],
+        ['Who has to know the size, then?', 'The function that reads. So I hand it the array and the number of its places.'],
+        ['How do I notice that a line was only half read?', 'The newline is missing. It stands at the end of every full line, and it is read along with it.'],
+        ['Which function does all that?', '`fgets`: it reads up to the newline, or until the array is full. That is **reading with a limit**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-fgets', caption: '↵ is the newline. Try 6 places.' },
     { t: 'syntax', id: 'lines', title: 'A whole line, or a piece?' },
     {
@@ -168,6 +224,38 @@ const lines: Page = {
       goal: 'Now s has 6 places. The two lines are `chai` and `tea`. How many calls?',
       algo: 'pl-c-fil-fgets',
       input: { w: 'chai tea', n: '6' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A greeting',
+          ask: '`s` has 10 places. The line is `good morning`. How many calls does it take?',
+          work: [
+            'With the space it has 12 characters, and the newline is number 13.',
+            'Each call takes at most 9.',
+            'The first gets `good morn`, the second `ing` and the newline.',
+          ],
+          answer: 'Two. Only the second piece ends with a newline.',
+        },
+        {
+          title: 'The same word, not equal',
+          ask: 'Someone types `yes`. Why does `strcmp(s, "yes")` not give 0?',
+          work: [
+            'fgets takes the newline along.',
+            'So s holds four characters: y, e, s, newline.',
+            'strcmp finds the newline where `"yes"` ends.',
+          ],
+          answer: 'The texts differ by the newline. Put `\\0` over it first.',
+        },
+        {
+          title: 'Just one place too small',
+          ask: '`chai` has 4 letters and `s` has 5 places. Does one call do for that line?',
+          algo: 'pl-c-fil-fgets',
+          input: { w: 'chai ok', n: '5' },
+          answer: 'No. The letters and the end mark fill s, and the newline comes alone with the next call.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -253,6 +341,18 @@ const eof: Page = {
         ['EOF', 'End of file: a special answer, not a character in the file.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-fil-story-tin', caption: 'Count how often you reach in. Try an empty tin.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Every number in the file, and then stop.'],
+        ['Do I know how many there are?', 'No. The file does not say it at the front, and I should not have to count beforehand.'],
+        ['Can I ask whether another one follows?', 'Not for sure. There may be a space, a newline or a word left. Is that “another one”?'],
+        ['What can I find out, then?', 'Whether the read that I just did worked. Its answer is a fact, not a guess.'],
+        ['Where does that answer belong?', 'In the test of the loop. Then the body only ever sees numbers that were really read.'],
+        ['How do I say that?', '`while (fscanf(f, "%d", &x) == 1)`: **read, then ask**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-eof', caption: 'This program has a famous mistake. Watch the last number.' },
     { t: 'syntax', id: 'eof', title: 'Every read tells you how it went' },
     {
@@ -283,6 +383,37 @@ const eof: Page = {
       goal: 'The file holds 20, 5 and 40. The loop asks feof, so watch the last pass.',
       algo: 'pl-c-fil-eof',
       input: { a: '20 5 40' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A word among the numbers',
+          ask: 'The file holds `10 20 x 30`. The loop above adds them up. What is the sum?',
+          work: [
+            '10 is read: the sum is 10.',
+            '20 is read: the sum is 30.',
+            '`x` is no number. fscanf gives 0, and the loop ends.',
+          ],
+          answer: '30. The last 30 is never reached. After the loop, ask feof to see whether it really was the end.',
+        },
+        {
+          title: 'An empty file',
+          ask: 'How often does the body of the good loop run when the file is empty?',
+          work: [
+            'The first fscanf finds nothing at all.',
+            'It gives EOF, and that is not 1.',
+          ],
+          answer: 'Not once, and no `if` was needed for it.',
+        },
+        {
+          title: 'Only one number',
+          ask: 'What does the loop with feof make of a file that holds only 50?',
+          algo: 'pl-c-fil-eof',
+          input: { a: '50' },
+          answer: '100. With one number, the mistake doubles the answer.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +498,18 @@ const seek: Page = {
         ['Record', 'One item of the file, always of the same size.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-fil-story-lockers', caption: 'Try a locker with none in front of it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'One single record out of a large file, number 25 for example.'],
+        ['What does it cost to read from the start?', 'All the records before it. The further back it stands, the longer it takes.'],
+        ['What would I need to know to go there at once?', 'The byte where it begins.'],
+        ['When can I work that out?', 'When every record in front of it takes the same number of bytes. Then it is a multiplication.'],
+        ['Do numbers written as digits have one size?', 'No: 7 takes one byte and 1000 takes four. Written as they lie in memory, every int takes four.'],
+        ['So what do I do?', 'Write with `fwrite`, jump with `fseek`, read with `fread`: a **binary file with fixed records**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-seek', caption: 'Above each box: the byte where it starts, in the file n.bin.' },
     { t: 'syntax', id: 'seek', title: 'Write, jump, read' },
     {
@@ -397,6 +540,37 @@ const seek: Page = {
       goal: 'The file holds 5, 6 and 7. Ask for number 4.',
       algo: 'pl-c-fil-seek',
       input: { a: '5 6 7', k: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A photo album',
+          ask: 'Each entry of an album takes 200 bytes. At which byte does entry 12 begin, if the first is entry 0?',
+          work: [
+            'Twelve entries lie in front of it: 0 to 11.',
+            '12 × 200 = 2400.',
+          ],
+          answer: 'At byte 2400. `fseek(f, 12 * 200, SEEK_SET)`.',
+        },
+        {
+          title: 'How many are in there?',
+          ask: 'A file of 40-byte records is 4800 bytes long. How many records does it hold?',
+          work: [
+            'Go to the end: `fseek(f, 0, SEEK_END)`.',
+            '`ftell(f)` says 4800.',
+            '4800 / 40.',
+          ],
+          answer: '120, without reading one of them.',
+        },
+        {
+          title: 'The first one',
+          ask: 'Is number 0 a special case?',
+          algo: 'pl-c-fil-seek',
+          input: { a: '7 8 9', k: '0' },
+          answer: 'No. 0 × 4 is 0, and byte 0 is the start of the file.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -483,6 +657,18 @@ const errors: Page = {
         ['stderr', 'The way out for messages, apart from the results.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-fil-story-door', caption: 'Then try it without a note.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What can go wrong when I open a file?', 'The name is not there, it is not mine to read, the disk is gone. All of that is outside my program.'],
+        ['How do I notice it?', '`fopen` hands back `NULL` instead of an open file.'],
+        ['Is that enough for whoever uses my program?', 'No. They need to know what to do, and that depends on why it failed.'],
+        ['Who knows the reason?', 'The operating system. It refused, so it left a number behind.'],
+        ['How long is that number good?', 'Until another call changes it. So I look at once, before I do anything else.'],
+        ['How do I turn it into a message?', '`perror(name)` prints what I tried, and the reason from **errno** in words.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-fil-err', caption: 'Try marks.txt, and secret.txt.' },
     { t: 'syntax', id: 'errors', title: 'NULL says that, errno says why' },
     {
@@ -513,6 +699,38 @@ const errors: Page = {
       goal: 'Now the name is `secret.txt`. Which reason comes out?',
       algo: 'pl-c-fil-err',
       input: { name: 'secret.txt' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A folder instead of a file',
+          ask: '`notes` is a folder. What happens at `fopen("notes", "w")` on Linux?',
+          work: [
+            'A folder can’t be written like a file.',
+            'fopen gives NULL and sets errno.',
+            'perror puts it into words.',
+          ],
+          answer: '`notes: Is a directory`. Now the user knows what to correct.',
+        },
+        {
+          title: 'The disk is full',
+          ask: 'fopen worked and every fprintf worked. Can something still go wrong?',
+          work: [
+            'fprintf may only have filled the buffer.',
+            'The real writing happens at the latest in fclose.',
+            'fclose gives 0 when all went well, else `EOF`.',
+          ],
+          answer: 'Yes. For data that matters, check fclose too.',
+        },
+        {
+          title: 'When nothing is wrong',
+          ask: 'What does errno say after a call that worked?',
+          algo: 'pl-c-fil-err',
+          input: { name: 'marks.txt' },
+          answer: 'Nothing useful. First look at the result, and at errno only after a failure.',
+        },
+      ],
     },
     {
       t: 'use',

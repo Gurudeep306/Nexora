@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Object style in C: a function that is told which struct to work on, a type
@@ -152,4 +153,4 @@ export const table: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [self, hide, life, table]
+export const algorithms: Algorithm[] = [...stories, self, hide, life, table]

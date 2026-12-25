@@ -24,6 +24,18 @@ const maths: Page = {
         ['Cast to int', '`(int)x`: only the part before the point stays.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-num-story-trip', caption: 'Then try 40 children.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'A result with a point, such as 1.85, and something that only comes in whole pieces.'],
+        ['Which whole numbers are possible at all?', 'Only the two beside it: 1 and 2. The question is which one.'],
+        ['Can the computer decide that?', 'No. For buses it is 2, for full rupees it is 1. Only the problem knows.'],
+        ['So what do I ask myself?', 'What is worse here: one too many, or one too few?'],
+        ['Does C round if I say nothing?', 'It drops what is behind the point, always. That is a choice too, only a silent one.'],
+        ['How do I say my choice?', '`ceil` for up, `floor` for down, `round` for the nearest: the **rounding functions** of math.h.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-round', caption: 'Try 2.5, then −0.7.' },
     { t: 'syntax', id: 'maths', title: 'They take a double and give a double' },
     {
@@ -54,6 +66,37 @@ const maths: Page = {
       goal: 'What do the four give for 2.4?',
       algo: 'pl-c-num-round',
       input: { x: '2.4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Pizzas for a party',
+          ask: '14 people, and one pizza is enough for 4. How many do you order?',
+          work: [
+            '14 / 4.0 is 3.5.',
+            'With 3 pizzas, two people go hungry.',
+            'So up: `ceil(3.5)`.',
+          ],
+          answer: '4.',
+        },
+        {
+          title: 'Rounded too late',
+          ask: '`ceil(37 / 20)` with two ints. Is it 2?',
+          work: [
+            'Both are ints, so 37 / 20 is worked out first, without a point: 1.',
+            'ceil gets 1 and has nothing to round.',
+          ],
+          answer: 'No, 1. Write `37 / 20.0`, so that the part behind the point is there.',
+        },
+        {
+          title: 'Nothing behind the point',
+          ask: 'What do the four say about 3?',
+          algo: 'pl-c-num-round',
+          input: { x: '3' },
+          answer: '3, all four. They only differ when there is something to round.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -141,6 +184,18 @@ const limits: Page = {
         ['Overflow', 'A result that is too large for its type.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-num-story-scooter', caption: 'Then start at 41299.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why can’t a variable simply hold any number?', 'It gets a fixed piece of memory, and it does not grow.'],
+        ['How many numbers fit into that piece?', 'With 8 bits there are 256 patterns. So it can tell 256 numbers apart, and no more.'],
+        ['What happens at the last one?', 'One more needs a bit that is not there. The result can’t be right any more.'],
+        ['Does C warn me then?', 'No. Checking every sum would cost time, so it is left to me.'],
+        ['When is it too late to ask?', 'After the sum: then the wrong number is already there. I have to ask before I add.'],
+        ['What do I compare with?', 'With the **limits** of the type: `INT_MAX` from limits.h. `b > INT_MAX - a` asks whether a + b would pass it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-fit', caption: 'Try 40000, then 3000000000.' },
     { t: 'syntax', id: 'limits', title: 'Ask for the limits, or pick the size' },
     {
@@ -171,6 +226,38 @@ const limits: Page = {
       goal: 'Does 70000 fit into 8, 16 and 32 bits?',
       algo: 'pl-c-num-fit',
       input: { v: '70000' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A step counter',
+          ask: 'A cheap watch counts steps in 16 bits, up to 65535. You walk 8000 a day. What does it show after 9 days?',
+          work: [
+            '9 × 8000 is 72000.',
+            'That is above 65535, so it went round once.',
+            '72000 − 65536.',
+          ],
+          answer: '6464. Too few steps, and no message.',
+        },
+        {
+          title: 'Just enough',
+          ask: 'a is 2000000000 and b is 147483647. Does the sum fit into a 32-bit int?',
+          work: [
+            'INT_MAX is 2147483647.',
+            'INT_MAX − a is 147483647.',
+            'b is not larger than that.',
+          ],
+          answer: 'Yes, exactly: the sum is INT_MAX itself. One more would not fit.',
+        },
+        {
+          title: 'The largest small one',
+          ask: 'Where does 127 fit?',
+          algo: 'pl-c-num-fit',
+          input: { v: '127' },
+          answer: 'Everywhere. It is the last number an int8_t can hold, and 128 is the first that it can’t.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -256,6 +343,17 @@ const parse: Page = {
         ['Base', 'How many digits there are: 10 for everyday numbers, 2 for bits.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', "Characters. `42` is a `'4'` and a `'2'`, and you can’t add anything to that."],
+        ['How do digits become a number?', 'From the left: what I have so far times ten, plus the next digit.'],
+        ['When do I stop?', 'At the first character that is no digit.'],
+        ['Is that stop a mistake?', 'It depends on where it is. At the end of the text all is well. In front of `kg`, something is left over.'],
+        ['So what do I have to know besides the number?', 'The place where the reading stopped.'],
+        ['Who tells me both?', '`strtol`: it returns the number and sets `end`. Turning text into a value is called **parsing**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-strtol', caption: 'Try 700, tea and 3.5.' },
     { t: 'syntax', id: 'parse', title: 'The number, and where it stopped' },
     {
@@ -286,6 +384,37 @@ const parse: Page = {
       goal: 'Where does end point after reading `tea`?',
       algo: 'pl-c-num-strtol',
       input: { s: 'tea' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A price tag',
+          ask: 'The text is `250/-`. What does strtol give, and where is end?',
+          work: [
+            '2, 5 and 0 are digits: 250.',
+            'The slash is none.',
+            'So `*end` is `/`.',
+          ],
+          answer: '250, with something left. You decide whether `/-` is allowed behind a price.',
+        },
+        {
+          title: 'An empty field',
+          ask: 'Someone just pressed Enter, and the text is empty. How do you notice?',
+          work: [
+            'strtol finds no digit and gives 0.',
+            'end did not move: `end == s`.',
+          ],
+          answer: 'By `end == s`. The 0 alone would look like an answer.',
+        },
+        {
+          title: 'Below zero',
+          ask: 'Is a minus in front allowed?',
+          algo: 'pl-c-num-strtol',
+          input: { s: '-15' },
+          answer: 'Yes. It belongs to the number, and end stands at the end mark.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -371,6 +500,18 @@ const time: Page = {
         ['struct tm', 'Day, month, year, hour and so on, each in a field.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-num-story-clocks', caption: 'Delhi may already be on the next day.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is wrong with “10 o’clock”?', 'It is true in one place only. Somewhere else it is another hour, perhaps another day.'],
+        ['What is the same everywhere?', 'How much time has passed since a certain moment.'],
+        ['Which moment?', 'Any one, as long as all agree. Unix took the start of 1970, in Greenwich time.'],
+        ['What does one number make easy?', 'Which came first? The smaller one. How long between them? Subtract. No months, no leap years.'],
+        ['But who wants to read 1766570000?', 'Nobody. So it is turned into a day and an hour at the very end, for the place where it is read.'],
+        ['What are the two called in C?', 'The count is a `time_t`, the pieces are a `struct tm`. `localtime` leads there, and `mktime` leads back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-time' },
     { t: 'syntax', id: 'time', title: 'A number for the machine, a struct for you' },
     {
@@ -401,6 +542,38 @@ const time: Page = {
       goal: 'Turn 86460 seconds into days, hours and minutes.',
       algo: 'pl-c-num-time',
       input: { t: '86460' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A late film',
+          ask: 'It starts at 21:50 and runs 135 minutes. When does it end?',
+          work: [
+            '21:50 is 21 × 60 + 50 = 1310 minutes after midnight.',
+            '1310 + 135 = 1445.',
+            'A day has 1440 minutes, so 5 are left.',
+          ],
+          answer: 'At 00:05 the next day. One count, and midnight is no problem.',
+        },
+        {
+          title: 'The 32nd of January',
+          ask: 'You set `tm_mday` to 32 and `tm_mon` to 0, and call mktime. Is that an error?',
+          work: [
+            'Month 0 is January, and it has 31 days.',
+            'mktime moves the extra day on.',
+            'It also puts the struct in order.',
+          ],
+          answer: 'No: it becomes 1 February. So “in ten days” is just `tm_mday += 10`.',
+        },
+        {
+          title: 'Less than a minute',
+          ask: 'What are 59 seconds after the start of 1970?',
+          algo: 'pl-c-num-time',
+          input: { t: '59' },
+          answer: '0 days, 0 hours, 0 minutes, 59 seconds. One more, and the minutes go to 1.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -487,6 +660,18 @@ const random: Page = {
         ['RAND_MAX', 'The largest number that rand can give.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-num-story-packs', caption: 'Is there anything left to chance?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want from a die in a game?', 'A number that nobody can guess beforehand.'],
+        ['Can a computer throw a die?', 'Not by calculating. The same sum gives the same answer every time.'],
+        ['Is there a sum whose answers look mixed up?', 'Yes: multiply, add, and keep only the rest. The numbers jump about, though each follows from the last.'],
+        ['Then where does the row begin?', 'At a number that I choose. The same start gives the same row.'],
+        ['How do I get another game each time?', 'With a start that is another one each time: the clock, for example.'],
+        ['What are the parts called?', 'The start is the **seed**, set by `srand`. The row comes from `rand`, and is called **pseudo-random**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-num-seed' },
     { t: 'syntax', id: 'random', title: 'One seed, then many numbers' },
     {
@@ -517,6 +702,38 @@ const random: Page = {
       goal: 'Start with 5 and see which numbers follow.',
       algo: 'pl-c-num-seed',
       input: { s: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One die',
+          ask: 'rand gave 14. You write `rand() % 6 + 1`. What does the die show?',
+          work: [
+            '14 divided by 6 leaves 2.',
+            'The rest is always 0 to 5.',
+            'Plus 1 makes it 1 to 6.',
+          ],
+          answer: '3.',
+        },
+        {
+          title: 'The same die ten times',
+          ask: '`srand(time(NULL));` stands inside the loop that throws ten times. Why are all throws equal?',
+          work: [
+            'The ten passes take far less than a second.',
+            'So time gives the same number, and the seed is the same.',
+            'Every throw is the first number after that seed.',
+          ],
+          answer: 'Because it starts again each time. Set the seed once, at the start of main.',
+        },
+        {
+          title: 'Seed nought',
+          ask: 'Does the little rand of the animation work with 0 too?',
+          algo: 'pl-c-num-seed',
+          input: { s: '0' },
+          answer: 'Yes: 3, 2, 13, 4. A seed is only a place to begin.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -24,6 +24,18 @@ const methods: Page = {
         ['Global', 'A variable outside all functions, seen by all of them.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-obj-story-clerk', caption: 'One rule. What changes from customer to customer?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What belongs to one account?', 'Its money, its number, perhaps a name. These belong together, so they go into one struct.'],
+        ['What can happen to an account?', 'Only a few things: pay in, take out, show. Each of them is a rule, the same for all accounts.'],
+        ['Where do I write a rule down?', 'In a function, once.'],
+        ['How does the function know which account is meant?', 'I have to say it. And because the money should change, the address has to be handed over.'],
+        ['Should main change the money itself, now and then?', 'Better not. If all goes through the functions, a rule such as “never below 0” has one place.'],
+        ['What do I call a struct with its functions?', 'An **object**. In C you write its address as the first parameter; Java and C++ hand it over silently, as `this`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-self' },
     { t: 'syntax', id: 'methods', title: 'Names that belong together' },
     {
@@ -54,6 +66,36 @@ const methods: Page = {
       goal: 'Pay 10 into one account and 5 into the other.',
       algo: 'pl-c-obj-self',
       input: { a: '10', b: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two players',
+          ask: '`typedef struct { int score; } Player;`. How do you give Ravi 10 points, and not Asha?',
+          work: [
+            'One function: `void score_add(Player *p, int x)`.',
+            'Its address says who: `&ravi`.',
+          ],
+          answer: '`score_add(&ravi, 10);`. A third player needs no new code.',
+        },
+        {
+          title: 'A rule with one place',
+          ask: 'From tomorrow on, nobody may pay in more than 50000 at once. How many places change?',
+          work: [
+            'If main writes `a.money += x` in twenty places: twenty.',
+            'If all call `add`: only add.',
+          ],
+          answer: 'One. That is why it pays to go through the function.',
+        },
+        {
+          title: 'The same amount for both',
+          ask: 'Do two accounts get mixed up when the amounts are equal?',
+          algo: 'pl-c-obj-self',
+          input: { a: '30', b: '30' },
+          answer: 'No. The address tells them apart, not the money.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -136,6 +178,18 @@ const hide: Page = {
         ['Opaque type', 'A struct whose fields the others can’t see.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-obj-story-machine', caption: 'What did the customers notice?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do others need to know about my stack?', 'What it can do: push, pop, make one, free one. Nothing more.'],
+        ['What happens if they can see the fields?', 'Someone will use them. From then on, I can’t change them without asking.'],
+        ['How does main learn anything about my stack?', 'From the header, and only from there. So what is not in the header, main can’t know.'],
+        ['Can I name a type and keep its fields quiet?', 'Yes: `struct Stack;` says that there is such a type, and no more.'],
+        ['What can main do with a type it does not know?', 'It can’t make one, because it does not know the size. But it can hold an address: that is always 8 bytes here.'],
+        ['What is that called?', 'An **opaque type**. You know one already: nobody looks inside a `FILE`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-hide', caption: 'Now let main write s->n = 0.' },
     { t: 'syntax', id: 'hide', title: 'Half of it in the header' },
     { t: 'project', id: 'stack', title: 'A stack in its own file', say: 'Look for the word struct in each file.' },
@@ -167,6 +221,38 @@ const hide: Page = {
       goal: 'main tries `s->n = 0`. How far does the compiler get?',
       algo: 'pl-c-obj-hide',
       input: { w: 's->n = 0' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'From array to list',
+          ask: 'Your stack kept its items in an array of 100. Now it should be a linked list. Which files change?',
+          work: [
+            'The fields are in stack.c, so that one does.',
+            'stack.h names only the functions, and those stay.',
+            'main.c uses only the header.',
+          ],
+          answer: 'Only stack.c. main.c is not even compiled again.',
+        },
+        {
+          title: 'Making one yourself',
+          ask: 'main writes `Stack s;` with an opaque Stack. What does the compiler say?',
+          work: [
+            'It has to make room for s.',
+            'For that it needs the size.',
+            'The fields are unknown, so the size is too.',
+          ],
+          answer: 'It refuses. main asks for one: `Stack *s = stack_new();`.',
+        },
+        {
+          title: 'The other button',
+          ask: 'Does pop compile in main.c?',
+          algo: 'pl-c-obj-hide',
+          input: { w: 'pop(s)' },
+          answer: 'Yes, for the same reason as push: the header has a line for it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -251,6 +337,18 @@ const life: Page = {
         ['Owner', 'The one who has to give the memory back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-obj-story-stall', caption: 'Which thing is the first to go in the evening?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a Person need before it can be used?', 'Memory for the struct, memory for the name, and the letters copied into it.'],
+        ['Who should know these steps?', 'One place. Otherwise everybody who makes a Person has to remember all of them.'],
+        ['What if the second malloc fails?', 'Then the first block has to go back, and the caller gets `NULL`. That belongs in the same place.'],
+        ['How do I take it down again?', 'Every block needs its own free. Freeing the struct does not free what it points to.'],
+        ['Which one goes first?', 'The letters. Only the struct knows where they are, so it has to live until they are gone.'],
+        ['What are the two functions?', 'A **create** and a **destroy**, one for each other. Whoever calls the first must call the second.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-life' },
     { t: 'syntax', id: 'life', title: 'A pair of functions' },
     {
@@ -281,6 +379,39 @@ const life: Page = {
       goal: 'Make `ravi` and take him down. Count the blocks.',
       algo: 'pl-c-obj-life',
       input: { name: 'ravi' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A class of 30',
+          ask: 'A Class has an array of 30 Persons, each with a name. How many blocks are there, and what is freed last?',
+          work: [
+            '30 structs and 30 names: 60 blocks.',
+            'The array of addresses is one more, the Class itself another.',
+            'Inside out: names, Persons, the array, the Class.',
+          ],
+          answer: '62 blocks, and the Class goes last.',
+        },
+        {
+          title: 'Half ready',
+          ask: 'The struct was made, then the malloc for the name gave NULL. What must create do?',
+          work: [
+            'The struct is there, and nobody else knows its address.',
+            'So free it here, or it is lost.',
+          ],
+          answer: '`free(p); return NULL;`. The caller gets all, or nothing.',
+        },
+        {
+          title: 'Files do it too',
+          ask: 'Which pairs of this kind have you met already?',
+          work: [
+            '`malloc` and `free`.',
+            '`fopen` and `fclose`.',
+          ],
+          answer: 'Both. Whenever something is opened, made or borrowed, look for its partner.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -366,6 +497,18 @@ const table: Page = {
         ['Table of functions', 'Several such addresses in one struct.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-obj-story-button', caption: 'The finger does the same each time.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do the animals have in common?', 'Each can speak. What comes out is different.'],
+        ['Where do I decide what comes out?', 'With an `if` for every kind, the loop has to know all kinds, also those that come next year.'],
+        ['Who knows best how a dog speaks?', 'The dog. So the answer should be kept with the dog.'],
+        ['Can a struct hold “how to do it”?', 'Yes. A function has an address, and an address fits into a field.'],
+        ['What does the loop do then?', 'It takes the address out of the field and calls it. It never asks for the kind.'],
+        ['What is that called?', '**Dispatch**: which function runs is found out at the call. Virtual functions in C++ work this way inside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-obj-table' },
     { t: 'syntax', id: 'table', title: 'A field you can call' },
     {
@@ -396,6 +539,36 @@ const table: Page = {
       goal: 'First a cow, then a dog. The loop stays the same.',
       algo: 'pl-c-obj-table',
       input: { s: 'cow dog' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A new shape',
+          ask: 'Shapes have a field `area`. You add a triangle. What has to be written, and what stays?',
+          work: [
+            'New: a function for the area of a triangle, and setting the field when one is made.',
+            'The loop that adds all areas calls `s->area(s)`.',
+          ],
+          answer: 'One function and one line. The loop stays, even in a file that you can’t change.',
+        },
+        {
+          title: 'The empty button',
+          ask: 'A new animal is made, and `speak` is forgotten: it is NULL. What happens at the call?',
+          work: [
+            'The call goes to the address in the field.',
+            'At NULL there is no function.',
+          ],
+          answer: 'The program crashes. Set every field when the object is made, in its create function.',
+        },
+        {
+          title: 'Twice the same',
+          ask: 'What do two cows share?',
+          algo: 'pl-c-obj-table',
+          input: { s: 'cow cow' },
+          answer: 'The function. Each has a field of its own, and both hold the same address.',
+        },
+      ],
     },
     {
       t: 'use',

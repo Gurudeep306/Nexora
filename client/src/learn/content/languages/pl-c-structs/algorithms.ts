@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Structs in memory: fields and the gaps between them, an array of structs,
@@ -219,4 +220,4 @@ export const bits: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [layout, walk, copy, pass, bits]
+export const algorithms: Algorithm[] = [...stories, layout, walk, copy, pass, bits]

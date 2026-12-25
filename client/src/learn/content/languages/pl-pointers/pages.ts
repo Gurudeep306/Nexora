@@ -26,6 +26,18 @@ const address: Page = {
         ['Pointer', 'A variable that holds an address.'],
       ],
     },
+    { t: 'viz', algo: 'pl-ptr-story-painter', caption: 'Then write the same number on both slips.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Another function should change a variable of mine.'],
+        ['What does a function get when I hand over x?', 'A copy of its value. It can paint its copy, and mine stays as it was.'],
+        ['What could I hand over instead?', 'Something that says where mine is. The function goes there itself.'],
+        ['Does a variable have a “where”?', 'Yes. It lies in memory, and every byte there has a number.'],
+        ['How do I get that number, and how do I use it?', '`&x` gives it. `*p` goes to the place whose number is in p.'],
+        ['What is a variable that keeps such a number?', 'A **pointer**. It is small, and copying it does no harm: every copy leads to the same place.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-deref' },
     { t: 'syntax', id: 'address', title: 'The two signs' },
     {
@@ -56,6 +68,38 @@ const address: Page = {
       goal: 'x is 1 and y is 2. Which one changes at each line?',
       algo: 'pl-ptr-deref',
       input: { x: '1', y: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A score in a game',
+          ask: '`void win(int *score) { *score += 10; }`. How do you call it for `int ravi = 5;`?',
+          work: [
+            'win wants an address, not a number.',
+            '`&ravi` is the address of ravi.',
+            '`*score` is then ravi itself: 5 + 10.',
+          ],
+          answer: '`win(&ravi);`, and ravi is 15.',
+        },
+        {
+          title: 'Two at one door',
+          ask: '`p = &x; q = p; *q = 9;`. What is `*p`?',
+          work: [
+            'q = p copies the address.',
+            'So both lead to x.',
+            '*q = 9 makes x 9.',
+          ],
+          answer: '9. p did not change, but the place it leads to did.',
+        },
+        {
+          title: 'Below zero',
+          ask: 'Does it matter what number stands in the variable?',
+          algo: 'pl-ptr-deref',
+          input: { x: '-7', y: '0' },
+          answer: 'No. The pointer holds the place, whatever lies there.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +183,18 @@ const arithmetic: Page = {
         ['One past the end', 'The address behind the last item. You may hold it, not follow it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-ptr-story-streets', caption: 'The same words, and another number of metres.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know about an array?', 'Its items lie side by side, and all have the same size.'],
+        ['If I am at one item, where is the next?', 'As many bytes further as one item has: 4 for an int here, 8 for a double.'],
+        ['Do I have to add those bytes myself?', 'I could. But then the number 4 stands in my program, and it is wrong for the next type.'],
+        ['Who knows the size?', 'The compiler. A pointer has a type, so it knows what lies there.'],
+        ['Where do I stop, then?', 'Just behind the last item. That address may be compared with, but nobody may look there.'],
+        ['What is counting in items called?', '**Pointer arithmetic**: `p + 1` is the next item, and `q - p` says how many lie between.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-arith' },
     { t: 'syntax', id: 'arithmetic', title: 'Start, end, and between' },
     {
@@ -169,6 +225,38 @@ const arithmetic: Page = {
       goal: 'Walk over 7, 8 and 9, and look at the addresses.',
       algo: 'pl-ptr-arith',
       input: { a: '7 8 9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How far is it?',
+          ask: '`double d[10];` begins at byte 3000. At which byte is `d + 3`, if a double has 8 bytes?',
+          work: [
+            'Three items further.',
+            '3 × 8 = 24.',
+            '3000 + 24.',
+          ],
+          answer: 'At 3024. You write 3, and the compiler makes 24 of it.',
+        },
+        {
+          title: 'Two ways to write it',
+          ask: 'Is `*(a + 2)` something else than `a[2]`?',
+          work: [
+            'a stands for the address of the first item.',
+            'a + 2 is the address of item 2.',
+            'The star takes what is there.',
+          ],
+          answer: 'No, it is the same. The brackets are only a shorter way to say it.',
+        },
+        {
+          title: 'A short walk',
+          ask: 'How often does p move for two items?',
+          algo: 'pl-ptr-arith',
+          input: { a: '5 5' },
+          answer: 'Twice. After the second time it stands behind the last one, and the loop ends.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -253,6 +341,18 @@ const nowhere: Page = {
         ['Lifetime', 'From when a variable is made until it is gone.'],
       ],
     },
+    { t: 'viz', algo: 'pl-ptr-story-friend', caption: 'Then try 1. Which of the two bad slips is worse?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a search hand back when it succeeds?', 'The address of what it found.'],
+        ['And when it finds nothing?', 'It still has to hand back something. Any real address would be a lie.'],
+        ['What is needed, then?', 'One value that is never the address of anything, and that both sides know.'],
+        ['What does the caller have to do with it?', 'Compare with it before following. That takes one `if`.'],
+        ['Does the same `if` help with an address that was right once?', 'No. When the variable is gone, the address stays as it is. Nothing about it looks wrong.'],
+        ['What are the two called?', { any: '`NULL` is the **null pointer**: you can see it. An old address is a **dangling pointer**: you can’t, so don’t keep one.', cpp: '`nullptr` is the **null pointer**: you can see it. An old address is a **dangling pointer**: you can’t, so don’t keep one.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-null', caption: 'Now look for 25.' },
     { t: 'syntax', id: 'null', title: 'Ask before you follow' },
     {
@@ -283,6 +383,37 @@ const nowhere: Page = {
       goal: 'Look for 9 in 5, 6 and 7. What comes back, and what does the caller do?',
       algo: 'pl-ptr-null',
       input: { a: '5 6 7', want: '9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A file ending',
+          ask: "`strrchr(name, '.')` finds the last dot. The name is `notes`. What must you do before you print what follows?",
+          work: [
+            'There is no dot in notes.',
+            'So a null pointer comes back.',
+            'One place further than nowhere is nonsense.',
+          ],
+          answer: 'Ask first. If it is null, the file has no ending, and there is nothing to print.',
+        },
+        {
+          title: 'The address of a local variable',
+          ask: '`int *f(void) { int x = 5; return &x; }`. What is wrong with it?',
+          work: [
+            'x lives only while f runs.',
+            'After that, its place is used for other things.',
+          ],
+          answer: 'The caller gets a dangling pointer. The compiler warns. Return the number, or let the caller bring the place.',
+        },
+        {
+          title: 'The very first one',
+          ask: 'How many looks does the search take when the first number is the right one?',
+          algo: 'pl-ptr-null',
+          input: { want: '10' },
+          answer: 'One. What comes back is the address of the array itself, and that is not null.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +498,18 @@ const structs: Page = {
         ['Arrow', '`p->x` is a short way to write `(*p).x`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-ptr-story-boss', caption: 'Then start with 3: Om, who has no boss.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can a person hold their boss?', 'Not as a copy. Then there would be two of the boss, and only one gets older.'],
+        ['What does a person need to know about their boss?', 'Only where to find them.'],
+        ['What is “where to find them” in C?', 'An address. So the field is a pointer to a struct of the same kind.'],
+        ['How do I get from p to a field?', 'First go there: `*p` is the struct. Then take the field: `(*p).boss`.'],
+        ['Is there a shorter way for that?', 'Yes, since it is needed all the time: `p->boss`.'],
+        ['And how do I go up the whole chain?', '`p = p->boss`, as long as the boss is not null. This is **following pointers through structs**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-arrow' },
     { t: 'syntax', id: 'structs', title: 'The arrow' },
     {
@@ -397,6 +540,40 @@ const structs: Page = {
       goal: 'Now begin with meena. How often does the loop go round?',
       algo: 'pl-ptr-arrow',
       input: { who: 'meena' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One birthday',
+          ask: 'Asha and Ravi both have Meena as their boss. `asha.boss->age++;` runs. What does `ravi.boss->age` show?',
+          work: [
+            'Both fields hold the same address.',
+            'There is one Meena, and she is a year older now.',
+          ],
+          answer: 'The new age. Nothing had to be told to Ravi.',
+        },
+        {
+          title: 'The boss of the boss',
+          ask: 'Ravi’s boss is Meena, and Meena has none. What does `ravi.boss->boss->name` do?',
+          work: [
+            '`ravi.boss` is Meena.',
+            'Her `boss` is null.',
+            'The next arrow follows null.',
+          ],
+          answer: 'Usually a crash. Each arrow needs its own question.',
+        },
+        {
+          title: 'Dot or arrow?',
+          ask: '`Person a; Person *p = &a;`. How do you write the age, with a and with p?',
+          work: [
+            'a is a struct: `a.age`.',
+            'p is an address: `p->age`.',
+            'Both are the same int.',
+          ],
+          answer: 'A dot after a struct, an arrow after a pointer.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -479,6 +656,18 @@ const constant: Page = {
         ['Pointer to a pointer', 'The address of a variable that holds an address.'],
       ],
     },
+    { t: 'viz', algo: 'pl-ptr-story-museum', caption: 'Two rules: one about walking, one about writing.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What can a line do with a pointer?', 'Two things: move it to another place, or change what is there.'],
+        ['Which of the two should a function that only reads be able to do?', 'Move, yes. Change, no.'],
+        ['Who makes sure of that?', 'A comment does not. The compiler can, if I say it in the type.'],
+        ['Where do I say which of the two is forbidden?', 'The star is in the middle. Left of it stands what p leads to, right of it stands p itself.'],
+        ['And if a function should move a pointer of mine?', 'Then my pointer is the thing to be changed. As always, I hand over its address.'],
+        ['What are these called?', 'Left of the star a **pointer to const**, right of it a **const pointer**. The address of a pointer is a **pointer to a pointer**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-ptr-twice' },
     { t: 'syntax', id: 'const', title: 'Read it from right to left' },
     {
@@ -509,6 +698,37 @@ const constant: Page = {
       goal: 'x is 3. Which of the two calls can change p in main?',
       algo: 'pl-ptr-twice',
       input: { x: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Looking on',
+          ask: '`int x = 5; const int *p = &x; x = 6;`. Is the last line allowed?',
+          work: [
+            'const stands left of the star: nothing may be changed through p.',
+            'The line uses the name x, not p.',
+          ],
+          answer: 'Yes, and `*p` is 6 now. const forbids a way, it does not freeze the variable.',
+        },
+        {
+          title: 'Swapping two names',
+          ask: '`char *a` and `char *b` should be swapped by a function. What does it take?',
+          work: [
+            'The things to change are the two pointers.',
+            'Their type is `char *`.',
+            'The address of a `char *` is a `char **`.',
+          ],
+          answer: '`void swap(char **p, char **q)`, called with `swap(&a, &b)`.',
+        },
+        {
+          title: 'A nought behind it',
+          ask: 'Is a pointer to 0 the same as a null pointer?',
+          algo: 'pl-ptr-twice',
+          input: { x: '0' },
+          answer: 'No. At first p leads to x, and x happens to be 0. Only afterwards does p lead nowhere.',
+        },
+      ],
     },
     {
       t: 'use',

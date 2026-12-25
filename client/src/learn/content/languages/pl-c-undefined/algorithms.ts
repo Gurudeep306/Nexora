@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Undefined behaviour: a sum the compiler may assume never overflows, asking
@@ -154,4 +155,4 @@ export const vanish: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [assume, room, order, vanish]
+export const algorithms: Algorithm[] = [...stories, assume, room, order, vanish]

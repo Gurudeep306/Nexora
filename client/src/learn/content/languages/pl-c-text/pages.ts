@@ -8,6 +8,31 @@ const end: Page = {
   summary: 'A text stops where its 0 is.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['wrench', 'Why C was made', 'Dennis Ritchie made it at Bell Labs in the early 1970s, to write the Unix system in something better than assembly.'],
+        ['gauge', 'What it is good at', 'Little stands between your line and the machine. Operating systems, databases and small devices are written in it.'],
+        ['eye', 'What is different', 'You see memory as it is: bytes in a row, each with an address. Other languages hide that.'],
+        ['hand', 'What it asks of you', 'It does what you say and rarely checks. You keep count of the room, the ends and the memory you borrow.'],
+        ['languages', 'What you take with you', 'The usual Python is written in C, and many languages call C libraries. After this part you know what happens underneath.'],
+      ],
+      stops: [
+        ['Text: string.h and ctype', 'You can copy, compare, test and cut text without writing past its end.'],
+        ['Files with stdio', 'You can keep data in a file and say what went wrong.'],
+        ['Sorting and searching', 'You can sort anything by handing over a function.'],
+        ['Maths, limits, time and random', 'You know where numbers end, and how to turn text into numbers safely.'],
+        ['Struct layout and padding', 'You can say how many bytes a record takes, and why.'],
+        ['Unions, enums and typedef', 'You can let one place hold several types, and always know which.'],
+        ['Records that point to records', 'You can build a list and a tree by hand.'],
+        ['Object style in C', 'You can hide the inside of a type behind its functions.'],
+        ['Pointers', 'You can follow an address, and move along with it.'],
+        ['Dynamic memory in C and C++', 'You can ask for memory, give it back, and find what was lost.'],
+        ['Preprocessor, headers and make', 'You can build one program from many files.'],
+        ['Undefined behaviour', 'You can spot the lines that C makes no promise about, and let tools find them.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why a text needs an end mark',
       scene: 'A long train passes in the dark. How do you know that it has passed completely? The last coach carries a mark that no other coach has.',
@@ -24,6 +49,17 @@ const end: Page = {
         ['Character', 'One letter, digit, sign or space, stored as a small number.'],
         ['Array', 'Places side by side under one name, counted from 0.'],
         ['End mark', 'The character with the number 0, written `\'\\0\'`.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-c-txt-story-train', caption: 'The problem itself. Try a train with no coach at all.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want to know?', 'Letters lying side by side in memory. I want to know how many belong to my word.'],
+        ['Can I see where the word ends?', 'No. Memory never stops: behind my last letter lie other bytes, and they are numbers too.'],
+        ['Can I write the length down somewhere?', 'Yes, but then I carry a second thing with every word, and it must be changed each time the word changes.'],
+        ['Can the word itself tell me?', 'Only if something stands at its end that can never be a letter of it.'],
+        ['Which character is never part of a text?', 'The one with the number 0. Put it behind the last letter: that is the **end mark**, `\\0`, and such an array is a **C string**.'],
       ],
     },
     { t: 'viz', algo: 'pl-c-txt-len', caption: '`\\0` is one character, the end mark. Every text function looks for it.' },
@@ -56,6 +92,38 @@ const end: Page = {
       goal: 'What does `strlen` do with `tea`? Count the letters, and see where it stops.',
       algo: 'pl-c-txt-len',
       input: { w: 'tea' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A number plate',
+          ask: '`MH12` must fit into an array. How many places does it need at least?',
+          work: [
+            'The letters and digits: M, H, 1, 2. That is four.',
+            'The end mark needs a place as well.',
+            '4 + 1.',
+          ],
+          answer: '5. `char plate[5]` is just enough.',
+        },
+        {
+          title: 'A name cut short',
+          ask: '`char s[] = "Ravindra";` and then `s[4] = \'\\0\';`. What does `printf("%s", s)` show?',
+          work: [
+            'The places count from 0: R is 0, a is 1, v is 2, i is 3, n is 4.',
+            'The n is written over by an end mark.',
+            'printf stops there. `dra` still lies behind it.',
+          ],
+          answer: '`Ravi`. One character was enough to shorten the text.',
+        },
+        {
+          title: 'The shortest word',
+          ask: 'What does the walk of the animation do with a word of one letter?',
+          algo: 'pl-c-txt-len',
+          input: { w: 'a' },
+          answer: 'One step, then the end mark. For `""` there would be no step at all, and strlen gives 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -142,6 +210,18 @@ const copy: Page = {
         ['Overflow', 'Writing past the end of an array, over whatever is there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-txt-story-tea', caption: 'Try a pot of 4 and a cup of 4, then one spoon more.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'The same letters in a second place, so that I can change one text and keep the other.'],
+        ['Who makes the second place?', 'I do. An array has its size from the start, and copying does not make it larger.'],
+        ['When does the copying stop?', 'At the end mark of the text I copy **from**. The array I copy **to** is never asked.'],
+        ['What if the text is longer than my array?', 'The letters go on, over whatever lies behind it. No message, and perhaps no crash today.'],
+        ['What is missing, then?', 'Somebody who counts the places. I know the size, so I hand it over with the text.'],
+        ['Which function takes the size?', '`snprintf` does. It stops in time, writes the end mark, and says how long the full text is: a **copy with a limit**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-txt-copy', caption: 'The end mark is copied too. What stands behind it does not matter any more.' },
     { t: 'syntax', id: 'copy', title: 'With and without a limit' },
     {
@@ -172,6 +252,38 @@ const copy: Page = {
       goal: 'Copy `ox` over `horse`, and look at what stays behind.',
       algo: 'pl-c-txt-copy',
       input: { w: 'ox' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A bus ticket',
+          ask: 'The field for the stop has 10 places. Does `Shivajinagar` fit?',
+          work: [
+            'Count the letters: 12.',
+            'With the end mark, 13 places are needed.',
+            '13 is more than 10, so snprintf keeps 9 letters.',
+          ],
+          answer: 'No. The ticket says `Shivajina`, and snprintf returns 12.',
+        },
+        {
+          title: 'Exactly full',
+          ask: 'The field has 6 places and the city is `Delhi`. Is anything lost?',
+          work: [
+            'Delhi has 5 letters.',
+            '5 and the end mark make 6.',
+            'snprintf returns 5, and 5 is smaller than 6.',
+          ],
+          answer: 'Nothing is lost. The smallest array that fits is letters plus one.',
+        },
+        {
+          title: 'A word of the same length',
+          ask: '`zebra` goes over `horse`. What is left of the old word?',
+          algo: 'pl-c-txt-copy',
+          input: { w: 'zebra' },
+          answer: 'Nothing. Both have 5 letters, so even the end mark lands on the old one.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -262,6 +374,18 @@ const compare: Page = {
         ['Sign', 'Whether a number is below 0, 0, or above 0.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-txt-story-shops', caption: 'Two questions, two answers. Then try Om and Omkar.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I mean by “the same”?', 'Two things: one text seen twice, or two texts with the same letters. I have to choose.'],
+        ['What does C hold when I write the name of an array?', 'In a comparison, the address where its first letter lies. Not the letters.'],
+        ['So what does `a == b` answer?', 'Whether both begin at the same place in memory. For two arrays that is always no.'],
+        ['How do I find out about the letters?', 'As with two shop signs: first against first, second against second, until two differ or both end.'],
+        ['And if they differ, can I learn more?', 'Yes. The character with the smaller number belongs to the text that comes first in a list.'],
+        ['Who does that walk for me?', '`strcmp`: 0 for no difference, below 0 or above 0 for the order. It is a **comparison by letters**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-txt-cmp', caption: 'Try two equal words, or tea and teapot.' },
     { t: 'syntax', id: 'compare', title: 'Three answers in one number' },
     {
@@ -292,6 +416,38 @@ const compare: Page = {
       goal: 'Compare `tea` with `teapot`. What stands against the p?',
       algo: 'pl-c-txt-cmp',
       input: { a: 'tea', b: 'teapot' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two trains on the board',
+          ask: 'In which order does strcmp put `Pune` and `Puri`?',
+          work: [
+            'P and P, u and u: the same.',
+            'n is 110, r is 114.',
+            'The smaller number comes first.',
+          ],
+          answer: '`Pune`, then `Puri`. `strcmp("Pune", "Puri")` is below 0.',
+        },
+        {
+          title: 'House numbers',
+          ask: '`10` and `9` are texts. Which comes first for strcmp?',
+          work: [
+            "The first characters are '1' and '9'.",
+            "'1' has the number 49, '9' has 57.",
+            'That settles it. The 0 is never looked at.',
+          ],
+          answer: '`10` comes first. Letters are compared, not values. For values, turn them into numbers.',
+        },
+        {
+          title: 'A capital letter',
+          ask: 'Do `Tea` and `tea` count as equal?',
+          algo: 'pl-c-txt-cmp',
+          input: { a: 'Tea', b: 'tea' },
+          answer: 'No. The very first characters differ: T is 84, t is 116.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -376,6 +532,17 @@ const ctype: Page = {
         ['ctype.h', 'The part of the library that knows the kinds of characters.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-txt-story-post', caption: 'Try 50 and 51 grams.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'A line that someone typed. Anything can be in it: letters, digits, spaces, signs.'],
+        ['Can I judge the line as a whole?', 'Hardly. But one character on its own is easy: it is a digit, or it is not.'],
+        ['What does the computer see in a character?', "A number. `'7'` is 55, `'a'` is 97. So “is it a digit?” means: does it lie from 48 to 57?"],
+        ['Do I want to write those limits every time?', 'No. They are easy to get wrong, and `c >= 48` tells the reader nothing.'],
+        ['Who knows the limits already?', 'The library **ctype.h**. `isdigit(c)` asks the question by its name, and I only walk along the line.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-txt-kind' },
     { t: 'syntax', id: 'ctype', title: 'Ask, and change' },
     {
@@ -406,6 +573,38 @@ const ctype: Page = {
       goal: 'Which counter goes up for each character of `B 12`?',
       algo: 'pl-c-txt-kind',
       input: { s: 'B 12' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A mobile number',
+          ask: 'Someone typed `98200-41x07`. A number has 10 digits. Is it one?',
+          work: [
+            'Ask `isdigit` for each character and count the yes answers.',
+            '`98200` gives 5, the dash gives none.',
+            '`41` makes 7, x gives none, `07` makes 9.',
+          ],
+          answer: 'No, only 9 digits. The x stands where one is missing.',
+        },
+        {
+          title: 'A strong password?',
+          ask: 'The rule: one capital, one digit, one other sign. Does `Chai#2go` pass?',
+          work: [
+            '`isupper` says yes to C.',
+            '`isdigit` says yes to 2.',
+            '`ispunct` says yes to #.',
+          ],
+          answer: 'Yes. Three questions, asked during one walk.',
+        },
+        {
+          title: 'Only signs',
+          ask: 'Which counters move for `ok?`',
+          algo: 'pl-c-txt-kind',
+          input: { s: 'ok?' },
+          answer: 'Letters goes to 2 and other goes to 1. Digits and spaces stay at 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -490,6 +689,18 @@ const tokens: Page = {
         ['Token', 'One of the pieces.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-txt-story-ribbon', caption: 'Try one single width: a ribbon without a dot.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'One text such as `tea,milk,rice`, and I want to use each word on its own.'],
+        ['What does C need to treat something as a text?', 'A place where it begins, and an end mark behind it. Nothing else.'],
+        ['Does `milk` have a place where it begins?', 'Yes, it lies there already, inside the long text. A pointer to its m is enough.'],
+        ['What is missing, then?', 'Its end. Where the end mark should be, there is a comma.'],
+        ['Can I put one there?', 'Yes: the comma is not needed any more. Now `milk` is a text, without copying a single letter.'],
+        ['Who finds the commas one after the other?', '`strtok`. It writes the end marks, hands out the pointers and remembers where it stopped: that is **cutting a text into tokens**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-txt-tok' },
     { t: 'syntax', id: 'tokens', title: 'The first call, and all the others' },
     {
@@ -520,6 +731,38 @@ const tokens: Page = {
       goal: 'Cut `a,b,c` at the commas. Count the marks that are written.',
       algo: 'pl-c-txt-tok',
       input: { s: 'a,b,c' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A date',
+          ask: '`25/12/2026` is cut at `/`. Which pieces come out, and what is printed for the whole text afterwards?',
+          work: [
+            'First call: `25`, and the first slash becomes an end mark.',
+            'With NULL: `12`, then `2026`.',
+            'Printing the whole text stops at the first mark.',
+          ],
+          answer: '`25`, `12`, `2026`. The whole text now prints as `25`.',
+        },
+        {
+          title: 'Spaces at both ends',
+          ask: 'The line is two spaces, `go`, two spaces, `left`, one space. How many tokens at `" "`?',
+          work: [
+            'Separators at the front are skipped.',
+            '`go` is the first piece.',
+            'The two spaces between count as one gap, and the space at the end gives nothing.',
+          ],
+          answer: 'Two. For words that people type, that is just right.',
+        },
+        {
+          title: 'Nothing to cut',
+          ask: 'What happens to a text without a comma?',
+          algo: 'pl-c-txt-tok',
+          input: { s: 'chai' },
+          answer: 'One token, the whole text. The next call gives NULL.',
+        },
+      ],
     },
     {
       t: 'use',

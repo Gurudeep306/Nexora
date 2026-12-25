@@ -25,6 +25,18 @@ const enums: Page = {
         ['Constant', 'A value that never changes while the program runs.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-uni-story-menu', caption: 'Then put the new dish at place 3, the end.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have to store?', 'One of a few choices: red, green or amber. Nothing else.'],
+        ['What is the smallest way to store that?', 'A small number for each choice. Numbers are quick to compare, and take little room.'],
+        ['What is wrong with `if (state == 2)`?', 'The reader does not know what 2 is, and I will not either, next month.'],
+        ['Can I give the numbers names, one by one?', 'Yes, but then I hand out the numbers myself. Two may get the same one, or one has to be put in between.'],
+        ['Who could count for me?', 'The compiler. I only write the names, in the right order.'],
+        ['What is such a list called?', 'An **enum**: names for whole numbers, counted from 0.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-uni-enum' },
     { t: 'syntax', id: 'enum', title: 'A list of names' },
     {
@@ -55,6 +67,37 @@ const enums: Page = {
       goal: 'Which numbers do these four names get?',
       algo: 'pl-c-uni-enum',
       input: { s: 'NORTH, EAST = 10, SOUTH, WEST' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Sizes in a shop',
+          ask: '`enum { S, M, L, XL, SIZES };` What is SIZES good for?',
+          work: [
+            'S, M, L and XL are 0, 1, 2 and 3.',
+            'SIZES is next: 4.',
+            'That is how many sizes there are.',
+          ],
+          answer: 'For arrays and loops: `int stock[SIZES];`. Add XXL before it, and the array grows by itself.',
+        },
+        {
+          title: 'Ranks of cards',
+          ask: 'Jack should be 11, queen 12, king 13. How much do you have to write?',
+          work: [
+            'The first one gets its number: `JACK = 11`.',
+            'The others go on from there by themselves.',
+          ],
+          answer: '`enum { JACK = 11, QUEEN, KING };`',
+        },
+        {
+          title: 'Starting at one',
+          ask: 'Which numbers do the days get if Monday is told to be 1?',
+          algo: 'pl-c-uni-enum',
+          input: { s: 'MON = 1, TUE, WED' },
+          answer: '1, 2 and 3. Only the first had to be written down.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +181,17 @@ const names: Page = {
         ['typedef', 'It makes a second name for a type.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What makes `int (*test)(int)` hard to read?', 'Its name stands in the middle, and what belongs to it is on both sides.'],
+        ['Is there an order in which to read it?', 'Yes: from the name to the right, then to the left. Brackets say what comes first.'],
+        ['Do I have to do that each time I meet it?', 'Yes, and so does everyone who reads my program after me.'],
+        ['What do people do with a long description they need often?', 'They agree on a short name for it. The thing itself stays the same.'],
+        ['Can a type have a name like that?', 'Yes. Write the declaration as before, put the new name where the variable stood, and one word in front.'],
+        ['Which word?', '**typedef**. `typedef int (*Test)(int);` makes `Test` a second name for the type.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-uni-read', caption: 'Try int (*a)[3]. Two brackets change everything.' },
     { t: 'syntax', id: 'typedef', title: 'Like a variable, with typedef in front' },
     {
@@ -168,6 +222,37 @@ const names: Page = {
       goal: 'Read `int (*a)[3]` aloud, from the name outwards.',
       algo: 'pl-c-uni-read',
       input: { s: 'int (*a)[3]' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The word struct',
+          ask: '`struct Point p;` is written all over the program. How does it become `Point p;`?',
+          work: [
+            'The type is `struct Point`.',
+            'The new name is Point.',
+            '`typedef struct Point Point;`',
+          ],
+          answer: 'After that line, `Point` means `struct Point`. Both can still be used.',
+        },
+        {
+          title: 'Metres and rupees',
+          ask: '`typedef int Metres;` and `typedef int Rupees;`. Does C stop you from adding them?',
+          work: [
+            'Both are only other names for int.',
+            'An int plus an int is allowed.',
+          ],
+          answer: 'No. A typedef makes no new type. Only a struct around the int would keep them apart.',
+        },
+        {
+          title: 'A star without brackets',
+          ask: 'How does the meaning change if the brackets are left out of `int (*a)(int)`?',
+          algo: 'pl-c-uni-read',
+          input: { s: 'int *a(int)' },
+          answer: 'Now a is a function that gives an address, and no longer a pointer to a function.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -254,6 +339,18 @@ const union: Page = {
         ['Little-endian', 'The byte that counts least comes first in memory.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-uni-story-parking', caption: 'One space. Who is in it at the end?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'A value that is sometimes an int, sometimes a float, sometimes a text. Only ever one of them.'],
+        ['What does a struct do with that?', 'It keeps a place for each. All but one are always empty.'],
+        ['How large must the place be if only one is needed at a time?', 'As large as the largest of them. The smaller ones fit in as well.'],
+        ['What happens to the old value when a new one comes?', 'It is written over, since they share the bytes. That is the price.'],
+        ['And if I read another field than the one I wrote?', 'I see the same bytes, taken for another type. Usually that is nonsense.'],
+        ['What is a type with shared bytes called?', 'A **union**. It is written like a struct, and works like one parking space.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-uni-bytes' },
     { t: 'syntax', id: 'union', title: 'Looks like a struct, is not one' },
     {
@@ -284,6 +381,37 @@ const union: Page = {
       goal: 'Put in 5, then change byte 0 to 9. What is n?',
       algo: 'pl-c-uni-bytes',
       input: { n: '5', b: '9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three kinds',
+          ask: 'A union has a `double`, an `int` and a `char`. How large is it?',
+          work: [
+            'The largest is the double, with 8 bytes.',
+            'All three begin at byte 0.',
+          ],
+          answer: '8. The int uses four of them, the char one.',
+        },
+        {
+          title: 'Not quite the largest',
+          ask: 'A union has a `char[5]` and an `int`. Is its size 5?',
+          work: [
+            'The largest field has 5 bytes.',
+            'But in an array, each int inside must begin at a multiple of 4.',
+            'The next multiple of 4 after 5 is 8.',
+          ],
+          answer: 'No, 8. Unions are filled up at the end, just like structs.',
+        },
+        {
+          title: 'A number below 256',
+          ask: 'What do the four bytes say for n = 200, and what if c[0] becomes 0?',
+          algo: 'pl-c-uni-bytes',
+          input: { n: '200', b: '0' },
+          answer: 'All of 200 fits into the first byte, so n becomes 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -368,6 +496,18 @@ const tagged: Page = {
         ['Tagged union', 'The two together, in one struct.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-uni-story-labels', caption: 'What would happen with a wrong label?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a union know about what is in it?', 'Nothing. It is four or eight bytes, and they look the same for a number and for an address.'],
+        ['Who does know?', 'Whoever stored the value. But the one who reads it may be a function in another file.'],
+        ['How does the reader find out?', 'Somebody has to write it down.'],
+        ['Where is the best place for that?', 'Right beside the value, so that the two always travel together: in one struct.'],
+        ['How do I write down one of a few kinds?', 'With an enum. Then a `switch` over it handles each kind in its own way.'],
+        ['What have I built?', 'A struct with a kind and a union: a **tagged union**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-uni-tag' },
     { t: 'syntax', id: 'tagged', title: 'Enum, union and struct together' },
     {
@@ -398,6 +538,38 @@ const tagged: Page = {
       goal: 'The values are `chai`, 5 and `ok`. What does the tag say each time?',
       algo: 'pl-c-uni-tag',
       input: { s: 'chai 5 ok' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A key press or a tap',
+          ask: 'An event is a key with a letter, or a tap with x and y. What does the struct look like?',
+          work: [
+            'The kind: `enum { KEY, TAP } kind;`',
+            'The union: a `char letter`, or a struct with x and y.',
+            'Read `kind` first, then `letter` or x and y.',
+          ],
+          answer: '`kind` and a union with two fields. One array can then hold every event in the order it came.',
+        },
+        {
+          title: 'The forgotten label',
+          ask: '`v.kind` is TEXT. Someone writes `v.n = 5;` and nothing else. Then v is printed. What happens?',
+          work: [
+            'The union holds 5 now.',
+            'The kind still says TEXT.',
+            'So 5 is taken for the address of a text.',
+          ],
+          answer: 'Most likely a crash. Whoever sets the value sets the kind as well, best in one function.',
+        },
+        {
+          title: 'Only one',
+          ask: 'What does the tag say for the single value 2026?',
+          algo: 'pl-c-uni-tag',
+          input: { s: '2026' },
+          answer: 'NUMBER. It is looked at before every read, also when there is only one value.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Text in C: strlen walks to the end mark, strcpy brings the mark along,
@@ -213,4 +214,4 @@ export const tok: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [len, copy, cmp, kind, tok]
+export const algorithms: Algorithm[] = [...stories, len, copy, cmp, kind, tok]

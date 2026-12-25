@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Files in C: text that waits in the buffer, a long line in pieces, feof that
@@ -238,4 +239,4 @@ export const err: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [buf, fgets, eof, seek, err]
+export const algorithms: Algorithm[] = [...stories, buf, fgets, eof, seek, err]
