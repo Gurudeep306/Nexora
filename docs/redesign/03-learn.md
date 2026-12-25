@@ -941,7 +941,7 @@ below is one slot or tool of that frame.
   │ …                                                       │
   └ TimeLeft strip above the tab bar (hidden while scrolling down, shown on scroll up) ┘
   ```
-  **Changed by the owner, 2026-12-25: the column fills the room between the panels, up to `--lesson-max` (1280px, 1440px with both folded), the same in every course; the rest of this paragraph is the older rule.**
+  **Changed by the owner, 2026-12-25: the column fills the room between the panels, up to `--lesson-max` (1280px; 1480px with one panel folded, 1680px with both), the same in every course; the rest of this paragraph is the older rule.**
   The column is **always 680px max** (D17). Remove the Standard/Wide/Full setting (`READER_WIDTHS`
   in `components/reader/panels.ts`) — a 680px column is the rule; extra width goes to the margins,
   sidenotes and breakouts. Keep `panels.left`/`panels.right` (`[`, `]`, `\`).

@@ -23,7 +23,7 @@
 :root[data-ui='ink'] .rf-grid {
   /* The side panels stay at the window's edges and the column takes the room between them,
      growing when a panel folds. Every lesson of every course fills that room (owner, 2026-12-25:
-     no empty bands beside the text), up to --lesson-max on very large screens; the type grows a
+     no empty bands beside the text; folding a side makes it wider), up to --lesson-max on very large screens; the type grows a
      little with it. Drawings stop at --lesson-fig, centred, so they never blow up. */
   --rf-max: var(--lesson-max);
   display: grid; align-items: start;
@@ -31,8 +31,8 @@
   grid-template-columns: 264px minmax(0, 1fr) 224px;
   padding-block: var(--s6) var(--s8); padding-inline: var(--s5);
 }
-:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 224px; }
-:root[data-ui='ink'] .rf-grid[data-toc='folded'] { grid-template-columns: 264px minmax(0, 1fr) 48px; }
+:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 224px; --rf-max: var(--lesson-max-one); }
+:root[data-ui='ink'] .rf-grid[data-toc='folded'] { grid-template-columns: 264px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-one); }
 :root[data-ui='ink'] .rf-grid[data-rail='folded'][data-toc='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }
 :root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='open'] { grid-template-columns: 264px minmax(0, 1fr) 224px; }
 :root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }

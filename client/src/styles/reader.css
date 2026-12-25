@@ -1420,8 +1420,11 @@
   --nr-col: min(100%, var(--lesson-max, 80rem));
   --nr-wide: var(--nr-col);
 }
+.nr-layout:is(.is-tree-hidden, .is-toc-hidden) .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, var(--lesson-max-one, 92.5rem));
+}
 .nr-layout.is-tree-hidden.is-toc-hidden .nr-main.nr-main.nr-main {
-  --nr-col: min(100%, var(--lesson-max-folded, 90rem));
+  --nr-col: min(100%, var(--lesson-max-folded, 105rem));
 }
 /* Wider lines read better a touch larger. */
 @media (min-width: 1440px) {
