@@ -294,9 +294,12 @@ export async function compareInPage(page, a, b) {
           img.src = `data:image/png;base64,${src}`
         })
       const [ia, ib] = await Promise.all([load(a64), load(b64)])
-      if (ia.width !== ib.width || ia.height !== ib.height) return { sameSize: false, changed: 1, diff: null, size: [ia.width, ia.height, ib.width, ib.height] }
-      const w = ia.width
-      const h = ia.height
+      // A stage that starts part way through a pixel is photographed up to one
+      // pixel taller or shorter, so a one-pixel difference in size is rounding:
+      // the shared area is compared. Anything larger is a real change of size.
+      if (Math.abs(ia.width - ib.width) > 1 || Math.abs(ia.height - ib.height) > 1) return { sameSize: false, changed: 1, diff: null, size: [ia.width, ia.height, ib.width, ib.height] }
+      const w = Math.min(ia.width, ib.width)
+      const h = Math.min(ia.height, ib.height)
       const draw = (img) => {
         const c = document.createElement('canvas')
         c.width = w
