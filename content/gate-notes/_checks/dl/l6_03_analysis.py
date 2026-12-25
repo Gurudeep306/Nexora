@@ -52,7 +52,7 @@ def all_rows_ok(m, fn):
 glitchy = [(None, 0), (6, 1), (9, 0), (12, 1)]
 assert sq.sample([20], glitchy, tsu=3) == [(1, False)]
 assert sq.sample([20], [(None, 0), (6, 1), (9, 0), (18, 1)], tsu=3) == [(1, True)]
-has("$t_{su} = 3$ ns and an input that glitches at 6 ns", "move the last\nchange to 18 ns and it reports a setup violation")
+has("$t_{su} = 3$ ns, and an input that glitches at 6 ns", "Move the last\nchange to 18 ns, and it reports a setup violation")
 
 # ── 1991: key B only ───────────────────────────────────────────────────────
 assert bl.key_letters(bank["cse-1991-a-3-ii"]["answer"]) == ["B"]

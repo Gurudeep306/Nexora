@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "title": "The gap at the shift change",
+ "width": 640,
+ "height": 312,
+ "narrow": {
+  "width": 360,
+  "height": 360
+ },
+ "intro": "A gate must be guarded day and night. The picture shows the twenty minutes around the change of shift at 8:00.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One gate, and never a minute without a guard",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Never a minute without a guard",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 150.0,
+   "y": 58,
+   "text": "7:50",
+   "size": 14,
+   "anchor": "start",
+   "tone": "muted",
+   "narrow": {
+    "x": 20.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t10",
+   "type": "text",
+   "x": 375.0,
+   "y": 58,
+   "text": "8:00",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t20",
+   "type": "text",
+   "x": 600.0,
+   "y": 58,
+   "text": "8:10",
+   "size": 14,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 340.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 20,
+   "y": 95,
+   "text": "night guard",
+   "size": 15,
+   "tone": "muted",
+   "hidden": false,
+   "narrow": {
+    "y": 84,
+    "size": 13
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 20,
+   "y": 145,
+   "text": "day guard",
+   "size": 15,
+   "tone": "muted",
+   "hidden": false,
+   "narrow": {
+    "y": 146,
+    "size": 13
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 20,
+   "y": 195,
+   "text": "third guard",
+   "size": 15,
+   "tone": "muted",
+   "hidden": true,
+   "narrow": {
+    "y": 208,
+    "size": 13
+   }
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 20,
+   "y": 249,
+   "text": "the gate",
+   "size": 15,
+   "tone": "muted",
+   "hidden": false,
+   "narrow": {
+    "y": 270,
+    "size": 13
+   }
+  },
+  {
+   "id": "ng",
+   "type": "box",
+   "x": 150.0,
+   "y": 78,
+   "w": 225.0,
+   "h": 34,
+   "label": "on duty",
+   "size": 14,
+   "narrow": {
+    "x": 20.0,
+    "y": 96,
+    "w": 160.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "dg",
+   "type": "box",
+   "x": 375.0,
+   "y": 128,
+   "w": 225.0,
+   "h": 34,
+   "label": "on duty",
+   "size": 14,
+   "narrow": {
+    "x": 180.0,
+    "y": 158,
+    "w": 160.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "dl",
+   "type": "box",
+   "x": 397.5,
+   "y": 128,
+   "w": 202.5,
+   "h": 34,
+   "hidden": true,
+   "label": "on duty",
+   "size": 14,
+   "narrow": {
+    "x": 196.0,
+    "y": 158,
+    "w": 144.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "tg",
+   "type": "box",
+   "x": 262.5,
+   "y": 178,
+   "w": 225.0,
+   "h": 34,
+   "hidden": true,
+   "label": "7:55 to 8:05",
+   "size": 14,
+   "narrow": {
+    "x": 100.0,
+    "y": 220,
+    "w": 160.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "g1",
+   "type": "box",
+   "x": 150.0,
+   "y": 232,
+   "w": 225.0,
+   "h": 34,
+   "label": "guarded",
+   "size": 14,
+   "narrow": {
+    "x": 20.0,
+    "y": 282,
+    "w": 160.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "gap",
+   "type": "box",
+   "x": 375.0,
+   "y": 232,
+   "w": 22.5,
+   "h": 34,
+   "hidden": true,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 180.0,
+    "y": 282,
+    "w": 16.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "g2",
+   "type": "box",
+   "x": 375.0,
+   "y": 232,
+   "w": 225.0,
+   "h": 34,
+   "label": "guarded",
+   "size": 14,
+   "narrow": {
+    "x": 180.0,
+    "y": 282,
+    "w": 160.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "g3",
+   "type": "box",
+   "x": 397.5,
+   "y": 232,
+   "w": 202.5,
+   "h": 34,
+   "hidden": true,
+   "label": "guarded",
+   "size": 14,
+   "narrow": {
+    "x": 196.0,
+    "y": 282,
+    "w": 144.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 292,
+   "text": "Two guards cover the whole day",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 340,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two guards are the cheapest plan: one until 8:00, the other from 8:00. On paper the gate is never empty.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two guards, no gap on paper",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Really, the day guard needs one minute to walk from the office to the gate.",
+   "patches": [
+    {
+     "id": "dg",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "dl",
+     "set": {
+      "hidden": false,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Nobody can take over in zero time",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So from 8:00 to 8:01 the gate is empty. The plan was correct, and the gap is there all the same.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "gap",
+     "set": {
+      "hidden": false,
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "g3",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One minute without a guard",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Hire a third guard for 7:55 to 8:05 only. This guard adds no new hours, but holds the gate during the change.",
+   "patches": [
+    {
+     "id": "tg",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "gap",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "g3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One more guard, and the gap is gone",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Gates do the same. When one term hands over to another, the output can dip. One extra term holds it up.",
+   "patches": [
+    {
+     "id": "tg",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "dl",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Cheapest is not always safest",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

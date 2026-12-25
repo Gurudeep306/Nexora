@@ -18,25 +18,47 @@ sources:
 updated: "2026-10-19"
 ---
 
-Multiplying binary numbers is long multiplication with the easiest possible times table: a digit of the
-multiplier is 0 or 1, so each **partial product** is either 0 or a copy of the multiplicand, and a copy is
-just an AND of every multiplicand bit with that multiplier bit. The hard part is adding the partial
-products. This lesson builds the two classic hardware answers. The **array multiplier** lays out every
-partial product at once and adds them with a grid of full adders: $n^2$ cells, all working at the same
-time, with a delay that grows only **linearly** with $n$ (the fact GATE has asked twice). The
-**sequential multiplier** uses one adder $n$ times, shifting between additions, and Booth's algorithm
-from [Chapter 1, Lesson 10](lesson:multiplication-booth#booth-recode) is that same datapath with the
-adder–subtractor of [Lesson 3](lesson:adder-subtractor-overflow) in place of the adder. We count gates,
-trace the critical path cell by cell, prove the $\Theta(n)$ delay, and see why faster trees exist.
+You make a photo sharper on your phone. For every dot, the phone multiplies several brightness values
+by small weights and adds them up. A photo has millions of dots, so that is many millions of
+multiplications for one tap. How can a chip that only knows on and off multiply at all, and how does it
+do so many?
+
+:::why{#why-multipliers title="Why multipliers look the way they do" depth="quick"}
+- **The problem:** Multiply 13 by 11, in bits: 1101 × 1011. Then do it again, millions of times.
+- **The obvious way:** Add 13 to itself eleven times.
+- **Where it hurts:** For two 32-bit numbers that could mean billions of additions for **one** product.
+- **The idea:** Use long multiplication from school. In binary each row is either zeros or a **copy** of the first number, so an $n$-bit multiplication needs only $n$ rows to be added. Then choose: one adder that takes $n$ turns, or a whole grid of adders that works at once.
+:::
+
+:::viz{#world-photo spec="world-brightness-times-weight" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-multipliers depth="quick"}
+- **Multiplicand:** the number that gets copied (1101).
+- **Multiplier:** the number whose bits decide which copies are used (1011).
+- **Partial product:** one row, which is a shifted copy or all zeros.
+- **Array multiplier:** a grid with a cell for every bit of every row, all working at once.
+- **Sequential multiplier:** one adder and shift registers that do one row per clock.
+- **Booth recoding:** replacing a run of 1s by one subtraction and one addition.
+:::
+
+By the end of this lesson you can:
+
+- count the AND gates and adders of an $n \times n$ array, and trace its slowest path cell by cell;
+- prove that its delay grows only **linearly** with $n$, which GATE has asked twice;
+- run a sequential and a Booth multiplier clock by clock, and say what each one costs.
 
 ## Where this fits
 
-The number-level algorithms (shift-and-add, signed products, Booth and bit-pair recoding, operation
-counts) are all in [Chapter 1, Lesson 10](lesson:multiplication-booth); this lesson builds their
-hardware. The adders are those of [Lesson 1](lesson:adders-ripple-carry) and
-[Lesson 2](lesson:carry-look-ahead), the add/subtract unit is [Lesson 3](lesson:adder-subtractor-overflow)'s,
-and the registers and shifting are sequential circuits whose flip-flops are built in Chapter 6. A ROM can
-replace the whole multiplier as a lookup table ([Chapter 5, Lesson 5](lesson:rom-pla-pal#multiplier-rom)).
+The number-level algorithms (shift-and-add, signed products, Booth and bit-pair recoding,
+operation counts) are all in [Chapter 1, Lesson 10](lesson:multiplication-booth); this lesson
+builds their hardware.
+
+The adders are those of [Lesson 1](lesson:adders-ripple-carry) and
+[Lesson 2](lesson:carry-look-ahead), the add/subtract unit is
+[Lesson 3](lesson:adder-subtractor-overflow)'s, and the registers and shifting are sequential
+circuits whose flip-flops are built in Chapter 6. A ROM can replace the whole multiplier as a
+lookup table ([Chapter 5, Lesson 5](lesson:rom-pla-pal#multiplier-rom)).
 
 :::table{#radar title="GATE radar: multiplier hardware" depth="quick"}
 | What | Detail |
@@ -51,11 +73,16 @@ replace the whole multiplier as a lookup table ([Chapter 5, Lesson 5](lesson:rom
 ## Partial products and the array
 
 :::intuition{#array-intuition title="Long multiplication on squared paper" depth="standard"}
-Write a 4-digit binary multiplication by hand: four rows of partial products, each shifted one column left,
-then add them all up. Now imagine that every square of the squared paper is a tiny circuit. The squares that
-hold partial-product bits are AND gates (bit of $A$ times bit of $B$). The squares where you add a column are
-full adders. Wire them in the same staircase shape as the paper, and the circuit does the whole long
-multiplication at once, every square working in parallel. That staircase of cells is the array multiplier.
+Write a 4-digit binary multiplication by hand: four rows of partial products, each shifted one
+column left, then add them all up. Now imagine that every square of the squared paper is a tiny
+circuit.
+
+The squares that hold partial-product bits are AND gates (bit of $A$ times bit of $B$). The
+squares where you add a column are full adders.
+
+Wire them in the same staircase shape as the paper, and the circuit does the whole long
+multiplication at once, every square working in parallel. That staircase of cells is the array
+multiplier.
 :::
 
 :::definition{#pp-and term="Partial products are AND gates" depth="standard"}
@@ -81,10 +108,12 @@ weight. The arrangement is the paper's staircase.
 
 :::definition{#array-cost term="Hardware of an n × n array" depth="standard"}
 - AND gates: $n^2$ (an $n \times m$ array: $nm$).
-- Adder cells: $n - 1$ rows of $n$ cells $= n(n-1)$ ($(n - 1)$ $n$-bit adders). Exactly $n$ cells have a constant-0 input:
-  the lowest cell of every row (its carry in is 0) and the top cell of row 1 (its upper input is 0). A trimmed array
-  therefore has $n(n - 2)$ full adders and $n$ half adders (2 × 2: 0 FA + 2 HA, as in the easy example below). GATE only
-  asks for the order, $\Theta(n^2)$.
+- Adder cells: $n - 1$ rows of $n$ cells $= n(n-1)$ ($(n - 1)$ $n$-bit adders). Exactly $n$ cells
+  have a constant-0 input: the lowest cell of every row (its carry in is 0) and the top cell of
+  row 1 (its upper input is 0).
+
+  A trimmed array therefore has $n(n - 2)$ full adders and $n$ half adders (2 × 2: 0 FA + 2 HA,
+  as in the easy example below). GATE only asks for the order, $\Theta(n^2)$.
 - For 4 × 4: 16 AND gates and 12 adder cells (three 4-bit adders). For 8 × 8: 64 AND and 56 cells.
 :::
 
@@ -182,21 +211,35 @@ rows, and therefore the delay.
 :::
 ::::
 
+:::world{#world-multipliers depth="quick"}
+- **Photos, sound and maps:** filters, music effects and 3D graphics are long lists of "multiply, then add". Chips for them have many multipliers side by side.
+- **Language models and image recognition:** they too are mostly multiply-and-add. The chips built for them carry thousands of small multipliers.
+- **Tiny controllers:** some of the smallest microcontrollers have no multiplier at all. Their programs multiply by shifting and adding, one bit at a time.
+- **When not to multiply:** to multiply by 8, shift three places. Compilers make that swap for you.
+:::
+
 ## The delay of the array
 
 :::intuition{#delay-arr-intuition title="Many workers, one long corridor" depth="standard"}
-There are $n^2$ cells, but they do not work one after another: they all start as soon as their inputs arrive.
-The time is set by the longest **chain** of cells a signal must pass through. A signal can only move left (a carry,
-one weight up) or down (a sum, one row down). There are at most $2n$ weights to move across and $n$ rows to move
-down, so no chain is longer than about $3n$ cells. The array is a big room with many workers, but the slowest
-message only walks a corridor of length $\Theta(n)$.
+There are $n^2$ cells, but they do not work one after another: they all start as soon as their
+inputs arrive. The time is set by the longest **chain** of cells a signal must pass through.
+
+A signal can only move left (a carry, one weight up) or down (a sum, one row down). There are at
+most $2n$ weights to move across and $n$ rows to move down, so no chain is longer than about $3n$
+cells.
+
+The array is a big room with many workers, but the slowest message only walks a corridor of
+length $\Theta(n)$.
 :::
 
 :::definition{#array-delay term="Critical path of the ripple-row array" depth="standard"}
-With unit gate delays (full adders of two half adders and an OR, partial products one AND level), the longest path
-of our $n \times n$ ripple-row array is $6(n - 1)$ gate delays: for 4 × 4 it is 18 (the path in the animation: one
-AND, then row 1's carry chain, then down and along each later row). The check script measures it on the netlists:
-6, 12, 18, 24, 30, 36, 42 for $n = 2 \dots 8$, growing by exactly 6 per extra bit.
+With unit gate delays (full adders of two half adders and an OR, partial products one AND level),
+the longest path of our $n \times n$ ripple-row array is $6(n - 1)$ gate delays: for 4 × 4 it is
+18 (the path in the animation: one AND, then row 1's carry chain, then down and along each later
+row).
+
+A program measures it on the netlists: 6, 12, 18, 24, 30, 36, 42 for $n = 2 \dots 8$,
+growing by exactly 6 per extra bit.
 :::
 
 :::theorem{#array-delay-theorem name="An n × n array multiplier has Θ(n) delay" depth="standard"}
@@ -223,30 +266,42 @@ $\Omega(n)$. (For our ripple-row netlist the measured worst case is exactly $6(n
 :::
 
 :::trap{#trap-n-squared title="n² cells is not n² delay" depth="standard"}
-GATE 1999 and 2003 both offer $O(n^2)$ / $\Theta(n^2)$ as a distractor. That is the **hardware** (cells and gates), not the
-**time**: the cells work in parallel and the critical path crosses $O(n)$ of them. $\Theta(\log n)$ is also offered: that
-is a Wallace-tree multiplier with a fast final adder, which is not an array. $\Theta(1)$ would need a two-level SOP of every
-product bit with unbounded fan-in (exponentially many gates), which no array is. The array's answer is $\Theta(n)$.
+GATE 1999 and 2003 both offer $O(n^2)$ / $\Theta(n^2)$ as a distractor. That is the **hardware**
+(cells and gates), not the **time**: the cells work in parallel and the critical path crosses
+$O(n)$ of them.
+
+$\Theta(\log n)$ is also offered: that is a Wallace-tree multiplier with a fast final adder,
+which is not an array. $\Theta(1)$ would need a two-level SOP of every product bit with unbounded
+fan-in (exponentially many gates), which no array is. The array's answer is $\Theta(n)$.
 :::
 
 :::aside{#csa-array title="Carry-save arrays" depth="deep"}
-In the ripple-row array each row is a ripple adder, so its carries run along the row before the next row can finish. A
-**carry-save** array does not propagate carries inside a row: each cell's carry goes **down** to the next row (one weight
-up), so every row takes one cell delay, and the last row is an ordinary fast adder that merges the leftover carries. The
-$n - 1$ rows still take $\Theta(n)$ cell delays, and the final adder is $\Theta(\log n)$ (look-ahead) or $\Theta(n)$ (ripple),
-so the total is still $\Theta(n)$, with a smaller constant than the ripple-row array. Same order, different constant: our
-4 × 4 carry-save netlist with a ripple final adder takes 13 unit delays against 18, and $5n - 7$ in general.
+In the ripple-row array each row is a ripple adder, so its carries run along the row before the
+next row can finish.
+
+A **carry-save** array does not propagate carries inside a row: each cell's carry goes **down**
+to the next row (one weight up), so every row takes one cell delay, and the last row is an
+ordinary fast adder that merges the leftover carries.
+
+The $n - 1$ rows still take $\Theta(n)$ cell delays, and the final adder is $\Theta(\log n)$
+(look-ahead) or $\Theta(n)$ (ripple), so the total is still $\Theta(n)$, with a smaller constant
+than the ripple-row array. Same order, different constant: our 4 × 4 carry-save netlist with a
+ripple final adder takes 13 unit delays against 18, and $5n - 7$ in general.
 :::
 
 :::viz{#csa-viz spec="ripple-vs-csa" mode="animate" depth="standard"}
 :::
 
 :::aside{#wallace-aside title="Further depth: Wallace and Dadda trees" depth="deep"}
-A full adder takes three bits of one weight and returns two bits (one of the same weight, one of the next): it reduces three
-rows to two. A **Wallace tree** applies this to all partial-product rows in parallel, so $n$ rows shrink to two in about
-$\log_{3/2} n$ layers, and a fast (carry look-ahead) adder adds the final two rows in $\Theta(\log n)$. Total delay
-$\Theta(\log n)$, at the cost of an irregular wiring pattern. That is why "array multiplier" ($\Theta(n)$) and "tree multiplier"
-($\Theta(\log n)$) are different answers.
+A full adder takes three bits of one weight and returns two bits (one of the same weight, one of
+the next): it reduces three rows to two.
+
+A **Wallace tree** applies this to all partial-product rows in parallel, so $n$ rows shrink to
+two in about $\log_{3/2} n$ layers, and a fast (carry look-ahead) adder adds the final two rows
+in $\Theta(\log n)$.
+
+Total delay $\Theta(\log n)$, at the cost of an irregular wiring pattern. That is why "array
+multiplier" ($\Theta(n)$) and "tree multiplier" ($\Theta(\log n)$) are different answers.
 :::
 
 :::note{#recap-delay-arr title="Recap" depth="quick"}
@@ -332,10 +387,13 @@ removes the $n$ rows.
 ## Sequential multipliers
 
 :::intuition{#seq-intuition title="One adder, used n times" depth="standard"}
-The array spends $n^2$ cells to finish in $\Theta(n)$ time. The opposite choice is one $n$-bit adder and $n$ clock cycles:
-look at one multiplier bit per cycle, add the multiplicand into an accumulator if the bit is 1, then shift everything right
-by one place so the next bit comes into view. It is long multiplication done one row per tick, exactly the shift-and-add
-algorithm of [Chapter 1, Lesson 10](lesson:multiplication-booth), now in registers.
+The array spends $n^2$ cells to finish in $\Theta(n)$ time. The opposite choice is one $n$-bit
+adder and $n$ clock cycles: look at one multiplier bit per cycle, add the multiplicand into an
+accumulator if the bit is 1, then shift everything right by one place so the next bit comes into
+view.
+
+It is long multiplication done one row per tick, exactly the shift-and-add algorithm of
+[Chapter 1, Lesson 10](lesson:multiplication-booth), now in registers.
 :::
 
 :::definition{#sequential-multiplier term="Sequential (shift-and-add) multiplier" depth="standard"}
@@ -369,7 +427,7 @@ cycle first sets $C\,A \leftarrow A + q_kM$ (C keeps the carry, so nothing is lo
 $(A + q_kM)\,2^k + T_k = M \cdot (q_k \dots q_0)$. The shift then replaces $C\,A$ by $\lfloor C\,A / 2 \rfloor$ and puts its low bit on top of
 $T_k$, giving $T_{k+1} = (C\,A \bmod 2)\,2^k + T_k$; so $\lfloor C\,A/2 \rfloor \cdot 2^{k+1} + T_{k+1} = C\,A \cdot 2^k + T_k$, the same value. ✓
 
-After $n$ cycles $T_n$ is the whole Q register: $A \cdot 2^n + Q = M \times Q$. The check script also verifies the trace against
+After $n$ cycles $T_n$ is the whole Q register: $A \cdot 2^n + Q = M \times Q$. A program also verifies the trace against
 integer multiplication for every 4-bit $M$ and $Q$. ∎
 :::
 
@@ -471,11 +529,15 @@ It still takes all $n$ cycles (the simple controller counts cycles, not 1s) and 
 ## Booth multiplier hardware
 
 :::intuition{#booth-hw-intuition title="The same datapath, with a subtract button" depth="standard"}
-Booth's recoding replaces each run of 1s in the multiplier by "subtract at the start, add after the end"
-([Chapter 1, Lesson 10](lesson:multiplication-booth#booth-recode)). In hardware that means the sequential multiplier's adder
-must also subtract (the adder–subtractor of Lesson 3), and the controller must see where runs start and end: it looks at two
-bits, the current $Q_0$ and the bit that just left, saved in a flip-flop $Q_{-1}$. Everything else, the registers and the
-shifting, stays the same; the shift becomes arithmetic because the numbers are signed.
+Booth's recoding replaces each run of 1s in the multiplier by "subtract at the start, add after
+the end" ([Chapter 1, Lesson 10](lesson:multiplication-booth#booth-recode)).
+
+In hardware that means the sequential multiplier's adder must also subtract (the adder–subtractor
+of Lesson 3), and the controller must see where runs start and end: it looks at two bits, the
+current $Q_0$ and the bit that just left, saved in a flip-flop $Q_{-1}$.
+
+Everything else, the registers and the shifting, stays the same; the shift becomes arithmetic
+because the numbers are signed.
 :::
 
 :::definition{#booth-hardware term="Booth multiplier hardware" depth="standard"}
@@ -496,11 +558,13 @@ always $n$ in this simple datapath.
 :::
 
 :::trap{#trap-booth-extra-bit title="Why A needs one extra bit" depth="standard"}
-With an $n$-bit A, the subtraction $A - M$ overflows when $M = -2^{n-1}$ (for example $M = 1000$ in 4 bits: $-M = +8$ does not fit),
-and the arithmetic shift would then copy a wrong sign bit. So A and the adder–subtractor get one extra bit, and M is
-sign-extended into it. With an $n$-bit A only $M = -2^{n-1}$ fails (checked exhaustively for $n = 4, 5, 6$); compare
-[Chapter 1, Lesson 10](lesson:multiplication-booth#ex-booth-min), whose 4-bit traces never meet $M = -8$. Radix-4 hardware, which
-can add $\pm 2M$, needs $n + 2$ bits.
+With an $n$-bit A, the subtraction $A - M$ overflows when $M = -2^{n-1}$ (for example $M = 1000$
+in 4 bits: $-M = +8$ does not fit), and the arithmetic shift would then copy a wrong sign bit. So
+A and the adder–subtractor get one extra bit, and M is sign-extended into it.
+
+With an $n$-bit A only $M = -2^{n-1}$ fails (checked exhaustively for $n = 4, 5, 6$); compare
+[Chapter 1, Lesson 10](lesson:multiplication-booth#ex-booth-min), whose 4-bit traces never meet
+$M = -8$. Radix-4 hardware, which can add $\pm 2M$, needs $n + 2$ bits.
 :::
 
 :::note{#recap-booth-hw title="Recap" depth="quick"}
@@ -596,10 +660,14 @@ in front of the adder–subtractor.
 :::
 
 :::definition{#bitpair-hardware term="Bit-pair (radix-4) hardware" depth="standard"}
-Bit-pair recoding ([Chapter 1, Lesson 10](lesson:multiplication-booth#bitpair)) looks at three bits $Q_1Q_0Q_{-1}$ per cycle and adds one
-of $0, \pm M, \pm 2M$ before an **arithmetic** shift by **two** places. $2M$ is $M$ shifted left one place (just wiring), so the
-datapath needs a 2:1 choice of $M$ or $2M$ in front of the adder–subtractor, a "skip" for the digit 0, and $K$ driven by the digit's
-sign. It finishes in $n/2$ cycles instead of $n$, and A needs **two** extra bits ($-2M$ with $M = -2^{n-1}$ is $+2^n$).
+Bit-pair recoding ([Chapter 1, Lesson 10](lesson:multiplication-booth#bitpair)) looks at three
+bits $Q_1Q_0Q_{-1}$ per cycle and adds one of $0, \pm M, \pm 2M$ before an **arithmetic** shift
+by **two** places.
+
+$2M$ is $M$ shifted left one place (just wiring), so the datapath needs a 2:1 choice of $M$ or
+$2M$ in front of the adder–subtractor, a "skip" for the digit 0, and $K$ driven by the digit's
+sign. It finishes in $n/2$ cycles instead of $n$, and A needs **two** extra bits ($-2M$ with
+$M = -2^{n-1}$ is $+2^n$).
 :::
 
 ### Worked examples: bit-pair hardware

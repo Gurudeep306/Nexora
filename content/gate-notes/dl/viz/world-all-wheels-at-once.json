@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "title": "One whistle for all",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 360,
+  "height": 224
+ },
+ "intro": "The museum counter stands at 3 again. This time the wheels do not push each other. One whistle moves them all.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The same count, but all wheels hear the same whistle",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "All wheels on one whistle",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 110,
+   "y": 60,
+   "w": 126,
+   "h": 54,
+   "mono": true,
+   "label": "0",
+   "size": 25,
+   "narrow": {
+    "x": 22,
+    "w": 84
+   }
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 173.0,
+   "y": 134,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 64.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 260,
+   "y": 60,
+   "w": 126,
+   "h": 54,
+   "mono": true,
+   "label": "1",
+   "size": 25,
+   "narrow": {
+    "x": 130,
+    "w": 84
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 323.0,
+   "y": 134,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 172.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 410,
+   "y": 60,
+   "w": 126,
+   "h": 54,
+   "mono": true,
+   "label": "1",
+   "size": 25,
+   "narrow": {
+    "x": 238,
+    "w": 84
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 473.0,
+   "y": 134,
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 280.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320,
+   "y": 174,
+   "text": "3 visitors",
+   "size": 18,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 16
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 206,
+   "text": "The next number is 4, which is 100",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Before the whistle, each wheel gets a note: flip, or stay. The last wheel always flips.",
+   "patches": [
+    {
+     "id": "n2",
+     "set": {
+      "text": "flip",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Rule for the last wheel: always flip",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A wheel flips when every wheel on its right shows 1. Here that is true for both others as well.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "text": "flip",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "flip",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Right of it: 1, or 1 and 1. So flip",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Whistle! All three flip together. 011 becomes 100 in one move, and no false number is seen in between.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "4 visitors",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One delay, however many wheels there are",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "And the notes can say anything. Write other notes, and the wheels run in any order you like.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 → 4 → 2 → 3 → 1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Festival lights: lamp 1, then 4, then 2, then 3",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From 1 to 4 the notes say: flip, stay, flip. To design a counter is to write these notes.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "flip",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "stay",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "flip",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "001 to 100: the notes for one step",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "version": 1,
+ "title": "A push that runs along the wheels",
+ "width": 640,
+ "height": 232,
+ "narrow": {
+  "width": 360,
+  "height": 292
+ },
+ "intro": "A museum gate counts its visitors with three small wheels. Each wheel can show only 0 or 1.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The fourth visitor goes through the gate",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "The fourth visitor arrives",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "v",
+   "type": "icon",
+   "cx": 80,
+   "cy": 118,
+   "r": 22,
+   "icon": "user",
+   "tone": "muted",
+   "label": "visitor",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "w0",
+   "type": "text",
+   "x": 217.0,
+   "y": 66,
+   "text": "worth 4",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "w0-n",
+   "type": "text",
+   "x": 118.0,
+   "y": 66,
+   "text": "4",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 170,
+   "y": 84,
+   "w": 94,
+   "h": 60,
+   "mono": true,
+   "label": "0",
+   "size": 26,
+   "narrow": {
+    "x": 84,
+    "w": 68
+   }
+  },
+  {
+   "id": "w1",
+   "type": "text",
+   "x": 327.0,
+   "y": 66,
+   "text": "worth 2",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "w1-n",
+   "type": "text",
+   "x": 202.0,
+   "y": 66,
+   "text": "2",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 280,
+   "y": 84,
+   "w": 94,
+   "h": 60,
+   "mono": true,
+   "label": "1",
+   "size": 26,
+   "narrow": {
+    "x": 168,
+    "w": 68
+   }
+  },
+  {
+   "id": "w2",
+   "type": "text",
+   "x": 437.0,
+   "y": 66,
+   "text": "worth 1",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "w2-n",
+   "type": "text",
+   "x": 286.0,
+   "y": 66,
+   "text": "1",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 390,
+   "y": 84,
+   "w": 94,
+   "h": 60,
+   "mono": true,
+   "label": "1",
+   "size": 26,
+   "narrow": {
+    "x": 252,
+    "w": 68
+   }
+  },
+  {
+   "id": "d",
+   "type": "box",
+   "x": 530,
+   "y": 88,
+   "w": 80,
+   "h": 52,
+   "mono": true,
+   "label": "3",
+   "size": 26,
+   "narrow": {
+    "x": 140,
+    "y": 168
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320,
+   "y": 182,
+   "text": "",
+   "size": 16,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 246,
+    "size": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 214,
+   "text": "3 visitors so far: 2 + 1",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 274,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The visitor pushes the gate. The push goes to the last wheel only, and it flips from 1 to 0.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "2",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "after 1 delay"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "For a moment the display says 2!",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A wheel that falls from 1 to 0 pushes its neighbour. The middle one flips too, also to 0.",
+   "patches": [
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "after 2 delays"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Now the display says 0!",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is another fall, so the first wheel gets its push and turns to 1. The count is right at last: 4.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "after 3 delays"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 visitors",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each wheel is just one flip-flop, pushed by the one beside it. Nothing could be cheaper.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 flip-flops, no other gates"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The push runs along like a ripple",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The price: every wheel adds a delay, and on the way false numbers appear. Between 3 and 4 it showed 2 and 0.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "label": "4",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 → 2 → 0 → 4",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Read it only after it has settled",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "version": 1,
+ "title": "Two questions about bits",
+ "width": 640,
+ "height": 236,
+ "narrow": {
+  "width": 360,
+  "height": 236
+ },
+ "intro": "A machine keeps asking two things about numbers: which one is bigger, and is this still what was sent?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Which number is bigger? And did it arrive unharmed?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Bigger? And unharmed?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "t0",
+   "type": "text",
+   "x": 60,
+   "y": 76,
+   "text": "first",
+   "size": 16,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "size": 14
+   }
+  },
+  {
+   "id": "b00",
+   "type": "box",
+   "x": 180,
+   "y": 56,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 94,
+    "w": 36
+   }
+  },
+  {
+   "id": "b01",
+   "type": "box",
+   "x": 236,
+   "y": 56,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 138,
+    "w": 36
+   }
+  },
+  {
+   "id": "b02",
+   "type": "box",
+   "x": 292,
+   "y": 56,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 182,
+    "w": 36
+   }
+  },
+  {
+   "id": "b03",
+   "type": "box",
+   "x": 348,
+   "y": 56,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 226,
+    "w": 36
+   }
+  },
+  {
+   "id": "p0",
+   "type": "box",
+   "x": 420,
+   "y": 56,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "hidden": true,
+   "label": "",
+   "size": 19,
+   "narrow": {
+    "x": 286,
+    "w": 36
+   }
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 60,
+   "y": 132,
+   "text": "second",
+   "size": 16,
+   "tone": "muted",
+   "narrow": {
+    "x": 14,
+    "size": 14
+   }
+  },
+  {
+   "id": "b10",
+   "type": "box",
+   "x": 180,
+   "y": 112,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 94,
+    "w": 36
+   }
+  },
+  {
+   "id": "b11",
+   "type": "box",
+   "x": 236,
+   "y": 112,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 138,
+    "w": 36
+   }
+  },
+  {
+   "id": "b12",
+   "type": "box",
+   "x": 292,
+   "y": 112,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "0",
+   "size": 19,
+   "narrow": {
+    "x": 182,
+    "w": 36
+   }
+  },
+  {
+   "id": "b13",
+   "type": "box",
+   "x": 348,
+   "y": 112,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "label": "1",
+   "size": 19,
+   "narrow": {
+    "x": 226,
+    "w": 36
+   }
+  },
+  {
+   "id": "p1",
+   "type": "box",
+   "x": 420,
+   "y": 112,
+   "w": 48,
+   "h": 40,
+   "mono": true,
+   "hidden": true,
+   "label": "",
+   "size": 19,
+   "narrow": {
+    "x": 286,
+    "w": 36
+   }
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 320,
+   "y": 186,
+   "text": "",
+   "size": 18,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 16
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 218,
+   "text": "Two numbers, four bits each",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Start at the left, where a bit is worth the most. Both have 1. Nothing is decided yet.",
+   "patches": [
+    {
+     "id": "b00",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Equal so far: look at the next place",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Next place: both have 0. Still equal, so go on.",
+   "patches": [
+    {
+     "id": "b00",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b10",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Here they differ: 1 against 0. The first number is bigger, and the last bits do not matter any more.",
+   "patches": [
+    {
+     "id": "b01",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b11",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b02",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "b12",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b03",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b13",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "text": "11 is bigger than 9",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The first difference decides",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now send the first number down a noisy wire. It has three 1s, so add one more bit to make the count even.",
+   "patches": [
+    {
+     "id": "b00",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b01",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b02",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b03",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t0",
+     "set": {
+      "text": "sent"
+     }
+    },
+    {
+     "id": "t1",
+     "set": {
+      "text": "arrived"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "hidden": false,
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b10",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b11",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b12",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b13",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Rule: the number of 1s is always even",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On the way one bit flips. The receiver counts five 1s. Five is odd, so something went wrong: ask again.",
+   "patches": [
+    {
+     "id": "b10",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b11",
+     "set": {
+      "label": "1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b12",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b13",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": false,
+      "label": "1"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "text": "5 ones: not even",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "It knows that a bit flipped, but not which one",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

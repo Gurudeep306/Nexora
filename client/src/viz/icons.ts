@@ -12,6 +12,7 @@ import {
   Plane, Power, Printer, Refrigerator, Route, Search, Server, Shield, ShoppingCart, Smartphone,
   SquareTerminal, Stamp, Store, Ticket, Timer, TrainFront, Trash2, Truck, Upload, Usb,
   User, Users, Utensils, Volume2, Warehouse, Wifi,
+  Lightbulb, Fan, Thermometer, ToggleRight, Gauge, WashingMachine, Calculator, SatelliteDish, Scale, CloudRain, Sun, Mic, Armchair, Vote, Watch, RadioTower, Palette, Ruler,
   type LucideIcon,
 } from '@/components/icon/lucide'
 import type { VizIconName } from './schema'
@@ -32,4 +33,7 @@ export const VIZ_ICON: Record<VizIconName, LucideIcon> = {
   library: Library, notebook: NotebookPen, pen: Pen, map: Map, pin: MapPin, heart: HeartPulse,
   factory: Factory, medal: Medal, hand: Hand, baby: Baby, ghost: Ghost, flag: Flag,
   stamp: Stamp, list: ListOrdered,
+  bulb: Lightbulb, fan: Fan, thermometer: Thermometer, toggle: ToggleRight, gauge: Gauge, washer: WashingMachine,
+  calculator: Calculator, satellite: SatelliteDish, scale: Scale, rain: CloudRain, sun: Sun, microphone: Mic,
+  seat: Armchair, vote: Vote, watch: Watch, radio: RadioTower, palette: Palette, ruler: Ruler,
 }

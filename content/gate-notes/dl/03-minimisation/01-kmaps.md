@@ -18,21 +18,54 @@ sources:
 updated: "2026-10-18"
 ---
 
-A truth table lists a function row by row, and Boolean algebra can shrink the expression you read
-from it, but only if you spot which terms combine. A **Karnaugh map** (K-map) is the same truth table
-folded into a grid so cleverly that terms which combine always sit next to each other. Simplifying then
-becomes a visual game: draw the biggest possible rectangles around the 1s, and read one short product
-term from each rectangle. This lesson builds the map from scratch, proves why the game works, and
-then plays it in both directions: sums of products from the 1s, products of sums from the 0s.
+The lamp on your stairs should be on when the switch is pressed, or when it is dark and someone
+moves. A table of the eight situations says "on" in five of them.
+
+Chapter 2 would now build five
+detectors and join them. But you just said the whole rule with **three facts and two small words**.
+How could a machine, or a tired student, find that short rule in the table?
+
+This chapter is about paying less for the same answer. It takes four steps:
+
+1. **K-maps** (this lesson): fold the table so that the savings can be **seen**.
+2. **Prime implicants:** be sure that no better answer was missed.
+3. **The tabular method:** do the same with lists, when the picture gets too big.
+4. **Building it:** what the short form costs in gates, and when the cheapest one misbehaves.
+
+:::why{#why-kmap title="Why the K-map exists" depth="quick"}
+- **The problem:** The table marks five rows out of eight. One detector per row means five gates with three inputs each.
+- **The obvious way:** Write the five terms and combine them with the laws of Chapter 2, pair by pair.
+- **Where it hurts:** The rows that combine are scattered through the list. With 16 rows there are 120 pairs to compare, and one missed pair gives a longer answer with no warning.
+- **The idea:** Fold the table into a grid where rows that differ in **one** fact always sit side by side. Then a saving is a block that you can see and circle.
+:::
+
+:::viz{#world-lamp spec="world-stair-lamp-table-folded" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-kmap depth="quick"}
+- **Cell:** one square of the map. It is one row of the truth table.
+- **Adjacent cells:** two cells whose inputs differ in exactly one variable.
+- **Group (or loop):** a rectangle of 1, 2, 4, 8 or 16 cells that all hold a 1.
+- **Sum of products (SOP):** an OR of AND terms, read from loops around the 1s.
+- **Product of sums (POS):** an AND of OR terms, read from loops around the 0s.
+- **Wrap-around:** the left and right edges touch, and so do the top and bottom.
+:::
+
+By the end of this lesson you can:
+
+- fill a map of 2, 3 or 4 variables and read the shortest SOP or POS from it;
+- explain **why** a loop of four cells drops two variables;
+- read a map that someone else drew, even when its labels are in an unusual order.
 
 ## Where this fits
 
-[Chapter 2, Lesson 4](lesson:canonical-forms) turned every function into a list of minterms. Here we
-compress that list. The map's rows and columns use the **Gray code** from
-[Chapter 1](lesson:codes), and every rule on the map is one law from Chapter 2 (the combining rule
-$xy + xy' = x$) applied many times at once. Lesson 2 makes the grouping exact with prime implicants and
-don't-cares, Lesson 3 replaces the picture with a table for larger functions, and Lesson 4 turns
-minimal forms into gates.
+[Chapter 2, Lesson 4](lesson:canonical-forms) turned every function into a list of minterms. Here
+we compress that list. The map's rows and columns use the **Gray code** from
+[Chapter 1](lesson:codes), and every rule on the map is one law from Chapter 2 (the combining
+rule $xy + xy' = x$) applied many times at once.
+
+Lesson 2 makes the grouping exact with prime implicants and don't-cares, Lesson 3 replaces the
+picture with a table for larger functions, and Lesson 4 turns minimal forms into gates.
 
 :::table{#radar title="GATE radar: Karnaugh maps" depth="quick"}
 | What | Detail |
@@ -54,12 +87,15 @@ The whole of two-level simplification rests on one law: $xy + xy' = x$. Two mint
 exactly one variable merge, and that variable disappears. For example $A'BC + A'BC' = A'B$.
 
 In a truth table, rows that differ in one variable are often far apart: rows 1 (001) and 5 (101)
-differ only in $A$, but three rows separate them. You have to hunt for every such pair. A Karnaugh
-map rearranges the rows into a grid where **every pair that differs in one variable is adjacent**
-(sharing an edge, or facing each other across the border). Then the hunt becomes looking: two
-neighbouring 1s merge into one term with one variable fewer, four 1s in a square merge into a term
-with two fewer, and so on. The map is not a new idea in algebra; it is a picture that makes the one
-algebraic step you need impossible to miss.
+differ only in $A$, but three rows separate them. You have to hunt for every such pair.
+
+A Karnaugh map rearranges the rows into a grid where **every pair that differs in one variable is
+adjacent** (sharing an edge, or facing each other across the border). Then the hunt becomes
+looking: two neighbouring 1s merge into one term with one variable fewer, four 1s in a square
+merge into a term with two fewer, and so on.
+
+The map is not a new idea in algebra; it is a picture that makes the one algebraic step you need
+impossible to miss.
 :::
 
 :::theorem{#combining name="The combining rule" depth="standard"}
@@ -83,14 +119,23 @@ a term with two variables removed, and so on: $2^k$ minterms that agree on $n - 
 **all** $2^k$ combinations of the other $k$ merge into one product of the $n - k$ fixed literals.
 :::
 
+:::world{#world-kmap depth="quick"}
+- **Telephone exchanges:** Maurice Karnaugh published the map in 1953 at Bell Labs, where switching circuits for telephones were designed by hand.
+- **Digit displays:** each of the seven bars of a calculator digit is one function of 4 bits. Seven small maps give the whole decoder, and Chapter 5 builds it.
+- **Tangled conditions in code:** three or four yes-or-no flags in one long `if` fit on a map. The loops show the shortest condition that means the same.
+- **When not to use it:** from five variables on, neighbours are hard to see. Design programs never draw maps. They use lists, as in Lesson 3, and quick approximate methods.
+:::
+
 ## Building the map: Gray order
 
 :::intuition{#gray-intuition title="Walk the axis one switch at a time" depth="standard"}
-Label the columns by two switches, $C$ and $D$. If you walk along the columns in counting order, 00 → 01 →
-10 → 11, the middle step flips **both** switches, so two neighbouring columns would hold rows that do not
-combine. Reorder the walk so that each step flips exactly one switch: 00 → 01 → 11 → 10, and from 10 back to
-00 is again one flip. With that order, any two side-by-side columns differ in one variable, which is
-exactly what the combining rule needs.
+Label the columns by two switches, $C$ and $D$. If you walk along the columns in counting order,
+00 → 01 → 10 → 11, the middle step flips **both** switches, so two neighbouring columns would
+hold rows that do not combine.
+
+Reorder the walk so that each step flips exactly one switch: 00 → 01 → 11 → 10, and from 10 back
+to 00 is again one flip. With that order, any two side-by-side columns differ in one variable,
+which is exactly what the combining rule needs.
 :::
 
 :::definition{#gray-order term="Gray order on the map axes" depth="quick"}
@@ -113,10 +158,12 @@ For $f(A, B, \dots)$ the **first** variables label the rows and the remaining on
 | 3: $A, B, C$ | $A$: 0, 1 | $BC$: 00, 01, 11, 10 | 8 |
 | 4: $A, B, C, D$ | $AB$: 00, 01, 11, 10 | $CD$: 00, 01, 11, 10 | 16 |
 
-The cell in row $r$ and column $c$ holds minterm $m$ whose binary digits are the row label followed by
-the column label. For four variables $m = 4 \cdot (AB) + (CD)$, so row $AB = 11$, column $CD = 10$ is
-$m_{14}$ ($1110$). Some books put the first variables on the columns instead; the method is identical,
-only the picture is transposed (see the trap on axis order below).
+The cell in row $r$ and column $c$ holds minterm $m$ whose binary digits are the row label
+followed by the column label. For four variables $m = 4 \cdot (AB) + (CD)$, so row $AB = 11$,
+column $CD = 10$ is $m_{14}$ ($1110$).
+
+Some books put the first variables on the columns instead; the method is identical, only the
+picture is transposed (see the trap on axis order below).
 :::
 
 :::viz{#gray-layout-viz spec="kmap-gray-layout" mode="animate" depth="standard"}
@@ -137,26 +184,29 @@ Write the numbers in counting order, four per row: 0 1 2 3 / 4 5 6 7 / 8 9 10 11
 swap the last two numbers of every row (3 ↔ 2, 7 ↔ 6, …) and then swap the last two **rows**. You get
 0 1 3 2 / 4 5 7 6 / 12 13 15 14 / 8 9 11 10.
 
-**Why it works:** swapping the third and fourth columns turns the column order 00 01 10 11 into the
-Gray order 00 01 11 10, and swapping the last two rows does the same for the row labels.
-**When it fails:** if the paper puts different variables on the rows (for example $CD$ on the rows and
-$AB$ on the columns), the numbers are transposed: read the labels, never assume.
+**Why it works:** swapping the third and fourth columns turns the column order 00 01 10 11 into
+the Gray order 00 01 11 10, and swapping the last two rows does the same for the row labels.
+
+**When it fails:** if the paper puts different variables on the rows (for example $CD$ on the
+rows and $AB$ on the columns), the numbers are transposed: read the labels, never assume.
 :::
 
 :::trap{#trap-binary-labels title="Columns labelled 00, 01, 10, 11 are not a K-map" depth="quick"}
-If you label the columns in counting order, cells 1 (01) and 2 (10) end up side by side although they
-differ in two bits, and the true neighbours 0 and 2 are no longer at a shared edge. Every loop you
-then draw across the middle is wrong. Examiners occasionally print a map in counting order on purpose
-(GATE 1998); re-draw it in Gray order before looping.
+If you label the columns in counting order, cells 1 (01) and 2 (10) end up side by side although
+they differ in two bits, and the true neighbours 0 and 2 are no longer at a shared edge.
+
+Every loop you then draw across the middle is wrong. Examiners occasionally print a map in
+counting order on purpose (GATE 1998); re-draw it in Gray order before looping.
 :::
 
 ## Adjacency and wrap-around
 
 :::intuition{#adjacency-intuition title="The edges are not really edges" depth="standard"}
-Because the Gray walk returns to its start (10 → 00 is one flip), the last column is a one-bit neighbour of
-the first, and the bottom row of the top. The rectangle on paper is only a way to flatten a surface that
-has no edges at all. Whenever a cell sits on a border, look across to the opposite border for its missing
-neighbour.
+Because the Gray walk returns to its start (10 → 00 is one flip), the last column is a one-bit
+neighbour of the first, and the bottom row of the top.
+
+The rectangle on paper is only a way to flatten a surface that has no edges at all. Whenever a
+cell sits on a border, look across to the opposite border for its missing neighbour.
 :::
 
 :::theorem{#adjacency name="Map neighbours are exactly the one-bit neighbours" depth="standard"}
@@ -178,23 +228,28 @@ row, consecutive columns). A cell has one neighbour per variable, so $n$ in all.
 :::
 
 :::definition{#wrap-around term="Wrap-around: the map is a torus" depth="standard"}
-Because the Gray order is cyclic, the left and right borders of the map are neighbours, and so are the
-top and bottom borders. Imagine rolling the map into a tube so that the left edge meets the right
-edge, then bending the tube so the top meets the bottom: the surface is a **torus** (a doughnut), and
-on it every cell has its $n$ neighbours all around it. For example $m_8$ (1000) on the bottom-left
-corner of a 4-variable map is adjacent to $m_{10}$ (right end of its row) and $m_0$ (top of its
-column).
+Because the Gray order is cyclic, the left and right borders of the map are neighbours, and so
+are the top and bottom borders.
+
+Imagine rolling the map into a tube so that the left edge meets the right edge, then bending the
+tube so the top meets the bottom: the surface is a **torus** (a doughnut), and on it every cell
+has its $n$ neighbours all around it.
+
+For example $m_8$ (1000) on the bottom-left corner of a 4-variable map is adjacent to $m_{10}$
+(right end of its row) and $m_0$ (top of its column).
 :::
 
 :::viz{#adjacency-viz spec="kmap-adjacency" mode="animate" depth="standard"}
 :::
 
 :::definition{#corner-quad term="The four corners" depth="quick"}
-On a 4-variable map the four corner cells $m_0, m_2, m_8, m_{10}$ form a 2 × 2 block on the torus: $m_0$
-and $m_2$ face each other across the left/right border, $m_0$ and $m_8$ across the top/bottom border.
-If all four are 1, they form one group, $B'D'$. Two **diagonal** corners ($m_0$ and $m_{10}$) are not
-neighbours: they differ in two bits. They belong to the same group of four, but you cannot loop them
-as a pair.
+On a 4-variable map the four corner cells $m_0, m_2, m_8, m_{10}$ form a 2 × 2 block on the
+torus: $m_0$ and $m_2$ face each other across the left/right border, $m_0$ and $m_8$ across the
+top/bottom border.
+
+If all four are 1, they form one group, $B'D'$. Two **diagonal** corners ($m_0$ and $m_{10}$) are
+not neighbours: they differ in two bits. They belong to the same group of four, but you cannot
+loop them as a pair.
 :::
 
 :::viz{#corner-viz spec="kmap-corner-quad" mode="animate" depth="standard"}
@@ -279,11 +334,12 @@ cell has $n$ neighbours. Diagonal cells are never neighbours.
 ## Groups and what they mean
 
 :::intuition{#groups-intuition title="Pin some switches, let the rest run free" depth="standard"}
-Pick a product such as $BD'$: it pins $B$ to 1 and $D$ to 0 and says nothing about $A$ and $C$. The rows where
-it is 1 are all four combinations of the free switches $A$ and $C$. On the map those rows form a rectangle
-(two Gray-neighbouring rows by two Gray-neighbouring columns). So every product term is a rectangle of
-$2^{\text{free variables}}$ cells, and every such rectangle is a product term: loops and terms are the
-same thing.
+Pick a product such as $BD'$: it pins $B$ to 1 and $D$ to 0 and says nothing about $A$ and $C$.
+The rows where it is 1 are all four combinations of the free switches $A$ and $C$.
+
+On the map those rows form a rectangle (two Gray-neighbouring rows by two Gray-neighbouring
+columns). So every product term is a rectangle of $2^{\text{free variables}}$ cells, and every
+such rectangle is a product term: loops and terms are the same thing.
 :::
 
 :::definition{#groups-def term="A group (loop) on the map" depth="quick"}
@@ -346,6 +402,10 @@ describes it.
 
 ## Grouping: the SOP method
 
+You can now read any single loop. A whole function usually needs several, and there are many ways to
+draw them. In the lamp, S took one block of four, and the last cell borrowed a neighbour that was
+already used. Those two habits, **go big** and **share freely**, are the heart of the rules below.
+
 :::definition{#grouping-rules term="The grouping rules" depth="standard"}
 To find a minimal sum of products:
 
@@ -378,12 +438,16 @@ implicants*) and what to do when no 1 is forced.
 :::
 
 :::trap{#trap-greedy title="Biggest loop first can leave a useless loop" depth="standard"}
-"Always grab the biggest group first" sounds safe, but consider $\Sigma m(1, 5, 6, 7, 11, 12, 13, 15)$.
-The centre quad $m_5, m_7, m_{13}, m_{15}$ ($BD$) is the biggest group, so a greedy student loops it
-first. Yet each of the four remaining 1s ($m_1, m_6, m_{11}, m_{12}$) can only be covered by a pair that
-also swallows one cell of the centre, and those four pairs cover the whole centre anyway. The quad is
-**redundant**: $f = A'C'D + A'BC + ACD + ABC'$ (12 literals); adding $BD$ costs 2 more literals for
-nothing. Loop the forced 1s first, then check whether any loop has become unnecessary.
+"Always grab the biggest group first" sounds safe, but consider
+$\Sigma m(1, 5, 6, 7, 11, 12, 13, 15)$. The centre quad $m_5, m_7, m_{13}, m_{15}$ ($BD$) is the
+biggest group, so a greedy student loops it first.
+
+Yet each of the four remaining 1s ($m_1, m_6, m_{11}, m_{12}$) can only be covered by a pair that
+also swallows one cell of the centre, and those four pairs cover the whole centre anyway.
+
+The quad is **redundant**: $f = A'C'D + A'BC + ACD + ABC'$ (12 literals); adding $BD$ costs 2
+more literals for nothing. Loop the forced 1s first, then check whether any loop has become
+unnecessary.
 :::
 
 ### Worked examples: SOP by grouping
@@ -475,10 +539,12 @@ sure no loop is redundant.
 ## Products of sums: grouping the 0s
 
 :::intuition{#pos-intuition title="Describe where f is 0" depth="standard"}
-A sum of products says "$f$ is 1 when this, or this, or this". You can just as well say "$f$ is 0 only
-when this, or this": then $f$ is 1 exactly when **none** of those zero-conditions holds, which is an AND
-of sum terms. On the map you loop the 0s instead of the 1s and read each loop as a factor that is 0 on
-that loop and 1 everywhere else.
+A sum of products says "$f$ is 1 when this, or this, or this". You can just as well say "$f$ is 0
+only when this, or this": then $f$ is 1 exactly when **none** of those zero-conditions holds,
+which is an AND of sum terms.
+
+On the map you loop the 0s instead of the 1s and read each loop as a factor that is 0 on that
+loop and 1 everywhere else.
 :::
 
 :::theorem{#pos-duality name="Minimal POS from the 0s" depth="standard"}
@@ -610,10 +676,12 @@ This is De Morgan applied to the minimal SOP of $f'$. SOP and POS minima can dif
 ## Reading a map someone else drew
 
 :::intuition{#read-intuition title="Labels, not positions" depth="standard"}
-A printed map is a table whose row and column labels tell you which input each cell stands for. Papers
-put different variables on the axes, write the labels with bars instead of bits, or occasionally print them
-in counting order. A cell's meaning comes from its two labels, never from where it sits on the page; read
-the labels first and the rest is the usual looping.
+A printed map is a table whose row and column labels tell you which input each cell stands for.
+Papers put different variables on the axes, write the labels with bars instead of bits, or
+occasionally print them in counting order.
+
+A cell's meaning comes from its two labels, never from where it sits on the page; read the labels
+first and the rest is the usual looping.
 :::
 
 :::definition{#read-map term="Method: reading a printed map" depth="standard"}
@@ -632,10 +700,11 @@ only on reading every cell correctly.
 :::
 
 :::trap{#trap-axis-order title="Rows CD, columns AB" depth="quick"}
-GATE 1995 and 1996 print maps with $CD$ on the rows and $AB$ on the columns. The cell in row $CD = 01$,
-column $AB = 10$ is $A = 1, B = 0, C = 0, D = 1$, i.e. $m_9$, not $m_6$. If you only want the minimal
-expression you never need the numbers: read the labels of each loop directly. If you need minterm
-numbers (to compare with a Σ list), translate each cell carefully.
+GATE 1995 and 1996 print maps with $CD$ on the rows and $AB$ on the columns. The cell in row
+$CD = 01$, column $AB = 10$ is $A = 1, B = 0, C = 0, D = 1$, i.e. $m_9$, not $m_6$.
+
+If you only want the minimal expression you never need the numbers: read the labels of each loop
+directly. If you need minterm numbers (to compare with a Σ list), translate each cell carefully.
 :::
 
 :::trap{#trap-non-gray title="A map printed with binary-order labels (GATE 1998)" depth="standard"}
@@ -651,9 +720,11 @@ $BC$, so $f = B'C' + BC = \overline{B \oplus C}$.
 ## Patterns worth recognising
 
 :::intuition{#patterns-intuition title="When every step changes the answer" depth="standard"}
-Parity flips whenever any input flips. On a map every step to a neighbour flips one input, so a parity
-function alternates 1, 0, 1, 0 in every direction: a checkerboard, with no two 1s side by side and nothing
-to loop. If only some inputs matter, the alternation happens only along those directions and the other
+Parity flips whenever any input flips. On a map every step to a neighbour flips one input, so a
+parity function alternates 1, 0, 1, 0 in every direction: a checkerboard, with no two 1s side by
+side and nothing to loop.
+
+If only some inputs matter, the alternation happens only along those directions and the other
 directions repeat, which leaves loops: an XOR or XNOR of fewer variables.
 :::
 
@@ -762,11 +833,13 @@ Checkerboards are parity (no grouping); partial checkerboards are XOR/XNOR of fe
 ## Free variables
 
 :::intuition{#free-intuition title="A switch wired to nothing" depth="standard"}
-Imagine a panel of switches that controls a lamp, and one switch that is not connected to anything.
-Flipping it never changes the lamp. On a truth table that switch's column is irrelevant: every row and its
-"twin" with that switch flipped give the same output. On the map the twin of a cell is its neighbour along
-that variable, so the 1s come in pairs across that variable's boundary, and every loop can stretch across
-it. That is why a free variable never appears in the minimal form.
+Imagine a panel of switches that controls a lamp, and one switch that is not connected to
+anything. Flipping it never changes the lamp. On a truth table that switch's column is
+irrelevant: every row and its "twin" with that switch flipped give the same output.
+
+On the map the twin of a cell is its neighbour along that variable, so the 1s come in pairs
+across that variable's boundary, and every loop can stretch across it. That is why a free
+variable never appears in the minimal form.
 :::
 
 :::definition{#free-variable term="A variable the function ignores" depth="standard"}
@@ -777,11 +850,13 @@ no term of the minimal SOP (or POS).
 :::
 
 :::trick{#trick-free-variable title="Pair the minterms that differ in one bit" depth="standard"}
-For $x$ with weight $w$ in the minterm number ($w = 8, 4, 2, 1$ for $A, B, C, D$), check that for every
-minterm $m$ in the list, $m \oplus w$ (that is $m + w$ or $m - w$) is also in the list. Example:
-$\Sigma(2, 6, 10, 14)$ is closed under $\pm 8$ (2 ↔ 10, 6 ↔ 14) and under $\pm 4$ (2 ↔ 6, 10 ↔ 14), so it
-ignores $A$ and $B$; it is not closed under $\pm 2$ or $\pm 1$, so it depends on $C$ and $D$: $f = CD'$.
-Always test **every** variable: finding one free variable does not mean there is only one.
+For $x$ with weight $w$ in the minterm number ($w = 8, 4, 2, 1$ for $A, B, C, D$), check that for
+every minterm $m$ in the list, $m \oplus w$ (that is $m + w$ or $m - w$) is also in the list.
+
+Example: $\Sigma(2, 6, 10, 14)$ is closed under $\pm 8$ (2 ↔ 10, 6 ↔ 14) and under $\pm 4$ (2 ↔
+6, 10 ↔ 14), so it ignores $A$ and $B$; it is not closed under $\pm 2$ or $\pm 1$, so it depends
+on $C$ and $D$: $f = CD'$. Always test **every** variable: finding one free variable does not
+mean there is only one.
 
 **Why it works:** $m \oplus w$ is $m$ with $x$ flipped. **When it fails:** never for a fully specified
 function, provided you use the weight of $x$ in the variable order the question gives. With don't-cares the
@@ -888,11 +963,13 @@ $Q(P + R) + P'QR'S = Q(P + R + P'R'S) = Q(P + R + S)$, which expands to $PQ + QR
 :::
 
 :::definition{#equivalent-forms term="Equal is not the same as minimal" depth="standard"}
-Two SOP expressions are **equal** when they have the same minterm list; their terms may look completely
-different. An expression can be equal to $f$ without being minimal (extra or larger terms), and a
-function can have several different minimal SOPs. To decide "which expressions represent $f$", expand
-each option into minterms (or plot it) and compare lists; do not compare shapes. To decide "which is
-the minimal form", also compare literal counts.
+Two SOP expressions are **equal** when they have the same minterm list; their terms may look
+completely different. An expression can be equal to $f$ without being minimal (extra or larger
+terms), and a function can have several different minimal SOPs.
+
+To decide "which expressions represent $f$", expand each option into minterms (or plot it) and
+compare lists; do not compare shapes. To decide "which is the minimal form", also compare literal
+counts.
 :::
 
 :::derivation{#count-minterms of="the number of minterms of an SOP" depth="standard"}
@@ -991,11 +1068,13 @@ zeros.
 :::
 
 :::definition{#partial-specs term="Functions defined by conditions" depth="standard"}
-A question may define $f$ by statements such as "$f(w, 0, 0, z) = 1$" or "$f(1, x, 1, z) = x + z$". Each
-statement fills a region of the map: the cells that match the fixed values, with the given formula
-evaluated on the free variables. Fill every region (they must agree where they overlap), then see which
-cells **no** statement reaches. Those cells are not determined by the question; if it asks for the
-minimal form, treat them as don't-cares (Lesson 2) and choose their values to make the loops largest.
+A question may define $f$ by statements such as "$f(w, 0, 0, z) = 1$" or
+"$f(1, x, 1, z) = x + z$". Each statement fills a region of the map: the cells that match the
+fixed values, with the given formula evaluated on the free variables.
+
+Fill every region (they must agree where they overlap), then see which cells **no** statement
+reaches. Those cells are not determined by the question; if it asks for the minimal form, treat
+them as don't-cares (Lesson 2) and choose their values to make the loops largest.
 :::
 
 ### Worked examples: functions given by conditions
@@ -1202,9 +1281,11 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions, th
 :::
 
 :::note{#further-depth title="Further depth: why maps stop at about six variables" depth="deep"}
-A map of $n$ variables must make every cell adjacent to $n$ others. On a flat grid a cell has only four
-edge-neighbours, so beyond four variables the map is drawn as several 4-variable maps whose matching
-cells are declared adjacent (Lesson 3). At five variables this is still easy to see, at six it is
-awkward, and beyond that the picture is useless: that is why the tabular method of Lesson 3, which
-does the same merging with lists of bit patterns, takes over.
+A map of $n$ variables must make every cell adjacent to $n$ others. On a flat grid a cell has
+only four edge-neighbours, so beyond four variables the map is drawn as several 4-variable maps
+whose matching cells are declared adjacent (Lesson 3).
+
+At five variables this is still easy to see, at six it is awkward, and beyond that the picture is
+useless: that is why the tabular method of Lesson 3, which does the same merging with lists of
+bit patterns, takes over.
 :::

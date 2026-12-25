@@ -1,0 +1,365 @@
+{
+ "version": 1,
+ "title": "The map of a traffic signal",
+ "width": 640,
+ "height": 300,
+ "narrow": {
+  "width": 360,
+  "height": 344
+ },
+ "intro": "A traffic signal keeps its colour in two bits. A few gates work out the next colour. It starts at red, 00.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Two flip-flops drive a traffic signal. What will it show?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "A signal with two flip-flops",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "s00",
+   "type": "circle",
+   "cx": 170,
+   "cy": 110,
+   "r": 36,
+   "mono": true,
+   "label": "00",
+   "size": 18,
+   "narrow": {
+    "cx": 90,
+    "cy": 100,
+    "r": 32,
+    "size": 16
+   }
+  },
+  {
+   "id": "ns00",
+   "type": "text",
+   "x": 170,
+   "y": 60,
+   "text": "red",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 90,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "s01",
+   "type": "circle",
+   "cx": 330,
+   "cy": 110,
+   "r": 36,
+   "mono": true,
+   "label": "01",
+   "size": 18,
+   "narrow": {
+    "cx": 250,
+    "cy": 100,
+    "r": 32,
+    "size": 16
+   }
+  },
+  {
+   "id": "ns01",
+   "type": "text",
+   "x": 330,
+   "y": 60,
+   "text": "green",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 250,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "s10",
+   "type": "circle",
+   "cx": 250,
+   "cy": 226,
+   "r": 36,
+   "mono": true,
+   "label": "10",
+   "size": 18,
+   "narrow": {
+    "cx": 170,
+    "cy": 216,
+    "r": 32,
+    "size": 16
+   }
+  },
+  {
+   "id": "ns10",
+   "type": "text",
+   "x": 250,
+   "y": 276,
+   "text": "yellow",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 170,
+    "y": 262,
+    "size": 13
+   }
+  },
+  {
+   "id": "s11",
+   "type": "circle",
+   "cx": 60,
+   "cy": 226,
+   "r": 36,
+   "mono": true,
+   "label": "11",
+   "size": 18,
+   "narrow": {
+    "cx": 48,
+    "cy": 216,
+    "r": 32,
+    "size": 16
+   }
+  },
+  {
+   "id": "a00",
+   "type": "arrow",
+   "from": "s00",
+   "to": "s01",
+   "hidden": true
+  },
+  {
+   "id": "a01",
+   "type": "arrow",
+   "from": "s01",
+   "to": "s10",
+   "hidden": true
+  },
+  {
+   "id": "a10",
+   "type": "arrow",
+   "from": "s10",
+   "to": "s00",
+   "hidden": true
+  },
+  {
+   "id": "a11",
+   "type": "arrow",
+   "from": "s11",
+   "to": "s00",
+   "hidden": true
+  },
+  {
+   "id": "tick",
+   "type": "text",
+   "x": 500,
+   "y": 130,
+   "text": "tick 0",
+   "size": 22,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 296,
+    "size": 18
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 500,
+   "y": 166,
+   "text": "Where will it be?",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 324,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Work it out once for each pattern. From 00 the gates give 01 next, so one arrow goes from red to green.",
+   "patches": [
+    {
+     "id": "a00",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s00",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "s01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "00 → 01",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From 01 comes 10, and from 10 comes 00 again. Three patterns make a ring.",
+   "patches": [
+    {
+     "id": "a01",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a10",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s00",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s01",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "red, green, yellow, red, …",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One pattern is left: 11. No arrow leads to it. If a fault ever puts the signal there, the next tick leads back.",
+   "patches": [
+    {
+     "id": "a11",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "11 never comes by itself",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a hard question is easy. After 100 ticks: 99 ticks are 33 full rounds, and 1 more tick goes to green.",
+   "patches": [
+    {
+     "id": "s00",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s01",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tick",
+     "set": {
+      "text": "tick 100"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "100 = 33 × 3 + 1",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is the whole method: find the next pattern for each pattern, draw the arrows, and walk along them.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Table, then map, then answer",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

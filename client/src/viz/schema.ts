@@ -48,6 +48,7 @@ export const VIZ_ICONS = [
   'road', 'parking', 'building', 'warehouse', 'door', 'doorclosed', 'bed', 'kitchen', 'food', 'coffee', 'fridge', 'book',
   'library', 'notebook', 'pen', 'map', 'pin', 'heart', 'factory', 'medal', 'hand', 'baby', 'ghost', 'flag',
   'stamp', 'list',
+  'bulb', 'fan', 'thermometer', 'toggle', 'gauge', 'washer', 'calculator', 'satellite', 'scale', 'rain', 'sun', 'microphone', 'seat', 'vote', 'watch', 'radio', 'palette', 'ruler',
 ] as const
 export type VizIconName = (typeof VIZ_ICONS)[number]
 
