@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Taking values apart and putting them together: by place, by name, a later
@@ -182,4 +183,4 @@ export const packed: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [byPlace, byName, merge, packed]
+export const algorithms: Algorithm[] = [...stories, byPlace, byName, merge, packed]

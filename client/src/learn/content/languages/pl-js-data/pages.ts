@@ -25,6 +25,18 @@ const json: Page = {
         ['Parse', 'Read a text and build the value it describes.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-data-story-cake', caption: 'The cake arrives. Then pack music instead of the candle.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Somebody far away should have the same thing as I have here.'],
+        ['Can I send the thing itself?', 'No. My object lives in the memory of my program. The other program can’t reach in there.'],
+        ['What can travel?', 'A row of characters. Every network and every file can carry a text.'],
+        ['How do they know what the text means?', 'Both sides agree on how to write a list, a name, a number. Then the other side can build it again.'],
+        ['Does everything fit into a text?', 'Only what the agreement has a way to write. A burning candle, or a function, has none.'],
+        ['What is this agreement called?', '**JSON**. `JSON.stringify` writes the text, and `JSON.parse` builds new data from it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-json', caption: 'Then try undefined, and a Set.' },
     { t: 'syntax', id: 'both-ways', title: 'Both ways' },
     {
@@ -60,6 +72,38 @@ const json: Page = {
         { do: 'Take 1. A number is written as it is.', now: { text: '[null,1' } },
         { do: 'Take NaN. JSON has no such number: null again.', now: { text: '[null,1,null]' } },
         { do: 'Print the text.', now: { text: '[null,1,null]' }, out: '[null,1,null]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A thermometer without a reading',
+          ask: 'The field x is `NaN`. What comes back at the other end?',
+          algo: 'pl-js-data-json',
+          input: { x: 'NaN' },
+          answer: '`null`. JSON has no word for NaN, and nobody warns you.',
+        },
+        {
+          title: 'Two people, one flat',
+          ask: 'Om and Ila share one object: `{ om: home, ila: home }`. Is it still one flat after JSON and back?',
+          work: [
+            '`stringify` writes the flat under om, and writes it again under ila.',
+            'The text does not say that both were the same.',
+            '`parse` builds a new object for each.',
+          ],
+          answer: 'No. There are two flats now, with equal contents: `back.om === back.ila` is false.',
+        },
+        {
+          title: 'A Map of votes',
+          ask: '`votes` is a Map with tea → 2. How do you get it to the other end?',
+          work: [
+            '`JSON.stringify(votes)` gives `{}`. The votes are lost.',
+            '`[...votes]` is a list of pairs: `[["tea", 2]]`. A list survives.',
+            'At the other end, `new Map(list)` builds the Map again.',
+          ],
+          answer: 'Send `[...votes]`, and make a `new Map` of what arrives.',
+        },
       ],
     },
     {
@@ -148,6 +192,18 @@ const dates: Page = {
         ['Millisecond', 'A thousandth of a second. One day has 86,400,000.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-data-story-rent', caption: 'Where does the day land? Then try 28.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does “in one month” mean?', 'The same day number, one page further in the calendar. From 5 January that is 5 February.'],
+        ['What if that page has no such day?', 'February 2026 ends with 28. For the 31st, the calendar gives no answer.'],
+        ['What would people do?', 'They agree on something, such as the last day of February. A program can’t agree. It needs a rule.'],
+        ['What is simple enough for a rule?', 'Counting. Days follow each other with no gap, so go on counting past the end of the month.'],
+        ['What should I keep, then, if days are easy to count but months are not?', 'One number that only grows: the time since a fixed start. Year, month and day are worked out from it.'],
+        ['Who does this for me?', 'A **`Date`**. It holds one moment as a number and knows the calendar. A day too many rolls into the next month.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-month', caption: 'Then try 28 and 29.' },
     { t: 'syntax', id: 'make-read', title: 'Make one, read it' },
     {
@@ -181,6 +237,38 @@ const dates: Page = {
         { do: '`Date.UTC(2026, 3, 1)`: year, month, day. Months count from 0: January 0, February 1, March 2, April 3.' },
         { do: 'Make a Date of it, and then a text. In the text, months count from 1.', now: { text: '2026-04-01T00:00:00.000Z' } },
         { do: 'Cut off the first ten characters and print them.', now: { text: '2026-04-01T00:00:00.000Z' }, out: '2026-04-01' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two days later than the last',
+          ask: 'Now start on 30 January 2026. Where does “one month later” end?',
+          algo: 'pl-js-data-month',
+          input: { d: '30' },
+          answer: 'On 2 March: two days more than February has.',
+        },
+        {
+          title: 'Days until the feast',
+          ask: 'Today is 14 March 2026, the feast is on 2 April. How many days are left?',
+          work: [
+            'Subtract the two Dates. That gives milliseconds.',
+            'One day has 86,400,000 of them, so divide by that.',
+            'By hand: 17 days until 31 March, and 2 more.',
+          ],
+          answer: '19 days.',
+        },
+        {
+          title: 'Day number 0',
+          ask: 'What day is `new Date(Date.UTC(2026, 2, 0))`?',
+          work: [
+            'Month 2 is March. Its first day is 1.',
+            'Day 0 is the day before the first.',
+            'So it goes back into February.',
+          ],
+          answer: '28 February 2026. This is a short way to ask how long a month is.',
+        },
       ],
     },
     {
@@ -269,6 +357,18 @@ const patterns: Page = {
         ['Regular expression', 'A pattern for texts, written between two slashes: `/^\\d{4}$/`. Short: regex.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-data-story-pin', caption: 'Four boxes for four digits. Type 12345, then 123.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How does the clerk see it at once?', 'They don’t read the number. They look at its shape: four signs, and each one a digit.'],
+        ['Can I list all good PINs?', 'There are 10,000 of them. For number plates, there are far too many. But the shape fits on one line.'],
+        ['What must I say about the shape?', 'Which kind of sign may stand at each place, and how many of them.'],
+        ['Is that enough?', 'Not quite. In “12345” there are four digits in a row as well. I must also say: nothing before and nothing after.'],
+        ['Do I want to write a loop for each shape?', 'No. The walking is always the same, and only the shape changes. So I write down the shape and leave the walking to JavaScript.'],
+        ['What is such a written shape called?', 'A **regular expression**. For the PIN it is `/^\\d{4}$/`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-walk', caption: 'Then type a text with two numbers.' },
     { t: 'syntax', id: 'signs', title: 'The signs you need most' },
     {
@@ -303,6 +403,38 @@ const patterns: Page = {
         { do: 'The text has five digits.', now: { code: '12345' } },
         { do: '`/\\d{4}/` looks for four digits anywhere. It finds 1234 and is content.', now: { code: '12345' }, out: 'true' },
         { do: '`/^\\d{4}$/` wants the start, four digits, and then the end. There is a 5 instead.', now: { code: '12345' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A time of day',
+          ask: 'Which of these fit `/^\\d{1,2}:\\d\\d$/`: 9:05, 21:30, 9:5 and 99:99?',
+          work: [
+            '9:05: one digit, a colon, two digits. It fits.',
+            '21:30: two digits, a colon, two digits. It fits.',
+            '9:5: only one digit after the colon. It doesn’t fit.',
+            '99:99 has the right shape, so it fits. No clock shows it, though.',
+          ],
+          answer: 'The first two and 99:99. A pattern checks the shape, not the sense.',
+        },
+        {
+          title: 'Two numbers in one text',
+          ask: 'The text is `no 7 or 8`. What does `match(/\\d+/)` find?',
+          algo: 'pl-js-data-walk',
+          input: { s: 'no 7 or 8' },
+          answer: 'The 7, at place 3. Without `g`, it stops at the first piece.',
+        },
+        {
+          title: 'An empty field',
+          ask: 'Nobody typed anything. What do `/^\\d*$/` and `/^\\d+$/` say to an empty text?',
+          work: [
+            '`*` means none or more. No digit is enough, so it fits.',
+            '`+` means one or more. There is none, so it doesn’t fit.',
+          ],
+          answer: 'true and false. Ask yourself whether “nothing” should pass.',
+        },
       ],
     },
     {
@@ -390,6 +522,18 @@ const groups: Page = {
         ['Flag', 'A letter after the last slash. `g` means: all of them, not only the first.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-data-story-ticket', caption: 'The dash divides the parts, not the position. Type 5-12.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'One text, 14-03. In it are two things that I need separately: the day and the month.'],
+        ['Can I cut after two signs?', 'For 14-03, yes. For 5-12 the cut lands behind the dash, and both parts are wrong.'],
+        ['What tells me where the day ends?', 'Not the position, but the shape: digits, then a dash, then digits.'],
+        ['I have a pattern for the shape. What is missing?', 'It finds the whole ticket. I also want to know which piece of it was the day.'],
+        ['How could I mark that in the pattern?', 'Put something around the part that stands for the day, and around the one for the month.'],
+        ['How is it written?', 'With round brackets: `/(\\d+)-(\\d+)/`. Each pair is a **group**, and JavaScript keeps what fits inside.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-data-groups', caption: 'Then leave a digit out, and count again.' },
     { t: 'syntax', id: 'pieces', title: 'All pieces, and their parts' },
     {
@@ -424,6 +568,38 @@ const groups: Page = {
         { do: 'A new pattern begins at place 0.', now: { 're.lastIndex': '0' } },
         { do: 'Look in “cat” from place 0. The a stands at place 1. Remember 2.', now: { 're.lastIndex': '2' }, out: 'true' },
         { do: 'Look again, now from place 2. Only the t is left. Begin from 0 next time.', now: { 're.lastIndex': '0' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Goals at home',
+          ask: 'The results are `3:1 0:2 5:4`. The home team stands in front. How many goals did home teams score?',
+          work: [
+            'One result has the shape `/(\\d+):(\\d+)/`, and `g` finds all three.',
+            'The first groups are 3, 0 and 5.',
+            'They are texts, so make numbers of them before you add.',
+          ],
+          answer: '8 goals.',
+        },
+        {
+          title: 'A stray sign',
+          ask: 'The text is `k=9 = z=8`. How many pieces does the loop find?',
+          algo: 'pl-js-data-groups',
+          input: { s: 'k=9 = z=8' },
+          answer: 'Two. The `=` in the middle has no letter before it, so it fits nowhere.',
+        },
+        {
+          title: 'First name first',
+          ask: 'What does `text.replace(/(\\w+), (\\w+)/, "$2 $1")` make of “Rao, Asha” and of “Rao Asha”?',
+          work: [
+            'In “Rao, Asha” the groups are Rao and Asha.',
+            '`$2 $1` writes the second one first.',
+            '“Rao Asha” has no comma, so nothing fits.',
+          ],
+          answer: '“Asha Rao”, and “Rao Asha” unchanged. A text that doesn’t fit comes back as it was.',
+        },
       ],
     },
     {

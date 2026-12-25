@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Prototypes: a lookup that climbs from object to object, a write that does
@@ -168,4 +169,4 @@ export const builtin: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [chain, write, make, builtin]
+export const algorithms: Algorithm[] = [...stories, chain, write, make, builtin]

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * The event loop: one thread, a queue for timers and one for promises, what a
@@ -195,4 +196,4 @@ export const side: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [later, queues, busy, side]
+export const algorithms: Algorithm[] = [...stories, later, queues, busy, side]

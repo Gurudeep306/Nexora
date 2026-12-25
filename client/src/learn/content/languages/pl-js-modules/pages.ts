@@ -25,6 +25,18 @@ const live: Page = {
         ['Default export', 'The one main thing of a file.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-mod-story-board', caption: 'After each goal, look at the slip and at the window.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does each room keep things to itself?', 'So that others can’t move them by mistake. You can tidy up without asking the whole house.'],
+        ['But some of it is for others, isn’t it?', 'Yes, so you say which. You put it where it can be seen, and only that.'],
+        ['How do the others get it?', 'They could write it down. Then they have what was true at that moment.'],
+        ['What is better if it changes?', 'A window. Whoever looks through it sees the number that hangs there now.'],
+        ['May I change the board through the window?', 'No, you only look. Only the people in that room write on it. So you always know who changed it.'],
+        ['What are the words in JavaScript?', 'A file is a **module**. **`export`** puts something at the window, **`import`** looks through it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-live', caption: 'Any numbers: n and the copy part ways.' },
     { t: 'syntax', id: 'forms', title: 'All the forms' },
     {
@@ -60,6 +72,38 @@ const live: Page = {
         { do: '`const { n } = count` makes a new variable with the value of now.', now: { 'count.n': '0', n: '0' } },
         { do: '`add` raises the field in the object. The variable knows nothing of it.', now: { 'count.n': '1', n: '0' } },
         { do: 'Print both. An import would have shown 1.', now: { 'count.n': '1', n: '0' }, out: '0 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'From 10 on',
+          ask: 'n begins at 10, and 7 is added. What do n and the copy show?',
+          algo: 'pl-js-mod-live',
+          input: { s: '10', k: '7' },
+          answer: 'n shows 17, the copy still 10. The import looks through the window, the copy is a slip.',
+        },
+        {
+          title: 'Two files count together',
+          ask: '`count.mjs` exports `n` and `add()`. Files a and b both import it, and each calls `add()` once. What does b see in `n`?',
+          work: [
+            '`count.mjs` runs only once, so there is one `n`.',
+            'a calls `add()`: 1. b calls `add()`: 2.',
+            'Both look through a window at the same number.',
+          ],
+          answer: '2. They share one module, not one each.',
+        },
+        {
+          title: 'A name that is not there',
+          ask: '`import { totl } from "./shop.mjs"`. The file exports `total`. When do you notice?',
+          work: [
+            'Before anything runs, all imports are checked.',
+            '`totl` is not at the window.',
+            'So not one line of your program is run.',
+          ],
+          answer: 'At once: a SyntaxError that names `totl`. With an object, you would only get `undefined`, much later.',
+        },
       ],
     },
     {
@@ -145,6 +189,18 @@ const walk: Page = {
         ['node_modules', 'The folder where installed packages lie.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-mod-story-pot', caption: 'Floor by floor. Now nobody has a pot.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do you find a pot if nobody tells you where it is?', 'You begin close by, because that is where it should be. Only then do you go further.'],
+        ['Why upwards, floor by floor?', 'What is on an upper floor belongs to all below it. One big pot at grandma’s serves the whole house.'],
+        ['Two floors have one. Which do you take?', 'The nearest. You don’t even learn of the other one, because you stop searching.'],
+        ['When do you give up?', 'On the top floor. There is nothing above, so you say clearly: there is none.'],
+        ['And if you know exactly where it is?', 'Then you don’t search. “In the cupboard under my sink” leads straight there.'],
+        ['How does this look in an address?', '`./pot.mjs` leads straight there. A plain name is searched for, upwards, in each **`node_modules`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-walk', caption: 'Now install it nowhere.' },
     { t: 'syntax', id: 'kinds', title: 'What stands after from' },
     {
@@ -180,6 +236,38 @@ const walk: Page = {
         { do: '`..` goes one folder up.', now: { full: '/shop' } },
         { do: 'Then into data, to the file.', now: { full: '/shop/data/a.json' } },
         { do: 'Print the path.', now: { full: '/shop/data/a.json' }, out: '/shop/data/a.json' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One floor up',
+          ask: 'tea is installed in /shop/src. How many folders does Node look into?',
+          algo: 'pl-js-mod-walk',
+          input: { at: '/shop/src' },
+          answer: 'Two. It is not in the first, but in the second. /shop is not looked at any more.',
+        },
+        {
+          title: 'Two versions of the same package',
+          ask: '`/shop/node_modules` holds tea 2. `/shop/old/node_modules` holds tea 1. Which one does `/shop/old/menu.mjs` get?',
+          work: [
+            'The search starts in the folder of the file: `/shop/old`.',
+            'There is a `node_modules` with tea in it: version 1.',
+            'It stops there and never sees version 2.',
+          ],
+          answer: 'tea 1. A file in `/shop` gets tea 2.',
+        },
+        {
+          title: 'From which folder?',
+          ask: '`/shop/src/main.mjs` says `import "../lib/a.mjs"`. You start it from `/home`. Which file is loaded?',
+          work: [
+            'The path starts at the file with the import: `/shop/src`.',
+            '`..` leads to `/shop`, then into `lib`.',
+            'Where you started the program does not matter.',
+          ],
+          answer: '`/shop/lib/a.mjs`',
+        },
       ],
     },
     {
@@ -269,6 +357,18 @@ const which: Page = {
         ['ES modules', 'The one of the language: `import` and `export`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-mod-story-plug', caption: 'Each lamp has a tag. Which ones need an adapter?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why are there two plugs at all?', 'When the first lamps were sold, there was no common plug yet. So the makers thought up their own.'],
+        ['Why not throw away the old ones?', 'There are far too many of them, and they work well. Nobody wants to buy all new.'],
+        ['What must I know about a lamp, then?', 'Only which plug it has. The rest, the light, is the same.'],
+        ['How do I see it, if both look alike?', 'There is a tag on it. If there is none, ask in the house: which kind is usual here?'],
+        ['Can an old one be used in a new house?', 'Yes, with an adapter. The other way round it is more trouble. So for new things, take the new plug.'],
+        ['Which are the two in JavaScript?', '**CommonJS** with `require` is the older one. **ES modules** with `import` belong to the language.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-which', caption: 'Then cart.mjs with "commonjs". Who wins?' },
     { t: 'syntax', id: 'require', title: 'The older system' },
     {
@@ -304,6 +404,38 @@ const which: Page = {
         { do: 'The first `require` loads the module and keeps its exports.', now: { kept: 'node:path', a: 'object 1' } },
         { do: 'The second one finds it there and hands out the same object.', now: { kept: 'node:path', a: 'object 1', b: 'object 1' } },
         { do: 'Compare the two.', now: { a: 'object 1', b: 'object 1' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The ending against the setting',
+          ask: 'The file is called cart.cjs, and package.json says `"module"`. Who wins?',
+          algo: 'pl-js-mod-which',
+          input: { name: 'cart.cjs', type: 'module' },
+          answer: 'The ending: `.cjs` is always `require`. `"type"` only counts for `.js`.',
+        },
+        {
+          title: 'Nothing is said',
+          ask: 'A folder has `shop.js`, and its `package.json` has no `"type"`. In `shop.js` stands `require("node:fs")`. Does it work?',
+          work: [
+            'The ending `.js` leaves it open.',
+            '`"type"` is missing. Then the older system is meant.',
+            '`require` belongs to the older system.',
+          ],
+          answer: 'Yes. If you want `import`, add `"type": "module"`.',
+        },
+        {
+          title: 'An error to read',
+          ask: '“ReferenceError: require is not defined.” What do you look at first?',
+          work: [
+            '`require` is missing, so the file counts as an ES module.',
+            'Why? Its name ends in `.mjs`, or `"type"` says `"module"`.',
+            'Either write `import`, or call the file `.cjs`.',
+          ],
+          answer: 'At the ending of the file, and then at `"type"`.',
+        },
       ],
     },
     {
@@ -394,6 +526,18 @@ const order: Page = {
         ['Dynamic import', '`import()` with brackets: it loads while the program runs, and gives a promise.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-mod-story-house', caption: 'You ask for the roof. What is built first?' },
+    {
+      t: 'reason',
+      steps: [
+        ['You want a roof. Why not begin with it?', 'It would fall down. It rests on the walls, so the walls must stand.'],
+        ['And the walls?', 'They need the floor. So you ask down and down, until something needs nothing else.'],
+        ['What is built first, then?', 'The thing you asked for last. You go down with the question, and come up with the work.'],
+        ['The garage needs the same floor. Is it built a second time?', 'No, it is there. You only look and see that it is done.'],
+        ['And the garden house?', 'Nobody needs it on the first day. If you build it now, everybody moves in later. So it waits until somebody asks.'],
+        ['How does a program say these two things?', 'An **`import`** at the top says “I rest on this”. **`import()`** with brackets says “fetch it when I ask”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-mod-order', caption: 'Then let a need b. Two things change.' },
     { t: 'syntax', id: 'dynamic', title: 'Load it when you need it' },
     {
@@ -427,6 +571,39 @@ const order: Page = {
         { do: '`import()` starts loading and gives a promise.', now: { promise: 'pending' } },
         { do: 'The program does not wait.', now: { promise: 'pending' }, out: 'go on' },
         { do: 'The module is there, and the promise calls its function.', now: { promise: 'fulfilled' }, out: 'ready' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'When a needs b',
+          ask: 'Now file a needs b. Which file runs first?',
+          algo: 'pl-js-mod-order',
+          input: { x: 'b' },
+          answer: 'b, and only then a. Whoever is needed comes before the one that needs it.',
+        },
+        {
+          title: 'Two that need the same one',
+          ask: '`main` imports a and b, and both import c. c prints “c”, a prints “a”, and so on. What is printed?',
+          work: [
+            'main needs a first. a needs c. c needs nothing: it runs.',
+            'Then a runs.',
+            'b needs c as well, but that has run. So b runs.',
+            'Last comes main.',
+          ],
+          answer: '`c a b main`. There is only one c.',
+        },
+        {
+          title: 'A chart that hardly anybody opens',
+          ask: 'A chart loads in 2 seconds, the rest in half a second. One visitor in ten opens the chart. What do you do?',
+          work: [
+            'With a normal import, all ten wait 2.5 seconds.',
+            'With `await import("./chart.mjs")` in the click, the page is there after half a second.',
+            'Only the one who clicks waits for the chart.',
+          ],
+          answer: 'Load it at the click. Nine out of ten never wait for it.',
+        },
       ],
     },
     {
