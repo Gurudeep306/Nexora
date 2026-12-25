@@ -403,6 +403,11 @@ from a range, since test files run in parallel and a clash fails the run.
   GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
   marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
   `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
+  The subjects under Courses are every subject with written lessons, in `courses.gen.ts`, written by `npm run courses:tree`: never typed by hand.
+- **The lesson sidebar shows the whole course** (`components/reader/ink/LessonRail.tsx`; 2026-12-26): chapters, their lessons
+  numbered as on the course page, and in DSA, languages and AI the open topic unfolded into its pages (`learn/ui/courseRail.ts`).
+  The chapter you are in is always open. A topic's read pages are counted with `pagesRead` against `learn/content/pages.gen.ts`;
+  after adding, renaming or removing a page run `node scripts/learn/build-pages.mjs` (`tests/course-rail.test.js`).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New

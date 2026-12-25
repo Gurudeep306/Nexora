@@ -12,10 +12,13 @@ const load = () => import(pathToFileURL(path.join(dir, 'topicProgress.ts')).href
 
 test('pages read count only the topic\'s own page keys', async () => {
   const { pagesRead } = await load()
-  const keys = ['page:pl-loops/0', 'page:pl-loops/2', 'page:pl-loops-extra/0', 'pl-loops', 'page:pl-if/0']
+  const keys = ['page:pl-loops/while', 'page:pl-loops/for', 'page:pl-loops-extra/while', 'pl-loops', 'page:pl-if/switch', 'page:not-listed/any']
   assert.equal(pagesRead(keys, 'pl-loops'), 2)
   assert.equal(pagesRead(keys, 'pl-if'), 1)
   assert.equal(pagesRead([], 'pl-if'), 0)
+  // A page the lesson no longer has never counts; a topic without a list counts what it finds.
+  assert.equal(pagesRead([...keys, 'page:pl-loops/a-page-that-was-removed'], 'pl-loops'), 2)
+  assert.equal(pagesRead(keys, 'not-listed'), 1)
 })
 
 test('topic state: none, part, done; unwritten topics are none', async () => {

@@ -2,6 +2,7 @@
  * Home ("Today"): the facts the page is built from, worked out from real data
  * only. Every sentence on the page comes from one of these.
  */
+import { pagesRead } from '../../pages/learn-ink/topicProgress.ts'
 import { indiaToday } from '@/gate/examSchedule'
 import type { StatsResponse } from '@/components/hub/types'
 import type { WebCluster, WebNode } from '@/components/nexus/types'
@@ -79,7 +80,7 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
   if (dsa) {
     const t = DSA_TOPICS.find((x) => x.id === dsa.topic)
     const of = t?.pages ?? 0
-    const read = Object.keys(items).filter((k) => k.startsWith(`page:${dsa!.topic}/`) && isDone(items[k])).length
+    const read = pagesRead(Object.keys(items).filter((k) => isDone(items[k])), dsa.topic)
     if (t && of > 0 && read < of) {
       dsaPick = { subject: 'Data Structures & Algorithms', subjectId: 'dsa', stream: 'core-cs', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of }, days: dsa.at ? (now - dsa.at) / DAY : Infinity }
     } else if (t) {
@@ -120,9 +121,10 @@ export function alsoInProgress(items: Record<string, ItemState>, clusters: WebCl
   for (const t of DSA_TOPICS) {
     if (!t.load || !t.pages) continue
     const keys = Object.keys(items).filter((k) => k.startsWith(`page:${t.id}/`) && isDone(items[k]))
-    if (!keys.length || keys.length >= t.pages) continue
+    const read = pagesRead(keys, t.id)
+    if (!read || read >= t.pages) continue
     const at = Math.max(...keys.map((k) => Date.parse(items[k].doneAt ?? items[k].updatedAt ?? '') || 0))
-    out.push({ subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read: keys.length, of: t.pages }, days: at ? (now - at) / DAY : Infinity })
+    out.push({ subject: 'Data Structures & Algorithms', title: t.title, to: `/courses/dsa/${t.id}`, figure: 'search', page: { read, of: t.pages }, days: at ? (now - at) / DAY : Infinity })
   }
   for (const c of clusters ?? []) {
     if (c.engine === 'dsa' || progressOf(c) === 0) continue
