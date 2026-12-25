@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Templates: the compiler writes a function per type, a class whose size is
@@ -173,4 +174,4 @@ export const power: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [make, last, check, power]
+export const algorithms: Algorithm[] = [...stories, make, last, check, power]

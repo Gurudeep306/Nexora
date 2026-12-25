@@ -91,7 +91,7 @@ const house = story({
   play: (t, v) => {
     const n = whole(v.things, 1, 5, 'a number of things')
     const all = ['bed', 'cup', 'pan', 'rug', 'fan'].slice(0, n)
-    const H = t.array('house', all, { label: 'Om’s house', capacity: n, index: false })
+    t.array('house', all, { label: 'Om’s house', capacity: n, index: false })
     t.step('before', `Om’s house has ${n} thing${n === 1 ? '' : 's'} in it. Om is leaving, and Zoe would like exactly such a house.`)
     const Z = t.array('second', [], { label: 'a second house for Zoe', capacity: n, index: false })
     all.forEach((x, i) => {

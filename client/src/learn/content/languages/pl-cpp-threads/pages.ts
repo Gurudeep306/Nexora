@@ -25,6 +25,18 @@ const start: Page = {
         ['Join', 'To wait until a thread has finished.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-thr-story-cooks', caption: 'Make the curry as quick as the rice. Who waits then?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Dinner takes 50 minutes. What could make it quicker?', 'Not cooking faster. But the rice and the curry don’t need each other, so both can cook at once.'],
+        ['What do I need for that?', 'A second cook. One cook can only stir one pot at a time.'],
+        ['When is dinner ready then?', 'When the slower dish is ready. The quicker cook has to wait.'],
+        ['What if I serve as soon as my own dish is done?', 'Then there may be rice without curry. I have to wait before I use the result.'],
+        ['What is the second cook in a program?', 'A **thread**: a second line of work with a function of its own to run.'],
+        ['And the waiting?', '**`join`**. After it I know that the other one is finished, and I can use what it made.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-start', caption: 'Give main more work than t. Who waits then?' },
     { t: 'syntax', id: 'thread', title: 'Start one, wait for it' },
     {
@@ -61,6 +73,30 @@ const start: Page = {
         { do: 'main comes to `t.join()`, and stands there until t is done.' },
         { do: 't wakes up, prints A and ends.' },
         { do: 'join lets main go on. It prints C.', out: 'B A C' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long?',
+          ask: 'Three jobs take 4, 7 and 5 seconds. Three threads run them on three free cores. About how long do you wait?',
+          work: ['All three start together.', 'The slowest one decides, not the sum of 16.', 'Starting the threads costs a very little more.'],
+          answer: '7 seconds.',
+        },
+        {
+          title: 'Joined too early',
+          ask: '`std::thread a(f); a.join(); std::thread b(g); b.join();` f and g take 3 seconds each. How long does it take?',
+          work: ['join waits until f is finished.', 'Only then is b started.', 'Start both, and join them after that.'],
+          answer: '6 seconds: nothing was won.',
+        },
+        {
+          title: 'Only main works on',
+          ask: 'main has more to do than t. Does main still have to wait at join?',
+          algo: 'pl-cpp-thr-start',
+          input: { a: '1', b: '4' },
+          answer: 'No. t is finished long before, so main goes straight on.',
+        },
       ],
     },
     {
@@ -147,6 +183,18 @@ const race: Page = {
         ['Data race', 'Two threads use the same variable at the same time, and at least one of them writes.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-thr-story-board', caption: 'Nobody makes a mistake, and still the number is wrong.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Om and Zoe both did everything right. So why is the board wrong?', 'Zoe wrote a number that was true a moment ago, but not any more.'],
+        ['Where exactly can that happen?', 'Between reading and writing. In that gap, somebody else can write.'],
+        ['Isn’t `n++` one single step?', 'It looks like one. The machine reads n, adds 1, and writes it back: three steps with two gaps.'],
+        ['Why do my tests find nothing?', 'The gaps are tiny. Mostly nobody comes in between. With a million clicks, somebody does.'],
+        ['What are the three things it takes?', 'The same variable, at the same time, and at least one who writes.'],
+        ['What is it called, and what is the simplest way out?', 'A **data race**. The simplest way out: share nothing, let each count alone, and add up after `join`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-race', caption: 'Try AAABBB, then find another order that loses a click.' },
     { t: 'syntax', id: 'shared', title: 'What is shared, and what is not' },
     {
@@ -184,6 +232,30 @@ const race: Page = {
         { do: 'a wakes up and writes 0 + 1.', now: { n: '1' } },
         { do: 'b wakes up and also writes 0 + 1.', now: { n: '1' } },
         { do: 'Two clicks, but the count says one.', out: '1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is it a race?',
+          ask: 'Two threads read the same vector. Each writes its sum into a variable of its own. Is that a race?',
+          work: ['The vector is shared, but nobody writes to it.', 'The two sums are written, but each by one thread only.', 'One of the three things is missing each time.'],
+          answer: 'No.',
+        },
+        {
+          title: 'The smallest number',
+          ask: 'Two threads each do `n++` twice, starting from 0. Four clicks. Can n be 3 at the end?',
+          work: ['If nobody comes in between, n is 4.', 'If both read the same number once, one click is lost.', 'It can even be 2.'],
+          answer: 'Yes. One lost click is enough.',
+        },
+        {
+          title: 'One after the other',
+          ask: 'A does all three steps, then B. What is n?',
+          algo: 'pl-cpp-thr-race',
+          input: { s: 'AAABBB' },
+          answer: '2. This order goes well, and that is why tests often find nothing.',
+        },
       ],
     },
     {
@@ -270,6 +342,18 @@ const mutex: Page = {
         ['Critical section', 'The lines that only one thread may run at a time.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-thr-story-key', caption: 'Who is waiting, and what are they waiting for?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I can’t always avoid sharing. What do I need then?', 'That nobody comes between reading and writing. One at a time.'],
+        ['How does the café do it?', 'With one key. Not with a list, not by shouting: whoever has the key goes in.'],
+        ['Why does that work?', 'There is only one key, and it can only be in one hand.'],
+        ['What must everybody do?', 'Take the key **before** going in, and hang it back afterwards. Really everybody.'],
+        ['What if someone runs off with the key?', 'Then all the others wait for ever. So giving it back must not depend on my memory.'],
+        ['What are the key and the safe hand in C++?', 'The key is a **mutex**. `std::lock_guard` takes it, and gives it back at the brace, even on an exception.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-lock', caption: 'Try to make them lose a click now.' },
     { t: 'syntax', id: 'lock', title: 'A lock with a brace' },
     {
@@ -306,6 +390,30 @@ const mutex: Page = {
         { do: 'The brace: lock_guard is destroyed, and gives it back.' },
         { do: '`try_lock` asks without waiting. It gets the mutex, so the answer is yes.' },
         { do: 'That is printed, and the mutex is unlocked by hand.', out: 'free' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is this safe?',
+          ask: '`if (seats > 0) { std::lock_guard lock(m); seats--; }` There is one seat, and two buyers. What can go wrong?',
+          work: ['Both look before they take the key, and both see 1.', 'Then they go in, one after the other, and each takes a seat.', 'Take the lock first, then ask, then change.'],
+          answer: 'Both get it, and seats is -1.',
+        },
+        {
+          title: 'Too long',
+          ask: 'A thread locks, reads a large file for two seconds, and adds one number to the sum. What would you change?',
+          work: ['The file is not shared. It needs no lock.', 'While one thread reads, all the others wait.', 'The lock belongs around the one line with the sum.'],
+          answer: 'Read the file first, and lock only for the sum.',
+        },
+        {
+          title: 'B comes first',
+          ask: 'B begins this time, and A wants to come in too. Does the result change?',
+          algo: 'pl-cpp-thr-lock',
+          input: { s: 'BABA' },
+          answer: 'No. The order changes, the 2 doesn’t.',
+        },
       ],
     },
     {
@@ -394,6 +502,18 @@ const deadlock: Page = {
         ['Atomic', 'In one step that can’t be cut in two. `std::atomic<int>` has such a `++`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-thr-story-table', caption: 'Three people. Follow who waits for whom.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Each of them did something sensible. Why does nobody write?', 'Each holds what another one needs, and waits. The waiting goes round in a ring.'],
+        ['How could the ring be broken?', 'If one of them put something down. But nobody knows that they should.'],
+        ['Can we arrange it so that no ring appears?', 'Yes: everyone takes the lower number first. Then somebody waits with empty hands.'],
+        ['Why is that enough?', 'Whoever holds the highest number needs nothing higher. They can finish, and so free the next one.'],
+        ['What does that mean for two mutexes?', 'All threads take them in the same order. Or I let `std::scoped_lock lock(a, b);` take both.'],
+        ['What is it called when I forget?', 'A **deadlock**. And if it is only one number, I need no key at all: **`std::atomic`** does its `++` in one step.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-thr-dead', caption: 'Write `pen, then ink`. The same two threads, and no trouble.' },
     { t: 'syntax', id: 'atomic', title: 'All locks at once, or no lock' },
     {
@@ -429,6 +549,30 @@ const deadlock: Page = {
         { do: 'When two of them add at the same moment, one is done first and the other after it.' },
         { do: 'So no click gets lost. All four are joined.' },
         { do: '4 × 10,000.', now: { n: '40000' }, out: '40000' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two accounts',
+          ask: 'One thread sends money from X to Y, another from Y to X. Each locks its first account, then the second. What can happen?',
+          work: ['The first one holds X and wants Y.', 'The second one holds Y and wants X.', '`std::scoped_lock lock(x.m, y.m);` takes both at once.'],
+          answer: 'A deadlock.',
+        },
+        {
+          title: 'Is atomic enough?',
+          ask: '`sum` and `count` are both atomic. One thread adds 5 to sum, then 1 to count. Another prints `sum / count`. Always right?',
+          work: ['Each of the two changes is safe on its own.', 'The other thread can read between them: a new sum, an old count.', 'They belong together, so take one mutex for both.'],
+          answer: 'No.',
+        },
+        {
+          title: 'The same order',
+          ask: 'B takes the pen first, too. Does B have to wait?',
+          algo: 'pl-cpp-thr-dead',
+          input: { s: 'pen, then ink' },
+          answer: 'Yes, but only until A has written. Then B gets both.',
+        },
       ],
     },
     {

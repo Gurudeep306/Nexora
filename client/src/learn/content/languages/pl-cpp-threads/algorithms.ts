@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Threads: two at the same time, a click that gets lost, a lock that lets in
@@ -230,4 +231,4 @@ export const dead: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [start, race, lock, dead]
+export const algorithms: Algorithm[] = [...stories, start, race, lock, dead]
