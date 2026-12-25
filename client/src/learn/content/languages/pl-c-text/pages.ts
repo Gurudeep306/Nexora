@@ -464,7 +464,7 @@ const compare: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Asking `strcmp(a, b) == 1` for “comes later”.', 'It works here and fails elsewhere: any number above 0 may come.', '`strcmp(a, b) > 0`'],
+        ['Asking `strcmp(a, b) == 1` for “comes later”.', 'It may give any number above 0: for pear and apple, gcc gives 15.', '`strcmp(a, b) > 0`'],
         ['Comparing a line from `fgets` with a word.', 'Never equal, although they look the same.', 'Cut off the newline first.'],
       ],
       points: [
