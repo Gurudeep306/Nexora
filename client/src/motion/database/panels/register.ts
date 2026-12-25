@@ -5,9 +5,10 @@ import { layout as er, erProblems } from './er.ts'
 import { layout as fds, fdsProblems } from './fds.ts'
 import { layout as graph, graphProblems } from './graph.ts'
 import { keysProblems, layout as keys } from './keys.ts'
+import { latticeProblems, layout as lattice } from './lattice.ts'
 import { layout as pages, pagesProblems } from './pages.ts'
 import { layout as plan, planProblems } from './plan.ts'
 import { layout as relations, relationsProblems } from './relations.ts'
 import { layout as schedule, scheduleProblems } from './schedule.ts'
 
-addPanels({ er, fds, graph, keys, pages, plan, relations, schedule }, { er: erProblems, fds: fdsProblems, graph: graphProblems, keys: keysProblems, pages: pagesProblems, plan: planProblems, relations: relationsProblems, schedule: scheduleProblems })
+addPanels({ er, fds, graph, keys, lattice, pages, plan, relations, schedule }, { er: erProblems, fds: fdsProblems, graph: graphProblems, keys: keysProblems, lattice: latticeProblems, pages: pagesProblems, plan: planProblems, relations: relationsProblems, schedule: scheduleProblems })

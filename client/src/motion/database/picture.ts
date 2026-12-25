@@ -170,6 +170,23 @@ export interface SchedulePanel extends Base {
   arrows?: { a: string; b: string; tone?: Tone }[]
 }
 
+/* ----------------------------------------------- ways through a grid */
+
+/** Two programs as the sides of a grid; a way from the first corner to the last is one way to mix them. */
+export interface LatticePanel extends Base {
+  kind: 'lattice'
+  /** The steps of one program along the top, and of the other one down the side. */
+  across: string[]
+  down: string[]
+  /** Fields that no way may cut off on the wrong side: step i of `across` conflicts with step j of `down`. */
+  walls?: { i: number; j: number; tone?: Tone }[]
+  /** What stands on a corner after i steps across and j steps down: the number of ways there. */
+  corners?: { i: number; j: number; text: string; tone?: Tone }[]
+  /** One way, as its corners. */
+  path?: [i: number, j: number][]
+  pathTone?: Tone
+}
+
 /* ------------------------------------------------- pages and frames */
 
 export interface Page {
@@ -207,7 +224,7 @@ export interface FdsPanel extends Base {
   groups?: { id: string; name: string; attrs: string[]; tone?: Tone }[]
 }
 
-export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | PagesPanel | FdsPanel
+export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | LatticePanel | PagesPanel | FdsPanel
 export type AnyPanel = DbPanel | Panel
 
 /**
