@@ -112,7 +112,7 @@ const knockout = story({
   id: 'cx-knockout',
   title: 'A knockout tournament and a league',
   blurb: 'In a knockout half of the players leave after each round. In a league everybody meets everybody.',
-  inputs: [num('n', 'Players: 2, 4, 8 or 16', 16, 2, 16)],
+  inputs: [num('n', 'Players: 2, 4, 8 or 16', 8, 2, 16)],
   random: () => ({ n: String(2 ** rint(2, 4)) }),
   legend: { window: 'still in', dim: 'out' },
   plain: [

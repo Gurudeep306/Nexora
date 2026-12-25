@@ -1,7 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
-import { num, story, whole } from '../story'
+import { num, story, sup, whole } from '../story'
 
 /* Bit manipulation — animations of where the idea is used. */
 
@@ -371,7 +371,7 @@ const pizza = story({
       t.step('next', `${m} is ${b.join('')}: ${on.length ? on.join(' and ') : 'plain'}.`, { pizzas: m + 1 })
     }
     G.clear()
-    t.step('done', `${M} pizzas = 2^${N}. None is missing and none comes twice, because no two numbers have the same digits. One more topping doubles the menu.`, { pizzas: M })
+    t.step('done', `${M} pizzas = 2${sup(N)}. None is missing and none comes twice, because no two numbers have the same digits. One more topping doubles the menu.`, { pizzas: M })
   },
 })
 
