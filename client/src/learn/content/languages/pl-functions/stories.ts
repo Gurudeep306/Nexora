@@ -16,8 +16,8 @@ const tiles = story({
   title: 'One card on the wall',
   blurb: 'The way to work it out is written down once. Every customer only brings a number.',
   legend: { active: 'the customer now', write: 'tiles just laid', done: 'finished' },
-  inputs: [num('a', 'First room, metres a side', 3, 1, 5), num('b', 'Second room, metres a side', 4, 1, 5)],
-  random: () => ({ a: String(rint(1, 5)), b: String(rint(1, 5)) }),
+  inputs: [num('a', 'First room, metres a side', 3, 1, 4), num('b', 'Second room, metres a side', 4, 1, 4)],
+  random: () => ({ a: String(rint(1, 4)), b: String(rint(1, 4)) }),
   plain: [
     ['card', 'write the work on a card, once'],
     ['ask', 'a customer says one number'],
@@ -26,15 +26,15 @@ const tiles = story({
     ['done', 'the card stays for the next one'],
   ],
   play: (t, v) => {
-    const sides = [whole(v.a, 1, 5, 'a side'), whole(v.b, 1, 5, 'a side')]
-    const C = t.grid('customers', sides.map((s) => [s, '']), { label: 'customers', rowLabels: ['first', 'second'], colLabels: ['metres a side', 'tiles'] })
+    const sides = [whole(v.a, 1, 4, 'a side'), whole(v.b, 1, 4, 'a side')]
+    const C = t.grid('customers', sides.map((s) => [s, '']), { label: 'customers', rowLabels: ['first', 'second'], colLabels: ['side', 'tiles'], dense: true })
     t.step('card', 'On the card: “As many rows as the side is long, and as many tiles in each row.” Nothing has been worked out yet.')
     sides.forEach((s, i) => {
       C.clear()
       C.role(i, 0, 'active')
       if (i) C.role(0, 1, 'done')
       t.step('ask', `The ${i ? 'second' : 'first'} customer says: ${metres(s)} a side. That is all we need to know.`)
-      const F = t.grid('floor', Array.from({ length: s }, () => Array.from({ length: s }, () => '▪')), { label: 'the floor' })
+      const F = t.grid('floor', Array.from({ length: s }, () => Array.from({ length: s }, () => '▪')), { dense: true })
       t.step('work', `${many(s, 'row')} with ${many(s, 'tile')} in each. That makes ${s * s}.`)
       C.clear()
       C.set(i, 1, s * s)
