@@ -133,29 +133,28 @@ const hunt = story({
   ],
   play: (t, v) => {
     const after = whole(v.after, 1, 3, 'a note')
-    const places = [4, 9, 7]
-    const L = t.list('notes', places, { label: 'house numbers', showHead: false })
-    const ids = [...L.order]
-    t.step('start', 'Three hidden notes. Each names the next house.')
+    const house = [4, 9, 7]
+    const G = t.grid('notes', [[...house, ''], [9, 7, 'end', '']], { label: 'the notes', rowLabels: ['house', 'next'] })
+    t.step('start', 'Three hidden notes, at house 4, 9 and 7. Each one names the next house.')
     for (let i = 0; i < after; i++) {
-      L.clear()
-      for (let k = 0; k < i; k++) L.role(ids[k], 'done')
-      L.role(ids[i], 'active')
-      t.step('walk', i ? `Its note leads to house ${places[i]}.` : 'Only house 4 is known at first.')
+      G.clear()
+      for (let k = 0; k < i; k++) G.role(1, k, 'done')
+      G.role(1, i, 'active')
+      t.step('walk', i ? `The note before leads to house ${house[i]}. Read the note there.` : 'Only the first place is known: house 4. Begin there.')
     }
-    const at = ids[after - 1]
-    const next = L.next(at)
-    const n = L.add(12, after)
-    L.link(n, next)
-    L.clear()
-    L.role(n, 'pick')
-    t.step('write', next ? `The note at house 12 says: next, house ${places[after]}.` : 'The note at house 12 is the last: the treasure is here.')
-    L.link(at, n)
-    L.role(at, 'active')
-    t.step('change', `The note at house ${places[after - 1]} is changed: next, house 12.`)
-    L.clear()
-    L.role(n, 'pick')
-    t.step('done', 'One new note, one changed note. No other was touched.')
+    const next = after < 3 ? house[after] : 'end'
+    G.clear()
+    G.set(0, 3, 12)
+    G.set(1, 3, next)
+    G.role(1, 3, 'pick')
+    t.step('write', after < 3 ? `A new note is hidden at house 12, wherever that is. It says: next, house ${next}.` : 'A new note is hidden at house 12, wherever that is. It is the last one now, so it says: end.')
+    G.clear()
+    G.set(1, after - 1, 12)
+    G.role(1, after - 1, 'active')
+    t.step('change', `Now the note at house ${house[after - 1]} is changed. It says: next, house 12.`)
+    G.clear()
+    G.role(1, 3, 'pick')
+    t.step('done', 'One new note and one changed note. No other note was touched, and none had to move.')
   },
 })
 
