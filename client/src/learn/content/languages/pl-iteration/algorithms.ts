@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Iterating and transforming: next() until nothing is left, two lists closed
@@ -323,4 +324,4 @@ export const gen: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [next, zip, ride, lazy, gen]
+export const algorithms: Algorithm[] = [...stories, next, zip, ride, lazy, gen]

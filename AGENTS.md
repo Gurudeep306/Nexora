@@ -839,7 +839,9 @@ the model farm.
   `client/src/learn/content/languages/AUTHORING.md`, with `pl-loops` as the
   example**: shared pages name things by id, `in/<language>.ts` holds
   everything in one language, and the blocks are watch, syntax,
-  predict, break it, arrange, make, bridge. At most 150 words a page. The second format (`format: 2` in `meta.ts`; animations ask once, tap the wrong line, known mistakes get a reply) is what every topic is brought to. Folders are
+  predict, break it, arrange, make, bridge. Every page also earns its idea first: a real problem
+  told as a small animation (`stories.ts`), `reason` (the questions that lead to the idea) and `tries` (more examples,
+  worked); the first page of a stage or track has an `opening`. `verify.mjs --shape --strict` checks them and the length. The second format (`format: 2` in `meta.ts`; animations ask once, tap the wrong line, known mistakes get a reply) is what every topic is brought to. Folders are
   found by name; the order is in `path/` and `tracks/`. Topics without an
   `in/` folder are in the old format and keep working (old spec
   `docs/languages/README.md`). Every lab is compiled, run and compared byte
