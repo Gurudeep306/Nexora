@@ -6,21 +6,22 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 |---|---|---|
 | [01.md](01.md) | the shared format, then `pl-loops` | launch branch, `b609671`; again at `d215b94e`, `c5d0c10c`, `75afb82d` and, with the ten steps, PR 804, `c38c9ab1a`, `65cee14a` |
 | [02.md](02.md) | the course home and Your next language | PR 697, `8887538`; again at `872e7e4`: its findings are fixed |
-| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8`; with the ten steps, PR 815, `0ab56348`, and `e5446efd` |
-| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9`; with the ten steps, PR 817, `e5446efd` |
-| [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d`; again at PR 791, `23d87c43`, and PR 797, `b62b7385` |
-| [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f`, and PR 802, `177c6a5d` |
-| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
-| [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c` |
+| [03.md](03.md) | the six stops of Start and Values | PR 715, `b6780cf`; again at PR 736, `12a09a3d`, and PR 771, `fcabd7b8`; with the ten steps, PR 815, `0ab56348`, and `e5446efd`; fresh look with the ten steps, `9fd7a3ac` |
+| [04.md](04.md) | conditions, if and patterns | PR 699, `05eee7a`; again at `0b1cecbc`, `bd7de09b` and PR 787, `ee5ef4a9`; with the ten steps, PR 817, `e5446efd`; fresh look with the ten steps, `9fd7a3ac` |
+| [05.md](05.md) | functions, scope, passing, recursion and closures | `75afb82d`; again at PR 791, `23d87c43`, and PR 797, `b62b7385`; fresh look with the ten steps, `9fd7a3ac` |
+| [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f`, and PR 802, `177c6a5d`; fresh look with the ten steps, `9fd7a3ac` |
+| [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455`; fresh look with the ten steps, `9fd7a3ac` |
+| [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c`; fresh look with the ten steps, `9fd7a3ac` |
 | [10.md](10.md) | the Python track: the ten steps only | launch branch, `c46d7ebfd` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
 | [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
 | [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b`; again at `17c5b5f2` |
+| [25.md](25.md) | the practice sets of the twelve later stops | launch branch, `9fd7a3ac` |
 
 What comes next, in this order:
 
-1. The shared lessons once more, as "Deepen every programming lesson" adds the ten steps. Collections is next.
+1. The fixes of G1 to G20 (below), and a look at them.
 2. The language tracks, once each has its ten steps. C is ready.
 
 ## The ten steps and the thirteenth line (2026-12-24)
@@ -46,17 +47,28 @@ The steps are judged for a stop as a whole, the question for every page. A yes f
 **Style:** points, no block over three lines at 390 px, no picture that explains nothing. Every old animation, exercise, id and link is still there.
 Limits agreed with the authors: the old blocks keep about 150 words a page; the new parts have 80 to 420 words, and a point has at most 24 (30 for the scene).
 
-## Where it stands (2026-12-24)
+## Where it stands (2026-12-25)
 
-**All twenty-nine stops of the shared path have the twelve yeses.** Line 13 and the ten steps come lesson by lesson:
+All shared stops but Loops were read again from the start, by someone who had not seen them. Nineteen of these twenty-eight are ready, with line 13 and the ten steps. Nine wait for a repair:
 
 | Lessons | Line 13 and the ten steps | Still open |
 |---|---|---|
 | Loops ([01.md](01.md)) | yes | |
-| Start and Values, six stops ([03.md](03.md)) | yes | |
-| Conditions, if and patterns ([04.md](04.md)) | yes, but for `truthiness` | D1 to D4 |
+| Start and Values, six stops ([03.md](03.md)) | yes, but for `pl-variables` | G3 |
+| Conditions, if and patterns ([04.md](04.md)) | conditions | `pl-if`: G4 · `pl-patterns`: G8 |
+| Functions, five stops ([05.md](05.md)) | yes | |
+| Collections, five stops ([06.md](06.md)) | arrays, grids and strings | `pl-maps-sets`: G13 · `pl-iteration`: G9 |
+| Memory and files, five stops ([07.md](07.md)) | debugging and files | `pl-memory`: G10, G11 · `pl-structs`: G11 · `pl-errors`: G1, G11 |
+| Real programs, four stops ([08.md](08.md)) | modules, projects and the next language | `pl-testing`: G2, G7 |
 | The Python track ([10.md](10.md)) | yes, but for two pages | P1 to P7 |
-| The other nineteen shared stops | not there yet | |
+
+**The list, most serious first**
+
+1. Wrong on the page: G1 (wrong numbers in `quiet`), G2 (Rust code that can’t be compiled), G3 (π in C), G4 (`switch`: the story and the picture disagree), G5 and G6 (two practice problems, [25.md](25.md)), G7 (a question against its own page).
+2. The way to the idea: G8 (pyramids give the rule away), G9 and G10 (taught twice as if new), G11 (eleven questions about languages the reader hasn’t met), G13 (a tree four languages never saw).
+3. Small: G12 (what should come out is not said, eleven times), G14 to G20.
+
+The table below holds the older looks at lines 1 to 12. Where the two differ, the newer one above counts.
 
 The shared faults
 E1 to E10, E12 and E13 ([01.md](01.md)) are fixed in the format. Numbers in the tables are the lines of the quality bar, PLAN §9.
@@ -99,6 +111,7 @@ The checkpoints and practice sets have no animation and teach nothing new, so li
 |---|---|---|
 | Checkpoints ([23.md](23.md)) | all six | |
 | Practice sets ([24.md](24.md)) | all fifteen | |
+| Practice sets of the later stops ([25.md](25.md)) | ten of twelve | `pl-testing`: G5 · `pl-structs`: G6 |
 
 An atlas page is a reference, one program and one line for each stop, so lines 2, 3 and 5 don't apply to it:
 
@@ -109,7 +122,7 @@ An atlas page is a reference, one program and one line for each stop, so lines 2
 
 ## What was done, and what was not
 
-This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md), [05.md](05.md), [07.md](07.md), [08.md](08.md), [23.md](23.md) and [24.md](24.md).
+This is the first look at the first ten stops. [05.md](05.md), [06.md](06.md) and [07.md](07.md) say what was done for theirs. What the later looks did is in [01.md](01.md), [03.md](03.md), [04.md](04.md), [05.md](05.md), [07.md](07.md), [08.md](08.md), [23.md](23.md), [24.md](24.md) and [25.md](25.md), and in the newest section of [06.md](06.md).
 
 Done:
 
