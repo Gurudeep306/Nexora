@@ -1,0 +1,27 @@
+{
+ "kind": "network",
+ "view": "routing/change",
+ "title": "A link gets cheaper",
+ "hint": "Each router takes the smaller number as soon as it hears it.",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "P Q 5",
+     "Q R 1",
+     "R S 1"
+    ]
+   }
+  ],
+  "to": "P",
+  "link": [
+   "P",
+   "Q"
+  ],
+  "costs": [
+   2,
+   1
+  ]
+ }
+}

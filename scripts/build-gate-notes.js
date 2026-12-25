@@ -45,6 +45,7 @@ const DEFAULTS = {
   content: path.join(ROOT, "content", "gate-notes"),
   out: path.join(ROOT, "src", "gate", "notes"),
   questions: path.join(ROOT, "src", "gate", "questions.json"),
+  formulas: (subject) => path.join(ROOT, "docs", "gate", subject, "formulas"),
 };
 
 /* ── The block vocabulary ─────────────────────────────────────────────── */
@@ -60,6 +61,11 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {
+  // The opening of a lesson (docs/teaching/FLOW.md): why the idea exists, the words needed, where it is met.
+  // Each holds one list; every item starts with its label in bold: "- **The problem:** …".
+  why: { attrs: { title: "text" } },
+  terms: { attrs: { title: "text" } },
+  world: { attrs: { title: "text" } },
   intuition: { attrs: { title: "text" } },
   definition: { attrs: { term: "text" } },
   theorem: { attrs: { name: "text" } },
@@ -83,6 +89,10 @@ const BLOCKS = {
   strings: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
   mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
+  // Every formula of the course, from docs/gate/<subject>/formulas (client/src/gate/notes/render/FormulaSheet.tsx).
+  formulas: { attrs: {}, leaf: true },
+  // Every :::trick of the course, collected from its lessons (client/src/gate/notes/render/TrickSheet.tsx).
+  tricks: { attrs: {}, leaf: true },
   // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
@@ -260,6 +270,8 @@ class Compiler {
     this.practice = [];
     this.viz = [];
     this.machines = [];
+    this.sheets = [];
+    this.trickNodes = [];
     this.strings = [];
     this.patterns = [];
     this.regex = [];
@@ -579,7 +591,9 @@ class Compiler {
     if (name === "pyq" && attrs.id) this.pyqs.push({ id: attrs.id, line, tests: splitList(attrs.tests) });
     if (name === "practice" && attrs.id) this.practice.push({ id: attrs.id, line });
     if (name === "viz" && attrs.spec) this.viz.push({ spec: attrs.spec, line, node });
-    if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line });
+    if (name === "machine" && attrs.spec) this.machines.push({ spec: attrs.spec, line, id });
+    if (name === "formulas" || name === "tricks") this.sheets.push({ node, line });
+    if (name === "trick") this.trickNodes.push(node);
     if (name === "strings" && attrs.spec) this.strings.push({ spec: attrs.spec, line });
     if (name === "pattern" && attrs.spec) this.patterns.push({ spec: attrs.spec, line });
     if (name === "regex" && attrs.spec) this.regex.push({ spec: attrs.spec, line });
@@ -722,11 +736,12 @@ function compilePractice(file, raw, list, ctx) {
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
-  let parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames;
+  let parse, parseYaml, validateVizSpec, figureProblems, withScenes, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames;
   try {
     ({ parseMarkdown: parse, parseYaml } = await import(pathToFileURL(path.join(CLIENT, "scripts", "notes-parse.mjs")).href));
     ({ validateVizSpec } = await import(pathToFileURL(path.join(CLIENT, "src", "viz", "schema.ts")).href));
     ({ figureProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "figures.ts")).href));
+    ({ withScenes } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "network", "spec.ts")).href));
     ({ stringsSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "strings", "spec.ts")).href));
     ({ patternSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regular", "spec.ts")).href));
     ({ regexSpecProblems } = await import(pathToFileURL(path.join(CLIENT, "src", "motion", "regex", "spec.ts")).href));
@@ -739,7 +754,7 @@ async function loadTools() {
   } catch {
     katex = null;
   }
-  return { parse, parseYaml, validateVizSpec, figureProblems, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames };
+  return { parse, parseYaml, validateVizSpec, figureProblems, withScenes, stringsSpecProblems, patternSpecProblems, regexSpecProblems, katex, iconNames };
 }
 
 function loadBank(file) {
@@ -752,6 +767,45 @@ function loadBank(file) {
     subjects: new Set(qs.map((q) => q.subject).filter(Boolean)),
     topics: new Set(qs.filter((q) => q.subject && q.topic).map((q) => `${q.subject}/${q.topic}`)),
   };
+}
+
+/** The formulas of a subject by chapter, each with the figure that makes it and the example that uses it. */
+function formulaSheet(dir, s, katex, say) {
+  const out = [];
+  for (const ch of s.chapters) {
+    const file = path.join(dir, `${ch.id.slice(0, 2)}.json`);
+    if (!fs.existsSync(file)) continue;
+    const items = [];
+    for (const f of JSON.parse(fs.readFileSync(file, "utf8"))) {
+      const lesson = s.lessons.find((l) => l.fm.id === f.lesson);
+      if (!lesson) {
+        say(`"${f.id}" belongs to ${f.lesson}, which is not a lesson of ${s.id}`);
+        continue;
+      }
+      const figure = lesson.c.machines.find((m) => m.id === f.derive)?.spec;
+      if (!figure) say(`"${f.id}": ${f.lesson} has no figure "${f.derive}"`);
+      if (!lesson.c.ids.has(f.example)) say(`"${f.id}": ${f.lesson} has no example "${f.example}"`);
+      try {
+        katex?.renderToString(f.tex, { throwOnError: true, strict: "ignore" });
+      } catch (e) {
+        say(`"${f.id}": KaTeX cannot parse its formula: ${e.message}`);
+      }
+      items.push({ id: f.id, name: f.name, tex: f.tex, when: f.when, wrong: f.wrong, lesson: f.lesson, title: lesson.fm.title, figure, example: f.example });
+    }
+    if (items.length) out.push({ n: ch.n, title: ch.title, items });
+  }
+  return out;
+}
+
+/** The tricks of a subject by chapter, as its lessons say them. */
+function trickSheet(s) {
+  return s.chapters
+    .map((ch) => ({
+      n: ch.n,
+      title: ch.title,
+      items: s.lessons.filter((l) => l.chapterId === ch.id).flatMap((l) => l.c.trickNodes.map((t) => ({ id: t.id, name: t.attrs.title, lesson: l.fm.id, title: l.fm.title, c: t.c }))),
+    }))
+    .filter((ch) => ch.items.length);
 }
 
 const listDir = (dir) => {
@@ -793,6 +847,8 @@ async function build(opts = {}) {
   };
 
   for (const s of subjects) {
+    // In a build with drafts, a lesson of a draft subject may point at one that is still being written.
+    const missing = o.drafts && s.meta.status !== "published" ? report.warn : report.error;
     for (const l of s.lessons) {
       const { file, fm, c } = l;
       // Links.
@@ -816,7 +872,7 @@ async function build(opts = {}) {
           dest = parts.length === 2 ? resolveLesson(`${parts[0]}/${parts[1]}`, s.id) : null;
         }
         if (!dest) {
-          report.error(file, link.line, `link "${link.href}" points at no lesson`);
+          missing(file, link.line, `link "${link.href}" points at no lesson`);
           continue;
         }
         if (anchor && !dest.c.ids.has(anchor)) report.error(file, link.line, `link "${link.href}": no heading or block "${anchor}" in ${dest.subject}/${dest.fm.id}`);
@@ -826,7 +882,7 @@ async function build(opts = {}) {
       l.prereqs = [];
       for (const ref of Array.isArray(fm.prerequisites) ? fm.prerequisites : []) {
         const dest = resolveLesson(ref, s.id);
-        if (!dest) report.error(file, l.fmLine("prerequisites"), `prerequisite "${ref}" is not a lesson`);
+        if (!dest) missing(file, l.fmLine("prerequisites"), `prerequisite "${ref}" is not a lesson`);
         else if (dest === l) report.error(file, l.fmLine("prerequisites"), "a lesson cannot be its own prerequisite");
         else l.prereqs.push(dest);
       }
@@ -844,6 +900,15 @@ async function build(opts = {}) {
       for (const v of c.regex) {
         if (s.regex.has(v.spec)) s.regexUsed.add(v.spec);
         else report.error(file, v.line, `:::regex spec "${v.spec}" — no file content/gate-notes/${s.id}/regex/${v.spec}.json`);
+      }
+      for (const v of c.sheets) {
+        if (v.node.name === "tricks") {
+          v.node.tricks = trickSheet(s);
+          continue;
+        }
+        v.node.sheet = formulaSheet(o.formulas(s.id), s, tools.katex, (msg) => missing(file, v.line, `:::formulas: ${msg}`));
+        // Their figures play inside the sheet, so they belong to this lesson too.
+        for (const ch of v.node.sheet) for (const f of ch.items) if (f.figure) c.machines.push({ spec: f.figure, line: v.line });
       }
       for (const v of c.machines) {
         if (s.machines.has(v.spec)) s.machinesUsed.add(v.spec);
@@ -1167,6 +1232,14 @@ function loadSubject(dir, id, ctx) {
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
+  // A big scene of the Computer Networks course carries its acts, which are figures of this folder.
+  for (const [name, spec] of subject.machines) {
+    if (spec.kind !== "network" || !spec.acts) continue;
+    const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
+    for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
+    subject.machines.set(name, full);
+    for (const act of spec.acts) subject.machinesUsed.add(act);
+  }
 
   // Strings and languages.
   for (const ent of listDir(path.join(dir, "strings"))) {
@@ -1228,7 +1301,7 @@ function loadSubject(dir, id, ctx) {
     if (fs.existsSync(chMetaFile)) {
       const j = readJson(chMetaFile, report);
       if (j) {
-        for (const k of Object.keys(j.value || {})) if (!["title", "summary"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary)`);
+        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow)`);
         if (j.value.title !== undefined) {
           if (isStr(j.value.title, 80)) chapter.title = j.value.title;
           else report.error(chMetaFile, lineOf(j.raw, /"title"/), "title must be a string");

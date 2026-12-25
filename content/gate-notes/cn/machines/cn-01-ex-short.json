@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "The short one waits",
+  "data": {
+    "sizes": [
+      1000,
+      1000,
+      500
+    ],
+    "hops": 3,
+    "link": {
+      "mbps": 0.001,
+      "ms": 0
+    }
+  }
+}

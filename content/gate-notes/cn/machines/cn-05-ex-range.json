@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/hidden",
+  "title": "Every radio reaches two steps",
+  "data": {"hosts": ["A", "B", "C", "D"], "first": ["B", "A"], "second": ["C", "D"], "range": 2}
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "The division that folding saves",
+  "data": {
+    "messages": [
+      "10111"
+    ],
+    "generators": [
+      "1001"
+    ]
+  }
+}

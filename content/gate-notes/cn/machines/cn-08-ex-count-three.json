@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/count",
+  "title": "4,000 bytes over 1,500",
+  "data": {
+    "total": [
+      "4000"
+    ],
+    "mtu": [
+      1500
+    ]
+  }
+}

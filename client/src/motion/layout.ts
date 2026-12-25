@@ -6,6 +6,8 @@
   Units are CSS pixels at scale 1.
 */
 import type { Block, Frame, Lesson, Side, Structure, Tone } from './model.ts'
+import { measureSpace, spaceLayout, type SpaceMetrics, type SpacePlot } from './spacetime.ts'
+import { ringLayout, type RingPlot } from './ring.ts'
 import { FLOW_GAP, flowGaps, flowPaths, keepPlaces } from './flow.ts'
 
 export interface Rect {
@@ -112,6 +114,8 @@ export interface Rule {
   label: string
 }
 
+export type Plot = (SpacePlot | RingPlot) & { x: number; y: number }
+
 export interface FrameLayout {
   blocks: Record<string, Placed>
   titles: Caption[]
@@ -123,6 +127,8 @@ export interface FrameLayout {
   starts: { id: string; from: [number, number]; to: [number, number] }[]
   lines: Line[]
   shapes: Shape[]
+  /** Pictures with a drawing of their own (Plots.tsx), each at its corner. */
+  plots: Plot[]
   /** Areas connectors keep off (marks with `clear`), for `routeWires`. */
   clear: Rect[]
   /** Everything drawn, for the camera. */
@@ -281,6 +287,8 @@ export interface Metrics {
   cards?: Record<string, { w: number; h: number }>
   /** Listings: the widest line, and the widest words beside a line, over the run. */
   listing?: Record<string, { w: number; note: number }>
+  /** Space-time pictures: everything the run ever shows, so its scale and labels stay put. */
+  space?: Record<string, SpaceMetrics>
   /** Classes: each column's width and each row's height over the run (so no card ever moves). */
   cardGrid?: Record<string, { cols: number[]; rows: number[] }>
 }
@@ -536,7 +544,7 @@ export function measureFrames(frames: Frame[], opts: { wrap?: boolean; tight?: b
       for (const id of s.order ?? []) if (id && cards[id]) g.w = Math.max(g.w, cards[id].w)
       for (const b of Object.values(s.beside ?? {})) g.note = Math.max(g.note, textWidth(b.text, 12))
     }
-  return { snug, stacks, data, cap, tmax, reach, tagged, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid, listing }
+  return { snug, stacks, data, cap, tmax, reach, tagged, tall, heads, notes, gaps, edgeLabels, wrapAll: !!opts.wrap, lines, lanes, laneCount, cards, cardGrid, listing, space: measureSpace(frames) }
 }
 
 /** The call stack's sizes: a card's name, the caption over a box, the box, the padding, and the gaps between boxes, cards and object cells. */
@@ -606,6 +614,7 @@ interface Built {
   starts?: FrameLayout['starts']
   lines?: Line[]
   shapes?: Shape[]
+  plots?: (SpacePlot | RingPlot)[]
   /** Sit centred on the row's height (an operator between two matrices). */
   centre?: boolean
 }
@@ -1875,7 +1884,23 @@ const listing: Builder = (s, f, m) => {
   return { blocks: out, trays, marks, w: w + 2 * pad + (note ? note + 12 : 0), h: y }
 }
 
-const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames, flow, listing }
+/** Distance across, time down (spacetime.ts); the machines' names stand over their places. */
+const space: Builder = (s, f, m, width) => {
+  const ids = s.space!.places.map((p) => `${s.id}:${p.name}`)
+  const sizes = ids.map((id) => size(f, m, s, id))
+  const { plot, names } = spaceLayout(s, m.space?.[s.id], width, sizes, (t, z) => textWidth(t, z, false, 500))
+  return { blocks: ids.map((id, i) => ({ id, ...names[i], ...sizes[i], tagSide: 'top', enter: [0, 0] })), trays: [], w: plot.w, h: plot.h, plots: [plot] }
+}
+
+/** Stations on a circle (ring.ts). */
+const ring: Builder = (s, f, m, width) => {
+  const ids = s.ring!.stations.map((n) => `${s.id}:${n}`)
+  const z = ids.length ? size(f, m, s, ids[0]) : { w: 0, h: 0 }
+  const { plot, at } = ringLayout(s.id, s.ring!, width, z)
+  return { blocks: ids.map((id, i) => ({ id, ...at[i], ...z, tagSide: 'top', enter: [0, 0] })), trays: [], w: plot.w, h: plot.h, plots: [plot] }
+}
+
+const BUILDERS: Record<Structure['kind'], Builder> = { list, array, tree, graph, stack, queue, hash, table, grid, timeline, circuit, axis, venn, sequence, note, free: graph, scope, wire, pipeline, filemap, classes, loop, frames, flow, listing, space, ring }
 
 /** The room a structure's name takes over it: a small picture with a long name must fit its row too. */
 const titleWidth = (s: Structure) => (s.title && !s.inline ? textWidth(s.title, 12, false, 600) : 0)
@@ -1989,6 +2014,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   const starts: FrameLayout['starts'] = []
   const lines: Line[] = []
   const shapes: Shape[] = []
+  const plots: Plot[] = []
   // Centred items of the current row (operators): moved to the row's middle once it is done.
   let centred: { marks: Mark[]; h: number; y: number }[] = []
   const settle = () => {
@@ -2027,6 +2053,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
     if (built.centre) centred.push({ marks: placedMarks, h: built.h + head, y })
     for (const l of built.lines ?? []) lines.push({ ...l, x1: l.x1 + x, x2: l.x2 + x, y1: l.y1 + dy, y2: l.y2 + dy })
     for (const c of built.shapes ?? []) shapes.push({ ...c, cx: c.cx + x, cy: c.cy + dy })
+    for (const p of built.plots ?? []) plots.push({ ...p, x, y: dy })
     for (const z of built.zones ?? []) zones.push({ ...z, x: z.x + x, y: z.y + dy, legend: z.legend ? [z.legend[0] + x, z.legend[1] + dy] : undefined })
     for (const r of built.rules ?? []) rules.push({ ...r, x: r.x + x, y0: r.y0 + dy, y1: r.y1 + dy })
     for (const st of built.starts ?? []) starts.push({ id: st.id, from: [st.from[0] + x, st.from[1] + dy], to: [st.to[0] + x, st.to[1] + dy] })
@@ -2037,6 +2064,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   const rects: Rect[] = [...Object.values(blocks), ...trays]
   const kinds = new Map(f.structures.map((s) => [s.id, s.kind as string]))
   for (const l of lines) rects.push({ x: Math.min(l.x1, l.x2) - 6, y: Math.min(l.y1, l.y2) - 6, w: Math.abs(l.x2 - l.x1) + 12, h: Math.abs(l.y2 - l.y1) + 12 })
+  for (const p of plots) rects.push({ x: p.x, y: p.y, w: p.w, h: p.h })
   for (const c of shapes) rects.push({ x: c.cx - c.r, y: c.cy - c.r, w: 2 * c.r, h: 2 * c.r })
   for (const p of Object.values(blocks)) {
     if (p.tagless) continue
@@ -2082,7 +2110,7 @@ export function layoutFrame(f: Frame, m: Metrics, width: number, slots?: Slots):
   }
   for (const r of rules) rects.push({ x: r.x - 30, y: r.y0 - 24, w: 60, h: r.y1 - r.y0 + 24 })
   for (const st of starts) rects.push({ x: st.from[0], y: st.from[1] - 6, w: 4, h: 12 })
-  return { blocks, titles, trays, marks, zones, rules, starts, lines, shapes, clear, bounds: union(rects), narrow }
+  return { blocks, titles, trays, marks, zones, rules, starts, lines, shapes, plots, clear, bounds: union(rects), narrow }
 }
 
 export function union(rects: Rect[]): Rect {

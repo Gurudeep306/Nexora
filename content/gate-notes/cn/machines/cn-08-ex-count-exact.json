@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/count",
+  "title": "Exactly full pieces",
+  "data": {
+    "total": [
+      "2980"
+    ],
+    "mtu": [
+      1500
+    ]
+  }
+}

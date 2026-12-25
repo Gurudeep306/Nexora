@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "journey/order",
+ "title": "From the power button to the image",
+ "data": {
+  "states": [
+   "restart"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/share",
+ "title": "When the receivers are slow",
+ "data": {
+  "file": 600,
+  "server": 100,
+  "up": 10,
+  "down": 12,
+  "n": 20,
+  "only": "peers"
+ }
+}

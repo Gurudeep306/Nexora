@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/masks",
+  "title": "Ones inside one octet",
+  "data": {
+    "tries": [
+      "198.51.100.63"
+    ]
+  }
+}

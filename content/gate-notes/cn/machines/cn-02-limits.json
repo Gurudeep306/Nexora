@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "physical/limits",
+  "title": "Which limit holds?",
+  "hint": "Pull the point: more bits in a symbol help only up to the ceiling.",
+  "data": {
+    "hz": 1000000,
+    "db": 27,
+    "bits": 6,
+    "free": true
+  },
+  "wide": true
+}

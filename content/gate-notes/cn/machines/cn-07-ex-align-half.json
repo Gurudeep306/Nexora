@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/align",
+  "title": "A quarter behind a half",
+  "data": {
+    "provider": "198.51.64.0/20",
+    "tries": [
+      "198.51.72.0/22",
+      "198.51.70.0/22"
+    ]
+  }
+}

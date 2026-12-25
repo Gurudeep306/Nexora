@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/checks",
+  "title": "The sum does not see the order",
+  "data": {
+    "words": [
+      "10100101",
+      "00001111",
+      "11000011"
+    ]
+  }
+}

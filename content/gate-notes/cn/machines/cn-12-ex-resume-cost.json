@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/resume",
+ "title": "Checkpoints closer together",
+ "data": {
+  "pages": 10,
+  "broke": 9,
+  "every": 4
+ }
+}

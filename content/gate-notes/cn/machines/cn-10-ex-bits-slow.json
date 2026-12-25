@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/bits-for",
+  "title": "100 Mbps for 30 s",
+  "data": {
+    "rate": 100000000,
+    "life": 30,
+    "fixed": true
+  }
+}

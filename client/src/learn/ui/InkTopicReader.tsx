@@ -185,7 +185,7 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
 
       <div className="rf-after">
         {practice && !next && (
-          <Suspense fallback={<div style={{ blockSize: 280 }} aria-busy="true" aria-label="Loading the practice set" />}>
+          <Suspense fallback={<div style={{ blockSize: 280 }} role="status" aria-busy="true" aria-label="Loading the practice set" />}>
             <PracticeSet key={topic.id} topic={topic.id} />
           </Suspense>
         )}

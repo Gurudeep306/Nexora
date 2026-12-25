@@ -32,6 +32,7 @@ import { bookLine, chapterFacts, lessonFacts, lessonState, nextLesson, tabFrom, 
 import { SubjectHero, SubjectRail } from './SubjectHero'
 import { PlanTab } from './PlanTab'
 import { BoardTab } from './BoardTab'
+import { CourseFigure } from './CourseFigure'
 import './subject.css'
 
 const InkSkill = lazy(() => import('./InkSkill'))
@@ -237,6 +238,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
           <>
             {!book.loading && !book.error && book.chapters.length > 0 && <SubjectHero chapters={book.chapters} signedIn={data.signedIn} />}
             {rail && <div className="sj-rail-inline">{rail}</div>}
+            {book.chapters.length > 0 && <CourseFigure subject={subject} chapters={book.chapters} />}
             <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
           </>
         ) : tab === 'map' ? (

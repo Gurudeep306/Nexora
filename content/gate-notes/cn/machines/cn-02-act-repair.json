@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/repair",
+  "title": "Repeaters write it anew",
+  "data": {
+    "bits": "10110010",
+    "hops": 4,
+    "spread": 0.12,
+    "seed": 21
+  },
+  "wide": true
+}

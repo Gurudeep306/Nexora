@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "framing/distance",
+  "title": "The XOR of two codewords",
+  "data": {
+    "a": "101100",
+    "b": "011010"
+  }
+}

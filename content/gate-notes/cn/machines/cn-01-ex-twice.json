@@ -1,0 +1,19 @@
+{
+  "kind": "network",
+  "view": "layers/job",
+  "title": "The same job, two distances",
+  "data": {
+    "cases": [
+      {
+        "job": "Check a frame on one link",
+        "layer": "link",
+        "why": "The next machine checks it and drops it when it is damaged. After that the frame is gone."
+      },
+      {
+        "job": "Check the data from end to end",
+        "layer": "transport",
+        "why": "Only the two hosts see the whole way, also the time inside each router."
+      }
+    ]
+  }
+}

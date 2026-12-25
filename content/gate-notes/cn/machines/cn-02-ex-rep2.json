@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/repair",
+  "title": "A short line",
+  "data": {
+    "bits": "1011",
+    "hops": 2,
+    "spread": 0.12,
+    "seed": 21
+  }
+}

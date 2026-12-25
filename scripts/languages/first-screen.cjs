@@ -115,6 +115,8 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         const out = []
         // A page opens on its problem, with the everyday picture beside it. On a phone the picture comes after the idea, so
         // there the first screen holds the problem, what one would do, and the trouble. The animation then has a screen of its own.
+        // The first page of a stage says what the whole part is for; its problem then has a screen of its own.
+        if (document.querySelector('.plb[data-beat="opening"]')) document.querySelector('.pls-start').scrollIntoView({ block: 'start', behavior: 'instant' })
         const phone = window.innerWidth < 640
         const [what, part] = phone ? ['problem and the trouble', [...document.querySelectorAll('.pls-told dd')].at(-2)] : ['picture', document.querySelector('.pls-like')]
         if (part) {
@@ -123,42 +125,50 @@ const langsOf = (topic) => fs.readdirSync(path.join(root, topic, 'in')).map((f) 
         }
         return out
       })
-      // Parts above the animation may still be arriving: bring it to the top until it stays there.
-      await page.evaluate(async () => {
-        if (!document.querySelector('.pls-like')) return
-        const figure = document.querySelector('.viz-player').closest('figure')
-        for (let n = 0, was = NaN, still = 0; n < 40 && still < 5; n++) {
-          figure.scrollIntoView({ block: 'start', behavior: 'instant' })
-          await new Promise((r) => setTimeout(r, 100))
-          const at = figure.getBoundingClientRect().top + window.scrollY
-          still = at === was ? still + 1 : 0
-          was = at
-        }
-      })
-      said.push(...(await page.evaluate(() => {
-        const out = []
-        if (document.querySelector('.pls-start')) document.querySelector('.viz-player').closest('figure').scrollIntoView({ block: 'start', behavior: 'instant' })
-        // The whole row of buttons counts: one that wraps to a second line is off the screen first.
-        const end = Math.round(Math.max(...[...document.querySelector('.viz-player .viz-controls').querySelectorAll('button, input')].map((e) => e.getBoundingClientRect().bottom)))
-        // The phone's bar at the foot of the window covers what is under it.
-        const foot = window.innerWidth < 640 ? 56 : 0
-        const over = end - (window.innerHeight - foot)
-        if (over > 0) out.push(`the buttons end ${over} px below the first screen`)
-        const cut = Math.max(...[...document.querySelectorAll('.viz-player .viz-code')].map((c) => c.scrollWidth - c.clientWidth))
-        if (cut > 1) out.push(`a line of an animation's code is ${cut} px too long`)
-        const side = document.documentElement.scrollWidth - window.innerWidth
-        if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
-        return out
-      })))
+      // The story and the animation of the code each get a screen: the first two animations, or the only one.
+      const players = await page.locator('.viz-player').count()
+      for (let nth = 0; nth < Math.min(2, players); nth++) {
+        // Parts above the animation may still be arriving: bring it to the top until it stays there.
+        await page.evaluate(async (nth) => {
+          if (!document.querySelector('.pls-like')) return
+          const figure = document.querySelectorAll('.viz-player')[nth].closest('figure')
+          for (let n = 0, was = NaN, still = 0; n < 40 && still < 5; n++) {
+            figure.scrollIntoView({ block: 'start', behavior: 'instant' })
+            await new Promise((r) => setTimeout(r, 100))
+            const at = figure.getBoundingClientRect().top + window.scrollY
+            still = at === was ? still + 1 : 0
+            was = at
+          }
+        }, nth)
+        said.push(...(await page.evaluate((nth) => {
+          const out = []
+          const player = document.querySelectorAll('.viz-player')[nth]
+          if (document.querySelector('.pls-start')) player.closest('figure').scrollIntoView({ block: 'start', behavior: 'instant' })
+          // The whole row of buttons counts: one that wraps to a second line is off the screen first.
+          const end = Math.round(Math.max(...[...player.querySelector('.viz-controls').querySelectorAll('button, input')].map((e) => e.getBoundingClientRect().bottom)))
+          // The phone's bar at the foot of the window covers what is under it.
+          const foot = window.innerWidth < 640 ? 56 : 0
+          const over = end - (window.innerHeight - foot)
+          if (over > 0) out.push(`${nth ? 'animation 2: ' : ''}the buttons end ${over} px below the first screen`)
+          const cut = Math.max(...[...document.querySelectorAll('.viz-player .viz-code')].map((c) => c.scrollWidth - c.clientWidth))
+          if (cut > 1) out.push(`a line of an animation's code is ${cut} px too long`)
+          const side = document.documentElement.scrollWidth - window.innerWidth
+          if (side > 1) out.push(`the page scrolls sideways by ${side} px`)
+          return out
+        }, nth)))
+      }
       said.push(...(await page.evaluate(smallText)))
       if (shots) await page.screenshot({ path: path.join(shots, `${topic}-${p}-${lang}-${width}.png`) })
       // The page must not jump while the animation plays: at the last step the buttons take as much room as at the first.
-      const rows = () => page.evaluate(() => Math.round(document.querySelector('.viz-player .viz-controls').getBoundingClientRect().height))
-      const first = await rows()
-      await page.locator('.viz-player .viz-scrub').first().press('End')
-      await page.waitForTimeout(60)
-      const last = await rows()
-      if (last !== first) said.push(`the buttons are ${first} px high at the first step and ${last} px at the last: the page jumps`)
+      for (let nth = 0; nth < Math.min(2, players); nth++) {
+        const player = page.locator('.viz-player').nth(nth)
+        const rows = () => player.locator('.viz-controls').first().evaluate((e) => Math.round(e.getBoundingClientRect().height))
+        const first = await rows()
+        await player.locator('.viz-scrub').first().press('End')
+        await page.waitForTimeout(60)
+        const last = await rows()
+        if (last !== first) said.push(`animation ${nth + 1}: the buttons are ${first} px high at the first step and ${last} px at the last: the page jumps`)
+      }
       if (every) said.push(...(await walk(page)))
       for (const s of said) {
         bad++

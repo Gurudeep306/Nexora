@@ -8,6 +8,7 @@
   data-depth; highlights, margin notes and "Explain simpler" attach to a
   block id). Nothing is injected as HTML except KaTeX's own output.
 */
+import { OPENING_LABEL, OpeningRows, type OpeningKind } from '@/components/reader/OpeningRows'
 import { createContext, lazy, Suspense, useContext, useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import katex from 'katex'
@@ -35,6 +36,8 @@ import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
 const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
+const FormulaSheet = lazy(() => import('./FormulaSheet').then((m) => ({ default: m.FormulaSheet })))
+const TrickSheet = lazy(() => import('./TrickSheet').then((m) => ({ default: m.TrickSheet })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
@@ -82,7 +85,7 @@ function tex(src: string, display: boolean) {
   if (html === undefined) {
     try {
       // Long inline maths may wrap after a comma or a plus on narrow screens.
-      const body = display ? src : src.replace(/(?<!\\)([,+])/g, '$1\\allowbreak ')
+      const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)[,+]/g, (m) => (m.length > 1 ? m : `${m}\\allowbreak `))
       html = katex.renderToString(body, { displayMode: display, throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' })
     } catch {
       html = src.replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -92,6 +95,9 @@ function tex(src: string, display: boolean) {
   }
   return html
 }
+
+/** One formula on its own line. */
+export const TexLine = ({ src }: { src: string }) => <span className="nm" dangerouslySetInnerHTML={{ __html: tex(src, true) }} />
 
 /* ── Inline ──────────────────────────────────────────────────────────── */
 
@@ -382,7 +388,37 @@ function OfRef({ of, link = true }: { of: string; link?: boolean }) {
 
 const LEVEL: Record<string, string> = { easy: 'Easy', medium: 'Medium', gate: 'GATE level' }
 
+/**
+ * The opening blocks (docs/teaching/FLOW.md) hold one list whose items start with
+ * a bold label; each item becomes a row. Anything else is drawn as written.
+ */
+function Opening({ node, kind, children }: BlockProps & { kind: OpeningKind }) {
+  const list = node.c.length === 1 && node.c[0].t === 'ul' ? node.c[0].c : null
+  const rows = list?.map((li) => {
+    const [p, ...more] = li.c
+    const head = p?.t === 'p' ? p.c[0] : undefined
+    if (p?.t !== 'p' || !head || typeof head === 'string' || head.t !== 'strong') return null
+    return {
+      label: <Inlines nodes={head.c.map((x, i) => (typeof x === 'string' && i === head.c.length - 1 ? x.replace(/:\s*$/, '') : x))} />,
+      text: (
+        <>
+          <Inlines nodes={p.c.slice(1)} />
+          {more.length > 0 && <Nodes nodes={more} />}
+        </>
+      ),
+    }
+  })
+  return (
+    <Frame node={node} kicker={OPENING_LABEL[kind]} title={label(node, 'title')}>
+      {rows?.length && rows.every((r) => r !== null) ? <OpeningRows kind={kind} rows={rows} /> : children}
+    </Frame>
+  )
+}
+
 const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
+  why: (p) => <Opening kind="why" {...p} />,
+  terms: (p) => <Opening kind="terms" {...p} />,
+  world: (p) => <Opening kind="world" {...p} />,
   intuition: ({ node, children }) => (
     <Frame node={node} icon="lightbulb" kicker="Intuition" title={label(node, 'title')}>
       {children}
@@ -439,6 +475,16 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
   mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
+  formulas: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <FormulaSheet node={node} />
+    </Suspense>
+  ),
+  tricks: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <TrickSheet node={node} />
+    </Suspense>
+  ),
   pattern: ({ node }) => <PatternSlot node={node} />,
   regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,

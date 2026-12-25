@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/old-syn",
+  "title": "Would two segments be enough?",
+  "hint": "An old request arrives. Switch between the two designs."
+}

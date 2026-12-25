@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/keys",
+  "title": "Four bits, two symbols",
+  "data": {
+    "bits": "1100",
+    "only": [
+      "psk",
+      "qpsk"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "packets/headers",
+  "title": "What changed in the header?",
+  "data": {}
+}

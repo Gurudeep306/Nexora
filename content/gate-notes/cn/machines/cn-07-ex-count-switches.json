@@ -1,0 +1,95 @@
+{
+  "kind": "network",
+  "view": "addressing/drawing",
+  "title": "Two switches, one subnet",
+  "data": {
+    "heading": "Two switches, one subnet",
+    "nodes": [
+      {
+        "id": "a",
+        "part": "host",
+        "name": "A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "host",
+        "name": "B",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "s1",
+        "part": "switch",
+        "name": "S1",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "s2",
+        "part": "switch",
+        "name": "S2",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "R",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "c",
+        "part": "host",
+        "name": "C",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "s1",
+        "subnet": "1"
+      },
+      {
+        "a": "b",
+        "b": "s2",
+        "subnet": "1"
+      },
+      {
+        "a": "s1",
+        "b": "s2",
+        "subnet": "1"
+      },
+      {
+        "a": "s1",
+        "b": "r",
+        "subnet": "1"
+      },
+      {
+        "a": "r",
+        "b": "c",
+        "subnet": "2"
+      }
+    ],
+    "names": {
+      "1": "Everything at S1 and S2",
+      "2": "R to C"
+    }
+  }
+}

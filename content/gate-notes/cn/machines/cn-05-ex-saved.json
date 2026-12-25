@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/zone",
+  "title": "Ticks save two frames",
+  "data": {"starts": [0.8, 1.2, 3.3], "mine": 1, "slotted": true}
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/peer",
+  "title": "B first, then C",
+  "data": {
+    "then": "C"
+  }
+}

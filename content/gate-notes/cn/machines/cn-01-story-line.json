@@ -1,0 +1,215 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One line between two towns",
+  "hint": "Who uses the line while you are silent?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ravi",
+        "part": "person",
+        "name": "Ravi",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "x",
+        "part": "switch",
+        "name": "Exchange A",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "y",
+        "part": "switch",
+        "name": "Exchange B",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "asha",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "shop",
+        "part": "shop",
+        "name": "Shop",
+        "at": [
+          3,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "x"
+      },
+      {
+        "a": "ravi",
+        "b": "x"
+      },
+      {
+        "a": "x",
+        "b": "y"
+      },
+      {
+        "a": "y",
+        "b": "asha"
+      },
+      {
+        "a": "y",
+        "b": "shop"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You call Asha, the old way",
+        "why": "First the exchanges switch a line through, for you alone. Only then can you speak.",
+        "notes": {
+          "you": "calls Asha"
+        },
+        "links": {
+          "you>x": {
+            "tone": "now"
+          },
+          "x>y": {
+            "tone": "now"
+          },
+          "y>asha": {
+            "tone": "now"
+          }
+        }
+      },
+      {
+        "title": "Ravi wants to call the shop",
+        "why": "There is one line between the towns, and it is yours. He hears the busy tone.",
+        "notes": {
+          "ravi": "busy"
+        },
+        "links": {
+          "you>x": {
+            "tone": "now"
+          },
+          "x>y": {
+            "tone": "now"
+          },
+          "y>asha": {
+            "tone": "now"
+          }
+        }
+      },
+      {
+        "title": "You both think for a minute",
+        "why": "Nobody says a word. The line is still reserved for you, and Ravi still hears that it is busy.",
+        "result": "reserved, empty, and still taken",
+        "notes": {
+          "you": "silent",
+          "asha": "silent"
+        },
+        "links": {
+          "you>x": {
+            "tone": "now"
+          },
+          "x>y": {
+            "tone": "now"
+          },
+          "y>asha": {
+            "tone": "now"
+          }
+        }
+      },
+      {
+        "title": "Now cut the talk into small parcels",
+        "why": "Nothing is reserved. Each parcel says whom it is for, and uses the line only while it crosses it.",
+        "notes": {
+          "you": "",
+          "asha": "",
+          "ravi": ""
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "you",
+              "x",
+              0.5
+            ],
+            "name": "to Asha",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Your parcels and Ravi’s take turns",
+        "why": "While you are silent, his cross. The same line serves both of you.",
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "y",
+              "asha",
+              0.5
+            ],
+            "name": "to Asha"
+          },
+          {
+            "id": "b",
+            "at": [
+              "x",
+              "y",
+              0.5
+            ],
+            "name": "to shop",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The price: sometimes you wait",
+        "why": "Both speak at the same moment, and the line carries one parcel at a time. The other one waits in the exchange.",
+        "notes": {
+          "x": "1 waits"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "x",
+              "y",
+              0.5
+            ],
+            "name": "to Asha",
+            "tone": "now"
+          },
+          {
+            "id": "b",
+            "at": "x",
+            "name": "to shop"
+          }
+        ]
+      }
+    ]
+  }
+}

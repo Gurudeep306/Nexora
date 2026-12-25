@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "A window wider than the link needs",
+  "data": {
+    "window": 8
+  }
+}

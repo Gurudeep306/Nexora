@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "physical/decibel",
+  "title": "Half, and half again",
+  "data": {
+    "start": 80,
+    "parts": [
+      {
+        "name": "Half",
+        "db": -3
+      },
+      {
+        "name": "Again",
+        "db": -3
+      }
+    ]
+  }
+}

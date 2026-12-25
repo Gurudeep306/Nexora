@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "An edge in every bit: RZ and the two Manchester codes",
+  "hint": "Try all 0s: every bit still has its edge.",
+  "data": {
+    "bits": [
+      "10110001",
+      "00000000",
+      "11111111"
+    ],
+    "codes": [
+      "rz",
+      "manchester",
+      "differential"
+    ]
+  }
+}

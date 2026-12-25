@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/repair",
+  "title": "Only an ACK is lost",
+  "data": {
+    "lost": "a2",
+    "fixed": true
+  }
+}

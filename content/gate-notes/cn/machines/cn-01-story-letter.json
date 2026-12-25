@@ -1,0 +1,173 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Who does what for one letter",
+  "hint": "What would you have to change if the train became a plane?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "pd",
+        "part": "post",
+        "name": "Post, Delhi",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "pn",
+        "part": "post",
+        "name": "Post, Nagpur",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "pc",
+        "part": "post",
+        "name": "Post, Chennai",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "asha",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          4,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "pd"
+      },
+      {
+        "a": "pd",
+        "b": "pn"
+      },
+      {
+        "a": "pn",
+        "b": "pc"
+      },
+      {
+        "a": "pc",
+        "b": "asha"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You write, and that is all you do",
+        "why": "You think about the words and the address. You do not ask which train will carry the letter.",
+        "notes": {
+          "you": "writes"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "you",
+            "name": "letter",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The post office thinks about the way",
+        "why": "It reads the city and picks the next office, Nagpur. It does not read your words.",
+        "notes": {
+          "pd": "reads the city"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "pd",
+            "name": "letter",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The driver thinks about one road",
+        "why": "He must bring the bag safely to Nagpur. He knows neither you nor Asha.",
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "pd",
+              "pn",
+              0.5
+            ],
+            "name": "bag",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "A new road, a new driver",
+        "why": "In Nagpur the bag is opened and the next office is chosen. This piece of the way may be a train.",
+        "notes": {
+          "pn": "reads the city",
+          "pd": ""
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "pn",
+              "pc",
+              0.5
+            ],
+            "name": "bag",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Now the train is replaced by a plane",
+        "why": "Only the people who carry bags notice. Post offices sort as before, and you write as before.",
+        "result": "one part changed, all others stayed",
+        "links": {
+          "pn>pc": {
+            "tone": "now",
+            "label": "plane"
+          }
+        },
+        "notes": {
+          "pn": "",
+          "pc": ""
+        }
+      },
+      {
+        "title": "Asha reads your words",
+        "why": "Your partner is Asha, and the driver’s partner is the next office. Each job talks to the same job on the other side.",
+        "notes": {
+          "you": "writes to Asha",
+          "asha": "reads you"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "asha",
+            "name": "letter",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

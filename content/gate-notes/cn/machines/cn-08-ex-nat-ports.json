@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/nat",
+  "title": "Two different ports",
+  "data": {
+    "phonePort": 61000
+  }
+}

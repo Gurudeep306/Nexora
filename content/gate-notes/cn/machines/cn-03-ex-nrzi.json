@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "A change is a 1, no change is a 0",
+  "hint": "Cover the bits and read them from the line.",
+  "data": {
+    "bits": [
+      "101001"
+    ],
+    "codes": [
+      "nrzi"
+    ]
+  }
+}

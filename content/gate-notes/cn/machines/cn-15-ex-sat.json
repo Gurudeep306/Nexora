@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "revision/signs",
+  "title": "A satellite and a window",
+  "data": {
+    "questions": [
+      {
+        "name": "Satellite",
+        "text": "A satellite link carries 64 kbps, one way takes 270 ms, frames have 1,000 bits. How large must the window be?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-open",
+  "title": "The handshake",
+  "hint": "Each side must learn the other side's first number, and know that its own arrived."
+}

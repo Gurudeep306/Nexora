@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/mss",
+  "title": "Where MSS comes from",
+  "hint": "Change the MTU of the link.",
+  "data": {
+    "mtu": 1500
+  }
+}

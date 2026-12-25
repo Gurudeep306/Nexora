@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "Just send",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 10}, {"name": "C", "x": 2, "ready": 1, "tt": 10}, {"name": "B", "x": 5, "ready": 20, "tt": 10}], "rule": {"listen": false}}
+}

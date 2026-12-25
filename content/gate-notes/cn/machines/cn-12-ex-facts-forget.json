@@ -1,0 +1,15 @@
+{
+ "kind": "network",
+ "view": "apps/facts",
+ "title": "Who remembers?",
+ "data": {
+  "names": [
+   "FTP",
+   "POP3",
+   "HTTP"
+  ],
+  "asks": [
+   "state"
+  ]
+ }
+}

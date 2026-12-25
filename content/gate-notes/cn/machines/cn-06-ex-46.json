@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/padding",
+  "title": "Exactly 46 bytes",
+  "data": {"data": 46, "fixed": true}
+}

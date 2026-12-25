@@ -248,4 +248,122 @@ export const KIND_EXAMPLES: KindExample[] = [
       return m.done()
     },
   },
+  {
+    id: 'ex-space-collision',
+    kind: 'space',
+    title: 'Space and time: why Ethernet needs a minimum frame',
+    lesson: () => {
+      const [Tp, late] = [5, 4.5]
+      const m = motion({ id: 'ex-space-collision', eyebrow: 'Networks', title: 'Why Ethernet needs a minimum frame' })
+      const S = m.space('S', ['A', 'B'], { tp: Tp, shared: true, unit: 'µs' })
+      const a = S.send('A', { at: 0, for: 2 * Tp, label: 'frame of A', tone: 'named' })
+      S.clock(late)
+      m.step('A starts to send', 'B has heard nothing yet, so for B the cable is free.')
+      S.tone(a, 'base')
+      const b = S.send('B', { at: late, for: 1.5, label: 'B', tone: 'named' })
+      S.dot('B', Tp, 'error')
+      S.clock(6)
+      m.step('B starts just before A arrives', 'The two signals meet next to B, and B notices at once.')
+      S.span('A', 0, late + Tp, 'about 2 Tp', { tone: 'named' })
+      S.tone(b, 'base')
+      S.dot('A', late + Tp, 'error')
+      S.clock(late + Tp)
+      m.step('The news needs one more trip', 'A hears of the collision almost 2 Tp after its start.')
+      S.clock(null)
+      m.step('So A must still be sending', 'A frame needs Tt of at least 2 Tp. A shorter one ends before the news arrives.', { result: 'L ≥ 2 · Tp · B' })
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-space-window',
+    kind: 'space',
+    title: 'Space and time: a window of three, one frame lost',
+    lesson: () => {
+      const m = motion({ id: 'ex-space-window', eyebrow: 'Networks', title: 'A window of three' })
+      const S = m.space('S', ['Sender', 'Receiver'], { tp: 3, unit: 'ms' })
+      for (let i = 0; i < 3; i++) S.send('Sender', { at: i, for: 1, label: `${i}`, lost: i === 1 ? 0.6 : undefined })
+      S.span('Sender', 0, 1, 'Tt')
+      S.clock(3)
+      m.step('Three frames leave together', 'The sender does not wait between them.')
+      S.send('Receiver', { at: 4, for: 0, to: 'Sender', label: 'ACK 1', tone: 'named' })
+      S.clock(7)
+      m.step('Frame 1 is lost on the way', 'The receiver confirms frame 0 and asks for frame 1.')
+      S.send('Sender', { at: 7, for: 1, label: '1 again' })
+      S.clock(null)
+      m.step('Frame 1 goes out again')
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-space-hops',
+    kind: 'space',
+    title: 'Space and time: a packet through two routers',
+    lesson: () => {
+      const m = motion({ id: 'ex-space-hops', eyebrow: 'Networks', title: 'Store and forward' })
+      const S = m.space('S', ['A', 'R1', 'R2', 'B'], { tp: 1.5, unit: 'ms' })
+      const hops = ['A', 'R1', 'R2', 'B']
+      let t = 0
+      for (let i = 0; i < 3; i++) {
+        S.send(hops[i], { at: t, for: 2, to: hops[i + 1], label: i ? undefined : 'packet' })
+        t += 2.5
+        S.clock(t)
+        m.step(`${hops[i + 1]} has the whole packet`, i < 2 ? 'Only now may it pass the packet on.' : 'Three links, three times Tt + Tp.')
+      }
+      S.span('A', 0, 2, 'Tt')
+      S.clock(null)
+      m.step('The whole trip', 'Each link adds one Tt and its own Tp.', { result: '3 (Tt + Tp)' })
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-space-states',
+    kind: 'space',
+    title: 'Space and time: opening a TCP connection',
+    lesson: () => {
+      const m = motion({ id: 'ex-space-states', eyebrow: 'Networks', title: 'Opening a TCP connection' })
+      const S = m.space('S', ['Client', 'Server'], { tp: 10, unit: 'ms' })
+      S.state('Client', 0, 'CLOSED')
+      S.state('Server', 0, 'LISTEN')
+      m.step('The server waits', 'It listens before anyone calls.')
+      const syn = S.send('Client', { at: 3, for: 0, label: 'SYN', tone: 'named' })
+      S.state('Client', 3, 'SYN-SENT')
+      S.state('Server', 13, 'SYN-RCVD')
+      S.clock(13)
+      m.step('The client asks', 'It sends SYN and waits for an answer.')
+      S.tone(syn, 'base')
+      const both = S.send('Server', { at: 14, for: 0, label: 'SYN + ACK', tone: 'named' })
+      S.state('Client', 24, 'ESTABLISHED')
+      S.clock(24)
+      m.step('The server agrees and asks back', 'Its one segment carries both.')
+      S.tone(both, 'base')
+      S.send('Client', { at: 25, for: 0, label: 'ACK', tone: 'named' })
+      S.state('Server', 35, 'ESTABLISHED')
+      S.clock(35)
+      m.step('The client confirms', 'Now both sides know that both directions work.', { result: 'one RTT before the client may send data' })
+      return m.done()
+    },
+  },
+  {
+    id: 'ex-ring',
+    kind: 'ring',
+    title: 'A token ring: one frame goes round',
+    lesson: () => {
+      const m = motion({ id: 'ex-ring', eyebrow: 'Networks', title: 'One frame goes round' })
+      const R = m.ring('R', ['A', 'B', 'C', 'D', 'E', 'F'], { bits: 40 })
+      R.centre('latency', '40 bits')
+      R.arc('token', R.at('A'), 0.02, { label: 'token', tone: 'named' })
+      m.step('The token reaches A', 'Only the holder of the token may send.')
+      R.remove('token')
+      R.arc('frame', 0.4, 0.4, { label: 'frame' })
+      m.mark(R.station('A'), 'active')
+      m.step('A sends its frame', 'The frame passes every station. D will copy it.')
+      R.arc('frame', 1, 0.6)
+      m.step('The first bit is back at A', 'A takes its own frame off the ring, bit by bit.')
+      R.remove('frame')
+      R.arc('token', R.at('B'), 0.02, { label: 'token', tone: 'named' })
+      m.calm()
+      m.step('The token goes on to B')
+      return m.done()
+    },
+  },
 ]

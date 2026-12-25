@@ -1,0 +1,202 @@
+[
+  {
+    "id": "layer-visits",
+    "name": "Visits of a packet to each layer",
+    "tex": "\\text{network} = r + 2, \\quad \\text{data link} = 2(r + 1)",
+    "when": "r routers between two hosts. A switch adds 2 data link visits and no network visit",
+    "wrong": "r + 2 for both: a machine in the middle uses data link twice, once for each link",
+    "lesson": "encapsulation",
+    "derive": "fig-visits",
+    "example": "ex-visits"
+  },
+  {
+    "id": "header-share",
+    "name": "Share of the link that carries data",
+    "tex": "\\frac{D}{D + O}",
+    "when": "O is the sum of all headers and trailers of one packet",
+    "wrong": "1 − O / D: right only while the headers are small",
+    "lesson": "encapsulation",
+    "derive": "fig-share",
+    "example": "ex-share"
+  },
+  {
+    "id": "transmission-delay",
+    "name": "Transmission delay",
+    "tex": "T_t = \\frac{L}{R}",
+    "when": "L in bits and R in bits per second",
+    "wrong": "L in bytes: 8 times too small",
+    "lesson": "delay",
+    "derive": "fig-link",
+    "example": "ex-link"
+  },
+  {
+    "id": "propagation-delay",
+    "name": "Propagation delay",
+    "tex": "T_p = \\frac{d}{v}",
+    "when": "d in metres and v in metres per second",
+    "wrong": "d / R: the rate has nothing to do with the way",
+    "lesson": "delay",
+    "derive": "fig-link",
+    "example": "ex-link"
+  },
+  {
+    "id": "one-link",
+    "name": "Time until a packet has arrived over one link",
+    "tex": "T = T_t + T_p",
+    "when": "one packet, one free link, no processing",
+    "wrong": "T_p alone: that is when the first bit arrives, not the last",
+    "lesson": "delay",
+    "derive": "fig-space",
+    "example": "ex-arrive"
+  },
+  {
+    "id": "bits-on-the-wire",
+    "name": "Bits on a full wire",
+    "tex": "R \\times T_p",
+    "when": "the sender never stops, one direction",
+    "wrong": "2 × R × T_p: that is a round trip",
+    "lesson": "delay",
+    "derive": "fig-wire",
+    "example": "ex-wire"
+  },
+  {
+    "id": "bit-length",
+    "name": "Length of one bit",
+    "tex": "\\frac{v}{R}",
+    "when": "v in metres per second and R in bits per second",
+    "wrong": "R / v, which is bits in a metre",
+    "lesson": "delay",
+    "derive": "fig-wire",
+    "example": "ex-wire"
+  },
+  {
+    "id": "load",
+    "name": "Load of a link",
+    "tex": "I = \\frac{L\\,a}{R}",
+    "when": "a packets of L bits arrive each second. Above 1 the queue grows without end",
+    "wrong": "a / R: packets over bits per second",
+    "lesson": "delay",
+    "derive": "fig-load",
+    "example": "ex-load"
+  },
+  {
+    "id": "random-wait",
+    "name": "Average wait at random arrivals",
+    "tex": "\\frac{I}{1 - I}\\,T_t",
+    "when": "Poisson arrivals, exponential sizes and I below 1",
+    "wrong": "I T_t: it forgets that the queue itself makes others wait",
+    "lesson": "delay",
+    "derive": "fig-load",
+    "example": "ex-load-random"
+  },
+  {
+    "id": "wait-together",
+    "name": "Average wait of packets that arrive together",
+    "tex": "\\frac{N - 1}{2}\\,T_t",
+    "when": "N equal packets reach a free link at the same moment",
+    "wrong": "N / 2: the first packet does not wait",
+    "lesson": "delay",
+    "derive": "fig-ex-load-five",
+    "example": "ex-load-five"
+  },
+  {
+    "id": "store-and-forward",
+    "name": "N packets over h equal links",
+    "tex": "T = (N + h - 1)\\,T_t + h\\,T_p + (h - 1)\\,T_{proc}",
+    "when": "equal packets, equal rates, a router sends only whole packets",
+    "wrong": "N h T_t: it lets only one link work at a time",
+    "lesson": "store-and-forward",
+    "derive": "fig-stairs",
+    "example": "ex-stairs"
+  },
+  {
+    "id": "cut-in-pieces",
+    "name": "Byte times of a message cut into N packets",
+    "tex": "(N + h - 1)\\left(\\frac{M}{N} + H\\right)",
+    "when": "equal links, propagation the same for all cuts",
+    "wrong": "without H: then more packets would always win",
+    "lesson": "store-and-forward",
+    "derive": "fig-race",
+    "example": "ex-race"
+  },
+  {
+    "id": "best-payload",
+    "name": "Best amount of data in a packet",
+    "tex": "x = \\sqrt{\\frac{M H}{h - 1}}",
+    "when": "h links with h above 1; if x does not divide M, try its neighbours",
+    "wrong": "taking x as the whole packet: the header H still has to be added",
+    "lesson": "store-and-forward",
+    "derive": "fig-best",
+    "example": "ex-best"
+  },
+  {
+    "id": "unequal-links",
+    "name": "N packets over links of different rates",
+    "tex": "T = \\sum \\frac{L}{R_i} + \\sum T_p + (N - 1)\\frac{L}{R_{min}}",
+    "when": "equal packets that all wait at the source",
+    "wrong": "N times the first packet's time: the links work at the same moment",
+    "lesson": "store-and-forward",
+    "derive": "fig-slow",
+    "example": "ex-slow"
+  },
+  {
+    "id": "circuit-time",
+    "name": "Time over a circuit",
+    "tex": "T_{setup} + \\frac{M}{R} + h\\,T_p",
+    "when": "the circuit has the rate R for itself",
+    "wrong": "h M / R: a circuit stores nothing on the way",
+    "lesson": "switching",
+    "derive": "fig-faster",
+    "example": "ex-faster"
+  },
+  {
+    "id": "packet-time",
+    "name": "Time over a packet network, headers included",
+    "tex": "(N + h - 1)\\frac{L}{R} + h\\,T_p",
+    "when": "L holds the header, no other traffic",
+    "wrong": "L without the header",
+    "lesson": "switching",
+    "derive": "fig-faster",
+    "example": "ex-faster"
+  },
+  {
+    "id": "sources-without-buffer",
+    "name": "Sources that fit without a buffer",
+    "tex": "\\frac{\\text{link}}{\\text{peak}}",
+    "when": "all sources may be on at once, nothing may be lost",
+    "wrong": "dividing by the average: at the worst moment bits are lost",
+    "lesson": "sharing-a-link",
+    "derive": "fig-peak",
+    "example": "ex-peak"
+  },
+  {
+    "id": "sources-with-buffer",
+    "name": "Sources that fit with a large buffer",
+    "tex": "\\frac{\\text{link}}{\\text{average}}, \\quad \\text{average} = \\text{peak} \\times \\frac{\\text{on}}{\\text{on} + \\text{off}}",
+    "when": "the buffer holds what a hill brings",
+    "wrong": "on / off in place of on / (on + off)",
+    "lesson": "sharing-a-link",
+    "derive": "fig-peak",
+    "example": "ex-peak"
+  },
+  {
+    "id": "backlog",
+    "name": "Queue after each tick",
+    "tex": "q \\leftarrow \\max(0,\\; q + \\text{in} - \\text{out})",
+    "when": "the same number may leave in every tick",
+    "wrong": "adding all differences at once: a quiet tick cannot be saved for later",
+    "lesson": "sharing-a-link",
+    "derive": "fig-queue",
+    "example": "ex-queue"
+  },
+  {
+    "id": "more-than-k",
+    "name": "Chance that more than k of n users send",
+    "tex": "\\sum_{i > k} \\binom{n}{i} p^i (1 - p)^{n - i}",
+    "when": "each user sends with chance p, independently",
+    "wrong": "starting the sum at k: exactly k still fits",
+    "lesson": "sharing-a-link",
+    "derive": "fig-places",
+    "example": "ex-places"
+  }
+]

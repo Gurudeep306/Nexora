@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "The remainder is 000 and is sent",
+  "data": {
+    "messages": [
+      "10110"
+    ],
+    "generators": [
+      "1011"
+    ]
+  }
+}

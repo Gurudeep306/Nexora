@@ -1,0 +1,33 @@
+{
+ "kind": "network",
+ "view": "routing/forward",
+ "title": "One table at a time",
+ "hint": "Each router reads only its own table.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B 2",
+     "A C 5",
+     "B C 1",
+     "B D 7",
+     "C D 3",
+     "D E 1"
+    ]
+   },
+   {
+    "name": "A ring",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "D E 1",
+     "A E 1"
+    ]
+   }
+  ],
+  "from": "A",
+  "to": "D"
+ }
+}

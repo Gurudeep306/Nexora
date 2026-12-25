@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/burst",
+  "title": "A small bucket",
+  "data": {
+    "capacity": 6,
+    "fill": 4,
+    "peak": 8,
+    "unit": "MB",
+    "fixed": true
+  }
+}

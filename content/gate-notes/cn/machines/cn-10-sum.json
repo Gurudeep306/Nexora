@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/sum",
+  "title": "The checksum, word by word",
+  "hint": "Then damage it on the way.",
+  "data": {
+    "words": [
+      "6660",
+      "D555",
+      "8F0C"
+    ]
+  }
+}

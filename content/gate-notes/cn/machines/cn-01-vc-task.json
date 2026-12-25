@@ -1,0 +1,87 @@
+{
+  "kind": "network",
+  "view": "layers/vctask",
+  "title": "Fill the gaps",
+  "data": {
+    "switches": [
+      {
+        "name": "S1",
+        "rows": [
+          {
+            "inPort": 1,
+            "inVc": 7,
+            "outPort": 2,
+            "outVc": 18
+          },
+          {
+            "inPort": 3,
+            "inVc": 4,
+            "outPort": 2,
+            "outVc": 19
+          }
+        ],
+        "ports": {
+          "1": {
+            "to": "A"
+          },
+          "2": {
+            "to": "S2",
+            "port": 1
+          },
+          "3": {
+            "to": "C"
+          }
+        }
+      },
+      {
+        "name": "S2",
+        "rows": [
+          {
+            "inPort": 1,
+            "inVc": 18,
+            "outPort": 2,
+            "outVc": 6
+          },
+          {
+            "inPort": 1,
+            "inVc": 19,
+            "outPort": 3,
+            "outVc": 9
+          }
+        ],
+        "ports": {
+          "1": {
+            "to": "S1",
+            "port": 2
+          },
+          "2": {
+            "to": "B"
+          },
+          "3": {
+            "to": "D"
+          }
+        }
+      }
+    ],
+    "start": {
+      "host": "A",
+      "at": "S1",
+      "port": 1,
+      "vc": 7
+    },
+    "to": "B",
+    "hide": [
+      {
+        "at": "S1",
+        "row": 0,
+        "key": "outVc"
+      },
+      {
+        "at": "S2",
+        "row": 0,
+        "key": "outPort"
+      }
+    ]
+  },
+  "wide": true
+}
