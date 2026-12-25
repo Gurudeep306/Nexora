@@ -60,7 +60,7 @@ export const option: Algorithm = {
 export const chain: Algorithm = {
   id: 'pl-rust-res-chain',
   title: 'A None falls through',
-  blurb: 'Take the first word, read it as a number, double it. Any of that may fail.',
+  blurb: 'Take the first word, read it as a number, double it. Two of these may fail.',
   legend: { active: 'now', dim: 'nothing left' },
   inputs: [{ name: 's', label: 'Text', type: 'string', default: '21 km', hint: 'up to 8 letters' }],
   random: () => ({ s: one(['21 km', 'x7', '8', 'om 5', '40 rs']) }),
@@ -87,7 +87,7 @@ export const chain: Algorithm = {
       t.step('or', n === null ? 'Only here is it decided what None means: 0.' : 'The Some is taken off at the very end.')
       G.keep('dim')
       t.print(String(n === null ? 0 : n * 2))
-      t.step('after', 'Three things could fail, and there is not one if.')
+      t.step('after', 'Two things could fail, and there is not one if.')
     }, { snug: true })
   },
 }
@@ -159,7 +159,7 @@ export const reason: Algorithm = {
   run: (inp) => {
     const s = typed(inp.s, /^\w{1,4}( \w{1,4}){2}$/, 'Type three words of up to 4 letters.')
     const list = s.split(' ')
-    const judge = (w: string) => (!/^\d+$/.test(w) ? 'no number' : Number(w) > 120 ? 'too old' : 'ok')
+    const judge = (w: string) => (!/^\d+$/.test(w) ? `${w} is no number` : Number(w) > 120 ? `${Number(w)} is too old` : 'ok')
     return trace((t) => {
       const G = t.grid('g', list.map(() => [' ']), { rowLabels: list, colLabels: ['age gives'] })
       t.step('start', 'age hands back a number, or a text that says what is wrong.')
@@ -167,10 +167,10 @@ export const reason: Algorithm = {
         const j = judge(w)
         const shown = j === 'ok' ? `Ok(${Number(w)})` : `Err("${j}")`
         G.keep('done', 'dim')
-        if (i === 2) t.ask({ q: `What does age("${w}") hand back?`, answer: shown, wrong: ['Ok(…)', 'Err("no number")', 'Err("too old")'].map((x) => (x === 'Ok(…)' && /^\d+$/.test(w) ? `Ok(${Number(w)})` : x)).filter((x) => x !== shown).slice(0, 2), why: j === 'ok' ? 'It is a number, and not above 120.' : j === 'too old' ? 'It can be read, but the check says no.' : 'parse fails, and map_err puts your words in its place.' })
+        if (i === 2) t.ask({ q: `What does age("${w}") hand back?`, answer: shown, wrong: [/^\d+$/.test(w) ? `Ok(${Number(w)})` : 'Ok(0)', `Err("${w} is no number")`, `Err("${w} is too old")`].filter((x) => x !== shown).slice(0, 2), why: j === 'ok' ? 'It is a number, and not above 120.' : /^\d+$/.test(w) ? 'It can be read, but the check says no.' : 'parse fails, and map_err puts your words in its place.' })
         G.set(i, 0, shown)
         G.role(i, 0, 'active')
-        t.step(j === 'no number' ? 'parse' : j === 'too old' ? 'check' : 'ok', j === 'ok' ? `${w} is a number, and not above 120.` : j === 'too old' ? `${w} is a number, but not a likely age. The function says so itself.` : `parse gives its own error. map_err turns it into your text, and ? sends it out.`)
+        t.step(j === 'ok' ? 'ok' : /^\d+$/.test(w) ? 'check' : 'parse', j === 'ok' ? `${w} is a number, and not above 120.` : /^\d+$/.test(w) ? `${w} is a number, but not a likely age. The function says so itself.` : `parse gives its own error. map_err puts your text in its place, with the value in it. ? sends it out.`)
         G.role(i, 0, j === 'ok' ? 'done' : 'dim')
       })
       t.step('after', 'All three were looked at. A wrong answer is an ordinary value, not a crash.')

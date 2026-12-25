@@ -245,7 +245,7 @@ const selves: Page = {
       good: [
         ['Questions', '`len`, `is_empty`: always `&self`.'],
         ['Changes', '`push`, `clear`: always `&mut self`.'],
-        ['Turning into something else', '`into_bytes`, `join`: they use the value up.'],
+        ['Turning into something else', '`into_bytes`, `into_iter`: they use the value up.'],
       ],
       avoid: [
         '`self` for a method that only calculates. The caller loses the value for nothing.',
@@ -341,7 +341,7 @@ const door: Page = {
       t: 'recipe',
       title: 'How to protect a rule',
       steps: [
-        ['Say the rule in one sentence.', '“A score is never above 100.”'],
+        ['Say the rule in one sentence.', '“A score is from 0 to 100.”'],
         ['Leave the field without `pub`.', 'Now only this module can write to it.'],
         ['Write a `new` that checks and can say None.', 'So no wrong value is ever made.'],
         ['Let each `&mut self` method keep the rule.', 'These are the only places you must check.'],
@@ -372,7 +372,7 @@ const door: Page = {
         {
           title: 'A percentage',
           ask: 'A battery shows 0 to 100. Which doors does it need, and what does each check?',
-          work: ['`new(n)`: refuse what is above 100.', '`use_up(n)`: never below 0.', '`level()`: only reads, so it checks nothing.'],
+          work: ['`new(n)`: refuse what is not from 0 to 100.', '`use_up(n)`: never below 0.', '`level()`: only reads, so it checks nothing.'],
           answer: 'Two doors that check, one that shows. Nobody can set 140.',
         },
         {
@@ -418,13 +418,13 @@ const door: Page = {
       t: 'make',
       id: 'clock',
       title: 'A clock that is never wrong',
-      task: 'Each line is `h m plus`. `new` gives None for a time that does not exist: print `bad`. `add` moves on by some minutes, over midnight too. Print it as `09:05`.',
+      task: 'Each line is `h m plus`. The clock sits in a `mod`, so main has only three doors. `new` gives None for a time that does not exist, `add` moves on by some minutes, over midnight too, and `show` gives `09:05`.',
       tests: [
         { input: '23 50 20\n25 0 5\n', output: '00:10\nbad\n' },
         { input: '9 5 0\n', output: '09:05\n' },
         { input: '12 60 1\n0 0 1500\n', output: 'bad\n01:00\n' },
       ],
-      hints: ['In new: `(h < 24 && m < 60).then_some(Clock { h, m })`.', 'Turn it all into minutes: `h * 60 + m + plus`, and take the rest of 24 * 60.', '`{:02}` prints a number with two digits.'],
+      hints: ['In new: `(h < 24 && m < 60).then_some(Clock { h, m })`.', 'Turn it all into minutes: `h * 60 + m + plus`, and take the rest of 24 * 60.', 'In show, `{:02}` writes a number with two digits.'],
       slips: [
         { id: 'late', out: ['24:10\nbad\n', '09:05\n', 'bad\n25:00\n'], say: 'After 23:59 comes 00:00. Take the rest when you divide by a whole day.' },
         { id: 'thin', out: ['0:10\nbad\n', '9:5\n', 'bad\n1:0\n'], say: 'The time is right. A clock shows two digits each: {:02}.' },

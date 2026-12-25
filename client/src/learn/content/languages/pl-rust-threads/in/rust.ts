@@ -393,28 +393,22 @@ fn main() {
     },
     word: {
       starter: prog`
-use std::sync::{Arc, Mutex};
-use std::thread;
+fn count(text: &str, word: &str) -> usize {
+    text.split_whitespace().filter(|w| *w == word).count()
+}
 
 fn main() {
     let input = std::io::read_to_string(std::io::stdin()).unwrap();
     let mut lines = input.lines().map(str::to_string);
     let word = lines.next().unwrap();
-    let total = Arc::new(Mutex::new(0));
-    let mut all = Vec::new();
+    // your code here: a total that threads can share
+    let mut total = 0;
     for text in lines {
-        let word = word.clone();
-        let total = Arc::clone(&total);
-        all.push(thread::spawn(move || {
-            // your code here
-            let n = text.len() + word.len();
-            *total.lock().unwrap() += n;
-        }));
+        // and here: a thread for each text
+        let n = count(&text, &word);
+        total = n.max(total);
     }
-    for t in all {
-        t.join().unwrap();
-    }
-    println!("{}", total.lock().unwrap());
+    println!("{total}");
 }
 `,
       idiom: 'Simpler still: let each thread give back its n, and add them up after join. Then no Mutex is needed.',
@@ -422,7 +416,6 @@ fn main() {
     order: {
       starter: prog`
 use std::sync::mpsc;
-use std::thread;
 
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
@@ -433,14 +426,12 @@ fn main() {
     let mut out = vec![0; v.len()];
     let (tx, rx) = mpsc::channel();
     for (i, x) in v.into_iter().enumerate() {
-        let tx = tx.clone();
-        thread::spawn(move || tx.send((i, x * x)).unwrap());
+        // your code here: a thread that sends
+        tx.send((i, -x)).unwrap();
     }
-    drop(tx);
-    for (i, y) in rx {
-        // your code here
-        let _ = (i, y);
-        out[0] = -1;
+    // and here: wait for all of them
+    for (i, y) in rx.try_iter() {
+        out[i] = y;
     }
     let out: Vec<String> = out.iter().map(|y| y.to_string()).collect();
     println!("{}", out.join(" "));
@@ -448,32 +439,40 @@ fn main() {
 `,
       idiom: 'If you keep the handles in a Vec and join them in order, the results are in order by themselves.',
     },
-    transfer: {
+    helpers: {
       starter: prog`
-use std::sync::Mutex;
-use std::thread;
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::thread::{self, ThreadId};
 
-fn transfer(a: &Mutex<i32>, b: &Mutex<i32>, n: i32) {
-    // your code here
-    *a.lock().unwrap() -= 2 * n;
-    *b.lock().unwrap() -= n;
+struct Tally {
+    sum: i32,
+    helpers: i32,
+}
+
+fn add(t: &mut Tally, n: i32, main: ThreadId) {
+    t.sum += n;
+    if thread::current().id() != main {
+        t.helpers += 1;
+    }
 }
 
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
-    let v: Vec<i32> = text
-        .split_whitespace()
-        .map(|x| x.parse().unwrap())
-        .collect();
-    let a = Mutex::new(v[0]);
-    let b = Mutex::new(v[1]);
-    thread::scope(|s| {
-        s.spawn(|| transfer(&a, &b, v[2]));
-    });
-    println!("{} {}", a.lock().unwrap(), b.lock().unwrap());
+    let main = thread::current().id();
+    let tally = Rc::new(RefCell::new(Tally { sum: 0, helpers: 0 }));
+    for n in text.split_whitespace() {
+        let n: i32 = n.parse().unwrap();
+        let t = Rc::clone(&tally);
+        let job = move || add(&mut t.borrow_mut(), n, main);
+        // your code here: the job in a thread of its own
+        job();
+    }
+    let t = tally.borrow();
+    println!("{} {}", t.sum, t.helpers);
 }
 `,
-      idiom: 'If money also goes from b to a, always lock in one fixed order, such as by account number.',
+      idiom: 'For two plain numbers, two `AtomicI32` in one `Arc` would do as well, without a lock.',
     },
   },
 }

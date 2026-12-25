@@ -58,22 +58,30 @@ fn main() {
 }
 `,
   clock: prog`
-struct Clock {
-    h: u32,
-    m: u32,
-}
-
-impl Clock {
-    fn new(h: u32, m: u32) -> Option<Clock> {
-        (h < 24 && m < 60).then_some(Clock { h, m })
+mod clock {
+    pub struct Clock {
+        h: u32,
+        m: u32,
     }
 
-    fn add(&mut self, plus: u32) {
-        let all = (self.h * 60 + self.m + plus) % (24 * 60);
-        self.h = all / 60;
-        self.m = all % 60;
+    impl Clock {
+        pub fn new(h: u32, m: u32) -> Option<Clock> {
+            (h < 24 && m < 60).then_some(Clock { h, m })
+        }
+
+        pub fn add(&mut self, plus: u32) {
+            let all = (self.h * 60 + self.m + plus) % (24 * 60);
+            self.h = all / 60;
+            self.m = all % 60;
+        }
+
+        pub fn show(&self) -> String {
+            format!("{:02}:{:02}", self.h, self.m)
+        }
     }
 }
+
+use clock::Clock;
 
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
@@ -82,7 +90,7 @@ fn main() {
         match Clock::new(n[0], n[1]) {
             Some(mut c) => {
                 c.add(n[2]);
-                println!("{:02}:{:02}", c.h, c.m);
+                println!("{}", c.show());
             }
             None => println!("bad"),
         }

@@ -444,7 +444,7 @@ const derive: Page = {
 | \`Copy\` | copied instead of moved | Clone, and only Copy fields |
 | \`PartialEq\`, \`Eq\` | \`==\` | the same; Eq not with \`f64\` |
 | \`PartialOrd\`, \`Ord\` | \`<\`, \`sort\`, \`max\` | PartialEq and Eq |
-| \`Hash\` | key of a HashMap | Eq |
+| \`Hash\` | key of a HashMap, together with Eq | Hash in all fields |
 | \`Default\` | \`T::default()\` | Default in all fields |
 
 There is no derive for \`Display\`: only you know how it should look for people.

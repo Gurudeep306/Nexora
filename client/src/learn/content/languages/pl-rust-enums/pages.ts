@@ -379,10 +379,10 @@ const patterns: Page = {
           answer: 'Three arms. The first two don’t overlap, so only `_` must be last.',
         },
         {
-          title: 'A trap with a name',
-          ask: '`let max = 10; match n { max => "top", _ => "less" }`. What does it say for n = 3?',
-          work: ['A name in a pattern compares nothing. It catches whatever comes.', 'So the new max becomes 3, and the first arm fits.', 'The compiler warns: unreachable pattern.'],
-          answer: '"top", for every n. Write `n if n == max`.',
+          title: 'A point on a map',
+          ask: '`match (x, y) { (0, 0) => "middle", (0, _) | (_, 0) => "on a line", _ => "elsewhere" }`. What about (0, 5)?',
+          work: ['`(0, 0)` wants both to be 0: no.', '`(0, _)`: the first is 0, and the second may be anything.'],
+          answer: '"on a line". If those two arms changed places, nothing would ever be "middle".',
         },
         {
           title: 'Below zero',
@@ -446,7 +446,7 @@ const patterns: Page = {
 
 \`n @ 1..=9\` checks the range and keeps the number as n. \`Some(ref_or_value)\` on a \`&Option<T>\` gives you a \`&T\` without writing any \`&\`.
 
-A name in a pattern is always a **new** variable. \`match n { limit => … }\` does not compare with your limit. It fits everything. To compare, use a guard, or a \`const\` in capitals.
+To compare with a value of your own, use a guard, or a \`const\` in capitals.
 
 Read more: *The Rust Programming Language*, [Pattern syntax](https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html). [Patterns](https://doc.rust-lang.org/reference/patterns.html). *Programming Rust* (2e), chapter 10, "Patterns". McNamara, *Rust in Action*, chapter 3.`,
         },
@@ -465,7 +465,7 @@ const state: Page = {
       title: 'Where is my parcel?',
       scene: 'An order is new, paid, sent or cancelled. A parcel that is on its way can’t be cancelled any more. And it’s never paid and unpaid at once.',
       before: 'Three switches: `paid`, `sent`, `cancelled`, each true or false.',
-      trouble: 'Three switches make eight mixtures, but only four make sense. Sent, but not paid? Nobody stops it.',
+      trouble: 'Three switches make eight mixtures, and some are nonsense. Sent, but not paid? Sent and cancelled? Nobody stops it.',
       idea: 'One enum for the **state**: exactly one at a time. And one `match` that says which **event** leads where.',
       like: [
         ['place', 'Where the parcel is', 'the **state**'],
@@ -591,9 +591,9 @@ const state: Page = {
       blocks: [
         {
           t: 'md',
-          md: `Three bools (\`paid\`, \`sent\`, \`off\`) can be set in 8 ways, and only 4 of them make sense. Every function has to beware of the other 4. The enum has just 4 values.
+          md: `Three bools (\`paid\`, \`sent\`, \`off\`) can be set in 8 ways, and some are nonsense, such as sent but not paid. Every function has to beware of them. The enum has just 4 values.
 
-It gets better with data: \`Sent { on: Date, by: String }\`. An order that was not sent has no date that somebody could read by mistake. The rule is called **make illegal states unrepresentable**.
+It gets better with data: \`Sent { on: Date, by: String }\`. An order that was not sent has no date that somebody could read by mistake. And \`Off { refund: bool }\` would remember whether the customer has to get money back. The rule is called **make illegal states unrepresentable**.
 
 To move data from one state to the next, take the old state out with \`std::mem::replace\` or \`std::mem::take\`, because a field behind \`&mut self\` may never be left empty.
 

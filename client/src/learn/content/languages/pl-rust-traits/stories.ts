@@ -10,8 +10,8 @@ const till = story({
   title: 'What do you cost?',
   blurb: 'Three things lie on the counter. The till asks each one the same question.',
   legend: { active: 'is asked now', done: 'added up' },
-  inputs: [num('c', 'Cups in the pot of tea', 2, 1, 9), num('p', 'Sheets in the notebook', 30, 10, 99)],
-  random: () => ({ c: String(rint(1, 9)), p: String(rint(10, 99)) }),
+  inputs: [num('c', 'Cups in the pot of tea', 2, 1, 9), num('p', 'Pages in the book', 300, 10, 990)],
+  random: () => ({ c: String(rint(1, 9)), p: String(rint(1, 99) * 10) }),
   plain: [
     ['start', 'the till knows only one question'],
     ['ask', '“what do you cost?”'],
@@ -20,16 +20,16 @@ const till = story({
   ],
   play: (t, v) => {
     const c = whole(v.c, 1, 9, 'a number of cups')
-    const p = whole(v.p, 10, 99, 'a number of sheets')
+    const p = whole(v.p, 10, 990, 'a number of pages')
     const things = [
       { name: 'tea', price: c * 10, how: `${c} cup${c === 1 ? '' : 's'} at 10 rupees` },
-      { name: 'book', price: 20 + p, how: `20 rupees, and 1 for each of ${p} sheets` },
+      { name: 'book', price: 50 + Math.trunc(p / 10), how: `50 rupees, and 1 for every 10 of its ${p} pages` },
       { name: 'pen', price: 5, how: 'always 5 rupees' },
     ]
     const G = t.grid('counter', [things.map((x) => x.name), ['', '', '']], { label: 'on the counter', rowLabels: ['thing', 'price'], colLabels: ['1', '2', '3'], dense: true })
     const S = t.array('sum', [0], { label: 'the till shows', index: false })
     let sum = 0
-    t.step('start', 'The till has no list of prices. It doesn’t know what cups or sheets are.')
+    t.step('start', 'The till has no list of prices. It doesn’t know what cups or pages are.')
     things.forEach((x, i) => {
       G.clear()
       for (let k = 0; k < i; k++) G.role(1, k, 'done')

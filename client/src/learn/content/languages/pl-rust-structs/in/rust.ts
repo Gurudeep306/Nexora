@@ -34,14 +34,14 @@ o.send();                  // @send
 impl Score {
   pub fn new(n: i32)
       -> Option<Score> {
-    if n > 100 {           // @try
+    if !(0..=100).contains(&n) { // @try
       return None;         // @no
     }
     Some(Score { value: n }) // @yes
   }
   pub fn add(&mut self, k: i32) {
     let v = self.value + k; // @add
-    self.value = v.min(100); // @add
+    self.value = v.clamp(0, 100); // @add
   }
 }
 // b.value = 500;  refused @field
@@ -465,22 +465,31 @@ fn main() {
     },
     clock: {
       starter: prog`
-struct Clock {
-    h: u32,
-    m: u32,
-}
-
-impl Clock {
-    fn new(h: u32, m: u32) -> Option<Clock> {
-        // your code here
-        Some(Clock { h, m })
+mod clock {
+    pub struct Clock {
+        h: u32,
+        m: u32,
     }
 
-    fn add(&mut self, plus: u32) {
-        // and here
-        self.m += plus;
+    impl Clock {
+        pub fn new(h: u32, m: u32) -> Option<Clock> {
+            // your code here
+            Some(Clock { h, m })
+        }
+
+        pub fn add(&mut self, plus: u32) {
+            // and here
+            self.m += plus;
+        }
+
+        pub fn show(&self) -> String {
+            // and here
+            format!("{}:{}", self.h, self.m)
+        }
     }
 }
+
+use clock::Clock;
 
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
@@ -489,7 +498,7 @@ fn main() {
         match Clock::new(n[0], n[1]) {
             Some(mut c) => {
                 c.add(n[2]);
-                println!("{}:{}", c.h, c.m);
+                println!("{}", c.show());
             }
             None => println!("bad"),
         }
