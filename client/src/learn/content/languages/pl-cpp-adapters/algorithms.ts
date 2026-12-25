@@ -89,7 +89,7 @@ export const turns: Algorithm = {
       const show = (i: number) => `${name(i)}: ${need[i]}`
       const line = need.map((_, i) => i)
       line.forEach((i) => Q.push(show(i)))
-      t.step('start', `${need.length} jobs wait. ${name(0)} came first, so ${name(0)} is at the front.`)
+      t.step('start', need.length === 1 ? 'One job waits: A. It is at the front.' : `${need.length} jobs wait. ${name(0)} came first, so ${name(0)} is at the front.`)
       let asked = false
       let time = 0
       while (line.length) {

@@ -66,7 +66,8 @@ std::cout << *it;               // @use
       ['++it', 'go to the next item'],
       ') {\n    sum += ',
       ['*it', 'the item at this place'],
-      ';\n}',
+      ';\n}\n\n',
+      ['c.rbegin(), c.rend()', 'the same from the back: ++ steps to the front'],
     ],
     'count-if': [
       'std::count_if(',

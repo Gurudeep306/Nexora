@@ -415,6 +415,13 @@ const guard: Page = {
           input: { a: '100 1' },
           answer: 'The 100 yes, the 1 no. "Never below 0" allows 0 itself.',
         },
+        {
+          title: 'Less than nothing',
+          ask: 'Somebody asks to take −50 out of 100. What would happen without the test `amount < 0`?',
+          algo: 'pl-cpp-cla-guard',
+          input: { a: '-50 30' },
+          answer: '−50 is not more than 100, so it would pass, and 100 − (−50) makes 150. The test refuses it.',
+        },
       ],
     },
     {
@@ -441,7 +448,7 @@ const guard: Page = {
         'Objects of the same class may read each other’s private members.',
       ],
     },
-    { t: 'arrange', id: 'take', title: 'Write the guard', goal: 'take refuses when there is too little. It prints 1 20, then 0 20.' },
+    { t: 'arrange', id: 'take', title: 'Write the guard', goal: 'take refuses a negative amount, and more than there is. It prints 1 20, then 0 20.' },
     {
       t: 'make',
       id: 'battery',

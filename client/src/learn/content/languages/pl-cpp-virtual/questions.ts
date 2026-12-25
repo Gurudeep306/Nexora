@@ -28,6 +28,15 @@ export const questions: Question[] = [
     explain: 'This is what virtual functions are for: old code works with new classes.',
   },
   {
+    id: 'inh-sl-down', topic: T, page: 'dispatch', kind: 'mcq', difficulty: 'hard',
+    title: 'Is there a Dog behind it?',
+    prompt: '`Animal& a` may refer to a Dog. How do you find out safely, when Animal has a virtual function?',
+    options: ['`(Dog&)a`', '`dynamic_cast<Dog*>(&a)`, which gives nullptr if it is no Dog', '`a.tricks`'],
+    miss: ['It believes you, even when it is a Cat.', '', 'The compiler sees an Animal, and an Animal has no tricks.'],
+    answer: 1,
+    explain: 'The first one asks nothing and simply believes you. If you need this often, a virtual function is the better way.',
+  },
+  {
     id: 'vir-ta-count', topic: T, page: 'table', kind: 'numeric', difficulty: 'medium',
     title: 'How many tables?',
     prompt: 'Shape, Circle and Square have virtual functions. The program makes 1000 circles and 1000 squares. How many tables are there?',

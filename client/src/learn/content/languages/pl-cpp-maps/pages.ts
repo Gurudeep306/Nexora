@@ -274,7 +274,7 @@ const brackets: Page = {
       t: 'recap',
       mistakes: [
         ['Using brackets in a test: `if (m[x] > 0)`.', 'The map grows with every question.', 'Write `if (m.contains(x))`.'],
-        ['Asking for the size after some lookups with `[]`.', 'It is larger than the number of things you put in.', 'Look up with `find`.'],
+        ['Counting `Asha` and `asha` as one name.', 'Two entries, without any message: to a map they are two keys.', 'Write all names in one way before you count.'],
       ],
       points: [
         '`m[key]` gives the value, and makes the entry if it is missing.',

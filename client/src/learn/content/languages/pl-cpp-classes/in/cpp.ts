@@ -37,7 +37,8 @@ class Wallet {
   int balance = 100;
 public:
   bool take(int amount) {
-    if (amount > balance)    // @check
+    if (amount < 0 ||        // @check
+        amount > balance)    // @check
       return false;          // @refuse
     balance -= amount;       // @take
     return true;
@@ -153,7 +154,7 @@ class Wallet {
 public:
     explicit Wallet(int start) : balance(start) {}
     bool take(int amount) {
-        if (amount > balance) return false;
+        if (amount < 0 || amount > balance) return false;
         balance -= amount;
         return true;
     }
@@ -379,7 +380,7 @@ int main() {
       before: '#include <iostream>\n\nclass Wallet {\n    int balance = 50;\npublic:\n    int get() const { return balance; }',
       lines: [
         '    bool take(int amount) {',
-        '        if (amount {{>|<}} balance) return {{false|true}};',
+        '        if (amount < 0 || amount {{>|<}} balance) return {{false|true}};',
         '        balance -= amount;',
         '        return true;',
         '    }',

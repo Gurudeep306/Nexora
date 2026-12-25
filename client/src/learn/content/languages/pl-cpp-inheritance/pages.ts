@@ -430,7 +430,7 @@ const slicing: Page = {
         { id: 'tricks-lost', out: ['Rex 4 0\n', 'Luna 1 0\n', 'Moti 10 0\n'], say: 'The age is right, but the tricks are gone. The dog went through an Animal, and came back without them.' },
       ],
     },
-    { t: 'check', ids: ['inh-sl-lines', 'inh-sl-vector', 'inh-sl-down'] },
+    { t: 'check', ids: ['inh-sl-lines', 'inh-sl-vector', 'inh-sl-twice'] },
     {
       t: 'deeper',
       title: 'How to forbid it',
