@@ -24,6 +24,18 @@ const arrays: Page = {
         ['Rest', 'Three dots on the left: an array with all that is left.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-des-story-race', caption: 'Only the place counts. Try it with one runner.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'A row of runners in the order they came in. One is for gold, one for bronze, the others for a certificate.'],
+        ['How do I find the one for gold?', 'By the place in the row. I don’t need to know any name for that.'],
+        ['What do I write for that without help?', 'One line per place: `xs[0]`, `xs[2]`, and so on. The number in each line is easy to get wrong.'],
+        ['Could the places show themselves?', 'Yes, if I lay my names in a row as well: the first name under the first runner, and so on.'],
+        ['What about those I don’t need, and those I can’t count?', 'An empty place skips one. And one name at the end can take everybody who is left.'],
+        ['How do I write such a row of names?', 'In square brackets, on the left of the `=`. Handing a value out like this is called **destructuring**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-array', caption: 'Try it with a single number.' },
     { t: 'syntax', id: 'places', title: 'Skip, default, rest' },
     {
@@ -58,6 +70,37 @@ const arrays: Page = {
         { do: 'The right side goes first. It makes a new array of the old values: `[8, 3]`.', now: { a: '3', b: '8' } },
         { do: 'The left side hands it out: `a` gets the first item, `b` the second.', now: { a: '8', b: '3' } },
         { do: 'Print both.', now: { a: '8', b: '3' }, out: '8 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Only two came',
+          ask: 'xs is 3 and 8. What do `first`, `second` and `rest` get?',
+          algo: 'pl-js-des-array',
+          input: { xs: '3 8' },
+          answer: '3, 8 and `[]`. `rest` is an array even when nobody is left.',
+        },
+        {
+          title: 'Hours and seconds',
+          ask: 'A clock says `"09:45:30"`. You want the hours and the seconds, not the minutes. What do you write?',
+          work: [
+            '`"09:45:30".split(":")` gives three texts: 09, 45, 30.',
+            'The hours stand at place 0, the seconds at place 2.',
+            'Leave the place between them empty: `[h, , s]`.',
+          ],
+          answer: '`const [h, , s] = time.split(":")`. `h` is `"09"` and `s` is `"30"`.',
+        },
+        {
+          title: 'Three change seats',
+          ask: 'a is 1, b is 2 and c is 3. What are they after `[a, b, c] = [b, c, a]`?',
+          work: [
+            'The right side goes first, with the old values: `[2, 3, 1]`.',
+            'Then it is handed out: a gets 2, b gets 3, c gets 1.',
+          ],
+          answer: '2, 3 and 1. Nothing is lost, because the new array holds all three.',
+        },
       ],
     },
     {
@@ -145,6 +188,18 @@ const objects: Page = {
         ['Pattern', 'The left side: it has the same shape as the object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-des-story-bag', caption: 'Take things by their place, and tomorrow it goes wrong. Then type name.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want from the bag?', 'Two things of many: the key and the ticket.'],
+        ['Can I say “the second from the top”?', 'Today, yes. Tomorrow the bag is packed in another way, and I pull out the cup.'],
+        ['What stays the same every day?', 'What the things are called. The key is the key, wherever it lies.'],
+        ['So how should I ask?', 'By name. Then nobody has to know the order, and I don’t have to look at the rest.'],
+        ['What if one of them isn’t in the bag?', 'Then I want to say beforehand what to take instead.'],
+        ['How do I write that?', 'With the names in curly brackets, on the left of the `=`. This is **destructuring by name**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-object', caption: 'Then type null for the city. The default stays out.' },
     { t: 'syntax', id: 'names', title: 'Field, new name, default' },
     {
@@ -179,6 +234,38 @@ const objects: Page = {
         { do: '`{ pin }` takes the pin out into a variable.', now: { user: 'name, pin, age', pin: '42' } },
         { do: '`...rest` makes a new object of all fields not named. The user is as before.', now: { user: 'name, pin, age', pin: '42', rest: 'name, age' } },
         { do: 'Print the rest.', now: { pin: '42', rest: 'name, age' }, out: "{ name: 'Om', age: 30 }" },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The weather, please',
+          ask: 'A server answers `{ temp: 31, wind: 12, city: "Pune" }`. What does `const { wind, temp } = answer` give?',
+          work: [
+            '`wind` looks for the field wind: 12.',
+            '`temp` looks for the field temp: 31.',
+            'The order in the brackets is another one. That does not matter.',
+          ],
+          answer: '`wind` is 12 and `temp` is 31. The city is left alone.',
+        },
+        {
+          title: 'A city that is there',
+          ask: 'Now the city is `"Goa"` and the age 30. Is the default “Pune” used?',
+          algo: 'pl-js-des-object',
+          input: { c: '"Goa"', a: '30' },
+          answer: 'No. A default steps in only when the field is `undefined`.',
+        },
+        {
+          title: 'One wrong letter',
+          ask: 'The object has the field `temp`. You write `const { Temp } = answer`. What do you get?',
+          work: [
+            '`Temp` looks for a field with a capital T.',
+            'There is none. Capital and small letters are different.',
+            'A missing field is no error in JavaScript.',
+          ],
+          answer: '`undefined`, with no warning. If a name comes out empty, look at its spelling first.',
+        },
       ],
     },
     {
@@ -265,6 +352,18 @@ const spread: Page = {
         ['Shallow copy', 'A copy of the first level only. What lies deeper is shared.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-des-story-rules', caption: 'The house’s own sheet stays clean. Change something that is not on it: pool.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does each guest need?', 'All the rules of the house, with one or two changes of their own.'],
+        ['Why not write on the house’s sheet?', 'The next guest would read my changes. That sheet belongs to everybody.'],
+        ['Must I write all the rules out again?', 'By hand, yes, and one is soon forgotten. I would rather have the whole sheet copied at once.'],
+        ['Where do I put my changes?', 'Below the copied rules. Whoever reads from top to bottom takes the last word on each point.'],
+        ['What if I put them on top?', 'Then the house’s rule comes later and wins, and my change is gone.'],
+        ['How do I say “copy it all in here”?', 'With three dots in a new object: `{ ...rules, quiet: 23 }`. The dots are called **spread**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-spread', caption: 'Then let base come last. My size is gone.' },
     { t: 'syntax', id: 'dots', title: 'A new one from old ones' },
     {
@@ -301,6 +400,38 @@ const spread: Page = {
         { do: 'Push into the list. There is one list, so both see it.', now: { 'a.name': 'tea', 'a.tags': "['hot', 'sweet']", 'b.name': 'cake', 'b.tags': 'the same list' } },
         { do: 'Print the name of `a`.', out: 'tea' },
         { do: 'Print how many tags `a` has.', out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who works today?',
+          ask: 'In the morning Om and Ila, in the evening Raj, and Eva between them. Make one list.',
+          work: [
+            'Open a new array and pour the morning in: Om, Ila.',
+            'Then write Eva.',
+            'Then pour the evening in: Raj.',
+          ],
+          answer: '`[...morning, "Eva", ...evening]`: Om, Ila, Eva, Raj. The two old lists are untouched.',
+        },
+        {
+          title: 'The wrong one last',
+          ask: 'My size is 20, and base has 14. Now base is poured in last. Which size counts?',
+          algo: 'pl-js-des-spread',
+          input: { o: 'base', s: '20' },
+          answer: '14. The font stays, because base has none to replace it.',
+        },
+        {
+          title: 'Nothing to pour',
+          ask: 'A new user has no settings yet: `saved` is `null`. What do `{ ...saved, size: 14 }` and `[...saved]` do?',
+          work: [
+            'In curly brackets, `null` is treated as having no fields.',
+            'So the new object has only the size.',
+            'In square brackets, something is needed that can be walked over. `null` can’t be.',
+          ],
+          answer: '`{ size: 14 }`, but a TypeError for the array.',
+        },
       ],
     },
     {
@@ -388,6 +519,18 @@ const functions: Page = {
         ['Default', 'The value taken when the caller gives none.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-des-story-tea', caption: 'Say nothing at all, and you still get a tea. Then ask for a big one.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the tea seller need to know?', 'Which tea, how large, and hot or cold.'],
+        ['What do most people say?', 'Only which tea. Everything else is as usual, and the seller knows what is usual.'],
+        ['What if I had to say it all, in a fixed order?', '“Chai, small, no, yes.” Nobody understands the “no”, and to change the last word I must say all the others.'],
+        ['How do I speak up in a café?', 'I name what is different: “but cold”. The name says what I mean, so the order does not matter.'],
+        ['Who keeps what is usual?', 'The seller, once, for all customers. Not every customer again and again.'],
+        ['How does a function do that?', 'It takes **one object with named options** and takes it apart at once, each with a **default**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-des-rest', caption: 'One array goes out, and another one arrives.' },
     { t: 'syntax', id: 'options', title: 'Arguments with names' },
     {
@@ -421,6 +564,37 @@ const functions: Page = {
         { do: 'Tea with an empty object. Neither field is there, so both defaults are used.', now: { what: 'tea', size: 'small', hot: 'true' }, out: 'tea small true' },
         { do: 'Milk with `hot: false`. Only the size comes from the default.', now: { what: 'milk', size: 'small', hot: 'false' }, out: 'milk small false' },
         { do: 'Soup without any object. `= {}` steps in, and then both defaults.', now: { what: 'soup', size: 'small', hot: 'true' }, out: 'soup small true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A single price',
+          ask: '`bill("Om", ...[5])`: what does `prices` hold in the function?',
+          algo: 'pl-js-des-rest',
+          input: { xs: '5' },
+          answer: '`[ 5 ]`. Also a single value comes in an array.',
+        },
+        {
+          title: 'Setting an alarm',
+          ask: '`alarm(time, { days = 1, sound = "bell" } = {})` is called as `alarm("6:30", { sound: "bird" })`. What does each name hold?',
+          work: [
+            '`time` is the first argument: 6:30.',
+            '`days` was not named, so it takes its default: 1.',
+            '`sound` was named: bird.',
+          ],
+          answer: '6:30, 1 and bird. The caller said only what is different.',
+        },
+        {
+          title: 'The largest of nothing',
+          ask: 'What does `Math.max(...[])` give?',
+          work: [
+            'The dots spread an empty array, so no argument arrives.',
+            '`Math.max()` starts from the smallest there is and meets nothing larger.',
+          ],
+          answer: '`-Infinity`. Ask for `xs.length` first if the array may be empty.',
+        },
       ],
     },
     {

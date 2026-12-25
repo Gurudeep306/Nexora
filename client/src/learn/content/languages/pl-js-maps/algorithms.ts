@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { oneOf, typed, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Map and Set beyond counting: keys that keep their kind, objects as keys,
@@ -205,4 +206,4 @@ export const weak: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [keys, same, together, weak]
+export const algorithms: Algorithm[] = [...stories, keys, same, together, weak]

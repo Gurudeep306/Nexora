@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Data as text: what survives JSON, what a date does with a day that is not
@@ -187,4 +188,4 @@ export const groups: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [json, month, walk, groups]
+export const algorithms: Algorithm[] = [...stories, json, month, walk, groups]

@@ -25,6 +25,18 @@ const keys: Page = {
         ['Map', 'A collection of pairs: a key, and the value that belongs to it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-map-story-drawers', caption: 'Without labels you open drawer after drawer. Type yes and try again.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have in hand at the shelf?', 'A name, “screws”. I don’t have the number of a drawer.'],
+        ['What if the drawers had no labels?', 'I would open one after the other. With 100 drawers, that can be 100 looks.'],
+        ['What does a label change?', 'It leads from the name straight to the contents. One look is enough, however many drawers there are.'],
+        ['What must such a shelf promise me?', 'A label stays as I wrote it, it stands there once, and a new shelf has no labels at all.'],
+        ['Does a plain object promise that?', 'Nearly. But it turns 7 into “7”, and it knows a few names before anything was put in.'],
+        ['What is made for just this?', 'A **`Map`**: you give it a **key** and get the **value** that lies there.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-keys', caption: 'In the object, 7 and "7" are one key.' },
     { t: 'syntax', id: 'both', title: 'The same, twice' },
     {
@@ -60,6 +72,38 @@ const keys: Page = {
         { do: 'Put in “1”. In the object, the numbers go from small to large.', now: { obj: '1 2 b', map: 'b 2 1' } },
         { do: 'Print the keys of the object.', out: '1 2 b' },
         { do: 'Print the keys of the Map: in the order of arrival.', out: 'b 2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same number twice',
+          ask: 'Now both keys are the number 7. How many lines does the Map have?',
+          algo: 'pl-js-map-keys',
+          input: { n: '7', m: '7' },
+          answer: 'One. The same key again only gets a new value.',
+        },
+        {
+          title: 'What do people drink?',
+          ask: 'Somebody orders tea, milk, tea. Count with a Map. What does each step look up?',
+          work: [
+            '`get("tea")` gives `undefined`, so take 0. Set tea to 1.',
+            '`get("milk")` gives `undefined`, so take 0. Set milk to 1.',
+            '`get("tea")` gives 1. Set tea to 2.',
+          ],
+          answer: 'tea 2, milk 1. It was looked up three times, and nothing was searched.',
+        },
+        {
+          title: 'None left, or never sold?',
+          ask: 'The stock Map holds tea with the value 0. Nobody ever put in cups. How can you tell the two apart?',
+          work: [
+            '`get("tea")` gives 0, and `get("cup")` gives `undefined`.',
+            'In an `if`, both count as no.',
+            '`has("tea")` is true, and `has("cup")` is false.',
+          ],
+          answer: 'Ask with `has`. It looks for the key and not at the value.',
+        },
       ],
     },
     {
@@ -147,6 +191,17 @@ const objects: Page = {
         ['The same object', 'Two names lead to one object. Two objects that only look alike are not the same.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-map-story-two', caption: 'Both girls are called Asha. Write by name first, then type girl.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do the 9 points belong to?', 'To a girl. The name is only what the teacher wrote down.'],
+        ['What goes wrong with the name?', 'Two girls share it. The second note lands on the first, and nobody can take them apart again.'],
+        ['Could I invent a better text?', 'A roll number would do, if each one has one. A button on a page or a place in a game often has none.'],
+        ['What is never shared?', 'The girl herself. However alike two girls look, they are two.'],
+        ['Can I look something up by the thing itself?', 'Yes. In a Map, **the object itself can be the key**. It asks one thing only: is it this very one?'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-same', caption: 'Follow the arrows, then look for asha instead.' },
     { t: 'syntax', id: 'walk', title: 'Walking over a Map' },
     {
@@ -180,6 +235,38 @@ const objects: Page = {
         { do: 'The Set holds NaN and one array.', now: { s: 'NaN, [1]' } },
         { do: 'Ask for NaN. A Set treats NaN as equal to itself, so it is found.', now: { s: 'NaN, [1]' }, out: 'true' },
         { do: 'Ask for `[1]`. This is a second array that only looks like the first.', now: { s: 'NaN, [1]' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same girl',
+          ask: 'Now look for `asha` and not for her twin. What comes back?',
+          algo: 'pl-js-map-same',
+          input: { w: 'asha' },
+          answer: '`Mon`. `asha` and the key lead to one and the same object.',
+        },
+        {
+          title: 'Red bicycles',
+          ask: '`a` and `b` are both `{ color: "red" }`, each written out. Then `const c = a`. How many bicycles are in `new Set([a, b, c])`?',
+          work: [
+            '`a` goes in.',
+            '`b` looks alike, but it is a second object. It goes in, too.',
+            '`c` is only another name for the first one. It is in there already.',
+          ],
+          answer: 'Two.',
+        },
+        {
+          title: 'Which lamp was it?',
+          ask: 'Two lamps are alike: `{ on: false }`. Somebody presses the first, the second, and the first again. How do you count for each lamp?',
+          work: [
+            'Take a Map with the lamp itself as key.',
+            'First lamp: 1. Second lamp: another object, so a line of its own, 1.',
+            'The first again: the same object, so 2.',
+          ],
+          answer: '2 and 1, although nothing in the lamps tells them apart.',
+        },
       ],
     },
     {
@@ -265,6 +352,18 @@ const sets: Page = {
         ['Set', 'A collection in which each value exists only once.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-map-story-lists', caption: 'Name by name: is it on the other list, too?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'Two lists of names, and three questions about them.'],
+        ['How would I find out by hand?', 'Take a name from Asha’s list and look for it on Ravi’s list. Then the next name.'],
+        ['What is the same in all three questions?', 'That one look: is this name on the other list? Only what I do with the answer differs.'],
+        ['What do I do with a yes or a no?', '“Both” keeps every yes. “Only Asha” keeps every no. “Everybody” takes all names, but each one once.'],
+        ['Does it matter where on the list a name stands?', 'No. It is on the list, or it is not. Twice is the same as once.'],
+        ['What fits that?', 'A collection that holds each value once: a **`Set`**. Each of the three questions is one of its methods.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-sets', caption: 'Try union, then difference.' },
     { t: 'syntax', id: 'ops', title: 'Seven questions for two sets' },
     {
@@ -300,6 +399,38 @@ const sets: Page = {
         { do: '`y` is b without a. Both are in a, so nothing is left.', now: { y: '(empty)' } },
         { do: 'Print the size of `x`.', now: { x: '3' }, out: '1' },
         { do: 'Print the size of `y`.', now: { y: '(empty)' }, out: '0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Packing a bag',
+          ask: 'You need a pen, a map and a key. In the bag are a pen and a cup. What is still missing?',
+          work: [
+            'The question is: needed, but not in the bag. That is `needed.difference(bag)`.',
+            'The pen is in the bag, so it falls away.',
+            'Map and key are not in the bag, so they stay.',
+            'The cup is not needed. Nobody asks about it.',
+          ],
+          answer: 'The map and the key.',
+        },
+        {
+          title: 'Two bus lines',
+          ask: 'Line a stops at 4 and 5, line b at 5 and 6. Which stops can you reach with either of them?',
+          algo: 'pl-js-map-sets',
+          input: { op: 'union', a: '4 5', b: '5 6' },
+          answer: '4, 5 and 6. Stop 5 is on both lines and counts once.',
+        },
+        {
+          title: 'Nothing is needed',
+          ask: '`needed` is an empty Set. What does `needed.isSubsetOf(bag)` say: is everything in the bag?',
+          work: [
+            'It looks for something needed that is not in the bag.',
+            'There is nothing needed, so nothing is missing.',
+          ],
+          answer: '`true`. An empty Set is part of every Set, just as `every` is true for an empty array.',
+        },
       ],
     },
     {
@@ -384,6 +515,18 @@ const weak: Page = {
         ['Garbage collector', 'The part of JavaScript that clears away objects nobody can reach any more.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-map-story-parcels', caption: 'Watch the book when the parcels leave. Then stick the notes on.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to remember?', 'Something about a thing that is not mine, such as a parcel that passes my desk.'],
+        ['Could I keep a book?', 'Yes, with one line for each parcel. For the first day, that works well.'],
+        ['What happens to a line when its parcel leaves?', 'It stays. Nobody tells me that the parcel is gone, so I never cross the line out.'],
+        ['Why is it worse in a program?', 'An object is cleared away only when nobody holds on to it. My book holds on to all of them, so none can go.'],
+        ['So what must my notes not do?', 'They must not count as holding on. When only my note is left, both may be cleared away.'],
+        ['Is there something like that?', 'Yes, a Map that does not hold on to its keys: a **`WeakMap`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-map-weak', caption: 'Type Map, and see who holds on.' },
     { t: 'syntax', id: 'weak', title: 'Four methods, and that is all' },
     {
@@ -419,6 +562,38 @@ const weak: Page = {
         { do: 'Third visit: n is 2. Store 3.', now: { n: '2', visits: 'user → 3' } },
         { do: 'Print the user. No count is in it.', out: "{ name: 'Asha' }" },
         { do: 'Print the note.', out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same with a book',
+          ask: 'Now with a Map. The program lets go of the page. Can page and note be cleared away?',
+          algo: 'pl-js-map-weak',
+          input: { k: 'Map' },
+          answer: 'No. The Map can still reach both of them, for as long as it lives.',
+        },
+        {
+          title: 'Which of these can be a key?',
+          ask: 'A button, the number 7, a list of names, the text “tea”. Which can be keys of a WeakMap?',
+          work: [
+            'The button is an object: yes. The list is an array, and that is an object, too: yes.',
+            'Any 7 is the same 7. Nobody can say when it is gone: no.',
+            'With the text it is the same: no.',
+          ],
+          answer: 'The button and the list. For the other two, `set` throws a TypeError.',
+        },
+        {
+          title: 'Still in use somewhere',
+          ask: 'A page object is in the array `open`. You write `page = null`. Is its note in the WeakMap gone soon?',
+          work: [
+            'The variable `page` has let go.',
+            'The array `open` still leads to the object.',
+            'So the object is not cleared away, and its note stays with it.',
+          ],
+          answer: 'No. A note can only go when nothing at all leads to the object.',
+        },
       ],
     },
     {
