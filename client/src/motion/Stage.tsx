@@ -5,7 +5,7 @@
 */
 import { createContext, memo, useContext } from 'react'
 import type { Tone } from './model.ts'
-import { R_BOX, R_CELL, legacyTone } from './grammar.ts'
+import { R_BOX, R_CELL, faceFadeStyle, legacyTone } from './grammar.ts'
 import { PartArt, ART_H, ART_W } from './parts.tsx'
 import { CARD, FONT, PART_ART, cardRows, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
@@ -20,6 +20,9 @@ const show = (v: string | number | null) => (v === null ? '' : String(v))
  */
 const InkCtx = createContext(false)
 const useInkStage = () => useContext(InkCtx)
+const FaceFadeCtx = createContext<{ fill: string; stroke: string } | undefined>(undefined)
+/** The inline colours for a box's surface while its state fades in (none at rest). */
+const useFaceFade = () => useContext(FaceFadeCtx)
 /** The tone the CSS reads: Ink draws every state; the old look its nearest old tone. */
 const toneAttr = (ink: boolean, t: Tone | undefined) => (t === undefined ? undefined : ink ? t : legacyTone(t))
 /** Ink's value size (mono 14, 03 §G6). */
@@ -83,7 +86,8 @@ function Value({ now, was, k, x, y, w, wrap }: { now: string; was?: string; k: n
 
 function Face({ w, h, rx }: { w: number; h: number; rx: number }) {
   // Ink: one rect, no lit top edge; strokes keep their weight when the figure scales.
-  if (useInkStage()) return <rect className="nm-face" x={0.5} y={0.5} width={w - 1} height={h - 1} rx={rx} vectorEffect="non-scaling-stroke" />
+  const fade = useFaceFade()
+  if (useInkStage()) return <rect className="nm-face" x={0.5} y={0.5} width={w - 1} height={h - 1} rx={rx} vectorEffect="non-scaling-stroke" style={fade} />
   return (
     <>
       <rect className="nm-face" x={0.5} y={0.5} width={w - 1} height={h - 1} rx={rx} />
@@ -252,10 +256,11 @@ function Circle({ d }: { d: DrawBlock }) {
   const rx = d.w / 2
   const ry = d.h / 2
   const ink = useInkStage()
+  const fade = useFaceFade()
   if (ink)
     return (
       <>
-        <ellipse className="nm-face" cx={rx} cy={ry} rx={rx - 0.5} ry={ry - 0.5} vectorEffect="non-scaling-stroke" />
+        <ellipse className="nm-face" cx={rx} cy={ry} rx={rx - 0.5} ry={ry - 0.5} vectorEffect="non-scaling-stroke" style={fade} />
         {d.block.ring && <ellipse className="nm-ring2" cx={rx} cy={ry} rx={rx - 3.5} ry={ry - 3.5} />}
         {f && <Value now={show(f.value)} was={was ? show(was.value) : undefined} k={d.swap} x={rx} y={ry} w={d.w - 12} wrap={d.wrap} />}
       </>
@@ -287,11 +292,12 @@ export function gateBody(kind: string, w: number, h: number) {
 
 function Gate({ d }: { d: DrawBlock }) {
   const g = gateBody(d.block.gate ?? 'buf', d.w, d.h)
+  const fade = useFaceFade()
   return (
     <>
-      <path className="nm-face" d={g.body} />
+      <path className="nm-face" d={g.body} style={fade} />
       {g.back && <path className="nm-gate-back" d={g.back} />}
-      {g.bubble && <circle className="nm-face" cx={g.bubble.cx} cy={g.bubble.cy} r={g.bubble.r} />}
+      {g.bubble && <circle className="nm-face" cx={g.bubble.cx} cy={g.bubble.cy} r={g.bubble.r} style={fade} />}
       <text className="nm-gate-label" x={d.block.gate === 'not' || d.block.gate === 'buf' ? d.w * 0.3 : d.w * 0.42} y={d.h / 2} textAnchor="middle" dominantBaseline="central">
         {(d.block.gate ?? '').toUpperCase()}
       </text>
@@ -321,16 +327,17 @@ function Keys({ d }: { d: DrawBlock }) {
 
 /** A point on a number line. */
 function Dot({ d }: { d: DrawBlock }) {
-  return <circle className="nm-face nm-dot" cx={d.w / 2} cy={d.h / 2} r={d.w / 2 - 1} />
+  return <circle className="nm-face nm-dot" cx={d.w / 2} cy={d.h / 2} r={d.w / 2 - 1} style={useFaceFade()} />
 }
 
 function Bar({ d }: { d: DrawBlock }) {
   const f = d.block.fields[0]
   // Ink: Gantt bars are square and abut (03 §G9 timeline).
   const ink = useInkStage()
+  const fade = useFaceFade()
   return (
     <>
-      <rect className="nm-face" x={0.5} y={0.5} width={Math.max(0, d.w - 1)} height={d.h - 1} rx={ink ? 0 : Math.min(8, d.w / 2)} />
+      <rect className="nm-face" x={0.5} y={0.5} width={Math.max(0, d.w - 1)} height={d.h - 1} rx={ink ? 0 : Math.min(8, d.w / 2)} style={fade} />
       {d.w > 22 && f && <Fit text={show(f.value)} x={d.w / 2} y={d.h / 2} w={d.w - 10} size={ink ? 12 : 15} wrap={d.wrap} />}
     </>
   )
@@ -348,7 +355,7 @@ function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
  * skips the render. Only what moves, fades or cross-fades is drawn again.
  */
 function sameDraw(a: DrawBlock, b: DrawBlock) {
-  return a.block === b.block && a.was === b.was && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h && a.opacity === b.opacity && a.scale === b.scale && a.swap === b.swap && a.glow === b.glow && a.wrap === b.wrap
+  return a.block === b.block && a.was === b.was && a.x === b.x && a.y === b.y && a.w === b.w && a.h === b.h && a.opacity === b.opacity && a.scale === b.scale && a.swap === b.swap && a.glow === b.glow && a.wrap === b.wrap && a.toneWas === b.toneWas && a.toneFade === b.toneFade
 }
 
 type BlockProps = { d: DrawBlock; side: 'top' | 'bottom' | 'right'; capLeft?: boolean }
@@ -360,11 +367,16 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
   const tf = `translate(${d.x} ${d.y})${d.scale !== 1 ? ` translate(${cx} ${cy}) scale(${d.scale}) translate(${-cx} ${-cy})` : ''}`
   const cap = b.caption ? captionSpot(d, side) : null
   const ink = useInkStage()
+  const shape = b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />
+  // Ink: a change of state fades the box's surface in (text boxes have no surface to fade).
+  const fade = d.toneFade !== undefined && d.toneFade < 1 && b.group !== 'char' && b.group !== 'line' ? faceFadeStyle(d.toneWas, b.tone, d.toneFade) : undefined
   return (
     <g transform={tf} opacity={d.opacity} data-id={b.id}>
-      <g className="nm-block" data-text={b.group === 'char' || b.group === 'line' ? b.group : undefined} data-tone={toneAttr(ink, b.tone)}>
-        {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
-      </g>
+      <FaceFadeCtx.Provider value={fade}>
+        <g className="nm-block" data-text={b.group === 'char' || b.group === 'line' ? b.group : undefined} data-tone={toneAttr(ink, b.tone)}>
+          {shape}
+        </g>
+      </FaceFadeCtx.Provider>
       {cap && (
         <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
           {b.caption}

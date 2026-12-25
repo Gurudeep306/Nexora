@@ -520,8 +520,9 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-rim,
 :root[data-ui='ink'] .nm-glow,
 :root[data-ui='ink'] .nm-token-halo { display: none; }
-:root[data-ui='ink'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); transition: fill 180ms cubic-bezier(0, 0, 0.3, 1), stroke 180ms cubic-bezier(0, 0, 0.3, 1); }
-:root[data-ui='ink'] .nm-cell-field { fill: transparent; }
+/* A box's change of state fades in the stage (Stage.tsx INK_FACE, faceFadeStyle), never by a CSS transition: one on every box made each step start a long style pass. The state rules below must match INK_FACE (tests/nexora-motion-tone-fade.test.js). */
+:root[data-ui='ink'] .nm-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); transition: none; }
+:root[data-ui='ink'] .nm-cell-field { fill: transparent; transition: none; }
 :root[data-ui='ink'] .nm-tray { fill: none; stroke: var(--fig-faint); stroke-width: var(--fig-stroke-guide); }
 :root[data-ui='ink'] .nm-title-text { fill: var(--fig-index); font: 500 12px var(--fig-sans); }
 
@@ -698,10 +699,6 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-part .nm-pt-lit { stroke: var(--fig-ink); }
 :root[data-ui='ink'] .nm-part .nm-pt-on, :root[data-ui='ink'] .nm-pt-badge[data-load='busy'] circle { fill: var(--fig-ink); }
 :root[data-ui='ink'] .nm-part[data-load='failed'] .nm-part-insides { filter: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-ui='ink'] .nm-face { transition: none; }
-}
 
 /* A value under a tree node (group 'valued') stands on the edge to its children: clear the line behind it. */
 :root[data-ui='ink'] .nm-on-wire { fill: var(--fig-ink); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
