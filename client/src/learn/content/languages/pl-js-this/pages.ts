@@ -24,6 +24,18 @@ const dot: Page = {
         ['Strict mode', 'Stricter rules, switched on by `"use strict"`. Classes and modules always have them.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-this-story-card', caption: 'One card for all of them. Change who reads it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is written on the card?', '“My name is …”. The word “my” says whose name it is, without saying a name.'],
+        ['What would I write without the word “my”?', 'A card for each person, with the name printed on it. Ten people, ten cards, all nearly the same.'],
+        ['When does “my” get its meaning?', 'Not when the card is written. Only when somebody holds it and reads it aloud.'],
+        ['Who is it, then?', 'The one who is reading. If the card goes on to the next one, “my” means the next one.'],
+        ['How do I say in JavaScript who is reading?', 'I put the object in front of the call, with a dot: `om.hi()`.'],
+        ['And what is the word for “my”?', '**`this`**. It is filled in at each call, with the object before the dot.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-dot', caption: 'Then call a.hi(). The function is the same.' },
     { t: 'syntax', id: 'kinds', title: 'Look at the call' },
     {
@@ -57,6 +69,38 @@ const dot: Page = {
         { do: 'Trip has the city Pune. Its stop has the city Goa.' },
         { do: '`trip.stop.name()`: the last dot stands behind `trip.stop`.', now: { this: 'trip.stop' } },
         { do: 'In the function, `this.city` is the city of the stop.', now: { this: 'trip.stop', 'this.city': 'Goa' }, out: 'Goa' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The other one speaks',
+          ask: 'Now `a.hi()` is called. Whose name does the same function say?',
+          algo: 'pl-js-this-dot',
+          input: { w: 'a.hi()' },
+          answer: 'Ila. The function has not changed, only the object before the dot.',
+        },
+        {
+          title: 'Two counters, one function',
+          ask: '`red` and `blue` both have `n: 0` and share `press() { this.n++ }`. Red is pressed twice, blue once. What are the numbers?',
+          work: [
+            '`red.press()`: this is red, and its n becomes 1.',
+            '`red.press()` again: 2.',
+            '`blue.press()`: this is blue, and its n becomes 1.',
+          ],
+          answer: '2 and 1. One function, and each object keeps its own count.',
+        },
+        {
+          title: 'With new',
+          ask: '`function Cup(size) { this.size = size }`. There is no dot in `const c = new Cup(3)`. What is `this`?',
+          work: [
+            '`new` makes an empty object first.',
+            'It calls the function with this object as `this`.',
+            'The function writes the size into it, and `new` gives it back.',
+          ],
+          answer: 'The new object, so `c.size` is 3.',
+        },
       ],
     },
     {
@@ -142,6 +186,18 @@ const lost: Page = {
         ['Callback', 'A function you hand to somebody else, who calls it later.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-this-story-slip', caption: 'Only the number is on the slip. Then write the name on it, too.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I give my friend?', 'A slip with a number. I know whose number it is, so I don’t think about it.'],
+        ['Who will use the slip?', 'Somebody else, later. I am not there any more, and can’t be asked.'],
+        ['What does my friend not know?', 'Whom to ask for. That was in my head and not on the slip.'],
+        ['Where is this in a program?', '`setTimeout(box.show, 100)`: I hand over the function. Later the timer calls it, and it does not know the box.'],
+        ['Why does it work when I call it myself?', 'Because I write `box.show()`. The box stands before the dot, at the moment of the call.'],
+        ['What must I hand over, then?', 'Something with the dot still in it: a small function `() => box.show()`. Such a function, called later by others, is a **callback**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-lost', caption: 'Then call box.show(). Now there is a dot.' },
     { t: 'syntax', id: 'cures', title: 'Handing on a method' },
     {
@@ -176,6 +232,38 @@ const lost: Page = {
         { do: '`const say = shop.say` stores only the function.' },
         { do: '`shop.say()`: the shop stands before the dot.', now: { this: 'shop' }, out: 'true' },
         { do: '`say()`: nothing stands before it. In strict mode, `this` is undefined.', now: { this: 'undefined' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'With the dot',
+          ask: 'Now it is called as `box.show()` and not as `f()`. What comes out?',
+          algo: 'pl-js-this-lost',
+          input: { c: 'box.show()' },
+          answer: '5. It is the very same function, but now the box stands before the dot.',
+        },
+        {
+          title: 'Which one still knows the lamp?',
+          ask: 'One passes `lamp.on` to `setTimeout`, the other passes `() => lamp.on()`. Which of them switches the lamp on?',
+          work: [
+            '`lamp.on` without brackets is only the function. The timer calls it without the lamp.',
+            '`() => lamp.on()` is another function. The timer calls that one.',
+            'Inside it stands the whole call, with the dot.',
+          ],
+          answer: 'Only the second one.',
+        },
+        {
+          title: 'The box is another one by then',
+          ask: 'You write `setTimeout(() => box.show(), 100)`, and in the next line `box = other`. Which box is shown?',
+          work: [
+            'The timer waits. The next line runs first.',
+            'After 100 ms, the small function runs and looks up `box`.',
+            'By then, the name `box` leads to the other one.',
+          ],
+          answer: 'The other one. `box.show.bind(box)` would have kept the first.',
+        },
       ],
     },
     {
@@ -262,6 +350,18 @@ const arrow: Page = {
         ['Arrow function', 'A short function: `(x) => x + 1`. It has no `this` of its own.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-this-story-address', caption: 'A guest’s answer changes from town to town. Then ask the child.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Whose address does a child give?', 'The one of its parents. It has none of its own, so there is nothing to mix up.'],
+        ['Does it matter where the child is asked?', 'No. At school or in a shop, the answer is the same. What counts is where it belongs.'],
+        ['What about somebody with an address of their own?', 'A guest who sleeps in another hotel each night gives a different answer each time.'],
+        ['Which of the two is a normal function?', 'The guest. Its `this` is set anew at each call. Inside `map`, nobody stands before the dot, so there is none.'],
+        ['Which one do I want inside a method?', 'The child. A small function in there should mean the same object as the method around it.'],
+        ['What is the child in JavaScript?', 'An **arrow function**. It has no `this` of its own, and uses the one of the place where it is written.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-arrow', caption: 'a and b are written side by side, and see different things.' },
     { t: 'syntax', id: 'where', title: 'Which one goes where?' },
     {
@@ -295,6 +395,38 @@ const arrow: Page = {
         { do: 'The object has a field n and an arrow function.' },
         { do: 'The arrow was written outside of any function. The curly brackets of an object are no function.' },
         { do: '`o.get()`: the dot does not matter to an arrow. Its `this` is the one of the file, and has no n.', now: { 'o.n': '5', 'this.n': 'undefined' }, out: 'undefined' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'No tax at all',
+          ask: 'The tax is 0. Does the arrow function still find it?',
+          algo: 'pl-js-this-arrow',
+          input: { n: '0' },
+          answer: 'Yes, it says 0. The plain function has lost its shop either way: false.',
+        },
+        {
+          title: 'A clock that counts',
+          ask: 'In a method stands `setInterval(() => this.n++, 1000)`. `clock.n` begins at 0. What is it after three rounds?',
+          work: [
+            'The timer calls the arrow, with nothing of ours before the dot.',
+            'The arrow does not care. It uses the `this` of the method, and that is the clock.',
+            'Each round adds one to `clock.n`.',
+          ],
+          answer: '3. With `function () { this.n++ }`, `clock.n` would still be 0.',
+        },
+        {
+          title: 'An arrow in an arrow',
+          ask: '`o` has n = 7 and the method `deep() { return () => () => this.n }`. What does `o.deep()()()` give?',
+          work: [
+            'The inner arrow has no `this`, so look at what is around it.',
+            'That is an arrow, too. Look further out.',
+            'Around it is the method `deep`, called with `o` before the dot.',
+          ],
+          answer: '7. You go outwards until you meet a normal function.',
+        },
       ],
     },
     {
@@ -381,6 +513,18 @@ const tied: Page = {
         ['Bound function', 'A new function whose `this` is fixed for good.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-this-story-letters', caption: 'Say a name for each letter. Then type print, and see who is heard.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the letter need?', 'A name in the gap. The rest of the text is the same for everybody.'],
+        ['When do I know the name?', 'Sometimes only when I read the letter aloud. Then I say it at that moment.'],
+        ['And if somebody else will read it out later?', 'They don’t know the name. Then I must put it in beforehand.'],
+        ['Does the empty letter change then?', 'No. I print new sheets with the name on them. The letter with the gap stays as it was.'],
+        ['Can the reader still take another name?', 'Not on a printed sheet. The name on it stays, whatever anybody calls out.'],
+        ['What are the two ways in JavaScript?', '**`call`** says the `this` for one call, now. **`bind`** gives a new function with its `this` printed in.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-this-bind', caption: 'Then try g.call(b, "!"). Who wins?' },
     { t: 'syntax', id: 'three', title: 'Three ways to pass it' },
     {
@@ -415,6 +559,38 @@ const tied: Page = {
         { do: '`map.call("ab", twice)`: the text is `this`, `twice` is the argument.', now: { this: 'ab' } },
         { do: '`map` goes through `this`: first a, then b. Each is doubled.', now: { this: 'ab', r: "['aa', 'bb']" } },
         { do: 'Print the new array.', now: { r: "['aa', 'bb']" }, out: "[ 'aa', 'bb' ]" },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A printed sheet',
+          ask: '`g` was made with `who.bind(a)`, and a is Ila. What does `g("!")` say?',
+          algo: 'pl-js-this-bind',
+          input: { c: 'g("!")' },
+          answer: 'Ila! Nothing stands before the call, and nothing has to.',
+        },
+        {
+          title: 'The numbers are in a list',
+          ask: '`Math.max` wants single numbers. You have `[3, 9, 4]`. How does `apply` help?',
+          work: [
+            '`apply` takes `this` first. `Math.max` does not use it, so give `null`.',
+            'The second argument is the list. `apply` hands it out as single arguments.',
+            'So it runs `Math.max(3, 9, 4)`.',
+          ],
+          answer: '`Math.max.apply(null, xs)` is 9. Today, `Math.max(...xs)` is shorter.',
+        },
+        {
+          title: 'It will not go away',
+          ask: 'You add `f.bind(o)` as a listener, and take it away with `removeEventListener("click", f.bind(o))`. Why does it stay?',
+          work: [
+            'Each `bind` makes a new function.',
+            'To remove a listener, you must give the very same function.',
+            'The two are different: `f.bind(o) === f.bind(o)` is false.',
+          ],
+          answer: 'Bind once and keep it: `const g = f.bind(o)`. Then add and remove `g`.',
+        },
       ],
     },
     {

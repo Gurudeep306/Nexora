@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * this: decided by the call, not by the place where the function was written.
@@ -155,4 +156,4 @@ export const tied: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [dot, lost, arrow, tied]
+export const algorithms: Algorithm[] = [...stories, dot, lost, arrow, tied]
