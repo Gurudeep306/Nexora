@@ -9,6 +9,7 @@ import { questions3 } from './questions3'
 import { questions4 } from './questions4'
 import { questions5 } from './questions5'
 import { questions6 } from './questions6'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'arrays',
@@ -17,5 +18,5 @@ export default assembleTopic({
   pages: [whatIsAnArray, traversal, insertDelete, searching, reverseRotate, dynamicArrays, indexAsHash, kadane, majorityVote, twoD, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3, ...questions4, ...questions5, ...questions6],
   codeQuestions,
-  algorithms,
+  algorithms: [...algorithms, ...stories],
 })

@@ -6,6 +6,7 @@ import { codeQuestions } from './problems'
 import { questions1 } from './questions1'
 import { questions2 } from './questions2'
 import { questions3 } from './questions3'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'strings',
@@ -14,5 +15,5 @@ export default assembleTopic({
   pages: [characters, builders, palindromes, frequency, parsing, comparing, classic, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3],
   codeQuestions,
-  algorithms,
+  algorithms: [...algorithms, ...stories],
 })

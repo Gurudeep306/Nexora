@@ -15,6 +15,33 @@ export const parsing: Page = {
       md: 'A form gives you `  -42 rupees`. A file gives you `go  to   it` with uneven spaces. Before you can use text, you must cut it into words and numbers. One careful left-to-right scan does it.',
     },
     {
+      t: 'why',
+      problem: 'A user types `  -42 rupees` into a form. Your program needs the number −42 to calculate with.',
+      first: 'Cut the text at each space, and hope that every user types neatly.',
+      hurts: 'Two spaces give an empty piece, a sign is mistaken for a word, and letters after the number make the program crash.',
+      idea: 'Read **one character at a time** and remember what you are in the middle of. Each character starts something, continues it, or ends it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Parse', md: 'Turn raw text into values with a meaning.' },
+        { term: 'Token', md: 'One meaningful piece: a word, a number, a sign.' },
+        { term: 'State', md: 'What you remember between characters, such as "I am inside a word".' },
+        { term: 'value × 10 + digit', md: 'Moves the old digits one place to the left and puts the new one at the end.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-form-field', caption: 'Type your own text with a number in it.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I read "250" myself?', md: 'I see 2, then 25, then 250. With each new digit the old ones move one place to the left.' },
+        { ask: 'How do I say that in arithmetic?', md: 'value × 10 + digit. From 25 and 0 comes 250.' },
+        { ask: 'When does the number begin and end?', md: 'It begins at the first digit, and ends at the first character that is none. So I must know if I am **inside** or not.' },
+        { ask: 'What could come that I did not expect?', md: 'Spaces, a sign, nothing at all, a number that is too large. Write down each case before the code.' },
+        { ask: 'Is there a pattern in this?', md: 'One character, one state, one decision. This small machine can read numbers, words, dates and programs.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'str-tokenize',
       caption: 'One flag, inWord, tells a new word from the middle of one.',
@@ -28,6 +55,17 @@ export const parsing: Page = {
       t: 'idea',
       md: '**Parse in one scan: each character starts, continues or ends a token.**',
       points: ['Words: start where a non-space follows a space', 'Numbers: value × 10 + digit, stop at a non-digit', 'Too long for an int? Add digit by digit with a carry'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: read "  -42 rupees"',
+      items: [
+        { title: 'Skip the spaces', md: 'Two spaces: nothing has started yet.' },
+        { title: 'The sign', md: '`-` means the result will be negative.' },
+        { title: 'The digit 4', md: 'value = 0 × 10 + 4 = 4.' },
+        { title: 'The digit 2', md: 'value = 4 × 10 + 2 = 42.' },
+        { title: 'The next space', md: 'It is no digit, so the number ends. Put the sign on: −42. The rest is not read.' },
+      ],
     },
     {
       t: 'viz',
@@ -126,6 +164,37 @@ long long read_int(const char *s) {
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Read "3047" with value × 10 + digit.',
+          work: ['3, then 30.', '30 · 10 + 4 = 304, then 3040 + 7.'],
+          answer: '3047; the 0 counts too',
+        },
+        {
+          title: 'Count the words',
+          ask: 'How many words has "  to  be   or" if several spaces may stand together?',
+          work: ['Count the places where a word **begins**: a letter with a space or nothing before it.', 't, b and o.'],
+          answer: '3',
+        },
+        {
+          title: 'A time',
+          ask: 'Turn "07:45" into minutes after midnight.',
+          work: ['Read up to the colon: 7. Then 45.', '7 · 60 + 45.'],
+          answer: '465',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Compilers', md: 'The first thing a compiler does is cut your code into tokens like this.' },
+        { place: 'CSV files and web addresses', md: 'Commas, slashes and question marks tell where one piece ends.' },
+        { place: 'Voice and chat assistants', md: '"Remind me at 7:30" has to be cut into words and numbers first.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['str-q-ps-atoi', 'str-q-ps-atoi-none', 'str-q-ps-split', 'str-q-ps-sum', 'str-q-ps-fill-atoi'] },
     {
       t: 'deeper',
@@ -161,6 +230,31 @@ export const comparing: Page = {
       md: 'A dictionary puts `car` before `card` and `apple` before `apply`. Your phone sorts contacts the same way. The rule behind it is short, and it is what every `<` on strings does.',
     },
     {
+      t: 'why',
+      problem: 'A phone holds 2,000 contacts and has to show them in the order everyone expects.',
+      first: 'Compare the lengths, or only the first letters.',
+      hurts: '"Zoe" is shorter than "Anand" and still comes later. And Asha and Anand share their first letter, so one letter does not settle it.',
+      idea: 'Do what you do with a dictionary. Go letter by letter, and let the **first place where they differ** decide. If one word ends before that, it comes first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Lexicographic order', md: 'Dictionary order, decided by the first difference.' },
+        { term: 'Prefix', md: 'The beginning of a word: `car` is a prefix of `card`.' },
+        { term: 'Comparator', md: 'A small function that tells a sort which of two items comes first.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-name-list', caption: 'Try "Ash" and "Asha": what happens when one name ends?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I find a word in a dictionary?', md: 'I look at the first letter. If it agrees, at the second. I never look at the length.' },
+        { ask: 'So which place decides?', md: 'The **first** one where the two words differ. Everything after it plays no part.' },
+        { ask: 'What if one word ends before they differ?', md: '"car" and "card": the shorter one is a beginning of the longer, and comes first.' },
+        { ask: 'How do I sort by another rule?', md: 'Write a function that takes two items and says which comes first. The sort does the rest. This is a **comparator**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'str-compare',
       caption: 'Walk both words; the first difference decides.',
@@ -174,6 +268,16 @@ export const comparing: Page = {
       t: 'idea',
       md: '**The first difference decides; a prefix comes first. One comparison can read the whole string.**',
       points: ['Compare in O(min(n, m))', 'Sorting n strings: O(L · n log n)', 'Custom order? Give the sort a comparator or a key'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: apple and apply, car and card',
+      items: [
+        { title: 'a, p, p, l', md: 'The first four letters agree. Nothing is decided yet.' },
+        { title: 'e against y', md: 'e has the smaller code, so `apple` comes first.' },
+        { title: 'Now car and card', md: 'c, a and r agree, and then `car` has ended.' },
+        { title: 'The shorter one wins the tie', md: '`car` is a prefix of `card`, so it comes first.' },
+      ],
     },
     {
       t: 'viz',
@@ -212,6 +316,37 @@ static int by_len(const void *x, const void *y) {
 qsort(w, n, sizeof w[0], by_len);`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Order them',
+          ask: 'Put into dictionary order: bat, ball, bar, ba.',
+          work: ['ba is the beginning of all others: first.', 'Third letters: l, r, t.'],
+          answer: 'ba, ball, bar, bat',
+        },
+        {
+          title: 'Numbers as text',
+          ask: 'Sort "9", "10", "2" as strings. What comes out?',
+          work: ['First characters: 9, 1, 2.', '1 comes before 2, and 2 before 9.'],
+          answer: '"10", "2", "9"; turn them into numbers first',
+        },
+        {
+          title: 'The largest number',
+          ask: 'Put 9, 34 and 3 together to make the largest number.',
+          work: ['Compare the joined pairs: 34|3 = 343 against 3|34 = 334.', 'So 34 goes before 3. And 9 goes first.'],
+          answer: '9343',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Contacts, file lists, dictionaries', md: 'All of them sort by this rule.' },
+        { place: 'A surprise in file names', md: '`file10` comes before `file2`, because `1` is less than `2` at the first difference.' },
+        { place: 'Dates as text', md: 'Written as 2026-12-24, dates sort correctly as plain strings. Written day first, they do not.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['str-q-cmp-prefix', 'str-q-cmp-len', 'str-q-cmp-case', 'str-q-cmp-lcp', 'str-q-cmp-sort-cost'] },
     {
       t: 'deeper',
@@ -242,7 +377,32 @@ export const classic: Page = {
   blocks: [
     {
       t: 'md',
-      md: 'A few string problems appear in almost every coding round. Each looks different, but each has one small trick. Learn the trick and the code writes itself.',
+      md: 'A fax page is mostly white: a line may be 1,700 white dots, 20 black ones, then white again. Sending "white, white, white…" a thousand times is silly. **How would you say it on the phone?**',
+    },
+    {
+      t: 'why',
+      problem: 'Text and pictures often repeat themselves. Storing `aaaaaaaaaaaa` letter by letter wastes room and time.',
+      first: 'Go through the text, and for each letter count how long its repeat is, starting afresh each time.',
+      hurts: 'In a run of 1,000 letters you would count 1,000, then 999, then 998. That is about five lakh looks for a single run.',
+      idea: 'When you know where a run ends, **jump there**. The second pointer never walks back, so each letter is looked at once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Run', md: 'Equal letters standing next to each other.' },
+        { term: 'Run-length encoding', md: 'Write each run as its letter and its length.' },
+        { term: 'Pattern', md: 'The short text you look for inside a long one.' },
+      ],
+    },
+    { t: 'viz', algo: 'str-fax', caption: 'Try WBWBWBWB: now it does not pay.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What repeats in this text?', md: 'Equal letters stand in groups. A group is told completely by its letter and its length.' },
+        { ask: 'How do I find where a group ends?', md: 'Stand at its start, and send a second finger on until the letter changes.' },
+        { ask: 'Where do I go on after that?', md: 'At the place where the second finger stopped. Starting at i + 1 would count the same group again.' },
+        { ask: 'The second finger is a loop inside a loop. Is this n²?', md: 'No. It never goes back, so all its steps together are at most n. Count the **walk**, not the loops.' },
+      ],
     },
     {
       t: 'viz',
@@ -258,6 +418,17 @@ export const classic: Page = {
       t: 'idea',
       md: '**Most classic string problems are one scan plus one trick.**',
       points: ['Runs: a second pointer that only moves forward', 'Rotation: search inside a + a', 'Renaming: two maps, one each way'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: aaabcc',
+      items: [
+        { title: 'Start at the first a', md: '`i = 0`. Move j while the letter is still a. It stops at 3.' },
+        { title: 'Write the run', md: '3 − 0 = 3, so write `a3`. Jump: `i = 3`.' },
+        { title: 'The run of b', md: 'j stops at 4. Write `b1`, and `i = 4`.' },
+        { title: 'The run of c', md: 'j reaches the end, 6. Write `c2`. The result is `a3b1c2`.' },
+        { title: 'Did it get shorter?', md: 'Here not: 6 letters stay 6. It pays off for long runs, and makes `abc` longer.' },
+      ],
     },
     {
       t: 'viz',
@@ -355,6 +526,37 @@ int find(const char *t, const char *p) {
     return -1;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Unpack it',
+          ask: 'What is `a2b1c3` when unpacked?',
+          work: ['Two a, one b, three c.'],
+          answer: 'aabccc',
+        },
+        {
+          title: 'The longest run',
+          ask: 'What is the longest run in "aabbbbccd"?',
+          work: ['Runs: a2, b4, c2, d1.'],
+          answer: 'bbbb, with 4',
+        },
+        {
+          title: 'Find a word',
+          ask: 'Where does "ana" begin in "banana"?',
+          work: ['Start 0: b is wrong. Start 1: ana fits.', 'Start 2: n is wrong. Start 3: ana fits again.'],
+          answer: 'at 1 and 3; matches may overlap',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Fax machines and simple images', md: 'They store "how many of the same colour" and not each dot.' },
+        { place: 'Find in page', md: 'Lining the pattern up at every place is the simplest text search.' },
+        { place: 'File compression', md: 'Formats such as PNG and ZIP use stronger relatives of the same idea.' },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['str-q-cl-rotation', 'str-q-cl-iso', 'str-q-cl-roman', 'str-q-cl-find', 'str-q-cl-find-worst'] },
     {

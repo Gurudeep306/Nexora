@@ -16,6 +16,7 @@ import { questions2 } from './questions2'
 import { questions3 } from './questions3'
 import { questions4 } from './questions4'
 import { questions5 } from './questions5'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'math',
@@ -39,5 +40,5 @@ export default assembleTopic({
   ],
   questions: [...questions1, ...questions2, ...questions3, ...questions4, ...questions5],
   codeQuestions: [...codeQuestions1, ...codeQuestions2, ...codeQuestions3, ...codeQuestions4, ...codeQuestions5],
-  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4, ...algorithms5],
+  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4, ...algorithms5, ...stories],
 })
