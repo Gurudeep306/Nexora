@@ -1,17 +1,29 @@
-/* Highlights and margin notes in the reader (LessonHighlights.tsx).
-   Marker colours come from the theme's OKLCH state tokens, mixed thin enough
-   that text keeps its contrast in light and dark. */
+/* Highlights and margin notes (LessonHighlights.tsx), on every page.
+   Four marker inks (Radix Colors: yellow, jade, blue, pink): the strong one is
+   the dot you press, the thin one goes over the text, light enough that every
+   text colour keeps its contrast in light and dark. */
+:root {
+  --hl-yellow: #ffdc00;
+  --hl-green: #56ba9f;
+  --hl-blue: #5eb1ef;
+  --hl-pink: #dd93c2;
+  --hl-thin: 45%;
+}
+:root[data-mode='dark'] {
+  --hl-yellow: #f5e147;
+  --hl-thin: 28%;
+}
 ::highlight(nx-hl-yellow) {
-  background-color: color-mix(in oklab, var(--color-state-warning) 32%, transparent);
+  background-color: color-mix(in oklab, var(--hl-yellow) var(--hl-thin), transparent);
 }
 ::highlight(nx-hl-green) {
-  background-color: color-mix(in oklab, var(--color-state-success) 26%, transparent);
+  background-color: color-mix(in oklab, var(--hl-green) var(--hl-thin), transparent);
 }
 ::highlight(nx-hl-blue) {
-  background-color: color-mix(in oklab, var(--color-state-info) 26%, transparent);
+  background-color: color-mix(in oklab, var(--hl-blue) var(--hl-thin), transparent);
 }
 ::highlight(nx-hl-pink) {
-  background-color: color-mix(in oklab, var(--color-state-error) 20%, transparent);
+  background-color: color-mix(in oklab, var(--hl-pink) var(--hl-thin), transparent);
 }
 /* A highlight with a note gets a dotted underline: there is more to read. */
 ::highlight(nx-hl-note) {
@@ -25,6 +37,7 @@
 }
 
 .nr-hl-count {
+  margin-inline-start: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -72,16 +85,16 @@
   outline-offset: 2px;
 }
 :is(.nr-hl-dot, .nr-hl-swatch)[data-c='yellow'] {
-  background: color-mix(in oklab, var(--color-state-warning) 75%, var(--color-bg-app));
+  background: var(--hl-yellow);
 }
 :is(.nr-hl-dot, .nr-hl-swatch)[data-c='green'] {
-  background: color-mix(in oklab, var(--color-state-success) 70%, var(--color-bg-app));
+  background: var(--hl-green);
 }
 :is(.nr-hl-dot, .nr-hl-swatch)[data-c='blue'] {
-  background: color-mix(in oklab, var(--color-state-info) 70%, var(--color-bg-app));
+  background: var(--hl-blue);
 }
 :is(.nr-hl-dot, .nr-hl-swatch)[data-c='pink'] {
-  background: color-mix(in oklab, var(--color-state-error) 60%, var(--color-bg-app));
+  background: var(--hl-pink);
 }
 .nr-hl-sep {
   width: 1px;
@@ -296,4 +309,20 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   background-color: color-mix(in oklab, var(--color-accent-brand) 14%, transparent);
+}
+
+/* A lesson whose head is one tight row (languages): on a phone the tools take the line under the facts, or the facts break into three lines beside them. */
+:root[data-ui='ink'] .rf[data-vp='phone'] .rf-head[data-compact] > .lk-tools {
+  grid-column: 1 / -1;
+  margin-block-start: 0;
+}
+@media (pointer: coarse) {
+  .nr-hl-dot {
+    width: 28px;
+    height: 28px;
+  }
+  .nr-hl-bar .nr-hl-act {
+    height: 36px;
+    padding: 0 8px;
+  }
 }

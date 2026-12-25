@@ -426,8 +426,12 @@ from a range, since test files run in parallel and a clash fails the run.
   sidebar. Reading pages use the whole window (`isReaderRoute`), with
   no GATE frame and no Dock. GATE notes and DSA lessons both use it, and a
   skill with written notes opens them here (the skill card is `?card=1`).
-  Members can highlight and annotate notes lessons (`components/reader/LessonHighlights.tsx`,
-  table `gate_notes_highlights`): painted with the CSS Custom Highlight API, so
+  Members can highlight and annotate **any text on the site** (owner, 2026-12-26; table
+  `gate_notes_highlights`): each course's reader mounts `components/reader/LessonHighlights.tsx`
+  with a ref to the element that holds the lesson's text, and `PageHighlights.tsx` covers every other
+  page (not admin, live rooms, messages or a running test). A new course's reader mounts it too; a
+  part shown on several pages names its address in `data-hl-href`. Check with
+  `node scripts/site/highlights.cjs` (also `--phone`, `--dark`). They are painted with the CSS Custom Highlight API, so
   the lesson's markup is never touched, and found again by quote plus context
   (`components/reader/anchor.ts`). They are listed in GATE → Notebook → Highlights.
   A lesson is **done only when earned** (owner's choice, 2026-12): read to

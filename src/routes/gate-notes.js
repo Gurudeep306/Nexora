@@ -208,8 +208,11 @@ function load() {
 }
 
 /** May this visitor see this subject in Admin → Site map (gate.notes.<id>)? */
-function partOpen(req, id) {
-  const part = sitemap.BY_ID.get(`gate.notes.${id}`);
+const partOpen = (req, id) => sitePartOpen(req, `gate.notes.${id}`);
+
+/** The same for any part of the site map ("learn.dsa.arrays"); a part it doesn't list is open. */
+function sitePartOpen(req, partId) {
+  const part = sitemap.BY_ID.get(partId);
   if (!part) return true;
   const mode = sitemap.effectiveModes(peekSettings())[part.id];
   return sitemap.allowed(mode, { owner: req.access?.role === "owner", staff: hasAnyAdminPerm(req) }, part);
@@ -274,6 +277,21 @@ function userLimiter(max, windowMs) {
 
 const HL_COLORS = new Set(["yellow", "green", "blue", "pink"]);
 const HL_MAX_PER_USER = 3000;
+const HL_QUOTE_MAX = 4000;
+/*
+ * Highlights work in every course. A written lesson is { subject, lesson } as
+ * in the notes; the other courses' lessons live in the client:
+ *   learn:<topic> / <page>   DSA, programming languages and AI lessons
+ *   eng / <nn-nn>            How Software Works
+ *   page / <address>         any other page of the site (questions, problems, posts, jobs …)
+ * Their names and address come with the highlight and are kept with it.
+ */
+const HL_LEARN_RE = /^learn:([a-z0-9][a-z0-9-]{0,79})$/;
+const HL_PAGE_RE = /^[a-z0-9][a-z0-9_.-]{0,79}$/i;
+const HL_ENG_RE = /^\d{2}-\d{2}$/;
+const HL_SITE_RE = /^\/[A-Za-z0-9/_.~:@%+-]{0,199}$/;
+// An address on this site: never another site's ("//evil.example") and no fragment (#hl=<id> is added).
+const HL_HREF_RE = /^\/(?![/\\])[^\s#\\<>"'`]{0,300}$/;
 const hlShape = (r) => ({
   id: r.id,
   subject: r.subject,
@@ -286,6 +304,7 @@ const hlShape = (r) => ({
   note: r.note,
   createdAt: Number(r.created_at) || 0,
   updatedAt: Number(r.updated_at) || 0,
+  ...(r.href ? { href: r.href } : {}),
 });
 /** A string field, trimmed to `max`; undefined when absent, null when the wrong type. */
 const str = (v, max) => (v === undefined ? undefined : typeof v === "string" ? v.slice(0, max) : null);
@@ -547,6 +566,17 @@ function createGateNotesRouter() {
 
   /* ── Highlights and margin notes ── */
 
+  /** The lesson a highlight is in, when this member may read it (the Site map can hide a course); null otherwise. */
+  function highlightLesson(req, subject, lesson) {
+    const topic = HL_LEARN_RE.exec(subject)?.[1];
+    if (topic) return HL_PAGE_RE.test(lesson) && sitePartOpen(req, `learn.dsa.${topic}`) ? { client: true } : null;
+    if (subject === "page") return HL_SITE_RE.test(lesson) ? { client: true } : null;
+    if (subject === "eng") return HL_ENG_RE.test(lesson) && sitePartOpen(req, "engineering") ? { client: true } : null;
+    const s = subjectFor(req, subject);
+    const l = s && s.lessons.get(lesson);
+    return l ? { client: false, subjectTitle: s.card.title, lessonTitle: l.lesson?.title || lesson } : null;
+  }
+
   router.get("/api/gate/me/highlights", auth, wrap(async (req, res) => {
     const q = req.query;
     const subject = typeof q.subject === "string" && q.subject ? q.subject : null;
@@ -562,23 +592,23 @@ function createGateNotesRouter() {
     // Only lessons this member may still read (the Site map can hide a subject).
     const out = [];
     for (const r of rows) {
-      const s = subjectFor(req, r.subject);
-      const l = s && s.lessons.get(r.lesson);
-      if (!l) continue;
-      out.push({ ...hlShape(r), subjectTitle: s.card.title, lessonTitle: l.lesson?.title || r.lesson });
+      const at = highlightLesson(req, r.subject, r.lesson);
+      if (!at) continue;
+      out.push({ ...hlShape(r), subjectTitle: at.subjectTitle || r.course_title, lessonTitle: at.lessonTitle || r.lesson_title || r.lesson });
     }
     res.json({ ok: true, highlights: out });
   }));
 
   router.post("/api/gate/me/highlights/:subject/:lesson", auth, progressLimit, wrap(async (req, res) => {
-    const s = subjectFor(req, req.params.subject);
-    if (!s || !s.lessons.has(req.params.lesson)) return fail(res, 404, "Unknown lesson");
+    const at = highlightLesson(req, req.params.subject, req.params.lesson);
+    if (!at) return fail(res, 404, "Unknown lesson");
     const b = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : null;
     if (!b) return fail(res, 400, "Body required");
-    const quote = str(b.quote, 1000);
+    const quote = str(b.quote, HL_QUOTE_MAX);
     if (typeof quote !== "string" || quote.trim().length < 1) return fail(res, 400, "quote is required");
-    const fields = { block: str(b.block, 120), prefix: str(b.prefix, 64), suffix: str(b.suffix, 64), note: str(b.note, 2000) };
+    const fields = { block: str(b.block, 120), prefix: str(b.prefix, 64), suffix: str(b.suffix, 64), note: str(b.note, 2000), courseTitle: str(b.courseTitle, 160), lessonTitle: str(b.lessonTitle, 200), href: str(b.href, 302) };
     if (Object.values(fields).some((v) => v === null)) return fail(res, 400, "Fields must be text");
+    if (at.client && !HL_HREF_RE.test(fields.href ?? "")) return fail(res, 400, "href must be the lesson's address");
     const color = b.color === undefined ? "yellow" : b.color;
     if (!HL_COLORS.has(color)) return fail(res, 400, "Unknown colour");
     const n = await all("SELECT COUNT(*) AS n FROM gate_notes_highlights WHERE username=?", [req.sessionUser.username]);
@@ -587,7 +617,7 @@ function createGateNotesRouter() {
     const row = {
       id: `hl_${crypto.randomBytes(9).toString("base64url")}`,
       username: req.sessionUser.username,
-      subject: s.card.id,
+      subject: req.params.subject,
       lesson: req.params.lesson,
       block: fields.block ?? "",
       quote,
@@ -597,10 +627,13 @@ function createGateNotesRouter() {
       note: fields.note ?? "",
       created_at: now,
       updated_at: now,
+      course_title: at.client ? fields.courseTitle ?? "" : "",
+      lesson_title: at.client ? fields.lessonTitle ?? "" : "",
+      href: at.client ? fields.href : "",
     };
     await run(
-      `INSERT INTO gate_notes_highlights(id, username, subject, lesson, block, quote, prefix, suffix, color, note, created_at, updated_at)
-       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`,
+      `INSERT INTO gate_notes_highlights(id, username, subject, lesson, block, quote, prefix, suffix, color, note, created_at, updated_at, course_title, lesson_title, href)
+       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       Object.values(row),
     );
     res.json({ ok: true, highlight: hlShape(row) });
