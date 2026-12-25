@@ -22,7 +22,7 @@ const slate = story({
     ['open', 'a customer comes: put 0 on the slate'],
     ['add', '    add the next price'],
     ['tell', 'tell the customer the sum'],
-    ['done', 'nobody is waiting: look at what was told'],
+    ['done', 'nobody waits: look at both sums'],
   ],
   play: (t, v) => {
     const bills = [wholes(v.first, 0, 500, 1, 4), wholes(v.second, 0, 500, 1, 4)]
@@ -40,19 +40,19 @@ const slate = story({
       }
       S.set(0, 0)
       S.role(0, 'write')
-      t.step('open', c ? 'Customer 2. The same slate, and it starts at 0 again.' : 'Customer 1. The slate starts at 0.', { customer: c + 1, sum: 0 })
+      t.step('open', c ? 'Customer 2. The same slate, and it starts at 0 again.' : 'Customer 1. The slate starts at 0.')
       let sum = 0
       bill.forEach((p, i) => {
         sum += p
         B.clear()
         B.role(i, 'active')
         S.set(0, sum)
-        t.step('add', `Add ${p}: the slate says ${sum}.`, { customer: c + 1, sum })
+        t.step('add', `Add ${p}: the slate says ${sum}.`)
       })
       B.clear()
       T.set(c, sum)
       T.role(c, 'done')
-      t.step('tell', `Tell customer ${c + 1}: ${sum}. Nobody needs the slate for this bill any more.`, { customer: c + 1, sum })
+      t.step('tell', `Tell customer ${c + 1}: ${sum}. Nobody needs the slate for this bill any more.`)
     })
     S.clear()
     T.role(0, 'done')
@@ -70,9 +70,9 @@ const card = story({
   inputs: [num('n', 'Count down from', 3, 1, 5)],
   random: () => ({ n: String(rint(2, 5)) }),
   plain: [
-    ['note', 'first try: write it in the helper’s notebook'],
-    ['home', 'the helper goes home, with the notebook'],
-    ['hang', 'second try: write it on a card on the wall'],
+    ['note', 'first try: write it in a notebook'],
+    ['home', 'the notebook goes home too'],
+    ['hang', 'second try: write it on the wall'],
     ['leave', 'the helper goes home again'],
     ['read', 'read the card'],
   ],
@@ -98,7 +98,7 @@ const card = story({
       W.clear()
       W.set(i, x)
       W.role(i, 'write')
-      t.step('hang', `Again, but on the wall: ${x}.`, { written: i + 1 })
+      t.step('hang', `Again, but on the wall: ${x}.`)
     })
     W.clear()
     t.step('leave', 'The helper goes home. The card doesn’t belong to the helper, so it stays.')
@@ -117,9 +117,9 @@ const sheet = story({
   random: () => ({ marks: rarr(rint(3, 5), 20, 90).join(' ') }),
   plain: [
     ['start', 'one sheet with the marks'],
-    ['over', 'first try: write the new marks on that sheet'],
+    ['over', 'first try: write on that sheet'],
     ['lost', 'look for the old marks'],
-    ['copy', 'second try: make a photocopy first'],
+    ['copy', 'second try: copy it first'],
     ['write', 'write the new marks on the photocopy'],
     ['done', 'look at both sheets'],
   ],
@@ -164,7 +164,7 @@ const desk = story({
   random: () => ({ room: String(rint(2, 4)), days: String(rint(5, 8)) }),
   plain: [
     ['start', 'an empty desk'],
-    ['old', 'the desk is full: clear the oldest away'],
+    ['old', 'the desk is full: clear the oldest'],
     ['put', 'put the new report down'],
     ['done', 'look at the desk'],
   ],
@@ -174,13 +174,13 @@ const desk = story({
     const D = t.array('desk', [], { label: 'on the desk', capacity: room, index: false })
     const C = t.array('cleared', [0], { label: 'cleared away', index: false })
     let cleared = 0
-    t.step('start', `The desk has room for ${room}. ${days} report${days === 1 ? '' : 's'} will come.`, { cleared })
+    t.step('start', `The desk has room for ${room}. ${days} report${days === 1 ? '' : 's'} will come.`)
     for (let d = 1; d <= days; d++) {
       D.clear()
       if (D.length === room) {
         D.role(0, 'removed')
         const old = D.get(0)
-        t.step('old', `Report ${d} is at the door, and the desk is full. Nobody needs report ${old} any more: clear it away.`, { cleared })
+        t.step('old', `Report ${d} is at the door, and the desk is full. Nobody needs report ${old} any more: clear it away.`)
         D.clear()
         D.remove(0)
         cleared++
@@ -188,10 +188,10 @@ const desk = story({
       }
       D.push(d)
       D.role(D.length - 1, 'write')
-      t.step('put', `Put report ${d} down.`, { cleared })
+      t.step('put', `Put report ${d} down.`)
     }
     D.clear()
-    t.step('done', cleared ? `${days} came, ${cleared} went, and never more than ${room} lay there. Without the clearing, ${days} would lie here now.` : `${days} came, and they all fit. Nothing had to go yet.`, { cleared })
+    t.step('done', cleared ? `${days} came, ${cleared} went, and never more than ${room} lay there. Without the clearing, ${days} would lie here now.` : `${days} came, and they all fit. Nothing had to go yet.`)
   },
 })
 
@@ -206,7 +206,7 @@ const row = story({
   plain: [
     ['ask', 'ask the child before you, and wait'],
     ['first', 'nobody is before you: say your number'],
-    ['answer', 'you got an answer: add your number, pass it on'],
+    ['answer', 'add your number, pass it on'],
     ['done', 'the last child knows the sum'],
   ],
   play: (t, v) => {
@@ -221,13 +221,13 @@ const row = story({
       G.role(0, i - 1, 'active')
       waiting++
       M.set(0, waiting)
-      t.step('ask', `Child ${i} asks child ${i - 1}: “What is the sum up to you?” Now ${waiting} wait${waiting === 1 ? 's' : ''}.`, { waiting })
+      t.step('ask', `Child ${i} asks child ${i - 1}: “What is the sum up to you?” Now ${waiting} wait${waiting === 1 ? 's' : ''}.`)
     }
     G.clear()
     for (let k = n; k > 1; k--) G.role(0, k - 1, 'compare')
     G.set(1, 0, 1)
     G.role(1, 0, 'done')
-    t.step('first', n > 1 ? `Nobody stands before child 1. It says 1 at once. This is the longest moment: ${waiting} wait.` : 'There is only one child. It says 1 at once.', { waiting })
+    t.step('first', n > 1 ? `Nobody stands before child 1. It says 1 at once. This is the longest moment: ${waiting} wait.` : 'There is only one child. It says 1 at once.')
     let sum = 1
     for (let i = 2; i <= n; i++) {
       const before = sum
@@ -238,11 +238,11 @@ const row = story({
       for (let k = n; k > i; k--) G.role(0, k - 1, 'compare')
       G.set(1, i - 1, sum)
       G.role(1, i - 1, 'done')
-      t.step('answer', `Child ${i} hears ${before}, adds its own ${i}, and says ${sum}.`, { waiting, sum })
+      t.step('answer', `Child ${i} hears ${before}, adds its own ${i}, and says ${sum}.`)
     }
     G.clear()
     G.role(1, n - 1, 'done')
-    t.step('done', `The sum is ${sum}. ${n > 1 ? `At the longest moment ${n - 1} stood waiting. A longer row needs more room.` : 'Nobody had to wait.'}`, { waiting: 0, sum })
+    t.step('done', `The sum is ${sum}. ${n > 1 ? `At the longest moment ${n - 1} stood waiting. A longer row needs more room.` : 'Nobody had to wait.'}`)
   },
 })
 

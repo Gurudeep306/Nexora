@@ -19,7 +19,7 @@ const names = story({
   plain: [
     ['start', 'three students want their mark'],
     ['find', 'on the list: tell the mark'],
-    ['stop', 'not on the list: the work stops here'],
+    ['stop', 'not on the list: stop here'],
     ['read', 'say what happened, and where'],
     ['back', 'go back to where the list was written'],
     ['done', 'repair it there, and start again'],
@@ -28,8 +28,8 @@ const names = story({
     const gone = whole(v.gone, 1, 3, 'a number') - 1
     const who = ['Asha', 'Ravi', 'Zoya']
     const marks = [82, 67, 91]
-    const L = t.grid('list', [who.filter((_, i) => i !== gone), marks.filter((_, i) => i !== gone)], { label: 'the list from Monday', rowLabels: ['name', 'mark'], colLabels: ['', ''] })
-    const Q = t.grid('asked', [[...who], ['', '', '']], { label: 'today', rowLabels: ['asks', 'answer'], colLabels: ['', '', ''] })
+    const L = t.grid('list', [who.map((x, i) => (i === gone ? '–' : x)), marks.map((x, i) => (i === gone ? '–' : x))], { label: 'the list from Monday', dense: true, rowLabels: ['name', 'mark'], colLabels: ['', '', ''] })
+    const Q = t.grid('asked', [[...who], ['', '', '']], { label: 'today', dense: true, rowLabels: ['asks', 'answer'], colLabels: ['', '', ''] })
     t.step('start', `${who.join(', ')} stand at the desk. The teacher looks them up one by one.`)
     for (let i = 0; i < gone; i++) {
       Q.clear()
@@ -48,9 +48,10 @@ const names = story({
     t.ask({ q: `The teacher stopped at ${who[gone]}. Where is the mistake?`, answer: 'In Monday’s list', wrong: [`With ${who[gone]}`, 'With the teacher today'], why: 'The teacher only found it. The name was left out when the list was written.' })
     t.step('back', `Why is ${who[gone]} not there? The name was left out on Monday. It stopped here, but it went wrong there.`)
     Q.clear()
-    const R = t.grid('repaired', [[who[gone]], [marks[gone]]], { label: 'added to the list', rowLabels: ['name', 'mark'], colLabels: [''] })
-    R.role(0, 0, 'write')
-    R.role(1, 0, 'write')
+    L.set(0, gone, who[gone])
+    L.set(1, gone, marks[gone])
+    L.role(0, gone, 'write')
+    L.role(1, gone, 'write')
     who.forEach((_, i) => {
       Q.set(1, i, marks[i])
       Q.role(1, i, 'done')
@@ -64,14 +65,14 @@ const phones = story({
   id: 'pl-dbg-story-phones',
   title: 'The cheapest phone costs 0 rupees',
   blurb: 'Throw half of the prices away, again and again, as long as the answer stays wrong.',
-  legend: { active: 'kept', removed: 'thrown away', found: 'the smallest case' },
+  legend: { active: 'kept', removed: 'thrown away', pick: 'the smallest case' },
   inputs: [{ name: 'prices', label: 'Prices (2 to 8 numbers from 1)', type: 'array', default: '900 750 820 610 990 700 880 640', maxLen: 8 }],
   random: () => ({ prices: rarr(rint(5, 8), 30, 99).map((x) => x * 10).join(' ') }),
   plain: [
     ['start', 'the machine is asked for the cheapest'],
     ['cut', 'throw half of the prices away'],
-    ['ask', 'still wrong? then that half didn’t matter'],
-    ['one', 'one price is left, and it is still wrong'],
+    ['ask', 'still wrong: that half didn’t matter'],
+    ['one', 'one price is left, still wrong'],
     ['done', 'now look for the cause'],
   ],
   play: (t, v) => {
@@ -79,24 +80,24 @@ const phones = story({
     const all = prices.length
     const P = t.array('prices', [...prices], { label: 'prices', index: false })
     const A = t.array('answer', [0], { label: 'the machine says', index: false })
-    t.step('start', `${all} prices. The machine says 0, and the cheapest is ${Math.min(...prices)}. Which of them confuses it?`, { left: all, wanted: Math.min(...prices) })
+    t.step('start', `${all} prices. The machine says 0, and the cheapest is ${Math.min(...prices)}. Which of them confuses it?`)
     while (prices.length > 1) {
       const keep = Math.ceil(prices.length / 2)
       P.clear()
       for (let i = keep; i < prices.length; i++) P.role(i, 'removed')
-      t.step('cut', `Keep ${keep}, and throw ${prices.length - keep} away.`, { left: prices.length, wanted: Math.min(...prices) })
+      t.step('cut', `Keep ${keep}, and throw ${prices.length - keep} away.`)
       while (P.length > keep) P.remove(P.length - 1)
       prices = prices.slice(0, keep)
       P.clear()
       for (let i = 0; i < keep; i++) P.role(i, 'active')
-      if (keep > 1) t.step('ask', `Ask again: 0. It should be ${Math.min(...prices)}. Still wrong, so the others had nothing to do with it.`, { left: keep, wanted: Math.min(...prices) })
+      if (keep > 1) t.step('ask', `Ask again: 0. It should be ${Math.min(...prices)}. Still wrong, so the others had nothing to do with it.`)
     }
     P.clear()
-    P.role(0, 'found')
+    P.role(0, 'pick')
     A.role(0, 'removed')
-    t.step('one', `One price, ${prices[0]}, and the machine still says 0.`, { left: 1, wanted: prices[0] })
+    t.step('one', `One price, ${prices[0]}, and the machine still says 0.`)
     t.ask({ q: `The only price is ${prices[0]}. Where can the 0 come from?`, answer: 'It was there from the start', wrong: ['From the price', 'From a phone that is free'], why: 'Nothing on the list is 0. So the machine began with it.' })
-    t.step('done', 'No price is 0. So the 0 was there before the first price: the machine starts with 0 as its cheapest, and nothing is below 0.', { left: 1, wanted: prices[0] })
+    t.step('done', 'No price is 0. So the 0 was there before the first price: the machine starts with 0 as its cheapest, and nothing is below 0.')
   },
 })
 
@@ -109,15 +110,15 @@ const exams = story({
   inputs: [{ name: 'exams', label: 'Exams, 1 for passed and 0 for failed (3 to 6)', type: 'array', default: '1 1 0 1 1 1', maxLen: 6 }],
   random: () => ({ exams: Array.from({ length: 6 }, (_, i) => (i === 2 ? 0 : rint(0, 3) ? 1 : 0)).join(' ') }),
   plain: [
-    ['start', 'count the passes in a row, by hand and by machine'],
+    ['start', 'count by hand and by machine'],
     ['same', 'both counts agree: go on'],
     ['differ', 'they differ: stop, look here'],
-    ['done', 'say what the machine did wrong at that exam'],
-    ['fine', 'no difference: this list can’t show the mistake'],
+    ['done', 'say what went wrong there'],
+    ['fine', 'no difference: try another list'],
   ],
   play: (t, v) => {
     const xs = wholes(v.exams, 0, 1, 3, 6)
-    const G = t.grid('exams', [xs.map((x) => (x ? '✓' : '✗')), xs.map(() => ''), xs.map(() => '')], { label: 'passes in a row', rowLabels: ['exam', 'by hand', 'machine'], colLabels: xs.map((_, i) => String(i + 1)) })
+    const G = t.grid('exams', [xs.map((x) => (x ? '✓' : '✗')), xs.map(() => ''), xs.map(() => '')], { label: 'passes in a row', dense: true, rowLabels: ['exam', 'by hand', 'machine'], colLabels: xs.map((_, i) => String(i + 1)) })
     t.step('start', 'First say what the count should be after each exam. Then look at the machine’s.')
     let hand = 0
     let machine = 0
@@ -130,15 +131,15 @@ const exams = story({
       G.role(0, i, 'active')
       if (hand !== machine) {
         G.role(2, i, 'removed')
-        t.step('differ', `Exam ${i + 1} failed. By hand the count goes back to 0, but the machine still says ${machine}. Stop here.`, { hand, machine })
-        t.step('done', 'The machine doesn’t start again after a fail. One look at the first difference told us, and no later exam was needed.', { hand, machine })
+        t.step('differ', `Exam ${i + 1} failed. By hand the count goes back to 0, but the machine still says ${machine}. Stop here.`)
+        t.step('done', 'The machine doesn’t start again after a fail. One look at the first difference told us, and no later exam was needed.')
         return
       }
       G.role(2, i, 'done')
-      t.step('same', `Exam ${i + 1} ${xs[i] ? 'passed' : 'failed'}. Both say ${hand}.`, { hand, machine })
+      t.step('same', `Exam ${i + 1} ${xs[i] ? 'passed' : 'failed'}. Both say ${hand}.`)
     }
     G.clear()
-    t.step('fine', 'The two never differ here. Put a fail after a pass, and look again.', { hand, machine })
+    t.step('fine', 'The two never differ here. Put a fail after a pass, and look again.')
   },
 })
 
@@ -154,9 +155,9 @@ const bill = story({
   ],
   random: () => ({ price: String(rint(1, 9) * 100), bad: String(rint(1, 4)) }),
   plain: [
-    ['start', 'work out by hand what each step should give'],
+    ['start', 'work out each step by hand'],
     ['middle', 'look after step 2, in the middle'],
-    ['half', 'look once more, inside the half that is left'],
+    ['half', 'look inside the half that is left'],
     ['done', 'one step is left: that is the one'],
   ],
   play: (t, v) => {
@@ -180,15 +181,15 @@ const bill = story({
     G.set(1, 1, is[1])
     G.role(1, 1, 'active')
     const early = bad <= 2
-    t.step('middle', is[1] === should[1] ? `After step 2 it says ${is[1]}. Right! So steps 1 and 2 are good, and the mistake comes later.` : `After step 2 it says ${is[1]}, not ${should[1]}. So it has happened already, in step 1 or 2.`, { looks: 1 })
+    t.step('middle', is[1] === should[1] ? `After step 2 it says ${is[1]}. Right! So steps 1 and 2 are good, and the mistake comes later.` : `After step 2 it says ${is[1]}, not ${should[1]}. So it has happened already, in step 1 or 2.`)
     G.clear()
     const c = early ? 0 : 2
     G.set(1, c, is[c])
     G.role(1, c, 'active')
-    t.step('half', is[c] === should[c] ? `After step ${c + 1} it says ${is[c]}. Right, so it can only be the step behind it.` : `After step ${c + 1} it says ${is[c]}, not ${should[c]}. The step before was fine, so it is this one.`, { looks: 2 })
+    t.step('half', is[c] === should[c] ? `After step ${c + 1} it says ${is[c]}. Right, so it can only be the step behind it.` : `After step ${c + 1} it says ${is[c]}, not ${should[c]}. The step before was fine, so it is this one.`)
     G.clear()
     G.role(1, bad - 1, 'removed')
-    t.step('done', `Step ${bad} was forgotten. Two looks for four steps. With eight steps it would take three.`, { looks: 2 })
+    t.step('done', `Step ${bad} was forgotten. Two looks for four steps. With eight steps it would take three.`)
   },
 })
 
@@ -196,22 +197,22 @@ const bill = story({
 const tickets = story({
   id: 'pl-dbg-story-tickets',
   title: 'One repair, and one new mistake',
-  blurb: 'The same six ages are asked after every change.',
+  blurb: 'The same five ages are asked after every change.',
   legend: { done: 'right', removed: 'wrong', write: 'the change' },
   inputs: [num('own', 'An age of your own', 40, 18, 64)],
   random: () => ({ own: String(rint(19, 63)) }),
   plain: [
-    ['write', 'write down the right price for each age'],
+    ['write', 'write down the right prices'],
     ['run', 'ask the clerk for every age'],
     ['change', 'change one thing in the clerk’s rule'],
     ['done', 'every age is right: finished'],
   ],
   play: (t, v) => {
     const own = whole(v.own, 18, 64, 'an age')
-    const ages = [4, 5, 17, 18, 65, own]
+    const ages = [4, 5, 17, 18, own]
     const right = (a: number) => (a < 5 ? 0 : a <= 17 ? 50 : a <= 64 ? 100 : 70)
-    const G = t.grid('ages', [ages.map(right), ages.map(() => '')], { label: 'the price for each age', rowLabels: ['right', 'clerk'], colLabels: ages.map(String) })
-    const R = t.array('rule', ['50 up to 16'], { label: 'the clerk’s rule for children', index: false })
+    const G = t.grid('ages', [ages.map(right), ages.map(() => '')], { label: 'the price for each age', dense: true, rowLabels: ['right', 'clerk'], colLabels: ages.map(String) })
+    const R = t.array('rule', ['50 up to 16'], { label: 'the clerk’s rule for children', dense: true, index: false })
     t.step('write', 'Work out the right prices yourself, on both sides of each border: 4 and 5, 17 and 18.')
     const ask = (last: number, note: string) => {
       R.clear()
@@ -235,9 +236,9 @@ const tickets = story({
     t.ask({ q: '17 is right now. Do you have to ask for the other ages again?', answer: 'Yes, all of them', wrong: ['No, only 17 was wrong'], why: 'The change touched the rule, and other ages use that rule too.' })
     ask(18, '17 is right now. But 18 is wrong, and it was right before! Asking only for 17, you would never know.')
     change('50 up to 17', 'Change it once more: up to 17.')
-    ask(17, 'Ask for all six again.')
+    ask(17, 'Ask for all five again.')
     G.clear()
-    t.step('done', 'All six are right. Every change was followed by every question, the old ones too.')
+    t.step('done', 'All five are right. Every change was followed by every question, the old ones too.')
   },
 })
 

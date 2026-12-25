@@ -18,9 +18,9 @@ const shopping = story({
   inputs: [num('n', 'Things to buy', 3, 1, 4)],
   random: () => ({ n: String(rint(2, 4)) }),
   plain: [
-    ['think', 'first try: keep the list in your head'],
+    ['think', 'first try: keep it in your head'],
     ['sleep', 'the night: your head is empty'],
-    ['write', 'second try: write each thing on paper'],
+    ['write', 'second try: write it on paper'],
     ['away', 'put the pen down, hang the paper up'],
     ['read', 'the next morning, read the paper'],
   ],
@@ -75,25 +75,25 @@ const book = story({
     const B = t.array('book', xs.map((x) => x || ''), { label: 'the sales book', index: false })
     let count = 0
     let money = 0
-    t.step('start', 'Put a finger on the first line. All you keep in your head are two numbers.', { count, money })
+    t.step('start', 'Put a finger on the first line. All you keep in your head are two numbers.')
     xs.forEach((x, i) => {
       B.clear()
       for (let k = 0; k < i; k++) if (xs[k]) B.role(k, 'done')
       if (!x) {
         B.role(i, 'dim')
-        t.step('empty', `Line ${i + 1} is empty. No sale: move the finger on.`, { count, money })
+        t.step('empty', `Line ${i + 1} is empty. No sale: move the finger on.`)
       } else {
         count++
         money += x
         B.role(i, 'active')
-        t.step('add', `Line ${i + 1}: ${x} rupees. That makes ${count} sale${count === 1 ? '' : 's'} and ${money} rupees.`, { count, money })
+        t.step('add', `Line ${i + 1}: ${x} rupees. That makes ${count} sale${count === 1 ? '' : 's'} and ${money} rupees.`)
       }
     })
     B.clear()
     xs.forEach((x, k) => {
       if (x) B.role(k, 'done')
     })
-    t.step('done', `${count} sale${count === 1 ? '' : 's'}, ${money} rupees. A thousand pages would need the same two numbers in your head.`, { count, money })
+    t.step('done', `${count} sale${count === 1 ? '' : 's'}, ${money} rupees. A thousand pages would need the same two numbers in your head.`)
   },
 })
 
@@ -102,14 +102,14 @@ const office = story({
   id: 'pl-file-story-office',
   title: 'The book from the office',
   blurb: 'A line can’t be read. Does the book still go back?',
-  legend: { active: 'being read', removed: 'can’t be read', done: 'read', found: 'back in its place' },
+  legend: { active: 'being read', removed: 'can’t be read', done: 'read', pick: 'back in its place' },
   inputs: [num('bad', 'The line that can’t be read, 0 for none', 2, 0, 4)],
   random: () => ({ bad: String(rint(1, 4)) }),
   plain: [
-    ['fetch', 'first try: fetch the book, start reading'],
+    ['fetch', 'first try: fetch the book, read'],
     ['stop', 'a bad line: give up and leave'],
     ['next', 'someone else needs the book'],
-    ['promise', 'second try: say now that it goes back'],
+    ['promise', 'second try: a tag on the door'],
     ['read', 'read line by line'],
     ['fail', 'a bad line: give up'],
     ['back', 'on the way out, the book goes back'],
@@ -137,18 +137,18 @@ const office = story({
       for (let k = 0; k < i; k++) D.role(k, 'done')
       if (i + 1 === bad) {
         D.role(i, 'removed')
-        t.step('fail', `Line ${bad} can’t be read. Give up, and head for the door.`, { sum })
+        t.step('fail', `Line ${bad} can’t be read. Give up, and head for the door.`)
         break
       }
       sum += nums[i]
       D.role(i, 'active')
-      t.step('read', `Line ${i + 1}: ${nums[i]}. The sum is ${sum}.`, { sum })
+      t.step('read', `Line ${i + 1}: ${nums[i]}. The sum is ${sum}.`)
     }
     D.clear()
     nums.forEach((_, i) => D.set(i, ''))
     S.set(0, 'book')
-    S.role(0, 'found')
-    t.step('back', bad ? 'The tag is on the door, so the book goes back first. Then you tell them that a line was bad.' : 'All lines were fine. The same tag, the same way out: the book goes back.', { sum })
+    S.role(0, 'pick')
+    t.step('back', bad ? 'The tag is on the door, so the book goes back first. Then you tell them that a line was bad.' : 'All lines were fine. The same tag, the same way out: the book goes back.')
   },
 })
 
@@ -157,7 +157,7 @@ const score = story({
   id: 'pl-file-story-score',
   title: 'The best score, from the first day on',
   blurb: 'A note on the wall holds the best score. On the first day there is no note.',
-  legend: { active: 'today', removed: 'no note there', write: 'written', found: 'read' },
+  legend: { active: 'today', removed: 'no note there', write: 'written', pick: 'read' },
   inputs: [{ name: 'days', label: 'Points on each day (1 to 4 numbers)', type: 'array', default: '30 20 50', maxLen: 4 }],
   random: () => ({ days: rarr(rint(2, 4), 1, 20).map((x) => x * 5).join(' ') }),
   plain: [
@@ -165,7 +165,7 @@ const score = story({
     ['none', 'no note: the best so far is 0'],
     ['read', 'a note: read the best so far'],
     ['write', 'today is better: write a new note'],
-    ['keep', 'today is not better: the note stays'],
+    ['keep', 'not better: the note stays'],
     ['done', 'the note is there for tomorrow'],
   ],
   play: (t, v) => {
@@ -177,28 +177,28 @@ const score = story({
       D.clear()
       N.clear()
       D.role(i, 'active')
-      t.step('look', `Day ${i + 1}: you get ${p} points. Is that the best? Look for the note.`, { best: '?' })
+      t.step('look', `Day ${i + 1}: you get ${p} points. Is that the best? Look for the note.`)
       let best = 0
       if (note === null) {
         N.role(0, 'removed')
-        t.step('none', 'There is no note. That is no reason to stop playing: nobody has played before, so the best is 0.', { best })
+        t.step('none', 'There is no note. That is no reason to stop playing: nobody has played before, so the best is 0.')
       } else {
         best = note
-        N.role(0, 'found')
-        t.step('read', `The note says ${best}.`, { best })
+        N.role(0, 'pick')
+        t.step('read', `The note says ${best}.`)
       }
       N.clear()
       if (p > best) {
         note = p
         N.set(0, p)
         N.role(0, 'write')
-        t.step('write', `${p} is more than ${best}. Write a new note.`, { best: p })
-      } else t.step('keep', `${p} is not more than ${best}. The note stays.`, { best })
+        t.step('write', `${p} is more than ${best}. Write a new note.`)
+      } else t.step('keep', `${p} is not more than ${best}. The note stays.`)
     })
     D.clear()
     N.clear()
-    N.role(0, 'found')
-    t.step('done', `The note says ${note}. Only the first day needed the 0, but without it there would be no second day.`, { best: note })
+    N.role(0, 'pick')
+    t.step('done', `The note says ${note}. Only the first day needed the 0, but without it there would be no second day.`)
   },
 })
 

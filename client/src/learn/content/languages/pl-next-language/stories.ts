@@ -17,8 +17,8 @@ const sweets = story({
   random: () => ({ sweets: String(rint(5, 12)), children: String(rint(2, 4)) }),
   plain: [
     ['start', 'nobody has any yet'],
-    ['round', 'enough for all? one sweet for each child'],
-    ['whole', 'not enough for all: say the whole number, and the rest'],
+    ['round', 'one sweet for each child'],
+    ['whole', 'not enough for all: say the rest'],
     ['cut', 'or cut the rest into equal pieces'],
     ['done', 'two questions, two right answers'],
   ],
@@ -29,7 +29,7 @@ const sweets = story({
     const B = t.array('bag', [s], { label: 'in the bag', index: false })
     let bag = s
     let each = 0
-    t.step('start', `${s} sweet${s === 1 ? '' : 's'} for ${c} children.`, { bag, each })
+    t.step('start', `${s} sweet${s === 1 ? '' : 's'} for ${c} children.`)
     while (bag >= c) {
       bag -= c
       each++
@@ -38,11 +38,11 @@ const sweets = story({
         K.role(i, 'write')
       }
       B.set(0, bag)
-      t.step('round', `One for each. Now everybody has ${each}, and ${bag} ${bag === 1 ? 'is' : 'are'} left in the bag.`, { bag, each })
+      t.step('round', `One for each. Now everybody has ${each}, and ${bag} ${bag === 1 ? 'is' : 'are'} left in the bag.`)
     }
     K.clear()
     B.role(0, 'pick')
-    t.step('whole', bag ? `${bag} can’t go round. The first answer: ${each} each, and a rest of ${bag}.` : `The bag is empty. The first answer: ${each} each, and a rest of 0.`, { bag, each })
+    t.step('whole', bag ? `${bag} can’t go round. The first answer: ${each} each, and a rest of ${bag}.` : `The bag is empty. The first answer: ${each} each, and a rest of 0.`)
     B.clear()
     const exact = s / c
     const shown = Number.isInteger(exact * 100) ? String(exact) : exact.toFixed(2)
@@ -53,9 +53,9 @@ const sweets = story({
       }
       B.set(0, 0)
     }
-    t.step('cut', bag ? `Or take a knife and share the rest too. The second answer: ${Number.isInteger(exact * 100) ? '' : 'about '}${shown} each, and nothing left.` : `Nothing to cut. The second answer is ${shown} too.`, { bag: 0, each: shown })
+    t.step('cut', bag ? `Or take a knife and share the rest too. The second answer: ${Number.isInteger(exact * 100) ? '' : 'about '}${shown} each, and nothing left.` : `Nothing to cut. The second answer is ${shown} too.`)
     K.clear()
-    t.step('done', bag ? 'Sweets can be cut, and children can’t. Which answer you want depends on what you are sharing out.' : 'Both answers are the same here, so this example can’t show the difference. Try 7 sweets for 2.', { bag: 0, each: shown })
+    t.step('done', bag ? 'Sweets can be cut, and children can’t. Which answer you want depends on what you are sharing out.' : 'Both answers are the same here, so this example can’t show the difference. Try 7 sweets for 2.')
   },
 })
 
@@ -64,12 +64,12 @@ const photo = story({
   id: 'pl-next-story-photo',
   title: 'The list, or a photo of it?',
   blurb: 'A friend crosses one thing out. Does it still stand on your list?',
-  legend: { removed: 'crossed out', found: 'still on your list' },
+  legend: { removed: 'crossed out', pick: 'still on your list' },
   inputs: [num('item', 'Your friend crosses out number', 2, 1, 4)],
   random: () => ({ item: String(rint(1, 4)) }),
   plain: [
     ['start', 'you have a shopping list'],
-    ['hand', 'first way: hand over the list itself'],
+    ['hand', 'first way: hand over the list'],
     ['cross', 'your friend crosses something out'],
     ['mine', 'look at your own list'],
     ['photo', 'second way: send a photo'],
@@ -94,7 +94,7 @@ const photo = story({
     t.ask({ q: `Your friend crosses out ${things[at]} on the photo. What is on your list?`, answer: things.join(', '), wrong: [things.filter((_, i) => i !== at).join(', ')], why: 'A pen on the photo doesn’t touch the paper.' })
     t.step('cross', `Your friend crosses out ${things[at]} on the photo.`)
     P.clear()
-    L.role(at, 'found')
+    L.role(at, 'pick')
     t.step('mine', `Your own list still says ${things[at]}. Before anyone starts to cross out: ask which of the two they have.`)
   },
 })
@@ -123,7 +123,7 @@ const form = story({
     const w = WORDS[whole(v.word, 1, 3, 'a number') - 1]
     const G = t.grid('word', [[...w.signs], w.signs.map(() => '')], { label: 'the word', rowLabels: ['you read', 'boxes'], colLabels: w.signs.map(() => '') })
     const F = t.array('form', [0], { label: 'boxes used, of 10', index: false })
-    t.step('read', `${w.said}: you read ${w.signs.length}. The form has 10 boxes, so there is plenty of room. Is there?`, { used: 0 })
+    t.step('read', `${w.said}: you read ${w.signs.length}. The form has 10 boxes, so there is plenty of room. Is there?`)
     let used = 0
     const all = w.need.reduce((a, b) => a + b, 0)
     for (let i = 0; i < w.signs.length; i++) {
@@ -132,17 +132,17 @@ const form = story({
       G.set(1, i, w.need[i])
       if (used + w.need[i] > 10) {
         G.role(1, i, 'removed')
-        t.step('full', `${w.signs[i]} needs ${w.need[i]} boxes, and only ${10 - used} are free. The whole word would need ${all}. You count ${w.signs.length}, the form counts boxes, and both count right.`, { used })
+        t.step('full', `${w.signs[i]} needs ${w.need[i]} boxes, and only ${10 - used} are free. The whole word would need ${all}. You count ${w.signs.length}, the form counts boxes, and both count right.`)
         return
       }
       used += w.need[i]
       F.set(0, used)
       G.role(1, i, 'active')
-      t.step('fill', `${w.signs[i]} takes ${w.need[i]} box${w.need[i] === 1 ? '' : 'es'}. That makes ${used}.`, { used })
+      t.step('fill', `${w.signs[i]} takes ${w.need[i]} box${w.need[i] === 1 ? '' : 'es'}. That makes ${used}.`)
     }
     G.clear()
     w.need.forEach((_, k) => G.role(1, k, 'done'))
-    t.step('done', used === w.signs.length ? `${used} letters, ${used} boxes. With such a word nobody would notice that there are two ways to count.` : `You read ${w.signs.length}, and the form used ${used} boxes. Both numbers are right.`, { used })
+    t.step('done', used === w.signs.length ? `${used} letters, ${used} boxes. With such a word nobody would notice that there are two ways to count.` : `You read ${w.signs.length}, and the form used ${used} boxes. Both numbers are right.`)
   },
 })
 
@@ -151,13 +151,13 @@ const shop = story({
   id: 'pl-next-story-shop',
   title: 'None left, or never sold?',
   blurb: 'Two customers hear the same “0”, and only one of them should come back.',
-  legend: { active: 'asked for', removed: 'no such label', found: 'the label is there' },
+  legend: { active: 'asked for', removed: 'no such label', pick: 'the label is there' },
   inputs: [num('pens', 'Pens on the shelf', 4, 1, 9)],
   random: () => ({ pens: String(rint(1, 9)) }),
   plain: [
     ['shelf', 'each thing has a label with a number'],
-    ['zero', 'first try: always answer with a number'],
-    ['label', 'second try: look for the label first'],
+    ['zero', 'first try: always say a number'],
+    ['label', 'second try: look for the label'],
     ['count', 'it is there: say its number'],
     ['never', 'it isn’t there: say so'],
     ['done', 'every answer means one thing'],
@@ -169,14 +169,14 @@ const shop = story({
     S.set('cups', 0)
     t.step('shelf', `${pens} pen${pens === 1 ? '' : 's'}, and the cups are sold out. Their label still hangs there.`)
     t.step('zero', 'Someone asks for cups: “0.” Someone asks for kites: “0.” Both come back tomorrow, and one of them comes in vain for ever.')
-    S.mark('cups', 'found')
+    S.mark('cups', 'pick')
     t.step('label', 'Again. Cups? First look for the label. It is there.')
     t.step('count', '“0, all sold.” That means: come back when new ones are in.')
     S.clear()
     t.ask({ q: 'Now someone asks for kites. What do you look at first?', answer: 'Whether there is a label', wrong: ['The number of kites', 'The cups'], why: 'Without a label there is no number to read.' })
     t.step('label', 'Kites? Go along all the labels. None of them says kites.')
     t.step('never', '“We don’t sell kites.” That is not 0. It is another answer.')
-    S.mark('pens', 'found')
+    S.mark('pens', 'pick')
     t.step('label', 'Pens? The label is there.')
     t.step('count', `“${pens}.” An easy one.`)
     S.clear()

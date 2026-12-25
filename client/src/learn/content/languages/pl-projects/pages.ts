@@ -231,7 +231,7 @@ const report: Page = {
         ['Limit', 'The most a category may cost.'],
       ],
     },
-    { t: 'viz', algo: 'pl-proj-story-piles', caption: 'Six receipts, three kinds, one walk.' },
+    { t: 'viz', algo: 'pl-proj-story-piles', caption: 'Five receipts, three kinds, one walk.' },
     {
       t: 'reason',
       steps: [

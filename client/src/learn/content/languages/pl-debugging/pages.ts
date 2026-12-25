@@ -537,10 +537,10 @@ export const halve: Page = {
           answer: 'Four looks for 16 metres.',
         },
         {
-          title: 'Which version broke it?',
-          ask: 'Version 1 worked, version 33 doesn’t. How many versions do you have to try at most?',
-          work: ['32 versions could be the first bad one: 2 to 33.', 'Each try halves that: 16, 8, 4, 2, 1.'],
-          answer: 'Five. `git bisect` does this for you.',
+          title: 'Guess my number',
+          ask: 'I think of a number from 1 to 100. You guess, and I say “higher”, “lower” or “yes”. How many guesses do you need at most?',
+          work: ['Guess 50. Half of the numbers are gone, whatever I say.', 'Guess the middle of the rest: 100 becomes 50, 25, 12, 6, 3, 1.', 'With 1, 2, 3 and so on, it could take 100 guesses.'],
+          answer: '7. A guess in the middle is worth the most, whichever answer comes.',
         },
         {
           title: 'The last step',

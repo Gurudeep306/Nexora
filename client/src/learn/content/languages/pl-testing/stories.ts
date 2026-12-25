@@ -19,8 +19,8 @@ const bicycle = story({
     ['repair', 'mend the part that is broken'],
     ['only', 'first try: check only that part'],
     ['road', 'ride off'],
-    ['all', 'second try: check every part on the list'],
-    ['mend', 'something else is broken: mend it'],
+    ['all', 'second try: check every part'],
+    ['mend', 'another part is broken: mend it'],
     ['done', 'check the whole list again'],
   ],
   play: (t, v) => {
@@ -67,7 +67,7 @@ const entry = story({
   plain: [
     ['start', 'the sign says who gets in free'],
     ['any', 'first try: ages that come to mind'],
-    ['near', 'second try: the limit, and one on each side'],
+    ['near', 'second try: around the limit'],
     ['done', 'say what the machine does wrong'],
   ],
   play: (t, v) => {
@@ -86,14 +86,14 @@ const entry = story({
         G.set(2, i, machine(a))
         const ok = sign(a) === machine(a)
         G.role(2, i, ok ? 'done' : 'removed')
-        t.step(step, say(a, ok), { tried: i + 1 })
+        t.step(step, say(a, ok))
       })
     run('any', [2, 30, 60], (a) => `${a}: the machine says “${machine(a)}”. Right.`)
     t.ask({ q: 'Three ages, three right answers. Is the machine right?', answer: 'Nobody knows yet', wrong: ['Yes', 'No, it never works'], why: `All three are far from ${limit}. Far away, a slightly wrong rule gives the same answers.` })
     run('near', [limit - 1, limit, limit + 1], (a, ok) => (ok ? `${a}: “${machine(a)}”. Right.` : `${a}: “${machine(a)}”. But the sign says free! The girl at the counter is right.`))
     G.clear()
     G.role(2, 1, 'removed')
-    t.step('done', `The machine lets in everyone below ${limit}, and forgets ${limit} itself. Of a hundred ages, only this one shows it.`, { tried: 3 })
+    t.step('done', `The machine lets in everyone below ${limit}, and forgets ${limit} itself. Of a hundred ages, only this one shows it.`)
   },
 })
 
@@ -157,10 +157,10 @@ const bowl = story({
   random: () => ({ a: String(rint(1, 8) * 50), b: String(rint(1, 8) * 50) }),
   plain: [
     ['start', 'first try: one bowl for both'],
-    ['weigh', 'put the flour in and read the scale'],
-    ['blame', 'the second number is wrong: whose mistake is it?'],
-    ['clean', 'second try: take a clean bowl each time'],
-    ['fresh', 'put the flour in and read the scale'],
+    ['weigh', 'weigh the flour'],
+    ['blame', 'a wrong number: whose mistake?'],
+    ['clean', 'second try: a clean bowl each'],
+    ['fresh', 'weigh the flour'],
     ['done', 'in any order, both are right'],
   ],
   play: (t, v) => {
@@ -208,32 +208,30 @@ const doors = story({
   inputs: [num('open', 'The door that is open, 0 for none', 5, 0, 5)],
   random: () => ({ open: String(rint(0, 5)) }),
   plain: [
-    ['list', 'first try: a list of doors, written last year'],
+    ['list', 'first try: last year’s list'],
     ['tick', 'try the doors on the list'],
     ['home', 'the list is finished: go home'],
-    ['walk', 'second try: walk along, try every door you see'],
-    ['report', 'say how many, and which one is open'],
+    ['walk', 'second try: try every door'],
+    ['report', 'say which one is open'],
   ],
   play: (t, v) => {
     const open = whole(v.open, 0, 5, 'a door')
     const D = t.array('doors', [1, 2, 3, 4, 5], { label: 'doors in the corridor', index: false })
-    t.step('list', 'The list in your pocket has doors 1 to 4. Room 5 was built in spring, and nobody added it.', { tried: 0, open: 0 })
+    t.step('list', 'The list in your pocket has doors 1 to 4. Room 5 was built in spring, and nobody added it.')
     for (let i = 0; i < 4; i++) D.role(i, i + 1 === open ? 'removed' : 'done')
     D.role(4, 'dim')
     const seen = open >= 1 && open <= 4 ? 1 : 0
-    t.step('tick', `Doors 1 to 4 are tried. ${seen ? `Door ${open} is open, so you lock it.` : 'All locked.'}`, { tried: 4, open: seen })
-    t.step('home', open === 5 ? 'The list says all is well, and door 5 stands open all night. Nothing on the list told you that it was missing.' : 'You go home. Nobody tried door 5, and the list doesn’t say so.', { tried: 4, open: seen })
-    let found = 0
+    t.step('tick', `Doors 1 to 4 are tried. ${seen ? `Door ${open} is open, so you lock it.` : 'All locked.'}`)
+    t.step('home', open === 5 ? 'The list says all is well, and door 5 stands open all night. Nothing on the list told you that it was missing.' : 'You go home. Nobody tried door 5, and the list doesn’t say so.')
     for (let i = 0; i < 5; i++) {
       D.clear()
       for (let k = 0; k < i; k++) D.role(k, k + 1 === open ? 'removed' : 'done')
       D.role(i, 'active')
-      if (i + 1 === open) found = 1
-      t.step('walk', `Door ${i + 1}: ${i + 1 === open ? 'open! Note it, and go on to the next.' : 'locked.'}`, { tried: i + 1, open: found })
+      t.step('walk', `Door ${i + 1}: ${i + 1 === open ? 'open! Note it, and go on to the next.' : 'locked.'}`)
     }
     D.clear()
     for (let k = 0; k < 5; k++) D.role(k, k + 1 === open ? 'removed' : 'done')
-    t.step('report', open ? `“5 doors tried, 1 open: door ${open}.” A new room is tried from the first night on.` : '“5 doors tried, none open.” A new room is tried from the first night on.', { tried: 5, open: found })
+    t.step('report', open ? `“5 doors tried, 1 open: door ${open}.” A new room is tried from the first night on.` : '“5 doors tried, none open.” A new room is tried from the first night on.')
   },
 })
 

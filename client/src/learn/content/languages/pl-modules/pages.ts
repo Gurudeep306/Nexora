@@ -45,7 +45,7 @@ const split: Page = {
         ['Standard library', 'The modules that come with the language.'],
       ],
     },
-    { t: 'viz', algo: 'pl-mod-story-drawer', caption: 'Nine things in one drawer, then in four boxes.' },
+    { t: 'viz', algo: 'pl-mod-story-drawer', caption: 'Six things in one drawer, then in three boxes.' },
     {
       t: 'reason',
       steps: [
@@ -461,10 +461,10 @@ const build: Page = {
       t: 'tries',
       items: [
         {
-          title: 'Two files need a third',
-          ask: '`main` needs `cart` and `offers`. Both need `prices`. How often is `prices` made ready?',
-          work: ['`main` asks for `cart`, and `cart` asks for `prices`: do it, and keep it.', '`cart` is ready.', '`main` asks for `offers`, which asks for `prices`: it is there already.'],
-          answer: 'Once. The order is `prices`, `cart`, `offers`, `main`.',
+          title: 'Two thousand small photos',
+          ask: 'A phone shows 2,000 photos as small pictures. Making one takes a tenth of a second. Make them each time you scroll?',
+          work: ['2,000 of them would take 200 seconds, every time.', 'The photos haven’t changed, so the small ones would come out the same.', 'Make each one once and keep it.', 'You edit one photo: only its small picture is made again.'],
+          answer: 'Once, and then only for the photo that changed.',
         },
         {
           title: 'Baking bread every day',
