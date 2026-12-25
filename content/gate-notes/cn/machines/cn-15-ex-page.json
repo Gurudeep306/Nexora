@@ -1,0 +1,30 @@
+{
+  "kind": "network",
+  "view": "revision/chain",
+  "title": "A name, then a page",
+  "data": {
+    "asks": [
+      {
+        "name": "A name, then a page",
+        "text": "The name lookup takes 30 ms. The RTT to the server is 40 ms. When is a small page there?",
+        "parts": [
+          [
+            "DNS",
+            "Without the address no connection can begin.",
+            "30 ms"
+          ],
+          [
+            "TCP",
+            "SYN and SYN-ACK: one RTT.",
+            "+ 40 ms"
+          ],
+          [
+            "HTTP",
+            "The request and the page: one more RTT.",
+            "110 ms"
+          ]
+        ]
+      }
+    ]
+  }
+}

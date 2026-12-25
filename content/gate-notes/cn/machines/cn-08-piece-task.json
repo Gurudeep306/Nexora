@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/piece",
+  "title": "Your turn: the second piece",
+  "data": {
+    "total": 2420,
+    "mtu": 820,
+    "piece": 2
+  }
+}

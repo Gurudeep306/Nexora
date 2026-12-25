@@ -1,0 +1,57 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "Whose turn is it?",
+ "data": {
+  "talks": [
+   {
+    "name": "Token",
+    "actors": [
+     [
+      "Asha",
+      "laptop"
+     ],
+     [
+      "Ben",
+      "laptop"
+     ]
+    ],
+    "begin": [
+     "One may speak at a time",
+     "Both work on the same document. If both write at once, one change is lost. So there is one token, and only its owner may write."
+    ],
+    "lines": [
+     {
+      "from": "Asha",
+      "to": "Ben",
+      "says": "change 1",
+      "title": "Asha has the token",
+      "why": "She may write."
+     },
+     {
+      "from": "Ben",
+      "to": "Asha",
+      "says": "token?",
+      "title": "Ben asks for it",
+      "why": "He may ask at any time, but not write."
+     },
+     {
+      "from": "Asha",
+      "to": "Ben",
+      "says": "token",
+      "title": "She passes it on",
+      "why": "Now she must wait herself."
+     },
+     {
+      "from": "Ben",
+      "to": "Asha",
+      "says": "change 2",
+      "title": "Ben writes",
+      "why": "The two changes came one after the other, on both machines in the same order.",
+      "result": "half duplex dialogue"
+     }
+    ]
+   }
+  ]
+ }
+}

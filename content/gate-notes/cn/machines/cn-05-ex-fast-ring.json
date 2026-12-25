@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/bits",
+  "title": "The ring at 16 Mbps",
+  "data": {"length": 1000, "rate": 16, "stations": 20, "delay": 1, "fixed": true}
+}

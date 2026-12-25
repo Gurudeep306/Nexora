@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/fibre",
+  "title": "Too steep",
+  "data": {
+    "n1": 1.5,
+    "n2": 1.4,
+    "deg": 60,
+    "km": 10
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "Two frames in a cycle of five",
+  "data": {
+    "window": 2
+  }
+}

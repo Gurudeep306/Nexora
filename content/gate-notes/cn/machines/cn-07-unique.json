@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "addressing/unique",
+  "title": "An address and a counter make a number",
+  "hint": "The rate decides the counter, the rest is left for the clock.",
+  "data": {
+    "bits": 50,
+    "rates": [
+      1000,
+      100,
+      4000
+    ]
+  }
+}

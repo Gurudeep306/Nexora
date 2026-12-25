@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/crossing",
+  "title": "Through two routers",
+  "data": {"path": [{"id": "A", "box": "host", "mac": "a1"}, {"id": "R1", "box": "router", "mac": "r1", "out": "r2"}, {"id": "R2", "box": "router", "mac": "r3", "out": "r4"}, {"id": "B", "box": "host", "mac": "b1"}], "ip": {"from": "10.0.1.5", "to": "10.0.3.9"}}
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "layers/places",
+  "title": "Reserve or share?",
+  "hint": "Move the number of users and watch the risk.",
+  "data": {
+    "link": 2,
+    "each": 0.2,
+    "users": 30,
+    "talk": 10,
+    "free": true
+  },
+  "wide": true
+}

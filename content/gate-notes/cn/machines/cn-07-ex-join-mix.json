@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "addressing/join",
+  "title": "Small ones first",
+  "data": {
+    "tries": [
+      {
+        "name": "Blocks",
+        "lines": [
+          "172.16.4.0/23",
+          "172.16.6.0/24",
+          "172.16.7.0/24",
+          "172.16.0.0/22"
+        ]
+      }
+    ]
+  }
+}

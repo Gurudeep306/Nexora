@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "security/tunnel",
+ "title": "Room for a tunnel",
+ "hint": "Change the MTU.",
+ "data": {
+  "mtu": 1500,
+  "esp": 36
+ }
+}

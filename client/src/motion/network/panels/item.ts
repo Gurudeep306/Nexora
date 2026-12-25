@@ -1,0 +1,52 @@
+/*
+  Nexora Motion, network: what a panel's layout gives to the stage. An item has
+  a lasting id ("panel.thing"): on the next step it glides to its new place,
+  a new one fades in, one that is gone fades out (../between.ts). Layout code
+  is pure: numbers in, items out, in px of the stage. No React, no DOM.
+*/
+import type { Layer, Part, Tone } from '../picture.ts'
+
+export type Pt = [x: number, y: number]
+
+interface Common {
+  id: string
+  tone?: Tone
+  layer?: Layer
+  /** The points to pass on the way from the last step's place to this one (a packet on its links). */
+  route?: Pt[]
+  /** New on this step: the id of the item whose place it starts from. */
+  from?: string
+  /** Only the part inside this `window` item of the same step is seen. */
+  clip?: string
+}
+export type Item = Common &
+  (
+    | { k: 'rect'; cls: string; x: number; y: number; w: number; h: number; r?: number }
+    /** y is the middle of the line. */
+    | { k: 'text'; cls: string; x: number; y: number; t: string; anchor?: 'middle' | 'end'; /** Degrees, about x, y. */ turn?: number }
+    /** A hole that shows what is `clip`ped to it. It changes size at an even speed: a clock running down a picture. Not drawn itself. */
+    | { k: 'window'; x: number; y: number; w: number; h: number }
+    /** M, L, C and Z with absolute numbers, so that it can be moved. The class nt-hatch fills with hatching. */
+    | { k: 'path'; cls: string; d: string }
+    /** x, y is its centre. */
+    | { k: 'part'; x: number; y: number; part: Part }
+    /** x, y is its centre. `drag`: the control it sets, and the line it runs on. */
+    | { k: 'point'; x: number; y: number; drag?: { key: string; x0: number; x1: number; min: number; max: number; value: number; label: string } }
+    /** KaTeX in a box; x, y is the top left corner. */
+    | { k: 'tex'; x: number; y: number; w: number; h: number; tex: string }
+  )
+
+/** A panel placed for a whole run. `need`: the width it wants; more than there is means the picture is too wide. */
+export interface Placed {
+  h: number
+  need: number
+  steps: Item[][]
+  /** Words that did not fit their box. */
+  cut?: string[]
+}
+export type Layout<P> = (steps: P[], width: number) => Placed
+
+/** Between things; one scale for all panels. */
+export const GAP = 8
+const n1 = (v: number) => Math.round(v * 10) / 10
+export const line = (...pts: Pt[]) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${n1(x)} ${n1(y)}`).join('')

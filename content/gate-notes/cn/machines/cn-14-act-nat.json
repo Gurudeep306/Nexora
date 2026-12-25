@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/nat",
+ "title": "Through the home router",
+ "data": {},
+ "wide": true
+}

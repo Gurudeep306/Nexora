@@ -1,0 +1,22 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "No ACK: send it again",
+  "hint": "Lose a frame or an ACK of your choice.",
+  "data": {
+    "protocol": "gbn",
+    "window": 1,
+    "bits": 1,
+    "frames": 3,
+    "frameLoss": [
+      "1",
+      "2",
+      ""
+    ],
+    "answerLoss": [
+      "",
+      "1",
+      "2"
+    ]
+  }
+}

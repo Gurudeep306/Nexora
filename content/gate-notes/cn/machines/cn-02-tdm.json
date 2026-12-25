@@ -1,0 +1,28 @@
+{
+  "kind": "network",
+  "view": "physical/tdm",
+  "title": "Taking turns",
+  "hint": "A dashed slot is empty and travels all the same.",
+  "data": {
+    "users": [
+      [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      [
+        "B1",
+        "",
+        "B3"
+      ],
+      [
+        "",
+        "C2",
+        ""
+      ]
+    ],
+    "rate": 64,
+    "stat": true
+  },
+  "wide": true
+}

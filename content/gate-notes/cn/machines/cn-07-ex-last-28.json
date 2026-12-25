@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/mask",
+  "title": "The last host of a small block",
+  "data": {
+    "tries": [
+      "198.51.100.100"
+    ],
+    "length": 28
+  }
+}

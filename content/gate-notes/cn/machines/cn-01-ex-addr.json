@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "layers/fields",
+  "title": "Three kinds of address",
+  "data": {
+    "show": [
+      "mac",
+      "ipv4",
+      "port"
+    ]
+  }
+}

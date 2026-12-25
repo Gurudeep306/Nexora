@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/tries",
+  "title": "One success in two",
+  "data": {"q": 0.5}
+}

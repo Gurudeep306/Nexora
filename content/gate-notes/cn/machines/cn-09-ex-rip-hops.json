@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "routing/inside",
+ "title": "What RIP can count",
+ "data": {
+  "protocols": [
+   "rip"
+  ]
+ }
+}

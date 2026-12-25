@@ -1,0 +1,6 @@
+{
+ "kind": "network",
+ "view": "security/seal",
+ "title": "Signed inside, locked outside",
+ "data": {}
+}

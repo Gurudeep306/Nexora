@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/base64",
+ "title": "Three bytes become four letters",
+ "hint": "Type 1 to 6 characters and watch the last group.",
+ "data": {
+  "tries": [
+   "Cat",
+   "Hi",
+   "Mail"
+  ]
+ }
+}

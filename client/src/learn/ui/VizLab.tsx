@@ -13,6 +13,7 @@ import { VizScene } from '@/viz/VizScene'
 import { buildFrames, pickLayout } from '@/viz/frames'
 import { FigureByKind } from '@/motion/FigureByKind'
 import type { FigureSpec } from '@/motion/figures'
+import type { NetworkFigure } from '@/motion/network/view'
 import { StringsFigure } from '@/motion/strings/StringsFigure'
 import type { StringsSpec } from '@/motion/strings/spec'
 import { PatternFigure } from '@/motion/regular/PatternFigure'
@@ -70,12 +71,20 @@ export default function VizLab() {
   return <AlgoLab q={q} />
 }
 
+/** A figure file; a big scene of the networks course brings its acts, as the notes build does. */
+async function whole(key: string): Promise<FigureSpec> {
+  const spec = (await MACHINES[key]()) as FigureSpec
+  if (spec.kind !== 'network' || !spec.acts) return spec
+  const scenes = await Promise.all(spec.acts.map((a) => MACHINES[key.replace(/[^/]+$/, `${a}.json`)]?.()))
+  return { ...spec, scenes: scenes.filter(Boolean) as NetworkFigure[] }
+}
+
 function MachineLab({ path }: { path: string }) {
   const [specs, setSpecs] = useState<[string, FigureSpec][]>([])
   useEffect(() => {
     const [subject, name] = path.split('/')
     const keys = Object.keys(MACHINES).filter((k) => k.includes(`/gate-notes/${subject}/machines/`) && (!name || name.split(',').some((n) => k.endsWith(`/${n}.json`))))
-    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), (await MACHINES[k]()) as FigureSpec] as [string, FigureSpec])).then(setSpecs)
+    Promise.all(keys.sort().map(async (k) => [k.split('/').pop()!.replace('.json', ''), await whole(k)] as [string, FigureSpec])).then(setSpecs)
   }, [path])
   return (
     <main className="mx-auto grid max-w-3xl gap-12 p-4">

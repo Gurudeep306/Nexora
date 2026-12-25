@@ -1,0 +1,19 @@
+{
+ "kind": "network",
+ "view": "routing/dijkstra",
+ "title": "Who is final when?",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "S A 2",
+     "S B 3",
+     "A C 4",
+     "B C 2"
+    ]
+   }
+  ],
+  "from": "S"
+ }
+}

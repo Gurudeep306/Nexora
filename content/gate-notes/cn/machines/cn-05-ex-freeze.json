@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/wifi",
+  "title": "A counter that stops",
+  "data": {"radios": [{"name": "A", "ready": 0, "count": [2], "tt": 10}, {"name": "B", "ready": 0, "count": [5], "tt": 10}]}
+}

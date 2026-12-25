@@ -1,0 +1,208 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A book in envelopes",
+  "hint": "Which number still fits when a piece is cut smaller?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "post",
+        "part": "post",
+        "name": "Post",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "friend",
+        "part": "person",
+        "name": "Your friend",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "post"
+      },
+      {
+        "a": "post",
+        "b": "friend"
+      }
+    ],
+    "steps": [
+      {
+        "title": "300 pages do not fit into one envelope",
+        "why": "You send three envelopes with 100 pages each. The pages have no numbers.",
+        "notes": {
+          "you": "300 pages"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "you",
+              "post",
+              0.75
+            ],
+            "name": "",
+            "tone": "now"
+          },
+          {
+            "id": "b",
+            "at": [
+              "you",
+              "post",
+              0.5
+            ],
+            "name": "",
+            "tone": "now"
+          },
+          {
+            "id": "c",
+            "at": [
+              "you",
+              "post",
+              0.25
+            ],
+            "name": "",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "They arrive in another order",
+        "why": "Your friend holds two heaps of paper and cannot tell which comes first, or that a third one is missing.",
+        "result": "no order, no gap to see",
+        "notes": {
+          "friend": "in which order?"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "post",
+              "friend",
+              0.4
+            ],
+            "name": "",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "First idea: number the envelopes",
+        "why": "1, 2, 3. Now the order is clear, and a missing 2 is noticed.",
+        "notes": {
+          "friend": "1, 3"
+        },
+        "packets": [
+          {
+            "id": "b",
+            "at": [
+              "post",
+              "friend",
+              0.4
+            ],
+            "name": "2",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "But then an envelope must be split",
+        "why": "The post now takes only 50 pages at a time. Envelope 2 becomes two envelopes. What are their numbers? 2 and 2½?",
+        "result": "numbers of envelopes break",
+        "notes": {
+          "you": "2 = 2 envelopes?"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "you",
+              "post",
+              0.7
+            ],
+            "name": "2?",
+            "tone": "bad"
+          },
+          {
+            "id": "e",
+            "at": [
+              "you",
+              "post",
+              0.35
+            ],
+            "name": "2?",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Better: number the pages",
+        "why": "Write on each envelope the number of its first page. 101 and 151 fit in without any trouble.",
+        "notes": {
+          "you": "first page",
+          "friend": "pages 1 to 100"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "you",
+              "post",
+              0.7
+            ],
+            "name": "101",
+            "tone": "now"
+          },
+          {
+            "id": "e",
+            "at": [
+              "you",
+              "post",
+              0.35
+            ],
+            "name": "151",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "And the answer names the next page",
+        "why": "“Next, please: 201.” One number says that everything before it has arrived.",
+        "result": "number the content, not the parcel",
+        "notes": {
+          "you": "all up to 200 there",
+          "friend": "pages 1 to 200"
+        },
+        "packets": [
+          {
+            "id": "k",
+            "at": [
+              "post",
+              "friend",
+              0.4
+            ],
+            "name": "201",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

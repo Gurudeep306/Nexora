@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/serial",
+  "title": "Seven data bits between start and stop",
+  "data": {
+    "data": "1100101",
+    "parity": "none",
+    "start": 1,
+    "stop": 1,
+    "baud": 1800
+  }
+}

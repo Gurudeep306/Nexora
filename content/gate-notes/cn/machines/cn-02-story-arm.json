@@ -1,0 +1,282 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Signs across a foggy field",
+  "hint": "How many heights can Ravi tell apart?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ravi",
+        "part": "person",
+        "name": "Ravi",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "ravi",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Arm up or arm down",
+        "why": "You signal to Ravi across a field. Two heights, so one bit in each sign. You can make one sign in a second.",
+        "notes": {
+          "you": "2 heights"
+        },
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  ""
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ],
+        "result": "1 bit in a second"
+      },
+      {
+        "title": "Faster arms? Not possible",
+        "why": "Your arm needs its second. So you want more bits in each sign.",
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  ""
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Four heights",
+        "why": "Low, a little higher, high, very high. Four possibilities name two bits.",
+        "notes": {
+          "you": "4 heights"
+        },
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "4",
+                  "2",
+                  ""
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ],
+        "result": "2 bits in a second"
+      },
+      {
+        "title": "Sixteen heights",
+        "why": "They stand only a few centimetres apart now. On a clear day it still works.",
+        "notes": {
+          "you": "16 heights"
+        },
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "4",
+                  "2",
+                  ""
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "16",
+                  "4",
+                  ""
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ],
+        "result": "4 bits in a second, on a clear day"
+      },
+      {
+        "title": "Then fog comes up",
+        "why": "Ravi sees your arm, but not exactly where. Two heights close together look the same to him.",
+        "notes": {
+          "ravi": "which one?"
+        },
+        "packets": [
+          {
+            "id": "s",
+            "at": [
+              "you",
+              "ravi",
+              0.6
+            ],
+            "name": "?",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  "clear"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "4",
+                  "2",
+                  "clear"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "16",
+                  "4",
+                  "errors"
+                ],
+                "tone": "bad"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The fog decides, not your skill",
+        "why": "With this fog four heights are the most that he can tell apart. More of them bring only errors.",
+        "notes": {
+          "you": "4 heights",
+          "ravi": "reads 4"
+        },
+        "panels": [
+          {
+            "kind": "table",
+            "id": "table",
+            "cols": [
+              "Heights",
+              "Bits in one sign",
+              "In fog"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "2",
+                  "1",
+                  "clear"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "4",
+                  "2",
+                  "clear"
+                ],
+                "tone": "done"
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "16",
+                  "4",
+                  "errors"
+                ],
+                "tone": "bad"
+              }
+            ]
+          }
+        ],
+        "result": "the speed of the arm and the fog set the limit"
+      }
+    ]
+  }
+}

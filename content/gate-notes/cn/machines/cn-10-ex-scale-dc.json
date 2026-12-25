@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/scale",
+  "title": "100 Mbps, 40 ms",
+  "data": {
+    "rate": 100000000,
+    "rtt": 40,
+    "fixed": true
+  }
+}

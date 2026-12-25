@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/calls",
+  "title": "accept before listen",
+  "data": {
+    "order": "accept-first",
+    "fixed": true
+  }
+}

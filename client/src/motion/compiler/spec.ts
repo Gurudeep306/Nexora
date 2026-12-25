@@ -70,7 +70,8 @@ export function cutTexts(l: Lesson, width: number): string[] {
   return [...out]
 }
 
-export function lessonProblems(l: Lesson): string[] {
+/** `measure: false` for a lesson with a drawing of its own (../network/spec.ts), which checks its size itself. */
+export function lessonProblems(l: Lesson, measure = true): string[] {
   const out: string[] = []
   if (l.frames.length > STEPS) out.push(`${l.frames.length} steps; at most ${STEPS}`)
   for (const { note } of l.frames) {
@@ -78,7 +79,7 @@ export function lessonProblems(l: Lesson): string[] {
     if (!note.text) out.push(`the step “${note.title}” gives no reason`)
     else if (note.text.length > 260) out.push(`the step “${note.title}”: ${note.text.length} characters; at most 260`)
   }
-  for (const w of [PHONE, 640]) {
+  if (measure) for (const w of [PHONE, 640]) {
     const need = isRecords(l) ? layoutRecords(l.pictures, w).need : Math.round(widthOf(l, w))
     if (need > w * SCALE) out.push(`the picture is ${need} px wide on a ${w} px stage; at most ${Math.round(w * SCALE)}`)
     if (!isRecords(l)) for (const t of cutTexts(l, w)) out.push(`“${t}” is cut short on a ${w} px stage`)
@@ -95,10 +96,15 @@ export function compilerProblems(v: unknown): string[] {
   if (s.rest !== undefined && s.rest !== 'last') out.push('rest is "last", or left out')
   const view = viewOf(s.view)
   if (!view) return [...out, `view "${s.view}" does not exist; there are ${Object.entries(MODULES).flatMap(([f, x]) => Object.keys(x).map((n) => `${f}/${n}`)).join(', ')}`]
-  const data = s.data ?? {}
+  return [...out, ...viewProblems(view, s.data ?? {}, lessonProblems)].slice(0, 12)
+}
+
+/** What is wrong with a view run on one file's data: the task, and every input it offers. */
+export function viewProblems(view: View, data: Record<string, unknown>, check: (l: Lesson) => string[]): string[] {
+  const out: string[] = []
   try {
     const bad = view.problems?.(data) ?? []
-    if (bad.length) return [...out, ...bad]
+    if (bad.length) return bad
     if (view.task) {
       const t = view.task(data)
       const r = t.check(t.answer)
@@ -109,10 +115,10 @@ export function compilerProblems(v: unknown): string[] {
         for (const o of g.options ?? []) {
           const x = o === t.answer[g.key] ? null : t.check({ ...t.answer, [g.key]: o })
           if (x?.ok) out.push(`“${g.label}”: ${o} is accepted too`)
-          if (x?.show) out.push(...lessonProblems(x.show))
+          if (x?.show) out.push(...check(x.show))
         }
     }
-    if (view.make) for (const i of offered(view.controls?.(data) ?? [])) out.push(...lessonProblems(view.make(data, i)).map((p) => `${JSON.stringify(i)}: ${p}`))
+    if (view.make) for (const i of offered(view.controls?.(data) ?? [])) out.push(...check(view.make(data, i)).map((p) => `${JSON.stringify(i)}: ${p}`))
   } catch (e) {
     out.push((e as Error).message)
   }

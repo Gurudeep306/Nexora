@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "layers/faster",
+  "title": "3,000,000 bits",
+  "data": {
+    "tries": [
+      3000000
+    ],
+    "mbps": 1,
+    "ms": 2,
+    "hops": 3,
+    "setup": 100,
+    "data": 10000,
+    "header": 400
+  }
+}

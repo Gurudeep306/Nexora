@@ -1,0 +1,22 @@
+{
+  "kind": "network",
+  "view": "tcp/dump",
+  "title": "A TCP header, byte by byte",
+  "hint": "Read a pair of hex digits as one byte.",
+  "data": {
+    "dumps": [
+      {
+        "name": "data",
+        "hex": "C3 50 00 50 00 00 03 E9 00 00 13 89 50 18 20 00 1C 46 00 00"
+      },
+      {
+        "name": "SYN with an option",
+        "hex": "C3 50 00 50 00 00 03 E8 00 00 00 00 60 02 FF FF 5A 0E 00 00 02 04 05 B4"
+      },
+      {
+        "name": "the last word",
+        "hex": "00 50 C3 50 00 00 AF C9 00 00 04 B1 50 11 40 00 9B 21 00 00"
+      }
+    ]
+  }
+}

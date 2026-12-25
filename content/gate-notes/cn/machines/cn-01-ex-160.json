@@ -1,0 +1,21 @@
+{
+  "kind": "network",
+  "view": "layers/share",
+  "title": "160 bytes of data",
+  "data": {
+    "data": 160,
+    "headers": [
+      {
+        "name": "TCP",
+        "bytes": 20,
+        "layer": "transport"
+      },
+      {
+        "name": "IP",
+        "bytes": 20,
+        "layer": "network"
+      }
+    ],
+    "fixed": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/unique",
+  "title": "Two bits fewer",
+  "data": {
+    "bits": 48,
+    "rates": [
+      1000,
+      500,
+      250
+    ]
+  }
+}

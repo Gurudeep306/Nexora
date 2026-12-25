@@ -1,0 +1,23 @@
+{
+ "kind": "network",
+ "view": "routing/race",
+ "title": "A break with a way around",
+ "data": {
+  "nets": [
+   {
+    "name": "Five",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "D E 1",
+     "A E 1"
+    ]
+   }
+  ],
+  "lost": [
+   "A",
+   "E"
+  ]
+ }
+}

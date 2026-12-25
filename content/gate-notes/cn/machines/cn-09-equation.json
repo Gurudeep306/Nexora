@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/equation",
+ "title": "Where the equation comes from",
+ "hint": "Change the two links of X.",
+ "wide": true,
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "X V 2",
+     "X W 1",
+     "V Y 3",
+     "W Y 5"
+    ]
+   }
+  ]
+ }
+}

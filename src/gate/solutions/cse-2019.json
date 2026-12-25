@@ -1428,7 +1428,8 @@
       "pitfalls": [
         "Treating MIME as a protocol for accessing mailboxes."
       ],
-      "verification": "Standard e-mail architecture: user agent → SMTP → mail server; mail server → POP3/IMAP → user agent."
+      "verification": "Standard e-mail architecture: user agent → SMTP → mail server; mail server → POP3/IMAP → user agent.",
+      "shortcut": "The first of the pair must push mail: only SMTP does that, so A and D are out. The second must pull: POP3 does, MIME is a format. B is left.\n\n- **Works when:** the options are protocols of mail programs.\n- **Fails when:** the mail is read in a browser. Then the pull is HTTP."
     },
     "cse-2019-cs-17": {
       "approach": "Each executed fork() doubles the number of processes. fork() runs for $i = 0, 2, 4, 6, 8$ — 5 times — so there are $2^5$ processes, of which one is the original parent.",
@@ -2071,6 +2072,7 @@
           "reason": "N and P share a subnet, so there are only two subnets."
         }
       ],
+      "shortcut": "The step is 256 − 252 = 4. Divide and drop the rest: 2/4 = 0, 5/4 = 1, 6/4 = 1. N and P agree, M does not: option (C).\n\n- **Works when:** all other octets are equal and the ones of the mask stand in front.\n- **Fails when:** you judge by distance. 5 is as close to 2 as to 8, but a subnet starts at a multiple of 4.",
       "pitfalls": [
         "Comparing only the first three octets (all are 100.10.5)."
       ],
@@ -2129,6 +2131,7 @@
           "reason": "ARP is a link-layer protocol and does not use an IP broadcast address; the broadcast is at the MAC level."
         }
       ],
+      "shortcut": "ARP lies below IP, so “broadcast IP address” and “gateway’s IP address” cannot be the way the question is sent. (C) names the broadcast **MAC** address.\n\n- **Works when:** X and Y are in the same subnet.\n- **Fails when:** Y is on another network. Then X does not ask for Y at all, but for its gateway; the question is still a broadcast.",
       "pitfalls": [
         "Confusing an IP-level broadcast with the link-layer broadcast that ARP uses."
       ],
@@ -3057,6 +3060,7 @@
       "verification": "$|S_5| = 5! = 120$, and Myhill–Nerode classes correspond one-to-one with group elements."
     },
     "cse-2019-cs-49": {
+      "shortcut": "The first switch gives 8 ports, every further one wins 6. $8 + 6 = 14$ is too few, $8 + 6 + 6 = 20$ is enough: 3.\n\n- **Works when:** ordinary ports join the switches.\n- **Fails when:** the switches have separate uplink ports. Then all 8 ports are free, and 2 switches are enough for 15 machines.",
       "approach": "Chain the switches; each inter-switch link uses one port on each end. With $k$ switches, $k - 1$ links consume $2(k-1)$ ports, leaving $8k - 2(k-1)$ for machines.",
       "concepts": [
         "Ethernet switch topology",
@@ -3340,7 +3344,8 @@
         "number": 97,
         "matchesKey": true
       },
-      "verification": "$97 \\times 31 = 3007$ ✓ and $96 \\times 30 = 2880$ ✓."
+      "verification": "$97 \\times 31 = 3007$ ✓ and $96 \\times 30 = 2880$ ✓.",
+      "shortcut": "p + q = 3007 − 2880 + 1 = 128. The last digit of the product is 7. Primes that add up to 128: 19 + 109, 31 + 97, 61 + 67. 31 · 97 = 3007, so 97.\n\n- **Works when:** n and φ are both given.\n- **Fails when:** the sum has many pairs of primes. Then use (p − q)² = (p + q)² − 4n."
     },
     "cse-2019-cs-55": {
       "approach": "Evaluate each side separately: the left side picks $X$ of P-rows whose $Y$ matches an R-row with $V = V2$; the right side picks $X$ of Q-rows with $T > 2$ whose $Y$ appears in R. Then take the set difference.",

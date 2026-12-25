@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/pipe",
+  "title": "The window against the length of the cycle",
+  "hint": "Find the window for a = 3 at which the rate stops growing.",
+  "data": {
+    "window": 4,
+    "a": [
+      "3",
+      "2",
+      "1"
+    ]
+  }
+}

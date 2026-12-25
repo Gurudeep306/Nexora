@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/codes",
+  "title": "Three codes in one air",
+  "data": {"bits": "10-", "want": 0, "tries": ["10-", "111", "001"]}
+}

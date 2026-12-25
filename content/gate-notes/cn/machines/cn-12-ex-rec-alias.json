@@ -1,0 +1,30 @@
+{
+ "kind": "network",
+ "view": "apps/records",
+ "title": "From the alias to the address",
+ "data": {
+  "zone": [
+   {
+    "name": "www.shop.example",
+    "type": "CNAME",
+    "value": "web.shop.example"
+   },
+   {
+    "name": "web.shop.example",
+    "type": "A",
+    "value": "192.0.2.8"
+   },
+   {
+    "name": "shop.example",
+    "type": "MX",
+    "value": "mx.shop.example"
+   }
+  ],
+  "asks": [
+   [
+    "www.shop.example",
+    "A"
+   ]
+  ]
+ }
+}

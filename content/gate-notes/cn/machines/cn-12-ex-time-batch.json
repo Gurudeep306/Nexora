@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "apps/time",
+ "title": "Five objects, two at a time",
+ "data": {
+  "objects": 5,
+  "connections": 2,
+  "modes": [
+   "close"
+  ],
+  "fixed": [
+   "objects",
+   "connections",
+   "dns"
+  ]
+ }
+}

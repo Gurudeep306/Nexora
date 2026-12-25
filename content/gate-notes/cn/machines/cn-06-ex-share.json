@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/rate",
+  "title": "1000 bytes of data",
+  "data": {"data": 1000, "mbps": 100, "fixed": true}
+}

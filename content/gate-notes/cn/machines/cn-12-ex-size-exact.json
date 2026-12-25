@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/base64",
+ "title": "Six bytes, no filling",
+ "data": {
+  "tries": [
+   "Nexora"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/numbers",
+  "title": "One round of numbers",
+  "hint": "Set both windows to 2, then R2's window to 1.",
+  "data": {
+    "bits": 2,
+    "sender": 3,
+    "receiver": 3
+  }
+}

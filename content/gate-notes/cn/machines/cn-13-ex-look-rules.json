@@ -1,0 +1,61 @@
+{
+ "kind": "network",
+ "view": "security/rules",
+ "title": "Five rules, read from the top",
+ "hint": "Send the other packets.",
+ "data": {
+  "rules": [
+   {
+    "act": "allow",
+    "way": "in",
+    "proto": "TCP",
+    "port": 80
+   },
+   {
+    "act": "deny",
+    "way": "in",
+    "proto": "ICMP"
+   },
+   {
+    "act": "deny",
+    "src": "Eve"
+   },
+   {
+    "act": "allow",
+    "way": "out"
+   },
+   {
+    "act": "deny"
+   }
+  ],
+  "packets": [
+   {
+    "name": "Eve's visit",
+    "way": "in",
+    "proto": "TCP",
+    "src": "Eve",
+    "port": 80
+   },
+   {
+    "name": "A ping",
+    "way": "in",
+    "proto": "ICMP",
+    "src": "Ben"
+   },
+   {
+    "name": "Asha's query",
+    "way": "out",
+    "proto": "UDP",
+    "src": "Asha",
+    "port": 53
+   },
+   {
+    "name": "A login",
+    "way": "in",
+    "proto": "TCP",
+    "src": "Ben",
+    "port": 22
+   }
+  ]
+ }
+}

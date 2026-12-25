@@ -2069,7 +2069,7 @@
           "reason": "Simultaneous close (both FINs cross; FIN_WAIT_1 → CLOSING → TIME_WAIT on both sides) is part of the TCP state machine."
         }
       ],
-      "shortcut": "Three facts: three-way open, full-duplex, symmetric close. Only (D) agrees with all three.",
+      "shortcut": "Nothing in TCP belongs to the client alone except the first SYN. Strike every option that forbids the server something, and the two false counts: two-way, half-duplex.\n\n- **Works when:** the options are about closing or about data.\n- **Fails when:** the question is about opening: there the server really waits for the client.",
       "pitfalls": [
         "Mixing up \"half-close\" (one direction closed) with \"half-duplex\".",
         "Assuming the client must close first because the client opened the connection."
@@ -2176,7 +2176,7 @@
           "reason": "Persistence is per server, so several pages on the same server can be fetched over one connection."
         }
       ],
-      "shortcut": "1.1 = persistent + pipelined, both bounded by \"same server\". Anything crossing servers on one connection is false.",
+      "shortcut": "Test the servers first: a TCP connection has two fixed ends, so B is false. The others stay with one server: A and D are the open connection, C is pipelining.\n\n- **Works when:** the version is 1.1, where both are allowed.\n- **Fails when:** the version is 1.0. There the connection closes after one file, unless keep-alive is agreed on.",
       "pitfalls": [
         "Reading (B) as true because HTTP 1.1 is \"persistent\" — persistence never spans servers.",
         "Confusing pipelining (C) with HTTP/2 multiplexing; pipelining is already in HTTP 1.1."
@@ -5509,7 +5509,7 @@
           "reason": "The round starting at $t = 12$ carries segments $4096$–$8191$, far beyond 2000."
         }
       ],
-      "shortcut": "Segments sent by the end of round $k$: $2^{k+1} - 1$. Smallest $k$ with $2^{k+1} - 1 \\ge 2000$ is $k = 10$ ($2047$), so $t \\in [10, 11)$.",
+      "shortcut": "The largest power of two not above 2000 is 1024 = 2¹⁰. So ten RTTs of 1 ms have passed, and its round lasts until 11 ms.\n\n- **Works when:** slow start from one segment, below ssthresh.\n- **Fails when:** ssthresh is smaller than the window of that round. Then add up the windows.",
       "pitfalls": [
         "Taking $\\log_2 2000 \\approx 10.97$ and answering $11$: the window at $t = k$ is $2^k$, but numbering starts from the cumulative total $2^k$.",
         "Letting ssthresh = 10000 trigger congestion avoidance; the window never exceeds 1024 here."
@@ -5644,7 +5644,7 @@
           "reason": "$W = 1 + a = 11$ counts only the one-way delay."
         }
       ],
-      "shortcut": "$a = T_p / T_t = 100 / 10 = 10$, and 100% utilisation needs $W \\ge 1 + 2a = 21$.",
+      "shortcut": "$a = 100/10 = 10$, so $W = 1 + 2a = 21$.\n\n- **Works when:** the ACK takes no time and the link is to be busy all the time.\n- **Fails when:** you forget the frame itself ($2a = 20$, option C) or the way back ($1 + a = 11$, option D).",
       "pitfalls": [
         "Using $2a$ instead of $1 + 2a$.",
         "Mixing kbps with bytes: the frame size is given in bits."
@@ -7468,7 +7468,7 @@
           "reason": "24 is not a multiple of 32, so 202.17.24.0 has non-zero host bits and is not a /19 boundary."
         }
       ],
-      "shortcut": "/19 ⇒ third-octet step 2^(24−19) = 32. Options with third octet ∈ {0, 32, 64, 96, …} in 202.16/202.17 are valid.",
+      "shortcut": "6000 needs $2^{13}$, and all options are /19: the step is 32 in the third octet. 0, 64 and 32 are multiples, 24 is not. 202.16 and 202.17 are both in the /15. So A, B, C.\n\n- **Works when:** size, start and place are each tested.\n- **Fails when:** an option starts with 202.18. Its start may be fine, but it lies outside 202.16.0.0/15.",
       "pitfalls": [
         "Using a /20 (4096 addresses) — too small for 6000.",
         "Forgetting that a /15 spans two second-octet values (16 and 17), and rejecting (B).",

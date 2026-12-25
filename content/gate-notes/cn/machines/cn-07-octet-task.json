@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "addressing/octet",
+  "title": "Your turn, in both directions",
+  "data": {
+    "bits": "10110010",
+    "value": 77
+  }
+}

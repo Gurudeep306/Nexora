@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/unknown",
+  "title": "The highest rate",
+  "data": {"bits": 512, "rate": 25.6, "length": 2000, "speed": 200, "find": "rate", "fixed": true}
+}

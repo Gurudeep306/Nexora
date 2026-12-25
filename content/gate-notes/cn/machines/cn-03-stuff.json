@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/stuffing",
+  "title": "The sender puts a 0 after every full run of 1s",
+  "hint": "Type your own bits, or change the flag, and say where the 0s go.",
+  "data": {
+    "tries": [
+      "0111110111110",
+      "111111111111",
+      "0101101"
+    ],
+    "flags": [
+      "01111110",
+      "0111",
+      "01110"
+    ]
+  }
+}

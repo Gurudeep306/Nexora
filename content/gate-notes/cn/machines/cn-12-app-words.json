@@ -1,0 +1,41 @@
+{
+ "kind": "network",
+ "view": "apps/guess",
+ "title": "Name the protocol",
+ "hint": "Name each one before you go on.",
+ "data": {
+  "sets": [
+   {
+    "name": "Easy",
+    "words": [
+     "GET /a.html",
+     "HELO",
+     "PORT …",
+     "404 Not Found",
+     "+OK",
+     "RCPT TO"
+    ]
+   },
+   {
+    "name": "From exams",
+    "words": [
+     "PROMPT",
+     "HEAD",
+     "RCPT TO",
+     "HELO",
+     "PORT …"
+    ]
+   },
+   {
+    "name": "Tricky",
+    "words": [
+     "RETR 2",
+     "RETR a.txt",
+     "250 OK",
+     "DELE 2",
+     "POST"
+    ]
+   }
+  ]
+ }
+}

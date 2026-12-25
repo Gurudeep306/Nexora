@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/masks",
+  "title": "Six ones, though the octet is 191",
+  "data": {
+    "tries": [
+      "198.51.100.191"
+    ]
+  }
+}

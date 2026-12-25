@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "revision/link",
+  "title": "One link, every number",
+  "hint": "Make the way longer. Which rows change, and which do not?",
+  "data": {
+    "bits": 10000,
+    "mbps": 2,
+    "ms": 10
+  }
+}

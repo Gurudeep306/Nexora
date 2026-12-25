@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "apps/facts",
+ "title": "One question to seven protocols",
+ "hint": "Change the question.",
+ "data": {}
+}

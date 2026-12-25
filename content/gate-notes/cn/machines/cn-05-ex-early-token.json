@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/token",
+  "title": "Early release",
+  "data": {"n": 8, "tt": 2, "tp": 4, "release": "early", "fixed": true}
+}
