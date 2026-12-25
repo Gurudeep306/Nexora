@@ -28,6 +28,10 @@ fn main() {
 use std::sync::{Arc, Mutex};
 use std::thread;
 
+fn count(text: &str, word: &str) -> usize {
+    text.split_whitespace().filter(|w| *w == word).count()
+}
+
 fn main() {
     let input = std::io::read_to_string(std::io::stdin()).unwrap();
     let mut lines = input.lines().map(str::to_string);
@@ -38,7 +42,7 @@ fn main() {
         let word = word.clone();
         let total = Arc::clone(&total);
         all.push(thread::spawn(move || {
-            let n = text.split_whitespace().filter(|w| *w == word).count();
+            let n = count(&text, &word);
             *total.lock().unwrap() += n;
         }));
     }
@@ -72,31 +76,38 @@ fn main() {
     println!("{}", out.join(" "));
 }
 `,
-  transfer: prog`
-use std::sync::Mutex;
-use std::thread;
+  helpers: prog`
+use std::sync::{Arc, Mutex};
+use std::thread::{self, ThreadId};
 
-fn transfer(a: &Mutex<i32>, b: &Mutex<i32>, n: i32) {
-    let mut x = a.lock().unwrap();
-    let mut y = b.lock().unwrap();
-    if *x >= n {
-        *x -= n;
-        *y += n;
+struct Tally {
+    sum: i32,
+    helpers: i32,
+}
+
+fn add(t: &mut Tally, n: i32, main: ThreadId) {
+    t.sum += n;
+    if thread::current().id() != main {
+        t.helpers += 1;
     }
 }
 
 fn main() {
     let text = std::io::read_to_string(std::io::stdin()).unwrap();
-    let v: Vec<i32> = text
-        .split_whitespace()
-        .map(|x| x.parse().unwrap())
-        .collect();
-    let a = Mutex::new(v[0]);
-    let b = Mutex::new(v[1]);
-    thread::scope(|s| {
-        s.spawn(|| transfer(&a, &b, v[2]));
-    });
-    println!("{} {}", a.lock().unwrap(), b.lock().unwrap());
+    let main = thread::current().id();
+    let tally = Arc::new(Mutex::new(Tally { sum: 0, helpers: 0 }));
+    let mut all = Vec::new();
+    for n in text.split_whitespace() {
+        let n: i32 = n.parse().unwrap();
+        let t = Arc::clone(&tally);
+        let job = move || add(&mut t.lock().unwrap(), n, main);
+        all.push(thread::spawn(job));
+    }
+    for t in all {
+        t.join().unwrap();
+    }
+    let t = tally.lock().unwrap();
+    println!("{} {}", t.sum, t.helpers);
 }
 `,
 }

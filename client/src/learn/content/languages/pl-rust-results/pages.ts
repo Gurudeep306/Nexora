@@ -124,7 +124,7 @@ const option: Page = {
         { input: '5 5\n', output: 'none\n' },
         { input: '-3 -1\n', output: '-3\n' },
       ],
-      hints: ['First find the largest: `let top = v.iter().max()?;` hands back None at once if v is empty.', 'Then the largest of those that are smaller than top.', '`v.iter().filter(|n| *n < top).max().copied()` is already an Option.'],
+      hints: ['First find the largest: `let Some(top) = v.iter().max() else { return None; };` An empty v has none.', 'Then the largest of those that are smaller than top.', '`v.iter().filter(|n| *n < top).max().copied()` is already an Option.'],
       slips: [
         { id: 'equal', out: ['9\n', '5\n', '-3\n'], say: 'You counted the best one twice. Only a different number is second.' },
         { id: 'zero', out: ['4\n', '0\n', '-3\n'], say: '0 looks like a number that was there. None says honestly that there is none.' },
@@ -476,13 +476,12 @@ const reason: Page = {
       trouble: 'The user is helpless. And you search the code for hours for the reason that was known in that moment.',
       idea: 'Put into the `Err` **what went wrong, and with what**. The place that notices it knows best.',
       like: [
-        ['ticket', '“It’s for tomorrow”', '`Err("too old")`'],
+        ['ticket', '“It’s for tomorrow”', '`Err("200 is too old")`'],
         ['form', 'One of several known reasons', 'an `enum` of errors'],
         ['languages', 'Said in your own words', '`map_err`'],
       ],
       terms: [
         ['`map_err`', 'Changes the reason in an Err. An Ok stays as it is.'],
-        ['`into()`', 'Turns a value into the type that is wanted here, such as a text in quotes into a `String`.'],
       ],
     },
     {
@@ -566,7 +565,7 @@ const reason: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Throwing the old reason away with `map_err(|_| "error")`.', 'Nobody knows what happened.', 'Keep it in the message: `|e| format!("age: {e}")`.'],
+        ['Turning every error into one word: `map_err(|_| "error")`.', 'Nobody knows what happened, or with which value.', 'Name the value: `|e| format!("{s}: {e}")`.'],
         ['Printing the reason inside the function and giving back 0.', 'The caller goes on with 0.', 'Give back the Err. Let the caller print.'],
       ],
       points: [

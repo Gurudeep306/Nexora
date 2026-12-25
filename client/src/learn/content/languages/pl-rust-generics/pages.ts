@@ -588,7 +588,7 @@ const number: Page = {
       blocks: [
         {
           t: 'md',
-          md: `The library can treat arrays of all lengths alike since const generics came with Rust 1.51 in 2021. Before that, many traits worked only up to a length of 32.
+          md: `For a long time, many traits of the library worked only for arrays of up to 32 items. That limit fell with Rust 1.47, in October 2020. Your own types could take a \`const N\` from Rust 1.51 on, in March 2021.
 
 A type may also be fixed **by the impl**, not by the caller. That is an *associated type*, as in Iterator:
 

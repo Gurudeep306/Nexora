@@ -378,51 +378,41 @@ fn main() {
 `,
       out: 'meow\n',
     },
-    clone: {
+    pair: {
       code: prog`
-trait Speak: Clone {
-    fn speak(&self) -> String;
-}
-
-#[derive(Clone)]
-struct Dog;
-
-impl Speak for Dog {
-    fn speak(&self) -> String {
-        "woof".to_string()
-    }
-}
-
 fn main() {
-    let a: Box<dyn Speak> = Box::new(Dog);
-    println!("{}", a.speak());
+    let a = 3;
+    let steps = vec![
+        move |x: i32| x + a,
+        move |x: i32| x * a,
+    ];
+    let mut n = 4;
+    for f in &steps {
+        n = f(n);
+    }
+    println!("{n}");
 }
 `,
-      line: [15, 1],
+      line: [5, 3],
       kind: 'compile',
-      shows: 'error[E0038]: the trait `Speak` is not dyn compatible\n  --> main.rs:15:20\n   |\n15 |     let a: Box<dyn Speak> = Box::new(Dog);\n   |                    ^^^^^ `Speak` is not dyn compatible\n   |\nnote: for a trait to be dyn compatible it needs to allow building a vtable\n      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>\n  --> main.rs:1:14\n   |\n 1 | trait Speak: Clone {\n   |       -----  ^^^^^ ...because it requires `Self: Sized`\n   |       |\n   |       this trait is not dyn compatible...\n   = help: only type `Dog` implements `Speak`; consider using it directly instead.',
-      match: 'is not dyn compatible',
-      why: 'clone gives back a Self. But behind dyn, nobody knows how large that is. So a dyn trait cannot ask for Clone.',
+      shows: 'error[E0308]: mismatched types\n --> main.rs:5:9\n  |\n4 |         move |x: i32| x + a,\n  |         ------------- the expected closure\n5 |         move |x: i32| x * a,\n  |         ^^^^^^^^^^^^^^^^^^^ expected closure, found a different closure\n  |\n  = note: expected closure `{closure@main.rs:4:9: 4:22}`\n             found closure `{closure@main.rs:5:9: 5:22}`\n  = note: no two closures, even if identical, have the same type\n  = help: consider boxing your closure and/or using it as a trait object',
+      match: 'found a different closure',
+      why: 'Each closure is a type of its own, so the list takes only the first one. In boxes, with the type written down, both fit.',
       fix: prog`
-trait Speak {
-    fn speak(&self) -> String;
-}
-
-#[derive(Clone)]
-struct Dog;
-
-impl Speak for Dog {
-    fn speak(&self) -> String {
-        "woof".to_string()
-    }
-}
-
 fn main() {
-    let a: Box<dyn Speak> = Box::new(Dog);
-    println!("{}", a.speak());
+    let a = 3;
+    let steps: Vec<Box<dyn Fn(i32) -> i32>> = vec![
+        Box::new(move |x| x + a),
+        Box::new(move |x| x * a),
+    ];
+    let mut n = 4;
+    for f in &steps {
+        n = f(n);
+    }
+    println!("{n}");
 }
 `,
-      out: 'woof\n',
+      out: '21\n',
     },
   },
   arrange: {
@@ -554,39 +544,26 @@ fn main() {
     },
     rule: {
       starter: prog`
-trait Rule {
-    fn pay(&self, p: i32) -> i32;
+enum Rule {
+    Half,
+    Same,
 }
 
-struct Half;
-struct Minus;
-struct Same;
-
-impl Rule for Half {
-    fn pay(&self, p: i32) -> i32 {
-        p / 2
-    }
-}
-
-impl Rule for Minus {
+impl Rule {
     fn pay(&self, p: i32) -> i32 {
         // your code here
-        p
+        match self {
+            Rule::Half => p / 2,
+            Rule::Same => p,
+        }
     }
 }
 
-impl Rule for Same {
-    fn pay(&self, p: i32) -> i32 {
-        p
-    }
-}
-
-fn find(name: &str) -> Box<dyn Rule> {
+fn find(name: &str) -> Rule {
     // and here
     match name {
-        "same" => Box::new(Same),
-        "minus" => Box::new(Minus),
-        _ => Box::new(Half),
+        "same" => Rule::Same,
+        _ => Rule::Half,
     }
 }
 
@@ -598,7 +575,7 @@ fn main() {
     }
 }
 `,
-      idiom: 'All three rules are known here, so an enum would do as well. dyn pays off once others add rules.',
+      idiom: 'If others should bring rules of their own, make Rule a trait, and let find give back a `Box<dyn Rule>`.',
     },
     pipe: {
       starter: prog`

@@ -407,11 +407,11 @@ const ways: Page = {
         'Don’t clone the list to loop over it. A `&` in front is enough.',
       ],
     },
-    { t: 'breakit', id: 'after', title: 'Print them, then count them', say: 'It should print tea, milk and 2.' },
+    { t: 'breakit', id: 'double', title: 'Double them all', say: 'It should print [6, 16].' },
     {
       t: 'recap',
       mistakes: [
-        ['Writing `for x in v.iter() { x += 1; }`.', 'It is refused: x is a `&`, for looking only', 'Use `&mut v` and `*x += 1`.'],
+        ['Using the list again after `for x in v`.', '`borrow of moved value`', 'Loop over `&v`. Then it only looks.'],
         ['Changing a copy: `for mut x in v.clone()`.', 'The list is as it was.', 'The loop changed the items of the clone. Take `&mut v`.'],
       ],
       points: [
