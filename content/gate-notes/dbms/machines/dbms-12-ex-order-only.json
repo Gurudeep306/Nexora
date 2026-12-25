@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/gates",
+  "title": "In order, and not recoverable",
+  "data": {
+    "cases": [
+      {
+        "name": "In order, too early",
+        "schedule": "w1(X) r2(X) c2 w1(Y) c1"
+      }
+    ]
+  }
+}

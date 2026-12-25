@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/ways",
+  "title": "Conflicts are walls",
+  "hint": "Which ways pass all marked fields on the same side?",
+  "data": {
+    "programs": [
+      "r1(X) w1(X) r1(Y)",
+      "r2(X) w2(X) r2(Z)"
+    ],
+    "count": "serializable"
+  }
+}

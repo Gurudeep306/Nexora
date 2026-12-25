@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "One transfer, alone",
+  "hint": "Watch the sum: it is wrong for a moment in the middle.",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "sum": true,
+    "about": "T1 moves 1000 from A to B. It reads a value, works with its own copy, and writes the result back.",
+    "runs": [
+      {
+        "name": "The transfer",
+        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; c1"
+      }
+    ]
+  }
+}

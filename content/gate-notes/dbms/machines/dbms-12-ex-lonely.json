@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A wrong program, alone",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "sum": true,
+    "about": "T1 should move 1000. Its programmer has mistyped one number.",
+    "runs": [
+      {
+        "name": "The mistyped transfer",
+        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 100; c1"
+      }
+    ]
+  }
+}

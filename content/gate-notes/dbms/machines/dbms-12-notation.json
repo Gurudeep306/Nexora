@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "schedules/notation",
+  "title": "One schedule, written twice",
+  "wide": true,
+  "data": {
+    "schedule": "r1(A) w1(A) r2(A) c1 w2(A) c2"
+  }
+}

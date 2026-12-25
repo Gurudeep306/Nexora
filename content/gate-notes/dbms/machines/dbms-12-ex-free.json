@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/order",
+  "title": "One stands alone",
+  "data": {
+    "cases": [
+      {
+        "name": "One stands alone",
+        "schedule": "r1(X) r3(Z) w2(X) w3(Z)"
+      }
+    ]
+  }
+}

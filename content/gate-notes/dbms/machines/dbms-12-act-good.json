@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A better mix",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "sum": true,
+    "quiet": true,
+    "about": "The same two programs. T2 stays behind T1 on both accounts.",
+    "runs": [
+      {
+        "name": "A better mix",
+        "script": "r1(A); w1(A) = A - 1000; r2(A); w2(A) = A * 1.1; r1(B); w1(B) = B + 1000; r2(B); w2(B) = B * 1.1"
+      }
+    ]
+  }
+}

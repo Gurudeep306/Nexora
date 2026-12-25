@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "Still in time",
+  "data": {
+    "schedule": "w1(X) r2(X) w2(Y)",
+    "fails": [
+      "T1"
+    ]
+  }
+}

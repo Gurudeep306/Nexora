@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "Two items, one cover",
+  "data": {
+    "cases": [
+      {
+        "name": "Two items",
+        "schedule": "r2(X) w1(X) w1(Y) w2(Y) w3(X) w3(Y)"
+      }
+    ]
+  }
+}

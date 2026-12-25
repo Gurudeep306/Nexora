@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/raise",
+  "title": "Who gets two raises?",
+  "hint": "Watch the rows that stand near the limit.",
+  "data": {
+    "limit": 70000,
+    "low": 1.2,
+    "high": 1.1
+  }
+}

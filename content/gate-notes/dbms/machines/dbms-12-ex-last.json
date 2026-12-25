@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "Two last writers",
+  "data": {
+    "cases": [
+      {
+        "name": "Two last writers",
+        "schedule": "w1(X) w2(X) w2(Y) w1(Y)"
+      }
+    ]
+  }
+}

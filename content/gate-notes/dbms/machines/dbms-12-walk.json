@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/walk",
+  "title": "Swap until it stands there",
+  "hint": "Choose the second goal, and see where the way ends.",
+  "data": {
+    "schedule": "r1(A) w1(A) r2(A) r1(B) w2(A) w1(B)",
+    "to": [
+      "T1, T2",
+      "T2, T1"
+    ]
+  }
+}

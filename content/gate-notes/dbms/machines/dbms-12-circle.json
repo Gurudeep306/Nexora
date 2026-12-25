@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "A circle that does no harm",
+  "hint": "The second schedule has no third writer.",
+  "data": {
+    "cases": [
+      {
+        "name": "With T3",
+        "schedule": "r1(X) w2(X) w1(X) w3(X)"
+      },
+      {
+        "name": "Without T3",
+        "schedule": "r1(X) w2(X) w1(X)"
+      }
+    ]
+  }
+}

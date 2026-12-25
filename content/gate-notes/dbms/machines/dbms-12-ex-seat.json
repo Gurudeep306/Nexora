@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "The last seat",
+  "data": {
+    "start": {
+      "Seats": 1
+    },
+    "about": "Two students book the last seat of a workshop. Each program first looks whether a seat is free.",
+    "runs": [
+      {
+        "name": "Two bookings",
+        "script": "r1(Seats); r2(Seats); w1(Seats) = Seats - 1; w2(Seats) = Seats - 1; c1; c2"
+      }
+    ]
+  }
+}

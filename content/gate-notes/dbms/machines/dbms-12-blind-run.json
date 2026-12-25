@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "The last one covers all",
+  "hint": "T2 and T3 write without reading first.",
+  "data": {
+    "start": {
+      "X": 50
+    },
+    "about": "T1 adds 5 to X. T2 and T3 set X to a new value without looking at the old one.",
+    "runs": [
+      {
+        "name": "The last write stays",
+        "script": "r1(X); w2(X) = 60; w1(X) = X + 5; w3(X) = 90"
+      }
+    ]
+  }
+}

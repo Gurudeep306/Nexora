@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "A chain with a branch",
+  "wide": true,
+  "data": {
+    "schedule": "w1(A) r2(A) w2(B) r3(B) w3(C) w4(D) r4(C)",
+    "fails": [
+      "T1",
+      "T3"
+    ]
+  }
+}

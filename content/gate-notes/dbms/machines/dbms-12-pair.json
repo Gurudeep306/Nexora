@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "schedules/pair",
+  "title": "May they change places?",
+  "hint": "Try all pairs. For which ones is every number the same both ways?",
+  "data": {
+    "first": "w",
+    "second": "r"
+  }
+}

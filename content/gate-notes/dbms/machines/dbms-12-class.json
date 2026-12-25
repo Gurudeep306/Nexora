@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "schedules/which",
+  "title": "Your turn: which class?",
+  "data": {
+    "schedule": "r1(X) w1(X) r2(Y) w2(X) c1 c2",
+    "what": "class",
+    "ask": "Which class is the narrowest that fits?"
+  }
+}

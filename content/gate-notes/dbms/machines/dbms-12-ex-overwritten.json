@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "Written over in time",
+  "data": {
+    "schedule": "w1(X) w2(X) r3(X)",
+    "fails": [
+      "T1",
+      "T2"
+    ]
+  }
+}

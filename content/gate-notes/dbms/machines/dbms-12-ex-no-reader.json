@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/gates",
+  "title": "Nobody reads from anybody",
+  "data": {
+    "cases": [
+      {
+        "name": "Nobody reads",
+        "schedule": "r1(X) w2(Y) w1(X) c2 c1"
+      }
+    ]
+  }
+}

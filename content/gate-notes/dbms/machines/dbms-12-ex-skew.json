@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A sum that never existed",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000,
+      "S": 0
+    },
+    "about": "T2 writes the sum of both accounts into S. A whole transfer runs between its two reads.",
+    "runs": [
+      {
+        "name": "The sum",
+        "script": "r2(A); r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; c1; r2(B); w2(S) = A + B; c2"
+      }
+    ]
+  }
+}

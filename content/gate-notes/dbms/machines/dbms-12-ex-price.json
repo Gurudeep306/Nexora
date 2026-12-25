@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A price changes while you look",
+  "data": {
+    "start": {
+      "Price": 400
+    },
+    "about": "T1 looks at a price, and looks again before it pays. T2 raises the price in between.",
+    "runs": [
+      {
+        "name": "Two looks",
+        "script": "r1(Price); r2(Price); w2(Price) = Price + 50; c2; r1(Price); c1"
+      }
+    ]
+  }
+}

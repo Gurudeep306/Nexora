@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "The same view?",
+  "hint": "Compare the two columns of the table line by line.",
+  "data": {
+    "cases": [
+      {
+        "name": "First schedule",
+        "schedule": "r1(X) r2(Y) w1(X) w2(Y) r2(X)"
+      },
+      {
+        "name": "Second schedule",
+        "schedule": "w1(X) r2(X) w2(Y) r1(Y) w1(Y)"
+      }
+    ]
+  }
+}

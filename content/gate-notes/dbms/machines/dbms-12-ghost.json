@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A value that never counted",
+  "hint": "T2 has committed. T1 has not.",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "about": "T1 puts 1000 into A and then fails. T2 copies A into B.",
+    "runs": [
+      {
+        "name": "Commit too early",
+        "script": "r1(A); w1(A) = A + 1000; r2(A); w2(B) = A; c2; a1"
+      },
+      {
+        "name": "Wait for T1",
+        "script": "r1(A); w1(A) = A + 1000; a1; r2(A); w2(B) = A; c2"
+      }
+    ]
+  }
+}

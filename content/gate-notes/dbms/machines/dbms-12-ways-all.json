@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/ways",
+  "title": "Count the ways",
+  "data": {
+    "programs": [
+      "r1(X) w1(X) r1(Y)",
+      "r2(Y) w2(Y) w2(X)"
+    ],
+    "count": "all"
+  }
+}

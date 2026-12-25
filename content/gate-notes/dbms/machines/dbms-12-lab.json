@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/lab",
+  "title": "Your own schedule",
+  "hint": "Type steps like r1(X) and w2(X), with at most 3 transactions and 14 steps.",
+  "data": {
+    "tries": [
+      "r1(X) w2(X) w1(X)",
+      "r1(X) r2(Y) w2(X) w3(Y)",
+      "w1(X) r2(X) w2(Y) r3(Y) w3(Z) r1(Z)"
+    ]
+  }
+}

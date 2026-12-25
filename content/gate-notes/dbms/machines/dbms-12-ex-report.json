@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A report in the middle",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000,
+      "S": 0
+    },
+    "quiet": true,
+    "about": "T1 moves 1000 from A to B. T2 writes the sum of both accounts into S.",
+    "runs": [
+      {
+        "name": "The report",
+        "script": "r1(A); w1(A) = A - 1000; r2(A); r2(B); w2(S) = A + B; r1(B); w1(B) = B + 1000"
+      }
+    ]
+  }
+}

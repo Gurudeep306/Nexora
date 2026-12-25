@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "Too late",
+  "hint": "T2 was quicker than T1. Can it still be saved?",
+  "data": {
+    "schedule": "r1(X) w1(X) r2(X) w2(Y) c2",
+    "fails": [
+      "T1"
+    ]
+  }
+}
