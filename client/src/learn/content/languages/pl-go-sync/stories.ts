@@ -83,7 +83,7 @@ const key = story({
   id: 'pl-go-sy-story-key',
   title: 'One bed for a guest',
   blurb: 'Two people share a flat, and a book for the guest bed. The book is in a box, and the box may have a key.',
-  legend: { active: 'looks into the book', write: 'just written' },
+  legend: { active: 'looks into the book', write: 'new' },
   inputs: [num('key', 'Is there a key? Yes 1, no 0', 1, 0, 1)],
   random: () => ({ key: String(rint(0, 1)) }),
   plain: [

@@ -142,7 +142,7 @@ const stamps = story({
   play: (t, v) => {
     const a = wholes(v.min, 1, 9, 3, 7)
     const who = ['Mia', 'Ben', 'Lea']
-    const P = t.array('pile', a, { label: 'the pile, in minutes', index: false, capacity: a.length, dense: true })
+    const P = t.array('pile', a, { label: 'pile', index: false, capacity: a.length, dense: true, inline: true })
     const G = t.grid('people', [['', '', ''], [0, 0, 0]], { rowLabels: ['now', 'letters'], colLabels: who })
     t.step('start', `${a.length} letters. The number says how long each one takes.`)
     const free = [0, 0, 0]

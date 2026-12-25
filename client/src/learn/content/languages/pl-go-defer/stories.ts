@@ -21,14 +21,14 @@ const doors = story({
   play: (t, v) => {
     const ring = whole(v.ring, 1, 3, 'a door')
     const names = ['A', 'B', 'C']
-    const D = t.grid('doors', [names, ['', '', '']], { label: 'the way in', rowLabels: ['door', 'it is'], colLabels: ['', '', ''] })
-    const P = t.array('pile', [], { label: 'the pile: “shut it”', index: false, capacity: 3 })
+    const D = t.grid('doors', [['', '', '']], { label: 'doors', rowLabels: [''], colLabels: names })
+    const P = t.array('pile', [], { label: 'pile', index: false, inline: true, capacity: 3 })
     t.step('start', 'You go in through A, then B, then C. All of them should be shut again when you leave.')
     for (let i = 0; i < ring; i++) {
       D.clear()
       P.clear()
-      D.set(1, i, 'open')
-      D.role(1, i, 'active')
+      D.set(0, i, 'open')
+      D.role(0, i, 'active')
       P.push(names[i])
       t.step('open', `You open ${names[i]}, and write it on the pile at once. Later you might forget.`)
     }
@@ -36,8 +36,8 @@ const doors = story({
     t.step('ring', ring < 3 ? `The phone rings. You leave at once, and never come to ${names[ring]}.` : 'You are in. The phone rings, and you have to leave.')
     for (let i = ring - 1; i >= 0; i--) {
       D.clear()
-      D.set(1, i, 'shut')
-      D.role(1, i, 'write')
+      D.set(0, i, 'shut')
+      D.role(0, i, 'write')
       P.remove(i)
       t.step('shut', `On top of the pile: ${names[i]}. You shut it.`)
     }

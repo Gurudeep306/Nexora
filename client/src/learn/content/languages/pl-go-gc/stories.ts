@@ -50,7 +50,7 @@ const cellar = story({
   title: 'Tidying the cellar',
   blurb: 'Ask in the house what is still wanted, and mark it. All the rest can go.',
   legend: { active: 'marked now' },
-  inputs: [num('owner', 'Does somebody own the box? Yes 1, no 0', 0, 0, 1)],
+  inputs: [num('owner', 'The box has an owner: 1, or not: 0', 0, 0, 1)],
   random: () => ({ owner: String(rint(0, 1)) }),
   plain: [
     ['start', 'things in a cellar'],
@@ -64,11 +64,11 @@ const cellar = story({
     const G = t.graph(
       'g',
       [
-        { id: 'house', label: 'house', x: 24, y: 8 },
-        { id: 'bike', label: 'bike', x: 8, y: 0 },
-        { id: 'pump', label: 'pump', x: 8, y: 16 },
-        { id: 'box', label: 'box', x: 40, y: 0 },
-        { id: 'lid', label: 'lid', x: 40, y: 16 },
+        { id: 'house', label: 'house', x: 16, y: 10 },
+        { id: 'bike', label: 'bike', x: 3, y: 0 },
+        { id: 'pump', label: 'pump', x: 0, y: 20 },
+        { id: 'box', label: 'box', x: 29, y: 0 },
+        { id: 'lid', label: 'lid', x: 32, y: 20 },
       ],
       [{ from: 'house', to: 'bike' }, ...(own ? [{ from: 'house', to: 'box' }] : []), { from: 'bike', to: 'pump' }, { from: 'box', to: 'lid' }, { from: 'lid', to: 'box' }],
       { directed: true },
@@ -123,6 +123,7 @@ const cups = story({
       }
       t.step('use', `${n === 1 ? 'One cup is' : `${n} cups are`} used. That is enough.`)
       while (C.length) C.remove(0)
+      C.clear()
       W.set(0, r)
       t.step('wash', `One walk, hot water, and ${n === 1 ? 'it is' : 'all are'} clean.`)
     }
