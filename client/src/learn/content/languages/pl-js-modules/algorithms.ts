@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Modules: a name that stays tied to its file, the walk up the folders, which
@@ -161,4 +162,4 @@ export const order: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [live, walk, which, order]
+export const algorithms: Algorithm[] = [...stories, live, walk, which, order]

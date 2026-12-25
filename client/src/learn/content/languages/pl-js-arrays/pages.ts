@@ -11,7 +11,7 @@ const change: Page = {
       t: 'opening',
       title: 'What this track is for',
       points: [
-        ['page', 'Why JavaScript was made', 'In May 1995, Brendan Eich built the first version at Netscape in ten days. A few lines of it should bring a web page to life.'],
+        ['page', 'Why JavaScript was made', 'In May 1995, Brendan Eich built the first version at Netscape in ten days. A few lines should bring a page to life.'],
         ['hand', 'What a page has to do', 'It waits for a click, a key, an answer from far away. It must not stand still while it waits.'],
         ['people', 'Where it runs today', 'In every browser, and with Node on servers and on your own computer, too.'],
         ['bulb', 'What you know already', 'Variables, loops, functions, lists and maps work as on the shared path. Here they get their JavaScript tools.'],

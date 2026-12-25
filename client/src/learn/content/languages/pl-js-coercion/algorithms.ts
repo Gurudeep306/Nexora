@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Conversions nobody asked for: a + that glues, an == that converts, values
@@ -208,4 +209,4 @@ export const objects: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [plus, loose, orElse, objects]
+export const algorithms: Algorithm[] = [...stories, plus, loose, orElse, objects]

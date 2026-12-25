@@ -416,7 +416,7 @@ const over: Page = {
         },
         {
           title: 'A price in three steps',
-          ask: '`Price` has `total()`, which gives 100. `Sale` extends it and takes 10 off `super.total()`. `Happy` extends `Sale` and halves `super.total()`. What does a `Happy` cost?',
+          ask: '`Price` has `total()`: 100. `Sale` extends it: `super.total()` less 10. `Happy` extends `Sale`: half of `super.total()`. What does a `Happy` cost?',
           work: [
             '`Happy` asks one class up: `Sale`.',
             '`Sale` asks one class up: `Price` says 100. Take 10 off: 90.',

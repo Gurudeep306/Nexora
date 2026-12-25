@@ -249,7 +249,7 @@ const write: Page = {
         },
         {
           title: 'School begins later',
-          ask: '`base.start` is 8, and `winter` stands in front of `base`. You set `base.start = 9`, then `winter.start = 10`, then `base.start = 7`. When does winter school begin?',
+          ask: '`winter` was made from `base`, which starts at 8. Then: `base.start = 9`, `winter.start = 10`, `base.start = 7`. When does winter school begin?',
           work: [
             '`winter` is empty at first. After the first line, it would read 9.',
             '`winter.start = 10` gives it a field of its own.',

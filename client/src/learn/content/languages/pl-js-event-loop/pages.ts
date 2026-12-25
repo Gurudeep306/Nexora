@@ -24,6 +24,18 @@ const later: Page = {
         ['Event loop', 'Takes the next job out of the queue whenever the thread is free.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-loop-story-cook', caption: 'A new order comes in while the pan is hot. When is it cooked?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should the cook do while a dish is in the pan?', 'Finish it. Whoever jumps to another dish in the middle burns the first one.'],
+        ['Then what about an order that comes in just now?', 'It must not be lost, and it must not disturb. So it is written down and hung up at the end.'],
+        ['When does the cook look at the rail?', 'Only with empty hands. Then the one that has hung there longest is next.'],
+        ['“Bring me tea in ten minutes”: is that a promise to the minute?', 'No. After ten minutes the order hangs on the rail. If the cook is busy then, it takes a little longer.'],
+        ['What must I hand over, for something to happen later?', 'The order itself, not the cooked dish. In JavaScript that is a function without brackets: `setTimeout(tea, 600000)`.'],
+        ['What do we call all this?', 'The cook is the **thread**, the rail is the **queue**, and looking at the rail again and again is the **event loop**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-loop-later', caption: 'Any number of milliseconds, the same order.' },
     { t: 'syntax', id: 'timers', title: 'Say it later' },
     {
@@ -59,6 +71,39 @@ const later: Page = {
         { do: 'The last line of the program runs now.', now: { waiting: 'b 10, a 40' }, out: 'c' },
         { do: 'The program has ended. After 10 ms, b is ready.', now: { waiting: 'a 40' }, out: 'b' },
         { do: 'After 40 ms, a is ready.', now: { waiting: 'nothing' }, out: 'a' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Twenty milliseconds',
+          ask: 'The timer is set to 20 now. Does the order of the lines change?',
+          algo: 'pl-js-loop-later',
+          input: { ms: '20' },
+          answer: 'No. The program goes to its end first. The timer’s line is last, just a little later.',
+        },
+        {
+          title: 'Brackets too many',
+          ask: '`setTimeout(ring(), 1000)`. When does it ring?',
+          work: [
+            'With brackets, `ring()` is called while this line runs.',
+            'What it gives back is handed to `setTimeout`. Mostly that is `undefined`.',
+            'After one second there is nothing to call. Node even refuses: a TypeError.',
+          ],
+          answer: 'At once. Without brackets, it rings after a second.',
+        },
+        {
+          title: 'Searching while you type',
+          ask: 'Somebody types c, a, t, 100 ms apart. Each letter stops the old timer and starts one of 300 ms. How many searches run?',
+          work: [
+            'c at 0: planned for 300.',
+            'a at 100: the old one is stopped. Planned for 400.',
+            't at 200: stopped again. Planned for 500.',
+            'No more letters come, so this one runs.',
+          ],
+          answer: 'One, at 500 ms, for `cat`.',
+        },
       ],
     },
     {
@@ -146,6 +191,18 @@ const queues: Page = {
         ['Microtask', 'A job in the queue of the promises.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-loop-story-papers', caption: 'Somebody has forgotten a paper. Is it done before the next number?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What would happen if each person could hand in only one paper at a time?', 'After the first paper you would go back to the end of the line. Your things would lie there half done.'],
+        ['What is better?', 'All papers of one person, one after the other. Then the next number.'],
+        ['And a paper that turns up during this?', 'It belongs to the same person, so it is done as well. Otherwise the case would still be half open.'],
+        ['Is there a danger in this rule?', 'Yes. If somebody finds a new paper each time, the others never get their turn.'],
+        ['Where are the two lines in a program?', 'Steps that belong to a promise are the papers. Timers and clicks are the numbers in the waiting room.'],
+        ['So what is the order?', 'The program first, then **all** the promise steps, then **one** timer. And again all the promise steps.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-loop-queues', caption: 'Mix the letters and guess the order.' },
     { t: 'syntax', id: 'lanes', title: 'Which queue is it?' },
     {
@@ -181,6 +238,39 @@ const queues: Page = {
         { do: 'The program ends. The promises go first: print 1. It adds the 2.', now: { timers: 'T', promises: '2' }, out: '1' },
         { do: 'That queue is not empty yet, so go on.', now: { timers: 'T', promises: '(empty)' }, out: '2' },
         { do: 'Now it is the turn of the timer.', now: { timers: '(empty)', promises: '(empty)' }, out: 'T' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two timers in front',
+          ask: 'The lines are T, T, P, S: two timers, a promise, a normal line. What is printed first, and what second?',
+          algo: 'pl-js-loop-queues',
+          input: { o: 'TTPS' },
+          answer: 'S, then P, then the two timers. Being written first does not help a timer.',
+        },
+        {
+          title: 'A promise inside of a timer',
+          ask: 'Two timers wait: T1 and T2. While T1 runs, it adds a promise step P. Which comes next, T2 or P?',
+          work: [
+            'T1 runs to its end.',
+            'After each single timer, the queue of the promises is looked at.',
+            'P is in it, so P runs.',
+            'Only then does T2 get its turn.',
+          ],
+          answer: 'T1, P, T2.',
+        },
+        {
+          title: 'Why the page shows only the last text',
+          ask: 'A function writes “loading” on the page, then calculates for a second, then writes “ready”. What does the visitor see?',
+          work: [
+            'The browser draws only when it gets the thread.',
+            'During the function it doesn’t get it.',
+            'At the end the text is already “ready”.',
+          ],
+          answer: 'Nothing for a second, then `ready`. Give the thread free after “loading”.',
+        },
       ],
     },
     {
@@ -268,6 +358,18 @@ const busy: Page = {
         ['Worker', 'A second thread for heavy work. It has its own program.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-loop-story-till', caption: 'How long does the last one wait? Then let the coins be counted in bits.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who suffers from the 300 coins?', 'Not the one who pays with them. The people behind, who need only a minute each.'],
+        ['Would a faster shopkeeper help?', 'A little. But with 3,000 coins you are back where you were. The line still stands while somebody counts.'],
+        ['Can the others go first?', 'Not in the middle of a coin. But after each small pile there is a good moment to let one through.'],
+        ['What does the coin customer lose by that?', 'A few minutes. The work is the same, only with short breaks. The others win much more.'],
+        ['And if there are really very many coins?', 'Then take them to a second room, where somebody else counts. The till stays free.'],
+        ['How do these two ways look in a program?', 'Portions with **`setTimeout`** between them, or a second thread: a **Worker**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-loop-busy', caption: 'Then a loop of 10 ms. The timer is on time.' },
     { t: 'syntax', id: 'blocks', title: 'What holds the thread' },
     {
@@ -302,6 +404,38 @@ const busy: Page = {
         { do: 'The loop holds the thread for 60 ms. Both timers become ready meanwhile, and wait.', now: { waiting: 'b, a: ready' } },
         { do: 'The loop ends at 60 ms. b was ready first.', now: { waiting: 'a: ready' }, out: 'b' },
         { do: 'Then a, right behind it, instead of at 20 ms.', now: { waiting: 'nothing' }, out: 'a' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Twenty milliseconds of loop',
+          ask: 'The loop runs for 20 ms. When does the timer get its turn?',
+          algo: 'pl-js-loop-busy',
+          input: { n: '20' },
+          answer: 'At 20 ms, right on time: the loop ends just then. Any longer, and the timer would be late.',
+        },
+        {
+          title: 'A slow visitor on the server',
+          ask: 'One request calculates for 2 seconds. During that time, 50 others come, each needing 1 ms. How long does the first of them wait?',
+          work: [
+            'There is one thread, and it is busy.',
+            'All 50 requests stand in the queue.',
+            'When the 2 seconds are over, they are done quickly, one by one.',
+          ],
+          answer: 'Up to 2 seconds, for work of 1 ms.',
+        },
+        {
+          title: 'Waiting, or calculating?',
+          ask: 'Three jobs: read a big file, find all primes up to ten million, ask a server. Which one holds the thread?',
+          work: [
+            'Reading: with `readFile`, Node has it done elsewhere. The thread is free.',
+            'The server: the answer comes over the net. The thread is free.',
+            'The primes: your own loop calculates them, line by line.',
+          ],
+          answer: 'Only the primes. That is the one for portions or a Worker.',
+        },
       ],
     },
     {
@@ -391,6 +525,18 @@ const side: Page = {
         ['Callback', 'A function that is called when the job is done. In Node, it gets the error first, then the result.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-loop-story-stove', caption: 'Two pots, one cook. Now put the dal on only after the rice.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do you do yourself while the rice cooks?', 'Nothing. The flame does the work. You only have to be there at the end.'],
+        ['So why wait with the dal?', 'There is no reason. Put it on at once, and both cook during the same minutes.'],
+        ['How long does it take then?', 'As long as the slower one. The other minutes lie underneath and cost nothing.'],
+        ['How do you know when one is ready?', 'You don’t stand there and look. You set a timer for each, and it calls you.'],
+        ['Which one will ring first?', 'You can’t know from the order in which you put them on. The faster one rings first.'],
+        ['What is this called in a program?', 'You start a job and hand over a function to be called at the end: a **callback**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-loop-side', caption: 'Change both times. The longer one decides.' },
     { t: 'syntax', id: 'callbacks', title: 'Call me when you are done' },
     {
@@ -426,6 +572,38 @@ const side: Page = {
         { do: 'First round: n is 1.', now: { n: '1' }, out: 'round 1' },
         { do: 'Second round.', now: { n: '2' }, out: 'round 2' },
         { do: 'Third round: n is 3, so the timer is stopped. The function still runs to its end and prints.', now: { n: '3' }, out: 'round 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Ten and forty',
+          ask: 'a takes 10 ms and b takes 40 ms. Both are started at once. When are both done?',
+          algo: 'pl-js-loop-side',
+          input: { a: '10', b: '40' },
+          answer: 'After 40 ms. One after the other would take 50.',
+        },
+        {
+          title: 'Three files, three places',
+          ask: 'Files 1, 2 and 3 are read at once and arrive as 3, 1, 2. Each callback does `texts.push(data)`. What happens?',
+          work: [
+            '`push` puts each one at the end, as they arrive: text 3, 1, 2.',
+            'Next time the order may be another one.',
+            'Each callback knows its own number: `texts[i] = data`.',
+          ],
+          answer: 'The wrong order. Store each one in its own place.',
+        },
+        {
+          title: 'When are all of them there?',
+          ask: 'Three jobs run. Where do you write “all done”?',
+          work: [
+            'Behind the three starts? No: there, nothing has arrived yet.',
+            'In the last one started? It need not be the last to finish.',
+            'In each callback: `done += 1`, then ask `if (done === 3)`.',
+          ],
+          answer: 'In every callback, after counting. Only the third to arrive says it.',
+        },
       ],
     },
     {
