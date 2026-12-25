@@ -1,5 +1,5 @@
 import { trace, type Tracer } from '../../engine/tracer'
-import type { Algorithm, InputField, Inputs, Role } from '../../engine/types'
+import type { Algorithm, Frame, InputField, Inputs, Role } from '../../engine/types'
 import { tame } from './graph-basics/kit'
 
 /*
@@ -20,12 +20,33 @@ export interface Scene {
   run: (t: Tracer, inp: Inputs) => void
 }
 
+/*
+ * At most two items of a frame may be lit as "compared". When a scene marks a
+ * larger set (a road, a range, a result), everything else steps back instead,
+ * and the set itself keeps its normal, clear outline.
+ */
+const stepBack = (frames: Frame[]): Frame[] =>
+  frames.map((f) => ({
+    ...f,
+    structures: f.structures.map((s) => {
+      const roles = 'roles' in s ? (s.roles as Record<string, Role> | undefined) : undefined
+      if (!roles || Object.values(roles).filter((r) => r === 'window').length < 3) return s
+      const all = s.kind === 'graph' || s.kind === 'tree' ? s.nodes.map((n) => n.id) : s.kind === 'array' ? s.cells.map((_, i) => String(i)) : s.kind === 'grid' ? s.rows.flatMap((row, r) => row.map((_, c) => `${r},${c}`)) : []
+      const next: Record<string, Role> = {}
+      for (const k of all) {
+        if (!roles[k]) next[k] = 'dim'
+        else if (roles[k] !== 'window') next[k] = roles[k]
+      }
+      return { ...s, roles: next }
+    }),
+  }))
+
 export const scene = ({ inputs = [], pseudo, run, ...rest }: Scene): Algorithm => ({
   ...rest,
   story: true,
   inputs,
   code: { pseudo },
-  run: (inp) => tame(trace((t) => run(t, inp))),
+  run: (inp) => tame(stepBack(trace((t) => run(t, inp)))),
 })
 
 /** "1 look", "3 looks". */

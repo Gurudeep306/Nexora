@@ -28,7 +28,7 @@ export const testing: Page = {
         { term: 'Stress test', md: 'Comparing a fast program with a slow, sure one on random inputs.' },
       ],
     },
-    { t: 'viz', algo: 'int-edge-table', caption: 'The example is green. Which rows are red, and what do they share?' },
+    { t: 'viz', algo: 'int-edge-table', caption: 'The example passes. Which rows fail, and what do they share?' },
     {
       t: 'think',
       items: [

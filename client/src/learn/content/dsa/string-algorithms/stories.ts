@@ -17,7 +17,7 @@ export const salKeypad = scene({
   id: 'sal-keypad',
   title: 'A door lock that listens',
   blurb: 'The door opens as soon as its code has been typed, whatever came before it. After a wrong key, how much of the code is still good?',
-  legend: { active: 'the key pressed now', found: 'the part of the code that is ready', compare: 'the key it hoped for' },
+  legend: { active: 'the key pressed now', window: 'the part of the code that is ready', removed: 'the key it hoped for' },
   inputs: [
     { name: 'code', label: 'Code', type: 'string', default: '12123' },
     { name: 'keys', label: 'Keys pressed', type: 'string', default: '1212123' },
@@ -43,7 +43,7 @@ the keys are over: stay closed                     // @shut`,
       const heard = code.slice(0, k) + keys[i]
       if (code[k] === keys[i]) {
         k++
-        for (let j = 0; j < k; j++) C.role(j, 'found')
+        for (let j = 0; j < k; j++) C.role(j, 'window')
         t.step('right', `${keys[i]} is the key it hoped for. Ready: ${code.slice(0, k)}.`, { ready: k })
         if (k === code.length) {
           t.step('open', `The code is complete, and the door opens. No key was looked at twice.`, { ready: k })
@@ -55,8 +55,8 @@ the keys are over: stay closed                     // @shut`,
       let n = heard.length - 1
       while (n > 0 && !(heard.endsWith(code.slice(0, n)) && n <= code.length)) n--
       k = n
-      for (let j = 0; j < k; j++) C.role(j, 'found')
-      C.role(hoped, 'compare')
+      for (let j = 0; j < k; j++) C.role(j, 'window')
+      C.role(hoped, 'removed')
       t.step('wrong', `It hoped for ${code[hoped]} and got ${keys[i]}. The last keys were ${heard}. ${k ? `Do not start again: their end, ${code.slice(0, k)}, is a beginning of the code. So ${k} ${k === 1 ? 'is' : 'are'} still ready.` : 'No end of that begins the code. Start again.'}`, { ready: k })
     }
     K.clear()
@@ -70,7 +70,7 @@ export const salWallpaper = scene({
   id: 'sal-wallpaper',
   title: 'How long is the pattern on this ribbon?',
   blurb: 'Lay a copy of the ribbon under it and push the copy to the right, one tile at a time. When everything that overlaps agrees, you have pushed it by one pattern.',
-  legend: { found: 'agrees', removed: 'the first difference' },
+  legend: { window: 'agrees', removed: 'the first difference' },
   inputs: [{ name: 'ribbon', label: 'Ribbon', type: 'string', default: '●▲■●▲■●▲', hint: 'Any signs or letters, up to 10' }],
   pseudo: `
 lay a copy exactly under the ribbon          // @init
@@ -91,7 +91,7 @@ push the copy one tile to the right
           bad = i
           break
         }
-        G.role(0, i, 'found').role(1, i, 'found')
+        G.role(0, i, 'window').role(1, i, 'window')
       }
       if (bad >= 0) {
         G.role(0, bad, 'removed').role(1, bad, 'removed')
@@ -177,7 +177,7 @@ export const salFingerprints = scene({
   id: 'sal-fingerprints',
   title: 'A number for each word',
   blurb: 'To find equal words quickly, give each word a number, and compare numbers. But which number? A first idea is the sum of the letters (a = 1, b = 2, …).',
-  legend: { active: 'worked out now', compare: 'the same number', removed: 'a false alarm', found: 'really equal' },
+  legend: { active: 'worked out now', compare: 'the same number', removed: 'a false alarm', window: 'really equal' },
   inputs: [{ name: 'words', label: 'Words', type: 'string', default: 'sun moon nus sum sun', hint: '3 to 6 words of up to 5 letters' }],
   pseudo: `
 add up the letters of each word                // @sum
@@ -205,7 +205,7 @@ most words were never compared by letters      // @done`,
           const same = ws[i] === ws[j]
           if (!same) bad++
           T.clear()
-          for (const r of [i, j]) T.role(r, 0, same ? 'found' : 'removed').role(r, col, 'compare')
+          for (const r of [i, j]) T.role(r, 0, same ? 'window' : 'removed').role(r, col, 'compare')
           t.step(id, same ? `Rows ${i + 1} and ${j + 1} have the same number, ${num[i]}. The letters agree: ${ws[i]} twice.` : `Rows ${i + 1} and ${j + 1} both have ${num[i]}, but ${ws[i]} is not ${ws[j]}. A false alarm.`, { looked })
         }
       return bad
@@ -227,7 +227,7 @@ export const salBeads = scene({
   id: 'sal-beads',
   title: 'Folding a string of beads',
   blurb: 'Fold the beads at one bead. The two halves then lie one above the other. As long as the beads agree, the piece looks the same from both ends.',
-  legend: { active: 'the fold', found: 'agree', removed: 'the first difference', window: 'the longest mirrored piece' },
+  legend: { active: 'the fold', window: 'agree', removed: 'the first difference' },
   inputs: [{ name: 'beads', label: 'Beads', type: 'string', default: 'RBGBRYR', hint: 'Letters for colours, up to 9' }],
   pseudo: `
 for each bead
@@ -249,7 +249,7 @@ the longest mirrored piece                      // @done`,
         F.set(0, j, s[c + j] ?? '')
         F.set(1, j, s[c - j] ?? '')
       }
-      for (let j = 1; j <= k; j++) F.role(0, j, 'found').role(1, j, 'found')
+      for (let j = 1; j <= k; j++) F.role(0, j, 'window').role(1, j, 'window')
       const differs = c - k - 1 >= 0 && c + k + 1 < n
       if (differs) F.role(0, k + 1, 'removed').role(1, k + 1, 'removed')
       F.role(0, 0, 'active')
@@ -271,7 +271,7 @@ export const salPhoneBook = scene({
   id: 'sal-phone-book',
   title: 'A phone book made of endings',
   blurb: 'Write down the text from each letter to its end, and sort these endings. A word that occurs in the text is the beginning of one of them. So open the list in the middle.',
-  legend: { active: 'opened here', window: 'it can still be here', found: 'begins with the word' },
+  legend: { active: 'opened here', window: 'it can still be here' },
   inputs: [
     { name: 'text', label: 'Text', type: 'string', default: 'ananas' },
     { name: 'word', label: 'Word to find', type: 'string', default: 'nas' },
@@ -304,7 +304,7 @@ nothing is left: the word is not in the text      // @none`,
       G.clear()
       for (let r = lo; r <= hi; r++) G.role(r, 0, 'window')
       if (e.startsWith(w)) {
-        G.role(mid, 0, 'found')
+        G.role(mid, 0, 'active')
         t.step('found', `${show(e)} begins with ${show(w)}. So the word stands at letter ${at[mid] + 1} of the text. The list was opened ${opened === 1 ? 'once' : `${opened} times`}.`, { opened })
         return
       }
@@ -325,7 +325,7 @@ export const salFilter = scene({
   id: 'sal-filter',
   title: 'Many words, one reading',
   blurb: 'Several words are not allowed in a message. Read the message once. After each letter, remember the longest ending that could still become one of them.',
-  legend: { active: 'the letter read now', window: 'the ending we remember', found: 'a word is complete' },
+  legend: { active: 'the letter read now', window: 'the ending we remember, or a complete word' },
   inputs: [
     { name: 'message', label: 'Message', type: 'string', default: 'starcart' },
     { name: 'words', label: 'Words', type: 'string', default: 'tar cart art car', hint: 'Up to 5 words' },
@@ -356,7 +356,7 @@ the message was read once                         // @done`,
       const could = ws.find((w) => w.startsWith(end))
       if (now.length) {
         hits.push(...now)
-        ws.forEach((w, j) => now.includes(w) && W.role(j, 'found'))
+        ws.forEach((w, j) => now.includes(w) && W.role(j, 'window'))
         t.step('hit', `Letter ${m[i]}: ${now.join(' and ')} ${now.length > 1 ? 'end' : 'ends'} here.${end ? ` Remember ${show(end)} and read on.` : ''}`, { read: i + 1, found: hits.length })
       } else t.step('read', end ? `Letter ${m[i]}: the longest useful ending is ${show(end)}, because of ${could}.` : `Letter ${m[i]}: no word begins like this. Remember nothing.`, { read: i + 1, found: hits.length })
     }

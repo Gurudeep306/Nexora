@@ -23,8 +23,7 @@ export const coCheckDigit = scene({
   pseudo: `
 sum = 0                                          // @init
 take the last digit: number % 10
-  every second time: double it, and take away
-  9 if it is more than 9                         // @double
+  every second time: double it (over 9: minus 9) // @double
   otherwise add it as it is                      // @add
 drop that digit: number / 10
 the sum ends in 0: the number is correct         // @good
@@ -62,7 +61,7 @@ export const coVotes = scene({
   id: 'co-votes',
   title: 'Counting the votes of a class',
   blurb: 'Each paper has one name. One person reads the papers aloud, and another one makes marks on the board. How often must the papers be read?',
-  legend: { active: 'read now', found: 'the answer' },
+  legend: { active: 'read now' },
   inputs: [{ name: 'votes', label: 'Votes (letters)', type: 'string', default: 'B A C A D B A C', hint: '3 to 10 letters' }],
   pseudo: `
 an empty board                          // @init
@@ -89,11 +88,11 @@ who has exactly one? look again         // @one`,
     M.clear()
     const top = Math.max(...Object.values(n))
     const win = Object.keys(n).filter((x) => n[x] === top)
-    M.mark(win[0], 'found')
+    M.mark(win[0], 'active')
     t.step('most', `Who has won? ${win.join(' and ')} with ${count(top, 'vote')}. The papers were not needed again.`, { read: v.length })
     M.clear()
     const one = v.find((x) => n[x] === 1)
-    if (one) M.mark(one, 'found')
+    if (one) M.mark(one, 'active')
     t.step('one', one ? `Whose name was the first that came only once? Go along the papers once more and look at the board: ${one}. Two readings, however many names there are.` : 'Did any name come only once? The board says no.', { read: v.length })
   },
 })
@@ -146,7 +145,7 @@ export const coTop3 = scene({
   id: 'co-top3',
   title: 'A board with three places',
   blurb: 'All day long, scores come in. The board shows only the best three. Whom does a newcomer have to beat?',
-  legend: { active: 'the newcomer', compare: 'the weakest on the board', removed: 'not good enough', found: 'on the board' },
+  legend: { active: 'the newcomer', compare: 'the weakest on the board', removed: 'not good enough', window: 'on the board' },
   inputs: [{ name: 'scores', label: 'Scores', type: 'string', default: '52 31 78 40 95 60 33', hint: '4 to 9 numbers from 0 to 99' }],
   pseudo: `
 the first three get a place                    // @fill
@@ -171,7 +170,7 @@ the board shows the best three of the day      // @done`,
       S.role(i, 'active')
       if (board.length < 3) {
         put(x)
-        B.role(board.indexOf(x), 'found')
+        B.role(board.indexOf(x), 'window')
         t.step('fill', `${x} gets a place, because the board is not full yet.`, { comparisons: looks })
         return
       }
@@ -185,7 +184,7 @@ the board shows the best three of the day      // @done`,
       }
       board.shift()
       put(x)
-      B.role(board.indexOf(x), 'found')
+      B.role(board.indexOf(x), 'window')
       t.step('yes', `${x} beats the weakest one, ${low}. ${low} leaves the board, and now ${board[0]} is the weakest.`, { comparisons: looks })
     })
     S.clear()
@@ -250,7 +249,7 @@ export const coTriage = scene({
   id: 'co-triage',
   title: 'Which problem first?',
   blurb: 'Three problems, 90 minutes, and the same marks for each. Does the order matter? (The minutes are your own guess after reading.)',
-  legend: { active: 'working on it', found: 'solved', removed: 'no time for it' },
+  legend: { active: 'working on it', window: 'solved', removed: 'no time for it' },
   inputs: [{ name: 'minutes', label: 'Minutes that A, B and C need', type: 'string', default: '75 20 30', hint: 'Three numbers from 10 to 80' }],
   pseudo: `
 in the order of the paper                      // @paper
@@ -263,7 +262,7 @@ compare                                        // @done`,
     const names = ['A', 'B', 'C']
     const G = t.grid('g', [names.map((x, i) => `${x} ${m[i]}`), ['', '', '']], { label: 'problems and their minutes, in the order of work', rowLabels: ['paper', 'shortest'], colLabels: ['first', 'second', 'third'] })
     const run = (row: number, order: number[], at: number, step: string) => {
-      const state: ('found' | 'removed')[] = []
+      const state: ('window' | 'removed')[] = []
       let solved = 0
       order.forEach((p, i) => {
         const fits = at + m[p] <= 90
@@ -274,7 +273,7 @@ compare                                        // @done`,
         G.clear()
         state.forEach((s, k) => G.role(row, k, s))
         G.role(row, i, fits ? 'active' : 'removed')
-        state.push(fits ? 'found' : 'removed')
+        state.push(fits ? 'window' : 'removed')
         t.step(step, fits ? `${names[p]} needs ${m[p]} minutes. Solved at minute ${at}.` : `${names[p]} needs ${m[p]} minutes, but only ${90 - at} are left. Not solved.`, { minute: at, solved })
       })
       return solved

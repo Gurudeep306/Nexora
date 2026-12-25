@@ -11,7 +11,7 @@ export const geoTreasure = scene({
   id: 'geo-treasure',
   title: 'A treasure map',
   blurb: 'Each line of the map says how far to go east and how far to go north. Going west or south is a negative number. Where do you end up?',
-  legend: { active: 'you', found: 'your steps', best: 'the straight way back' },
+  legend: { active: 'you', window: 'your steps, and all of them as one arrow' },
   inputs: [{ name: 'walks', label: 'Walks ("east north", comma separated)', type: 'string', default: '3 1, 1 3, -2 2', hint: '2 to 4 walks, from −4 to 4' }],
   pseudo: `
 start at (0, 0)                               // @init
@@ -29,7 +29,7 @@ all walks added up: one single arrow          // @sum`,
     ws.forEach((w, i) => {
       G.addEdge(P[i].name, P[i + 1].name)
       G.clear()
-      for (let k = 0; k < i; k++) G.edgeRole(P[k].name, P[k + 1].name, 'found')
+      for (let k = 0; k < i; k++) G.edgeRole(P[k].name, P[k + 1].name, 'window')
       G.edgeRole(P[i].name, P[i + 1].name, 'active').role(P[i + 1].name, 'active')
       t.step('walk', `Walk ${i + 1}: ${count(Math.abs(w.x), 'step')} ${w.x < 0 ? 'west' : 'east'}, ${Math.abs(w.y)} ${w.y < 0 ? 'south' : 'north'}. ${minus(P[i].x)} + ${paren(w.x)} = ${minus(P[i + 1].x)}, and ${minus(P[i].y)} + ${paren(w.y)} = ${minus(P[i + 1].y)}. You are at ${P[i + 1].name} ${at(P[i + 1])}.`, { x: P[i + 1].x, y: P[i + 1].y })
     })
@@ -37,7 +37,7 @@ all walks added up: one single arrow          // @sum`,
     G.edges = []
     G.clear()
     G.addEdge('O', E.name)
-    G.edgeRole('O', E.name, 'best').role(E.name, 'active')
+    G.edgeRole('O', E.name, 'window').role(E.name, 'active')
     t.step('sum', `All walks together are one arrow, ${at(E)}. No angle and no root was needed. Even the length can wait: its square is ${paren(E.x)}² + ${paren(E.y)}² = ${sq(P[0], E)}, a whole number.`, { x: E.x, y: E.y })
   },
 })
@@ -48,13 +48,12 @@ export const geoRoadSide = scene({
   id: 'geo-road-side',
   title: 'Which side of the road is the house on?',
   blurb: 'You drive from A to B. A house on the left gets its letters from the left postbox. One small calculation tells the side.',
-  legend: { active: 'this house', found: 'left', compare: 'right', best: 'the road' },
-  inputs: [{ name: 'houses', label: 'Houses ("x y", comma separated)', type: 'string', default: '1 4, 5 1, 6 6, 3 2, 7 3', hint: 'Up to 6, from 0 to 7. The road goes from (0, 1) to (8, 5).' }],
+  legend: { active: 'this house', window: 'left', found: 'right' },
+  inputs: [{ name: 'houses', label: 'Houses ("x y", comma separated)', type: 'string', default: '1 5, 4 0, 5 7, 7 1', hint: 'Up to 6, from 0 to 7. The road goes from (0, 1) to (8, 5).' }],
   pseudo: `
 the road goes from A to B                       // @init
 for each house P
-  number = road east × (P north of A)
-         − road north × (P east of A)           // @side
+  number = road east × P north − road north × P east // @side
   above 0: left. below 0: right. 0: on the road
 every house knows its side                      // @done`,
   run: (t, { houses }) => {
@@ -62,12 +61,12 @@ every house knows its side                      // @done`,
     const B: Pt = { name: 'B', x: 8, y: 5 }
     const H = pointsOf(houses, 'Houses', { min: 1, max: 6, lo: 0, hi: 7, names: 'PQRSTU' })
     if (H.some((h) => sq(h, A) === 0)) throw new Error('One house stands exactly on A. Move it.')
-    const G = plane(t, 'map', [A, B, ...H], 'the road from A to B', [{ from: 'A', to: 'B' }], { directed: true })
+    const G = plane(t, 'map', [A, B, ...H], 'the road from A to B', [{ from: 'A', to: 'B' }], { directed: true, notes: false })
     const side: Record<string, number> = {}
     const paint = () => {
       G.clear()
-      G.edgeRole('A', 'B', 'best')
-      for (const n in side) G.role(n, side[n] > 0 ? 'found' : side[n] < 0 ? 'compare' : 'best')
+      G.edgeRole('A', 'B', 'window')
+      for (const n in side) G.role(n, side[n] > 0 ? 'window' : side[n] < 0 ? 'found' : 'compare')
     }
     paint()
     t.step('init', 'From A the road runs 8 to the east and 4 to the north. You see at once who lives on the left. How does a program see it?', {})
@@ -87,19 +86,19 @@ every house knows its side                      // @done`,
 /* ── Segments: can the two friends see each other? ── */
 
 const WALLS: [Pt, Pt][] = [
-  [{ name: 'C', x: 1, y: 6 }, { name: 'D', x: 3, y: 4 }],
-  [{ name: 'E', x: 3, y: 0 }, { name: 'F', x: 5, y: 5 }],
-  [{ name: 'G', x: 7, y: 7 }, { name: 'H', x: 9, y: 6 }],
+  [{ name: 'C', x: 0, y: 6 }, { name: 'D', x: 2, y: 8 }],
+  [{ name: 'E', x: 3, y: 0 }, { name: 'F', x: 3, y: 5 }],
+  [{ name: 'G', x: 8, y: 7 }, { name: 'H', x: 8, y: 1 }],
 ]
 
 export const geoSight = scene({
   id: 'geo-sight',
   title: 'Can they see each other?',
   blurb: 'Ana stands at A, Ben at B, and there are three walls. A wall is in the way if it separates them, and their line of sight separates the ends of the wall.',
-  legend: { active: 'the wall checked now', best: 'the line of sight', removed: 'in the way', found: 'not in the way' },
+  legend: { active: 'the wall checked now', window: 'the line of sight', removed: 'in the way', found: 'not in the way' },
   inputs: [
     { name: 'ana', label: 'Ana at ("x y")', type: 'string', default: '0 2', hint: 'From 0 to 8' },
-    { name: 'ben', label: 'Ben at ("x y")', type: 'string', default: '8 4', hint: 'From 0 to 8' },
+    { name: 'ben', label: 'Ben at ("x y")', type: 'string', default: '6 4', hint: 'From 0 to 8' },
   ],
   pseudo: `
 draw the line of sight                          // @init
@@ -114,11 +113,11 @@ no wall is in the way: they see each other      // @done`,
     const ends = WALLS.flat()
     if (sq(A, B) === 0) throw new Error('Ana and Ben need two different places.')
     for (const p of [A, B]) if (ends.some((e) => sq(e, p) === 0)) throw new Error('That place is the end of a wall. Choose another one.')
-    const G = plane(t, 'yard', [A, B, ...ends], 'the yard from above', [{ from: 'A', to: 'B' }, ...WALLS.map(([p, q]) => ({ from: p.name, to: q.name }))])
+    const G = plane(t, 'yard', [A, B, ...ends], 'the yard from above', [{ from: 'A', to: 'B' }, ...WALLS.map(([p, q]) => ({ from: p.name, to: q.name }))], { notes: false })
     const state: ('found' | 'removed')[] = []
     const paint = (i?: number) => {
       G.clear()
-      G.edgeRole('A', 'B', 'best')
+      G.edgeRole('A', 'B', 'window')
       state.forEach((s, k) => G.edgeRole(WALLS[k][0].name, WALLS[k][1].name, s))
       if (i !== undefined) G.edgeRole(WALLS[i][0].name, WALLS[i][1].name, 'active')
     }
@@ -152,7 +151,7 @@ export const geoStrips = scene({
   id: 'geo-strips',
   title: 'Measuring a field from the road below',
   blurb: 'Walk round the field. Under each side lies a strip of land that reaches down to the road (y = 0). Going to the right takes the strip away, and going to the left adds it.',
-  legend: { active: 'the side you walk now', found: 'added', removed: 'taken away' },
+  legend: { active: 'the side you walk now', window: 'added', removed: 'taken away' },
   inputs: [{ name: 'field', label: 'Corners, anticlockwise ("x y", comma separated)', type: 'string', default: '1 2, 6 1, 7 5, 3 6', hint: '3 to 6 corners, from 0 to 8' }],
   pseudo: `
 sum = 0                                          // @init
@@ -170,7 +169,7 @@ the sum is the area of the field                 // @done`,
     const done: [string, string, number][] = []
     const paint = () => {
       G.clear()
-      for (const [a, b, s] of done) G.edgeRole(a, b, s < 0 ? 'removed' : 'found')
+      for (const [a, b, s] of done) G.edgeRole(a, b, s < 0 ? 'removed' : 'window')
     }
     for (const [a, b] of sides) {
       const s = ((a.x - b.x) * (a.y + b.y)) / 2
@@ -191,7 +190,7 @@ export const geoFencePairs = scene({
   id: 'geo-fence-pairs',
   title: 'Which pairs of trees carry the fence?',
   blurb: 'A fence goes round all the trees. A straight piece between two trees belongs to it exactly when all the other trees stand on one side of it. So test each pair.',
-  legend: { active: 'the pair tested now', found: 'a piece of the fence', removed: 'trees on both sides' },
+  legend: { active: 'the pair tested now', window: 'a piece of the fence', removed: 'trees on both sides' },
   inputs: [{ name: 'trees', label: 'Trees ("x y", comma separated)', type: 'string', default: '1 1, 6 0, 7 5, 3 6, 4 3', hint: '4 or 5 trees, from 0 to 8' }],
   pseudo: `
 for each pair of trees
@@ -200,7 +199,7 @@ for each pair of trees
 the pieces close to a fence                      // @done`,
   run: (t, { trees }) => {
     const P = pointsOf(trees, 'Trees', { min: 4, max: 5, lo: 0, hi: 8 })
-    const G = plane(t, 'trees', P, 'the trees from above')
+    const G = plane(t, 'trees', P, 'the trees from above', [], { notes: false })
     const fence: [string, string][] = []
     let looks = 0
     for (let i = 0; i < P.length; i++)
@@ -215,7 +214,7 @@ the pieces close to a fence                      // @done`,
         G.clear()
         for (const [x, y] of fence) {
           G.addEdge(x, y)
-          G.edgeRole(x, y, 'found')
+          G.edgeRole(x, y, 'window')
         }
         G.addEdge(a.name, b.name)
         G.edgeRole(a.name, b.name, ok ? 'active' : 'removed')
@@ -227,7 +226,7 @@ the pieces close to a fence                      // @done`,
     G.clear()
     for (const [x, y] of fence) {
       G.addEdge(x, y)
-      G.edgeRole(x, y, 'found')
+      G.edgeRole(x, y, 'window')
     }
     t.step('done', `${count(fence.length, 'piece')}. It works, but ${P.length} trees took ${looks} checks. With 1,000 trees there are about 500,000 pairs and 1,000 looks for each: half a billion.`, { checks: looks })
   },

@@ -28,7 +28,7 @@ no rule is broken: the order is valid         // @done`,
     const mine = String(order).trim().split(/[\s,]+/).map((w) => CLOTHES.find((c) => c.toLowerCase() === w.toLowerCase()) ?? w)
     if (mine.length !== CLOTHES.length || CLOTHES.some((c) => !mine.includes(c))) throw new Error(`Use each of these once: ${CLOTHES.join(', ')}.`)
     const G = t.graph('g', CLOTHES, arrows(BEFORE), { label: 'the rules: an arrow means "before"', directed: true })
-    const A = t.array('order', mine, { label: 'the order you put them on' })
+    const A = t.grid('order', [mine], { label: 'the order you put them on' })
     t.step('init', `You put on: ${mine.join(', ')}. Is that possible? Check the rules one at a time.`, { broken: 0 })
     const check = (o: string[]) => {
       let bad = 0
@@ -40,8 +40,7 @@ no rule is broken: the order is valid         // @done`,
         G.clear()
         G.edgeRole(x, y, 'active')
         A.clear()
-        A.role(i, ok ? 'compare' : 'removed').role(j, 'compare')
-        A.arrow(i, j)
+        A.role(0, i, ok ? 'compare' : 'removed').role(0, j, 'compare')
         t.step(ok ? 'good' : 'bad', ok ? `${x} before ${y}: the arrow points to the right. Good.` : `${x} before ${y}: the arrow points to the left. You would have to take the ${y.toLowerCase()} off again.`, { broken: bad })
       }
       A.clear()
@@ -51,10 +50,7 @@ no rule is broken: the order is valid         // @done`,
     const bad = check(mine)
     if (bad) {
       const good = ['Shirt', 'Socks', 'Tie', 'Shoes', 'Coat']
-      for (let i = 0; i < good.length; i++) {
-        const j = A.values().indexOf(good[i])
-        if (j !== i) A.swap(i, j)
-      }
+      good.forEach((c, i) => A.set(0, i, c))
       t.step('again', `${count(bad, 'rule')} broken. Put them in another order: ${good.join(', ')}.`, { broken: 0 })
       check(good)
     }
@@ -82,7 +78,7 @@ the list can be cooked from left to right  // @done`,
   run: (t) => {
     const names = Object.keys(NEEDS)
     const G = t.graph('g', names, names.flatMap((a) => NEEDS[a].map((b) => ({ from: a, to: b }))), { label: 'an arrow means "needs"', directed: true })
-    const A = t.array('list', names.map(() => ''), { label: 'the cooking list' })
+    const A = t.grid('list', [names.map(() => '')], { label: 'the cooking list' })
     const wait: string[] = []
     const list: string[] = []
     const paint = (x: string) => {
@@ -104,7 +100,7 @@ the list can be cooked from left to right  // @done`,
         } else prepare(y)
       }
       wait.pop()
-      A.set(list.length, x)
+      A.set(0, list.length, x)
       list.push(x)
       paint(x)
       t.step('write', `Nothing is missing for ${x.toLowerCase()} now. Write it down as number ${list.length}.`, { waiting: wait.length, written: list.length })
@@ -131,7 +127,7 @@ export const topoHouse = scene({
   id: 'topo-house',
   title: 'Building a house, day by day',
   blurb: 'There are workers enough for everything. A job starts on the morning after the last thing it waits for is finished.',
-  legend: { active: 'the job placed now', compare: 'what it waits for', found: 'the chain that decides the end' },
+  legend: { active: 'the job placed now', compare: 'what it waits for', window: 'the chain that decides the end' },
   pseudo: `
 an empty calendar                              // @init
 for each job, in an order that keeps the rules
@@ -153,7 +149,6 @@ walk back from it to find the chain            // @chain`,
       const last = j.after.find((a) => end[a] === start)
       if (last) {
         C.role(row(last), end[last] - 1, 'compare')
-        C.arrow([row(last), end[last] - 1], [row(j.id), start])
       }
       t.step('place', !last ? `${j.id} waits for nothing. It takes day 1 to ${end[j.id]}.` : `${j.id} waits for ${j.after.join(' and ')}. ${j.after.length > 1 ? `The later of them is ${last}, which ends` : 'That ends'} on day ${start}, so ${j.id.toLowerCase()} can start on day ${start + 1}.`, { day: end[j.id] })
     }
@@ -168,7 +163,7 @@ walk back from it to find the chain            // @chain`,
       const p: string | undefined = cur.after.find((a) => end[a] === start)
       cur = JOBS.find((j) => j.id === p)
     }
-    for (const id of chain) for (let d = end[id] - JOBS[row(id)].days; d < end[id]; d++) C.role(row(id), d, 'found')
+    for (const id of chain) for (let d = end[id] - JOBS[row(id)].days; d < end[id]; d++) C.role(row(id), d, 'window')
     t.step('chain', `Walk back from the end: ${chain.join(' → ')}. Each one starts the moment the one before it ends. This chain decides the date, and it is called the critical path.`, { day: whole })
   },
 })
@@ -181,7 +176,7 @@ export const topoSki = scene({
   id: 'topo-ski',
   title: 'The most points on the way down',
   blurb: 'Each slope gives points and leads only downhill. Going from the highest place to the lowest, ask at each one: what is the best way to arrive here?',
-  legend: { active: 'the place we ask', compare: 'a slope into it', found: 'the best run' },
+  legend: { active: 'the place we ask', compare: 'a slope into it', window: 'the best run' },
   pseudo: `
 the top: 0 points                              // @init
 for each place, from high to low
@@ -190,9 +185,8 @@ for each place, from high to low
   keep the largest of them                     // @keep
 walk back along the slopes that were kept      // @done`,
   run: (t) => {
-    const spots: Record<string, [number, number]> = { Top: [50, 0], Ridge: [10, 30], Wood: [90, 52], Hut: [25, 76], Lake: [60, 108] }
-    const names = Object.keys(spots)
-    const G = t.graph('g', names.map((id) => ({ id, x: spots[id][0], y: spots[id][1] })), RUNS.map(([from, to, w]) => ({ from, to, w })), { label: 'slopes and their points', directed: true })
+    const names = ['Top', 'Ridge', 'Wood', 'Hut', 'Lake']
+    const G = t.graph('g', names, RUNS.map(([from, to, w]) => ({ from, to, w })), { label: 'slopes and their points', directed: true })
     const best: Record<string, number> = { Top: 0 }
     const via: Record<string, string> = {}
     const seen = (now: string) => {
@@ -222,8 +216,8 @@ walk back along the slopes that were kept      // @done`,
     const path = ['Lake']
     while (via[path[0]]) path.unshift(via[path[0]])
     G.clear()
-    for (const p of path) G.role(p, 'found')
-    for (let i = 1; i < path.length; i++) G.edgeRole(path[i - 1], path[i], 'found')
+    for (const p of path) G.role(p, 'window')
+    for (let i = 1; i < path.length; i++) G.edgeRole(path[i - 1], path[i], 'window')
     t.step('done', `${path.join(' → ')}: ${best.Lake} points. Taking the largest slope at each place would give 5 + 6 = 11.`, { best: best.Lake })
   },
 })

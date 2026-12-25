@@ -28,7 +28,7 @@ export const solvingRoutine: Page = {
         { term: 'One pass', md: 'Walking over the data once.' },
       ],
     },
-    { t: 'viz', algo: 'int-rush-vs-plan', caption: 'The same mistake in both rows. Look at the minute in which it is found.' },
+    { t: 'viz', algo: 'int-rush-vs-plan', caption: 'The same mistake in both columns. Look at the minute in which it is found.' },
     {
       t: 'think',
       items: [

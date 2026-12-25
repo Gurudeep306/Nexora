@@ -26,7 +26,7 @@ take the place at the front                     // @take
   no saving: leave it                           // @no
 the line is empty: all coins are known          // @done`,
   run: (t) => {
-    const G = t.graph('g', spots({ Home: [6, 50], Mill: [50, 8], Fort: [28, 92], Lake: [50, 52], Pond: [74, 92], Gate: [96, 40] }), edges(TOLLS), { label: '0 = free, 1 = one coin', directed: true })
+    const G = t.graph('g', ['Home', 'Mill', 'Fort', 'Lake', 'Pond', 'Gate'], edges(TOLLS), { label: '0 = free, 1 = one coin', directed: true })
     const L = t.array('line', ['Home 0'], { label: 'the line, front on the left' })
     const coins: Record<string, number> = { Home: 0 }
     const settled = new Set<string>()
@@ -209,7 +209,7 @@ for each stop, from the spring to the sea
     price here + fare: cheaper? write it down   // @offer
 the price of Sea is the answer                  // @done`,
   run: (t) => {
-    const at: Record<string, [number, number]> = { Spring: [4, 20], Mill: [27, 78], Bridge: [50, 20], Town: [73, 78], Sea: [96, 20] }
+    const at: Record<string, [number, number]> = { Spring: [15, 0], Mill: [70, 26], Bridge: [15, 52], Town: [70, 78], Sea: [15, 104] }
     const stops = Object.keys(at)
     const G = t.graph('g', spots(at), edges(BOATS), { label: 'boats and fares', directed: true })
     const P = t.array('price', stops.map((_, i) => (i ? '–' : 0)), { label: `cheapest price: ${stops.join(', ')}` })

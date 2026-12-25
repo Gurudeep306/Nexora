@@ -23,7 +23,7 @@ for each sentence "a track joins X and Y"
 count the lines at each dot                    // @count
 the dot with most lines is the busiest place   // @done`,
   run: (t) => {
-    const spots: Record<string, [number, number]> = { Park: [0, 50], Mall: [32, 50], Fort: [58, 10], Lake: [58, 90], Zoo: [84, 50], Port: [116, 50] }
+    const spots: Record<string, [number, number]> = { Park: [50, 0], Mall: [50, 28], Fort: [15, 56], Lake: [85, 56], Zoo: [50, 84], Port: [50, 112] }
     const G = t.graph('g', Object.keys(spots).map((id) => ({ id, x: spots[id][0], y: spots[id][1] })), [], { label: 'the map' })
     const seen = new Set<string>()
     for (const k of Object.keys(spots)) G.role(k, 'dim')
@@ -99,7 +99,7 @@ export const gbThread = scene({
   id: 'gb-thread',
   title: 'A ball of thread in a cave',
   blurb: 'Walk on while there is an unseen square. At a dead end, wind the thread back to the last place that still has another way.',
-  legend: { active: 'you', found: 'the thread', removed: 'left behind: a dead end', dim: 'rock' },
+  legend: { active: 'you', window: 'the thread', removed: 'left behind: a dead end', dim: 'rock' },
   inputs: [{ name: 'cave', label: 'Cave (. open, # rock, X treasure)', type: 'string', default: '...# #.#. ...# .#.X ...#', hint: 'Rows separated by spaces' }],
   pseudo: `
 tie the thread at the entrance                 // @init
@@ -119,7 +119,7 @@ the thread now shows a way to the treasure     // @done`,
     const paint = (back?: [number, number]) => {
       G.clear()
       g.forEach((r, i) => r.forEach((c, j) => c === '#' && G.role(i, j, 'dim')))
-      for (const [r, c] of thread) G.role(r, c, 'found')
+      for (const [r, c] of thread) G.role(r, c, 'window')
       if (back) G.role(back[0], back[1], 'removed')
       const [r, c] = thread[thread.length - 1]
       G.role(r, c, 'active')

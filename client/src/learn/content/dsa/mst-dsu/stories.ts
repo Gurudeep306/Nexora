@@ -28,23 +28,23 @@ the next question takes one call              // @done`,
   run: (t, { who }) => {
     const me = STAFF.indexOf(choose(who, STAFF.slice(1), 'Who asks'))
     const boss = STAFF.map((_, i) => Math.max(0, i - 1))
-    const B = t.grid('boss', [STAFF.map((_, i) => (i ? STAFF[boss[i]] : 'head'))], { label: 'who each person names as their boss', colLabels: STAFF, rowLabels: ['boss'] })
+    const B = t.grid('boss', STAFF.map((_, i) => [i ? STAFF[boss[i]] : 'head']), { label: 'who each person names as their boss', rowLabels: STAFF })
     B.role(0, 0, 'window')
     t.step('init', 'After many mergers the company is one long chain. Ava is the head, but Fay knows only Eli.', { calls: 0 })
     let calls = 0
     const ask = (x: number) => {
       const path: number[] = []
       B.clear()
-      B.role(0, 0, 'window').role(0, x, 'active')
+      B.role(0, 0, 'window').role(x, 0, 'active')
       t.step('ask', `${STAFF[x]} asks: who is our head?`, { calls })
       let v = x
       while (v !== 0) {
         path.push(v)
         calls++
         B.clear()
-        B.role(0, 0, 'window').role(0, v, 'active')
-        if (boss[v] !== 0) B.role(0, boss[v], 'compare')
-        B.arrow([0, v], [0, boss[v]])
+        B.role(0, 0, 'window').role(v, 0, 'active')
+        if (boss[v] !== 0) B.role(boss[v], 0, 'compare')
+        B.arrow([v, 0], [boss[v], 0])
         t.step('call', `Call ${calls}: ${STAFF[v]} names ${STAFF[boss[v]]}.`, { calls })
         v = boss[v]
       }
@@ -59,8 +59,8 @@ the next question takes one call              // @done`,
     B.clear()
     B.role(0, 0, 'window')
     for (const v of path) {
-      B.set(0, v, 'Ava')
-      B.role(0, v, 'found')
+      B.set(v, 0, 'Ava')
+      B.role(v, 0, 'found')
     }
     t.step('note', changed.length ? `Do not waste those calls. Everyone on the way now writes "Ava": ${path.map((v) => STAFF[v]).reverse().join(', ')}.` : 'It was only one call, so there is nothing to shorten.', { calls })
     const first = calls
@@ -80,7 +80,7 @@ export const mstVillageWater = scene({
   id: 'mst-village-water',
   title: 'Water for one village after the other',
   blurb: 'Water comes from the tank. Each week one more village is joined, by the cheapest pipe that starts where there is water and ends where there is none.',
-  legend: { active: 'the pipe laid now', compare: 'pipes to choose from', found: 'has water' },
+  legend: { active: 'the pipe laid now', compare: 'pipes to choose from', window: 'has water' },
   inputs: [{ name: 'start', label: 'Where the tank stands', type: 'string', default: 'Tank', hint: 'Tank, Oak, Elm, Fir, Ash' }],
   pseudo: `
 only the start has water                         // @init
@@ -89,17 +89,16 @@ while a village is dry
   lay the cheapest of them                       // @lay
 everyone has water                               // @done`,
   run: (t, { start }) => {
-    const at: Record<string, [number, number]> = { Tank: [6, 50], Oak: [40, 8], Elm: [40, 92], Fir: [92, 14], Ash: [92, 90] }
-    const names = Object.keys(at)
+    const names = ['Tank', 'Oak', 'Elm', 'Fir', 'Ash']
     const s = choose(start, names, 'Where the tank stands')
-    const G = t.graph('g', spots(at), edges(PIPES), { label: 'possible pipes and their price' })
+    const G = t.graph('g', names, edges(PIPES), { label: 'possible pipes and their price' })
     const wet = new Set([s])
     const laid: Road[] = []
     let cost = 0
     const paint = () => {
       G.clear()
-      for (const v of wet) G.role(v, 'found')
-      for (const [a, b] of laid) G.edgeRole(a, b, 'found')
+      for (const v of wet) G.role(v, 'window')
+      for (const [a, b] of laid) G.edgeRole(a, b, 'window')
     }
     paint()
     t.step('init', `Only ${s} has water. The other four are dry.`, { cost })
@@ -131,7 +130,7 @@ export const mstCutRiver = scene({
   id: 'mst-cut-river',
   title: 'Which bridge should be built?',
   blurb: 'A river splits six towns. A plan that uses a dear bridge can always be made cheaper: add the cheapest bridge, and drop the dear one from the loop.',
-  legend: { active: 'the bridge added', window: 'the loop', removed: 'dropped', found: 'in the plan' },
+  legend: { active: 'the bridge added', removed: 'dropped', window: 'in the plan, or on the loop' },
   inputs: [{ name: 'bridge', label: 'Bridge in the plan (price)', type: 'string', default: '9', hint: '9, 5 or 6' }],
   pseudo: `
 somebody shows a plan with one bridge      // @plan
@@ -146,7 +145,7 @@ all are still joined, for less money       // @done`,
     const G = t.graph('g', spots({ Ash: [8, 14], Elm: [50, 14], Oak: [92, 14], Bay: [8, 88], Dam: [50, 88], Fen: [92, 88] }), edges([...BANKS, ...BRIDGES]), { label: 'roads along the banks, and three possible bridges' })
     const paint = (list: Road[]) => {
       G.clear()
-      for (const [a, b] of list) G.edgeRole(a, b, 'found')
+      for (const [a, b] of list) G.edgeRole(a, b, 'window')
     }
     const sum = (list: Road[]) => list.reduce((s, r) => s + r[2], 0)
     const mine = [...BANKS, plan]
@@ -166,10 +165,11 @@ all are still joined, for less money       // @done`,
     const loop: [string, string][] = [[plan[0], plan[1]], [best[0], best[1]]]
     for (const side of order) for (let k = i; k < j; k++) loop.push([side[k], side[k + 1]])
     paint(mine)
+    G.clear()
     for (const [a, b] of loop) G.edgeRole(a, b, 'window')
     t.step('loop', 'Over one bridge and back over the other: that is a loop. On a loop, one road can always go, and nobody is cut off.', { total: sum(mine) + best[2] })
     paint(mine)
-    G.edgeRole(best[0], best[1], 'found').edgeRole(plan[0], plan[1], 'removed')
+    G.edgeRole(best[0], best[1], 'window').edgeRole(plan[0], plan[1], 'removed')
     t.step('drop', `Drop the dear bridge for ${plan[2]}.`, { total: sum(BANKS) + best[2] })
     paint([...BANKS, best])
     t.step('done', `Now it costs ${sum(BANKS) + best[2]} instead of ${sum(mine)}. This works on every plan without the cheapest bridge. So the cheapest road across a cut belongs in the best plan.`, { total: sum(BANKS) + best[2] })

@@ -16,7 +16,7 @@ export const agOneWayTown = scene({
   id: 'ag-one-way-town',
   title: 'There and back in a town of one-way streets',
   blurb: 'Two lists for one corner: where can I drive to, and from where can I be reached? The corners on both lists form its area.',
-  legend: { active: 'your corner', compare: 'on the first list', found: 'on both lists' },
+  legend: { active: 'your corner', compare: 'on the first list', window: 'on both lists' },
   inputs: [{ name: 'from', label: 'Your corner', type: 'string', default: 'D', hint: 'A to F' }],
   pseudo: `
 stand at a corner                              // @init
@@ -53,8 +53,8 @@ corners on both lists: there and back works    // @both`,
     G.clear()
     L.clear()
     for (const v of both) {
-      G.role(v, 'found')
-      L.role(0, names.indexOf(v), 'found').role(1, names.indexOf(v), 'found')
+      G.role(v, 'window')
+      L.role(0, names.indexOf(v), 'window').role(1, names.indexOf(v), 'window')
     }
     t.step('both', `On both lists: ${both.join(', ')}. This is the area of ${s}, a strongly connected component. It took two searches. The lesson does it for all areas together, with two.`, { area: both.length })
   },
@@ -68,7 +68,7 @@ export const agGossipMin = scene({
   id: 'ag-gossip-min',
   title: 'How few people do you have to tell?',
   blurb: 'An arrow says who passes news on to whom. In a group where news goes round, it does not matter whom you tell. And a group that hears it from outside needs no call at all.',
-  legend: { found: 'this group', active: 'an arrow coming in', window: 'you phone this group' },
+  legend: { active: 'an arrow coming in', window: 'this group' },
   pseudo: `
 find the groups in which news goes round     // @init
 for each group
@@ -87,21 +87,21 @@ the calls are the answer                     // @done`,
     const far = Object.fromEntries(names.map((v) => [v, reach(v)]))
     const groups: string[][] = []
     for (const v of names) if (!groups.some((g) => g.includes(v))) groups.push(names.filter((u) => far[v].has(u) && far[u].has(v)))
-    const L = t.array('groups', groups.map((g) => g.join(' ')), { label: 'the groups' })
+    const L = t.grid('groups', groups.map((g) => [g.join(' ')]), { label: 'the groups' })
     t.step('init', `Seven people, but only ${groups.length} groups. Tell one person of a group, and the whole group knows it.`, { calls: 0 })
     let calls = 0
     groups.forEach((g, i) => {
       G.clear()
       L.clear()
-      for (const v of g) G.role(v, 'found')
+      for (const v of g) G.role(v, 'window')
       const into = TELLS.find(([a, b]) => !g.includes(a) && g.includes(b))
       if (into) {
         G.edgeRole(into[0], into[1], 'active')
-        L.role(i, 'found')
+        L.role(i, 0, 'found')
         t.step('in', `${g.join(', ')}: ${into[0]} tells ${into[1]}. So the news comes in from outside, and you need not call here.`, { calls })
       } else {
         calls++
-        L.role(i, 'window')
+        L.role(i, 0, 'window')
         t.step('call', `${g.join(', ')}: no arrow comes in from outside. Nobody else will ever tell them, so you have to phone one of them.`, { calls })
       }
     })
@@ -120,7 +120,7 @@ export const agPostman = scene({
   id: 'ag-postman',
   title: 'The house in one line',
   blurb: 'Draw the house without lifting the pencil, and without drawing a line twice. Before you start, count the lines at each corner.',
-  legend: { active: 'the pencil', found: 'drawn', window: 'an odd number of lines' },
+  legend: { active: 'the pencil', window: 'drawn', compare: 'an odd number of lines' },
   inputs: [{ name: 'start', label: 'Start at', type: 'string', default: 'L', hint: 'L, R, A, B or T' }],
   pseudo: `
 count the lines at each corner                 // @count
@@ -135,7 +135,7 @@ no line is left here, but others are missing   // @stuck`,
     const deg = Object.fromEntries(names.map((v) => [v, HOUSE.filter((e) => e.includes(v)).length]))
     const odd = names.filter((v) => deg[v] % 2)
     for (const v of names) G.note(v, String(deg[v]))
-    for (const v of odd) G.role(v, 'window')
+    for (const v of odd) G.role(v, 'compare')
     t.step('count', `T has 2 lines, A and B have 4, L and R have 3. Each time you pass through a corner, you use two of its lines: one in, one out. So ${odd.join(' and ')}, with an odd number, can only be the start or the end.`, { drawn: 0 })
     // The longest walk from here, found by trying (8 lines only).
     let best: string[] = []
@@ -157,13 +157,13 @@ no line is left here, but others are missing   // @stuck`,
     t.step('start', deg[s] % 2 ? `Start at ${s}, a corner with 3 lines.` : `Start at ${s}, a corner with ${deg[s]} lines. Will that work?`, { drawn: 0 })
     for (let i = 1; i < best.length; i++) {
       G.clear()
-      for (let k = 1; k < i; k++) G.edgeRole(best[k - 1], best[k], 'found')
+      for (let k = 1; k < i; k++) G.edgeRole(best[k - 1], best[k], 'window')
       G.edgeRole(best[i - 1], best[i], 'active').role(best[i], 'active')
       t.step('draw', `Line ${i}: from ${best[i - 1]} to ${best[i]}.`, { drawn: i })
     }
     const n = best.length - 1
     G.clear()
-    for (let k = 1; k <= n; k++) G.edgeRole(best[k - 1], best[k], 'found')
+    for (let k = 1; k <= n; k++) G.edgeRole(best[k - 1], best[k], 'window')
     G.role(best[n], 'active')
     if (n === HOUSE.length) t.step('done', `All 8 lines, and the pencil ends at ${best[n]}, the other corner with 3 lines. Nobody had to try routes: counting told us where to start.`, { drawn: n })
     else t.step('stuck', `This is the best that is possible from ${s}: ${n} of 8 lines, and then the pencil is stuck at ${best[n]}. With a start at ${s}, both L and R would have to be the end.`, { drawn: n })
@@ -178,7 +178,7 @@ export const agRides = scene({
   id: 'ag-rides',
   title: 'Could you take another bike?',
   blurb: 'Each child can ride only some of the bikes. When a bike is taken, do not give up: ask the child who has it whether another one would do.',
-  legend: { active: 'who is asking', compare: 'the bike in question', found: 'given' },
+  legend: { active: 'who is asking', compare: 'the bike in question', window: 'given' },
   pseudo: `
 one child after the other wants a bike           // @init
   a bike this child can ride is free: take it    // @free
@@ -192,7 +192,7 @@ no more swaps are possible: this is the most     // @done`,
     const has: Record<string, string> = {}
     const paint = (kid?: string, bike?: string) => {
       G.clear()
-      for (const b in has) G.role(has[b], 'found').role(b, 'found').edgeRole(has[b], b, 'found')
+      for (const b in has) G.role(has[b], 'window').role(b, 'window').edgeRole(has[b], b, 'window')
       if (bike) G.role(bike, 'compare')
       if (kid) G.role(kid, 'active')
       if (kid && bike) G.edgeRole(kid, bike, 'active')
@@ -237,7 +237,7 @@ export const agWaterPipes = scene({
   id: 'ag-water-pipes',
   title: 'The route that has to be taken back',
   blurb: 'Each pipe can carry 5. A number like 5/5 means: five flow, and five is the limit. The first route is a bad choice. Watch how it is repaired.',
-  legend: { active: 'the new route', removed: 'taken back', found: 'full', window: 'empty' },
+  legend: { active: 'the new route', removed: 'taken back', window: 'full', compare: 'still empty' },
   pseudo: `
 all pipes are empty                              // @init
 send water along a route that has room           // @first
@@ -247,7 +247,7 @@ a pipe with flow can also be used backwards:
 nothing more is possible                         // @done`,
   run: (t) => {
     const pipes: [string, string][] = [['Lake', 'Oak'], ['Lake', 'Elm'], ['Oak', 'Elm'], ['Oak', 'City'], ['Elm', 'City']]
-    const G = t.graph('g', spots({ Lake: [4, 50], Oak: [50, 6], Elm: [50, 94], City: [96, 50] }), pipes.map(([from, to]) => ({ from, to, w: '0/5' })), { label: 'water in the pipes / limit', directed: true })
+    const G = t.graph('g', ['Lake', 'Oak', 'Elm', 'City'], pipes.map(([from, to]) => ({ from, to, w: '0/5' })), { label: 'water in the pipes / limit', directed: true })
     const flow: Record<string, number> = {}
     const send = (a: string, b: string, x: number) => {
       flow[a + b] = (flow[a + b] ?? 0) + x
@@ -260,8 +260,8 @@ nothing more is possible                         // @done`,
     }
     t.step('first', 'Somebody sends 5 by Oak and Elm. That is allowed, and 5 arrive.', { arrives: 5 })
     G.clear()
-    for (const [a, b] of [['Lake', 'Oak'], ['Oak', 'Elm'], ['Elm', 'City']]) G.edgeRole(a, b, 'found')
-    G.edgeRole('Lake', 'Elm', 'window').edgeRole('Oak', 'City', 'window')
+    for (const [a, b] of [['Lake', 'Oak'], ['Oak', 'Elm'], ['Elm', 'City']]) G.edgeRole(a, b, 'window')
+    G.edgeRole('Lake', 'Elm', 'compare').edgeRole('Oak', 'City', 'compare')
     t.step('stuck', 'Two pipes are still empty, but no route is left: from Elm the way to City is full. Is 5 really the most?', { arrives: 5 })
     G.clear()
     G.edgeRole('Lake', 'Elm', 'active')
@@ -273,7 +273,7 @@ nothing more is possible                         // @done`,
     G.edgeRole('Oak', 'Elm', 'removed').edgeRole('Oak', 'City', 'active')
     t.step('back', 'The pipe from Oak to Elm is emptied again. Oak sends its 5 straight to City. Using a pipe backwards just means changing your mind.', { arrives: 10 })
     G.clear()
-    for (const [a, b] of pipes) if (flow[a + b]) G.edgeRole(a, b, 'found')
+    for (const [a, b] of pipes) if (flow[a + b]) G.edgeRole(a, b, 'window')
     t.step('done', '10 arrive. Both pipes out of Lake are full, so more is impossible.', { arrives: 10 })
   },
 })
@@ -284,7 +284,7 @@ export const agBlockade = scene({
   id: 'ag-blockade',
   title: 'The narrowest place between lake and city',
   blurb: 'Put Oak and Elm on the side of the lake or on the side of the city. All water has to cross the line between the sides. Which line is the narrowest?',
-  legend: { window: 'on the side of the lake', removed: 'crosses the line', found: 'the narrowest line' },
+  legend: { window: 'on the side of the lake', removed: 'crosses the line' },
   pseudo: `
 two places, two sides: four lines are possible   // @init
 for each line
@@ -293,7 +293,7 @@ the smallest sum is a limit for all water         // @min
 and exactly that much can flow                    // @flow`,
   run: (t) => {
     const pipes: [string, string, number][] = [['Lake', 'Oak', 6], ['Lake', 'Elm', 2], ['Oak', 'Elm', 3], ['Oak', 'City', 2], ['Elm', 'City', 6]]
-    const G = t.graph('g', spots({ Lake: [4, 50], Oak: [50, 6], Elm: [50, 94], City: [96, 50] }), pipes.map(([from, to, w]) => ({ from, to, w })), { label: 'the limit of each pipe', directed: true })
+    const G = t.graph('g', ['Lake', 'Oak', 'Elm', 'City'], pipes.map(([from, to, w]) => ({ from, to, w })), { label: 'the limit of each pipe', directed: true })
     const cuts = [['Lake'], ['Lake', 'Oak'], ['Lake', 'Elm'], ['Lake', 'Oak', 'Elm']]
     const T = t.array('sums', cuts.map(() => '–'), { label: 'the sum for each line' })
     t.step('init', 'Lake is on one side and City on the other. Oak and Elm may stand on either side.', {})
@@ -316,7 +316,7 @@ and exactly that much can flow                    // @flow`,
     const k = sums.indexOf(Math.min(...sums))
     draw(cuts[k])
     T.clear()
-    T.role(k, 'found')
+    T.role(k, 'active')
     t.step('min', `The smallest sum is ${sums[k]}. All water crosses this line, so no more than ${sums[k]} can ever arrive.`, { limit: sums[k] })
     t.step('flow', `And ${sums[k]} do arrive: 2 by Oak, 3 by Oak and Elm, 2 by Elm. To get more water, widen a pipe on this line. Any other pipe would be money for nothing.`, { limit: sums[k] })
   },

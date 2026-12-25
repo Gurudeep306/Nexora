@@ -17,7 +17,7 @@ export const intRushVsPlan = scene({
   id: 'int-rush-vs-plan',
   title: 'Starting at once, or asking first',
   blurb: 'Both candidates have misread the same word in the task. One cell is 5 minutes. (An example, not a measurement.)',
-  legend: { active: 'now', found: 'useful', removed: 'thrown away' },
+  legend: { active: 'now', found: 'useful', removed: 'thrown away (✗)' },
   inputs: [{ name: 'code', label: 'Minutes to write the program (10, 15 or 20)', type: 'number', default: '20', min: 10, max: 20 }],
   pseudo: `
 Rush starts to type at once                         // @type
@@ -29,34 +29,35 @@ compare the clocks                                  // @done`,
   run: (t, { code }) => {
     const c = Math.round(whole(code, 'Minutes', 10, 20) / 5)
     const slots = 9
-    const G = t.grid('clock', [Array.from({ length: slots }, () => ''), Array.from({ length: slots }, () => '')], { label: '45 minutes', rowLabels: ['Rush', 'Plan'], colLabels: Array.from({ length: slots }, (_, i) => String((i + 1) * 5)) })
+    const G = t.grid('clock', Array.from({ length: slots }, () => ['', '']), { label: 'the clock, up to 45 minutes', colLabels: ['Rush', 'Plan'], rowLabels: Array.from({ length: slots }, (_, i) => String((i + 1) * 5)) })
     const put = (r: number, from: number, n: number, text: string) => {
-      for (let i = from; i < Math.min(slots, from + n); i++) G.set(r, i, text)
+      for (let i = from; i < Math.min(slots, from + n); i++) G.set(i, r, text)
     }
     put(0, 0, c, 'type')
     G.role(0, 0, 'active')
     t.step('type', `Rush begins to type in the first minute, and types for ${c * 5} minutes.`, { minute: c * 5 })
     G.clear()
     put(0, c, 1, 'test')
-    for (let i = 0; i < c; i++) G.role(0, i, 'removed')
-    G.role(0, c, 'active')
+    put(0, 0, c, '✗')
+    G.role(c - 1, 0, 'removed')
+    G.role(c, 0, 'active')
     t.step('fail', 'The example gives another answer. Only now Rush reads the task again: it asked for something else. All that typing is lost.', { minute: (c + 1) * 5 })
     G.clear()
     put(0, c + 1, c, 'type')
-    for (let i = 0; i < c; i++) G.role(0, i, 'removed')
-    G.role(0, c + 1, 'active')
+    G.role(c - 1, 0, 'removed')
+    G.role(c + 1, 0, 'active')
     const rush = 2 * c + 1
     t.step('again', `A new start. It is ready after ${rush * 5} minutes${rush >= slots ? ', and there is no time left for a test' : ''}.`, { minute: rush * 5 })
     G.clear()
     put(1, 0, 1, 'ask')
-    G.role(1, 0, 'active')
+    G.role(0, 1, 'active')
     t.step('ask', 'Plan first says the task in own words, and asks one question. The mistake is found after 5 minutes. Nothing has been written yet, so nothing is lost.', { minute: 5 })
     G.clear()
     put(1, 1, 1, 'draw')
     put(1, 2, 1, 'think')
     put(1, 3, c, 'type')
     put(1, 3 + c, 1, 'test')
-    for (let i = 0; i < Math.min(slots, 4 + c); i++) G.role(1, i, 'found')
+    for (let i = 0; i < Math.min(slots, 4 + c); i++) G.role(i, 1, 'found')
     t.step('plan', `A small example, a plan, then the typing: ${c * 5} minutes, once. And a test.`, { minute: (4 + c) * 5 })
     t.step('done', `Rush: ${rush * 5} minutes. Plan: ${(4 + c) * 5}, with a tested program. The same mistake cost one ${c * 5 + 5} minutes and the other 5. The later a mistake is found, the more it costs.`, { rush: rush * 5, plan: (4 + c) * 5 })
   },
@@ -75,7 +76,7 @@ export const intSameProblem = scene({
   id: 'int-same-problem',
   title: 'Three stories, one problem',
   blurb: 'A chess knight, a word puzzle and a metro ride. Ask each story the same three questions, and compare the answers.',
-  legend: { active: 'the answer that matters', found: 'the same in all three', removed: 'different' },
+  legend: { active: 'the answer that matters', window: 'the same in all three', removed: 'different' },
   pseudo: `
 for each story, ask:
   what are the things? what is one step?
@@ -93,7 +94,7 @@ so it needs another method                      // @done`,
       t.step('ask', `"${say[i]}" The things are ${s[1]}, one step is ${s[2]}, and we want the ${s[3]} steps.`, { stories: i + 1 })
     })
     G.clear()
-    for (let i = 0; i < 3; i++) for (const k of [1, 2]) G.role(i, k, 'found')
+    for (let i = 0; i < 3; i++) for (const k of [1, 2]) G.role(i, k, 'window')
     t.step('same', 'Cover the names. Things, steps that all count 1, and the fewest of them. All three are the same problem, and breadth-first search solves each of them.', { stories: 3 })
     G.clear()
     for (let k = 0; k < 3; k++) G.set(3, k, STORIES[3][k + 1])
@@ -121,17 +122,17 @@ compare the minutes lost                        // @done`,
   run: (t, { turn }) => {
     const w = whole(turn, 'Wrong turn', 2, 5)
     const n = 10
-    const G = t.grid('m', [Array.from({ length: n }, () => ''), Array.from({ length: n }, () => '')], { label: 'ten minutes', rowLabels: ['silent', 'aloud'], colLabels: Array.from({ length: n }, (_, i) => String(i + 1)) })
+    const G = t.grid('m', Array.from({ length: n }, () => ['', '']), { label: 'ten minutes', colLabels: ['silent', 'aloud'], rowLabels: Array.from({ length: n }, (_, i) => String(i + 1)) })
     const paint = (r: number, from: number, to: number, role: 'found' | 'removed') => {
       for (let i = from; i <= to; i++) {
-        G.role(r, i - 1, role)
-        G.set(r, i - 1, role === 'found' ? '✓' : '✗')
+        G.role(i - 1, r, role)
+        G.set(i - 1, r, role === 'found' ? '✓' : '✗')
       }
     }
     for (const r of [0, 1]) paint(r, 1, w - 1, 'found')
-    G.set(0, w - 1, '✗')
-    G.set(1, w - 1, '✗')
-    G.role(0, w - 1, 'active').role(1, w - 1, 'active')
+    G.set(w - 1, 0, '✗')
+    G.set(w - 1, 1, '✗')
+    G.role(w - 1, 0, 'active').role(w - 1, 1, 'active')
     t.step('turn', `Minute ${w}: both decide to sort the list. But the task needs the old order. A wrong turn.`, { minute: w })
     G.clear()
     paint(0, 1, w - 1, 'found')
@@ -140,8 +141,8 @@ compare the minutes lost                        // @done`,
     G.clear()
     paint(1, 1, w - 1, 'found')
     paint(1, w, w, 'removed')
-    G.role(1, w, 'window')
-    G.set(1, w, '!')
+    G.role(w, 1, 'window')
+    G.set(w, 1, '!')
     t.step('aloud', `The other one says: "I sort the list, so that equal values stand together." The interviewer asks: "Do you still know the old places then?"`, { lost: 1 })
     paint(1, w + 2, n, 'found')
     t.step('done', `${count(n - w + 1, 'minute')} lost against one. The same mistake, and the same knowledge. Only one of them gave the interviewer a chance to help.`, { silent: n - w + 1, aloud: 1 })
@@ -191,7 +192,7 @@ what do the failing inputs share?  // @done`,
       G.clear()
       verdict.forEach((ok, k) => G.role(k, 2, ok ? 'found' : 'removed'))
       G.set(i, 1, show(r))
-      G.set(i, 2, show(p))
+      G.set(i, 2, `${show(p)} ${r === p ? '✓' : '✗'}`)
       G.role(i, 0, 'active').role(i, 2, r === p ? 'found' : 'removed')
       verdict.push(r === p)
       t.step(r === p ? 'ok' : 'bug', r === p ? `${why[i]} By hand ${show(r)}, and the program says ${show(p)}. Fine.` : `${why[i]} At least one number has to be taken, so ${show(r)} is right. The program says ${show(p)}, a sum that nobody can build.`, { bugs: verdict.filter((v) => !v).length })
@@ -242,15 +243,14 @@ export const intCoinsGreedy = scene({
   id: 'int-coins-greedy',
   title: 'Always the largest coin?',
   blurb: 'Pay an amount with as few coins as possible. Taking the largest coin that fits feels right. Test it before you trust it.',
-  legend: { active: 'now', found: 'the best way', window: 'coins taken' },
+  legend: { active: 'now', window: 'coins taken' },
   inputs: [
     { name: 'coins', label: 'Coins (must include 1)', type: 'string', default: '1 3 4' },
     { name: 'amount', label: 'Amount (3 to 9)', type: 'number', default: '6', min: 3, max: 9 },
   ],
   pseudo: `
 take the largest coin that fits, again and again   // @greedy
-is that really the fewest? check small amounts:
-  fewest(x) = 1 + the best fewest(x − coin)         // @small
+is that the fewest? fewest(x) = 1 + best fewest(x − coin) // @small
 compare                                             // @done`,
   run: (t, inp) => {
     const coins = [...new Set(String(inp.coins).trim().split(/[\s,]+/).map(Number))].sort((a, b) => a - b)
@@ -287,7 +287,7 @@ compare                                             // @done`,
     const best: number[] = []
     for (let x = m; x; x -= last[x]) best.push(last[x])
     F.clear()
-    F.role(m, 'found')
+    F.role(m, 'active')
     t.step('done', k > few[m] ? `The habit gave ${k} coins, but ${best.join(' + ')} needs only ${few[m]}. "Take the largest" has a condition, and these coins do not meet it. One small test showed it.` : `Both give ${few[m]}. For this amount the habit works. That is no proof: try the coins 1 3 4 with 6.`, { habit: k, best: few[m] })
   },
 })
@@ -301,8 +301,7 @@ export const intClock = scene({
   legend: { active: 'finished now', found: 'in time', removed: 'behind' },
   inputs: [{ name: 'used', label: 'Minutes you really used', type: 'string', default: '5 6 17', hint: 'understand, example, improve' }],
   pseudo: `
-plan: 5 understand, 5 example, 10 improve,
-      15 code, 10 test                         // @plan
+plan the minutes of each part // @plan
 after each part, look at the clock
   in time: go on                               // @ok
   behind by more than 5: change the plan       // @behind
@@ -321,7 +320,7 @@ what is left goes to code and test             // @rest`,
       const due = Number(plan.slice(0, i + 1).reduce((a, b) => a + b, 0))
       G.clear()
       late.forEach((l, k) => G.role(k, 2, l ? 'removed' : 'found'))
-      G.set(i, 2, at)
+      G.set(i, 2, at > due ? `${at} ✗` : at)
       G.role(i, 2, 'active')
       late.push(at > due)
       const behind = at - due

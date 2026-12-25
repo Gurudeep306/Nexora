@@ -17,7 +17,7 @@ export const adsStairs = scene({
   id: 'ads-stairs',
   title: 'A lift with four buttons',
   blurb: 'The buttons go 8, 4, 2 or 1 floors up. Press each at most once, the largest first. Can you get to every floor from 0 to 15?',
-  legend: { active: 'this button', found: 'pressed', dim: 'too far' },
+  legend: { active: 'this button', window: 'pressed', dim: 'too far' },
   inputs: [{ name: 'up', label: 'Floors to go up (1 to 15)', type: 'number', default: '13', min: 1, max: 15 }],
   pseudo: `
 you stand on floor 0                              // @init
@@ -36,7 +36,7 @@ you have arrived                                  // @done`,
     const done: number[] = []
     steps.forEach((s, i) => {
       G.clear()
-      for (const d of done) G.role(0, d, 'found')
+      for (const d of done) G.role(0, d, 'window')
       if (at + s <= k) {
         at += s
         presses++
@@ -51,7 +51,7 @@ you have arrived                                  // @done`,
       }
     })
     G.clear()
-    for (const d of done) G.role(0, d, 'found')
+    for (const d of done) G.role(0, d, 'window')
     t.step('done', `${k} = ${done.map((d) => steps[d]).join(' + ')}: ${count(presses, 'button')} in place of ${count(k, 'step')}. With 17 buttons you could go up any number of floors below 131,072.`, { floor: at, missing: 0 })
   },
 })
@@ -62,7 +62,7 @@ export const adsShelves = scene({
   id: 'ads-shelves',
   title: 'A label on each bookcase',
   blurb: 'Four bookcases with four shelves each. A label on each case says how many books it holds. How many books stand on the shelves from … to …?',
-  legend: { active: 'counted from the shelf', found: 'read from the label', window: 'added already', new: 'changed' },
+  legend: { active: 'counted or read now', window: 'added already', new: 'changed' },
   inputs: [
     { name: 'books', label: 'Books on the 16 shelves', type: 'string', default: '3 5 2 4 6 1 3 2 5 5 1 4 2 6 3 1' },
     { name: 'from', label: 'From shelf (1 to 16)', type: 'number', default: '3', min: 1, max: 16 },
@@ -93,7 +93,7 @@ a new book: correct one shelf and one label     // @book`,
       if (i % 4 === 0 && i + 3 <= r) {
         total += sum(c)
         looks++
-        G.role(c, 4, 'found')
+        G.role(c, 4, 'active')
         t.step('case', `Shelves ${i + 1} to ${i + 4} are a whole case. Its label says ${sum(c)}. One look for four shelves.`, { sum: total, looks })
         seen.push([c, 4])
         i += 4
@@ -117,7 +117,7 @@ a new book: correct one shelf and one label     // @book`,
     G.clear()
     G.set(1, 1, a[5])
     G.set(1, 4, sum(1))
-    G.role(1, 1, 'new').role(1, 4, 'found')
+    G.role(1, 1, 'new').role(1, 4, 'window')
     t.step('book', 'A new book comes to shelf 6. Only that shelf and one label change. With a list of running totals, all numbers after it would change.', { changed: 2 })
   },
 })
@@ -132,8 +132,7 @@ export const adsErrands = scene({
   inputs: [{ name: 'errands', label: 'Errands (houses from-to, 0 to 9)', type: 'string', default: '0-3 6-9 1-4 5-9 2-3' }],
   pseudo: `
 do the errands as they come: count the moves    // @asked
-sort them: by where they start (houses 0–2,
-  3–5, 6–8, 9), then by where they end          // @sort
+sort by the start (0–2, 3–5, 6–8, 9), then by the end // @sort
 do them again in this order                     // @sorted
 compare                                         // @done`,
   run: (t, { errands }) => {
@@ -288,7 +287,7 @@ export const adsRoadNames = scene({
   id: 'ads-road-names',
   title: 'How roads keep their name',
   blurb: 'Roads run outwards from town A. At a fork, the road keeps its name towards the side with more villages. Every other branch gets a new name.',
-  legend: { active: 'here a road goes on or begins', found: 'on this road', window: 'the route' },
+  legend: { active: 'here a road goes on or begins', window: 'on this road, or on the route' },
   inputs: [
     { name: 'from', label: 'Drive from', type: 'string', default: 'I', hint: 'A to I' },
     { name: 'to', label: 'to', type: 'string', default: 'F', hint: 'A to I' },
@@ -330,9 +329,9 @@ count the road names on the way                 // @done`,
       }
       for (const v of chain) T.note(id[v], `R${k}`)
       T.clear()
-      for (const v of chain) T.role(id[v], 'found')
+      for (const v of chain) T.role(id[v], 'window')
       T.role(id[start], 'active')
-      for (let i = 1; i < chain.length; i++) T.edgeRole(id[chain[i - 1]], id[chain[i]], 'found')
+      for (let i = 1; i < chain.length; i++) T.edgeRole(id[chain[i - 1]], id[chain[i]], 'window')
       t.step(k === 1 ? 'keep' : 'fresh', k === 1 ? `Road R1 starts at A. At each fork it goes on to the larger side: ${chain.join(' → ')}.` : `${start} is on the smaller side of its fork, so a new road R${k} begins: ${chain.join(' → ')}.`, { roads })
       for (const v of chain) for (const c of VILLAGES[v]) if (!road[c]) lay(c)
     }
@@ -359,7 +358,7 @@ export const adsFairSplit = scene({
   id: 'ads-fair-split',
   title: 'The fairest place for the depot',
   blurb: 'If the depot closes its town, the map falls into pieces. We look for the town where no piece is larger than half of the map. Always walk towards the largest piece.',
-  legend: { active: 'the depot', compare: 'the largest piece', found: 'here every piece is small' },
+  legend: { active: 'the depot', compare: 'the largest piece' },
   inputs: [{ name: 'start', label: 'Begin at', type: 'string', default: 'A', hint: 'A to I' }],
   pseudo: `
 begin anywhere                                // @init
@@ -391,7 +390,7 @@ look at the pieces without this town
         v = to
         continue
       }
-      G.role(v, 'found')
+      G.role(v, 'active')
       t.step('done', `Without ${v}, the pieces have ${sizes}. None is larger than half. Such a town exists on every map like this one, and it is called a centroid.`, { largest: parts[0].length })
       return
     }
