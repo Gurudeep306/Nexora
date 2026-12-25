@@ -25,6 +25,17 @@ const data: Page = {
         ['`match`', 'Looks which variant it is and takes out its data.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same for every payment?', 'It is made in exactly one of the three ways.'],
+        ['What is different?', 'What I have to know about it. A number, a code, or nothing more.'],
+        ['What happens with one form for all of them?', 'It has fields that don’t belong. Then cash with a card number can be written down, though it makes no sense.'],
+        ['So what would a good form look like?', 'First the kind. Then only the fields of this kind.'],
+        ['How do I read such a form?', 'I look at the kind first. Only then do I know which fields there are.'],
+        ['How do I say that in Rust?', 'With an **enum**: a list of kinds, each with its own data. And `match` looks at the kind first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-data' },
     { t: 'syntax', id: 'variants', title: 'Three kinds of variants' },
     {
@@ -55,6 +66,30 @@ const data: Page = {
       goal: 'A circle with 1, and a rectangle of 5 by 6. Which arm does each take?',
       algo: 'pl-rust-enm-data',
       input: { r: '1', w: '5', h: '6' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How does the message come?',
+          ask: 'By mail to an address, by SMS to a number, or not at all. How do you write the enum?',
+          work: ['Three kinds, so three variants.', 'Two of them bring something along: `Mail(String)` and `Sms(u64)`.', 'The third brings nothing: `Off`.'],
+          answer: '`enum Notify { Mail(String), Sms(u64), Off }`. An SMS without a number can’t be written down.',
+        },
+        {
+          title: 'How many values are there?',
+          ask: 'A lamp is `Off` or `On(level)` with level from 1 to 3. How many different values? And with a bool and a level?',
+          work: ['Off is one value, On has three: 4.', 'A bool with a level from 1 to 3 has 2 · 3 = 6.', 'The two extra ones say: off, but with a level.'],
+          answer: '4 against 6. The enum leaves out exactly those that mean nothing.',
+        },
+        {
+          title: 'The smallest shapes',
+          ask: 'A circle with r = 9, and a rectangle of 1 by 1. Which arm takes which?',
+          algo: 'pl-rust-enm-data',
+          input: { r: '9', w: '1', h: '1' },
+          answer: 'The kind decides, never the size. The numbers are read only after the arm is found.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +173,18 @@ const cases: Page = {
         ['Exhaustive', 'Complete: no value is left without an arm.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-enm-story-lights', caption: 'A driver knows three colours. Put a B into the street, or leave it out.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When does a new colour cause harm?', 'When it shows and somebody has no answer for it. Not on the day it is invented.'],
+        ['How can I find out before?', 'I go through all colours, and check that there is an answer for each.'],
+        ['Who has the complete list of colours?', 'The place where they are defined. If the list is complete there, a machine can compare.'],
+        ['Must this check be made in every place?', 'Yes, wherever someone decides by colour. That is too dull for people, and just right for a compiler.'],
+        ['What would spoil the check?', 'A general answer such as “for anything else, drive on”. It fits every new colour, so nobody is asked.'],
+        ['What is this check called?', 'A `match` must be **exhaustive**: an arm for every variant, or the program isn’t built.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-cases' },
     { t: 'syntax', id: 'match', title: 'match gives a value' },
     {
@@ -168,6 +215,30 @@ const cases: Page = {
       goal: 'This time White is added. Who notices, and when?',
       algo: 'pl-rust-enm-cases',
       input: { c: 'White' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A new month plan',
+          ask: 'Plans are Free and Pro. Now comes Team. You have a `match` in 6 places, one of them with `_`. What does the compiler show?',
+          work: ['Five of them name Free and Pro only: Team is missing.', 'The sixth has `_`, which takes Team as well.'],
+          answer: 'Five errors, each with its line. The sixth place you have to remember yourself.',
+        },
+        {
+          title: 'Is this complete?',
+          ask: 'x is a `bool`. The arms are `true => 1` and `false => 0`. Does it need a `_`?',
+          work: ['A bool has two values.', 'Both have an arm.'],
+          answer: 'No. For an `i32` it would: nobody can list all numbers.',
+        },
+        {
+          title: 'One more colour',
+          ask: 'The new colour is Pink. What does the compiler do before anybody has written an arm?',
+          algo: 'pl-rust-enm-cases',
+          input: { c: 'Pink' },
+          answer: 'It refuses, and names Pink. The name doesn’t matter, only that it is on the list and has no arm.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -254,6 +325,18 @@ const patterns: Page = {
         ['Binding', 'A name in a pattern that takes on the value: `x`, `first`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-enm-story-parcels', caption: 'The parcel goes along the shelves until a sign fits. Try 0 and 30.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How does the person at the post office decide?', 'Not by calculating. They look at the parcel and compare it with a few signs.'],
+        ['What do the signs say?', 'A size, a range, or “everything that is odd”. Each describes how a parcel looks.'],
+        ['What if two signs fit?', 'Then there must be a rule. The simplest: go along in order, and stop at the first.'],
+        ['What follows for the order?', 'Narrow signs first, wide ones last. A sign “all others” at the front would take everything.'],
+        ['And is there a place for every parcel?', 'Only if the last sign takes whatever is left. Someone should check that.'],
+        ['What are the signs called?', '**Patterns**. A `match` tries them from the top, and the compiler checks that nothing falls through.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-patterns' },
     { t: 'syntax', id: 'kinds', title: 'Patterns for all kinds of values' },
     {
@@ -285,6 +368,30 @@ const patterns: Page = {
       goal: 'Which arm takes the 7, and which are never asked?',
       algo: 'pl-rust-enm-patterns',
       input: { n: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Bus fares by age',
+          ask: 'Below 5 free, 5 to 17 half, 60 and more half, all others full. Which arms, in which order?',
+          work: ['`0..=4 => "free"`', '`5..=17 | 60.. => "half"`', '`_ => "full"` at the end.'],
+          answer: 'Three arms. The first two don’t overlap, so only `_` must be last.',
+        },
+        {
+          title: 'A trap with a name',
+          ask: '`let max = 10; match n { max => "top", _ => "less" }`. What does it say for n = 3?',
+          work: ['A name in a pattern compares nothing. It catches whatever comes.', 'So the new max becomes 3, and the first arm fits.', 'The compiler warns: unreachable pattern.'],
+          answer: '"top", for every n. Write `n if n == max`.',
+        },
+        {
+          title: 'Below zero',
+          ask: 'What about −3? It is not 0, not 1 or 2, and not from 3 to 9.',
+          algo: 'pl-rust-enm-patterns',
+          input: { n: '-3' },
+          answer: 'It is odd too, so only the last arm is left. Without `_`, the compiler would have refused.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -371,6 +478,17 @@ const state: Page = {
         ['State machine', 'States, events, and a table of which leads where.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I ask about an order at any moment?', 'Where is it now? There is always exactly one answer.'],
+        ['Why are three switches a bad answer?', 'They can contradict each other. Two of them on at once, and nobody knows what is true.'],
+        ['So what do I keep instead?', 'One value that names the place where it is.'],
+        ['What changes it?', 'Something happens: it is paid, sent, cancelled. The new place depends on both, where it is and what happens.'],
+        ['What about a pair that isn’t planned?', 'Then nothing may change. I need to list only the allowed ways, not all the forbidden ones.'],
+        ['What is that called?', 'A **state machine**: one enum for the state, and one `match` on the pair (state, event).'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-enm-state' },
     { t: 'syntax', id: 'pair', title: 'State and event, matched together' },
     {
@@ -401,6 +519,30 @@ const state: Page = {
       goal: 'First send, then cancel, then pay. What becomes of the order?',
       algo: 'pl-rust-enm-state',
       input: { e: 'send cancel pay' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A door with a lock',
+          ask: 'Open, Shut, Locked. Which ways lead from where to where?',
+          work: ['close: Open to Shut. open: Shut to Open.', 'lock: Shut to Locked. unlock: Locked to Shut.', 'Nothing leads from Open to Locked.'],
+          answer: 'Four allowed pairs. Locking an open door changes nothing.',
+        },
+        {
+          title: 'Count the mixtures',
+          ask: 'A download is waiting, running, paused, done or failed. How many mixtures would five bools make?',
+          work: ['Each bool doubles the number: 2 · 2 · 2 · 2 · 2.', 'Only five of them are meant.'],
+          answer: '32, and 27 of them are nonsense. The enum has 5.',
+        },
+        {
+          title: 'Paid twice',
+          ask: 'pay, pay, send. Does the second pay do any harm?',
+          algo: 'pl-rust-enm-state',
+          input: { e: 'pay pay send' },
+          answer: 'No. From Paid, pay leads nowhere, so the order stays Paid and is then sent once.',
+        },
+      ],
     },
     {
       t: 'use',

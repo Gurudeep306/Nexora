@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Generics: one function written, a copy for each type; what a bound lets in;
@@ -170,4 +171,4 @@ export const number: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [one, bounds, struct, number]
+export const algorithms: Algorithm[] = [...stories, one, bounds, struct, number]

@@ -24,6 +24,18 @@ const define: Page = {
         ['`impl … for …`', 'The block in which a type keeps the promise.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-tra-story-till', caption: 'The till asks the same question each time. The things do the working out.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the till really need?', 'A price. How many cups or pages there are, it need not know.'],
+        ['Who can work out the price?', 'The thing itself. Tea knows its cups, the book knows its pages.'],
+        ['What must all of them have in common then?', 'Only that they can answer this one question. Inside they may look quite different.'],
+        ['How can the till be sure of an answer?', 'They have to promise it beforehand. Whoever hasn’t promised doesn’t get into the shop.'],
+        ['What changes when a pen comes along?', 'The pen makes the promise and says how it keeps it. The till stays as it is.'],
+        ['What is such a promise called?', 'A **trait**. And `impl Price for Pen` is how the pen keeps it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-tra-define' },
     { t: 'syntax', id: 'promise', title: 'The promise, and who keeps it' },
     {
@@ -54,6 +66,30 @@ const define: Page = {
       goal: '3 cups and a book with 120 pages: who works out which price?',
       algo: 'pl-rust-tra-define',
       input: { c: '3', p: '120' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How far does it get?',
+          ask: 'A bike always goes 40 km, a scooter 50 km per litre. What is the trait? What are the answers with 3 litres?',
+          work: ['The question: `fn range(&self) -> i32;`', 'Bike answers 40, whatever happens.', 'Scooter answers `self.litres * 50`.'],
+          answer: '40 and 150. One question, two ways to the answer.',
+        },
+        {
+          title: 'Forgotten',
+          ask: 'Pen has no `impl Price`. You call `pen.price()`. What happens, and when?',
+          work: ['The compiler looks for a price that belongs to Pen.', 'There is none: `no method named price found`.', 'The program isn’t built.'],
+          answer: 'It is refused at once, at your desk, not at the till.',
+        },
+        {
+          title: 'Nothing but the basics',
+          ask: 'One cup and the thinnest book, 10 pages. What do they cost together?',
+          algo: 'pl-rust-tra-define',
+          input: { c: '1', p: '10' },
+          answer: '61: 10 for the tea, and 50 + 1 for the book.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +173,18 @@ const defaults: Page = {
         ['Required method', 'One without a body. Every type must write it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-tra-story-cards', caption: 'Most people write only their name. Who crosses out the printed line?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same on nearly every card?', 'The greeting. Only the name is different.'],
+        ['What must each person write, then?', 'The name. Nobody else can know it.'],
+        ['And the greeting?', 'It can be printed, if it says: “Hi, and here comes the name”. It leans on what the person writes.'],
+        ['What if somebody wants another greeting?', 'They cross it out. The printed one is an offer, not an order.'],
+        ['Where does it stand, so that a correction reaches everyone?', 'In one place: with the promise, not with each person.'],
+        ['What are the two kinds called?', 'What everyone writes is a **required method**. What comes printed is a **default method**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-tra-default' },
     { t: 'syntax', id: 'body', title: 'With a body, or without' },
     {
@@ -167,6 +215,30 @@ const defaults: Page = {
       goal: 'Zoya only has a name. Where does her greeting come from?',
       algo: 'pl-rust-tra-default',
       input: { n: 'Zoya' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is it empty?',
+          ask: 'A trait asks for `len()`. How can it give `is_empty()` for free?',
+          work: ['Empty means: the length is 0.', '`fn is_empty(&self) -> bool { self.len() == 0 }` needs only what is promised.'],
+          answer: 'With a body in the trait. Every type that has `len` gets it.',
+        },
+        {
+          title: 'Written or taken?',
+          ask: 'Shape asks for `area()`, and brings `describe()`, which says "area 12". Square writes both, Circle only `area`. Whose describe runs?',
+          work: ['Square has its own, and that one wins.', 'Circle has none, so the one from the trait runs.', 'That one calls the `area` of Circle.'],
+          answer: 'Its own for Square, the ready-made one for Circle, with the right area.',
+        },
+        {
+          title: 'A very short name',
+          ask: 'The name is just A. Does the ready-made greeting still work?',
+          algo: 'pl-rust-tra-default',
+          input: { n: 'A' },
+          answer: 'Yes. It takes whatever `name` gives, and asks nothing else.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -252,6 +324,17 @@ const derive: Page = {
         ['`Debug`', 'The trait behind `{:?}`: prints a value for the programmer.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I compare two versions by hand?', 'I start at the first number. If it differs, I am done. If not, I take the next.'],
+        ['What do I need to know about versions for that?', 'Nothing, except the order of the fields. The weightiest stands first.'],
+        ['Would it be different for a date, or a name?', 'No. Year, month, day. Last name, first name. Always the same walk.'],
+        ['When is a job right for a machine?', 'When there is nothing to decide. This one follows from the list of fields.'],
+        ['What do I gain when a field is added later?', 'The walk is made anew from the new list. Nobody can forget the new field.'],
+        ['How do I ask for it?', 'With one line above the struct: **`#[derive(PartialEq, PartialOrd)]`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-tra-derive' },
     { t: 'syntax', id: 'list', title: 'What can be derived' },
     {
@@ -282,6 +365,30 @@ const derive: Page = {
       goal: '2.0.5 and 2.0.1: at which field is it decided?',
       algo: 'pl-rust-tra-derive',
       input: { a: '2.0.5', b: '2.0.1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Dates in the wrong order',
+          ask: '`struct Date { day, month, year }` with a derived `<`. Is 3 May 2026 before 20 January 2026?',
+          work: ['The first field is the day: 3 is less than 20.', 'That decides. Month and year are never looked at.'],
+          answer: 'It says yes, which is wrong. Write year, month, day.',
+        },
+        {
+          title: 'Equal, with one difference',
+          ask: 'Two pens: red and 5 mm, red and 6 mm. What do `==` and `!=` say with a derived `PartialEq`?',
+          work: ['The colour is equal, so go on.', 'The width differs.'],
+          answer: 'Not equal. All fields must agree for `==`; one difference is enough for `!=`.',
+        },
+        {
+          title: 'No difference at all',
+          ask: '3.1.4 against 3.1.4: how many fields are looked at?',
+          algo: 'pl-rust-tra-derive',
+          input: { a: '3.1.4', b: '3.1.4' },
+          answer: 'All three. Only at the end is it certain that they are equal.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -373,6 +480,17 @@ const std: Page = {
         ['Operator', 'A sign such as `+`. Behind it stands a trait, here `Add`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does `+` work with 2 and 3?', 'Because somebody has written down what `+` means for whole numbers.'],
+        ['Could I write it down for money?', 'Rust doesn’t know rupees and paise. But I know how two amounts are added.'],
+        ['What must I give, so that `+` finds me?', 'A method with the agreed name, taking and giving the agreed things. No more than that.'],
+        ['And for a `for` loop?', 'It only ever asks “the next one, please”. If my type can answer that, it can stand in a loop.'],
+        ['What do I get for one small method?', 'Whatever others have built on the same agreement: `sum`, `map`, `filter`, long before my type existed.'],
+        ['So what are these agreements?', 'Ordinary **traits**, in the library: `Add`, `Display`, `Iterator`, `From`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-tra-std' },
     { t: 'syntax', id: 'signs', title: 'Which sign asks for which trait?' },
     {
@@ -403,6 +521,30 @@ const std: Page = {
       goal: 'Count down from 2, and add it up with sum.',
       algo: 'pl-rust-tra-std',
       input: { n: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Show it to people',
+          ask: 'A time has h = 9 and m = 5. You want `println!("{t}")` to print 09:05. What do you write?',
+          work: ['`{}` asks for the trait `Display`.', 'Its method writes into f: `write!(f, "{:02}:{:02}", self.h, self.m)`', '`:02` means two places, filled with zeros.'],
+          answer: '`impl fmt::Display for Time`. After that, `to_string()` works as well.',
+        },
+        {
+          title: 'Which trait is asked?',
+          ask: 'What stands behind `a == b`, `a + b`, `for x in a` and `"5".parse::<T>()`?',
+          work: ['Equal: `PartialEq`. Plus: `Add`.', 'The loop: `IntoIterator`, which every `Iterator` has.', 'Reading from a text: `FromStr`.'],
+          answer: 'Four traits. You can keep each of them for your own type.',
+        },
+        {
+          title: 'From one',
+          ask: 'The countdown starts at 1. How often does sum ask, and what comes out?',
+          algo: 'pl-rust-tra-std',
+          input: { n: '1' },
+          answer: 'Twice: once for the 1, once for `None`. The sum is 1.',
+        },
+      ],
     },
     {
       t: 'use',
