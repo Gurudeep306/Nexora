@@ -17,7 +17,7 @@ const slips: PackSlips = {
     behind: swap(right['in-place'], ['kept := xs[:0]', 'kept := xs']),
   },
   cache: {
-    'never-out': swap(right.cache, ['		if len(order) == k {\n			delete(store, order[0])\n			order = order[1:]\n		}\n', '']),
+    'never-out': swap(right.cache, ['		if len(order) == k {\n			delete(store, order[0])\n			order[0] = ""\n			order = order[1:]\n		}\n', '']),
     'by-use': swap(right.cache, ['package main\n\nimport "fmt"\n', 'package main\n\nimport (\n	"fmt"\n	"slices"\n)\n'], ['			fmt.Println("hit")\n', '			fmt.Println("hit")\n			i := slices.Index(order, w)\n			order = append(slices.Delete(order, i, i+1), w)\n']),
   },
 }

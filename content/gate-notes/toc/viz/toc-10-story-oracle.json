@@ -1,0 +1,182 @@
+{
+ "version": 1,
+ "title": "Ask about yourself, do the opposite",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 162,
+  "below": 560
+ },
+ "intro": "Somebody sells a perfect tool. It reads any program and says whether it will stop. Let us believe it for a moment.",
+ "elements": [
+  {
+   "id": "t",
+   "type": "icon",
+   "icon": "shield",
+   "label": "The perfect tool",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "d",
+   "type": "icon",
+   "icon": "terminal",
+   "label": "Program D",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 144
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You write a program D. First it asks the tool about D itself: will D stop?",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "D asks: will D stop?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Suppose the tool says: D stops. Then D goes into an endless loop. The tool was wrong.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Says: stops"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "D loops"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "“Stops”, so D loops"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Suppose the tool says: D loops. Then D stops at once. The tool was wrong again.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "label": "Says: loops"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "label": "D stops"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "“Loops”, so D stops"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "There is no third answer. Whatever it says about D is wrong, so it is not perfect.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "label": "Not perfect"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Program D"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both answers are wrong"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "We used nothing about how the tool works. So this holds for every tool, also for those that nobody has built yet.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "label": "Cannot exist"
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No such tool can exist"
+     }
+    }
+   ]
+  }
+ ]
+}

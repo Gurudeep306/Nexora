@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "title": "Tea and toast",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Five steps for breakfast. Which must wait for which?",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "boil",
+   "icon": "coffee",
+   "label": "Boil water: 4 min",
+   "cx": 220,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 80,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "toast",
+   "icon": "bell",
+   "label": "Toast bread: 3 min",
+   "cx": 420,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 255,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "pour",
+   "icon": "coffee",
+   "label": "Pour tea: 1 min",
+   "cx": 220,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 80,
+    "cy": 180,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "butter",
+   "icon": "kitchen",
+   "label": "Butter toast: 1 min",
+   "cx": 420,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 255,
+    "cy": 180,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "eat",
+   "icon": "food",
+   "label": "Eat",
+   "cx": 320,
+   "cy": 285,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 300,
+    "r": 24
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "boil-pour",
+   "hidden": true,
+   "from": "boil",
+   "to": "pour"
+  },
+  {
+   "type": "arrow",
+   "id": "toast-butter",
+   "hidden": true,
+   "from": "toast",
+   "to": "butter"
+  },
+  {
+   "type": "arrow",
+   "id": "pour-eat",
+   "hidden": true,
+   "from": "pour",
+   "to": "eat"
+  },
+  {
+   "type": "arrow",
+   "id": "butter-eat",
+   "hidden": true,
+   "from": "butter",
+   "to": "eat"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 345,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 378,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 430
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One after another, in the order they are written, it takes 4 + 1 + 3 + 1 = 9 minutes. Correct, but you stand in front of the kettle doing nothing.",
+   "patches": [
+    {
+     "id": "boil",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "4 + 1 + 3 + 1 = 9 minutes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everything in a row"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So ask of every two steps: must one be finished before the other? Tea needs boiled water. Draw an arrow.",
+   "patches": [
+    {
+     "id": "boil",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A real must"
+     }
+    },
+    {
+     "id": "boil-pour",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Buttering needs toasted bread. Eating needs both tea and toast. Four arrows, and that is all.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "The precedence graph"
+     }
+    },
+    {
+     "id": "toast-butter",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "pour-eat",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "butter-eat",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  },
+  {
+   "caption": "There is no path between boiling and toasting. So they may run at the same time: switch on the kettle and the toaster together.",
+   "patches": [
+    {
+     "id": "boil",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "toast",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No path: at the same time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After 3 minutes the toast is ready and gets its butter. After 4 minutes the water boils and the tea is poured.",
+   "patches": [
+    {
+     "id": "boil",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "toast",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "pour",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "butter",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Each starts when its arrow allows"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Breakfast is ready after 5 minutes instead of 9. The arrows say what must wait. Everything else is free to overlap.",
+   "patches": [
+    {
+     "id": "pour",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "butter",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "eat",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "4 + 1 = 5 minutes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "5 minutes instead of 9"
+     }
+    }
+   ]
+  }
+ ]
+}

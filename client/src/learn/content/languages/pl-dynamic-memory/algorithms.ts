@@ -137,7 +137,7 @@ export const dangle: Algorithm = {
       S.push('main').object('b', 'a block', [v]).ref('p', 'b').ref('q', 'b').role('q', 'active')
       t.step('two', 'q = p copies the address. Two pointers, one block.')
       S.clear().object('b', 'free', [v]).set('p', 'old address')
-      t.step('free', `${cpp ? 'delete p' : 'free(p)'} gives it back. The number may still be there, but the block is no longer yours.`)
+      t.step('free', `${cpp ? 'delete p' : 'free(p)'} gives it back. The number may still be there, or already be something else. The block is no longer yours.`)
       S.object('b', "r's block", ['?']).ref('r', 'b').role('r', 'active')
       t.step('reuse', `The next ${cpp ? 'new' : 'malloc'} often gets the same place again. Now it belongs to r.`)
       S.clear().put('b', 0, 99)

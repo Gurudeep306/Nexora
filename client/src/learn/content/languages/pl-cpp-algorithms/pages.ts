@@ -25,6 +25,18 @@ const sort: Page = {
         ['Pivot', 'The value that decides who goes to the left and who to the right.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-alg-story-piles', caption: 'Split at a paper from the middle, then at the first one. The number of piles changes, the result does not.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find the paper that goes first?', 'Look at all of them. Then again for the second, and for the third. That is the whole pile, once per paper.'],
+        ['What does one walk through the pile teach me?', 'Only the smallest one. That is little for so many looks.'],
+        ['Could one walk settle more?', 'Yes: compare each paper with 50. Afterwards I know for every single one in which half it belongs.'],
+        ['What is left to do?', 'Order the low half, and order the high half. They never have to be compared with each other again.'],
+        ['How do I order a half?', 'The same way: pick a mark, split, and go on. A pile with one paper is in order by itself.'],
+        ['What is this called?', '**Quicksort**, and the mark I split at is the **pivot**. `std::sort` begins like this too.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-sort', caption: 'Try a vector that is sorted already: a bad pivot costs more. The library picks better ones.' },
     { t: 'syntax', id: 'sort', title: 'All of it, or a part' },
     {
@@ -59,6 +71,30 @@ const sort: Page = {
         { do: 'The range starts at the 9. Its end is the place of the 2.' },
         { do: 'So 9, 5 and 8 are put in order: 5, 8, 9.', now: { v: '5 8 9 2 1' } },
         { do: '2 and 1 lie outside the range and stay. Print all.', out: '5 8 9 2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'The marks are 6, 2, 9, 4 and 7, and you split at 6. What are the two sides, and what comes next?',
+          work: ['2 and 4 are smaller: left.', '9 and 7 are larger: right.', 'Left is 2, 4: done. Right becomes 7, 9.', 'Together: 2, 4, 6, 7, 9.'],
+          answer: '2, 4 and 9, 7. Both are sorted alone, and the 6 already stands in its final place.',
+        },
+        {
+          title: 'An unlucky split',
+          ask: '1, 2, 3, 4, 5 is split at the first item each time. How many are on the two sides?',
+          work: ['Split at 1: nothing is smaller, four are larger.', 'Split at 2: nothing, and three.', 'A good split would be near the middle: two and two.'],
+          answer: '0 and 4, then 0 and 3. Each split settles only one item, so it is as slow as looking for the smallest.',
+        },
+        {
+          title: 'Two items',
+          ask: 'The animation sorts just 30 and 10. How much work is left after one split?',
+          algo: 'pl-cpp-alg-sort',
+          input: { a: '30 10' },
+          answer: 'None. Each side has one item at most, and one item is always in order.',
+        },
       ],
     },
     {
@@ -145,6 +181,18 @@ const order: Page = {
         ['Stable', 'Equal items keep the order they had before.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-alg-story-race', caption: 'The same people, two questions, two winners.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who is the best of these runners?', 'I can’t say before I know what counts: the time, the age or the name.'],
+        ['How do I put them in order by time?', 'I hold two against each other: is this one faster? If yes, this one stands before the other.'],
+        ['Is that one question enough for the whole list?', 'Yes. Whoever sorts can hold any two against each other. All moving about is their job.'],
+        ['What if two have the same time?', 'Then neither is faster. The answer is no, whichever way I ask.'],
+        ['And if the start number shall decide then?', 'I ask for the time first. Only if the times are equal do I ask about the number.'],
+        ['What do I hand to sort?', 'A small function with two items and a yes or no: the **comparison**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-order', caption: 'You never move anything. You only answer yes or no.' },
     { t: 'syntax', id: 'lambda', title: 'The question, written down' },
     {
@@ -181,6 +229,30 @@ const order: Page = {
         { do: 'Ravi against Meera: 80 is not more than 80. Meera against Ravi: no, too. They are equal.' },
         { do: 'stable_sort leaves equals as they were, so Ravi stays before Meera.' },
         { do: 'Print the names.', out: 'Asha Ravi Meera' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Cheapest, then best',
+          ask: 'Three hotels: 900 with 4 stars, 700 with 3, 700 with 5. Cheapest first, and more stars first when equal.',
+          work: ['700 comes before 900, whatever the stars are.', 'The two 700s are equal, so the stars decide.', 'More stars first: 5 before 3.'],
+          answer: '700 with 5, 700 with 3, 900 with 4.',
+        },
+        {
+          title: 'A wrong question',
+          ask: 'Someone writes `a.time <= b.time`. Two runners have 12 seconds each. What does sort hear?',
+          work: ['Is the first before the second? 12 <= 12: yes.', 'Is the second before the first? Yes again.', 'With `<` both answers are no, which means: equal.'],
+          answer: 'That each of them comes before the other. No order can do that, so anything may happen.',
+        },
+        {
+          title: 'All of one length',
+          ask: 'The words are `fig tea jam`, sorted by length. What moves?',
+          algo: 'pl-cpp-alg-order',
+          input: { s: 'fig tea jam' },
+          answer: 'Nothing. For this question they are all equal, and stable_sort keeps equal ones as they came.',
+        },
       ],
     },
     {
@@ -267,6 +339,18 @@ const search: Page = {
         ['Upper bound', 'The first place whose item is larger than x.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-alg-story-guess', caption: 'Even the worst number is found in four questions.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does "higher" tell me when I say 50?', 'That 1 to 50 are all wrong. Fifty numbers are out with one question.'],
+        ['And if I had said 1?', '"Higher" would rule out one number. The question in the middle is the one that always takes half.'],
+        ['How often can I halve 100?', '100, 50, 25, 13, 7, 4, 2, 1: seven times. For a million it is twenty times.'],
+        ['Can I do that with any list?', 'Only if it is in order. Otherwise "larger than the middle one" says nothing about the rest.'],
+        ['What if the number isn’t in the list?', 'The halving still ends at one place. That is where it would have to stand.'],
+        ['What is this called?', '**Binary search**. The place it ends at is the **lower bound**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-bound', caption: 'Look for 35, which is not there. The answer is where it would go.' },
     { t: 'syntax', id: 'bounds', title: 'Three questions' },
     {
@@ -301,6 +385,30 @@ const search: Page = {
         { do: 'lower_bound looks for the first item that is not smaller than 2. That is place 1.' },
         { do: 'upper_bound looks for the first item that is larger than 2. That is the 5, at place 4.' },
         { do: 'From place 1 up to place 4 there are 4 − 1 = 3 items.', out: '1 and 4, so 3 of them' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which tax band?',
+          ask: 'The bands start at 0, 300, 700 and 1200. In which band is 850? Use one search.',
+          work: ['`upper_bound` for 850 gives the first start that is larger: 1200.', 'The band is the one just before it.', 'One step back: 700.'],
+          answer: 'In the third, which starts at 700.',
+        },
+        {
+          title: 'How many passed?',
+          ask: 'The marks are sorted: 21, 35, 40, 40, 66, 90. The pass mark is 40. How many passed, without counting them one by one?',
+          work: ['`lower_bound` for 40 gives place 2, the first 40.', 'Everything from there to the end is 40 or more.', '6 − 2 = 4.'],
+          answer: 'Four: 6 items minus place 2.',
+        },
+        {
+          title: 'Larger than everything',
+          ask: 'The animation looks for 60 in 10 to 50. Where does it end?',
+          algo: 'pl-cpp-alg-bound',
+          input: { x: '60' },
+          answer: 'Behind the last item, at `end()`. That is why you must check before you read.',
+        },
       ],
     },
     {
@@ -388,6 +496,18 @@ const remove: Page = {
         ['Idiom', 'A few words of code that everybody writes the same way.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-alg-story-chairs', caption: 'Everyone who stays moves at most once.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Three people leave. What do I want in the end?', 'The others side by side at the front, still in the same order.'],
+        ['What if I close each gap as soon as it is there?', 'Then the ones at the back move up three times, once for each who left.'],
+        ['Can everybody move just once?', 'Yes, if I know how many seats before them are free. So I walk along and remember the next free seat.'],
+        ['What does each person do, then?', 'Those who stay go to that seat, and the free seat is now one further. Those who leave are just passed over.'],
+        ['Are there fewer chairs now?', 'No. People have moved, but nobody has carried a chair away. That is a second job, done once at the end.'],
+        ['What are the two jobs called?', '**`remove`** moves the items to keep. **`erase`** cuts off the end.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-remove', caption: 'One walk, and each item moves at most once.' },
     { t: 'syntax', id: 'erase', title: 'The old way and the short way' },
     {
@@ -423,6 +543,30 @@ const remove: Page = {
         { do: '8 moves to the second place, 2 to the third.' },
         { do: 'remove hands back the place behind the 2. It is kept in `first`.' },
         { do: 'The size is still 5. The loop prints only up to `first`.', out: '5, and 5 8 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Take the 3s out of 3, 8, 3, 5. What stands in the vector after remove, and what does it hand back?',
+          work: ['The next free place is 0. The 3 is passed over.', '8 goes to place 0. The next free one is 1.', '3 is passed over. 5 goes to place 1.', 'The next free place is 2: that is the answer.'],
+          answer: '8 and 5 stand at the front, and it hands back place 2. Behind that are leftovers.',
+        },
+        {
+          title: 'Each once',
+          ask: 'A guest list is sorted: Asha, Asha, Om, Ravi, Ravi. How do you get each name once?',
+          work: ['`unique` keeps the first of each group and moves it up: Asha, Om, Ravi.', 'It hands back the place behind Ravi.', '`erase` cuts from there to the end.'],
+          answer: '`unique`, then `erase`. It works because equal names stand side by side.',
+        },
+        {
+          title: 'Nothing to take out',
+          ask: 'All numbers are even, so all may stay. How much is moved, and how much is cut?',
+          algo: 'pl-cpp-alg-remove',
+          input: { a: '4 8 6' },
+          answer: 'Nothing. The new end is the old end, so erase gets an empty range and does no harm.',
+        },
       ],
     },
     {
@@ -508,6 +652,18 @@ const whole: Page = {
         ['Start value', 'What the sum begins with, before the first item is added.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-alg-story-till', caption: 'One roll of paper, three questions, each with one thing to remember.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do all three questions have in common?', 'Go through the sales one by one, and remember one thing on the way.'],
+        ['What do I remember for the sum?', 'The sum so far. It has to begin with something: 0, or the money that was in the till already.'],
+        ['And for the largest sale?', 'Which one is the largest so far. If I keep its place, I can also say when it was.'],
+        ['And for "how many"?', 'A count, and a question to each sale: were you paid by card?'],
+        ['Would a reader see that in three loops?', 'Only after reading them. The walk looks the same in all three, and hides the one thing that differs.'],
+        ['What if each walk had a name?', 'Then the name says it all: **`accumulate`**, **`max_element`**, **`count_if`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-alg-whole', caption: 'The start value can be anything, and it decides the type of the sum.' },
     { t: 'syntax', id: 'whole', title: 'The name says what it does' },
     {
@@ -543,6 +699,30 @@ const whole: Page = {
         { do: 'max_element remembers the place of the best so far: 72, then 90.' },
         { do: 'accumulate starts at 0: 72, 107, 197, 255.' },
         { do: 'Put together, that is one line.', out: '3 passed, best 90, sum 255' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'With money in the till',
+          ask: 'The till starts with 500. The sales are 120 and 80. What does `accumulate` need to answer 700?',
+          work: ['The start value is what the sum begins with: 500.', '500 + 120 = 620.', '620 + 80 = 700.'],
+          answer: 'The start value 500, as its third argument.',
+        },
+        {
+          title: 'Is anything sold out?',
+          ask: 'The stock is 4, 0, 7 and 0. Which name fits "is anything at 0", and how far does it walk?',
+          work: ['The answer is a yes or a no, not a number.', '4 is not 0. The next one is.', 'One yes is enough, so the rest is not looked at.'],
+          answer: '`any_of`. It stops at the second item.',
+        },
+        {
+          title: 'Start at nothing',
+          ask: 'The start value is 0 now, and there is one item, 7. What is the sum?',
+          algo: 'pl-cpp-alg-whole',
+          input: { a: '7', x: '0' },
+          answer: '7. An empty range would give the start value itself, so 0 is right for a sum.',
+        },
       ],
     },
     {

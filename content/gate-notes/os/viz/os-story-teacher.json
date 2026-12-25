@@ -1,0 +1,491 @@
+{
+ "version": 1,
+ "title": "Two minutes each, then the next",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A teacher and a line of three students. Asha needs 5 minutes, Ravi 1, Meena 3. The teacher knows none of this.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "t",
+   "icon": "book",
+   "label": "Teacher",
+   "cx": 85,
+   "cy": 90,
+   "r": 28,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "clk",
+   "icon": "timer",
+   "label": "2 minutes",
+   "cx": 85,
+   "cy": 200,
+   "r": 22,
+   "narrow": {
+    "cx": 290,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 230,
+   "cy": 90,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 60,
+   "cy": 160,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "r-w",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 360,
+   "cy": 90,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "r-n",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 170,
+   "cy": 160,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "m-w",
+   "icon": "user",
+   "label": "Meena",
+   "cx": 490,
+   "cy": 90,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "m-n",
+   "icon": "user",
+   "label": "Meena",
+   "cx": 280,
+   "cy": 160,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "h",
+   "text": "With the teacher: Asha",
+   "size": 14,
+   "x": 360,
+   "y": 165,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 235
+   }
+  },
+  {
+   "type": "text",
+   "id": "left",
+   "text": "",
+   "size": 15,
+   "x": 360,
+   "y": 205,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 285
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha is first in line. She gets two minutes, and a timer runs.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "clk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "Asha still needs 3"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One short turn"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The timer rings. Asha is not finished, so she goes to the back of the line. Now it is Ravi's turn.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 490,
+      "cy": 90
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 280,
+      "cy": 160
+     }
+    },
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 90
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 60,
+      "cy": 160
+     }
+    },
+    {
+     "id": "m-w",
+     "set": {
+      "cx": 360,
+      "cy": 90
+     }
+    },
+    {
+     "id": "m-n",
+     "set": {
+      "cx": 170,
+      "cy": 160
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "text": "With the teacher: Ravi"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "Ravi needs only 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not finished? Back of the line"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi's question takes one minute. He is done and leaves after three minutes in all. The teacher does not wait for the timer.",
+   "patches": [
+    {
+     "id": "r-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "m-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 90
+     }
+    },
+    {
+     "id": "m-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 60,
+      "cy": 160
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "cx": 360,
+      "cy": 90
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "cx": 170,
+      "cy": 160
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "text": "With the teacher: Meena"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "Meena needs 3, gets 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Short questions leave early"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The timer rings for Meena. She has one minute left and goes behind Asha.",
+   "patches": [
+    {
+     "id": "m-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 360,
+      "cy": 90
+     }
+    },
+    {
+     "id": "m-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 170,
+      "cy": 160
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 90
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 60,
+      "cy": 160
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "text": "With the teacher: Asha"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "Asha needs 3, gets 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everybody's turn comes again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It goes on like this until all are done: Asha, then Meena, then Asha's last minute.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 360,
+      "cy": 90
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 170,
+      "cy": 160
+     }
+    },
+    {
+     "id": "m-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 90
+     }
+    },
+    {
+     "id": "m-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 60,
+      "cy": 160
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "text": "With the teacher: Meena"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "Meena 1, then Asha 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Round and round"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Nobody waited more than three minutes for a first answer, and nobody could hold the room. The teacher never had to know who needs how long.",
+   "patches": [
+    {
+     "id": "m-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "m-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 90
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 60,
+      "cy": 160
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "text": "With the teacher: Asha"
+     }
+    },
+    {
+     "id": "left",
+     "set": {
+      "text": "First answers after 0, 2 and 3 minutes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Fair, without knowing the lengths"
+     }
+    }
+   ]
+  }
+ ]
+}

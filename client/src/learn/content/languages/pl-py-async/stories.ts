@@ -136,8 +136,8 @@ const workshop = story({
   inputs: [{ name: 'w', label: 'The work', type: 'string', default: 'sawing', hint: 'sawing, or drying (glue)' }],
   random: () => ({ w: ['sawing', 'drying'][rint(0, 1)] }),
   plain: [
-    ['start', 'two workers, one saw'],
-    ['saw', 'one saws, the other has to wait'],
+    ['start', 'two workers, one key'],
+    ['key', 'one has the key, the other has to wait'],
     ['dry', 'the glue dries, for both at once'],
     ['done', 'did the second worker help?'],
     ['two', 'what would help: a second workshop'],
@@ -146,26 +146,26 @@ const workshop = story({
     const w = oneOf(v.w, ['sawing', 'drying'] as const)
     const cols = w === 'sawing' ? 4 : 2
     const G = t.grid('day', [0, 1].map(() => Array.from({ length: cols }, () => '')), { label: 'hour by hour', rowLabels: ['Asha', 'Om'], colLabels: Array.from({ length: cols }, (_, i) => String(i + 1)) })
-    t.step('start', w === 'sawing' ? 'Each has two hours of sawing to do. There is one saw in the workshop.' : 'Each has glued a chair. The glue needs two hours, and no worker and no saw.')
+    t.step('start', w === 'sawing' ? 'Each has two hours of sawing to do. The saw runs only with its key, and there is one key.' : 'Each has glued a chair. The glue needs two hours, and no worker and no key.')
     if (w === 'sawing') {
       for (let h = 0; h < 4; h++) {
         const a = h % 2
         G.clear()
-        G.set(a, h, 'saw')
+        G.set(a, h, 'key')
         G.set(1 - a, h, '–')
         G.role(a, h, 'active').role(1 - a, h, 'dim')
-        t.step('saw', `Hour ${h + 1}: ${a ? 'Om' : 'Asha'} has the saw. ${a ? 'Asha' : 'Om'} stands beside it.`)
+        t.step('key', `Hour ${h + 1}: ${a ? 'Om' : 'Asha'} has the key and saws. ${a ? 'Asha' : 'Om'} stands beside it.`)
       }
       G.clear()
-      t.step('done', 'Four hours, the same as for one worker alone. The saw was busy all the time, so a second pair of hands had nothing to do.')
-      t.step('two', 'A second workshop with a saw of its own would have done it in two hours.')
+      t.step('done', 'Four hours, the same as for one worker alone. The key was in use all the time, so a second pair of hands had nothing to do.')
+      t.step('two', 'A second workshop with a key of its own would have done it in two hours.')
     } else {
       for (let h = 0; h < 2; h++) {
         G.set(0, h, 'dry')
         G.set(1, h, 'dry')
-        t.step('dry', `Hour ${h + 1}: both chairs dry, side by side. The saw is free.`)
+        t.step('dry', `Hour ${h + 1}: both chairs dry, side by side. The key hangs on the wall.`)
       }
-      t.step('done', 'Two hours for both, not four. Where people only wait, one saw is no problem at all.')
+      t.step('done', 'Two hours for both, not four. Where people only wait, one key is no problem at all.')
     }
   },
 })

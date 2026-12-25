@@ -14,12 +14,47 @@ sources:
   - "Nexora's own text, examples and figures. Every type and every generated line is worked out twice: by the figure engine and by _checks/cd/_lib07.py."
   - "PYQs: src/gate/questions.json (cd/sdt); every key derived again in _checks/cd/ch07_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapters 5 and 6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A program can follow every grammar rule and still be wrong: a name nobody declared, a bool added to an int. The
-grammar cannot see it. Attributes can, and they also choose the right machine operation. That is the last use of
-syntax-directed translation in GATE.
+“The number three is sad.” The grammar of this sentence is perfect. It just means nothing. A program can do the same: `total = name + 1`, where `name` is a text, or `count = 5`, where nobody ever declared `count`.
+
+The parser is content with both. If nobody else looks, the error waits inside the program until a customer finds it.
+
+:::why{#why-types}
+- **The problem:** a program may have the right form and still make no sense. To the machine all values are only bits, so it would add a name to a number without a word.
+- **The obvious way:** run the program and see whether something strange comes out.
+- **Where it hurts:** the bad line may run once a year. In 1996 the rocket Ariane 5 was lost after a number too large for its type was converted.
+- **The idea:** let every expression carry its **type** up the tree, as it carried its value. Wherever two types do not fit, say so before the program ever runs.
+:::
+
+:::viz{#story-types-viz spec="cd-story-types" mode="animate"}
+:::
+
+:::terms{#terms-types}
+- **Type:** what kind of thing a value is: a whole number, a real number, a truth value, a text.
+- **Declare:** introduce a name with its type, as in `int n;`.
+- **Conversion:** turning a value into another type, such as 3 into 3.0. Also called coercion when the compiler does it by itself.
+- **Semantic error:** the form is right, the meaning is not.
+- **Overloaded operator:** one sign with several meanings, such as `+` for whole and for real numbers.
+:::
+
+## Check one expression by hand
+
+The table says: n is an int, x is a real, done is a bool. Check `x + n * 2`, then `n + done`.
+
+1. **The leaves ask.** n: int, from the table. 2: int, a constant knows itself. x: real, from the table.
+2. **`n * 2`:** int and int fit. The result is int.
+3. **`x + …`:** real and int. They are not the same, but an int can become a real without loss of meaning. So the checker adds a conversion, and the result is real.
+4. **Now `n + done`:** int and bool. No rule fits, and no conversion is allowed here. The checker reports an error, with the line and both types.
+
+It is the same walk from the leaves to the root as with values. Only the notes now say “int” or “real” in place of 6 or 7. And notice that nothing was calculated. **The checker knows what kind of result will come, not which.**
+
+:::world{#world-types}
+- **Java, C# and Rust:** refuse such a program before it runs. Python checks at the moment the line runs.
+- **TypeScript:** exists to add this check to JavaScript. The types are removed again before the program runs.
+- **Physics homework:** adding metres to seconds is the same mistake, and checking the units finds it.
+:::
 
 ## The type is an attribute
 
@@ -30,6 +65,10 @@ table, a constant knows it, and an operator checks its operands and gives its ow
 :::
 
 ## What a grammar cannot check
+
+**Picture it:** a proofreader who reads one sentence at a time and forgets the one before. The spelling is checked well.
+
+But that the hero was called Ravi on page 1 and Rohit on page 90, this reader cannot notice. For that you need a list of names.
 
 **Spot it:** “which of these cannot be captured by a context-free grammar”, or “in which phase is … checked”.
 
@@ -134,6 +173,8 @@ The last two are wrong, and only the semantic rules can say so.
 :::
 
 ## What does this type checker accept?
+
+**Picture it:** an airport gate that beeps for belts and not for plastic knives. It stops harmless people and lets a danger through. These are two different faults. You find both by sending one simple test person each time.
 
 **Spot it:** a scheme with “check that …” and “set E.type = …”, and options about the programs it handles.
 
@@ -251,6 +292,8 @@ It depends on what “equal” means in the checker. Equal names always give equ
 :::
 
 ## Choose the operator by the type
+
+**Picture it:** a socket and a plug from another country. You do not rebuild the house, you put an adapter in between. A conversion is such an adapter. The compiler places it exactly where an int meets a real.
 
 **Spot it:** int and real mixed, operators such as `+i` and `+r`, or “insert the conversion”.
 

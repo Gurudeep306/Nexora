@@ -445,7 +445,7 @@ const pipe: Page = {
           md: `\`\`\`python
 with open("server.log", encoding="utf-8") as f:
     rows = (line.split() for line in f)
-    sizes = (int(row[-1]) for row in rows if row[-1].isdigit())
+    sizes = (int(row[-1]) for row in rows if row and row[-1].isdigit())
     print(sum(sizes))
 \`\`\`
 

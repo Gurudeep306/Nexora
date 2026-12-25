@@ -18,19 +18,44 @@ sources:
 updated: "2026-10-18"
 ---
 
-Lesson 1 drew loops by eye and gave a rule of thumb: "forced 1s first, then the biggest loops". That
-works on easy maps and fails silently on hard ones. This lesson gives the rule its exact form. Every
-loop you could ever want is a **prime implicant**; some of them are **essential** and must appear in
-every minimal answer; the rest are chosen by cost, and sometimes several choices tie. With
-**don't-cares** the same machinery runs on a function that is only partly specified. GATE asks about
-these words directly: how many prime implicants, how many essential ones, which term is an implicant.
+A shop has six open counters and five places where a camera could hang. Each camera sees two or three
+counters. Every counter must be watched, and every camera costs money. Which ones do you buy?
+
+You would not try all 32 choices. You would look for a counter that **only one camera can see**,
+because that camera is decided already. Choosing loops on a K-map is the same puzzle.
+
+:::why{#why-primes title="Why loops need names" depth="quick"}
+- **The problem:** Lesson 1 said "draw the biggest loops". On a busy map there are many big loops, and you must pick the cheapest set that covers every 1.
+- **The obvious way:** Draw loops that look good until every 1 is inside one.
+- **Where it hurts:** A poor early choice leaves a loop you never needed, and nothing tells you. Exam questions ask for exact counts, so "looks minimal" is not an answer.
+- **The idea:** First list the loops that cannot grow. Then take the ones that are **forced**, because some 1 has no other loop. Only what is left over needs a choice.
+:::
+
+:::viz{#world-cameras spec="world-cameras-over-counters" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-primes depth="quick"}
+- **Implicant:** any legal loop that holds no 0. It is a camera that fits.
+- **Prime implicant:** a loop that cannot be made bigger without catching a 0.
+- **Essential prime implicant:** a prime implicant that is the only one over some 1. It must be in the answer.
+- **Cover:** a set of loops that together contain every 1.
+- **Don't-care (×):** an input that never arrives, or whose output nobody uses. It is the closed counter.
+:::
+
+By the end of this lesson you can:
+
+- list every prime implicant of a map, and say which ones are essential;
+- prove that your answer is minimal, and spot when there are several equally good ones;
+- use don't-cares to make loops bigger without ever being forced to cover them.
 
 ## Where this fits
 
-[Lesson 1](lesson:kmaps) built the map and the grouping rules. Here we name the objects those rules
-handle and prove the two facts that make minimisation a finite search: minimal SOPs need only prime
-implicants, and essential prime implicants are always in. Lesson 3 does the same search with a table
-(Quine–McCluskey) instead of a picture, and Lesson 4 turns the result into gates.
+[Lesson 1](lesson:kmaps) built the map and the grouping rules. Here we name the objects those
+rules handle and prove the two facts that make minimisation a finite search: minimal SOPs need
+only prime implicants, and essential prime implicants are always in.
+
+Lesson 3 does the same search with a table (Quine–McCluskey) instead of a picture, and Lesson 4
+turns the result into gates.
 
 :::table{#radar title="GATE radar: prime implicants and don't-cares" depth="quick"}
 | What | Detail |
@@ -51,21 +76,32 @@ Think of the 1-cells of a map as a floor you must cover with rectangular rugs. A
 floor (on 1s, never on 0s), and rugs come only in the legal K-map shapes. Big rugs are cheap (few
 literals), small rugs are expensive. Overlapping is allowed.
 
-Three observations solve the puzzle. First, never buy a rug that could be enlarged: a bigger rug in
-the same place covers at least as much for less. Those maximal rugs are the **prime implicants**.
-Second, if some spot of floor fits under only one maximal rug, that rug must be bought: it is
-**essential**. Third, after buying the essential rugs, cover what is left as cheaply as you can; if
-two choices cost the same, there are two equally good answers. Don't-cares are spots of floor you may
-cover or leave bare, whichever is convenient.
+Three observations solve the puzzle. First, never buy a rug that could be enlarged: a bigger rug
+in the same place covers at least as much for less. Those maximal rugs are the **prime
+implicants**. Second, if some spot of floor fits under only one maximal rug, that rug must be
+bought: it is **essential**.
+
+Third, after buying the essential rugs, cover what is left as cheaply as you can; if two choices
+cost the same, there are two equally good answers. Don't-cares are spots of floor you may cover
+or leave bare, whichever is convenient.
+:::
+
+:::world{#world-primes depth="quick"}
+- **Decimal digits:** a digit uses only 10 of the 16 patterns that 4 bits allow. The other six are don't-cares, and they make the display circuit clearly smaller.
+- **Airline crews:** every flight needs a crew, and each possible duty covers some flights. Picking the cheapest set of duties is this same covering puzzle, solved by computer.
+- **Test suites:** if only one test checks some feature, that test is essential. The others may be dropped if the rest still cover everything.
+- **Be careful with don't-cares:** the built circuit still gives **some** output there. If a fault or a power-up brings such an input, that output is what you get.
 :::
 
 ## Implicants
 
 :::intuition{#implicant-intuition title="A rug that fits on the floor" depth="standard"}
-A product term is a rectangle of cells. It is useful in an SOP of $f$ only if it lies entirely on the
-floor, the 1-cells: if any of its cells is a 0, the term would switch $f$ on where it must be off. Such a
-"rug that fits" is an implicant. Single cells (minterms) always fit; bigger rugs fit only where the floor is
-wide enough.
+A product term is a rectangle of cells. It is useful in an SOP of $f$ only if it lies entirely on
+the floor, the 1-cells: if any of its cells is a 0, the term would switch $f$ on where it must be
+off.
+
+Such a "rug that fits" is an implicant. Single cells (minterms) always fit; bigger rugs fit only
+where the floor is wide enough.
 :::
 
 :::definition{#implicant-def term="Implicant" depth="quick"}
@@ -102,12 +138,15 @@ A minterm is the smallest implicant; a prime implicant is a maximal one (it cann
 
 :::derivation{#count-implicants of="the number of implicants" depth="standard"}
 Each implicant is a legal group inside the 1-cells, so count groups by size. For
-$f = \Sigma(0, 1, 5, 8, 12, 13)$: six 1-cells (6 one-cell implicants), and the pairs $\{0, 1\}, \{0, 8\},
-\{1, 5\}, \{5, 13\}, \{8, 12\}, \{12, 13\}$ (6 two-cell implicants); no group of 4 fits. Total
-$6 + 6 = 12$ implicants. In general a function with $k$ 1-cells has at least $k$ implicants (its minterms),
-with equality exactly when no two 1-cells are adjacent; every adjacent pair adds a 2-cell implicant, every
-quad a 4-cell one, and so on. **Sanity check:** a function with a single 1-cell has exactly one implicant,
-its minterm.
+$f = \Sigma(0, 1, 5, 8, 12, 13)$: six 1-cells (6 one-cell implicants), and the pairs
+$\{0, 1\}, \{0, 8\}, \{1, 5\}, \{5, 13\}, \{8, 12\}, \{12, 13\}$ (6 two-cell implicants); no
+group of 4 fits. Total $6 + 6 = 12$ implicants.
+
+In general a function with $k$ 1-cells has at least $k$ implicants (its minterms), with equality
+exactly when no two 1-cells are adjacent; every adjacent pair adds a 2-cell implicant, every quad
+a 4-cell one, and so on.
+
+**Sanity check:** a function with a single 1-cell has exactly one implicant, its minterm.
 :::
 
 ### Worked examples: implicants
@@ -637,27 +676,34 @@ is never minimal: every minimal SOP uses prime implicants only.
 First draw the loops you would draw without any X. Then, for each loop, ask: "would including a
 neighbouring X let this loop double?" Include it only if the answer is yes.
 
-**Why it works:** an X helps only by enlarging a loop (fewer literals) or by merging two loops into one
-(fewer terms). **When it fails:** occasionally an X lets two separate loops become one big loop that
-you would not have drawn at all; if your result has many terms, look for such a merge before
-finishing. Example: for $f(A, B, C, D) = \Sigma m(0, 5) + d(1, 4)$ the two 1s are not even adjacent, so a
-loop-by-loop habit gives two separate minterms, yet with both Xs the cells 0, 1, 4, 5 form the single quad
-$A'C'$.
+**Why it works:** an X helps only by enlarging a loop (fewer literals) or by merging two loops
+into one (fewer terms).
+
+**When it fails:** occasionally an X lets two separate loops become one big loop that you would
+not have drawn at all; if your result has many terms, look for such a merge before finishing.
+
+Example: for $f(A, B, C, D) = \Sigma m(0, 5) + d(1, 4)$ the two 1s are not even adjacent, so a
+loop-by-loop habit gives two separate minterms, yet with both Xs the cells 0, 1, 4, 5 form the
+single quad $A'C'$.
 :::
 
 :::trap{#trap-dc-cover title="Covering an X on purpose" depth="quick"}
-Never spend a term on don't-cares alone: in GATE 2018 the quad $P\overline{S}$ is made only of Xs and is
-useless. The opposite slip is to use the Xs too little: GATE 2014 (Σ 0, 2, 5, 7, 8, 10, 13, 15 with 2, 7, 8,
-13 as don't-cares) offers options that loop each real 1 with a single X into a pair (four 3-literal terms),
-while the Xs can double those pairs into two quads, $Q'S' + QS$ (4 literals).
+Never spend a term on don't-cares alone: in GATE 2018 the quad $P\overline{S}$ is made only of Xs
+and is useless.
+
+The opposite slip is to use the Xs too little: GATE 2014 (Σ 0, 2, 5, 7, 8, 10, 13, 15 with 2, 7,
+8, 13 as don't-cares) offers options that loop each real 1 with a single X into a pair (four
+3-literal terms), while the Xs can double those pairs into two quads, $Q'S' + QS$ (4 literals).
 :::
 
 :::definition{#dc-sop-pos term="SOP and POS use the don't-cares independently" depth="standard"}
-The minimal SOP chooses values for the Xs (those inside its loops become 1, the rest 0); the minimal POS
-makes its own choice (Xs inside its 0-loops become 0). The two minimal forms therefore **agree on every
-specified row but may disagree on don't-care rows**: they can be different functions. That is
-allowed; each is a correct implementation of the specification. Do not "check" a POS by multiplying it
-out and comparing it to the SOP on the X rows.
+The minimal SOP chooses values for the Xs (those inside its loops become 1, the rest 0); the
+minimal POS makes its own choice (Xs inside its 0-loops become 0).
+
+The two minimal forms therefore **agree on every specified row but may disagree on don't-care
+rows**: they can be different functions. That is allowed; each is a correct implementation of the
+specification. Do not "check" a POS by multiplying it out and comparing it to the SOP on the X
+rows.
 :::
 
 :::derivation{#dc-count of="the number of functions a specification allows" depth="quick"}
@@ -853,10 +899,11 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions, th
 :::
 
 :::note{#further-depth title="Further depth: how many prime implicants can a function have?" depth="deep"}
-A search over all 256 functions of three variables finds at most 6 prime implicants (reached by the
-cyclic $\Sigma(1, 2, 3, 4, 5, 6)$), and a search over all 65 536 functions of four variables finds at most
-13 (reached, for example, by $\Sigma(0, 2, 3, 4, 5, 7, 8, 9, 11, 13, 14)$). The maximum keeps growing
-exponentially with $n$, and so does the number of covers to compare, which is why exact minimisation
-is hard for large functions and why design tools switch to heuristics for many inputs. For GATE-sized
-maps, listing prime implicants by hand stays easy.
+A search over all 256 functions of three variables finds at most 6 prime implicants (reached by
+the cyclic $\Sigma(1, 2, 3, 4, 5, 6)$), and a search over all 65 536 functions of four variables
+finds at most 13 (reached, for example, by $\Sigma(0, 2, 3, 4, 5, 7, 8, 9, 11, 13, 14)$).
+
+The maximum keeps growing exponentially with $n$, and so does the number of covers to compare,
+which is why exact minimisation is hard for large functions and why design tools switch to
+heuristics for many inputs. For GATE-sized maps, listing prime implicants by hand stays easy.
 :::

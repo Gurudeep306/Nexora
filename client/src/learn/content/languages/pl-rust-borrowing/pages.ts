@@ -379,9 +379,9 @@ const either: Page = {
       items: [
         {
           title: 'Remove while you walk',
-          ask: '`for x in &v { if *x < 0 { v.pop(); } }` Why is that refused?',
+          ask: 'All numbers below zero should go: `for x in &v { if *x < 0 { v.pop(); } }` Why is that refused?',
           work: ['The loop looks into v the whole time.', '`pop` wants to write into v.', 'Reader and writer at the same moment.'],
-          answer: 'Use `v.retain(|x| *x >= 0)`: one tool that does both, in the right order.',
+          answer: '`v.retain(|x| *x >= 0)` does it. `pop` would have been wrong anyway: it takes out the last one, not x.',
         },
         {
           title: 'Two pens',

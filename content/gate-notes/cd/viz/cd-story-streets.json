@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "title": "Where can a surprise come from?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A delivery van drives past six houses. Between some of them there are crossings where other roads come in.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "v",
+   "icon": "truck",
+   "label": "Van",
+   "cx": 75,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 50
+   }
+  },
+  {
+   "type": "box",
+   "id": "h1",
+   "label": "line 1",
+   "size": 14,
+   "x": 30,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 130,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h2",
+   "label": "line 2",
+   "size": 14,
+   "x": 128,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "y": 130,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h3",
+   "label": "line 3",
+   "size": 14,
+   "x": 226,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "y": 130,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h4",
+   "label": "line 4",
+   "size": 14,
+   "x": 324,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h5",
+   "label": "line 5",
+   "size": 14,
+   "x": 422,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h6",
+   "label": "line 6",
+   "size": 14,
+   "x": 520,
+   "y": 140,
+   "w": 86,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "block 1",
+   "size": 14,
+   "hidden": true,
+   "x": 30,
+   "y": 210,
+   "w": 184,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "y": 268,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "block 2",
+   "size": 14,
+   "hidden": true,
+   "x": 226,
+   "y": 210,
+   "w": 282,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "y": 268,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "b3",
+   "label": "block 3",
+   "size": 14,
+   "hidden": true,
+   "x": 520,
+   "y": 210,
+   "w": 86,
+   "h": 40,
+   "narrow": {
+    "x": 228,
+    "y": 268,
+    "w": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 365
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The van starts at house 1. From there you can only come to house 2. No surprise.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Straight on"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At house 3 another road comes in: line 5 jumps back to here. Whoever stands here may have come from two sides.",
+   "patches": [
+    {
+     "id": "h1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "h5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Someone can arrive: cut before line 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "After house 5 the road divides: back to 3, or on to 6. Here the van may leave.",
+   "patches": [
+    {
+     "id": "h3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "h6",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Someone can leave: cut after line 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Between the cuts nothing can happen. If you are at the first house of a piece, you will pass them all.",
+   "patches": [
+    {
+     "id": "h5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three pieces: three basic blocks"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Inside such a piece the compiler can tidy up safely. All thinking about jumps is left to the crossings.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No surprise inside a block"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -17,11 +17,38 @@ sources:
 updated: "2026-12-22"
 ---
 
-GATE writes a language in set notation and asks: *is it context-free?* You rarely need a grammar or a
-proof. You need to see what one stack has to do. There are six patterns, and each one is decided at
-sight.
+A van has only a door at the back. You load the parcel for the first stop, then the one for the second. At the first stop the wrong parcel stands in front. Had you loaded them the other way round, everything would have been easy. The parcels are the same. Only the **order** decides.
+
+:::why{#why-is-it-context-free}
+- **The problem:** you see a language in set notation and must say whether one stack is enough for it.
+- **The obvious way:** look for a grammar. If you find one, the answer is yes.
+- **Where it hurts:** if you find none, you know nothing. Perhaps there is none, perhaps you did not look long enough.
+- **The idea:** ask what has to be **compared**, and in which order it is needed again. What was stored last must be needed first. That can be seen at the exponents, without any grammar.
+:::
+
+:::viz{#story-van-viz spec="toc-08-story-van" mode="animate"}
+:::
+
+:::terms{#terms-is-it-context-free}
+- **Block:** a run of equal letters, such as $a^m$.
+- **To compare two blocks:** to check a condition on their lengths, such as “equally long”.
+- **Nested:** one pair lies completely inside the other, as in `( [ ] )`.
+- **Crossing:** the pairs overlap, as in `( [ ) ]`.
+- **To balance:** to add for some letters and take away for others, until one number is left.
+- **Linear:** the counts are only added and multiplied by fixed numbers, never by each other.
+:::
+
+:::world{#world-is-it-context-free}
+- **HTML:** `<b><i>text</i></b>` is nested. In `<b><i>text</b></i>` the pairs cross, and that is an error.
+- **Variables in a program:** “every name must be declared before it is used” asks for the same word twice. No grammar can check that, so a compiler keeps a table beside it.
+- **Functions:** “as many arguments as parameters” is the same problem, and it too is checked after the grammar.
+:::
+
+**Where we are:** Chapter 7 built machines with one stack. This chapter shows where they end, first at sight, then with a proof.
 
 ## One stack, one job at a time
+
+**Try it with the pile of plates:** for $a^nb^nc^n$ you lay down a plate for each a and take one away for each b. The pile is now empty, which is right. But the c's are still to come, and nothing says how many.
 
 A context-free language is one that a PDA accepts: states, plus **one stack**. You can only see the top
 of the stack. To compare with something deeper, you must first throw away what lies above it.
@@ -41,6 +68,8 @@ of the stack. To compare with something deeper, you must first throw away what l
 :::
 
 ## One balance of counts
+
+**Picture it:** a bank account. Some letters pay in, others take out. At the end you look at one number: is it zero, below or above?
 
 **Spot it:** one equation or one inequality between the counts: $i + k = j$, $i \ne 2j$, $m < n$.
 
@@ -151,6 +180,8 @@ copies do.
 :::
 
 ## Nested against crossing
+
+**Picture it:** the van again. Join each loading with its unloading by an arc. If no two arcs cross, nobody has to move a parcel out of the way.
 
 **Spot it:** two separate conditions on four blocks, such as $i = \ell$ and $j = k$.
 
@@ -280,6 +311,8 @@ Guess at the start which condition to check. Ignore the other two blocks.
 
 ## Three counts at once
 
+**Picture it:** you check a delivery with a pile of vouchers, one for each chair. For each cushion you hand one in. All fits, but now the pile is gone, and the lamps still have to be checked.
+
 **Spot it:** one letter, usually $n$, ties three blocks together: $a^n b^n c^n$, $a^n b^n c^{2n}$.
 
 To compare a's with b's, the stack must pop the a's. When the c's arrive, the number is gone. Choose any
@@ -379,6 +412,8 @@ Whatever window you pump, at least one block keeps its old length.
 :::
 
 ## Copy, reverse and “not a copy”
+
+**Picture it:** you lay down cards 1, 2, 3 and want to compare them with a second row 1, 2, 3. On top lies the 3, but you need the 1.
 
 **Spot it:** $ww$, $ww^R$, or $x \ne y$ with $\lvert x\rvert = \lvert y\rvert$.
 
@@ -487,6 +522,8 @@ Take $w = 0^p1^p$, so $s = 0^p\,1^{2p}\,0^{2p}\,1^p$. A short window changes at 
 
 ## One letter: look at the lengths
 
+**Picture it:** a person walks and leaves footprints on a long beach. After a while every step is equally long. Somebody whose steps get longer and longer cannot be this walker.
+
 **Spot it:** $a^p$ with $p$ prime, $a^{n^2}$, $a^{2^n}$.
 
 With one letter, a string is only its length. A repeated piece adds the same step again and again. If the
@@ -593,6 +630,8 @@ With $n = 0$ the length is $m$, and $m$ is any number.
 :::
 
 ## A square, a power or a product of counts
+
+**Picture it:** a straight road over a map. If the allowed places lie on a curve, the road touches it and leaves it again.
 
 **Spot it:** counts are multiplied or raised: $j = i^2$, $j = 2^i$, $k = i \cdot j$.
 

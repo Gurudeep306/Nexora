@@ -1,0 +1,439 @@
+{
+ "version": 1,
+ "title": "Two cores: stay or move?",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 450,
+  "below": 560
+ },
+ "intro": "Two cores, each with its own small, fast memory, the cache. Process A has been working on core 0 for a while.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "c0",
+   "label": "",
+   "size": 13,
+   "x": 40,
+   "y": 60,
+   "w": 250,
+   "h": 80,
+   "narrow": {
+    "x": 12,
+    "y": 50,
+    "w": 150
+   }
+  },
+  {
+   "type": "text",
+   "id": "l0",
+   "text": "Core 0",
+   "size": 14,
+   "x": 165,
+   "y": 45,
+   "anchor": "middle",
+   "narrow": {
+    "x": 87,
+    "y": 35
+   }
+  },
+  {
+   "type": "box",
+   "id": "k0",
+   "label": "cache: empty",
+   "size": 14,
+   "x": 40,
+   "y": 150,
+   "w": 250,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "y": 140,
+    "w": 150,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "q0",
+   "text": "waiting line",
+   "size": 13,
+   "x": 165,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 87,
+    "y": 325
+   }
+  },
+  {
+   "type": "box",
+   "id": "c1",
+   "label": "",
+   "size": 13,
+   "x": 350,
+   "y": 60,
+   "w": 250,
+   "h": 80,
+   "narrow": {
+    "x": 177,
+    "y": 50,
+    "w": 150
+   }
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "text": "Core 1",
+   "size": 14,
+   "x": 475,
+   "y": 45,
+   "anchor": "middle",
+   "narrow": {
+    "x": 252,
+    "y": 35
+   }
+  },
+  {
+   "type": "box",
+   "id": "k1",
+   "label": "cache: empty",
+   "size": 14,
+   "x": 350,
+   "y": 150,
+   "w": 250,
+   "h": 40,
+   "narrow": {
+    "x": 177,
+    "y": 140,
+    "w": 150,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "q1",
+   "text": "waiting line",
+   "size": 13,
+   "x": 475,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 252,
+    "y": 325
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "video",
+   "label": "A",
+   "cx": 165,
+   "cy": 92,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "video",
+   "label": "A",
+   "cx": 87,
+   "cy": 80,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "b-w",
+   "icon": "browser",
+   "label": "B",
+   "cx": 95,
+   "cy": 235,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "b-n",
+   "icon": "browser",
+   "label": "B",
+   "cx": 45,
+   "cy": 230,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "c-w",
+   "icon": "music",
+   "label": "C",
+   "cx": 235,
+   "cy": 235,
+   "r": 22,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "c-n",
+   "icon": "music",
+   "label": "C",
+   "cx": 130,
+   "cy": 230,
+   "r": 22,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 415
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "While A runs on core 0, the cache there fills with A's data. A is fast now, because everything it needs is close at hand.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "label": "cache: A's data",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A warm cache"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Suppose A is moved to core 1. The cache there knows nothing about A. Everything must be fetched again from the slow main memory.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 475,
+      "cy": 92
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 252,
+      "cy": 80
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "label": "cache: A's data",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Moving means starting cold"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the first rule is: stay where you are. Back on core 0, A goes on at full speed.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 165,
+      "cy": 92
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 87,
+      "cy": 80
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Rule 1: stay"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But look at core 1: it has nothing to do, while B and C wait at core 0. That is a waste too.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One idle, one overloaded"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So core 1 pulls C over to its own side. C has waited long enough, and little of its data is in the other cache anyway.",
+   "patches": [
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 475,
+      "cy": 92
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 252,
+      "cy": 80
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "label": "cache: C's data",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Rule 2: help an idle core"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both cores work, and only one process had to move. Every scheduler for several cores looks for this balance between staying and sharing.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "Stay if you can, move if you must"
+     }
+    }
+   ]
+  }
+ ]
+}

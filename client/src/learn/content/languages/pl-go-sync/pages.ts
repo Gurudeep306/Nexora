@@ -378,7 +378,7 @@ const mutexPage: Page = {
         { do: 'Three goroutines want the lock. One gets it.', now: { inside: '1', waiting: '2' } },
         { do: 'After 40 ms, it gives the lock back. The next one goes in.', now: { inside: '1', waiting: '1' } },
         { do: 'After 80 ms, the last one.', now: { inside: '1', waiting: '0' } },
-        { do: 'After 120 ms, all are done: one after the other.', now: { inside: '0', waiting: '0' }, out: '120ms' },
+        { do: 'After 120 ms, all are done: one after the other. The program asks: was it at least 120?', now: { inside: '0', waiting: '0' }, out: 'true' },
       ],
     },
     {

@@ -4,6 +4,59 @@
   "lang": "hinglish",
   "parts": [
     {
+      "at": "story-teacher-viz",
+      "step": 1,
+      "spot": [
+        "a-w",
+        "t",
+        "clk"
+      ],
+      "say": "Kisi bhi definition se pehle, ek teacher ko dekho jinke darwaze par teen students khade hain. Asha ko paanch minute chahiye, Ravi ko ek, Meena ko teen, magar yeh pehle se kisi ko pata nahi. Asha line mein sabse aage hai, isliye use do minute milte hain aur timer chalta hai."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 2,
+      "spot": [
+        "a-w",
+        "r-w"
+      ],
+      "say": "Timer bajta hai. Asha ka kaam poora nahi hua, isliye woh line ke peeche chali jati hai. Dhyan do, uska kiya hua kaam khota nahi hai; woh baad mein wahin se aage badhti hai. Ab Ravi ki baari hai."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 3,
+      "spot": [
+        "r-w"
+      ],
+      "say": "Ravi ko sirf ek minute chahiye. Uska kaam ho gaya aur woh chala jata hai. Kya teacher uske do minute poore hone ka wait karti hain? Nahi. Agla student turant andar aa jata hai."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 4,
+      "spot": [
+        "m-w",
+        "a-w"
+      ],
+      "say": "Meena ko apne do minute milte hain, aur timer bajta hai. Uska ek minute ka kaam baaki hai, isliye woh Asha ke peeche line mein lag jati hai."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 5,
+      "spot": [
+        "a-w",
+        "m-w"
+      ],
+      "say": "Aage bhi aise hi chalta hai: Asha, phir apne aakhri minute ke liye Meena, phir apne aakhri minute ke liye Asha. Ab teenon ka kaam poora ho gaya."
+    },
+    {
+      "at": "story-teacher-viz",
+      "step": 6,
+      "spot": [
+        "say"
+      ],
+      "say": "Toh humein kya mila? Pehle jawab ke liye kisi ne teen minute se zyada wait nahi kiya, aur koi bhi room rokkar nahi baith saka. Teacher ko yeh jaanna bhi nahi pada ki kisko kitna time chahiye. Students ki jagah processes aur teacher ki jagah CPU rakh do: yahi round robin hai."
+    },
+    {
       "at": "where-this-fits",
       "say": "Welcome to round robin, woh scheduling policy jo har time-sharing system ke peeche hai. Yeh lesson Lesson 1 par build karta hai: ready queue, dispatcher, timer interrupt se preemption, Gantt charts aur context switch ka kharcha. Agar kuch rusty lage toh pause karke revisit karo. Hum round robin ko Lesson 2 ke FCFS, SJF aur SRTF se bhi compare karenge. Is lesson par nau GATE questions map hote hain, toh bahut kuch cover karna hai. Chalo shuru karte hain."
     },

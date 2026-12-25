@@ -17,10 +17,36 @@ sources:
 updated: "2026-12-22"
 ---
 
-A reduction turns one question into another. It is how one undecidable problem proves the next, and
-GATE asks about its direction again and again. Get the arrow right and these are quick marks.
+You want to know how heavy your cat is, and it will not stay on the scales. So you weigh yourself with the cat and then without it. You have turned one question into another, which you can answer. That is a reduction. Now use it the other way round: it can also prove that a question has **no** answer.
+
+:::why{#why-reductions}
+- **The problem:** you have proved that halting is undecidable. There are hundreds of other questions about programs. Do you need a new clever proof for each?
+- **The obvious way:** build a program that contradicts itself, again and again.
+- **Where it hurts:** it gets difficult, and for most questions no such trick is in sight.
+- **The idea:** show that **whoever** answers the new question could also answer the halting question. Since nobody can do that, nobody can answer the new one.
+:::
+
+:::viz{#story-scales-viz spec="toc-10-story-scales" mode="animate"}
+:::
+
+:::terms{#terms-reductions}
+- **To reduce A to B:** to turn each question of kind A into one of kind B with the same answer.
+- **$A \le B$:** A can be reduced to B. A is no harder than B.
+- **$f$:** the translator. It must always come to an end.
+- **HALT:** the question whether M stops on w.
+- **$N$:** the new machine that we write for the proof.
+- **$\le_m$:** the same arrow. The m stands for “many-one”: several questions may get the same translation.
+:::
+
+:::world{#world-reductions}
+- **Everyday programming:** “find the largest number” becomes “sort, and take the last”. Whoever can sort can also do that.
+- **Virus scanners:** “does this program ever do harm?” contains the halting question. Perfect scanners do not exist, so they work with known patterns.
+- **Dead code:** “is this line ever reached?” is the same question. A compiler warns only when it is certain.
+:::
 
 ## A ≤ B in one sentence
+
+**An example without machines:** “is 17 odd?” becomes “is 18 even?”. The translator adds 1. Yes stays yes, and no stays no. If you have a machine for even numbers, you now have one for odd numbers too.
 
 $A \le B$ means: **whoever can answer $B$ can answer $A$.** A computable function $f$ turns each $w$
 into $f(w)$, and the answer never changes: $w \in A$ exactly when $f(w) \in B$.
@@ -28,6 +54,8 @@ into $f(w)$, and the answer never changes: $w \in A$ exactly when $f(w) \in B$.
 So $B$ is at least as hard as $A$. Read “$\le$” as “is no harder than”.
 
 ## What follows from A ≤ B?
+
+**Picture it:** two boxes on scales, and you know only that A is not heavier than B. If B is light, A is light. If A is heavy, B is heavy. If A is light, you know nothing about B.
 
 **Spot it:** “reduces to”, “$\le_m$”, and options that say recursive, RE, undecidable.
 
@@ -141,6 +169,8 @@ $\{1\}$ is finite, so it is regular. $0^n1^n$ is not regular.
 
 ## Build the machine for a reduction
 
+**Picture it:** you put an alarm bell behind a door that opens only when M has finished. Now ask: “will the bell ever ring?” Whoever can answer that knows whether M finishes.
+
 **Spot it:** “to prove it undecidable, reduce from halting; describe the machine you construct”.
 
 You want to show that a property of machines is undecidable. From $\langle M, w\rangle$ build a new
@@ -253,6 +283,8 @@ $M$ loops: $N$ halts on every $x$. $M$ halts after $t$ steps: $N$ loops on every
 
 ## Does M ever enter state q?
 
+**Picture it:** will a traveller ever come through your village? You would have to know the whole journey. If you ask about the next ten days only, you just watch for ten days.
+
 **Spot it:** a machine, a state and an input: “does the computation visit $q$?”
 
 This is halting in disguise. Send every missing move to a new state $q$. Then “$M$ halts” and “$M$
@@ -351,6 +383,8 @@ Run $|w| + k + 1$ steps. If no left move has come, none ever will. **Decidable.*
 :::
 
 ## Halting on the blank tape
+
+**Picture it:** a cook who needs the shopping list from you. Write the list into the recipe itself, and the cook needs nothing from you any more. The dish is just as hard to cook.
 
 **Spot it:** “started on a blank tape”, “halts on $\varepsilon$”, “halts on some input”, “halts on all inputs”.
 

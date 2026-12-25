@@ -1,0 +1,302 @@
+{
+ "version": 1,
+ "title": "Where is the middle?",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "A row is read to you, and its second half is the mirror of the first. You store the first half and compare from the middle on. When do you change over?",
+ "elements": [
+  {
+   "id": "r",
+   "type": "icon",
+   "icon": "speaker",
+   "label": "Reader",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "y",
+   "type": "icon",
+   "icon": "user",
+   "label": "You",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 218,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "a",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "a",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 386,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You have heard a, a. Perhaps that is all. Then the middle was after the first a, and you should have compared already.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Middle after 1?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Perhaps two more a’s follow. Then the middle is here, and you should still be storing. At this moment nobody can tell the two cases apart.",
+   "patches": [
+    {
+     "id": "y",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "a"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Or after 2?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A machine that may guess tries both, each with its own stack. A machine with one stack and no guess is lost.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One stack, two plans"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the reader puts a c in the middle. Store before it, compare after it. No guess is needed any more.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "c"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c4",
+     "set": {
+      "tone": "success",
+      "fill": "success",
+      "label": "a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "c is the signal"
+     }
+    }
+   ]
+  }
+ ]
+}

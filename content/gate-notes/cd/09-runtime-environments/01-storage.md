@@ -14,12 +14,54 @@ sources:
   - "Nexora's own text, programs and figures. Every output is worked out by _checks/cd/ch09_lessons.py and ch09_tricks.py."
   - "PYQs: src/gate/questions.json (cd/runtime); every key derived again in _checks/cd/ch09_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), chapter 7."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A running program keeps its data in three places: static memory, the stack and the heap. GATE asks one
-question about them again and again: **which language feature forces which place?** Three short checks
-answer it every time.
+Think of three ways to keep things on a trip. Your own house stays where it is, whether you are there or not.
+
+A hotel room is yours for one night, and is cleaned for the next guest. A rented garage is yours until you cancel it, and you pay on if you forget.
+
+A running program keeps its data in just these three ways. So far the compiler only wrote lines such as `x = t3`. Now we ask: when the program runs, **where is x**?
+
+:::why{#why-storage}
+- **The problem:** the compiler must decide for every piece of data where in memory it will live, and for how long.
+- **The obvious way:** give each variable one fixed place, for the whole run. Early FORTRAN did this.
+- **Where it hurts:** a function that calls itself has two values of n at the same time, and only one place. And a list that grows while the program runs has no size that could be reserved.
+- **The idea:** ask how long the data must live. Forever: a fixed place. As long as one call: a pile that grows and shrinks with the calls. Nobody can say: a free area where you ask for space and give it back.
+:::
+
+:::viz{#story-lodging-viz spec="cd-story-lodging" mode="animate"}
+:::
+
+:::terms{#terms-storage}
+- **Run time:** the time while the program runs. The compiler is finished by then.
+- **Global variable:** declared outside all functions, usable everywhere.
+- **Local variable:** belongs to one call of one function.
+- **Recursion:** a function calls itself, so several calls of it are open at once.
+- **Pointer:** a value that is the address of something else.
+- **Leak:** heap memory that nobody uses and nobody gave back.
+:::
+
+## Why one fixed place is not enough
+
+Take `fact(n)`: if n is 0 the answer is 1, else it is `n * fact(n - 1)`. Give n one single box, and call `fact(3)`.
+
+1. n is 3. To multiply, we first need `fact(2)`.
+2. The new call writes 2 into the box. The 3 is gone.
+3. It goes on to 1 and to 0. Now the box holds 0.
+4. Back in the first call we want `n * …`. We look into the box and find 0, not 3. The answer is 0 in place of 6.
+
+The call `fact(3)` was only **waiting**, and still needed its n. So every open call needs a box of its own. The last one opened is the first one finished, so the boxes lie on a pile: the **stack**.
+
+And when is a pile not enough? When data must stay after its call is over.
+
+A function that builds a list and returns it cannot leave the list in its own box, because that box is thrown away. Then the data goes to the **heap**.
+
+:::world{#world-storage}
+- **“Stack overflow”:** the error when calls are nested so deep that the pile is full. Recursion without an end does it. The question site took its name from it.
+- **A program that eats more and more memory:** often it takes heap space and never gives it back.
+- **Java, Python, Go, JavaScript:** a garbage collector returns unused heap space. In C you call `free` yourself.
+:::
 
 ## Three places for data
 
@@ -43,6 +85,8 @@ The programs in this chapter are short C, with one liberty: a procedure may be w
 Pascal. `new(7)` stands for `malloc` and a store.
 
 ## Which storage does this feature need?
+
+**Picture it:** which bag for which trip? A pocket is enough for a key, a rucksack for a day, and only a house move needs a van. You take the smallest that does the job. Storage is chosen in the same way: cheapest first.
 
 **Spot it:** “heap allocation is required for…”, “recursion is not possible because…”
 
@@ -208,6 +252,8 @@ Describe any data yourself and see where it goes.
 
 ## Statements about storage and nesting
 
+**Picture it:** someone claims “without a van you cannot move house”. To test it, find one person who moved with a rucksack. Each claim about storage falls or stands with one small program.
+
 **Spot it:** a list of claims with “cannot be implemented”, “is essential” or “only if”.
 
 One feature breaks even the stack: a procedure that is **returned** and still uses a variable of the procedure
@@ -341,6 +387,8 @@ The trouble needs **both**: nested procedures and returning one. GATE 2008 means
 :::
 
 ## Garbage collection in one picture
+
+**Picture it:** a cellar full of boxes. Which can be thrown away? Those that nobody can find any more. Two boxes with notes pointing at each other do not help, if no note in the house leads to either of them.
 
 **Spot it:** “garbage”, “reference count”, “memory leak”.
 

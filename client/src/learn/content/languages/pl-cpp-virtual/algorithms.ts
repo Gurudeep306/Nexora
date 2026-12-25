@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Virtual functions: which function a call picks, the table behind it drawn
@@ -182,4 +183,4 @@ export const destroy: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [which, table, fill, destroy]
+export const algorithms: Algorithm[] = [...stories, which, table, fill, destroy]

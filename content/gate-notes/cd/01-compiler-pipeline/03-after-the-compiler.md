@@ -14,14 +14,58 @@ sources:
   - "Nexora's own text, examples and figures. Every address is worked out by _checks/cd/ch01_lessons.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cd/runtime, os/processes); every key derived again in _checks/cd/ch01_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools, section 1.1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-The compiler translates one file at a time. It cannot know what the other files hold, or where the program will
-lie in memory. By the end of this lesson you can say for any address and any job **when** it is settled: at compile,
-link, load or run time.
+Your `main.c` calls `printf`. You never wrote `printf`, and the compiler never saw its code. Still the program runs and prints. Who brought the two together?
+
+The compiler translates **one file at a time**. When it has finished `main.c`, it still does not know what the other files hold, or where in memory the program will lie. Somebody has to finish the job.
+
+:::why{#why-linking}
+- **The problem:** real programs are made of many files and use libraries other people wrote. A call must name an address, but the address is not known yet.
+- **The obvious way:** put everything into one huge file and compile it all together, for one fixed place in memory.
+- **Where it hurts:** change one line, and every file and every library is compiled again. And two programs built for the same place in memory cannot run side by side.
+- **The idea:** compile each file alone, leave a **hole** wherever something is unknown, and let later stages fill the holes.
+:::
+
+:::viz{#story-parcel-viz spec="cd-story-parcel" mode="animate"}
+:::
+
+:::terms{#terms-after}
+- **Assembly code:** machine orders written with readable names, such as `CALL sq`.
+- **Label:** a name for a place in the code, such as `end:`.
+- **Object file:** the machine code of one source file, with holes and a list of what is missing.
+- **Library:** object files that somebody else has already compiled.
+- **Linker:** the program that joins object files into one and fills the holes.
+- **Loader:** the part of the operating system that brings the program into memory and starts it.
+:::
+
+## Fill one hole by hand
+
+You send three friends a chapter each to write. In your own chapter you want to say “see the page with the map”. You do not know the page number yet, so you write “see page ___”.
+
+- When all chapters are put into one book, somebody counts and fills in: page 12.
+- When the book becomes part of a bigger volume that begins at page 500, every number moves by 500: page 512.
+
+A call goes through exactly this. `main.o` is 4 words long, and `sq.o` begins with the function `sq`.
+
+1. **After compiling:** `CALL ___`, with a note “here goes the address of sq”.
+2. **After linking:** `sq.o` stands behind the 4 words of `main.o`, so sq is at place 4. Now it reads `CALL 4`.
+3. **After loading at address 500:** everything moves by 500. Now it reads `CALL 504`.
+
+Nobody was lazy. Each stage filled in what it was the first to know, and that is the thought behind this whole lesson.
+
+:::world{#world-after}
+- **“undefined reference to …”:** this message of a C build comes from the linker. Every file compiled well, but one hole stayed empty.
+- **Shared libraries:** `.dll` files on Windows and `.so` files on Linux are joined to a program only when it starts or runs. Many programs then share one copy.
+- **A quick rebuild:** tools such as `make` compile only the files that changed, and link again.
+:::
 
 ## Compile, link, load or run time?
+
+**Picture it:** you plan a trip. The day is fixed months before, the platform is announced an hour before, and your seat neighbour you learn on the train.
+
+Each fact is settled when it can first be known. So is every fact about a program.
 
 **Spot it:** “…is resolved at”, “the process of adjusting addresses is called”, “which is not done during compilation?”.
 

@@ -1,0 +1,311 @@
+{
+ "version": 1,
+ "title": "One stone is one coin still owed",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 236,
+  "below": 560
+ },
+ "intro": "At the stall a cup costs two coins, and guests pay later. For each cup the owner lays down two stones. Each coin paid takes one stone away.",
+ "elements": [
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "a: a cup",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "bank",
+   "label": "b: a coin",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 215,
+    "y": 116
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 202,
+   "narrow": {
+    "x": 170,
+    "y": 184
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 238,
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The first cup. Two coins are owed now, so two stones lie on the pile.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "X"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "X"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "read: a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two coins owed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second cup. Two more stones.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "X"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "X"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "read: a a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Four coins owed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guests pay three coins. Three stones go away, from the top.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "read: a a b b b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One coin owed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The fourth coin takes the last stone. The pile is empty: exactly two coins for each cup.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "read: a a b b b b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Nothing owed: accept"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The owner never counted. The meaning of a stone did the work, and with it the price: two stones for a cup, one for a coin.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "twice as many b as a"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Decide the meaning first"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -25,14 +25,19 @@ test('tabs: aliases, fallbacks and the remembered tab', async () => {
   assert.equal(tabFrom('questions', bare), 'skills', 'a tab the subject does not offer falls back')
   assert.equal(tabFrom(null, book, 'plan'), 'plan', 'remembered only without ?view=')
   assert.equal(tabFrom('skills', book, 'plan'), 'lessons')
-  assert.equal(tabSearch('lessons', '?view=plan&scope=gate', book), '?scope=gate')
-  assert.equal(tabSearch('plan', '', book), '?view=plan')
+  assert.equal(tabSearch('lessons', '?view=plan&scope=gate'), '?view=lessons&scope=gate')
+  assert.equal(tabSearch('plan', ''), '?view=plan')
+  // Every tab's own address opens that tab, whichever tab is remembered (Lessons once led back to the Map).
+  for (const offered of [book, bare, { ...book, map: true }])
+    for (const t of tabsFor(offered))
+      for (const remembered of tabsFor(offered))
+        assert.equal(tabFrom(new URLSearchParams(tabSearch(t, '?view=map')).get('view'), offered, remembered), t)
   // The chapter web: a Map tab right after Lessons, only when the subject has one.
   const webbed = { lessons: true, questions: true, map: true }
   assert.deepEqual(tabsFor(webbed), ['lessons', 'map', 'questions', 'plan', 'leaderboard'])
   assert.equal(tabFrom('map', webbed), 'map')
   assert.equal(tabFrom('map', book), 'lessons', 'no web, no Map tab')
-  assert.equal(tabSearch('map', '', webbed), '?view=map')
+  assert.equal(tabSearch('map', ''), '?view=map')
 })
 
 test('the subject page shows its chapter web in the Map tab', () => {

@@ -98,8 +98,8 @@ export const parent: Algorithm = {
   title: 'The animal does not know the dog',
   blurb: 'intro belongs to animal. It gets the animal part, and nothing tells it that a dog is around it.',
   legend: { active: 'comes back' },
-  inputs: [{ name: 's', label: 'The dog says', type: 'string', default: 'wuff', hint: 'up to 6 letters' }],
-  random: () => ({ s: pick(['wuff', 'woof', 'yip', 'grrr']) }),
+  inputs: [{ name: 's', label: 'The dog says', type: 'string', default: 'woof', hint: 'up to 6 letters' }],
+  random: () => ({ s: pick(['woof', 'arf', 'yip', 'grrr']) }),
   code: {},
   run: (inp) => {
     const s = typed(inp.s, /^[a-z]{1,6}$/i, 'Type 1 to 6 letters.')
@@ -128,8 +128,8 @@ export const wrap: Algorithm = {
   title: 'One around the other',
   blurb: 'Each wrapper holds a speaker, and is a speaker itself. The call goes in, the text comes out and changes on the way.',
   legend: { active: 'comes back' },
-  inputs: [{ name: 'w', label: 'The dog says', type: 'string', default: 'wuff', hint: 'up to 4 letters' }],
-  random: () => ({ w: pick(['wuff', 'yip', 'woof', 'grr']) }),
+  inputs: [{ name: 'w', label: 'The dog says', type: 'string', default: 'woof', hint: 'up to 4 letters' }],
+  random: () => ({ w: pick(['woof', 'yip', 'arf', 'grr']) }),
   code: {},
   run: (inp) => {
     const w = typed(inp.w, /^[a-z]{1,4}$/, 'Type 1 to 4 small letters.')

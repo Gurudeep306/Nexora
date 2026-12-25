@@ -14,7 +14,7 @@ const slips: PackSlips = {
     evenly: swap(right.schedule, goImports(['slices'], []), ['	free := make([]int, p)\n	for _, x := range xs {\n		next := slices.Index(free, slices.Min(free))\n		free[next] += x\n	}\n	fmt.Println(slices.Max(free))', '	sum := 0\n	for _, x := range xs {\n		sum += x\n	}\n	fmt.Println((sum + p - 1) / p)']),
   },
   'count-words': {
-    'too-soon': swap(right['count-words'], goImports(['bufio', 'os', 'strings', 'sync', 'sync/atomic'], ['bufio', 'os', 'strings', 'sync', 'sync/atomic', 'time']), ['			defer wg.Done()\n', '			defer wg.Done()\n			time.Sleep(20 * time.Millisecond)\n'], ['	wg.Wait()\n	fmt.Println(total.Load())\n', '	fmt.Println(total.Load())\n	wg.Wait()\n']),
+    'too-soon': swap(right['count-words'], goImports(['bufio', 'os', 'strings', 'sync', 'sync/atomic'], ['bufio', 'os', 'strings', 'sync', 'sync/atomic', 'time']), ['			defer wg.Done()\n', '			defer wg.Done()\n			time.Sleep(200 * time.Millisecond)\n'], ['	wg.Wait()\n	fmt.Println(total.Load())\n', '	fmt.Println(total.Load())\n	wg.Wait()\n']),
     lines: swap(right['count-words'], goImports(['bufio', 'os', 'strings', 'sync', 'sync/atomic'], ['bufio', 'os', 'sync', 'sync/atomic']), ['		line := in.Text()\n', ''], ['int64(len(strings.Fields(line)))', '1']),
   },
   parts: {

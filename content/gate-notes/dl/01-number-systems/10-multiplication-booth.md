@@ -18,20 +18,37 @@ sources:
 updated: "2026-10-17"
 ---
 
-Multiplying unsigned binary numbers is just shift-and-add ([Lesson 9](lesson:code-arithmetic#binary-mul)).
-Two questions remain, and GATE asks both. How do you multiply **signed** (2's-complement) numbers
-correctly? And how can a machine multiply with fewer additions? **Booth's algorithm** answers both at
-once: it recodes the multiplier into digits $-1, 0, +1$ so that a long run of 1s costs one
-subtraction and one addition instead of one addition per 1, and it handles negative multipliers with
-no special case. In this lesson you learn signed shift-and-add, Booth recoding and why it is exact,
-how to count Booth's additions and subtractions (and which multipliers are best and worst), and the
-radix-4 **bit-pair** recoding that halves the number of partial products.
+A shop sells 30 notebooks at ₹25 each. You could add 25 again and again. A shopkeeper does it
+faster: "32 notebooks would be ₹800, take back 2, so ₹750." How can a machine learn that trick,
+without anyone telling it which numbers are near 32?
+
+:::why{#why-booth title="Why Booth's algorithm exists" depth="quick"}
+- **The problem:** Multiplying means adding shifted copies, and each addition takes time. Many multipliers contain long runs of 1s.
+- **The obvious way:** One addition for every 1 in the multiplier. 30 is 11110, so four additions.
+- **Where it hurts:** 0111 1110 needs six additions, and a multiplier full of 1s needs one for every bit. A negative multiplier also needs a special last step.
+- **The idea:** A run of 1s is "one more minus one": 11110 = 100000 − 10. Subtract once where the run starts and add once where it ends. To find these places a machine only looks at **two neighbouring bits**.
+:::
+
+:::viz{#world-shop spec="world-thirty-boxes" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-booth depth="quick"}
+- **Multiplicand ($M$):** the number that is copied. **Multiplier ($Q$):** the number whose bits say which copies to take.
+- **Partial product:** one shifted copy of $M$, or nothing.
+- **Run:** neighbouring bits that are all the same, such as the four 1s in 011110.
+- **Recoding:** writing the multiplier with other digits, here $-1$, 0 and $+1$, without changing its value.
+- **Radix-4 (bit-pair):** recoding two bits at a time, so there are half as many partial products.
+:::
+
+In this lesson you learn signed shift-and-add, Booth recoding and why it is exact, how to count
+its operations, and which multipliers are best and worst for it.
 
 ## Where this fits
 
-You need 2's complement and sign extension from [Lesson 4](lesson:signed-numbers) and binary
-shift-and-add from [Lesson 9](lesson:code-arithmetic). This is the last lesson of Chapter 1. The
-hardware that runs these algorithms (array multipliers and their delay) is in Chapter 4.
+- You need 2's complement and sign extension from [Lesson 4](lesson:signed-numbers).
+- You need binary shift-and-add from [Lesson 9](lesson:code-arithmetic#binary-mul).
+- This is the last lesson of Chapter 1. The hardware that runs these algorithms, array
+  multipliers and their delay, is in Chapter 4.
 
 :::table{#radar title="GATE radar: signed multiplication and Booth" depth="quick"}
 | What | Detail |
@@ -51,9 +68,10 @@ hardware that runs these algorithms (array multipliers and their delay) is in Ch
 :::intuition{#signed-mul-intuition title="The partial products must keep their signs" depth="standard"}
 Shift-and-add adds shifted copies of the multiplicand. If the multiplicand is negative, each copy
 is a negative number, and adding negative numbers of different widths needs **sign extension**
-(Lesson 9), so every partial product is extended to the full $2n$ bits. If the **multiplier** is
-negative, its top bit does not mean $+2^{n-1}$ but $-2^{n-1}$ (Lesson 4), so the last partial product
-must be **subtracted** instead of added.
+(Lesson 9), so every partial product is extended to the full $2n$ bits.
+
+If the **multiplier** is negative, its top bit does not mean $+2^{n-1}$ but $-2^{n-1}$ (Lesson
+4), so the last partial product must be **subtracted** instead of added.
 :::
 
 :::definition{#signed-shift-add term="Shift-and-add for 2's-complement operands" depth="quick"}
@@ -169,9 +187,13 @@ subtracts. $2n$ bits always hold the product. $c_0 = a_0b_0$, $c_1 = a_1b_0 \opl
 ## Booth recoding (radix 2)
 
 :::intuition{#booth-intuition title="A run of 1s is one subtraction and one addition" depth="standard"}
-$0111\,1110 = 126$ has six 1s, so plain shift-and-add needs six additions. But
-$0111\,1110 = 1000\,0000 - 0000\,0010 = 128 - 2$. Multiplying by it is "add $M \cdot 2^7$, subtract
-$M \cdot 2^1$": two operations. Booth's idea is to rewrite every run of 1s this way automatically, by
+$0111\,1110 = 126$ has six 1s, so plain shift-and-add needs six additions. The shopkeeper sees
+$128 - 2$:
+
+- add $M \cdot 2^7$;
+- subtract $M \cdot 2^1$.
+
+That is two operations. Booth's idea is to rewrite every run of 1s this way automatically, by
 looking only at **each bit and the bit to its right**.
 :::
 
@@ -215,14 +237,22 @@ total is $-q_{n-1} 2^{n-1} + \sum_{j \le n-2} q_j 2^j$, which is the 2's-complem
 :::
 
 :::definition{#booth-algorithm term="Booth's algorithm with registers" depth="standard"}
-Registers: $A$ (accumulator, starts at 0), $Q$ (multiplier), one extra bit $Q_{-1}$ (starts at 0), and $M$.
-Repeat $n$ times: look at $(Q_0, Q_{-1})$; if $10$, $A \leftarrow A - M$; if $01$, $A \leftarrow A + M$; then
-**arithmetic-shift right** the combined $A, Q, Q_{-1}$ by one place. At the end, $A$ and $Q$ together
-hold the $2n$-bit product. (Hardware keeps $A$ one bit wider when $M$ may be $-2^{n-1}$, whose negation
-does not fit in $n$ bits.)
+Registers: $A$ (accumulator, starts at 0), $Q$ (multiplier), one extra bit $Q_{-1}$ (starts at
+0), and $M$. Repeat $n$ times: look at $(Q_0, Q_{-1})$; if $10$, $A \leftarrow A - M$; if $01$,
+$A \leftarrow A + M$; then **arithmetic-shift right** the combined $A, Q, Q_{-1}$ by one place.
+
+At the end, $A$ and $Q$ together hold the $2n$-bit product. (Hardware keeps $A$ one bit wider
+when $M$ may be $-2^{n-1}$, whose negation does not fit in $n$ bits.)
 :::
 
 :::viz{#booth-viz spec="booth-scan" mode="animate" depth="standard"}
+:::
+
+:::world{#world-where-booth title="Where this is used" depth="quick"}
+- **Processor multipliers:** hardware multipliers commonly recode the multiplier in bit pairs, because half the partial products means less to add.
+- **Compilers:** for `x * 31` a compiler may write a shift and a subtraction, `(x << 5) - x`. That is Booth's trick on 11111.
+- **Mental arithmetic:** ₹99 × 7 is ₹700 − ₹7.
+- **When it does not help:** a multiplier such as 0101 0101 has no runs, and plain radix-2 Booth then does more work than shift-and-add.
 :::
 
 ### Worked examples: Booth recoding
@@ -330,10 +360,12 @@ negative multipliers need no special case. Registers: subtract on 10, add on 01,
 
 :::intuition{#count-intuition title="Pay only at the edges of each run" depth="standard"}
 Plain shift-and-add pays once for every 1 in the multiplier, so a multiplier full of 1s is
-expensive. Booth pays only where the bits **change**: once where a run of 1s begins (a subtraction)
-and once where it ends (an addition). Inside a run, and inside a run of 0s, it only shifts. So the
-cost of a multiplier is the number of its run boundaries, which can be far fewer than its 1s
-(long runs) or far more (alternating bits).
+expensive. Booth pays only where the bits **change**: once where a run of 1s begins (a
+subtraction) and once where it ends (an addition).
+
+Inside a run, and inside a run of 0s, it only shifts. So the cost of a multiplier is the number
+of its run boundaries, which can be far fewer than its 1s (long runs) or far more (alternating
+bits).
 :::
 
 :::definition{#booth-count term="Number of operations, best and worst multipliers" depth="quick"}
@@ -433,11 +465,13 @@ $1111\,0000 = -16$ in 8 bits.
 :::
 
 :::trick{#trick-boundaries title="Count the boundaries, not the 1s" depth="standard"}
-Write the multiplier, append a 0, and draw a bar wherever two neighbouring bits differ. The number
-of bars is Booth's operation count. **Why it works:** each bar is a non-zero digit
-$d_i = q_{i-1} - q_i$. **When it fails:** never for the count; but remember a bar at the very top
-cannot exist (there is no bit above the sign bit), so a run that reaches the sign bit costs one
-operation, not two.
+Write the multiplier, append a 0, and draw a bar wherever two neighbouring bits differ. The
+number of bars is Booth's operation count.
+
+**Why it works:** each bar is a non-zero digit $d_i = q_{i-1} - q_i$.
+
+**When it fails:** never for the count; but remember a bar at the very top cannot exist (there is
+no bit above the sign bit), so a run that reaches the sign bit costs one operation, not two.
 :::
 
 :::trap{#trap-booth-count title="Counting only the additions, or counting the 1s" depth="quick"}
@@ -451,6 +485,11 @@ case ($n$ for $0101\ldots01$).
 :::
 
 ## Bit-pair (radix-4) recoding
+
+Booth's cost depends on luck: long runs are cheap and alternating bits are expensive. Hardware
+designers want the **same small number of steps every time**. So look at two bits per step
+instead of one. The step is then "add 0, 1 or 2 copies, or take 1 or 2 away", and 2 copies are
+only a shift.
 
 :::definition{#bitpair term="Bit-pair (radix-4) recoding" depth="quick"}
 Group the Booth digits in pairs: $D_k = 2 d_{2k+1} + d_{2k}$. In terms of the multiplier bits, the
@@ -562,13 +601,16 @@ $101/110 \to -M$. Half as many partial products; sign-extend to an even length f
 :::
 
 :::aside{#division-aside title="Further depth: restoring and non-restoring division" depth="deep"}
-Binary division by hardware mirrors long division. **Restoring:** shift the remainder left, subtract
-the divisor; if the result is negative, add the divisor back ("restore") and write quotient bit 0,
-else write 1. **Non-restoring** skips the restore: if the remainder is negative, the next step **adds**
-the divisor instead of subtracting, and a single correction at the end fixes the remainder. For
-$7 \div 2$ (4 bits) both produce quotient $0011$ and remainder $0001$; non-restoring saves one addition
-per negative step. No GATE Digital Logic question has asked about them so far; they belong with the
-divider circuits of computer organisation.
+Binary division by hardware mirrors long division.
+
+**Restoring:** shift the remainder left, subtract the divisor; if the result is negative, add the
+divisor back ("restore") and write quotient bit 0, else write 1. **Non-restoring** skips the
+restore: if the remainder is negative, the next step **adds** the divisor instead of subtracting,
+and a single correction at the end fixes the remainder.
+
+For $7 \div 2$ (4 bits) both produce quotient $0011$ and remainder $0001$; non-restoring saves
+one addition per negative step. No GATE Digital Logic question has asked about them so far; they
+belong with the divider circuits of computer organisation.
 :::
 
 ## GATE questions on this lesson
@@ -602,7 +644,7 @@ delay questions stay with the hardware in Chapter 4.)
 
 ## Practice
 
-Our own questions; every answer is computed by `l10_multiplication_booth.py`.
+Our own questions; every answer is worked out by a program too.
 
 :::practice{id="nx-dl-01-10-q01" depth="standard"}
 :::

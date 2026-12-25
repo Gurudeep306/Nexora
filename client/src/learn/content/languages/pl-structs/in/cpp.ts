@@ -533,6 +533,8 @@ int main() {
     },
   },
   questions: {
+    'enm-cover': { options: ['It is always an error', 'With `-Wall`, gcc warns about a switch over the enum that forgot it and has no default', 'The new choice is turned into red', 'The program can’t have a fourth choice'], miss: ['It is allowed. The switch just does nothing for it.', '', 'No choice is ever changed for you.', 'You may add as many as you like.'], explain: 'A default would silence the warning, so leave it out when you mean to handle every choice.' },
+    'rec-cp-who': { answer: 0, miss: ['', 'For that t would have to be a pointer.', 's keeps its record.', 't gets every field.'], explain: 'A struct is a value. All its fields are copied, and from then on the two go their own ways.' },
     'rec-out': { code: prog`
 struct Point { int x; int y; };
 

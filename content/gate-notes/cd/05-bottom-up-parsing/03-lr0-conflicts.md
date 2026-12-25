@@ -14,11 +14,52 @@ sources:
   - "Nexora's own text, examples and figures. Every conflict, table and run is worked out by _checks/cd/ch05_lessons.py, ch05_practice.py and ch05_tricks.py."
   - "GATE past questions with their official keys, checked by _checks/cd/ch05_pyqs.py."
   - "Definitions checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, sections 4.5 and 4.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-The set on top of the stack tells the parser what to do. If it gives two answers for one token, the parser is
-stuck. That is a conflict, and in LR(0) it happens easily.
+You know now in which state the parser is. But what does it **do** there? Read on, or put things together?
+
+For most states the marks give one clear answer. For some they give two, and a machine with two orders at once stands still.
+
+:::why{#why-lr0-conflicts}
+- **The problem:** the parser must turn a set of items into one move, for every token that may come.
+- **The obvious way:** if a rule is complete, reduce. If not, read on.
+- **Where it hurts:** a set can hold a complete rule **and** one that wants to go on. `T` is a complete sum, and also the start of `T + E`.
+- **The idea:** write the move of every state into a table and look for places with two entries. No such place: the parser runs. If there is one, you know exactly where one more piece of knowledge is needed.
+:::
+
+:::viz{#story-order-viz spec="cd-story-order" mode="animate"}
+:::
+
+:::terms{#terms-lr0-conflicts}
+- **Finished item:** the dot is at the end, as in `E → T •`. The rule is complete.
+- **ACTION:** the part of the table that says shift, reduce, accept or error.
+- **GOTO:** the part that says which state follows after a reduction.
+- **Conflict:** two actions in one place of the table.
+- **LR(0):** the parser that never looks at the next token when it reduces. The 0 is the number of tokens it looks ahead.
+:::
+
+## See a conflict happen
+
+The rules: `E → T + E | T` and `T → n`. The parser has read one n and turned it into T. Its state holds two items:
+
+- `E → T •`: the T alone is a complete E. This says **reduce**.
+- `E → T • + E`: the T may be the beginning of a sum. This says **shift** when a `+` comes.
+
+Now take two inputs.
+
+1. **Input `n`:** nothing follows. Reducing is right.
+2. **Input `n + n`:** a `+` follows. If the parser reduces now, E lies on the pile and `+` comes. But no rule has a `+` behind an E. The parse is lost. Shifting was right.
+
+So the right move depends on the next token. An LR(0) parser does not look at it when it reduces. The state gives two orders for `+`, and that is a **shift-reduce conflict**.
+
+You already see the cure: one look at the next token would settle it. That is the subject of the next chapter. Here you learn to find such places.
+
+:::world{#world-lr0-conflicts}
+- **Bison prints it:** “1 shift/reduce conflict”. It is among the first messages people see when they write their own grammar.
+- **A waiter at your table:** the plate is empty. Take it away, or are you waiting for a second helping? One look at you decides.
+- **Morse code:** a single dot is the letter E, and also the start of I, S and H. The pause after it tells which.
+:::
 
 ## What a set tells the parser
 
@@ -34,6 +75,8 @@ LR(0) has zero tokens of lookahead. So a finished item reduces without asking wh
 A grammar is **LR(0)** when no set has a conflict.
 
 ## Which conflict is in this set?
+
+**Picture it:** two bosses give you orders. If only one speaks, there is no trouble. If both say the same, there is none either. Trouble begins when, for the same situation, one says “go” and the other “stop”.
 
 **Spot it:** a printed set of items, and “shift-reduce” or “reduce-reduce” in the options.
 
@@ -183,6 +226,8 @@ Shift on `a`.
 :::
 
 ## Count all the conflicts of a grammar
+
+**Picture it:** a safety check in a building. You do not test every wall, only the rooms with a gas pipe. In a set without a finished item nothing can go wrong, so you walk past it.
 
 **Spot it:** “number of shift-reduce conflicts”, or “is this grammar LR(0)?”
 
@@ -352,6 +397,8 @@ After `A B` there is no conflict.
 :::
 
 ## Write the table and run it
+
+**Picture it:** the map of a town is exact, but a taxi driver wants short orders: “at 5, turn left, go to 8”. The table is the map in such orders. It holds nothing new, it is only quicker to use.
 
 **Spot it:** a table with entries like `s5` and `r2`, and a question about the stack or a missing entry.
 

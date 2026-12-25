@@ -125,7 +125,7 @@ const startPage: Page = {
       t: 'make',
       id: 'sleep-sort',
       title: 'Sort by sleeping',
-      task: 'A joke, but it works: start a goroutine for each number. It sleeps **20 ms times the number**, then prints it. Wait for all of them.',
+      task: 'A joke, but it works: start a goroutine for each number. It sleeps **40 ms times the number**, then prints it. Wait for all of them.',
       tests: [
         { input: '3 1 2\n', output: '1\n2\n3\n' },
         { input: '5 4\n', output: '4\n5\n' },
@@ -135,7 +135,7 @@ const startPage: Page = {
         { id: 'no-wait', out: ['', '', ''], say: 'Nothing is printed. main was finished before the first one woke up.' },
         { id: 'one-by-one', out: ['3\n1\n2\n', '5\n4\n', '2\n'], say: 'They come in the order of the input, so each one waits for the one before. Wait **after** the loop, not inside it.' },
       ],
-      hints: ['`var wg sync.WaitGroup`, and `wg.Add(1)` before each go.', 'In the goroutine: `defer wg.Done()`, then sleep, then print.', '`time.Sleep(time.Duration(n) * 20 * time.Millisecond)`'],
+      hints: ['`var wg sync.WaitGroup`, and `wg.Add(1)` before each go.', 'In the goroutine: `defer wg.Done()`, then sleep, then print.', '`time.Sleep(time.Duration(n) * 40 * time.Millisecond)`'],
     },
     { t: 'check', ids: ['gr-st-main', 'gr-st-add', 'gr-st-order'] },
     {

@@ -161,13 +161,13 @@ export const verbs: Algorithm = {
   legend: { active: 'at work now' },
   inputs: [
     { name: 'w', label: 'Name', type: 'string', default: 'tea', hint: 'up to 8 letters' },
-    { name: 'p', label: 'Price', type: 'string', default: '4.5', hint: 'like 4.5 or 120' },
+    { name: 'p', label: 'Price', type: 'string', default: '4.5', hint: 'like 4.5 or 120.0' },
   ],
-  random: () => ({ w: pick(['tea', 'rice', 'biscuits', 'egg']), p: pick(['4.5', '12.25', '120', '0.999']) }),
+  random: () => ({ w: pick(['tea', 'rice', 'biscuits', 'egg']), p: pick(['4.5', '12.25', '120.0', '0.999']) }),
   code: {},
   run: (inp) => {
     const w = typed(inp.w, /^[a-z]{1,8}$/i, 'Type 1 to 8 letters.')
-    const p = typed(inp.p, /^\d{1,4}(\.\d{1,3})?$/, 'Type a price such as 4.5, below 10000.')
+    const p = typed(inp.p, /^\d{1,4}\.\d{1,3}$/, 'Type a price with a point, such as 4.5 or 120.0. A whole 120 is an int, and %f does not take that.')
     const a = w.padEnd(6)
     // toFixed on the exact decimal text would round as Go does for these short numbers.
     const b = Number(p).toFixed(2).padStart(7)

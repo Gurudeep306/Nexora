@@ -14,11 +14,57 @@ sources:
   - "Nexora's own text, examples and figures. Every set, value and answer is worked out by _checks/cd/ch12_lessons.py, ch12_tricks.py and ch12_practice.py."
   - "No past question asks this yet; constant propagation is named in the GATE CSE syllabus."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 9.2 to 9.4, and Cooper and Torczon, Engineering a Compiler, chapters 8 to 10."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A line reads x. Which line gave x its value, and is that value always the same number? Two small
-analyses answer this. With them you have seen all four classic data-flow problems, and one table holds them.
+The total on a report is wrong. Who wrote this number? You go back through the versions until you find the last person who changed it. If two departments could have done it, you must suspect both.
+
+A line that reads x has the same question: **which assignment gave x its value?** And if there is only one, and it says `x = 5`, why should the program look x up at all?
+
+:::why{#why-reaching}
+- **The problem:** we want to know where a value comes from, and whether it is always the same number.
+- **The obvious way:** look for the last line above that writes x.
+- **Where it hurts:** “above in the text” is not “before in time”. Through branches and loops the last write may stand in several places, even further down.
+- **The idea:** let every assignment send a messenger along the arrows. The messenger stops only where the same variable is written again. Whoever arrives at a line is a possible source.
+:::
+
+:::viz{#story-report-viz spec="cd-story-report" mode="animate"}
+:::
+
+:::terms{#terms-reaching}
+- **Definition:** here it means a line that writes a variable.
+- **Reach:** a definition reaches a place if some way leads there without another write of the same variable.
+- **Join:** a place where several ways come together.
+- **Forward and backward:** facts that travel with the arrows, or against them.
+- **Meet:** how the facts of several ways are combined, by ∪ or by ∩.
+- **Very busy:** an expression that will be calculated on every way from here.
+:::
+
+## Follow two messengers
+
+```
+B1: x = 1        (d1)
+B2: x = 2        (d2)   only if a test is true
+B3: y = x + 3
+```
+
+From B1 the program goes to B2 or straight to B3. From B2 it goes to B3.
+
+1. Messenger d1 leaves B1. On the straight way it arrives at B3.
+2. On the way through B2 it is stopped, because B2 writes x. There messenger d2 sets out and arrives at B3.
+3. So at B3 **two** definitions may be the source of x: d1 and d2.
+
+Is x a constant in B3? One messenger says 1, the other says 2. They disagree, so no.
+
+Now change B2 to `x = 1`. Still two messengers arrive, but both say 1. So x is 1 in B3, whichever way the program came. The compiler may write `y = 4` at once.
+
+You see how the second analysis grows out of the first. **Reaching definitions says who may have written it. Constant propagation asks whether they all wrote the same number.**
+
+:::world{#world-reaching}
+- **“Find where this value was set”:** some code editors and security tools follow a value back through the program in this way.
+- **Feature switches:** with `DEBUG = 0` known everywhere, the compiler sees that `if (DEBUG)` is never true, and removes the whole part.
+- **Security checks:** “can text typed by a user reach this database command?” is a question of reaching.
+:::
 
 ## A write travels until the next write
 
@@ -31,6 +77,8 @@ path leads there and the variable is **not written again** on the way.
 At B4 two definitions of x arrive, d1 and d3. The reader in B4 may see either of them.
 
 ## Which definitions reach here?
+
+**Picture it:** a letter chain. A letter about x is passed on until someone writes a new letter about x. Then the old one ends. A new letter about y does not disturb it at all.
 
 **Spot it:** “reaching definitions”, “which assignments can supply the value of x in this line?”.
 
@@ -138,6 +186,8 @@ d2, d3 and d4.
 :::
 
 ## Constant propagation
+
+**Picture it:** two witnesses come into a room. If both say “it was 5 o'clock”, you write down 5. If one says 5 and the other 6, you write “not sure”. And once you are not sure, a third witness cannot change that.
 
 **Spot it:** “constant propagation”, “which variables are constant at this point?”.
 
@@ -260,6 +310,8 @@ x = 1 and y = 1. If the arrow back had started with ✕, x would have been lost.
 :::
 
 ## Which way, and which meet?
+
+**Picture it:** “Has everybody eaten?” and “Will somebody still eat?” are two different questions. One looks back, the other ahead. One needs all, the other only one. These two choices make four questions, and each has its own analysis.
 
 **Spot it:** “forward or backward?”, “union or intersection?”, “match the analysis”.
 

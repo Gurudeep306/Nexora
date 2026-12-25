@@ -1,0 +1,379 @@
+{
+ "version": 1,
+ "title": "A meter turned back past zero",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 360,
+  "height": 316
+ },
+ "intro": "An electricity meter with three number wheels, showing 002.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "What does a 3-digit meter show below 000?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "What comes before 000?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "m",
+   "type": "icon",
+   "cx": 70,
+   "cy": 120,
+   "r": 38,
+   "icon": "gauge",
+   "tone": "muted",
+   "label": "electricity meter",
+   "size": 14,
+   "narrow": {
+    "cx": 180,
+    "cy": 80,
+    "r": 30,
+    "size": 13
+   }
+  },
+  {
+   "id": "d0",
+   "type": "box",
+   "x": 180,
+   "y": 82,
+   "w": 70,
+   "h": 76,
+   "mono": true,
+   "label": "0",
+   "size": 30,
+   "narrow": {
+    "x": 84,
+    "y": 144,
+    "w": 60,
+    "h": 64
+   }
+  },
+  {
+   "id": "d1",
+   "type": "box",
+   "x": 254,
+   "y": 82,
+   "w": 70,
+   "h": 76,
+   "mono": true,
+   "label": "0",
+   "size": 30,
+   "narrow": {
+    "x": 148,
+    "y": 144,
+    "w": 60,
+    "h": 64
+   }
+  },
+  {
+   "id": "d2",
+   "type": "box",
+   "x": 328,
+   "y": 82,
+   "w": 70,
+   "h": 76,
+   "mono": true,
+   "label": "2",
+   "size": 30,
+   "narrow": {
+    "x": 212,
+    "y": 144,
+    "w": 60,
+    "h": 64
+   }
+  },
+  {
+   "id": "eq",
+   "type": "text",
+   "x": 530,
+   "y": 104,
+   "text": "reads 002",
+   "size": 17,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "y": 236,
+    "size": 16
+   }
+  },
+  {
+   "id": "mean",
+   "type": "text",
+   "x": 530,
+   "y": 134,
+   "text": "",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "y": 262,
+    "size": 16
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 206,
+   "text": "Three wheels, and no minus sign anywhere",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 296,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Turn the meter back one step at a time. From 2 it goes to 1.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "reads 001"
+     }
+    },
+    {
+     "id": "mean",
+     "set": {
+      "text": "1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One step more and all wheels show 0.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "reads 000"
+     }
+    },
+    {
+     "id": "mean",
+     "set": {
+      "text": "0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One step below zero, every wheel rolls back to 9. The meter shows 999, so here 999 means −1.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "label": "9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "reads 999"
+     }
+    },
+    {
+     "id": "mean",
+     "set": {
+      "text": "stands for −1",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One step before 000 is 999",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Is that only a name? Add 5 to it. 999 + 5 is 1004, but the meter has three wheels and loses the 1.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "ink"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "ink"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "9",
+      "tone": "ink",
+      "fill": "ink"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "999 + 5 = 1004"
+     }
+    },
+    {
+     "id": "mean",
+     "set": {
+      "text": "−1 + 5",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The fourth digit has no wheel, so it is dropped",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It shows 004, and −1 + 5 is 4. Adding works with no minus sign and no special rule.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "4",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "eq",
+     "set": {
+      "text": "reads 004"
+     }
+    },
+    {
+     "id": "mean",
+     "set": {
+      "text": "4, correct",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "In binary, one step before 0000 is 1111",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

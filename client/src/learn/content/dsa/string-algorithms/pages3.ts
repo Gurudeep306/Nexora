@@ -11,6 +11,33 @@ export const suffixArray: Page = {
       md: 'Write every suffix of "banana" (banana, anana, nana, …) and sort them. That one sorted list finds the longest repeat, counts the different substrings and searches fast. But comparing whole suffixes is slow. How do we sort them quickly?',
     },
     {
+      t: 'why',
+      problem: 'One long text, such as a genome, will be searched thousands of times, for words nobody knows in advance.',
+      first: 'Run KMP for each word.',
+      hurts: 'Every search reads the whole text again. With 10⁸ letters and 10,000 words that is 10¹² steps.',
+      idea: 'A dictionary is fast because it is **sorted**. Every word inside the text is the beginning of some suffix. So sort all the suffixes once, and then look words up as in a dictionary.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Suffix', md: 'The text from some position to its end. "banana" has six of them.' },
+        { term: 'Suffix array', md: 'The starting positions of all suffixes, in dictionary order.' },
+        { term: 'Rank', md: 'The place of a suffix in the order found so far.' },
+        { term: 'LCP', md: 'Longest common prefix: how many first letters two strings share.' },
+      ],
+    },
+    { t: 'viz', algo: 'sal-phone-book', caption: 'The list is sorted only once. After that, look how few times it has to be opened.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why is KMP not enough here?', md: 'It is made for one word. For each new word it reads the whole text again.' },
+        { ask: 'What makes looking up fast?', md: 'Order. In a sorted list each look throws away half. So what in this text can I sort?' },
+        { ask: 'Every word in the text begins somewhere. What follows?', md: 'It is the **beginning of an ending**: "nas" stands at the front of "nas…". Sort all endings, and equal beginnings stand side by side.' },
+        { ask: 'Is that not a huge list?', md: 'Do not write the endings down. An ending is given by where it starts, so one number for each is enough.' },
+        { ask: 'So what is the method?', md: 'The start positions, in the sorted order of their endings. That is the **suffix array**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-suffix-array',
       caption: 'Round k orders the suffixes by their first 2ᵏ letters, using two ranks from the round before as a pair.',
@@ -36,6 +63,17 @@ export const suffixArray: Page = {
       t: 'idea',
       md: '**Sort the suffixes once; neighbours in that order share the longest prefixes.**',
       points: ['Double: 1, 2, 4 … letters, ranks as pairs', 'Kasai: h drops by at most 1, so O(n)', 'Different substrings = n(n+1)/2 − ΣLCP'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: "banana"',
+      items: [
+        { title: 'Write the suffixes', md: '0 banana, 1 anana, 2 nana, 3 ana, 4 na, 5 a.' },
+        { title: 'Sort them', md: 'a, ana, anana, banana, na, nana. The array is 5, 3, 1, 0, 4, 2.' },
+        { title: 'Look up "ana"', md: 'Halve the list as in a dictionary. "ana" and "anana" begin with it, so it occurs at 3 and at 1.' },
+        { title: 'Compare neighbours', md: 'a and ana share 1 letter, ana and anana share 3, na and nana share 2.' },
+        { title: 'Read off a fact', md: 'The largest is 3, so "ana" is the longest piece that appears twice.' },
+      ],
     },
     {
       t: 'code',
@@ -196,6 +234,39 @@ void lcp_array(const char *s, int n, const int *sa, int *rank, int *lcp) {
       },
       note: 'This version sorts with the library sort: O(n log² n), fine for n up to about 2·10⁵. The judged problems’ solutions use a counting sort for O(n log n).',
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Genome search', md: 'Read-mapping programs use compressed relatives of this array to place short DNA pieces.' },
+        { place: 'Compression', md: 'The bzip2 program sorts all the rotations of a block, which is almost the same job.' },
+        { place: 'Finding repeats', md: 'The largest LCP gives the longest passage that occurs twice in a text.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How often does it occur?',
+          ask: 'The sorted endings of "ananas" are ananas, anas, as, nanas, nas, s. How often does "an" occur?',
+          work: [
+            'All endings that begin with "an" stand side by side.',
+            'They are ananas and anas, rows 1 and 2.',
+            'Two halvings find the first and the last row.',
+          ],
+          answer: '2 times, without reading the text',
+        },
+        {
+          title: 'The longest repeat',
+          ask: 'What is the longest piece that occurs twice in "ananas"?',
+          work: [
+            'Compare neighbours only. ananas and anas share "ana".',
+            'anas and as share "a". as and nanas share nothing. nanas and nas share "na".',
+            'The largest is 3 letters.',
+          ],
+          answer: '"ana"',
+        },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-sa-abab', 'sal-q-lcp-abab', 'sal-q-kasai-why', 'sal-q-distinct', 'sal-q-sa-rounds', 'sal-q-sa-uses'] },
     {
       t: 'deeper',
@@ -242,6 +313,33 @@ export const ahoCorasick: Page = {
       md: 'A chat filter must catch 10,000 banned words in every message. Running KMP once per word reads each message 10,000 times. Aho–Corasick joins all the words into one machine that reads the message once.',
     },
     {
+      t: 'why',
+      problem: 'A chat service must check each message against 10,000 banned words, before the message is shown.',
+      first: 'Search the message for the first word, then for the second, and so on.',
+      hurts: 'Each message is read 10,000 times. A million messages an hour cannot wait for that.',
+      idea: 'Read the message **once**, and follow all the words together. At each letter, remember only the longest ending that could still grow into a banned word.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Trie', md: 'A tree of letters. Words with the same beginning share the same path.' },
+        { term: 'State', md: 'The node we are at: what we have matched so far.' },
+        { term: 'Failure link', md: 'Where to continue when the next letter does not fit: the longest ending that is also a path in the trie.' },
+        { term: 'Output', md: 'The words that end at this state.' },
+      ],
+    },
+    { t: 'viz', algo: 'sal-filter', caption: 'Read the message letter by letter. At any time, one ending is all there is to remember.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is repeated?', md: 'The message is read once for each word. With 10,000 words that is 10,000 readings.' },
+        { ask: 'Can I follow all the words at once?', md: 'Many of them begin in the same way: *car*, *cart*, *care*. Put them in a **trie**, and a common beginning is walked only once.' },
+        { ask: 'What happens when no branch fits?', md: 'The simple way starts again from the next letter. But I know the last letters I read. That is KMP\'s situation.' },
+        { ask: 'So what do I do then?', md: 'Keep the longest ending that is still a path in the trie, and go on from there. No letter is read again.' },
+        { ask: 'What is the method?', md: 'A trie of all the words, and from each node a link to its longest ending that is also in the trie. That is **Aho–Corasick**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'sal-trie',
       caption: 'Words that share a start share a path in the trie. Marked nodes end a word.',
@@ -270,6 +368,17 @@ Give every node a **failure link**: the node of its longest proper suffix that i
       t: 'idea',
       md: '**A trie of all patterns, plus KMP’s idea on every node.**',
       points: ['fail(v) = longest proper suffix of v in the trie', 'Set links in BFS order', 'A state also ends every word on its link chain'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: he, she, his, hers in the text "ushers"',
+      items: [
+        { title: 'u', md: 'No word starts with u. Stay at the root.' },
+        { title: 's, h, e', md: 'Walk down to "she". That is a word. Its ending "he" is a word too, so report both.' },
+        { title: 'r', md: '"she" cannot go on with r. Fall back to its ending "he", which can: now we are at "her".' },
+        { title: 's', md: 'We reach "hers". Report it.' },
+        { title: 'Count', md: 'Three words found, and each letter of the text was read once.' },
+      ],
     },
     {
       t: 'code',
@@ -462,6 +571,39 @@ void scan(const char *text) {
 }
 /* Afterwards, cnt[insert's node] is that pattern's count. */`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Security scanners', md: 'Intrusion detection tools such as Snort look for thousands of known patterns in network traffic this way.' },
+        { place: 'The `fgrep` command', md: 'It was written to search for many fixed words at once, using this algorithm.' },
+        { place: 'Word filters', md: 'One pass over a message checks the whole list, and a longer list hardly slows it down.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A word inside a word',
+          ask: 'Words: "cart" and "art". The message is "cart". How is "art" noticed, although we are walking along "cart"?',
+          work: [
+            'After the letter t we stand at the node "cart", and report it.',
+            'Its link leads to the longest ending in the trie: "art".',
+            'Follow the links and report each word on the way.',
+          ],
+          answer: 'both are found at the same letter',
+        },
+        {
+          title: 'Is it worth it?',
+          ask: '10,000 words of 8 letters, and a message of 1,000 letters. Compare one reading for each word with a single machine.',
+          work: [
+            'One by one: 10,000 × 1,000 = 10,000,000 letters.',
+            'The machine: 80,000 letters to build it, once.',
+            'Then 1,000 steps for each message.',
+          ],
+          answer: '10 million steps for each message against about a thousand',
+        },
+      ],
     },
     { t: 'check', title: 'Check yourself', ids: ['sal-q-trie-nodes', 'sal-q-aho-order', 'sal-q-aho-bfs', 'sal-q-aho-count', 'sal-q-aho-fail-hers', 'sal-q-aho-cost'] },
     {

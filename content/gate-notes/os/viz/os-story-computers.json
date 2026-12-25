@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "One computer that pretends to be three",
+ "width": 640,
+ "height": 400,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "A small company has three computers: one for the website, one for mail, one for accounts.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "p0",
+   "icon": "globe",
+   "label": "Website",
+   "cx": 120,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 60,
+    "cy": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "o0",
+   "label": "own OS",
+   "size": 13,
+   "x": 35,
+   "y": 110,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 10,
+    "y": 105,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h0",
+   "label": "10 % busy",
+   "size": 13,
+   "x": 35,
+   "y": 160,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 10,
+    "y": 155,
+    "w": 100
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p1",
+   "icon": "mail",
+   "label": "Mail",
+   "cx": 320,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 170,
+    "cy": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "o1",
+   "label": "own OS",
+   "size": 13,
+   "x": 235,
+   "y": 110,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "y": 105,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h1",
+   "label": "10 % busy",
+   "size": 13,
+   "x": 235,
+   "y": 160,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "y": 155,
+    "w": 100
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p2",
+   "icon": "bank",
+   "label": "Accounts",
+   "cx": 520,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 280,
+    "cy": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "o2",
+   "label": "own OS",
+   "size": 13,
+   "x": 435,
+   "y": 110,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 230,
+    "y": 105,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "h2",
+   "label": "10 % busy",
+   "size": 13,
+   "x": 435,
+   "y": 160,
+   "w": 170,
+   "h": 40,
+   "narrow": {
+    "x": 230,
+    "y": 155,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "v",
+   "label": "Hypervisor",
+   "size": 14,
+   "hidden": true,
+   "x": 35,
+   "y": 160,
+   "w": 570,
+   "h": 40,
+   "narrow": {
+    "x": 10,
+    "y": 155,
+    "w": 320
+   }
+  },
+  {
+   "type": "box",
+   "id": "k",
+   "label": "One Linux kernel",
+   "size": 14,
+   "hidden": true,
+   "x": 35,
+   "y": 110,
+   "w": 570,
+   "h": 90,
+   "narrow": {
+    "x": 10,
+    "y": 105,
+    "w": 320
+   }
+  },
+  {
+   "type": "box",
+   "id": "m",
+   "label": "One real computer",
+   "size": 14,
+   "hidden": true,
+   "x": 35,
+   "y": 215,
+   "w": 570,
+   "h": 44,
+   "narrow": {
+    "x": 10,
+    "y": 210,
+    "w": 320
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 320
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 360,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 430
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Each of them has little to do. But all three have to be bought, cooled and repaired.",
+   "patches": [
+    {
+     "id": "h0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 computers, each 10 % busy"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Safe, but wasteful"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now put a special program on one computer, the hypervisor. It gives each system what looks like a whole computer. All three move in without being changed.",
+   "patches": [
+    {
+     "id": "h0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 computer, 30 % busy"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three virtual machines"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The operating system of the mail machine wants to change the page tables of the computer. It believes the computer is its own.",
+   "patches": [
+    {
+     "id": "o1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "A privileged instruction"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "That could harm the others"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU does not allow it and traps. The hypervisor does what was wanted, but only for the virtual computer of the mail machine.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Trap, then imitate"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Trap and emulate"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The website is broken into. The intruder has only this one virtual machine. Mail and accounts go on as before.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "o0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Separate, although on one computer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A lighter way: if all three can use the same Linux, one kernel is enough. It shows each program only its own files, processes and network.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "No second or third OS in memory"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three containers"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Containers start fast and need little. But all of them depend on the same kernel. If it has a hole, all are in danger.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Light, but less separate"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "VM or container? It depends"
+     }
+    }
+   ]
+  }
+ ]
+}

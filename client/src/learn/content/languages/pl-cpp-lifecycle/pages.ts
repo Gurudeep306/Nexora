@@ -25,6 +25,18 @@ const life: Page = {
         ['Lifetime', 'The time from the end of the constructor to the start of the destructor.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-lif-story-corridor', caption: 'Leave early, and the light goes off just the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When should the light be on?', 'As long as somebody is in the corridor. Not one moment is worth deciding by hand.'],
+        ['Who forgets the switch?', 'The one who leaves in a hurry, by the side door. In a program that is the early `return`.'],
+        ['Could I put a reminder at every door?', 'Yes, but a new door needs a new reminder. Someone will build a door and not put one up.'],
+        ['What happens at every door, without exception?', 'Someone leaves. So the leaving itself should switch off the light.'],
+        ['What leaves when a block of code ends?', 'Its local objects. They end at the closing brace, on every way out.'],
+        ['What do I hang on that moment?', 'A function that runs when the object ends: the **destructor**, `~Light()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-lif-life', caption: 'This is why C++ needs no garbage collector and no "finally".' },
     { t: 'syntax', id: 'destructor', title: 'The one with the wave' },
     {
@@ -60,6 +72,30 @@ const life: Page = {
         { do: 'main does its work.', out: 'work' },
         { do: 'The closing brace. The last one made goes first, and that is b.', out: 'bye b' },
         { do: 'Now a.', out: 'bye a' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Doors in a row',
+          ask: 'A program opens a gate, then a door, then a drawer, as three objects in one block. In which order are they closed?',
+          work: ['The drawer was made last, so it ends first.', 'Then the door.', 'The gate was made first and ends last.'],
+          answer: 'Drawer, door, gate. The last one opened is the first one closed.',
+        },
+        {
+          title: 'Leaving halfway',
+          ask: 'A function makes object a, then returns because of an error, and would have made b later. Which destructors run?',
+          work: ['a exists when the return comes.', 'b was never made.', 'On the way out, everything that exists is destroyed.'],
+          answer: 'Only the one of a. What was never made is not destroyed.',
+        },
+        {
+          title: 'Only two',
+          ask: 'There are only two names now, and the last one lives in an inner block. Who goes first?',
+          algo: 'pl-cpp-lif-life',
+          input: { s: 'lamp fan' },
+          answer: 'The one in the inner block: its brace comes first.',
+        },
       ],
     },
     {
@@ -145,6 +181,18 @@ const copy: Page = {
         ['Copy assignment', 'Puts a copy into an object that exists already: `b = a;`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-lif-story-notes', caption: 'Your friend writes on the copy. Look at your own page.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want when I give my notes away?', 'My friend should have them, and I should still have mine, unchanged.'],
+        ['Can we share one page?', 'Then every line my friend adds is on my page too. I could never be sure what I find.'],
+        ['So what do I hand over?', 'A second page with the same words. From then on, each page goes its own way.'],
+        ['What does it cost?', 'As much as there is on the page. Three lines are quick, three hundred pages are not.'],
+        ['When don’t I need it?', 'When my friend only wants to look. Then I hold up my own page for a moment.'],
+        ['How does C++ say the two?', '`b = a` is the photocopy, a **copy** of the whole object. `const auto& b = a` only holds up the page.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-lif-copy', caption: 'A list in Python or Java behaves differently: there, both names share one list.' },
     { t: 'syntax', id: 'copy', title: 'Two ways to copy' },
     {
@@ -179,6 +227,30 @@ const copy: Page = {
         { do: 'b is made from a. Now there are two strings, each with its own letters.', now: { a: 'tea', b: 'tea' } },
         { do: 'A ! is added to b.', now: { a: 'tea', b: 'tea!' } },
         { do: 'Print both. a has not changed.', out: 'tea tea!' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two boards',
+          ask: "`auto next = board;` and then `next[0] = 'X';`. What is on `board[0]`?",
+          work: ['next is a second board with the same marks.', 'The X goes on the second one.', 'board has marks of its own.'],
+          answer: 'What was there before. Only the copy was changed.',
+        },
+        {
+          title: 'How many copies?',
+          ask: 'A list has 5 long texts. `for (auto s : list)` prints them. How many are copied? And with `const auto&`?',
+          work: ['Without &, s is a new text on every round.', 'There are five rounds, so five copies.', 'With `const auto&`, s is another name for the text in the list.'],
+          answer: 'Five, and none.',
+        },
+        {
+          title: 'One item',
+          ask: 'The vector has a single item, 7. Is there anything shared after the copy?',
+          algo: 'pl-cpp-lif-copy',
+          input: { a: '7' },
+          answer: 'No. Even for one item, b has its own block with its own 7.',
+        },
       ],
     },
     {
@@ -249,6 +321,18 @@ const move: Page = {
         ['Moved-from', 'An object that has been taken from. It is valid, but don’t count on its value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-lif-story-house', caption: 'Fill the house with more furniture. The keys weigh the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens if I copy first and then throw the old one away?', 'All the work of building a second one, for something nobody wants twice.'],
+        ['When is that a waste?', 'When the old owner is leaving anyway. Then the house itself can stay where it is.'],
+        ['What has to change hands?', 'Only the keys. What is in the house needn’t be carried an inch.'],
+        ['Does it matter how much is in it?', 'No. One chair or a thousand: it is one bunch of keys.'],
+        ['What about the old owner?', 'They still exist, but without a house. I shouldn’t ring there and expect furniture.'],
+        ['Who has to agree?', 'The old owner. Saying "you can have it" is **`std::move(a)`**, and the taking is a **move**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-lif-move', caption: 'The copy grew with the number of items. The move does not.' },
     { t: 'syntax', id: 'move', title: 'Permission to take' },
     {
@@ -283,6 +367,30 @@ const move: Page = {
         { do: 'b is made from a. a has a name, and nobody gave permission.', out: 'copy' },
         { do: 'c is made from `std::move(b)`. That is permission.', out: 'move' },
         { do: 'push_back gets `std::move(c)`, so the vector takes it over.', out: 'move' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A full suitcase',
+          ask: '`std::vector<int> b = std::move(a);` where a has a million numbers. How many numbers are copied?',
+          work: ['b takes the pointer to the block.', 'It takes the size and the capacity too: a few machine words.', 'a is set to empty, so that only one of them gives the block back.'],
+          answer: 'None. b gets the block, and a is left without it.',
+        },
+        {
+          title: 'Is it safe to read?',
+          ask: 'After `auto b = std::move(name);` comes `name = "Om";` and then `cout << name`. Is that fine?',
+          work: ['After the move, you don’t know what is in name.', 'Then it gets a new value.', 'From here on you know it again.'],
+          answer: 'Yes. It prints Om.',
+        },
+        {
+          title: 'Five instead of four',
+          ask: 'The animation moves a longer vector. What takes longer now, the copy or the move?',
+          algo: 'pl-cpp-lif-move',
+          input: { a: '1 2 3 4 5' },
+          answer: 'Only the copy: one step for each item. The move is the same as before.',
+        },
       ],
     },
     {
@@ -369,6 +477,18 @@ const pass: Page = {
         ['Parameter by reference', 'The function gets another name for your object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-lif-story-book', caption: 'Three wishes, three ways to hand over one book.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my friend want to do with the book?', 'Look something up, write into it, or have one to keep. I have to know that first.'],
+        ['They only look something up. What do I do?', 'I let them read mine. Copying 300 pages for one recipe makes no sense.'],
+        ['They should correct a recipe for me. And now?', 'Then it has to be my book. In a copy, the correction would be of no use to me.'],
+        ['They want to tear out pages and paste in others?', 'Then they need a book of their own, and mine stays whole.'],
+        ['How will a reader of my program know which it is?', 'From the first line of the function. The parameter says it, before the body is read.'],
+        ['What are the three signs?', '**`const T&`** to look, **`T&`** to change mine, **`T`** for one of their own.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-lif-pass', caption: 'Returning a local vector is cheap. Do not be afraid to do it.' },
     { t: 'syntax', id: 'params', title: 'Which one do I write?' },
     {
@@ -403,6 +523,30 @@ const pass: Page = {
         { do: 'by_reference(s) has const &. It looks at s itself.', now: { copies: '0' } },
         { do: 'make() returns a local Song. It is built where it is needed, or moved: no copy.', now: { copies: '0' } },
         { do: 'Three numbers have been printed, one for each call.', out: '1 0 0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which parameter?',
+          ask: 'A function finds the longest name in a vector of names. How do you write the parameter?',
+          work: ['It only looks, so no copy is needed: use &.', 'It changes nothing, so write const.', 'The answer goes back with return.'],
+          answer: '`const std::vector<std::string>& names`.',
+        },
+        {
+          title: 'Whose list grows?',
+          ask: '`void add(std::vector<int> v) { v.push_back(9); }` is called with a list of 3 items. How many has the caller afterwards?',
+          work: ['There is no &, so v is a copy.', 'The copy gets a fourth item.', 'The function ends, and the copy is gone.'],
+          answer: 'Three. To change that, the parameter needs an `&`.',
+        },
+        {
+          title: 'A very short vector',
+          ask: 'The vector has one item. Does it still matter how it is handed over?',
+          algo: 'pl-cpp-lif-pass',
+          input: { a: '6' },
+          answer: 'For one item, hardly. For meaning, yes: only `T&` changes the caller’s vector.',
+        },
       ],
     },
     {
@@ -486,6 +630,18 @@ const rules: Page = {
         ['Deep copy', 'A copy that also copies what a pointer points to.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-lif-story-locker', caption: 'Give one more person a key, and see what they find.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What did I really give my friend?', 'A key. I said "a copy", but there is still only one locker.'],
+        ['When does that go wrong?', 'At the end, when each of us clears "our" locker out. The second one clears what is no longer ours.'],
+        ['What did I mean to give?', 'A locker of their own, with the same things in it. That is more than copying a key.'],
+        ['Does the compiler know which one I mean?', 'No. It copies what it sees, and for a pointer that is the address, the key.'],
+        ['So who has to tell it?', 'I do: how to copy, how to hand over, how to clear out. If one of these is special, all of them are.'],
+        ['Can I avoid all that?', 'Yes. Use members that know it already, such as vector and string. That is the **rule of zero**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-lif-owner', caption: 'The compiler copies member by member. For a pointer, that is not enough.' },
     { t: 'syntax', id: 'five', title: 'The five that belong together' },
     {
@@ -523,6 +679,30 @@ const rules: Page = {
       ],
     },
     {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which of the five?',
+          ask: 'A class has a `std::string` and a `std::vector<int>`. Which of the five functions do you write?',
+          work: ['The string copies, moves and destroys itself.', 'The vector does the same.', 'The compiler puts these together, member by member.'],
+          answer: 'None.',
+        },
+        {
+          title: 'What the compiler copies',
+          ask: 'A class holds `int* p` from `new`, and writes no copy. After `Box b = a;` comes `*b.p = 5`. What does a see?',
+          work: ['The compiler copies the member p, and that is an address.', 'Now a.p and b.p lead to the same int.', 'At the end, both would delete it.'],
+          answer: 'The 5, for there is only one int.',
+        },
+        {
+          title: 'A single item',
+          ask: 'The block holds only one number. Are two owners less of a problem now?',
+          algo: 'pl-cpp-lif-owner',
+          input: { a: '7' },
+          answer: 'No. It is not the number of items that counts, but that two of them give back one block.',
+        },
+      ],
+    },
+    {
       t: 'use',
       good: [
         ['The C++ Core Guidelines', 'C.20: if you can avoid writing these operations, do.'],
@@ -537,7 +717,7 @@ const rules: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing only the destructor.', 'The copy still compiles, and the block is deleted twice.', 'Write all five, or use a vector.'],
+        ['Forgetting the old block in an assignment written by hand.', 'All looks right, but each assignment leaks one block.', 'Copy the new one first, then delete the old one.'],
         ['Forgetting `a = a` in an assignment written by hand.', 'The block is deleted before it is copied.', 'Copy first, then swap.'],
       ],
       points: [
@@ -550,7 +730,7 @@ const rules: Page = {
       t: 'make',
       id: 'deep',
       title: 'A copy of its own',
-      task: '`Box` keeps its int behind a pointer. Write its **copy constructor and destructor**, so that the copy has its own int. The input is a value for a, then a new one for b.',
+      task: '`Box` keeps its int behind a pointer. Write its **copy constructor and destructor**, so that the copy has its own int. The input is a value for a, then a new one for b. The assignment counts as written: `= delete` forbids it.',
       tests: [
         { input: '5 9\n', output: 'b starts with 5\n5 9\n' },
         { input: '-1 0\n', output: 'b starts with -1\n-1 0\n' },

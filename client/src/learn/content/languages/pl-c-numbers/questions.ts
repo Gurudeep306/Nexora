@@ -6,7 +6,7 @@ export const questions: Question[] = [
   {
     id: 'cnu-ma-neg', topic: T, page: 'maths', kind: 'match', difficulty: 'medium',
     title: 'Below zero',
-    prompt: 'What does each one make of −1.7?',
+    prompt: 'What does each one give?',
     left: ['`floor(-1.7)`', '`ceil(-1.7)`', '`round(-1.2)`'],
     right: ['−2', '−1, going up', '−1, the nearest'],
     explain: 'Down means towards the smaller numbers, so floor goes away from zero here.',

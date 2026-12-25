@@ -1,4 +1,5 @@
 {
   "title": "Undecidability",
-  "summary": "What no program can decide: the diagonal, the halting problem, reductions, Rice’s theorem, and one table for every “is it decidable?” question."
+  "summary": "What no program can decide: the diagonal, the halting problem, reductions, Rice’s theorem, and one table for every “is it decidable?” question.",
+  "flow": true
 }

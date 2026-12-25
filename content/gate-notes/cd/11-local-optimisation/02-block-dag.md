@@ -14,13 +14,59 @@ sources:
   - "Nexora's own text, examples and figures. Every DAG and rewritten block is worked out by _checks/cd/ch11_lessons.py and ch11_practice.py."
   - "PYQs: src/gate/questions.json (cd/optimization, cd/icg); every key derived again in _checks/cd/ch11_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 8.5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A block can compute the same value three times under three names. In a list of lines that is easy to
-miss. Draw the block as a graph of **values** and it shows at once: one value, one node.
+You go through a pile of bills and add 18 per cent tax to 500. Three bills later the same sum is asked again, only in another person's words. If you notice it, you copy the result. If not, you calculate it again.
+
+The compiler's code is full of such repeats. In a list of lines they are hard to see, because names change on the way. So we draw the block in a form where the same value cannot appear twice.
+
+:::why{#why-dag}
+- **The problem:** within one block the same value is often calculated several times under different names.
+- **The obvious way:** compare the text of the lines. Two times `b + c`, so drop the second.
+- **Where it hurts:** the text lies in both directions. `b + c` may mean something new if b was changed in between. And `x + c` may be the same value, if x is a copy of b.
+- **The idea:** forget the names and draw the **values**. Each value gets one point, and names are only labels stuck on it.
+:::
+
+:::viz{#story-tax-viz spec="cd-story-tax" mode="animate"}
+:::
+
+:::terms{#terms-dag}
+- **Graph:** points joined by arrows.
+- **Directed and acyclic:** the arrows have a direction, and no way leads back to where you started.
+- **DAG:** short for directed acyclic graph.
+- **Leaf:** a value that was there before the block began.
+- **Label:** a name stuck on a point. It can be moved to another point.
+- **Common subexpression:** a calculation that is needed more than once.
+:::
+
+## Draw four lines by hand
+
+```
+a = b + c
+d = b + c
+b = 7
+e = b + c
+```
+
+1. **Line 1.** b and c come from outside, so draw two leaves. Above them a `+`. Stick the label a on it.
+2. **Line 2.** The same operator over the same two points. There is already a `+` there. Draw nothing, only stick d beside a. **The repeat is found.**
+3. **Line 3.** The name b moves to a new point, 7. The old point stays where it was, for a and d are built on it.
+4. **Line 4.** It reads `b + c`, letter by letter like line 1. But b now sits on 7. So this is another pair of points, and a new `+` is drawn. Label e.
+
+Line 2 and line 4 have the same text. One was a repeat, the other was not. **The picture knew the difference, because it asks where a name sits now, not how it is spelt.**
+
+From a tree this differs in one point: a value may have several arrows coming from above. In a tree the shared part would be drawn twice.
+
+:::world{#world-dag}
+- **Git:** stores each version of a project as a point with arrows to the versions before it. That is a DAG, and equal files are stored once.
+- **Spreadsheets:** many cells may use the same cell, and none may use itself in a circle. The program complains about a “circular reference”.
+- **Build tools:** know that two programs need the same library, and build it once.
+:::
 
 ## Build it and count
+
+**Picture it:** a family tree in which two cousins share grandparents. You draw the grandparents once, with two lines down. If you drew them twice, you would count four people where there are two.
 
 **Spot it:** a few assignments and “how many nodes and edges in the DAG?”
 
@@ -201,6 +247,8 @@ The compiler cannot tell, so the first read is closed.
 :::
 
 ## Write the block back
+
+**Picture it:** a cook reads the finished plan and cooks from it. What no dish needs is not cooked. What two dishes need is cooked once. And the sauce is made before it is poured.
 
 **Spot it:** “the optimised code of the block”, “how many instructions are left”, or “which order is valid?”
 

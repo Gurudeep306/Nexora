@@ -349,7 +349,7 @@ const parentPage: Page = {
         ['Put the common data into animal and embed it.', 'That saves writing the name again.'],
         ['List what each can do: `type speaker interface { … }`.', 'This is what your function needs.'],
         ['Give dog and cat their own sound.', 'It hides the one of animal.'],
-        ['Write a function that takes a speaker.', 'The type inside decides, so the dog says wuff.'],
+        ['Write a function that takes a speaker.', 'The type inside decides, so the dog says woof.'],
       ],
     },
     {
@@ -392,9 +392,9 @@ const parentPage: Page = {
         },
         {
           title: 'Another sound',
-          ask: 'The dog of the animation now says miau. What does intro print?',
+          ask: 'The dog of the animation now says meow. What does intro print?',
           algo: 'pl-go-em-parent',
-          input: { s: 'miau' },
+          input: { s: 'meow' },
           answer: '“I say …”, as before. intro belongs to the animal, and the animal knows nothing about the dog.',
         },
       ],
@@ -421,20 +421,20 @@ const parentPage: Page = {
         'To let the outer type decide, pass an interface.',
       ],
     },
-    { t: 'arrange', id: 'introduce', title: 'Let the dog speak', goal: 'Write intro so that a dog says wuff. Give the dog its own sound.' },
+    { t: 'arrange', id: 'introduce', title: 'Let the dog speak', goal: 'Write intro so that a dog says woof. Give the dog its own sound.' },
     {
       t: 'make',
       id: 'voices',
       title: 'Everyone speaks',
-      task: 'Lines are `dog rex`, `cat tom` or `fish blub`. All embed `animal`, whose `sound()` gives `nothing`. A dog says `wuff`, a cat `miau`. A fish has **no sound of its own**. Print `rex says wuff`.',
+      task: 'Lines are `dog rex`, `cat tom` or `fish blub`. All embed `animal`, whose `sound()` gives `nothing`. A dog says `woof`, a cat `meow`. A fish has **no sound of its own**. Print `rex says woof`.',
       tests: [
-        { input: 'dog rex\ncat tom\nfish blub\n', output: 'rex says wuff\ntom says miau\nblub says nothing\n' },
+        { input: 'dog rex\ncat tom\nfish blub\n', output: 'rex says woof\ntom says meow\nblub says nothing\n' },
         { input: 'fish a\nfish b\n', output: 'a says nothing\nb says nothing\n' },
-        { input: 'cat dog\n', output: 'dog says miau\n' },
+        { input: 'cat dog\n', output: 'dog says meow\n' },
       ],
       slips: [
         { id: 'silent', out: ['rex says nothing\ntom says nothing\nblub says nothing\n', 'a says nothing\nb says nothing\n', 'dog says nothing\n'], say: 'A method of animal always finds the sound of animal. Take a function with an interface as its parameter.' },
-        { id: 'kind-named', out: ['dog says wuff\ncat says miau\nfish says nothing\n', 'fish says nothing\nfish says nothing\n', 'cat says miau\n'], say: 'You print the kind. The second word is the name.' },
+        { id: 'kind-named', out: ['dog says woof\ncat says meow\nfish says nothing\n', 'fish says nothing\nfish says nothing\n', 'cat says meow\n'], say: 'You print the kind. The second word is the name.' },
       ],
       hints: ['`type speaker interface { sound() string; who() string }`, and `who` belongs to animal.', 'dog and cat get a method sound. fish gets none.', '`func say(s speaker) { fmt.Println(s.who(), "says", s.sound()) }`'],
     },
@@ -557,12 +557,12 @@ const wrapPage: Page = {
       ],
       avoid: ['There is only one extra, and it is always needed. Then put it into the type itself.'],
     },
-    { t: 'breakit', id: 'empty-wrapper', title: 'Speak up', say: 'It should print WUFF.' },
+    { t: 'breakit', id: 'empty-wrapper', title: 'Speak up', say: 'It should print WOOF.' },
     {
       t: 'recap',
       mistakes: [
         ['Forgetting to pass the call on.', 'The inner one never hears of it.', 'Call the method of the inner one.'],
-        ['Leaving the inner one empty.', 'A panic at the first call.', '`loud{dog{"wuff"}}`'],
+        ['Leaving the inner one empty.', 'A panic at the first call.', '`loud{dog{"woof"}}`'],
       ],
       points: [
         'A layer holds an interface and fits it.',

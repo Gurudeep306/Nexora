@@ -44,13 +44,14 @@ export function tabFrom(view: string | null | undefined, offered: TabsOffered, r
   return pick(view) ?? pick(remembered) ?? list[0]
 }
 
-/** The address of a tab: the first offered tab drops `view`; other parameters stay. */
-export function tabSearch(tab: SubjectTab, search: string, offered: TabsOffered): string {
+/**
+ * The address of a tab. It always names the tab: without `?view=` the page opens
+ * the remembered one, so a bare address on Lessons led back to the Map.
+ */
+export function tabSearch(tab: SubjectTab, search: string): string {
   const q = new URLSearchParams(search)
-  if (tab === tabsFor(offered)[0]) q.delete('view')
-  else q.set('view', tab)
-  const s = q.toString()
-  return s ? `?${s}` : ''
+  q.set('view', tab)
+  return `?${q}`
 }
 
 export const TAB_LABEL: Record<SubjectTab, string> = {

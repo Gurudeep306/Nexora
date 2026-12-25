@@ -1,0 +1,494 @@
+{
+ "version": 1,
+ "title": "One sentence, two meanings",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "You hear: I saw the man with the telescope. Every word is clear. But who holds the telescope?",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "I",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "tel",
+   "icon": "search",
+   "label": "Telescope",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "man",
+   "icon": "user",
+   "label": "The man",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a",
+   "hidden": true,
+   "from": "tel",
+   "to": "me"
+  },
+  {
+   "type": "arrow",
+   "id": "b",
+   "hidden": true,
+   "from": "tel",
+   "to": "man"
+  },
+  {
+   "type": "box",
+   "id": "n8",
+   "label": "8",
+   "size": 17,
+   "hidden": true,
+   "x": 27,
+   "y": 143,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 138,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "m1",
+   "label": "-",
+   "size": 17,
+   "hidden": true,
+   "x": 147,
+   "y": 143,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 77,
+    "y": 138,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "n3",
+   "label": "3",
+   "size": 17,
+   "hidden": true,
+   "x": 267,
+   "y": 143,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 142,
+    "y": 138,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "m2",
+   "label": "-",
+   "size": 17,
+   "hidden": true,
+   "x": 387,
+   "y": 143,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 207,
+    "y": 138,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "n2",
+   "label": "2",
+   "size": 17,
+   "hidden": true,
+   "x": 507,
+   "y": 143,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 272,
+    "y": 138,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "g1",
+   "label": "(8 - 3) - 2 = 3",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 30,
+   "y": 225,
+   "w": 280,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 235,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "g2",
+   "label": "8 - (3 - 2) = 7",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 330,
+   "y": 225,
+   "w": 280,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 290,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First reading: I looked through my telescope and saw a man. The telescope belongs to me.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tel",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "With the telescope, I saw"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second reading: I saw a man who was carrying a telescope. The words are the same, but they are grouped differently.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "man",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The man with the telescope"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a line of code. The 3 stands between two minus signs, just as the telescope stands between two people. To which does it belong?",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "man",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tel",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n8",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Whose number is the 3?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Give it to the first minus: 8 - 3 is done first, and the result is 3.",
+   "patches": [
+    {
+     "id": "n8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Grouped from the left: 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Give it to the second minus: 3 - 2 is done first, and the result is 7. The same line, another number.",
+   "patches": [
+    {
+     "id": "n8",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Grouped from the right: 7"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You could ask the speaker. The compiler cannot ask you. So the rules of the language must allow only one grouping.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One line, one meaning"
+     }
+    }
+   ]
+  }
+ ]
+}

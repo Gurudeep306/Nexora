@@ -1,0 +1,438 @@
+{
+ "version": 1,
+ "title": "Who has heard the news?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A teacher tells a row of pupils one word: red. Each may talk only to the next one.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "t",
+   "icon": "user",
+   "label": "Teacher",
+   "cx": 95,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 48,
+    "cy": 65,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 245,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 130,
+    "cy": 65,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 395,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 210,
+    "cy": 65,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "user",
+   "label": "Chitra",
+   "cx": 545,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 292,
+    "cy": 65,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "nt",
+   "label": "red",
+   "size": 15,
+   "x": 27,
+   "y": 143,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 138,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "na",
+   "label": "?",
+   "size": 15,
+   "x": 177,
+   "y": 143,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 94,
+    "y": 138,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "nb",
+   "label": "?",
+   "size": 15,
+   "x": 327,
+   "y": 143,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 174,
+    "y": 138,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "nc",
+   "label": "?",
+   "size": 15,
+   "x": 477,
+   "y": 143,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 256,
+    "y": 138,
+    "w": 73
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "t-a",
+   "hidden": true,
+   "from": "t",
+   "to": "a"
+  },
+  {
+   "type": "arrow",
+   "id": "a-b",
+   "hidden": true,
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "type": "arrow",
+   "id": "b-c",
+   "hidden": true,
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 350
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The teacher stands first in the row and knows the word.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "nt",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The source stands in front"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha hears it from the teacher, Ben from Asha, Chitra from Ben. One walk through the row, and everybody knows it.",
+   "patches": [
+    {
+     "id": "t-a",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a-b",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b-c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "label": "red"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "label": "red"
+     }
+    },
+    {
+     "id": "nc",
+     "set": {
+      "label": "red"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "From the left: one walk is enough"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a declaration the teacher is the word int, and the pupils are the names. Each hears it from above or from the left: L-attributed.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "name a"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "name b"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "label": "name c"
+     }
+    },
+    {
+     "id": "nt",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "nc",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "int a, b, c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the source stands last, as in a, b, c : int. The parser meets a first, and nobody can tell a its type yet.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "label": "name a",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "name b",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "name c",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "label": "int",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t-a",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a-b",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b-c",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "nt",
+     "set": {
+      "label": "?",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "na",
+     "set": {
+      "label": "?"
+     }
+    },
+    {
+     "id": "nb",
+     "set": {
+      "label": "?"
+     }
+    },
+    {
+     "id": "nc",
+     "set": {
+      "label": "int"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "From the right: too late"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One walk no longer does it. Either you go back, or you collect the names and carry them up until the type is known.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Carry the names, or walk twice"
+     }
+    }
+   ]
+  }
+ ]
+}

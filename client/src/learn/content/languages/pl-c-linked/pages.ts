@@ -115,7 +115,7 @@ const walk: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Testing `p->next != NULL`.', 'The last item is left out, and an empty list crashes.', 'Ask about p itself.'],
+        ['Searching with `while (p->value != x)`.', 'If x is not there, p becomes NULL and is followed: a crash.', '`while (p != NULL && p->value != x)`'],
         ['Moving head to walk.', 'The front of the list is lost.', 'A second pointer does the walking.'],
       ],
       points: [
@@ -167,7 +167,7 @@ const push: Page = {
     {
       t: 'start',
       title: 'One more in front of the chain',
-      scene: 'Children stand in a line, each with a hand on the shoulder in front. A new child wants to lead. First the new hand, then the flag.',
+      scene: 'Children stand in a line, each with a hand on the shoulder of the next one. A new child wants to lead. First the new hand, then the flag.',
       before: 'In an array, you would move every item one place back to make room in front.',
       trouble: 'The more items there are, the longer it takes. And one day the array is full.',
       idea: 'Let the new node point to the old first one. **Then** let head point to the new node.',
@@ -269,7 +269,7 @@ const push: Page = {
       t: 'recap',
       mistakes: [
         ['Swapping the two steps.', 'The new node points to itself, and a walk never ends.', 'First n->next, then head.'],
-        ['Passing head instead of `&head`.', 'The list stays empty in main.', 'To change a pointer, hand over its address.'],
+        ['Making the node with `Node n;` in push.', 'It is gone when push returns, and head leads nowhere.', '`malloc` makes one that stays.'],
       ],
       points: [
         'Two pointers change, nothing moves.',

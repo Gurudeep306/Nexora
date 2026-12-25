@@ -20,6 +20,7 @@ const slips: PackSlips = {
   rooms: {
     'first-big': swap(s.rooms, ['-1 || rooms[i].beds < rooms[best].beds)', '-1)']),
     'still-free': swap(s.rooms, ['            rooms[best].taken = true;', '            Room given = rooms[best];\n            given.taken = true;']),
+    'last-equal': swap(s.rooms, ['rooms[i].beds <', 'rooms[i].beds <=']),
     biggest: swap(s.rooms, ['rooms[i].beds <', 'rooms[i].beds >']),
   },
 }

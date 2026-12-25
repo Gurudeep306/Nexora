@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Classes: a call finds its object through this, a constructor fills raw
@@ -99,7 +100,7 @@ export const guard: Algorithm = {
   random: () => ({ a: [rint(10, 60), rint(30, 90), rint(10, 60)].join(' ') }),
   code: {},
   run: (inp) => {
-    const a = (Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]) : [30, 80, 70]).slice(0, 4).map((x) => Math.max(1, Math.abs(x)))
+    const a = (Array.isArray(inp.a) && inp.a.length ? (inp.a as number[]) : [30, 80, 70]).slice(0, 4)
     return trace((t) => {
       const S = t.calls('s')
       let bal = 100
@@ -109,9 +110,9 @@ export const guard: Algorithm = {
       a.forEach((x, i) => {
         S.clear()
         S.push('take', { amount: x }).role('amount', 'active')
-        const ok = x <= bal
+        const ok = x >= 0 && x <= bal
         if (i === Math.min(1, a.length - 1)) t.ask({ q: `take(${x}) with ${bal} left. What is left then?`, answer: String(ok ? bal - x : bal), wrong: [String(ok ? bal : bal - x), '0'].filter((w) => w !== String(ok ? bal - x : bal)).concat('100').filter((w, k, l) => l.indexOf(w) === k && w !== String(ok ? bal - x : bal)), why: ok ? 'There is enough, so it is taken.' : 'take refuses, and the balance stays as it was.' })
-        t.step('check', `Is ${x} more than ${bal}? ${ok ? 'No.' : 'Yes.'}`)
+        t.step('check', x < 0 ? `Is ${x} below 0? Yes.` : `Is ${x} below 0, or more than ${bal}? ${ok ? 'No.' : 'Yes.'}`)
         S.clear()
         if (ok) {
           bal -= x
@@ -162,4 +163,4 @@ export const shared: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [self, build, guard, shared]
+export const algorithms: Algorithm[] = [...stories, self, build, guard, shared]

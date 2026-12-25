@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The adapters: brackets on a stack, jobs taking turns in a queue, a heap that
@@ -88,7 +89,7 @@ export const turns: Algorithm = {
       const show = (i: number) => `${name(i)}: ${need[i]}`
       const line = need.map((_, i) => i)
       line.forEach((i) => Q.push(show(i)))
-      t.step('start', `${need.length} jobs wait. ${name(0)} came first, so ${name(0)} is at the front.`)
+      t.step('start', need.length === 1 ? 'One job waits: A. It is at the front.' : `${need.length} jobs wait. ${name(0)} came first, so ${name(0)} is at the front.`)
       let asked = false
       let time = 0
       while (line.length) {
@@ -250,4 +251,4 @@ export const keep: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [brackets, turns, heap, keep]
+export const algorithms: Algorithm[] = [...stories, brackets, turns, heap, keep]

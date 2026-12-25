@@ -18,12 +18,33 @@ sources:
 updated: "2026-10-17"
 ---
 
-XOR is the odd one out among the gates. It has no controlling value, it does not obey absorption,
-and yet it has an algebra of its own that is *more* like school algebra than Boolean algebra is: you
-can cancel, you can "move terms across", and a chain of XORs simply counts. This lesson builds that
-algebra, applies it to parity, and then turns to the GATE favourite of defining a strange operator
-by a formula or a table and asking whether it is commutative or associative, or what a nested
-expression simplifies to. Sixteen previous-year questions live here.
+A small office keeps its data on two disks. Disks fail, so it buys a third. A full copy of both would
+need two more disks, and there is money for only one. Yet with that one spare, **either** disk can
+die and every bit comes back. What can you write on a single disk that protects two?
+
+:::why{#why-xor title="Why XOR gets its own lesson" depth="quick"}
+- **The problem:** Two disks hold 1011 and 0110. One spare disk must be enough to rebuild whichever one fails.
+- **The obvious way:** Combine the two disks with a gate you know, say AND or OR, and store the result.
+- **Where it hurts:** AND and OR forget. If the spare says $x \text{ OR } y = 1$ and $x$ is 1, then $y$ could be 0 or 1. The lost bit cannot be worked out.
+- **The idea:** Store the answer to "do they **differ**?". Now $x$ and that answer always tell you $y$. Asking the same question twice takes you back to where you started.
+:::
+
+:::viz{#world-disks spec="world-lost-disk" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-xor depth="quick"}
+- **XOR ($\oplus$):** 1 when the two bits differ, 0 when they are the same.
+- **XNOR ($\odot$):** the opposite question. It is 1 when the two bits are equal.
+- **Parity:** whether the number of 1s in a row of bits is even or odd. A chain of XORs works it out.
+- **Commutative:** the order does not matter, so $x * y = y * x$.
+- **Associative:** the brackets do not matter, so $(x * y) * z = x * (y * z)$.
+:::
+
+By the end of this lesson you can:
+
+- cancel terms in a long XOR expression, as you would in school algebra;
+- say what must be true of the bits when their XOR is 0 or 1;
+- take a strange operator that GATE defines, recognise it, and test it for order and brackets.
 
 ## Where this fits
 
@@ -69,7 +90,18 @@ All three views are the same truth table, 0, 1, 1, 0. The "addition" view is the
 algebra easy, because addition modulo 2 behaves like ordinary addition with one extra rule:
 $1 + 1 = 0$.
 
+:::world{#world-xor depth="quick"}
+- **Disk arrays (RAID 5):** each stripe across the disks keeps one XOR block. When a disk dies, the array XORs the others to rebuild it.
+- **Encryption:** a stream cipher XORs your message with a secret stream of bits. The receiver XORs with the same stream, and the message returns.
+- **Adding numbers:** the sum bit of every binary adder is an XOR. Chapter 4 builds it.
+- **What it cannot do:** XOR says **that** one bit is wrong, not **which** one. If two bits flip, the parity looks right and the error passes unseen.
+:::
+
 ## Forms of XOR and XNOR
+
+"They differ" can happen in two ways: the first is 0 and the second is 1, or the other way round.
+Written with the gates you know, that sentence is already a formula. Said in other words, "at least
+one, but not both", it gives a second formula for the same gate.
 
 :::definition{#xor-forms term="Expressions for XOR" depth="quick"}
 $$
@@ -94,6 +126,12 @@ XOR $= x'y + xy' = (x + y)(xy)'$; XNOR $= xy + x'y' = (x \oplus y)'$. XOR is "di
 :::
 
 ## The laws of XOR
+
+The spare disk worked because of one fact: XOR with the same bit twice changes nothing. That fact and
+a few like it make XOR easier than AND and OR. You may drop pairs, change the order, and move a term
+to the other side of an equation.
+
+Check each row by asking "do these two differ?".
 
 :::table{#xor-laws title="Laws of XOR" depth="quick"}
 | Law | Statement | Why (one line) |
@@ -441,10 +479,12 @@ cancel and move terms across. Each complement toggles XOR ↔ XNOR. Only AND dis
 ## Parity: the XOR of many inputs
 
 :::intuition{#parity-intuition title="A light that every switch can flip" depth="standard"}
-Imagine a lamp wired so that each of $n$ switches, when flipped, toggles it. Start with every switch
-down and the lamp off. Flip some switches up: each one toggles the lamp once, so the lamp is on exactly
-when an odd number of switches are up. That lamp is an $n$-input XOR. It does not care which switches
-are up, or in what order you flipped them: only how many, and only whether that number is odd.
+Imagine a lamp wired so that each of $n$ switches, when flipped, toggles it. Start with every
+switch down and the lamp off. Flip some switches up: each one toggles the lamp once, so the lamp
+is on exactly when an odd number of switches are up.
+
+That lamp is an $n$-input XOR. It does not care which switches are up, or in what order you
+flipped them: only how many, and only whether that number is odd.
 :::
 
 :::theorem{#parity name="An n-input XOR computes odd parity" depth="standard"}
@@ -479,10 +519,12 @@ operations.
 :::
 
 :::trap{#trap-n-times title="Copies or operations?" depth="quick"}
-"B XORed with itself $n$ times" is ambiguous. If it means $n$ XOR **operations**, there are $n + 1$
-copies, so the result is $B$ when $n$ is **even** and 0 when $n$ is odd. If it means $n$ **copies**, it
-is the other way round. The 1998 GATE question uses the first reading (its key: "unchanged when $n$ is
-even"). Always translate the words into a count of copies before applying the rule.
+"B XORed with itself $n$ times" is ambiguous. If it means $n$ XOR **operations**, there are
+$n + 1$ copies, so the result is $B$ when $n$ is **even** and 0 when $n$ is odd.
+
+If it means $n$ **copies**, it is the other way round. The 1998 GATE question uses the first
+reading (its key: "unchanged when $n$ is even"). Always translate the words into a count of
+copies before applying the rule.
 :::
 
 ### Worked examples: parity
@@ -717,20 +759,23 @@ $0$.
 ::::
 
 :::trap{#trap-xnor-convention title="An n-input XNOR gate is not always the XNOR chain" depth="quick"}
-A catalogue "3-input XNOR gate" is defined as the **complement** of the 3-input XOR (1 for an even
-number of 1s). The chain $x \odot y \odot z$ of two 2-input XNOR gates is the XOR itself (1 for an odd
-number of 1s). They agree only for an even number of inputs. When a question writes the operator
-$\odot$ between three variables, it means the chain.
+A catalogue "3-input XNOR gate" is defined as the **complement** of the 3-input XOR (1 for an
+even number of 1s).
+
+The chain $x \odot y \odot z$ of two 2-input XNOR gates is the XOR itself (1 for an odd number of
+1s). They agree only for an even number of inputs. When a question writes the operator $\odot$
+between three variables, it means the chain.
 :::
 
 ## Properties of operators
 
 :::intuition{#ops-intuition title="Does the order of the ingredients matter?" depth="standard"}
 Mixing flour and sugar gives the same bowl whichever goes in first: that is commutativity. Mixing
-flour with sugar and then adding eggs gives the same batter as mixing sugar with eggs and then adding
-flour: that is associativity. Some kitchen operations fail one or both tests (you cannot "un-bake").
-For a Boolean operator both questions are decided by its table: commutativity by two rows, associativity
-by eight.
+flour with sugar and then adding eggs gives the same batter as mixing sugar with eggs and then
+adding flour: that is associativity.
+
+Some kitchen operations fail one or both tests (you cannot "un-bake"). For a Boolean operator
+both questions are decided by its table: commutativity by two rows, associativity by eight.
 :::
 
 GATE often defines an operator, by a formula or a table, and asks about its properties. Here are

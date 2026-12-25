@@ -24,18 +24,40 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small shop that keeps its only ledger in one notebook. If that notebook burns, the shop
-loses every record it has. Now picture ten shops on the same street, each keeping a copy of the same
-ledger: a fire in one shop changes nothing for the others. And picture a third shop that, instead of
-copying the whole ledger, keeps only a one-line checksum of every page — enough to reconstruct any
-single lost page from the other nine. Those are the two ideas behind **RAID**: spread data over many
-disks (**striping**) for speed, and add **mirroring** or **parity** for fault tolerance.
+All your photos from ten years are on one disk. One morning it makes a clicking noise, and that was that. A disk is a machine with moving parts, and one day every machine breaks.
 
-The second half of this lesson is about a different failure: not a dead disk, but a **power cut in
-the middle of a write**. A file update touches several on-disk structures at once, and a crash between
-two of those writes leaves them contradicting each other. We will see exactly how that happens, how
-**fsck** repairs it at the next boot, and how **journaling** (a write-ahead log) makes tearing
-impossible in the first place.
+What could you have done? You could have kept a second copy. That is safe, but it costs twice as much. There is also a trick by which **one** extra disk protects three, four or five others. It sounds like magic, and it is only a little arithmetic with 0 and 1.
+
+:::why{#why-raid}
+- **The problem:** disks break. And one disk alone is slow.
+- **The obvious way:** a full copy on a second disk. Safe, but half of the space is gone.
+- **The idea:** put the data on several disks, and on one more a kind of **sum**. If any one disk fails, its content can be worked out from the others.
+- **A second problem:** the power goes off in the middle of a write. No disk is broken, but the notes of the file system no longer agree. The cure is to write down first what you are *going* to do: a **journal**.
+:::
+
+:::viz{#story-disks-viz spec="os-story-disks" mode="animate"}
+:::
+
+:::terms{#terms-raid}
+- **RAID:** several disks that work together like one.
+- **Striping:** the data is spread over the disks, piece by piece.
+- **Mirroring:** everything is there twice.
+- **Parity:** the XOR of the pieces. It says whether the number of 1s is odd.
+- **Rebuild:** working out the content of a dead disk for its replacement.
+- **Crash consistency:** after a power cut, the notes of the file system still agree.
+- **Journal:** the place where changes are written first.
+:::
+
+:::world{#world-raid}
+- **Data centres** have so many disks that some fail every day. Nobody notices, because the data is there more than once.
+- **A small network disk** for the home often has two disks that are mirrors of each other.
+- **After a power cut** your computer starts again in seconds. Its file system has a journal. In the 1990s one waited for a long check.
+- **A RAID is no backup.** If you delete a photo, it is deleted on all disks at once.
+:::
+
+**The path.** First dead disks: three building blocks, and the RAID levels made from them. Parity is worked out bit by bit, so that you can check the trick yourself. Then the power cut: how it damages a file system, how `fsck` repairs it, and how a journal prevents it.
+
+
 
 This lesson is beyond the GATE syllabus, but GATE has asked the one conceptual question about it
 (1999), and the ideas — redundancy, XOR, write-ahead — show up in interviews and in the virtual-memory
@@ -43,29 +65,16 @@ and database courses.
 
 ## Where this fits
 
-This lesson builds on [file systems](lesson:file-systems) and [file allocation](lesson:file-allocation):
-you should know that a disk is a row of numbered **blocks**, that the file system keeps structures like
-the inode, the data bitmap and the directory on those blocks, and that every one of those structures
-lives in blocks that can be read or written only one at a time. The disk-scheduling lesson of this
-chapter shows how the arm visits those blocks; this lesson shows what happens when several disks are
-used together, and what happens when the power dies mid-write.
-
-:::table{#radar title="GATE radar: RAID and crash consistency" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 1 (1999, MSQ, 2 marks) |
-| Pattern 1 | What RAID is for: fault tolerance and high speed (1999) — everything else on this topic is beyond the GATE syllabus |
-| What examiners test | Only the purpose of RAID; the numerical RAID and journaling material is university-course depth, taught here in full |
-:::
+- **You can already:** say what inodes, directories and free lists are ([file systems](lesson:file-systems)), and how the blocks of a file are found ([file allocation](lesson:file-allocation)).
+- **What is still missing:** we always assumed that the disk works and that every write is finished.
+- **What you get here:** what to do when a disk dies, and when the power goes off in the middle.
 
 ## Why disks fail, and what that costs
 
 :::intuition{#disk-failure title="A thousand disks in a data centre" depth="standard"}
-A single modern disk has a mean time between failures (MTBF, often quoted as MTTF) of roughly
-100,000 hours — about 11 years. That sounds safe until you run 1,000 disks: then one disk dies every
-100 hours, about five a month. Failure is not a rare accident; at scale it is a daily event. So the
-question is never "will a disk fail?" but "when it fails, what breaks?". RAID is the answer to the
-second question.
+Suppose a disk lasts 100,000 hours on average, more than 11 years. That sounds safe. Now you have 1,000 of them. Then *some* disk fails about every 100 hours, seven times a month.
+
+So with many disks the question is not whether one will fail. It is: **what happens then?** RAID is an answer to that.
 :::
 
 :::definition{#raid-def term="RAID" depth="standard"}
@@ -110,18 +119,16 @@ is exactly why RAID exists.
 
 ## The three primitives: striping, mirroring, parity
 
-Think of a warehouse with four conveyor belts (the disks) and a row of boxes (the data chunks).
-**Striping** means box $i$ goes on belt $i \bmod 4$, so all four belts move at once when you ship a
-large order. **Mirroring** means every box is packed twice, once for belt A and once for belt B.
-**Parity** means that for every four boxes you pack a fifth "checksum box" that can rebuild any one
-missing box.
+Three building blocks are enough for everything that follows:
+
+- **Striping:** piece 0 goes to disk 0, piece 1 to disk 1, and so on, then again from the beginning. All disks work at the same time. Fast, but not safe.
+- **Mirroring:** each piece is on two disks. Safe, but it takes twice the space.
+- **Parity:** one more piece holds the XOR of the others. Safe against one failure, for little space.
 
 :::definition{#stripe-def term="Striping and the stripe unit" depth="standard"}
-In **striping**, the disk array is divided into **chunks** (also called **stripes units** or
-**stripe elements**) of a fixed size, typically 16–256 KB. Chunk $i$ of the logical disk is stored on
-physical disk $i \bmod n$, at stripe row $\lfloor i/n \rfloor$. A **stripe** is one row: the set of
-chunks $\{kn, kn+1, \dots, kn+n-1\}$ that sit on the $n$ disks at the same row. Striping alone is
-**RAID 0**.
+In **striping**, the data is cut into **chunks** (stripe units) of a fixed size, often 16 to 256 KB. With $n$ disks, chunk $i$ is on disk $i \bmod n$, in row $\lfloor i/n \rfloor$.
+
+A **stripe** is one such row over all disks: the chunks $\{kn, kn+1, \dots, kn+n-1\}$. Striping alone is **RAID 0**.
 :::
 
 :::viz{#stripe-viz spec="os-raid-and-journaling-stripe" mode="animate" depth="standard"}
@@ -276,20 +283,20 @@ the leftover space on bigger disks is wasted. GATE-style numericals sometimes hi
 
 ## RAID 4 vs RAID 5: why the parity disk must rotate
 
-Picture a toll booth where every car must pay at one specific booth (RAID 4): that booth becomes the
-bottleneck no matter how many other booths are free. Now rotate the toll collector across booths
-each hour (RAID 5): the load spreads out.
+Where do we put the parity? The simplest answer is: all of it on one extra disk (RAID 4). But *every* write to *any* disk changes the parity as well. So this one disk is always busy, and the others wait for it. RAID 5 spreads the parity over all disks in turn, and the queue is gone.
 
 :::viz{#raid5-viz spec="os-raid-and-journaling-raid5" mode="animate" depth="standard"}
 :::
 
 :::definition{#small-write term="The small-write penalty" depth="standard"}
-A **small write** is a write smaller than one stripe. With parity, updating one data block $D_i$
-requires the new parity $P' = P \oplus D_i^{old} \oplus D_i^{new}$, so the controller must **read the
-old data block and the old parity**, then **write the new data block and the new parity**: 2 reads +
-2 writes. In RAID 4 all those parity reads/writes hit the single parity disk; in RAID 5 they spread
-over all disks. A **large (full-stripe) write** computes parity directly from the new data and skips
-the reads entirely.
+A **small write** changes only a part of a stripe. The new parity is $P' = P \oplus D_i^{old} \oplus D_i^{new}$, so the controller must
+
+- **read** the old data block and the old parity block;
+- **write** the new data block and the new parity block.
+
+That is 2 reads + 2 writes for one block. In RAID 4 half of them go to the one parity disk, in RAID 5 they are spread.
+
+A **full-stripe write** is better: the parity is worked out from the new data alone, and nothing has to be read.
 :::
 
 ::::example{#ex-small-write level="medium" title="Counting a small write's accesses" depth="standard"}
@@ -331,9 +338,9 @@ tolerance — the rotation is the entire difference.
 ## Parity computed bit by bit
 
 :::intuition{#xor-analogy title="The torn receipt" depth="standard"}
-Suppose three friends each write a number on a slip, and you keep a fourth slip with the XOR of the
-three. If any one slip is lost, you can recompute it: the XOR of the other three. XOR is addition
-without carry — flipping a bit twice cancels it — so the "checksum" slip always balances the set.
+Now the trick. Three friends each have a card with 0 or 1: say 1, 0, 1. On a fourth card you write 0 or 1 so that the **number of 1s is even**. Here that is 0. Then one friend loses their card. Look at the other three: they must add up to an even number of 1s. So you *know* what was on the lost card.
+
+It works for any card, and for all bits at the same time.
 :::
 
 :::viz{#parity-viz spec="os-raid-and-journaling-parity" mode="animate" depth="standard"}
@@ -434,10 +441,7 @@ new blocks: they give zero.
 
 ## Rebuilding a failed disk
 
-When a disk in a parity array dies, the array keeps running in **degraded mode** — every read of a
-chunk on the dead disk is served by XOR-ing the other disks' chunks in that stripe. Then a
-replacement disk is inserted and **rebuilt**: every stripe is read, the missing block is recomputed
-by XOR, and written to the new disk.
+When a disk dies, nothing stops. The array works on in **degraded mode**: whenever something from the dead disk is needed, it is worked out from the other disks. Meanwhile somebody puts in a new disk. Then the array goes through all stripes, works out each missing block and writes it there. This is the **rebuild**.
 
 :::viz{#rebuild-viz spec="os-raid-and-journaling-rebuild" mode="animate" depth="standard"}
 :::
@@ -477,12 +481,12 @@ standard argument for RAID 6 on large arrays.
 
 ## RAID 6: two parity blocks
 
-RAID 6 keeps, per stripe, the XOR parity $P$ (as in RAID 5) plus a second parity block $Q$ computed
-with **Reed–Solomon codes over GF(2\^8)** — arithmetic on bytes where multiplication is carry-less
-modulo the polynomial $x^8+x^4+x^3+x^2+1$. With data bytes $D_0, \dots, D_{k-1}$,
-$Q = \bigoplus_i g^i \cdot D_i$ in GF(2\^8), where $g = 2$ and $g^i$ is the $i$-th power of 2 in the
-field. Any **two** lost blocks can then be solved for, so the array survives two simultaneous
-failures at $(n-2)d$ capacity.
+During a rebuild a *second* disk may fail. With one parity block you would lose everything. So RAID 6 keeps two different ones per stripe:
+
+- $P$, the XOR as in RAID 5;
+- $Q = \bigoplus_i g^i \cdot D_i$, a sum in which each block has another weight. It is calculated in the field GF(2\^8), modulo $x^8+x^4+x^3+x^2+1$, with $g = 2$ (**Reed–Solomon code**).
+
+It is like having two equations for two unknowns. Any **two** lost blocks can be found again. The capacity is $(n-2)d$.
 
 ::::example{#ex-raid6-q level="medium" title="One Q-parity byte in GF(2^8)" depth="standard"}
 A stripe has data bytes $D_0 = 1$, $D_1 = 2$, $D_2 = 4$ (as integers). Compute the Q byte with
@@ -507,12 +511,13 @@ ordinary integer arithmetic would say 256, which overflows a byte.
 :::viz{#raid10-viz spec="os-raid-and-journaling-raid10" mode="animate" depth="standard"}
 :::
 
-RAID 10 is "1 + 0": first mirror pairs (RAID 1), then stripe across the pairs (RAID 0). It gives
-parallel reads AND writes across pairs, survives one failure per pair, and costs half the capacity.
-It is the standard choice for databases that need both speed and safety on small-to-medium data.
-RAID 01 (mirror of stripes) is the reverse composition: stripe first, then mirror the whole stripe —
-it survives one failure but a second failure in the same stripe copy can kill it, so RAID 10 is
-usually preferred.
+**RAID 10** is "1 + 0": first make pairs of mirrors, then stripe over the pairs.
+
+- Reads and writes go to all pairs at once, and a small write needs no parity.
+- It survives one failure in *each* pair.
+- Half of the space is used for the copies. Databases often accept this.
+
+**RAID 01** is the other way round: first stripe, then mirror the whole. After one failure, one complete side is out of use, and any failure on the other side is fatal. So RAID 10 is usually preferred.
 
 :::note{#raid10-gate title="Why this matters in GATE" depth="quick"}
 If a question pairs "fast AND fault-tolerant", the answer is RAID 10, not RAID 5. **Common mistake:**
@@ -521,9 +526,7 @@ quoting RAID 5's $(n-1)d$ for RAID 10 — mirroring halves capacity, so it is $(
 
 ## Choosing a level in practice
 
-Think of buying insurance: you pay capacity (money) to survive failures (accidents), and you choose
-the cheapest policy that covers the accidents you actually fear. The same arithmetic picks a RAID
-level.
+There is no best level. Ask three questions: How many disks may fail at the same time? How much space may I give up? Are there many small writes? The answers lead to one level almost by themselves.
 
 :::definition{#choose-def term="A decision rule for picking a level" depth="standard"}
 1. Need speed only, data is disposable (scratch, caches): **RAID 0**.
@@ -564,16 +567,14 @@ rebuild, which is exactly when there is no redundancy left.
 
 ## Crash consistency: when the power dies mid-write
 
-Picture a ledger clerk who must record a sale in three places: the day book, the stock card, and the
-cash box. If the power dies after the day book but before the cash box, the ledger says one thing and
-the cash says another — and nobody knows which write was lost. A file system has the same problem.
+Now the other accident. You sell a book in your shop. Three things must be written down: the list of sales, the stock, the money. After the second one the lights go out. Next morning the lists do not agree, and nobody knows which one is right.
+
+A file system has the same problem, because it also keeps several lists.
 
 :::definition{#crash-def term="Crash consistency" depth="standard"}
-A file-system update usually touches **several on-disk structures** (e.g. appending a block touches the
-directory entry if the file is new, the inode bitmap, the inode, the data bitmap and the data block).
-If the machine crashes after only some of those writes reach the disk, the structures can contradict
-each other — the file system is **inconsistent**. **Crash consistency** is the property that after any
-crash and reboot, the on-disk structures are consistent again.
+One change to a file usually touches **several places** on the disk. To append a block, for example: the data block, the bitmap of free blocks and the inode. The disk can write only one after the other.
+
+If the power fails in between, some are new and some are old. They contradict each other: the file system is **inconsistent**. **Crash consistency** means that after any crash and restart they agree again.
 :::
 
 :::viz{#crash-viz spec="os-raid-and-journaling-crash" mode="animate" depth="standard"}
@@ -607,18 +608,16 @@ the fundamental problem is that the update was not atomic.
 ## fsck: detect and repair at boot
 
 :::intuition{#fsck-analogy title="The auditor who re-reads everything" depth="standard"}
-After a suspected error in the ledgers, an auditor cannot know which entry is wrong, so she re-reads
-ALL of them and fixes every mismatch she finds. That is **fsck**: at boot, after a crash, it scans
-every on-disk structure, finds contradictions, and repairs them using fixed rules about which
-structure is authoritative.
+The first cure is an auditor. After a crash, nobody knows what was being written. So the auditor goes through **all** the books, compares them, and corrects whatever does not fit. The program for this is called **fsck**. It works, but it has to read everything, and large disks have a lot to read.
 :::
 
 :::definition{#fsck-def term="fsck" depth="standard"}
-**fsck** (file system check) scans the superblock, the inode bitmaps, the data bitmaps, all inodes and
-all directory entries, and repairs inconsistencies, typically: an allocated inode whose bitmap bit
-is clear → set the bit; an inode referencing a block the bitmap calls free → set the block's bit
-(trusting the inode); a block marked used but referenced by no inode → free it; a directory entry
-pointing at an unallocated inode → remove the entry; an allocated but empty inode → free it.
+**fsck** (file system check) reads the superblock, the bitmaps, all inodes and all directories. When two of them disagree, it follows fixed rules:
+
+- an inode uses a block that the bitmap calls free → mark the block as used (it believes the inode);
+- a block is marked used, but no inode has it → free it;
+- a directory entry leads to an inode that is not in use → remove the entry;
+- the link count of an inode is wrong → count again and correct it.
 :::
 
 :::viz{#fsck-viz spec="os-raid-and-journaling-fsck" mode="animate" depth="standard"}
@@ -666,20 +665,19 @@ are unrecoverable). The fix is not a faster fsck but not needing it — journali
 ## Journaling: write-ahead logging
 
 :::intuition{#wal-analogy title="The lab notebook" depth="standard"}
-A chemist never writes results only in the final report: she first writes them in a lab notebook, and
-only later copies them into the report. If the power dies, the notebook still says exactly what was
-meant to happen. A **journal** (write-ahead log, WAL) is the file system's lab notebook: updates are
-written to the log and committed there BEFORE they are applied to the real structures.
+The second cure is better: think *before* you write. Put a note on the desk: "I am going to: add the sale, reduce the stock by one, put in 300. **Complete.**" Only then change the three lists.
+
+If the lights go out, look at the note in the morning. Does it say "complete"? Then do everything on it once more. Is it unfinished? Then throw it away, since nothing has been changed yet. This note is the **journal**.
 :::
 
 :::definition{#journal-def term="Journaling (write-ahead log)" depth="standard"}
-The file system reserves a small **journal** region on disk. To perform an update, it: (1) writes a
-**transaction-begin** record (TxB) to the journal; (2) writes all the new versions of the blocks the
-update touches into the journal; (3) writes a **commit** record (TxE) — at this instant the
-transaction is committed; (4) later **checkpoints** the blocks from the journal to their final
-locations and frees the journal space. On recovery after a crash: transactions without a commit
-record are **ignored**; committed transactions are **replayed** from the journal. The real
-structures are therefore never left half-updated.
+A small area of the disk is kept as the **journal**. To make a change:
+
+1. write a **begin** record (TxB) and the new version of all blocks concerned into the journal;
+2. when these are safely on the disk, write the **commit** record (TxE). From this moment the change counts;
+3. later copy the blocks to their real places (**checkpoint**), and free the journal.
+
+After a crash, changes **with** a commit record are done again from the journal (**replay**). Those **without** are ignored. So nothing is ever half done.
 :::
 
 :::viz{#journal-viz spec="os-raid-and-journaling-journal" mode="animate" depth="standard"}
@@ -744,27 +742,29 @@ would be complete. Either way: consistent.
 ::::
 
 :::trick{#trick-journal title="Shortcut: commit record = atomicity point" depth="standard"}
-Whenever you analyse a crash scenario, find the **commit record**: writes before it in the log are
-replayed, writes after it (in the log) are ignored. Everything before the commit that never reached
-the final structures is redone from the log. *Worked use:* in the example above the crash is before
-TxE, so nothing is replayed — the answer in one line.
+In every crash question, look for the **commit record**.
+
+- It is on the disk: the change is done again from the journal, completely.
+- It is not: the change is ignored, completely.
+
+*Worked use:* in the example above, the crash comes before TxE. So nothing is replayed.
 :::
 
 ## Log-structured file systems, briefly
 
 :::intuition{#lfs-analogy title="The append-only diary" depth="standard"}
-Instead of correcting a diary in place, you keep appending new entries at the back and treat the newest
-entry as the truth; a cleaner later copies the live entries into a fresh diary and burns the old one.
-A **log-structured file system (LFS)** does exactly that with disk blocks.
+One can take this idea to its end. If everything is written into the journal first anyway, why write it a second time? Let the journal *be* the file system.
+
+You only ever add at the end, as in a diary, and the newest entry counts. From time to time, somebody copies what is still valid and throws the old pages away.
 :::
 
 :::definition{#lfs-def term="Log-structured file system" depth="standard"}
-In an LFS, ALL writes — data and metadata — are appended sequentially to an append-only **log** on
-disk; nothing is ever overwritten in place. An **inode map** in memory (checkpointed to the log)
-points each file to the newest version of its inode, and each inode points to the newest version of
-its blocks. Old versions become garbage, collected later by **segment cleaning**. Because every write
-is one sequential append, write performance is excellent and crash recovery is simply "replay the
-log" — the same idea as journaling, taken to the whole disk.
+In a **log-structured file system (LFS)** everything is written one after the other to the end of a **log**. Nothing is overwritten in place.
+
+- An **inode map** says where the newest version of each inode is, and the inode says where the newest blocks are.
+- Old versions become garbage and are collected by **segment cleaning**.
+- Writing is very fast, since the arm hardly has to move.
+- After a crash, the system goes to the last saved map and follows the log from there.
 :::
 
 :::viz{#lfs-viz spec="os-raid-and-journaling-lfs" mode="animate" depth="standard"}
@@ -791,6 +791,14 @@ LFS overwrites blocks in place like a normal file system; it never does.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: RAID and crash consistency" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 1 (1999, MSQ, 2 marks) |
+| Pattern 1 | What RAID is for: fault tolerance and high speed (1999) — everything else on this topic is beyond the GATE syllabus |
+| What examiners test | Only the purpose of RAID; the numerical RAID and journaling material is university-course depth, taught here in full |
+:::
 
 **What RAID is for** — tests the purpose of RAID configurations (fault tolerance and speed, never
 density); revise the RAID definition and the level map. The walkthrough reasons through each option:

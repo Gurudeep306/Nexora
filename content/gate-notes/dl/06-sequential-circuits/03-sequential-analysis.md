@@ -19,30 +19,58 @@ sources:
 updated: "2026-10-20"
 ---
 
-*Storage elements, lesson 3 of 3.* [Lesson 2](lesson:flip-flops) gave us four flip-flops and their
-characteristic equations, one flip-flop at a time. Real circuits wire several flip-flops together, feed
-each one's output into the logic that drives the others, and let a single clock tick them all at once.
-GATE then hands you such a circuit and asks what it does: which state comes next, what the flip-flops
-hold after four clocks, which states can never appear, what bit sequence comes out. This lesson teaches
-one method that answers every one of those questions. We will see why **synchronous** circuits (one
-clock for every flip-flop) are the ones we can analyse at all, turn a circuit into **input equations**,
-**state equations** and a **state table**, draw the **state diagram**, trace it clock by clock without
-the classic update-order mistake, find the states that are **reachable** and the **cycle** every
-circuit must fall into, and read outputs at the right moment. Thirteen GATE questions, from 1991 to
-2023, are all instances of this one procedure.
+A traffic signal is run by two flip-flops and three gates. It is red now. You have the drawing, but nobody to
+ask. What will it show at the next tick? What will it show after **100 ticks**? And can it ever get stuck
+in a pattern that is no colour at all?
+
+You could follow the wires 100 times. Or you could do it **once for each pattern**, draw a small map, and
+read all the answers from it.
+
+:::why{#why-analysis-seq title="Why we make a table and a map" depth="quick"}
+- **The problem:** Several flip-flops feed each other through gates and all change at the same tick. You must say what the circuit does.
+- **The obvious way:** Start from the first state, and trace the wires tick after tick.
+- **Where it hurts:** 100 ticks are 100 chances for a slip. The trace also says nothing about the patterns it never visited.
+- **The idea:** Two flip-flops have only 4 patterns. Work out the next pattern **once for each**. That table answers every question, because the circuit has nothing else to go by.
+:::
+
+:::viz{#world-signal spec="world-signal-after-100-ticks" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-seq-analysis depth="quick"}
+- **State:** the bits in all the flip-flops together, at one moment.
+- **Synchronous:** all flip-flops use the same clock, so all of them change together.
+- **State equation:** the formula for the next value of one flip-flop.
+- **State table and state diagram:** the same facts, once as a list and once as a map with arrows.
+- **Reachable:** a state that you can get to from the start.
+- **Cycle:** a ring of states that the circuit runs round for ever.
+:::
+
+By the end of this lesson you can:
+
+- turn any synchronous circuit into equations, a table and a diagram, in a fixed order;
+- trace it clock by clock, without the classic mistake of using a new value too early;
+- find its unreachable states and its cycle, and read the output at the right moment.
+
+Thirteen GATE questions, from 1991 to 2023, are this one procedure.
 
 ## Where this fits
 
 [Lesson 1](lesson:latches) showed what feedback does inside a single storage cell, and
-[Lesson 2](lesson:flip-flops) built the edge-triggered flip-flop whose output moves only just after a
-clock edge. This lesson zooms out from one flip-flop to a **machine** of several. The tools are the
-ones you already have: the characteristic equations $Q^+ = D$, $Q^+ = T \oplus Q$ and
-$Q^+ = J\overline{Q} + \overline{K}Q$ from Lesson 2, and the plain combinational evaluation of
-[Chapter 2](lesson:gate-circuit-analysis) for the gates between the flip-flops. What is new is the
-bookkeeping: how to organise the work so that the answer to any question can be read off one table.
-The same table is the starting point of counter design in [Lesson 5](lesson:synchronous-counter-design),
-of registers in [Lesson 6](lesson:shift-registers) and of state machines in
-[Lesson 7](lesson:finite-state-machines), where we run the procedure backwards.
+[Lesson 2](lesson:flip-flops) built the edge-triggered flip-flop whose output moves only just
+after a clock edge. This lesson zooms out from one flip-flop to a **machine** of several.
+
+The tools are the ones you already have: the characteristic equations $Q^+ = D$,
+$Q^+ = T \oplus Q$ and $Q^+ = J\overline{Q} + \overline{K}Q$ from Lesson 2, and the plain
+combinational evaluation of [Chapter 2](lesson:gate-circuit-analysis) for the gates between the
+flip-flops.
+
+What is new is the bookkeeping: how to organise the work so that the answer to any question can
+be read off one table.
+
+The same table is the starting point of counter design in
+[Lesson 5](lesson:synchronous-counter-design), of registers in [Lesson 6](lesson:shift-registers)
+and of state machines in [Lesson 7](lesson:finite-state-machines), where we run the procedure
+backwards.
 
 :::table{#radar title="GATE radar: analysing synchronous circuits" depth="quick"}
 | What | Detail |
@@ -60,17 +88,20 @@ of registers in [Lesson 6](lesson:shift-registers) and of state machines in
 ## What a synchronous sequential circuit is
 
 :::intuition{#analysis-intuition title="A board game played by wires" depth="standard"}
-Think of a board game. Your **position** on the board right now and the number on the **dice** decide
-where you will be after your turn, and the rule that turns "position and dice" into "next position" is
-printed in the rule book. Between turns nothing moves. The game is completely described by the rule
-book: if you know where you are and what you roll, you know where you will be.
+Think of a board game. Your **position** on the board right now and the number on the **dice**
+decide where you will be after your turn, and the rule that turns "position and dice" into "next
+position" is printed in the rule book.
 
-A synchronous sequential circuit is that game played by wires. The **position** is the set of bits held
-in the flip-flops (the **state**), the **dice** are the external inputs, the **turn** is a clock edge,
-and the **rule book** is the gate logic wired in front of the flip-flops. Analysing a circuit means
-writing its rule book down in a form you can read: a table with one row per position and roll. Once that
-table exists, every question about the game ("where am I after four turns?", "can I ever land on square
-5?") is answered by reading it.
+Between turns nothing moves. The game is completely described by the rule book: if you know where
+you are and what you roll, you know where you will be.
+
+A synchronous sequential circuit is that game played by wires. The **position** is the set of
+bits held in the flip-flops (the **state**), the **dice** are the external inputs, the **turn**
+is a clock edge, and the **rule book** is the gate logic wired in front of the flip-flops.
+
+Analysing a circuit means writing its rule book down in a form you can read: a table with one row
+per position and roll. Once that table exists, every question about the game ("where am I after
+four turns?", "can I ever land on square 5?") is answered by reading it.
 :::
 
 :::definition{#sync-vs-async term="Synchronous and asynchronous sequential circuits" depth="standard"}
@@ -90,13 +121,14 @@ states. Its behaviour is fixed by two functions of the present state and the inp
 function** (what the flip-flops will hold after the edge) and the **output function**.
 :::
 
-Why does the clock make such a difference? In an asynchronous circuit two state bits that must change
-together never change at exactly the same instant: one gate is a little faster, and for a moment the
-circuit is in a third state that nobody planned (a **race**, the subject of Lesson 1). A combinational
-path with a **hazard** can produce a brief glitch, and a loop can latch onto that glitch. In a
-synchronous circuit both problems are still there physically, but they happen **between** edges, while
-the flip-flops are not listening. The theorem below makes that precise; it is the single reason the
-whole industry designs synchronously.
+Why does the clock make such a difference? In an asynchronous circuit two state bits that must
+change together never change at exactly the same instant: one gate is a little faster, and for a
+moment the circuit is in a third state that nobody planned (a **race**, the subject of Lesson 1).
+
+A combinational path with a **hazard** can produce a brief glitch, and a loop can latch onto that
+glitch. In a synchronous circuit both problems are still there physically, but they happen
+**between** edges, while the flip-flops are not listening. The theorem below makes that precise;
+it is the single reason the whole industry designs synchronously.
 
 :::theorem{#sync-discipline name="The synchronous discipline" depth="standard"}
 Let a synchronous circuit have flip-flops with clock-to-Q delay at most $t_{cq}$ and setup time
@@ -130,40 +162,58 @@ condition keeps the new outputs of this edge from leaking into the sample of thi
 every edge each flip-flop loads exactly the next-state function of the old state, which is the definition
 of the state table. ∎
 
-**Sanity check.** `seqlib.sample` with a 20 ns clock, $t_{su} = 3$ ns and an input that glitches at 6 ns
-and 9 ns but is stable from 12 ns returns the settled value at the edge with no violation; move the last
-change to 18 ns and it reports a setup violation.
+**Sanity check.** Take a 20 ns clock, $t_{su} = 3$ ns, and an input that glitches at 6 ns and 9 ns but is
+stable from 12 ns. A simulation gives the settled value at the edge, with no violation. Move the last
+change to 18 ns, and it reports a setup violation.
 :::
 
-The theorem also says what synchronous design does **not** buy. It does not make a circuit faster: the
-clock must wait for the **slowest** path every cycle, even when the work of that cycle was quick, while
-an asynchronous circuit reacts as soon as its gates have switched. And it does not save hardware: every
-state bit needs a flip-flop (several gates) and the clock must be distributed to all of them. What it
-buys is **correctness by construction**: you can ignore glitches and races and reason about the circuit
-one edge at a time, which is what the rest of this lesson does.
+The theorem also says what synchronous design does **not** buy. It does not make a circuit
+faster: the clock must wait for the **slowest** path every cycle, even when the work of that
+cycle was quick, while an asynchronous circuit reacts as soon as its gates have switched.
+
+And it does not save hardware: every state bit needs a flip-flop (several gates) and the clock
+must be distributed to all of them.
+
+What it buys is **correctness by construction**: you can ignore glitches and races and reason
+about the circuit one edge at a time, which is what the rest of this lesson does.
 
 :::trap{#trap-sync-faster title="The advantage of synchronous circuits is not speed" depth="standard"}
 GATE 1991 asked for the advantage of synchronous over asynchronous circuits and offered "faster
-operation", "ease of avoiding problems due to hazards", "lower hardware requirement" and "better noise
-immunity". The expected wrong picks are "faster" and "lower hardware". Both are the **opposite** of the
-truth: a synchronous circuit runs at the pace of its worst-case path and needs flip-flops plus a clock
-network, so asynchronous designs are, if anything, faster and smaller.
+operation", "ease of avoiding problems due to hazards", "lower hardware requirement" and "better
+noise immunity".
 
-"Better noise immunity" (option D) needs more care, because the theorem above does say that glitches
-between edges are ignored, and that sounds like immunity to noise. It is not. **Noise immunity** means
-voltage noise margins: how large a disturbance on a wire can be before a 0 is read as a 1. That is a
-property of the logic family (its voltage levels), not of the timing style. What the clock filters is
-**timing** glitches, the brief wrong values that the logic itself produces while it settles, and only
-those that are over before the setup window opens. Noise on the clock line is actually **worse** in a
-synchronous circuit, because a spike there creates a false edge in every flip-flop at once. So D is not
-the advantage; B is. The one real advantage is the theorem above: hazards and races are harmless
-because they are over before the edge. Key: **only B**.
+The expected wrong picks are "faster" and "lower hardware". Both are the **opposite** of the
+truth: a synchronous circuit runs at the pace of its worst-case path and needs flip-flops plus a
+clock network, so asynchronous designs are, if anything, faster and smaller.
+
+"Better noise immunity" (option D) needs more care, because the theorem above does say that
+glitches between edges are ignored, and that sounds like immunity to noise. It is not.
+
+**Noise immunity** means voltage noise margins: how large a disturbance on a wire can be before a
+0 is read as a 1. That is a property of the logic family (its voltage levels), not of the timing
+style.
+
+What the clock filters is **timing** glitches, the brief wrong values that the logic itself
+produces while it settles, and only those that are over before the setup window opens.
+
+Noise on the clock line is actually **worse** in a synchronous circuit, because a spike there
+creates a false edge in every flip-flop at once. So D is not the advantage; B is.
+
+The one real advantage is the theorem above: hazards and races are harmless because they are over
+before the edge. Key: **only B**.
 :::
 
 :::note{#recap-sync title="Recap" depth="quick"}
 Synchronous = one clock for every flip-flop; the state changes only at edges, each flip-flop loading a
 function of the old state and inputs. If $T \ge t_{cq} + t_{logic,max} + t_{su}$, glitches and races
 between edges cannot matter. That is the advantage; speed and hardware are not.
+:::
+
+:::world{#world-seq-analysis depth="quick"}
+- **Finding a hang:** a device sometimes freezes. The engineer looks for a ring of states with no way out. If one exists, a single disturbance can put the device there.
+- **Checking before building:** programs called model checkers walk through all reachable states of a design, and report any state that breaks a rule.
+- **"Random" numbers in games:** a simple generator is a state and a next-state rule. Its numbers must repeat at some point, because it has only so many states.
+- **Where the table stops helping:** 30 flip-flops already have over a billion states. Large circuits are studied in parts, never as one table.
 :::
 
 ## The analysis procedure
@@ -202,12 +252,14 @@ Given a circuit of clocked flip-flops sharing one clock, combinational gates and
 Steps 2 and 3 have names that sound alike but mean different things, and it is worth fixing them now.
 
 :::definition{#excitation-equations term="Input (excitation) equations" depth="standard"}
-The **input equations**, also called **excitation equations**, express the **inputs of the flip-flops**
-($D_A$, $T_B$, $J_C$, $K_C$, …) as functions of the present state and the external inputs. They describe
-the combinational logic only; they say what each flip-flop is **told** at the next edge, not what it will
-**hold**. For D flip-flops the two coincide ($Q^+ = D$), which is why D circuits are the easiest to
-analyse. For T and JK flip-flops they differ, and confusing them is the most common error in mixed
-circuits: $T = 1$ does not mean "the next state is 1", it means "flip".
+The **input equations**, also called **excitation equations**, express the **inputs of the
+flip-flops** ($D_A$, $T_B$, $J_C$, $K_C$, …) as functions of the present state and the external
+inputs. They describe the combinational logic only; they say what each flip-flop is **told** at
+the next edge, not what it will **hold**.
+
+For D flip-flops the two coincide ($Q^+ = D$), which is why D circuits are the easiest to
+analyse. For T and JK flip-flops they differ, and confusing them is the most common error in
+mixed circuits: $T = 1$ does not mean "the next state is 1", it means "flip".
 
 Notation: the input of flip-flop $A$ is written $D_A$, $T_A$, $J_A$, $K_A$; the present state is $A$ and
 the next state $A^+$ (also $A(t+1)$ or $A_{n+1}$).
@@ -235,29 +287,38 @@ Two special JK wirings are worth recognising on sight. With $J_A = K_A = g$ the 
 $g\overline{A} + \overline{g}A = g \oplus A$: the stage is a **T** flip-flop with $T = g$. With $J_A = g$,
 $K_A = \overline{g}$ it becomes $g\overline{A} + gA = g$: the stage is a **D** flip-flop with $D = g$.
 
-**Sanity check.** Take a JK stage with $J_A = x$ and $K_A = B$ (the circuit of a worked example below).
-The derivation gives $A^+ = x\overline{A} + \overline{B}A$. In state $AB = 10$ with $x = 1$: $J = 1$,
-$K = 0$, a set, so $A^+ = 1$; the formula gives $1 \cdot 0 + 1 \cdot 1 = 1$. In state $11$ with $x = 0$:
-$J = 0$, $K = 1$, a reset, so $A^+ = 0$; the formula gives $0 + 0 = 0$. `seqlib.Sync` steps the
-flip-flops directly from their tables and agrees with the formula in all 8 rows.
+**Sanity check.** Take a JK stage with $J_A = x$ and $K_A = B$ (the circuit of a worked example
+below). The derivation gives $A^+ = x\overline{A} + \overline{B}A$. In state $AB = 10$ with
+$x = 1$: $J = 1$, $K = 0$, a set, so $A^+ = 1$; the formula gives $1 \cdot 0 + 1 \cdot 1 = 1$.
+
+In state $11$ with $x = 0$: $J = 0$, $K = 1$, a reset, so $A^+ = 0$; the formula gives
+$0 + 0 = 0$. Stepping the flip-flops directly from their tables agrees with the
+formula in all 8 rows.
 :::
 
 :::trick{#trick-jk-as-t title="Read a JK stage as T or D when its inputs allow" depth="standard"}
-Before substituting into $J\overline{Q} + \overline{K}Q$, look at the two wires. If $J$ and $K$ are the
-**same** signal $g$, the stage is a T flip-flop with $T = g$: it flips exactly when $g = 1$. If $K$ is the
-**complement** of $J$, it is a D flip-flop with $D = J$. If $K = 1$ permanently, the stage can only reset
-or toggle, so $Q^+ = J\overline{Q}$. **Why it works:** these are the three special cases of the JK
-equation in the derivation above. **When it fails:** when $J$ or $K$ depends on the stage's **own**
-output. With $J = K = \overline{Q}$ the stage is a T flip-flop with $T = \overline{Q}$, and
-$Q^+ = \overline{Q} \oplus Q = 1$: it sets once and then holds at 1. It does **not** toggle every clock,
-which is what a quick reading of "J = K, so it toggles" suggests. Always substitute when the stage feeds
-itself.
+Before substituting into $J\overline{Q} + \overline{K}Q$, look at the two wires. If $J$ and $K$
+are the **same** signal $g$, the stage is a T flip-flop with $T = g$: it flips exactly when
+$g = 1$.
+
+If $K$ is the **complement** of $J$, it is a D flip-flop with $D = J$. If $K = 1$ permanently,
+the stage can only reset or toggle, so $Q^+ = J\overline{Q}$.
+
+**Why it works:** these are the three special cases of the JK equation in the derivation above.
+
+**When it fails:** when $J$ or $K$ depends on the stage's **own** output. With
+$J = K = \overline{Q}$ the stage is a T flip-flop with $T = \overline{Q}$, and
+$Q^+ = \overline{Q} \oplus Q = 1$: it sets once and then holds at 1. It does **not** toggle every
+clock, which is what a quick reading of "J = K, so it toggles" suggests. Always substitute when
+the stage feeds itself.
 :::
 
-The animation runs the procedure on the circuit of GATE 2011 (three D flip-flops $P$, $Q$, $R$ with
-$D_P = R$, $D_Q = \overline{P + R}$ and $D_R = Q\,\overline{R}$). It writes the state equations, fills the
-eight rows of the state table one present state at a time, draws each row as an arc of the state diagram,
-and finally lights the cycle that the counter of 2011 runs through.
+The animation runs the procedure on the circuit of GATE 2011 (three D flip-flops $P$, $Q$, $R$
+with $D_P = R$, $D_Q = \overline{P + R}$ and $D_R = Q\,\overline{R}$).
+
+It writes the state equations, fills the eight rows of the state table one present state at a
+time, draws each row as an arc of the state diagram, and finally lights the cycle that the
+counter of 2011 runs through.
 
 :::viz{#circuit-to-state-table-viz spec="circuit-to-state-table" mode="animate" depth="standard"}
 :::
@@ -276,9 +337,11 @@ $J = K = g$ is a T stage, $K = \overline{J}$ a D stage, but substitute whenever 
 
 :::intuition{#table-intuition title="A timetable and a route map" depth="standard"}
 The state table and the state diagram carry exactly the same information, arranged for different
-questions. The **table** is a timetable: to know where the circuit goes from one state on one input, you
-look up one cell. The **diagram** is the route map: to see loops, dead ends and places you can never get
-to, you look at the picture. Good analysts build the table first (because it is mechanical and easy to
+questions. The **table** is a timetable: to know where the circuit goes from one state on one
+input, you look up one cell.
+
+The **diagram** is the route map: to see loops, dead ends and places you can never get to, you
+look at the picture. Good analysts build the table first (because it is mechanical and easy to
 check) and draw the diagram from it, never the other way round.
 :::
 
@@ -296,11 +359,13 @@ column: each state has exactly one successor.
 :::
 
 :::definition{#state-diagram term="State diagram" depth="standard"}
-A **state diagram** draws each state as a circle and each row of the state table as a directed arc from
-the present state to the next state, labelled with the input that causes it (and, for outputs that depend
-on the input, "input/output"). A transition back to the same state is a **self-loop**. In an autonomous
-circuit every state has exactly **one** outgoing arc and the arcs carry no labels; in a circuit with $m$
-inputs every state has $2^m$ outgoing arcs (some may coincide).
+A **state diagram** draws each state as a circle and each row of the state table as a directed
+arc from the present state to the next state, labelled with the input that causes it (and, for
+outputs that depend on the input, "input/output").
+
+A transition back to the same state is a **self-loop**. In an autonomous circuit every state has
+exactly **one** outgoing arc and the arcs carry no labels; in a circuit with $m$ inputs every
+state has $2^m$ outgoing arcs (some may coincide).
 
 Reading a diagram: the states you can reach from a start are those you can walk to along arcs; a state with
 a self-loop for some input stays put on that input; a closed walk is a **cycle**.
@@ -326,13 +391,18 @@ the arc's head. One failing arc rules an option out.
 :::
 
 :::trick{#trick-table-first title="Build the whole table once, then read every answer off it" depth="standard"}
-GATE often asks two or three questions about one circuit (2011 asked two, 1996 asked two): the next state
-of one given state, the number of states the counter visits, the states that are never reached. Do not
-trace each question from the gates. Spend one minute computing the **complete** next-state table (8 rows for
-three flip-flops), then answer every part by reading it: the next state is one lookup, a trace is a chain of
-lookups, reachability is following arcs. **Why it works:** the table is the circuit; once it is right,
-nothing else can go wrong. **When it fails:** never for correctness, but with many inputs the table grows as
-$2^{n+m}$; then trace only the rows the question uses.
+GATE often asks two or three questions about one circuit (2011 asked two, 1996 asked two): the
+next state of one given state, the number of states the counter visits, the states that are never
+reached. Do not trace each question from the gates.
+
+Spend one minute computing the **complete** next-state table (8 rows for three flip-flops), then
+answer every part by reading it: the next state is one lookup, a trace is a chain of lookups,
+reachability is following arcs.
+
+**Why it works:** the table is the circuit; once it is right, nothing else can go wrong.
+
+**When it fails:** never for correctness, but with many inputs the table grows as $2^{n+m}$; then
+trace only the rows the question uses.
 :::
 
 :::note{#recap-tables title="Recap" depth="quick"}
@@ -487,10 +557,13 @@ $D = \overline{Q}$) toggles every clock.
 ## Tracing a circuit clock by clock
 
 :::intuition{#trace-intuition title="Everyone moves on the whistle" depth="standard"}
-Picture a line of dancers. Each one's next position depends on where her neighbours are **now**. When
-the whistle blows, everybody moves at once, each according to what she saw just before the whistle.
-Nobody waits to see where her neighbour landed before deciding. If one dancer did wait, the formation
-would come out differently, and that is exactly the mistake that the trace questions are built to catch.
+Picture a line of dancers. Each one's next position depends on where her neighbours are **now**.
+When the whistle blows, everybody moves at once, each according to what she saw just before the
+whistle.
+
+Nobody waits to see where her neighbour landed before deciding. If one dancer did wait, the
+formation would come out differently, and that is exactly the mistake that the trace questions
+are built to catch.
 :::
 
 :::definition{#clock-trace term="Tracing a synchronous circuit" depth="standard"}
@@ -507,15 +580,20 @@ table, each step is a single lookup.
 :::
 
 :::trap{#trap-update-order title="Updating one flip-flop and then using its new value" depth="standard"}
-The classic error is to update the flip-flops **one after another**, so that the second flip-flop sees the
-first one's **new** value. Real flip-flops on one clock all sample before any of them changes (each output
-moves only $t_{cq}$ after the edge, after every input has already been sampled), so every flip-flop must
-use the **old** state. Take $D_A = \overline{B}$, $D_B = A$ from 00: correctly, both read 00 and the next
-state is 10; updating $A$ first and letting $B$ copy the new $A$ gives 11, and the whole wrong trace
-00 → 11 → 00 has period 2 instead of 4. In GATE 2015 and 2017 the mistaken trace collapses into the
-all-zero self-loop (00, 00, … in 2017; 000… in 2015), which matches no option. If your trace fits no
-option, suspect exactly this slip. This is the same-edge rule of [Lesson 2](lesson:flip-flops), applied to a
-whole circuit.
+The classic error is to update the flip-flops **one after another**, so that the second flip-flop
+sees the first one's **new** value.
+
+Real flip-flops on one clock all sample before any of them changes (each output moves only
+$t_{cq}$ after the edge, after every input has already been sampled), so every flip-flop must use
+the **old** state.
+
+Take $D_A = \overline{B}$, $D_B = A$ from 00: correctly, both read 00 and the next state is 10;
+updating $A$ first and letting $B$ copy the new $A$ gives 11, and the whole wrong trace 00 → 11 →
+00 has period 2 instead of 4.
+
+In GATE 2015 and 2017 the mistaken trace collapses into the all-zero self-loop (00, 00, … in
+2017; 000… in 2015), which matches no option. If your trace fits no option, suspect exactly this
+slip. This is the same-edge rule of [Lesson 2](lesson:flip-flops), applied to a whole circuit.
 :::
 
 GATE likes circuits that mix flip-flop types, precisely because each type must be substituted into its own
@@ -533,10 +611,13 @@ characteristic equation, and nothing else changes in the procedure:
 The usual mistake is to treat the input of a T or JK stage as the next state, as if every flip-flop were a D.
 :::
 
-The animation traces GATE 1994's chain of three different flip-flops: a JK with $J = \overline{Q_0}$ and $K = 1$
-(output $Q_2$), a D with $D = Q_2$ (output $Q_1$) and a T with $T = Q_1$ (output $Q_0$), from 000. Each clock takes
-two steps: first every input is computed from the old state (shown on the flip-flop blocks), then all three outputs
-change together and the new state is written into the trace table.
+The animation traces GATE 1994's chain of three different flip-flops: a JK with
+$J = \overline{Q_0}$ and $K = 1$ (output $Q_2$), a D with $D = Q_2$ (output $Q_1$) and a T with
+$T = Q_1$ (output $Q_0$), from 000.
+
+Each clock takes two steps: first every input is computed from the old state (shown on the
+flip-flop blocks), then all three outputs change together and the new state is written into the
+trace table.
 
 :::viz{#clock-trace-viz spec="clock-trace" mode="animate" depth="standard"}
 :::
@@ -615,10 +696,13 @@ who takes $z$ from the state **after** each edge gets 0, 0, 1, 1, one period ear
 :::
 
 :::answer
-States after the clocks: 11, 01, 10, 10. Output during periods 1 to 4: **0, 0, 0, 1**; the alarm $z$ comes on in period 4, the
-first period the circuit spends in the trap state 10. Once in 10 it stays there for every input, so $z = 1$ from then on. The table
-built once answered the trace and the output by lookups, which is the point of the table-first trick, and the output-timing rule
-of the section on outputs below ($z$ during period $k$ is $z(s_{k-1})$) is exactly the third step.
+States after the clocks: 11, 01, 10, 10. Output during periods 1 to 4: **0, 0, 0, 1**; the alarm
+$z$ comes on in period 4, the first period the circuit spends in the trap state 10. Once in 10 it
+stays there for every input, so $z = 1$ from then on.
+
+The table built once answered the trace and the output by lookups, which is the point of the
+table-first trick, and the output-timing rule of the section on outputs below ($z$ during period
+$k$ is $z(s_{k-1})$) is exactly the third step.
 :::
 ::::
 
@@ -668,21 +752,26 @@ would stay at 0. Notice that (0, 0) is a self-loop of this circuit that the trac
 ## Reachability and cycles
 
 :::intuition{#reach-intuition title="A town of one-way streets" depth="standard"}
-Imagine a town where every crossing has exactly one one-way street leaving it. Start anywhere and keep
-driving: you can never stop, and the town is finite, so sooner or later you arrive at a crossing you have
-already passed. From that moment you are trapped in a loop and drive round it for ever. Some crossings lie on
-loops; others lie on approach roads that lead into a loop; and from inside one loop you can never visit a
-crossing that is not on it.
+Imagine a town where every crossing has exactly one one-way street leaving it. Start anywhere and
+keep driving: you can never stop, and the town is finite, so sooner or later you arrive at a
+crossing you have already passed.
+
+From that moment you are trapped in a loop and drive round it for ever. Some crossings lie on
+loops; others lie on approach roads that lead into a loop; and from inside one loop you can never
+visit a crossing that is not on it.
 
 An autonomous synchronous circuit is that town: the crossings are its states, and the single street out of each
 crossing is its next-state arrow.
 :::
 
 :::definition{#reachability term="Reachable states" depth="standard"}
-A state $t$ is **reachable** from a state $s$ if some sequence of clock edges (and, for a circuit with inputs,
-some input values) takes the circuit from $s$ to $t$; $s$ itself counts as reached after zero clocks. The
-**reachable set** of $s$ is found by following arcs of the state diagram from $s$ until nothing new appears
-(breadth-first or depth-first search; for an autonomous circuit, simply the trace until a state repeats).
+A state $t$ is **reachable** from a state $s$ if some sequence of clock edges (and, for a circuit
+with inputs, some input values) takes the circuit from $s$ to $t$; $s$ itself counts as reached
+after zero clocks.
+
+The **reachable set** of $s$ is found by following arcs of the state diagram from $s$ until
+nothing new appears (breadth-first or depth-first search; for an autonomous circuit, simply the
+trace until a state repeats).
 
 States **not** in the reachable set of the given initial state are **unreachable** from it: the circuit started there
 can never show them, although they are perfectly valid bit patterns and would appear if the circuit were started
@@ -714,16 +803,21 @@ $s_{j+1} = F(s_j) = F(s_i) = s_{i+1}$, and by induction $s_{j+m} = s_{i+m}$ for 
 $s_{k+\lambda} = s_k$ for every $k \ge \mu$. So after clock $\mu$ the states repeat with period $\lambda$, and the states ever
 shown are exactly the $j = \mu + \lambda$ different states $s_0, \dots, s_{j-1}$. ∎
 
-**Sanity check.** `seqlib.cycle_from` returns the tail and the cycle. For the 2011 circuit from 000 it gives tail 0 and cycle
+**Sanity check.** We let a program follow the states and report the tail and the cycle. For the 2011 circuit from 000 it gives tail 0 and cycle
 000 → 010 → 011 → 100 ($\mu + \lambda = 4 \le 8$); from 110 it gives tail 110, 001 and the same cycle ($2 + 4 = 6$). Over every
 start state of every PYQ circuit in this lesson, $\mu + \lambda \le 2^n$ holds.
 :::
 
-Two consequences are used constantly. First, **the reachable set of an autonomous circuit is its trace up to the first
-repeat**; nothing else can appear, however long you wait. Second, **the states not on the trace are unreachable**, and
-they are of two kinds: states on **another** cycle (a separate loop, often a self-loop such as 000 in a shift register
-with XOR feedback) and states on **approach roads** that lead into some cycle but are never entered from the start. A
-counter whose unused states all lead back into the main cycle is called **self-starting** (Lesson 5 designs for it).
+Two consequences are used constantly. First, **the reachable set of an autonomous circuit is its
+trace up to the first repeat**; nothing else can appear, however long you wait.
+
+Second, **the states not on the trace are unreachable**, and they are of two kinds: states on
+**another** cycle (a separate loop, often a self-loop such as 000 in a shift register with XOR
+feedback) and states on **approach roads** that lead into some cycle but are never entered from
+the start.
+
+A counter whose unused states all lead back into the main cycle is called **self-starting**
+(Lesson 5 designs for it).
 
 The animation draws the full state graph of GATE 1996's circuit (three D flip-flops with $D_1 = Q_2 \oplus Q_3$, $D_2 = Q_1$,
 $D_3 = Q_2$, states $S_0 \dots S_7$ named by $Q_1Q_2Q_3$), starts at $S_4$, and lights each state as the trace reaches it.
@@ -736,12 +830,17 @@ maps to itself ($0 \oplus 0 = 0$ and the shifts keep zeros), so it is a cycle of
 left.
 
 :::trap{#trap-never title="'Can never be obtained' means 'not reachable from the given start'" depth="standard"}
-GATE 2023 gave a circuit, an initial state 011, and asked which value of $(Q_1, Q_2, Q_3)$ "can NEVER be obtained". Every option
-is a valid 3-bit word, so the question is not about codes: it is about the **reachable set from 011**. The trap answers are
-(i) to reason about which patterns "look impossible" from the gates without tracing, and (ii) to start the trace from 000
-out of habit. Trace from the given state until it repeats: 011 → 000 → 100 → 010 → 101 → 111 → 110 → 011. Seven states
-appear; only 001 does not, and indeed 001 is a self-loop ($Q_1^+ = 0 \oplus 0$, $Q_3^+ = 1 \oplus 0$), so the circuit can only be in
-001 if it starts there. The answer is $(0, 0, 1)$.
+GATE 2023 gave a circuit, an initial state 011, and asked which value of $(Q_1, Q_2, Q_3)$ "can
+NEVER be obtained". Every option is a valid 3-bit word, so the question is not about codes: it is
+about the **reachable set from 011**.
+
+The trap answers are (i) to reason about which patterns "look impossible" from the gates without
+tracing, and (ii) to start the trace from 000 out of habit. Trace from the given state until it
+repeats: 011 → 000 → 100 → 010 → 101 → 111 → 110 → 011.
+
+Seven states appear; only 001 does not, and indeed 001 is a self-loop ($Q_1^+ = 0 \oplus 0$,
+$Q_3^+ = 1 \oplus 0$), so the circuit can only be in 001 if it starts there. The answer is
+$(0, 0, 1)$.
 :::
 
 :::note{#recap-reach title="Recap" depth="quick"}
@@ -868,11 +967,15 @@ entirely on the start state: always trace from the state the question gives. Thi
 ## Outputs and when to read them
 
 :::intuition{#output-intuition title="The scoreboard updates after the play" depth="standard"}
-A scoreboard shows the score of the game **as it stands**; it changes a moment after each goal and then stays put until
-the next one. Ask "what did the scoreboard show during the third quarter?" and the answer is clear. Ask "what did it show
-at the end of the third quarter?" and you must first decide whether you mean just before the final whistle of that quarter
-or just after it. A circuit's outputs are a scoreboard: if they are computed from the flip-flops, they change only just after
-edges, and the question must be read with care about which side of an edge it means.
+A scoreboard shows the score of the game **as it stands**; it changes a moment after each goal
+and then stays put until the next one. Ask "what did the scoreboard show during the third
+quarter?" and the answer is clear.
+
+Ask "what did it show at the end of the third quarter?" and you must first decide whether you
+mean just before the final whistle of that quarter or just after it.
+
+A circuit's outputs are a scoreboard: if they are computed from the flip-flops, they change only
+just after edges, and the question must be read with care about which side of an edge it means.
 :::
 
 :::definition{#output-timing term="Output timing in a synchronous circuit" depth="standard"}
@@ -890,13 +993,21 @@ is still $z(s_{k-1})$; just after edge $k$ it is $z(s_k)$, which is the output o
 :::
 
 :::trap{#trap-output-edge title="Reading the output one edge too late" depth="standard"}
-GATE IT 2005 fed three rows of inputs (cycles 1, 2, 3) into a circuit with $D_1 = A \oplus B$, $D_2 = \overline{Q_1}\,C$ and
-$z = Q_1Q_2$, and asked which input sequence always gives $z = 1$ "at the end of the third cycle". During cycle 3 the state has
-been through two edges, so $z = (A_2 \oplus B_2)\cdot\overline{(A_1 \oplus B_1)}\cdot C_2$, which depends only on rows 1 and 2:
-option A makes it 1 from every initial state, and the other options make it 0. A student who also applies the third edge
-computes $Q_1 = A_3 \oplus B_3$; every option has $A_3 = B_3 = 1$ in row 3, so $Q_1 = 0$ and $z = 0$ for all four options, and the
-question then has no answer. The consistent reading, and the one behind the key, is the value **during** cycle 3, just before
-the edge that closes it. When a question's words allow both readings, compute both and see which one gives exactly one option.
+GATE IT 2005 fed three rows of inputs (cycles 1, 2, 3) into a circuit with $D_1 = A \oplus B$,
+$D_2 = \overline{Q_1}\,C$ and $z = Q_1Q_2$, and asked which input sequence always gives $z = 1$
+"at the end of the third cycle".
+
+During cycle 3 the state has been through two edges, so
+$z = (A_2 \oplus B_2)\cdot\overline{(A_1 \oplus B_1)}\cdot C_2$, which depends only on rows 1 and
+2: option A makes it 1 from every initial state, and the other options make it 0.
+
+A student who also applies the third edge computes $Q_1 = A_3 \oplus B_3$; every option has
+$A_3 = B_3 = 1$ in row 3, so $Q_1 = 0$ and $z = 0$ for all four options, and the question then
+has no answer.
+
+The consistent reading, and the one behind the key, is the value **during** cycle 3, just before
+the edge that closes it. When a question's words allow both readings, compute both and see which
+one gives exactly one option.
 :::
 
 :::note{#recap-output title="Recap" depth="quick"}
@@ -1019,19 +1130,25 @@ options can both "match the diagram"; the question will then ask for the minimal
 
 ## Try it: the Counter & FSM Simulator
 
-The state-machine tab lets you type a state table and run it. Give the states the names of their bit patterns (00, 01, 10, 11), fill
-the next-state columns from a table you built, for example the 1993 controller with $x$ standing for $P$, and feed an input string one
-bit at a time: the lab highlights the current row, draws the state graph and lights each arc as it is taken. For an autonomous circuit
-(no input), enter the same next state in both columns; with up to ten states you can enter the 2011 circuit or GATE 2023's and watch
-the trace close its cycle.
+The state-machine tab lets you type a state table and run it.
+
+Give the states the names of their bit patterns (00, 01, 10, 11), fill the next-state columns
+from a table you built, for example the 1993 controller with $x$ standing for $P$, and feed an
+input string one bit at a time: the lab highlights the current row, draws the state graph and
+lights each arc as it is taken.
+
+For an autonomous circuit (no input), enter the same next state in both columns; with up to ten
+states you can enter the 2011 circuit or GATE 2023's and watch the trace close its cycle.
 
 :::lab{#lab-analysis lab="counter-fsm" tab="fsm" depth="standard"}
 :::
 
-The counter tab contains the GATE 1996 circuit ready-made: choose **LFSR** with **3 flip-flops**. The lab numbers the cells Q2 Q1 Q0
-from the left, so its maximal-length taps (shown as Q1 and Q0) are the right two cells, exactly 1996's $D_1 = Q_2 \oplus Q_3$ in the
-question's numbering. Start at 100 ($S_4$) and step. The full graph of all eight states shows the 7-state cycle and the 000 self-loop
-as a separate cycle.
+The counter tab contains the GATE 1996 circuit ready-made: choose **LFSR** with **3 flip-flops**.
+The lab numbers the cells Q2 Q1 Q0 from the left, so its maximal-length taps (shown as Q1 and Q0)
+are the right two cells, exactly 1996's $D_1 = Q_2 \oplus Q_3$ in the question's numbering.
+
+Start at 100 ($S_4$) and step. The full graph of all eight states shows the 7-state cycle and the
+000 self-loop as a separate cycle.
 
 :::lab{#lab-analysis-lfsr lab="counter-fsm" tab="counter" depth="standard"}
 :::

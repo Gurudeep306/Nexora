@@ -25,6 +25,18 @@ const functions: Page = {
         ['Instantiate', 'To fill in the type and make the real function.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-tem-story-cutter', caption: 'Take four doughs. How many cutters does each way need?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I have `larger` for int. Now I need it for double. What do I do?', 'I copy it and change one word. That works, and it is where the trouble starts.'],
+        ['What is the trouble?', 'A mistake in the first one is now in the second one too. After five types, I mend it five times.'],
+        ['What is really different in the copies?', 'Only the type. The shape of the function is the same, like the shape of the star.'],
+        ['So what would I like to write?', 'The shape, with a gap where the type stood. Someone else should fill the gap.'],
+        ['Who can fill it, and when?', 'The compiler. At the call `larger(3, 8)` it sees two ints, so it knows what belongs in the gap.'],
+        ['What do I call the gap, and the whole thing?', 'The gap is usually T. The function with the gap is a **template**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-make', caption: 'Add char at the end. What does the compiler write then?' },
     { t: 'syntax', id: 'function', title: 'T stands for a type' },
     {
@@ -59,6 +71,30 @@ const functions: Page = {
         { do: '`count<int>()` again: the same function, and the same n.', now: { n: '2' } },
         { do: '`count<double>()` is another function. Its n starts afresh.', now: { n: '1' } },
         { do: 'Three calls, one line.', out: '1 2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many functions?',
+          ask: '`larger(1, 2); larger(2.5, 1.0); larger(7, 4);` How many functions does the compiler write?',
+          work: ['1 and 2 are ints: larger<int> is written.', '2.5 and 1.0 are doubles: larger<double>.', '7 and 4 are ints again, and that one exists.'],
+          answer: 'Two.',
+        },
+        {
+          title: 'What must T be able to do?',
+          ask: 'The body says `return a < b ? b : a;`. A class Point has no `<`. What happens with `larger(p, q)`?',
+          work: ['T becomes Point.', 'The compiler comes to the line a < b, and there is no < for points.', 'Give Point an `operator<`, and it works.'],
+          answer: 'It does not compile.',
+        },
+        {
+          title: 'The same type, four times',
+          ask: 'Four calls, all with double. How many functions are written?',
+          algo: 'pl-cpp-tem-make',
+          input: { s: 'double double double double' },
+          answer: 'One. The other three calls use it.',
+        },
       ],
     },
     {
@@ -107,7 +143,7 @@ const functions: Page = {
     { t: 'check', ids: ['tem-fu-when', 'tem-fu-count', 'tem-fu-deduce'] },
     {
       t: 'deeper',
-      title: 'Why templates live in headers',
+      title: 'Templates in headers, and one type that is special',
       blocks: [
         {
           t: 'md',
@@ -119,6 +155,19 @@ Many types mean many functions, and so a larger program and longer compile times
 
 Read more: Meyers, *Effective Modern C++*, Item 1, and *Effective C++*, Item 44. [eel.is/c++draft/temp](https://eel.is/c++draft/temp).`,
         },
+        { t: 'md', md: 'One type may need a text of its own. `template <>` and then `name<int>()` is a version for int alone. It is called a **specialisation**, and it goes before the general one.' },
+          {
+            t: 'lab',
+            id: 'special',
+            title: 'One type is special',
+            ask: {
+              q: 'name<int> has a version of its own. What is printed for int, then for long?',
+              options: ['int int', 'int something', 'something something'],
+              miss: ['long is another type, even where it has the same size.', '', 'For int, the special version goes first.'],
+              answer: 1,
+              why: 'A specialisation fits exactly one type. All others use the general text.',
+            },
+          },
       ],
     },
   ],
@@ -145,6 +194,18 @@ const classes: Page = {
       terms: [
         ['Class template', 'A pattern for classes. `Block<int, 4>` is a class made from it.'],
         ['Template parameter', 'What is left open in the pattern: a type or a number.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-cpp-tem-story-factory', caption: 'Turn one knob. Is it still the same kind of box?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Does a list of ints work differently from a list of texts?', 'No. Add, look up, count: all of that is the same.'],
+        ['So what is different?', 'What lies in the places. And for a fixed box, how many places there are.'],
+        ['For a function I left the type open. Can I do that here?', 'Yes, for the whole class: `T data[N]`. Both T and N are gaps.'],
+        ['Can the compiler guess them from a call?', 'Mostly not: an empty box shows nothing. So I write them: `Block<int, 4>`.'],
+        ['Is a box for 4 the same as a box for 5?', 'No. The number is part of the type, so they are two classes with two sizes.'],
+        ['Have I seen this before?', 'All the time: `std::vector<int>`. Vector is a **class template**, and int fills its gap.'],
       ],
     },
     { t: 'viz', algo: 'pl-cpp-tem-last' },
@@ -181,6 +242,30 @@ const classes: Page = {
         { do: 'An int has 4 bytes here: 4 × 4 = 16.' },
         { do: '`Block<char, 4>` is another class, with `char data[4]`.' },
         { do: 'A char always has 1 byte: 4 × 1 = 4.', out: '16 and 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A week of temperatures',
+          ask: 'One temperature for each day of a week, each a double. What do you write in `Block<…>`, and how many bytes is it?',
+          work: ['The type of one value comes first: double.', 'Then how many: 7.', 'A double has 8 bytes here: 7 × 8.'],
+          answer: '`Block<double, 7>`, with 56 bytes.',
+        },
+        {
+          title: 'Read the type',
+          ask: 'What is `std::array<std::vector<int>, 7>`?',
+          work: ['From the inside: vector<int> is a list of ints.', 'array<…, 7> has seven of what stands before the comma.'],
+          answer: 'Seven lists of ints, for example one for each day.',
+        },
+        {
+          title: 'A smaller box',
+          ask: 'N is 2 now, and five values come. Which two are left at the end?',
+          algo: 'pl-cpp-tem-last',
+          input: { a: '4 8 1 6 9', n: '2' },
+          answer: 'The last two, 6 and 9. The others were overwritten.',
+        },
       ],
     },
     {
@@ -267,6 +352,18 @@ const concepts: Page = {
         ['Requires', 'The word behind which you list what a type must be able to do.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-tem-story-ride', caption: 'Try 119, then 120.' },
+    {
+      t: 'reason',
+      steps: [
+        ['My template needs `<`. Where does that stand?', 'Nowhere. Somebody finds out by passing a type that can’t do it.'],
+        ['What do they get to see?', 'An error from inside my code, about a line they never wrote. Like "Bar error 7".'],
+        ['When would they like to know?', 'Before they queue. At the call, with a sentence that says what is missing.'],
+        ['So what do I put at the entrance?', 'A sign: only types that can be compared. A condition with a name.'],
+        ['How does the compiler check such a sign?', 'It tries the lines I listed. If they compile for the type, the answer is yes.'],
+        ['What is the sign called?', 'A **concept**. `requires` lists what must work, and its name goes where `typename` stood.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-check', caption: 'Now try Point.' },
     { t: 'syntax', id: 'concept', title: 'Name it, then ask for it' },
     {
@@ -301,6 +398,30 @@ const concepts: Page = {
         { do: 'show(\'a\'): a char is also a whole number for C++. "whole" again.' },
         { do: 'show(2.5): `std::integral` says no, `std::floating_point` says yes.' },
         { do: '"other" was never needed.', out: 'whole whole fraction' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which one is taken?',
+          ask: 'There is `show(std::integral auto x)` and `show(auto x)`. Which one is called for 5, and which for "hi"?',
+          work: ['5 is an int, so both fit.', 'The one with the condition fits more closely, so it is taken.', '"hi" is no whole number: only the second one fits.'],
+          answer: 'The first for 5, the second for "hi".',
+        },
+        {
+          title: 'Too strict',
+          ask: 'A function adds up a list, and asks for `std::integral`. Someone wants to add prices such as 2.5. What is wrong?',
+          work: ['The body only needs `+`.', '2.5 can be added, but it isn’t integral.', 'Ask for what the body uses, and doubles may come in.'],
+          answer: 'The sign, not the prices.',
+        },
+        {
+          title: 'Text and points',
+          ask: 'Can two strings be added and compared? And two points of our class Point?',
+          algo: 'pl-cpp-tem-check',
+          input: { s: 'string Point' },
+          answer: 'Strings can do both. Our Point is turned away.',
+        },
       ],
     },
     {
@@ -387,6 +508,18 @@ const early: Page = {
         ['`static_assert`', 'A check by the compiler. If it is false, there is no program.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-tem-story-party', caption: 'More guests, more waiting. But only one of the two ways.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have to know to cook the evening before?', 'What the guests will eat. If I know that, nobody has to wait.'],
+        ['Which values in a program are known so early?', 'Those that stand in the text itself: `square(5)`. Not what the user will type.'],
+        ['Who could work them out before the program runs?', 'The compiler. It reads the function anyway, so it can also run it.'],
+        ['What else do I gain, besides time?', 'I can taste beforehand. If a result is wrong, there is no program at all.'],
+        ['How do I ask for it?', 'With **`constexpr`** before the variable. Before the function, it says that the compiler may run it.'],
+        ['And how do I taste?', '`static_assert(square(5) == 25);` It costs nothing when the program runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-tem-power' },
     { t: 'syntax', id: 'constexpr', title: 'Ask the compiler' },
     {
@@ -401,26 +534,50 @@ const early: Page = {
     },
     {
       t: 'lab',
-      id: 'special',
-      title: 'One type is special',
+      id: 'early-late',
+      title: 'Early and late',
       ask: {
-        q: 'name<int> has a version of its own. What is printed for int, then for long?',
-        options: ['int int', 'int something', 'something something'],
-        miss: ['long is another type, even where it has the same size.', '', 'For int, the special version goes first.'],
-        answer: 1,
-        why: 'A specialisation fits exactly one type. All others use the general text.',
+        q: 'seats gives 4 places for each row. It is used for a size, and for a number that changes. What is printed?',
+        options: ['12 24', '3 24', 'It does not compile'],
+        miss: ['', '3 is the number of rows. The size of bus is what seats makes of it.', 'The size is known in time: the compiler runs seats(3) itself.'],
+        answer: 0,
+        why: 'seats(3) runs while compiling, or it could not be a size. seats(rows) runs later, like any function.',
       },
     },
     {
       t: 'worked',
       title: 'The same program, step by step',
-      goal: 'One pattern for all types, and one just for int.',
-      lab: 'special',
+      goal: 'One function, used by the compiler and by the running program.',
+      lab: 'early-late',
       rows: [
-        { do: 'The general pattern says "something" for every type.' },
-        { do: 'Then there is a version written for int alone.' },
-        { do: '`name<int>()`: the version for int fits exactly, so it is taken.' },
-        { do: '`name<long>()`: long is not int. The general one is taken.', out: 'int something' },
+        { do: 'While compiling: the size of bus is `seats(3)`. The compiler runs the function and writes 12 there.' },
+        { do: 'Still while compiling: `static_assert` checks that it is 12. It is, so there is a program.' },
+        { do: 'Now the program runs. rows starts at 5 and goes up by one.', now: { rows: '6' } },
+        { do: '`seats(rows)` is an ordinary call: 6 × 4 = 24.', out: '12 24' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'When is it worked out?',
+          ask: '`constexpr int a = square(4); int n; std::cin >> n; int b = square(n);` When is each one worked out?',
+          work: ['4 stands in the text, and a is constexpr.', 'n is known only when the user has typed it.', 'It is the same function both times.'],
+          answer: 'a while compiling, b while the program runs.',
+        },
+        {
+          title: 'A size from a function',
+          ask: 'Does `int seats[square(3)];` compile, if square is constexpr? And without constexpr?',
+          work: ['The size of an array must be known while compiling.', 'constexpr lets the compiler run square there.', 'Some compilers allow the other one as an extra of their own.'],
+          answer: 'With it, yes: 9 places. Without it, not in standard C++.',
+        },
+        {
+          title: 'To the power of 0',
+          ask: 'e is 0. How many times does the function call itself?',
+          algo: 'pl-cpp-tem-power',
+          input: { b: '7', e: '0' },
+          answer: 'Never. The very first call gives 1.',
+        },
       ],
     },
     {
@@ -453,7 +610,7 @@ const early: Page = {
       t: 'make',
       id: 'prime',
       title: 'Prime or not',
-      task: 'Write `constexpr bool prime(int n)`. main prints `yes` or `no` for each number it reads.',
+      task: 'Write `constexpr bool prime(int n)`. main prints `yes` or `no` for each number it reads. The `static_assert` below it lets **the compiler** call prime as well, so leave the `constexpr` there.',
       tests: [
         { input: '7 8 9 1 2\n', output: 'yes no no no yes\n' },
         { input: '25 97\n', output: 'no yes\n' },

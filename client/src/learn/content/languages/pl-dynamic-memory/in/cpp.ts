@@ -265,42 +265,51 @@ int main() {
     },
     push: {
       code: prog`
+#include <algorithm>
 #include <iostream>
 
-struct List { int* items; int count; };
-
-void push(List l, int x) {
-    l.items[l.count++] = x;
-}
-
 int main() {
-    List l{new int[8], 0};
-    for (int x = 1; x <= 3; x++) push(l, x);
-    std::cout << l.count << "\n";
-    delete[] l.items;
+    int cap = 2, count = 0;
+    int* a = new int[cap];
+    for (int x = 1; x <= 3; x++) {
+        if (count == cap) {
+            int* b = new int[2 * cap];
+            std::copy(a, a + count, b);
+            delete[] a;
+            a = b;
+        }
+        a[count++] = x;
+    }
+    std::cout << count << " of " << cap << "\n";
+    delete[] a;
 }
 `,
-      line: [5, 6],
+      line: [8, 9, 10, 11, 12],
       kind: 'wrong',
-      shows: '0\n',
-      why: 'push counts in its own copy of the struct. Take the list by reference.',
+      shows: '3 of 2\n',
+      why: 'The block has 4 places, but cap still says 2. count == cap never comes true again, so number 5 is written behind the block.',
       fix: prog`
+#include <algorithm>
 #include <iostream>
 
-struct List { int* items; int count; };
-
-void push(List& l, int x) {
-    l.items[l.count++] = x;
-}
-
 int main() {
-    List l{new int[8], 0};
-    for (int x = 1; x <= 3; x++) push(l, x);
-    std::cout << l.count << "\n";
-    delete[] l.items;
+    int cap = 2, count = 0;
+    int* a = new int[cap];
+    for (int x = 1; x <= 3; x++) {
+        if (count == cap) {
+            int* b = new int[2 * cap];
+            std::copy(a, a + count, b);
+            delete[] a;
+            a = b;
+            cap *= 2;
+        }
+        a[count++] = x;
+    }
+    std::cout << count << " of " << cap << "\n";
+    delete[] a;
 }
 `,
-      out: '3\n',
+      out: '3 of 4\n',
     },
     make: {
       code: prog`
@@ -566,6 +575,17 @@ int main() {
 `,
       idiom: 'A `std::vector<std::vector<int>>` takes itself down, rows first.',
     },
+  },
+  questions: {
+    'dyn-mal-zero': { options: ['`new int[10]`', '`new int[10]()`', '`new int(10)`'], miss: ['Often zeros in a fresh program, but nobody promises it.', '', 'That is a single int with the value 10.'], explain: 'The two empty brackets fill the block with zeros.' },
+    'dyn-mal-size': { prompt: '`double* d = new double[20];` How many bytes does the block have? A double has 8.', explain: 'You count in items, and new works out the bytes: 20 times 8. sizeof d would be the size of the address.' },
+    'dyn-mal-pair': { options: ['`int* p = nullptr; delete p;`', '`int* p = new int[2]; delete[] p;`', '`int* p = new int[2]; delete p;`', '`int x; delete &x;`'], explain: 'What came from `new …[n]` goes back with `delete[]`, and x never came from new. Giving back a null pointer does nothing.' },
+    'dyn-grw-fail': { prompt: 'A list is full. What is wrong with `delete[] a; a = new int[bigger];`?', options: ['The numbers are gone before they were copied', 'new[] needs the old block', 'It copies everything twice'], miss: ['', 'It asks for a new one, and knows nothing about the old.', 'It copies nothing at all.'], explain: 'First the new block, then copy, then delete the old one.' },
+    'dyn-obj-back': { prompt: '`Point* p = new Point[3];` How is it given back?', options: ['`delete p;`', '`delete[] p;`', '`delete p;` three times'], miss: ['That is for a single `new Point`. Here it is undefined.', '', 'There is one block, so it goes back once.'], explain: 'What came from new with [ ] goes back with delete[ ].' },
+    'dyn-obj-who': { prompt: '`Point* read_point();` The comment says: “The caller deletes the result.” You call it in main. Who deletes it?', options: ['read_point, at its end', 'main, when it is done with it', 'The system, when main gets it'] },
+    'dyn-bug-leak': { prompt: '```cpp\nint* buf = new int[100];\nif (!fill(buf)) return -2;\ndelete[] buf;\nreturn 0;\n```', options: ['When new finds no room', 'When fill fails', 'Never'], miss: ['Then it throws, and there is no block to lose.', '', 'Look at each way out of the function.'], explain: 'The early return jumps over delete. Every way out needs it.' },
+    'dyn-bug-string': { prompt: 'You ask for `new char[…]` to hold a copy of "namaste". How many places does it need?' },
+    'dyn-tool-seems': { options: ['The old bytes were still there, this time', 'The mistake is harmless', 'delete did nothing'] },
   },
 }
 export default pack

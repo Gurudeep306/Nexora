@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The algorithms: sort splitting around a pivot, a comparison put to work,
@@ -36,7 +37,7 @@ export const split: Algorithm = {
         A.clear()
         done.forEach((i) => A.role(i, 'done'))
       }
-      t.step('start', `Comparing every pair would take ${(n * (n - 1)) / 2} comparisons. sort needs fewer.`)
+      t.step('start', `Comparing every pair would take ${(n * (n - 1)) / 2} comparison${n === 2 ? '' : 's'}. ${n < 3 ? 'With so few items, sort saves nothing.' : 'sort needs fewer.'}`)
       const go = (lo: number, hi: number) => {
         if (hi - lo < 1) return
         if (hi - lo === 1) {
@@ -84,7 +85,7 @@ export const split: Algorithm = {
       }
       go(0, n)
       paint()
-      t.step('after', `Sorted, with ${made} comparisons. The longer the vector, the larger the gain.`)
+      t.step('after', `Sorted, with ${made} comparison${made === 1 ? '' : 's'}. The longer the vector, the larger the gain.`)
     }, { snug: true })
   },
 }
@@ -285,4 +286,4 @@ export const fold: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [split, byLength, bounds, compact, fold]
+export const algorithms: Algorithm[] = [...stories, split, byLength, bounds, compact, fold]

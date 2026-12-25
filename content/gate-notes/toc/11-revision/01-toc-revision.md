@@ -17,10 +17,38 @@ sources:
 updated: "2026-12-22"
 ---
 
-You have about an hour before a test. Spend the first part on two tables and one path. Spend the rest on
-mixed questions, because the exam does not tell you which chapter a question comes from.
+Before a long walk you look at the whole map once more. You know each place already. What you want now is to see how they hang together, and to find the right path quickly when somebody drops you somewhere.
+
+:::why{#why-toc-revision}
+- **The problem:** in the exam no question says which chapter it comes from.
+- **The obvious way:** read all your notes again.
+- **Where it hurts:** there are 40 lessons, and you have an hour. Reading feels good, but it does not show what you have forgotten.
+- **The idea:** see the subject as **one** story, then keep two tables and one path. Find the gaps with mixed questions, and go back only to those lessons.
+:::
+
+:::viz{#story-journey-viz spec="toc-11-story-journey" mode="animate"}
+:::
+
+:::terms{#terms-toc-revision}
+- **Class:** all languages that one kind of machine can handle.
+- **Closed:** the operation never leads out of the class.
+- **Decidable:** some machine always stops with the right yes or no.
+- **RE:** a machine says yes when the answer is yes, and may stay silent otherwise.
+- **To climb:** to go to the next larger class, until you find one that is closed.
+:::
+
+:::world{#world-toc-revision}
+- **States only:** search in a text, a ticket gate, a traffic light.
+- **One stack:** brackets, HTML tags, the grammar of a programming language.
+- **A tape:** every program there is.
+- **No machine at all:** a button that says whether any program will ever stop.
+:::
+
+**How to use this page:** you have about an hour. Spend the first part on the two tables and the path, and the rest on the mixed tests. Whatever goes wrong there has a link to its lesson.
 
 ## Read the question, pick the tool
+
+**Picture it:** a doctor does not begin with the whole medical book. One word of the patient decides which question comes next.
 
 Find the words on the left in the question. Do the thing on the right first.
 
@@ -39,6 +67,8 @@ Find the words on the left in the question. Do the thing on the right first.
 :::
 
 ## The closure table
+
+**Picture it:** a playground with a fence. You take two children who are inside and let them play. If the ball never goes over the fence, the class is closed. The **no** cells are the holes in the fence.
 
 **Spot it:** “which of these is always context-free?”, or $\overline{L}$, ∩ and − between two classes.
 
@@ -178,6 +208,8 @@ Only $L_2 - L_1$.
 :::
 
 ## Which class? One path for every language
+
+**Picture it:** you try keys on a lock and begin with the smallest. As soon as one fits, you stop.
 
 **Spot it:** a language in set notation or in words, and “the smallest class that contains it”.
 
@@ -338,6 +370,8 @@ Only $L(M) \ne \varnothing$.
 
 ## The decidability table
 
+**Picture it:** you ask about three kinds of people. The first tells you everything, the last nothing for certain. Only with those in the middle do you have to think.
+
 **Spot it:** “which of these problems are decidable?”, with grammars and machines mixed.
 
 Two columns need no thought: everything about a DFA is decidable, and nothing here about a Turing machine is.
@@ -479,6 +513,8 @@ Run $\lvert w\rvert + q + 1$ steps. No left move so far means none later.
 :::
 
 ## Three mixed tests
+
+**Picture it:** you do not learn to swim by reading about it. A wrong answer here costs nothing, and it shows you exactly where to go back.
 
 **Spot it:** nothing here names the chapter. Name it yourself before you calculate.
 

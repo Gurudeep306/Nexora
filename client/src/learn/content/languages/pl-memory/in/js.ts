@@ -424,16 +424,13 @@ console.log(marks.join(" "));
 console.log(fresh.join(" "));
 `,
     },
-    total: {
-      idiom: 'A plain loop. `n * (n + 1) / 2` needs none at all.',
+    fits: {
+      idiom: '`/` keeps the fraction in JavaScript, so `Math.floor` cuts it off.',
       starter: prog`
-function total(n) {
-  // add 1 to n with a loop
-  return n;
-}
-
-const n = Number(require("fs").readFileSync(0, "utf8"));
-console.log(total(n));
+const [stack, frame, calls] = require("fs").readFileSync(0, "utf8").split(" ").map(Number);
+const fit = 0;  // how many frames fit?
+console.log(fit);
+console.log("fits");  // or too deep?
 `,
     },
   },

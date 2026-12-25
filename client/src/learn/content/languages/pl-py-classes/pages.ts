@@ -259,7 +259,7 @@ const shared: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Deleting the object’s own value and expecting an error on the next read.', 'You get the value of the class.', 'That is normal: reading goes on to the class.'],
+        ['Changing the shared value through one object, and expecting all to change.', 'Only that object gets a value of its own. The others read the old one.', 'Change it through the class.'],
         ['Using the bare name of a class value inside a method: `limit`.', '`NameError: name \'limit\' is not defined`', 'Write `self.limit` or `Lift.limit`.'],
       ],
       points: [
@@ -361,7 +361,7 @@ const kinds: Page = {
         options: ['Pizza 9', 'cls 9', 'TypeError'],
         miss: ['', 'cls is only the name inside. What it holds is the class Pizza.', 'cls is filled in by Python.'],
         answer: 0,
-        why: 'cls is the class Pizza, and double gets just the number.',
+        why: 'cls is the class Pizza, and `price` gets just the number.',
       },
     },
     {

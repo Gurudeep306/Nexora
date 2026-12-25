@@ -116,37 +116,27 @@ fn main() {
 }
 `,
   rule: prog`
-trait Rule {
-    fn pay(&self, p: i32) -> i32;
+enum Rule {
+    Half,
+    Minus,
+    Same,
 }
 
-struct Half;
-struct Minus;
-struct Same;
-
-impl Rule for Half {
+impl Rule {
     fn pay(&self, p: i32) -> i32 {
-        p / 2
+        match self {
+            Rule::Half => p / 2,
+            Rule::Minus => (p - 20).max(0),
+            Rule::Same => p,
+        }
     }
 }
 
-impl Rule for Minus {
-    fn pay(&self, p: i32) -> i32 {
-        (p - 20).max(0)
-    }
-}
-
-impl Rule for Same {
-    fn pay(&self, p: i32) -> i32 {
-        p
-    }
-}
-
-fn find(name: &str) -> Box<dyn Rule> {
+fn find(name: &str) -> Rule {
     match name {
-        "half" => Box::new(Half),
-        "minus" => Box::new(Minus),
-        _ => Box::new(Same),
+        "half" => Rule::Half,
+        "minus" => Rule::Minus,
+        _ => Rule::Same,
     }
 }
 

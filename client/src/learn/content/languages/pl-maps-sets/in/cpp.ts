@@ -398,6 +398,7 @@ if (m.contains(key)) {
     walk: { idiom: '`std::set` takes a pair at once. `std::unordered_set` needs a hash for it first.', starter: main('    std::string moves;\n    std::cin >> moves;\n\n    // your code here\n', 'set', 'string', 'utility') },
   },
   questions: {
+    'ms-ord-cost': { prompt: 'A search tree holds about 1,000,000 keys, and it isn’t lopsided: left and right are about equally large everywhere. About how many comparisons does it take to find one?' },
     'ms-map-none': { code: 'm["john"]', prompt: 'john is not in `m`, a map from names to `int`. What does this do?', options: ['It gives 0, and the map stays as it was', 'It throws an exception', 'It puts john into the map, with 0'], answer: 2, miss: ['You do get 0. But afterwards the map has one key more.', 'That is what `m.at("john")` does.', ''], explain: 'Reading with [ ] makes the key. To only ask, use `m.contains("john")`.' },
     'ms-set-ask': { options: ['s.has(7)', 's[7]', 's.contains(7)'], answer: 2, miss: ['A C++ set has no has.', 'A set has no values to look up. That is for maps.', ''], explain: 'Since C++20. Before that, people wrote `s.count(7) > 0`.' },
     'ms-cnt-walk': { prompt: 'A `std::unordered_map` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The keys lie in their buckets, and the hash decides which. A `std::map` keeps them sorted.' },

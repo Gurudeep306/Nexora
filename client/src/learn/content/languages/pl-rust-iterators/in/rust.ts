@@ -194,31 +194,31 @@ fn main() {
 `,
       out: '[2, 4, 6]\n',
     },
-    after: {
+    double: {
       code: prog`
 fn main() {
-    let words = vec!["tea".to_string(), "milk".to_string()];
-    for w in words {
-        println!("{w}");
+    let mut v = vec![3, 8];
+    for x in &mut v {
+        x *= 2;
     }
-    println!("{}", words.len());
+    println!("{v:?}");
 }
 `,
-      line: [3, 6],
+      line: 4,
       kind: 'compile',
-      shows: 'error[E0382]: borrow of moved value: `words`\n --> main.rs:6:20\n  |\n2 |     let words = vec!["tea".to_string(), "milk".to_string()];\n  |         ----- move occurs because `words` has type `Vec<String>`, which does not implement the `Copy` trait\n3 |     for w in words {\n  |              ----- `words` moved due to this implicit call to `.into_iter()`\n...\n6 |     println!("{}", words.len());\n  |                    ^^^^^ value borrowed here after move\n  |\nhelp: consider iterating over a slice of the `Vec<String>`\'s content to avoid moving into the `for` loop\n  |\n3 |     for w in &words {\n  |              +',
-      match: 'borrow of moved value',
-      why: 'The loop took the list itself. With a & it only looks, and the list is still there after it.',
+      shows: 'error[E0368]: binary assignment operation `*=` cannot be applied to type `&mut {integer}`\n --> main.rs:4:9\n  |\n4 |         x *= 2;\n  |         -^^^^^\n  |         |\n  |         cannot use `*=` on type `&mut {integer}`\n  |\nhelp: `*=` can be used on `{integer}` if you dereference the left-hand side\n  |\n4 |         *x *= 2;\n  |         +',
+      match: 'cannot be applied to type `&mut {integer}`',
+      why: 'x is an arrow to the number, and you can’t double an arrow. The star leads to the number itself.',
       fix: prog`
 fn main() {
-    let words = vec!["tea".to_string(), "milk".to_string()];
-    for w in &words {
-        println!("{w}");
+    let mut v = vec![3, 8];
+    for x in &mut v {
+        *x *= 2;
     }
-    println!("{}", words.len());
+    println!("{v:?}");
 }
 `,
-      out: 'tea\nmilk\n2\n',
+      out: '[6, 16]\n',
     },
     which: {
       code: prog`

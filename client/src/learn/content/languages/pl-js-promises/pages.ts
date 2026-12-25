@@ -254,7 +254,7 @@ const aside: Page = {
           title: 'Three cups, one after the other',
           ask: '`boil()` takes 2 seconds. A loop runs three times, with `await boil()` in it. How long does it take?',
           work: [
-            'First round: 2 seconds, and only then goes the loop on.',
+            'First round: 2 seconds, and only then does the loop go on.',
             'Second round: 4. Third round: 6.',
             'They do not need each other, so the waiting is wasted.',
           ],

@@ -26,53 +26,59 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small print shop with one fast printer and a long queue of students. As long as each student asks for a
-short job, the printer never idles. But one day the shop accepts fifty huge thesis jobs at once: the printer is
-swapped so often between jobs that every job is "in progress" and none ever finishes. The shop is not printing
-theses — it is only **changing paper**. A computer under **thrashing** does exactly that: the CPU spends all its
-time swapping pages in and out and runs no process to completion. This lesson is about the working set — the
-small set of pages a process actually needs — and about what happens when the system gives it fewer frames than
-that.
+For one exercise you need three books at the same time: the textbook, the notebook and the formula sheet.
+
+Now imagine a desk with room for only **two**. You read a line in the textbook, fetch the notebook, and the formula sheet has to go. The next line needs the formula sheet, and the textbook has to go. You walk all evening, and the exercise is never finished.
+
+You are very busy, and you get nothing done. When this happens to a computer, it is called **thrashing**.
+
+:::why{#why-working-sets}
+- **The problem:** the CPU has nothing to do, because all processes wait for the disk.
+- **The obvious way:** start more processes, so that the CPU has work.
+- **Where it hurts:** each process now gets even fewer frames, faults more often, and waits even more. Suddenly the whole computer nearly stands still.
+- **The idea:** find out how many pages each process needs *right now* (its **working set**). Let only as many run as fit with their working sets. The others wait.
+:::
+
+:::viz{#story-crowded-desk-viz spec="os-story-crowded-desk" mode="animate"}
+:::
+
+:::terms{#terms-working-sets}
+- **Locality:** for a while, a program uses the same few pages.
+- **Working set:** the different pages used in the last Δ references.
+- **Window Δ:** how far back we look.
+- **Thrashing:** more time goes into moving pages than into work.
+- **Degree of multiprogramming:** how many processes are in memory.
+- **PFF:** page-fault frequency, how often a process faults.
+:::
+
+:::world{#world-working-sets}
+- **Too many programs open:** the disk light never goes off, the mouse hardly moves, and closing one program helps at once.
+- **More RAM** makes such a computer fast again, although its CPU is the same.
+- **Your own code:** a loop that walks through a matrix column by column can be many times slower than one that goes row by row.
+- **You:** ten tasks at once, and all your time goes into switching between them.
+:::
+
+**The path.** Why programs need only a few pages at a time. How to measure it with a window. What happens when there are too few frames, and two ways to prevent it. Then two things that a programmer can influence: the order of loops, and the reach of the TLB.
 
 ## Where this fits
 
-You already know demand paging: a page is loaded only when referenced, and a reference to a non-resident page
-faults ([Lesson 1](lesson:demand-paging)). Faults are rare only because of **locality of reference** — a process
-tends to reuse the same few pages for a while. This lesson makes that precise with the **working-set model**, then
-shows the failure mode when frames are too few: **thrashing**, the collapse of CPU utilisation when the degree of
-multiprogramming grows past a knee. Then come the two control schemes — the **working-set strategy** and the
-**page-fault frequency (PFF)** scheme — plus two GATE favourites: how **program structure** changes the fault
-count, and how the **TLB reach** limits the working set even when pages are resident. Every number here is
-computed by `content/gate-notes/_checks/os/oslib_c6_03.py` and re-derived in
-`content/gate-notes/_checks/os/ch6_l03_working-sets-thrashing.py`.
-
-:::table{#radar title="GATE radar: working sets and thrashing" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 5 (1992, 1997 ×2, 2006 IT, 2023) |
-| Marks | 1 one-mark MCQ (1997-a-24), 1 one-mark MCQ (1997-a-20), 1 one-mark MCQ (IT 2006), 1 two-mark NAT (2023), 1 descriptive (1992) |
-| Pattern 1 | Working-set computation from a reference string + window Δ: faults and average frames: 1992 |
-| Pattern 2 | Thrashing = excessive page I/O; locality = likely, not certain: 1997 ×2 |
-| Pattern 3 | Working-set strategy: suspend if Σ WS > frames, initiate if spare frames: IT 2006 |
-| Pattern 4 | Program structure: column-major traversal of a row-major array explodes faults: 2023 |
-| What examiners test | W(t, Δ) = distinct pages in the last Δ references; fault iff page ∉ W(t−1, Δ); frames needed = |W(t, Δ)|; the knee of the utilisation curve; PFF upper/lower bounds; stride ≥ page size ⇒ every access faults |
-:::
+- **You can already:** count page faults for a reference string and a number of frames ([page replacement](lesson:page-replacement)).
+- **What is still missing:** where does the number of frames come from? How many does a process *need*?
+- **What comes next:** virtualization uses the same page tables once more, one storey higher.
 
 ## Locality of reference
 
 :::intuition{#locality-analogy title="One notebook per subject" depth="standard"}
-While preparing for an exam you do not open a different book for every question: for a whole week you stay inside
-one notebook — the current chapter. Only when the chapter ends do you switch. Programs behave the same way: for a
-stretch of time, all their memory references fall inside a small set of pages (the current loop's code, its
-local variables, the array it is scanning). That empirical tendency is **locality of reference**.
+Watch yourself while studying. For an hour you use the same two or three books. Then you change the subject, and for the next hour it is another two or three. You never need all fifty in one hour.
+
+Programs are like this too. While a loop runs, it needs the page with its code, the page with its variables and the pages of its array. When the loop is finished, it needs others. This habit is called **locality of reference**.
 :::
 
 :::definition{#locality term="Locality of reference" depth="standard"}
-**Locality of reference** is the observation that a process's references cluster: over any short interval, the
-pages it touches are a small subset of its total pages — typically the pages of the code and data it is using
-*right now*. It is a tendency, not a guarantee: a reference is *likely* to be to one of the pages used in the last
-few references (GATE 1997's phrasing), never *certain* to be. Locality is the single property that makes demand
-paging fast: the resident set serves almost every reference, so faults stay rare.
+**Locality of reference:** in any short time, a process touches only a small part of its pages, usually those with the code and data it is working on right now.
+
+- It is a tendency, not a law. The next reference is *likely* to go to a recently used page (GATE 1997's wording), never *certain*.
+- Demand paging depends on it. If the pages in use are in memory, nearly all references are hits.
 :::
 
 Watch a sliding window of Δ = 4 references move over a reference string — the window almost always contains the
@@ -106,7 +112,7 @@ Only (b) states the tendency correctly.
 ::::
 
 ::::example{#ex-locality-2 level="easy" title="Distinct pages in the window" depth="standard"}
-Reference string 3, 3, 4, 3, 4 with $\\Delta = 3$. How many DISTINCT pages are in $W(5, 3)$, and how many of the 5
+Reference string 3, 3, 4, 3, 4 with $\Delta = 3$. How many DISTINCT pages are in $W(5, 3)$, and how many of the 5
 references fault?
 
 :::step{why="W(5,3) is the set of distinct pages among the last 3 references (t = 3, 4, 5): {4, 3, 4} collapses to {3, 4}."}
@@ -123,7 +129,7 @@ Faults: 2.
 ::::
 
 ::::example{#ex-locality-3 level="medium" title="A tight loop faults rarely" depth="standard"}
-Reference string a, b, a, b, c with $\\Delta = 2$. Count the faults.
+Reference string a, b, a, b, c with $\Delta = 2$. Count the faults.
 
 :::step{why="t=1 a faults (empty window); t=2 b not in {a} faults; t=3 a IS in {a,b} hit; t=4 b IS in {a,b} hit."}
 t=1..4: 2 faults, 2 hits.
@@ -139,7 +145,7 @@ Total 3 faults.
 ::::
 
 ::::example{#ex-locality-4 level="gate" title="A third page breaks the alternation" depth="standard"}
-Reference string 1, 2, 1, 3, 2, 1 with $\\Delta = 2$. Count the faults.
+Reference string 1, 2, 1, 3, 2, 1 with $\Delta = 2$. Count the faults.
 
 :::step{why="Δ = 2 holds only two pages. t=1: 1 faults. t=2: 2 faults. t=3: 1 ∈ {1,2} hit. t=4: 3 ∉ {2,1} fault."}
 t=1..4: 3 faults, 1 hit.
@@ -157,28 +163,26 @@ Total 5 faults out of 6 references.
 ## The working-set model
 
 :::intuition{#ws-analogy title="The tools on your desk" depth="standard"}
-A carpenter's bench is small, but while building one chair he needs only a handful of tools — the saw, the
-hammer, two chisels. Those tools are his **working set**: the small set of things the current task touches. Tomorrow
-the chair is done and the working set changes to the plane and the sander. You do not need the whole workshop on
-the bench; you need the working set. If the bench is smaller than the working set, he spends the day fetching
-tools — that is thrashing.
+How large does your desk have to be? Not as large as the shelf. Just large enough for the books you are using **now**. And how do you find out which these are? Look back over the last hour and write down every book you touched, each one once.
+
+That list is the **working set**. It changes slowly as you move on to the next task.
 :::
 
 :::definition{#ws-model term="Working set W(t, Δ)" depth="standard"}
-The **working set** of a process at time $t$ with window $\\Delta$ is
+The **working set** of a process at time $t$ with window $\Delta$ is
 
-$$W(t, \\Delta) = \\{\\text{distinct pages referenced at times } t-\\Delta+1, \\dots, t\\}.$$
+$$W(t, \Delta) = \{\text{distinct pages referenced at times } t-\Delta+1, \dots, t\}.$$
 
-It is the set of pages the process has touched in the last $\\Delta$ references — the pages it is "working on".
-The **working-set size** $|W(t, \\Delta)|$ is how many frames the process needs at time $t$ to run without
+It is the set of pages the process has touched in the last $\Delta$ references — the pages it is "working on".
+The **working-set size** $|W(t, \Delta)|$ is how many frames the process needs at time $t$ to run without
 faulting: if the OS gives it that many frames, almost every reference hits.
 :::
 
 :::definition{#ws-fault-rule term="GATE's fault rule for the working-set model" depth="standard"}
-In GATE's convention, a reference to page $p$ at time $t$ causes a **page fault** iff $p \\notin W(t-1, \\Delta)$ —
-the page is not among the distinct pages of the **previous** $\\Delta$ references. After the reference, the
-process needs $|W(t, \\Delta)|$ frames (the current reference included in the window). Note the two windows:
-the fault is decided by the window **before** the reference; the frame need is measured **after** it.
+GATE uses two windows, and it helps to keep them apart:
+
+- **Fault or not?** Look at the window *before* the reference. Page $p$ at time $t$ faults exactly when $p \notin W(t-1, \Delta)$.
+- **How many frames?** Look at the window *after* it, with the current reference included: $|W(t, \Delta)|$.
 :::
 
 Follow the model compute $W$ reference by reference on a small trace:
@@ -187,19 +191,21 @@ Follow the model compute $W$ reference by reference on a small trace:
 :::
 
 **Why it matters in GATE:** 1992 computes exactly this — the working set at each reference of a 10-reference
-string with $\\Delta = 4$, counting faults and average frames. *Common mistake:* including the current reference
+string with $\Delta = 4$, counting faults and average frames. *Common mistake:* including the current reference
 in the fault test (then nothing ever faults) or using the raw reference list instead of the distinct-page set.
 
 :::trick{#trick-ws title="Shortcut: count DISTINCT pages in the window" depth="standard"}
-$W(t, \\Delta)$ is a **set** — repeated references inside the window count once. Procedure per reference: write
-the last $\\Delta$ references (including the current one), keep only the distinct pages, fault iff the current page
-was absent from the previous window. *Worked use:* window of 4 with refs `c c d b`: distinct pages before the
-`b` are {c, d} (plus earlier ones in range) — `b` ∉ W → fault; after adding `b`, $|W|$ counts {…, b} once even
-though `c` appears twice.
+$W(t, \Delta)$ is a **set**, so a page counts once, however often it was used. For each reference:
+
+1. write down the last $\Delta$ references, the current one included;
+2. count the different pages in them;
+3. it was a fault if the page was not in the window before.
+
+*Worked use:* the window of size 4 with `c c d b` holds {b, c, d}, so $|W| = 3$, although `c` appears twice.
 :::
 
 ::::example{#ex-ws-small level="easy" title="Working set of a tiny trace" depth="standard"}
-Reference string 1, 2, 3, 1 with $\\Delta = 3$, starting empty. Give $W$ after each reference, the faults, and the
+Reference string 1, 2, 3, 1 with $\Delta = 3$, starting empty. Give $W$ after each reference, the faults, and the
 average frames needed.
 
 :::step{why="Fault iff the page is not among the distinct pages of the previous 3 references."}
@@ -216,7 +222,7 @@ t=4: page 1 IS in {1,2,3} -> hit. W(4) = {2,3,1}, still 3 frames.
 ::::
 
 ::::example{#ex-ws-window-shrink level="medium" title="The window slides and the working set shrinks" depth="standard"}
-Reference string 5, 5, 5, 5, 6 with $\\Delta = 2$. What is $W(t, 2)$ after each reference, and how many faults?
+Reference string 5, 5, 5, 5, 6 with $\Delta = 2$. What is $W(t, 2)$ after each reference, and how many faults?
 
 :::step{why="Δ = 2 keeps only the last two references. Repeats collapse in the set."}
 t=1: W before {} -> fault; W(1) = {5}. t=2: 5 ∈ {5} -> hit; W(2) = {5}. t=3, t=4: hits; W = {5}.
@@ -232,7 +238,7 @@ Faults: 2 (page 5 at t=1, page 6 at t=5).
 ::::
 
 ::::example{#ex-ws-distinct level="medium" title="Repeats count once in the set" depth="standard"}
-Reference string 2, 2, 2, 3, 2 with $\\Delta = 3$. Give the faults and the frame need after each reference.
+Reference string 2, 2, 2, 3, 2 with $\Delta = 3$. Give the faults and the frame need after each reference.
 
 :::step{why="t=1: 2 faults, W = {2}. t=2, t=3: 2 ∈ {2} -> hits, W stays {2} (the set does not grow on repeats)."}
 Sizes so far: 1, 1, 1.
@@ -248,7 +254,7 @@ Faults: 2; sizes: 1, 1, 1, 2, 2 — average 1.4 frames.
 ::::
 
 ::::example{#ex-ws-avg level="gate" title="Average frames over a full cycle" depth="standard"}
-Reference string 1, 2, 3, 4, 1, 2, 3, 4 with $\\Delta = 4$. Give the faults, |W| after each reference, and the
+Reference string 1, 2, 3, 4, 1, 2, 3, 4 with $\Delta = 4$. Give the faults, |W| after each reference, and the
 average frames.
 
 :::step{why="t=1..4: pages 1, 2, 3, 4 each fault on first touch (window too small to contain them before). Sizes 1, 2, 3, 4."}
@@ -265,26 +271,24 @@ average frames.
 ::::
 
 :::note{#recap-ws title="Recap" depth="quick"}
-$W(t, \\Delta)$ = distinct pages among the last $\\Delta$ references. A reference faults iff its page is not in
-$W(t-1, \\Delta)$; afterwards the process needs $|W(t, \\Delta)|$ frames. Locality is why $|W|$ stays small.
+$W(t, \Delta)$ = distinct pages among the last $\Delta$ references. A reference faults iff its page is not in
+$W(t-1, \Delta)$; afterwards the process needs $|W(t, \Delta)|$ frames. Locality is why $|W|$ stays small.
 :::
 
 ## Thrashing: when the system spends its life paging
 
 :::intuition{#thrash-analogy title="The print shop with fifty thesis jobs" depth="standard"}
-The print shop's printer can hold one job at a time. With fifty huge jobs queued, the operator swaps the paper
-stack fifty times per page: every job is "in progress", nothing finishes, and the machine's output collapses to
-zero. The shop is **thrashing** — busy with page-sized I/O, not with printing. A computer thrashes when its
-processes have too few frames: they fault on nearly every reference, and the CPU is spent in the page-fault
-handler.
+Think of three books needed and two places on the desk. No clever rule can help here. *Whichever* book you send away, you need it again within a minute. Every step costs a walk.
+
+For a process this means: a fault at nearly every reference, and each one costs milliseconds. It hardly calculates any more. It waits for the disk.
 :::
 
 :::definition{#thrashing-def term="Thrashing" depth="standard"}
-**Thrashing** occurs when a process does not have enough frames to hold its working set: it page-faults on almost
-every memory reference, so the system spends most of its time servicing page faults (disk I/O) instead of
-executing instructions. Thrashing **implies excessive page I/O** (GATE 1997's key) — it does not reduce page I/O,
-does not improve performance, and it does *not* by itself decrease the degree of multiprogramming; the OS must do
-that (next sections).
+**Thrashing:** a process has too few frames for its working set. It faults on nearly every reference, and the system spends its time moving pages.
+
+- It **implies excessive page I/O** (GATE 1997's answer).
+- It does not improve anything, and it does not reduce the I/O.
+- It does **not** end by itself, and the number of processes does not go down by itself. The OS has to do something.
 :::
 
 :::definition{#thrash-cause term="The cause of thrashing" depth="standard"}
@@ -375,10 +379,9 @@ PFF = 1.0 — every single reference faults; the process is thrashing.
 ## CPU utilisation vs the degree of multiprogramming
 
 :::intuition{#dmp-analogy title="Too many cooks" depth="standard"}
-One cook in a kitchen with a small counter finishes meals steadily. Add cooks and throughput rises — until there
-are so many that each has less counter space than their current recipe needs: they keep dropping ingredients and
-fetching them again, and the kitchen's output falls. The number of cooks is the **degree of multiprogramming**
-(DMP); the counter space per cook is the frames per process.
+One cook in a small kitchen: good, but the cook is sometimes waiting for the oven. Two cooks get more done, three still more. With ten cooks, nobody has room for a chopping board. They put things away and take them out again, and there is less food than with three.
+
+So more is better only **up to a point**. The number of cooks is the **degree of multiprogramming**, and the table is the memory.
 :::
 
 :::definition{#dmp-def term="Degree of multiprogramming (DMP)" depth="standard"}
@@ -391,7 +394,7 @@ frames per process shrink; once $F/d$ drops below a process's working-set size $
 Plotting **CPU utilisation** (fraction of time doing useful work) against the **degree of multiprogramming**
 gives a curve that rises while every process has enough frames, peaks at a knee $d^*$, and then **collapses**:
 past the knee, adding processes *reduces* useful work because page faults dominate. For $F$ frames and
-working-set size $w$ per process, the knee is at $d^* = \\lfloor F / w \\rfloor$.
+working-set size $w$ per process, the knee is at $d^* = \lfloor F / w \rfloor$.
 :::
 
 Watch frames per process shrink as processes are added, then watch the full curve:
@@ -411,7 +414,7 @@ A machine has 100 frames. Every process has a working set of 10 pages. At which 
 thrashing begin?
 
 :::step{why="Frames per process = floor(F/d); thrashing starts at the first d with floor(F/d) < w."}
-$d^* = \\lfloor 100/10 \\rfloor = 10$.
+$d^* = \lfloor 100/10 \rfloor = 10$.
 :::
 
 :::step{why="At d = 10 each process gets exactly 10 frames (OK); at d = 11 each gets floor(100/11) = 9 < 10 -> thrashing."}
@@ -474,23 +477,22 @@ Knee at 12; thrashing from DMP 13.
 ::::
 
 :::trick{#trick-knee title="Shortcut: the knee is F/w" depth="standard"}
-Thrashing starts at the first $d$ with $\\lfloor F/d \\rfloor < w$, i.e. just past $d^* = \\lfloor F/w \\rfloor$.
+Thrashing starts at the first $d$ with $\lfloor F/d \rfloor < w$, i.e. just past $d^* = \lfloor F/w \rfloor$.
 *Worked use:* $F = 100$, $w = 10$ → knee 10, thrashing from 11. $F = 96$, $w = 8$ → knee 12, thrashing from 13.
 :::
 
 ## Preventing thrashing I: the working-set strategy
 
 :::intuition{#ws-strategy-analogy title="Not everyone can be on stage" depth="standard"}
-A stage fits three performers with their props. If five try to rehearse at once, each gets a corner and the
-rehearsal fails. The director's rule: only let on stage as many performers as fit with their props; the rest wait
-backstage. If a corner is free, call one more up. That is the **working-set strategy**: keep $\\sum |W|$ of the
-running processes within the frames.
+How can the OS prevent it? Do what a good chef does. Ask each cook how much table they need **now**. Let them in one by one as long as the table lasts. The others wait outside, *with nothing on the table*. They start later, but everyone who is inside can really work.
+
+In symbols: keep $\sum |W|$ not larger than the number of frames.
 :::
 
 :::definition{#ws-strategy term="The working-set strategy (load control)" depth="standard"}
-The OS monitors each process's working set $W(t, \\Delta)$ and keeps the **sum of the working sets of the running
+The OS monitors each process's working set $W(t, \Delta)$ and keeps the **sum of the working sets of the running
 processes** within the available frames:
-1. if $\\sum |W_i|$ of running processes exceeds the total frames, the OS **suspends** (swaps out) a process —
+1. if $\sum |W_i|$ of running processes exceeds the total frames, the OS **suspends** (swaps out) a process —
    typically the one with the largest working set — until the sum fits;
 2. if there are enough **extra** (free) frames, the OS **initiates** (resumes) another process.
 Both actions are what GATE IT 2006's answer says the OS does to prevent thrashing.
@@ -571,7 +573,7 @@ working sets 5 and 5 on a 16-frame machine; a third (WS 3) is suspended. May it 
 ::::
 
 :::trick{#trick-sum-ws title="Shortcut: check the SUM, not the count" depth="standard"}
-Thrashing is decided by $\\sum |W_i|$ vs $F$, never by the number of processes alone. Suspend the largest working
+Thrashing is decided by $\sum |W_i|$ vs $F$, never by the number of processes alone. Suspend the largest working
 set first (it frees the most frames per suspension). *Worked use:* IT 2006's statement 2 is exactly
 "suspend if the sum of the working-set sizes exceeds the available frames".
 :::
@@ -579,14 +581,16 @@ set first (it frees the most frames per suspension). *Worked use:* IT 2006's sta
 ## Preventing thrashing II: page-fault frequency (PFF)
 
 :::intuition{#pff-analogy title="The fever chart" depth="standard"}
-A patient's fever is watched against two lines on a chart: above the upper line, escalate treatment; below the
-lower line, ease off. The OS does the same with each process's **page-fault frequency** — its fault rate — and
-steers it into a band by moving frames.
+Finding the working set takes work. There is a simpler sign: how often does the process fault? It is like a thermometer.
+
+- **Above** the upper mark: it has too few frames. Give it more.
+- **Below** the lower mark: it has more than it needs. Take some away.
+- In between: leave it alone.
 :::
 
 :::definition{#pff-def term="Page-fault frequency (PFF)" depth="standard"}
 The **page-fault frequency** of a process is the fraction of its memory references that cause page faults,
-$\\text{PFF} = \\text{faults} / \\text{references}$ over a recent window. A low PFF means the process has enough
+$\text{PFF} = \text{faults} / \text{references}$ over a recent window. A low PFF means the process has enough
 frames; a very high PFF means it is thrashing.
 :::
 
@@ -595,7 +599,7 @@ The OS fixes an **upper bound** $U$ and a **lower bound** $L$ on the PFF and adj
 - PFF $> U$: the process is thrashing — give it **more frames** (up to its maximum); if no frame is free, the
   working-set strategy suspends it instead;
 - PFF $< L$: the process has spare capacity — take a frame **back** (down to its minimum);
-- $L \\le$ PFF $\\le U$: keep the allocation.
+- $L \le$ PFF $\le U$: keep the allocation.
 :::
 
 :::viz{#viz-pff spec="os-working-sets-thrashing-pff" mode="animate" depth="standard"}
@@ -679,18 +683,15 @@ keep. *Worked use:* 300 faults in 10,000 references → 0.03 < 0.10 → spare fr
 ## The minimum frames per process
 
 :::intuition{#minframes-analogy title="Two hands needed for one cut" depth="standard"}
-A large sheet of paper folded across a table edge: to cut it with scissors you need one hand on each side — two
-points of contact. One hand is not "a bit short", it is unable to do the cut at all. Some instructions touch two
-pages at once (an operand straddling a page boundary); the process needs a frame for each, or it can never
-execute that instruction.
+There is also a hard lower limit. Suppose *one* instruction copies a value from one page to another. Both pages must be there at the same moment. With only one frame, the second page pushes out the first, the instruction begins again, and this goes on for ever. The process is not slow. It cannot take even one step.
 :::
 
 :::definition{#min-frames term="Minimum frames per process" depth="standard"}
-Every process has a **minimum number of frames** below which it cannot run — it would fault on every instruction
-forever. The minimum is determined by the **instruction set architecture**: the maximum number of pages a single
-instruction can touch (e.g. an instruction whose source and destination operands can each straddle a page boundary
-needs up to 4 frames: 2 for the source, 2 for the destination). It is NOT set by the amount of RAM, the page
-size, or the number of processes. Frame allocations (equal, proportional) are clamped at this minimum.
+Every process needs a **minimum number of frames**, or it can never finish an instruction. It is set by the **instruction set**: the greatest number of pages that one instruction can touch.
+
+For example, if the source and the destination of a copy can each lie across a page boundary, 2 + 2 = 4 frames are needed, plus those for the instruction itself if the question counts them.
+
+It does **not** depend on the amount of RAM, on the page size or on the number of processes.
 :::
 
 :::viz{#viz-minframes spec="os-working-sets-thrashing-minframes" mode="animate" depth="standard"}
@@ -770,26 +771,25 @@ Minimum 2 frames.
 ## Program structure and page faults
 
 :::intuition{#array-analogy title="Walking a library shelf vs jumping across the hall" depth="standard"}
-A 2-D array stored row-major is like a long shelf read left to right, row after row. If you walk along the shelf
-(row by row), every step is next to the last — few trips. If you instead read the shelf column by column, every
-step jumps a whole shelf length — with a small trolley (few frames) you keep revisiting shelves you just left.
+A table in C lies in memory row after row, like the text in a book. Read it line by line, and you turn a page only when it is finished.
+
+Now read only the *first word of each line*, then the second word of each line, and so on. You leaf through the whole book for every column. The text is the same, the order is different, and the work is many times greater.
 :::
 
 :::definition{#prog-structure term="Program structure affects page faults" depth="standard"}
-The same computation can generate wildly different reference strings depending on the **order of loops and the
-layout of data**. A row-major array traversed row by row touches each page many times consecutively (few faults);
-the same array traversed column by column jumps by `cols` elements per access — if that stride is at least the
-page size, **every access lands on a different page**, and with fewer frames than pages, every access faults.
-Program structure is therefore a first-class performance factor in a paged system.
+The same calculation can cause very different numbers of faults. It depends on the **order of the loops** and on **how the data lies in memory**.
+
+- **Row by row**, for an array stored by rows: many references in a row go to the same page. Few faults.
+- **Column by column:** each step jumps over a whole row. If a row is as long as a page or longer, *every* step goes to another page. With too few frames, every step is a fault.
 :::
 
 :::definition{#array-traversal term="Row vs column traversal of a row-major array" depth="standard"}
-For `A[R][C]` stored row-major with a page holding $e$ elements: element `A[r][c]` is at index $rC + c$, page
-$\\lfloor (rC + c)/e \\rfloor$. Row-major traversal (`for r: for c:`) walks pages in order with $e$ consecutive
-accesses per page. Column traversal (`for c: for r:` of `A[r][c]`, i.e. the loop `for i: for j: A[j][i]`) has
-stride $C$ elements per step. If $C \\ge e$ the stride is at least a full page, so every access lands on a different
-page than the last; in GATE 2023's case ($C = 128$, $e = 512$) four accesses share a page, yet each column still
-visits **all** $\\lceil RC/e \\rceil = 32$ pages of the array — more than the 30 frames, so every access faults.
+Take `A[R][C]`, stored by rows, with $e$ elements per page. Element `A[r][c]` has the index $rC + c$ and lies on page $\lfloor (rC + c)/e \rfloor$.
+
+- **Row by row:** $e$ references in a row on each page.
+- **Column by column:** each step moves $C$ elements further. If $C \ge e$, every step reaches a new page.
+
+In GATE 2023, $C = 128$ and $e = 512$, so four steps stay on one page. But each column visits **all** $\lceil RC/e \rceil = 32$ pages, and there are only 30 frames. So under LRU a page is always gone before the next column needs it.
 :::
 
 See the same 8×8 array traversed both ways — 8 faults vs 64 faults with the same 6 frames:
@@ -850,7 +850,7 @@ An array with $C$ columns is traversed column-wise; the page holds $e$ elements.
 new page?
 
 :::step{why="Stride between consecutive column accesses = C elements. Pages advance by C/e per access."}
-If $C \\ge e$ (stride ≥ one page), every access is on a different page than the last.
+If $C \ge e$ (stride ≥ one page), every access is on a different page than the last.
 :::
 
 :::step{why="With fewer frames than the number of pages the loop visits in a cycle, none of them survives: every access faults."}
@@ -900,16 +900,14 @@ Each column touches all 64 pages.
 ## TLB reach vs the working set
 
 :::intuition{#tlb-analogy-2 title="The tray holds 128 cards" depth="standard"}
-The shopkeeper's tray holds 128 catalogue cards — one per shelf. A customer browsing 200 shelves cannot have all
-their cards on the tray: 72 shelves always send her to the basement ledger (the page table in memory), even
-though every book is on some shelf (in memory). The TLB's **reach** is the tray's capacity.
+Remember the note in the guide's pocket. Even if everybody is on the bus, the note has room for only a few names. A process with 200 pages in use and a TLB of 128 entries will miss the TLB again and again, *without a single page fault*. All pages are in memory. Only their translations are not at hand.
 :::
 
 :::definition{#tlb-reach term="TLB reach vs working set" depth="standard"}
-The **TLB reach** is entries × page size — the total memory whose translations the TLB can hold at once. If the
-working set's bytes (pages × page size) exceed the reach, references to the uncovered pages miss the TLB on every
-access and pay a page-table walk — **without** page-faulting (the pages are resident). A TLB hit always implies the
-page is present (a hit can never fault), but a present page does not imply a hit.
+The **TLB reach** is entries × page size, the memory whose translations fit into the TLB. If the working set is larger than that, many references miss the TLB and need a page-table walk.
+
+- They do **not** cause page faults, since the pages are in memory.
+- TLB hit ⇒ the page is in memory. The reverse is not true.
 :::
 
 :::viz{#viz-tlbreach spec="os-working-sets-thrashing-tlbreach" mode="animate" depth="standard"}
@@ -992,11 +990,13 @@ PFF = 0.
 :::
 
 :::definition{#thrash-fixes term="Remedies for thrashing" depth="standard"}
-When the PFF shows thrashing: (1) **change program structure** — traverse data in storage order so the working set
-shrinks (cheapest); (2) **add memory** — more frames so $F/d \\ge |W|$ (why adding RAM speeds up a paging machine,
-GATE 2005); (3) **load control** — suspend processes (working-set strategy) or move frames (PFF) so the running
-processes' working sets fit. Detection is via the PFF rising above its upper bound, or the utilisation curve's
-collapse.
+What helps against thrashing?
+
+1. **Change the program:** go through the data in the order in which it is stored, and the working set gets smaller. This costs nothing.
+2. **Add memory:** more frames for each process. That is why more RAM makes a computer that pages a lot faster (GATE 2005).
+3. **Let fewer processes run:** suspend some (working-set strategy), or move frames to those who need them (PFF).
+
+You notice the trouble by a fault rate above the upper mark, or by a CPU that has less and less to do.
 :::
 
 ::::example{#ex-fixes-pick level="easy" title="Cheapest fix first" depth="quick"}
@@ -1066,6 +1066,18 @@ Suspend one process; running sum 20 ≤ 30 frames — thrashing stops for the su
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: working sets and thrashing" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 5 (1992, 1997 ×2, 2006 IT, 2023) |
+| Marks | 1 one-mark MCQ (1997-a-24), 1 one-mark MCQ (1997-a-20), 1 one-mark MCQ (IT 2006), 1 two-mark NAT (2023), 1 descriptive (1992) |
+| Pattern 1 | Working-set computation from a reference string + window Δ: faults and average frames: 1992 |
+| Pattern 2 | Thrashing = excessive page I/O; locality = likely, not certain: 1997 ×2 |
+| Pattern 3 | Working-set strategy: suspend if Σ WS > frames, initiate if spare frames: IT 2006 |
+| Pattern 4 | Program structure: column-major traversal of a row-major array explodes faults: 2023 |
+| What examiners test | W(t, Δ) = distinct pages in the last Δ references; fault iff page ∉ W(t−1, Δ); frames needed = |W(t, Δ)|; the knee of the utilisation curve; PFF upper/lower bounds; stride ≥ page size ⇒ every access faults |
+:::
 
 Each question below is preceded by one line on what it tests and which section/scene to revise; the numeric
 questions get their own animated walkthrough.
@@ -1294,13 +1306,13 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 :::summary{#summary-card title="Summary" depth="quick"}
 - **Locality of reference**: references cluster in a small set of pages over a short window — likely, never
   guaranteed. It is what makes demand paging work.
-- **Working set** $W(t, \\Delta)$ = distinct pages among the last $\\Delta$ references. GATE's rule: a reference at
-  $t$ faults iff its page $\\notin W(t-1, \\Delta)$; afterwards the process needs $|W(t, \\Delta)|$ frames.
+- **Working set** $W(t, \Delta)$ = distinct pages among the last $\Delta$ references. GATE's rule: a reference at
+  $t$ faults iff its page $\notin W(t-1, \Delta)$; afterwards the process needs $|W(t, \Delta)|$ frames.
 - **Thrashing**: a process with fewer frames than $|W|$ faults on nearly every access — the system is busy with
-  page I/O (excessive), not work. Cause: $\\sum |W_i|$ of running processes > frames.
-- **Degree of multiprogramming** $d$: frames per process $\\approx F/d$; the utilisation-vs-DMP curve rises, peaks
-  at the knee $d^* = \\lfloor F/w \\rfloor$, then collapses — past the knee more processes means less work done.
-- **Working-set strategy**: suspend the largest working set when $\\sum |W| > F$; initiate a process when spare
+  page I/O (excessive), not work. Cause: $\sum |W_i|$ of running processes > frames.
+- **Degree of multiprogramming** $d$: frames per process $\approx F/d$; the utilisation-vs-DMP curve rises, peaks
+  at the knee $d^* = \lfloor F/w \rfloor$, then collapses — past the knee more processes means less work done.
+- **Working-set strategy**: suspend the largest working set when $\sum |W| > F$; initiate a process when spare
   frames exist (both — IT 2006).
 - **PFF** = faults/references; above the upper bound give more frames (or suspend), below the lower bound give
   one back, inside the band keep.
@@ -1316,11 +1328,11 @@ Our own questions in GATE formats: warm-ups first, then exam-level questions.
 ## Common mistakes
 
 - Including the current reference in the fault test of the working-set model — then nothing ever faults; the fault
-  test uses $W(t-1, \\Delta)$.
-- Counting references instead of DISTINCT pages in $W(t, \\Delta)$.
+  test uses $W(t-1, \Delta)$.
+- Counting references instead of DISTINCT pages in $W(t, \Delta)$.
 - Saying thrashing "decreases the degree of multiprogramming" or "reduces page I/O" — it implies excessive page
   I/O; reducing DMP is the OS's deliberate response.
-- Forgetting the knee: past $d^* = \\lfloor F/w \\rfloor$, more processes means LESS utilisation.
+- Forgetting the knee: past $d^* = \lfloor F/w \rfloor$, more processes means LESS utilisation.
 - Moving frames the wrong way in PFF: high PFF → more frames; low PFF → give one back.
 - In array questions, counting one fault per element or assuming row-major traversal; compute the stride in
   elements, divide by elements-per-page, and count pages per column.

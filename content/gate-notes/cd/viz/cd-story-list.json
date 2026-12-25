@@ -1,0 +1,287 @@
+{
+ "version": 1,
+ "title": "What did you forget to say?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "You tell a new helper: a guest list is names with commas between them. The helper asks back.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "li",
+   "icon": "list",
+   "label": "The rule",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "he",
+   "icon": "user",
+   "label": "Helper",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "Asha , Ben",
+   "size": 14,
+   "hidden": true,
+   "x": 24,
+   "y": 135,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 140,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "b",
+   "label": "Asha",
+   "size": 14,
+   "hidden": true,
+   "x": 176,
+   "y": 135,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 140,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "c",
+   "label": "Asha ,",
+   "size": 14,
+   "hidden": true,
+   "x": 328,
+   "y": 135,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 196,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "d",
+   "label": "(empty)",
+   "size": 14,
+   "hidden": true,
+   "x": 480,
+   "y": 135,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 196,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "g",
+   "label": "L → L , id  |  id",
+   "size": 16,
+   "mono": true,
+   "hidden": true,
+   "x": 120,
+   "y": 235,
+   "w": 400,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 310,
+    "w": 312
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Two names with a comma between them. That is what you had in mind.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The example you thought of"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only one name, no comma at all. Is this a list? You did not say it, but yes.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One name? Yes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A comma at the end. The helper has seen this before. No: the comma stands between names, and here nothing follows.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A comma at the end? No"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No name at all? For guests you decide: no. For the parameters of a function the answer would be yes.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "An empty list? You must decide"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the rule can be written, and it answers all four questions: a list is one name, or a list, a comma and one more name.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "li",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The grammar answers every question"
+     }
+    }
+   ]
+  }
+ ]
+}

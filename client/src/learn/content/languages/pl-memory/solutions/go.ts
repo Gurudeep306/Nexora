@@ -109,23 +109,21 @@ func main() {
 	show(fresh)
 }
 `,
-  total: prog`
+  fits: prog`
 package main
 
 import "fmt"
 
-func total(n int) int {
-	sum := 0
-	for i := 1; i <= n; i++ {
-		sum += i
-	}
-	return sum
-}
-
 func main() {
-	var n int
-	fmt.Scan(&n)
-	fmt.Println(total(n))
+	var stack, frame, calls int
+	fmt.Scan(&stack, &frame, &calls)
+	fit := stack / frame
+	fmt.Println(fit)
+	if calls <= fit {
+		fmt.Println("fits")
+	} else {
+		fmt.Println("too deep")
+	}
 }
 `,
 }

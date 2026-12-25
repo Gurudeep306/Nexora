@@ -308,7 +308,6 @@ const copy: Page = {
         'Room needed: letters plus one.',
         'strcpy trusts you, snprintf checks.',
         'snprintf returns the wanted length. If it is not below the size, the text was cut.',
-        'In 1988 a worm spread through the internet, partly by a read without a limit.',
       ],
     },
     {
@@ -343,7 +342,7 @@ const copy: Page = {
 | \`memmove\` | the same, and they may overlap | |
 | \`strncpy\` | old fixed-size records | **may leave out the end mark** |
 
-Writing past the end of an array is called a *buffer overflow*. For decades it has been one of the most used ways to break into programs. That is why \`gets\`, which had no limit, was taken out of C in 2011.
+Writing past the end of an array is called a *buffer overflow*. For decades it has been one of the most used ways to break into programs. In 1988 a worm spread through the internet, partly by a read without a limit. That is why \`gets\`, which had no limit, was taken out of C in 2011.
 
 Read more: King, chapter 13. SEI CERT C, [STR31-C](https://wiki.sei.cmu.edu/confluence/display/c/STR31-C.+Guarantee+that+storage+for+strings+has+sufficient+space+for+character+data+and+the+null+terminator). [snprintf](https://en.cppreference.com/w/c/io/fprintf) on cppreference.`,
         },
@@ -465,7 +464,7 @@ const compare: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing `if (strcmp(a, b))` for “equal”.', 'The program says yes to every wrong word.', '`== 0` always belongs there.'],
+        ['Asking `strcmp(a, b) == 1` for “comes later”.', 'It may give any number above 0: for pear and apple, gcc gives 15.', '`strcmp(a, b) > 0`'],
         ['Comparing a line from `fgets` with a word.', 'Never equal, although they look the same.', 'Cut off the newline first.'],
       ],
       points: [
@@ -621,7 +620,7 @@ const ctype: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing `isdigit(c) == 1`.', 'It may say no to every digit.', '`if (isdigit(c))`: anything but 0 is a yes.'],
+        ['Handing over a plain `char` that holds é.', 'It may be below 0, and that is undefined.', '`isalpha((unsigned char)c)`'],
         ["Mixing up 7 and `'7'`.", 'The digit is worth 55, its place in the character table.', "`c - '0'` gives the value of a digit."],
       ],
       points: [
@@ -674,7 +673,7 @@ const tokens: Page = {
     {
       t: 'start',
       title: 'One ribbon, many pieces',
-      scene: 'You have one long ribbon with a dot at every hand’s width. Cut at each dot, and you hold pieces. But the long ribbon is gone.',
+      scene: 'You have one long ribbon with a dot where each piece ends. Cut at each dot, and you hold pieces. But the long ribbon is gone.',
       before: 'You could look for each comma yourself, and copy the letters before it into another array.',
       trouble: 'You need an array for each piece, and must know beforehand how long a piece may be.',
       idea: '`strtok` cuts by writing an **end mark over each separator**. Every piece is then a text of its own, inside the old array.',

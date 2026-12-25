@@ -33,6 +33,38 @@ int main() {
     }
 }
 `,
+  'hand-table': prog`
+#include <iostream>
+#include <string>
+
+struct Table {
+    int (*area)(int);
+    int (*around)(int);
+};
+
+struct Shape {
+    const Table* vptr;
+    int size;
+};
+
+int square_area(int a) { return a * a; }
+int square_around(int a) { return 4 * a; }
+int circle_area(int r) { return 3 * r * r; }
+int circle_around(int r) { return 6 * r; }
+
+const Table square_table = {square_area, square_around};
+const Table circle_table = {circle_area, circle_around};
+
+int main() {
+    std::string kind;
+    int size;
+    while (std::cin >> kind >> size) {
+        Shape s = {&square_table, size};
+        if (kind == "circle") s.vptr = &circle_table;
+        std::cout << s.vptr->area(s.size) << " " << s.vptr->around(s.size) << "\n";
+    }
+}
+`,
   steps: prog`
 #include <iostream>
 #include <memory>

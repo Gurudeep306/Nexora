@@ -8,6 +8,8 @@ import type { PackBreak } from '../../content/languages/pack'
 import type { PlLang } from '../../content/languages/langs'
 import { CodeMorph, Span, useTokens } from './Code'
 import { Inline } from '../../md'
+import type { Said } from '../../types'
+import { saidIn } from '../../ten'
 import { Beat, FromPack, useAnswered } from './packs'
 
 const WHAT: Record<PackBreak['kind'], string> = {
@@ -18,7 +20,7 @@ const WHAT: Record<PackBreak['kind'], string> = {
 }
 
 /** A common mistake: run it, read what really happens, then see the code become the fixed one. */
-export function BreakItBlock({ id, title, say, stdin }: { id: string; title: string; say?: string; stdin?: string }) {
+export function BreakItBlock({ id, title, say, stdin }: { id: string; title: string; say?: Said; stdin?: string }) {
   return (
     <FromPack pick={(p) => p.breaks[id]} title={title} height={260}>
       {(b, pack) => <BreakIt key={pack.lang} id={id} b={b} lang={pack.lang} title={title} say={say} stdin={stdin} />}
@@ -26,7 +28,7 @@ export function BreakItBlock({ id, title, say, stdin }: { id: string; title: str
   )
 }
 
-function BreakIt({ id, b, lang, title, say, stdin }: { id: string; b: PackBreak; lang: PlLang; title: string; say?: string; stdin?: string }) {
+function BreakIt({ id, b, lang, title, say, stdin }: { id: string; b: PackBreak; lang: PlLang; title: string; say?: Said; stdin?: string }) {
   const [at, setAt] = useState<'code' | 'broken' | 'fixed'>('code')
   const [tapped, setTapped] = useState<number | null>(null)
   const wrong = b.line === undefined ? null : [b.line].flat()
@@ -45,7 +47,7 @@ function BreakIt({ id, b, lang, title, say, stdin }: { id: string; b: PackBreak;
   const over = !streaming || n >= lines.length
 
   return (
-    <Beat title={title} say={say && <Inline text={say} />} kind="breakit">
+    <Beat title={title} say={say && <Inline text={saidIn(say, lang)} />} kind="breakit">
       <div className="plb-card">
         {wrong ? (
           <>

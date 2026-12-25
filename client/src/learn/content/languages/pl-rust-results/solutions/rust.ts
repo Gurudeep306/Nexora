@@ -4,7 +4,9 @@ import { prog } from '../../prog'
 const solutions: PackSolutions = {
   second: prog`
 fn second(v: &[i32]) -> Option<i32> {
-    let top = v.iter().max()?;
+    let Some(top) = v.iter().max() else {
+        return None;
+    };
     v.iter().filter(|n| *n < top).max().copied()
 }
 

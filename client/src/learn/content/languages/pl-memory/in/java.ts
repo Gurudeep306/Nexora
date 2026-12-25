@@ -562,20 +562,18 @@ public class Main {
 }
 `,
     },
-    total: {
-      idiom: '`long` for sums: an int ends near two billion.',
+    fits: {
+      idiom: '`/` between two ints drops the rest, and that is just what you need here.',
       starter: prog`
 import java.util.Scanner;
 
 public class Main {
-    static long total(int n) {
-        // add 1 to n with a loop
-        return n;
-    }
-
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println(total(in.nextInt()));
+        int stack = in.nextInt(), frame = in.nextInt(), calls = in.nextInt();
+        int fit = 0;  // how many frames fit?
+        System.out.println(fit);
+        System.out.println("fits");  // or too deep?
     }
 }
 `,

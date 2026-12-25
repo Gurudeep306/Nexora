@@ -354,16 +354,17 @@ export function QuestionCard({
           )}
 
           {q.kind === 'order' && (
-            <Reorder.Group axis="y" values={order} onReorder={locked ? () => {} : setOrder} className="qc-options">
+            <Reorder.Group axis="y" values={order} onReorder={locked ? () => {} : setOrder} className="qc-options !m-0 !p-0">
               {order.map((item, i) => (
                 <Reorder.Item
                   key={item}
                   value={item}
                   dragListener={!locked}
                   data-state={show && order[i] === q.items[i] ? 'right' : locked && !result && order[i] !== q.items[i] ? 'wrong' : 'idle'}
-                  className={cn('qc-option !cursor-default items-center', !locked && '!cursor-grab active:!cursor-grabbing')}
+                  className={cn('qc-option !m-0 !cursor-default items-center max-sm:!gap-2 max-sm:!px-2', !locked && '!cursor-grab active:!cursor-grabbing')}
                 >
-                  {!locked && <GripVertical className="qc-grip" aria-hidden="true" />}
+                  {/* On a phone the words need the room; the arrows and dragging stay. */}
+                  {!locked && <GripVertical className="qc-grip max-sm:hidden" aria-hidden="true" />}
                   <span className="qc-letter" aria-hidden="true">
                     {i + 1}
                   </span>

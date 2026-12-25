@@ -1,0 +1,408 @@
+{
+ "version": 1,
+ "title": "House, hotel, rented garage",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "Three ways to keep your things. They differ in one point: how long the place is yours.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "h",
+   "icon": "building",
+   "label": "House",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "o",
+   "icon": "bed",
+   "label": "Hotel room",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "warehouse",
+   "label": "Garage",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "d1",
+   "label": "always yours",
+   "size": 13,
+   "x": 27,
+   "y": 130,
+   "w": 186,
+   "h": 50,
+   "narrow": {
+    "x": 12,
+    "y": 125,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "d2",
+   "label": "until you leave",
+   "size": 13,
+   "x": 227,
+   "y": 130,
+   "w": 186,
+   "h": 50,
+   "narrow": {
+    "x": 120,
+    "y": 125,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "d3",
+   "label": "until you cancel",
+   "size": 13,
+   "x": 427,
+   "y": 130,
+   "w": 186,
+   "h": 50,
+   "narrow": {
+    "x": 228,
+    "y": 125,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "m1",
+   "label": "static",
+   "size": 16,
+   "hidden": true,
+   "x": 27,
+   "y": 207,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 202,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "m2",
+   "label": "stack",
+   "size": 16,
+   "hidden": true,
+   "x": 227,
+   "y": 207,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "y": 202,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "m3",
+   "label": "heap",
+   "size": 16,
+   "hidden": true,
+   "x": 427,
+   "y": 207,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "y": 202,
+    "w": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The house stands before the trip and after it. It is simple, but you have only one, and its size is fixed.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One fixed place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The hotel room is yours for one stay. When you leave, it is cleaned at once, and the next guest gets the same room.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Yours for one stay"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The garage you take when you need it, in the size you need, and keep it after the trip. If you forget to cancel, you go on paying.",
+   "patches": [
+    {
+     "id": "o",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Free to choose, easy to forget"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Data in a program lives in the same three ways. A global variable has its house: static memory.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "label": "Global x"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Global data: static"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The variables of a call live in the hotel. At the return the room is cleared, and the next call uses it.",
+   "patches": [
+    {
+     "id": "m1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "label": "Local n"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Data of a call: stack"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What must live longer than its call goes into the garage: the heap. A forgotten one is a memory leak.",
+   "patches": [
+    {
+     "id": "m2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "label": "new list"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everything else: heap"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -162,7 +162,7 @@ const writerPage: Page = {
     {
       t: 'start',
       title: 'Why writing waits',
-      scene: 'A postman does not drive off for each letter. He fills his bag first. A letter that is still in the bag has not arrived.',
+      scene: 'The post does not drive off for each letter. First the bag is filled. A letter that is still in the bag has not arrived.',
       before: 'Without a buffer, every small print goes out on its own.',
       trouble: 'Each time, your program must ask the operating system. A million small lines then take many times as long.',
       idea: 'Collect in a **buffer**, and send it when it is full. At the end, send what is left: **Flush**.',
@@ -229,7 +229,7 @@ const writerPage: Page = {
       items: [
         {
           title: 'How many drives?',
-          ask: 'There are 10 letters, and the bag holds 4. How often does the postman drive?',
+          ask: 'There are 10 letters, and the bag holds 4. How often does the van drive?',
           work: ['After 4 and after 8 letters the bag is full: two drives.', '2 letters are left over.', 'They need a drive of their own.'],
           answer: 'Three times. Without the last one, two people wait for their letters.',
         },

@@ -22,46 +22,51 @@ sources:
 updated: "2026-12-03"
 ---
 
-Most of this chapter has been about being **fast on average**: low average waiting time, quick response,
-high throughput. Some computers have a different and much stricter job. The controller in a car's
-anti-lock brakes must read the wheel sensors and adjust the brake pressure every few milliseconds, every
-time, without fail. A pacemaker must decide whether to pace before the next heartbeat is due. A sound card
-must be handed the next block of audio before the current one finishes playing, or you hear a click. For
-these systems, a result that comes late is a wrong result, however correct the numbers in it are.
+A car brakes hard on a wet road. Every few milliseconds a small computer must read the wheel sensors and adjust the brakes, so that the wheels do not lock. If its answer is correct but comes half a second late, the car is already in the ditch.
 
-Systems like these are **real-time systems**, and their schedulers do not try to be fast on average. They
-try to be **predictable**: to promise, before the system even starts, that every task will finish before
-its deadline. This lesson shows how that promise is made. We meet the delays a real-time kernel must keep
-small (event, interrupt and dispatch latency), the standard model of **periodic tasks**, and the two
-classic algorithms: **rate-monotonic scheduling (RMS)**, which gives fixed priorities by how often a task
-runs, and **earliest deadline first (EDF)**, which always runs the most urgent job. We prove when each one
-is guaranteed to work, including the famous Liu–Layland bound $n(2^{1/n} - 1)$, and we check every claim
-by simulating the schedule to its hyperperiod. We finish with proportional-share scheduling and the POSIX
-real-time policies `SCHED_FIFO` and `SCHED_RR`.
+All the schedulers so far tried to be good **on average**. Here an average is worthless. For such a system, **a late answer is a wrong answer**, however correct its numbers are.
+
+:::why{#why-realtime}
+- **The problem:** some work has a deadline, and missing it even once may be dangerous.
+- **The obvious way:** buy a faster computer. Then everything will surely be in time.
+- **Where it hurts:** "surely" is not a proof. One long stretch of other work at the wrong moment is enough, however fast the machine is on average.
+- **The idea:** describe the work exactly: how often it comes, and how long it takes at worst. Choose a clear priority rule, and **prove before the start** that every deadline will be met.
+:::
+
+:::viz{#story-brake-viz spec="os-story-brake" mode="animate"}
+:::
+
+:::terms{#terms-realtime}
+- **Deadline:** the moment by which a piece of work must be finished.
+- **Period:** the time between two starts of the same repeated work, such as "every 5 ms".
+- **Task and job:** the task is the repeated work, a job is one single run of it.
+- **Utilisation, $U$:** the part of the CPU's time that all the tasks together need. 0.8 means 80 %.
+- **Latency:** the time that passes before the system even begins to react.
+- **Release:** the moment a job becomes ready.
+:::
+
+:::world{#world-realtime}
+- **In cars:** brakes, airbags and engine control run on small computers with real-time schedulers.
+- **Sound on your laptop:** the next block of sound must be ready before the current one has been played, or you hear a click. That is a soft deadline.
+- **Medical devices:** a pacemaker must decide before the next heartbeat is due.
+- **Where it is not needed:** a web page that loads 100 ms late is annoying, not wrong. Ordinary scheduling is the better choice there.
+:::
+
+Systems like these are **real-time systems**. Their schedulers do not try to be fast. They try to be **predictable**. The path through this lesson:
+
+1. How quickly can the system react at all? (**latency**)
+2. How do we describe the work? (**periodic tasks** and **utilisation**)
+3. First rule: whoever comes most often goes first (**rate-monotonic, RMS**).
+4. Second rule: whoever is due first goes first (**earliest deadline first, EDF**).
+5. When does each rule *surely* work? For RMS there is a famous bound, $n(2^{1/n} - 1)$.
+6. Guaranteed shares, and the real-time policies of POSIX.
 
 ## Where this fits
 
-This lesson builds on [scheduling basics](lesson:scheduling-basics): Gantt charts, preemption, the
-dispatcher and dispatch latency. It also uses the idea of **preemptive priority scheduling** from the
-priority-scheduling lesson of this chapter: RMS is simply preemptive priority scheduling with the
-priorities chosen in a clever way, and EDF is preemptive priority scheduling where the priorities change
-with every job. The multiprocessor-scheduling lesson explains gang scheduling in full; here we need only
-its one-line meaning, for an old GATE matching question.
-
-Real-time scheduling is **beyond the current GATE syllabus** (the syllabus lists CPU scheduling without
-naming real-time policies), but GATE has asked about it twice, in 2007 and 2015, and the 2015 question is
-a pure rate-monotonic timeline that is easy marks once you know the rule. Both are solved in this lesson.
-
-:::table{#radar title="GATE radar: real-time scheduling" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 2 (2007, 2015) |
-| Marks | 1 one-mark matching MCQ (2007), 1 two-mark NAT (2015) |
-| Pattern 1 | Match a scheduler to its use: gang → threads, rate monotonic → real time, fair share → guaranteed share (2007) |
-| Pattern 2 | Draw a preemptive rate-monotonic timeline and read a job's completion time (2015) |
-| Likely next | Liu–Layland bound for n tasks; RMS vs EDF on a set with U close to 1; admission with U ≤ 1 |
-| What examiners test | Priority = 1/period (shorter period wins); preemption at every release; "beginning of the 1st ms" means t = 0; "end of the k-th ms" means t = k |
-:::
+- **You can already:** draw Gantt charts with preemption, and run preemptive priority scheduling.
+- **What is still missing:** a rule for the priorities that lets you *guarantee* deadlines.
+- **How it connects:** RMS is priority scheduling with cleverly chosen, fixed priorities. In EDF the priorities change with every job.
+- **For GATE:** two old questions, one of them a matching question that also names gang scheduling. One line about that is enough here.
 
 ## What "real time" means
 
@@ -70,11 +75,12 @@ closes in 2 seconds usually but sometimes takes 20 is useless, because the one s
 a train comes. Real-time systems are like that gate: one late answer is a failure.
 
 :::intuition{#rt-intuition title="Correct, and on time" depth="standard"}
-Think of a cricket fielder catching a ball. Computing where the ball will land is easy if you have a
-minute; it is useless if you finish after the ball has hit the ground. The fielder's brain does not need
-to be fast on average; it needs to finish **this** calculation before **this** ball lands, every time.
-A real-time system is a computer whose answers have this kind of time limit. Speed helps, but what it
-really needs is a guarantee: knowing in advance that the work will always fit.
+A fielder runs to catch a ball. Working out where it will land is easy if you have a minute. It is useless if you finish after the ball has hit the ground.
+
+- The fielder need not be fast on average.
+- **This** calculation must be done before **this** ball lands, every time.
+
+A real-time system has this kind of time limit on its answers. Speed helps. But what it needs is a guarantee, known in advance.
 :::
 
 :::definition{#real-time-system term="Real-time system, deadline" depth="standard"}
@@ -87,12 +93,8 @@ or turnaround time.
 Not every deadline is equally serious, and the books separate two kinds.
 
 :::definition{#hard-soft term="Hard and soft real time" depth="standard"}
-A **hard real-time** task must meet its deadline: finishing late is as bad as not finishing at all, and
-may be dangerous (an airbag, a brake controller, a reactor shutdown). A hard real-time system must be able
-to **guarantee** that every such task meets its deadline. A **soft real-time** task has a deadline that is
-desirable but not mandatory: missing it lowers the quality (a dropped video frame, a glitch in a voice
-call) but the system still works. A soft real-time system only promises that real-time work gets
-**preference** over ordinary work; it makes no guarantee about when it will run.
+- **Hard real-time:** finishing late is as bad as not finishing at all, and may be dangerous. Airbag, brake controller, reactor shutdown. The system must be able to **guarantee** every deadline.
+- **Soft real-time:** missing a deadline lowers the quality, but the system still works. A dropped video frame, a glitch in a call. The system only promises that such work gets **preference** over ordinary work.
 :::
 
 Ordinary desktop operating systems (Linux, Windows, macOS) give soft real-time support: they have
@@ -110,10 +112,14 @@ microsecond but sometimes in a second is not. What defines real time is a **boun
 its average size.
 :::
 
-Stallings lists the qualities a real-time operating system needs: **determinism** (operations take a
-known, bounded time), **responsiveness** (once an event is noticed, it is handled quickly), **user
-control** (the designer chooses priorities and policies), **reliability**, and **fail-soft operation**
-(when something goes wrong, keep the most important tasks running and lose the least important first).
+Stallings lists five qualities a real-time operating system needs:
+
+- **Determinism:** operations take a known, limited time.
+- **Responsiveness:** once an event is noticed, it is handled quickly.
+- **User control:** the designer chooses priorities and policies.
+- **Reliability:** it must simply not fail.
+- **Fail-soft operation:** when something goes wrong, keep the most important tasks alive.
+
 The rest of this lesson turns the first two into numbers.
 
 Real-time tasks also come in two shapes. A **periodic** task repeats at a regular interval (read the
@@ -128,11 +134,9 @@ Soft: real-time work is preferred, but deadlines are not guaranteed. Tasks are p
 
 ## Latency: how quickly can the system react?
 
-Think of a phone ringing in another room. Even if you answer in 3 seconds once you reach the phone, the
-call is lost if it takes 40 seconds just to hear the ring. The time before you even start reacting is
-the latency; no scheduling policy can help until that latency is small. Before any scheduling policy
-can help, the operating system itself must be able to react quickly to an event. Silberschatz breaks
-the reaction time into pieces, and each piece has a name.
+A phone rings in another room. You answer within 3 seconds once you hear it. But if it takes you 40 seconds to notice the ringing, the caller has gone.
+
+The time before you even begin is the **latency**, and no scheduling rule can win it back. So first make sure the OS itself reacts quickly. Silberschatz breaks the reaction time into pieces, each with a name.
 
 :::definition{#event-latency term="Event latency" depth="standard"}
 The **event latency** is the time from when an event happens (a sensor fires, a timer expires, a packet
@@ -141,20 +145,22 @@ latency**, the time spent in the **interrupt service routine (ISR)**, and the **
 :::
 
 :::definition{#interrupt-latency term="Interrupt latency" depth="standard"}
-The **interrupt latency** is the time from the arrival of an interrupt at the CPU to the start of the
-routine that services it. In that time the CPU finishes the instruction it was executing, recognises the
-interrupt and its type, and saves the state of whatever was running. A big contributor is how long the
-kernel keeps interrupts **disabled** while it updates its own data structures; hard real-time kernels keep
-those windows very short.
+The **interrupt latency** is the time from the arrival of an interrupt at the CPU to the start of the routine that services it. In that time the CPU
+
+1. finishes the instruction it was executing;
+2. recognises the interrupt and its type;
+3. saves the state of whatever was running.
+
+A big part can be the time in which the kernel keeps interrupts **disabled** while it updates its own data. Hard real-time kernels keep those moments very short.
 :::
 
 :::definition{#dispatch-latency-rt term="Dispatch latency, conflict phase and dispatch phase" depth="standard"}
-The **dispatch latency** is the time the dispatcher needs to stop one process and start another (Lesson 1
-introduced it). In a real-time setting it has two phases. The **conflict phase** is the time spent
-(1) preempting any process that is running in the kernel and (2) making low-priority processes release
-resources the high-priority task needs. The **dispatch phase** is the context switch itself. The conflict
-phase is usually the longer one, and it shrinks dramatically if the kernel is **preemptible**: if a long
-system call can be interrupted, the real-time task does not have to wait for it to finish.
+The **dispatch latency** is the time the dispatcher needs to stop one process and start another. In a real-time setting it has two phases:
+
+- **Conflict phase:** (1) preempt any process running in the kernel, and (2) make low-priority processes release resources that the important task needs.
+- **Dispatch phase:** the context switch itself.
+
+The conflict phase is usually the longer one. It shrinks a lot if the kernel is **preemptible**, because then nobody has to wait for a long system call to finish.
 :::
 
 The animation follows one event through both kinds of kernel. The numbers are our own, in microseconds.
@@ -204,10 +210,12 @@ timeline.
 ::::
 
 ::::example{#ex-latency-budget level="medium" title="Does a preemptible kernel save the deadline?" depth="standard"}
-A motor controller must start reacting within 40 µs of a sensor interrupt. Interrupt latency is 8 µs, the
-ISR takes 6 µs and a context switch takes 4 µs. In the old kernel the longest stretch of non-preemptible
-kernel code is 30 µs, so the conflict phase can be that long. In a preemptible kernel the conflict phase
-is at most 5 µs. Is the deadline met in each case?
+A motor controller must start reacting within 40 µs of a sensor interrupt. Interrupt latency is 8 µs, the ISR takes 6 µs, and a context switch takes 4 µs.
+
+- In the old kernel the longest non-preemptible stretch of kernel code is 30 µs, so the conflict phase can be that long.
+- In a preemptible kernel the conflict phase is at most 5 µs.
+
+Is the deadline met in each case?
 
 :::step{why="Worst-case event latency in the old kernel: every delay at its maximum."}
 $8 + 6 + 30 + 4 = 48$ µs, which is more than 40 µs.
@@ -228,10 +236,12 @@ The old kernel can miss the deadline by 8 µs in the worst case; the preemptible
 
 ## The periodic task model
 
-Think of a school bell that rings every period, and a fixed amount of homework each bell. If the
-homework always fits between two bells, the class is fine forever; if not, it falls behind more every
-bell. That is the periodic task model: regular releases, fixed work, and a deadline at the next bell.
-Almost all real-time scheduling theory uses this one simple model. It is the model of both GATE questions.
+To prove anything, we need an exact description of the work. Most of it in a brake or a pacemaker is regular. Think of homework given at every bell, always the same amount:
+
+- If it always fits between two bells, you are fine for ever.
+- If it does not, you fall further behind with every bell.
+
+So three things describe a task: how often it comes, how much work it is, and that it is due at the next bell. Both GATE questions use this model.
 
 :::definition{#periodic-task term="Periodic task: period, execution time, deadline" depth="standard"}
 A **periodic task** $T_i$ is described by three numbers:
@@ -353,21 +363,21 @@ scheduler.
 
 ## Priority-based scheduling for real time
 
-Think of an emergency room: the patient with the most urgent problem is treated now, not the one who
-arrived first. The triage nurse re-ranks everyone as new patients arrive. That is preemptive,
-priority-based scheduling — and a real-time scheduler is the triage nurse of the CPU. The most
-important feature of a real-time scheduler is that it is **preemptive and priority-based**: the
-moment a more important task becomes ready, it takes the CPU. Silberschatz notes that this alone gives
-only **soft** real-time behaviour; a hard real-time system must also prove, before it starts, that all
-deadlines will be met. That proof needs a rule for the priorities and a test for the task set. The two
-classic answers are RMS and EDF.
+Last lesson but one, you saw the emergency room: the most urgent goes first, and a newcomer may interrupt. A real-time scheduler must be like that, **preemptive and priority-based**.
+
+- Silberschatz notes that this alone gives only **soft** real-time behaviour.
+- A hard real-time system must also *prove*, before it starts, that all deadlines will be met.
+
+For the proof we need a rule for the priorities and a test for the task set. The two classic rules are RMS and EDF.
 
 :::definition{#admission-control term="Admission control" depth="standard"}
-**Admission control** is the scheduler's right to say no. A new task announces its period, execution time
-and deadline; the scheduler runs a **schedulability test** on the set it would have with the new task. If
-every deadline (of the new task and of all existing ones) can still be guaranteed, the task is
-**admitted**; otherwise it is **rejected**, and the existing tasks keep their guarantees. A general-purpose
-scheduler admits everybody and lets things slow down; a hard real-time scheduler cannot.
+**Admission control** is the scheduler's right to say no.
+
+1. A new task announces its period, execution time and deadline.
+2. The scheduler runs a **schedulability test** on the set *with* the new task.
+3. If every deadline, old and new, can still be guaranteed, the task is **admitted**. Otherwise it is **rejected**, and the existing tasks keep their guarantees.
+
+A general-purpose scheduler admits everybody and lets things slow down. A hard real-time scheduler cannot.
 :::
 
 Why it matters in GATE: admission questions are solved in three checks — is $U > 1$ (refuse), does the
@@ -377,18 +387,20 @@ $U \le 1$; that is EDF's test, not a guarantee for fixed priorities.
 ## Rate-monotonic scheduling (RMS)
 
 :::intuition{#rms-intuition title="The task that comes back soonest goes first" depth="standard"}
-Suppose one task must run every 4 ms and another every 12 ms. The 4 ms task has very little room: its
-whole job must fit in a 4 ms window. The 12 ms task has a long window and can afford to be interrupted a
-few times. So give the frequent task the higher priority. That is the whole idea of rate-monotonic
-scheduling: the higher a task's **rate** (the shorter its period), the higher its priority.
+One task must run every 4 ms, another every 12 ms. Which one should go first?
+
+- The 4 ms task has little room. Its whole job must fit into a 4 ms window.
+- The 12 ms task has a long window, and can bear being interrupted a few times.
+
+So give the frequent task the higher priority. That is the whole idea: the higher a task's **rate** (the shorter its period), the higher its priority.
 :::
 
 :::definition{#rms term="Rate-monotonic scheduling (RMS)" depth="standard"}
-**Rate-monotonic scheduling** is preemptive, fixed-priority scheduling of periodic tasks in which each
-task's priority is the inverse of its period: the **shorter the period, the higher the priority**. Every
-job of a task has the same priority (it is **static**). Whenever a job is released or finishes, the CPU
-goes to the highest-priority job that is ready, preempting a lower-priority job if needed. Ties between
-equal periods are broken arbitrarily (we break them by the order the tasks are listed).
+**Rate-monotonic scheduling** is preemptive, fixed-priority scheduling of periodic tasks: **the shorter the period, the higher the priority**.
+
+- Every job of a task has the same priority. It is **static**.
+- Whenever a job is released or finishes, the CPU goes to the highest-priority ready job, preempting if needed.
+- Ties between equal periods are broken arbitrarily. We use the order in which the tasks are listed.
 :::
 
 Note what RMS does **not** look at: neither execution times nor how close a deadline is. Only periods.
@@ -432,20 +444,23 @@ its deadline. Ten units of the twelve are busy: $10/12 = 0.833$, the utilisation
 :::
 
 :::trick{#trick-stop-early title="Stop the simulation early" depth="standard"}
-For "when does job X finish?" you never need the hyperperiod — stop the timeline the moment X completes and
-read the clock. *Worked use*: in the [2015 walkthrough](#pyq2015-viz), T3's first job completes at 12 and
-the timeline stops at 13; the hyperperiod lcm(3, 7, 20) = 420 is never needed. The other direction still
-holds: for a yes/no schedulability answer you must simulate the whole hyperperiod (or use response-time
-analysis), because a late miss can hide near its end.
+For "when does job X finish?", stop the timeline the moment X completes, and read the clock.
+
+*Worked use*: in the [2015 walkthrough](#pyq2015-viz), T3's first job completes at 12 and the timeline stops at 13. The hyperperiod lcm(3, 7, 20) = 420 is never needed.
+
+For a yes/no question about schedulability this is **not** enough. There you must simulate the whole hyperperiod, or use response-time analysis, because a miss can hide near the end.
 :::
 
 ### The GATE 2015 question
 
-GATE asked exactly this kind of timeline in 2015. Three tasks with periods 3, 7 and 20 ms and execution
-times 1, 2 and 4 ms all arrive "at the beginning of the 1st millisecond", which is time 0. "The priority
-of each task is the inverse of its period" is the definition of RMS. The question asks when the first job
-of the lowest-priority task, T3, completes. Watch the walkthrough first, then try it in the practice
-question nx-os-02-06-q02.
+GATE asked exactly this kind of timeline in 2015:
+
+- Three tasks with periods 3, 7 and 20 ms and execution times 1, 2 and 4 ms.
+- All arrive "at the beginning of the 1st millisecond", which is time 0.
+- "The priority of each task is the inverse of its period": that is RMS.
+- When does the first job of T3, the lowest-priority task, complete?
+
+Watch the walkthrough first, then try it in practice question nx-os-02-06-q02.
 
 :::viz{#pyq2015-viz spec="os-rt-pyq2015" mode="animate" depth="standard"}
 :::
@@ -513,11 +528,9 @@ T3's 5 units, $4 + 6 + 5 = 15$, with no idle time.
 
 ## When is RMS guaranteed to work? The Liu–Layland bound
 
-Think of a lift with a weight limit. If the passengers together weigh more than the limit, someone is
-left behind no matter how you arrange them; if they weigh less, you still cannot promise a ride unless
-the arrangement is safe. Simulating the timeline is like arranging passengers one by one — exact but
-slow when the hyperperiod is long. Liu and Layland (1973) found a test that needs only the total weight,
-the utilisation.
+Drawing the whole timeline gives an exact answer, but it is slow when the hyperperiod is long. Is there a quick test?
+
+Think of a lift with a weight limit. You do not check how everyone stands. You add up the weights. Liu and Layland (1973) found such a test for RMS. It needs only one number, the total utilisation. If it is below a certain limit, everything fits, *whatever* the periods are.
 
 :::theorem{#ll-bound name="Liu–Layland bound" depth="standard"}
 A set of $n$ independent periodic tasks with implicit deadlines is schedulable by rate-monotonic
@@ -567,12 +580,9 @@ Where does $n(2^{1/n} - 1)$ come from? The full proof is long, but the two-task 
 clearly.
 
 :::derivation{#ll-two-tasks of="ll-bound" depth="deep"}
-**The bound for two tasks.** Take T1 (period $p_1$, time $c_1$) and T2 (period $p_2$, time $c_2$) with
-$p_1 < p_2 < 2p_1$, so T1 has the higher priority and releases exactly two jobs, at $0$ and $p_1$, before
-T2's deadline $p_2$. (Liu and Layland show that larger ratios $p_2/p_1$ are never worse, so this case
-gives the bound.) We look for task sets that **just fit**: T2 meets its deadline, but any increase in an
-execution time would make it miss. The smallest utilisation among such sets is the bound, because any set
-below it has room to spare.
+**The bound for two tasks.** Take T1 (period $p_1$, time $c_1$) and T2 (period $p_2$, time $c_2$) with $p_1 < p_2 < 2p_1$. T1 has the higher priority and releases exactly two jobs, at $0$ and $p_1$, before T2's deadline $p_2$. (Liu and Layland show that larger ratios $p_2/p_1$ are never worse, so this case gives the bound.)
+
+We look for task sets that **just fit**: T2 meets its deadline, but any longer execution time would make it miss. The smallest utilisation among such sets is the bound, because any set below it has room to spare.
 
 *Case 1:* T1's second job finishes before $p_2$, that is $c_1 \le p_2 - p_1$. Then in $[0, p_2)$ T1 takes
 $2c_1$ and T2 can take the rest: $c_2 = p_2 - 2c_1$, and
@@ -602,9 +612,12 @@ utilisation is 0.828 to three places.
 
 ### Sufficient, not necessary
 
-The Liu–Layland test has a one-way arrow. If $U$ is at or below the bound, RMS **will** meet every
-deadline. If $U$ is above the bound, the test **says nothing**: the set may still be schedulable. The
-bound is a worst case over all possible periods, and most real periods are kinder than the worst case.
+The Liu–Layland test works in one direction only:
+
+- $U$ at or below the bound: RMS **will** meet every deadline.
+- $U$ above the bound: the test **says nothing**. The set may still be schedulable.
+
+The bound is the worst case over all possible periods, and most real periods are kinder.
 
 :::theorem{#ll-sufficient name="The bound is sufficient but not necessary" depth="standard"}
 There are task sets with $U > n(2^{1/n} - 1)$ that RMS schedules without any missed deadline.
@@ -744,12 +757,9 @@ response-time analysis; the set may still be fine.
 
 ## Where RMS fails
 
-Imagine two cashiers: one serves only milk buyers (frequent, quick), the other everyone else. The milk
-cashier always wins because milk buyers come more often — even when an everyone-else customer is about to
-miss their train. That is RMS with the wrong instinct: it ranks by frequency, never by urgency. RMS can
-fail even when $U \le 1$, because it ignores urgency. Our **Set B** has only two tasks: T1
-(period 5, time 2) and T2 (period 7, time 4). Its utilisation is $2/5 + 4/7 = 34/35 \approx 0.971$, below
-1 but above the two-task bound 0.828.
+RMS can miss a deadline even when there is enough CPU time ($U \le 1$). It looks only at how *often* a task comes, never at how *urgent* a job is right now.
+
+Our **Set B** shows it with two tasks: T1 (period 5, time 2) and T2 (period 7, time 4). The utilisation is $2/5 + 4/7 = 34/35 \approx 0.971$. That is below 1, but above the two-task bound 0.828.
 
 :::viz{#rms-miss-viz spec="os-rt-rms-miss" mode="animate" depth="standard"}
 :::
@@ -779,17 +789,15 @@ still let T1 finish by 8, well before 10.
 ## Earliest deadline first (EDF)
 
 :::intuition{#edf-intuition title="Do the homework that is due first" depth="standard"}
-A student with three assignments, due on Tuesday, Thursday and next Monday, works on the Tuesday one
-first, whatever the subject. When a new assignment arrives that is due tomorrow, she switches to it. That
-is earliest deadline first: urgency, not habit, decides what to work on now.
+What do you do with three assignments, due on Tuesday, Thursday and Monday? You take the one for Tuesday, whatever the subject. If a new one arrives that is due tomorrow, you switch to it. That is **earliest deadline first**: urgency decides, not habit.
 :::
 
 :::definition{#edf term="Earliest deadline first (EDF)" depth="standard"}
-**Earliest deadline first** is preemptive, **dynamic-priority** scheduling: at every moment the ready job
-with the earliest **absolute deadline** (release time + relative deadline) runs. When a job is released
-whose absolute deadline is earlier than that of the running job, it preempts it. Priorities belong to
-jobs, not tasks: two jobs of the same task can rank differently against another task. Ties may be broken
-any way; we let the running job continue.
+**Earliest deadline first** is preemptive, **dynamic-priority** scheduling: at every moment the ready job with the earliest **absolute deadline** (release time + relative deadline) runs.
+
+- If a job is released with an earlier absolute deadline than the running one, it preempts.
+- Priorities belong to jobs, not to tasks. Two jobs of the same task can rank differently against another task.
+- Ties may be broken any way. We let the running job continue.
 :::
 
 EDF does not need the tasks to be periodic, nor the execution time to be the same for every job: a task
@@ -920,10 +928,7 @@ only necessary; the Liu–Layland bound is sufficient; between the two, simulate
 
 ## Admission control in action
 
-Think of a hostel mess with a fixed number of seats: the warden lets a student in only if a seat is
-free after counting — never on a promise. A hard real-time scheduler checks every newcomer before letting
-it in. The animation runs an RMS system that uses the quick bound first and the exact test only when the
-bound fails.
+Now use the tests. A hard real-time scheduler checks every newcomer *before* letting it in, like a bus with a fixed number of seats. The animation runs an RMS system that tries the quick bound first, and uses the exact test only when the bound fails.
 
 :::viz{#admission-viz spec="os-rt-admission" mode="animate" depth="standard"}
 :::
@@ -960,11 +965,13 @@ been turned away.
 ::::
 
 :::trick{#trick-admission title="Admission in three checks" depth="standard"}
-For a newcomer, run the checks in order and stop at the first answer: (1) is the new $U > 1$? refuse —
-no scheduler can fit it; (2) is $U \le n(2^{1/n}-1)$? admit — the bound guarantees it; (3) otherwise run
-response-time analysis (or simulate to the hyperperiod) and admit only if every response time fits its
-deadline. *Worked use*: in [ex-admission](#ex-admission) above, T3 and T4 fail check (2) but pass check
-(3), while T5 fails check (1) outright.
+For a newcomer, run the checks in order and stop at the first answer:
+
+1. Is the new $U > 1$? **Refuse.** No scheduler can fit it.
+2. Is $U \le n(2^{1/n}-1)$? **Admit.** The bound guarantees it.
+3. Otherwise run response-time analysis, or simulate to the hyperperiod. Admit only if every response time fits its deadline.
+
+*Worked use*: in [ex-admission](#ex-admission) above, T3 and T4 fail check 2 but pass check 3, while T5 fails check 1 outright.
 :::
 
 ::::check{#check-rms-edf title="Quick check" depth="quick"}
@@ -980,10 +987,7 @@ decide; simulate to the hyperperiod. 3. The task with the longest period, which 
 
 ## Proportional-share scheduling
 
-Think of a pizza cut into 100 slices: a user who holds 30 slices is guaranteed 30 % of the pizza, no
-matter how many friends they bring. Not every application needs deadlines; some need a **guaranteed
-fraction** of the CPU, such as 20 % for a media player whatever else is running. Proportional-share
-schedulers provide that.
+Not every application has deadlines. Some only need a **guaranteed fraction** of the CPU, such as 20 % for a media player whatever else is running. Think of 100 tickets for the CPU: whoever holds 30 of them gets 30 %, however many friends the others bring.
 
 :::definition{#proportional-share term="Proportional-share scheduling" depth="standard"}
 In **proportional-share scheduling** the scheduler has $T$ shares in total and gives each application
@@ -991,31 +995,25 @@ $N_i$ of them. An application with $N_i$ shares is guaranteed $N_i/T$ of the pro
 **admission control**: a new application asking for more shares than are still free is refused.
 :::
 
-Two well-known ways to implement shares are described in OSTEP. In **lottery scheduling** each process
-holds tickets, and at each time slice the scheduler draws a random ticket; the holder runs. Over many
-slices each process gets CPU time in proportion to its tickets. **Stride scheduling** is the deterministic
-version: each process advances a counter by a step inversely proportional to its tickets, and the process
-with the smallest counter runs next, giving exact proportions over short intervals.
+OSTEP describes two ways to do it:
 
-Tanenbaum describes two close relatives. **Guaranteed scheduling** makes a promise per user or process
-("with $n$ users logged in, each gets $1/n$ of the CPU") and always runs whoever is furthest below its
-promised share. **Fair-share scheduling** takes into account who owns each process: if user A has nine
-processes and user B has one, a plain scheduler gives A 90 % of the CPU, but a fair-share scheduler can
-give each **user** 50 %, and split each user's half among that user's processes.
+- **Lottery scheduling:** each process holds tickets. At each time slice a random ticket is drawn, and its holder runs. Over many slices, everyone gets CPU time in proportion to their tickets.
+- **Stride scheduling:** the same without luck. Each process adds a step to its counter whenever it runs, and more tickets mean a smaller step. The process with the smallest counter runs next.
+
+Tanenbaum describes two close relatives:
+
+- **Guaranteed scheduling** makes a promise ("with $n$ users logged in, each gets $1/n$ of the CPU") and always runs whoever is furthest below their promise.
+- **Fair-share scheduling** looks at who *owns* a process. If user A has nine processes and user B one, a plain scheduler gives A 90 %. A fair-share scheduler can give each **user** 50 %.
 
 :::definition{#fair-share term="Fair-share and guaranteed scheduling" depth="standard"}
-**Guaranteed scheduling** promises each user (or process) a stated fraction of the CPU and enforces it by
-running whoever has received the smallest fraction of its promise. **Fair-share scheduling** allocates
-the CPU among **users or groups** rather than processes, so a user cannot get more CPU just by starting
-more processes. Both are forms of proportional sharing: their goal is a guaranteed share, not low waiting
-time.
+- **Guaranteed scheduling** promises each user or process a stated fraction of the CPU, and runs whoever has received the smallest part of their promise.
+- **Fair-share scheduling** divides the CPU among **users or groups**, not processes. So nobody gets more by starting more processes.
+
+Both are forms of proportional sharing. Their goal is a guaranteed share, not a low waiting time.
 :::
 
 :::definition{#gang-scheduling term="Gang scheduling" depth="quick"}
-**Gang scheduling** is a multiprocessor policy for the **threads** of one parallel program: all threads of
-the group (the gang) are run at the same time on different CPUs, and are preempted together, so threads
-that communicate with each other are never left waiting for a partner that is not running. It is a
-thread-scheduling policy; the multiprocessor-scheduling lesson of this chapter treats it in full.
+**Gang scheduling** is a multiprocessor policy for the **threads** of one parallel program. All threads of the gang run at the same time on different CPUs, and are preempted together. So no thread waits for a partner that is not running. The multiprocessor lesson treats it in full.
 :::
 
 ::::example{#ex-shares level="easy" title="Admitting by shares" depth="quick"}
@@ -1206,17 +1204,12 @@ code must block or sleep regularly.
 
 ## Priority inversion
 
-Think of a single washroom in a hostel: the warden (high priority) is waiting for it, but the student
-inside (low priority) is being argued with by a prefect (medium priority) standing in the corridor, so
-the student cannot finish. The warden waits for the prefect too, through no fault of his own. Real tasks
-share locks, and locks can break priority scheduling in exactly this surprising way.
+Real tasks share things, and locks can break priority scheduling. You met the intern, the manager and the boss in the priority lesson: the boss waits for the key, and the manager, who needs nothing, keeps the intern from returning it. In a real-time system this can cost a deadline.
 
 :::definition{#inversion-def term="Priority inversion and priority inheritance" depth="standard"}
-**Priority inversion** happens when a high-priority task waits for a lock held by a low-priority task,
-and a medium-priority task (which does not need the lock) preempts the low one. The high task then waits
-for the medium task too, although it has the higher priority. **Priority inheritance** fixes this: while
-a low-priority task holds a lock that a higher-priority task is waiting for, it temporarily runs at that
-higher priority, so medium tasks cannot preempt it; it drops back when it releases the lock.
+**Priority inversion:** a high-priority task waits for a lock held by a low-priority one, and a medium-priority task, which does not need the lock, preempts the low one. So the high task waits for the medium one too.
+
+**Priority inheritance** cures it. While the low task holds a lock that a more important task waits for, it runs at that higher priority. Medium tasks cannot preempt it. It drops back when it releases the lock.
 :::
 
 ::::example{#ex-inversion level="gate" title="How long does the high task wait?" depth="standard"}
@@ -1259,6 +1252,17 @@ bug stopped the Mars Pathfinder lander's computer in 1997 until priority inherit
   priorities.
 
 ## Practice
+
+:::table{#radar title="GATE radar: real-time scheduling" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 2 (2007, 2015) |
+| Marks | 1 one-mark matching MCQ (2007), 1 two-mark NAT (2015) |
+| Pattern 1 | Match a scheduler to its use: gang → threads, rate monotonic → real time, fair share → guaranteed share (2007) |
+| Pattern 2 | Draw a preemptive rate-monotonic timeline and read a job's completion time (2015) |
+| Likely next | Liu–Layland bound for n tasks; RMS vs EDF on a set with U close to 1; admission with U ≤ 1 |
+| What examiners test | Priority = 1/period (shorter period wins); preemption at every release; "beginning of the 1st ms" means t = 0; "end of the k-th ms" means t = k |
+:::
 
 Our own questions in GATE formats.
 

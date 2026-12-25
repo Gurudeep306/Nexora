@@ -22,20 +22,30 @@ std::cout << d.age << " "     // @after
           << d.tricks;
 `,
     'pl-cpp-inh-order': prog`
-class Animal {
+struct Animal {
   std::string name;
-public:
   Animal(std::string n)
-      : name(n) {}             // @base
-  ~Animal() {}                 // @end-base
+      : name(n) {              // @base
+    std::cout << name
+      << " is an animal\n";    // @base
+  }
+  ~Animal() {                  // @end-base
+    std::cout << name
+      << " is gone\n";         // @end-base
+  }
 };
-class Dog : public Animal {
+struct Dog : Animal {
   int tricks;
-public:
   Dog(std::string n)
       : Animal(n),             // @call
-        tricks(0) {}           // @derived
-  ~Dog() {}                    // @end-derived
+        tricks(0) {            // @derived
+    std::cout << name
+      << " is a dog\n";        // @derived
+  }
+  ~Dog() {                     // @end-derived
+    std::cout << name
+      << " is no dog now\n";   // @end-derived
+  }
 };
 {
   Dog d(name);                 // @start,ready
@@ -88,6 +98,8 @@ std::cout << (c.start() ? "drive"
       ['d.eat();', 'from Animal'],
       '\n',
       ['d.bark();', 'from Dog'],
+      '\n',
+      ['Animal& a = d;', 'fits: a Dog is an Animal'],
     ],
     'base-ctor': [
       'Dog(std::string n, int t)\n    : ',

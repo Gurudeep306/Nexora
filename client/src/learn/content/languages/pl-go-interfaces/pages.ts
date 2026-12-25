@@ -10,7 +10,7 @@ const satisfyPage: Page = {
     {
       t: 'start',
       title: 'Why code should not ask for a name',
-      scene: 'A tiler wants to know how much floor there is. Square, long or round room: he needs only the area of each, and adds them up.',
+      scene: 'A tiler wants to know how much floor there is. Square, long or round room: only the area of each is needed, and then the sum.',
       before: 'Without this idea, you keep one list for squares, one for rectangles, and a loop for each.',
       trouble: 'A new shape means a new list and a new loop, in every place that adds up.',
       idea: 'Say what you need: **something with an area**. Whoever has it may come in, and nobody has to register.',
@@ -103,7 +103,7 @@ const satisfyPage: Page = {
       ],
       avoid: ['You have only one type. Write the interface when the second one comes.'],
     },
-    { t: 'breakit', id: 'star', title: 'Let the dog speak', say: 'It should print wuff.' },
+    { t: 'breakit', id: 'star', title: 'Let the dog speak', say: 'It should print woof.' },
     {
       t: 'recap',
       mistakes: [

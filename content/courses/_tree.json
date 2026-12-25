@@ -656,25 +656,25 @@
        "id": "hashing",
        "title": "Hashing",
        "href": "/courses/dsa/hashing",
-       "pages": 11
+       "pages": 12
       },
       {
        "id": "prefix-sums",
        "title": "Prefix sums",
        "href": "/courses/dsa/prefix-sums",
-       "pages": 9
+       "pages": 10
       },
       {
        "id": "two-pointers",
        "title": "Two pointers",
        "href": "/courses/dsa/two-pointers",
-       "pages": 9
+       "pages": 10
       },
       {
        "id": "sliding-window",
        "title": "Sliding window",
        "href": "/courses/dsa/sliding-window",
-       "pages": 8
+       "pages": 9
       },
       {
        "id": "sorting-basic",
@@ -686,7 +686,7 @@
        "id": "sorting-advanced",
        "title": "Merge, quick & counting sort",
        "href": "/courses/dsa/sorting-advanced",
-       "pages": 11
+       "pages": 12
       },
       {
        "id": "binary-search",
@@ -698,7 +698,7 @@
        "id": "intervals",
        "title": "Intervals & sweep line",
        "href": "/courses/dsa/intervals",
-       "pages": 8
+       "pages": 9
       }
      ],
      "at": [

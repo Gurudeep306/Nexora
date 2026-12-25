@@ -1,0 +1,611 @@
+{
+ "version": 1,
+ "title": "One of four gets through",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 360,
+  "height": 380
+ },
+ "intro": "Four boxes want the same screen. Between them sits a chooser, and a remote sends it a two-bit number.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four boxes, one screen, and a remote with two bits",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Four boxes, one screen",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "i0",
+   "type": "icon",
+   "cx": 60,
+   "cy": 64,
+   "r": 18,
+   "icon": "radio",
+   "tone": "muted",
+   "label": "TV aerial",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "w0",
+   "type": "line",
+   "points": [
+    [
+     100,
+     64
+    ],
+    [
+     270,
+     64
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      74,
+      64
+     ],
+     [
+      168,
+      64
+     ]
+    ]
+   }
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 262,
+   "y": 53,
+   "text": "00",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "i1",
+   "type": "icon",
+   "cx": 60,
+   "cy": 126,
+   "r": 18,
+   "icon": "game",
+   "tone": "muted",
+   "label": "game box",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "w1",
+   "type": "line",
+   "points": [
+    [
+     100,
+     126
+    ],
+    [
+     270,
+     126
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      74,
+      126
+     ],
+     [
+      168,
+      126
+     ]
+    ]
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 262,
+   "y": 115,
+   "text": "01",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "i2",
+   "type": "icon",
+   "cx": 60,
+   "cy": 188,
+   "r": 18,
+   "icon": "laptop",
+   "tone": "muted",
+   "label": "laptop",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "w2",
+   "type": "line",
+   "points": [
+    [
+     100,
+     188
+    ],
+    [
+     270,
+     188
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      74,
+      188
+     ],
+     [
+      168,
+      188
+     ]
+    ]
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 262,
+   "y": 177,
+   "text": "10",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "i3",
+   "type": "icon",
+   "cx": 60,
+   "cy": 250,
+   "r": 18,
+   "icon": "usb",
+   "tone": "muted",
+   "label": "pen drive",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "w3",
+   "type": "line",
+   "points": [
+    [
+     100,
+     250
+    ],
+    [
+     270,
+     250
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      74,
+      250
+     ],
+     [
+      168,
+      250
+     ]
+    ]
+   }
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 262,
+   "y": 239,
+   "text": "11",
+   "size": 13,
+   "anchor": "end",
+   "mono": true,
+   "tone": "muted",
+   "narrow": {
+    "x": 160
+   }
+  },
+  {
+   "id": "mux",
+   "type": "box",
+   "x": 270,
+   "y": 44,
+   "w": 90,
+   "h": 230,
+   "label": "chooser",
+   "size": 15,
+   "narrow": {
+    "x": 168,
+    "w": 80,
+    "size": 13
+   }
+  },
+  {
+   "id": "tv",
+   "type": "icon",
+   "cx": 540,
+   "cy": 158,
+   "r": 34,
+   "icon": "desktop",
+   "tone": "muted",
+   "label": "no picture",
+   "size": 14,
+   "narrow": {
+    "cx": 312,
+    "r": 24,
+    "size": 13
+   }
+  },
+  {
+   "id": "o",
+   "type": "line",
+   "points": [
+    [
+     360,
+     158
+    ],
+    [
+     502,
+     158
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      248,
+      158
+     ],
+     [
+      284,
+      158
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sel",
+   "type": "box",
+   "x": 287.0,
+   "y": 302,
+   "w": 56,
+   "h": 34,
+   "mono": true,
+   "label": "––",
+   "size": 17,
+   "narrow": {
+    "x": 182.0,
+    "w": 52
+   }
+  },
+  {
+   "id": "sl",
+   "type": "line",
+   "points": [
+    [
+     315.0,
+     302
+    ],
+    [
+     315.0,
+     274
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      208.0,
+      302
+     ],
+     [
+      208.0,
+      274
+     ]
+    ]
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 362,
+   "text": "Only one box may use the screen",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Joining all four wires to the screen would mix four pictures. Something must connect exactly one of them.",
+   "patches": [
+    {
+     "id": "mux",
+     "set": {
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One at a time: which one?",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Number the boxes 00, 01, 10 and 11. The remote sends 01, so the game box gets through, and nobody else.",
+   "patches": [
+    {
+     "id": "mux",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "sel",
+     "set": {
+      "label": "01",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "tone": "success",
+      "label": "game box"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Select 01: input 1 reaches the screen",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Send 10, and the laptop gets through. The other boxes keep playing, but their signal stops at the chooser.",
+   "patches": [
+    {
+     "id": "sel",
+     "set": {
+      "label": "10",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "w2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "i2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "w3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "i3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "o",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "tone": "success",
+      "label": "laptop"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Select 10: input 2 reaches the screen",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two select bits are enough for four boxes. Three would do for eight, and ten for 1,024.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "n select bits choose one of 2ⁿ inputs",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now fix the four inputs to 0, 1, 1, 0. The select bits read a table: this chooser has become an XOR gate.",
+   "patches": [
+    {
+     "id": "i0",
+     "set": {
+      "label": "always 0"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "label": "always 1"
+     }
+    },
+    {
+     "id": "i2",
+     "set": {
+      "label": "always 1"
+     }
+    },
+    {
+     "id": "i3",
+     "set": {
+      "label": "always 0"
+     }
+    },
+    {
+     "id": "tv",
+     "set": {
+      "label": "XOR"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A chooser is also a table that you can look up",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

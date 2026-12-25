@@ -1,0 +1,331 @@
+{
+ "version": 1,
+ "title": "One look at the ticket",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A traveller with ticket 12 stands before three doors. Behind each door is a long corridor that leads to some trains.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "Traveller",
+   "cx": 80,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "tk",
+   "icon": "ticket",
+   "label": "Ticket 12",
+   "cx": 180,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 130,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d1",
+   "icon": "door",
+   "label": "Door A",
+   "cx": 120,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 165,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d2",
+   "icon": "door",
+   "label": "Door B",
+   "cx": 320,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 165,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d3",
+   "icon": "door",
+   "label": "Door C",
+   "cx": 520,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 165,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "l1",
+   "label": "?",
+   "size": 14,
+   "x": 27,
+   "y": 220,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 12,
+    "y": 235,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "l2",
+   "label": "?",
+   "size": 14,
+   "x": 227,
+   "y": 220,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 120,
+    "y": 235,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "l3",
+   "label": "?",
+   "size": 14,
+   "x": 427,
+   "y": 220,
+   "w": 186,
+   "h": 40,
+   "narrow": {
+    "x": 228,
+    "y": 235,
+    "w": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 340
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "No sign says where a door leads. The traveller could walk down the first corridor and look.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Which door?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The wrong corridor: back again, then the next one. Every traveller would do the same walk again.",
+   "patches": [
+    {
+     "id": "d1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Trying doors costs time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So once, before anyone arrives, somebody walks through all corridors and writes above each door which trains it leads to.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "label": "10, 11"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "label": "12, 16"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "label": "20"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Search once, write a list"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now one look is enough: 12 stands on the second list.",
+   "patches": [
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "12: door B"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A parser does the same. The ticket is the next token, a door is a rule, and the list above it is called FIRST.",
+   "patches": [
+    {
+     "id": "tk",
+     "set": {
+      "label": "Next token"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "label": "Rule 1"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "label": "Rule 2"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "label": "Rule 3"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The lists are the FIRST sets"
+     }
+    }
+   ]
+  }
+ ]
+}

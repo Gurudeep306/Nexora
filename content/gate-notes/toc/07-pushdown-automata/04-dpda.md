@@ -17,10 +17,36 @@ sources:
 updated: "2026-12-22"
 ---
 
-For finite automata, guessing adds nothing. For Turing machines, it adds nothing. For pushdown automata
-it does. GATE has asked this one fact seven times, and the languages behind it almost as often.
+Somebody reads you a row of letters: a, a, … You are to say “stop” exactly in the middle. You cannot. You do not know yet how long the row will be. If the reader says “now!” in the middle, it is easy. This small word divides stack machines into two kinds.
+
+:::why{#why-dpda}
+- **The problem:** a PDA may guess. A real computer cannot, it does one thing after another.
+- **The obvious way:** for finite automata we carried the set of all possible states along. Do the same here.
+- **Where it hurts:** each guess has its **own stack**. The machine would need many stacks of any height at the same time, and it has only one.
+- **The idea:** ask which languages need no guess, because the string itself **says when** to change from pushing to popping. These are the ones a compiler can read quickly, in one pass.
+:::
+
+:::viz{#story-middle-viz spec="toc-07-story-middle" mode="animate"}
+:::
+
+:::terms{#terms-dpda}
+- **Deterministic:** in no situation is there more than one possible move.
+- **Situation:** the state, the next letter and the top of the stack.
+- **Signal:** a letter that tells the machine what to do from now on.
+- **End mark $\#$:** an extra sign after the last letter that says “that was all”.
+- **LL and LR:** two kinds of grammars that can be read without guessing. Compiler Design explains them.
+- **$\subsetneq$:** contained in it, and not equal.
+:::
+
+:::world{#world-dpda}
+- **Programming languages:** their designers choose words such as `while`, `(` and `;` so that the parser always knows what comes. Each of them is a signal.
+- **Human language:** a sentence often becomes clear only at its last word. We guess and correct ourselves, and a deterministic machine cannot.
+- **HTML:** `</p>` tells the reader at once: now something is closed.
+:::
 
 ## One open move at a time
+
+Remember the plates. For $a^nb^n$ the change from putting on to taking off comes with the first b. Nobody has to guess, the letter says it. For $ww^R$, a string and its mirror, the letters after the middle look like those before it.
 
 A PDA is **deterministic** when it never has a choice: for one state, one next letter and one top symbol,
 at most one move is open.
@@ -39,6 +65,8 @@ state**.
 :::
 
 ## Does guessing add power?
+
+**Picture it:** three ways to search for a key. With a map of finitely many rooms you can mark all places at once. With endless paper you can write down every try. With one single pile you can keep only one try.
 
 **Spot it:** “which pair has different expressive power?” or “every nondeterministic … has an equivalent
 deterministic …”.
@@ -159,6 +187,8 @@ It works because a DPDA has exactly **one** run. With a guess, a string may have
 :::
 
 ## Which language is deterministic?
+
+**Picture it:** you drive with a navigator. A good one says “turn left **now**”. A bad one says after the crossing “that would have been it”.
 
 **Spot it:** three or four languages, and “which of these are deterministic context-free?”
 
@@ -303,6 +333,8 @@ No. It is context-free, because a PDA may guess first. A mark at the end does no
 
 ## Between regular and context-free
 
+**Picture it:** a row of schools, each harder than the one before. Whoever passes a harder one would have passed the easier ones. Your question is always: which is the easiest one that is hard enough?
+
 **Spot it:** “LL($k$)”, “LR”, “unambiguous grammar” or “inherently ambiguous” next to “deterministic”.
 
 The less a machine must guess, the simpler the grammar. That gives five classes, one inside the other.
@@ -426,6 +458,8 @@ S → aSa | bSb | a | b | ε gives one tree for each string.
 
 ## Empty stack without guessing
 
+**Picture it:** a shop that closes as soon as the shelf is empty. It cannot be open for a customer who comes later. So no customer may be the beginning of a longer queue.
+
 **Spot it:** “deterministic” and “by empty stack” in the same sentence.
 
 Every move of a DPDA needs a symbol on top. With an empty stack it **cannot move**. So if a DPDA accepts `a` that way, it can never
@@ -519,6 +553,8 @@ Only (b). In the figure the symbol 1 is the first bracket. When it is popped, th
 :::
 
 ## Now build one
+
+At each state, ask for each letter: is there really only one move?
 
 This time Check also looks for a choice. A machine with the right language that has to guess does not
 pass.

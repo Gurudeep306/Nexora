@@ -30,7 +30,10 @@ boolean mustHandle(Class<?> c) {  // @start
 }
 `,
     'pl-java-ex-travel': prog`
-void main() { load(); }     // @start,main
+// no catch: main says throws too
+void main() throws IOException { // @start,main
+  load();                   // @start,main
+}
 void load() throws IOException {  // @after
   read();                   // @load
 }

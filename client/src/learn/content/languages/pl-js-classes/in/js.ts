@@ -37,7 +37,7 @@ class Animal {
 }
 class Dog extends Animal {
   hi() {
-    return super.hi() + ", wuff"; // @sub
+    return super.hi() + ", woof"; // @sub
   }
 }
 class Cat extends Animal {}
@@ -93,7 +93,7 @@ console.log(
       ['hi()', 'replaces it, but uses it, too'],
       ' {\n    return ',
       ['super.hi()', 'the hi of Animal, with the same this'],
-      ' + ", wuff";\n  }\n  ',
+      ' + ", woof";\n  }\n  ',
       ['toString()', 'used when it is glued to a text'],
       ' { return this.name; }\n}',
     ],
@@ -244,7 +244,7 @@ class Animal {
 }
 class Dog extends Animal {
   hi() {
-    return this.hi() + ", wuff";
+    return this.hi() + ", woof";
   }
 }
 console.log(new Dog().hi());
@@ -260,12 +260,12 @@ class Animal {
 }
 class Dog extends Animal {
   hi() {
-    return super.hi() + ", wuff";
+    return super.hi() + ", woof";
   }
 }
 console.log(new Dog().hi());
 `,
-      out: 'Hi, wuff\n',
+      out: 'Hi, woof\n',
     },
     whose: {
       code: prog`

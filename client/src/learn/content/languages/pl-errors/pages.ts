@@ -579,9 +579,9 @@ export const quiet: Page = {
     {
       t: 'worked',
       title: 'Two bad words this time',
-      goal: 'The words are 70, x, 80 and y. Compare the two averages.',
+      goal: 'The words are 70, x and y. Compare the two averages.',
       algo: 'pl-err-hide',
-      input: { words: '70 x 80 y' },
+      input: { words: '70 x y' },
     },
     {
       t: 'tries',

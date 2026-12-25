@@ -513,6 +513,8 @@ fn main() {
     },
   },
   questions: {
+    'err-value': { title: 'An error as a value', prompt: 'a calls b. b fails and hands an error back to a. What happens to that error if a does nothing about it?', options: ['It jumps to main by itself', 'It goes no further than a', 'The program always ends', 'b runs again'], miss: ['This is an ordinary value. It jumps nowhere.', '', 'Only if a says so, for example with unwrap.', 'A returned call is over.'], explain: 'A value stays where it is handed. So a must look at it, and hand it on if it can’t help.' },
+    'err-says': { options: ['It panics', 'It hands back an error beside the number', 'It hands back a box: either the number or an error', 'It hands back something that looks like an answer, without a word'], answer: 2, miss: ['Only if you ask for it, with unwrap.', 'It is one value, not two side by side.', '', 'It can’t stay quiet: you have to open the box.'], explain: '`parse` hands back a Result: Ok with the number, or Err with the reason.' },
     'err-try': {
       prompt: 'A function makes four calls. After each one it checks for an error, and hands it back at once. The second call fails. Which calls were made?',
       miss: ['The function is left at the check after the failure.', '', 'What was done before the failure has happened, and stays.', 'It never comes back to finish the rest.'],

@@ -281,7 +281,7 @@ int main() {
       kind: 'runtime',
       shows: 'Segmentation fault (core dumped)',
       match: 'Segmentation fault',
-      why: 'x is gone when seven ends, so its address is worth nothing. Hand back the number itself.',
+      why: 'x is gone when seven ends. g++ saw it, warned, and hands back a null pointer here. In a longer program the address would look fine. Hand back the number itself.',
       fix: prog`
 #include <iostream>
 
@@ -506,6 +506,10 @@ int main() {
 `,
       idiom: '`std::from_chars` does it in the library: it hands back a pointer behind the number.',
     },
+  },
+  questions: {
+    'ptr-nul-check': { options: ['`if (*hit != 0) use(*hit);`', '`if (hit != nullptr) use(*hit);`', '`use(*hit); if (hit == nullptr) return;`'] },
+    'ptr-nul-dangle': { options: ['`&x`, handed back by a function whose local is x', 'p, after its block was deleted', 'p, set to nullptr', '`&g`, where g is a global variable'], explain: 'Both still hold an address that looks fine, and no if can find that out. nullptr leads nowhere and says so, and a global lives as long as the program.' },
   },
 }
 export default pack

@@ -25,6 +25,18 @@ const scope: Page = {
         ['RAII', 'The name of this idea: take it in the constructor, give it back in the destructor.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-rai-story-drill', caption: 'Let the evening end in each of the three ways.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why isn’t "give it back" at the end of my list enough?', 'Because I don’t always reach the end. The phone rings, and I am gone.'],
+        ['Could I write it before every way out?', 'For those I can see, yes. But an exception leaves from the middle of a line I thought was safe.'],
+        ['What happens every time, whatever the reason?', 'I leave. So the giving back should hang on the leaving, not on my list.'],
+        ['What ends whenever a block is left?', 'Its local objects. Their destructors run on every way out.'],
+        ['So who should hold the drill?', 'A local object. It takes it when it is made, and gives it back in its destructor.'],
+        ['Has that a name?', 'Yes: **RAII**. Files, locks and memory in C++ all work like this.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-rai-scope', caption: 'Try 3, then −1. Only one of the two pointers is safe every time.' },
     { t: 'syntax', id: 'guard', title: 'Take in the constructor, give back in the destructor' },
     {
@@ -60,6 +72,30 @@ const scope: Page = {
         { do: 'The next line throws. The rest of the function is skipped.' },
         { do: 'On its way out, the exception passes the end of the block. d is destroyed there.', out: 'closed' },
         { do: 'Only then does catch in main get it.', out: 'caught' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Count the closes',
+          ask: 'A function has three `return`s and opens one file as `std::ifstream in("a.txt");`. How many times do you write close?',
+          work: ['`in` is a local object.', 'Each return destroys it, and its destructor closes the file.', 'A fourth return, added next year, does so as well.'],
+          answer: 'Not once.',
+        },
+        {
+          title: 'Two of them',
+          ask: 'A block takes a lock as the object `l`, then opens a file as the object `f`. An exception comes. What happens first?',
+          work: ['Both objects exist, so both are destroyed.', 'The last one made goes first.'],
+          answer: 'The file is closed, then the lock is opened.',
+        },
+        {
+          title: 'The third way out',
+          ask: 'n is below 0, so an exception is thrown. Which of the two blocks is given back?',
+          algo: 'pl-cpp-rai-scope',
+          input: { n: '-1' },
+          answer: 'The one of u. The exception skips the `delete[]` for p.',
+        },
       ],
     },
     {
@@ -146,6 +182,18 @@ const unique: Page = {
         ['Own', 'To be the one that gives the memory back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-rai-story-book', caption: 'Pass it on three times, and look at the last day.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the library need to know?', 'Not who reads the book, but who has to bring it back. One name.'],
+        ['And with `new`?', 'The same: who calls `delete`? A plain pointer doesn’t say. Anyone may have copied it.'],
+        ['What if nobody does it, or two do?', 'Memory is lost, or the program crashes. Both come from an unclear duty.'],
+        ['How do I make the duty clear?', 'One owner, always. When the owner goes, the object goes with it.'],
+        ['So may I copy an owner?', 'No, that would make two. I can only hand it on, and then I have nothing.'],
+        ['What is this pointer called?', '**`std::unique_ptr`**. You make it with `std::make_unique`, and hand it on with `std::move`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-rai-unique' },
     { t: 'syntax', id: 'unique', title: 'Make one, use it, hand it on' },
     {
@@ -180,6 +228,30 @@ const unique: Page = {
         { do: 'A ball is made. p is to own it, so p first lets go of the car.', now: { p: 'ball' }, out: 'bye car' },
         { do: 'The next line prints.', out: 'end' },
         { do: 'main ends, p goes, and the ball with it.', out: 'bye ball' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who deletes?',
+          ask: '`auto a = std::make_unique<int>(5); auto b = std::move(a);` Both go at the brace. How often is the 5 deleted?',
+          work: ['After the move, a is empty.', 'b goes and deletes the 5.', 'a goes and has nothing to delete.'],
+          answer: 'Once.',
+        },
+        {
+          title: 'Only a look',
+          ask: 'A function should print the car that `p` owns. Should it take a `std::unique_ptr<Car>`?',
+          work: ['Taking a unique_ptr means: I take over the car.', 'It only wants to look.', 'After the call, p still owns it.'],
+          answer: 'No, a `const Car&`, called with `*p`.',
+        },
+        {
+          title: 'Another value',
+          ask: 'It is 0 this time. Is that the same as an empty pointer?',
+          algo: 'pl-cpp-rai-unique',
+          input: { x: '0' },
+          answer: 'No. b owns an int with the value 0. Empty means: there is no int.',
+        },
       ],
     },
     {
@@ -263,6 +335,18 @@ const shared: Page = {
         ['Reference count', 'The number of owners. It is kept beside the object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-rai-story-room', caption: 'Send in four people. Who was the last?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why not name one person for the light?', 'Because they might leave early. Then the others sit in the dark, or it burns all night.'],
+        ['What do we really want?', 'That the last one does it, whoever that is.'],
+        ['How do you know that you are the last?', 'Someone has to count. Each one who comes adds one, each one who leaves takes one away.'],
+        ['Where must the number be?', 'In one place that all of them can see: on the door, not in one person’s head.'],
+        ['And for an object in memory?', 'The count lies beside the object. Copying the pointer adds one, destroying it takes one away.'],
+        ['What is such a pointer called?', '**`std::shared_ptr`**. At 0, the object is deleted.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-rai-shared' },
     { t: 'syntax', id: 'shared', title: 'Copying is allowed here' },
     {
@@ -298,6 +382,30 @@ const shared: Page = {
         { do: 'The count is read: two owners. It prints 2.' },
         { do: 'The block ends, and b goes. The count falls to one, so the 7 stays.' },
         { do: 'The count is read again: 1.', out: '2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Follow the count',
+          ask: '`auto a = std::make_shared<int>(1); auto b = a; a.reset();` What is the count, and does the int still live?',
+          work: ['a is made: 1.', 'b is a copy: 2.', 'a lets go: 1. b still owns it.'],
+          answer: '1, and it lives.',
+        },
+        {
+          title: 'Unique or shared?',
+          ask: 'A tree in which each node has one parent. A photo shown in three windows. Which pointer for each?',
+          work: ['A node goes when its parent goes: one owner.', 'Any window may be closed last: nobody knows which.'],
+          answer: 'unique_ptr for the tree, shared_ptr for the photo.',
+        },
+        {
+          title: 'A lot of copies',
+          ask: 'There are four copies besides a. How high does the count go, and how many songs are there?',
+          algo: 'pl-cpp-rai-shared',
+          input: { n: '4' },
+          answer: 'Up to 5, and there is one song.',
+        },
       ],
     },
     {
@@ -384,6 +492,18 @@ const weak: Page = {
         ['Weak pointer', 'A pointer that watches a shared object without owning it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-rai-story-visit', caption: 'Call on day 1, then on day 5.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Two friends say: "I’ll leave when you leave." What happens?', 'Nobody ever leaves. Each waits for the other.'],
+        ['Can that happen with a count?', 'Yes. If A owns B and B owns A, both counts stay at 1, even when no one else knows them.'],
+        ['Must both of them own?', 'No. A folder owns its files. A file only needs to **find** its folder.'],
+        ['What is it like to know without holding?', 'Like a phone number. I can call, but it doesn’t keep anyone in town.'],
+        ['What must I do then before I use it?', 'Ask whether it is still there. If so, hold on to it for as long as I need it.'],
+        ['How do I write that?', '**`std::weak_ptr`** for the number, and **`lock()`** for the call. It gives an owner, or an empty pointer.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-rai-ring', caption: '`Owner` is short for `std::shared_ptr<Node>`. Write weak in the field, and run it again.' },
     { t: 'syntax', id: 'weak', title: 'Ask before you use it' },
     {
@@ -418,6 +538,30 @@ const weak: Page = {
         { do: 'look asks with lock. It gets an owner for a moment, and reads the number.', out: '42' },
         { do: '`p.reset()` lets go. That was the last owner, so the 42 is deleted.', now: { p: 'empty' } },
         { do: 'look asks again. This time lock gives back an empty pointer.', out: 'gone' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which way owns?',
+          ask: 'In a tree, each node knows its children and its parent. Which direction is shared, and which is weak?',
+          work: ['The parent should keep its children alive.', 'A child must not keep its parent alive.', 'So no ring of owners is left.'],
+          answer: 'To the children shared, to the parent weak.',
+        },
+        {
+          title: 'Why not ask first?',
+          ask: '`if (!w.expired()) use(*w.lock());` Another thread runs too. What can go wrong between the two?',
+          work: ['expired says: it is there.', 'The other thread lets go of the last owner.', '`if (auto p = w.lock())` asks and holds in one step.'],
+          answer: 'The object can go away between them.',
+        },
+        {
+          title: 'The way back is weak',
+          ask: 'B’s pointer to A is weak now. What is the count of A before main ends?',
+          algo: 'pl-cpp-rai-ring',
+          input: { w: 'weak' },
+          answer: '1: a weak pointer doesn’t count.',
+        },
       ],
     },
     {

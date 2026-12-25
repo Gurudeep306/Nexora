@@ -25,6 +25,18 @@ const pair: Page = {
         ['Structured binding', '`auto [lo, hi] = …` gives each part a name of its own.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-uti-story-weather', caption: 'One walk through the day, and one slip with two numbers.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find the lowest temperature?', 'Go through the readings and keep the lowest one so far.'],
+        ['And the highest?', 'The same walk again, with another thing kept. That is every reading looked at twice.'],
+        ['Can one walk keep both?', 'Yes: two numbers side by side, and each reading is held against both.'],
+        ['How do I hand the two over?', 'Only one thing fits through the door. So I write both numbers on one slip, and hand over the slip.'],
+        ['How does the other one know which is which?', 'By the place: the lowest first, the highest second. We have to agree on that.'],
+        ['What is such a slip called?', 'A **pair**. Its parts are `first` and `second`, and `auto [lo, hi]` gives them names again.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-uti-pair', caption: 'You met pairs already: every item of a map is one.' },
     { t: 'syntax', id: 'pair', title: 'Put together, take apart' },
     {
@@ -59,6 +71,30 @@ const pair: Page = {
         { do: 'The first parts are compared first. 1 is the smallest, so 1 z goes to the front.', out: '1 z' },
         { do: 'The other two both begin with 2. Now the second parts decide: a comes before b.', out: '2 a' },
         { do: '2 b is left.', out: '2 b' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rest and quotient',
+          ask: '17 sweets are shared by 5 children. Which two answers belong together here?',
+          work: ['Each child gets 17 / 5, and that is 3.', '15 are given out, so 2 are left.', 'With only one of the numbers, you can’t get back to the 17.'],
+          answer: '{3, 2}: three each, two left over. `std::div` of the library also gives both at once.',
+        },
+        {
+          title: 'Winner and score',
+          ask: 'Asha has 80, Om 95, Zoe 95. You sort pairs of score and name, from small to large. Who is last?',
+          work: ['80 is the smallest, so Asha is first.', 'The other two both have 95.', 'Now the second parts: Om comes before Zoe.'],
+          answer: '{95, Zoe}. The scores are equal, so the names decide.',
+        },
+        {
+          title: 'One reading only',
+          ask: 'The vector holds a single 4. What are the two answers?',
+          algo: 'pl-cpp-uti-pair',
+          input: { a: '4' },
+          answer: '4 and 4. The lowest and the highest may be the same, and the pair still has two parts.',
+        },
       ],
     },
     {
@@ -147,6 +183,18 @@ const tuple: Page = {
         ['`std::tie`', 'A tuple of references: it compares your variables without copying them.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-uti-story-dates', caption: 'Set the month to 3 as well, and the days are asked at last.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Two dates: where do I look first?', 'At the year. If the years differ, I am done, whatever the months say.'],
+        ['When do I look at the month?', 'Only if the years are equal. The same rule again, one part further on.'],
+        ['And at the day?', 'Only if year and month are equal. So there is one rule, used on each part in turn.'],
+        ['Do I have to write that rule for every part?', 'The rule never changes, only the parts do. So somebody could write it once, for a row of any length.'],
+        ['What must I still decide?', 'The order of the parts: the most important one first. That is the only thing the rule can’t know.'],
+        ['What is such a row called?', 'A **tuple**. `std::tie` makes one out of variables you have already, without copying them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-uti-tuple', caption: 'Make the years differ. How many parts are looked at then?' },
     { t: 'syntax', id: 'tuple', title: 'Places are fixed at compile time' },
     {
@@ -181,6 +229,30 @@ const tuple: Page = {
         { do: 'The first parts: 2 and 2. Equal, so go on.' },
         { do: 'The second parts: 9 and 10. 9 is less, so a is older.' },
         { do: 'The third parts, 1 and 0, are never compared.', out: '2.10.0 is newer' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Class, then roll number',
+          ask: '10B roll 3, 10A roll 21 and 10A roll 4 are to be sorted. What is the order?',
+          work: ['The class comes first: 10A before 10B.', 'Two are in 10A, so the roll number decides: 4 before 21.', 'The 3 of 10B never mattered.'],
+          answer: '10A roll 4, 10A roll 21, 10B roll 3.',
+        },
+        {
+          title: 'Most points first',
+          ask: 'Teams are sorted by points, large first, then by name, a to z. How do you say that with one `tie`?',
+          work: ['`tie(a.points, a.name)` would put few points first.', 'Points must count the other way round, names must not.', 'So the points of b stand on a’s side, and those of a on b’s side.'],
+          answer: 'Swap the two sides for the points: `tie(b.points, a.name) < tie(a.points, b.name)`.',
+        },
+        {
+          title: 'The same day',
+          ask: 'Both dates are 2026 3 14. How many parts are compared?',
+          algo: 'pl-cpp-uti-tuple',
+          input: { a: '2026 3 14', b: '2026 3 14' },
+          answer: 'All three, and none differs. So neither date is smaller.',
+        },
       ],
     },
     {
@@ -252,6 +324,18 @@ const optional: Page = {
         ['`std::nullopt`', 'The way to write "nothing" when you return an empty one.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-uti-story-shop', caption: 'Try the hat: there is an answer, and it is 0. Then try a bat.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What answers can the shop give?', 'A number, or "we don’t sell that". These are two kinds of answer.'],
+        ['Can a number stand for the second kind?', '0 already means "none left". Any other number could one day be a real one, too.'],
+        ['What if I use −1 and tell everybody?', 'Everybody has to remember it, always. Whoever forgets it adds −1 to the stock.'],
+        ['So where should "there is no answer" be written?', 'In the kind of thing I hand over, not in the number: a box that may be empty.'],
+        ['What does the box make people do?', 'Look inside before they use anything. An empty box can’t be mistaken for a 0.'],
+        ['What is it called?', 'An **optional**. The empty one is `std::nullopt`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-uti-optional', caption: 'Ask for one above 99. The way back looks different.' },
     { t: 'syntax', id: 'optional', title: 'Fill it, ask it, open it' },
     {
@@ -285,6 +369,30 @@ const optional: Page = {
         { do: 'One box holds the number 0. The other holds nothing.', now: { full: '0', empty: 'nothing' } },
         { do: 'full has a value, and it is 0. So 0 comes out, not the spare 5.', out: '0' },
         { do: 'empty has none. Now the spare value is used.', out: '5' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A middle name',
+          ask: 'A form asks for first, middle and last name. Some people have no middle name. Which type does each get?',
+          work: ['A first and a last name are always asked for.', 'An empty text could mean "none", or that somebody forgot to fill it in.', 'An empty optional says clearly: there is none.'],
+          answer: 'The middle one is `std::optional<std::string>`, the others are plain strings.',
+        },
+        {
+          title: 'The usual brightness',
+          ask: 'A setting may be missing; the usual value is 70. What do you get for a missing one, and for a 0?',
+          work: ['`value_or(70)` on an empty box gives 70.', 'The other box holds a 0. That is a value.', 'So the 0 comes out.'],
+          answer: '70 and 0. Someone who wants it dark gets it dark.',
+        },
+        {
+          title: 'The first one fits',
+          ask: 'The animation looks for the first number above 10 now. How far does it look?',
+          algo: 'pl-cpp-uti-optional',
+          input: { x: '10' },
+          answer: 'One item. 12 fits, so a full box is handed back at once.',
+        },
       ],
     },
     {
@@ -372,6 +480,18 @@ const ranges: Page = {
         ['Lazy', 'The work is done when a result is needed, not before.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-uti-story-kitchen', caption: 'Let more guests order, and count the dishes again.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many dishes will be wanted tonight?', 'I don’t know. Perhaps two, perhaps twenty.'],
+        ['What if I cook all of them beforehand?', 'Then most of the work may be for nothing, and I need a place for every dish.'],
+        ['When do I know that a dish is needed?', 'When somebody orders it. So let the order start the work, and not the menu.'],
+        ['What if a dish takes several steps?', 'Then this one dish goes through all of them: washed, cut, cooked. Only then comes the next one.'],
+        ['What do I have before the first order?', 'A list of steps, and nothing cooked. Writing it down cost me almost nothing.'],
+        ['What is such a list of steps called?', 'A **view**, and working only on demand is called **lazy**. The steps are joined with `|`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-uti-ranges', caption: 'Ask for 4. Now the pipe has to look further.' },
     { t: 'syntax', id: 'views', title: 'Read it from left to right' },
     {
@@ -408,6 +528,30 @@ const ranges: Page = {
         { do: 'The loop asks for its first item. The filter looks at 1. It is odd.', out: 'looking at 1' },
         { do: 'So it looks at 2. That one is even, and goes through.', out: 'looking at 2' },
         { do: 'The loop gets the 2 and breaks off. 3 and 4 are never looked at.', now: { x: '2' }, out: 'got 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many are looked at?',
+          ask: 'You take the first two numbers above 10 from 4, 12, 3, 15, 8 and 20. Where can the loop stop?',
+          work: ['4 is not above 10. 12 is: that is one.', '3 is not. 15 is: that is two.', '8 and 20 can’t change the answer any more.'],
+          answer: 'At 15, the fourth item. The rest is of no use.',
+        },
+        {
+          title: 'The order of the steps',
+          ask: 'From 1, 2, 3, 4, 5, 6: "take 3, then keep the even ones", or the other way round. What comes out?',
+          work: ['Take 3 first: 1, 2, 3. The only even one is 2.', 'Keep the even ones first: 2, 4, 6.', 'Take 3 of those: all of them.'],
+          answer: 'First 2 alone, then 2, 4, 6.',
+        },
+        {
+          title: 'Only one is wanted',
+          ask: 'The animation stops after one result. How many items go through the pipe?',
+          algo: 'pl-cpp-uti-ranges',
+          input: { n: '1' },
+          answer: 'Fewer than before. The pipe goes just as far as the first one that passes.',
+        },
       ],
     },
     {

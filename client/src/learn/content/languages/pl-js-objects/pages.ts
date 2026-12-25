@@ -44,7 +44,7 @@ const paths: Page = {
       steps: [
         ['If you know the name, write a dot: `user.name`.', 'It is the shortest, and the easiest to read.'],
         ['If the name is in a variable, write square brackets: `user[key]`.', 'After a dot, `key` itself would be the name.'],
-        ['Where a step may be missing, write `?.`.', 'It stops quietly there, and does not ask nothing for a field.'],
+        ['Where a step may be missing, write `?.`.', 'It stops there quietly. Without it, asking `undefined` for a field is an error.'],
         ['Add a reserve at the end: `?? "Pune"`.', 'So the rest of the program always has a value.'],
       ],
     },

@@ -25,7 +25,8 @@ for range 2 {        // @again
     'pl-go-sy-context': prog`
 ctx, cancel :=
 	context.WithTimeout(  // @start
-		all, {=limit}*time.Minute)
+		context.Background(),
+		{=limit}*time.Minute)
 defer cancel()
 go cook(ctx, food)     // @start,stop
 // cooking: {=work} minutes
@@ -142,9 +143,9 @@ func oven() *Oven {
 		}()
 	}
 	wg.Wait()
-	fmt.Println(time.Since(begin).Round(40 * time.Millisecond))
+	fmt.Println(time.Since(begin) >= 120*time.Millisecond)
 `),
-      out: '120ms\n',
+      out: 'true\n',
     },
     'two-functions': {
       code: goMain(['sync'], `	var once sync.Once

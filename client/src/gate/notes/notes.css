@@ -483,6 +483,7 @@ h4.notes-h {
   color: var(--notes-math-ink);
 }
 .nm-display {
+  position: relative; /* what is placed absolutely inside scrolls with it, not past the page */
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25em 0;
@@ -2244,6 +2245,7 @@ h4.notes-h {
   font-weight: 700;
 }
 .lab-tt-wrap {
+  position: relative;
   overflow-x: auto;
 }
 .lab-tt {

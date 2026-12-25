@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "title": "Keep it or throw it away?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Two notes lie on your desk, and there is room for only a few. The day may go on in two ways.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "x",
+   "icon": "notebook",
+   "label": "note x",
+   "cx": 230,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 115,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "y",
+   "icon": "notebook",
+   "label": "note y",
+   "cx": 410,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 225,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "l",
+   "label": "way A: office",
+   "size": 14,
+   "x": 65,
+   "y": 137,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "r",
+   "label": "way B: gym",
+   "size": 14,
+   "x": 365,
+   "y": 137,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "ll",
+   "label": "reads x",
+   "size": 14,
+   "x": 65,
+   "y": 197,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 199,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "rr",
+   "label": "writes a new y",
+   "size": 14,
+   "x": 365,
+   "y": 197,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 199,
+    "w": 154
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "May you throw them away? That depends on what comes later, and you do not know yet which way the day goes.",
+   "patches": [
+    {
+     "id": "x",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ask the future"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So ask both ways. In the office somebody will read note x.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ll",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "x",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Way A needs x"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At the gym nobody reads x. But one way that needs it is enough. Keep x: it is live.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ll",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "x",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One reader is enough: x is live"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now y. Way A never looks at it. Way B writes a new y before anybody reads the old one.",
+   "patches": [
+    {
+     "id": "rr",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "y: overwritten before it is read"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So nobody will ever read this y. It is dead, and its place is free.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rr",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No reader on any way: y is dead"
+     }
+    }
+   ]
+  }
+ ]
+}

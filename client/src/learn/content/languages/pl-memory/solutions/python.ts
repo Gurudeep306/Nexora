@@ -56,15 +56,11 @@ new = raised(marks)
 print(*marks)
 print(*new)
 `,
-  total: prog`
-def total(n):
-    s = 0
-    for i in range(1, n + 1):
-        s += i
-    return s
-
-
-print(total(int(input())))
+  fits: prog`
+stack, frame, calls = [int(word) for word in input().split()]
+fit = stack // frame
+print(fit)
+print("fits" if calls <= fit else "too deep")
 `,
 }
 export default solutions

@@ -215,7 +215,7 @@ export const bits: Algorithm = {
         at += n[i]
       })
       G.clear()
-      t.step('after', 'Three numbers in 2 bytes. Three ints would take 12.')
+      t.step('after', 'All three fit into 16 bits. The struct takes 4 bytes, and three ints would take 12.')
     }, { snug: true })
   },
 }

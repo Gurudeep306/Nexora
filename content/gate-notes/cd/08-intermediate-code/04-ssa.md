@@ -14,18 +14,69 @@ sources:
   - "Nexora's own text, examples and figures. Every renaming and count is worked out by _checks/cd/ch08_lessons.py and ch08_practice.py, and checked by running both versions."
   - "PYQs: src/gate/questions.json (cd/icg, cd/optimization); every key derived again in _checks/cd/ch08_lessons.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, 2nd edition, section 6.2.4, and Cytron and others, Efficiently computing static single assignment form, 1991."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-In a program one name can hold many values, one after the other. An optimizer wants the opposite: one name, one value.
-By the end you can rewrite any block in this form, count the names it needs, and say where two values meet.
+“Put it on the table.” Which “it”? And which table? In a long talk the same small word means a new thing every minute, and you follow only because you remember what was said last.
+
+Variables are such words. In `x = 1; x = x + 2; y = x;` the name x means three moments. A person follows easily.
+
+A compiler that wants to improve the code would have to remember at each step which x is meant. It is simpler to give each value its own name.
+
+:::why{#why-ssa}
+- **The problem:** to improve code the compiler must know for each use of x **which** assignment gave the value.
+- **The obvious way:** search backwards from each use to the last assignment.
+- **Where it hurts:** this is done for every variable, at every use, again after every improvement. With branches there may be several last ones.
+- **The idea:** never write the same name twice. x becomes x1, x2, x3. Then the name itself tells where the value was born, and no search is needed.
+:::
+
+:::viz{#story-versions-viz spec="cd-story-versions" mode="animate"}
+:::
+
+:::terms{#terms-ssa}
+- **Assignment (write, definition):** a line that gives a name a new value.
+- **Use (read):** a place where the value is needed.
+- **Version:** the name with a number, such as `x2`.
+- **Join:** a place in the code where two ways come together.
+- **φ (phi):** a line that picks the value of the way that was really taken.
+:::
+
+## Rename a few lines by hand
+
+```
+x = a + b
+x = x * 2
+y = x - a
+```
+
+Go line by line. Read the right side with the names as they are now, then give the left side a fresh name.
+
+1. `x1 = a + b`. This is the first x.
+2. On the right, x means x1. On the left a new one is born: `x2 = x1 * 2`.
+3. The newest x is x2: `y1 = x2 - a`.
+
+Now look what you gain. Is x1 used after line 2? One glance: no. So its place can be used for something else.
+
+Is `a + b` still the value of x1 at the end? Yes, for x1 never changes. With the old names both questions need a search.
+
+One question stays open. After `if (c) x = 1; else x = 2;` there are x1 and x2, and then somebody reads x. Which one?
+
+It depends on the way that was taken. So a small line stands at the join: `x3 = φ(x1, x2)`, “take the one from the way you came”.
 
 :::definition{#ssa-def term="Static single assignment (SSA)" depth="quick"}
 Every variable is written in **exactly one line** of the code. Every read names the line whose value it takes. Static
 means: count the lines, not how often they run.
 :::
 
+:::world{#world-ssa}
+- **LLVM and GCC:** keep the program in SSA form while they improve it.
+- **Android and Java:** the compilers that translate apps while they run use forms of this kind too.
+- **File versions:** report_v1, report_v2 and report_v3 in place of one file that is overwritten. “I used version 2” then has one meaning forever.
+:::
+
 ## Rename to SSA
+
+**Picture it:** a visitor gets a new badge at each entry. If you read badge 17, you know exactly which visit is meant. The person is the variable, the badge is the version.
 
 **Spot it:** “which of these corresponds to a static single assignment form of the above code”.
 
@@ -182,6 +233,8 @@ Line 4: it can be `d1 = b1`.
 
 ## Count the names or temporaries
 
+**Picture it:** at a party you count people. There are those who came with you and those who were already there. Whether the question means both or only one group changes the number, so read it twice.
+
 **Spot it:** “the minimum number of total variables”, or “the least number of temporary variables in single assignment
 form”.
 
@@ -327,6 +380,8 @@ How many temporaries do `a * b - c / d` and `x = a * b - c / d` need in SSA form
 :::
 
 ## Where paths meet: φ
+
+**Picture it:** two roads lead into one village, and at the entrance somebody asks: “From where did you come?” The φ line is this person. It calculates nothing, it only notes from which road you came.
 
 **Spot it:** φ, “join”, or SSA of code with an `if` or a loop.
 

@@ -185,27 +185,26 @@ const bounds: Page = {
     },
     {
       t: 'lab',
-      id: 'dates',
-      title: 'It works for dates',
+      id: 'either',
+      title: 'It works for words too',
       ask: {
-        q: '`max` was written long ago, for any T that can compare. What does it give for two dates?',
-        options: ['The later one', 'The earlier one', 'It does not compile'],
-        miss: ['', 'Dates compare by time, and max takes the larger one.', 'LocalDate has compareTo, and that is all max asks for.'],
+        q: '`max` compares with compareTo. What does it give for the words fig, tea and dal?',
+        options: ['tea', 'dal', 'It does not compile'],
+        miss: ['', 'dal comes first in the alphabet, so it is the smallest.', 'String has compareTo, and that is all max asks for.'],
         answer: 0,
-        why: 'max knows nothing about dates. LocalDate brings its own order.',
+        why: 'max knows nothing about words. String brings its own order, and so does Integer.',
       },
     },
     {
       t: 'worked',
-      title: 'Dates and words',
-      goal: 'Find the largest of two dates, then of three words, with one method.',
-      lab: 'dates',
+      title: 'Words and numbers',
+      goal: 'Find the largest of three words, then of three numbers, with one method.',
+      lab: 'either',
       rows: [
-        { do: 'T is LocalDate. The best so far is the first one.', now: { best: '2027-02-06' } },
-        { do: 'December 2026 comes earlier, so it is not larger.', now: { best: '2027-02-06' }, out: '2027-02-06' },
-        { do: 'T is String now. Start with fig.', now: { best: 'fig' } },
-        { do: 'tea comes after fig in the alphabet: a new best.', now: { best: 'tea' } },
-        { do: 'dal comes before tea. tea stays.', now: { best: 'tea' }, out: 'tea' },
+        { do: 'T is String. The best so far is the first word.', now: { best: 'fig' } },
+        { do: '`"tea".compareTo("fig")` is above 0, so tea is better.', now: { best: 'tea' } },
+        { do: 'dal comes before tea, so tea stays.', now: { best: 'tea' }, out: 'tea' },
+        { do: 'Next call: T is Integer now. 12 beats 7, and 3 beats nobody.', now: { best: '12' }, out: '12' },
       ],
     },
     {
@@ -272,6 +271,18 @@ const bounds: Page = {
       ],
     },
     { t: 'check', ids: ['ge-bo-word', 'ge-bo-two', 'ge-bo-may'] },
+    {
+      t: 'deeper',
+      title: 'Why the library writes `? super T`',
+      blocks: [
+        {
+          t: 'md',
+          md: `Try our \`max\` with a variable of type \`List<LocalDate>\`: the compiler refuses. LocalDate has \`compareTo\`, but it got it from its parent, ChronoLocalDate. So it is a \`Comparable<ChronoLocalDate>\`, and not a \`Comparable<LocalDate>\`.
+
+The cure is a wider promise: \`<T extends Comparable<? super T>>\`. In words: T can be compared with its own kind, **or** with a parent of it. \`Collections.sort\` is written that way. The next page explains the question mark.`,
+        },
+      ],
+    },
   ],
 }
 

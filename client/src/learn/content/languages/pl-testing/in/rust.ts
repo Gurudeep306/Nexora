@@ -34,7 +34,6 @@ fn below(w: u32) -> u32 {
 
 for w in LIMIT - 2..=LIMIT + 2 {
   assert_eq!(below(w), up_to(w));   // @same
-               up_to(w, limit));
 }
 // keep: LIMIT, and its neighbours     @done
 `,

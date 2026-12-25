@@ -54,7 +54,7 @@ for b in ex_blocks:
     steps = re.findall(r":::step\{why=\"", b)
     assert len(steps) >= 2, b[:60]
     assert re.search(r"\n:::answer\n.*\n:::\n::::$", b, re.S), b[:60]
-viz_specs = re.findall(r':::viz\{[^}]*spec="([^"]+)"', LESSON_TEXT)
+viz_specs = re.findall(r':::viz\{[^}]*spec="((?!os-story-)[^"]+)"', LESSON_TEXT)
 assert len(set(viz_specs)) >= 12, f"only {len(set(viz_specs))} distinct scenes"
 assert all(s.startswith("os-working-sets-thrashing-") and len(s) <= 40 for s in viz_specs)
 pyq_ids = re.findall(r':::pyq\{id="([^"]+)"', LESSON_TEXT)

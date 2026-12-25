@@ -666,6 +666,7 @@ const conversions: Page = {
       ],
     },
     { t: 'viz', algo: 'pl-num-convert', caption: 'Converting to a whole number cuts the fraction off. Rounding is something else.' },
+    { t: 'only', langs: ['python'], blocks: [{ t: 'md', md: 'Python has its own habit for the exact middle: `round` goes to the **even** neighbour. `round(72.5)` is 72, and `round(73.5)` is 74.' }] },
     { t: 'syntax', id: 'cut', title: 'Cut the fraction off' },
     {
       t: 'recipe',

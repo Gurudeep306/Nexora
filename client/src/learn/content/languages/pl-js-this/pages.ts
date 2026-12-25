@@ -342,7 +342,7 @@ const arrow: Page = {
       trouble: 'Forget that line, and inside `map` or a timer, the fields of the object are gone.',
       idea: 'An arrow function has **no `this` of its own**. It uses the one of the place **where it was written**.',
       like: [
-        ['person', 'A grown-up with an own address', 'a method: own `this`'],
+        ['person', 'A grown-up with an address of their own', 'a method: own `this`'],
         ['house', 'The home of the parents', 'the method around it'],
         ['people', 'The child gives that address', '`() => this.tax`'],
       ],

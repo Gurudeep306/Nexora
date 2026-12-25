@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Inheritance: a base object lies inside every derived one, it is built first
@@ -72,7 +73,7 @@ export const order: Algorithm = {
       S.object('d', 'd', { name: '?', tricks: '?' })
       t.step('start', 'Room for a whole Dog, still without values.')
       S.push('Dog()', { n })
-      t.ask({ q: 'Dog’s constructor runs. What is filled first?', answer: 'age', wrong: ['tricks', 'Neither'], why: 'The body of Dog may use the Animal, so that has to be ready.' })
+      t.ask({ q: 'Dog’s constructor runs. What is filled first?', answer: 'name', wrong: ['tricks', 'Neither'], why: 'The body of Dog may use the Animal, so that has to be ready.' })
       S.role('n', 'active')
       t.step('call', 'The constructor of Dog is called. Before it does anything of its own, it calls the one of Animal.')
       S.clear()
@@ -85,7 +86,7 @@ export const order: Algorithm = {
       S.clear().pop()
       t.step('ready', 'The Dog is complete.')
       S.push('~Dog()').put('d', 'tricks', 'gone', 'removed')
-      t.print(`${n} is no dog any more`)
+      t.print(`${n} is no dog now`)
       t.step('end-derived', 'At the closing brace: first the destructor of Dog.')
       S.clear()
       S.pop()
@@ -175,4 +176,4 @@ export const has: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [inside, order, slice, has]
+export const algorithms: Algorithm[] = [...stories, inside, order, slice, has]

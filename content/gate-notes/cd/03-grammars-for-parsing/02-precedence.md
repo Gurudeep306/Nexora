@@ -14,12 +14,32 @@ sources:
   - "Nexora's own text, examples and figures. Every value, every tree and every grammar is worked out by _checks/cd/ch03_lessons.py, ch03_examples.py and ch03_tricks.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch03_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapters 2 and 4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-In `2 + 3 * 4` you do the `*` first. The compiler knows no school rule: it does what the **tree**
-says, and the tree comes from the grammar. So precedence and associativity are written into the
-shape of the rules.
+What is `2 + 3 * 4`? You say 14 at once. At school someone told you that multiplication goes first. Who tells the compiler?
+
+Nobody. It has no such rule inside. It follows the **tree**, and the tree comes from the grammar. So the school rule must be hidden in the shape of the grammar rules.
+
+In the last lesson the shape left a choice open. Now we use the shape to make the choice.
+
+:::why{#why-precedence}
+- **The problem:** an expression has several operators, and the order in which they are done changes the value: 14 or 20.
+- **The obvious way:** ask programmers to put brackets round everything, as in `((a * b) + (c * d))`.
+- **Where it hurts:** nobody wants to read that. And one forgotten pair gives a wrong value without any error message.
+- **The idea:** give each strength of operator its **own variable**. What binds tighter is built deeper in the tree, and what is deeper is done first.
+:::
+
+:::viz{#story-bill-viz spec="cd-story-bill" mode="animate"}
+:::
+
+:::terms{#terms-precedence}
+- **Operand:** what an operator works on. In `3 * 4` the operands are 3 and 4.
+- **Precedence:** which of two **different** operators takes the operand between them. `*` beats `+`.
+- **Associativity:** which of two **equal** operators takes it. Left: `8 - 3 - 2` is (8 - 3) - 2.
+- **Root:** the top of the tree. Its operator is done last.
+- **Level:** operators of the same strength, such as `+` and `-`.
+:::
 
 :::machine{#fig-lower spec="cd-03-lower-first" depth="quick"}
 :::
@@ -27,7 +47,28 @@ shape of the rules.
 After this lesson you can read both from a grammar or a tree, work out a value with any strange
 table, and write a table into a grammar.
 
+## Make the grammar obey the school rule
+
+Start from the bad grammar `E → E + E | E * E | num` and the line `2 + 3 * 4`. Both trees are possible. We want only the one with `*` below `+`.
+
+1. **Think of a sum as a list of terms.** 2 is a term, `3 * 4` is a term. So a sum is: a sum, plus, a term. Write `E → E + T | T`.
+2. **Think of a term as a list of factors.** `T → T * F | F`. A term knows `*` and has never heard of `+`.
+3. **A factor is a number:** `F → num`.
+4. **Try the wrong tree.** For (2 + 3) * 4 a term would have to contain a `+`. No rule of T or F can make one. The wrong tree cannot be built any more.
+5. **Try three equal operators.** In `E → E + T` only the left side may hold another sum. So `8 + 3 + 2` groups from the left, with no second way.
+6. **And when you do want the sum first?** Add `F → ( E )`. A bracket packs a whole sum into one factor.
+
+Two facts came out, and everything below is made of them. **How deep** a variable sits decides precedence. **On which side** it comes back decides associativity.
+
+:::world{#world-precedence}
+- **A pocket calculator:** many cheap ones do `2 + 3 * 4` key by key and show 20. Scientific ones follow precedence and show 14.
+- **Spreadsheets:** in Excel `=-2^2` gives 4, in Python `-2**2` gives -4. The two languages put the minus on different levels.
+- **C manuals:** print a precedence table with 15 levels. In a grammar, each level is one more variable.
+:::
+
 ## Read precedence from a grammar
+
+**Picture it:** a company chart. The boss stands on top and signs last, after everybody below has finished. The farther down someone sits, the earlier the work is done. Read a grammar like such a chart: the start variable is the boss.
 
 **Spot it:** “which operator has higher precedence?”, “`+` is left associative, `*` is …”.
 
@@ -184,6 +225,8 @@ Neither has higher precedence.
 
 ## Read it from a parse tree, or draw the tree
 
+**Picture it:** a finished building tells you what was built first: the lowest floor. You need no plan and no builder. In the same way a finished tree tells you the order of the operators, even when nobody shows you the grammar.
+
 **Spot it:** a picture of a tree with operators, or “which tree represents the expression?”
 
 The same two facts, seen in the picture. The **lower** operator is done earlier. An operator that
@@ -316,6 +359,8 @@ Only **(1) and (2)**.
 :::
 
 ## Evaluate with a strange table
+
+**Picture it:** a card game with house rules: tonight the 7 beats the ace. Everybody who plays by habit loses. These questions change the strength of the operators on purpose, so lay your habit aside and follow the printed table.
 
 **Spot it:** a table of precedence and associativity that is not the usual one, and “the value is ___”.
 
@@ -468,6 +513,8 @@ III: $4 \cdot 2 = 8$. IV: $6 \cdot 2 = 12$.
 :::
 
 ## Repair the expression grammar
+
+**Picture it:** a ladder. The weakest operator stands on the top step, next to the start. Each step down leads to a stronger one, and on the ground lie the numbers. A tree is built by climbing down, so it cannot mix the steps.
 
 **Spot it:** “make the grammar unambiguous”, “write a grammar in which `*` has higher precedence”.
 
