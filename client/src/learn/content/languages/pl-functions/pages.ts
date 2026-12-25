@@ -11,6 +11,24 @@ export const define: Page = {
   summary: 'Name a piece of work once, then use it by name.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['list', 'What you can do already', 'Choose with `if`, and repeat with a loop. All of it stands in one long program.'],
+        ['question', 'What is missing', 'A long program is hard to read, and the same lines come back in many places. You want to build it from **parts**.'],
+        ['puzzle', 'A part with a name', 'Something goes in, something comes back. You use it by its name and need not look inside.'],
+        ['lock', 'A part keeps to itself', 'What it writes down for its own work can’t be spoiled by the others.'],
+        ['layers', 'Parts made of parts', 'One can use another, use itself on a smaller problem, or be handed over like a number.'],
+      ],
+      stops: [
+        ['Defining and calling functions', 'You can give a piece of work a name, hand values in and get an answer back.'],
+        ['Scope and lifetime', 'You can say where a name may be used, and how long its value stays.'],
+        ['Copies and references', 'You can tell whether a call may change what you hand over.'],
+        ['Recursion', 'You can solve a problem with a smaller one of the same kind.'],
+        ['Functions as values', 'You can hand a piece of work to somebody else’s work.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why functions exist',
       scene: 'A tile shop hears one question all day: a square room, so many metres a side. How many square metres of tiles?',
@@ -27,6 +45,18 @@ export const define: Page = {
         ['Define', 'Write the function down. Nothing runs yet.'],
         ['Call', 'Use its name with brackets: `square(4)`. Now the body runs.'],
         ['Return', 'Hand a value back to the place of the call.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-fn-story-tiles', caption: 'Two customers, one card on the wall. Try other rooms.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do when a customer says “4 metres”?', 'I multiply 4 by 4. For 6 metres I multiply 6 by 6. The numbers change, the way of working does not.'],
+        ['What stays the same, and what is different?', 'The same: a side times itself. Different: only the side. So that one thing must come from outside.'],
+        ['Can I write the work down before I know the side?', 'Yes, with a name that stands for whatever comes in. I write x times x, and x is filled in later.'],
+        ['How do I use it without reading it again?', 'I give the whole piece of work a name too. Then I only say that name, and the side.'],
+        ['Where should the answer go?', 'Back to whoever asked. One prints it, another adds two rooms together. The work need not know which.'],
+        ['What do I call this?', 'Work with a name, something that goes in and something that comes back: a **function**.'],
       ],
     },
     { t: 'viz', algo: 'pl-fn-call', caption: 'A call pushes a frame, does its work, and is replaced by the value it hands back.' },
@@ -66,6 +96,30 @@ export const define: Page = {
         { do: 'In the second line the inner call goes first: `square(2)` hands back 4.', now: { x: '2' } },
         { do: 'That 4 goes into the outer call, which hands back 16. Print it.', now: { x: '4' }, out: '16' },
         { do: '`rule(5)` draws its line itself and hands nothing back.', now: { width: '5' }, out: '-----' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rupees into paise',
+          ask: 'A machine wants every price in paise. What does the function need, and what does it hand back for 45 rupees?',
+          work: ['It needs one thing from outside: the rupees.', 'The work is always the same: times 100.', 'For 45 the body works out 45 × 100.'],
+          answer: '4500. For any other price it is the same function and another number.',
+        },
+        {
+          title: 'Two gardens',
+          ask: 'One garden is 3 by 3 metres, the other 5 by 5. How much grass do they need together, using `square`?',
+          work: ['Two calls: `square(3)` and `square(5)`.', 'The first comes back as 9, the second as 25.', 'The line now reads 9 + 25.'],
+          answer: '34 square metres. Had `square` only printed its answers, there would be nothing to add.',
+        },
+        {
+          title: 'Zero, and below zero',
+          ask: 'The animation adds the squares of a and b. What is y for 0 and −2?',
+          algo: 'pl-fn-call',
+          input: { a: '0', b: '-2' },
+          answer: '4. The body was written once, and it is right for these numbers too: −2 × −2 is 4.',
+        },
       ],
     },
     {
@@ -124,6 +178,7 @@ export const define: Page = {
         { id: 'nothing', name: 'Nothing to hand back' },
       ],
     },
+    { t: 'check', ids: ['fn-def-call', 'fn-def-arg', 'fn-def-void', 'fn-def-c'] },
     {
       t: 'deeper',
       title: 'Why functions, and what order they go in',
@@ -150,7 +205,6 @@ An argument is worked out before the call. \`square(2 + 3)\` receives 5 and give
         },
       ],
     },
-    { t: 'check', ids: ['fn-def-call', 'fn-def-arg', 'fn-def-void', 'fn-def-c'] },
   ],
 }
 
@@ -163,6 +217,8 @@ export const params: Page = {
       t: 'start',
       title: 'Values in, results out',
       scene: 'You pack 17 laddus into boxes of 5. How many boxes are full, and how many laddus are left over?',
+      before: 'You could write two functions: one for the full boxes, one for what is left over.',
+      trouble: 'Both share out the same laddus. One day the box size is changed in one call, and the two answers no longer fit together.',
       idea: 'Hand the values over **in a fixed order**, and let one call bring back **both answers**.',
       like: [
         ['food', '17 laddus', 'the first argument, for `total`'],
@@ -174,6 +230,17 @@ export const params: Page = {
         ['Parameter', 'A name in the definition, such as `total`.'],
         ['Argument', 'A value in the call, such as 17.'],
         ['Remainder', 'What is left when you share out evenly.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-fn-story-laddus', caption: 'One job, and at the end two answers lie on the table.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the answer depend on?', 'On two numbers: how many laddus there are, and how many go into one box. Both must come from outside.'],
+        ['How does the work know which number is which?', 'It sees only 17 and 5, no laddus and no boxes. So we agree on an order: first how many there are, then the box size.'],
+        ['What do I know when no more box can be filled?', 'Two things at once. The full boxes stand there, and the rest lies in front of me.'],
+        ['May I throw one of the two away?', 'Then somebody who wants it has to share out all the laddus again. It is already there, so I hand it over too.'],
+        ['How do I say that in a program?', 'Values go in, paired by their place with **parameters**. **Two results** come back together from one call.'],
       ],
     },
     { t: 'viz', algo: 'pl-fn-args', caption: 'The names in the definition are parameters. The values in the call are arguments. Position pairs them.' },
@@ -206,6 +273,30 @@ export const params: Page = {
       id: 'params',
       title: 'Same values, other order',
       ask: { q: 'The second call swaps the arguments. What does it print?', options: ['3 2', '0 5', '5 0', '0 17'], answer: 1, miss: ['That was the first call. Now 5 is shared out in groups of 17.', '', 'The whole groups come first, then what is left.', 'What is left cannot be more than what you had: 5.'], why: '17 does not fit into 5 even once, so the answer is 0 and all 5 are left over.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Days into weeks',
+          ask: 'The holidays last 45 days. How many full weeks is that, and how many days more?',
+          work: ['The first argument is what you share out: 45.', 'The second is the size of a group: 7.', '7 goes into 45 six times, because 6 × 7 is 42.', '45 − 42 leaves 3.'],
+          answer: '6 weeks and 3 days. It is the function for the laddus, with other numbers.',
+        },
+        {
+          title: 'Pens for a 50 rupee note',
+          ask: 'A pen costs 12 rupees. How many can you buy with 50, and what do you get back?',
+          work: ['What you have comes first: 50. What one pen takes comes second: 12.', '4 pens cost 48. A fifth would be too much.', '50 − 48 is what you get back.'],
+          answer: '4 pens and 2 rupees.',
+        },
+        {
+          title: 'Nothing to pack',
+          ask: 'All laddus are sold: 0 of them, and boxes of 6. What comes back?',
+          algo: 'pl-fn-args',
+          input: { a: '0', b: '6' },
+          answer: '0 and 0. No full box, nothing left over, and no special case to write.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -259,6 +350,7 @@ export const params: Page = {
         { id: 'names', name: 'Arguments by name' },
       ],
     },
+    { t: 'check', ids: ['fn-par-words', 'fn-par-order', 'fn-par-names', 'fn-par-two'] },
     {
       t: 'deeper',
       title: 'When order is easy to get wrong',
@@ -272,7 +364,6 @@ export const params: Page = {
         { t: 'md', md: '**Sources.** Bloch, *Effective Java*, items 51 and 52; Donovan & Kernighan, *The Go Programming Language*, §5.3; Klabnik & Nichols, *The Rust Programming Language*, ch. 3.' },
       ],
     },
-    { t: 'check', ids: ['fn-par-words', 'fn-par-order', 'fn-par-names', 'fn-par-two'] },
   ],
 }
 
@@ -285,6 +376,8 @@ export const callStack: Page = {
       t: 'start',
       title: 'Who waits for whom',
       scene: 'You are writing a letter when the phone rings. The caller asks for a date, so you open your calendar. Then back to the phone, then back to the letter.',
+      before: 'Suppose all functions shared one sheet of paper for their numbers.',
+      trouble: 'The function you call would write over your numbers. And when it is done, nobody knows where to go on.',
       idea: 'A function that calls another one **waits**. It keeps its place and its own variables, and goes on when the other is done.',
       like: [
         ['pencil', 'The letter, half written', 'the first function, waiting'],
@@ -294,6 +387,17 @@ export const callStack: Page = {
       terms: [
         ['Frame', 'The place where one call keeps its variables, and where it has to go on.'],
         ['Stack', 'A pile. What was put on last is taken off first.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-fn-story-letter', caption: 'Only the thing on top can be worked on. Try more interruptions.' },
+    {
+      t: 'reason',
+      steps: [
+        ['I stop in the middle of a letter. What must I not lose?', 'What I have written so far, and the place where I stopped.'],
+        ['The phone call is interrupted too. Does it need the same?', 'Yes. It has things of its own and its own place to go on. So every job that was started gets a sheet for itself.'],
+        ['Which job can I work on now?', 'Only the newest. The phone call waits for the date, and the letter waits for the phone call.'],
+        ['In which order are they finished?', 'The last one started is finished first. Then the one below it goes on.'],
+        ['What does that remind me of?', 'Of a pile: put on top, take from the top. The pile of calls is the **call stack**, and each sheet in it is a **frame**.'],
       ],
     },
     { t: 'viz', algo: 'pl-fn-stack', caption: 'Every call gets its own frame on top. The one below waits until it is gone.' },
@@ -325,6 +429,30 @@ export const callStack: Page = {
         { do: 'b has its own x as well: 3. It hands back 3 × 10, and its frame is gone.', now: { x: '3' } },
         { do: 'a goes on. Its x is still 2, and got is 30.', now: { x: '2', got: '30' }, out: 'a: 2 30' },
         { do: 'a hands back 2 + 30. The program goes on, and its x is still 1.', now: { x: '1', got: '32' }, out: 'main: 1 32' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Cooking dal',
+          ask: 'You cook dal. For it you must chop an onion, and for that you must sharpen the knife. Which job is finished first?',
+          work: ['The dal is started first, and waits for the onion.', 'The onion is started, and waits for the knife.', 'The knife waits for nothing, so it is finished first.', 'Then the onion can be chopped, and then the dal goes on.'],
+          answer: 'Knife, onion, dal. The first one started is the last one finished.',
+        },
+        {
+          title: 'One after the other',
+          ask: 'a calls b. When b is done, a calls c. How many frames lie on the pile at most, counting a?',
+          work: ['Only a: 1 frame.', 'b on top: 2 frames. b is done: 1 again.', 'c on top: 2 frames. It lies where b lay before.'],
+          answer: '2. Calls one after the other don’t pile up. Only a call inside a call does.',
+        },
+        {
+          title: 'Three equal numbers',
+          ask: 'The animation gets 7, 7 and 7. How often is max2 called, and what comes back?',
+          algo: 'pl-fn-stack',
+          input: { abc: '7 7 7' },
+          answer: 'Twice, as always, and 7 comes back. For equal numbers either one is the largest.',
+        },
       ],
     },
     {
@@ -367,6 +495,7 @@ export const callStack: Page = {
         { id: 'last-two', out: ['4\n', '8\n', '-2\n'], say: 'Only the last two numbers were compared. Who looks at the first two?' },
       ],
     },
+    { t: 'check', ids: ['fn-stk-order', 'fn-stk-locals', 'fn-stk-top', 'fn-stk-trace'] },
     {
       t: 'deeper',
       title: 'How large is the stack?',
@@ -379,7 +508,6 @@ export const callStack: Page = {
         },
       ],
     },
-    { t: 'check', ids: ['fn-stk-order', 'fn-stk-locals', 'fn-stk-top', 'fn-stk-trace'] },
   ],
 }
 
@@ -392,6 +520,8 @@ export const overloading: Page = {
       t: 'start',
       title: 'One question, two sums',
       scene: '“How many tiles do I need?” For a square room one number is enough. A long room needs two: length and width.',
+      before: { any: 'You could call both functions `area`, because both answer the same question.', java: 'If one name could mean only one function, you would write `areaSquare`, `areaRect` and `areaCircle`.', cpp: 'If one name could mean only one function, you would write `areaSquare`, `areaRect` and `areaCircle`.' },
+      trouble: { any: 'Then what does `area(4)` mean? Somebody has to guess, and a wrong guess is a wrong number of tiles.', java: 'One question now has three names. Whoever asks must remember which name goes with which numbers.', cpp: 'One question now has three names. Whoever asks must remember which name goes with which numbers.' },
       idea: {
         any: 'A name belongs to **one** function. The compiler refuses a second one, so give each its own name.',
         java: 'Both may be called `area`. The compiler looks at **what you give it** and picks the one that fits.',
@@ -405,6 +535,17 @@ export const overloading: Page = {
         ['tag', 'Which sum is it?', { any: 'the **name** decides', java: 'the **arguments** decide', cpp: 'the **arguments** decide' }],
       ],
       terms: [['Overloading', { any: 'Several functions with one name, told apart by what they are given. Your language does without it.', java: 'Several functions with one name, told apart by what they are given.', cpp: 'Several functions with one name, told apart by what they are given.' }]],
+    },
+    { t: 'viz', algo: 'pl-fn-story-rooms', caption: 'The numbers you are given already say which sum it is. Try a room with one number.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do all these customers ask?', 'The same thing: how many tiles. Only the shape of the room is different.'],
+        ['What do they give me?', 'For a square room one number, for a long room two. So the two cases don’t even start alike.'],
+        ['Is it the same work?', 'No. Once a side times itself, once length times width. Two pieces of work, so two functions.'],
+        ['How can a call show which one it means?', { any: 'By the name, or by what stands in the brackets. This language looks only at the name.', java: 'By the name, or by what stands in the brackets. Java can look at the brackets.', cpp: 'By the name, or by what stands in the brackets. C++ can look at the brackets.' }],
+        ['So what do I call them?', { any: 'Two names that say the difference. One name for several functions is called **overloading**, and this language does without it.', java: 'Both `area`. One name for several functions, told apart by the arguments: that is **overloading**.', cpp: 'Both `area`. One name for several functions, told apart by the arguments: that is **overloading**.' }],
+      ],
     },
     { t: 'viz', algo: 'pl-fn-overload', caption: 'The same idea has three endings: the arguments choose, the newer one wins, or the compiler refuses.' },
     { t: 'syntax', id: 'overloading', title: 'Two areas, side by side' },
@@ -440,6 +581,65 @@ export const overloading: Page = {
         { do: 'It hands back 4 × 4. Print it.', out: '16' },
         { do: { any: 'The second call names the circle. Its parameter r becomes 4.0.', java: '4.0 is a decimal number, so the other version runs. r becomes 4.0.', cpp: '4.0 is a decimal number, so the other version runs. r becomes 4.0.' }, now: { r: '4.0' } },
         { do: 'It hands back π × 4.0 × 4.0, about 50.265. Print two digits after the point.', out: '50.27' },
+      ],
+    },
+    {
+      t: 'only',
+      langs: ['cpp', 'java', 'python', 'js'],
+      blocks: [
+        {
+          t: 'tries',
+          items: [
+            {
+              title: 'A taxi by day and at night',
+              ask: 'A taxi costs 20 rupees a kilometre, and at night 50 more. What do 8 km cost by day, and at night?',
+              work: ['By day the function is given the kilometres. At night it is given the kilometres and the extra charge.', 'The night fare is the day fare plus the extra. So one version can call the other.', 'By day: 8 × 20 = 160. At night: 160 + 50.'],
+              answer: { any: '160 and 210. Two functions need two names here, one for the day and one for the night.', java: '160 and 210. Both can be called `fare`: one number or two decides.', cpp: '160 and 210. Both can be called `fare`: one number or two decides.' },
+            },
+            {
+              title: 'Seven, and half past seven',
+              ask: 'People say “7” or “7 30”. How many minutes after midnight is each?',
+              work: ['One number means the hours. Two numbers mean the hours and the minutes.', '“7” is the same as “7 0”.', '7 × 60 = 420, and half an hour more is 450.'],
+              answer: '420 and 450. The short version only calls the long one, with 0 minutes.',
+            },
+            {
+              title: 'Two numbers in the call',
+              ask: 'The animation gets 3 and 5 instead of 4. What happens now?',
+              algo: 'pl-fn-overload',
+              input: { args: '3, 5' },
+              answer: { any: 'It works, and prints 15: the name leads to the version with two numbers. The version with one can’t be reached any more.', java: 'The version with two whole numbers runs, and prints 15. The number of arguments was enough to decide.', cpp: 'The version with two whole numbers runs, and prints 15. The number of arguments was enough to decide.' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      t: 'only',
+      langs: ['c', 'go', 'rust'],
+      blocks: [
+        {
+          t: 'tries',
+          items: [
+            {
+              title: 'A taxi by day and at night',
+              ask: 'A taxi costs 20 rupees a kilometre, and at night 50 more. What do 8 km cost by day, and at night?',
+              work: ['By day the function is given the kilometres. At night it is given the kilometres and the extra charge.', 'The night fare is the day fare plus the extra. So one function can call the other.', 'By day: 8 × 20 = 160. At night: 160 + 50.'],
+              answer: '160 and 210. Two functions, so two names: one for the day and one for the night.',
+            },
+            {
+              title: 'Seven, and half past seven',
+              ask: 'People say “7” or “7 30”. How many minutes after midnight is each?',
+              work: ['One number means the hours. Two numbers mean the hours and the minutes.', '“7” is the same as “7 0”.', '7 × 60 = 420, and half an hour more is 450.'],
+              answer: '420 and 450. The short function only calls the long one, with 0 minutes.',
+            },
+            {
+              title: 'One number for both',
+              ask: 'A square needs one number, and so does a circle. You are given 10. How big is the area?',
+              work: ['As the side of a square: 10 × 10 = 100.', 'As the radius of a circle: 3.14 × 10 × 10 = 314.', 'The 10 looks the same in both cases.'],
+              answer: 'Nobody can say. Here only the name of the function tells which one is meant.',
+            },
+          ],
+        },
       ],
     },
     {
@@ -501,6 +701,7 @@ export const overloading: Page = {
         { id: 'names', name: 'What people write' },
       ],
     },
+    { t: 'check', ids: ['fn-ovl-which', 'fn-ovl-langs', 'fn-ovl-return'] },
     {
       t: 'deeper',
       title: 'How a version is chosen',
@@ -515,7 +716,6 @@ export const overloading: Page = {
         { t: 'md', md: '**Sources.** The Java Language Specification, §15.12; the C++ draft, [over.match]; the Go FAQ, "Why does Go not support overloading of methods and operators?"' },
       ],
     },
-    { t: 'check', ids: ['fn-ovl-which', 'fn-ovl-langs', 'fn-ovl-return'] },
   ],
 }
 
@@ -528,6 +728,8 @@ export const defaultsPage: Page = {
       t: 'start',
       title: 'The usual value',
       scene: 'A shop adds 18 percent tax to nearly everything. Should the cashier have to type 18 for every single thing they sell?',
+      before: 'Without a usual value every call says all of it: `total(100, 18)`, `total(250, 18)`, `total(40, 18)`.',
+      trouble: 'Everybody has to know the 18 by heart. And among all those 18s, nobody sees the one call that is different.',
       idea: {
         any: 'Write the usual value **once**, in the definition. A caller who leaves it out gets it. A caller who gives another value gets that.',
         c: 'Write a **second, shorter function**. It fills in the usual value and calls the full one.',
@@ -541,6 +743,17 @@ export const defaultsPage: Page = {
         ['pencil', '5 percent, typed in this once', 'an argument that takes its place'],
       ],
       terms: [['Default', 'The value that is used when the caller chooses none.']],
+    },
+    { t: 'viz', algo: 'pl-fn-story-tax', caption: 'An empty label and a label with 0 are not the same thing.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the cashier really decide?', 'The price, every time. The percent hardly ever: it is 18, except for a few goods.'],
+        ['Who should know the 18, then?', 'The till, not the cashier. It is the same for everyone, so one place is enough.'],
+        ['And goods with another percent?', 'The cashier must still be able to say it. What is said counts. The usual value waits behind it.'],
+        ['How does the till see that nothing was said?', 'It has to tell “nothing” from “0 percent”. Some goods have no tax, and there the 0 was said on purpose.'],
+        ['What is such a value called?', { any: 'The value that steps in when nothing was said is a **default**.', c: 'The value that steps in when nothing was said is a **default**. C has no sign for it, so a second function fills it in.', go: 'The value that steps in when nothing was said is a **default**. Go has no sign for it, so a second function fills it in.', java: 'The value that steps in when nothing was said is a **default**. Java has no sign for it, so a second version fills it in.', rust: 'The value that steps in when nothing was said is a **default**. In Rust, `None` says “nothing”.' }],
+      ],
     },
     { t: 'viz', algo: 'pl-fn-default', caption: 'Leave an argument out and a value chosen in advance takes its place.' },
     { t: 'syntax', id: 'defaults', title: 'Where the default is written' },
@@ -572,6 +785,30 @@ export const defaultsPage: Page = {
       id: 'defaults',
       title: 'Hello by default',
       ask: { q: 'What does the first line print?', options: ['Asha', 'Hello Asha', 'Namaste Asha', 'An error'], answer: 1, miss: ['A greeting is always printed in front of the name.', '', 'That greeting was chosen for the other call.', 'Leaving a value out is allowed here: there is one to fall back on.'], why: 'No greeting was chosen for Asha, so the default, Hello, is used.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Sugar in the tea',
+          ask: 'Tea comes with 1 spoon of sugar unless you say something. Three orders: nothing said, “2 spoons”, “no sugar”. How many spoons in all?',
+          work: ['Nothing said: the usual 1.', '“2 spoons” was said, so 2.', '“No sugar” was said too: 0, and not the usual 1.'],
+          answer: '3 spoons. The third order is the one that goes wrong most often.',
+        },
+        {
+          title: 'Which one deserves a default?',
+          ask: 'A train ticket needs a name, a date and a number of seats. Which of the three has a usual value?',
+          work: ['The name is different for everyone.', 'The date is different too. A guessed date is a wrong ticket.', 'The seats: most people book one.'],
+          answer: 'Only the seats, with 1. For the other two an error is better than a guess.',
+        },
+        {
+          title: 'Saying the usual value',
+          ask: 'Something costs 300. In the first call no percent is given, in the second call 18. Do the answers differ?',
+          algo: 'pl-fn-default',
+          input: { a: '300', b: '18' },
+          answer: 'No, both are 354. The second call says what would have happened anyway.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -633,6 +870,7 @@ export const defaultsPage: Page = {
         { id: 'rest', name: 'Any number of arguments' },
       ],
     },
+    { t: 'check', ids: ['fn-dflt-out', 'fn-dflt-zero', 'fn-dflt-order', 'fn-dflt-how'] },
     {
       t: 'deeper',
       title: 'When the default is worked out',
@@ -646,6 +884,5 @@ export const defaultsPage: Page = {
         { t: 'md', md: '**Sources.** The Python tutorial, §4.9.1; MDN, "Default parameters"; Stroustrup, *The C++ Programming Language*, 4th ed., §12.2.' },
       ],
     },
-    { t: 'check', ids: ['fn-dflt-out', 'fn-dflt-zero', 'fn-dflt-order', 'fn-dflt-how'] },
   ],
 }
