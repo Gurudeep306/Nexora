@@ -1,6 +1,9 @@
 /*
-  Highlights and margin notes in the notes reader (server: the highlights
-  routes in src/routes/gate-notes.js). Signed-in members only; they live on
+  Highlights and margin notes in every course's lessons (server: the highlights
+  routes in src/routes/gate-notes.js). A written lesson is <subject>/<lesson>;
+  DSA, languages and AI lessons are learn:<topic>/<page>, How Software Works is
+  eng/<lesson>, any other page is page/<highlightPage(path)>; those carry their
+  names and address (HighlightPlace). Signed-in members only; they live on
   the account so they follow you to every device.
 */
 import { useCallback, useEffect, useState } from 'react'
@@ -28,6 +31,15 @@ export interface Highlight {
   updatedAt: number
   subjectTitle?: string
   lessonTitle?: string
+  /** The lesson's or page's address, when it isn't a written lesson. */
+  href?: string
+}
+
+/** Where a highlight was made, when the server doesn't know the lesson or page. */
+export interface HighlightPlace {
+  courseTitle: string
+  lessonTitle: string
+  href: string
 }
 
 const EMPTY: Highlight[] = []
@@ -37,7 +49,7 @@ const BASE = '/api/gate/me/highlights'
 export const highlightsApi = {
   list: (subject?: string, lesson?: string) =>
     api.get<{ ok: true; highlights: Highlight[] }>(BASE, { query: { subject, lesson } }).then((r) => r.highlights),
-  create: (subject: string, lesson: string, h: Pick<Highlight, 'quote' | 'prefix' | 'suffix' | 'block' | 'color'> & { note?: string }) =>
+  create: (subject: string, lesson: string, h: Pick<Highlight, 'quote' | 'prefix' | 'suffix' | 'block' | 'color'> & { note?: string } & Partial<HighlightPlace>) =>
     api.post<{ ok: true; highlight: Highlight }>(`${BASE}/${enc(subject)}/${enc(lesson)}`, h).then((r) => r.highlight),
   update: (id: string, patch: Partial<Pick<Highlight, 'color' | 'note'>>) =>
     api.patch<{ ok: true; highlight: Highlight }>(`${BASE}/${enc(id)}`, patch).then((r) => r.highlight),

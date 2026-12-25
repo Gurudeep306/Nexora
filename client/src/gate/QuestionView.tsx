@@ -11,6 +11,7 @@ import { useInk } from '@/lib/ink'
 import { useAgentPageContext } from '@/context/AgentContext'
 import { Inline, Markdown } from '@/learn/md'
 import { AnswerField, CheckButton, Masthead, NextQuestion, OptionList, OptionRow, QuestionActions, QuestionCard, QuestionHint, QuestionText, SolutionBlock, TextAction, Verdict, type OptionState } from '@/components/question/Question'
+import { questionLink } from '@/gate/shell/links'
 import { ReconstructedDiagram } from './ReconstructedDiagram'
 import { TYPE_LABEL, TYPE_SHORT, paperLabel, qLabel, type GateQuestion } from './types'
 import { teacherReact } from '@/voice/teacher/store'
@@ -294,7 +295,7 @@ export function QuestionView({
   }
 
   return (
-    <div className="space-y-4" data-gate-q>
+    <div className="space-y-4" data-gate-q data-hl-href={questionLink(q.id)}>
       <QuestionCard
         id={q.id}
         masthead={

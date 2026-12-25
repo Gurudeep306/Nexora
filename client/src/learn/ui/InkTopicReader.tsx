@@ -21,6 +21,7 @@ import { useFocusMode } from '@/components/reader/ink/focus'
 import { hasOutline, sectionPlace, wordCount, wordsAhead, type OutlineEntry } from '@/components/reader/ink/readerLogic'
 import { useDomOutline, useScrollSpy } from '@/components/reader/outlineSpy'
 import { ReadAloud } from '@/components/reader/ReadAloud'
+import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useAuth } from '@/context/AuthContext'
 import { isDone, mark, pageKey, useProgress } from '../progress'
 import { LessonBlock, ScrollyFigure } from './Blocks'
@@ -137,6 +138,7 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
         tools={
           <div className="lk-tools rf-tools" role="toolbar" aria-label="Lesson tools">
             <ReadAloud target={prose} />
+            <LessonHighlights target={prose} subject={`learn:${topic.id}`} lesson={page.id} enabled={!!user} place={() => ({ courseTitle: topic.title, lessonTitle: page.title, href: `${base}/${page.id}` })} />
             {pl && <PlLangMenu langs={plTopicLangs(topic.id)} />}
             <DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
