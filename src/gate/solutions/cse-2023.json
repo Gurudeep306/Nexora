@@ -2347,7 +2347,7 @@
           "reason": "The two effects again pull in opposite directions; same moderate $a$ as A in the illustration."
         }
       ],
-      "shortcut": "$U$ falls with the bandwidth–delay product $R \\times T_p$ relative to the frame size: maximise both $R$ and $d$.",
+      "shortcut": "Compare only $d \\times R$. The largest product has the lowest utilization: long link, high rate.\n\n- **Works when:** both hosts use Stop-and-Wait with the same frame size.\n- **Fails when:** the throughput is asked. A higher rate lowers the utilization but still raises the throughput a little.",
       "pitfalls": [
         "Thinking a higher rate always helps: it shrinks $T_t$ but not $T_p$, so the sender waits idle for a larger fraction of each cycle.",
         "Picking A because \"slow and long\" sounds worst — the slow rate actually keeps the link busy longer per frame."
@@ -3484,7 +3484,7 @@
           "reason": "Correct statement (so not selected): OSPF supports a two-level hierarchy of areas around backbone area 0."
         }
       ],
-      "shortcut": "OSPF = link-state = Dijkstra = IGP with areas. RIP = distance vector = Bellman–Ford. BGP = inter-domain.",
+      "shortcut": "Read the name. **S**hortest **P**ath **F**irst is Dijkstra's algorithm: B is true, A is false. OSPF works inside one autonomous system: C is false. It has areas, so D is true. Incorrect: A and C.\n\n- **Works when:** the statements ask for method, area of use and structure.\n- **Fails when:** the carrier is asked. The name does not tell you that OSPF sits directly on IP.",
       "pitfalls": [
         "Answering with the CORRECT statements — the question asks for the INCORRECT ones.",
         "Thinking hierarchical routing belongs only to BGP; OSPF areas are the textbook example."
@@ -7214,7 +7214,7 @@
           "reason": "$2^{36}$ bytes take about 5498 s to wrap; longer fields are always safe."
         }
       ],
-      "shortcut": "$\\log_2(1.5 \\times 10^9) = \\log_2 1.5 + 9\\log_2 10 \\approx 0.585 + 29.9 = 30.48$, so at least 31 bits; every option from 32 bits up works.",
+      "shortcut": "100 Mbps for 120 s is 1.5 × 10⁹ bytes: 30 bits for the billion and 1 more, so 31. Every option from 32 up works: B, C, D. The RTT is not needed.\n\n- **Works when:** you look for all lengths that are safe.\n- **Fails when:** the question asks for the smallest length. Then it is 31, not 32.",
       "pitfalls": [
         "Counting bits instead of bytes ($10^8 \\times 120 = 1.2 \\times 10^{10}$ would demand 34 bits and wrongly reject 32).",
         "Using the RTT in place of the MSL: wrap-around safety is about how long old segments survive, not the RTT.",
@@ -7570,7 +7570,7 @@
           "reason": "$3$ (DNS) $+ 2$ (HTML) $+ 1$ (all 10 objects pipelined) $= 6$ RTT."
         }
       ],
-      "shortcut": "Common part = 3 (DNS) + 2 (HTML) = 5 RTT. Then add $2\\lceil 10/5 \\rceil = 4$ for non-persistent parallel, or $1$ for persistent pipelined.",
+      "shortcut": "Three tiers: 3 RTT. Page: 2. Both ways begin with 5. Pipelining adds 1: 6. Five connections at a time for 10 objects: 2 batches of 2: 9. So C and D.\n\n- **Works when:** all files are small and all RTTs are equal.\n- **Fails when:** connections stay open and run in parallel. Then the later batches cost 1 each.",
       "pitfalls": [
         "Counting DNS as 1 RTT: an iterative lookup over 3 tiers with empty caches needs 3 round trips.",
         "Forgetting the TCP handshake before the first GET.",
@@ -10159,7 +10159,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Check the most specific entry first: .64/27 covers .64–.95, and 118 is outside; next is 200.150.68.0/24, which contains .118 → interface 3.",
+      "shortcut": "Longest first. /27 from 64 holds 64 to 95, and 118 is not there. The /24 of 200.150.68 holds it: interface **3**.\n\n- **Works when:** the longest rows are tested first.\n- **Fails when:** the address is .68.90. Then the /27 holds it and the answer is 4.",
       "pitfalls": [
         "Choosing interface 4 because 200.150.68.64 \"looks closest\" — a /27 covers only 32 addresses (.64–.95).",
         "Taking the first matching row (interface 1) instead of the longest prefix."

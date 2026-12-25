@@ -1,0 +1,26 @@
+{
+  "kind": "network",
+  "view": "physical/tdm",
+  "title": "Four lines, one often silent",
+  "data": {
+    "users": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "B1",
+        "B2"
+      ],
+      [
+        "",
+        ""
+      ],
+      [
+        "D1",
+        "D2"
+      ]
+    ],
+    "rate": 100
+  }
+}

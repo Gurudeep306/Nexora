@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/numbers",
+  "title": "Two windows in one round of numbers",
+  "hint": "Take one frame out of each window.",
+  "data": {
+    "bits": 2,
+    "sender": 3,
+    "receiver": 3
+  }
+}

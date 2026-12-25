@@ -29,6 +29,8 @@ export interface PracticeProblem {
   /** Spaces at the ends of lines count. */
   exact?: boolean
   hints: [string, string, string]
+  /** Shown once it is solved: the thought to keep, and one real place that uses it (its source is in docs/languages/status/). */
+  after?: { idea: string; use: string }
   slips: Slip[]
 }
 

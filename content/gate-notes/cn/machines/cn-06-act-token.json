@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/token",
+  "title": "Or take turns",
+  "data": {"n": 4, "tt": 10, "tp": 5, "release": "early", "fixed": true}
+}

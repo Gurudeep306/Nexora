@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "revision/signs",
+  "title": "Two signs in one question",
+  "data": {
+    "questions": [
+      {
+        "name": "Two signs",
+        "text": "cwnd is 8 MSS and ssthresh is 64 MSS. The round trip takes 20 ms on a 10 Mbps link. When does cwnd reach 32 MSS?"
+      }
+    ]
+  }
+}

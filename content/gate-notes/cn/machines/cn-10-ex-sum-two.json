@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "tcp/sum",
+  "title": "One carry comes round",
+  "data": {
+    "words": [
+      "F0F0",
+      "1234"
+    ]
+  }
+}

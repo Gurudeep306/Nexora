@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "The receiver is the limit",
+  "data": {
+    "n": 8,
+    "threshold": 16,
+    "cap": 10,
+    "fixed": true
+  }
+}

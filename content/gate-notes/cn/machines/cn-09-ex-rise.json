@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "routing/change",
+ "title": "A cost rises from 4 to 60",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "X Y 4",
+     "Y Z 1",
+     "X Z 50"
+    ]
+   }
+  ],
+  "to": "X",
+  "link": [
+   "X",
+   "Y"
+  ],
+  "costs": [
+   60
+  ]
+ }
+}

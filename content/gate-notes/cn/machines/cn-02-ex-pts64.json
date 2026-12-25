@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/points",
+  "title": "64 points in noise",
+  "data": {
+    "kind": "qam",
+    "m": 64,
+    "baud": 5000000,
+    "push": 0.2
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/wifi",
+  "title": "The same number twice",
+  "data": {"radios": [{"name": "A", "ready": 0, "count": [3, 2], "tt": 8}, {"name": "B", "ready": 0, "count": [3, 6], "tt": 8}]}
+}

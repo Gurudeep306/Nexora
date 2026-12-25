@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "layers/race",
+  "title": "One file, three cuts",
+  "hint": "The same scale for all three. Shorter is faster.",
+  "data": {
+    "data": 1200,
+    "header": 100,
+    "pieces": [
+      1,
+      4,
+      12
+    ],
+    "hops": 3
+  },
+  "wide": true
+}

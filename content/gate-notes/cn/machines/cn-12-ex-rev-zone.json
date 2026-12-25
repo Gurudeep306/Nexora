@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/reverse",
+ "title": "Two numbers fixed, two free",
+ "data": {
+  "tries": [
+   "172.20.4.9"
+  ]
+ }
+}

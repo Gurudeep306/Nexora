@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "tcp/usable",
+  "title": "The window became smaller",
+  "data": {
+    "acked": 2048,
+    "sent": 7168,
+    "cwnd": 4096,
+    "rwnd": 8192,
+    "fixed": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/size",
+  "title": "Four parts of work for one part of waiting",
+  "data": {
+    "target": 80,
+    "rate": 100,
+    "tp": 5
+  }
+}

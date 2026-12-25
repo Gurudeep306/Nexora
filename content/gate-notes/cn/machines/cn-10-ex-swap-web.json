@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/swap",
+  "title": "A page and its request",
+  "data": {
+    "client": 50123,
+    "server": 443,
+    "service": "web server"
+  }
+}

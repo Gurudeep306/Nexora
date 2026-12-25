@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/shannon",
+  "title": "20 dB on 1 MHz",
+  "data": {
+    "hz": 1000000,
+    "db": 20
+  }
+}

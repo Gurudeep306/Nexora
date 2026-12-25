@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "framing/checkBits",
+  "title": "Every place needs an answer of its own",
+  "hint": "Set 11, then 12 data bits. What happens?",
+  "data": {
+    "data": 16
+  }
+}

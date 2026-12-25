@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "Two timeouts",
+  "data": {
+    "n": 11,
+    "threshold": 16,
+    "events": {
+      "5": "timeout",
+      "9": "timeout"
+    },
+    "fixed": true
+  }
+}

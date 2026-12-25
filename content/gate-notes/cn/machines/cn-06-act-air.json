@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/hidden",
+  "title": "Without a cable",
+  "data": {"hosts": ["A", "AP", "C"], "ap": "AP", "first": ["A", "AP"], "second": ["C", "AP"], "range": 1}
+}

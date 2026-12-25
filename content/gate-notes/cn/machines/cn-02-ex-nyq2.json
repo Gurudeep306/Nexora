@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "physical/nyquist",
+  "title": "Two levels",
+  "data": {
+    "hz": 4000,
+    "levels": 2
+  }
+}

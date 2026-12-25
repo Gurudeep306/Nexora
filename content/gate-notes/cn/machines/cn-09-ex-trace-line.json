@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "routing/trace",
+ "title": "Three lookups",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "P Q",
+     "Q S",
+     "S T"
+    ]
+   }
+  ],
+  "from": "P",
+  "to": "T",
+  "next": {
+   "P": "Q",
+   "Q": "S",
+   "S": "T"
+  },
+  "ttl": 8
+ }
+}

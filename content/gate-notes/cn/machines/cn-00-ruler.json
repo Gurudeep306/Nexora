@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "example/ruler",
+  "title": "A window over the bytes",
+  "wide": true
+}

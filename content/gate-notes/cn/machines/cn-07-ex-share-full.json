@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/share",
+  "title": "An exact fit is one step too small",
+  "data": {
+    "whole": "198.51.100.0/24",
+    "needs": [
+      "East 64",
+      "West 62",
+      "South 30"
+    ]
+  }
+}

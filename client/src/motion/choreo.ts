@@ -17,7 +17,7 @@
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
 import type { Arc, Block, Field, Frame, Tone } from './model.ts'
-import { FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
+import { type Plot, FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
 import { allPlaces, flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
@@ -627,6 +627,7 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, 
   let move = false
   let attach = false
   let blockMoved = false
+  let travels = false
   let slide = 0
   for (const id of Object.keys(A.blocks)) if (!B.blocks[id]) detach = true
   for (const [id, w] of wa) {
@@ -641,6 +642,12 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, 
   for (const z of LA.zones) if (!LB.zones.some((y) => y.id === z.id)) detach = true
   if (freshIds(LA, LB).size) attach = true
   if (LA.rules.map((r) => r.x).join() !== LB.rules.map((r) => r.x).join()) move = true
+  if (LB.plots.some((p) => plotMoves(LA.plots.find((q) => q.id === p.id), p))) {
+    move = true
+    travels = true
+  }
+  // A plot that changes without moving (a new label, another tone) fades it in.
+  if (!travels && LB.plots.some((p) => JSON.stringify(p) !== JSON.stringify(LA.plots.find((q) => q.id === p.id)))) attach = true
   for (const [id, b] of Object.entries(B.blocks)) {
     const a = A.blocks[id]
     if (!a) {
@@ -669,7 +676,7 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, 
   const parts: ['detach' | 'move' | 'attach', number][] = []
   if (opts.ink) {
     // 03 §G5: a pointer-only slide grows with distance; a swap is one ~1 s stage; each stage ≤ 1 s, the whole ≤ 3 s.
-    const moveMs = !blockMoved && slide > 0 ? slideMs(slide) : blockMoved && rowLanes(A, LA, B, LB).size ? INK_BEATS.swap : INK_BEATS.move
+    const moveMs = travels ? INK_BEATS.stageMax : !blockMoved && slide > 0 ? slideMs(slide) : blockMoved && rowLanes(A, LA, B, LB).size ? INK_BEATS.swap : INK_BEATS.move
     if (detach) parts.push(['detach', INK_BEATS.detach])
     if (move) parts.push(['move', moveMs])
     if (attach) parts.push(['attach', INK_BEATS.attach])
@@ -677,7 +684,7 @@ export function planBeats(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, 
     for (const p of parts) p[1] = Math.min(INK_BEATS.stageMax, p[1])
   } else {
     if (detach) parts.push(['detach', 340])
-    if (move) parts.push(['move', 560])
+    if (move) parts.push(['move', travels ? 1000 : 560])
     if (attach) parts.push(['attach', 460])
     if (!parts.length) parts.push(['attach', 260])
   }
@@ -752,6 +759,34 @@ export interface DrawZone extends Zone {
   opacity: number
 }
 
+/** A plot on its way: the clock or the arcs between two steps, and how far new parts have faded in. */
+export type DrawPlot = Plot & { fresh: Set<string>; fade: number }
+
+/** Does time pass, or a signal move, between two steps of a plot? */
+function plotMoves(a: Plot | undefined, b: Plot): boolean {
+  if (!a || a.kind !== b.kind) return false
+  if (a.kind === 'space' && b.kind === 'space') return a.line !== b.line
+  if (a.kind === 'ring' && b.kind === 'ring') return b.arcs.some((x) => a.arcs.some((o) => o.id === x.id && (o.head !== x.head || o.len !== x.len)))
+  return false
+}
+
+/** Signals travel at a constant speed, so `k` is time itself, never eased. */
+export function plotAt(a: Plot | undefined, b: Plot, k: number, fade: number): DrawPlot {
+  const ids = (p: Plot | undefined): string[] => (!p ? [] : p.kind === 'ring' ? p.arcs.map((x) => x.id) : [...p.bands, ...p.spans, ...p.moments, ...p.dots, ...p.states].map((x) => x.id))
+  const had = new Set(ids(a))
+  const fresh = new Set(k >= 1 && fade >= 1 ? [] : ids(b).filter((x) => !had.has(x)))
+  if (a?.kind === 'space' && b.kind === 'space') {
+    // What starts after the old clock line is uncovered by the clock itself.
+    for (const g of b.bands) if (g.pts[0][1] >= a.line - 0.5) fresh.delete(g.id)
+    for (const w of b.states) if (w.y >= a.line - 0.5) fresh.delete(w.id)
+    const line = lerp(a.line, b.line, k)
+    return { ...b, line, now: b.now === null && (a.now === null || k >= 1) ? null : k >= 1 ? b.now : (line - b.top) / b.u, fresh, fade }
+  }
+  if (a?.kind === 'ring' && b.kind === 'ring')
+    return { ...b, arcs: b.arcs.map((x) => { const o = a.arcs.find((y) => y.id === x.id); return o ? { ...x, head: lerp(o.head, x.head, k), len: lerp(o.len, x.len, k) } : x }), fresh, fade }
+  return { ...b, fresh, fade }
+}
+
 export interface Picture {
   blocks: DrawBlock[]
   wires: DrawWire[]
@@ -759,6 +794,8 @@ export interface Picture {
   zones: DrawZone[]
   /** Clock rules at their current x. */
   rules: FrameLayout['rules']
+  /** Space-time pictures and rings, part of the way to where they go. */
+  plots: DrawPlot[]
   /** Dots travelling along a connector (a state machine's current state moving). */
   tokens: { id: string; p: Pt }[]
   layout: FrameLayout
@@ -1234,6 +1271,8 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
     return old ? { ...r, x: lerp(old.x, r.x, sl || (beats.move ? 0 : 1)) } : r
   })
 
+  const plots = LB.plots.map((p) => plotAt(LA.plots.find((q) => q.id === p.id), p, beats.move ? mvRaw : 1, easeOut(at)))
+
   // A pointer moving between two connected blocks sends a dot along the connection.
   const tokens: Picture['tokens'] = []
   if (beats.move && mv > 0 && mv < 1)
@@ -1247,7 +1286,7 @@ export function picture(A: Frame, LA: FrameLayout, B: Frame, LB: FrameLayout, t:
       tokens.push({ id: p.name, p: at2.p })
     }
 
-  return { blocks, wires, tags, zones, rules, tokens, layout: LB, fresh: t >= 1 ? new Set() : freshIds(LA, LB), fade: easeOut(at) }
+  return { blocks, wires, tags, zones, rules, plots, tokens, layout: LB, fresh: t >= 1 ? new Set() : freshIds(LA, LB), fade: easeOut(at) }
 }
 
 function sameRow(f: Frame, of: string) {

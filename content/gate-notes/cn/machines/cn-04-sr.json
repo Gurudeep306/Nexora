@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "Only the lost frame goes again",
+  "hint": "Lose two sendings and watch what R2 keeps.",
+  "data": {
+    "protocol": "sr",
+    "window": 4,
+    "bits": 3,
+    "frames": 7,
+    "frameLoss": [
+      "3",
+      "2, 3",
+      "1"
+    ]
+  }
+}

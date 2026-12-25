@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "layers/places",
+  "title": "Five reserved places",
+  "data": {
+    "link": 1,
+    "each": 0.2,
+    "users": 5,
+    "talk": 10
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "routing/change",
+ "title": "A fall that nobody needs",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "A B 6",
+     "A C 1",
+     "C B 2"
+    ]
+   }
+  ],
+  "to": "B",
+  "link": [
+   "A",
+   "B"
+  ],
+  "costs": [
+   4
+  ]
+ }
+}

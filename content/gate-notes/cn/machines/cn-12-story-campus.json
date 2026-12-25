@@ -1,0 +1,172 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Finding Asha on a large campus",
+ "hint": "Who knows the answer, and who only knows whom to ask?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "help",
+    "part": "post",
+    "name": "Help desk",
+    "at": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "gate",
+    "part": "house",
+    "name": "Main gate",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "dep",
+    "part": "house",
+    "name": "CS office",
+    "at": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "lab",
+    "part": "house",
+    "name": "Lab 12",
+    "at": [
+     2,
+     2
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "help"
+   },
+   {
+    "a": "help",
+    "b": "gate"
+   },
+   {
+    "a": "help",
+    "b": "dep"
+   },
+   {
+    "a": "help",
+    "b": "lab"
+   }
+  ],
+  "steps": [
+   {
+    "title": "One big book with all names",
+    "why": "First idea: print a list of all 20 000 people and give everyone a copy. On the next day somebody moves, and every copy is wrong.",
+    "result": "too big, always out of date",
+    "notes": {
+     "help": "old book"
+    },
+    "packets": []
+   },
+   {
+    "title": "Better: ask the main gate",
+    "why": "“Asha, network lab, CS?” The gate does not know Asha. But it knows where the CS office is.",
+    "notes": {
+     "help": "asks",
+     "gate": "offices"
+    },
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "help",
+       "gate",
+       0.5
+      ],
+      "name": "?",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "The CS office knows its labs",
+    "why": "It does not know Asha either. It says: ask in lab 12.",
+    "notes": {
+     "dep": "labs"
+    },
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "help",
+       "dep",
+       0.5
+      ],
+      "name": "?",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Lab 12 knows its people",
+    "why": "“Asha: phone 4471.” Three short questions, and nobody needed a list of everyone.",
+    "result": "each knows only its own part",
+    "notes": {
+     "lab": "Asha 4471"
+    },
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "help",
+       "lab",
+       0.5
+      ],
+      "name": "4471",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "The help desk writes it down",
+    "why": "The next visitor who asks for Asha gets the answer at once.",
+    "notes": {
+     "help": "Asha 4471",
+     "you": "4471"
+    },
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "you",
+       "help",
+       0.5
+      ],
+      "name": "4471",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "But only for a while",
+    "why": "Asha will move one day. So each note gets a time: after one hour it is thrown away, and the help desk asks again.",
+    "result": "ask down the line, remember for a time",
+    "notes": {
+     "help": "for 1 hour"
+    },
+    "packets": []
+   }
+  ]
+ }
+}

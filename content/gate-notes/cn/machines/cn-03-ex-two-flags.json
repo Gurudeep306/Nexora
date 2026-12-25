@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/bytes",
+  "title": "Every data byte is a flag",
+  "data": {
+    "tries": [
+      "F F"
+    ]
+  }
+}

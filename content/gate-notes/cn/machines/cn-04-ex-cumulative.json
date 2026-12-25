@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "A lost ACK is covered by the next one",
+  "data": {
+    "protocol": "gbn",
+    "window": 4,
+    "bits": 3,
+    "frames": 5,
+    "timeout": 35,
+    "answerLoss": [
+      "2",
+      "1, 2"
+    ]
+  }
+}

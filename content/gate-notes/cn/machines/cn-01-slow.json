@@ -1,0 +1,25 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "The slow link in the middle",
+  "hint": "Before the slow link packets queue. After it there are gaps.",
+  "data": {
+    "n": 3,
+    "bits": 1000,
+    "links": [
+      {
+        "mbps": 1,
+        "ms": 0
+      },
+      {
+        "mbps": 0.1,
+        "ms": 0
+      },
+      {
+        "mbps": 1,
+        "ms": 0
+      }
+    ]
+  },
+  "wide": true
+}

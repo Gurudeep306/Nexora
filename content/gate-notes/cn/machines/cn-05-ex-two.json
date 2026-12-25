@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/codes",
+  "title": "Two senders at once",
+  "data": {"bits": "11-", "want": 1}
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/trace",
+  "title": "A shorter way",
+  "data": {
+    "target": "resolver"
+  }
+}

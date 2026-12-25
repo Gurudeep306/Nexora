@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/tiny",
+  "title": "Many small writes",
+  "hint": "Switch Nagle’s rule off and on.",
+  "data": {
+    "mode": "on"
+  }
+}

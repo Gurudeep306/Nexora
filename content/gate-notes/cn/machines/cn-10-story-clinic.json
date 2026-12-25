@@ -1,0 +1,148 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Calling a clinic",
+  "hint": "What must the clinic do before anyone can reach it?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "net",
+        "part": "tower",
+        "name": "Phone network",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "clinic",
+        "part": "shop",
+        "name": "Clinic",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "net"
+      },
+      {
+        "a": "net",
+        "b": "clinic"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You dial, and nothing is there",
+        "why": "The clinic has a phone on the table, but no number yet. No call in the world can reach it.",
+        "result": "refused",
+        "notes": {
+          "clinic": "no number"
+        },
+        "packets": [
+          {
+            "id": "c",
+            "at": [
+              "you",
+              "net",
+              0.5
+            ],
+            "name": "call",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "The clinic gets a number",
+        "why": "Now you could write it on a card. But the phone is still set for outgoing calls only.",
+        "notes": {
+          "clinic": "number 80"
+        },
+        "packets": []
+      },
+      {
+        "title": "It switches to incoming calls",
+        "why": "From now on the phone does not call anyone. It waits, and it can keep a few callers on hold.",
+        "notes": {
+          "clinic": "80, waiting"
+        },
+        "packets": [],
+        "tones": {
+          "clinic": "done"
+        }
+      },
+      {
+        "title": "You call: now it rings",
+        "why": "Your phone needs no known number for this. The network gives it one for the call.",
+        "notes": {
+          "you": "calling 80"
+        },
+        "packets": [
+          {
+            "id": "c",
+            "at": [
+              "you",
+              "net",
+              0.5
+            ],
+            "name": "call",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "You are connected, but on hold",
+        "why": "The system took your call. The receptionist is still busy with somebody else and has not heard of you yet.",
+        "notes": {
+          "you": "on hold",
+          "clinic": "1 on hold"
+        },
+        "packets": [
+          {
+            "id": "c",
+            "at": [
+              "net",
+              "clinic",
+              0.6
+            ],
+            "name": "call",
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "title": "The receptionist takes the next caller",
+        "why": "You get a line of your own. The main number stays free for the next one.",
+        "result": "number, waiting, call, take",
+        "notes": {
+          "you": "talking",
+          "clinic": "line to you"
+        },
+        "packets": [
+          {
+            "id": "t",
+            "at": [
+              "net",
+              "clinic",
+              0.5
+            ],
+            "name": "talk",
+            "tone": "now"
+          }
+        ]
+      }
+    ]
+  }
+}

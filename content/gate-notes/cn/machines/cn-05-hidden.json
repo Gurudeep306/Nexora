@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/hidden",
+  "title": "The hidden station",
+  "data": {"hosts": ["A", "AP", "C"], "ap": "AP", "first": ["A", "AP"], "second": ["C", "AP"], "range": 1, "move": true}
+}

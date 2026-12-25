@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ethernet-frame-size",
+    "name": "Size of an Ethernet frame",
+    "tex": "\\text{frame} = \\max(46,\\ \\text{data}) + 18",
+    "when": "in bytes; data is all that the layer above hands over, at most 1500",
+    "wrong": "counting the preamble: it is not part of the frame",
+    "lesson": "ethernet-frame",
+    "derive": "fig-fields",
+    "example": "ex-fields"
+  },
+  {
+    "id": "ethernet-padding",
+    "name": "Padding",
+    "tex": "\\max(0,\\ 46 - \\text{data})",
+    "when": "in bytes; data includes the headers of IP and TCP",
+    "wrong": "comparing with 64 instead of 46",
+    "lesson": "ethernet-frame",
+    "derive": "fig-padding",
+    "example": "ex-padding"
+  },
+  {
+    "id": "ethernet-wire-rate",
+    "name": "Frames in a second",
+    "tex": "\\frac{R}{8\\,(\\text{frame} + 20)}",
+    "when": "at wire speed, 20 bytes are preamble and gap",
+    "wrong": "leaving out the preamble and the gap",
+    "lesson": "ethernet-frame",
+    "derive": "fig-rate",
+    "example": "ex-rate"
+  },
+  {
+    "id": "switch-ports",
+    "name": "Free ports of joined switches",
+    "tex": "np - 2(n - 1)",
+    "when": "n switches with p ports, joined as a tree by ordinary ports",
+    "wrong": "taking one port for each cable: it has two ends",
+    "lesson": "hubs-and-switches",
+    "derive": "fig-counting",
+    "example": "ex-count"
+  },
+  {
+    "id": "spanning-tree-closed",
+    "name": "Cables that the spanning tree closes",
+    "tex": "\\text{cables} - (n - 1)",
+    "when": "n switches, all connected, each cable joins two of them",
+    "wrong": "keeping n cables: the root needs no cable upwards",
+    "lesson": "spanning-tree",
+    "derive": "fig-build",
+    "example": "ex-build-diagonal"
+  }
+]

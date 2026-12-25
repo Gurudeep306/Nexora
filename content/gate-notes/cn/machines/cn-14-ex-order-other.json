@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "view": "journey/order",
+ "title": "The image is somewhere else",
+ "data": {
+  "states": [
+   "empty"
+  ],
+  "image": "other"
+ }
+}

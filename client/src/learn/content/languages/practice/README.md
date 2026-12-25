@@ -38,6 +38,11 @@ topic, Lesson health and the checker find it by themselves. `pl-loops/` is a goo
 - A mistake that ends in an error has `{ stops: 'ZeroDivisionError' }` in `out` for that test (see AUTHORING.md).
 - If a mistake can't happen in a language, name the others in `langs` and give this one a different second slip.
 
+## After it is solved
+
+`after` holds two lines, shown under the program once it passes: `idea`, the thought to keep, and `use`, one real place that works this
+way. At most 27 words each, no praise. Each `use` has its source in the part's status file; without a source it is left out.
+
 ## Check it
 
     node scripts/languages/verify.mjs practice/pl-loops

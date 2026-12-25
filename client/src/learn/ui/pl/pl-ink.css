@@ -256,13 +256,13 @@
 :root[data-ui='ink'] .pls-reason > li { position: relative; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li { padding: 0 0 var(--s4) var(--s5); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li:last-child { padding-block-end: 0; }
-:root[data-ui='ink'] .pls-reason > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em; box-sizing: border-box; inline-size: 11px; block-size: 11px; border: 2px solid var(--area-solid); border-radius: 50%; }
+:root[data-ui='ink'] .pls-reason > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em; box-sizing: border-box; inline-size: 11px; block-size: 11px; border: 2px solid var(--area-solid); border-radius: 50%; } /* ink-allow radius: a round dot on the line */
 :root[data-ui='ink'] .pls-reason > li:last-child::before { background-color: var(--area-solid); }
 :root[data-ui='ink'] .pls-reason > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 5px; inset-block: calc(.45em + 13px) -.3em; inline-size: 1px; background-color: var(--hair); }
 /* More examples: the question always shows, its working opens under it. */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-tries { padding: var(--s1) var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
 :root[data-ui='ink'] .pls-try + .pls-try { border-block-start: 1px solid var(--hair); }
-:root[data-ui='ink'] .pls-try-t { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); inline-size: 100%; min-block-size: 44px; padding-block: var(--s3); border: 0; background-color: transparent; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); text-align: start; cursor: pointer; }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-try-t { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); inline-size: 100%; min-block-size: 44px; padding-block: var(--s3); border: 0; background-color: transparent; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); text-align: start; cursor: pointer; }
 :root[data-ui='ink'] .pls-try-t:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .pls-try-t b { display: block; font-weight: var(--w-label); }
 :root[data-ui='ink'] .pls-try-q { color: var(--text-2); }

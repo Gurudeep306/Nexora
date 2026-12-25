@@ -1,0 +1,24 @@
+{
+ "kind": "network",
+ "view": "routing/trace",
+ "title": "A static table after a break",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "A B",
+     "B C",
+     "A C"
+    ]
+   }
+  ],
+  "from": "A",
+  "to": "C",
+  "next": {
+   "A": "B",
+   "B": "A"
+  },
+  "ttl": 4
+ }
+}

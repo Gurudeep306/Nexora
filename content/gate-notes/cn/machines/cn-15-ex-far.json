@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "revision/compare",
+  "title": "The same five on a long link",
+  "data": {
+    "a": 40,
+    "window": 7
+  }
+}

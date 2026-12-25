@@ -1,0 +1,159 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "First evening in a new hostel",
+ "hint": "What must you find out before you can order dinner?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "desk",
+    "part": "house",
+    "name": "Desk",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "shop",
+    "part": "shop",
+    "name": "Diner",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "desk"
+   },
+   {
+    "a": "desk",
+    "b": "shop"
+   }
+  ],
+  "steps": [
+   {
+    "title": "You are hungry",
+    "why": "You just want to order dinner. But where should they bring it? You do not even have a room yet.",
+    "result": "one wish, many open questions",
+    "notes": {
+     "you": "no room"
+    },
+    "packets": []
+   },
+   {
+    "title": "First a room",
+    "why": "The desk gives you a room number, and tells you who can help with everything else.",
+    "notes": {
+     "you": "room 12",
+     "desk": "gives rooms"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "desk",
+       0.5
+      ],
+      "name": "room 12",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "Then the name",
+    "why": "You know what the diner is called, but not its phone number. The directory at the desk has it.",
+    "notes": {
+     "you": "room 12",
+     "desk": "directory"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "desk",
+       0.5
+      ],
+      "name": "2210",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "Then you ring",
+    "why": "Somebody has to pick up first. “Hello?” “Hello, can you hear me?” Nothing is ordered yet.",
+    "notes": {
+     "you": "room 12",
+     "shop": "hello?"
+    },
+    "packets": [
+     {
+      "id": "r",
+      "at": [
+       "desk",
+       "shop",
+       0.5
+      ],
+      "name": "ring",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Only now you order",
+    "why": "Four small steps for one wish. None of them could be left out, and none could come earlier.",
+    "notes": {
+     "you": "room 12",
+     "shop": "cooks"
+    },
+    "packets": [
+     {
+      "id": "o",
+      "at": [
+       "desk",
+       "shop",
+       0.5
+      ],
+      "name": "order",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "The second order is quick",
+    "why": "Room and number are known now. You ring and order. What you know already, you do not ask again.",
+    "result": "each step brings what the next one needs",
+    "notes": {
+     "you": "knows all",
+     "shop": "cooks"
+    },
+    "packets": [
+     {
+      "id": "o",
+      "at": [
+       "desk",
+       "shop",
+       0.5
+      ],
+      "name": "order",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/trouble",
+  "title": "Too long, and DF is set",
+  "data": {
+    "cases": [
+      "too big"
+    ]
+  }
+}
