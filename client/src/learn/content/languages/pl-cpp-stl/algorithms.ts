@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The STL in one picture: find walking from begin to end, one loop over two
@@ -187,4 +188,4 @@ export const stale: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [find, walk, countIf, stale]
+export const algorithms: Algorithm[] = [...stories, find, walk, countIf, stale]

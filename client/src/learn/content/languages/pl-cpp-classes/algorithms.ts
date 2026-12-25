@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Classes: a call finds its object through this, a constructor fills raw
@@ -162,4 +163,4 @@ export const shared: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [self, build, guard, shared]
+export const algorithms: Algorithm[] = [...stories, self, build, guard, shared]

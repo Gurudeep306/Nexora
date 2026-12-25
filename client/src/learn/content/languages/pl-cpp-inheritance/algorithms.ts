@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Inheritance: a base object lies inside every derived one, it is built first
@@ -175,4 +176,4 @@ export const has: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [inside, order, slice, has]
+export const algorithms: Algorithm[] = [...stories, inside, order, slice, has]

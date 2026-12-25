@@ -26,6 +26,18 @@ const map: Page = {
         ['Tree', 'Items joined like branches. Smaller keys are to the left, larger ones to the right.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-map-story-phone', caption: 'Try Zoe, the last name. It takes the same few looks as any other.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I look a name up without any order?', 'From the front, one after the other. The name may stand last, so every name may cost a look.'],
+        ['What does an order give me?', 'One look tells me about many names at once. If mine comes later, everything before this page is out.'],
+        ['Which page should I look at first?', 'The one in the middle. Then half of the book is out, whatever the answer is.'],
+        ['What if new names keep coming in?', 'In a book with fixed pages, all later ones would shift. So each name should hang on its own, and only know who is before and who is after.'],
+        ['What does that look like?', 'One name in the middle, a smaller one to its left, a larger one to its right, and so on below: a tree.'],
+        ['And what hangs beside each name?', 'The number I came for. A tree of names, each with its value, is a **map**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-map-find', caption: 'Seven keys, three looks at most. A million keys need about twenty.' },
     { t: 'syntax', id: 'map', title: 'Put in, look up, walk' },
     {
@@ -62,6 +74,30 @@ const map: Page = {
         { do: 'Ravi goes between the two.' },
         { do: 'The walk starts at the smallest key and ends at the largest.', out: 'Asha Ravi Zoya' },
         { do: 'The brackets look up Asha and give the value.', out: '19' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A price by its name',
+          ask: 'A shop has bread 40, milk 30, rice 60 and tea 90, as a tree with milk on top. How many looks for tea?',
+          work: ['Look at milk. tea comes after it, so go right.', 'On the right hang rice and tea. Say rice is above.', 'tea comes after rice: go right once more, and there it is.'],
+          answer: 'At most three, and the 90 stands right beside the name.',
+        },
+        {
+          title: 'Where does a new key go?',
+          ask: 'The keys 20, 40 and 60 are in the tree, with 40 on top. You put in 50. Which looks decide its place?',
+          work: ['50 against 40: larger, so to the right.', '50 against 60: smaller, so to the left.', 'Nothing hangs there. That is its place.'],
+          answer: 'Left below 60. Two looks, and no other key was touched.',
+        },
+        {
+          title: 'A key that is missing',
+          ask: 'The animation looks for 50 among the same seven keys. How does it know that 50 is not there?',
+          algo: 'pl-cpp-map-find',
+          input: { x: '50' },
+          answer: 'It reaches a place where nothing hangs. If 50 were in the tree, it would have to be right there.',
+        },
       ],
     },
     {
@@ -147,6 +183,18 @@ const brackets: Page = {
         ['Default value', 'What an entry gets when nobody gives it one: 0 for numbers, empty for strings and vectors.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-map-story-votes', caption: 'A new name first gets its line with 0. Only then comes the stroke.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do when I hear a name?', 'Look for its line. Then add a stroke.'],
+        ['What if there is no line?', 'Then I write the name down first. An empty line means 0 strokes, so I can go on as with any other name.'],
+        ['Do the two cases end in the same way?', 'Yes, with a stroke. Only the start differs: one name needs a line, the other has one.'],
+        ['Can the sheet do that first part for me?', 'If it gives me the line for a name, and makes one when there is none, I never have to ask.'],
+        ['What is the danger in that?', 'If I only want to know whether a name is there, asking already writes it down.'],
+        ['What is this kind of access called?', '`count[name]`, the **brackets of a map**. They hand you the value, and make it with 0 if the key is missing.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-map-count', caption: 'Missing key: made with 0 first. That is why no `if` is needed.' },
     { t: 'syntax', id: 'count', title: 'Counting, line by line' },
     {
@@ -183,6 +231,30 @@ const brackets: Page = {
         { do: 'egg has 3. The group is there already, so egg joins fig.', now: { w: 'egg' } },
         { do: 'milk joins pear.', now: { w: 'milk' } },
         { do: 'How many are in group 3? fig and egg.', out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Money by person',
+          ask: 'Payments come in: Asha 50, Ravi 20, Asha 30. What does `paid[name] += amount` leave in the map?',
+          work: ['Asha is new: her entry is made with 0, then 50 is added.', 'Ravi is new: 0, then 20.', 'Asha is there with 50: 30 is added.'],
+          answer: 'Asha 80 and Ravi 20. The same idea as counting, with another amount than 1.',
+        },
+        {
+          title: 'Asking three times',
+          ask: 'A map holds only `tea`. The program reads `m["tea"]`, `m["rice"]` and `m["rice"]` again. How many entries are there?',
+          work: ['tea is there. Nothing is made.', 'rice is missing: an entry with 0 is made.', 'rice is there now. Nothing is made.'],
+          answer: 'Two. The first question about rice made an entry, the second one found it.',
+        },
+        {
+          title: 'Everyone is new',
+          ask: 'The animation gets `a b c`. How often is an entry made, and what are the counts?',
+          algo: 'pl-cpp-map-count',
+          input: { s: 'a b c' },
+          answer: 'Three times, and every count is 1. Each key took the way through 0.',
+        },
       ],
     },
     {
@@ -256,6 +328,18 @@ const sets: Page = {
         ['Lower bound', 'The first item that is not smaller than the one you ask for.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-map-story-guests', caption: 'Someone rings twice. The list stays right without anyone checking.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know about a guest?', 'Only whether the name is on the list. There is nothing else to keep beside it.'],
+        ['What if someone gives their name twice?', 'One line is enough. A second one would only make the count of guests wrong.'],
+        ['Who should watch for that?', 'The list itself, when a name goes in. If every person who writes had to remember, somebody would forget.'],
+        ['How does it find out quickly?', 'The names are in order, so it can halve its way to the place, as in a phone book. Either the name is there, or that is where it goes.'],
+        ['What else does the order give me?', 'The next one. The place where a missing name would stand is right before the name that follows it.'],
+        ['What is such a list called?', 'A **set**: only keys, each once, always in order.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-map-bound', caption: 'Set the clock to a bus time, then to 60.' },
     { t: 'syntax', id: 'set', title: 'Four questions to a set' },
     {
@@ -290,6 +374,30 @@ const sets: Page = {
         { do: '5 goes in. insert answers with a pair, and its second part says: yes, it is new. So 1 is printed.' },
         { do: '5 again. It is there already, so the answer is no, and nothing changes. That prints 0.' },
         { do: 'One item is in the set. The whole line now reads:', out: '1 0 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many different?',
+          ask: 'The visitors today had the numbers 7, 3, 7, 7 and 9. How many different people came?',
+          work: ['7 goes in. 3 goes in.', '7 is refused, and so is the next 7.', '9 goes in. The set holds 3, 7, 9.'],
+          answer: 'Three. Put all numbers into a set and ask for its size.',
+        },
+        {
+          title: 'A free room',
+          ask: 'Rooms 12, 15 and 21 are free. Someone wants room 14 or the next one after it.',
+          work: ['14 is not free.', '`lower_bound(14)` asks for the first free one that is not smaller than 14.', '12 is smaller. 15 is not.'],
+          answer: 'Room 15. After it is given away, `erase` takes it out of the set.',
+        },
+        {
+          title: 'Exactly on time',
+          ask: 'You stand at the stop at 30, and a bus leaves at 30. Which one does lower_bound give?',
+          algo: 'pl-cpp-map-bound',
+          input: { x: '30' },
+          answer: 'The bus at 30. "Not smaller than" includes equal, so you still catch it.',
+        },
       ],
     },
     {
@@ -374,6 +482,18 @@ const unordered: Page = {
         ['Bucket', 'One of the numbered compartments. The hash says in which one a key belongs.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-map-story-coats', caption: 'Two coats may share a hook. Then the desk looks at two coats, not at all of them.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Is there a way to the place without comparing?', 'Yes, if the key itself tells me where. A ticket with a number does that: I go straight to the hook.'],
+        ['What if my key is a name and not a number?', 'I work a number out of its letters, the same way every time.'],
+        ['There are only 10 hooks. What about ticket 57?', 'Divide by 10 and take the rest: hook 7. Any number, however large, gives one of the hooks.'],
+        ['What if two keys get the same hook?', 'Both hang there, and I compare those two. As long as few share a hook, that is quick.'],
+        ['What do I give up for it?', 'The order. Neighbours on the hooks have nothing to do with each other, so there is no smallest and no next one.'],
+        ['What is it called?', 'The number is a **hash**, the hooks are **buckets**, and the map built on them is an `unordered_map`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-map-hash', caption: 'Two keys in one bucket is normal. Long chains are not.' },
     { t: 'syntax', id: 'unordered', title: 'The same calls, another inside' },
     {
@@ -409,6 +529,30 @@ const unordered: Page = {
         { do: '3 needs a 7. Not seen. Remember the 3.', now: { x: '3', seen: '4 3' } },
         { do: '9 needs a 1. Not seen. Remember the 9.', now: { x: '9', seen: '4 3 9' } },
         { do: '7 needs a 3, and the 3 was seen. Print the pair and stop.', now: { x: '7' }, out: '3 + 7' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which hook?',
+          ask: 'There are 8 hooks. Where do the keys 3, 11, 16 and 27 go?',
+          work: ['3 divided by 8 leaves 3.', '11 leaves 3 as well. They share.', '16 leaves 0.', '27 = 3 × 8 + 3 leaves 3 again.'],
+          answer: '3, 11 and 27 share hook 3, and 16 is on hook 0. With 8 keys on more hooks, sharing gets rarer.',
+        },
+        {
+          title: 'Map or unordered_map?',
+          ask: 'A game shows the ten best scores, and looks up players by name thousands of times. What do you take for each?',
+          work: ['Looking up a name needs no order, only speed.', '"The best ten" is a question about order.', 'So these are two jobs, and they may have two containers.'],
+          answer: 'An `unordered_map` for the names, and something ordered for the best ten.',
+        },
+        {
+          title: 'Not there',
+          ask: 'The animation looks for 5 this time. Must it compare 5 with every key?',
+          algo: 'pl-cpp-map-hash',
+          input: { x: '5' },
+          answer: 'No. It looks into one bucket only. If 5 were in the table, it could be nowhere else.',
+        },
       ],
     },
     {
@@ -503,6 +647,18 @@ const keys: Page = {
         ['`operator<`', 'The function that runs when you write `a < b`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-map-story-tickets', caption: 'Row first. The seat is asked only when the rows are equal.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a map do with a new key?', 'It asks at each step: does the new one come before this one? To the left if yes, to the right if no.'],
+        ['Can it ask that about two tickets?', 'Only if somebody says what "before" means. For numbers everyone knows it. For tickets, I must say it.'],
+        ['What do I look at first?', 'The row. If the rows differ, that settles it, and the seat doesn’t matter.'],
+        ['And when the rows are equal?', 'Then the seat decides. Without that second step, two seats in one row would look like the same ticket.'],
+        ['How does the map see that two keys are the same?', 'It asks both ways. If neither comes before the other, there is no order between them, so they count as one key.'],
+        ['What do I have to write, then?', 'One function that answers "does a come before b?", the **`operator<`** of my type.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-map-same', caption: 'The order decides what counts as the same. Choose it with care.' },
     { t: 'syntax', id: 'less', title: 'An order for points' },
     {
@@ -538,6 +694,30 @@ const keys: Page = {
         { do: '9 is larger than 5, so it goes to the front.', now: { s: '9 5 1' } },
         { do: '5 again. Neither 5 comes before the other, so they count as the same. It is refused.', now: { s: '9 5 1' } },
         { do: 'Walk through it.', out: '9 5 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which date comes first?',
+          ask: '2026-3-14 or 2026-2-28? Go through the rule: year, month, day.',
+          work: ['The years are equal: 2026. Go on.', 'The months differ: 2 is less than 3. That settles it.'],
+          answer: '2026-2-28. The days 14 and 28 were never compared.',
+        },
+        {
+          title: 'A part left out',
+          ask: 'The order of tickets looks only at the row. Tickets 4/1, 4/7 and 5/1 go into a set. What is in it?',
+          work: ['4/1 goes in.', '4/7: neither row comes before the other, so it counts as the same. It is refused.', '5/1 goes in: row 5 is another row.'],
+          answer: 'Two tickets: 4/1 and 5/1. The second person in row 4 was lost without a message.',
+        },
+        {
+          title: 'Words of one length',
+          ask: 'All words have three letters: `fig yam pea`. What does the order by length keep?',
+          algo: 'pl-cpp-map-same',
+          input: { s: 'fig yam pea' },
+          answer: 'Only the first one. To this order, all three words are the same.',
+        },
       ],
     },
     {

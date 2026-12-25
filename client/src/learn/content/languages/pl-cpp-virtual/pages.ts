@@ -25,6 +25,18 @@ const dispatch: Page = {
         ['Override', 'To write a version of one’s own for a virtual function of the base.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-vir-story-conductor', caption: 'Add a player. What does the conductor have to learn?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I get different things to play at once?', 'I could ask each one what it is, and tell it what to do.'],
+        ['What is wrong with asking?', 'I have to know every instrument there is. A new one means more for me to learn, everywhere I ask.'],
+        ['Who knows best how a violin is played?', 'The violinist. So I should only say that it is time, and leave the "how" to them.'],
+        ['What do all of them need for that?', 'One sign that they all understand. In a program: one function name that all shapes have.'],
+        ['I call through an `Animal&`. How does C++ know whose version I mean?', 'Normally it goes by the type I wrote: Animal. I have to say that the object shall decide.'],
+        ['How do I say that?', 'With one word in the base class: **`virtual`**. Then the call asks the object, while the program runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-which', caption: 'main never asks "what kind are you?". It just calls.' },
     { t: 'syntax', id: 'virtual', title: 'Two words, on two sides' },
     {
@@ -58,6 +70,30 @@ const dispatch: Page = {
         { do: 'c is a Cat. a is another name for it, with the type Animal&.' },
         { do: '`a.plain()`: plain is not virtual, so the type of a counts. The version of Animal runs. It prints "animal".' },
         { do: '`a.sound()`: sound is virtual, so the object is asked. It is a Cat.', out: 'animal cat' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A new shape',
+          ask: 'A program draws a list of Shape pointers with `s->draw()`. You add a class Star. What changes in the loop?',
+          work: ['Star is derived from Shape and brings its own draw.', 'The loop only says "draw yourself".', 'With a chain of ifs, you would have to add a branch to each.'],
+          answer: 'Nothing.',
+        },
+        {
+          title: 'Copy or reference?',
+          ask: '`void hear(Animal a) { a.sound(); }` gets a Cat, and sound is virtual. What is heard?',
+          work: ['There is no &, so the Cat is cut down to an Animal.', 'The object in the function really is an Animal.', 'With `Animal& a`, it is the cat.'],
+          answer: 'The sound of an Animal.',
+        },
+        {
+          title: 'The same shape twice',
+          ask: 'Two of three are the same kind. How many different functions run through `kind`?',
+          algo: 'pl-cpp-vir-which',
+          input: { s: 'Star Circle Star' },
+          answer: 'Two: one of Star, called twice, and one of Circle.',
+        },
       ],
     },
     {
@@ -129,6 +165,18 @@ const table: Page = {
         ['Hidden pointer', 'A member you didn’t write. It leads from the object to that table.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-vir-story-card', caption: 'Go to another building, and press the same number.' },
+    {
+      t: 'reason',
+      steps: [
+        ['The compiler sees `s->area()`. What does it not know?', 'What kind of shape will be there. Perhaps the user chooses it in an hour.'],
+        ['What does it know?', 'That every shape has an area. So "function number 1" means the same for all of them.'],
+        ['Where can the difference be kept?', 'In a list for each class: under number 1, this class’s own function. Like the card in each building.'],
+        ['One list for every object?', 'No. All circles do the same, so one list for the class is enough.'],
+        ['How does an object find its list?', 'It carries the address of it, set when it was made. That costs 8 bytes in each object.'],
+        ['So what is a virtual call?', 'Go to the object, follow the address to its **vtable**, and call what stands under the number.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-table', caption: 'The table is called the vtable, the hidden pointer the vptr. The area of the circle uses 3 for pi.' },
     { t: 'syntax', id: 'by-hand', title: 'The same, written by hand' },
     {
@@ -163,6 +211,30 @@ const table: Page = {
         { do: 'Virtual has the same int, and the hidden pointer: 8 more bytes.' },
         { do: 'That makes 12. The pointer must stand at an address divisible by 8, also in the next object.' },
         { do: 'So 4 empty bytes are added at the end: 16.', out: '4 and 16' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A million circles',
+          ask: 'You have a million circles in memory. How many tables are there, and how many hidden pointers?',
+          work: ['The table belongs to the class Circle.', 'Each object needs its own pointer to it.', 'That is about 8 MB for the pointers.'],
+          answer: 'One table and a million pointers.',
+        },
+        {
+          title: 'Ten functions',
+          ask: 'A class gets ten virtual functions instead of one. How much larger is each object?',
+          work: ['The object has one pointer to the table.', 'Only the table grows, to ten lines.', 'And there is just one table for the class.'],
+          answer: 'Not at all.',
+        },
+        {
+          title: 'Other sizes',
+          ask: 'Both numbers have changed. Which part of the picture stays exactly the same?',
+          algo: 'pl-cpp-vir-table',
+          input: { a: '1', b: '10' },
+          answer: 'The tables and the arrows. Only r, side and the results differ.',
+        },
       ],
     },
     {
@@ -249,6 +321,18 @@ const abstract: Page = {
         ['Abstract class', 'A class with at least one open promise. You can’t make objects of it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-vir-story-socket', caption: 'Bring only mugs. When do you find out?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the area of "a shape"?', 'There is no answer. There are only areas of squares, of circles and so on.'],
+        ['Then why speak of it at all?', 'Because the caller counts on it: whatever comes, it has an area.'],
+        ['Could I return 0 in the base?', 'I could. But then a class that forgets its area says 0, and nobody notices.'],
+        ['When do I want to notice?', 'At once, like at the socket: no plug, no connection. Not in the evening.'],
+        ['So what belongs in the base?', 'The promise without a body: `virtual double area() const = 0;`. A class with that is **abstract**.'],
+        ['And how do I check that I keep it?', 'I write **`override`**. If my function matches no promise, the compiler tells me.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-abstract', caption: 'Let Square override only name. What happens?' },
     { t: 'syntax', id: 'pure', title: 'A promise, and keeping it' },
     {
@@ -284,6 +368,30 @@ const abstract: Page = {
         { do: 'The first s answers with its own area: 2 × 2.', now: { sum: '4' } },
         { do: 'The second one: 3 × 4.', now: { sum: '16' } },
         { do: 'The loop never asked what they are.', out: '16' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What may you make?',
+          ask: 'Shape has `area() = 0`. Square overrides it, Blob doesn’t. Which work: `Shape s;`, `Square q;`, `Blob b;`?',
+          work: ['Shape has an open promise.', 'Square keeps it, so nothing is open.', 'Blob inherits the open promise, so it is abstract too.'],
+          answer: 'Only `Square q;`.',
+        },
+        {
+          title: 'One word missing',
+          ask: 'The base has `virtual int size() const`. You write `int size()` in the derived class, with no const and no override. What happens?',
+          work: ['Without const, it is another function.', 'It fills no line of the table.', 'With `override`, the compiler would have refused it.'],
+          answer: 'It compiles, and the base version is called.',
+        },
+        {
+          title: 'Only the name',
+          ask: 'Square brings a name, but no area. Can you make one?',
+          algo: 'pl-cpp-vir-abstract',
+          input: { s: 'name' },
+          answer: 'No. One line of its table is still empty.',
+        },
       ],
     },
     {
@@ -370,6 +478,18 @@ const destructor: Page = {
         ['Virtual destructor', 'A destructor that is found through the object, like any virtual function.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-vir-story-hall', caption: 'Give the band more drums. Who carries them?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who clears up after the concert?', 'Each for their own things: the staff know the chairs, the band knows the drums.'],
+        ['What if only the staff are called?', 'Their part is done well. The drums stay, and there is no complaint, for nobody was asked.'],
+        ['When does this happen in a program?', 'When I delete a Dog through an `Animal*`. The pointer says Animal, so only that destructor runs.'],
+        ['I have seen that problem before. Where?', 'With every function called through the base. The answer was: let the object decide.'],
+        ['Is a destructor any different?', 'No. It is a function too, and it goes by the same rule.'],
+        ['So what do I write?', '**`virtual ~Animal() = default;`** in the base. Then the Dog part goes first, and the Animal part after it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-vir-destroy', caption: 'The line is `virtual ~Shape() = default;`.' },
     { t: 'syntax', id: 'virtual-dtor', title: 'The line' },
     {
@@ -403,6 +523,30 @@ const destructor: Page = {
         { do: 'main ends, so p gives its object back.' },
         { do: 'The destructor of Base is virtual, so the object is asked. It is a Derived, and that part goes first.' },
         { do: 'Then comes the base part, as always.', out: 'derived base' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is it needed here?',
+          ask: 'A class Point has no virtual functions, and nobody derives from it. Does it need a virtual destructor?',
+          work: ['Nobody deletes a Point through a pointer to something else.', 'The hidden pointer would only make every point larger.', 'As soon as there is one virtual function, write it.'],
+          answer: 'No.',
+        },
+        {
+          title: 'Through its own type',
+          ask: '`Dog* d = new Dog; delete d;` The destructor of Animal is not virtual. Is something lost?',
+          work: ['The pointer has the type Dog*.', 'So the destructor of Dog runs, and then that of Animal.', 'With `Animal* d`, it would be undefined behaviour.'],
+          answer: 'No, not here.',
+        },
+        {
+          title: 'One pixel',
+          ask: 'The picture has a single pixel. Does it matter now?',
+          algo: 'pl-cpp-vir-destroy',
+          input: { a: '9' },
+          answer: 'Yes. The leak is smaller, but the mistake is the same.',
+        },
       ],
     },
     {

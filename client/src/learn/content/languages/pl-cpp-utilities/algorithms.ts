@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The small tools: two values handed back as one, tuples compared part by
@@ -215,4 +216,4 @@ export const lazy: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ends, parts, maybe, lazy]
+export const algorithms: Algorithm[] = [...stories, ends, parts, maybe, lazy]

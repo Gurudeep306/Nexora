@@ -1,6 +1,7 @@
 import { trace, type TTree } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Maps and sets: a search down the tree, counting with [], the first item not
@@ -260,4 +261,4 @@ export const same: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [search, count, bound, buckets, same]
+export const algorithms: Algorithm[] = [...stories, search, count, bound, buckets, same]

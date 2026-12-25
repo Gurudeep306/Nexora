@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Scalar } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Operators: a plus sign turns into a call, a chain of << hands the stream
@@ -190,4 +191,4 @@ export const grid: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [plus, chain, three, grid]
+export const algorithms: Algorithm[] = [...stories, plus, chain, three, grid]

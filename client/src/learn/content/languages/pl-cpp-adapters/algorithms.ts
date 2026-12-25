@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The adapters: brackets on a stack, jobs taking turns in a queue, a heap that
@@ -250,4 +251,4 @@ export const keep: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [brackets, turns, heap, keep]
+export const algorithms: Algorithm[] = [...stories, brackets, turns, heap, keep]

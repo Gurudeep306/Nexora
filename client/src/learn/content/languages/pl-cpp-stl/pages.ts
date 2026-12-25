@@ -8,6 +8,33 @@ const parts: Page = {
   summary: 'Containers, algorithms, iterators.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this track is for',
+      points: [
+        ['rocket', 'Why it was made', 'Bjarne Stroustrup began it in 1979 as “C with Classes”: programs as fast as in C, with classes as in the language Simula.'],
+        ['chip', 'What it is good at', 'Work close to the machine that must be quick and still has many parts: games, browsers, databases, other languages.'],
+        ['library', 'A library you can trust', 'Containers and algorithms are ready. You learn what each one costs, and choose.'],
+        ['bin', 'Clearing up by itself', 'No garbage collector runs. Each object is destroyed at a moment you can point at, and gives back what it holds.'],
+        ['shield', 'What it asks of you', 'Few checks happen while a program runs. A wrong position may give a wrong answer and no message, so good habits matter.'],
+      ],
+      stops: [
+        ['The STL in one picture', 'You can use one search on any container.'],
+        ['vector, deque, list and array', 'You can say what each one costs, and pick.'],
+        ['map, set and the unordered ones', 'You can find things by name, and count them.'],
+        ['stack, queue and priority_queue', 'You can serve the newest, the oldest or the most urgent first.'],
+        ['Algorithms', 'You can sort, search and clean up without writing the loop.'],
+        ['pair, tuple, optional and ranges', 'You can return two answers, or none, and say so.'],
+        ['Classes and objects', 'You can build a type that keeps its own rules.'],
+        ['Construct, copy, move, destroy', 'You know when an object begins, is copied, and ends.'],
+        ['Operator overloading', 'Your own types can be added, compared and printed.'],
+        ['Inheritance', 'You can build one type on another, and know when not to.'],
+        ['Virtual calls and the vtable', 'One call can do the right thing for many types.'],
+        ['RAII and smart pointers', 'Memory and files are given back, whatever happens.'],
+        ['Templates', 'You can write a function once, for every type.'],
+        ['Threads', 'You can do two things at once without breaking either.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why the library has three parts',
       scene: 'Your keys are in the drawer, on the shelf or in the bag. You search each one the same way: this place, the next place, until nothing is left.',
@@ -24,6 +51,18 @@ const parts: Page = {
         ['Container', 'An object that holds other items, such as `std::vector`.'],
         ['Algorithm', 'Here: a ready function of the library that works on many items, such as `std::find`.'],
         ['`end()`', 'The place just after the last item. Nothing is stored there.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-cpp-stl-story-keys', caption: 'A drawer and a shelf, and the search is the same. Try 0: the keys are nowhere.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do in the drawer?', 'Look at one place, then the next, until I see the keys or the places run out.'],
+        ['And on the shelf?', 'The same. The shelf looks different, but my search does not change at all.'],
+        ['So what does the search really need to know?', 'Where to begin, how to get to the next place, and where the places stop. Not whether it is a drawer.'],
+        ['How do I say "not there"?', 'I have walked past the last place. So the stop itself can be the answer: I ended there, and found nothing.'],
+        ['Who should know how to step, then?', 'The drawer or the shelf, because only it knows how its places hang together. It hands me a place, and the place can step on.'],
+        ['What are the three parts called?', 'What holds the things is a **container**, a place in it is an **iterator**, and the search is an **algorithm**.'],
       ],
     },
     { t: 'viz', algo: 'pl-cpp-stl-find', caption: 'The vector holds the items. find does the looking. begin and end are all it is told.' },
@@ -60,6 +99,30 @@ const parts: Page = {
         { do: 'The vector: find looks at 7, then 3, then 9. It stops there, so the answer is not the end.', out: 'vector' },
         { do: 'The list keeps each item in a box of its own. The three looks are the same.', out: 'list' },
         { do: 'The set keeps its items sorted: 3, 7, 9. The 9 is again the third look.', out: 'set' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Counting red cars',
+          ask: 'A car park has two floors, with 3 and 4 cars. How would one search count the red ones on both?',
+          work: ['The job is the same on each floor: go from car to car, and add one for a red one.', 'Give it the first floor: from its first place to its end. Say it finds 1.', 'Give the same job the second floor. Say it finds 2.', 'Add the two answers: 1 + 2 is 3.'],
+          answer: 'One algorithm, `std::count`, called twice. Only the places change.',
+        },
+        {
+          title: 'Looking in one part only',
+          ask: 'A shelf holds 4, 8, 6, 8. You look for an 8, but only behind the first one. What do you change?',
+          work: ['The first search stops at place 1, on the first 8.', 'Begin again at the place just behind it, place 2.', '6 is no match, and the item after it is an 8. Stop at place 3.'],
+          answer: 'The place where it begins, not the search. The answer is the last place.',
+        },
+        {
+          title: 'Nothing to find',
+          ask: 'The animation looked for a 9 and found it. What does find hand back when you look for a 5?',
+          algo: 'pl-cpp-stl-find',
+          input: { a: '7 3 9', x: '5' },
+          answer: '`end()`, the place after the last item. It was reached because no item matched.',
+        },
       ],
     },
     {
@@ -141,6 +204,18 @@ const iterators: Page = {
         ['Half-open', 'The start belongs to the range, the end does not.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-stl-story-seats', caption: 'The seller never says "seat number 2". One place to stand is enough.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the seller have to know at any moment?', 'Only which seat they stand at. Not its number, and not how many seats the row has.'],
+        ['How do they get the money?', 'They look at the person in this seat. Standing at a place and looking at who is there are two different things.'],
+        ['And how do they get to the next one?', 'One step along the row. Only the row knows what comes next: a chair beside it, or one behind an aisle.'],
+        ['When do they stop?', 'When they have stepped past the last seat. So before looking at a seat, ask: am I past the end?'],
+        ['What if the row is empty?', 'Then the start is past the end already. The question comes first, so nobody is looked at, and the sum is 0.'],
+        ['What is a "place to stand" in C++?', 'An **iterator**. `*it` looks, `++it` steps, and `it != c.end()` is the question before each look.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-walk', caption: 'Three moves are enough for every container: compare, read, step.' },
     { t: 'syntax', id: 'loop', title: 'The loop behind range-for' },
     {
@@ -176,6 +251,30 @@ const iterators: Page = {
         { do: '`v.begin() + 4` is the place of the 2. Sorting stops before it.' },
         { do: 'So 5, 3 and 1 are put in order. The 9 and the 2 stay.', now: { v: '9 1 3 5 2' } },
         { do: 'Print all five.', out: '9 1 3 5 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Every second house',
+          ask: 'A postman serves houses 1, 3, 5 of a street with 6 houses. Which moves does one round need?',
+          work: ['Stand at house 1. Serve it.', 'Step on once, to house 2. Is that the end of the street? No.', 'Step on again, to house 3, and serve it. Then do the same for house 5.', 'From 5, one step leads to 6, and the next is past the end. Stop.'],
+          answer: 'Two steps in each round, and a question before each of them.',
+        },
+        {
+          title: 'The last page',
+          ask: 'A book has pages 1 to 9, and a bookmark lies just behind page 9. How do you read the last page?',
+          work: ['The bookmark marks the end. There is no page at that place.', 'Go one step back from it. Now you stand at page 9.', 'Look at the page. In an empty book you could not have stepped back.'],
+          answer: 'Step back first, then look: `*std::prev(v.end())`.',
+        },
+        {
+          title: 'Only one item',
+          ask: 'The container holds just an 8. How often is the question asked, and how often is an item read?',
+          algo: 'pl-cpp-stl-walk',
+          input: { a: '8' },
+          answer: 'Asked twice, read once. The last question always gets a no.',
+        },
       ],
     },
     {
@@ -269,6 +368,18 @@ const algorithms: Page = {
         ['Capture', 'What a lambda takes with it from outside, listed in its square brackets.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-stl-story-slip', caption: 'One helper, one pile, two slips of paper. Only the question changes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the job?', 'Go through the pile, look at each paper, and count the ones that pass.'],
+        ['Tomorrow I ask how many are below 30. What changes?', 'Only the test. Going through the pile and counting stay exactly the same.'],
+        ['Then which part should be written once?', 'The walk and the count. I give them to a helper, so I can’t get them wrong again.'],
+        ['What must I still give the helper?', 'The question, for one paper: it gets the marks and answers yes or no. The helper asks it once for every paper.'],
+        ['Where does the 40 come from?', 'From me, not from the paper. The question has to carry it along, like a number written on the slip.'],
+        ['How do I hand over a question?', 'As a small function without a name, a **lambda**. The helper is the **algorithm**, and the number on the slip is the **capture**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-count', caption: 'The lambda sees one mark at a time. It knows nothing about the loop.' },
     { t: 'syntax', id: 'count-if', title: 'An algorithm and a lambda' },
     {
@@ -308,6 +419,30 @@ const algorithms: Page = {
         { do: 'Is 35 above 50? No.', now: { x: '35' } },
         { do: 'Is 70 above 50? Yes, that is two.', now: { x: '70' } },
         { do: 'count_if hands back its count.', out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Has everyone paid?',
+          ask: 'Five friends owe 0, 0, 20, 0 and 5 rupees. Which question do you hand over, and what comes back?',
+          work: ['The question for one friend: is what you owe 0?', 'The answer you want is a yes or a no about all of them.', 'First friend: yes. Second: yes. Third owes 20: no.', 'One no settles it, so the last two are never asked.'],
+          answer: 'No. `std::all_of` with the question "is it 0?" stops at the third friend.',
+        },
+        {
+          title: 'The first late train',
+          ask: 'Trains are 0, 2, 7, 1 and 9 minutes late. Which is the first that is more than 5 late?',
+          work: ['The question for one train: is it more than 5?', '0 no, 2 no, 7 yes.', 'The walk stops here. The 9 is later in the list and is not looked at.'],
+          answer: 'The third train, 7 minutes late. `std::find_if` gives its place.',
+        },
+        {
+          title: 'Exactly on the mark',
+          ask: 'The pass mark is 40, and two papers have 39 and 40. How many pass?',
+          algo: 'pl-cpp-stl-count',
+          input: { a: '39 40', p: '40' },
+          answer: 'One. 40 is "at least 40", 39 is not. The sign in the question decides.',
+        },
       ],
     },
     {
@@ -389,6 +524,18 @@ const valid: Page = {
         ['Undefined behaviour', 'C++ promises nothing: it may seem to work, print rubbish or crash.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-stl-story-house', caption: 'Try a house with 4 rooms: there is space, nobody moves, and the note stays good.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What did I write down?', 'Not the friend, but the place where the friend lived that day.'],
+        ['When is that note wrong?', 'When the family moves. The friend is fine, only my note is old.'],
+        ['What makes them move?', 'One more person, and no free room. If a room is free, everybody stays where they are.'],
+        ['Can I see on the note that it is old?', 'No. It reads the same as before. So I can’t check it, I can only know what has happened since.'],
+        ['What is the safe habit, then?', 'After anything that may have moved them, ask for the address again. It costs one question.'],
+        ['How is this said in C++?', 'The note is an iterator, and an old one has become **invalid**. A growing vector does that. A list never moves its items.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-stl-stale', caption: 'Nothing warns you. The old iterator looks as good as before.' },
     { t: 'syntax', id: 'erase', title: 'erase hands you a fresh place' },
     {
@@ -424,6 +571,29 @@ const valid: Page = {
         { do: 'Round 0 puts one new box in front and one behind. The three old boxes stay where they are.', now: { i: '0' } },
         { do: 'After the last round there are 2003 boxes, and still none has moved.', now: { i: '999' } },
         { do: 'Read the box at `it`.', out: '20' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A bookmark by page number',
+          ask: 'You note "page 50". Then someone glues 2 new pages in at the front. What do you find on page 50?',
+          work: ['Your text was the 50th page.', 'Two pages now stand before it, so it is the 52nd.', 'Page 50 holds something: the old page 48. No error, just the wrong text.'],
+          answer: 'What was on page 48. The number is good, but the text has moved.',
+        },
+        {
+          title: 'Taking the empty bottles',
+          ask: 'A crate holds full, empty, empty, full. You take an empty one out, and the rest close up. Why look there again?',
+          work: ['Place 0 is full: step on.', 'Place 1 is empty: take it out. The others close up.', 'Now place 1 holds the second empty one. Look there again, and take it too.', 'Place 1 holds the full one: step on. The end.'],
+          answer: 'Because the next bottle has moved into that place. After a removal you don’t step.',
+        },
+        {
+          title: 'Room for ten',
+          ask: 'A vector has 3 items and room for 10. You keep an iterator to the first, then push one item. Is it still good?',
+          work: ['The new item needs a free place, and there are 7.', 'So no new block is made, and nobody moves.', 'The iterator still points at the first item.'],
+          answer: 'Yes. Nothing had to move. Without `reserve`, you can’t count on that.',
+        },
       ],
     },
     {

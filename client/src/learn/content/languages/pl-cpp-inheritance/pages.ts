@@ -25,6 +25,18 @@ const derive: Page = {
         ['Derived class', 'The new class. It contains a whole base object, and more.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-inh-story-licence', caption: 'Lesson 2 changes. See where the old one survives.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a lorry driver need to know?', 'Everything a car driver knows, and a few things more.'],
+        ['Why not write it all into a second course?', 'It is quickly done. But then there are two lessons on braking, and one of them will grow old.'],
+        ['What do I really want to write down?', 'Only the difference: "the car course, and also these".'],
+        ['Is that right for any two things?', 'Only if one really is a kind of the other. A lorry driver may do all that a car driver may.'],
+        ['How do I test that?', 'I say it aloud: "a Dog is an Animal". If the sentence is wrong, so is the idea.'],
+        ['How do I write "is an, and also"?', '`class Dog : public Animal`, and then only the new members. That is **inheritance**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-inside', caption: 'Animal is the base class, Dog the derived class.' },
     { t: 'syntax', id: 'derive', title: 'A colon, and public' },
     {
@@ -59,6 +71,30 @@ const derive: Page = {
         { do: 'birthday was written in Animal. It adds a year to the Animal part.', now: { d: 'Rex, 4 years, 0 tricks' } },
         { do: 'learn was written in Dog.', now: { d: 'Rex, 4 years, 1 trick' } },
         { do: 'Print old and new members together.', out: 'Rex 4 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What can it do?',
+          ask: 'Animal has `eat`. Dog is derived from it and adds `bark`. Which calls work: `d.eat()`, `d.bark()`, `a.bark()`?',
+          work: ['d is a Dog, so it has its own bark.', 'It is also an Animal, so it has eat.', 'a is only an Animal. Not every animal barks.'],
+          answer: 'The first two.',
+        },
+        {
+          title: 'Say it aloud',
+          ask: 'Which of these fit inheritance: Square and Shape, Page and Book, Student and Person?',
+          work: ['A square is a shape. Yes.', 'A page is a book? No: a book has pages.', 'A student is a person. Yes.'],
+          answer: 'The first and the last.',
+        },
+        {
+          title: 'No tricks yet',
+          ask: 'The dog is 9 years old and knows 0 tricks. How many ints lie in the object now?',
+          algo: 'pl-cpp-inh-inside',
+          input: { a: '9', k: '0' },
+          answer: 'Two, as before. A 0 needs its place too.',
+        },
       ],
     },
     {
@@ -143,6 +179,18 @@ const order: Page = {
         ['Constructor chain', 'The constructors of all levels, which run one after the other from the base up.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-inh-story-house', caption: 'Add floors. The rule doesn’t change.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does nobody start with the roof?', 'It has to rest on something. Until the walls stand, there is nothing.'],
+        ['What does a Dog rest on?', 'On its Animal part. The code of Dog may use the name, so the name must be there already.'],
+        ['So who comes first when a Dog is made?', 'The Animal part, complete. Then the Dog’s own members and its constructor.'],
+        ['And when it goes?', 'The Dog part may still use the name while it says goodbye. So the Animal part has to stay longest.'],
+        ['Do I have to call these in the right order?', 'No. The compiler does that, always, for any number of levels.'],
+        ['What is left for me to say?', 'What the base needs to begin: `Dog(string n) : Animal(n)`. That stands in the **initialiser list**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-order', caption: 'A house: foundation first, roof last. And the roof comes off first.' },
     { t: 'syntax', id: 'base-ctor', title: 'Hand the values down' },
     {
@@ -178,6 +226,30 @@ const order: Page = {
         { do: 'Animal has no base. It is built, and prints first.' },
         { do: 'Then the Dog part is built and prints.' },
         { do: 'Last comes the Puppy itself.', out: 'Animal Dog Puppy' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three levels, backwards',
+          ask: 'Puppy is a Dog, and Dog is an Animal. The object ends. Which destructor runs first?',
+          work: ['They were built Animal, Dog, Puppy.', 'They are taken down the other way round.'],
+          answer: 'That of Puppy, then Dog, then Animal.',
+        },
+        {
+          title: 'The base wants a name',
+          ask: 'Animal has only one constructor: `Animal(std::string n)`. You write `Dog() {}`. What does the compiler say?',
+          work: ['Before the body of Dog, the Animal part must be built.', 'You named no constructor, so it looks for one without arguments.', 'There is none. Write `Dog() : Animal("Rex") {}`.'],
+          answer: 'An error: it can’t make the Animal part.',
+        },
+        {
+          title: 'Another name',
+          ask: 'The dog is called Bo. Which line is printed first?',
+          algo: 'pl-cpp-inh-order',
+          input: { s: 'Bo' },
+          answer: '"Bo is an animal". That part is built before anything of Dog runs.',
+        },
       ],
     },
     {
@@ -247,6 +319,18 @@ const slicing: Page = {
         ['Slicing', 'Copying only the base part of a derived object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-inh-story-photo', caption: 'Make the frame larger. When is nobody missing?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is something cut off?', 'The frame was made for a small picture. It can’t grow because a larger one arrives.'],
+        ['What is the frame in a program?', 'A variable of type Animal. It has exactly as many bytes as an Animal needs.'],
+        ['What happens when I assign a Dog to it?', 'The Animal part is copied. The rest has no place, so it is left behind, without a message.'],
+        ['Is that ever what I want?', 'Hardly ever. I meant the dog, not a copy of the part of it that is any animal.'],
+        ['How do I mean the dog itself?', 'I say where it is, instead of copying it. An address has the same size for every animal.'],
+        ['What do I write?', '`Animal& a = d;` or a pointer. The loss in the copy has a name: **slicing**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-slice', caption: 'The compiler says nothing, because an Animal can be made from an Animal.' },
     { t: 'syntax', id: 'slice', title: 'One sign makes the difference' },
     {
@@ -280,6 +364,30 @@ const slicing: Page = {
         { do: 'A Dog holds that one and its tricks: 4 + 4 = 8 bytes.', now: { d: 'age 3, tricks 5' } },
         { do: '`Animal a = d;` makes a new Animal. Only the age is copied.', now: { a: 'age 3' } },
         { do: 'Print both sizes.', out: '8 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Through a function',
+          ask: '`void feed(Animal a)` is called with a Dog. Is the dog fed?',
+          work: ['The parameter has no &, so a copy is made.', 'The copy is an Animal: the tricks are gone.', 'Write `Animal& a`, and it is the dog itself.'],
+          answer: 'No. A cut copy is fed, and then thrown away.',
+        },
+        {
+          title: 'A list of animals',
+          ask: '`std::vector<Animal> v; v.push_back(dog);` What is in the vector?',
+          work: ['Each place in the vector has the size of one Animal.', 'The dog is cut to that size.', 'For a mixed list, store pointers: that is the next chapter.'],
+          answer: 'An Animal. The dog in it is lost.',
+        },
+        {
+          title: 'Nothing to lose?',
+          ask: 'This dog knows 0 tricks. Is it sliced all the same?',
+          algo: 'pl-cpp-inh-slice',
+          input: { k: '0' },
+          answer: 'Yes. The number 0 is lost as a member, even if you don’t miss it.',
+        },
       ],
     },
     {
@@ -361,6 +469,18 @@ const has: Page = {
         ['Interface', 'All that a class offers to the outside.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-inh-story-car', caption: 'Watch the tank: once it is wasted, once it is used.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Inheritance saved me writing. Should a Car inherit from Engine too?', 'I say it aloud: "a car is an engine". That sounds wrong, and it is.'],
+        ['What would go wrong?', 'All that an engine can do, everyone could do with my car, even while it stands there.'],
+        ['What do I have in reality?', 'A car with an engine **in** it. The driver knows the key, not the lever.'],
+        ['How do I put it inside?', 'As a private member: `Engine engine;`. Then only the functions of Car reach it.'],
+        ['Then nobody can use the engine?', 'They can, through the car. `start` checks what it must, and then calls `engine.start()`.'],
+        ['What is this called?', '**Composition**: a "has a". If you are unsure which to take, take this one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-inh-has', caption: 'Say it aloud: "a car is an engine" sounds wrong, and it is wrong.' },
     { t: 'syntax', id: 'has', title: 'A member instead of a base' },
     {
@@ -395,6 +515,30 @@ const has: Page = {
         { do: 'put(1) and put(2) work as planned.', now: { p: '1 2' } },
         { do: 'clear was never written in Pile. But a vector has it, so Pile has it too.', now: { p: 'empty' } },
         { do: 'Everything is gone.', out: '0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is or has?',
+          ask: 'Decide for each: Phone and Battery, Circle and Shape, Playlist and Song.',
+          work: ['A phone is a battery? No, it has one.', 'A circle is a shape. Yes.', 'A playlist has songs.'],
+          answer: 'Has, is, has.',
+        },
+        {
+          title: 'Changing the inside',
+          ask: 'The Car gets an electric motor in place of the engine. Who must be changed: Car, or all who drive cars?',
+          work: ['The engine was private, so nobody outside used it.', '`start` and `drive` keep their names.', 'Inheritance would have shown the engine to everyone.'],
+          answer: 'Only Car.',
+        },
+        {
+          title: 'An empty tank',
+          ask: 'Now there are 0 litres. What does start give back, and who decides that?',
+          algo: 'pl-cpp-inh-has',
+          input: { n: '0' },
+          answer: 'false. The engine decides, by its own rule, and the car hands the answer on.',
+        },
       ],
     },
     {

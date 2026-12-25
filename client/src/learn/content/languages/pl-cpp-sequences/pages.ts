@@ -26,6 +26,18 @@ const vector: Page = {
         ['Size and capacity', 'How many items there are, and how many would fit without moving.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-seq-story-book', caption: 'Follow the copying: it gets rarer as the book gets thicker.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens when the book is full?', 'A new order needs a page, and there is none. A page can’t be glued into a finished book, so I need another book.'],
+        ['What does that cost me?', 'Every order written so far has to be copied over. The more there are, the longer it takes.'],
+        ['What if I buy a book with just one more page?', 'Then the next order fills it again, and I copy everything again. I would copy on every single order.'],
+        ['What if the new book is twice as thick?', 'Then as many orders as I just copied fit in before it is full again. The copying gets rarer and rarer.'],
+        ['What two numbers must I keep apart?', 'How many orders are written, and how many pages there are. Mixing them up means reading empty pages.'],
+        ['What is such a book called?', 'A **vector**: one block, a `size` and a `capacity`, and a block twice as large when it is full.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-seq-grow', caption: 'Most pushes cost one step. Now and then one of them moves everybody.' },
     { t: 'syntax', id: 'vector', title: 'The calls you use every day' },
     {
@@ -64,6 +76,30 @@ const vector: Page = {
         { do: 'So it goes on: 8, 16, 32, 64, 128, 256, 512.', now: { i: '256', room: '512', changes: '10' } },
         { do: 'Full once more. 1024 places are enough for all the rest.', now: { i: '512', room: '1024', changes: '11' } },
         { do: '1000 items, and only 11 new blocks.', out: '11' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One seat more each time',
+          ask: 'A bus company replaces a full bus by one with a single seat more. 4 people come. How many times must someone change seats?',
+          work: ['Person 1 sits down in a bus with 1 seat. Nobody changes.', 'Person 2: a bus with 2 seats. One person changes over.', 'Person 3: two change over. Person 4: three change over.', '0 + 1 + 2 + 3 = 6.'],
+          answer: '6 times: 0 + 1 + 2 + 3. For 1000 people it would be 499,500. Doubling needs 1023.',
+        },
+        {
+          title: 'Known beforehand',
+          ask: '30 students will hand in a form. What do you do before the first one comes?',
+          work: ['Without it, the room goes 1, 2, 4, 8, 16, 32: six blocks.', 'The number is known, so ask for all the room at once.', 'The size is still 0. Room is not the same as forms.'],
+          answer: '`v.reserve(30)`. One block, and nothing moves.',
+        },
+        {
+          title: 'Exactly full',
+          ask: 'The animation stopped with free places. What does it look like after 8 pushes?',
+          algo: 'pl-cpp-seq-grow',
+          input: { n: '8' },
+          answer: 'Size 8 and capacity 8: not one free place. The ninth push would move all eight.',
+        },
       ],
     },
     {
@@ -150,6 +186,18 @@ const middle: Page = {
         ['Shift', 'Move every item behind a place by one, to make a gap or to close one.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-seq-story-bench', caption: 'Try seat 0, then the last seat. The counter shows what the place costs.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where does the new person want to sit?', 'In the second seat. Someone is sitting there already.'],
+        ['Who has to move?', 'That person and everybody behind. Those in front don’t notice anything.'],
+        ['In which order do they move?', 'From the back. If the second one moved first, they would sit on the third one’s lap.'],
+        ['So what decides how long it takes?', 'Not how many sit there, but how many sit **behind** the place. At the end it is nobody.'],
+        ['What if someone leaves instead?', 'The same, the other way round: everybody behind moves up by one, and the front one goes first.'],
+        ['What are the two moves called?', '**`insert`** and **`erase`**. They get the order right for you, but the shifting still has to be done.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-seq-shift', caption: 'Try position 0, then the end. Watch the counter.' },
     { t: 'syntax', id: 'insert', title: 'A place, then a value' },
     {
@@ -185,6 +233,30 @@ const middle: Page = {
         { do: '30 shifts back, then 20. Now there is a gap, and 99 goes in.', now: { v: '10 99 20 30' } },
         { do: 'Erase the first: 99, 20 and 30 shift forward by one.', now: { v: '99 20 30' } },
         { do: 'Print what is left.', out: '99 20 30' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Page 3 of 200',
+          ask: 'You put a new sheet in as page 3 of a bound report with 200 pages. How many page numbers change?',
+          work: ['Pages 1 and 2 stay as they are.', 'The old page 3 becomes 4, and so on up to page 200.', 'That is all pages from 3 to 200: 200 − 2 = 198.'],
+          answer: '198. Put it in at the end, and none change.',
+        },
+        {
+          title: 'Without keeping the order',
+          ask: 'Six raffle tickets lie in a row. You take out number 2, and the order doesn’t matter. What is the cheapest way?',
+          work: ['Closing the gap in order would shift the 4 tickets behind it.', 'But nobody needs the order here.', 'So take the last ticket, put it into the gap, and shorten the row by one.'],
+          answer: 'Put the last one into the gap: one move, not four.',
+        },
+        {
+          title: 'Insert at the end',
+          ask: 'The vector has 3 items, and the new one goes to position 3. How many items shift?',
+          algo: 'pl-cpp-seq-shift',
+          input: { a: '10 20 30', k: '3' },
+          answer: 'None. Nobody is behind that place, so it costs the same as a push_back.',
+        },
       ],
     },
     {
@@ -269,6 +341,18 @@ const deque: Page = {
         ['Map of blocks', 'A small list inside the deque that says where each block is. It has nothing to do with `std::map`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-seq-story-stop', caption: 'Nobody who is waiting ever takes a step back.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who is the problem at the bus stop?', 'The person let in at the front. In one unbroken line, everybody would have to step back.'],
+        ['Why is the back no problem?', 'Because the pavement is free there. Whoever comes last just stands behind.'],
+        ['So what do I need at the front?', 'Free space before the first person, just as there is behind the last one.'],
+        ['And when that space is used up?', 'Nobody has to move if a new group may start further ahead. The groups needn’t touch each other.'],
+        ['How do I still find number 5?', 'I need a sheet with the groups in order. Every full group has the same size, so a small sum says which group.'],
+        ['What is a line made of groups?', 'A **deque**: blocks of the same size, and a small list that says where they are.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-seq-deque', caption: 'New blocks are added on either side, so no item ever has to move for them.' },
     { t: 'syntax', id: 'deque', title: 'Two ends, four calls' },
     {
@@ -303,6 +387,30 @@ const deque: Page = {
         { do: '0 goes in before it.', now: { d: '0 1 2 3' } },
         { do: 'The front item is taken off, and that is the 0.', now: { d: '1 2 3' } },
         { do: 'Print the rest.', out: '1 2 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The last three calls',
+          ask: 'A phone shows only the last 3 numbers: A, B, C. Then D calls. What happens at the two ends?',
+          work: ['Newest first, the list is C, B, A.', 'D goes in at the front: D, C, B, A. That is one too many.', 'The one at the back, A, is taken off.'],
+          answer: 'D goes in at one end, A drops out at the other. B and C don’t move.',
+        },
+        {
+          title: 'A word that reads the same both ways',
+          ask: 'Is "level" the same from both sides? Use a deque of its letters.',
+          work: ['First l and last l: equal. Take both off.', 'First e and last e: equal. Take both off.', 'One letter is left, the v. There is nothing to compare it with.'],
+          answer: 'Yes. Each round takes one letter off each end, and nothing shifts.',
+        },
+        {
+          title: 'The very first item',
+          ask: 'The animation read d[4]. How does the deque find d[0]?',
+          algo: 'pl-cpp-seq-deque',
+          input: { i: '0' },
+          answer: 'In the first block, wherever that one begins. The first item need not stand at the start of its block.',
+        },
       ],
     },
     {
@@ -372,6 +480,18 @@ const listPage: Page = {
         ['Node', 'One box of a list: the item, and pointers to the box before and the box after.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-seq-story-hunt', caption: 'Only one old note is changed, wherever the new stop goes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why do places in a vector have to shift?', 'Because "comes next" means "stands right beside". For a new neighbour, somebody has to make room.'],
+        ['Does "next" have to mean "beside"?', 'No. In the treasure hunt the next note can be anywhere. The note before it says where.'],
+        ['What do I change for a new stop?', 'The note before it now names the new place, and the new note names the old one. The rest never hears of it.'],
+        ['What do I lose?', 'I can’t go straight to stop 7. Only stop 6 knows where it is, so I walk from the start.'],
+        ['When is that a good trade?', 'When I am at the place already, or when places must stay good while others come and go.'],
+        ['What is it called?', 'A **linked list**. Each item with its arrows is a **node**, and `std::list` has arrows in both directions.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-seq-list', caption: 'The insert touches the neighbours only. The walk before it is the slow part.' },
     { t: 'syntax', id: 'list', title: 'Insert before a place' },
     {
@@ -407,6 +527,30 @@ const listPage: Page = {
         { do: 'splice sets the arrows: 1 to 8, and 9 to 2. No item is copied.', now: { a: '1 8 9 2' } },
         { do: 'Walk through a and print it.', out: '1 8 9 2' },
         { do: 'The nodes belong to a now, so b is empty.', out: 'b has 0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Taking a carriage out',
+          ask: 'A train has carriages A, B, C, D. C is taken out. What has to be changed, and what not?',
+          work: ['C is coupled to B and to D. Undo both couplings.', 'Couple B to D.', 'A was not touched. In a list with a million items it would be the same.'],
+          answer: 'Two couplings, and no carriage moves up a number. In a list that is `erase`.',
+        },
+        {
+          title: 'Used most recently',
+          ask: 'A menu shows the files A, B, C, D. You open C. How does it get to the front?',
+          work: ['Take the node of C out: B now points to D.', 'Put it before A.', 'The node itself, with the name in it, stayed where it was in memory.'],
+          answer: 'With one `splice`: C, A, B, D. The arrows change, and no name is copied.',
+        },
+        {
+          title: 'An empty start',
+          ask: 'The list has a single item, 10. Insert 30. Whose arrows change?',
+          algo: 'pl-cpp-seq-list',
+          input: { a: '10', x: '30' },
+          answer: 'Only those around the new node. One neighbour or a thousand: the work is the same.',
+        },
       ],
     },
     {
@@ -477,6 +621,18 @@ const choose: Page = {
         ['Linear time', 'The steps grow with the items: ten times the items, ten times the steps.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-seq-story-pack', caption: 'Change how often you reach in. The best bag changes with it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I ask which bag is the best?', 'Not without the trip. The case is best for the flight and worst for the day in town.'],
+        ['So what do I have to look at first?', 'What I do most often: reach in all day, or pack once and leave it shut.'],
+        ['How do I compare two of them?', 'Count the steps of that one job, for each of them. Then the numbers decide, and not the habit.'],
+        ['What if two jobs matter?', 'Multiply: how often I do it, times what it costs. A dear job that hardly ever comes does no harm.'],
+        ['And if I don’t know yet?', 'Take the one that is good at most things, and leave the change for later. With containers it is often one line.'],
+        ['Which one is that in C++?', '**`std::vector`**. The other three each have one job at which they beat it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-seq-cost', caption: 'Small numbers win. Change the size and see which cells grow.' },
     { t: 'syntax', id: 'array', title: 'array: when the size never changes' },
     {
@@ -508,6 +664,30 @@ const choose: Page = {
       goal: 'The same four jobs, now with 50 items.',
       algo: 'pl-cpp-seq-cost',
       input: { n: '50' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A playlist',
+          ask: 'You often move songs up or down by hand, and there are 40 of them. List or vector?',
+          work: ['Moving a song in a list changes a few arrows, but you walk to it first.', 'In a vector, at most 39 songs shift.', '39 small moves take less than a millionth of a second.'],
+          answer: 'A vector. With 40 songs, nobody will ever notice the shifting.',
+        },
+        {
+          title: 'The seven days',
+          ask: 'A program keeps the hours worked on each weekday. Which container?',
+          work: ['How many are there? Always 7.', 'What do you do most? Read and add to one day by its number.', 'Nothing is ever put in or taken out.'],
+          answer: '`std::array<double, 7>`. The size is part of the type, and it needs no extra block.',
+        },
+        {
+          title: 'Ten items only',
+          ask: 'The table counted steps for 1000 items. How large are the differences with 10?',
+          algo: 'pl-cpp-seq-cost',
+          input: { n: '10' },
+          answer: 'A few steps. With small numbers the choice hardly matters, so take the vector.',
+        },
+      ],
     },
     {
       t: 'use',

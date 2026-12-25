@@ -27,6 +27,18 @@ const object: Page = {
         ['Member', 'A variable or a function that belongs to a class.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-cla-story-clickers', caption: 'The same press on either clicker. Only the one in that hand changes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does each person at the door need?', 'A number of their own. If they shared one, nobody could say how many came through which door.'],
+        ['What can they do with it?', 'Press once, and read it. Nothing else makes sense for a clicker.'],
+        ['Do two clickers need two different sets of rules?', 'No. Pressing works the same on both. Only the numbers are separate.'],
+        ['So what do I write once, and what do I make many times?', 'I write once what a clicker has and can do. Then I make as many clickers as there are doors.'],
+        ['How does a press know which number to change?', 'It belongs to the clicker in my hand. In code, that is the thing before the dot.'],
+        ['What are the two called?', 'The drawing is a **class**, each clicker made from it is an **object**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-this', caption: '`this` is the hidden extra argument of every member function.' },
     { t: 'syntax', id: 'class', title: 'The plan, and a thing made from it' },
     {
@@ -63,6 +75,30 @@ const object: Page = {
         { do: 'Once more.', now: { a: 'n is 2', b: 'n is 0' } },
         { do: 'b.click() runs the same function, but now on the n of b.', now: { a: 'n is 2', b: 'n is 1' } },
         { do: 'Print both numbers.', out: '2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two pots',
+          ask: 'A pot holds 0 litres when it is made and can be filled. `a.fill(3); b.fill(1); a.fill(2);` What is in each?',
+          work: ['a and b are made: 0 and 0.', '`a.fill(3)`: a holds 3. b is not touched.', '`b.fill(1)`: b holds 1.', '`a.fill(2)`: a holds 5.'],
+          answer: '5 litres in a, 1 litre in b.',
+        },
+        {
+          title: 'What is what?',
+          ask: 'A program has "Train", "the 7:15 to Pune", "number of seats" and "stop at the next station". Which are class, object, data, function?',
+          work: ['"Train" is the kind of thing, not one you can board.', 'The 7:15 is one of them.', 'Seats are something it has, stopping is something it does.'],
+          answer: 'Train is the class, the 7:15 an object, the seats data, stopping a function.',
+        },
+        {
+          title: 'Two other amounts',
+          ask: 'The animation adds 5 to one account and 5 to the other. Are they the same object now?',
+          algo: 'pl-cpp-cla-this',
+          input: { x: '5', y: '5' },
+          answer: 'No. They hold equal numbers, but each has its own. The next change shows it.',
+        },
       ],
     },
     {
@@ -148,6 +184,18 @@ const build: Page = {
         ['Member list', 'The part after the colon. It gives every member its first value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-cla-story-phone', caption: 'Phone A asks first. Phone B lets you skip it, and that comes back weeks later.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is in a phone nobody has set up?', 'No language and no time. If it let me go on, every message would carry a wrong date.'],
+        ['Can I trust everybody to set it up afterwards?', 'No. Someone will forget, and the wrong date turns up weeks later, far from the mistake.'],
+        ['When is the only moment nobody can skip?', 'The very first one, before the phone can do anything at all.'],
+        ['What do I ask then?', 'Only what I can’t know: the language, say. For the rest there is a usual value.'],
+        ['Who makes sure that it happens?', 'The phone itself does. It isn’t a step the owner has to remember.'],
+        ['What is that first step called?', 'The **constructor**: it has the name of the class and runs once, when the object is made.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-build', caption: 'After the constructor, every member has a sensible value. That is its whole job.' },
     { t: 'syntax', id: 'ctor', title: 'The name of the class, and a colon' },
     {
@@ -183,6 +231,30 @@ const build: Page = {
         { do: '`Box(5)` picks the constructor with one number. Its list sets width to 5.', now: { width: '5' } },
         { do: 'height is not in the list, so the value in the class counts.', now: { height: '1' }, out: '5 x 1' },
         { do: '`Box()` picks the empty one. No list at all, so both are 1.', now: { width: '1', height: '1' }, out: '1 x 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A ticket is made',
+          ask: '`Ticket(int seat)` sets the seat, and `price` has the value 100 in the class. What is in `Ticket t(12);`?',
+          work: ['The constructor is given 12.', 'Its list sets the seat to 12.', 'price is not in the list, so the 100 from the class counts.'],
+          answer: 'Seat 12, price 100.',
+        },
+        {
+          title: 'Which lines compile?',
+          ask: 'A class has only the constructor `Room(int beds)`. Which are fine: `Room a(2);`, `Room b;`, `Room c{3};`?',
+          work: ['a gets its number.', 'b gets none, and there is no constructor without one.', 'c gets a number too: braces are fine.'],
+          answer: 'The first and the third. For the second, the compiler asks: how many beds?',
+        },
+        {
+          title: 'Less than a minute',
+          ask: 'The animation is given 45 seconds. What do the two members hold?',
+          algo: 'pl-cpp-cla-build',
+          input: { n: '45' },
+          answer: '0 minutes and 45 seconds. The constructor works for every number, so nobody needs a special case.',
+        },
       ],
     },
     {
@@ -272,6 +344,18 @@ const guard: Page = {
         ['Invariant', 'A rule that is always true for an object, such as "never below 0".'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-cla-story-machine', caption: 'Try to take more than there is. The answer is no, and nothing has changed.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must never happen to an account here?', 'It must never go below 0. That is one sentence I can check.'],
+        ['Who could break that?', 'Everyone who can write the number. If the box is open, that is everybody.'],
+        ['Should everyone check before they write?', 'Then the check stands in a hundred places, and one of them will be wrong.'],
+        ['Where can one check catch all of them?', 'At a single door that everybody has to go through. So the box is locked, and there is one window.'],
+        ['What does the window offer?', 'What people really want: pay in, take out, read the balance. Not "set the number to anything".'],
+        ['What are lock and window called?', '**`private`** for the data, **`public`** for the functions. The sentence they protect is the **invariant**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-guard', caption: 'Make one amount larger than all there is.' },
     { t: 'syntax', id: 'access', title: 'What others may touch' },
     {
@@ -307,6 +391,30 @@ const guard: Page = {
         { do: 'take(30): 30 is not more than 50. So 20 is left, and the answer is yes, printed as 1.', now: { amount: '30', balance: '20' } },
         { do: 'take(30) again: 30 is more than 20. Nothing changes, and the answer is no: 0.', now: { amount: '30', balance: '20' } },
         { do: 'get reads what is left. The line is complete.', out: '1 0 20' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is there a rule?',
+          ask: 'Which of these needs a guard: a point on a map, a clock showing hours and minutes, a colour name?',
+          work: ['A point may have any x and y.', 'A clock with 75 minutes makes no sense: there is a rule.', 'A colour name can be any text.'],
+          answer: 'The clock. Its minutes must stay below 60.',
+        },
+        {
+          title: 'A seat sold once',
+          ask: '`sell()` may work only once. Which data is private, and what does `sell` do first?',
+          work: ['If `sold` were open, anybody could set it back to false.', 'First call: not sold yet. Set it to true and answer yes.', 'Second call: sold already. Change nothing, answer no.'],
+          answer: '`sold` is private. `sell` looks at it first, and refuses the second time.',
+        },
+        {
+          title: 'Exactly everything',
+          ask: 'The machine holds 100, and somebody takes 100. Is that allowed? And 1 more after that?',
+          algo: 'pl-cpp-cla-guard',
+          input: { a: '100 1' },
+          answer: 'The 100 yes, the 1 no. "Never below 0" allows 0 itself.',
+        },
       ],
     },
     {
@@ -391,6 +499,18 @@ const constant: Page = {
         ['Const function', 'A member function that promises not to change its object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-cla-story-roll', caption: 'One roll for everybody, one number for each. Try a single patient.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who knows which number is next?', 'The roll. No single patient does, for each has only their own ticket.'],
+        ['Whose is the roll, then?', 'Nobody’s. There is one for the whole practice, however many patients come.'],
+        ['And the number on my ticket?', 'Mine alone. It was the roll’s next number once, and then it stopped changing.'],
+        ['What if the roll were kept by the patients?', 'Each would start at 1, and everybody would hold the same number.'],
+        ['How do I say "this doesn’t change"?', 'It is printed, not written in pencil. Whoever tries to change it is stopped before the program runs.'],
+        ['What are the two words?', '**`static`**: one for the whole class. **`const`**: may be read, but not changed.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-cla-static', caption: 'An object holds what is its own. The class holds what all share.' },
     { t: 'syntax', id: 'const-static', title: 'Two small words' },
     {
@@ -426,6 +546,30 @@ const constant: Page = {
         { do: 'Printed inside the block, that is 3.' },
         { do: 'The block ends, so c is gone. Its destructor takes one away.', now: { count: '2' } },
         { do: 'Printed after the block, that is 2.', out: '3 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Static or not?',
+          ask: 'A class `Car` has a colour, a mileage and a number of cars built. Which one is static?',
+          work: ['Each car has its own colour.', 'Each car has its own mileage.', '"How many were built" is not about one car, it is about all.'],
+          answer: 'Only the number of cars built.',
+        },
+        {
+          title: 'May it be called?',
+          ask: '`void show(const Account& a)`. Inside: `a.balance()` is marked `const`, `a.pay_in(5)` is not. Which compiles?',
+          work: ['`a` is promised not to change.', 'balance promises to change nothing. That fits.', 'pay_in makes no such promise, so the compiler refuses.'],
+          answer: 'Only `a.balance()`. Without the mark, not even that would.',
+        },
+        {
+          title: 'A single ticket',
+          ask: 'Only one ticket is taken. What does the ticket hold, and what does the class hold?',
+          algo: 'pl-cpp-cla-static',
+          input: { n: '1' },
+          answer: 'The ticket has number 1, and the class has a count of 1. Equal today, but two different things.',
+        },
       ],
     },
     {
