@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react'
  * it teaches, and the one the student picked (remembered on this device).
  */
 
-export type PlLang = 'c' | 'cpp' | 'java' | 'python' | 'js' | 'go' | 'rust'
+export type PlLang = 'c' | 'cpp' | 'java' | 'python' | 'js' | 'go' | 'rust' | 'ts' | 'csharp' | 'kotlin' | 'swift'
 
 export interface PlLangInfo {
   id: PlLang
@@ -17,6 +17,7 @@ export interface PlLangInfo {
   blurb: string
 }
 
+/** The languages the course is taught in today: every picker, chip and check reads this list. */
 export const PL_LANGS: PlLangInfo[] = [
   { id: 'python', label: 'Python', judge: 'python', editor: 'python', blurb: 'Readable, everywhere: scripts, data, AI' },
   { id: 'c', label: 'C', judge: 'c', editor: 'c', blurb: 'Close to the machine: memory, pointers, systems' },
@@ -26,7 +27,18 @@ export const PL_LANGS: PlLangInfo[] = [
   { id: 'go', label: 'Go', judge: 'go', editor: 'go', blurb: 'Simple, fast servers and concurrency' },
   { id: 'rust', label: 'Rust', judge: 'rust', editor: 'rust', blurb: 'Safe systems code: ownership, no garbage collector' },
 ]
-export const plInfo = (id: PlLang) => PL_LANGS.find((l) => l.id === id) ?? PL_LANGS[0]
+/**
+ * Languages with a place kept for them (docs/languages/PLAN.md §2). Nothing
+ * shows one of these until it moves up into PL_LANGS; a topic can already
+ * carry its in/<language>.ts, and the checker runs it.
+ */
+export const PL_NEXT: PlLangInfo[] = [
+  { id: 'ts', label: 'TypeScript', judge: 'typescript', editor: 'typescript', blurb: 'JavaScript with types checked before it runs' },
+  { id: 'csharp', label: 'C#', judge: 'csharp', editor: 'csharp', blurb: 'Apps, games with Unity, and servers on .NET' },
+  { id: 'kotlin', label: 'Kotlin', judge: 'kotlin', editor: 'kotlin', blurb: 'Android apps and shorter code on the JVM' },
+  { id: 'swift', label: 'Swift', judge: 'swift', editor: 'swift', blurb: 'Apps for iPhone, iPad and Mac' },
+]
+export const plInfo = (id: PlLang) => PL_LANGS.find((l) => l.id === id) ?? PL_NEXT.find((l) => l.id === id) ?? PL_LANGS[0]
 export const isPlLang = (v: unknown): v is PlLang => PL_LANGS.some((l) => l.id === v)
 
 const KEY = 'nexora:pl:lang'

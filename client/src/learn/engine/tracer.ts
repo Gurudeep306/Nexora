@@ -2,6 +2,7 @@ import type {
   Arrow,
   ArrayState,
   Cell,
+  FilesState,
   Frame,
   GraphEdge,
   GraphNode,
@@ -11,6 +12,9 @@ import type {
   HashState,
   ListNode,
   ListState,
+  LoopState,
+  FramesState,
+  FrameVar,
   MapState,
   MeterState,
   OutputState,
@@ -19,6 +23,7 @@ import type {
   Role,
   Scalar,
   StackState,
+  StepAsk,
   Structure,
   TreeNode,
   TreeState,
@@ -40,11 +45,11 @@ export class TArray {
   arrows: Arrow[] = []
   capacity?: number
   id: string
-  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; address?: { base: number; size: number } }
+  opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; inline?: boolean; index?: boolean; address?: { base: number; size: number } }
   constructor(
     id: string,
     values: Scalar[],
-    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; address?: { base: number; size: number } } = {},
+    opts: { label?: string; capacity?: number; bars?: boolean; dense?: boolean; inline?: boolean; index?: boolean; address?: { base: number; size: number } } = {},
   ) {
     this.id = id
     this.opts = opts
@@ -119,6 +124,8 @@ export class TArray {
       ranges: this.ranges.map((r) => ({ ...r })),
       bars: this.opts.bars,
       dense: this.opts.dense,
+      inline: this.opts.inline,
+      ...(this.opts.index === false ? { index: false } : {}),
       address: this.opts.address,
       arrows: this.arrows.map((a) => ({ ...a })),
     }
@@ -192,8 +199,8 @@ export class TGrid {
   arrows: GridArrow[] = []
   id: string
   rows: Scalar[][]
-  opts: { label?: string; rowLabels?: string[]; colLabels?: string[] }
-  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[] } = {}) {
+  opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean }
+  constructor(id: string, rows: Scalar[][], opts: { label?: string; rowLabels?: string[]; colLabels?: string[]; dense?: boolean } = {}) {
     this.id = id
     this.rows = rows
     this.opts = opts
@@ -230,6 +237,7 @@ export class TGrid {
       roles: { ...this.roles },
       rowLabels: this.opts.rowLabels,
       colLabels: this.opts.colLabels,
+      ...(this.opts.dense ? { dense: true } : {}),
       arrows: this.arrows.map((a) => ({ ...a, from: [...a.from] as [number, number], to: [...a.to] as [number, number] })),
     }
   }
@@ -400,15 +408,17 @@ export class TTree {
   id: string
   label?: string
   binary: boolean
+  dense: boolean
   nodes = new Map<string, TreeNode>()
   roots: string[] = []
   roles: Record<string, Role> = {}
   edgeRoles: Record<string, Role> = {}
   pointers: Record<string, string | null> = {}
-  constructor(id: string, opts: { label?: string; binary?: boolean } = {}) {
+  constructor(id: string, opts: { label?: string; binary?: boolean; dense?: boolean } = {}) {
     this.id = id
     this.label = opts.label
     this.binary = !!opts.binary
+    this.dense = !!opts.dense
   }
   /** Create a node (detached until linked as a child or made a root). Returns its id. */
   node(v: Scalar, note?: string) {
@@ -553,6 +563,7 @@ export class TTree {
       id: this.id,
       label: this.label,
       binary: this.binary,
+      ...(this.dense ? { dense: true } : {}),
       nodes: [...this.nodes.values()].map((n) => ({ ...n, children: [...n.children], ...(n.edgeLabels ? { edgeLabels: [...n.edgeLabels] } : {}) })),
       roots: [...this.roots],
       roles: { ...this.roles },
@@ -785,8 +796,288 @@ export class THash {
  * Records frames. Structures are registered once; every `step()` snapshots
  * all of them, plus the variables passed in, so the player can scrub freely.
  */
+/**
+ * A loop as a ring (LoopState). `go(part)` walks the marker along the arrow to
+ * that part; `count(v)` changes the counter in the middle.
+ */
+export class TLoop {
+  private s: LoopState
+  constructor(id: string, o: Pick<LoopState, 'parts' | 'before' | 'after'> & { label?: string; counter?: string; yes?: string; jumps?: LoopState['jumps'] }) {
+    const first = o.parts[0].id
+    this.s = {
+      kind: 'loop',
+      id,
+      label: o.label,
+      parts: o.parts,
+      before: o.before,
+      after: o.after,
+      yes: o.yes ?? 'true',
+      jumps: o.jumps ?? [{ from: first, to: 'out', label: 'false' }],
+      ...(o.counter ? { counter: { name: o.counter, v: null } } : {}),
+    }
+  }
+  /** Walk to a part ('in' and 'out' are before and after the loop). */
+  go(part: string, role?: Role) {
+    this.s.via = this.s.at && this.s.at !== part ? `${this.s.at}>${part}` : undefined
+    this.s.at = part
+    this.s.role = role
+    if (this.s.counter) this.s.counter.was = undefined
+    // Outside the ring there is no pass to count.
+    if (part === 'in' || part === 'out') this.s.pass = undefined
+    return this
+  }
+  /** The marker reads "pass n"; null when a test may end the loop, so no pass has begun. */
+  pass(n: number | null) {
+    this.s.pass = n ?? undefined
+    return this
+  }
+  /** The counter's new value; the old one shows under it on this step. */
+  count(v: Scalar) {
+    const c = this.s.counter
+    if (c) this.s.counter = { name: c.name, v, was: c.v === null ? undefined : c.v }
+    return this
+  }
+  snap(): LoopState {
+    return { ...this.s, counter: this.s.counter && { ...this.s.counter } }
+  }
+}
+
+/**
+ * The call stack (FramesState). Variables are named in the running call;
+ * `up` counts calls below it (1 is the caller).
+ *
+ *   const S = t.calls('calls')
+ *   S.push('main', { a: 3 })
+ *   S.push('square', { x: 3 }).copy('a', 'x'); t.step('call', …)
+ *   S.gives(9); t.step('run', …)
+ *   S.pop('y'); t.step('ret', …)        // 9 glides into the caller's y
+ */
+export class TCalls {
+  private s: FramesState
+  constructor(id: string, label?: string, rooms?: boolean) {
+    this.s = { kind: 'frames', id, label, calls: [], objects: [], copies: [], rooms }
+  }
+  get depth() {
+    return this.s.calls.length
+  }
+  private call(up = 0) {
+    return this.s.calls[this.s.calls.length - 1 - up]
+  }
+  private box(name: string, up = 0) {
+    return this.call(up)?.vars.find((x) => x.name === name)
+  }
+  push(name: string, vars: Record<string, Scalar> = {}) {
+    this.s.calls.push({ id: nextId(), name, vars: Object.entries(vars).map(([n, v]) => ({ id: nextId(), name: n, v })) })
+    return this
+  }
+  /** A call that finds no room: drawn as a dashed card that never became a frame. */
+  refuse(name: string, note?: string) {
+    this.s.calls.push({ id: nextId(), name, vars: [], note, refused: true })
+    return this
+  }
+  /** A word under a room's or a call's name ("not here"), 0 being the innermost one. An empty word hides a call's "waiting". */
+  note(text: string | undefined, up = 0) {
+    const c = this.call(up)
+    if (c) c.note = text
+    return this
+  }
+  /** The running call ends. With `into`, what it gives lands in that box of the caller. */
+  pop(into?: string) {
+    const gives = this.s.calls.pop()?.gives
+    const c = this.call()
+    if (into && gives && c) {
+      const landed: FrameVar = { ...gives, name: into, role: 'active' }
+      const i = c.vars.findIndex((x) => x.name === into)
+      if (i < 0) c.vars.push(landed)
+      else c.vars[i] = landed
+    }
+    return this
+  }
+  /** The running call ends, and the caller hands the same value on (`return f(x)`). */
+  passOn() {
+    const gives = this.s.calls.pop()?.gives
+    const c = this.call()
+    if (gives && c) c.gives = { ...gives, role: 'active' }
+    return this
+  }
+  /** Give a variable a value (made if it is new). */
+  set(name: string, v: Scalar, up = 0) {
+    const b = this.box(name, up)
+    if (b) Object.assign(b, { v, ref: undefined })
+    else this.call(up)?.vars.push({ id: nextId(), name, v })
+    return this
+  }
+  /** A variable that goes out of scope. */
+  forget(name: string, up = 0) {
+    const c = this.call(up)
+    if (c) c.vars = c.vars.filter((x) => x.name !== name)
+    return this
+  }
+  /** The value the running call hands back. */
+  gives(v: Scalar, role: Role = 'active') {
+    const c = this.call()
+    if (c) c.gives = { id: nextId(), name: 'gives', v, role }
+    return this
+  }
+  /** Make a variable refer to an object. */
+  ref(name: string, object: string, up = 0) {
+    this.set(name, null, up)
+    this.box(name, up)!.ref = object
+    return this
+  }
+  /** Make a variable refer to a box of a call further down (a pointer or reference to a local). */
+  refTo(name: string, target: string, down = 1) {
+    const box = this.box(target, down)
+    return box ? this.ref(name, box.id) : this
+  }
+  /** What the running call hands back is a reference to an object. */
+  givesRef(object: string) {
+    this.gives(null)
+    this.call()!.gives!.ref = object
+    return this
+  }
+  role(name: string, r: Role | null, up = 0) {
+    const b = this.box(name, up)
+    if (b) b.role = r ?? undefined
+    return this
+  }
+  /** Draw a value going from the caller's box to a parameter (cleared by clear()). */
+  copy(from: string, to: string, label?: string) {
+    const a = this.box(from, 1)
+    const b = this.box(to)
+    if (a && b) this.s.copies.push({ from: a.id, to: b.id, label })
+    return this
+  }
+  /** Something that lives outside the calls: a list, a function with what it captured. */
+  object(id: string, label: string, cells: Scalar[] | Record<string, Scalar>) {
+    const list = Array.isArray(cells) ? cells.map((v) => ({ id: nextId(), v })) : Object.entries(cells).map(([name, v]) => ({ id: nextId(), name, v }))
+    const o = this.s.objects.find((x) => x.id === id)
+    if (o) Object.assign(o, { label, cells: list })
+    else this.s.objects.push({ id, label, cells: list })
+    return this
+  }
+  private cellOf(id: string, k: number | string) {
+    const cells = this.s.objects.find((x) => x.id === id)?.cells
+    return typeof k === 'number' ? cells?.[k] : cells?.find((x) => x.name === k)
+  }
+  /** Change one cell of an object (by place, or by name). */
+  put(id: string, k: number | string, v: Scalar, role: Role = 'write') {
+    const c = this.cellOf(id, k)
+    if (c) Object.assign(c, { v, ref: undefined, role })
+    return this
+  }
+  append(id: string, v: Scalar, role: Role = 'write') {
+    this.s.objects.find((x) => x.id === id)?.cells.push({ id: nextId(), v, role })
+    return this
+  }
+  /** Make a cell of one object point at another object (a pointer kept in memory). */
+  aim(id: string, k: number | string, to: string | undefined, role: Role | null = 'write') {
+    const c = this.cellOf(id, k)
+    if (c) Object.assign(c, { v: null, ref: to, role: role ?? undefined })
+    return this
+  }
+  /** Draw an object in the second column: other objects point at it. */
+  far(id: string) {
+    const o = this.s.objects.find((x) => x.id === id)
+    if (o) o.far = true
+    return this
+  }
+  /** Take an object away (freed, or nothing refers to it any more). */
+  drop(id: string) {
+    this.s.objects = this.s.objects.filter((x) => x.id !== id)
+    return this
+  }
+  /** Clears roles and copy arrows. */
+  clear() {
+    this.s.copies = []
+    for (const c of this.s.calls) for (const x of [...c.vars, ...(c.gives ? [c.gives] : [])]) x.role = undefined
+    for (const o of this.s.objects) for (const x of o.cells) x.role = undefined
+    return this
+  }
+  snap(): FramesState {
+    return {
+      ...this.s,
+      calls: this.s.calls.map((c) => ({ ...c, vars: c.vars.map((x) => ({ ...x })), ...(c.gives ? { gives: { ...c.gives } } : {}) })),
+      objects: this.s.objects.map((o) => ({ ...o, cells: o.cells.map((x) => ({ ...x })) })),
+      copies: this.s.copies.map((x) => ({ ...x })),
+    }
+  }
+}
+
+/**
+ * Code in its files (FilesState).
+ *
+ *   const F = t.files('F', [{ id: 'main', name: 'main.py' }, { id: 'prices', name: 'prices.py' }])
+ *   F.put('total', 'total()', 'main')
+ *   F.move('total', 'prices')
+ */
+export class TFiles {
+  private s: FilesState
+  constructor(id: string, files: FilesState['files'], label?: string) {
+    this.s = { kind: 'files', id, label, files, parts: [], uses: [] }
+  }
+  /** A new part, at the end of a file. */
+  put(id: string, text: string, file: string, role?: Role) {
+    this.s.parts.push({ id, text, file, role })
+    return this
+  }
+  /** The part leaves its file and joins the end of another. */
+  move(id: string, file: string) {
+    const p = this.s.parts.find((x) => x.id === id)
+    if (p) this.s.parts = [...this.s.parts.filter((x) => x !== p), { ...p, file }]
+    return this
+  }
+  text(id: string, text: string) {
+    this.s.parts = this.s.parts.map((p) => (p.id === id ? { ...p, text } : p))
+    return this
+  }
+  remove(id: string) {
+    this.s.parts = this.s.parts.filter((p) => p.id !== id)
+    this.s.uses = this.s.uses.filter((u) => u.from !== id && u.to !== id)
+    return this
+  }
+  role(id: string, role: Role | null) {
+    this.s.parts = this.s.parts.map((p) => (p.id === id ? { ...p, role: role ?? undefined } : p))
+    return this
+  }
+  /** An arrow from the part that uses to the part it uses; called again, it changes the arrow. */
+  link(from: string, to: string, o: { label?: string; role?: Role } = {}) {
+    this.s.uses = [...this.s.uses.filter((u) => u.from !== from || u.to !== to), { from, to, ...o }]
+    return this
+  }
+  unlink(from: string, to: string) {
+    this.s.uses = this.s.uses.filter((u) => u.from !== from || u.to !== to)
+    return this
+  }
+  /** Every part and arrow back to rest. */
+  clear() {
+    this.s.parts = this.s.parts.map((p) => ({ ...p, role: undefined }))
+    this.s.uses = this.s.uses.map((u) => ({ ...u, role: undefined }))
+    return this
+  }
+  snap(): FilesState {
+    return { ...this.s, parts: [...this.s.parts], uses: [...this.s.uses] }
+  }
+}
+
+/**
+ * An ask's options in the order the reader sees them: numbers from small to
+ * large, words in an order that depends on the question, so the right one has
+ * no usual place. A wrong option that this input makes right is left out.
+ */
+export function askOptions({ q, answer, wrong, why }: { q: string; answer: string; wrong: string[]; why?: string }): StepAsk {
+  const all = [...new Set([answer, ...wrong])]
+  if (all.every((o) => o.trim() !== '' && Number.isFinite(Number(o)))) all.sort((a, b) => Number(a) - Number(b))
+  else {
+    const turn = [...q].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) >>> 0, 7) % all.length
+    all.push(...all.splice(0, turn))
+  }
+  return { q, options: all, answer: all.indexOf(answer), why }
+}
+
 export class Tracer {
   frames: Frame[] = []
+  private asking?: StepAsk
   private live: { snap(): Structure }[] = []
   private vars: Record<string, Scalar> = {}
   private out: string[] = []
@@ -836,6 +1127,29 @@ export class Tracer {
     this.live.push(h)
     return h
   }
+  loop(id: string, o: ConstructorParameters<typeof TLoop>[1]) {
+    const l = new TLoop(id, o)
+    this.live.push(l)
+    return l
+  }
+  /** The call stack: a card per call with its variables (TCalls). */
+  calls(id: string, label?: string) {
+    const s = new TCalls(id, label)
+    this.live.push(s)
+    return s
+  }
+  /** Scopes, drawn as rooms inside each other: `push` opens one, `pop` closes it. */
+  rooms(id: string, label?: string) {
+    const s = new TCalls(id, label, true)
+    this.live.push(s)
+    return s
+  }
+  /** Code in its files: a band per file, a box per part (TFiles). */
+  files(id: string, files: FilesState['files'], label?: string) {
+    const f = new TFiles(id, files, label)
+    this.live.push(f)
+    return f
+  }
   /** A key → value table (counts, last-seen index, prefix sums seen). */
   map(id: string, opts?: ConstructorParameters<typeof TMap>[1]) {
     const m = new TMap(id, opts)
@@ -859,6 +1173,14 @@ export class Tracer {
     this.out.push(line)
     this.hasOut = true
   }
+  /**
+   * Stops the animation before the next step and asks what will happen.
+   * Work `answer` and `wrong` out from the input: when the reader changes it,
+   * the question is asked again and its answer is still right. One per run.
+   */
+  ask(a: { q: string; answer: string; wrong: string[]; why?: string }) {
+    this.asking = askOptions(a)
+  }
   step(step: string, note: string, vars?: Record<string, Scalar>) {
     if (this.frames.length >= this.limit) throw new TraceLimit()
     const prev = this.vars
@@ -876,7 +1198,8 @@ export class Tracer {
       const o: OutputState = { kind: 'output', id: '__out', label: 'Output', lines: [...this.out] }
       structures.push(o)
     }
-    this.frames.push({ step, note, structures })
+    this.frames.push(this.asking ? { step, note, structures, ask: this.asking } : { step, note, structures })
+    this.asking = undefined
   }
 }
 
@@ -886,8 +1209,12 @@ export class TraceLimit extends Error {
   }
 }
 
-/** Run an algorithm body, turning the frame cap into a friendly final frame. */
-export function trace(body: (t: Tracer) => void): Frame[] {
+/**
+ * Run an algorithm body, turning the frame cap into a friendly final frame.
+ * `snug` draws it with tight spacing, for a picture with several parts whose
+ * text would shrink on a phone.
+ */
+export function trace(body: (t: Tracer) => void, opts: { snug?: boolean } = {}): Frame[] {
   const t = new Tracer()
   try {
     body(t)
@@ -895,5 +1222,6 @@ export function trace(body: (t: Tracer) => void): Frame[] {
     if (!(e instanceof TraceLimit)) throw e
     t.frames.push({ step: '', note: 'The input is large, so the animation stops here. Try a smaller input to see every step.', structures: t.frames.at(-1)?.structures ?? [] })
   }
+  if (opts.snug) for (const f of t.frames) f.snug = true
   return t.frames
 }

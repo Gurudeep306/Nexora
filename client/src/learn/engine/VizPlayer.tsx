@@ -3,7 +3,10 @@ import { Play, Shuffle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { parsed } from './code'
 import { CodeLines, FramePlayer } from './FramePlayer'
-import { LANGS, type Algorithm, type Frame, type Inputs, type Lang } from './types'
+import { parseInputs } from './inputs'
+import { LANGS, type Algorithm, type Frame, type Lang } from './types'
+import type { PlLang } from '../content/languages/langs'
+import { codeAt, codeVersions, fillInputs } from '../content/languages/pack'
 import { whatIfInputs } from '@/voice/scene/resolve'
 import type { WhatIf } from '@/voice/scene/parse'
 import { MirrorRun } from '@/voice/mirror/MirrorRun'
@@ -20,40 +23,14 @@ function readLang(): Lang {
   return 'pseudo'
 }
 
-/** Parse the learner's text inputs into typed values, with friendly errors. */
-function parseInputs(algo: Algorithm, raw: Record<string, string>): { inputs?: Inputs; error?: string } {
-  const out: Inputs = {}
-  for (const f of algo.inputs) {
-    const text = (raw[f.name] ?? f.default).trim()
-    if (f.type === 'array') {
-      const parts = text.split(/[\s,]+/).filter(Boolean)
-      const nums = parts.map(Number)
-      if (!parts.length) return { error: `${f.label}: enter at least one number.` }
-      if (nums.some((n) => !Number.isFinite(n))) return { error: `${f.label}: use numbers separated by spaces or commas.` }
-      if (f.maxLen && nums.length > f.maxLen) return { error: `${f.label}: at most ${f.maxLen} values keep the animation readable.` }
-      if (f.min != null && nums.some((n) => n < f.min!)) return { error: `${f.label}: values must be ≥ ${f.min}.` }
-      if (f.max != null && nums.some((n) => n > f.max!)) return { error: `${f.label}: values must be ≤ ${f.max}.` }
-      out[f.name] = nums
-    } else if (f.type === 'number') {
-      const n = Number(text)
-      if (text === '' || !Number.isFinite(n)) return { error: `${f.label} must be a number.` }
-      if (f.min != null && n < f.min) return { error: `${f.label} must be ≥ ${f.min}.` }
-      if (f.max != null && n > f.max) return { error: `${f.label} must be ≤ ${f.max}.` }
-      out[f.name] = n
-    } else out[f.name] = text
-  }
-  return { inputs: out }
-}
-
 /** A story animation whose only "code" is its method in everyday words. */
 const isPlain = (algo: Algorithm) => !!algo.story && Object.keys(algo.code).length === 1
 
-export function CodePanel({ algo, lang, step }: { algo: Algorithm; lang: Lang; step: string }) {
-  const src = algo.code[lang] ?? algo.code.pseudo ?? ''
+export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number }) {
   const { lines, steps } = parsed(src)
   const plain = isPlain(algo)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
-  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} lang={lang} layoutKey={algo.id} label={`${plain ? 'Steps' : 'Code'}: ${algo.title}`} plain={plain} />
+  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`${plain ? 'Steps' : 'Code'}: ${algo.title}`} room={room} plain={plain} />
 }
 
 /**
@@ -68,6 +45,8 @@ export function VizPlayer({
   className,
   initial,
   syncTo,
+  own,
+  onAnswer,
   ask,
 }: {
   algo: Algorithm
@@ -77,22 +56,31 @@ export function VizPlayer({
   ask?: { at: string; nth?: number; render: (resume: () => void) => ReactNode }[]
   /** Scroll-sync: a position 0–1 through the steps, set by the text beside the figure (null: off). */
   syncTo?: number | null
+  /** The languages course: the reader's language and this animation's code in it. The steps are recorded for that language, and there are no code tabs. */
+  own?: { lang: PlLang; code: string; words: Record<string, string> }
+  /** The question the animation stops for was answered. */
+  onAnswer?: (right: boolean) => void
 }) {
   const defaults = useMemo(() => Object.fromEntries(algo.inputs.map((f) => [f.name, initial?.[f.name] ?? f.default])), [algo, initial])
   const [draft, setDraft] = useState<Record<string, string>>(defaults)
   const [applied, setApplied] = useState<Record<string, string>>(defaults)
   const [lang, setLangState] = useState<Lang>(readLang)
 
+  const ownLang = own?.lang
   const parsedInputs = useMemo(() => parseInputs(algo, applied).inputs ?? null, [algo, applied])
+  // The code and the words beside the picture follow the input too: {=n}.
+  const filled = parsedInputs ?? parseInputs(algo, defaults).inputs ?? {}
+  const wordsKey = own && JSON.stringify(Object.fromEntries(Object.entries(own.words).map(([k, w]) => [k, fillInputs(w, filled)])))
+  const words = useMemo(() => (wordsKey ? (JSON.parse(wordsKey) as Record<string, string>) : undefined), [wordsKey])
   const { frames, error } = useMemo((): { frames: Frame[]; error?: string } => {
     const p = parseInputs(algo, applied)
     if (!p.inputs) return { frames: [], error: p.error }
     try {
-      return { frames: algo.run(p.inputs) }
+      return { frames: algo.run(p.inputs, ownLang, words) }
     } catch (e) {
       return { frames: [], error: e instanceof Error ? e.message : 'Could not run this input.' }
     }
-  }, [algo, applied])
+  }, [algo, applied, ownLang, words])
 
   // Each question's frame: the nth time the run reaches its step (skipped when this input never does).
   const stops = useMemo(() => {
@@ -114,10 +102,13 @@ export function VizPlayer({
     }
   }
   const codeLang = algo.code[lang] ? lang : 'pseudo'
+  // Code that changes with the picture keeps the room of its longest version, so nothing under it moves.
+  const versions = own ? codeVersions(own.code) : []
+  const room = versions.length > 1 ? Math.max(...versions.map((v) => parsed(v.code).lines.length)) : undefined
 
   const header = (
     <form
-      className="mt-3 flex flex-wrap items-end gap-2"
+      className={cn('flex flex-wrap items-end gap-2', own ? 'mb-3' : 'mt-3')}
       onSubmit={(e) => {
         e.preventDefault()
         setApplied({ ...draft })
@@ -135,7 +126,7 @@ export function VizPlayer({
             title={f.hint}
             spellCheck={false}
             inputMode={f.type === 'string' ? 'text' : 'numeric'}
-            className={cn('vzi-input', wide ? 'w-full' : 'w-20')}
+            className={cn('vzi-input', f.type === 'array' ? 'w-full' : f.type === 'string' ? own ? 'w-44' : 'w-full' : 'w-20')}
           />
         </label>
         )
@@ -163,7 +154,7 @@ export function VizPlayer({
     </form>
   )
 
-  const codeTabs = (
+  const codeTabs = own ? undefined : (
     <div className="viz-tabs flex min-w-0 gap-0.5 overflow-x-auto rounded-lg p-0.5 [scrollbar-width:none]">
       {LANGS.filter((l) => algo.code[l.id]).map((l) => (
         <button
@@ -186,15 +177,24 @@ export function VizPlayer({
       blurb={algo.blurb}
       frames={frames}
       error={error}
-      header={header}
+      header={own ? undefined : header}
+      compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={codeLang} step={frame?.step ?? ''} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}
       className={className}
-      ask={stops.length ? stops : undefined}
-      after={frames.length ? <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} /> : undefined}
+      onAnswer={onAnswer}
+      after={
+        (own ? algo.inputs.length > 0 : frames.length > 0) ? (
+          <>
+            {own && algo.inputs.length > 0 && header}
+            {frames.length > 0 && (!own || algo.approach) && <MirrorRun sceneId={algo.id} title={algo.title} inputs={parsedInputs} frames={frames} />}
+          </>
+        ) : undefined
+      }
+      stops={stops.length ? stops : undefined}
       onWhatIf={(input: WhatIf) => {
         const r = whatIfInputs(algo.inputs, applied, input)
         if ('error' in r) return r
@@ -202,7 +202,7 @@ export function VizPlayer({
         const p = parseInputs(algo, r.raw)
         if (!p.inputs) return { error: `That input doesn’t work here — ${p.error}` }
         try {
-          if (!algo.run(p.inputs).length) return { error: 'That input gives nothing to show.' }
+          if (!algo.run(p.inputs, ownLang, words).length) return { error: 'That input gives nothing to show.' }
         } catch (e) {
           return { error: `That input doesn’t work here — ${e instanceof Error ? e.message : 'it can’t run'}` }
         }

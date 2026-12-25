@@ -10,7 +10,7 @@
   Variables, output and the call stack stay beside the code (FramePlayer);
   only what belongs on the stage is converted here.
 */
-import type { Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
+import type { Arc, Block, Field, Frame as MFrame, Link, Pointer, Region, Structure as MStructure, Tone } from '../model.ts'
 import type { Frame as TFrame, Role, Scalar, Structure as TStructure } from '../../learn/engine/types.ts'
 import { layeredLayout, type GraphPositions } from '../graphLayout.ts'
 
@@ -25,6 +25,7 @@ export const ROLE_TONE: Record<Role, Tone> = {
   best: 'done',
   pivot: 'warn',
   found: 'done',
+  pick: 'named',
   done: 'done',
   removed: 'error',
   dim: 'muted',
@@ -47,6 +48,8 @@ export const SIDE_KINDS = new Set<TStructure['kind']>(['vars', 'output', 'calls'
 export const onStageOf = (s: TStructure) => !SIDE_KINDS.has(s.kind) || (s.kind === 'vars' && !!s.onStage)
 
 interface Ctx {
+  /** Tight spacing: each file's boxes are only as wide as that file needs. */
+  snug: boolean
   blocks: Record<string, Block>
   links: Record<string, Link>
   pointers: Pointer[]
@@ -71,7 +74,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     const id = bid(s.id, x.id)
     const addr = s.address ? String(s.address.base + i * s.address.size) : undefined
     c.blocks[id] = cell(id, s.id, x.v, tone(s.roles?.[i]), {
-      under: String(i),
+      under: s.index === false || s.inline ? undefined : String(i),
       caption: addr,
       level: s.bars && typeof x.v === 'number' ? Math.abs(x.v) / max : undefined,
     })
@@ -87,7 +90,7 @@ function array(c: Ctx, s: Extract<TStructure, { kind: 'array' }>): MStructure {
     c.links[id] = { id, from, to, directed: true, label: a.label, tone: a.role ? tone(a.role) : 'active' }
   })
   const ranges: Region[] = (s.ranges ?? []).map((r, k) => ({ id: `${s.id}~r${r.label ?? k}`, r0: 0, r1: 0, c0: r.from, c1: r.to, tone: tone(r.role), label: r.label }))
-  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense }
+  return { id: s.id, kind: 'array', title: s.label, order, ranges, dense: s.dense || s.inline, inline: s.inline, ...(s.address ? { capped: true } : {}) }
 }
 
 function seq(c: Ctx, s: Extract<TStructure, { kind: 'stack' | 'queue' }>): MStructure {
@@ -119,7 +122,7 @@ function grid(c: Ctx, s: Extract<TStructure, { kind: 'grid' }>): MStructure {
     // Settled dependencies stay as quiet arrows; only the ones in play keep their words.
     c.links[id] = { id, from, to, directed: true, label: t === 'base' || t === 'muted' ? undefined : a.label, tone: t }
   })
-  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, regions: [], spaced: c.spaced.has(s.id) }
+  return { id: s.id, kind: 'grid', title: s.label, cells, rows: s.rowLabels, colHeads: s.colLabels, dense: s.dense, tight: s.dense, regions: [], spaced: c.spaced.has(s.id) }
 }
 
 function list(c: Ctx, s: Extract<TStructure, { kind: 'list' }>): MStructure {
@@ -180,7 +183,7 @@ function tree(c: Ctx, s: Extract<TStructure, { kind: 'tree' }>): MStructure {
       walk(id)
     }
   }
-  return { id: s.id, kind: 'tree', title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
+  return { id: s.id, kind: 'tree', dense: s.dense, title: s.label, root: roots[0] ?? null, roots, children, binary: s.binary, edgeStyle }
 }
 
 /** Positions in grid units: the trace's 0–100 box, the run's layered layout, or a circle. */
@@ -277,6 +280,104 @@ function map(c: Ctx, s: Extract<TStructure, { kind: 'map' }>): MStructure {
   return { id: s.id, kind: 'table', title: `${s.label ?? 'Map'}${more}`, columns, rows }
 }
 
+/** The ring's arrows, by how many parts it has: each leaves one station's side and lands on the next one's. */
+const RING: Record<number, (Arc | undefined)[]> = {
+  2: [{ from: [0, 0.5], to: [0, 0.5], turn: -44 }, { from: [1, 0.5], to: [1, 0.5], turn: 44 }],
+  3: [{ from: [1, 0.5], to: [0.82, 0], turn: 'h' }, undefined, { from: [0.18, 0], to: [0, 0.5], turn: 'v' }],
+  4: [{ from: [1, 0.5], to: [0.5, 0], turn: 'h' }, { from: [0.82, 1], to: [1, 0.5], turn: 'v' }, { from: [0, 0.5], to: [0.18, 1], turn: 'h' }, { from: [0.5, 0], to: [0, 0.5], turn: 'v' }],
+}
+/** The ways out and the shortcuts of a three-part ring, by the station they leave: outside the ring, or straight across it. */
+const JUMP_OUT: Record<number, Arc> = { 1: { from: [1, 0.5], to: [0.85, 1], turn: 18 }, 2: { from: [0, 0.5], to: [0.15, 1], turn: -18 } }
+const JUMP_BACK: Record<number, Arc> = { 1: { from: [0.16, 0], to: [0.92, 1], turn: 0 }, 2: { from: [0.84, 0], to: [0.08, 1], turn: 0 } }
+
+function loop(c: Ctx, s: Extract<TStructure, { kind: 'loop' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const lit = (k: string): Tone => (s.at === k ? tone(s.role ?? 'active') : 'base')
+  const put = (k: string, text: string, group = `at-${k}`) => {
+    c.blocks[id(k)] = { id: id(k), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: text }], tone: lit(k) }
+    return id(k)
+  }
+  const order = s.parts.map((p) => put(p.id, p.text))
+  const gates: [string, string] = [put('in', s.before), put('out', s.after)]
+  const wire = (from: string, to: string, o: Partial<Link> = {}) => {
+    const key = `${s.id}~${from}>${to}`
+    c.links[key] = { id: key, from: id(from), to: id(to), directed: true, tone: s.via === `${from}>${to}` ? 'active' : 'base', ...o }
+  }
+  const n = s.parts.length
+  wire('in', s.parts[0].id)
+  s.parts.forEach((p, i) => wire(p.id, s.parts[(i + 1) % n].id, { arc: RING[Math.min(4, Math.max(2, n))][i], label: i === 0 ? s.yes : undefined }))
+  const place = (part: string) => s.parts.findIndex((p) => p.id === part)
+  for (const j of s.jumps) wire(j.from, j.to, { label: j.label, dashed: j.dashed, arc: n !== 3 ? undefined : j.to === 'out' ? JUMP_OUT[place(j.from)] : place(j.to) === 0 ? JUMP_BACK[place(j.from)] : undefined })
+  // The way out is on the side it leaves from, so its arrow never crosses the ring.
+  if (n === 3 && s.jumps.some((j) => j.to === 'out' && place(j.from) === 2)) gates.reverse()
+  let centre: string | undefined
+  if (s.counter) {
+    centre = id('counter')
+    const { v, was } = s.counter
+    const moved = was !== undefined && was !== v
+    c.blocks[centre] = { id: centre, of: s.id, shape: 'cell', group: 'counter', fields: [{ key: 'v', value: fmt(v) }], tone: moved ? 'focus' : 'base', under: moved ? `was ${fmt(was)}` : undefined }
+  }
+  return { id: s.id, kind: 'loop', textMode: 'wrap', title: s.label, order, centre, centreName: s.counter?.name, gates, pass: s.pass ? `pass ${s.pass}` : undefined, jobs: Object.fromEntries(s.parts.filter((p) => p.job).map((p) => [id(p.id), p.job!])) }
+}
+
+/** The call stack: a box per variable, a row of cells per object; references and values on their way are arrows. */
+function frames(c: Ctx, s: Extract<TStructure, { kind: 'frames' }>): MStructure {
+  const id = (k: string) => bid(s.id, k)
+  const first = new Map(s.objects.map((o) => [o.id, o.cells.length ? id(o.cells[0].id) : id(`${o.id}-empty`)]))
+  const boxes = new Set(s.calls.flatMap((call) => call.vars.map((x) => x.id)))
+  const calls = s.calls.map((call, level) => {
+    const put = (x: (typeof call.vars)[number], group: string) => {
+      // A reference leads to an object, or to a box of another call (a pointer to a local).
+      const to = x.ref ? (first.get(x.ref) ?? (boxes.has(x.ref) ? id(x.ref) : undefined)) : undefined
+      c.blocks[id(x.id)] = {
+        id: id(x.id),
+        of: s.id,
+        shape: 'cell',
+        caption: x.name,
+        halo: true,
+        // Each name keeps its own width for the whole run, call by call.
+        group,
+        fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }],
+        tone: tone(x.role),
+      }
+      return id(x.id)
+    }
+    return { id: call.id, name: call.name, note: call.note, refused: call.refused, vars: call.vars.map((x) => put(x, `${level}:${x.name}`)), ...(call.gives ? { gives: put(call.gives, `${level}:=`) } : {}) }
+  })
+  const objects = s.objects.map((o) => {
+    const group = `o:${o.id}`
+    if (!o.cells.length) c.blocks[id(`${o.id}-empty`)] = { id: id(`${o.id}-empty`), of: s.id, shape: 'cell', group, fields: [{ key: 'v', value: 'empty' }], tone: 'muted' }
+    for (const x of o.cells) {
+      const to = x.ref ? first.get(x.ref) : undefined
+      c.blocks[id(x.id)] = { id: id(x.id), of: s.id, shape: 'cell', group, caption: x.name, halo: true, fields: [to ? { key: 'ref', value: to, ref: true } : { key: 'v', value: fmt(x.v) }], tone: tone(x.role) }
+    }
+    return { id: o.id, label: o.label, far: o.far, cells: o.cells.length ? o.cells.map((x) => id(x.id)) : [id(`${o.id}-empty`)] }
+  })
+  for (const x of s.copies) {
+    const key = `${s.id}~${x.from}>${x.to}`
+    c.links[key] = { id: key, from: id(x.from), to: id(x.to), directed: true, label: x.label, tone: 'active' }
+  }
+  return { id: s.id, kind: 'frames', title: s.label, calls, objects, rooms: s.rooms }
+}
+
+/** Code in its files, on the Project map: a band per file, a box per part of it, uses as arrows. */
+function files(c: Ctx, s: Extract<TStructure, { kind: 'files' }>): MStructure {
+  const place: Record<string, string> = {}
+  const order = s.parts.map((p) => {
+    const id = bid(s.id, p.id)
+    place[id] = p.file
+    c.blocks[id] = { id, of: s.id, shape: 'cell', group: `file-${p.id}`, fields: [{ key: 'v', value: p.text }], tone: tone(p.role) }
+    return id
+  })
+  for (const u of s.uses) {
+    const [from, to] = [bid(s.id, u.from), bid(s.id, u.to)]
+    if (!place[from] || !place[to]) continue
+    const id = `${s.id}:${from}>${to}`
+    c.links[id] = { id, from, to, directed: true, label: u.label, tone: tone(u.role) }
+  }
+  return { id: s.id, kind: 'filemap', title: s.label, textMode: 'wrap', dense: true, layers: s.files.map((f) => ({ id: f.id, label: f.name })), order, place }
+}
+
 /**
  * The running function's variables as a Motion scope: a box per name, in
  * the order they were made. A box made or changed on this step is lit (with
@@ -313,7 +414,7 @@ const scopeOf = (f: TFrame) => f.structures.find((s) => s.kind === 'vars' && s.o
 
 /** One trace frame as a Motion frame (stage structures only). */
 export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new Set<string>(), layouts = new Map<string, GraphPositions>()): MFrame {
-  const c: Ctx = { blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
+  const c: Ctx = { snug: !!f.snug, blocks: {}, links: {}, pointers: [], maxOf, spaced, layouts }
   const structures: MStructure[] = []
   // The variables come first on the stage (where the line's effect shows), then the data.
   for (const s of f.structures) if (s.kind === 'vars' && s.onStage) structures.push(scope(c, s))
@@ -348,8 +449,18 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
       case 'map':
         structures.push(map(c, s))
         break
+      case 'files':
+        structures.push(files(c, s))
+        break
+      case 'loop':
+        structures.push(loop(c, s))
+        break
+      case 'frames':
+        structures.push(frames(c, s))
+        break
     }
   }
+  if (f.snug) for (const b of Object.values(c.blocks)) if (b.shape === 'record') b.narrow = true
   // A variable box on the stage gives way to the data: when the data already has the
   // frame's current item, a changed variable is outlined instead (one current per frame).
   const lit = Object.values(c.blocks).filter((b) => b.tone === 'active')
@@ -357,7 +468,7 @@ export function traceFrame(f: TFrame, maxOf: Map<string, number>, spaced = new S
     const compared = Object.values(c.blocks).filter((b) => b.tone === 'focus').length
     for (const b of lit) if (b.of && b.of === scopeOf(f)) b.tone = compared < 2 ? 'focus' : 'visited'
   }
-  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note } }
+  return { structures, blocks: c.blocks, links: c.links, pointers: c.pointers, vars: {}, note: { title: f.note }, ...(f.snug ? { snug: true } : {}) }
 }
 
 /** A whole trace as Motion frames; bars share one scale per array for the whole run. */

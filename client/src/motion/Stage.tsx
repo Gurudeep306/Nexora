@@ -338,7 +338,8 @@ function Bar({ d }: { d: DrawBlock }) {
 
 function captionSpot(d: DrawBlock, side: 'top' | 'bottom' | 'right') {
   // Identifier on the side away from pointer tags.
-  if (side === 'bottom') return { x: d.w / 2, y: -9 }
+  // In the call stack it stays close to its box, inside the card's edge.
+  if (side === 'bottom') return { x: d.w / 2, y: d.block.halo ? -6 : -9 }
   return { x: d.w / 2, y: d.h + 17 }
 }
 
@@ -366,7 +367,7 @@ const BlockView = memo(function BlockView({ d, side, capLeft }: BlockProps) {
         {b.shape === 'record' ? <Record d={d} /> : b.shape === 'circle' ? <Circle d={d} /> : b.shape === 'gate' ? <Gate d={d} /> : b.shape === 'bar' ? <Bar d={d} /> : b.shape === 'keys' ? <Keys d={d} /> : b.shape === 'dot' ? <Dot d={d} /> : b.shape === 'part' ? <Part d={d} /> : b.shape === 'card' ? <Card d={d} /> : <Cell d={d} />}
       </g>
       {cap && (
-        <text className="nm-caption" x={cap.x} y={cap.y} textAnchor="middle">
+        <text className={b.halo ? 'nm-caption nm-halo' : 'nm-caption'} x={cap.x} y={cap.y} textAnchor="middle">
           {b.caption}
         </text>
       )}
@@ -424,7 +425,7 @@ function WireView({ w }: { w: DrawWire }) {
       {w.junction && w.drawn >= 1 && <circle className="nm-head" data-tone={tone} cx={w.junction[0]} cy={w.junction[1]} r={ink ? 3 : 3.6} />}
       {showLabel && (
         <g className="nm-wire-label" transform={`translate(${w.labelAt![0]} ${w.labelAt![1]})`}>
-          {!ink && <rect x={-lw / 2} y={-10} width={lw} height={20} rx={6} />}
+          <rect className={ink ? 'nm-label-paper' : undefined} x={-lw / 2} y={-10} width={lw} height={20} rx={6} />
           <text x={0} y={0.5} textAnchor="middle" dominantBaseline="central">
             {w.label}
           </text>
@@ -604,7 +605,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
       {L.trays
         .filter((t) => !ink || t.named)
         .map((t) => (
-          <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
+          <rect key={t.id} className="nm-tray" data-refused={t.refused || undefined} x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
         ))}
       <Plots plots={pic.plots} />
       {L.shapes.filter((c) => c.kind === 'set').map((c) => (

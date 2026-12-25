@@ -210,7 +210,8 @@ function labels(mods, frames, width, name, opts = {}) {
 /**
  * Every Motion run on the site, with the modules to check them: the library's
  * lessons, every DSA lesson animation (adapt/trace.ts) and every GATE solution
- * (adapt/gate.ts). `which` picks sets ('library', 'dsa', 'gate').
+ * (adapt/gate.ts). `which` picks sets ('library', 'dsa', 'languages', 'gate'). A
+ * languages run is laid out tight, as its lesson page draws it (MotionStage).
  */
 async function loadRuns(which = ['library', 'dsa', 'gate']) {
   const path = require('node:path');
@@ -230,6 +231,18 @@ async function loadRuns(which = ['library', 'dsa', 'gate']) {
     const T = await src('motion/adapt/trace.ts');
     const { loadAlgorithms, defaults } = require('./dsa-algorithms.js');
     for (const a of await loadAlgorithms()) runs.push({ set: 'dsa', id: a.id ?? a.name, frames: T.traceFrames(a.run(defaults(a))) });
+  }
+  if (which.includes('languages')) {
+    const T = await src('motion/adapt/trace.ts');
+    const { loadLanguageRuns } = require('./dsa-algorithms.js');
+    const seen = new Set();
+    for (const a of await loadLanguageRuns()) {
+      const frames = T.traceFrames(a.run());
+      // Languages that draw the same thing are checked once (cell ids differ from run to run).
+      const key = JSON.stringify(frames).replace(/"?\bc\d+\b/g, '');
+      if (!seen.has(key)) runs.push({ set: 'languages', id: a.id, frames, tight: true });
+      seen.add(key);
+    }
   }
   if (which.includes('gate')) {
     const [G, E] = await Promise.all([src('motion/adapt/gate.ts'), src('gate/solution/engine.ts')]);

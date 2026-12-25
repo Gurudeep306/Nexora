@@ -26,6 +26,7 @@ import { Dropdown } from '@/components/sc/dropdown'
 import '@/gate/ink/gate-question-ink.css'
 import './learn-ink.css'
 import { Markdown } from '../md'
+import { hashShuffle } from './shuffle'
 import { AnswerField, CheckButton, Masthead, OptionList, OptionRow, QuestionActions, QuestionCard as Card, QuestionHint, QuestionText, QuestionTitle, SolutionBlock, TextAction, Verdict } from '@/components/question/Question'
 import { codeKey, isDone, mark, qKey, useProgress } from '../progress'
 import { KIND_LABEL, type Question, type QuestionKind } from '../questions/types'
@@ -51,20 +52,6 @@ const INSTRUCTION: Partial<Record<QuestionKind, string>> = {
   array: 'Type the values separated by spaces',
   fill: 'Fill every blank · Enter to check',
   match: 'Choose the matching item for each row',
-}
-
-function hashShuffle<T>(items: T[], seed: string): T[] {
-  let h = 2166136261
-  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
-  const out = [...items]
-  for (let i = out.length - 1; i > 0; i--) {
-    h = Math.imul(h ^ (h >>> 13), 1274126177)
-    const j = Math.abs(h) % (i + 1)
-    ;[out[i], out[j]] = [out[j], out[i]]
-  }
-  // never show it already solved
-  if (out.every((x, i) => x === items[i]) && out.length > 1) out.push(out.shift()!)
-  return out
 }
 
 const norm = (s: string, cs?: boolean) => {
@@ -124,12 +111,15 @@ export function QuestionCard({
   q,
   index,
   titleAs = 'h4',
+  onAnswer,
   onResult,
 }: {
   q: Question
   index?: number
   /** Heading level of the title, to fit the page's outline. */
   titleAs?: 'h2' | 'h3' | 'h4'
+  /** Told of each check, with the option chosen when there is one. */
+  onAnswer?: (ok: boolean, choice: number | null) => void
   /** Told each time the learner checks an answer (a paused animation goes on after a right one). */
   onResult?: (ok: boolean) => void
 }) {
@@ -189,6 +179,7 @@ export function QuestionCard({
     setResult(ok)
     setTries((t) => t + 1)
     mark(key, ok ? 'correct' : 'wrong')
+    onAnswer?.(ok, q.kind === 'mcq' ? choice : null)
     onResult?.(ok)
   }
 
@@ -493,6 +484,11 @@ export function QuestionCard({
               >
                 {verdictLine}
               </Verdict>
+              {!result && q.kind === 'mcq' && choice !== null && q.miss?.[choice] && (
+                <div className="qc-miss">
+                  <Markdown md={q.miss[choice]} />
+                </div>
+              )}
               {!result && (
                 <QuestionActions>
                   <TextAction onClick={reset}>

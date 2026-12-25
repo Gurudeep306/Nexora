@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Check, Copy, Footprints, Pencil, RotateCcw } from '@/components/icon/lucide'
+import { Check, Copy, Footprints, Pencil, RotateCcw, X } from '@/components/icon/lucide'
 import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import { Segmented } from '@/components/sc/segmented'
@@ -8,7 +8,8 @@ import { parseDiagnostics } from '@/lib/diagnostics'
 import { compareOutput, diffSummary, showTrailing, splitLines, type OutputCompare } from '@/lib/lineDiff'
 import type { RunResult } from '@/components/solve/types'
 import { tokenize } from '../engine/code'
-import type { Lang } from '../engine/types'
+import type { Ask } from '../content/languages/pack'
+import { Inline } from '../md'
 import { PL_LANGS, plInfo, usePlLang, type PlLang } from '../content/languages/langs'
 import './lab-ink.css'
 
@@ -23,7 +24,6 @@ import './lab-ink.css'
 const CodeEditor = lazy(() => import('@/components/solve/CodeEditor').then((m) => ({ default: m.CodeEditor })))
 const DryRunPanel = lazy(() => import('@/components/solve/dryrun/DryRunPanel').then((m) => ({ default: m.DryRunPanel })))
 
-const HL: Record<PlLang, Lang | 'go' | 'rust'> = { c: 'c', cpp: 'cpp', java: 'java', python: 'python', js: 'js', go: 'go', rust: 'rust' }
 const RETRY_S = 5
 const UNDO_MS = 6000
 
@@ -36,7 +36,7 @@ function Highlighted({ code, lang, marks }: { code: string; lang: PlLang; marks?
             {i + 1}
           </span>
           <span>
-            {tokenize(l, HL[lang]).map((t, k) => (
+            {tokenize(l, lang).map((t, k) => (
               <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
                 {t.t}
               </span>
@@ -58,7 +58,7 @@ type Run =
 
 type View = 'expected' | 'yours' | 'diff'
 
-export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string }) {
+export function InkLabBlock({ code: programs, out, title, note, stdin = '', ask, onGuess }: { code: Partial<Record<PlLang, string>>; out: Partial<Record<PlLang, string>>; title?: string; note?: string; stdin?: string; /** A prediction to make before the output shows (the languages course's Predict). */ ask?: Ask; onGuess?: (option: number) => void }) {
   const chosen = usePlLang()
   const have = PL_LANGS.filter((l) => programs[l.id])
   const [picked, setPicked] = useState<PlLang | null>(null)
@@ -76,6 +76,7 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
   const [undo, setUndo] = useState<{ lang: PlLang; code: string } | null>(null)
   const [copied, setCopied] = useState(false)
   const [ticks, setTicks] = useState(0)
+  const [guess, setGuess] = useState<number | null>(null)
   const runBtn = useRef<HTMLButtonElement>(null)
   const info = plInfo(lang)
   const recorded = out[lang]
@@ -162,7 +163,8 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
 
   return (
     <figure className="lab" aria-label={`${info.label} lab: ${title ?? 'code'}`}>
-      <figcaption className="lab-head">
+      {/* The predict beat has its own heading; a lab on its own carries its title here. */}
+      <figcaption className={ask ? 'sr-only' : 'lab-head'}>
         <span className="lab-title">
           {title ?? info.label}
           {edited && <span className="lab-edited">Edited</span>}
@@ -249,7 +251,7 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
 
       {(editing || stdin) && (
         <label className="lab-stdin">
-          <span>stdin</span>
+          <span>Input</span>
           <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={Math.min(4, Math.max(1, input.split('\n').length))} spellCheck={false} />
         </label>
       )}
@@ -262,7 +264,18 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
         </div>
       )}
 
-      <div className="lab-out">
+      {ask && !edited && (
+        <Predict
+          ask={ask}
+          guess={guess}
+          onGuess={(i) => {
+            setGuess(i)
+            onGuess?.(i)
+            setShown(true)
+          }}
+        />
+      )}
+      <div className="lab-out" hidden={!!ask && guess === null && !live && run.state === 'idle' && !edited}>
         <div className="lab-out-head">
           <span className="lab-out-label">Output</span>
           {compare && <Segmented size="sm" label="Show output" value={view} onValueChange={(v) => setView(v as View)} options={views} />}
@@ -293,7 +306,7 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
           ) : (
             <OutLines text={recorded ?? ''} />
           )
-        ) : !live && run.state === 'idle' ? (
+        ) : ask ? null : !live && run.state === 'idle' ? (
           <button type="button" className="lab-reveal" onClick={() => setShown(true)}>
             What will it print? Think first, then show the output.
           </button>
@@ -301,6 +314,41 @@ export function InkLabBlock({ code: programs, out, title, note, stdin = '' }: { 
       </div>
       {note && <p className="lab-note">{note}</p>}
     </figure>
+  )
+}
+
+/** "What will it print?" answered before the output shows, then the reason. */
+function Predict({ ask, guess, onGuess }: { ask: Ask; guess: number | null; onGuess: (i: number) => void }) {
+  const right = guess === ask.answer
+  return (
+    <div className="lab-ask">
+      <p className="lab-ask-q">
+        <Inline text={ask.q} />
+      </p>
+      <div role="group" aria-label="Your prediction" className="lab-ask-options">
+        {ask.options.map((o, i) => (
+          <button
+            key={i}
+            type="button"
+            className="lab-ask-o"
+            aria-pressed={guess === i}
+            disabled={guess !== null && guess !== i && i !== ask.answer}
+            data-state={guess === null ? undefined : i === ask.answer ? 'right' : guess === i ? 'wrong' : undefined}
+            onClick={() => guess === null && onGuess(i)}
+          >
+            {guess !== null && (i === ask.answer || i === guess) && <Icon icon={i === ask.answer ? Check : X} size={16} />}
+            <Inline text={o} />
+          </button>
+        ))}
+      </div>
+      <p className="lab-ask-why" role="status">
+        {guess !== null && (
+          <>
+            <span className="lab-ask-verdict">{right ? 'Yes.' : 'Not quite.'}</span> {!right && ask.miss?.[guess] && <Inline text={ask.miss[guess]} />} <Inline text={ask.why} />
+          </>
+        )}
+      </p>
+    </div>
   )
 }
 

@@ -34,7 +34,7 @@ const PARTS = [
   { id: "learn.dsa", parent: "learn", label: "DSA course", pages: "^/(courses/dsa|learn/dsa|solve/learn)(/|$)", api: "^/api/learn/problems(/|$)", href: "/courses/dsa", note: "The flagship course: written chapters, animations and problems in five languages.", files: ["client/src/learn/content/dsa/", "client/src/learn/algorithms/", "client/src/learn/engine/", "client/src/learn/ui/", "src/learn/problems/", "scripts/learn/"] },
   // Written lessons (the old GATE notes). The id stays gate.notes so choices already made keep working.
   { id: "gate.notes", parent: "learn", label: "Written lessons", pages: "^/(gate/notes(/|$)|courses/(?!dsa/)[^/]+/(?!skill(/|$))[^/?#]+/?$)", api: "^/api/gate/notes(/|$)", flag: "notes", href: "/courses/dl/place-value", note: "Lessons read in the notes reader (/courses/<subject>/<lesson>), with Focus reading, highlights and checks. Written so far: Digital Logic, Operating Systems, Discrete Maths. /gate/notes/… only redirects.", files: ["client/src/pages/gate/notes/", "client/src/components/reader/", "src/routes/gate-notes.js", "content/gate-notes/"] },
-  { id: "learn.languages_course", parent: "learn", label: "Programming languages course", pages: "^/learn/languages(/|$)", href: "/learn/languages", note: "C, C++, Java, Python, JavaScript, Go and Rust side by side; topics are being written one at a time.", files: ["client/src/pages/LanguagesCoursePage.tsx", "client/src/learn/content/languages/"] },
+  { id: "learn.languages_course", parent: "learn", label: "Programming languages course", pages: "^/learn/languages(/|$)", href: "/learn/languages", note: "One path of stops shared by C, C++, Java, Python, JavaScript, Go and Rust, then each language's own chapters at /learn/languages/<language>. ?from=python there shows only what changes from a language you know. Topics are written one at a time.", files: ["client/src/pages/LanguagesCoursePage.tsx", "client/src/pages/LanguagePage.tsx", "client/src/pages/learn-ink/languages/", "client/src/learn/content/languages/"] },
   { id: "learn.ai_courses", parent: "learn", label: "AI courses", pages: "^/learn/ai-courses(/|$)", href: "/learn/ai-courses", note: "Planned; the page lists what is coming.", files: ["client/src/pages/AiCoursesPage.tsx", "client/src/learn/content/ai/"] },
 
   { id: "engineering", label: "Nexora Engineering", pages: "^/engineering(/|$)", api: "^/api/engineering(/|$)", href: "/engineering", note: "How software works end to end, run live. Visitors without an account may try the hub, the labs and the first two lessons. A lesson marked draft is staff only; everyone else sees “coming soon”. /courses/engineering only redirects here.", files: ["client/src/pages/engineering/", "client/src/engineering/", "src/routes/engineering.js", "content/engineering/"] },
@@ -178,6 +178,7 @@ const ADMIN_FILES = {
   live: ["client/src/components/admin/console/ink/LiveInk.tsx", "src/live/config.js"],
   voice: ["client/src/components/admin/console/ink/VoiceInk.tsx", "src/voice/stt.js"],
   system: ["client/src/components/admin/console/ink/SystemInk.tsx"],
+  lessons: ["client/src/components/admin/console/ink/LessonsInk.tsx", "src/learn/health.js"],
   errors: ["client/src/components/admin/console/ink/ErrorsInk.tsx", "src/device-errors.js", "src/client-errors.js"],
 };
 // The names the console shows (client/src/pages/AdminPage.tsx), where they differ from src/authz/sections.js.
@@ -186,6 +187,7 @@ const ADMIN_NOTE = {
   overview: "The status board: what needs you first, the key numbers and the last 30 days.",
   live: "How study rooms and calls connect, and the monthly video limit.",
   voice: "Speech-to-text services for Indian speech, used in turn within their free limits.",
+  lessons: "Where students of the languages course answer wrong, need many tries or stop. Counts only.",
   errors: "Pages that broke on members' devices: find one reference, then mark each failure fixed or ignored.",
   system: "The server and database right now; signing everyone out is the owner's alone.",
 };
@@ -200,6 +202,7 @@ const ADMIN_SLUG = (id) => (id === "overview" ? "/?(\\?(?![^#]*section=)|$)" : `
     // Sections the console has that src/authz/sections.js does not list (their routes need site.settings, ai.manage or analytics.view).
     { id: "live", label: "Live", paths: [/^\/api\/admin\/live(\/|$)/] },
     { id: "voice", label: "Voice recognition", paths: [/^\/api\/admin\/voice-(stt|tts)(\/|$)/] },
+    { id: "lessons", label: "Lesson health", paths: [/^\/api\/admin\/lesson-health(\/|$)/] },
     { id: "errors", label: "Device errors", paths: [/^\/api\/admin\/client-errors(\/|$)/] },
     { id: "system", label: "Server health", paths: [/^\/api\/admin\/system(\/|$)/] },
   ];

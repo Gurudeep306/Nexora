@@ -16,12 +16,12 @@
   quick and a re-link is unhurried. Everything is a pure function of the
   two frames and a time t in [0, 1], so a scrubber can stop anywhere.
 */
-import type { Block, Field, Frame, Tone } from './model.ts'
+import type { Arc, Block, Field, Frame, Tone } from './model.ts'
 import { type Plot, FONT, refWidth, rowLift, textWidth, union, type FrameLayout, type Placed, type Rect, type Zone } from './layout.ts'
 import { allPlaces, flowPaths } from './flow.ts'
 import { easeEnter, easeExit, easeExpressive } from './bezier.ts'
 import { INK_BEATS, VALUE_FADE_MS, slideMs } from './grammar.ts'
-import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
+import { HEAD_LEN, orthoPath, pointAt, portsOf, routeOrtho, routeArc, routeStraight, slice, toD, tracksOf, type Exit, type Path, type Pt, type Track } from './route.ts'
 
 export const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const easeOut = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3))
@@ -45,6 +45,7 @@ export interface Wire {
   dashed?: boolean
   traffic?: 1 | 2 | 3
   ends?: { head?: 'triangle'; tail?: 'diamond' }
+  arc?: Arc
 }
 
 /** Every connector a frame draws: reference fields and links. */
@@ -66,14 +67,14 @@ export function wiresOf(f: Frame): Wire[] {
       }
   }
   for (const l of Object.values(f.links))
-    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}) })
+    if (f.blocks[l.from] && f.blocks[l.to]) out.push({ id: l.id, kind: 'link', from: l.from, to: l.to, directed: l.directed, tone: l.tone, label: l.label, toPin: l.toPin, flow: l.flow, dashed: l.dashed, traffic: l.traffic, ...(l.ends ? { ends: l.ends } : {}), ...(l.arc ? { arc: l.arc } : {}) })
   return out
 }
 
 /** Rectangle of a block's reference compartment (where its arrow starts). */
 export function refCell(b: Block, r: Rect, key: string): Rect {
   if (b.shape === 'record') {
-    const w = refWidth
+    const w = refWidth(b)
     const lefts = b.fields.filter((f) => f.ref && f.left)
     const rights = b.fields.filter((f) => f.ref && !f.left)
     const l = lefts.findIndex((f) => f.key === key)
@@ -88,7 +89,7 @@ export function refCell(b: Block, r: Rect, key: string): Rect {
 export function dataCell(b: Block, r: Rect): Rect {
   const lefts = b.fields.filter((f) => f.ref && f.left).length
   const rights = b.fields.filter((f) => f.ref && !f.left).length
-  return { x: r.x + lefts * refWidth, y: r.y, w: r.w - (lefts + rights) * refWidth, h: r.h }
+  return { x: r.x + lefts * refWidth(b), y: r.y, w: r.w - (lefts + rights) * refWidth(b), h: r.h }
 }
 
 /** Height of a reference's dot. With references on both sides, the two lines run apart (next above, prev below). */
@@ -207,7 +208,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       const taken0 = (incoming.get(w.to) ?? []).some((x) => x !== w && ahead(x))
       const k = same.indexOf(w)
       const shift = same.length > 1 || taken0 ? (k - (same.length - 1) / 2) * 14 + (taken0 ? 14 : 0) : 0
-      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right'))
+      // A named cell of an object has its name under it: never come in from below.
+      const named = !!bb.caption && !!bb.group?.startsWith('o:')
+      const ports = portsOf(rb, shift).filter((p) => (leftRef ? p.side !== 'left' : p.side !== 'right') && !(p.side === 'bottom' && named))
       // Leave through the right edge by default; through the top or bottom of the
       // reference compartment when the target is behind (a reversed link curls back).
       const vx = cell.x + cell.w - 13
@@ -242,6 +245,9 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       path ??= routeOrtho([{ p: s0, out: 'right' }], [{ p: [rb.x + inset, py], side: 'left' }], obstacles, taken, w.from)
       taken.push(...tracksOf(path, w.from))
       out.push({ ...w, path })
+    } else if (w.arc) {
+      const path = routeArc(ra, rb, w.arc, w.directed)
+      out.push({ ...w, path, labelAt: w.label ? pointAt(path.pts, path.len / 2).p : undefined })
     } else if (cellKind(f, ba, bb)) {
       out.push({ ...w, ...cellRoute(ra, rb, w, rects, obstacles, arcs) })
     } else if (w.from === w.to) {
@@ -263,15 +269,33 @@ export function routeWires(f: Frame, wires: Wire[], rects: Record<string, Rect>,
       if (path.len < 26) path = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', 20, w.directed)
       let best = path
       let bestCost = cost(path.pts)
-      for (const extra of [24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150]) {
-        if (!bestCost) break
-        const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
-        const c = cost(alt.pts)
-        if (c < bestCost) {
-          best = alt
-          bestCost = c
+      const bow = (extras: number[]) => {
+        for (const extra of extras) {
+          if (!bestCost) break
+          const alt = routeStraight(ra, rb, ba.shape === 'circle', bb.shape === 'circle', base + (two ? Math.abs(extra) : extra), w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
         }
       }
+      // Past a file in between, beside a lesson's code: out of one side and back into it. A wide bow would take the drawing's width.
+      const home = f.structures.find((x) => x.id === ba.of)
+      if (home?.kind === 'filemap' && home.dense) {
+        if (Math.abs(ra.x - rb.x) >= 4) bow([24, -24, 44, -44])
+        for (const turn of [-20, 20, -32, 32]) {
+          if (!bestCost) break
+          const side = turn < 0 ? 0 : 1
+          const alt = routeArc(ra, rb, { from: [side, 0.5], to: [side, 0.5], turn }, w.directed)
+          const c = cost(alt.pts)
+          if (c < bestCost) {
+            best = alt
+            bestCost = c
+          }
+        }
+      }
+      bow([24, -24, 44, -44, 66, -66, 90, -90, 120, -120, 150, -150])
       path = best
       // No curve clears them (a crowded phone layout): go round at right angles.
       if (bestCost) {

@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { SPEEDS, nudgeVizSpeed, useVizSpeed } from '@/viz/speed'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, History, Maximize2, Minimize2, Pause, Play, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import './player-ink.css'
+import type { PlLang } from '../content/languages/langs'
 import { tokenize } from './code'
 import type { Frame, Lang, Role, Structure } from './types'
 import { CallsView, OutputView, VarsView } from './views/Side'
@@ -17,6 +18,7 @@ import type { WhatIf } from '@/voice/scene/parse'
 import { normalize, sameWord } from '@/voice/actions/match'
 import { EVENTS } from '@/voice/scene/parse'
 import { ALIASES } from '@/voice/scene/resolve'
+import { Inline } from '../md'
 
 /*
  * The trace player. The DSA chapters (VizPlayer: an
@@ -74,7 +76,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code', plain }: { lines: string[]; hot: Set<number>; lang: Lang; layoutKey: string; label?: string; /** Everyday sentences, not code: they wrap and are not coloured. */ plain?: boolean }) {
+export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', room, plain }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string; /** Keep room for this many lines. */ room?: number; /** Steps in everyday words: they wrap, in the interface face, with nothing coloured. */ plain?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -85,9 +87,10 @@ export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code', plain }
     el.scrollTo({ top: Math.max(0, row.offsetTop - el.clientHeight / 3), behavior: 'smooth' })
   }, [first, lang])
   return (
-    <div ref={box} tabIndex={0} role="group" aria-label={label} className="viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 font-mono text-[12.5px] leading-[1.75]">
+    <div ref={box} tabIndex={0} role="group" aria-label={label} data-plain={plain || undefined} className={cn('viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 leading-[1.75]', plain ? 'text-sm' : 'font-mono text-[12.5px]')} style={room ? { minHeight: `min(360px, calc(${room} * 1lh + 1rem))` } : undefined}>
       {lines.map((line, i) => (
-        <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold')}>
+        <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold', off?.has(i) && 'viz-code-off')}>
+          {off?.has(i) && <span className="sr-only">Skipped: </span>}
           {hot.has(i) &&
             (i === first ? (
               <motion.span layoutId={`hl-${layoutKey}`} className="viz-code-bar absolute inset-y-0 left-0 w-full" transition={{ type: 'spring', stiffness: 500, damping: 40 }} />
@@ -96,7 +99,7 @@ export function CodeLines({ lines, hot, lang, layoutKey, label = 'Code', plain }
             ))}
           <span className="viz-code-no relative w-9 shrink-0 pr-3 text-right select-none">{hot.has(i) ? '▸' : i + 1}</span>
           {plain ? (
-            <span className="relative min-w-0 flex-1 font-sans">{line.trim()}</span>
+            <span className="relative min-w-0 flex-1 font-sans" style={{ paddingInlineStart: `${line.search(/\S|$/) / 4}em` }}>{line.trim()}</span>
           ) : (
             <span className="relative whitespace-pre">
               {tokenize(line, lang).map((t, k) => (
@@ -179,16 +182,21 @@ export interface FramePlayerProps {
   /** Under the stage: a banner such as "showing the first 3000 steps". */
   footnote?: ReactNode
   /** Full-width panel under the controls (Mirror Run). */
-  after?: ReactNode
+  /** An element, never a bare number: a condition such as `list.length && …` would print its 0 or its count. */
+  after?: ReactElement
+  /** No head: the figure's own caption names it (the languages course, where the animation is the first thing on the page). */
+  compact?: boolean
   className?: string
   /** Scene Voice "what if…": re-run on a changed input (VizPlayer supplies it). */
   onWhatIf?: (input: WhatIf) => { say: string } | { error: string }
+  /** The question the animation stops for was answered. */
+  onAnswer?: (right: boolean) => void
   /**
    * Pause and predict: on each of these frames the player stops and shows the
    * question under the stage; playing goes on once `resume` is called (a right
    * answer, or Skip). Stepping by hand is never blocked.
    */
-  ask?: { frame: number; render: (resume: () => void) => ReactNode }[]
+  stops?: { frame: number; render: (resume: () => void) => ReactNode }[]
 }
 
 const GUESS_STOP = new Set(['the', 'a', 'an', 'is', 'it', 'will', 'to', 'of', 'and', 'then', 'so', 'now', 'next', 'hoga', 'hogi', 'ho', 'ga', 'ki', 'ka', 'ke', 'se', 'aur', 'phir', 'woh', 'yeh', 'i', 'think', 'we', 'karenge', 'karega', 'karegi', 'jayega', 'jayegi', 'wala', 'wali', 'with', 'at', 'in', 'on'])
@@ -209,7 +217,7 @@ function guessScore(guess: string, frame: Frame): number {
   return hit / said.length
 }
 
-export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, className, onWhatIf, ask }: FramePlayerProps) {
+export function FramePlayer({ id, title, blurb, frames, error, header, code, codeTabs, legend, resetKey, syncTo, autoplay = true, marks, footnote, after, compact, className, onWhatIf, onAnswer, stops }: FramePlayerProps) {
   const [idx, setIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
   // One speed shared with every lesson animation (viz/speed.ts).
@@ -232,6 +240,10 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   // as the page scrolls.
   const still = useReducedMotion()
   const [hold, setHold] = useState(false)
+  // A question recorded in the trace (Tracer.ask): the player stops once before that step.
+  const [asking, setAsking] = useState(false)
+  const [picked, setPicked] = useState<number | null>(null)
+  const [asked, setAsked] = useState(false)
   const [touched, setTouched] = useState(!autoplay)
 
   // A new input or a new run starts from the first step (adjusted during
@@ -245,20 +257,28 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
     setIdx(0)
     setPlaying(false)
     setTouched(true)
+    setAsking(false)
+    setAsked(false)
+    setPicked(null)
   }
 
   const last = frames.length - 1
   const at = Math.max(0, Math.min(idx, last))
   const frame = frames[at]
   // The question on this frame, until it is answered or skipped.
-  const pending = ask?.find((a) => a.frame === at && !cleared.has(a.frame))
+  const pending = stops?.find((a) => a.frame === at && !cleared.has(a.frame))
   const resume = (f: number) => () => {
     setCleared((c) => new Set(c).add(f))
     setTouched(true)
     setPlaying(true)
   }
   const { seen: inView, on: onScreen } = useInView(stageRef)
-  const running = playing && onScreen && at < last && !(hold && !touched) && !pending
+  const running = playing && onScreen && at < last && !asking && !(hold && !touched) && !pending
+  const askAt = useMemo(() => frames.findIndex((f) => f.ask), [frames])
+  const ask = askAt > 0 ? frames[askAt].ask! : null
+  const due = !!ask && !asked && at + 1 === askAt
+  // The verdict stays on screen with the step it is about.
+  const verdict = ask && picked !== null && at === askAt ? (picked === ask.answer ? 'right' : 'wrong') : null
 
   useEffect(() => {
     if (still || touched) return
@@ -279,13 +299,14 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   useEffect(() => {
     if (!running || waiting || settledAt !== at) return
     const t = window.setTimeout(() => {
-      if (predict) {
+      if (due) setAsking(true)
+      else if (predict) {
         setPlaying(false)
         setWaiting(true)
       } else setIdx((i) => Math.min(i + 1, last))
-    }, 700 / speed)
+    }, (verdict ? 3200 : 700) / speed)
     return () => window.clearTimeout(t)
-  }, [running, at, last, speed, predict, waiting, settledAt])
+  }, [running, at, last, speed, predict, waiting, settledAt, due, verdict])
 
   useEffect(() => {
     if (!focus) return
@@ -303,8 +324,30 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const go = (i: number) => {
     setTouched(true)
     setWaiting(false)
+    setAsking(false)
     setIdx(Math.max(0, Math.min(last, i)))
     setPlaying(false)
+  }
+  /** One step on: a question that is due comes first; asked again, it shows what happens without an answer. */
+  const forward = () => {
+    if (due && !asking) {
+      setTouched(true)
+      setPlaying(false)
+      setAsking(true)
+    } else {
+      if (asking) setAsked(true)
+      go(at + 1)
+    }
+  }
+  const answer = (i: number) => {
+    setPicked(i)
+    if (ask) onAnswer?.(i === ask.answer)
+    setAsked(true)
+    setAsking(false)
+    setTouched(true)
+    setIdx(askAt)
+    // The options leave the page; the keyboard stays with the animation.
+    rootRef.current?.focus({ preventScroll: true })
   }
   const reveal = () => {
     setWaiting(false)
@@ -312,9 +355,9 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   }
 
   // Scene Voice: the mic can drive this player (voice/scene/active.ts).
-  const live = useRef({ frames, at, last, waiting, onWhatIf, title })
+  const live = useRef({ frames, at, last, waiting, onWhatIf, title, asking, ask, answer })
   useLayoutEffect(() => {
-    live.current = { frames, at, last, waiting, onWhatIf, title }
+    live.current = { frames, at, last, waiting, onWhatIf, title, asking, ask, answer }
   })
   useEffect(() => {
     const flash = () => setVoiceHit((n) => n + 1)
@@ -363,9 +406,17 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
         setPredict(on)
         setWaiting(false)
       },
-      awaitingGuess: () => live.current.waiting,
+      awaitingGuess: () => live.current.waiting || live.current.asking,
       guess: (text) => {
         const { frames: fs, at: i } = live.current
+        if (live.current.asking && live.current.ask) {
+          const { options, answer: right } = live.current.ask
+          const said = ` ${normalize(text)} `
+          const pick = options.findIndex((o) => said.includes(` ${normalize(o)} `))
+          if (pick < 0) return `Say one of these: ${options.join(', ')}.`
+          live.current.answer(pick)
+          return `${pick === right ? 'Yes!' : `Not quite: ${options[right]}.`} ${fs[i + 1]?.note ?? ''}`
+        }
         const next = fs[i + 1]
         if (!next) return 'That was the last step.'
         const good = guessScore(text, next) >= 0.34
@@ -380,6 +431,13 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const toggle = () => {
     setTouched(true)
     setHold(false)
+    if (asking) {
+      setAsking(false)
+      setAsked(true)
+      setIdx(askAt)
+      setPlaying(true)
+      return
+    }
     if (at >= last) {
       setIdx(0)
       setPlaying(true)
@@ -394,13 +452,15 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
 
   const onKey = (e: React.KeyboardEvent) => {
     const tag = (e.target as HTMLElement).tagName
+    // Space on a button presses that button.
+    if (e.key === ' ' && tag === 'BUTTON') return
     if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return
     if (e.key === ' ' || e.key === 'k') {
       e.preventDefault()
       toggle()
     } else if (e.key === 'ArrowRight' || e.key === 'l') {
       e.preventDefault()
-      go(at + 1)
+      forward()
     } else if (e.key === 'ArrowLeft' || e.key === 'j') {
       e.preventDefault()
       go(at - 1)
@@ -418,6 +478,52 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
   const roles = frame ? rolesIn(frame.structures) : []
   const pct = last > 0 ? (at / last) * 100 : 0
 
+  const controls = (
+    <div className="viz-controls relative border-t border-border px-3 py-2.5 sm:px-4">
+      <div className="viz-progress absolute inset-x-0 top-0 h-[2px]">
+        <motion.div className="h-full bg-accent-brand" initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 300, damping: 34 }} />
+      </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex items-center gap-0.5">
+          <Ctl label="Restart (Home)" onClick={() => go(0)} icon={<SkipBack />} />
+          <Ctl label="Previous step (←)" onClick={() => go(at - 1)} icon={<ChevronLeft />} disabled={at <= 0} />
+          <button type="button" onClick={toggle} className="viz-play mx-1 flex size-10 cursor-pointer items-center justify-center rounded-full" aria-label={running ? 'Pause' : 'Play'} title={running ? 'Pause (Space)' : 'Play (Space)'}>
+            {running ? <Pause className="size-4" /> : at >= last && last > 0 ? <RotateCcw className="size-4" /> : <Play className="size-4 translate-x-px" />}
+          </button>
+          <Ctl label="Next step (→)" onClick={forward} icon={<ChevronRight />} disabled={at >= last} />
+          {!compact && <Ctl label="Last step (End)" onClick={() => go(last)} icon={<SkipForward />} />}
+          {compact && <Ctl label={focus ? 'Exit full screen (Esc)' : 'Full screen (F)'} onClick={() => setFocus((f) => !f)} icon={focus ? <Minimize2 /> : <Maximize2 />} />}
+        </div>
+        <div className={cn('relative flex-1', compact ? 'vzi-scrub-box min-w-[64px]' : 'min-w-[120px]')}>
+          {marks && last > 0 && (
+            <div className="viz-marks pointer-events-none absolute inset-x-0 -top-1.5 h-1.5" aria-hidden="true">
+              {marks.slice(0, 200).map((m, i) => (
+                <span key={i} className={cn('viz-mark absolute top-0 h-1.5 w-[2px] rounded-full', `viz-mark-${m.kind}`)} style={{ left: `${(m.at / last) * 100}%` }} title={m.label} />
+              ))}
+            </div>
+          )}
+          <input type="range" min={0} max={Math.max(0, last)} value={at} onChange={(e) => go(Number(e.target.value))} className="viz-scrub w-full" aria-label="Step" style={{ ['--pct' as string]: `${pct}%` }} />
+        </div>
+        <span className="viz-count vzi-count">
+          {compact ? <><span className="sr-only">Step </span><span className="vzi-at" style={{ minInlineSize: `${String(frames.length).length}ch` }}>{frames.length ? at + 1 : 0}</span><span aria-hidden="true"> / </span><span className="sr-only"> of </span>{frames.length}</> : <>Step {frames.length ? at + 1 : 0} of {frames.length}</>}
+        </span>
+        {compact ? (
+          <button type="button" className="vzi-speed" onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])} aria-label={`Speed ${speed}×. Change it`} title="Speed">
+            {speed}×
+          </button>
+        ) : (
+          <div className="viz-tabs flex items-center gap-0.5 rounded-lg p-0.5" role="group" aria-label="Speed">
+            {SPEEDS.map((s) => (
+              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className="vzi-speed">
+                {s}×
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+
   const body = (
     <div
       ref={rootRef}
@@ -428,10 +534,11 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
       onFocus={(e) => e.currentTarget.matches(':focus-visible, :has(:focus-visible)') && setHold(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
       className={cn('viz-player vzi outline-none', focus && 'viz-focus', className)}
+      data-compact={compact || undefined}
       data-voice-hit={voiceHit % 2 ? 'a' : voiceHit ? 'b' : undefined}
       aria-label={`Animation: ${title}`}
     >
-      <div className="viz-head border-b border-border px-4 pt-3 pb-3">
+      {!compact && <div className="viz-head border-b border-border px-4 pt-3 pb-3">
         <div className="flex items-start gap-3">
           {/* No icon tile and no eyebrow: the title reads as the figure's caption. */}
           <div className="min-w-0 flex-1">
@@ -443,38 +550,63 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
           </button>
         </div>
         {header}
-      </div>
+      </div>}
 
       <div className={cn('grid gap-0', focus ? 'xl:grid-cols-[minmax(0,1.55fr)_minmax(360px,1fr)]' : 'lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]')}>
         <div className="flex min-w-0 flex-col border-border lg:border-r">
           {/* Wide animations scale to fit, so the stage is a named group the keyboard can reach (a group, not a landmark: a lesson may show the same animation twice). */}
-          <div ref={stageRef} tabIndex={0} role="group" aria-label={`Animation: ${title}`} className={cn('viz-stage flex flex-1 flex-col justify-center px-3 py-5 sm:px-4 sm:py-7', focus ? 'min-h-[48vh]' : 'min-h-[190px] sm:min-h-[250px]')}>
+          <div ref={stageRef} tabIndex={0} role="group" aria-label={`Animation: ${title}`} className={cn('viz-stage flex flex-1 flex-col justify-center px-3 py-5 sm:px-4 sm:py-7', focus ? 'min-h-[48vh]' : compact ? 'vzi-fit' : 'min-h-[190px] sm:min-h-[250px]')}>
             {error ? (
               typeof error === 'string' ? <p className="text-center text-[13px] text-state-error">{error}</p> : error
             ) : onStage.length ? (
-              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} />
+              <MotionStage frames={motionFrames} index={at} speed={speed} label={`${title}. Step ${at + 1} of ${frames.length}: ${frame?.note ?? ''}`} onSettled={(i) => setSettledAt(i)} tight={compact} />
             ) : frame ? (
               <p className="vzi-quiet">Nothing made yet on this step.</p>
             ) : null}
           </div>
           {frame && (
-            <div className="viz-note border-t border-border px-4 py-3">
-              {frame.lens && <LensRow lens={frame.lens} key={`lens-${at}`} />}
-              <div className="flex gap-3">
-                <span className="viz-step-chip mt-0.5 shrink-0 font-mono">{at + 1}</span>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.p key={at} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="vzi-note-text">
-                    {frame.note}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-              {roles.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
-                  {roles.map((r) => (
-                    <span key={r} className="vzi-legend">
-                      <span className="nm-swatch" data-tone={ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
+            <div className="viz-note border-t border-border px-4 py-3" data-asks={ask ? '' : undefined}>
+              <div className="vzi-say" inert={asking || undefined} data-off={asking || undefined}>
+                {verdict && ask && (
+                  <p className="vzi-verdict" data-tone={verdict} role="status">
+                    {verdict === 'right' ? <Check /> : <X />}
+                    <span>
+                      {verdict === 'right' ? 'Yes.' : <>Not quite. It is: <Inline text={ask.options[ask.answer]} />.</>} {ask.why && <span className="vzi-why"><Inline text={ask.why} /></span>}
                     </span>
-                  ))}
+                  </p>
+                )}
+                {frame.lens && <LensRow lens={frame.lens} key={`lens-${at}`} />}
+                <div className="flex gap-3">
+                  <span className="viz-step-chip mt-0.5 shrink-0 font-mono">{at + 1}</span>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.p key={at} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.18 }} className="vzi-note-text">
+                      {frame.note}
+                    </motion.p>
+                  </AnimatePresence>
+                </div>
+                {roles.length > 0 && !verdict && (
+                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 pl-10">
+                    {roles.map((r) => (
+                      <span key={r} className="vzi-legend">
+                        <span className="nm-swatch" data-tone={r === 'window' ? 'visited' : ROLE_TONE[r]} /> {legend?.[r] ?? ROLE_LABEL[r]}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {/* The question lies in the step's own space, which is always tall enough for it, so nothing moves when it is asked. */}
+              {ask && (
+                <div className="vzi-ask" inert={!asking || undefined} data-off={!asking || undefined}>
+                  <p className="vzi-ask-q" id={`${id}-ask`} aria-live="polite">
+                    <Inline text={ask.q} />
+                  </p>
+                  <div className="vzi-ask-options" role="group" aria-labelledby={`${id}-ask`}>
+                    {ask.options.map((o, i) => (
+                      <button key={o} type="button" className="vzi-btn" onClick={() => answer(i)}>
+                        <Inline text={o} />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -500,10 +632,12 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
             </div>
           )}
           {footnote && <div className="viz-footnote vzi-foot">{footnote}</div>}
+          {/* In a lesson the buttons sit under the sentence, beside the code, so picture, sentence and buttons share one screen. */}
+          {compact && controls}
         </div>
 
         <div className="viz-side flex min-w-0 flex-col gap-3 p-3">
-          <div className="flex items-center gap-2">
+          <div className={cn('flex items-center gap-2', compact && 'hidden')}>
             <div className="min-w-0 flex-1">{codeTabs}</div>
             <button type="button" onClick={() => setLog((v) => !v)} className={cn('viz-icon-btn', log && 'viz-icon-btn-on')} aria-pressed={log} aria-label="Step log" title="Step log">
               <History />
@@ -522,42 +656,7 @@ export function FramePlayer({ id, title, blurb, frames, error, header, code, cod
         </div>
       </div>
 
-      <div className="viz-controls relative border-t border-border px-3 py-2.5 sm:px-4">
-        <div className="viz-progress absolute inset-x-0 top-0 h-[2px]">
-          <motion.div className="h-full bg-accent-brand" initial={false} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 300, damping: 34 }} />
-        </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="flex items-center gap-0.5">
-            <Ctl label="Restart (Home)" onClick={() => go(0)} icon={<SkipBack />} />
-            <Ctl label="Previous step (←)" onClick={() => go(at - 1)} icon={<ChevronLeft />} disabled={at <= 0} />
-            <button type="button" onClick={toggle} className="viz-play mx-1 flex size-10 cursor-pointer items-center justify-center rounded-full" aria-label={running ? 'Pause' : 'Play'} title={running ? 'Pause (Space)' : 'Play (Space)'}>
-              {running ? <Pause className="size-4" /> : at >= last && last > 0 ? <RotateCcw className="size-4" /> : <Play className="size-4 translate-x-px" />}
-            </button>
-            <Ctl label="Next step (→)" onClick={() => go(at + 1)} icon={<ChevronRight />} disabled={at >= last} />
-            <Ctl label="Last step (End)" onClick={() => go(last)} icon={<SkipForward />} />
-          </div>
-          <div className="relative min-w-[120px] flex-1">
-            {marks && last > 0 && (
-              <div className="viz-marks pointer-events-none absolute inset-x-0 -top-1.5 h-1.5" aria-hidden="true">
-                {marks.slice(0, 200).map((m, i) => (
-                  <span key={i} className={cn('viz-mark absolute top-0 h-1.5 w-[2px] rounded-full', `viz-mark-${m.kind}`)} style={{ left: `${(m.at / last) * 100}%` }} title={m.label} />
-                ))}
-              </div>
-            )}
-            <input type="range" min={0} max={Math.max(0, last)} value={at} onChange={(e) => go(Number(e.target.value))} className="viz-scrub w-full" aria-label="Step" style={{ ['--pct' as string]: `${pct}%` }} />
-          </div>
-          <span className="viz-count vzi-count">
-            Step {frames.length ? at + 1 : 0} of {frames.length}
-          </span>
-          <div className="viz-tabs flex items-center gap-0.5 rounded-lg p-0.5" role="group" aria-label="Speed">
-            {SPEEDS.map((s) => (
-              <button key={s} type="button" onClick={() => setSpeed(s)} aria-pressed={speed === s} className="vzi-speed">
-                {s}×
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      {!compact && controls}
       {after && <div className="viz-after border-t border-border px-3 py-3 sm:px-4">{after}</div>}
     </div>
   )

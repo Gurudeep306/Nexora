@@ -1,4 +1,5 @@
 import type { Lang } from './types'
+import type { PlLang } from '../content/languages/langs'
 
 export interface ParsedCode {
   lines: string[]
@@ -6,16 +7,17 @@ export interface ParsedCode {
   steps: Map<string, number[]>
 }
 
-const MARK = /\s*(?:\/\/|#|--)\s*@([\w,.-]+)\s*$/
+const MARK = /\s*(?:\/\/|#|--)\s*@([\w,.!-]+)\s*$/
 /** A marker after a real comment: `x = 1   // 1 op   @init` keeps "// 1 op". */
-const MARK_NOTE = /(\/\/|#)(\s*)([^@]*?\S)\s+@([\w,.-]+)\s*$/
+const MARK_NOTE = /(\/\/|#)(\s*)([^@]*?\S)\s+@([\w,.!-]+)\s*$/
 
 /**
  * Code is authored with trailing step markers, e.g.
  *   `if (a[j] < a[best]) best = j;   // @compare`
  * The marker is stripped from what the learner sees and remembered as
  * "this line belongs to step compare". A line may carry several steps
- * (`@compare,swap`), and a step may span several lines.
+ * (`@compare,swap`), and a step may span several lines. `@!step` marks a line
+ * that step skips: it is struck through, never lit as if it ran.
  */
 export function parseCode(src: string): ParsedCode {
   const raw = src.replace(/^\n+|\s+$/g, '').split('\n')
@@ -58,6 +60,10 @@ const KW: Record<Lang, string[]> = {
 
 /** The Programming Languages course's other languages, and fuller lists for whole programs. */
 const KW_MORE: Record<string, string[]> = {
+  ts: ['function', 'for', 'while', 'if', 'else', 'return', 'const', 'let', 'var', 'of', 'in', 'true', 'false', 'null', 'undefined', 'break', 'continue', 'new', 'class', 'type', 'interface', 'enum', 'number', 'string', 'boolean', 'void', 'unknown', 'any', 'never', 'readonly', 'as', 'async', 'await', 'typeof', 'this', 'extends', 'implements', 'static', 'switch', 'case', 'default', 'do', 'try', 'catch', 'finally', 'throw', 'import', 'export', 'from', 'console'],
+  csharp: ['int', 'long', 'double', 'bool', 'char', 'string', 'void', 'var', 'for', 'foreach', 'in', 'while', 'do', 'if', 'else', 'return', 'using', 'namespace', 'class', 'struct', 'record', 'interface', 'enum', 'new', 'static', 'public', 'private', 'protected', 'readonly', 'const', 'true', 'false', 'null', 'break', 'continue', 'switch', 'case', 'default', 'try', 'catch', 'finally', 'throw', 'async', 'await', 'this', 'base', 'Console'],
+  kotlin: ['fun', 'val', 'var', 'for', 'in', 'while', 'do', 'if', 'else', 'when', 'return', 'class', 'object', 'interface', 'data', 'is', 'as', 'true', 'false', 'null', 'break', 'continue', 'until', 'downTo', 'step', 'Int', 'Long', 'Double', 'String', 'Boolean', 'Char', 'try', 'catch', 'finally', 'throw', 'this', 'super', 'import', 'package', 'println', 'print'],
+  swift: ['func', 'let', 'var', 'for', 'in', 'while', 'repeat', 'if', 'else', 'guard', 'switch', 'case', 'default', 'return', 'class', 'struct', 'enum', 'protocol', 'extension', 'import', 'true', 'false', 'nil', 'break', 'continue', 'where', 'Int', 'Double', 'String', 'Bool', 'Character', 'try', 'catch', 'throw', 'throws', 'do', 'self', 'init', 'print'],
   go: ['package', 'import', 'func', 'var', 'const', 'type', 'struct', 'interface', 'map', 'chan', 'go', 'defer', 'select', 'switch', 'case', 'default', 'fallthrough', 'for', 'range', 'if', 'else', 'return', 'break', 'continue', 'goto', 'true', 'false', 'nil', 'int', 'int8', 'int16', 'int32', 'int64', 'uint', 'uint8', 'uint32', 'uint64', 'float32', 'float64', 'string', 'bool', 'byte', 'rune', 'error', 'make', 'new', 'len', 'cap', 'append', 'panic', 'recover', 'any'],
   rust: ['fn', 'let', 'mut', 'const', 'static', 'struct', 'enum', 'impl', 'trait', 'type', 'pub', 'use', 'mod', 'crate', 'self', 'Self', 'super', 'match', 'if', 'else', 'loop', 'while', 'for', 'in', 'return', 'break', 'continue', 'as', 'ref', 'move', 'where', 'dyn', 'unsafe', 'async', 'await', 'true', 'false', 'Some', 'None', 'Ok', 'Err', 'Option', 'Result', 'Box', 'Vec', 'String', 'i8', 'i16', 'i32', 'i64', 'i128', 'isize', 'u8', 'u16', 'u32', 'u64', 'u128', 'usize', 'f32', 'f64', 'bool', 'char', 'str'],
   cpp: ['char', 'float', 'short', 'unsigned', 'signed', 'public', 'private', 'protected', 'virtual', 'override', 'static', 'this', 'operator', 'friend', 'enum', 'union', 'switch', 'case', 'default', 'do', 'try', 'catch', 'throw', 'noexcept', 'constexpr', 'explicit', 'inline', 'mutable', 'typedef', 'map', 'set', 'pair', 'unique_ptr', 'shared_ptr', 'endl', 'sizeof', 'final', 'goto'],
@@ -85,7 +91,7 @@ function commentStart(line: string, mark: string): number {
   return -1
 }
 
-export function tokenize(line: string, lang: Lang | 'go' | 'rust'): Tok[] {
+export function tokenize(line: string, lang: Lang | PlLang): Tok[] {
   const kws = new Set([...((KW as Record<string, string[]>)[lang] ?? []), ...(KW_MORE[lang] ?? [])])
   const out: Tok[] = []
   const comment = lang === 'python' ? '#' : lang === 'pseudo' ? '//' : '//'

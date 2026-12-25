@@ -1,4 +1,4 @@
-import { Fragment, useMemo, type ReactNode } from 'react'
+import { Fragment, createContext, useContext, useMemo, type ReactNode } from 'react'
 import katex from 'katex'
 import { mathLabelled } from './mathLabelled'
 import { displayBlock, inlineTokens } from './mdInline'
@@ -24,16 +24,22 @@ function math(src: string, display: boolean) {
   }
 }
 
+/** The languages course marks its terms: given a sentence, the number of a plain-text token in it and that text. */
+export const WordMarks = createContext<((sentence: string, token: number, s: string) => ReactNode) | null>(null)
+
 export function Inline({ text, header }: { text: string; header?: boolean }) {
   // The tokens (and their order) live in mdInline.ts, shared with the GATE
   // rendering audit. <u>underline</u> and <br> are the only HTML the
   // (transcribed) GATE papers use; both become React elements and nothing is
   // injected except KaTeX's own output.
   const nodes: ReactNode[] = []
+  const mark = useContext(WordMarks)
   let k = 0
-  for (const t of inlineTokens(text)) {
+  for (const [i, t] of inlineTokens(text).entries()) {
     switch (t.k) {
       case 'text':
+        nodes.push(mark ? <Fragment key={k++}>{mark(text, i, t.s)}</Fragment> : t.s)
+        break
       case 'escape':
         nodes.push(t.s)
         break

@@ -16,6 +16,7 @@ import { ProgressRing, useRowKeys } from '@/components/learn-kit'
 import { SubjectArt, hueFor } from '@/components/ink/SubjectArt'
 import { subjectPage, type CourseTree, type SubjectProgress, type TreeSubject } from './tree'
 import { SUBJECT_ROLES } from './roles'
+import { HOME as LANGUAGES_HOME, subjectLanguageHref } from '@/pages/learn-ink/languages/slugs'
 import { matchesStatus, percent, stateOf, subjectCounts, subjectFacts, subjectLine, type StatusFilter } from '@/pages/courses/coursesData'
 
 /** Short names for the pills; the section heading keeps the full one. */
@@ -88,7 +89,22 @@ export function CourseShelf({ tree, progress, signedOut, status, filter }: { tre
                   ))}
               </ul>
             )}
-            {subjects.some((s) => s.soon) && <SoonGrid subjects={subjects.filter((s) => s.soon)} hue={hueFor(stream.id)} gate={gate} />}
+            {subjects.some(inLanguages) && (
+              <TileGrid
+                heading={
+                  <>
+                    One course for all of them: <Link to={LANGUAGES_HOME}>Programming languages</Link>
+                  </>
+                }
+                subjects={subjects.filter(inLanguages)}
+                hue={hueFor(stream.id)}
+                gate={gate}
+                to={(id) => subjectLanguageHref(id) ?? LANGUAGES_HOME}
+              />
+            )}
+            {subjects.some((s) => s.soon && !inLanguages(s)) && (
+              <TileGrid heading="Coming soon" count subjects={subjects.filter((s) => s.soon && !inLanguages(s))} hue={hueFor(stream.id)} gate={gate} to={subjectPage} />
+            )}
           </section>
         ))}
         {!shown.length && <p className="cx-empty">No subjects match this filter.</p>}
@@ -97,17 +113,20 @@ export function CourseShelf({ tree, progress, signedOut, status, filter }: { tre
   )
 }
 
-/** Subjects still being written: small tiles after the ones you can read, so the list stays about what is ready. */
-function SoonGrid({ subjects, hue, gate }: { subjects: TreeSubject[]; hue: ReturnType<typeof hueFor>; gate: Set<string> }) {
+/** A language with no lessons of its own here: the programming languages course teaches it. */
+const inLanguages = (s: TreeSubject) => !!s.soon && !!subjectLanguageHref(s.id)
+
+/** Small tiles after the subjects you can read: languages taught in their own course, and what is still being written. */
+function TileGrid({ heading, count = false, subjects, hue, gate, to }: { heading: ReactNode; count?: boolean; subjects: TreeSubject[]; hue: ReturnType<typeof hueFor>; gate: Set<string>; to: (id: string) => string }) {
   return (
     <div className="cs-soon-block">
       <p className="cs-soon-h">
-        Coming soon <span className="t-num">{subjects.length}</span>
+        <span>{heading}</span> {count && <span className="t-num">{subjects.length}</span>}
       </p>
       <ul className="cs-soon-grid">
         {subjects.map((s) => (
           <li key={s.id}>
-            <Link to={subjectPage(s.id)} className="cs-tile" data-lk-row-link="">
+            <Link to={to(s.id)} className="cs-tile" data-lk-row-link="">
               <SubjectArt id={s.id} hue={hue} size={32} className="cs-tile-art" />
               <span className="cs-tile-name">{s.name}</span>
               {gate.has(s.id) && <span className="cs-badge">GATE</span>}
