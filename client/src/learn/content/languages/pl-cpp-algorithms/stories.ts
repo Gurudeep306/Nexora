@@ -43,7 +43,7 @@ const piles = story({
       P.role(lo, 'pick')
       t.step('choose', `A pile of ${hi - lo + 1}. Split it at its first paper, the ${pivot}.`)
       let at = lo
-      for (let k = lo + 1; k <= hi; k++) if ((P.get(k) as number) < pivot) P.move(at++, k)
+      for (let k = lo + 1; k <= hi; k++) if ((P.get(k) as number) < pivot) P.cells.splice(at++, 0, P.remove(k))
       fixed.add(at)
       paint(lo, hi)
       P.role(at, 'pick')

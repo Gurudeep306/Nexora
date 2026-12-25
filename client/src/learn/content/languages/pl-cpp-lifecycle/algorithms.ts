@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The life of an object: born in order and gone in reverse, copied, moved,
@@ -201,4 +202,4 @@ export const owners: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [life, copy, move, pass, owners]
+export const algorithms: Algorithm[] = [...stories, life, copy, move, pass, owners]
