@@ -15,10 +15,10 @@ const painter = story({
   random: () => ({ house: String(rint(0, 3)), then: String(rint(0, 3)) }),
   plain: [
     ['start', 'four houses in a street'],
-    ['slip', 'write a house number on the slip'],
-    ['go', 'follow the slip and look at the house'],
+    ['slip', 'write a number on the slip'],
+    ['go', 'follow the slip to the house'],
     ['paint', 'paint the house that is there'],
-    ['done', 'compare the slip with the houses'],
+    ['done', 'compare the slip and the houses'],
   ],
   play: (t, v) => {
     const one = whole(v.house, 0, 3, 'a house')
@@ -56,8 +56,8 @@ const streets = story({
   inputs: [num('k', 'Houses to go on', 3, 1, 4)],
   random: () => ({ k: String(rint(1, 4)) }),
   plain: [
-    ['start', 'two streets, you stand at the first door'],
-    ['narrow', 'narrow street: one house further'],
+    ['start', 'two streets, at the first door'],
+    ['narrow', 'narrow: one house further'],
     ['wide', 'wide street: one house further'],
     ['done', 'compare the metres'],
   ],
@@ -95,7 +95,7 @@ const friend = story({
   random: () => ({ who: String(rint(0, 2)) }),
   plain: [
     ['ask', 'you are given a slip'],
-    ['empty', 'nothing on it: stay here, ask someone else'],
+    ['empty', 'nothing on it: ask someone else'],
     ['go', 'an address on it: go there'],
     ['meet', 'see who lives there now'],
   ],
@@ -159,9 +159,9 @@ const museum = story({
   inputs: [{ name: 'n', label: 'Numbers on the labels (3 to 5 numbers)', type: 'array', default: '11 12 13', maxLen: 5 }],
   random: () => ({ n: rarr(rint(3, 5), 10, 60).join(' ') }),
   plain: [
-    ['start', 'the visitor at the first picture, the guard at the last'],
-    ['walk', 'the visitor goes on to the next one'],
-    ['no', 'the visitor takes out a pen: stopped'],
+    ['start', 'visitor at first, guard at last'],
+    ['walk', 'the visitor goes on'],
+    ['no', 'visitor takes a pen: stopped'],
     ['label', 'the guard writes a new label'],
     ['stay', 'the guard wants to go: stopped'],
   ],

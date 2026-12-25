@@ -15,9 +15,9 @@ const hall = story({
   inputs: [num('n', 'Guests who come', 6, 1, 7)],
   random: () => ({ n: String(rint(1, 7)) }),
   plain: [
-    ['plan', 'last year: your own room, four chairs'],
+    ['plan', 'last year: your room, 4 chairs'],
     ['day', 'today: count the guests'],
-    ['rent', 'rent a hall with just that many chairs'],
+    ['rent', 'rent a hall with so many chairs'],
     ['party', 'everybody sits'],
     ['back', 'give the key back'],
   ],
@@ -57,10 +57,10 @@ const moving = story({
   inputs: [num('n', 'People in the end', 7, 3, 9)],
   random: () => ({ n: String(rint(4, 9)) }),
   plain: [
-    ['start', 'two families, each in a flat for one'],
-    ['fits', 'a new person, and there is a bed'],
-    ['move', 'a new person, no bed: move, carry all beds'],
-    ['done', 'compare the beds that were carried'],
+    ['start', 'two families, each a flat for 1'],
+    ['fits', 'a new person, a bed is free'],
+    ['move', 'no bed: move, carry all beds'],
+    ['done', 'compare the beds carried'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 3, 9, 'a number of people')
@@ -99,7 +99,7 @@ const book = story({
   random: () => ({ n: String(rint(1, 3)) }),
   plain: [
     ['borrow', 'you borrow a book on your card'],
-    ['show', 'a friend reads in it, and hands it back'],
+    ['show', 'a friend reads, hands it back'],
     ['who', 'who goes to the library?'],
     ['back', 'the one with the card, once'],
   ],
@@ -141,10 +141,10 @@ const key = story({
   inputs: [num('day', 'You come back after … days', 5, 1, 6)],
   random: () => ({ day: String(rint(1, 6)) }),
   plain: [
-    ['home', 'you live here, and hold two keys'],
-    ['out', 'you move out, and give back one key'],
+    ['home', 'you live here, with two keys'],
+    ['out', 'you move out, give back one key'],
     ['new', 'on day 3 a new family moves in'],
-    ['enter', 'you come back with the second key'],
+    ['enter', 'you come back with the other'],
   ],
   play: (t, v) => {
     const day = whole(v.day, 1, 6, 'a day')
@@ -176,9 +176,9 @@ const chairs = story({
   random: () => ({ lost: String(rint(0, 3)) }),
   plain: [
     ['start', 'an empty list'],
-    ['lend', 'chairs go out: write down who, how many'],
-    ['back', 'chairs come back: cross that line out'],
-    ['count', 'at the end: read what is not crossed out'],
+    ['lend', 'chairs go out: write it down'],
+    ['back', 'chairs come back: cross it out'],
+    ['count', 'at the end: read what is open'],
   ],
   play: (t, v) => {
     const lost = whole(v.lost, 0, 3, 'a number from the list')

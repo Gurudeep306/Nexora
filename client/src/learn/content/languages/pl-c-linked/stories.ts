@@ -17,7 +17,7 @@ const hunt = story({
   inputs: [num('n', 'Notes', 4, 1, 6)],
   random: () => ({ n: String(rint(2, 6)) }),
   plain: [
-    ['start', 'you are told only the first place'],
+    ['start', 'you are told the first place'],
     ['go', 'read the note, go where it says'],
     ['end', 'the note says “the end”: stop'],
   ],
@@ -46,10 +46,10 @@ const bench = story({
   inputs: [num('n', 'Children already there', 4, 1, 5)],
   random: () => ({ n: String(rint(2, 5)) }),
   plain: [
-    ['start', 'the bench: the first place is taken'],
-    ['shift', 'from the back: move up by one place'],
-    ['sit', 'the first place is free: sit down'],
-    ['chain', 'the chain: put a hand on the first one'],
+    ['start', 'the bench: first place taken'],
+    ['shift', 'from the back: move up one'],
+    ['sit', 'first place free: sit down'],
+    ['chain', 'the chain: hand on the first'],
     ['done', 'compare who had to move'],
   ],
   play: (t, v) => {
@@ -91,8 +91,8 @@ const leave = story({
   random: () => ({ who: String(rint(1, 5)) }),
   plain: [
     ['start', 'everybody holds the next one'],
-    ['ask', 'one wants to go: who holds them?'],
-    ['take', 'that one takes the shoulder behind'],
+    ['ask', 'one goes: who holds them now?'],
+    ['take', 'hold the shoulder behind'],
     ['go', 'now the child can go'],
     ['done', 'the line is whole'],
   ],
@@ -127,8 +127,8 @@ const guess = story({
   random: () => ({ secret: String(rint(1, 64)) }),
   plain: [
     ['start', 'it can be any of the 64'],
-    ['below', 'ask “below the middle?”: yes, go to the smaller side'],
-    ['above', 'ask “below the middle?”: no, go to the larger side'],
+    ['below', 'below it? yes: the smaller side'],
+    ['above', 'below it? no: the larger side'],
     ['done', 'one number left: that is it'],
   ],
   play: (t, v) => {

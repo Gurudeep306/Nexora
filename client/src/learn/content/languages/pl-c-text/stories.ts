@@ -19,7 +19,7 @@ const train = story({
   plain: [
     ['start', 'nothing counted yet'],
     ['look', 'look at what passes now'],
-    ['coach', '    no lamp: count it, wait for the next'],
+    ['coach', '    no lamp: count it'],
     ['lamp', '    the lamp: the train is over'],
     ['done', 'say how many you counted'],
   ],
@@ -56,8 +56,8 @@ const tea = story({
   random: () => ({ pot: String(rint(2, 9)), cup: String(rint(2, 6)) }),
   plain: [
     ['start', 'look at the cup before you pour'],
-    ['pour', 'pour one spoon, if there is room'],
-    ['full', 'cup full: stop, and see what is left'],
+    ['pour', 'pour one spoon, if it fits'],
+    ['full', 'cup full: stop, see the rest'],
     ['fits', 'pot empty: everything fitted'],
   ],
   play: (t, v) => {
@@ -98,10 +98,10 @@ const shops = story({
   },
   plain: [
     ['start', 'two shops, each with a sign'],
-    ['street', 'the same shop? compare the addresses'],
-    ['letter', 'the same name? compare letter by letter'],
+    ['street', 'same shop? compare addresses'],
+    ['letter', 'same name? compare letters'],
     ['differ', '    a difference: two names'],
-    ['same', 'both signs end together: one name'],
+    ['same', 'both signs end: one name'],
   ],
   play: (t, v) => {
     const a = letters(v.a, 'Laxmi', 7)
@@ -150,10 +150,10 @@ const post = story({
   random: () => ({ g: rarr(rint(3, 5), 1, 9).map((x, i) => (i % 2 ? x * 400 : x * 10)).join(' ') }),
   plain: [
     ['start', 'three empty trays'],
-    ['letter', 'up to 50 g? the tray for letters'],
-    ['parcel', 'else up to 2000 g? the tray for parcels'],
-    ['heavy', 'else: the counter for heavy things'],
-    ['done', 'nothing left: every item has one place'],
+    ['letter', 'up to 50 g: tray for letters'],
+    ['parcel', 'else up to 2000 g: for parcels'],
+    ['heavy', 'else: the counter for the rest'],
+    ['done', 'all items have one place'],
   ],
   play: (t, v) => {
     const g = wholes(v.g, 1, 9000, 2, 6)
@@ -187,9 +187,9 @@ const ribbon = story({
   inputs: [{ name: 'w', label: 'Width of each piece, in hands (1 to 4 numbers)', type: 'array', default: '2 1 3', maxLen: 4 }],
   random: () => ({ w: rarr(rint(2, 3), 1, 3).join(' ') }),
   plain: [
-    ['start', 'one long ribbon, with dots on it'],
-    ['cut', 'cut at the next dot: one piece more'],
-    ['last', 'no dot left: the rest is the last piece'],
+    ['start', 'one long ribbon, with dots'],
+    ['cut', 'cut at the next dot'],
+    ['last', 'no dot left: the rest is last'],
     ['done', 'look for the long ribbon'],
   ],
   play: (t, v) => {

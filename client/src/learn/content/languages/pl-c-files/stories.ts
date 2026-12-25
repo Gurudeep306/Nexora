@@ -17,9 +17,9 @@ const market = story({
   random: () => ({ n: String(rint(3, 7)), room: String(rint(2, 4)) }),
   plain: [
     ['start', 'an empty list by the door'],
-    ['note', 'something is missing: write it down'],
-    ['full', 'the list is full: walk now, buy it all'],
-    ['close', 'closing time: walk for what is left'],
+    ['note', 'missing: write it down'],
+    ['full', 'list full: walk now, buy it all'],
+    ['close', 'closing: walk for the rest'],
     ['done', 'count the walks'],
   ],
   play: (t, v) => {
@@ -76,7 +76,7 @@ const sand = story({
   plain: [
     ['start', 'look at the heap and the bucket'],
     ['fill', 'more than a bucket: fill it up'],
-    ['rest', 'a bucket or less: take all of it'],
+    ['rest', 'a bucket or less: take it all'],
     ['done', 'the heap is gone'],
   ],
   play: (t, v) => {
@@ -145,8 +145,8 @@ const lockers = story({
   random: () => ({ k: String(rint(0, 5)), cm: String(rint(2, 6) * 10) }),
   plain: [
     ['start', 'a wall of closed lockers'],
-    ['sum', 'how many before it, times the width'],
-    ['walk', 'walk that far, open nothing on the way'],
+    ['sum', 'places before it, times width'],
+    ['walk', 'walk there, open nothing else'],
     ['open', 'open this one'],
   ],
   play: (t, v) => {

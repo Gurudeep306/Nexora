@@ -14,9 +14,9 @@ const letters = story({
   inputs: [num('n', 'Guests', 3, 1, 4)],
   random: () => ({ n: String(rint(2, 4)) }),
   plain: [
-    ['write', 'write the letter once, with NAME in it'],
+    ['write', 'write the letter, with NAME'],
     ['copy', 'take a fresh copy of the letter'],
-    ['swap', 'cross out NAME, write the guest there'],
+    ['swap', 'cross out NAME, write the guest'],
     ['print', 'only now is it printed and read'],
   ],
   play: (t, v) => {
@@ -47,10 +47,10 @@ const kitchens = story({
   inputs: [num('k', 'Kitchens that cook dosa', 1, 0, 2)],
   random: () => ({ k: String(rint(0, 2)) }),
   plain: [
-    ['menus', 'every branch puts it on the menu'],
+    ['menus', 'every branch has it on the menu'],
     ['look', 'look into every kitchen'],
     ['none', 'nobody cooks it: do not open'],
-    ['one', 'just one cooks it: send all orders there'],
+    ['one', 'one cooks it: orders go there'],
     ['two', 'two cook it: do not open'],
   ],
   play: (t, v) => {
@@ -89,9 +89,9 @@ const shirts = story({
   inputs: [num('w', 'Shirts washed today', 1, 0, 4)],
   random: () => ({ w: String(rint(0, 4)) }),
   plain: [
-    ['start', 'a note on each shirt: washed, ironed'],
+    ['start', 'a note: when washed, ironed'],
     ['look', 'compare the two times'],
-    ['iron', '    washed later: iron it, note the time'],
+    ['iron', '    washed later: iron it'],
     ['skip', '    ironed later: leave it'],
     ['done', 'count the work'],
   ],

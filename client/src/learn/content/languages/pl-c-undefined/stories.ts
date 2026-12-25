@@ -15,8 +15,8 @@ const contract = story({
   inputs: [num('case', '0 a dry wall, 1 a wet wall, 2 a wall that fell down', 2, 0, 2)],
   random: () => ({ case: String(rint(0, 2)) }),
   plain: [
-    ['read', 'the contract: what it says for each wall'],
-    ['find', 'the painters come, and find this wall'],
+    ['read', 'the contract, wall by wall'],
+    ['find', 'the painters find this wall'],
     ['one', 'what the first painter does'],
     ['two', 'what the second painter does'],
     ['judge', 'who broke the contract?'],
@@ -56,8 +56,8 @@ const glass = story({
     ['start', 'a glass that holds 8 spoons'],
     ['pour', 'first way: pour, then look'],
     ['wet', 'look at the table'],
-    ['room', 'second way: how much room is left?'],
-    ['ask', 'pour only if it is not more than that'],
+    ['room', 'second way: how much room?'],
+    ['ask', 'not more than that? pour'],
   ],
   play: (t, v) => {
     const now = whole(v.now, 0, 8, 'spoons')
@@ -98,9 +98,9 @@ const soup = story({
   random: () => ({ salt: String(rint(0, 6)), add: String(rint(1, 3)) }),
   plain: [
     ['call', 'you call: taste, and add salt!'],
-    ['a', 'one kitchen: first taste, then add'],
-    ['b', 'another kitchen: first add, then taste'],
-    ['same', 'compare the soup, and what was tasted'],
+    ['a', 'kitchen A: taste, then add'],
+    ['b', 'kitchen B: add, then taste'],
+    ['same', 'compare soups and answers'],
     ['say', 'next time, say two sentences'],
   ],
   play: (t, v) => {
@@ -138,10 +138,10 @@ const lock = story({
   inputs: [num('first', '0 lock up afterwards, 1 lock up first', 0, 0, 1)],
   random: () => ({ first: String(rint(0, 1)) }),
   plain: [
-    ['start', 'a house with a watch in it, door open'],
+    ['start', 'a watch in a house, door open'],
     ['lock', 'lock the door'],
     ['thief', 'the thief tries the door'],
-    ['morning', 'look at the house in the morning'],
+    ['morning', 'look at it in the morning'],
   ],
   play: (t, v) => {
     const first = whole(v.first, 0, 1, 'an order')

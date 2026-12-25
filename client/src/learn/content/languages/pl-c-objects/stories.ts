@@ -15,8 +15,8 @@ const clerk = story({
   random: () => ({ rs: rarr(rint(2, 4), 1, 9).map((x) => x * 10).join(' ') }),
   plain: [
     ['start', 'one rule: add what is paid in'],
-    ['book', 'the next customer puts a passbook down'],
-    ['add', 'the rule is used on this passbook'],
+    ['book', 'the next customer, a passbook'],
+    ['add', 'use the rule on this passbook'],
     ['done', 'one rule served them all'],
   ],
   play: (t, v) => {
@@ -48,10 +48,10 @@ const machine = story({
   inputs: [num('n', 'Tickets sold on each day', 2, 1, 3)],
   random: () => ({ n: String(rint(1, 3)) }),
   plain: [
-    ['start', 'buttons outside, the works inside'],
-    ['press', 'press “ticket”, a ticket comes out'],
-    ['night', 'at night: open it, replace the works'],
-    ['done', 'did any customer have to learn something?'],
+    ['start', 'buttons outside, works inside'],
+    ['press', 'press “ticket”: one comes out'],
+    ['night', 'at night: replace the works'],
+    ['done', 'did customers have to learn?'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 1, 3, 'a number of tickets')
@@ -92,7 +92,7 @@ const stall = story({
   random: () => ({ n: String(rint(2, 5)) }),
   plain: [
     ['start', 'an empty place on the market'],
-    ['up', 'morning: put the next thing on top'],
+    ['up', 'morning: put things on top'],
     ['open', 'the stall is ready'],
     ['down', 'evening: take away the top one'],
     ['done', 'the place is empty again'],
@@ -128,8 +128,8 @@ const button = story({
   inputs: [{ name: 's', label: 'Devices in the room', type: 'string', default: 'lamp fan radio', hint: 'one to three of lamp, fan, radio' }],
   random: () => ({ s: ['lamp fan radio', 'fan lamp', 'radio fan', 'lamp radio'][rint(0, 3)] }),
   plain: [
-    ['start', 'a row of devices, each with a button'],
-    ['press', 'press the button of the next one'],
+    ['start', 'devices, each with a button'],
+    ['press', 'press the next one’s button'],
     ['does', 'it does what is built into it'],
     ['done', 'the finger learned nothing new'],
   ],

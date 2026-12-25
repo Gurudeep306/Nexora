@@ -14,8 +14,8 @@ const garden = story({
   random: () => ({ cm: rarr(rint(3, 4), 5, 90).join(' ') }),
   plain: [
     ['note', 'take today’s note'],
-    ['yes', 'next plant: the note says yes, do it'],
-    ['no', 'next plant: the note says no, walk on'],
+    ['yes', 'the note says yes: do it'],
+    ['no', 'the note says no: walk on'],
     ['done', 'two notes, one walk'],
   ],
   play: (t, v) => {
@@ -60,7 +60,7 @@ const backs = story({
   },
   plain: [
     ['stand', 'two children, back to back'],
-    ['say', 'say how the left one stands to the right'],
+    ['say', 'say how left stands to right'],
     ['turn', 'change places, and ask again'],
     ['done', 'compare the two answers'],
   ],
@@ -97,11 +97,11 @@ const office = story({
   inputs: [{ name: 'day', label: 'Day written on each form (2 to 4 numbers)', type: 'array', default: '20 8 14', maxLen: 4 }],
   random: () => ({ day: rarr(3, 1, 30).join(' ') }),
   plain: [
-    ['start', 'hand over the pile, and say how many'],
-    ['ask', '“Of these two, which goes first?”'],
-    ['stay', '    you say: as they lie. They leave them'],
-    ['swap', '    you say: the other one. They swap'],
-    ['done', 'no question left: the pile is sorted'],
+    ['start', 'hand over pile and number'],
+    ['ask', '“Which of the two goes first?”'],
+    ['stay', '    you: as they lie. They stay'],
+    ['swap', '    you: the other one. Swap'],
+    ['done', 'no question left: sorted'],
   ],
   play: (t, v) => {
     const day = wholes(v.day, 1, 31, 2, 4)
@@ -145,10 +145,10 @@ const book = story({
   plain: [
     ['start', 'the words stand in order'],
     ['open', 'open what is left in the middle'],
-    ['left', '    your word comes before: right half out'],
-    ['right', '    your word comes after: left half out'],
+    ['left', '    before: right half out'],
+    ['right', '    after: left half out'],
     ['found', '    this is the word'],
-    ['none', 'no page left: it is not in the book'],
+    ['none', 'no page left: it is not there'],
   ],
   play: (t, v) => {
     const w = String(v.w ?? '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 8) || 'lid'

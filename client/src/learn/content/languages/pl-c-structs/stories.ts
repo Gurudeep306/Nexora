@@ -13,11 +13,11 @@ const shelf = story({
   inputs: [{ name: 'w', label: 'Widths in this order, 1 or 4 (2 to 4 numbers)', type: 'array', default: '1 4 1', maxLen: 4 }],
   random: () => ({ w: [['1', '4', '1'], ['1', '4', '1', '4'], ['4', '1', '1'], ['1', '1', '4']][rint(0, 3)].join(' ') }),
   plain: [
-    ['start', 'an empty shelf, a mark every 4 hands'],
-    ['tin', 'a tin: put it in the next free place'],
-    ['box', 'a large box: go on to the next mark'],
+    ['start', 'an empty shelf, marked every 4'],
+    ['tin', 'a tin: in the next free place'],
+    ['box', 'large box: go to the next mark'],
     ['count', 'count the marked parts you need'],
-    ['again', 'take all off, and begin with the large ones'],
+    ['again', 'all off, the large ones first'],
   ],
   play: (t, v) => {
     const w = wholes(v.w, 1, 4, 2, 4)
@@ -64,7 +64,7 @@ const piles = story({
   random: () => ({ m: rarr(rint(3, 4), 30, 99).join(' ') }),
   plain: [
     ['start', 'two piles, in the same order'],
-    ['sort', 'sort the marks, forget the names'],
+    ['sort', 'sort the marks by themselves'],
     ['check', 'look who has whose marks'],
     ['staple', 'staple each name to its marks'],
     ['done', 'sort the stapled sheets'],
@@ -108,7 +108,7 @@ const letter = story({
     ['copy', 'photocopy the letter'],
     ['write', 'write on the copy'],
     ['folder', 'take a photo out of the folder'],
-    ['own', 'fill a second folder for the copy'],
+    ['own', 'fill a second folder'],
   ],
   play: (t, v) => {
     const n = whole(v.photos, 1, 9, 'a number of photos')
@@ -139,7 +139,7 @@ const form = story({
     ['start', 'the form lies in the drawer'],
     ['copy', 'they send you a photocopy'],
     ['go', 'or: they tell you where it lies'],
-    ['sign', 'you sign what is in front of you'],
+    ['sign', 'you sign what you see'],
     ['look', 'the office opens the drawer'],
   ],
   play: (t, v) => {
@@ -181,9 +181,9 @@ const switches = story({
   inputs: [num('n', 'Things to tell apart', 12, 2, 40)],
   random: () => ({ n: String([4, 7, 12, 24, 31][rint(0, 4)]) }),
   plain: [
-    ['one', 'one switch: on or off, two signs'],
-    ['more', 'too few signs: add a switch, twice as many'],
-    ['done', 'enough signs: that many switches it takes'],
+    ['one', 'one switch: on or off'],
+    ['more', 'too few signs: one more switch'],
+    ['done', 'enough signs: so many switches'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 2, 40, 'a number of things')

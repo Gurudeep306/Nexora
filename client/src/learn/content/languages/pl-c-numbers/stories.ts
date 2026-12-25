@@ -15,9 +15,9 @@ const trip = story({
   inputs: [num('kids', 'Children', 37, 1, 90), num('seats', 'Seats in a bus', 20, 15, 40)],
   random: () => ({ kids: String(rint(20, 85)), seats: String(rint(4, 7) * 5) }),
   plain: [
-    ['start', 'divide the children by the seats'],
+    ['start', 'divide children by seats'],
     ['full', 'fill a bus with as many as fit'],
-    ['rest', 'some are left: they need a bus too'],
+    ['rest', 'some left: one more bus'],
     ['done', 'count the buses'],
   ],
   play: (t, v) => {
@@ -63,9 +63,9 @@ const scooter = story({
   random: () => ({ at: String([99996, 99998, 9998, 41299, 99999][rint(0, 4)]), km: String(rint(2, 5)) }),
   plain: [
     ['start', 'read the wheels'],
-    ['ride', 'one kilometre: the last wheel turns'],
-    ['over', 'all wheels at 9: they all go to 0'],
-    ['done', 'compare with what was really ridden'],
+    ['ride', 'one kilometre: last wheel turns'],
+    ['over', 'all wheels at 9: all go to 0'],
+    ['done', 'compare with the real ride'],
   ],
   play: (t, v) => {
     const at = whole(v.at, 0, 99999, 'a reading')
@@ -106,7 +106,7 @@ const clocks = story({
   plain: [
     ['start', 'a message arrives'],
     ['read', 'read the clock of one city'],
-    ['count', 'count the hours since one agreed moment'],
+    ['count', 'count hours from one moment'],
     ['done', 'keep the count, show the clock'],
   ],
   play: (t, v) => {
@@ -145,8 +145,8 @@ const packs = story({
   plain: [
     ['take', 'take the pack with this number'],
     ['deal', 'deal the next card'],
-    ['again', 'the next day: the same pack again'],
-    ['other', 'the third day: a pack with another number'],
+    ['again', 'the next day: the same pack'],
+    ['other', 'day three: another pack number'],
     ['done', 'what decided the cards?'],
   ],
   play: (t, v) => {

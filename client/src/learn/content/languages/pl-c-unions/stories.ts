@@ -20,10 +20,10 @@ const menu = story({
   inputs: [num('at', 'The new dish goes to place', 1, 0, 3)],
   random: () => ({ at: String(rint(0, 3)) }),
   plain: [
-    ['start', 'the card, and the note in the kitchen'],
-    ['new', 'print a new card, with one dish more'],
+    ['start', 'the card, and the kitchen note'],
+    ['new', 'a new card, one dish more'],
     ['check', 'compare it with the old note'],
-    ['names', 'shout the names, not the numbers'],
+    ['names', 'shout names, not numbers'],
   ],
   play: (t, v) => {
     const at = whole(v.at, 0, 3, 'a place')
@@ -58,8 +58,8 @@ const parking = story({
   inputs: [{ name: 's', label: 'Who comes', type: 'string', default: 'car scooter cart', hint: 'one to four of car, scooter, cart' }],
   random: () => ({ s: Array.from({ length: rint(2, 4) }, () => ROAD[rint(0, 2)]).join(' ') }),
   plain: [
-    ['start', 'one space, large enough for a car'],
-    ['come', 'someone comes, and the space is theirs'],
+    ['start', 'one space, as large as a car'],
+    ['come', 'someone comes, and takes it'],
     ['done', 'who is in the space now?'],
   ],
   play: (t, v) => {
@@ -97,7 +97,7 @@ const labels = story({
     ['start', 'closed boxes, a label on each'],
     ['read', 'read the label of the next box'],
     ['throw', '    shoes: throw it on the van'],
-    ['carry', '    plates: carry it with both hands'],
+    ['carry', '    plates: carry with care'],
     ['done', 'nothing broken'],
   ],
   play: (t, v) => {
