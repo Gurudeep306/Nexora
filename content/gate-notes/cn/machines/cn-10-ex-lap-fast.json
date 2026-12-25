@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/lap",
+  "title": "10 Gbps",
+  "data": {
+    "rate": 10000000000,
+    "life": 60,
+    "fixed": true
+  }
+}

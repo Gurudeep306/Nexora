@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/lease",
+  "title": "A lease of two days",
+  "data": {
+    "hours": 48
+  }
+}

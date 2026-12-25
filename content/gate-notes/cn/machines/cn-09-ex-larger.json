@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/update",
+ "title": "The cost goes up",
+ "data": {
+  "router": "R",
+  "links": {
+   "X": 4,
+   "Y": 1
+  },
+  "said": {
+   "X": {
+    "T": 3
+   },
+   "Y": {
+    "T": 9
+   }
+  }
+ }
+}

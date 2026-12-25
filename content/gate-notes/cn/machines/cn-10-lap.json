@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/lap",
+  "title": "The numbers come round",
+  "hint": "Change the speed and the lifetime."
+}

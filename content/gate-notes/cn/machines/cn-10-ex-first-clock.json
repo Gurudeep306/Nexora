@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/first-number",
+  "title": "The clock keeps them apart",
+  "data": {
+    "from": "clock",
+    "rate": 500,
+    "fixed": true
+  }
+}

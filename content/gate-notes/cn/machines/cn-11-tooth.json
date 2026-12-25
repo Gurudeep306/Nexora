@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/tooth",
+  "title": "One tooth of the saw",
+  "hint": "Change the window at the loss.",
+  "data": {
+    "window": 16
+  }
+}

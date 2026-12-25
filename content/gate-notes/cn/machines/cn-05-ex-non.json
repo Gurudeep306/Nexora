@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "They come back later",
+  "data": {"hosts": [{"name": "B", "x": 0, "ready": 3, "tt": 6, "dice": [3]}, {"name": "A", "x": 2, "ready": 0, "tt": 8}, {"name": "C", "x": 4, "ready": 5, "tt": 6, "dice": [4, 2]}], "rule": {"listen": "non", "slot": 4}}
+}

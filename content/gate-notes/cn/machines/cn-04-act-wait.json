@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "window/one",
+  "title": "What the waiting costs",
+  "hint": "Make the frame longer and the wait smaller.",
+  "data": {}
+}

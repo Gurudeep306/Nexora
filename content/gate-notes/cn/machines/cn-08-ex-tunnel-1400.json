@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/tunnel",
+  "title": "A tunnel over 1,400",
+  "data": {
+    "mtu": 1400
+  }
+}

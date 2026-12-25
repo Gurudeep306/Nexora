@@ -2661,6 +2661,7 @@
       }
     },
     "cse-1994-b-32": {
+      "shortcut": "XOR the places of all 1s. Place 7 is printed first, so the 1s stand at 7, 3 and 2: $7 \\oplus 3 \\oplus 2 = 6$. Flip bit 6.\n\n- **Works when:** parity is even and at most one bit is wrong.\n- **Fails when:** you count the places from the wrong end. The 1s then stand at 1, 5 and 6, which gives 2, and another bit is flipped.",
       "approach": "In the (7,4) Hamming code the check bits sit at positions 1, 2, 4; recompute the three even-parity checks — the failing checks, read as a binary number, give the position of the erroneous bit.",
       "concepts": [
         "Hamming code",

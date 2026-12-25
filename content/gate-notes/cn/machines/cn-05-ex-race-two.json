@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/dice",
+  "title": "Four slots against eight",
+  "data": {"a": 2, "b": 3, "fixed": true}
+}

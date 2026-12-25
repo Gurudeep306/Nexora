@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "addressing/align",
+  "title": "Where may a block start?",
+  "hint": "A block must fill one place exactly.",
+  "data": {
+    "provider": "198.51.0.0/17",
+    "tries": [
+      "198.51.48.0/20",
+      "198.51.40.0/20",
+      "198.51.144.0/20"
+    ]
+  }
+}

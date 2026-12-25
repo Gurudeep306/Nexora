@@ -1,0 +1,16 @@
+{
+ "kind": "network",
+ "view": "security/middle",
+ "title": "Eve talks to both",
+ "data": {
+  "groups": [
+   [
+    23,
+    5
+   ]
+  ],
+  "a": 6,
+  "b": 9,
+  "eve": 4
+ }
+}

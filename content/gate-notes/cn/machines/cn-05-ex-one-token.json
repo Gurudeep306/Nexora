@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/token",
+  "title": "One token on the ring",
+  "data": {"n": 8, "tt": 2, "tp": 4, "release": "single", "fixed": true}
+}

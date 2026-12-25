@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "addressing/route",
+  "title": "The first row is not special",
+  "data": {
+    "addresses": [
+      "10.4.7.9"
+    ],
+    "table": [
+      "10.0.0.0/8 R1",
+      "10.4.0.0/16 R2",
+      "10.4.6.0/23 R3",
+      "default R4"
+    ]
+  }
+}

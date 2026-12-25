@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "The window, round by round",
+  "hint": "Change ssthresh, and put a loss into any round.",
+  "data": {
+    "n": 12,
+    "threshold": 8
+  }
+}

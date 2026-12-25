@@ -1324,7 +1324,8 @@
           "reason": "Frame is the link-layer PDU."
         }
       ],
-      "verification": "Matches the Kurose–Ross terminology used for the Internet protocol stack."
+      "verification": "Matches the Kurose–Ross terminology used for the Internet protocol stack.",
+      "shortcut": "Say the units from the top down: **message, segment, datagram, frame, bits**. The application layer is first: message, (C).\n\n- **Works when:** the question uses the Internet's five layers.\n- **Fails when:** the transport protocol is UDP. Its unit is also called a datagram, so the word alone does not tell the layer."
     },
     "cse-2012-cs-11": {
       "approach": "Square the matrix first: $A^2 = 2I$, so $A^{19} = (A^2)^9 A = 512A$, and the eigenvalues of $A$ are $\\pm\\sqrt2$.",
@@ -2097,7 +2098,8 @@
       "pitfalls": [
         "Choosing SMTP because it is \"the e-mail protocol\" — read the word *transport layer*."
       ],
-      "verification": "SMTP (RFC 5321) is defined over a TCP connection on port 25."
+      "verification": "SMTP (RFC 5321) is defined over a TCP connection on port 25.",
+      "shortcut": "Read the layer first: SMTP is an application, IP is the network layer. Two are left, and a letter may not have holes: TCP.\n\n- **Works when:** the question asks for the transport layer.\n- **Fails when:** it asks which protocol carries the mail: then SMTP is right."
     },
     "cse-2012-cs-23": {
       "approach": "A Class C address starts with bits 110, and its network part is the first 24 bits, so 24 − 3 = 21 bits are free to number networks.",
@@ -2148,6 +2150,7 @@
           "reason": "$2^{24}$ ignores the 3 fixed class bits."
         }
       ],
+      "shortcut": "Class C is 1/8 of all addresses, $2^{29}$, and each network has $2^8$ of them. $2^{29} / 2^8 = 2^{21}$: option (C).\n\n- **Works when:** the class and its host bits are known.\n- **Fails when:** the question asks for networks that can be **used** in class A: 126, not 128.",
       "pitfalls": [
         "Forgetting to subtract the fixed leading class bits."
       ],
@@ -2952,6 +2955,7 @@
           "reason": "/24 is only 1/16 of the chunk, and 132.0/21 is misaligned."
         }
       ],
+      "shortcut": "Half of a /20 is a /21, a quarter is a /22. That leaves (A) and (B). In (B) both blocks start at 128.0, so they overlap. Option (A).\n\n- **Works when:** the shares are halves and quarters.\n- **Fails when:** you stop at the lengths. (B) has the right ones and gives the same addresses out twice.",
       "pitfalls": [
         "Ignoring alignment: a /21 must begin at a third-octet multiple of 8."
       ],
@@ -3975,7 +3979,7 @@
           "reason": "3003 ms = 3 × 1000 ms transmission + 3 ms propagation — assumes the whole file is forwarded link by link, with no packet pipelining."
         }
       ],
-      "shortcut": "Total $= (N + L - 1)T_t + L\\,T_p = (1000 + 2)(1) + 3(1) = 1005$ ms.",
+      "shortcut": "The last packet leaves S after $1000$ ms. It still needs $2$ more transmissions and $3$ wires: $1000 + 2 + 3 = 1005$ ms, (A).\n\n- **Works when:** all links have the same rate and packets leave one after another.\n- **Fails when:** the links differ in rate. Then the packets come apart by the slowest transmission, and you add $\\sum T_t$ and $(N-1)$ times the largest.",
       "pitfalls": [
         "Multiplying the whole file's transmission time by the number of links."
       ],
@@ -4297,7 +4301,8 @@
         "max": 10,
         "unit": "MSS",
         "caption": "cwnd (MSS) per transmission"
-      }
+      },
+      "shortcut": "Write the windows: 2, 4, 8, 9, 10. Timeout at 10: threshold 5. Again from 2: 2, 4, 5, 6, 7. The tenth transmission uses 7 MSS, and 8 MSS after its ACKs. The question can be read both ways, so all got the marks.\n\n- **Works when:** the start of slow start is taken from the question, here 2.\n- **Fails when:** you begin with 1 MSS out of habit."
     },
     "cse-2012-cs-46": {
       "approach": "Each state remembers the last two symbols read (q is the dead state). On symbol $c$ from state $xy$ go to $yc$, unless $xyc$ contains three zeros. Fill in only the arcs not already drawn.",

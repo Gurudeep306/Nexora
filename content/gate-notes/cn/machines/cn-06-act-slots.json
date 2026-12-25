@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/slots",
+  "title": "Everybody gets a slot",
+  "data": {"hosts": 4, "bits": 1000, "rate": 100, "length": 1000, "fixed": true}
+}

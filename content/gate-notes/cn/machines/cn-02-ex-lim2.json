@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/limits",
+  "title": "A quiet telephone line",
+  "data": {
+    "hz": 3000,
+    "db": 30,
+    "bits": 4
+  }
+}

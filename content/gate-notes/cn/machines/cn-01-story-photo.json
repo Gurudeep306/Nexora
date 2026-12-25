@@ -1,0 +1,185 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A photo comes from far away",
+  "hint": "Which of these machines knows the whole way?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "laptop",
+        "part": "laptop",
+        "name": "Your laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "home",
+        "part": "router",
+        "name": "Home router",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "r1",
+        "part": "router",
+        "name": "R1",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "r2",
+        "part": "router",
+        "name": "R2",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "server",
+        "part": "server",
+        "name": "Web server",
+        "at": [
+          4,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "laptop",
+        "b": "home"
+      },
+      {
+        "a": "home",
+        "b": "r1"
+      },
+      {
+        "a": "r1",
+        "b": "r2"
+      },
+      {
+        "a": "r2",
+        "b": "server"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You tap a photo",
+        "why": "The photo lies on a server in another city. Your laptop is joined to one box only: the router at home.",
+        "notes": {
+          "laptop": "wants a photo",
+          "server": "has it"
+        }
+      },
+      {
+        "title": "The question goes to the nearest box",
+        "why": "The laptop writes “for the web server” on it and hands it over. It does not know the way, and it need not.",
+        "packets": [
+          {
+            "id": "q",
+            "at": [
+              "laptop",
+              "home",
+              0.5
+            ],
+            "name": "photo?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Each router knows only the next step",
+        "why": "The home router passes it to R1, and R1 passes it to R2. Each one reads the address and picks one cable.",
+        "packets": [
+          {
+            "id": "q",
+            "at": [
+              "r1",
+              "r2",
+              0.5
+            ],
+            "name": "photo?",
+            "tone": "now"
+          }
+        ],
+        "tones": {
+          "home": "seen",
+          "r1": "seen"
+        }
+      },
+      {
+        "title": "The server answers in pieces",
+        "why": "The photo is too large to go in one go. So the server cuts it up and numbers the pieces.",
+        "notes": {
+          "laptop": "waiting",
+          "server": "1 2 3"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "server",
+              "r2",
+              0.5
+            ],
+            "name": "1",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The pieces follow each other",
+        "why": "While piece 1 is near your home, piece 2 crosses the middle. In between, the same cables carry the data of strangers.",
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "home",
+              "laptop",
+              0.5
+            ],
+            "name": "1",
+            "tone": "now"
+          },
+          {
+            "id": "b",
+            "at": [
+              "r2",
+              "r1",
+              0.5
+            ],
+            "name": "2"
+          },
+          {
+            "id": "c",
+            "at": [
+              "server",
+              "r2",
+              0.5
+            ],
+            "name": "3"
+          }
+        ]
+      },
+      {
+        "title": "Your laptop puts them together",
+        "why": "All three are there, in order. Nobody on the way knew what they were: only your browser sees a photo.",
+        "result": "about a second, and many machines helped",
+        "notes": {
+          "laptop": "1 2 3"
+        },
+        "tones": {
+          "laptop": "done"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "The word falls by 0100, the checksum grows by 0100",
+  "hint": "Play both and compare the results.",
+  "data": {
+    "words": [
+      "4006 B1E6",
+      "3F06 B1E6"
+    ]
+  }
+}

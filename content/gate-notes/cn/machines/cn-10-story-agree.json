@@ -1,0 +1,115 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Agreeing over a bad line",
+  "hint": "After each step: who knows what?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "friend",
+        "part": "person",
+        "name": "Your friend",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "friend"
+      }
+    ],
+    "steps": [
+      {
+        "title": "“My book begins at page 100”",
+        "why": "You will read a book to each other, and each has to know where the other one begins. The line loses words.",
+        "notes": {
+          "you": "heard: nothing",
+          "friend": "heard: nothing"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "100?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Your friend knows it. You do not know that",
+        "why": "The words arrived. But from your side it looks exactly as if they had been lost.",
+        "result": "one side in the dark",
+        "notes": {
+          "friend": "yours: 100"
+        },
+        "packets": []
+      },
+      {
+        "title": "“Next is 101. Mine begins at 500”",
+        "why": "One sentence does two jobs: it confirms your number and names the other one.",
+        "packets": [
+          {
+            "id": "b",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "101, 500?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Now you know everything",
+        "why": "Your number has arrived, and you have the other one. But your friend cannot know that you heard it.",
+        "notes": {
+          "you": "yours: 500, mine is there"
+        },
+        "packets": [],
+        "tones": {
+          "you": "done"
+        }
+      },
+      {
+        "title": "“Next is 501”",
+        "why": "The third sentence closes the gap. It needs no answer: soon the reading itself will show that all is well.",
+        "result": "three sentences, both sure",
+        "notes": {
+          "friend": "yours: 100, mine is there"
+        },
+        "packets": [
+          {
+            "id": "c",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "501",
+            "tone": "now"
+          }
+        ],
+        "tones": {
+          "you": "done"
+        }
+      }
+    ]
+  }
+}

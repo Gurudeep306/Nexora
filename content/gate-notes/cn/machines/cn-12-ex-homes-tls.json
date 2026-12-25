@@ -1,0 +1,40 @@
+{
+ "kind": "network",
+ "view": "apps/homes",
+ "title": "One secure page, five jobs",
+ "data": {
+  "sets": [
+   {
+    "name": "https page",
+    "column": "Done by",
+    "rows": [
+     [
+      "find the server",
+      "DNS",
+      "A name becomes an address."
+     ],
+     [
+      "reliable bytes",
+      "TCP",
+      "The transport layer."
+     ],
+     [
+      "encrypt",
+      "TLS",
+      "A presentation job, in a library above TCP."
+     ],
+     [
+      "resume the key",
+      "TLS",
+      "A session job: a second visit needs no full handshake."
+     ],
+     [
+      "name the kind",
+      "HTTP",
+      "A presentation job, in a line of the header."
+     ]
+    ]
+   }
+  ]
+ }
+}

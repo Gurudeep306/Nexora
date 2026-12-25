@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/special",
+  "title": "The private block that is not an octet",
+  "data": {
+    "tries": [
+      "172.20.1.1",
+      "172.31.255.1",
+      "172.32.0.1",
+      "172.15.0.1"
+    ]
+  }
+}

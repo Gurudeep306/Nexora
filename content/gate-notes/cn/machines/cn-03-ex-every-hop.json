@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "framing/hops",
+  "title": "Three checks on the way through three routers",
+  "data": {}
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "security/power",
+ "title": "7 to the 11, modulo 13",
+ "data": {
+  "base": 7,
+  "exp": 11,
+  "mod": 13
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "network",
+ "view": "journey/hops",
+ "title": "The question for the name",
+ "data": {
+  "packet": "query"
+ },
+ "wide": true
+}

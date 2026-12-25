@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/checksum",
+  "title": "The header checks itself",
+  "data": {
+    "ttl": 64,
+    "total": 84
+  }
+}

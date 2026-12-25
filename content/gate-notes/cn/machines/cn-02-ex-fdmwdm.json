@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/fdm",
+  "title": "Colours on one fibre",
+  "data": {
+    "channels": 4,
+    "width": 50,
+    "guard": 0,
+    "unit": "GHz",
+    "what": "colour"
+  }
+}

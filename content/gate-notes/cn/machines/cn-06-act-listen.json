@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "Listen first",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 10}, {"name": "B", "x": 5, "ready": 3, "tt": 10}], "rule": {"listen": "one"}}
+}

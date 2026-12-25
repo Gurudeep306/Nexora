@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/numbers",
+  "title": "Five and three fit as well",
+  "data": {
+    "bits": 3,
+    "sender": 5,
+    "receiver": 3
+  }
+}

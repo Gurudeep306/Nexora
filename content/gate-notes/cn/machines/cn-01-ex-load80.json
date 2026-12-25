@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "layers/load",
+  "title": "80% of the link",
+  "data": {
+    "load": 80
+  }
+}

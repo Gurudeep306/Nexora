@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/carrier",
+  "title": "A small frame",
+  "data": {
+    "system": "A small frame",
+    "slots": 4,
+    "bits": 8,
+    "extra": 2,
+    "persec": 1000
+  }
+}

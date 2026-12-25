@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/catches",
+  "title": "Of the bursts with 5 bits, one in eight passes",
+  "data": {
+    "generators": [
+      "10011"
+    ]
+  }
+}

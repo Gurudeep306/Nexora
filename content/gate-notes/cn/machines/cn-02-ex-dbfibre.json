@@ -1,0 +1,26 @@
+{
+  "kind": "network",
+  "view": "physical/decibel",
+  "title": "Along a fibre",
+  "data": {
+    "start": 1,
+    "parts": [
+      {
+        "name": "50 km",
+        "db": -10
+      },
+      {
+        "name": "Joints",
+        "db": -2
+      },
+      {
+        "name": "Amplifier",
+        "db": 20
+      },
+      {
+        "name": "60 km",
+        "db": -12
+      }
+    ]
+  }
+}

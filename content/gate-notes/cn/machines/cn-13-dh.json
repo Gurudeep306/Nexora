@@ -1,0 +1,24 @@
+{
+ "kind": "network",
+ "view": "security/dh",
+ "title": "A key that is never sent",
+ "hint": "Change the two secrets.",
+ "data": {
+  "groups": [
+   [
+    23,
+    5
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "a": 6,
+  "b": 9
+ }
+}

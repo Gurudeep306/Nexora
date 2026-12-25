@@ -1,0 +1,236 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Let water do the search",
+ "hint": "Which place gets wet next, and from where?",
+ "data": {
+  "nodes": [
+   {
+    "id": "S",
+    "part": "house",
+    "name": "Home",
+    "at": [
+     0,
+     0.5
+    ]
+   },
+   {
+    "id": "A",
+    "part": "shop",
+    "name": "Market",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "part": "house",
+    "name": "Library",
+    "at": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "C",
+    "part": "post",
+    "name": "Post office",
+    "at": [
+     2,
+     0.5
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "S",
+    "b": "A",
+    "label": "4"
+   },
+   {
+    "a": "S",
+    "b": "B",
+    "label": "1"
+   },
+   {
+    "a": "A",
+    "b": "B",
+    "label": "2"
+   },
+   {
+    "a": "A",
+    "b": "C",
+    "label": "1"
+   },
+   {
+    "a": "B",
+    "b": "C",
+    "label": "6"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Open a tap at home",
+    "why": "Water runs into all roads at once. A road of 4 minutes is wet to its end after 4 minutes.",
+    "notes": {
+     "S": "0"
+    },
+    "tones": {
+     "S": "now"
+    },
+    "packets": [
+     {
+      "id": "sa",
+      "at": "S"
+     },
+     {
+      "id": "sb",
+      "at": "S"
+     }
+    ]
+   },
+   {
+    "title": "After 1 minute: the library",
+    "why": "It is the first place to get wet. Nothing can reach it sooner, because every other way is longer already.",
+    "notes": {
+     "B": "1"
+    },
+    "tones": {
+     "S": "done",
+     "B": "now"
+    },
+    "links": {
+     "S>B": {
+      "tone": "now"
+     }
+    },
+    "packets": [
+     {
+      "id": "sa",
+      "at": [
+       "S",
+       "A",
+       0.25
+      ]
+     },
+     {
+      "id": "sb",
+      "at": "B"
+     }
+    ],
+    "result": "library: 1"
+   },
+   {
+    "title": "After 3 minutes: the market",
+    "why": "The water from the library is here: 1 + 2. The water straight from home still has a minute to go.",
+    "notes": {
+     "A": "3"
+    },
+    "tones": {
+     "S": "done",
+     "B": "done",
+     "A": "now"
+    },
+    "links": {
+     "S>B": {
+      "tone": "seen"
+     },
+     "A>B": {
+      "tone": "now"
+     }
+    },
+    "packets": [
+     {
+      "id": "sa",
+      "at": [
+       "S",
+       "A",
+       0.75
+      ]
+     },
+     {
+      "id": "ba",
+      "at": "A",
+      "via": [
+       "B"
+      ]
+     },
+     {
+      "id": "bc",
+      "at": [
+       "B",
+       "C",
+       0.33
+      ]
+     }
+    ],
+    "result": "market: 3"
+   },
+   {
+    "title": "After 4 minutes: the post office",
+    "why": "It is reached from the market: 3 + 1. The water from the library is only half way.",
+    "notes": {
+     "C": "4"
+    },
+    "tones": {
+     "S": "done",
+     "B": "done",
+     "A": "done",
+     "C": "now"
+    },
+    "links": {
+     "S>B": {
+      "tone": "seen"
+     },
+     "A>B": {
+      "tone": "seen"
+     },
+     "A>C": {
+      "tone": "now"
+     }
+    },
+    "packets": [
+     {
+      "id": "bc",
+      "at": [
+       "B",
+       "C",
+       0.5
+      ]
+     },
+     {
+      "id": "ac",
+      "at": "C",
+      "via": [
+       "A"
+      ]
+     }
+    ],
+    "result": "post office: 4"
+   },
+   {
+    "title": "Read off the ways",
+    "why": "Keep each road that brought the first water. These roads are the shortest ways to all places, and you never tried a whole way.",
+    "tones": {
+     "S": "done",
+     "A": "done",
+     "B": "done",
+     "C": "done"
+    },
+    "links": {
+     "S>B": {
+      "tone": "done"
+     },
+     "A>B": {
+      "tone": "done"
+     },
+     "A>C": {
+      "tone": "done"
+     }
+    },
+    "result": "0, 1, 3, 4"
+   }
+  ]
+ }
+}

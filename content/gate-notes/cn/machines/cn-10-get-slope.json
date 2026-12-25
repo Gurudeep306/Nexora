@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-slope",
+  "title": "Congestion avoidance",
+  "hint": "Each ACK adds one part in cwnd."
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/unique",
+  "title": "One more a second costs a bit",
+  "data": {
+    "bits": 52,
+    "rates": [
+      1025,
+      1024
+    ]
+  }
+}

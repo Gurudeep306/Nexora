@@ -1,0 +1,67 @@
+{
+ "kind": "network",
+ "view": "apps/homes",
+ "title": "Where did the two layers go?",
+ "hint": "Look at the other layer too.",
+ "data": {
+  "sets": [
+   {
+    "name": "Session",
+    "column": "Today",
+    "rows": [
+     [
+      "remember a visitor",
+      "cookies",
+      "HTTP forgets each request, so the browser carries a number that names the session."
+     ],
+     [
+      "go on after a break",
+      "HTTP Range",
+      "The program asks for the bytes from 4 000 000 on. The checkpoint is the length of what it has."
+     ],
+     [
+      "call a far function",
+      "RPC",
+      "A library sends the call and waits for the answer, as if the function were here."
+     ],
+     [
+      "open and close",
+      "sockets, TLS",
+      "The program opens a connection. TLS can take up an earlier session again without a full handshake."
+     ]
+    ]
+   },
+   {
+    "name": "Presentation",
+    "column": "Today",
+    "rows": [
+     [
+      "name the kind",
+      "MIME type",
+      "Content-Type: text/html; charset=utf-8. Used in mail and in HTTP."
+     ],
+     [
+      "one form for data",
+      "JSON, XML",
+      "Text that both programs can read, whatever their machines look like inside."
+     ],
+     [
+      "order of bytes",
+      "htons, htonl",
+      "The program calls them before it fills in a header."
+     ],
+     [
+      "compress",
+      "gzip",
+      "The browser says Accept-Encoding: gzip and the server answers packed."
+     ],
+     [
+      "encrypt",
+      "TLS",
+      "Between the program and TCP: where these two layers would be."
+     ]
+    ]
+   }
+  ]
+ }
+}

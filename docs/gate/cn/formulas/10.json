@@ -1,0 +1,192 @@
+[
+  {
+    "id": "handshake-ack",
+    "name": "The answer to a SYN",
+    "tex": "\\text{ack} = x + 1",
+    "when": "the SYN carries no data and its number is x",
+    "wrong": "ack = x: the SYN itself uses up one number",
+    "lesson": "tcp-connection",
+    "derive": "fig-handshake",
+    "example": "ex-fill"
+  },
+  {
+    "id": "time-wait",
+    "name": "Length of TIME-WAIT",
+    "tex": "T_{\\text{wait}} = 2 \\times \\text{MSL}",
+    "when": "counted from the last ACK sent by the side that closed first",
+    "wrong": "MSL: covers the lost ACK, but not the FIN that comes again",
+    "lesson": "tcp-connection",
+    "derive": "fig-two-msl",
+    "example": "ex-two-msl"
+  },
+  {
+    "id": "mss",
+    "name": "Maximum segment size",
+    "tex": "\\text{MSS} = \\text{MTU} - 20 - 20",
+    "when": "IPv4 and TCP headers without options",
+    "wrong": "MTU: forgets that both headers travel inside the packet",
+    "lesson": "tcp-segment",
+    "derive": "fig-mss",
+    "example": "ex-mss"
+  },
+  {
+    "id": "ack-number",
+    "name": "ACK number",
+    "tex": "\\text{ACK} = \\text{SEQ} + \\text{data}",
+    "when": "nothing before this segment is missing; SYN or FIN add 1",
+    "wrong": "SEQ + data + 1: the ACK already names the next byte",
+    "lesson": "tcp-segment",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "segment-data",
+    "name": "Data in a segment",
+    "tex": "\\text{data} = \\text{SEQ}_{\\text{next}} - \\text{SEQ}",
+    "when": "the two segments follow each other in the same direction",
+    "wrong": "minus 1: the last byte is SEQ of the next one minus 1, but the count is the plain difference",
+    "lesson": "tcp-segment",
+    "derive": "fig-count",
+    "example": "ex-count"
+  },
+  {
+    "id": "tcp-header-length",
+    "name": "Length of the TCP header",
+    "tex": "\\text{header} = 4 \\times \\text{HLEN}",
+    "when": "HLEN is the first digit of byte 12, from 5 to 15",
+    "wrong": "HLEN bytes: the field counts words of 4 bytes",
+    "lesson": "tcp-segment",
+    "derive": "fig-dump",
+    "example": "ex-dump"
+  },
+  {
+    "id": "udp-length",
+    "name": "UDP length field",
+    "tex": "\\text{Length} = 8 + \\text{data}",
+    "when": "always; the header has a fixed size",
+    "wrong": "data: the field counts the 8 bytes of the header too",
+    "lesson": "ports-and-udp",
+    "derive": "fig-udp",
+    "example": "ex-length"
+  },
+  {
+    "id": "udp-largest",
+    "name": "Largest UDP payload over IPv4",
+    "tex": "\\text{data}_{\\max} = 65535 - 20 - 8",
+    "when": "IPv4 header without options",
+    "wrong": "65535: forgets that both headers must fit into the IP packet",
+    "lesson": "ports-and-udp",
+    "derive": "fig-udp",
+    "example": "ex-udp-max"
+  },
+  {
+    "id": "tcp-checksum",
+    "name": "Internet checksum",
+    "tex": "\\text{sum} + \\text{checksum} = \\text{FFFF}",
+    "when": "one's complement sum of 16-bit words, carries brought round",
+    "wrong": "the sum itself: its bits must be flipped",
+    "lesson": "ports-and-udp",
+    "derive": "fig-sum",
+    "example": "ex-sum"
+  },
+  {
+    "id": "rttvar",
+    "name": "Deviation of the round trip time",
+    "tex": "\\text{RTTVAR} = \\tfrac34\\,\\text{RTTVAR} + \\tfrac14\\,|\\text{SRTT} - R|",
+    "when": "from the second sample on; the first gives R/2",
+    "wrong": "with the new SRTT: the deviation is computed first",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
+  },
+  {
+    "id": "srtt",
+    "name": "Smoothed round trip time",
+    "tex": "\\text{SRTT} = \\tfrac78\\,\\text{SRTT} + \\tfrac18\\,R",
+    "when": "from the second sample on; the first gives R",
+    "wrong": "weights swapped: 7/8 stays on the old value",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
+  },
+  {
+    "id": "rto",
+    "name": "Retransmission timeout",
+    "tex": "\\text{RTO} = \\text{SRTT} + 4 \\cdot \\text{RTTVAR}",
+    "when": "no repeat was needed; each timeout doubles it",
+    "wrong": "2 × RTT: only the oldest rule, use it when a question gives it",
+    "lesson": "tcp-loss-and-timer",
+    "derive": "fig-timer",
+    "example": "ex-timer"
+  },
+  {
+    "id": "usable-window",
+    "name": "Usable window",
+    "tex": "\\text{usable} = \\min(\\text{cwnd}, \\text{rwnd}) - (\\text{LastByteSent} - \\text{LastByteAcked})",
+    "when": "at any moment; a negative result means 0",
+    "wrong": "min(cwnd, rwnd): forgets what is already on the way",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-usable",
+    "example": "ex-usable"
+  },
+  {
+    "id": "receive-window",
+    "name": "Advertised window",
+    "tex": "\\text{rwnd} = \\text{buffer} - (\\text{LastByteRcvd} - \\text{LastByteRead})",
+    "when": "bytes behind a hole are not counted in LastByteRcvd here",
+    "wrong": "buffer size: true only while the buffer is empty",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-reader",
+    "example": "ex-rwnd"
+  },
+  {
+    "id": "tcp-window-throughput",
+    "name": "Throughput of a window",
+    "tex": "\\text{throughput} = \\min\\left(R,\\ \\dfrac{W}{\\text{RTT}}\\right)",
+    "when": "no losses, W in bits",
+    "wrong": "W / Tp: the ACK needs a whole round trip",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-pipe",
+    "example": "ex-scale"
+  },
+  {
+    "id": "window-needed",
+    "name": "Window that fills the link",
+    "tex": "W = \\dfrac{R \\cdot \\text{RTT}}{8}",
+    "when": "W in bytes, R in bits per second",
+    "wrong": "R · RTT bytes: forgets the 8",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-scale",
+    "example": "ex-scale"
+  },
+  {
+    "id": "window-scale",
+    "name": "Largest scaled window",
+    "tex": "W_{\\max} = 65535 \\times 2^{s}",
+    "when": "shift s from 0 to 14, agreed in the SYNs",
+    "wrong": "65535 × 2^16: the shift is limited to 14",
+    "lesson": "tcp-flow-control",
+    "derive": "fig-scale",
+    "example": "ex-scale"
+  },
+  {
+    "id": "wrap-time",
+    "name": "Time for one lap of the numbers",
+    "tex": "T_{\\text{wrap}} = \\dfrac{8 \\cdot 2^{n}}{R}",
+    "when": "every byte has a number of n bits, and the link is always busy",
+    "wrong": "2^n / R: bytes divided by bits per second",
+    "lesson": "sequence-wraparound",
+    "derive": "fig-lap",
+    "example": "ex-lap"
+  },
+  {
+    "id": "wrap-bits",
+    "name": "Bits for the sequence number",
+    "tex": "2^{n} \\ge \\dfrac{R \\cdot T}{8}",
+    "when": "T is the lifetime of a segment",
+    "wrong": "with the RTT in place of T: that is the window",
+    "lesson": "sequence-wraparound",
+    "derive": "fig-bits",
+    "example": "ex-bits"
+  }
+]

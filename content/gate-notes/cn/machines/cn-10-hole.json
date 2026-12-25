@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "The ACK waits at the hole",
+  "hint": "Choose which segment is lost.",
+  "data": {
+    "first": 1001,
+    "sizes": [
+      500,
+      500,
+      500,
+      500
+    ],
+    "lost": 2
+  }
+}

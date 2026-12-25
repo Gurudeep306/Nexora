@@ -1,0 +1,442 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One sorting office, four ways out",
+  "hint": "Pick the row yourself before you go on.",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "post",
+        "name": "Sorting office",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "a",
+        "part": "house",
+        "name": "Campus bag",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "shop",
+        "name": "Chennai van",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "post",
+        "name": "South train",
+        "at": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "d",
+        "part": "post",
+        "name": "Head office",
+        "at": [
+          0,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "a"
+      },
+      {
+        "a": "s",
+        "b": "b"
+      },
+      {
+        "a": "s",
+        "b": "c"
+      },
+      {
+        "a": "s",
+        "b": "d"
+      }
+    ],
+    "steps": [
+      {
+        "title": "A letter for 600036",
+        "why": "The office does not plan the whole way. It only asks: on which of my four ways do I put it? Three rows of the list begin like this PIN code.",
+        "tones": {
+          "s": "now"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "s",
+            "name": "600036",
+            "tone": "seen"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ]
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ]
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ]
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ]
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ],
+        "result": "600036, 600 and 6 all fit"
+      },
+      {
+        "title": "The first idea: take any row that fits",
+        "why": "The south train would carry it to some office in the south, and that one must sort it again. It goes the long way round, though the campus is next door.",
+        "tones": {
+          "c": "bad"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "c",
+            "name": "600036",
+            "tone": "bad",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ]
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ]
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ]
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "Better: the row that says most",
+        "why": "600036 agrees in six digits, 600 in three, 6 in one. The longest one knows the most about this letter.",
+        "tones": {
+          "a": "done"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "a",
+            "name": "600036",
+            "tone": "done",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ]
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ]
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ]
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ],
+        "result": "campus bag"
+      },
+      {
+        "title": "A letter for 600040",
+        "why": "It is not the campus. But it begins with 600.",
+        "tones": {
+          "b": "done"
+        },
+        "packets": [
+          {
+            "id": "m",
+            "at": "b",
+            "name": "600040",
+            "tone": "done",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ]
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ]
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ]
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ],
+        "result": "Chennai van"
+      },
+      {
+        "title": "A letter for 641001",
+        "why": "Not Chennai either. It begins with 6, so it goes south.",
+        "tones": {
+          "c": "done"
+        },
+        "packets": [
+          {
+            "id": "n",
+            "at": "c",
+            "name": "641001",
+            "tone": "done",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ]
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ]
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ]
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ],
+        "result": "south train"
+      },
+      {
+        "title": "A letter for 110001",
+        "why": "No row knows it. The last row takes everything that is left and hands it to an office that knows more.",
+        "tones": {
+          "d": "done"
+        },
+        "packets": [
+          {
+            "id": "o",
+            "at": "d",
+            "name": "110001",
+            "tone": "done",
+            "via": [
+              "s"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "PIN begins with",
+              "Put it on"
+            ],
+            "rows": [
+              {
+                "id": "r-600036",
+                "cells": [
+                  "600036",
+                  "campus bag"
+                ]
+              },
+              {
+                "id": "r-600 …",
+                "cells": [
+                  "600 …",
+                  "Chennai van"
+                ]
+              },
+              {
+                "id": "r-6 …",
+                "cells": [
+                  "6 …",
+                  "south train"
+                ]
+              },
+              {
+                "id": "r-all others",
+                "cells": [
+                  "all others",
+                  "head office"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The shelf list",
+            "beside": true
+          }
+        ],
+        "result": "the default way"
+      }
+    ]
+  }
+}

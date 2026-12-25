@@ -1,0 +1,364 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Three guards for seven places",
+  "hint": "Which guards call out when place 5 goes wrong?",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "person",
+        "name": "Guard 1",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "person",
+        "name": "Guard 2",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "c",
+        "part": "person",
+        "name": "Guard 4",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [],
+    "steps": [
+      {
+        "title": "Seven places, at most one wrong",
+        "why": "One guard for each place would be seven guards. Can three do it?",
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guard 1 watches four places",
+        "why": "He looks at 1, 3, 5 and 7. If something there is wrong, he calls. He cannot say which one.",
+        "notes": {
+          "a": "1 3 5 7"
+        },
+        "tones": {
+          "a": "now"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guard 2 watches another four",
+        "why": "She looks at 2, 3, 6 and 7. Two of them are watched by guard 1 as well. That is on purpose.",
+        "notes": {
+          "b": "2 3 6 7"
+        },
+        "tones": {
+          "b": "now"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Guard 4 watches the last four",
+        "why": "4, 5, 6 and 7. Now each place has its own mix of guards.",
+        "notes": {
+          "c": "4 5 6 7"
+        },
+        "tones": {
+          "c": "now"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7",
+                    "tone": "now"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Place 5 goes wrong",
+        "why": "Guard 1 calls, guard 4 calls, and guard 2 is silent.",
+        "notes": {
+          "a": "calls",
+          "b": "silent",
+          "c": "calls"
+        },
+        "tones": {
+          "a": "bad",
+          "c": "bad",
+          "b": "done"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5",
+                    "tone": "bad"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Their numbers add up to the place",
+        "why": "Only place 5 is watched by 1 and 4 but not by 2. And 1 + 4 = 5: the guards spell the place.",
+        "result": "found with three questions",
+        "tones": {
+          "a": "bad",
+          "c": "bad",
+          "b": "done"
+        },
+        "panels": [
+          {
+            "id": "b",
+            "kind": "bits",
+            "rows": [
+              {
+                "id": "row",
+                "name": "place",
+                "cells": [
+                  {
+                    "id": "row0",
+                    "v": "1"
+                  },
+                  {
+                    "id": "row1",
+                    "v": "2"
+                  },
+                  {
+                    "id": "row2",
+                    "v": "3"
+                  },
+                  {
+                    "id": "row3",
+                    "v": "4"
+                  },
+                  {
+                    "id": "row4",
+                    "v": "5",
+                    "tone": "now"
+                  },
+                  {
+                    "id": "row5",
+                    "v": "6"
+                  },
+                  {
+                    "id": "row6",
+                    "v": "7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
