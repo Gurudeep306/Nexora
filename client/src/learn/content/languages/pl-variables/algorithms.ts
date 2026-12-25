@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import type { PlLang } from '../langs'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Variables, values and types: five pictures. In Python and JavaScript a
@@ -201,4 +202,4 @@ export const names: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [copy, swap, types, locked, names]
+export const algorithms: Algorithm[] = [...stories, copy, swap, types, locked, names]

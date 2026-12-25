@@ -1,5 +1,6 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
+import { stories } from './stories'
 
 /*
  * Characters and strings: five pictures. Where the languages differ (what
@@ -199,4 +200,4 @@ export const change: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [codes, utf8, escapes, joining, change]
+export const algorithms: Algorithm[] = [...stories, codes, utf8, escapes, joining, change]

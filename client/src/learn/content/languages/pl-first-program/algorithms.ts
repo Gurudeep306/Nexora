@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Your first program: its five pictures, one per page. Languages run
@@ -187,4 +188,4 @@ export const gates: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [pipeline, lineByLine, cursor, skipping, gates]
+export const algorithms: Algorithm[] = [...stories, pipeline, lineByLine, cursor, skipping, gates]
