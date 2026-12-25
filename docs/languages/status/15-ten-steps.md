@@ -24,7 +24,7 @@ script and the text in its short form are in the project's files, `languages-cou
 
 - The lift, 2006, and the memory mistakes of C and C++: MIT Technology Review, [How Rust went from a side project to the world's most-loved programming language](https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/); [a]
 - About 1000 times fewer memory-safety holes per line in Android: Google, [Rust in Android: move fast and fix things](https://blog.google/security/rust-in-android-move-fast-fix-things/). It is Google's own estimate, and the page says so.
-- Browsers: [k]. The Linux kernel: LWN, [Rust in the kernel, no longer experimental](https://lwn.net/Articles/1049831/).
+- Browsers: [k]. The Linux kernel: LWN, [on the decision of the kernel's developers that Rust there is no longer experimental](https://lwn.net/Articles/1049831/).
 
 The picture stories are made up, and claim nothing that happened.
 
