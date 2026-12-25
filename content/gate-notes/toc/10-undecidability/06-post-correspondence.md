@@ -18,10 +18,35 @@ sources:
 updated: "2026-12-22"
 ---
 
-This lesson is beyond the GATE syllabus. It answers one question the table leaves open: **why** are
-ambiguity and the intersection of two CFGs undecidable? The reason is a game with dominoes.
+A game for a rainy afternoon: dominoes with a word on top and a word below. Lay them in a row so that the top and the bottom read the same. A child understands the rules in one minute. And yet there is no program that can say for every set whether it can be done.
+
+:::why{#why-post-correspondence}
+- **The problem:** why can nobody decide whether a grammar is ambiguous? The halting question talks about machines, not about grammars.
+- **The obvious way:** build a grammar directly from a Turing machine.
+- **Where it hurts:** that is long, and you must do it again for each question about grammars.
+- **The idea:** put a simple game in the middle. Emil Post found it in 1946. A machine can be written as dominoes, and dominoes can be written as grammars. So the difficulty travels from one to the next.
+:::
+
+:::viz{#story-tiles-viz spec="toc-10-story-tiles" mode="animate"}
+:::
+
+:::terms{#terms-post-correspondence}
+- **Tile:** a pair of strings, one on top and one below.
+- **Match:** a row of tiles in which both lines read the same.
+- **Debt:** the piece by which one line is ahead.
+- **Index:** the number of a tile.
+- **Disjoint:** having no string in common.
+- **PCP:** the short name of this game, Post's correspondence problem.
+:::
+
+:::world{#world-post-correspondence}
+- **A bridge for proofs:** whoever wants to show that a question about strings or grammars is undecidable often starts from this game and not from a machine.
+- **Many puzzles are like this:** the rules are easy, and a solution can be checked in a moment. To know that there is **none** is the hard part.
+:::
 
 ## The game
+
+**Try it with** 1 = (`ab`, `a`) and 2 = (`b`, `bb`). Lay 1: on top `ab`, below `a`. The top is ahead by `b`. Now lay 2: on top `abb`, below `abb`. A match.
 
 You get a few tiles. Each has a string on top and one below. Lay tiles in a row, using each as often
 as you like. You have a **match** when the top and the bottom spell the same string.
@@ -30,6 +55,8 @@ Is there a match? No program can answer that for every set of tiles. The dominoe
 out a run of a Turing machine, so a match exists exactly when the machine accepts.
 
 ## Match the dominoes
+
+**Picture it:** two people walk side by side, and one is always a little ahead. Only a step that lets the other catch up may come next.
 
 **Spot it:** pairs of strings $(t_1, b_1), (t_2, b_2), \dots$ and “find a sequence of indices”.
 
@@ -141,6 +168,8 @@ Both tops begin with a.
 :::
 
 ## From dominoes to grammars
+
+**Picture it:** two people tell the same story. One uses only the words on top, the other only those below. Each adds the list of the tiles they used. If both texts are equal, they have found a match.
 
 **Spot it:** “are two CFGs disjoint?”, “is the CFG ambiguous?”, and you want the reason.
 

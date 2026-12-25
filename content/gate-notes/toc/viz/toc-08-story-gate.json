@@ -1,0 +1,314 @@
+{
+ "version": 1,
+ "title": "Two checkers, one pile",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "Checker A wants as many a’s as b’s. Checker B wants as many b’s as c’s. Each needs a pile for that, and the table holds only one.",
+ "elements": [
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "user",
+   "label": "Checker A",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "t",
+   "type": "icon",
+   "icon": "layers",
+   "label": "One pile",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "user",
+   "label": "Checker B",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "aⁿ",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "bⁿ",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "cⁿ",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One yes is enough? Then guess at the start which checker to ask. Say, A.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A or B: pick one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A uses the pile alone, for the a’s and b’s. B is not needed. So “one of the two” works with one pile.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "Union: fine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now both must say yes. A stores the a’s and takes one off for each b.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "A and B: A begins"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "But B has to store the b’s at the very same moment. A takes off, B wants to put on. One pile cannot do both.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both need the pile"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Together they ask for as many a’s as b’s as c’s. We know that no single stack can check this.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Intersection: not safe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If B only checks the order, first a’s, then b’s, then c’s, then B needs no pile. Now both can work side by side.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "B: order only"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Regular partner: fine"
+     }
+    }
+   ]
+  }
+ ]
+}

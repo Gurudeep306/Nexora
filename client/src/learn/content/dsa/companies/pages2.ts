@@ -13,6 +13,33 @@ export const onsiteRounds: Page = {
       md: `Interviews after the online round run about 45 to 60 minutes. You solve one or two problems aloud, then the interviewer **changes one constraint**: "now it is sorted", "now use O(1) space". The follow-up is where rounds are won.`,
     },
     {
+      t: 'why',
+      problem: 'You have just solved "two numbers with a given sum" with a map. The interviewer nods, and says: "Now the array is sorted, and you may not use extra memory."',
+      first: 'Repair the old answer until it fits.',
+      hurts: 'The map **is** the extra memory. There is nothing in it to repair, and minutes go by while you try.',
+      idea: 'Ask what the changed word gives you. In a sorted array, a sum that is too large says exactly which end to move. **Each new condition is a hint.**',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Follow-up', md: 'The same problem with one condition changed.' },
+        { term: 'Two pointers', md: 'Two places in the array that move towards each other.' },
+        { term: 'Stream', md: 'Values that arrive one at a time. You cannot go back to old ones.' },
+        { term: 'Min-heap', md: 'A box that always gives you its smallest value first.' },
+      ],
+    },
+    { t: 'viz', algo: 'co-top3', caption: 'A newcomer is compared with one number only. Which one, and why is that enough?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'They have changed one word. Do I start again?', md: 'No. First ask what the new word **gives**, and what it takes away.' },
+        { ask: '"Now the list is sorted." What does that give?', md: 'If the sum of both ends is too large, the right one has to go. In an unsorted list, I could not know that.' },
+        { ask: '"Now without extra memory." What does that take away?', md: 'The map. So something else has to do its work, and that must be the order.' },
+        { ask: '"Now the values come one by one, without end."', md: 'I cannot keep them all. What do I need at the least? For the best 3: only 3 of them, and the weakest one quickly.' },
+        { ask: 'So what is the habit?', md: 'Say the changed word aloud, say what it allows, and **then** choose the tool.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'co-two-pointer-sorted',
       caption: 'Two sum again, with the follow-up "the array is sorted; use O(1) extra memory". The map gives way to two pointers.',
@@ -26,6 +53,17 @@ export const onsiteRounds: Page = {
     {
       t: 'md',
       md: `**The k largest values of a stream** is the most common follow-up of all. Sorting needs every value at once. A min-heap of size k keeps only the k best so far; its top is the smallest of them, so a new value enters only if it beats the top.`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the 3 largest of 5, 1, 8, 3, 9, 4',
+      items: [
+        { title: 'Fill the heap', md: '5, 1 and 8 go in. The smallest of them, 1, is on top.' },
+        { title: '3 comes', md: '3 is larger than 1, so 1 leaves and 3 enters. The heap holds 3, 5, 8.' },
+        { title: '9 comes', md: '9 is larger than 3, so 3 leaves. The heap holds 5, 8, 9.' },
+        { title: '4 comes', md: '4 is smaller than 5. It cannot be among the three best, so it is ignored.' },
+        { title: 'Answer', md: '5, 8 and 9. Only three values were ever kept, however long the stream is.' },
+      ],
     },
     {
       t: 'code',
@@ -96,6 +134,39 @@ int top_k(const int *stream, int n, int k, int *h) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Changing requirements', md: 'At work the task also changes after the first version. Asking "what does this change allow?" is the same skill.' },
+        { place: 'Trending lists', md: 'The top ten of a long stream of events can be kept in a heap of ten.' },
+        { place: 'Data too big for memory', md: 'Sort it in chunks on the disk, and then merge the chunks.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: '"Now it does not fit into memory"',
+          ask: 'You have sorted a list. Now the file is 100 GB, and the computer has 8 GB. What do you say?',
+          work: [
+            'Sort pieces that fit, and write each one to the disk.',
+            'Then open all sorted pieces, and always take the smallest first value.',
+            'A min-heap finds it.',
+          ],
+          answer: 'sort in pieces, then merge them with a heap',
+        },
+        {
+          title: '"Now there are many questions"',
+          ask: 'You have found the sum from l to r with one loop. Now there are a million such questions on the same list.',
+          work: [
+            'Each question adds up nearly the same numbers again.',
+            'Work out the running totals once.',
+            'Then each answer is one subtraction.',
+          ],
+          answer: 'prefix sums: one walk, and then one step for each question',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'tip',
       title: 'Ask before you change the code',
@@ -126,6 +197,44 @@ export const revisionPlan: Page = {
       md: `A month before the tests, plan by **pattern**, not by problem. Memories of a method fade in days; seeing it again just as it fades makes it last. So each day learns one pattern and revisits the patterns from 1, 3 and 7 days earlier.`,
     },
     {
+      t: 'why',
+      problem: 'You have 30 days and about twenty patterns to know. On the last day, all of them must be ready.',
+      first: 'Learn one topic after the other, and look at everything again at the end.',
+      hurts: 'By day 20, most of day 1 is gone. Learning it again takes nearly as long as the first time, and there are no days left.',
+      idea: 'Come back to each pattern **shortly before you would lose it**: after 1 day, then 3, then 7. Each return is short, and it makes the next gap longer.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Spaced repetition', md: 'Reviewing something at growing gaps, not all at once.' },
+        { term: 'Active recall', md: 'Bringing it back from memory, not reading it again.' },
+        { term: 'Gap', md: 'The number of days until the next review.' },
+        { term: 'Mistake log', md: 'A list with one line for each thing that went wrong.' },
+      ],
+    },
+    { t: 'viz', algo: 'co-flashcards', caption: 'One card is hard. Count how often it comes, and how often the others do.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I forget what I understood well?', md: 'Because I understood it once. What is not used fades, however clear it was.' },
+        { ask: 'Should I repeat everything every day, then?', md: 'Then there is no time for anything new. And most of it I still know.' },
+        { ask: 'When is repeating worth the most?', md: 'Shortly **before** I would forget. Then I have to think for a moment, and exactly that makes it last.' },
+        { ask: 'How do I know when that is?', md: 'The gap gets longer each time I succeed: 1 day, 3 days, 7 days. If I fail, begin with a short gap again.' },
+        { ask: 'So what is the plan?', md: 'Each day one new pattern, and a fresh problem from the patterns of 1, 3 and 7 days ago. **Solve**, do not reread.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: what happens to "arrays" from day 1',
+      items: [
+        { title: 'Day 1', md: 'Read the lesson and solve three or four problems.' },
+        { title: 'Day 2', md: 'One new array problem, without notes. It takes about 25 minutes.' },
+        { title: 'Day 4', md: 'One more. If you fail, write the reason in the log.' },
+        { title: 'Day 8', md: 'The last planned review. On this day you also learn binary search, and review sorting and windows.' },
+        { title: 'From day 21 on', md: 'Arrays come up again inside the timed mocks, mixed with everything else.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'co-revision-plan',
       caption: 'Twenty days of new patterns with spaced reviews, then ten days of timed mocks. Change the gaps and watch the load move.',
@@ -139,6 +248,39 @@ export const revisionPlan: Page = {
     {
       t: 'md',
       md: `**Keep a mistake log.** For every wrong or slow answer, write one line: the problem, what you missed ("forgot 64-bit", "did not see the window"), and the fix. Read the log before each mock. Most marks are lost to the same few mistakes, repeated.`,
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Language apps', md: 'Flashcard programs such as Anki bring back a word at growing gaps.' },
+        { place: 'Medical students', md: 'Many learn thousands of facts with spaced cards, for the same reason.' },
+        { place: 'When a day is lost', md: 'Move the plan by one day. Do not skip the reviews to catch up.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'What is due today?',
+          ask: 'It is day 10. Each day had one new pattern, and each is repeated after 1, 3 and 7 days. Which patterns do you repeat today?',
+          work: [
+            '10 − 1 = 9.',
+            '10 − 3 = 7.',
+            '10 − 7 = 3.',
+          ],
+          answer: 'the patterns of day 9, day 7 and day 3',
+        },
+        {
+          title: 'Only two weeks',
+          ask: 'You have 14 days and 20 patterns. What do you do with the plan?',
+          work: [
+            'At one a day, 6 patterns would never come.',
+            'Two new ones a day are done after 10 days.',
+            'The last 4 days are for repeating and for mocks.',
+          ],
+          answer: 'two a day for ten days, then only repeating and mocks',
+        },
+      ],
     },
     {
       t: 'callout',
@@ -171,6 +313,33 @@ export const fullMocks: Page = {
       md: `A mock is a rehearsal: same time limit, no notes, no searching, one sitting. Its worth comes afterwards, when you **find why** each lost mark was lost. The judged problems on this page are grouped into mock sets of three; take one set in 90 minutes.`,
     },
     {
+      t: 'why',
+      problem: 'The real test has three problems and 90 minutes, once. You will not get a second try next week.',
+      first: 'Use mocks to see your score.',
+      hurts: 'A score of 1 out of 3 tells you that something is wrong, not what. The next mock then ends the same way.',
+      idea: 'Treat a mock as a **search for causes**. Sit it under real rules, and then spend as long on the misses as on the test. Each cause has its own cure.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Mock set', md: 'Three problems, to be solved in one sitting.' },
+        { term: 'Hard stop', md: 'A time at which you leave a problem, whatever state it is in.' },
+        { term: 'Fixed window', md: 'A stretch whose length never changes. It slides one step at a time.' },
+        { term: 'Template', md: 'A small file with the parts that you type every time.' },
+      ],
+    },
+    { t: 'viz', algo: 'co-triage', caption: 'The same person, the same problems. Only the order is different.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does a score of 60 tell me?', md: 'That I missed 40. Not why, and so not what I should do tomorrow.' },
+        { ask: 'What can be the reason for a miss?', md: 'I did not see the method. Or I saw it and wrote it wrong. Or the time was over. Or it was a small edge case.' },
+        { ask: 'Why does that matter?', md: 'Each reason has another cure. More problems do not help somebody who loses the time on the first one.' },
+        { ask: 'What can I win without learning anything new?', md: 'The **order**. Read all the problems first, begin with the quickest, and leave one when its time is over.' },
+        { ask: 'So what is the method?', md: 'A mock under real rules. Afterwards, one reason for each miss. The reason that comes most often is the plan for next week.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'co-anagram-window',
       caption: 'A typical mock problem: every anagram of p in s. A window of fixed length slides; two counts change per step.',
@@ -184,6 +353,17 @@ export const fullMocks: Page = {
     {
       t: 'md',
       md: `**After the mock, sort every miss into one bin:** did not see the pattern, saw it but coded it wrong, ran out of time, or an edge case. Each bin has its own fix: more pattern practice, a template, faster first steps, or a test checklist. Put the line in your mistake log.`,
+    },
+    {
+      t: 'steps',
+      title: 'By hand: one mock, minute by minute',
+      items: [
+        { title: '0 to 5', md: 'Read all three. You are sure about B, fairly sure about A, and C is new.' },
+        { title: '5 to 30', md: 'Solve B, test two edges, and submit.' },
+        { title: '30 to 60', md: 'Solve A. It fails one hidden test: the sum was too large for 32 bits. Mend it.' },
+        { title: '60 to 80', md: 'C. After 15 minutes there is no idea, so write the brute force and submit it for part of the marks.' },
+        { title: '80 to 90', md: 'Check the edges of all three. Then write two lines in the log: "forgot 64-bit" and "did not see the window in C".' },
+      ],
     },
     {
       t: 'code',
@@ -246,6 +426,39 @@ int main(void) {
     return 0;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Sports teams', md: 'They watch the recording after a match, because the result alone teaches little.' },
+        { place: 'Software teams', md: 'After an outage they write down the cause and the cure, without blaming anyone.' },
+        { place: 'Too many mocks', md: 'A mock every day without looking at the misses only repeats them.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which box is it?',
+          ask: 'You knew it was a sliding window. Your program gave a wrong answer for a list of one element, and you found out only later. Which reason, and which cure?',
+          work: [
+            'The method was seen.',
+            'It was written almost correctly, and there was time enough.',
+            'The edge was not tested.',
+          ],
+          answer: 'an edge case; test one element, all equal and the largest size every time',
+        },
+        {
+          title: 'When do you stop?',
+          ask: 'Three problems in 90 minutes. After 40 minutes, the first one still fails some tests. What now?',
+          work: [
+            '50 minutes are left for two problems.',
+            '25 for each is about what they need.',
+            'The tests that pass may already give some marks.',
+          ],
+          answer: 'hand in what you have, go on, and come back at the end',
+        },
+      ],
     },
     { t: 'check', ids: ['co-q-mock-first', 'co-q-mock-stuck', 'co-q-mock-bins', 'co-q-window-fixed'] },
     {

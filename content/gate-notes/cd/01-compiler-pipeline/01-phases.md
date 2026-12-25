@@ -14,18 +14,84 @@ sources:
   - "Nexora's own text, examples and figures. Every output and verdict is worked out by _checks/cd/ch01_lessons.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cd/lexical, cd/icg, cd/sdt, cd/parsing); every key derived again in _checks/cd/ch01_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools, chapter 1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A compiler is a chain of small translators. Each one takes a form of the program and hands on a simpler
-one. By the end of this lesson you can name the phase that does any job, and the phase that reports any
-error. GATE asks one of the two nearly every year.
+You type `position = initial + rate * 60`, press Run, and an answer appears. But the processor in your laptop cannot read a single letter of that line. It knows a few hundred tiny orders, all of them numbers.
+
+So something stood between you and the machine and turned your sentence into its orders. That something is the **compiler**. This course opens it up, part by part, and this first lesson walks through the whole of it once.
+
+:::why{#why-compiler}
+- **The problem:** people think in names and formulas. A processor only follows numbered orders such as “load the word at address 1004 into register 2”.
+- **The obvious way:** write those numbers yourself. The first programmers did exactly this.
+- **Where it hurts:** one formula becomes six or more orders. Insert one line, and many addresses after it change. On another kind of processor you start again from zero.
+- **The idea:** write in a language made for people, and let a program do the translation. One job is too big for one step, so it is cut into small steps, each handing its result to the next.
+:::
+
+:::viz{#story-run-viz spec="cd-story-run" mode="animate"}
+:::
+
+:::terms{#terms-phases}
+- **Source program:** the text you write, for example in C.
+- **Machine code:** the numbered orders one kind of processor can follow.
+- **Register:** one of the few places inside the processor where it can calculate. Values are loaded there from memory.
+- **Compiler:** a program that translates the whole source before it runs.
+- **Interpreter:** a program that reads the source and does what it says at once, line by line.
+- **Phase:** one step of the compiler with one job.
+- **Intermediate code (IR):** a simple language between the source and the machine, with one small step on each line.
+:::
+
+## Translate one line by hand
+
+Before any names of phases, be the compiler yourself. The line is `position = initial + rate * 60`, and all three names are real numbers. Do what you would do with a sentence in a foreign language.
+
+1. **Cut it into words.** You see letters, but you read words: `position`, `=`, `initial`, `+`, `rate`, `*`, `60`. Seven of them.
+2. **Find how the words belong together.** `rate * 60` is one group, and `initial` is added to that group. Drawn as a picture, this is a tree.
+3. **Check that it makes sense.** `60` is a whole number and `rate` is real. So 60 must first become 60.0.
+4. **Write it as small steps.** First `t1 = rate * 60.0`, then `t2 = initial + t1`, then `position = t2`. The names t1 and t2 are scrap paper.
+5. **Tidy up.** The last step only copies t2. Write `position = initial + t1` and save a line.
+6. **Say it in the machine's orders.** Load `rate` into a register, multiply by 60.0, add `initial`, store the result in `position`.
+
+Look at the order. You could not group words before you had words, and you could not check a multiplication before you knew what is multiplied.
+
+**Each step needs the result of the one before it.** That is the whole reason why a compiler is a chain.
+
+:::intuition{#int-letter title="The same six steps, for a letter from abroad" depth="quick"}
+A translator reads the words, finds subject and verb, checks that the sentence means something, writes a rough version in plain words, shortens it, and writes the final text. A compiler does nothing stranger than this. It only does it without guessing.
+:::
+
+:::world{#world-phases}
+- **GCC and Clang:** turn C and C++ into machine code before the program starts.
+- **Java:** `javac` makes bytecode, an intermediate code. The Java machine on each computer translates that further while it runs.
+- **Your browser:** compiles the JavaScript of a page on your own device, in the moment the page needs it.
+- **A database:** reads an SQL query, checks its names, builds a plan as a tree and improves the plan before running it.
+:::
+
+## Where the rest of the course goes
+
+Every chapter takes one of those six steps and asks how a machine can do it without thinking.
+
+| The question | Chapter |
+|---|---|
+| Who does what, and who remembers the names? | 1. The compiler, end to end |
+| How are letters cut into words? | 2. Lexical analysis |
+| How do we write down which sentences are allowed? | 3. Grammars for parsing |
+| How is the tree built, from the root or from the words? | 4, 5 and 6. Parsing |
+| How do types and values get into the tree? | 7. Syntax-directed translation |
+| How does a tree become small steps? | 8. Intermediate code |
+| Where do variables live while the program runs? | 9 and 10. Run time, scope, parameters |
+| Which steps can be saved? | 11 and 12. Optimisation, data flow |
+| Which values get the few registers? | 13. Registers |
 
 ## Which phase does this job?
 
+**Picture it:** the six steps you just did by hand each get a name and a worker. Think of a kitchen line: one washes, one cuts, one cooks, one plates.
+
+Nobody asks the washer about spices, and you can tell who worked by looking at the plate that leaves.
+
 **Spot it:** “during which phase…”, or a list of inputs and outputs to match with phases.
 
-Remember the **forms**, not the names. Each phase reads what the phase before it wrote.
+Run the line through them and watch the **form** change: letters, words, tree, checked tree, small steps, orders. Each phase reads what the phase before it wrote. If you remember the forms, the names follow.
 
 :::machine{#fig-phases spec="cd-01-phases" depth="quick"}
 :::
@@ -138,6 +204,10 @@ Types are checked **after** parsing. A type rule speaks about an operator and it
 :::
 
 ## Match each phase with its theory or tool
+
+**Picture it:** to sort coins you need a sieve, not a mathematician. To follow brackets inside brackets you must keep count.
+
+Every phase has a job of a certain difficulty, and computer science already had a simple machine for each. So nobody writes a scanner from nothing: a **tool** builds it from a short description.
 
 **Spot it:** two lists. One has phases or tools, the other has words such as automaton, stack or graph.
 
@@ -266,9 +336,11 @@ a and c may share R1. b takes R2.
 
 ## Front end, back end and the code in between
 
+**Picture it:** at a meeting sit 4 languages and 3 machines. With one interpreter for every pair you hire 12 people. If everybody first translates into one common language, 7 people are enough. The code in the middle is that common language.
+
 **Spot it:** “intermediate code is useful because…”, “machine independent”, “front end”, “portability”.
 
-The **front end** knows the source language. The **back end** knows the target machine. Between them stands a code that knows neither.
+The **front end** (scanner, parser, type checker, IR generator) knows the source language. The **back end** (code generator) knows the target machine. Between them stands a code that knows neither, so both sides can change without the other noticing.
 
 :::machine{#fig-bridge spec="cd-01-bridge" depth="quick"}
 :::
@@ -403,9 +475,13 @@ Interpreter: $100 \cdot (20 + 1) = 2100$
 
 ## Which phase reports this error?
 
+**Picture it:** a parcel passes four checkpoints in a row. The first looks only at the box, the second at the label, the third at what is inside.
+
+A parcel with two faults is stopped at the first gate that can see one. A wrong line of code meets the phases in the same way.
+
 **Spot it:** a wrong line of C, and “which phase detects the error?”.
 
-The **first** phase that cannot accept the line reports the error.
+Each phase knows only its own rules. The scanner has no idea of grammar, and the parser has no idea of types. So the **first** phase whose rule is broken reports the error, and the earlier ones saw nothing wrong.
 
 :::machine{#fig-fault spec="cd-01-fault" depth="quick"}
 :::

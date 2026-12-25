@@ -1,0 +1,595 @@
+{
+ "version": 1,
+ "title": "Bits that move along a row",
+ "width": 640,
+ "height": 236,
+ "narrow": {
+  "width": 360,
+  "height": 236
+ },
+ "intro": "A sign has four lamps, but the cable to it has only one wire for data. Under the boxes are the lamps.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Four lamps, and only one data wire",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Four lamps, one data wire",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "in",
+   "type": "box",
+   "x": 40,
+   "y": 72,
+   "w": 70,
+   "h": 44,
+   "mono": true,
+   "label": "",
+   "size": 20,
+   "narrow": {
+    "x": 12,
+    "w": 50
+   }
+  },
+  {
+   "id": "il",
+   "type": "text",
+   "x": 75,
+   "y": 132,
+   "text": "wire",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 37,
+    "size": 13
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 170,
+   "y": 72,
+   "w": 86,
+   "h": 44,
+   "mono": true,
+   "label": "0",
+   "size": 20,
+   "narrow": {
+    "x": 84,
+    "w": 52
+   }
+  },
+  {
+   "id": "l0",
+   "type": "icon",
+   "cx": 213.0,
+   "cy": 142,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "narrow": {
+    "cx": 110.0
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 270,
+   "y": 72,
+   "w": 86,
+   "h": 44,
+   "mono": true,
+   "label": "0",
+   "size": 20,
+   "narrow": {
+    "x": 150,
+    "w": 52
+   }
+  },
+  {
+   "id": "l1",
+   "type": "icon",
+   "cx": 313.0,
+   "cy": 142,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "narrow": {
+    "cx": 176.0
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 370,
+   "y": 72,
+   "w": 86,
+   "h": 44,
+   "mono": true,
+   "label": "0",
+   "size": 20,
+   "narrow": {
+    "x": 216,
+    "w": 52
+   }
+  },
+  {
+   "id": "l2",
+   "type": "icon",
+   "cx": 413.0,
+   "cy": 142,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "narrow": {
+    "cx": 242.0
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 470,
+   "y": 72,
+   "w": 86,
+   "h": 44,
+   "mono": true,
+   "label": "0",
+   "size": 20,
+   "narrow": {
+    "x": 282,
+    "w": 52
+   }
+  },
+  {
+   "id": "l3",
+   "type": "icon",
+   "cx": 513.0,
+   "cy": 142,
+   "r": 17,
+   "icon": "bulb",
+   "tone": "muted",
+   "narrow": {
+    "cx": 308.0
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320,
+   "y": 188,
+   "text": "wanted: 1 0 1 1",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "mono": true,
+   "narrow": {
+    "x": 180,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 218,
+   "text": "A cable with one wire per lamp would be thick",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Tick 1. The bit for the last lamp goes in first: a 1 enters the first box.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "tick 1 of 4",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tick 2. Every box copies its left neighbour at the same moment, and the next bit enters: another 1.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "tick 2 of 4",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tick 3. All move one place again, and a 0 enters.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "label": "0",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "tick 3 of 4",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tick 4. The last bit enters, and every bit has reached its lamp: 1 0 1 1, over a single wire.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "label": "1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 bits, 4 ticks",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now join the last box to the first one. The pattern runs round and round for ever, like the lights at a fair.",
+   "patches": [
+    {
+     "id": "in",
+     "set": {
+      "label": "↺",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "il",
+     "set": {
+      "text": "loop"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "a ring: no new bits needed"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A register that feeds itself is a counter",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

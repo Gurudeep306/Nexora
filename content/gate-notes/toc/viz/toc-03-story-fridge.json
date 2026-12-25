@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "title": "A lamp and a click",
+ "width": 640,
+ "height": 180,
+ "narrow": {
+  "width": 340,
+  "height": 162,
+  "below": 560
+ },
+ "intro": "A fridge has two states, open and closed. It speaks to you in two ways: with a lamp and with a click.",
+ "elements": [
+  {
+   "id": "f",
+   "type": "icon",
+   "icon": "doorclosed",
+   "label": "Closed",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "l",
+   "type": "icon",
+   "icon": "power",
+   "label": "Lamp off",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "k",
+   "type": "icon",
+   "icon": "speaker",
+   "label": "Silent",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 162,
+   "narrow": {
+    "x": 170,
+    "y": 144
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The door is closed. The lamp is off, for as long as this state lasts.",
+   "patches": [
+    {
+     "id": "say",
+     "set": {
+      "text": "State: closed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You open the door. The state changes, and the lamp is on now. It stays on for a second or an hour, as long as the door is open.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Open"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Lamp on"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The lamp belongs to the state"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You close it. At this moment it clicks, once. The click belongs to neither state. It belongs to the change from open to closed.",
+   "patches": [
+    {
+     "id": "f",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Closed"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "Lamp off"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Click!"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The click belongs to the change"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Output that belongs to a state: a Moore machine. Output that belongs to a change: a Mealy machine. More is not behind the two names.",
+   "patches": [
+    {
+     "id": "l",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Moore"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "label": "Mealy"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Moore: lamp. Mealy: click"
+     }
+    }
+   ]
+  }
+ ]
+}

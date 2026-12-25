@@ -2,6 +2,7 @@ import { assembleTopic } from '../../assemble'
 import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { algorithms3 } from './algorithms3'
+import { scenes } from './stories'
 import { bordersPeriods, kmp, zFunction } from './pages1'
 import { manacher, rollingHash } from './pages2'
 import { ahoCorasick, chapterTest, cheatsheet, suffixArray } from './pages3'
@@ -18,5 +19,5 @@ export default assembleTopic({
   pages: [kmp, bordersPeriods, zFunction, rollingHash, manacher, suffixArray, ahoCorasick, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3, ...questions4],
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2, ...algorithms3],
+  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...scenes],
 })

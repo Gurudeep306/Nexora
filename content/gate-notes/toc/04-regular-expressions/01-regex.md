@@ -17,10 +17,44 @@ sources:
 updated: "2026-12-22"
 ---
 
-A regular expression is a recipe for strings. GATE asks what it makes, how to write one, whether two are
-equal, what it misses, and how many strings it makes. Each has a fixed method, and none needs a machine.
+At a tea stall you hear orders all day: “one tea and a biscuit”, “one coffee”, “one tea and three biscuits”. Every order is different, and still you could write
+all of them on one line: *a tea or a coffee, then any number of biscuits.*
+
+:::why{#why-regex}
+- **The problem:** you want to tell a computer which strings you mean: all phone numbers, all file names ending in `.pdf`.
+- **The obvious way:** draw a finite automaton, as in the last chapters.
+- **Where it hurts:** nobody can type a drawing into a search box. And even a simple rule needs many circles and arrows.
+- **The idea:** write the strings as a **recipe on one line**. Three words are enough for it: *or*, *then*, *again*. It says exactly as much as a finite automaton can, no more and no less.
+:::
+
+:::viz{#story-tea-viz spec="toc-04-story-tea" mode="animate"}
+:::
+
+:::terms{#terms-regex}
+- **Union $r+s$, “or”:** one from here or one from there. It has nothing to do with adding numbers.
+- **Concatenation $rs$, “then”:** first something from r, straight after it something from s.
+- **Star, “again”:** $r^*$ is r as often as you like, also not at all.
+- **To match, to make:** an expression *makes* a string if some way through the recipe writes it. We also say the string *matches*.
+- **Free part:** a piece such as $(0+1)^*$ that can make anything, so it asks for nothing.
+- **Witness:** one string that proves two expressions differ.
+:::
+
+:::world{#world-regex}
+- **Search in editors and terminals:** `grep` and the search box with “regex” switched on take exactly such recipes, in another spelling.
+- **Forms on the web:** an input field can carry a `pattern`, and the browser refuses text that does not match.
+- **Compilers:** names, numbers and keywords of a language are described by expressions.
+- **Careful:** many programming tools add extras, such as “the same word again”. Those go beyond what this lesson and a finite automaton can do.
+:::
 
 ## Three operations
+
+Start with the stall. Write t for tea, c for coffee, b for a biscuit:
+
+- *A tea or a coffee* is $t+c$. It makes `t` and `c`.
+- *Then a biscuit* is $(t+c)b$. It makes `tb` and `cb`.
+- *Any number of biscuits* is $(t+c)b^*$. It makes `t`, `tb`, `tbb`, `cbbb`, and so on without end.
+
+One line for infinitely many orders. All expressions are built like this, from small to large.
 
 An expression is built from single symbols with three operations: **union** $+$, **concatenation**
 (one after the other) and **star** $*$.
@@ -34,15 +68,23 @@ $(r+s)$, $(rs)$ and $r^*$. Star binds first, then concatenation, then union, so 
 $a+(b(c^*))$. Some papers write $\cup$ or $\mid$ for $+$, and $r^+$ for $rr^*$.
 :::
 
+**Why does the order of binding matter?** In $ab^*$ only the b repeats: `a`, `ab`, `abb`. In $(ab)^*$ the pair repeats: $\varepsilon$, `ab`, `abab`. One pair of
+brackets makes two different languages.
+
 Star means zero or more rounds, and **each round may choose again**. So $(a+b)^*$ makes `ab`, but
 $a^*+b^*$ does not.
 
 ## Which language is this?
 
+**Picture it:** a form with fixed words and empty lines: “Dear ____, I ____ you ____ tomorrow.” Whatever is written on the lines, the fixed words are always there. They tell
+you what kind of letter it is.
+
 **Spot it:** one expression and four sentences that describe it.
 
 Cross out the parts that make anything, such as $(0+1)^*$. **What is left is the condition.** Then test
 your sentence on the shortest strings.
+
+For $(0+1)^*00(0+1)^*$: both ends are free, and `00` in the middle is fixed. So it says “somewhere there is a `00`”. For $(0+1)^*00$ the free part behind is missing. Now `00` must be the end.
 
 :::regex{#fig-read spec="toc-04-read" depth="quick"}
 :::
@@ -177,10 +219,19 @@ The language is “starts and ends with a”, and the $+\,a$ adds the one string
 
 ## Write one for a condition
 
+**Picture it:** you explain a necklace over the phone. You do not list all beads. You say “first some blue ones, then again and again a red one with a white one behind it”.
+
 **Spot it:** “which expression represents the set of all strings with…”
 
 Take one long string from the language. Cut it at the symbol the condition talks about. Each kind of
 block becomes one piece, and a repeating block gets the star.
+
+**By hand, “an even number of 1s”.** Take `0010110010`. What happens between the 1s? They come in pairs: first `1`, some 0s, then `1`. So the blocks are
+
+- a lone `0`, and
+- a pair of 1s with 0s between them: $10^*1$.
+
+Any order, any number of blocks: $(0+10^*1)^*$.
 
 :::regex{#fig-write spec="toc-04-write" depth="quick"}
 :::
@@ -356,6 +407,8 @@ As printed, no option is perfect. D makes only strings with an odd number of 1s,
 
 ## Shorten it first
 
+**Picture it:** a road description that says “walk zero steps, then go left, or fly to the Moon”. Strike out what changes nothing and what is impossible. The way is still the same.
+
 **Spot it:** an expression with $\varnothing$, with $\varepsilon$ inside a star, or with a star inside a star.
 
 Work from the inside outwards. $\varnothing$ kills a concatenation and vanishes from a union.
@@ -493,6 +546,9 @@ $(a+b)^*$
 :::
 
 ## Equal, contained or different?
+
+**Picture it:** two cooks write the recipe for the same bread in different words. You bake both. Different bread, different recipe. The same bread a few times makes you trust them,
+and only the reason why makes you sure.
 
 **Spot it:** “equivalent”, “denotes the same set as”, or $\subset$ between two expressions.
 
@@ -657,6 +713,8 @@ star: read $(r^*s^*)^*$.
 
 ## What does it miss?
 
+**Picture it:** you test a new keypad and press first all single keys, then all pairs, then all threes. The first combination that does not work is the shortest one.
+
 **Spot it:** “shortest string not in the language”, or “which set does not contain 1101?”
 
 Go length by length and stop at the first string that cannot be made. To test one string, mark every
@@ -777,6 +835,8 @@ Option D cannot make `1101` either: it can end only in 0 or be empty. The accept
 :::
 
 ## Count matching strings
+
+**Picture it:** two clubs in a school. How many pupils are in at least one? Add the two lists, and then take away those who stand on both, because you counted them twice.
 
 **Spot it:** “the number of strings of length at most 5 which are in r but not in s”.
 
@@ -910,6 +970,9 @@ $1 + 1 + 1 + 2 = 5$.
 
 ## Count strings of one length
 
+**Picture it:** a wall of a fixed length is to be tiled with short and long tiles. Look at the **last** tile. It is short or long, and in front of it stands a shorter wall that you have
+already counted.
+
 **Spot it:** “how many strings of length 10”, too long to list, and a star over blocks.
 
 Look at the **last block**. Take it away and a shorter string of the same kind is left. So each count is a
@@ -1022,6 +1085,8 @@ $(0+00)^* = 0^*$, so there is 1 string of each length.
 :::
 
 ## Now write one
+
+Take one long string of the language on paper first, and cut it into blocks. The blocks give you the expression.
 
 Any correct answer passes. A wrong one gets the shortest string it gets wrong.
 

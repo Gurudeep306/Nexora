@@ -1,0 +1,805 @@
+{
+ "version": 1,
+ "title": "Free seats, but not together",
+ "width": 640,
+ "height": 260,
+ "narrow": {
+  "width": 340,
+  "height": 270,
+  "below": 560
+ },
+ "intro": "A row of 12 seats. The rule is: a group sits side by side, in one piece. Each letter is a group.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 45,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "s0",
+   "label": "",
+   "size": 14,
+   "x": 32,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "text": "0",
+   "size": 12,
+   "tone": "muted",
+   "x": 55,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 26,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s1",
+   "label": "",
+   "size": 14,
+   "x": 80,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 40,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "text": "1",
+   "size": 12,
+   "tone": "muted",
+   "x": 103,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 52,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s2",
+   "label": "",
+   "size": 14,
+   "x": 128,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 66,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "text": "2",
+   "size": 12,
+   "tone": "muted",
+   "x": 151,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 78,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s3",
+   "label": "",
+   "size": 14,
+   "x": 176,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 92,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n3",
+   "text": "3",
+   "size": 12,
+   "tone": "muted",
+   "x": 199,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 104,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s4",
+   "label": "",
+   "size": 14,
+   "x": 224,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 118,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n4",
+   "text": "4",
+   "size": 12,
+   "tone": "muted",
+   "x": 247,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 130,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s5",
+   "label": "",
+   "size": 14,
+   "x": 272,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 144,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n5",
+   "text": "5",
+   "size": 12,
+   "tone": "muted",
+   "x": 295,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 156,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s6",
+   "label": "",
+   "size": 14,
+   "x": 320,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 170,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n6",
+   "text": "6",
+   "size": 12,
+   "tone": "muted",
+   "x": 343,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 182,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s7",
+   "label": "",
+   "size": 14,
+   "x": 368,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 196,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n7",
+   "text": "7",
+   "size": 12,
+   "tone": "muted",
+   "x": 391,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 208,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s8",
+   "label": "",
+   "size": 14,
+   "x": 416,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 222,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n8",
+   "text": "8",
+   "size": 12,
+   "tone": "muted",
+   "x": 439,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 234,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s9",
+   "label": "",
+   "size": 14,
+   "x": 464,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 248,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n9",
+   "text": "9",
+   "size": 12,
+   "tone": "muted",
+   "x": 487,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 260,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s10",
+   "label": "",
+   "size": 14,
+   "x": 512,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 274,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n10",
+   "text": "10",
+   "size": 12,
+   "tone": "muted",
+   "x": 535,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 286,
+    "y": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "s11",
+   "label": "",
+   "size": 14,
+   "x": 560,
+   "y": 80,
+   "w": 46,
+   "h": 46,
+   "narrow": {
+    "x": 300,
+    "w": 25,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "n11",
+   "text": "11",
+   "size": 12,
+   "tone": "muted",
+   "x": 583,
+   "y": 144,
+   "anchor": "middle",
+   "narrow": {
+    "x": 312,
+    "y": 140
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 220,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 235
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Three groups get on. A has 3 people, B has 4 and C has 3. They sit one after the other.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Free seats: 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Easy at the beginning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B gets off. Its four seats are free now, in the middle of the row. In memory such a gap is called a hole.",
+   "patches": [
+    {
+     "id": "s0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "A"
+     }
+    },
+    {
+     "id": "s3",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Free seats: 4 + 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A hole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D gets on, two people. They take the first gap that is big enough. Half of the hole is left over.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "D"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "D"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Free seats: 2 + 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First fit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now E comes, four friends. Four seats are free. But there are only two and two. E cannot sit in one piece.",
+   "patches": [
+    {
+     "id": "s3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "D"
+     }
+    },
+    {
+     "id": "s4",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "D"
+     }
+    },
+    {
+     "id": "s5",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": ""
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": ""
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": ""
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": ""
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "E needs 4 in one piece"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "External fragmentation"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "What helps? C has to get up and move two seats to the left. Now the free seats are side by side.",
+   "patches": [
+    {
+     "id": "s5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "label": "",
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Free seats: 4 in one piece"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Compaction"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "E can sit down. It worked, but C had to be moved. For a big process that means copying a lot of memory, and everybody waits.",
+   "patches": [
+    {
+     "id": "s5",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s6",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s7",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "s8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "E"
+     }
+    },
+    {
+     "id": "s9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "E"
+     }
+    },
+    {
+     "id": "s10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "E"
+     }
+    },
+    {
+     "id": "s11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "E"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "It works, but it is slow"
+     }
+    }
+   ]
+  }
+ ]
+}

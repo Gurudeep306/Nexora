@@ -1,0 +1,433 @@
+{
+ "version": 1,
+ "title": "Tell a friend how to calculate",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "The task is (2 + 3) * 4. Your friend has a pile of cards and follows short orders, one after the other.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "o0",
+   "label": "2",
+   "size": 18,
+   "x": 27,
+   "y": 33,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 28,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "o1",
+   "label": "3",
+   "size": 18,
+   "x": 147,
+   "y": 33,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 77,
+    "y": 28,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "o2",
+   "label": "+",
+   "size": 18,
+   "x": 267,
+   "y": 33,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 142,
+    "y": 28,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "o3",
+   "label": "4",
+   "size": 18,
+   "x": 387,
+   "y": 33,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 207,
+    "y": 28,
+    "w": 57
+   }
+  },
+  {
+   "type": "box",
+   "id": "o4",
+   "label": "*",
+   "size": 18,
+   "x": 507,
+   "y": 33,
+   "w": 106,
+   "h": 44,
+   "narrow": {
+    "x": 272,
+    "y": 28,
+    "w": 57
+   }
+  },
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "Friend",
+   "cx": 75,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 165
+   }
+  },
+  {
+   "type": "text",
+   "id": "pl",
+   "text": "pile of cards",
+   "size": 13,
+   "x": 260,
+   "y": 135,
+   "anchor": "middle",
+   "narrow": {
+    "x": 215,
+    "y": 115
+   }
+  },
+  {
+   "type": "box",
+   "id": "c1",
+   "label": "",
+   "size": 18,
+   "hidden": true,
+   "x": 190,
+   "y": 215,
+   "w": 140,
+   "h": 42,
+   "narrow": {
+    "x": 140,
+    "w": 150,
+    "h": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "c2",
+   "label": "",
+   "size": 18,
+   "hidden": true,
+   "x": 190,
+   "y": 165,
+   "w": 140,
+   "h": 42,
+   "narrow": {
+    "x": 140,
+    "y": 168,
+    "w": 150,
+    "h": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "no",
+   "label": "no brackets needed",
+   "size": 14,
+   "hidden": true,
+   "x": 400,
+   "y": 165,
+   "w": 200,
+   "h": 92,
+   "narrow": {
+    "x": 60,
+    "y": 280,
+    "w": 220,
+    "h": 56
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First order: take 2. It goes on the pile.",
+   "patches": [
+    {
+     "id": "o0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "2",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take 2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take 3. It goes on top.",
+   "patches": [
+    {
+     "id": "o0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "3",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take 3"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add. The friend takes the top two cards and puts one back: 5. Nobody has to ask which numbers are meant.",
+   "patches": [
+    {
+     "id": "o1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "5",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Add the top two: 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take 4.",
+   "patches": [
+    {
+     "id": "o2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "4",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Multiply the top two. One card is left, and it holds the answer: 20.",
+   "patches": [
+    {
+     "id": "o3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "o4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "20",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Multiply: 20"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The five orders 2 3 + 4 * are the postfix form of (2 + 3) * 4. The order of the words does the work of the brackets.",
+   "patches": [
+    {
+     "id": "o0",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "o1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "o2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "o3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "o4",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "no",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "2 3 + 4 *"
+     }
+    }
+   ]
+  }
+ ]
+}

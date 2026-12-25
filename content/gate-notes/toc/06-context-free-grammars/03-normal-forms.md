@@ -17,11 +17,39 @@ sources:
 updated: "2026-12-22"
 ---
 
-Two grammars can make the same strings while one of them is far easier to work with. By the end of
-this lesson you can clean any grammar in a fixed order, bring it to Chomsky normal form, and say how
-long every derivation is before you see it.
+A cook inherits an old recipe book. One recipe says “for the sauce, take the sauce and stir”. It never ends. Another one is fine, but no menu ever asks for it. Before you cook from such a book, you tidy it up.
+
+:::why{#why-normal-forms}
+- **The problem:** a grammar written by a person has rules in all shapes and lengths, and sometimes rules that do nothing.
+- **The obvious way:** take it as it is, and let every method deal with every shape.
+- **Where it hurts:** each proof and each algorithm then needs many cases. And with rules that write nothing, a derivation can run in circles, so you never know when to stop.
+- **The idea:** bring every grammar into **one simple shape** first, without changing its strings. In Chomsky's shape a rule splits into exactly two variables, or writes exactly one symbol. Now you can count steps in your head.
+:::
+
+:::viz{#story-recipes-viz spec="toc-06-story-recipes" mode="animate"}
+:::
+
+:::terms{#terms-normal-forms}
+- **ε-rule:** a rule such as $A \to \varepsilon$ that lets a variable vanish.
+- **Unit rule:** a rule such as $S \to A$ that only gives a new name.
+- **Useless variable:** it never becomes a finished string, or S never leads to it.
+- **Normal form:** an agreed shape for all rules.
+- **CNF, GNF:** the shapes of Chomsky and of Greibach, explained below.
+- **Height of a tree:** the number of steps on the longest way from the top to a leaf.
+:::
+
+:::world{#world-normal-forms}
+- **Fractions:** you shorten $\frac{6}{8}$ to $\frac{3}{4}$ before you compare it. A normal form does the same for grammars.
+- **Testing strings:** the CYK table in the next lesson works only because every rule has at most two parts.
+- **Compilers:** a parser generator warns about variables that are never used. They are often typing mistakes.
+:::
 
 ## First throw out what never helps
+
+Two questions for each variable, and you ask them in this order:
+
+- **Can it finish?** Begin with variables that have a rule with terminals only. Then add those whose rules use only finished ones. Go on until nothing new appears.
+- **Can S reach it?** Begin with S, and follow the rules that are left.
 
 A variable is **useful** when it can finish as a string of terminals and can be reached from `S`.
 Everything else can go, and the language stays the same.
@@ -97,10 +125,14 @@ From S you reach A and C, but not D.
 
 ## Remove ε-rules and unit rules
 
+**Picture it:** in a company one office only stamps letters “passed on to room 12”. You can close it, if every letter goes straight to room 12 from now on.
+
 **Spot it:** “an equivalent grammar with no ε-productions and no unit productions”.
 
 A **unit rule** has one single variable on the right, such as `S → A`. Work in this order: ε-rules,
 unit rules, useless variables. Removing ε-rules can create new unit rules, so ε comes first.
+
+**Why several versions?** In $S \to AbA$ each A may write something or vanish. If vanishing is forbidden from now on, S itself must offer the choice: $AbA$, $bA$, $Ab$, $b$.
 
 :::machine{#fig-simplify spec="toc-06-simplify" depth="quick"}
 :::
@@ -226,12 +258,16 @@ Unit rules: S takes over `bB` and `b`.
 
 ## How long is a derivation in CNF?
 
+**Picture it:** a bar of chocolate with $n$ pieces. Each break turns one part into two. To get $n$ single pieces you break $n - 1$ times, in whatever order.
+
 **Spot it:** “G is in Chomsky normal form, $w$ has length $n$: how many steps?”
 
 :::definition{#cnf-def term="CNF (Chomsky normal form)" depth="quick"}
 Every rule is `A → BC` (two variables) or `A → a` (one terminal). Only a start symbol that never
 appears on a right side may also have `S → ε`.
 :::
+
+**By hand for `aab`:** S becomes two variables, one of them becomes two again. Now there are three variables, after 2 splits. Each writes one symbol: 3 more steps. Together $2 + 3 = 5$, which is $2 \cdot 3 - 1$.
 
 :::machine{#fig-cnf-tree spec="toc-06-cnf-tree" depth="quick"}
 :::
@@ -329,6 +365,8 @@ $3n - 1$ nodes. For $n = 4$ that is 11.
 
 ## How long a string fits in a tree of height h?
 
+**Picture it:** a family where everybody has at most two children. After one generation there are at most 2, then 4, then 8. A thin family with one long branch is possible too.
+
 **Spot it:** “the parse tree of a CNF grammar has height $h$”, or “the smallest possible height”.
 
 Every level down to the last can double. The last step cannot: it only turns a variable into a
@@ -425,6 +463,8 @@ From length **5** on. In general $2^{p-1} + 1$ for $p$ variables. This is where 
 :::
 
 ## Convert to CNF, and know GNF
+
+**Picture it:** a table for six people, but every bench holds two. You put three benches in a row. A long right side is seated in the same way, with a helper variable for “all the rest”.
 
 **Spot it:** “convert to Chomsky normal form”, or “which rules are allowed in CNF or GNF?”
 
@@ -538,6 +578,8 @@ Write the b first: `S → bA |⁠ b`, `A → aA |⁠ a`
 :::
 
 ## Is the language empty, finite or infinite?
+
+**Picture it:** a road map with one-way streets. If you can drive in a circle and collect something on every round, there is no end to what you can bring home.
 
 **Spot it:** “L(G) is finite”, “L(G) is empty”, or “how many strings does it generate?”
 

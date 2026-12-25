@@ -14,19 +14,62 @@ sources:
   - "Nexora's own text, examples and figures. Every line of code, table and address is worked out by _checks/cd/ch08_lessons.py and ch08_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg, cd/sdt); every key derived again in _checks/cd/ch08_lessons.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, 2nd edition, sections 6.2, 6.4 and 8.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A machine does one small thing at a time. Three-address code writes your program in the same way: one operator in each
-line. By the end you can translate any expression, store the lines in the three kinds of tables, and turn an array
-reference into an address and back again.
+Ask a small child to bring “the blue book from the shelf behind the door that is next to the kitchen”. Nothing will happen. Say “Go to the kitchen. Go to the next door. Look behind it. Take the blue book.” Now it works.
+
+A processor is this child. It does one small thing at a time. The tree of the last lesson is still one big sentence, and this lesson cuts it into such small orders.
+
+:::why{#why-tac}
+- **The problem:** a processor has no order for `(a + b) * (c - d)`. It can add two values, or multiply two values.
+- **The obvious way:** write real machine orders for each part of the expression.
+- **Where it hurts:** machine A has 8 registers, machine B has 32, and their orders differ. You would do all the thinking again for each.
+- **The idea:** write lines with **one operation each**, and invent as many names for the results in between as you like. How to fit them into registers is a later worry.
+:::
+
+:::viz{#story-steps-viz spec="cd-story-steps" mode="animate"}
+:::
+
+:::terms{#terms-tac}
+- **Temporary:** a name the compiler invents for a result in between, such as `t1`.
+- **Address:** here it means anything a line can name: a variable, a constant or a temporary.
+- **Field:** one column of a table row, such as “operator” or “first operand”.
+- **Row major:** an array is stored one full row after the other.
+- **Offset:** the number of bytes from the start of the array to the element.
+:::
+
+## Cut an expression into lines
+
+Take `x = (a + b) * (c - d)`. Say it as orders, and give every result a name so that you can speak about it later.
+
+1. Add a and b. Call it t1: `t1 = a + b`.
+2. Subtract d from c. Call it t2: `t2 = c - d`.
+3. Now both parts have names. Multiply them: `t3 = t1 * t2`.
+4. Put the result where the program wants it: `x = t3`.
+
+The names t1, t2, t3 are scrap paper. Without them line 3 could not say **which** two numbers it means.
+
+Count what came out. Three operators gave three lines with an operator, and the `=` gave one more. That is always so, because every line does exactly one job.
+
+How does the compiler keep such a line? As a row in a table: `+`, a, b, t1. If the result has its own column, that is a **quadruple**.
+
+If you save that column and say “the result of line 1”, it is a **triple**. You will see what this saving costs.
 
 :::definition{#tac-def term="Three-address code" depth="quick"}
 Lines with **at most one operator** and at most three addresses: two operands and one result, as in `t1 = a + b`. An
 address is a name, a constant or a **temporary** made by the compiler.
 :::
 
+:::world{#world-tac}
+- **GCC:** turns every function into a three-address form named GIMPLE and does much of its improving there.
+- **LLVM, used by Clang, Rust and Swift:** has its own such language. A line looks like `%3 = add i32 %1, %2`.
+- **Images and tables in C:** `img[y][x]` becomes a multiplication and an addition. C stores row by row, Fortran column by column.
+:::
+
 ## Translate an expression
+
+**Picture it:** a relay race. Nobody runs before the baton is in the hand. Each operator waits for its two values, does its short piece, and passes on one new value. The baton has a name: t1, then t2.
 
 **Spot it:** “the three-address code generated for”, `newtemp()`, `gen(…)`, or a translation scheme with an attribute
 called place.
@@ -178,6 +221,8 @@ LOAD t2, STORE x
 
 ## Quadruples, triples, indirect triples
 
+**Picture it:** in a book you can refer to “the chapter on trees” or to “page 42”. The number is shorter. But insert two pages at the front, and every number is wrong. Triples refer by number, quadruples by name.
+
 **Spot it:** a table with op, arg1, arg2, with or without a result column, often with gaps to fill.
 
 The question is how a line **names its result**. A quadruple stores a name. A triple stores none: other lines point at
@@ -325,6 +370,8 @@ How many triples does `x[i] = -s[j]` take, and which two operators with brackets
 :::
 
 ## Array addresses
+
+**Picture it:** a cinema with 20 seats in each row. Your seat is row 3, place 5, both counted from 0. Walking along all seats in order, you pass 3 full rows, 60 seats, and then 5 more: 65. The computer finds an array element in the same way.
 
 **Spot it:** lines like `t1 = i * 60`, and options that declare arrays. Or: “row major”, and the address of one
 element.

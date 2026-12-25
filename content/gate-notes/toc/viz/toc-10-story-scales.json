@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "title": "Turn one question into another",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "How heavy is the cat? It will not stay on the scales. But you will.",
+ "elements": [
+  {
+   "id": "q",
+   "type": "icon",
+   "icon": "heart",
+   "label": "Cat: ?",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "gear",
+   "label": "The scales",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The scales can answer one question: how heavy is a person who stands still?",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "What we can answer"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So change the question. Take the cat in your arms: 64 kg. Without the cat: 60 kg.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "64"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "60"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Change the question"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The difference is the answer to the first question: 4 kg. The cat question was reduced to the scales.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "label": "Cat: 4 kg"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Cat ≤ scales"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now read it backwards. Suppose you knew that nobody can ever find out how heavy the cat is.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Cat: impossible"
+     }
+    },
+    {
+     "id": "s",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "And if it were impossible?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then such scales could not exist, or they would give the answer. The impossible passes from the left side to the right side.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Impossible too"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Then no such scales"
+     }
+    }
+   ]
+  }
+ ]
+}

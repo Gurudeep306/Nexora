@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "title": "Glue the neighbours",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "Three cards: a, b, c. Their names are A, B and C. The rule book: A and B glued are called S, or C. S and C glued are called S.",
+ "elements": [
+  {
+   "id": "r",
+   "type": "icon",
+   "icon": "book",
+   "label": "Rule book",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "a: A",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 295,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "b: B",
+   "size": 15,
+   "narrow": {
+    "x": 145,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 351,
+   "y": 132,
+   "w": 50,
+   "h": 38,
+   "label": "c: C",
+   "size": 15,
+   "narrow": {
+    "x": 201,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Single cards first. Each has its name already.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Pieces of length 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now pairs of neighbours. a and b can be glued: A and B make S, and they also make C. Write down both names, you do not know yet which one is needed.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "ab is called S or C"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "b and c: no rule for B and C. So the piece bc has no name.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "bc has no name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The whole row can be cut in two ways. a and bc: bc has no name, so this fails.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Cut a | bc: no"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "ab and c: ab may be called S, c is called C, and S with C makes S. The whole row is one piece with the name S. The grammar makes abc.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Cut ab | c: yes, S"
+     }
+    }
+   ]
+  }
+ ]
+}

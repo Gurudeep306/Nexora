@@ -1,0 +1,362 @@
+{
+ "version": 1,
+ "title": "How a bill adds itself up",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "2 teas for 30 and 3 cakes for 20. The bill is drawn as a tree: the total on top, the single numbers at the bottom.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "r",
+   "label": "total ?",
+   "size": 16,
+   "x": 245,
+   "y": 25,
+   "w": 150,
+   "h": 46,
+   "narrow": {
+    "x": 95,
+    "y": 20,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "teas ?",
+   "size": 16,
+   "x": 90,
+   "y": 120,
+   "w": 150,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "w": 146,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "b",
+   "label": "cakes ?",
+   "size": 16,
+   "x": 400,
+   "y": 120,
+   "w": 150,
+   "h": 46,
+   "narrow": {
+    "x": 180,
+    "w": 146,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "n1",
+   "label": "2",
+   "size": 17,
+   "x": 27,
+   "y": 218,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "n2",
+   "label": "30",
+   "size": 17,
+   "x": 177,
+   "y": 218,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 94,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "n3",
+   "label": "3",
+   "size": 17,
+   "x": 327,
+   "y": 218,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 174,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "n4",
+   "label": "20",
+   "size": 17,
+   "x": 477,
+   "y": 218,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 256,
+    "w": 73
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "n1-a",
+   "from": "n1",
+   "to": "a"
+  },
+  {
+   "type": "arrow",
+   "id": "n2-a",
+   "from": "n2",
+   "to": "a"
+  },
+  {
+   "type": "arrow",
+   "id": "n3-b",
+   "from": "n3",
+   "to": "b"
+  },
+  {
+   "type": "arrow",
+   "id": "n4-b",
+   "from": "n4",
+   "to": "b"
+  },
+  {
+   "type": "arrow",
+   "id": "a-r",
+   "from": "a",
+   "to": "r"
+  },
+  {
+   "type": "arrow",
+   "id": "b-r",
+   "from": "b",
+   "to": "r"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 330,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The total cannot be worked out first. It needs the two sums below it, and they are not there yet.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The top has to wait"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The bottom numbers know their values already. They come straight from the menu, as a token comes from the scanner.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Start at the leaves"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The line for tea looks only at its own two numbers and has one order: multiply. 2 times 30 is 60.",
+   "patches": [
+    {
+     "id": "n1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "teas 60",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "2 * 30 = 60"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The line for cakes does the same with its numbers: 3 times 20 is 60.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "cakes 60",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "3 * 20 = 60"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the top has what it needs. Its order is another one: add. The total is 120.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "label": "total 120",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "60 + 60 = 120"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each line knew one small order and looked only one step down. That is a syntax-directed definition: one order beside each grammar rule.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Values rise, step by step"
+     }
+    }
+   ]
+  }
+ ]
+}

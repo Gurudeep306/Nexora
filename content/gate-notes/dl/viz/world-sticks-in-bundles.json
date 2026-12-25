@@ -1,0 +1,2656 @@
+{
+ "version": 1,
+ "title": "The same sticks, two bundle sizes",
+ "width": 640,
+ "height": 280,
+ "narrow": {
+  "width": 360,
+  "height": 270
+ },
+ "intro": "Forty-six sticks lie on a table, side by side. Under them is an empty box for the number.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "46 sticks on a table: how do you write that down?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "46 sticks: how do you write that?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "st0",
+   "type": "box",
+   "x": 48,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st0-n",
+   "type": "box",
+   "x": 28.0,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st1",
+   "type": "box",
+   "x": 60,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st1-n",
+   "type": "box",
+   "x": 41.4,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st2",
+   "type": "box",
+   "x": 72,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st2-n",
+   "type": "box",
+   "x": 54.8,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st3",
+   "type": "box",
+   "x": 84,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st3-n",
+   "type": "box",
+   "x": 68.2,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st4",
+   "type": "box",
+   "x": 96,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st4-n",
+   "type": "box",
+   "x": 81.6,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st5",
+   "type": "box",
+   "x": 108,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st5-n",
+   "type": "box",
+   "x": 95.0,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st6",
+   "type": "box",
+   "x": 120,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st6-n",
+   "type": "box",
+   "x": 108.4,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st7",
+   "type": "box",
+   "x": 132,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st7-n",
+   "type": "box",
+   "x": 121.8,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st8",
+   "type": "box",
+   "x": 144,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st8-n",
+   "type": "box",
+   "x": 135.2,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st9",
+   "type": "box",
+   "x": 156,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st9-n",
+   "type": "box",
+   "x": 148.6,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st10",
+   "type": "box",
+   "x": 168,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st10-n",
+   "type": "box",
+   "x": 162.0,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st11",
+   "type": "box",
+   "x": 180,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st11-n",
+   "type": "box",
+   "x": 175.4,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st12",
+   "type": "box",
+   "x": 192,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st12-n",
+   "type": "box",
+   "x": 188.8,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st13",
+   "type": "box",
+   "x": 204,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st13-n",
+   "type": "box",
+   "x": 202.2,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st14",
+   "type": "box",
+   "x": 216,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st14-n",
+   "type": "box",
+   "x": 215.6,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st15",
+   "type": "box",
+   "x": 228,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st15-n",
+   "type": "box",
+   "x": 229.0,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st16",
+   "type": "box",
+   "x": 240,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st16-n",
+   "type": "box",
+   "x": 242.4,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st17",
+   "type": "box",
+   "x": 252,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st17-n",
+   "type": "box",
+   "x": 255.8,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st18",
+   "type": "box",
+   "x": 264,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st18-n",
+   "type": "box",
+   "x": 269.2,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st19",
+   "type": "box",
+   "x": 276,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st19-n",
+   "type": "box",
+   "x": 282.6,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st20",
+   "type": "box",
+   "x": 288,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st20-n",
+   "type": "box",
+   "x": 296.0,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st21",
+   "type": "box",
+   "x": 300,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st21-n",
+   "type": "box",
+   "x": 309.4,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st22",
+   "type": "box",
+   "x": 312,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st22-n",
+   "type": "box",
+   "x": 322.8,
+   "y": 58,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st23",
+   "type": "box",
+   "x": 324,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st23-n",
+   "type": "box",
+   "x": 28.0,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st24",
+   "type": "box",
+   "x": 336,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st24-n",
+   "type": "box",
+   "x": 41.4,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st25",
+   "type": "box",
+   "x": 348,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st25-n",
+   "type": "box",
+   "x": 54.8,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st26",
+   "type": "box",
+   "x": 360,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st26-n",
+   "type": "box",
+   "x": 68.2,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st27",
+   "type": "box",
+   "x": 372,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st27-n",
+   "type": "box",
+   "x": 81.6,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st28",
+   "type": "box",
+   "x": 384,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st28-n",
+   "type": "box",
+   "x": 95.0,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st29",
+   "type": "box",
+   "x": 396,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st29-n",
+   "type": "box",
+   "x": 108.4,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st30",
+   "type": "box",
+   "x": 408,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st30-n",
+   "type": "box",
+   "x": 121.8,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st31",
+   "type": "box",
+   "x": 420,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st31-n",
+   "type": "box",
+   "x": 135.2,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st32",
+   "type": "box",
+   "x": 432,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st32-n",
+   "type": "box",
+   "x": 148.6,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st33",
+   "type": "box",
+   "x": 444,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st33-n",
+   "type": "box",
+   "x": 162.0,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st34",
+   "type": "box",
+   "x": 456,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st34-n",
+   "type": "box",
+   "x": 175.4,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st35",
+   "type": "box",
+   "x": 468,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st35-n",
+   "type": "box",
+   "x": 188.8,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st36",
+   "type": "box",
+   "x": 480,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st36-n",
+   "type": "box",
+   "x": 202.2,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st37",
+   "type": "box",
+   "x": 492,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st37-n",
+   "type": "box",
+   "x": 215.6,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st38",
+   "type": "box",
+   "x": 504,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st38-n",
+   "type": "box",
+   "x": 229.0,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st39",
+   "type": "box",
+   "x": 516,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st39-n",
+   "type": "box",
+   "x": 242.4,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st40",
+   "type": "box",
+   "x": 528,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st40-n",
+   "type": "box",
+   "x": 255.8,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st41",
+   "type": "box",
+   "x": 540,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st41-n",
+   "type": "box",
+   "x": 269.2,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st42",
+   "type": "box",
+   "x": 552,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st42-n",
+   "type": "box",
+   "x": 282.6,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st43",
+   "type": "box",
+   "x": 564,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st43-n",
+   "type": "box",
+   "x": 296.0,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st44",
+   "type": "box",
+   "x": 576,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st44-n",
+   "type": "box",
+   "x": 309.4,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "st45",
+   "type": "box",
+   "x": 588,
+   "y": 80,
+   "w": 5,
+   "h": 30,
+   "only": "wide"
+  },
+  {
+   "id": "st45-n",
+   "type": "box",
+   "x": 322.8,
+   "y": 98,
+   "w": 4,
+   "h": 26,
+   "only": "narrow"
+  },
+  {
+   "id": "lab",
+   "type": "text",
+   "x": 320,
+   "y": 150,
+   "text": "||||| ||||| ||||| … 46 marks, one per stick",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 146,
+    "size": 12.5
+   }
+  },
+  {
+   "id": "num",
+   "type": "box",
+   "x": 240,
+   "y": 180,
+   "w": 160,
+   "h": 50,
+   "mono": true,
+   "label": "?",
+   "size": 26,
+   "narrow": {
+    "x": 90,
+    "y": 172,
+    "w": 180
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 254,
+   "text": "No digits yet",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 246,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One mark for each stick works, but 46 marks are slow to read, and a crowd of 40,000 would fill pages.",
+   "patches": [
+    {
+     "id": "lab",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Tie the sticks in bundles of ten. Four bundles, and 6 sticks are left loose.",
+   "patches": [
+    {
+     "id": "st0",
+     "set": {
+      "x": 40,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st1",
+     "set": {
+      "x": 48,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st2",
+     "set": {
+      "x": 56,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st3",
+     "set": {
+      "x": 64,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st4",
+     "set": {
+      "x": 72,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st5",
+     "set": {
+      "x": 80,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st6",
+     "set": {
+      "x": 88,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st7",
+     "set": {
+      "x": 96,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st8",
+     "set": {
+      "x": 104,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st9",
+     "set": {
+      "x": 112,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st10",
+     "set": {
+      "x": 140,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st11",
+     "set": {
+      "x": 148,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st12",
+     "set": {
+      "x": 156,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st13",
+     "set": {
+      "x": 164,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st14",
+     "set": {
+      "x": 172,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st15",
+     "set": {
+      "x": 180,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st16",
+     "set": {
+      "x": 188,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st17",
+     "set": {
+      "x": 196,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st18",
+     "set": {
+      "x": 204,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st19",
+     "set": {
+      "x": 212,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st20",
+     "set": {
+      "x": 240,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st21",
+     "set": {
+      "x": 248,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st22",
+     "set": {
+      "x": 256,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st23",
+     "set": {
+      "x": 264,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st24",
+     "set": {
+      "x": 272,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st25",
+     "set": {
+      "x": 280,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st26",
+     "set": {
+      "x": 288,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st27",
+     "set": {
+      "x": 296,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st28",
+     "set": {
+      "x": 304,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st29",
+     "set": {
+      "x": 312,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st30",
+     "set": {
+      "x": 340,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st31",
+     "set": {
+      "x": 348,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st32",
+     "set": {
+      "x": 356,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st33",
+     "set": {
+      "x": 364,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st34",
+     "set": {
+      "x": 372,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st35",
+     "set": {
+      "x": 380,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st36",
+     "set": {
+      "x": 388,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st37",
+     "set": {
+      "x": 396,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st38",
+     "set": {
+      "x": 404,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st39",
+     "set": {
+      "x": 412,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st40",
+     "set": {
+      "x": 456,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st41",
+     "set": {
+      "x": 464,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st42",
+     "set": {
+      "x": 472,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st43",
+     "set": {
+      "x": 480,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st44",
+     "set": {
+      "x": 488,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st45",
+     "set": {
+      "x": 496,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "lab",
+     "set": {
+      "text": "4 bundles of ten + 6 loose",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "st0-n",
+     "set": {
+      "x": 14.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st1-n",
+     "set": {
+      "x": 18.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st2-n",
+     "set": {
+      "x": 23.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st3-n",
+     "set": {
+      "x": 28.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st4-n",
+     "set": {
+      "x": 33.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st5-n",
+     "set": {
+      "x": 38.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st6-n",
+     "set": {
+      "x": 43.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st7-n",
+     "set": {
+      "x": 48.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st8-n",
+     "set": {
+      "x": 53.2,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st9-n",
+     "set": {
+      "x": 58.1,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st10-n",
+     "set": {
+      "x": 70.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st11-n",
+     "set": {
+      "x": 74.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st12-n",
+     "set": {
+      "x": 79.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st13-n",
+     "set": {
+      "x": 84.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st14-n",
+     "set": {
+      "x": 89.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st15-n",
+     "set": {
+      "x": 94.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st16-n",
+     "set": {
+      "x": 99.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st17-n",
+     "set": {
+      "x": 104.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st18-n",
+     "set": {
+      "x": 109.2,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st19-n",
+     "set": {
+      "x": 114.1,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st20-n",
+     "set": {
+      "x": 126.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st21-n",
+     "set": {
+      "x": 130.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st22-n",
+     "set": {
+      "x": 135.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st23-n",
+     "set": {
+      "x": 140.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st24-n",
+     "set": {
+      "x": 145.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st25-n",
+     "set": {
+      "x": 150.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st26-n",
+     "set": {
+      "x": 155.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st27-n",
+     "set": {
+      "x": 160.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st28-n",
+     "set": {
+      "x": 165.2,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st29-n",
+     "set": {
+      "x": 170.1,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st30-n",
+     "set": {
+      "x": 182.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st31-n",
+     "set": {
+      "x": 186.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st32-n",
+     "set": {
+      "x": 191.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st33-n",
+     "set": {
+      "x": 196.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st34-n",
+     "set": {
+      "x": 201.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st35-n",
+     "set": {
+      "x": 206.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st36-n",
+     "set": {
+      "x": 211.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st37-n",
+     "set": {
+      "x": 216.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st38-n",
+     "set": {
+      "x": 221.2,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st39-n",
+     "set": {
+      "x": 226.1,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st40-n",
+     "set": {
+      "x": 244.0,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st41-n",
+     "set": {
+      "x": 248.9,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st42-n",
+     "set": {
+      "x": 253.8,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st43-n",
+     "set": {
+      "x": 258.7,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st44-n",
+     "set": {
+      "x": 263.6,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st45-n",
+     "set": {
+      "x": 268.5,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Write only the two counts, 4 and 6. The place of the digit says which size it counts.",
+   "patches": [
+    {
+     "id": "num",
+     "set": {
+      "label": "46",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "4 tens and 6 ones",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Untie them and use bundles of eight instead. The sticks are the same; now there are 5 bundles and 6 loose.",
+   "patches": [
+    {
+     "id": "st0",
+     "set": {
+      "x": 40,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st1",
+     "set": {
+      "x": 48,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st2",
+     "set": {
+      "x": 56,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st3",
+     "set": {
+      "x": 64,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st4",
+     "set": {
+      "x": 72,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st5",
+     "set": {
+      "x": 80,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st6",
+     "set": {
+      "x": 88,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st7",
+     "set": {
+      "x": 96,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st8",
+     "set": {
+      "x": 140,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st9",
+     "set": {
+      "x": 148,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st10",
+     "set": {
+      "x": 156,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st11",
+     "set": {
+      "x": 164,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st12",
+     "set": {
+      "x": 172,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st13",
+     "set": {
+      "x": 180,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st14",
+     "set": {
+      "x": 188,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st15",
+     "set": {
+      "x": 196,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st16",
+     "set": {
+      "x": 240,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st17",
+     "set": {
+      "x": 248,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st18",
+     "set": {
+      "x": 256,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st19",
+     "set": {
+      "x": 264,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st20",
+     "set": {
+      "x": 272,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st21",
+     "set": {
+      "x": 280,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st22",
+     "set": {
+      "x": 288,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st23",
+     "set": {
+      "x": 296,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st24",
+     "set": {
+      "x": 340,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st25",
+     "set": {
+      "x": 348,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st26",
+     "set": {
+      "x": 356,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st27",
+     "set": {
+      "x": 364,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st28",
+     "set": {
+      "x": 372,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st29",
+     "set": {
+      "x": 380,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st30",
+     "set": {
+      "x": 388,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st31",
+     "set": {
+      "x": 396,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st32",
+     "set": {
+      "x": 440,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st33",
+     "set": {
+      "x": 448,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st34",
+     "set": {
+      "x": 456,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st35",
+     "set": {
+      "x": 464,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st36",
+     "set": {
+      "x": 472,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st37",
+     "set": {
+      "x": 480,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st38",
+     "set": {
+      "x": 488,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st39",
+     "set": {
+      "x": 496,
+      "y": 80,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st40",
+     "set": {
+      "x": 556,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st41",
+     "set": {
+      "x": 564,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st42",
+     "set": {
+      "x": 572,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st43",
+     "set": {
+      "x": 580,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st44",
+     "set": {
+      "x": 588,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st45",
+     "set": {
+      "x": 596,
+      "y": 80,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "lab",
+     "set": {
+      "text": "5 bundles of eight + 6 loose"
+     }
+    },
+    {
+     "id": "num",
+     "set": {
+      "label": "?",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Same sticks, new bundle size",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "st0-n",
+     "set": {
+      "x": 14.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st1-n",
+     "set": {
+      "x": 18.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st2-n",
+     "set": {
+      "x": 23.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st3-n",
+     "set": {
+      "x": 28.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st4-n",
+     "set": {
+      "x": 33.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st5-n",
+     "set": {
+      "x": 38.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st6-n",
+     "set": {
+      "x": 43.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st7-n",
+     "set": {
+      "x": 48.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st8-n",
+     "set": {
+      "x": 64.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st9-n",
+     "set": {
+      "x": 68.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st10-n",
+     "set": {
+      "x": 73.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st11-n",
+     "set": {
+      "x": 78.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st12-n",
+     "set": {
+      "x": 83.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st13-n",
+     "set": {
+      "x": 88.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st14-n",
+     "set": {
+      "x": 93.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st15-n",
+     "set": {
+      "x": 98.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st16-n",
+     "set": {
+      "x": 114.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st17-n",
+     "set": {
+      "x": 118.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st18-n",
+     "set": {
+      "x": 123.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st19-n",
+     "set": {
+      "x": 128.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st20-n",
+     "set": {
+      "x": 133.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st21-n",
+     "set": {
+      "x": 138.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st22-n",
+     "set": {
+      "x": 143.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st23-n",
+     "set": {
+      "x": 148.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st24-n",
+     "set": {
+      "x": 164.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st25-n",
+     "set": {
+      "x": 168.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st26-n",
+     "set": {
+      "x": 173.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st27-n",
+     "set": {
+      "x": 178.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st28-n",
+     "set": {
+      "x": 183.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st29-n",
+     "set": {
+      "x": 188.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st30-n",
+     "set": {
+      "x": 193.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st31-n",
+     "set": {
+      "x": 198.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st32-n",
+     "set": {
+      "x": 214.0,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st33-n",
+     "set": {
+      "x": 218.9,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st34-n",
+     "set": {
+      "x": 223.8,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st35-n",
+     "set": {
+      "x": 228.7,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st36-n",
+     "set": {
+      "x": 233.6,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st37-n",
+     "set": {
+      "x": 238.5,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st38-n",
+     "set": {
+      "x": 243.4,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st39-n",
+     "set": {
+      "x": 248.3,
+      "y": 78,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "st40-n",
+     "set": {
+      "x": 270.0,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st41-n",
+     "set": {
+      "x": 274.9,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st42-n",
+     "set": {
+      "x": 279.8,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st43-n",
+     "set": {
+      "x": 284.7,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st44-n",
+     "set": {
+      "x": 289.6,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "st45-n",
+     "set": {
+      "x": 294.5,
+      "y": 78,
+      "tone": "warning",
+      "fill": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Written with bundles of eight, the same 46 sticks read 56. The bundle size is called the base.",
+   "patches": [
+    {
+     "id": "num",
+     "set": {
+      "label": "56",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "5 eights and 6 ones: base 8",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

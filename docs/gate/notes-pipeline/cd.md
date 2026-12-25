@@ -23,6 +23,16 @@ not apply. The finished model is the TOC course: `content/gate-notes/toc/` and `
 - After writing, go through every part again: nothing missing, everything checked.
 - Every part to the same quality. All lessons go live together, as the entire subject.
 
+## How a lesson opens (2026-12-24)
+
+Chapters 1 to 13 follow the site's teaching flow (`docs/teaching/FLOW.md`, `flow: true` in each `_meta.json`): an
+everyday hook, `:::why`, a story scene, `:::terms`, one small example by hand, then the lesson as before, with
+`:::world` and a **Picture it:** line before each **Spot it:**. Chapter 14 is revision and opens with the whole story.
+
+- Story scenes (`viz/cd-story-*.json`) are written by `_checks/cd/chNN_stories.py` with `_stories.py`, never by hand:
+  `python3 content/gate-notes/_checks/cd/ch05_stories.py --write`. Look at them wide and at 330 px, light and dark.
+- `ch11_lessons.py` and `_lib12.py` read the code printed in the lessons: a new code block there must fit them.
+
 ## The syllabus
 
 The official GATE 2027 CS paper names: lexical analysis, parsing, syntax-directed translation; runtime environments;

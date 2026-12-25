@@ -58,7 +58,9 @@ element ids, can curve; parallel edges use `curve` ±0.18/±0.36 and their
 labels sit beside the curve, never on it), `line` (polyline), `table` (header,
 highlighted cells), `grid`, `bits` (bit strings with labels), `arc` (rings and
 sectors), `gate` (logic-gate symbols), `loop` (a self-loop on a node at `angle`,
-optional `head` for digraphs). Steps patch any property (`tone`, `fill`,
+optional `head` for digraphs), `icon` (a picture of a real thing with its label
+below: a printer, a bus, a key; names in `VIZ_ICONS`, drawings in `viz/icons.ts`).
+Steps patch any property (`tone`, `fill`,
 `hidden`, `label`, `text`, `rows`, `x`/`y`…). Between steps every numeric
 geometry property **glides** over 450 ms with `--ease-standard` (`tween.ts`,
 rAF-driven; dm.md job E1), while opacity, fill and stroke fade via CSS
@@ -66,6 +68,11 @@ rAF-driven; dm.md job E1), while opacity, fill and stroke fade via CSS
 every tween tick, so edges stay attached to moving vertices; a `loop` follows
 its node the same way. Reduced motion, `mode="static"` and print show the
 final frame at once with no tween.
+
+**Story scenes** (the real situation a lesson opens with, right after its `:::why`
+block) are written with the small helper `content/gate-notes/_checks/os/_story.py`:
+one short script per chapter (`chN_stories.py --write`) gives the wide and the
+phone canvas together. Keep one bold line (`say`) that names the idea of each step.
 
 ## 3. Engine upgrades to build first (one PR each, before the chapters that need them)
 

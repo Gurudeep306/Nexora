@@ -132,7 +132,7 @@ assert fa["o"] == 3
 for n in (8, 16, 32, 64):
     t_ = al.arrival(al.cla_blocks_rippled(n), al.inputs_of(n))
     assert t_[f"c{n}"] == n // 2 + 1 and worst(al.cla_blocks_rippled(n), n) == n // 2 + 2
-has("$k = 2$: $5 + 2 \\cdot 7 = 19$", "$S = 1101 = 13 = 6 + 7$", "(9, 11, 15, 23, 39)", "(4, 7, 8, 11, 12)")
+has("$k = 2$: $5 + 2 \\cdot 7 = 19$", "$S = 1101 = 13 = 6 + 7$", "9, 11, 15, 23, 39.", "4, 7, 8, 11, 12.")
 
 # ── PYQs ─────────────────────────────────────────────────────────────────
 assert bank["cse-1997-a-15"]["answer"] == "B"

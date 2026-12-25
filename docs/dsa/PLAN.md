@@ -218,14 +218,14 @@ lessons keep their old page id where the lesson still exists.
 | 6 | Math for DSA | done: 14 lessons, 48 animations, 168 checks, 50 judged problems |
 | 7 | Recursion | done: 10 lessons, 15 animations, 75 checks, 35 judged problems |
 | 8 | Bit manipulation | done: 10 lessons, 18 animations, 80 checks, 35 judged problems |
-| 9 | Hashing | done: 11 lessons, 15 animations, 80 checks, 43 judged problems |
-| 10 | Prefix sums | done: 9 lessons, 14 animations, 69 checks, 36 judged problems |
-| 11 | Two pointers | done: 9 lessons, 15 animations, 71 checks, 39 judged problems |
-| 12 | Sliding window | done: 8 lessons, 14 animations, 62 checks, 40 judged problems |
-| 13 | Elementary sorts | done: 8 lessons, 14 animations, 63 checks, 35 judged problems |
-| 14 | Merge, quick and counting sort | done: 11 lessons, 16 animations, 82 checks, 36 judged problems |
-| 15 | Binary search | done: 10 lessons, 18 animations, 83 checks, 45 judged problems |
-| 16 | Intervals and sweep line | done: 8 lessons, 12 animations, 77 checks, 30 judged problems |
+| 9 | Hashing | done: 12 lessons, 16 animations, 85 checks, 43 judged problems; follows the teaching flow |
+| 10 | Prefix sums | done: 10 lessons, 15 animations, 74 checks, 36 judged problems; follows the teaching flow |
+| 11 | Two pointers | done: 10 lessons, 16 animations, 76 checks, 39 judged problems; follows the teaching flow |
+| 12 | Sliding window | done: 9 lessons, 15 animations, 67 checks, 40 judged problems; follows the teaching flow |
+| 13 | Elementary sorts | done: 8 lessons, 15 animations, 64 checks, 35 judged problems; follows the teaching flow |
+| 14 | Merge, quick and counting sort | done: 12 lessons, 17 animations, 87 checks, 36 judged problems; follows the teaching flow |
+| 15 | Binary search | done: 10 lessons, 19 animations, 84 checks, 45 judged problems; follows the teaching flow |
+| 16 | Intervals and sweep line | done: 9 lessons, 13 animations, 82 checks, 30 judged problems; follows the teaching flow |
 | 17 | Linked lists | done: 14 lessons, 36 animations, 130 checks, 48 judged problems |
 | 18 | Stacks | done: 10 lessons, 25 animations, 71 checks, 36 judged problems |
 | 19 | Queues and deques | done: 9 lessons, 24 animations, 74 checks, 30 judged problems |

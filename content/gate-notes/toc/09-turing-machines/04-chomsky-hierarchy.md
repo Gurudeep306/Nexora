@@ -17,10 +17,43 @@ sources:
 updated: "2026-12-22"
 ---
 
-Four kinds of grammar, four kinds of machine, one map. By the end you can look at a grammar or a language and
-drop it into the smallest class that holds it.
+A city has a bicycle path, a street and a motorway. Everything that may use the path may also use the street. For a letter you do not need a lorry. You have met five kinds of machines by now, and the question is always the same: what is the **smallest** one that does the job?
+
+:::why{#why-chomsky-hierarchy}
+- **The problem:** you have many classes, each with its own machine and its own grammar. How do they fit together?
+- **The obvious way:** always take the strongest one.
+- **Where it hurts:** the stronger the machine, the less you can find out about it. For a DFA every question has an answer. For a Turing machine hardly any has.
+- **The idea:** put them inside each other, from small to large. In the 1950s Noam Chomsky did this with grammars: the more a rule is allowed to do, the larger the class.
+:::
+
+:::viz{#story-ladder-viz spec="toc-09-story-ladder" mode="animate"}
+:::
+
+:::terms{#terms-chomsky-hierarchy}
+- **Type 3, 2, 1, 0:** four kinds of grammars. The smaller the number, the more is allowed.
+- **Context:** the neighbours of a variable. In type 1 a rule may look at them.
+- **LBA:** a Turing machine that has only as much paper as the input is long.
+- **CSL:** a context-sensitive language, the kind an LBA accepts.
+- **Production:** another word for a rule.
+- **Strict:** the larger class really holds more.
+:::
+
+:::world{#world-chomsky-hierarchy}
+- **A compiler climbs this ladder:** words are found with type 3, sentences with type 2, and “is the name declared?” needs more, so it uses a table.
+- **Search in a text** is type 3 and therefore quick.
+- **Data files:** the nesting of JSON is type 2. “The same key must not appear twice” is not.
+:::
+
+**The chapter so far:** the machine, its variants and its two kinds of yes. This lesson puts everything since Chapter 1 on one map.
 
 ## Four types, four machines
+
+**One difference in each step:**
+
+- Type 3 may only add letters at one end. So states are enough.
+- Type 2 may grow in the middle. So something must be remembered, in a pile.
+- Type 1 may look at neighbours, but never shrink. So the paper of the input is enough.
+- Type 0 may do everything, shrink too. So nobody knows how much paper is needed on the way.
 
 :::table{#types title="The hierarchy" depth="quick"}
 | Type | Rules look like | Languages | Machine |
@@ -42,6 +75,8 @@ branch repeats itself, so a decider can stop there. That is why **every context-
 Context-sensitive languages are closed under union, intersection, **complement**, concatenation and star.
 
 ## Which type is this grammar?
+
+**Picture it:** a chain is as weak as its weakest link. A grammar is as free as its freest rule.
 
 **Spot it:** a list of productions, and “the grammar is…”
 
@@ -152,6 +187,8 @@ key is C, because the grammar has rules with a context on the left.
 
 ## What does a type 1 grammar make?
 
+**Picture it:** people stand in the wrong order in a row. Two neighbours may change places. After enough changes everybody stands where they should.
+
 **Spot it:** rules such as $cB \to Bc$, and “which language is generated?”
 
 A rule may look at the neighbours of a variable. So letters can **pass each other**, and a letter can wait until it
@@ -242,6 +279,8 @@ Read from the left, there are never more c’s than b’s.
 :::
 
 ## Programming-language features and their class
+
+**Picture it:** do you need the thing you stored last, or the one you stored first? In the first case a pile is enough. In the second it is not.
 
 **Spot it:** “identifiers declared before use”, “number of parameters”, “matched parentheses”.
 
@@ -342,6 +381,8 @@ is part of C, and that is not context-free. So B is the accepted answer.
 :::
 
 ## The whole map
+
+**Picture it:** boxes in boxes. Look for the smallest one into which your language fits, and begin with the inner one.
 
 **Spot it:** a language from the usual list, and “the smallest class that contains it”.
 

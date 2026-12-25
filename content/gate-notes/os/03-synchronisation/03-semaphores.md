@@ -22,33 +22,54 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a library issue counter with a small box of numbered tokens on the desk. The box starts with, say, ten tokens. Every student who wants to use the reading room takes one token — that is a **P operation** — and every student who leaves puts the token back — that is a **V operation**. While tokens remain, nobody waits. The moment the box is empty, the next student sits in a row of chairs beside the counter — the **wait queue** — and the counter attendant hands the next returned token to the student at the head of that row. The box itself is the semaphore: its counter says how many tokens are left, and when the count goes negative, the magnitude of the number is exactly the number of students sitting and waiting.
+A car park has 50 places. At the gate a board shows how many are free. When you drive in, the number goes down by one. When it says 0, you wait at the gate. As soon as somebody leaves, the first waiting car may enter.
 
-That whole mechanism — one integer, two operations, a queue of sleepers — is a **semaphore**, and it is the single most-used synchronisation primitive in operating systems. This lesson builds it from zero: what P and V really do, the difference between spinning and blocking, how semaphores give mutual exclusion and ordering, how to trace their values in GATE questions, and how semaphores themselves can deadlock.
+Nobody has to walk through the car park and look for a free place. One number and one waiting line do everything. In an operating system this is called a **semaphore**, and it does more than the locks of the last lesson.
+
+:::why{#why-semaphores}
+- **The problem:** a lock lets *one* in. But often there are 50 places, or one process must simply wait until another has done something.
+- **The obvious way:** keep a counter, and check it in a loop until it is free.
+- **Where it hurts:** the check and the change can be torn apart, as always. And everybody who waits in a loop burns the CPU.
+- **The idea:** put three things into one object: the **counter**, the **protection** around it, and a **waiting line** in which processes sleep. Only two operations may touch it.
+:::
+
+:::viz{#story-parking-viz spec="os-story-parking" mode="animate"}
+:::
+
+:::terms{#terms-semaphores}
+- **P, also wait:** take one unit. If there is none, sleep in the line.
+- **V, also signal:** give one unit back. If somebody sleeps in the line, wake one.
+- **Counting semaphore:** starts with the number of units, such as 50.
+- **Binary semaphore:** only 0 or 1. It is used like a lock.
+- **To block:** to be taken off the CPU and sleep, instead of asking again and again.
+- **Trace:** going through the operations one by one and writing down the value each time.
+:::
+
+:::world{#world-semaphores}
+- **Connections to a database:** a program may have only, say, 20. A counting semaphore lets the 21st request wait.
+- **Downloads:** "at most 3 at a time" is a semaphore that starts at 3.
+- **"Tell me when you are done":** a semaphore that starts at 0 makes one thread wait for another.
+- **In C on Linux:** `sem_init`, `sem_wait`, `sem_post`. Python has `threading.Semaphore`.
+:::
+
+**The path.** First we see exactly what P and V do, with a number line and a queue. Then come the three uses: letting **one** in, letting **n** in, and putting things **in order**. After that we trace values as GATE asks it, and look at how semaphores themselves can get stuck.
 
 ## Where this fits
 
-This lesson assumes you know what a critical section is and why a race condition happens (the previous lessons of this chapter). It feeds the next lesson, which uses semaphores to solve the classic problems (producer–consumer, readers–writers, dining philosophers) and introduces monitors. Chapter 4 (deadlock) then studies what goes wrong when semaphores are taken in the wrong order.
-
-:::table{#radar title="GATE radar: semaphores" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 22 (1992, 1997 ×2, 1998, 2003 ×2, 2006 ×3, 2008, 2010, 2013, 2014, 2016, 2020, 2021, 2022, 2023, 2024, 2026, IT-2005 ×2) |
-| Marks | 1 NAT (2016), 2 one-mark MCQ (1998, 2022), the rest two-mark (MCQ/MSQ/DESC) |
-| Pattern 1 | Final value after n P's and m V's: 1992, 1998, and practice q01/q02/q11 |
-| Pattern 2 | How many processes block / largest init with a block: 2016, 2013, 2023 |
-| Pattern 3 | Possible outputs and initial values: 2003 ×2, 2010, 2022, 2026, 2021 |
-| Pattern 4 | Mutual exclusion with a (binary) semaphore, and what breaks it: 1997-a-48 |
-| Pattern 5 | Deadlock from semaphores taken in the wrong order: 2014, 2024, 2006 ×2 (barrier) |
-| Pattern 6 | Implementing semaphores / spinlocks from hardware: 2006-cs-61, 2008-cs-63 |
-| Pattern 7 | Ordering constraints and minimum number of semaphores: IT-2005-41/42, 2020 (barrier), 1997-b-73 |
-| What examiners test | P blocks iff the value would go negative; V wakes the head iff the value is ≤ 0 after incrementing; final value = init − #P + #V; a negative value counts waiters; a binary semaphore is a lock; lock order matters |
-:::
+- **You can already:** find a critical section, and protect it with a lock.
+- **What is still missing:** waiting without burning the CPU, letting several in, and waiting for an *event*.
+- **What comes next:** the classic problems (producer–consumer, readers–writers, dining philosophers) are solved with semaphores. Chapter 4 studies what happens when they are taken in the wrong order.
 
 ## The semaphore: one integer and two operations
 
 :::intuition{#sem-intuition title="Tokens in a box" depth="standard"}
-A semaphore is like the token box at the library counter. The integer **value** counts available tokens. Taking a token (P) always succeeds in decrementing the count, but if the count was zero, the taker must **wait** — sits in the queue — until someone returns a token. Returning a token (V) increments the count and, if anyone is queued, hands the token straight to the person at the head of the queue. So the semaphore bundles three things that would otherwise be separate and error-prone: a shared counter, a mutual-exclusion mechanism around that counter, and a queue of blocked processes.
+Look at the car park again and take it apart:
+
+- **The number on the board** counts free places.
+- **Driving in (P)** takes 1 off. If there was no place, you wait in line.
+- **Driving out (V)** adds 1. If somebody waits, the first in line may go.
+
+One trick makes the board even more useful: let the number go **below zero**. "−3" then says: no place is free, and three cars are waiting.
 :::
 
 :::definition{#sem-def term="Semaphore" depth="standard"}
@@ -57,32 +78,57 @@ A **semaphore** $s$ is an integer variable that, apart from initialisation, is a
 - **P(s)** (also called **wait(s)**; Dijkstra's original Dutch name, from *proberen* "to test"): `s = s − 1; if s < 0 then block the caller (add it to the wait queue)`. P never fails — it either continues or sleeps.
 - **V(s)** (also called **signal(s)**; from *verhogen* "to increment"): `s = s + 1; if s ≤ 0 then wake one process from the wait queue (the FIFO head)`.
 
-The value of a semaphore is **never negative in the "available tokens" reading**: while $s \ge 0$ it counts free units of a resource; while $s < 0$, $|s|$ is the number of processes blocked in the wait queue. A **counting semaphore** can take any non-negative value (initialised to the number of resource units). A **binary semaphore** is restricted to the values 0 and 1 and behaves exactly like a **lock**.
+Read the value $s$ in two ways:
+
+- $s \ge 0$: so many units are free, and nobody waits.
+- $s < 0$: nothing is free, and $|s|$ processes are blocked in the queue.
+
+A **counting semaphore** starts at the number of units. A **binary semaphore** is used only with 0 and 1, and works much like a **lock**.
 :::
 
 :::definition{#sem-value term="The value of a semaphore" depth="standard"}
-The **value** of a semaphore is read as follows: while $s \ge 0$, it is the number of free resource units (tokens left in the box); while $s < 0$, its absolute value $|s|$ is the number of processes blocked in the wait queue. P always subtracts 1 first and blocks only if the result is negative; V always adds 1 and wakes the queue head only if the result is still $\le 0$.
+- **While $s \ge 0$:** it is the number of free units.
+- **While $s < 0$:** $|s|$ is the number of processes blocked in the queue.
+- **P** always subtracts 1 first, and blocks only if the result is negative.
+- **V** always adds 1, and wakes the head of the queue only if the result is still $\le 0$.
 :::
 
 :::viz{#sem-anatomy-viz spec="os-semaphores-anatomy" mode="animate" depth="standard"}
 :::
 
 :::note{#sem-gate-note title="Why this matters in GATE" depth="quick"}
-Almost every semaphore PYQ is a trace: run the operations one by one and read off the value, the queue, the output or the deadlock. **Common mistake:** treating P as "wait while s ≤ 0" (a spin) instead of "decrement, then block if the result is negative". The two differ exactly in whether the value may go negative — and GATE's blocked-count questions (2016, 2013) test precisely that.
+Almost every past question on semaphores is a trace: do the operations one by one, and write down the value, the queue and the output.
+
+**Common mistake:** treating P as "wait while s ≤ 0" instead of "subtract, then block if the result is negative". The difference is whether the value may go below zero, and the questions that ask "how many are blocked?" (2016, 2013) test just that.
 :::
 
 :::definition{#sem-binary term="Binary semaphore" depth="standard"}
-A **binary semaphore** has only the values 0 and 1. Initialised to 1, it is a **mutex lock**: P is lock, V is unlock, and at most one process can be between them. Initialised to 0, it is an **event flag**: the first P blocks until someone signals. Internally, implementations may let the counter go negative to count waiters, but the externally meaningful states of a binary semaphore are 0 and 1.
+A **binary semaphore** has only the values 0 and 1.
+
+- **Started at 1** it is a **lock**: P locks, V unlocks, and at most one process is in between.
+- **Started at 0** it is an **event flag**: the first P blocks until somebody signals.
+
+Inside, an implementation may let the counter go negative to count the waiting processes. From the outside, the meaningful states are 0 and 1.
 :::
 
-Where do the names come from? Dijkstra invented P and V (Dutch *proberen/verhogen*); Silberschatz and most GATE papers also use **wait** and **signal**. Tanenbaum uses semWait/semSignal, Stallings uses semWait/semSignal too, and POSIX C uses `sem_wait`/`sem_post`. **They are the same two operations** — GATE mixes the notations freely, so learn both. One genuine disagreement between books: Stallings distinguishes **strong** semaphores (FIFO wakeup queue, no starvation) from **weak** semaphores (wakeup order unspecified, starvation possible). Silberschatz and OSTEP present the FIFO-queue version. GATE questions assume the standard FIFO version; when a question is about starvation (like IT-2005-41), the answer is that starvation *is* possible because real queues are not fair — follow the question's wording.
+The two operations have many names, and GATE mixes them freely:
+
+- **P and V:** from Dijkstra, who invented them (Dutch words; V stands for *verhogen*, to raise).
+- **wait and signal:** Silberschatz and most GATE papers. Stallings writes semWait and semSignal.
+- **sem_wait and sem_post:** POSIX C.
+
+Books differ in one real point. A **strong** semaphore wakes in FIFO order, so nobody starves. A **weak** one leaves the order open, so starvation is possible (Stallings). GATE usually assumes FIFO. If a question is about starvation, like IT-2005-41, follow its wording.
 
 :::definition{#sem-counting term="Counting semaphore as a capacity" depth="standard"}
 A **counting semaphore** initialised to $k$ and used as `P(s); use resource; V(s)` allows **at most k processes** to hold the resource at the same time — it models $k$ identical units (buffer slots, printers, connections). The first $k$ P operations pass (value $k \to 0$); the $(k+1)$-th blocks (value $-1$), and each V wakes exactly one waiter.
 :::
 
 :::trap{#trap-negative title="The value CAN go negative — that is the point" depth="standard"}
-Students often think a semaphore's value is clamped at 0. It is not. P decrements unconditionally; only when the result is negative does the caller block. So after P, P, P on a semaphore initialised to 1, the value is −2 and two processes are queued. Every V then brings the value up by 1 and wakes exactly one waiter (because after the increment the value is still ≤ 0). When the queue is empty, V simply increments and nobody is woken.
+Many students think the value stops at 0. It does not. P always subtracts, and only then looks at the result.
+
+- Start at 1 and do P, P, P: the value is −2, and two processes wait.
+- Each V now adds 1 and wakes exactly one of them.
+- When nobody waits, V only adds 1.
 :::
 
 :::trick{#trick-blocked-count title="How many blocked? |value| when negative" depth="standard"}
@@ -124,7 +170,11 @@ Processes 3, 4, 5, 6 block — four processes.
 ::::
 
 :::trick{#trick-final-value title="Final value in one line" depth="standard"}
-Final value = initial − (#P) + (#V), regardless of order. Worked use: initial 7, then 20 P and 15 V (GATE 1992): 7 − 20 + 15 = **2** — no need to simulate 35 operations. But for "how many blocked" or "did anyone block", you need the *minimum* value along the way: worst case all P's come first, so min = initial − #P + (#V that happened before the last P) — in the all-P-first order, min = initial − #P. Worked use: initial 7 with 20 P's and 15 V's: min = 7 − 20 = −13, so at most 13 could be blocked at once; the final value is still 2 because the 15 V's ran too.
+**Final value = initial − (number of P) + (number of V)**, in any order.
+
+*Worked use:* GATE 1992: initial 7, then 20 P and 15 V. 7 − 20 + 15 = **2**. No need to go through 35 operations.
+
+"How many were blocked?" is a different question. There you need the *lowest* value on the way. The worst case is that all P come first: initial − (number of P). Here that is 7 − 20 = −13, so at most 13 could be blocked at once.
 :::
 
 ::::example{#ex-sem-largest-init level="gate" title="Largest initial value that guarantees a block" depth="standard"}
@@ -165,7 +215,7 @@ Both operations are **atomic**: no process can observe or change s in the middle
 
 ### Busy-waiting implementation (spinlock)
 
-The simplest implementation uses the atomic test-and-set / compare-and-swap from the previous lesson:
+Which way does the inside of a semaphore wait? The simplest version stands at the stop. It uses the atomic test-and-set from the last lesson:
 
 ```
 P(s):  while test_and_set(s.lock) == 1:  spin        # busy-wait for the internal lock
@@ -179,7 +229,10 @@ V(s):  while test_and_set(s.lock) == 1:  spin
        release(s.lock)
 ```
 
-The outer `while … spin` is a **spinlock** protecting the semaphore's own fields. It is correct only because test-and-set is atomic — and on a single CPU it is disastrous if the holder is preempted while spinning is disabled: the spinner loops forever and the holder never runs (this is GATE 2006-cs-61). Busy-waiting wastes CPU cycles: a process waiting for a long critical section burns its whole time slice re-reading the variable.
+The outer `while … spin` is a **spinlock** that protects the semaphore's own fields. It is correct only because test-and-set is atomic.
+
+- On one CPU it goes badly wrong if switching is disabled while a process spins. The spinner loops for ever, and the holder never runs. This is GATE 2006-cs-61.
+- And it wastes the CPU: a process that waits for a long critical section uses up its whole time slice asking the same question.
 
 :::note{#spinlock-busywait title="Busy-waiting = spinlock" depth="quick"}
 The busy-waiting implementation is a **spinlock**: the process loops on an atomic test-and-set until the semaphore's internal lock is free. It wastes CPU cycles while waiting, and on a single CPU it can livelock if the holder is preempted (GATE 2006-cs-61). Use it only for very short waits on multiprocessor systems; real kernels use the blocking version.
@@ -187,19 +240,26 @@ The busy-waiting implementation is a **spinlock**: the process loops on an atomi
 
 ### Blocking implementation (sleep/wakeup)
 
-A real kernel does the opposite: when P finds the value would go negative, it puts the caller **to sleep** in the semaphore's wait queue and calls the scheduler, so the CPU runs other processes. V wakes the queue head (which becomes runnable and is scheduled later). This is how POSIX semaphores and xv6's `sleep`/`wakeup` work. The queue is FIFO in the standard (strong) semaphore, which also gives **bounded waiting** — no starvation from the queue itself.
+A real kernel sits down on the bench:
+
+1. P finds that the value has gone below zero. The kernel puts the caller **to sleep** in the semaphore's queue and runs another process.
+2. V wakes the head of the queue. That process is ready again, and gets the CPU when the scheduler chooses it.
+
+POSIX semaphores and xv6's `sleep`/`wakeup` work on this principle. With a FIFO queue (the strong semaphore) you also get **bounded waiting**: the queue itself starves nobody.
 
 :::note{#impl-gate-note title="Why this matters in GATE" depth="quick"}
 GATE 2006-cs-61 asks exactly this: the fetch-and-set implementation of P may not work **if context switching is disabled inside P**, because the spinner never yields. **Common mistake:** thinking a spinlock is fine on a single processor — it is not, unless the holder cannot be preempted.
 :::
 
 :::definition{#sem-blocking term="Blocking (sleep/wakeup) semaphore" depth="standard"}
-In the blocking implementation, a process that cannot complete P is **removed from the ready queue** and parked in the semaphore's wait queue; the CPU is dispatched to another process. V moves the queue head back to the ready queue. No CPU time is spent waiting. This is the implementation in Linux (`sem_wait`/`sem_post`), POSIX, and xv6-style kernels.
+A process that cannot complete P is **taken out of the ready queue** and put into the semaphore's wait queue. The CPU goes to another process. V moves the head of the wait queue back to the ready queue.
+
+No CPU time is spent while waiting. POSIX semaphores on Linux (`sem_wait`/`sem_post`) sleep in this way.
 :::
 
 ## Using a semaphore for mutual exclusion
 
-Picture a single washroom with a key on a hook: whoever takes the key (P) is inside; everyone else waits at the door; leaving means putting the key back (V).
+First use: let **one** in. The café washroom has its key on a hook. Take the key (P), go in, come out, hang it back (V). One key means the semaphore starts at 1.
 
 :::definition{#sem-mutex term="The mutex pattern" depth="standard"}
 To protect a critical section with a binary semaphore `mutex` initialised to **1**:
@@ -287,7 +347,10 @@ A counting semaphore initialised to k used as `P(s); resource; V(s)` lets **exac
 
 ## Using a semaphore for ordering
 
-Picture two friends texting: one sends "see you at the gate", the other must not reply "ok" before reading it. The semaphore initialised to 0 is the "message not yet sent" flag.
+Second use: **order**. You may reply "ok" only after you have read the message. Before it is sent, there is nothing to take, so the semaphore starts at **0**.
+
+- The one who waits does P. The one who has finished does V.
+- So here one process does the P and a *different* one the V. A mutex, which must be unlocked by its owner, cannot do that.
 
 :::definition{#sem-ordering term="The ordering pattern" depth="standard"}
 To force statement/event **A before B** in another process: initialise semaphore s to **0**; the process that must wait executes **P(s)** before B; the process that produces the event executes **V(s)** after A. Since s = 0, the first P(s) blocks until the V(s) arrives.
@@ -486,7 +549,7 @@ Questions 2013 and 2023 are the same idea: a semaphore with value k allows k pro
 
 ## Deadlock with semaphores
 
-Two semaphores taken in opposite orders is the classic deadlock recipe — like two people each holding one chopstick and waiting for the other's.
+A semaphore can also trap you. Two people want to eat with one pair of chopsticks. Each takes one, and waits for the other's. Nobody is doing anything wrong, and nobody will ever eat. In code it takes two semaphores, taken in opposite orders.
 
 :::definition{#sem-deadlock term="Deadlock via semaphores" depth="standard"}
 If process A holds semaphore x and waits for y, while process B holds y and waits for x, both block forever: a **circular wait**. Semaphores make this easy to create and easy to prevent: **always take multiple semaphores in a fixed global order**.
@@ -526,7 +589,7 @@ Deadlock. Fix: both processes take x before y (or y before x) — a global lock 
 
 ### Barriers: a semaphore pattern that can deadlock on reuse
 
-A **barrier** makes n processes wait until all n have arrived. GATE 2006 builds one from a binary semaphore plus two counters — and asks what breaks when it is reused.
+A walking group agrees: nobody leaves the meeting point until all n are there. That is a **barrier**. GATE 2006 builds one from a binary semaphore and two counters, and asks what goes wrong when the same barrier is used a second time.
 
 ::::example{#ex-sem-barrier level="gate" title="The 2006 barrier and its reuse deadlock" depth="standard"}
 Three processes run the barrier code (P(S); arrived++; V(S); while arrived ≠ 3; P(S); left++; if left == 3 {arrived = 0; left = 0;} V(S)) twice in immediate succession, S = 1. What goes wrong?
@@ -717,6 +780,21 @@ int main(void) {
 `sem_init(&s, 0, v)` creates an unnamed semaphore with value v shared between threads (the second argument is 0; 1 would mean shared between processes). `sem_wait` is P, `sem_post` is V. Both programs are compiled with `gcc -Wall -Werror -pthread` and their exact output asserted in the check script.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: semaphores" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 22 (1992, 1997 ×2, 1998, 2003 ×2, 2006 ×3, 2008, 2010, 2013, 2014, 2016, 2020, 2021, 2022, 2023, 2024, 2026, IT-2005 ×2) |
+| Marks | 1 NAT (2016), 2 one-mark MCQ (1998, 2022), the rest two-mark (MCQ/MSQ/DESC) |
+| Pattern 1 | Final value after n P's and m V's: 1992, 1998, and practice q01/q02/q11 |
+| Pattern 2 | How many processes block / largest init with a block: 2016, 2013, 2023 |
+| Pattern 3 | Possible outputs and initial values: 2003 ×2, 2010, 2022, 2026, 2021 |
+| Pattern 4 | Mutual exclusion with a (binary) semaphore, and what breaks it: 1997-a-48 |
+| Pattern 5 | Deadlock from semaphores taken in the wrong order: 2014, 2024, 2006 ×2 (barrier) |
+| Pattern 6 | Implementing semaphores / spinlocks from hardware: 2006-cs-61, 2008-cs-63 |
+| Pattern 7 | Ordering constraints and minimum number of semaphores: IT-2005-41/42, 2020 (barrier), 1997-b-73 |
+| What examiners test | P blocks iff the value would go negative; V wakes the head iff the value is ≤ 0 after incrementing; final value = init − #P + #V; a negative value counts waiters; a binary semaphore is a lock; lock order matters |
+:::
 
 Each question below says what it tests and which part to revise. Every trace question has its own animated walkthrough above — watch it before you try the question.
 

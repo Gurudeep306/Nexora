@@ -20,15 +20,38 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small hotel with three rooms and a long queue of guests, each wanting a different room
-number. When all three rooms are full and a new guest arrives, the manager must throw someone out to
-make space. **Which guest should be thrown out?** Throw out the wrong one and the hotel earns a bad
-name — the same guest keeps coming back and every arrival becomes an eviction. Throw out the right one
-and the hotel runs smoothly for as long as possible. That choice is **page replacement**, and it is the
-single most-asked numerical topic in GATE's virtual-memory questions: given a **reference string** (the
-sequence of pages a program touches) and a fixed number of **frames** (physical memory slots), count
-the **page faults** under FIFO, OPT, LRU, clock and friends — and know when adding frames makes things
-*worse* (Belady's anomaly).
+Your desk has room for three books, and all three places are taken. Now you need a fourth. One of the three has to go back to the shelf. **Which one?**
+
+If you choose well, you will not miss it for a long time. If you choose badly, you need it again a minute later, and you walk twice. The operating system has this choice at every page fault when memory is full, and each wrong one costs a trip to the disk.
+
+:::why{#why-replacement}
+- **The problem:** memory is full, and a new page must come in. So one page must leave.
+- **The obvious way:** send away the one that has been there longest.
+- **Where it hurts:** the oldest page may be the one you use all the time. It would be back at once.
+- **The idea:** the best victim is the page you will not need for the longest time. Nobody knows the future, so we guess it from the **past**: what was not used for a long time is probably not needed soon.
+:::
+
+:::viz{#story-victim-viz spec="os-story-victim" mode="animate"}
+:::
+
+:::terms{#terms-replacement}
+- **Reference string:** the pages a program touches, in order: 1 2 3 4 1 2 …
+- **Frame:** one place in memory. "3 frames" means three pages fit.
+- **Hit / fault:** the page is there / it must be fetched.
+- **Victim:** the page that is sent away.
+- **FIFO:** the one that came first leaves first.
+- **OPT:** the one that is needed furthest in the future leaves.
+- **LRU:** the one that was not used for the longest time leaves.
+:::
+
+:::world{#world-replacement}
+- **Your browser** keeps pictures of pages you visited. When its space is full, old ones are thrown out by a rule like LRU.
+- **Your phone** closes apps in the background when memory is short, and those you have not used for long are early candidates.
+- **Linux** cannot keep an exact LRU order, because it would be too slow. It uses cheap marks instead, like the reference bit in this lesson.
+- **A wardrobe:** what you have not worn for two years goes to the attic.
+:::
+
+**The path.** First the game with its simple rules: a list of pages, a few frames, count the faults. Then the players: FIFO, OPT, LRU and the cheap copies of LRU. Then short cuts for the exam. And at the end a real surprise: more memory can give *more* faults (**Belady's anomaly**).
 
 This lesson builds every replacement algorithm from the reference-string model, animates each one frame
 by frame on a running example, proves the two facts GATE loves (OPT is unbeatable, and stack algorithms
@@ -37,44 +60,28 @@ own animated walkthroughs.
 
 ## Where this fits
 
-This lesson assumes the demand-paging model of the virtual-memory chapter: a page fault occurs when the
-CPU references a page not in main memory, the OS finds a free frame or evicts one, reads the page from
-disk, and restarts the instruction. Everything here happens **inside that eviction step**. Later lessons
-of this chapter use these algorithms: the thrashing lesson studies what happens when the replacement
-rate explodes, and the replacement lab lets you type your own reference string and watch all of these
-algorithms run. Chapter 5's paging and TLB lessons supply the address translation that produces the
-reference string in the first place.
-
-:::table{#radar title="GATE radar: page replacement" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 25 (1992 ×2, 1993, 1994, 1995, 1996, 2001, 2002, 2007 ×3, 2009, 2010, 2012, 2014 ×3, 2015, 2016 ×2, 2017, IT-2008, 2022, 2023, 2025 ×2) |
-| Marks | 12 one-mark, 13 two-mark; 5 NAT, 18 MCQ, 1 MSQ, 1 matching, 2 descriptive |
-| Pattern 1 | Count faults on a reference string under FIFO / LRU / OPT (3–5 frames): 1993, 2007-82/83, 2012, 2014-1/3, 2022, IT-2008 |
-| Pattern 2 | Belady's anomaly — which policies can show it: 1992, 1995, 2001, 2007-56, 2009, 2016-2, 2017 |
-| Pattern 3 | Fault-count shortcuts: forward+reverse (2010), cyclic strings (2014-2, 2016-1), array sweeps (2023), fault rate (2022) |
-| Pattern 4 | Identify the policy from a frame trace: 2025-2 |
-| Pattern 5 | Concept questions: heavily-used page evicted (1994), OPT's rule (2002), LRU list trace (1996), modified OPT (2025-1) |
-| What examiners test | Drawing the frame table correctly, hit vs fault, the victim each algorithm picks, that OPT needs the future, that LRU/OPT are stack algorithms (no Belady), FIFO's anomaly, 2n−f and cyclic-string counts |
-:::
+- **You can already:** follow a page fault through all its steps ([demand paging](lesson:demand-paging)). One of these steps was "choose a victim".
+- **What is still missing:** how to choose.
+- **What comes next:** the thrashing lesson shows what happens when no choice is good any more, because there are too few frames.
+- **Try it yourself:** in the replacement lab you can type your own reference string and watch all the rules.
 
 ## The setting: reference string, frames, hits and faults
 
 :::intuition{#ref-string-intuition title="A queue of room requests" depth="standard"}
-Forget the hardware for a moment. A program's memory life is just a **sequence of page numbers** it
-touches: 1 2 3 4 1 2 5 1 2 3 4 5. Main memory gives the process a fixed number of **frames** — say 3
-slots. Walk the sequence: whenever the requested page is already in a slot, nothing happens (a **hit**).
-Whenever it is not, the OS must load it — a **page fault** — and if all slots are full, some resident
-page must be **evicted** (the **victim**) to make room. The whole lesson is about choosing the victim
-well, and the reference string plus the frame count is all the information a question gives you.
+Forget the hardware for a moment. All we need is a list of page numbers, say 1 2 3 4 1 2 5 1 2 3 4 5, and a number of places, say 3. Go through the list from left to right:
+
+- the page is in one of the places: a **hit**, nothing happens;
+- it is not, and a place is free: a **fault**, put it there;
+- it is not, and all places are taken: a **fault**, and somebody must leave.
+
+Only the last case needs a rule. Everything in this lesson is about that rule.
 :::
 
 :::definition{#ref-string term="Reference string, frames, hit, fault" depth="standard"}
-The **reference string** is the ordered list of page numbers a process references. Main memory allocated
-to the process holds $n$ **frames**. Walking the string left to right: if the referenced page is in some
-frame, it is a **hit**; otherwise a **page fault** occurs, the page is loaded into a frame (evicting a
-victim if no frame is free), and the walk continues. The **page-fault rate** is faults divided by the
-number of references. GATE always starts with empty frames unless it says otherwise.
+- **Reference string:** the page numbers that a process touches, in order.
+- **Frames:** the process has $n$ of them. GATE starts with empty frames, unless it says otherwise.
+- **Hit:** the page is in a frame. **Page fault:** it is not. Then it is loaded, and if no frame is free, a victim leaves.
+- **Page-fault rate:** faults divided by references.
 :::
 
 **Why it matters in GATE:** every numeric question in this lesson is exactly "run this string through
@@ -83,11 +90,11 @@ load into a free frame as anything other than a fault — it is a fault (the pag
 the eviction is optional.
 
 :::trick{#trick-table title="The frame table is the whole answer" depth="standard"}
-Draw a table with one column per reference and one row per frame. Fill it left to right; mark F/H under
-each reference. In GATE you have ~2 minutes per mark, so keep the table tiny: write only the pages, one
-frame per row, and let the algorithm's rule decide the victim. *Worked use:* the running example below
-fills a 3×12 table in under a minute and gives 9 faults for FIFO. The rule that saves the most time:
-**the first $n$ distinct pages always fault** (frames start empty), so mark those F without thinking.
+Draw a table: one column per reference, one row per frame. Fill it from left to right and write F or H under each column. Keep it small, only page numbers.
+
+**The first $n$ different pages always fault**, because the frames start empty. Mark them F without thinking.
+
+*Worked use:* the running example fills a table of 3 × 12 and gives 9 faults for FIFO.
 :::
 
 ::::example{#ex-faults-basic level="easy" title="Hits and faults by hand" depth="quick"}
@@ -124,9 +131,7 @@ Keep a small frame table; mark F/H per reference; the policy only decides the vi
 ## FIFO: first-in-first-out
 
 :::intuition{#fifo-intuition title="The queue at the counter" depth="standard"}
-FIFO is the rule of a simple queue: whoever has been in memory the **longest** leaves first, no matter
-how useful they are. It is fair by arrival time and blind to use — which is precisely its weakness, and
-precisely why GATE pairs it with Belady's anomaly below.
+The first rule that comes to mind is a queue: who came first leaves first. It is easy to build, because you only need to remember the order of arrival. But look what it does *not* ask: is this page still being used? A book you have had since the morning may be the one you use every minute.
 :::
 
 :::definition{#fifo-def term="FIFO page replacement" depth="standard"}
@@ -207,12 +212,9 @@ anomaly, previewed here and proved in its own section below.
 ## Optimal replacement (OPT)
 
 :::intuition{#opt-intuition title="The manager with the booking diary" depth="standard"}
-If the hotel manager could see the future — the full list of room requests for the week — the best rule
-is obvious: when a new guest arrives and all rooms are full, evict the guest who will **not be needed
-again for the longest time**. That guest costs nothing to remove (they are leaving soonest anyway) and
-frees a room for as long as possible. That is OPT. It is unbeatable, but it needs the future — which a
-real OS does not have. GATE still asks it constantly, because it is the yardstick every real policy is
-measured against.
+Suppose you knew what you will read for the rest of the day. Then the choice is easy: send back the book you will need **last**, or never again. Every other choice would bring you to the shelf earlier.
+
+This is **OPT**. No rule can have fewer faults. But no operating system knows the future, so OPT cannot be built. Why learn it? Because it tells us how good any other rule *could* be.
 :::
 
 :::definition{#opt-def term="Optimal (OPT) page replacement" depth="standard"}
@@ -229,13 +231,7 @@ For any reference string and any frame count, no replacement algorithm has fewer
 :::
 
 :::proof{#opt-minimal-proof of="opt-minimal" depth="standard"}
-Proof idea (exchange argument): suppose some algorithm A beats OPT on a string. Look at the first
-reference where A's resident set differs from OPT's. A must have evicted a page $x$ that OPT keeps, so
-$x$ is referenced again later; OPT evicts some page $y$ that is needed no earlier than $x$. Swapping the
-roles — A evicts $y$ instead of $x$ — leaves A with a resident set that is at least as good as OPT's at
-every later reference (a standard induction on the remaining string). So A's fault count cannot be
-below OPT's. The formal statement needs care with ties, but the idea is exactly this: evicting the page
-needed furthest away can never force an extra fault later.
+Take any way $S$ of choosing victims, and look at the first fault where it differs from OPT. OPT evicts $y$, the page needed furthest in the future. $S$ evicts another page $x$ and keeps $y$. Change $S$ so that it evicts $y$ and keeps $x$ here. Until one of the two is needed or leaves, both versions fault at the same references. Page $x$ is needed first, since $y$ is needed last. At that moment the old version faults and the new one does not. So the new version can afford to fetch $y$ later, and it never has more faults in total. Repeat this at each difference from left to right. In the end $S$ has become OPT, and the number of faults has never gone up. ∎
 :::
 
 **Why it matters in GATE:** OPT's count is the lower bound in every comparison question (2007, 2012,
@@ -292,11 +288,9 @@ Faults: refs 1, 2, 3, 4, 7, 8, 11.
 ::::
 
 :::trick{#trick-opt-scan title="Scanning for OPT's victim in one pass" depth="standard"}
-To find the victim at reference $i$, look at the remaining string $i+1 \dots$ and mark, for each
-resident page, the position of its next occurrence. The resident page with the **largest** marked
-position (or no mark) is the victim. On paper, write the next-use position above each resident page and
-pick the max — five seconds per fault. *Worked use:* at ref 7 of the running example, resident {1, 2, 4}
-have next uses 8, 9, 11; max is 11 → evict 4.
+At a fault, look at the rest of the string. For each page in memory, write down the position of its **next** use. The page with the **largest** position leaves. A page that never comes again is the best victim of all.
+
+*Worked use:* at reference 7 of the running example, the pages {1, 2, 4} are next used at 8, 9 and 11. The largest is 11, so page 4 leaves.
 :::
 
 :::note{#recap-opt title="Recap" depth="quick"}
@@ -307,10 +301,9 @@ minimum possible fault count — but needs the whole future string, so real syst
 ## LRU: least recently used
 
 :::intuition{#lru-intuition title="Evict whoever you have not used for the longest time" depth="standard"}
-LRU is OPT's practical cousin: instead of the future, it uses the **past**. On a fault, evict the page
-that has not been referenced for the longest time. The intuition is locality: pages used recently are
-likely to be used again soon, so the coldest page is the safest to drop. Every hit and every fault makes
-a page the "hottest".
+We cannot see the future, but we can see the past, and it is a good guide. A book you had in your hand a minute ago, you will probably need again soon. One you have not touched since the morning, probably not.
+
+So: send away the page that was **not used for the longest time**. This is LRU, *least recently used*. Notice the difference from FIFO: it asks for the last **use**, not for the arrival.
 :::
 
 :::definition{#lru-def term="LRU page replacement" depth="standard"}
@@ -327,10 +320,12 @@ one comparison of $n$ counters per fault — $O(n)$ per fault, fine for small $n
 :::
 
 :::definition{#lru-stack-def term="LRU with a stack" depth="standard"}
-Keep the resident pages in a **stack**, most recently used on top. On a hit or load, move the page to the
-top (remove and push). On a fault with a full stack, **pop the bottom** — that is the LRU page. Cost:
-$O(1)$ per reference with a linked list. This stack view is also the key to the proof that LRU never
-suffers Belady's anomaly (below). GATE 1996 literally hands you such a list and asks you to trace it.
+Keep the pages in a pile, the most recently used on top.
+
+- **Hit or load:** put the page on top.
+- **Fault with a full pile:** the page at the **bottom** leaves. It is the least recently used one.
+
+With a linked list each step takes $O(1)$. GATE 1996 gives you such a list and lets you follow it. The pile will also help us to prove that LRU never shows Belady's anomaly.
 :::
 
 :::viz{#lru-viz spec="os-page-replacement-lru" mode="animate" depth="standard"}
@@ -419,10 +414,9 @@ sometimes worse than FIFO.
 ## LRU approximations: the reference bit, second chance and clock
 
 :::intuition{#refbit-intuition title="A bookmark in each book" depth="standard"}
-True LRU needs a timestamp or a stack per reference — too expensive in hardware. The cheapest useful
-signal is one **bit** per frame: has this page been referenced since the last time we looked? Think of a
-bookmark: a page that was touched recently gets its bookmark; the OS evicts the first unbookmarked page
-it meets, re-adding the bookmark to pages it skips. That is the **clock / second-chance** algorithm.
+Real LRU is expensive. The pile would have to be changed at **every memory access**, millions of times in a moment. What is the least we could remember? **One bit** per frame: "used since I last looked". The hardware can set it almost for free.
+
+When a victim is needed, the OS goes round like the hand of a clock. Bit is 1: clear it and go on, this page gets a **second chance**. Bit is 0: this one leaves.
 :::
 
 :::definition{#refbit term="Reference bit" depth="standard"}
@@ -432,12 +426,14 @@ reference.
 :::
 
 :::definition{#clock-def term="Second chance / clock" depth="standard"}
-The frames are imagined in a **circle**, with a **hand** (pointer). On a fault, the hand inspects the
-frame it points to: if its R bit is 1, the bit is cleared (that frame gets a "second chance") and the
-hand advances; if the R bit is 0, that frame is the victim, the new page is loaded there with R = 1, and
-the hand advances past it. Hits set the R bit of the hit frame; the hand does not move on a hit. On a
-fully full circle of 1-bits the hand comes back to the first frame with a now-cleared bit — this
-degenerates to FIFO, which is why clock is "FIFO with second chances".
+Imagine the frames in a **circle**, with a **hand** pointing to one of them.
+
+- **Hit:** set the R bit of this frame. The hand does not move.
+- **Fault:** look at the frame under the hand.
+  - R = 1: clear the bit, move on, look again.
+  - R = 0: this is the victim. Load the new page here with R = 1, and move the hand one further.
+
+If all bits are 1, the hand goes once around, clears them all and takes the frame where it began. Then the clock behaves like FIFO. That is why it is called "FIFO with a second chance".
 :::
 
 :::viz{#clock-viz spec="os-page-replacement-clock" mode="animate" depth="standard"}
@@ -468,10 +464,12 @@ by clearing the bits of 6, 2 and 3 first and evicting 6 at ref 5 and 3 at ref 7.
 ::::
 
 :::definition{#enh-clock term="Enhanced clock (second chance with dirty bit)" depth="standard"}
-Real pages can be **dirty** (written since load), and writing a dirty victim back to disk is expensive.
-The **enhanced clock** keeps two bits per frame, (R, D), and on a fault scans for the best victim in the
-order: (0,0) → (0,1) → (1,0) → (1,1), clearing R bits as it passes (at most two full passes). So it
-prefers evicting a page that is neither recently used nor dirty.
+A **dirty** page costs more to evict, because it must be written to the disk first. So the **enhanced clock** looks at two bits, (R, D), and prefers victims in this order:
+
+- (0,0): not used lately, and clean. The best one.
+- (0,1): not used lately, but dirty.
+- (1,0): used lately, clean.
+- (1,1): used lately and dirty. The last choice.
 :::
 
 :::viz{#enh-viz spec="os-page-replacement-enh-clock" mode="animate" depth="standard"}
@@ -504,16 +502,15 @@ O(1) per reference.
 ## Counting-based policies: LFU, MFU, MRU, LIFO
 
 :::intuition{#lfu-intuition title="Evict the page nobody asks for" depth="standard"}
-A library that evicts the book borrowed least often (LFU) sounds sensible; one that evicts the most
-popular book (MFU) sounds absurd but has its uses (see GATE 2014-2 below). Each keeps a **use counter**
-per frame instead of a timestamp.
+One can also **count**. A book you opened fifty times today seems more important than one you opened once. So send away the one with the fewest uses (LFU). Strange as it sounds, the opposite (MFU) has been tried too: a page with a small count may have only just arrived.
 :::
 
 :::definition{#lfu-def term="LFU and MFU" depth="standard"}
-**LFU** evicts the resident page with the **smallest use count** (ties broken by least recent use).
-**MFU** evicts the page with the **largest** count (ties by most recent use). Counters increment on
-every reference and, in real systems, are shifted right periodically (**aging**) so old popularity fades
-— without aging, LFU can get stuck evicting a page that was popular long ago.
+- **LFU** evicts the page with the **smallest** number of uses.
+- **MFU** evicts the page with the **largest**.
+- For equal counts, the question must give a rule. Here we take the least recently used one for LFU, and the most recently used one for MFU.
+
+Counters have a weakness: a page that was popular an hour ago keeps its high count. So real systems halve the counters from time to time (**aging**).
 :::
 
 :::viz{#lfu-viz spec="os-page-replacement-lfu" mode="animate" depth="standard"}
@@ -561,10 +558,10 @@ MRU = 7 faults. LIFO on 1..6 twice with 3 frames gives 10 faults vs OPT's 9 (see
 ::::
 
 :::trap{#trap-mfu title="MFU/MRU are not always terrible" depth="standard"}
-"MFU is always worse than LRU" is false. On a cyclic access pattern with period larger than the frame
-count, MRU equals OPT (GATE 2014-2: 260 faults each with 20 frames over 100 pages ×3, while FIFO and
-LRU give 300). The reason: on a cycle longer than memory, every page is necessarily evicted before its
-next use, so the victim choice cannot matter for the count.
+"MFU and MRU are always worse than LRU" is **false**. Take a program that goes round and round over 100 pages with 20 frames (GATE 2014-2, three rounds).
+
+- **LRU and FIFO** always throw out exactly the page that comes next. All 300 references fault.
+- **MRU** gives up the page it has just used and so keeps a group of older ones, which are hits in the next round. It has 260 faults, as few as OPT.
 :::
 
 :::note{#recap-counting title="Recap" depth="quick"}
@@ -575,25 +572,24 @@ strings longer than memory, MRU = OPT and all policies fault every access after 
 ## Counting faults fast: the GATE shortcuts
 
 :::intuition{#shortcuts-intuition title="Patterns instead of tables" depth="standard"}
-Drawing the full table always works, but three reference-string patterns appear so often in GATE that
-they deserve formulas: forward-then-reverse, cyclic strings, and big array sweeps.
+A full table always works. But some patterns come so often in GATE that it is worth knowing them: there and back, round and round, and walks through big arrays. Try to see *why* each short cut is true. Then you do not have to learn it by heart.
 :::
 
 :::trick{#trick-fwdrev title="Forward then reverse: 2n − f faults under FIFO" depth="standard"}
-A system with $f$ frames accesses $n$ **distinct** pages in some order and then the same pages in
-**reverse** order, under FIFO. Forward pass: all $n$ fault. The frames end holding the last $f$ pages
-loaded. Reverse pass: those $f$ are hits (they are exactly the first $f$ of the reverse), the other
-$n - f$ fault. Total $n + (n - f) = 2n - f$. *Worked use:* GATE 2010 — $n = 100$, $f = 4$: $200 - 4 =
-**196** faults.
+$f$ frames, FIFO, $n$ **different** pages in some order and then the same pages **backwards**.
+
+- **There:** all $n$ are new, so $n$ faults. The last $f$ pages are now in the frames.
+- **Back:** the first $f$ pages are exactly those, so $f$ hits. The other $n - f$ fault.
+
+Total $n + (n - f) = 2n - f$. *Worked use:* GATE 2010 with $n = 100$ and $f = 4$ gives $200 - 4 = 196$ faults.
 :::
 
 :::trick{#trick-cyclic title="Cyclic string with period n > f: every access faults after warm-up" depth="standard"}
-If a program cycles through $n$ distinct pages in a fixed order and $n > f$ (frames), then by the time a
-page is re-referenced, $n - 1 \ge f$ other distinct pages have been touched, so it has certainly been
-evicted — **every access faults except the first $f$**. Total for $k$ full cycles: $kf + (k-1)... $ —
-precisely, faults $= n + (k-1)n$ for $k$ cycles after the first fill: every cycle after the first is all
-faults. *Worked use:* GATE 2014-2 with 20 frames and 100 pages ×3: OPT and MRU give 260, FIFO/LRU 300;
-GATE 2016-1: 20 distinct pages twice with 10 frames — LIFO 31, OPT 30.
+A program goes round over $n$ different pages, and there are only $f < n$ frames. Before a page comes again, $n - 1 \ge f$ others have been used. Under **FIFO and LRU** it is gone by then. So **every reference faults**: $k$ rounds give $k \cdot n$ faults.
+
+Other rules can do better, because they keep some pages for the next round.
+
+*Worked use:* GATE 2014-2, 20 frames, 100 pages, 3 rounds: FIFO and LRU 300, OPT and MRU 260. GATE 2016-1, 10 frames, 20 pages, 2 rounds: LIFO 31, OPT 30.
 :::
 
 :::trick{#trick-split title="Virtual addresses to pages: divide, don't memorise" depth="standard"}
@@ -677,10 +673,9 @@ split by division by the page size.
 ## Belady's anomaly and stack algorithms
 
 :::intuition{#belady-intuition title="More rooms, more evictions?" depth="standard"}
-Common sense says more frames can only help. Belady's anomaly is the shocking counterexample: for some
-reference strings, **giving a process one more frame increases its page faults**. It happens because the
-extra frame changes *which* page is resident at each fault — sometimes keeping a page that then causes
-two later faults instead of one.
+A bigger desk must be better, or at least not worse. That seems obvious. For FIFO it is **false**: there are reference strings where *more* frames give *more* faults. Belady found this in 1969.
+
+How can that be? With one more frame, pages stay longer, and the order in which they leave changes. The larger memory may then throw out just the page that is needed next, while the smaller one happened to load it a moment ago.
 :::
 
 :::definition{#belady-def term="Belady's anomaly" depth="standard"}
@@ -754,18 +749,18 @@ frames. Random can show it too.
 ## Page buffering
 
 :::intuition{#buffering-intuition title="Keep spare rooms empty on purpose" depth="standard"}
-A hotel that keeps two rooms permanently empty can always give a new guest a room instantly — no
-eviction, no argument. Real systems keep a **pool of free frames** for exactly this reason: a fault is
-served from the pool without choosing a victim, and a dirty victim's write-back can be deferred to
-idle time. If an evicted page is referenced again before its frame is reused, it can be **reclaimed**
-from the pool without a disk read.
+Why wait until the desk is full? Keep one or two places **always free**. When a new book is needed, you can put it down at once and tidy up later, in a quiet minute.
+
+Real systems do this with frames. A fault gets a free frame immediately, and dirty pages are written when the disk has nothing else to do. A page that was sent away by mistake may still be in its old frame, and can be taken back without the disk.
 :::
 
 :::definition{#buffering term="Page buffering" depth="standard"}
-The OS maintains a **free-frame pool**. On a fault, if the pool is non-empty, a frame is taken from it
-and no victim is evicted. When the pool is empty, normal replacement runs, and the victim's frame
-returns to the pool. Some systems also keep a list of **modified (dirty) pages** in the pool and write
-them back when the disk is idle, so later evictions are clean.
+The OS keeps a **pool of free frames**.
+
+- A fault takes a frame from the pool. The process does not have to wait for a victim to be written out.
+- Victims are chosen in the background, and their frames go into the pool.
+- Changed pages can be written while the disk is idle, so that later victims are clean.
+- A page whose frame in the pool has not been reused yet can be **reclaimed** without reading the disk.
 :::
 
 :::viz{#buffer-viz spec="os-page-replacement-buffer" mode="animate" depth="standard"}
@@ -848,6 +843,19 @@ pointer from 0 is exactly FIFO. The output ends with `faults: 9 of 12` — match
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: page replacement" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 25 (1992 ×2, 1993, 1994, 1995, 1996, 2001, 2002, 2007 ×3, 2009, 2010, 2012, 2014 ×3, 2015, 2016 ×2, 2017, IT-2008, 2022, 2023, 2025 ×2) |
+| Marks | 12 one-mark, 13 two-mark; 5 NAT, 18 MCQ, 1 MSQ, 1 matching, 2 descriptive |
+| Pattern 1 | Count faults on a reference string under FIFO / LRU / OPT (3–5 frames): 1993, 2007-82/83, 2012, 2014-1/3, 2022, IT-2008 |
+| Pattern 2 | Belady's anomaly — which policies can show it: 1992, 1995, 2001, 2007-56, 2009, 2016-2, 2017 |
+| Pattern 3 | Fault-count shortcuts: forward+reverse (2010), cyclic strings (2014-2, 2016-1), array sweeps (2023), fault rate (2022) |
+| Pattern 4 | Identify the policy from a frame trace: 2025-2 |
+| Pattern 5 | Concept questions: heavily-used page evicted (1994), OPT's rule (2002), LRU list trace (1996), modified OPT (2025-1) |
+| What examiners test | Drawing the frame table correctly, hit vs fault, the victim each algorithm picks, that OPT needs the future, that LRU/OPT are stack algorithms (no Belady), FIFO's anomaly, 2n−f and cyclic-string counts |
+:::
 
 Each question below says what it tests and which section to revise. Every numeric or trace question has
 its own animated walkthrough — watch it before you try the question.

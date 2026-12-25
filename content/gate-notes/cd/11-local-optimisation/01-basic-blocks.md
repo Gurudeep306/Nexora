@@ -14,14 +14,67 @@ sources:
   - "Nexora's own text, examples and figures. Every block, arrow and path is worked out by _checks/cd/ch11_lessons.py and ch11_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg, cd/optimization); every key derived again in _checks/cd/ch11_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 8.4 and 8.5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Before a compiler can improve code, it must know which lines always run together. It finds out with
-three marks and a cut. By the end of this lesson you can cut any three-address code into blocks, draw
-the arrows between them, and count both in under a minute.
+A tourist wants to save time in a city. Before any clever plan, a map is needed: where are the crossings, and which streets run straight without a turn? On a straight street nothing can surprise you. At a crossing you must think.
+
+Your program works now. This chapter makes it **faster**, and it starts in the same way: with a map of the code.
+
+:::why{#why-blocks}
+- **The problem:** the code that comes from the tree is correct but clumsy. It calculates the same thing twice, and copies values for nothing. We want to improve it without changing any result.
+- **The obvious way:** look at two lines, and if both calculate `a + b`, drop the second.
+- **Where it hurts:** a jump may lead between the two lines. Then the first one was never run, and the value is missing.
+- **The idea:** cut the code into pieces in which all lines run together, always, from the first to the last. Inside such a piece no jump can disturb you.
+:::
+
+:::viz{#story-streets-viz spec="cd-story-streets" mode="animate"}
+:::
+
+:::terms{#terms-blocks}
+- **Optimisation:** changing code so that it does less work and gives the same results.
+- **Jump:** `goto L` or `if … goto L`. The next line that runs need not be the next one in the text.
+- **Target:** the line a jump leads to.
+- **Leader:** the first line of a block.
+- **Flow graph (CFG):** the blocks with arrows between them. A map of all ways through the code.
+- **Node and edge:** a point and an arrow of a graph.
+:::
+
+## Cut a small loop by hand
+
+```
+1  i = 1
+2  s = 0
+3  s = s + i
+4  i = i + 1
+5  if i <= 3 goto 3
+6  print s
+```
+
+Walk through it with your finger, and ask at each line: **can somebody arrive here from elsewhere?** And after each line: **can somebody leave here?**
+
+1. Line 1 is the entrance. A block starts.
+2. Line 2: you can only come from line 1. Same block.
+3. Line 3: careful. Line 5 jumps here. So you may arrive from two places, and a new block starts.
+4. Line 4: only from line 3. Same block.
+5. Line 5 can leave in two directions. The block ends after it.
+6. Line 6 is reached only when the test fails. A new block.
+
+Three blocks: lines 1 to 2, lines 3 to 5, line 6. If line 3 runs, lines 4 and 5 run too, without exception. That is the promise of a block.
+
+Now the arrows. From the first into the second. From the second back to itself (test true) or on to the third (test false).
+
+The arrow that leads back is the loop. **You see the loop in the picture, though the code is only a list.**
+
+:::world{#world-blocks}
+- **Test tools:** a coverage report shows which lines of your program were ever run. Such tools often count by basic blocks.
+- **GCC and LLVM:** keep each function as a flow graph of blocks from here to the end.
+- **Reading foreign programs:** tools for security research draw a program without source code as such a graph, to make its loops and branches visible.
+:::
 
 ## Count the basic blocks
+
+**Picture it:** a train line. Between two stations nobody gets on or off, so everyone in the train rides the whole piece. Stations are where people arrive or leave. Mark the stations, and the pieces count themselves.
 
 **Spot it:** numbered three-address lines with `goto`, and “how many basic blocks?”
 
@@ -180,6 +233,8 @@ Targets: 3 and 9.
 
 ## Count nodes and edges
 
+**Picture it:** at the end of a street stands one sign. It shows one direction, or two, or a dead end. You need not look at the houses along the street. Only the last line of a block decides where the arrows go.
+
 **Spot it:** the same kind of code, and “nodes and edges in the control flow graph”.
 
 Blocks become nodes. An arrow goes from X to Y when Y can run right after X. Only the **last line** of
@@ -289,6 +344,8 @@ Count nodes and edges with ENTRY and EXIT.
 
 ## Count the paths
 
+**Picture it:** two shirts and three trousers make six outfits. You do not lay them all out. But if you go **either** to the beach with 2 outfits **or** to work with 3, that makes 5. In a row you multiply, side by side you add.
+
 **Spot it:** “how many control flow paths”, for code with `if` and no loop.
 
 Do not list the paths. Put a number on every block: in how many ways can control arrive here? The first
@@ -393,6 +450,10 @@ No: 2 + 1 = **3**.
 :::
 
 ## Syntax tree or flow graph?
+
+**Picture it:** a book has a table of contents and a plot. The contents say which section belongs to which chapter.
+
+The plot says what happens after what, and may come back to the same place. The syntax tree is the contents, the flow graph the plot.
 
 **Spot it:** sentences about AST and CFG.
 

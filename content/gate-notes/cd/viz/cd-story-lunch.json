@@ -1,0 +1,316 @@
+{
+ "version": 1,
+ "title": "What comes after lunch?",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "Two places in one town. In both people have lunch. What comes afterwards depends on where you are.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "ho",
+   "icon": "bed",
+   "label": "Home",
+   "cx": 170,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "of",
+   "icon": "building",
+   "label": "Office",
+   "cx": 470,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "l1",
+   "label": "lunch, then nap",
+   "size": 14,
+   "x": 65,
+   "y": 121,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 12,
+    "y": 116,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "l2",
+   "label": "lunch, then meeting",
+   "size": 14,
+   "x": 365,
+   "y": 121,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 174,
+    "y": 116,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "fo",
+   "label": "after lunch: nap or meeting",
+   "size": 15,
+   "hidden": true,
+   "x": 120,
+   "y": 200,
+   "w": 400,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 195,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "q1",
+   "label": "nap?",
+   "size": 14,
+   "hidden": true,
+   "x": 65,
+   "y": 264,
+   "w": 210,
+   "h": 42,
+   "narrow": {
+    "x": 12,
+    "y": 274,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "q2",
+   "label": "meeting?",
+   "size": 14,
+   "hidden": true,
+   "x": 365,
+   "y": 264,
+   "w": 210,
+   "h": 42,
+   "narrow": {
+    "x": 174,
+    "y": 274,
+    "w": 154
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "SLR(1) asks the whole town and gets one common list: a nap or a meeting. That is FOLLOW.",
+   "patches": [
+    {
+     "id": "fo",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One list for the whole town"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You are in the office and see somebody lie down after lunch. The list says: a nap is fine. But here it is not.",
+   "patches": [
+    {
+     "id": "of",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "fo",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "True for the town, wrong here"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "CLR(1) keeps the places apart. At home: only a nap. In the office: only a meeting. Every item knows its own next token.",
+   "patches": [
+    {
+     "id": "fo",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "q1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ho",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Exact, but every place counts twice"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LALR(1) looks at both notes. Everything but the last word is equal. So it keeps one note with both endings.",
+   "patches": [
+    {
+     "id": "fo",
+     "set": {
+      "label": "lunch, then nap or meeting",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ho",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "of",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Merge what is equal"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Most of the time that is good enough, and it saves many notes. Notes are merged only when all but the last word agrees, never otherwise.",
+   "patches": [
+    {
+     "id": "fo",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same core: one state"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "title": "The same sum under two names",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "In a shop two people ask for a price with tax. One asks for the price of the lamp, one for order 7.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 170,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 470,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "qa",
+   "label": "lamp: 500 + tax",
+   "size": 13,
+   "x": 65,
+   "y": 121,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 12,
+    "y": 116,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "qb",
+   "label": "order 7: 500 + tax",
+   "size": 13,
+   "x": 365,
+   "y": 121,
+   "w": 210,
+   "h": 48,
+   "narrow": {
+    "x": 174,
+    "y": 116,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "v1",
+   "label": "590",
+   "size": 18,
+   "hidden": true,
+   "x": 110,
+   "y": 215,
+   "w": 190,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "v2",
+   "label": "590",
+   "size": 18,
+   "hidden": true,
+   "x": 340,
+   "y": 215,
+   "w": 190,
+   "h": 48,
+   "narrow": {
+    "x": 174,
+    "w": 152
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ea",
+   "hidden": true,
+   "from": "qa",
+   "to": "v1"
+  },
+  {
+   "type": "arrow",
+   "id": "eb",
+   "hidden": true,
+   "from": "qb",
+   "to": "v2"
+  },
+  {
+   "type": "arrow",
+   "id": "ec",
+   "hidden": true,
+   "from": "qb",
+   "to": "v1"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The clerk works out the first price: 500 and 90 tax make 590.",
+   "patches": [
+    {
+     "id": "qa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ea",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Worked out once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the second, and calculates everything again. The names differ, so nobody notices.",
+   "patches": [
+    {
+     "id": "qa",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "eb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The same work a second time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now forget the names and look at the values: 500 and the same tax. It is one value, so it needs one place.",
+   "patches": [
+    {
+     "id": "eb",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ec",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One value, one point"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both names hang on the same point now. In the compiler's picture these are two labels on one node.",
+   "patches": [
+    {
+     "id": "qa",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two labels, one node"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the tax changes. A third question may use the same words, but it means a new value and gets a new point.",
+   "patches": [
+    {
+     "id": "qa",
+     "set": {
+      "label": "today: 500 + tax"
+     }
+    },
+    {
+     "id": "qb",
+     "set": {
+      "label": "after the change: 500 + tax",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ec",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "eb",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "label": "new value",
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same words, another value"
+     }
+    }
+   ]
+  }
+ ]
+}

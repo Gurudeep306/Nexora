@@ -1,4 +1,5 @@
 {
+  "flow": true,
   "title": "The operating system and processes",
   "summary": "Kinds of operating systems, kernel and user mode, system calls, the process and its states, fork, exec and wait, threads, and inter-process communication."
 }

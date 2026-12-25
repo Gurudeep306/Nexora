@@ -17,10 +17,42 @@ sources:
 updated: "2026-12-22"
 ---
 
-There are more languages than Turing machines. So most languages have no machine at all, and that one
-fact is where undecidability begins. By the end you can say at sight which sets can be listed.
+A hotel has endless rooms: 1, 2, 3 and so on. All are taken, and a new guest comes. The host asks everybody to move one room up, and room 1 is free. Even a bus with endless guests finds a place. But there is one group that **no** hotel can take, however cleverly the host moves people.
+
+:::why{#why-countability}
+- **The problem:** is there a language that no machine can recognise? How do you prove something about all machines at once?
+- **The obvious way:** search for a difficult language and show that every machine fails.
+- **Where it hurts:** machines have endless tricks. You cannot go through them one by one.
+- **The idea:** do not look at any machine. **Count.** All machines fit into the hotel. The languages do not. So some languages are left without a machine.
+:::
+
+:::viz{#story-hotel-viz spec="toc-10-story-hotel" mode="animate"}
+:::
+
+:::terms{#terms-countability}
+- **Countable:** its members fit in one list, so each gets a number 1, 2, 3 and so on.
+- **Uncountable:** no list holds them all.
+- **Diagonal:** the first sign of the first row, the second of the second, and so on.
+- **To flip:** to turn yes into no and no into yes.
+- **$\mathbb{N}$:** the numbers 0, 1, 2 and so on.
+- **Finite description:** a text that ends. Every program is one.
+- **To encode:** to write something as a number or a string.
+:::
+
+:::world{#world-countability}
+- **Every file is a number:** a program, a song and a photo are rows of 0s and 1s with an end. So all possible files fit in one list.
+- **Most decimal numbers have no program:** there are uncountably many numbers between 0 and 1, but only a list of programs. For most of them nobody can write a program that prints their digits.
+:::
+
+**Where we are:** Chapter 9 built the strongest machine there is. This chapter shows that it, too, has a limit, first by counting, then with real questions from programming.
 
 ## Can you put it in a list?
+
+**By hand, with three rows.** Each language answers yes (1) or no (0) for each string:
+
+- Language 1: **1** 0 1. Language 2: 0 **0** 1. Language 3: 1 1 **1**.
+- The diagonal is 1, 0, 1. Flip it: 0, 1, 0.
+- It differs from language 1 in the first place, from 2 in the second, from 3 in the third. So it is a new one.
 
 A set is **countable** when its members can be written in one list, first, second, third, so that
 every member turns up at some finite place. The list may go on for ever.
@@ -32,6 +64,8 @@ The strings fit in a list. The languages do not. Whatever list you offer, flip t
 hold a language that is not in it.
 
 ## Which of these sets is countable?
+
+**Picture it:** a library that holds only books with a last page. Everything that such a book can describe stands on its shelves, in order. What would need an endless book is not there.
 
 **Spot it:** “set of all strings”, “all languages”, “all regular languages”, “all C programs”.
 
@@ -139,6 +173,8 @@ $U$ is **countable** and $V$ is **uncountable**.
 
 ## Fractions, finite subsets, functions
 
+**Picture it:** a chessboard without end. Row by row you never get to the second row. Walk along slanted lines instead, and each square has its turn.
+
 **Spot it:** “rational numbers”, “finite subsets of $\mathbb{N}$”, “functions from $\mathbb{N}$ to $\{0,1\}$”.
 
 Such a set can look too big to list. Count the **choices** that make one member. A pair is two choices, and
@@ -241,6 +277,8 @@ In (iii) every place is a free choice. The diagonal gives a sequence that any li
 :::
 
 ## Numbers that encode strings and machines
+
+**Picture it:** a lock with several wheels. Each prime is one wheel, and its power says where the wheel stands. The one number holds all of them.
 
 **Spot it:** prime numbers $p_i$, a product such as $\prod p_i^{g(a_i)}$, and “which number is a code?”
 

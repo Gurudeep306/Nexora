@@ -665,7 +665,7 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-line[data-tone='error'] .nm-line-path { stroke: var(--fig-error); }
 :root[data-ui='ink'] .nm-lost { stroke: var(--fig-error); stroke-width: 2; }
 :root[data-ui='ink'] .nm-set { fill: transparent; stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
-:root[data-ui='ink'] .nm-set[data-tone='active'], :root[data-ui='ink'] .nm-set[data-tone='focus'] { stroke: var(--fig-ink); fill: var(--fig-wash); }
+:root[data-ui='ink'] .nm-set[data-tone='active'], :root[data-ui='ink'] .nm-set[data-tone='focus'] { stroke: var(--fig-ink); fill: color-mix(in oklab, var(--text) 7%, transparent); }
 :root[data-ui='ink'] .nm-set[data-tone='done'] { stroke: var(--fig-faint); fill: transparent; }
 :root[data-ui='ink'] .nm-set[data-tone='warn'] { stroke: var(--fig-warn); fill: transparent; }
 :root[data-ui='ink'] .nm-set[data-tone='error'] { stroke: var(--fig-error); fill: transparent; }

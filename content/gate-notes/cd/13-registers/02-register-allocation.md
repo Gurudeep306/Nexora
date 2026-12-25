@@ -14,12 +14,57 @@ sources:
   - "Nexora's own text, examples and figures. Every live range, colouring and count is worked out by _checks/cd/ch13_lessons.py, ch13_tricks.py and ch13_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg, cd/optimization); every key derived again in _checks/cd/ch13_pyqs.py."
   - "Facts checked against Appel, Modern Compiler Implementation, chapter 11, and Cooper and Torczon, Engineering a Compiler, chapter 13."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A program may use fifty names and still run in three registers, because most values are dead most of
-the time. Two values can share a register when they are never needed at the same moment. This lesson
-finds those moments.
+A small hotel has 3 rooms and 30 guests in one month. Is that possible? It depends only on who is there **on the same night**. Guests who never meet can have the same room, one after the other.
+
+A program has fifty variables and a few registers. Liveness told you when each value arrives and when it leaves. Now you give out the rooms.
+
+:::why{#why-register-allocation}
+- **The problem:** all variables of a function want to be in registers, and there are far more variables than registers.
+- **The obvious way:** give the first few variables a register each, and leave the rest in memory.
+- **Where it hurts:** a variable that is used only in the first two lines would block its register until the end. The one in the inner loop, read a million times, lies in slow memory.
+- **The idea:** a register belongs to a **value for as long as it is needed**, not to a variable forever. Two values that are never needed together share one.
+:::
+
+:::viz{#story-hotel-viz spec="cd-story-hotel" mode="animate"}
+:::
+
+:::terms{#terms-register-allocation}
+- **Live range:** the lines from the write of a value to its last read. We draw it as a bar.
+- **Overlap (interfere):** two values are needed at the same moment.
+- **Interference graph:** a point for each value, and a line between two that overlap.
+- **Colouring:** giving each point a colour so that joined points differ. Here a colour is a register.
+- **Spill:** putting a value into memory for a while, since no register is free.
+:::
+
+## Give out the rooms by hand
+
+```
+1  t = a + b
+2  u = t * 2
+3  v = a - 1
+4  w = u + v
+```
+
+At the start a and b are in registers. At the end only w is needed.
+
+1. **When does each value leave?** b is read last in line 1, t in line 2, a in line 3, u and v in line 4.
+2. **Line 1:** a and b hold two registers. b leaves here, so t can take its place.
+3. **Line 2:** t leaves, u takes its place.
+4. **Line 3:** a leaves, v takes its place.
+5. **Line 4:** u and v leave, w takes one of the places.
+
+Six names, and **two registers** were enough. At no moment were more than two values needed.
+
+Notice what made the exchange possible. A line first reads its operands and then writes its result. So the new value can move into the room that becomes free on the same line.
+
+:::world{#world-register-allocation}
+- **Gregory Chaitin and colleagues at IBM:** built a compiler around 1980 that gave out registers by colouring a graph. The idea is still taught and used.
+- **Exam timetables:** two exams with a common student cannot be at the same time. The times are the colours. It is the same problem.
+- **Mobile networks:** neighbouring masts should not disturb each other on one channel. Channels are given out like colours.
+:::
 
 ## A value lives from its write to its last read
 
@@ -32,6 +77,8 @@ The bar of t ends at the line where the bar of p begins. So p may take the very 
 **reads its operands first** and writes its result after that.
 
 ## Fewest registers without spilling
+
+**Picture it:** how many chairs does a waiting room need? Not one for each patient of the day. As many as there are people at the fullest minute. Find the fullest line, and you have the answer.
 
 **Spot it:** a few lines of code, “minimum number of registers”, “without any spill”.
 
@@ -156,6 +203,8 @@ Then: {a, p}, {q}. Else: {b, p}, then {b, p, r}, then {r, s}.
 
 ## Moving code to save registers
 
+**Picture it:** a guest who arrives three days before the wedding needs a room for three nights more. Ask that guest to come on the day before, and the room is free for others. A value should be made just before it is needed.
+
 **Spot it:** “code motion is allowed”, “only two registers”, “minimum number of spills”.
 
 A value that is written early and read late blocks a register in between. Move its line **down**, to just
@@ -247,6 +296,8 @@ Move `d = a * a` into the else side. At the test only a and c are held.
 :::
 
 ## Colour the interference graph
+
+**Picture it:** you seat people at a few tables, and some pairs must not sit together. Someone with few enemies is easy, there will always be a table. So set the easy ones aside and think about the difficult ones first.
 
 **Spot it:** “interference graph”, “graph colouring”, or code with branches and many overlaps.
 

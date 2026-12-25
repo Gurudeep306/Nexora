@@ -14,12 +14,59 @@ sources:
   - "Nexora's own text, examples and figures. Every value is worked out twice: by the figure engine and by _checks/cd/_lib07.py."
   - "PYQs: src/gate/questions.json (cd/sdt); every key derived again in _checks/cd/ch07_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapter 5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A parser says yes or no. A compiler needs more: a value, a type, some code. Give every grammar rule a small
-calculation, and the parse tree works it all out by itself. This is worth marks almost every year, and it is
-careful arithmetic once you can see the tree.
+A shop bill has items, item totals, a subtotal, and at the bottom one number. Nobody calculates that number in one go. Each line works out its own small part, and hands the result to the line below.
+
+After six chapters the parser can build a tree for `2 + 3 * 4`. But a tree is not an answer. Nobody has calculated anything yet. This chapter lets the tree do it, and it works just like the bill.
+
+:::why{#why-attributes}
+- **The problem:** the parser says “correct” and gives you a tree. You wanted a value, a type, or some code.
+- **The obvious way:** write a separate big program that walks through finished trees and handles every shape it meets.
+- **Where it hurts:** the grammar changes, and you must change that program too. Two descriptions of one language soon disagree.
+- **The idea:** the tree was built by rules. So write the small calculation **beside each rule**. Wherever the rule was used in the tree, its calculation runs.
+:::
+
+:::viz{#story-billsum-viz spec="cd-story-billsum" mode="animate"}
+:::
+
+:::terms{#terms-attributes}
+- **Node:** one point of the tree. A **leaf** has nothing below it, the **root** has nothing above it.
+- **Children and parent:** the nodes directly below, and the node directly above.
+- **Attribute:** a note stuck on a node, such as `val = 12`.
+- **Semantic rule:** the calculation written beside a grammar rule. Semantic means “about the meaning”.
+- **`E1`:** the second E of a rule. The number only tells the two apart.
+:::
+
+## Work out 2 + 3 * 4 on the tree
+
+Write a small order beside each rule. Read `E.val` as “the note named val on this E”.
+
+| Rule | Order |
+|---|---|
+| `E → E1 + T` | E.val = E1.val + T.val |
+| `E → T` | E.val = T.val |
+| `T → T1 * F` | T.val = T1.val * F.val |
+| `T → F` | T.val = F.val |
+| `F → num` | F.val = the number |
+
+Now start at the bottom of the tree. Nobody can start higher, because the notes there are still empty.
+
+1. The three numbers write their notes: 2, 3 and 4.
+2. The T above `3 * 4` finds 3 and 4 below it. Its order says multiply: **12**.
+3. The E above the 2 just copies: **2**.
+4. The root finds 2 and 12. Its order says add: **14**.
+
+No part of this knew the whole expression. Each node looked only at its own children.
+
+Change the `+` order to “write the word add”, and the same tree produces code in place of a number. **The tree gives the order of work, the rules say what the work is.**
+
+:::world{#world-attributes}
+- **A spreadsheet:** a cell with `=A1+A2` is a node, the cells it uses are its children. Change one, and the values above it are worked out again.
+- **Yacc and Bison:** `$$ = $1 + $3` beside a rule is exactly such an order. `$$` is the parent, `$1` and `$3` are children.
+- **Folder sizes:** the size of a folder is the sum of what lies in it. Your computer adds from the inside outwards.
+:::
 
 ## A grammar that computes
 
@@ -41,6 +88,10 @@ A tree with all its values written in is an **annotated parse tree**.
 Exam papers call a variable a “non-terminal”. It is the same thing.
 
 ## Compute the value at the root
+
+**Picture it:** a family tree in which each parent adds up what the children have saved. To know the grandmother's sum you must begin with the youngest.
+
+And if a family has the strange custom of multiplying, you multiply. The rules are what is written, not what you are used to.
 
 **Spot it:** rules such as `E.val = E1.val * T.val`, one input, and “the value at the root of the parse tree”.
 
@@ -199,6 +250,8 @@ $x = 7$.
 
 ## Numbers bit by bit
 
+**Picture it:** somebody reads a number to you digit by digit: “four… two… seven”. You think 4, then 42, then 427. At each new digit you multiply by ten and add. With bits you multiply by two.
+
 **Spot it:** a grammar for binary numbers, a point or `#` in the middle, and `val`, often with `len`.
 
 A list that grows at its end reads a number as you do: each new bit doubles what stood before. After the point the
@@ -325,6 +378,10 @@ $1 + 2 \cdot (1 + 2 \cdot 0) = 3$
 :::
 
 ## Write your own attribute
+
+**Picture it:** you want to know how many people live in a tall building. You ask each floor, each floor asks each flat.
+
+Everyone adds what they were told and what they know themselves. To design an attribute is to decide what everyone passes on.
 
 **Spot it:** “modify the rules, without changing the grammar, to find the number of …”.
 

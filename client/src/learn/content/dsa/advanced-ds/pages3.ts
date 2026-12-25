@@ -11,6 +11,33 @@ export const heavyLight: Page = {
       md: 'A road network shaped like a tree. Tolls change on single roads, and drivers ask for the total toll between two towns. A segment tree handles changes and sums on an array. Can we lay the tree out as an array so every path is only a few ranges?',
     },
     {
+      t: 'why',
+      problem: 'Towns are joined by roads in the shape of a tree. Tolls change every day, and drivers ask for the total toll between two towns.',
+      first: 'Walk along the road from one town to the other and add the tolls.',
+      hurts: 'A long, thin tree has routes of 10⁵ roads, and 10⁵ drivers ask. A segment tree would be fast, but it works on an **array**, not on a tree.',
+      idea: 'Cut the tree into long chains and lay them one after another in an array. If each route uses only a **few chains**, it becomes a few ranges, and ranges are easy.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Subtree size', md: 'How many nodes hang below a node, with itself.' },
+        { term: 'Heavy child', md: 'The child with the biggest subtree. The others are light.' },
+        { term: 'Chain', md: 'Nodes joined by heavy edges, from top to bottom.' },
+        { term: 'Head', md: 'The top node of a chain.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-road-names', caption: 'A road keeps its name on the larger side. Then count how many names you meet on a long drive.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can I do well already?', md: 'Sums over a **range** of an array, with changes. A segment tree does both quickly.' },
+        { ask: 'Why does that not help in a tree?', md: 'A route in a tree is not a range. If I number the towns as they come, the numbers on a route are scattered.' },
+        { ask: 'What if the tree were one long chain?', md: 'Then a route would be a range. So cut the tree into chains, and write one after the other.' },
+        { ask: 'Which chains? A route should use only a few of them.', md: 'At each fork, let the chain go on to the **larger** side. If a route leaves a chain, it goes to a side with at most half of the towns. That happens at most 17 times for 10⁵ towns.' },
+        { ask: 'So what is the method?', md: 'Chains along the heavy children, laid out in one array, and one range question for each chain. That is **heavy-light decomposition**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-hld-build',
       caption: 'Each node’s heavy child has the biggest subtree. Chains follow heavy edges and fill the array in one stretch each.',
@@ -34,6 +61,17 @@ export const heavyLight: Page = {
       t: 'idea',
       md: '**Heavy child first** makes each chain one range, and **light edges halve the size**, so a path is O(log n) ranges: O(log² n) per query with a segment tree.',
       points: ['Heavy child = biggest subtree', 'Path query: jump from the deeper chain head', 'Subtree of v = positions pos[v] .. pos[v] + size[v] − 1'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the path from 9 to 12',
+      items: [
+        { title: 'Look at the chains', md: '9 is on the chain that starts at 0. 12 is on the chain 2, 11, 12.' },
+        { title: 'Move the deeper head', md: 'Head 2 is deeper than head 0. Add the whole piece 2, 11, 12 in one range: 7 + 3 + 2 = 12.' },
+        { title: 'Jump over the chain', md: 'The parent of 2 is 0, so we stand at 0.' },
+        { title: 'Now both are on one chain', md: 'Add 0, 1, 3, 6, 9 in one range: 4 + 2 + 1 + 8 + 1 = 16.' },
+        { title: 'Answer', md: '28, from two ranges. The path has eight nodes.' },
+      ],
     },
     {
       t: 'code',
@@ -267,6 +305,39 @@ long long path_sum(int u, int v) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Road trees', md: 'Tolls, loads or delays on a network without loops, when both changes and questions keep coming.' },
+        { place: 'Company charts', md: '"Total budget along the line from this person to the director", while budgets change.' },
+        { place: 'Link monitoring', md: 'The slowest link between two machines in a tree of switches: a maximum in place of a sum.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How often can the road change its name?',
+          ask: 'A tree has 1,000 towns. On the way from the root to some town, how often can you change to another chain at most?',
+          work: [
+            'Each change goes to a side with at most half of the towns.',
+            '1,000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1.',
+            'That is nine halvings.',
+          ],
+          answer: '9 times at most',
+        },
+        {
+          title: 'One long line',
+          ask: 'The tree is a single line of 1,000 towns. How many chains are there, and what does a question cost?',
+          work: [
+            'Each town has only one child, so the chain never ends.',
+            'All the towns are on one chain.',
+            'A route is one range.',
+          ],
+          answer: 'one chain, and one question to the segment tree',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Values on edges',
@@ -309,6 +380,32 @@ export const centroid: Page = {
       md: '"How many pairs of towns are exactly k roads apart?" Checking every pair is O(n²). For arrays, divide and conquer splits at the middle. A tree has no middle, but it has a centroid: a node whose removal leaves pieces of at most half the size.',
     },
     {
+      t: 'why',
+      problem: 'In a tree of 10⁵ towns, a delivery firm asks: how many pairs of towns are exactly 20 roads apart?',
+      first: 'From each town, walk outwards and count the towns at distance 20.',
+      hurts: 'That is up to 10⁵ walks over up to 10⁵ towns: 10¹⁰ steps.',
+      idea: 'Divide and conquer. Find a town in the **middle**, and count only the pairs whose route passes through it. Remove it. The rest falls into pieces of at most half the size, so do the same in each.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Centroid', md: 'A node whose removal leaves pieces of at most half the nodes.' },
+        { term: 'Piece', md: 'A connected part that is left after some centroids were removed.' },
+        { term: 'Centroid tree', md: 'The centroids, each placed under the one that was removed just before it in its area.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-fair-split', caption: 'Start at A and follow the depot. When does it stop walking?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where do I look for pairs of towns first?', md: 'At one town X. Every route either passes through X, or it does not. The two kinds can be counted separately.' },
+        { ask: 'How do I count the routes through X?', md: 'One walk from X gives the distance to every town. Two distances that add up to 20 make a pair, if they lie on different sides of X.' },
+        { ask: 'And the routes that miss X?', md: 'They lie completely inside one of the pieces that are left without X. That is the same question on a smaller map.' },
+        { ask: 'Which X is a good choice?', md: 'One that leaves only **small** pieces. In a chain, the end leaves one piece that is hardly smaller. The middle halves it.' },
+        { ask: 'So what is the method?', md: 'Take the town where no piece is larger than half, count the routes through it, remove it, and do the same in each piece. That is **centroid decomposition**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-centroid',
       caption: 'Walk towards any piece bigger than half until none is left. That node is the centroid; remove it and repeat in each piece.',
@@ -334,6 +431,17 @@ So a question about paths becomes: for each centroid c, combine the paths that g
       t: 'idea',
       md: '**Split at the centroid, recurse on the pieces**: depth O(log n), and every path u–v passes through a centroid that is an ancestor of both in the centroid tree.',
       points: ['Centroid: every piece ≤ n / 2', 'Each node is in O(log n) pieces', 'Path u–v ↔ their LCA in the centroid tree'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the tree of 11 nodes above',
+      items: [
+        { title: 'Start at 0', md: 'The part below 1 has 8 of the 11 nodes, more than half. Step to 1.' },
+        { title: 'Keep stepping', md: 'The part below 2 has 7, and the part below 3 has 6. Step to 2, then to 3.' },
+        { title: 'Stop at 3', md: 'No piece around it has more than 5 nodes. So 3 is the centroid.' },
+        { title: 'Remove it', md: 'Three pieces are left, with 5, 3 and 2 nodes. Each one gets its own centroid.' },
+        { title: 'Count the levels', md: 'Pieces halve every time, so even 10⁵ nodes need at most 17 levels.' },
+      ],
     },
     {
       t: 'code',
@@ -547,6 +655,39 @@ int nearest(int v) {
     return r;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Nearest open shop', md: 'Shops open one by one, and people ask for the closest one along the roads of a tree.' },
+        { place: 'Counting pairs', md: '"How many pairs are at most k apart?" on a tree-shaped network of machines.' },
+        { place: 'Not a map centre', md: 'The centroid balances the **number of nodes**, not the distances. The middle by distance can be another node.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How many rounds?',
+          ask: 'A tree has 1,000,000 towns. How often can a piece be split until only single towns are left?',
+          work: [
+            'Each round leaves pieces of at most half the size.',
+            '2²⁰ = 1,048,576 is just above a million.',
+            'So after 19 halvings a piece has one town.',
+          ],
+          answer: 'about 20 rounds, and in each round every town is looked at once',
+        },
+        {
+          title: 'Pairs by hand',
+          ask: 'The centroid X has three neighbours, A, B and C. Below A there is one more town, D. How many pairs are exactly 2 roads apart, with a route through X?',
+          work: [
+            'Distances from X: A 1, B 1, C 1, D 2.',
+            '1 + 1: A–B, A–C and B–C, all on different sides.',
+            '0 + 2: X–D.',
+          ],
+          answer: '4 pairs',
+        },
+      ],
     },
     {
       t: 'callout',

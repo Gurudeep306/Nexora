@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "title": "Is dinner surely ready?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "You come home late. Before you, either Asha or Ben came home. You do not know which.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 170,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 470,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "wa",
+   "label": "cooks",
+   "size": 15,
+   "x": 65,
+   "y": 122,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 117,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "wb",
+   "label": "cooks",
+   "size": 15,
+   "x": 365,
+   "y": 122,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 117,
+    "w": 154
+   }
+  },
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 320,
+   "cy": 215,
+   "r": 26,
+   "narrow": {
+    "cx": 170
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ea",
+   "from": "wa",
+   "to": "me"
+  },
+  {
+   "type": "arrow",
+   "id": "eb",
+   "from": "wb",
+   "to": "me"
+  },
+  {
+   "type": "text",
+   "id": "q",
+   "text": "Do I have to cook?",
+   "size": 14,
+   "x": 320,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 290
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 318,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Both always cook when they come home. Whoever it was, dinner is ready.",
+   "patches": [
+    {
+     "id": "wa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ready on both ways: do not cook"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now Ben goes to bed without cooking. If it was Asha, there is dinner. If it was Ben, there is none.",
+   "patches": [
+    {
+     "id": "wb",
+     "set": {
+      "label": "sleeps",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only one way has it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You cannot rely on it. One way without dinner is enough, and you must be ready to cook.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "text": "Yes, to be safe"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not on every way: cook again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same happens if Ben cooks and then eats everything. It was made, but it is not there any more. In a program: an operand was changed.",
+   "patches": [
+    {
+     "id": "wb",
+     "set": {
+      "label": "cooks, eats it all"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Made, but spoilt"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "An expression is available only if every way has calculated it and nothing spoilt it afterwards. Then the compiler saves the work.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "label": "Block 2"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "label": "Block 3"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "label": "Block 4",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "label": "t = g * k",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "label": "t = g * k",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "text": "g * k need not be calculated"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Every way, and still good"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -229,7 +229,7 @@ for k in range(1, 18):
 # ── Lesson counts and scenes ────────────────────────────────────────────────
 body = lesson.split("---", 2)[2]
 assert len(body.split()) >= 6000 and body.count("::::example{") >= 15
-specs = {line.split('spec="')[1].split('"')[0] for line in body.splitlines() if line.startswith(":::viz{")}
+specs = {line.split('spec="')[1].split('"')[0] for line in body.splitlines() if line.startswith(":::viz{") and "os-story-" not in line}
 assert specs == set(viz.SCENES), specs ^ set(viz.SCENES)
 assert len(specs) >= 12  # the upgrade bar: at least 12 distinct scenes
 for name, fn in viz.SCENES.items():

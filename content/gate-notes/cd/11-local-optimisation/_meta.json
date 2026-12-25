@@ -1,4 +1,5 @@
 {
   "title": "Basic blocks and local optimisation",
-  "summary": "Cut code into basic blocks, draw its flow graph and its DAG, and name, check and count every change an optimiser makes."
+  "summary": "Cut code into basic blocks, draw its flow graph and its DAG, and name, check and count every change an optimiser makes.",
+  "flow": true
 }

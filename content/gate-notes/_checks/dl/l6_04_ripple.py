@@ -69,7 +69,7 @@ for st in jst:
     else:
         assert any(unique(i, i + 1) for i in range(5))
 has("on two adjacent bits (for the all-0 and all-1 states, the two end bits;", "binary needs up to a 4-input decode for each state")
-has("`seqlib.ff_count`\nreturns 4 for mod-10, 8 for mod-256 and 9 for mod-257 and mod-258",
+has("The same\nrule gives 4 for mod-10, 8 for mod-256 and 9 for mod-257 and mod-258",
     "Binary 4, one-hot 12, Johnson 6", "0, 8 and 9", "(6 of the 16 patterns are unused)", "254 of\nthe 512 patterns are unused",
     "of whose 512 patterns only 257 are used", "wastes 255\npatterns")
 # floor(log2 N) + 1 is wrong for powers of two and for N = 1

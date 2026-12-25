@@ -14,12 +14,49 @@ sources:
   - "Nexora's own text, examples and figures. Every set, value and answer is worked out by _checks/cd/ch12_lessons.py, ch12_tricks.py and ch12_practice.py."
   - "PYQs: src/gate/questions.json (cd/optimization); every key derived again in _checks/cd/ch12_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 9.1 and 9.2, and Cooper and Torczon, Engineering a Compiler, chapters 8 to 10."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Why compute `g * k` twice if its value is already there? Inside one block you can see it. Across blocks
-the old value must have arrived on **every** path. This lesson finds each expression that need not be
-computed again.
+You arrive at a friend's house and wonder whether to cook. If dinner is ready **whichever** of the flatmates came home first, you need not. If only one of them would have cooked, you cannot rely on it.
+
+In the last lesson one possible way was enough to keep a value. Now we want to **save a calculation**, and one bad way is enough to make that wrong. The question changes from “some way” to “every way”.
+
+:::why{#why-available}
+- **The problem:** an expression such as `g * k` is calculated in several blocks. We want to use the old value again.
+- **The obvious way:** if it was calculated anywhere before, use that.
+- **Where it hurts:** the program may have come by another way, on which it was never calculated. Or g has changed since. Then the old value is wrong or does not exist.
+- **The idea:** reuse it only if it is ready on **all** ways that lead here, and none of its parts was changed afterwards. Again each block asks only its neighbours.
+:::
+
+:::viz{#story-dinner-viz spec="cd-story-dinner" mode="animate"}
+:::
+
+:::terms{#terms-available}
+- **Expression:** a calculation such as `a * b`. Here we follow the calculation, not a variable.
+- **Available:** calculated on every way to this place, and still good.
+- **Kill:** a write to a or b kills `a * b`, because the old value no longer fits.
+- **Generate:** a block generates an expression when it calculates it and does not spoil it afterwards.
+- **Redundant:** a calculation whose result is already there.
+- **Intersection (∩):** only what is in all of the sets.
+:::
+
+## Two ways into one block
+
+Block 1 calculates `a * b`. Then the program branches, and both ways meet again in block 4, where `a * b` is wanted.
+
+1. **Both branches leave a and b alone.** Then the value from block 1 is still good, on either way. Block 4 need not calculate.
+2. **The left branch contains `a = 0`.** Whoever comes by the left has a new a. The old product is wrong there. On the right it would be fine.
+3. **Can block 4 use the old value now?** It does not know which way the program came. It must be right on both. So no: it calculates again.
+
+Compare with the last lesson. There we asked “may somebody still need it?”, and one yes was enough. Here we ask “can I be sure?”, and one no is enough. **For “may”, join the sets. For “must”, keep only what all of them share.**
+
+And the direction has turned round. Whether a value is ready depends on the **past**. So the facts travel with the arrows, from the first block to the last.
+
+:::world{#world-available}
+- **Array code:** `a[i] = a[i] + 1` calculates the address of `a[i]` twice. The programmer never sees it, and the compiler removes one.
+- **Java's rule for local variables:** “variable might not have been initialized” is a question of the same kind: is there a value on **every** way to this line?
+- **Web caches:** use a stored page again only while it is known to be fresh. A change of the original kills the copy.
+:::
 
 ## An old value is good only if every path brings it
 
@@ -33,6 +70,8 @@ B4 must compute `a * b` again, although B1 has computed it. On one path a has a 
 such path is enough.
 
 ## Which expressions are redundant?
+
+**Picture it:** a stamp in your passport is valid only if you got it on this trip and nobody has cancelled it since. Follow one expression along the arrows, and look for blocks that cancel it.
 
 **Spot it:** “redundant expressions”, “global common subexpressions”, a flow graph with 4 or 5 blocks.
 
@@ -163,6 +202,8 @@ Only `n * 4`, in B2 and B3.
 :::
 
 ## Compute the available sets
+
+**Picture it:** at first everyone in the club counts as having a key. Then you ask, and strike out one after another. In the end the names that are left really have one. Here too the sets begin full and only shrink.
 
 **Spot it:** “IN and OUT for available expressions”, or a question about the start value of the sets.
 

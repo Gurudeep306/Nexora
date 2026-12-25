@@ -14,11 +14,51 @@ sources:
   - "Nexora's own text, examples and figures. Every item set and state count is worked out by _checks/cd/ch05_lessons.py, ch05_practice.py and ch05_tricks.py."
   - "GATE past questions with their official or proved keys, checked by _checks/cd/ch05_pyqs.py."
   - "Definitions checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, section 4.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A parser must know when a handle is complete. So it keeps note of every rule it may be inside, and how far
-it has come in each. These notes are the item sets. GATE asked you to count one in 2019, 2021, 2022 and 2024.
+You cook three dishes at once. A timer rings, somebody hands you an onion.
+
+To know what to do with it, you must know **how far you are** in each recipe. So you put a finger on each recipe, at the step you have reached.
+
+A bottom-up parser has the same trouble. It knows what lies on the pile, but it must also know which rules it is in the middle of. This lesson gives it the fingers.
+
+:::why{#why-lr0-items}
+- **The problem:** on top of the pile lies a T. Sometimes it must become an E, sometimes it is part of `E + T`. The top card alone does not tell.
+- **The obvious way:** look through the whole pile at every step and compare it with every rule.
+- **Where it hurts:** the pile grows as deep as the program is nested, and you read all of it again for each token.
+- **The idea:** note for each rule how far you are in it. When a card is added, move the marks on. There are only finitely many ways the marks can stand, so each way becomes a **state**.
+:::
+
+:::viz{#story-recipes-viz spec="cd-story-recipes" mode="animate"}
+:::
+
+:::terms{#terms-lr0-items}
+- **Item:** a rule with a dot in it. The dot is your finger: before it is done, behind it is still to come.
+- **State (item set):** all the items that are possible at this moment, together.
+- **Closure:** adding the rules of a variable you are now waiting for.
+- **Goto:** the state you reach after one more symbol.
+- **Automaton:** the states with arrows between them, a map of all possible situations.
+:::
+
+## Follow your finger once
+
+The rules are `S → ( S )` and `S → x`. You wait for an S, and nothing has been read.
+
+1. **What could come?** An S begins with a bracket or with x. So two fingers stand at the very front: `S → • ( S )` and `S → • x`.
+2. **A bracket comes.** The first finger moves over it: `S → ( • S )`. The second rule is out, since it wanted an x.
+3. **What could come now?** The finger stands before an S. So an S may begin here again. You add `S → • ( S )` and `S → • x`. That is the **closure**: whoever waits for an S also waits for its beginning.
+4. **An x comes.** Only `S → x •` is left. The finger is at the end, so the rule is complete. Now you may reduce.
+
+You never looked at the pile. The set of fingers told you everything. And a second bracket after the first leads to the **same** set of fingers as in step 3.
+
+So there are only a few sets, though the brackets may go a thousand deep.
+
+:::world{#world-lr0-items}
+- **Bison's report:** the option `-v` writes a file with all states and their items, the dot included. People read it to find out why a grammar has a conflict.
+- **A form on several pages:** “step 2 of 4” is such a dot. The site needs only this to know what may come next.
+- **The TOC course:** turning an NFA into a DFA is the same idea, keep the set of all places where you could be.
+:::
 
 ## An item is a rule with a dot
 
@@ -32,6 +72,8 @@ it has come in each. These notes are the item sets. GATE asked you to count one 
 - First add the rule `S' → S`. Its item `S' → • S` is where every parser starts, and `S' → S •` means accept.
 
 ## Count the items of closure and goto
+
+**Picture it:** you want to meet the head of an office. For that you need the assistant, and for the assistant the doorman. Waiting for one person means waiting for a whole chain. The closure writes down the whole chain.
 
 **Spot it:** “CLOSURE”, “GOTO(I₀, X)”, “the number of items in the set”.
 
@@ -215,6 +257,8 @@ These **2** items. `E → T •` is not valid here, although the stack ends with
 
 ## Can these items share a set?
 
+**Picture it:** two people say they came on the same bus. Ask each at which stop they got off. Different stops, not the same bus. Every state is entered by one symbol, and this symbol is the stop.
+
 **Spot it:** two or three items, and “which of them will appear in the same set”.
 
 Every set except I₀ is entered by one symbol. So all its moved items have that **same symbol right before the
@@ -339,6 +383,10 @@ Yes. The parser follows two readings of the same stack at once.
 :::
 
 ## Build the whole automaton
+
+**Picture it:** you draw the map of a building by walking through every door. When you come into a room you already know, you do not draw it again.
+
+You only draw the door. That is why the map ends, though you could walk forever.
 
 **Spot it:** “canonical collection”, “number of states of the LR(0) automaton”.
 

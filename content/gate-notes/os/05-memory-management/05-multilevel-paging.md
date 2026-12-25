@@ -20,46 +20,50 @@ sources:
 updated: "2026-12-03"
 ---
 
-Every paging system needs a **page table**: an array in memory with one entry per virtual page, telling
-the MMU which physical frame holds that page. In the last lesson you met the page table as a single flat
-array. That picture is fine for a small address space, but it collapses for the address spaces real
-machines use: a 32-bit address space with 4 KB pages already needs about a million entries, and a 64-bit
-one is beyond imagination. This lesson is about the three structures real systems use instead of one
-giant table: **multilevel (hierarchical) page tables**, **hashed page tables** and **inverted page
-tables**. All three answer the same question — *how do I keep the page table small while still being
-able to translate any address?* — and GATE loves to test the arithmetic of each.
+The bus company now runs a train with room for a million people. The list has a line for each of them, a thick book. But today only thirty people are on board. Page after page of the book is empty, and still it has to be carried around, and *each* group has a book like this.
+
+What would you do? Tear out the empty pages, and put one sheet in front that says which pages are left. That is the main idea of this lesson.
+
+:::why{#why-multilevel}
+- **The problem:** a page table has a line for every page a process *could* have. For 32-bit addresses this is already 4 MB for each process, and for 64-bit addresses it is hopeless.
+- **The obvious way:** make the table shorter. But the position in the list *is* the page number, so nothing can be left out in the middle.
+- **What helps us:** almost all lines are empty, and the used ones lie close together.
+- **The idea:** cut the table itself into pages, keep only those with something in them, and add a small table on top. Or turn it all around, and keep one line per *frame*.
+:::
+
+:::viz{#story-book-viz spec="os-story-book" mode="animate"}
+:::
+
+:::terms{#terms-multilevel}
+- **Outer table:** the small table on top. Its entries point to other tables.
+- **Inner table:** a piece of the page table, exactly one page long.
+- **Level:** one layer of tables. Each level costs one more memory access.
+- **Hash:** a quick calculation that turns a page number into a place in a table.
+- **Hashed page table:** the place is calculated, and a short chain is searched there.
+- **Inverted page table:** one line for each *frame*, saying who is in it.
+:::
+
+:::world{#world-multilevel}
+- **Your laptop:** 64-bit PCs use a page table with four levels, newer ones can use five.
+- **IBM's POWER** computers long used hashed, inverted tables.
+- **Folders in folders:** you do not keep 10,000 photos in one list, but by year, then by month. An empty month needs no folder.
+- **A long address:** country, city, street, house. The postman never needs a list of all houses in the world.
+:::
+
+**The path.** How large is one table? Then two levels: the split, the walk, and how many tables are really needed. Then three and more. After that the two other ways, **hashed** and **inverted**. At the end, the bits inside an entry and the average time. It is all arithmetic with powers of two.
 
 ## Where this fits
 
-This lesson assumes only what the paging lesson of this chapter established: a virtual address splits
-into a **page number** and an **offset**, and the page table maps page numbers to frames. Nothing else
-is needed. Later, the TLB lesson will add the cache that makes the extra memory reads of a multilevel
-walk cheap, and the virtual-memory chapter uses the same tables when pages are brought in on demand.
-Everything in this lesson is pure arithmetic: powers of two, one division, one ceiling.
-
-:::table{#radar title="GATE radar: multilevel, hashed and inverted page tables" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 18 (1999, 2001, 2002 x3, 2003 x2, 2004 IT, 2008, 2009, 2015 x2, 2016, 2021, 2022, 2023, 2024, 2025) |
-| Marks | 2 one-mark (2003, 2015), 13 two-mark, 3 descriptive (1999, 2002 x2) |
-| Pattern 1 | Size of a single-level page table (entries x entry size): 2001, 2015, 2016 |
-| Pattern 2 | Two-/three-level split of the address, entries per table, bits left in a PTE: 2002 x3, 2004 IT, 2008, 2015, 2025 |
-| Pattern 3 | How many tables a process actually uses / their total memory: 2003, 2021, 2024 |
-| Pattern 4 | How many levels a given address space needs: 2023 |
-| Pattern 5 | Hashed vs inverted page tables, which statement is true/false: 2022 |
-| What examiners test | Entries come from the VIRTUAL space, not physical memory; each table fits in one page; inner tables exist only for valid outer entries; on a TLB miss a k-level walk costs k+1 memory accesses; a next-level table of s bytes needs pa_bits - log2(s) address bits |
-:::
+- **You can already:** split an address into page number and offset, look up a page table ([paging](lesson:paging)), and work out an average time with a [TLB](lesson:tlb).
+- **What is still missing:** the page table is far too big to be kept in one piece.
+- **What comes next:** Chapter 6 uses these tables to bring in pages only when they are needed.
 
 ## Why one big page table is too large
 
 :::intuition{#big-index-intuition title="A library with one giant index vs many small indexes" depth="standard"}
-Imagine a library where every book in the city is listed in ONE alphabetical index. The index has an
-entry for every book that could ever exist — millions of entries — and it must be kept in one
-contiguous block of shelf space. Most of those entries describe books this library will never own. A
-better design: a small index of sections ("A–F", "G–M", …), and each section has its own small index
-listing only the books actually shelved there. The top index is always present; the section indexes
-exist only where there are books. Multilevel page tables are exactly this: the page table is split
-into a tree of small tables, and only the branches that are actually used take up memory.
+Let us see how thick the book really is. With 32-bit addresses and 4 KB pages, a process can have $2^{20}$, about a million, pages. At 4 bytes per line this makes **4 MB**, for each process. With 100 processes it is 400 MB, only for lists.
+
+And what is in them? A small program uses perhaps a few hundred pages: some at the bottom for its code, some at the top for its stack. In between there are hundreds of thousands of lines that say "nothing here".
 :::
 
 Let us make the problem precise.
@@ -75,11 +79,11 @@ process needs its own.
 :::
 
 :::derivation{#size-derivation of="page-table size formula" depth="standard"}
-The virtual address space has $2^v$ bytes. Each page holds $2^o$ bytes, so the number of pages — and
-therefore the number of page-table entries — is $2^v / 2^o = 2^{v-o}$. Each entry occupies $e$ bytes,
-so the table occupies $2^{v-o} \cdot e$ bytes. Note what is *not* in the formula: the physical memory
-size. The table is sized by the **virtual** address space, because any virtual page might be mapped.
-Sanity check: 32-bit addresses, 4 KB pages ($o = 12$), 4-byte entries gives $2^{20} \cdot 4 = 4$ MB.
+There are $2^v$ bytes of virtual address space, and each page has $2^o$ bytes. So there are $2^v / 2^o = 2^{v-o}$ pages, and as many entries. With $e$ bytes per entry the table takes $2^{v-o} \cdot e$ bytes.
+
+What is **not** in the formula? The size of the physical memory. Any virtual page might be used, so each needs a line.
+
+Check: 32-bit addresses, 4 KB pages ($o = 12$) and 4-byte entries give $2^{20} \cdot 4 = 4$ MB.
 :::
 
 :::theorem{#table-size-theorem name="A single-level table is sized by the virtual space, and is per-process" depth="standard"}
@@ -177,10 +181,9 @@ So A and B are wrong; D is wrong because the translation is a single indexed rea
 ::::
 
 :::trap{#trap-count-frames title="Count virtual pages, not physical frames" depth="standard"}
-The most common wrong answer sizes the table by physical memory (frames x entry size). The page table
-maps **virtual** pages, so its entry count is $2^{v-o}$, full stop. Physical memory only tells you how
-many bits a frame number needs (and hence a lower bound on entry size) — as in the 2001 question,
-where 64 MB of RAM made 2-byte entries enough. If an option matches "frames x entry size", it is a trap.
+The most common wrong answer is "frames × entry size". But the table has one line per **virtual** page: $2^{v-o}$ lines.
+
+The physical memory only tells how many **bits** a frame number needs, and so how wide an entry must at least be. In the 2001 question, 64 MB of RAM made 2-byte entries enough.
 :::
 
 ::::check{#check-ptsize title="Your turn" depth="standard"}
@@ -201,20 +204,19 @@ becomes absurd. The fix is to split the table into a tree and allocate only the 
 ## Two-level paging
 
 :::intuition{#parts-and-chapters title="A book with parts and chapters" depth="standard"}
-A thick book does not list every page in one index; it has a table of contents (parts) whose entries
-point to chapter indexes, whose entries point to pages. To find a topic you read the contents entry,
-then the chapter entry, then go to the page. Two-level paging does the same with the page number: the
-top bits pick an entry in the **outer page table**, that entry points to an **inner page table**, and
-the next bits pick the entry in the inner table that gives the frame.
+Cut the thick book into parts of equal size, say 1024 lines each. Throw away all parts that are empty. In front, put one sheet with 1024 lines: "part 0: here, part 1: empty, part 2: empty, …".
+
+To find a line you now look twice: first on the front sheet, then in the part. In the address, the top bits choose the line on the front sheet (the **outer table**), and the next bits choose the line in the part (the **inner table**).
 :::
 
 :::definition{#multilevel-paging term="Multilevel (hierarchical) page table" depth="standard"}
-In a **k-level page table**, the page-number bits of the virtual address are split into $k$ fields
-$p_1, p_2, \dots, p_k$ (most significant first). The MMU uses $p_1$ to index the **outer page table**
-whose base is in the page-table base register (PTBR); the entry found there gives the base of a
-level-2 table; $p_2$ indexes that; and so on. The level-$k$ entry gives the **frame number**, which is
-concatenated with the offset to form the physical address. Each table at every level occupies exactly
-one page, so it holds $\text{page size} / \text{entry size}$ entries.
+In a **k-level page table**, the page number is split into $k$ fields $p_1, p_2, \dots, p_k$, the most significant first.
+
+1. The PTBR points to the **outer page table**. $p_1$ chooses an entry in it.
+2. This entry points to a level-2 table. $p_2$ chooses an entry there. And so on.
+3. The entry at level $k$ gives the **frame number**. The offset is appended.
+
+Usually each table fills exactly one page, so it holds $\text{page size} / \text{entry size}$ entries.
 :::
 
 :::definition{#two-level-split term="The two-level address split" depth="standard"}
@@ -257,10 +259,12 @@ the given bit ranges, not equal ones.
 ### The walk, step by step
 
 :::definition{#walk term="The multilevel walk" depth="standard"}
-To translate a virtual address with $k$ levels on a TLB miss, the MMU performs $k$ page-table reads
-(one per level, each at `base of level i = entry read at level i-1 + index p_i`) and then reads the
-data itself: **$k+1$ memory accesses in total**. The offset is never translated. If an entry at any
-level is invalid, the translation stops with a page fault.
+After a TLB miss with $k$ levels, the MMU
+
+- reads one entry per level: $k$ memory accesses. The entry read at level $i-1$ gives the base of the table at level $i$, and $p_i$ is the index in it;
+- then reads the data: one more.
+
+So there are **$k+1$ memory accesses in total**. The offset is never translated. If an entry on the way is invalid, the walk ends with a page fault.
 :::
 
 :::viz{#viz-2level-walk spec="os-mem-2level-walk" mode="animate" depth="standard"}
@@ -341,10 +345,7 @@ first; only assume equal splits when the question says so or when the arithmetic
 
 ### How many tables does a process use?
 
-The outer table always exists and is exactly one page. An inner table exists only for outer entries
-that are valid (i.e. the process actually has a page in that region). So the number of tables — and
-hence the memory — depends on how spread out the process's pages are, not on the size of its address
-space.
+How much is left of the thick book? The front sheet is always there. A part exists only if at least one of its lines is used. So the memory needed depends on **how the used pages are spread**, not on the size of the address space. A small program often needs just a few tables.
 
 :::theorem{#tables-used-theorem name="Tables used by a k-level scheme" depth="standard"}
 For a process whose set of used virtual pages touches $u_i$ distinct indices at level $i$, the number of
@@ -447,10 +448,9 @@ A process pays for 1 outer table plus one inner table per distinct outer index i
 ## Three levels, and the 64-bit case
 
 :::intuition{#three-levels-intuition title="A skyscraper's directory system" depth="standard"}
-A 40-storey tower does not print one giant directory in the lobby; each floor has a small directory of
-the offices on that floor, and the lobby directory points to the right floor's directory. When the
-tower gets too tall for two levels of directories, you add a wing directory in between. Three-level
-paging is the same idea: when two page-sized tables cannot cover the page-number bits, add a level.
+What if even the front sheet becomes too long for one page? Then do the same thing again: cut the front sheet into parts, and put another sheet in front of *it*. This gives three levels, or four.
+
+The rule is always the same: every table must fit into one page, and if the top one does not, add a level.
 :::
 
 Two levels are enough for 32-bit addresses when the entries are small, but not always. The rule is
@@ -527,10 +527,12 @@ base address that is a multiple of $s$ (it occupies whole pages, or in this case
 to 2 KB), so its address needs only $\text{pa bits} - \log_2 s$ bits.
 
 :::definition{#alignment-bits term="Address bits for a next-level table" depth="standard"}
-An entry that points at a next-level page table of size $s$ bytes (stored $s$-aligned in a $p$-bit
-physical address space) needs $p - \log_2 s$ bits. An entry that points at a page frame of size $2^o$
-needs $p - o$ bits (the frame number). Note $s$ may be smaller than a page when a table does not fill
-its page (level-2/3 tables of 2 KB in the 2008 question).
+How many bits does an entry need for an address? It can leave out the bits that are always 0.
+
+- **It points to a frame** of $2^o$ bytes: $p - o$ bits, the frame number.
+- **It points to a table** of $s$ bytes that begins at a multiple of $s$: $p - \log_2 s$ bits.
+
+A table may be smaller than a page. In the 2008 question the tables of levels 2 and 3 have 2 KB.
 :::
 
 ::::example{#ex-3level-gate level="gate" title="Page-table memory of a 2 GB process (GATE 2021)" depth="standard"}
@@ -560,13 +562,11 @@ Total = 4108 KB.
 
 ### The 64-bit case
 
-A full 64-bit virtual address space cannot use even a three-level table: with 4 KB pages and 8-byte
-entries, page-number bits $= 52$ and bits per level $= 9$, so $L = \lceil 52/9 \rceil = 6$ levels — six
-memory reads per translation. Real 64-bit processors therefore do **not** use the full 64 bits: they
-sign-extend a smaller width (48 bits on x86-64 and many ARM cores), giving $L = \lceil 36/9 \rceil = 4$
-levels (the familiar 4-level x86-64 page walk: PML4, PDPT, PD, PT). Some 64-bit systems skip the tree
-entirely and use **hashed** or **inverted** page tables, which is the next section. The principle is
-always the same: the table must be proportional to the memory **in use**, not to the address space.
+How many levels would full 64-bit addresses need? With 4 KB pages, 52 bits are left for the page number. With 8-byte entries, a table holds 512 entries, which covers 9 bits. So $L = \lceil 52/9 \rceil = 6$ levels, six memory reads for one translation.
+
+Real processors do not go so far. They use only part of the 64 bits, on most PCs 48. That gives $\lceil 36/9 \rceil = 4$ levels, the well-known walk through PML4, PDPT, PD and PT.
+
+Some systems leave the tree altogether and use **hashed** or **inverted** tables. The aim is the same: the table should grow with the memory **in use**, not with the address space.
 
 ::::example{#ex-64bit level="medium" title="Why 48 bits and not 64 (x86-64 style)" depth="standard"}
 A 64-bit processor uses 4 KB pages, 8-byte entries and a multilevel page table. If it used the full 64-bit
@@ -594,18 +594,23 @@ machines use 48-bit (or smaller) effective addresses or switch to hashed/inverte
 ## Hashed page tables
 
 :::intuition{#hash-index-intuition title="Hash the page number instead of sorting it" depth="standard"}
-A multilevel table is a sorted tree: you descend level by level. A hashed page table is a hash map: you
-compute a bucket from the page number and search only that bucket's short chain. Instead of a tree
-whose size is the whole address space, you get a table whose size is proportional to the number of
-pages actually mapped — with no need for the address to be split at all.
+There is a quite different way to skip the empty lines: do not sort by page number at all.
+
+Think of a wall with 100 letter boxes for thousands of people. You put a letter into the box given by the **last two digits** of the person's number. To find it, work out the box and look through the few letters in it.
+
+The number of boxes can match the pages really in use. The size of the address space no longer matters.
 :::
 
 :::definition{#hashed-page-table term="Hashed page table" depth="standard"}
-A **hashed page table** has $B$ buckets. The virtual page number $p$ is hashed to a bucket
-$h(p)$ (a common choice: $h(p) = p \bmod B$); each bucket holds a chain of entries, and each entry
-stores $(p, \text{pid}, \text{frame})$ — the page number and process id are stored because several
-entries can share a bucket. Translation: hash $p$, walk the chain comparing $p$ (and pid), and use the
-frame of the match. The chain length is the number of table reads.
+A **hashed page table** has $B$ buckets. The page number $p$ is turned into a bucket $h(p)$, for example $h(p) = p \bmod B$. Each bucket has a chain of entries $(p, \text{pid}, \text{frame})$.
+
+To translate:
+
+1. work out the bucket $h(p)$;
+2. go along the chain and compare $p$ and the pid;
+3. take the frame of the entry that matches.
+
+The page number must be stored now, since several pages can share a bucket. Each step along the chain is one read.
 :::
 
 :::viz{#viz-hashed spec="os-mem-hashed-walk" mode="animate" depth="standard"}
@@ -639,10 +644,9 @@ The chain is walked in order, so the position of the match decides the cost.
 ::::
 
 ::::example{#ex-hashed-gate level="gate" title="Combined hashed + inverted lookup cost" depth="standard"}
-A 64-bit system uses one inverted page table with $2^{30}$ frames and hashes (pid, vpn) into it with
-$2^{20}$ buckets. On average each bucket chain has $2^{30}/2^{20} = 2^{10}$ entries, but only entries
-whose pid matches are followed. In the worst case for one lookup, how many entries are examined before
-the match is found, and what does the hash buy compared with a plain linear scan of all $2^{30}$ entries?
+An inverted page table has $2^{30}$ frames, and (pid, vpn) is hashed into $2^{20}$ buckets. On average a chain has $2^{30}/2^{20} = 2^{10}$ entries.
+
+How many entries may have to be looked at in a chain of this length before the match is found? And what does the hash bring, compared with a plain search through all $2^{30}$ entries?
 
 :::step{why="The hash cuts the scan from all 2^30 entries to the one bucket's chain: at most 2^10 entries are examined."}
 Worst case: $2^{10} = 1024$ reads instead of $2^{30}$.
@@ -658,11 +662,13 @@ still not constant.
 :::
 ::::
 
-Properties to remember: the table size is proportional to the **number of mapped pages** (choose $B$
-about equal to the number of frames), not to the virtual address space; the virtual address is **not**
-split into fixed fields — any hash works; and collisions make the access time vary (which is exactly
-what GATE 2022 tested). Clustered hashed page tables improve this by letting nearby VPNs share a
-bucket, but the basic idea is the same.
+Remember three things:
+
+- The table grows with the **pages in use**, not with the virtual address space. Choose $B$ near the number of frames.
+- The page number is not split into fields. Any good hash will do.
+- Pages can fall into the same bucket, so the access time **varies**. GATE 2022 asked exactly this.
+
+In *clustered* tables one entry covers several neighbouring pages. The idea is the same.
 
 :::note{#recap-hashed title="Recap" depth="quick"}
 Hashed page tables map vpn -> bucket -> chain of (pid, vpn, frame). Size tracks pages used; cost is the
@@ -672,20 +678,17 @@ chain length, so it varies with collisions.
 ## Inverted page tables
 
 :::intuition{#one-card-per-frame title="One index card per shelf, not per book in the city" depth="standard"}
-A normal page table has one entry per *virtual page of every process* — many processes mean many
-redundant tables. An inverted page table turns this around: there is exactly **one entry per physical
-frame**, and the entry records *which* (process, virtual page) currently occupies that frame. To
-translate, you search the table for the entry whose (pid, vpn) matches — the frame number you find IS
-the answer.
+Now turn the question around. So far every group had a list "friend → seat". Instead, put a **card on each seat**: "here sits friend 2 of group B". There are only as many cards as seats, no matter how many groups there are or how large they could be.
+
+The price: to find friend 2 of group B, you must go along the seats and read the cards. The number of the seat where you find the card is the answer.
 :::
 
 :::definition{#inverted-page-table term="Inverted page table" depth="standard"}
-An **inverted page table** has exactly one entry per physical frame:
-$2^{p - o}$ entries on a machine with $p$-bit physical addresses and $2^o$-byte frames. Entry $f$
-stores $(\text{pid}, \text{vpn})$ of the page mapped to frame $f$ (plus flags). Translation of
-(pid, vpn): scan (or hash-search, in the combined scheme) the table for the matching entry; the index
-$f$ where it is found is the frame number, and the physical address is $f \cdot 2^o + \text{offset}$.
-Systems with several processes share this single table; the pid in each entry disambiguates.
+An **inverted page table** has exactly one entry per physical frame. With $p$-bit physical addresses and frames of $2^o$ bytes these are $2^{p - o}$ entries, in *one* table for all processes.
+
+- Entry $f$ holds $(\text{pid}, \text{vpn})$ of the page that is in frame $f$, and some flags.
+- To translate (pid, vpn), search for the entry that matches, directly or with a hash.
+- The index $f$ where it is found **is** the frame number. The physical address is $f \cdot 2^o + \text{offset}$.
 :::
 
 :::viz{#viz-inverted spec="os-mem-inverted-walk" mode="animate" depth="standard"}
@@ -719,14 +722,13 @@ fully associative parallel search, which makes it constant but expensive).
 :::
 ::::
 
-The strength of the inverted table is its size: one entry per frame means a 64-bit machine with, say,
-2^40 frames needs only 2^40 entries total, shared by **all** processes — no per-process tables at all.
-The weakness is the search: without associative hardware every translation is a scan. Real systems
-(64-bit SPARC, PowerPC, Itanium) combined the two ideas: a **hash of (pid, vpn)** into the inverted
-table, so the expected chain is short. GATE 2022's false statement was precisely "the memory access time
-using an inverted page table is always the same for all incoming virtual addresses" — false, because
-the match can sit anywhere in the table; whereas in a hashed page table, two addresses mapping to the
-same hash value *can* take different times (different chain positions) — true.
+- **Its strength is the size.** The table depends only on the physical memory, and there is one for all processes.
+- **Its weakness is the search.** Without help, each translation would go through the whole table. So real systems (PowerPC, for example) add a **hash of (pid, vpn)**, which leads to a short chain.
+
+GATE 2022 asked for the false statement:
+
+- "With an inverted page table the access time is always the same for all virtual addresses." **False.** The match can be anywhere.
+- "In a hashed page table, two addresses with the same hash value can take different times." **True.** They are at different places in the chain.
 
 :::trap{#trap-inverted-constant title="Inverted ≠ constant time; hashed ≠ constant time either" depth="standard"}
 Both structures have variable access cost: the inverted table's scan length depends on the entry's
@@ -760,10 +762,7 @@ frame number is found by searching. Its size is tiny; its search cost varies wit
 ## What is inside a page-table entry (bit budgets)
 
 :::intuition{#pte-intuition title="A luggage tag has a fixed number of characters" depth="standard"}
-An airline luggage tag has a fixed width: enough characters to print the destination airport code
-(the frame number), a few for handling marks (valid, dirty, protection), and whatever space is left
-can carry extra notes like an aging counter. If the airport codes are longer, fewer characters are
-left for the notes. Page-table entries work exactly like that tag.
+A luggage tag has room for a fixed number of letters. The most important thing, the airport code, goes on first. What is left can be used for remarks. A page-table entry is such a tag. It has, say, 32 bits. The **frame number** goes on first, and then valid, dirty, read and write. What remains is free.
 :::
 
 Whether the table is flat, multilevel, hashed or inverted, each entry must at least hold the **frame
@@ -859,10 +858,7 @@ In PTE bit-budget questions, the address bits in an entry are set by the **physi
 ## Effective access time with multilevel tables
 
 :::intuition{#emat-intuition title="A cashier with a loyalty-card scanner" depth="standard"}
-A supermarket cashier who knows a customer's usual item (a TLB hit) scans one product. A new
-customer needs the cashier to look up every item in the store's book (the page-table walk) before
-the real scan. The average wait is the hit time weighted by how often customers are known - exactly
-the EMAT formula: most accesses are fast, the rare miss pays for all the extra reads.
+The guide's note in the pocket (the TLB) helps here as well, and now even more. If the name is on the note, the levels do not matter at all. If it is not, *every* level costs a walk. The average is the same weighted sum as in the TLB lesson, with a more expensive slow way.
 :::
 
 Each extra level adds one memory read on a TLB miss. With a TLB hit ratio $h$, TLB access time
@@ -919,20 +915,21 @@ TLB is what keeps multilevel tables fast in practice.
 :::
 
 :::trick{#trick-solve-order title="How to attack any page-table question in 30 seconds" depth="standard"}
-Read the givens in a fixed order and the arithmetic falls out: (1) offset bits $= \log_2(\text{page
-size})$; (2) entries per table $= \text{page size} / \text{entry size}$, so bits per level =
-$\log_2$ of that; (3) split the page-number bits into the given ranges (or equally, if the question
-says so); (4) count tables per level from the pages used — the outer level is always one table, each
-deeper level one per distinct index above; (5) for entry bit budgets, subtract the frame number
-($p - o$) or the next-table base ($p - \log_2 s$) from the entry width; (6) for access counts, add one
-per level plus one for the data. Every PYQ in this lesson is one of these six moves.
+Take the given numbers in a fixed order:
+
+1. Offset bits $= \log_2(\text{page size})$.
+2. Entries per table $= \text{page size} / \text{entry size}$. Its $\log_2$ is the number of bits per level.
+3. Split the page number into the fields that are given.
+4. Count the tables from the pages in use: one outer table, and below it one for each different index above.
+5. Bits in an entry: take away the frame number ($p - o$) or the table base ($p - \log_2 s$).
+6. Memory accesses: one per level, plus one for the data.
+
+Every past question in this lesson is one of these six moves.
 :::
 
 ## The four structures side by side
 
-Think of four ways to organise a city's phone book: one giant printed book (single-level), a book of
-area directories (multilevel), a hash-indexed card file (hashed), or one card per phone line in the
-city, searched by name (inverted). Same numbers, four different ways to find them.
+You now have four ways to keep the same information. Which one you choose depends on what is scarce: memory for the tables, or time for the search.
 
 :::table{#compare-structures title="Single-level vs multilevel vs hashed vs inverted" depth="standard"}
 | Structure | Entries | Sized by | Translation cost (no TLB) | Best when |
@@ -948,6 +945,19 @@ offset untranslated. They differ only in how that information is indexed, and th
 memory the index costs and how many reads a translation takes.
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: multilevel, hashed and inverted page tables" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 18 (1999, 2001, 2002 x3, 2003 x2, 2004 IT, 2008, 2009, 2015 x2, 2016, 2021, 2022, 2023, 2024, 2025) |
+| Marks | 2 one-mark (2003, 2015), 13 two-mark, 3 descriptive (1999, 2002 x2) |
+| Pattern 1 | Size of a single-level page table (entries x entry size): 2001, 2015, 2016 |
+| Pattern 2 | Two-/three-level split of the address, entries per table, bits left in a PTE: 2002 x3, 2004 IT, 2008, 2015, 2025 |
+| Pattern 3 | How many tables a process actually uses / their total memory: 2003, 2021, 2024 |
+| Pattern 4 | How many levels a given address space needs: 2023 |
+| Pattern 5 | Hashed vs inverted page tables, which statement is true/false: 2022 |
+| What examiners test | Entries come from the VIRTUAL space, not physical memory; each table fits in one page; inner tables exist only for valid outer entries; on a TLB miss a k-level walk costs k+1 memory accesses; a next-level table of s bytes needs pa_bits - log2(s) address bits |
+:::
 
 Tests why a one-level table is impractical (memory overhead, not speed or fragmentation). Revise section "Why one big page table is too large" and scene os-mem-pt-size-problem.
 :::pyq{id="cse-2003-cs-26" tests="page-table-size,ex-ptsize-gate,trap-count-frames" depth="standard"}

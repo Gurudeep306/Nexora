@@ -17,11 +17,41 @@ sources:
 updated: "2026-12-22"
 ---
 
-GATE likes one-line claims: “if $A \cup B$ is regular, then $B$ is regular”. Most of them fall to one
-small counterexample. This lesson gives you the short list of true ones, and three
-counterexamples that settle the rest.
+You take two clean glasses of water and pour them together. The result is clean. Now somebody shows you a clean jug and says: “I mixed this from two glasses.” Were both glasses clean? With water you would say yes. With
+languages the answer is no, and GATE asks for it nearly every time.
+
+:::why{#why-closure-regular}
+- **The problem:** you know that some languages are regular. Now you meet a new one that is built from them. Is it regular too?
+- **The obvious way:** build a new machine for every new language.
+- **Where it hurts:** the question often gives no concrete language at all. It says “for all regular A and B”, and you cannot build infinitely many machines.
+- **The idea:** show once and for all that an operation **keeps** languages regular, by saying how to build the new machine from the old ones. Then the operation is safe for ever. For all others, look for one example that breaks.
+:::
+
+:::viz{#story-guest-viz spec="toc-05-story-guests" mode="animate"}
+:::
+
+:::terms{#terms-closure-regular}
+- **Regular language:** one that some DFA accepts. An NFA or an expression is just as good.
+- **Closed under an operation:** if you start with regular languages, the result is always regular.
+- **Context-free:** a larger family of languages, which chapter 6 introduces. Here you only need one member, $a^nb^n$.
+- **$a^nb^n$:** some a's, then exactly as many b's. It is our standard language that is **not** regular.
+- **Superset:** a larger set around the given one.
+:::
+
+:::world{#world-closure-regular}
+- **Combining filters:** a mail filter “from this address **and not** in this folder” is built from parts that are checked alone.
+- **Even numbers do the same:** even plus even is always even. But if a sum is even, the two parts need not be. That is the same trap.
+- **Proofs by contradiction:** “if this were regular, that would be regular too, and it is not” is the quickest proof in this chapter.
+:::
+
+**Where we are.** You can build machines (chapters 2 to 4). Now comes the other question: for which languages does **no** finite machine exist? This lesson collects what is safe, the next one gives the verdict, and then come the proofs.
 
 ## What you may always do
+
+For each line of the table you already know the machine. Take *and*: chapter 3 let two DFAs run side by side.
+
+- Both have finitely many states, so there are finitely many pairs.
+- That one sentence proves the claim for **all** regular A and B at once.
 
 If $A$ and $B$ are regular, so is everything in this table. You may use these operations again and
 again, **any finite number of times**.
@@ -42,6 +72,8 @@ Keep three counterexamples ready: the non-regular $a^nb^n$, everything ($\Sigma^
 ($\varnothing$).
 
 ## Subsets and infinite unions
+
+**Picture it:** a sheet of white paper is as simple as it can be. A drawing on it can be as complicated as you like, and it is a part of the paper. A part need not be as simple as the whole.
 
 **Spot it:** “every subset of…”, “infinite union”, “closed under…”.
 
@@ -173,9 +205,13 @@ Keep only $i = 1, 4, 9, 16, \ldots$ This subset is not regular.
 
 ## The result is regular. What about the parts?
 
+**Picture it:** the jug from the beginning. If one glass already held **everything**, you cannot see what the second one added.
+
 **Spot it:** “$A \cup B$ is regular. Is $B$ regular?”
 
 Think of $A$ as a full plate. Slide anything under it: nothing changes from above.
+
+**On values:** let $A = \Sigma^*$, which is all strings, and $B = a^nb^n$. Then $A \cup B = \Sigma^*$, which is regular. $A$ is regular too. And $B$ is not.
 
 :::pattern{#fig-plate spec="toc-05-plate" depth="quick"}
 :::
@@ -306,6 +342,8 @@ The same works for $B$.
 
 ## Prefix, suffix, reversal, half and repeat
 
+**Picture it:** you cut the end off a film. To know if the short film is a real beginning, you must only know that **some** ending exists. You need not play it.
+
 **Spot it:** a new operation defined with ∃, such as $\{u : \exists v,\ uv \in L\}$.
 
 Do not search for a formula. Take the DFA of $L$ and ask what must **change** in it.
@@ -435,6 +473,8 @@ $a^*ba^*$: **3 states**, with the dead state. This rotation keeps every regular 
 :::
 
 ## A regular language with a context-free one
+
+**Picture it:** a calm person and an unpredictable one plan a day together. The plan is safe only if in the end the unpredictable one has no say in it.
 
 **Spot it:** “$P$ is regular, $Q$ is context-free, which is **always** regular?”
 

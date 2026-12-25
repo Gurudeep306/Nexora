@@ -1,4 +1,5 @@
 {
   "title": "Strings and languages",
-  "summary": "Strings, languages, and how to join, repeat and count them. Everything after this is written in these words."
+  "summary": "Strings, languages, and how to join, repeat and count them. Everything after this is written in these words.",
+  "flow": true
 }

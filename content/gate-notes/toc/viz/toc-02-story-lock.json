@@ -1,0 +1,333 @@
+{
+ "version": 1,
+ "title": "The lock that forgot too much",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "The code is 1212. The door must open whenever the last four keys were 1212, even after a mistake. Two makers built a lock.",
+ "elements": [
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "lock",
+   "label": "Lock A",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "icon": "user",
+   "label": "At the door",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "lock",
+   "label": "Lock B",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 176,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 26,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 218,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "2",
+   "size": 15,
+   "narrow": {
+    "x": 68,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "c5",
+   "type": "box",
+   "x": 386,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 236,
+    "y": 116
+   }
+  },
+  {
+   "id": "c6",
+   "type": "box",
+   "x": 428,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 278,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The first three keys are right. Both locks remember that 121 has matched and wait for a 2.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both have 121"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a mistake: 1 instead of 2. Lock A says “wrong” and forgets everything. Lock B asks: is the end of what I have read a start of the code? Yes, this 1 is.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A has nothing, B still has 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next keys are 2 and 1. Lock B now has 121. Lock A ignored the 2, because it was waiting for a 1, and has only 1.",
+   "patches": [
+    {
+     "id": "c4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "2"
+     }
+    },
+    {
+     "id": "c5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A has 1, B has 121"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The last key is 2. The last four keys were 1212, so the door must open. Lock B opens. Lock A stays shut.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "label": "Open"
+     }
+    },
+    {
+     "id": "c6",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only lock B is right"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A good machine keeps the least it needs, and never less. After a mistake that is the longest end that can still become the code.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Keep the longest useful end"
+     }
+    }
+   ]
+  }
+ ]
+}

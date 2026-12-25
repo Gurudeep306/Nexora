@@ -1,0 +1,411 @@
+{
+ "version": 1,
+ "title": "One order at a time",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "The machine can add, subtract or multiply two values. It cannot do (2 + 3) * (9 - 5) in one go.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "e",
+   "label": "x = (2 + 3) * (9 - 5)",
+   "size": 16,
+   "mono": true,
+   "x": 120,
+   "y": 25,
+   "w": 400,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 20,
+    "w": 312,
+    "h": 46
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cpu",
+   "icon": "cpu",
+   "label": "Machine",
+   "cx": 75,
+   "cy": 160,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 115
+   }
+  },
+  {
+   "type": "box",
+   "id": "l0",
+   "label": "t1 = 2 + 3",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 150,
+   "y": 100,
+   "w": 260,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 170,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "l1",
+   "label": "t2 = 9 - 5",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 150,
+   "y": 146,
+   "w": 260,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 216,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "l2",
+   "label": "t3 = t1 * t2",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 150,
+   "y": 192,
+   "w": 260,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 262,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "l3",
+   "label": "x = t3",
+   "size": 15,
+   "mono": true,
+   "hidden": true,
+   "x": 150,
+   "y": 238,
+   "w": 260,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 308,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "v0",
+   "label": "5",
+   "size": 15,
+   "hidden": true,
+   "x": 440,
+   "y": 100,
+   "w": 150,
+   "h": 40,
+   "narrow": {
+    "x": 222,
+    "y": 170,
+    "w": 104
+   }
+  },
+  {
+   "type": "box",
+   "id": "v1",
+   "label": "4",
+   "size": 15,
+   "hidden": true,
+   "x": 440,
+   "y": 146,
+   "w": 150,
+   "h": 40,
+   "narrow": {
+    "x": 222,
+    "y": 216,
+    "w": 104
+   }
+  },
+  {
+   "type": "box",
+   "id": "v2",
+   "label": "20",
+   "size": 15,
+   "hidden": true,
+   "x": 440,
+   "y": 192,
+   "w": 150,
+   "h": 40,
+   "narrow": {
+    "x": 222,
+    "y": 262,
+    "w": 104
+   }
+  },
+  {
+   "type": "box",
+   "id": "v3",
+   "label": "20",
+   "size": 15,
+   "hidden": true,
+   "x": 440,
+   "y": 238,
+   "w": 150,
+   "h": 40,
+   "narrow": {
+    "x": 222,
+    "y": 308,
+    "w": 104
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 320,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 390
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The whole line is one long sentence. The machine has no single order for it.",
+   "patches": [
+    {
+     "id": "e",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Too much at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Take the first small part: 2 + 3. The result needs a name, or nobody can speak of it later. Call it t1.",
+   "patches": [
+    {
+     "id": "e",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One operation, one new name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The other bracket is the next small part: t2.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The next part: t2"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the two results can be multiplied, simply by their names.",
+   "patches": [
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Names make it possible"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The last line puts the result into x. Three operators and one assignment: four lines, each with one job.",
+   "patches": [
+    {
+     "id": "v0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three-address code"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "version": 1,
+ "title": "A call into a file nobody has seen",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "main.c calls the function sq. But sq stands in another file. Each box below is one word of machine code or a group of them.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "cc",
+   "icon": "gear",
+   "label": "Compiler",
+   "cx": 80,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 55
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ld",
+   "icon": "box",
+   "label": "Linker",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55
+   }
+  },
+  {
+   "type": "icon",
+   "id": "lo",
+   "icon": "upload",
+   "label": "Loader",
+   "cx": 560,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 290,
+    "cy": 55
+   }
+  },
+  {
+   "type": "box",
+   "id": "m",
+   "label": "main.o: 4 words",
+   "size": 14,
+   "x": 60,
+   "y": 135,
+   "w": 330,
+   "h": 50,
+   "narrow": {
+    "x": 14,
+    "y": 130,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "q",
+   "label": "sq.o: starts with sq",
+   "size": 14,
+   "x": 60,
+   "y": 200,
+   "w": 330,
+   "h": 50,
+   "narrow": {
+    "x": 14,
+    "y": 192,
+    "w": 200
+   }
+  },
+  {
+   "type": "box",
+   "id": "call",
+   "label": "CALL ___",
+   "size": 14,
+   "mono": true,
+   "hidden": true,
+   "x": 430,
+   "y": 135,
+   "w": 170,
+   "h": 50,
+   "narrow": {
+    "x": 222,
+    "y": 130,
+    "w": 106
+   }
+  },
+  {
+   "type": "icon",
+   "id": "mem",
+   "icon": "memory",
+   "label": "Memory",
+   "hidden": true,
+   "cx": 515,
+   "cy": 245,
+   "r": 26,
+   "narrow": {
+    "cx": 275,
+    "cy": 260
+   }
+  },
+  {
+   "type": "text",
+   "id": "base",
+   "text": "",
+   "size": 14,
+   "x": 225,
+   "y": 285,
+   "anchor": "middle",
+   "narrow": {
+    "x": 114
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 340,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The compiler translates main.c alone. It reaches the call of sq, and it has never seen sq. What address should it write?",
+   "patches": [
+    {
+     "id": "cc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "An address nobody knows yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It leaves a hole and a note: here goes the address of sq. Then it is done with this file.",
+   "patches": [
+    {
+     "id": "call",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Leave a hole"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The linker puts both files behind each other. main.o fills places 0 to 3, so sq starts at place 4.",
+   "patches": [
+    {
+     "id": "cc",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ld",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "base",
+     "set": {
+      "text": "main: 0 to 3, sq: 4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Now the distance is known"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The linker fills the hole. The call and its target have found each other.",
+   "patches": [
+    {
+     "id": "call",
+     "set": {
+      "label": "CALL 4",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Hole filled: 4"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The operating system loads the program, and address 500 is free. Everything moves by 500.",
+   "patches": [
+    {
+     "id": "ld",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "base",
+     "set": {
+      "text": "main: 500 to 503, sq: 504"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The start is known: 500"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the call must move as well: 500 + 4 = 504. Now the processor can follow it.",
+   "patches": [
+    {
+     "id": "call",
+     "set": {
+      "label": "CALL 504",
+      "tone": "success",
+      "fill": "success",
+      "hidden": false
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "500 + 4 = 504"
+     }
+    }
+   ]
+  }
+ ]
+}

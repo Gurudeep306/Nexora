@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "title": "One extra disk that protects three",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Three disks hold your data. We look at one single bit on each. On the fourth disk we write a helper bit.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "d0",
+   "icon": "disk",
+   "label": "Disk 1",
+   "cx": 100,
+   "cy": 60,
+   "r": 24,
+   "narrow": {
+    "cx": 45,
+    "cy": 50,
+    "r": 22
+   }
+  },
+  {
+   "type": "box",
+   "id": "b0",
+   "label": "1",
+   "size": 20,
+   "mono": true,
+   "x": 65,
+   "y": 130,
+   "w": 70,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 120,
+    "w": 60,
+    "h": 48
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d1",
+   "icon": "disk",
+   "label": "Disk 2",
+   "cx": 247,
+   "cy": 60,
+   "r": 24,
+   "narrow": {
+    "cx": 128,
+    "cy": 50,
+    "r": 22
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "0",
+   "size": 20,
+   "mono": true,
+   "x": 212,
+   "y": 130,
+   "w": 70,
+   "h": 50,
+   "narrow": {
+    "x": 98,
+    "y": 120,
+    "w": 60,
+    "h": 48
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d2",
+   "icon": "disk",
+   "label": "Disk 3",
+   "cx": 394,
+   "cy": 60,
+   "r": 24,
+   "narrow": {
+    "cx": 211,
+    "cy": 50,
+    "r": 22
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "1",
+   "size": 20,
+   "mono": true,
+   "x": 359,
+   "y": 130,
+   "w": 70,
+   "h": 50,
+   "narrow": {
+    "x": 181,
+    "y": 120,
+    "w": 60,
+    "h": 48
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d3",
+   "icon": "disk",
+   "label": "Extra disk",
+   "cx": 541,
+   "cy": 60,
+   "r": 24,
+   "narrow": {
+    "cx": 294,
+    "cy": 50,
+    "r": 22
+   }
+  },
+  {
+   "type": "box",
+   "id": "b3",
+   "label": "?",
+   "size": 20,
+   "mono": true,
+   "x": 506,
+   "y": 130,
+   "w": 70,
+   "h": 50,
+   "narrow": {
+    "x": 264,
+    "y": 120,
+    "w": 60,
+    "h": 48
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 220,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 280,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The rule for the helper bit: the number of 1s in the whole row must be even.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1, 0, 1: that is two 1s"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Count the 1s"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "There are two 1s already. Two is even, so the helper bit is 0. This is called parity.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 + 0 + 1 + 0: even"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The parity bit is 0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One night disk 3 breaks. Its bit is gone, and there is no copy of it anywhere.",
+   "patches": [
+    {
+     "id": "d3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "?"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1, 0, ?, 0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A disk is dead"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Look at the others: 1, 0 and 0. That is one 1, and one is odd. But the number must be even. So the lost bit was a 1.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1, 0, ?, 0 needs one more 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The lost bit must be 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Put in a new disk and write the 1 onto it. The same is done for all bits of the disk. Nothing is lost.",
+   "patches": [
+    {
+     "id": "d2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "All data is back"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The rebuild"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It works for any one of the four disks. But if two fail at the same time, there are two question marks and only one rule.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "?"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "?"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One rule, two unknowns"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One failure, not two"
+     }
+    }
+   ]
+  }
+ ]
+}

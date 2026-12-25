@@ -14,12 +14,53 @@ sources:
   - "Nexora's own text, examples and figures. Every lookahead, state count and conflict is worked out by _checks/cd/ch06_examples.py, ch06_tricks.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch06_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.7."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-FOLLOW mixes up all the places where a variable is used. CLR(1) keeps them apart: every item carries its own next
-token. That costs many states, and LALR(1) wins them back. By the end you can compute lookaheads, count the states of
-all three parsers, and say what merging can break.
+“What comes after lunch?” In your family it is a nap, in your office a meeting. Someone who asks the whole town gets the answer “a nap or a meeting”. That is true, and useless when you want to know what comes **now**.
+
+FOLLOW is this answer for the whole town. It collects everything that can come after a variable anywhere. This lesson remembers where we are.
+
+:::why{#why-clr}
+- **The problem:** some good grammars still have conflicts in SLR(1), because FOLLOW allows a token that could never come at this place.
+- **The obvious way:** make FOLLOW smaller by changing the grammar.
+- **Where it hurts:** the set is right for the grammar as a whole. It is only too coarse for one state.
+- **The idea:** let every item carry its **own** next token, found at the moment the item is born. That is exact, but gives many states. So afterwards, put states back together that differ only in these tokens.
+:::
+
+:::viz{#story-lunch-viz spec="cd-story-lunch" mode="animate"}
+:::
+
+:::terms{#terms-clr}
+- **LR(1) item:** `A → α • β, a`. A rule with a dot, and the token a that must come after the whole rule.
+- **CLR(1):** canonical LR. It keeps all states with their exact lookaheads.
+- **Core:** the items of a state without their lookaheads.
+- **Twins:** two states with the same core and different lookaheads.
+- **LALR(1):** look-ahead LR. It merges the twins of CLR(1).
+:::
+
+## Why one variable needs two answers
+
+The rules are `S → ( S )` and `S → a`. Ask what may come after an S.
+
+1. The S you start with is the whole input. After it comes `$`.
+2. The S inside `( S )` is followed by `)`.
+3. So FOLLOW(S) = `{ $, ) }`. Both are true, but never at the same time.
+
+Now give the parser the wrong input `a )`. It reads `a`, and the next token is `)`.
+
+- **SLR(1)** says: `)` is in FOLLOW(S), so reduce `a` to S. Only after that does it notice that no bracket was ever opened.
+- **CLR(1)** remembers: this `a` was read outside every bracket, so only `$` may follow. It reports the error at once.
+
+The price is easy to see. The parser needs one state for “an a outside” and another for “an a inside”. Every state that can be met in both places comes twice. Here 6 states grow to 10.
+
+**LALR(1)** looks at the twins and asks: is the difference worth a state of its own? It puts them together, and is back at 6.
+
+:::world{#world-clr}
+- **Donald Knuth:** published LR parsing in 1965, with exact lookaheads. The tables were far too large for the machines of the day.
+- **Yacc and Bison:** use LALR(1) unless you ask for something else. It has small tables and fits nearly every programming language.
+- **Bison today:** can also build canonical LR and a method between the two, since memory is no longer the problem.
+:::
 
 ## One item, one place
 
@@ -40,6 +81,8 @@ sets is canonical LR, written **CLR(1)** or LR(1).
 :::
 
 ## Compute the lookaheads
+
+**Picture it:** your friend promises: “I read this chapter, and then you get the book.” Your turn comes after the chapter, so you look at what stands behind it. An item gives its variable such a promise: after you, this comes.
 
 **Spot it:** “the closure of `S' → • S, $`”, “which LR(1) items are in the state?”
 
@@ -139,6 +182,8 @@ $1 + 2 + 2 + 2 = 7$ items. Gathered by lookahead, only 4 lines are written.
 :::
 
 ## How many states has each parser?
+
+**Picture it:** a school keeps one class for everyone, or one class per language, or merges the small ones again. The pupils are the same. The number of rooms tells you how much was kept apart.
 
 **Spot it:** $n_1$, $n_2$, $n_3$ for SLR(1), LALR(1) and CLR(1).
 
@@ -244,6 +289,8 @@ Option D cannot be read in the reprint we have. It does not matter: the count it
 
 ## Merge two sets of LR(1) items
 
+**Picture it:** two address books with the same names and different phone numbers can become one book with two numbers for each name. Two books with different names cannot. The names are the core, the numbers the lookaheads.
+
 **Spot it:** two printed sets of items, and “can they be merged?” or “what happens in the LALR parser?”
 
 First compare the items without lookaheads. If they are the same, the sets **are** merged, whatever the lookaheads. Then
@@ -337,6 +384,8 @@ So the two states are not twins, and nothing is merged.
 :::
 
 ## Which conflicts can merging make?
+
+**Picture it:** in room 1, Asha answers the phone and Ben the door. In room 2 it is the other way round. Each room works well. Put both rooms together, and for every bell two people jump up. Nobody was wrong before the merge.
 
 **Spot it:** “LALR(1) can have shift-reduce conflicts if and only if…”, or a claim about reduce-reduce conflicts.
 

@@ -1,0 +1,397 @@
+{
+ "version": 1,
+ "title": "One lane, four ideas",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A bridge with a single lane. Cars come from both sides. If two meet in the middle, nobody gets across.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "br",
+   "label": "",
+   "size": 13,
+   "x": 170,
+   "y": 76,
+   "w": 300,
+   "h": 78,
+   "narrow": {
+    "x": 55,
+    "y": 88,
+    "w": 230,
+    "h": 74
+   }
+  },
+  {
+   "type": "text",
+   "id": "bl",
+   "text": "The bridge",
+   "size": 14,
+   "x": 320,
+   "y": 62,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 72
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "car",
+   "label": "A",
+   "cx": 110,
+   "cy": 110,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "car",
+   "label": "A",
+   "cx": 25,
+   "cy": 118,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "b-w",
+   "icon": "car",
+   "label": "B",
+   "cx": 530,
+   "cy": 110,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "b-n",
+   "icon": "car",
+   "label": "B",
+   "cx": 315,
+   "cy": 118,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "h",
+   "icon": "flag",
+   "label": "",
+   "hidden": true,
+   "cx": 320,
+   "cy": 205,
+   "r": 24,
+   "narrow": {
+    "cx": 170,
+    "cy": 225
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Without any plan. A drives on from the left, B from the right. Each has half of the bridge and wants the other half.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 270,
+      "cy": 110
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 135,
+      "cy": 118
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 370,
+      "cy": 110
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 205,
+      "cy": 118
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Deadlock"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Idea 1: a barrier. A rule says that only one direction may drive at a time. Then two cars can never meet. Sometimes a car waits although the bridge is empty.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 270,
+      "cy": 110
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 135,
+      "cy": 118
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 530,
+      "cy": 110
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 315,
+      "cy": 118
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "icon": "doorclosed",
+      "label": "Barrier: a rule for all",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Prevention"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Idea 2: a guard. Every driver says where they want to go. The guard thinks ahead and holds back only those who would cause trouble.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "icon": "user",
+      "label": "Guard: checks each request",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Avoidance"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Idea 3: a tow truck. Anybody may drive on. If two cars do meet, somebody notices.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 270,
+      "cy": 110
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 135,
+      "cy": 118
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 370,
+      "cy": 110
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 205,
+      "cy": 118
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "icon": "truck",
+      "label": "Tow truck: comes when needed",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Detection ..."
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The truck pulls B back. A drives across, then B may try again. B has lost time, but the road is free.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 530,
+      "cy": 110
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "cx": 315,
+      "cy": 118
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "... and recovery"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Idea 4: do nothing. If a jam happens only once in many years, a barrier, a guard or a truck may cost more than the jam.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 110,
+      "cy": 110
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 25,
+      "cy": 118
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "icon": "clock",
+      "label": "Hope that it is rare",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The ostrich"
+     }
+    }
+   ]
+  }
+ ]
+}

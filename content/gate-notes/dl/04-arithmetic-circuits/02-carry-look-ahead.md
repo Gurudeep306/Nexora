@@ -18,25 +18,49 @@ sources:
 updated: "2026-10-19"
 ---
 
-The ripple-carry adder of [Lesson 1](lesson:adders-ripple-carry) is small and simple, and slow: its
-carry walks through the stages one at a time, so a 64-bit addition waits for 129 gate delays. A
-**carry look-ahead adder** (CLA) refuses to wait. It notices that every carry is a Boolean function of
-the input bits alone, so it can be computed **directly**, in a fixed number of gate levels, without
-waiting for the carry below. The trick is to describe each bit position by two signals, **generate**
-and **propagate**, and then expand the carry recurrence. This lesson builds the 4-bit CLA, counts its
-gates, delay and fan-in exactly as GATE asks, discovers why "constant time" is a lie once gates have a
-fan-in limit, and fixes it with a **tree** of look-ahead units whose delay grows only like $\log n$.
-It ends with the hybrid designs real chips use (carry-select, carry-skip, rippled CLA blocks) and the
-opposite extreme, the bit-serial adder.
+The four clerks are back. This time nobody passes a chit. Each clerk looks at the own two digits and
+calls out one word: **make** (I will send a carry), **pass** (I will send one if I get one) or **stop**
+(I never will).
+
+Everybody hears every call. Now the clerk on the far left knows at once whether a carry
+is coming.
+
+:::why{#why-cla title="Why carry look-ahead exists" depth="quick"}
+- **The problem:** The ripple adder of [Lesson 1](lesson:adders-ripple-carry) is small and simple, but a 64-bit addition waits for 129 gate delays.
+- **The obvious way:** Use faster gates.
+- **Where it hurts:** Gates twice as fast still leave a wait that grows with every extra bit. The trouble is the **queue**, not the clerks.
+- **The idea:** A carry depends only on the input bits, and all of them are there from the start. So let each column announce what it will do, and work out every carry directly from the announcements.
+:::
+
+:::viz{#world-announce spec="world-everyone-announces-first" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-cla depth="quick"}
+- **Generate ($g$):** both bits are 1, so the column makes a carry whatever happens on its right.
+- **Propagate ($p$):** exactly one bit is 1, so the column passes on any carry it receives.
+- **Look-ahead unit:** the block that turns all the $g$ and $p$ signals into carries at once.
+- **Fan-in:** how many inputs one gate has. It is how many voices one clerk can listen to.
+- **Block:** a few columns treated as one, with a $G$ and a $P$ of its own.
+:::
+
+By the end of this lesson you can:
+
+- write any carry as a formula in $g$ and $p$, and count the unit's gates, delay and fan-in;
+- explain why "constant time" stops being true for wide numbers, and how a **tree** of units brings the delay to about $\log n$;
+- compare the designs in between: carry-select, carry-skip, rippled blocks and the bit-serial adder.
 
 ## Where this fits
 
 Everything rests on the full adder's two carry sources from
-[Lesson 1](lesson:adders-ripple-carry#fa-equations): a column generates a carry ($AB$) or passes one
-along ($C_{in}(A \oplus B)$). The carry-select adder below needs a 2:1 multiplexer, a switch that passes
-one of two inputs; it is built and analysed in [Chapter 5, Lesson 2](lesson:multiplexers), and here
-we only need its behaviour and its delay (two gate levels). [Lesson 3](lesson:adder-subtractor-overflow) puts the faster adder behind an
-XOR row to subtract, and [Lesson 4](lesson:multipliers-booth) uses fast adders in the last row of a multiplier.
+[Lesson 1](lesson:adders-ripple-carry#fa-equations): a column generates a carry ($AB$) or passes
+one along ($C_{in}(A \oplus B)$).
+
+The carry-select adder below needs a 2:1 multiplexer, a switch that passes one of two inputs; it
+is built and analysed in [Chapter 5, Lesson 2](lesson:multiplexers), and here we only need its
+behaviour and its delay (two gate levels).
+
+[Lesson 3](lesson:adder-subtractor-overflow) puts the faster adder behind an XOR row to subtract,
+and [Lesson 4](lesson:multipliers-booth) uses fast adders in the last row of a multiplier.
 
 :::table{#radar title="GATE radar: carry look-ahead" depth="quick"}
 | What | Detail |
@@ -53,13 +77,17 @@ XOR row to subtract, and [Lesson 4](lesson:multipliers-booth) uses fast adders i
 ## Generate and propagate
 
 :::intuition{#cla-intuition title="A relay race vs a starting gun" depth="standard"}
-In a ripple adder the carry is a relay baton: runner $i$ cannot start until runner $i - 1$ hands it
-over. A look-ahead adder is a race started by a gun that everyone hears at once. Each column can tell,
-from its own two bits, whether it will **make** a carry no matter what ($a_i = b_i = 1$), **kill** any
-carry ($a_i = b_i = 0$), or **pass on** whatever carry it receives ($a_i \ne b_i$). Once every column has
-announced its type, the carry into column 4 is just a question about the pattern of announcements: "did
-some column below make a carry, and did every column between it and column 4 pass it on?" That question
-is a two-level AND-OR formula, and all of them can be answered at the same time.
+In a ripple adder the carry is a relay baton: runner $i$ cannot start until runner $i - 1$ hands
+it over. A look-ahead adder is a race started by a gun that everyone hears at once.
+
+Each column can tell, from its own two bits, whether it will **make** a carry no matter what
+($a_i = b_i = 1$), **kill** any carry ($a_i = b_i = 0$), or **pass on** whatever carry it
+receives ($a_i \ne b_i$).
+
+Once every column has announced its type, the carry into column 4 is just a question about the
+pattern of announcements: "did some column below make a carry, and did every column between it
+and column 4 pass it on?" That question is a two-level AND-OR formula, and all of them can be
+answered at the same time.
 :::
 
 :::definition{#generate-propagate term="Generate and propagate" depth="standard"}
@@ -122,13 +150,22 @@ $g_i = a_ib_i$ (make), $p_i = a_i \oplus b_i$ (pass), $c_{i+1} = g_i + p_ic_i$, 
 alone, $p_i$ may be $a_i + b_i$.
 :::
 
+:::world{#world-cla depth="quick"}
+- **Processors:** the adder is used in almost every instruction, so its delay helps to decide the clock speed. Real ones use trees that grew out of this idea.
+- **The 74182 chip:** four 4-bit arithmetic chips and one look-ahead chip gave the minicomputers of the 1970s a fast 16-bit adder. You will meet the pair below.
+- **FPGAs:** they take the other road. They keep the ripple, but give it special very fast carry wires from one cell to the next.
+- **When not to use it:** a slow device that must be tiny or run on little power is better with a ripple or a bit-serial adder. Speed there buys nothing.
+:::
+
 ## Unrolling the recurrence
 
 :::intuition{#unroll-intuition title="Say the sentence out loud" depth="standard"}
-"There is a carry into column 3 if column 2 makes one, or column 1 makes one and column 2 passes it, or
-column 0 makes one and columns 1 and 2 pass it, or the carry in is 1 and columns 0, 1, 2 all pass it."
-Each "or" is a product term, each "and pass it" adds one more $p$ to the product. Writing the sentence in
-symbols is the whole carry look-ahead formula.
+"There is a carry into column 3 if column 2 makes one, or column 1 makes one and column 2 passes
+it, or column 0 makes one and columns 1 and 2 pass it, or the carry in is 1 and columns 0, 1, 2
+all pass it."
+
+Each "or" is a product term, each "and pass it" adds one more $p$ to the product. Writing the
+sentence in symbols is the whole carry look-ahead formula.
 :::
 
 :::derivation{#cla-expansion of="the look-ahead carries" depth="standard"}
@@ -164,9 +201,11 @@ $k + 1$ product terms, the longest with $k + 1$ literals.
 ## The 4-bit carry look-ahead adder
 
 :::intuition{#cla4-intuition title="Three layers: announce, look ahead, add" depth="standard"}
-A 4-bit CLA has three layers. First every column announces $p_i$ and $g_i$ (one gate level). Then a
-**carry look-ahead unit** turns the announcements into all four carries at once (an AND level and an OR
-level). Finally every column adds its own carry with one XOR. The depth no longer depends on which carry
+A 4-bit CLA has three layers. First every column announces $p_i$ and $g_i$ (one gate level). Then
+a **carry look-ahead unit** turns the announcements into all four carries at once (an AND level
+and an OR level).
+
+Finally every column adds its own carry with one XOR. The depth no longer depends on which carry
 you are computing: $c_4$ is ready at the same time as $c_1$.
 :::
 
@@ -187,18 +226,24 @@ Count levels on the longest path $a_i, b_i \to p_i \to$ (AND, OR) $\to c_k \to$ 
 | every gate (incl. XOR) 1 unit | 1 | 2 | 1 | **4** |
 | XOR built as two-level AND-OR, every gate 1 unit (GATE 2004) | 2 | 2 | 2 | **6** |
 
-The total does **not** depend on $n$ for a single-level CLA: 4 (or 6) for 4 bits, 8 bits or 32 bits,
-provided gates of any fan-in exist. The carry $c_4$ alone is ready after $1 + 2 = 3$ units (or $2 + 2 = 4$). The
-6-unit row assumes the complements of internal signals ($\bar p_i$, $\bar c_i$) are available as early as the
-signals themselves, i.e. each two-level stage also produces its complement (dual-rail logic); otherwise every XOR
-stage needs one more inverter level.
+The total does **not** depend on $n$ for a single-level CLA: 4 (or 6) for 4 bits, 8 bits or 32
+bits, provided gates of any fan-in exist. The carry $c_4$ alone is ready after $1 + 2 = 3$ units
+(or $2 + 2 = 4$).
+
+The 6-unit row assumes the complements of internal signals ($\bar p_i$, $\bar c_i$) are available
+as early as the signals themselves, i.e. each two-level stage also produces its complement
+(dual-rail logic); otherwise every XOR stage needs one more inverter level.
 :::
 
 :::trick{#trick-three-stages title="A CLA is three stages" depth="standard"}
-Single-level CLA delay = P/G stage + carry stage + sum stage, each 1 level (XOR gate available) or 2 levels (XOR
-built from AND/OR): 1 + 2 + 1 = 4, or 2 + 2 + 2 = 6. **Why it works:** every carry is the same two-level formula,
-so the stages do not depend on the width. **When it fails:** with bounded fan-in (wide gates become trees) and in
-multi-level CLAs, where each extra level adds 4.
+Single-level CLA delay = P/G stage + carry stage + sum stage, each 1 level (XOR gate available)
+or 2 levels (XOR built from AND/OR): 1 + 2 + 1 = 4, or 2 + 2 + 2 = 6.
+
+**Why it works:** every carry is the same two-level formula, so the stages do not depend on the
+width.
+
+**When it fails:** with bounded fan-in (wide gates become trees) and in multi-level CLAs, where
+each extra level adds 4.
 :::
 
 :::definition{#cla-gate-count term="Gates of a two-level look-ahead unit" depth="standard"}
@@ -213,17 +258,23 @@ different question; the look-ahead generator itself contains only ANDs and ORs.)
 :::
 
 :::trick{#trick-triangle title="Look-ahead ANDs are a triangular number" depth="standard"}
-$c_k$ has $k$ product terms besides the bare $g_{k-1}$, so the unit has $1 + 2 + \dots + n = n(n+1)/2$ ANDs and $n$ ORs.
-**Why it works:** each carry has one term per possible source below it. **When it fails:** if the $g_i$ must be built
-inside the unit (add $n$ ANDs), or if $c_n$ is not an output (stop at $n - 1$: $n(n-1)/2$), or if the question counts
-the sum XORs as part of the generator.
+$c_k$ has $k$ product terms besides the bare $g_{k-1}$, so the unit has
+$1 + 2 + \dots + n = n(n+1)/2$ ANDs and $n$ ORs.
+
+**Why it works:** each carry has one term per possible source below it.
+
+**When it fails:** if the $g_i$ must be built inside the unit (add $n$ ANDs), or if $c_n$ is not
+an output (stop at $n - 1$: $n(n-1)/2$), or if the question counts the sum XORs as part of the
+generator.
 :::
 
 :::definition{#fan-in term="Fan-in grows with the width" depth="standard"}
-The term $p_{n-1} \cdots p_1p_0c_0$ is an AND of $n + 1$ inputs, and $c_n$ is an OR of $n + 1$ terms. A
-single-level 32-bit CLA would need 33-input gates. Real gates have a small fan-in (2 to 4 in CMOS);
-building a 33-input AND from 4-input ones takes $\lceil \log_4 33 \rceil = 3$ levels. So the "constant
-delay" of a single-level CLA is constant only on paper; the cure is the multi-level CLA below.
+The term $p_{n-1} \cdots p_1p_0c_0$ is an AND of $n + 1$ inputs, and $c_n$ is an OR of $n + 1$
+terms. A single-level 32-bit CLA would need 33-input gates.
+
+Real gates have a small fan-in (2 to 4 in CMOS); building a 33-input AND from 4-input ones takes
+$\lceil \log_4 33 \rceil = 3$ levels. So the "constant delay" of a single-level CLA is constant
+only on paper; the cure is the multi-level CLA below.
 :::
 
 :::viz{#timing-viz spec="rca-vs-cla-timing" mode="animate" depth="standard"}
@@ -405,11 +456,13 @@ is really deeper; this is why wide adders use the two-level (multi-level) scheme
 ## Group generate and propagate
 
 :::intuition{#group-intuition title="A block of columns is just a fat column" depth="standard"}
-Four columns together also either make a carry, kill one, or pass one through. A 4-bit block **makes** a
-carry if one of its columns makes it and every column above it inside the block passes it; it **passes** a
-carry from below only if all four of its columns pass. So a block has its own generate $G$ and propagate
-$P$, and from the outside it behaves exactly like one bit position with those signals. That is all we need
-to stack look-ahead units into a tree.
+Four columns together also either make a carry, kill one, or pass one through. A 4-bit block
+**makes** a carry if one of its columns makes it and every column above it inside the block
+passes it; it **passes** a carry from below only if all four of its columns pass.
+
+So a block has its own generate $G$ and propagate $P$, and from the outside it behaves exactly
+like one bit position with those signals. That is all we need to stack look-ahead units into a
+tree.
 :::
 
 :::definition{#group-gp term="Group generate and propagate" depth="standard"}
@@ -443,12 +496,13 @@ are bits for the next level.
 ## Multi-level carry look-ahead
 
 :::intuition{#tree-intuition title="Up the tree, then down" depth="standard"}
-For 16 bits, group the bits into four 4-bit blocks. Each block computes its $G$ and $P$ (going **up**). A
-second-level look-ahead unit, identical to the 4-bit one, treats the four blocks as four "bits" and computes
-the block carries $c_4$, $c_8$, $c_{12}$, $c_{16}$. Each block then uses its carry in to compute its own three
-inner carries (going **down**). For 64 bits add one more level. Every level costs two gate delays up and two
-down, and the number of levels is $\log_4 n$: the delay grows like $\log n$ while every gate keeps fan-in at
-most 5.
+For 16 bits, group the bits into four 4-bit blocks. Each block computes its $G$ and $P$ (going
+**up**). A second-level look-ahead unit, identical to the 4-bit one, treats the four blocks as
+four "bits" and computes the block carries $c_4$, $c_8$, $c_{12}$, $c_{16}$.
+
+Each block then uses its carry in to compute its own three inner carries (going **down**). For 64
+bits add one more level. Every level costs two gate delays up and two down, and the number of
+levels is $\log_4 n$: the delay grows like $\log n$ while every gate keeps fan-in at most 5.
 :::
 
 :::definition{#multi-level-cla term="Multi-level (hierarchical) carry look-ahead" depth="standard"}
@@ -468,10 +522,12 @@ at 5; inner carries by 7; last sums at 8.
 :::
 
 :::theorem{#cla-log-delay name="Carry look-ahead delay is Θ(log n) with bounded fan-in" depth="standard"}
-With fan-in-$k$ blocks and unit gate delays, the multi-level CLA of $n = k^d$ bits has delay at most
-$4d = 4\log_k n$ (our fan-in-4 netlists reach it exactly: 4, 8 and 12 units for $n$ = 4, 16, 64), using gates of fan-in at most $k + 1$. And **no** adder
-built from gates of fan-in at most $f$ can be faster than $\log_f(2n + 1)$ levels. So the best adder delay
-with bounded fan-in is $\Theta(\log n)$.
+With fan-in-$k$ blocks and unit gate delays, the multi-level CLA of $n = k^d$ bits has delay at
+most $4d = 4\log_k n$ (our fan-in-4 netlists reach it exactly: 4, 8 and 12 units for $n$ = 4, 16,
+64), using gates of fan-in at most $k + 1$.
+
+And **no** adder built from gates of fan-in at most $f$ can be faster than $\log_f(2n + 1)$
+levels. So the best adder delay with bounded fan-in is $\Theta(\log n)$.
 :::
 
 :::proof{#proof-cla-log-delay of="the logarithmic delay" depth="standard"}
@@ -482,7 +538,7 @@ circuit can look at $2n + 1$ inputs in fewer than $\log$ levels if each gate loo
 sub-blocks' $G, P$, so each of the $d - 1$ upward levels adds 2 (its $P$, one AND, is ready earlier). The top
 look-ahead unit adds 2. Each of the $d - 1$ downward levels adds 2 (AND with the block's carry in, then OR).
 The sum adds 1. Total $1 + 2(d - 1) + 2 + 2(d - 1) + 1 = 4d$. The largest gates are the $(k+1)$-input ANDs and
-ORs of the look-ahead units. The check script confirms the bound on the netlists: $k = 4$ gives exactly 4, 8, 12 for $n = 4, 16, 64$, and
+ORs of the look-ahead units. A program confirms the bound on the netlists: $k = 4$ gives exactly 4, 8, 12 for $n = 4, 16, 64$, and
 $k = 2$ gives 4, 7, 11, 15 for $n = 2, 4, 8, 16$ (one unit under $4d$ from $n = 4$ on, because the first
 block's carry is ready a level early).
 
@@ -493,28 +549,41 @@ $D \ge \log_f(2n + 1) = \Omega(\log n)$. ∎
 :::
 
 :::definition{#ic-74182 term="The 74181 and 74182 chips" depth="standard"}
-The classic TTL family packaged this design. The **74181** is a 4-bit ALU slice that outputs its group
-$G$ and $P$ (as well as a ripple carry out). The **74182** is a carry look-ahead generator: it takes the $G, P$
-of four 4-bit slices and $c_0$ and produces the three block carries and its own group $G, P$. So 74182s can
-themselves be grouped by another 74182. An $N$-bit adder of 74181s with a **tree** of 74182s has
-$\log_4(N/4)$ levels of 74182s: its addition time is proportional to $\log N$ (GATE 1997). Chaining 74182s in
-a line (or rippling the 74181s' carries) would be linear instead; "the best architecture" is the tree.
+The classic TTL family packaged this design. The **74181** is a 4-bit ALU slice that outputs its
+group $G$ and $P$ (as well as a ripple carry out).
+
+The **74182** is a carry look-ahead generator: it takes the $G, P$ of four 4-bit slices and $c_0$
+and produces the three block carries and its own group $G, P$. So 74182s can themselves be
+grouped by another 74182.
+
+An $N$-bit adder of 74181s with a **tree** of 74182s has $\log_4(N/4)$ levels of 74182s: its
+addition time is proportional to $\log N$ (GATE 1997). Chaining 74182s in a line (or rippling the
+74181s' carries) would be linear instead; "the best architecture" is the tree.
 :::
 
 :::trap{#trap-constant-time title="'A CLA adds in constant time'" depth="standard"}
-The two-level formula has the same depth for every carry, so it is tempting to answer $\Theta(1)$. That is
-true only if gates of **any** fan-in cost one unit. GATE 2016 says "fan-in at most two": then the wide ANDs
-and ORs must be trees of 2-input gates ($\log n$ deep), or equivalently the adder is a multi-level CLA with
-$k = 2$, whose 3-input gates each become two 2-input gates (at most doubling the depth). Either way the delay is $\Theta(\log n)$, and the lower bound in the theorem shows nothing better is
-possible. $\Theta(n)$ is the ripple adder; $\Theta(\sqrt n)$ is a carry-select or carry-skip adder with
-$\sqrt n$-bit blocks.
+The two-level formula has the same depth for every carry, so it is tempting to answer
+$\Theta(1)$. That is true only if gates of **any** fan-in cost one unit.
+
+GATE 2016 says "fan-in at most two": then the wide ANDs and ORs must be trees of 2-input gates
+($\log n$ deep), or equivalently the adder is a multi-level CLA with $k = 2$, whose 3-input gates
+each become two 2-input gates (at most doubling the depth).
+
+Either way the delay is $\Theta(\log n)$, and the lower bound in the theorem shows nothing better
+is possible. $\Theta(n)$ is the ripple adder; $\Theta(\sqrt n)$ is a carry-select or carry-skip
+adder with $\sqrt n$-bit blocks.
 :::
 
 :::trick{#trick-four-per-level title="Four gate delays per factor of four" depth="standard"}
-With 4-bit blocks, a CLA of $n = 4^d$ bits takes $4d$ unit gate delays: 4, 8, 12 for 4, 16, 64 bits. **Why it works:**
-each level costs 2 going up and 2 coming down, plus 1 for p/g and 1 for the sums. **When it fails:** for widths
-that are not powers of 4 (32 bits: 11 in our construction), with XORs built as two levels (add 2), or with a
-different block size (2-way blocks: 4, 7, 11, 15 for 2, 4, 8, 16 bits).
+With 4-bit blocks, a CLA of $n = 4^d$ bits takes $4d$ unit gate delays: 4, 8, 12 for 4, 16, 64
+bits.
+
+**Why it works:** each level costs 2 going up and 2 coming down, plus 1 for p/g and 1 for the
+sums.
+
+**When it fails:** for widths that are not powers of 4 (32 bits: 11 in our construction), with
+XORs built as two levels (add 2), or with a different block size (2-way blocks: 4, 7, 11, 15 for
+2, 4, 8, 16 bits).
 :::
 
 :::note{#recap-tree title="Recap" depth="quick"}
@@ -599,18 +668,24 @@ asymptotic answer is unchanged, $\Theta(\log n)$.
 ## Hybrid adders: carry-select, carry-skip and rippled CLA blocks
 
 :::intuition{#hybrid-intuition title="Do the work twice so nobody waits" depth="standard"}
-The upper half of an adder only needs one bit of information from the lower half: its carry. That carry is
-either 0 or 1. So compute the upper half **both ways** in advance, and when the real carry arrives, simply
-pick the right answer with a switch. It is like cooking two dinners because you do not yet know whether the
-guest is vegetarian: wasteful, but the guest never waits.
+The upper half of an adder only needs one bit of information from the lower half: its carry. That
+carry is either 0 or 1.
+
+So compute the upper half **both ways** in advance, and when the real carry arrives, simply pick
+the right answer with a switch. It is like cooking two dinners because you do not yet know
+whether the guest is vegetarian: wasteful, but the guest never waits.
 :::
 
 :::definition{#carry-select term="Carry-select adder" depth="standard"}
-Split $n$ bits into blocks. The lowest block is an ordinary adder. Every higher block has **two** adders,
-one with carry in 0 and one with carry in 1, and a row of 2:1 multiplexers (one per sum bit plus one for
-the block's carry out) that picks the correct result using the carry out of the block below
-([Chapter 5, Lesson 2](lesson:multiplexers) builds the 2:1 MUX; here it is a 2-level AND-OR switch
-$Y = \bar s\,d_0 + s\,d_1$, assuming the complement of the select is available at the same time).
+Split $n$ bits into blocks. The lowest block is an ordinary adder.
+
+Every higher block has **two** adders, one with carry in 0 and one with carry in 1. A row of 2:1
+multiplexers, one per sum bit plus one for the block's carry out, then picks the correct result. It
+is steered by the carry out of the block below.
+
+([Chapter 5, Lesson 2](lesson:multiplexers) builds
+the 2:1 MUX; here it is a 2-level AND-OR switch $Y = \bar s\,d_0 + s\,d_1$, assuming the
+complement of the select is available at the same time).
 
 Delay with $k$-bit ripple blocks (unit gates, MUX = 2): the lowest block $2k + 1$, then 2 per higher
 block for the MUX chain: $2k + 1 + 2(n/k - 1)$. 8 bits in two 4-bit blocks: $9 + 2 = 11$ (ripple: 17). With
@@ -634,25 +709,33 @@ Minimise over $k$: $f(k) = 2k + 2n/k - 1$ is smallest at $k = \sqrt n$, giving $
 :::
 
 :::aside{#carry-skip title="Further depth: the carry-skip adder" depth="deep"}
-A **carry-skip** adder keeps ripple blocks but adds a bypass: if a block's $P = p_{k-1} \cdots p_0 = 1$, its
-carry out equals its carry in, so a 2:1 MUX (or an AND-OR) lets the incoming carry **skip** the block instead
-of rippling through it. The worst case is then a carry made in the lowest block, skipping the middle blocks,
-and rippling through the top one, about $2k + 2(n/k) + 2k$ levels: again $\Theta(\sqrt n)$ for $k \approx
-\sqrt n$, with far less hardware than carry-select (no duplicated adders).
+A **carry-skip** adder keeps ripple blocks but adds a bypass: if a block's
+$P = p_{k-1} \cdots p_0 = 1$, its carry out equals its carry in, so a 2:1 MUX (or an AND-OR) lets
+the incoming carry **skip** the block instead of rippling through it.
+
+The worst case is then a carry made in the lowest block, skipping the middle blocks, and rippling
+through the top one, about $2k + 2(n/k) + 2k$ levels: again $\Theta(\sqrt n)$ for
+$k \approx \sqrt n$, with far less hardware than carry-select (no duplicated adders).
 :::
 
 :::definition{#ripple-block-cla term="4-bit CLA blocks with rippled carries" depth="standard"}
-A cheap compromise: build 4-bit CLA blocks and chain their carry outs like a ripple adder (a 74181-style
-chain without the 74182). Each block's carry out is two levels after its carry in ($c_{4j+4} = G + Pc_{4j}$
-written out in $p, g$). Unit delays: $p, g$ at 1, $c_4$ at 3, then $+2$ per block: $c_{16}$ at 9, last sum
-at 10 for 16 bits. In general about $n/2 + 2$: linear, but with a quarter of the ripple adder's slope.
+A cheap compromise: build 4-bit CLA blocks and chain their carry outs like a ripple adder (a
+74181-style chain without the 74182). Each block's carry out is two levels after its carry in
+($c_{4j+4} = G + Pc_{4j}$ written out in $p, g$).
+
+Unit delays: $p, g$ at 1, $c_4$ at 3, then $+2$ per block: $c_{16}$ at 9, last sum at 10 for 16
+bits. In general about $n/2 + 2$: linear, but with a quarter of the ripple adder's slope.
 :::
 
 :::derivation{#rippled-blocks-delay of="the rippled-CLA-block delay n/2 + 2" depth="standard"}
-For $n$ a multiple of 4, unit gates: $p_i, g_i$ at 1; block 0's carry out $c_4 = g_3 + \dots + p_3p_2p_1p_0c_0$ at
-$1 + 2 = 3$; each later block's carry out is an AND with its carry in and an OR, so $c_{4j}$ is ready at $2j + 1$ and
-$c_n$ at $n/2 + 1$. The top block's inner carry $c_{n-1}$ is two levels after $c_{n-4}$ (ready at $n/2 - 1$), i.e. at
-$n/2 + 1$, and its sum one XOR later: $n/2 + 2$. **Sanity check:** 16 bits: 10; 64 bits: 34 (netlists agree).
+For $n$ a multiple of 4, unit gates: $p_i, g_i$ at 1; block 0's carry out
+$c_4 = g_3 + \dots + p_3p_2p_1p_0c_0$ at $1 + 2 = 3$; each later block's carry out is an AND with
+its carry in and an OR, so $c_{4j}$ is ready at $2j + 1$ and $c_n$ at $n/2 + 1$.
+
+The top block's inner carry $c_{n-1}$ is two levels after $c_{n-4}$ (ready at $n/2 - 1$), i.e. at
+$n/2 + 1$, and its sum one XOR later: $n/2 + 2$.
+
+**Sanity check:** 16 bits: 10; 64 bits: 34 (netlists agree).
 :::
 
 :::table{#adder-compare title="Adders compared (unit gate delays, worst case)" depth="standard"}
@@ -747,10 +830,12 @@ two. (Every value matches the netlists.)
 ## The bit-serial adder
 
 :::intuition{#serial-intuition title="One full adder, used n times" depth="standard"}
-The opposite of carry look-ahead: spend almost no hardware and a lot of time. Shift the two numbers out of
-shift registers one bit per clock, least significant bit first, through a **single** full adder; store its carry
-in a flip-flop so it is the carry in for the next bit, and shift the sum bit into a result register. After $n$
-clocks the sum is complete. This is exactly the paper method done one column per tick.
+The opposite of carry look-ahead: spend almost no hardware and a lot of time. Shift the two
+numbers out of shift registers one bit per clock, least significant bit first, through a
+**single** full adder; store its carry in a flip-flop so it is the carry in for the next bit, and
+shift the sum bit into a result register.
+
+After $n$ clocks the sum is complete. This is exactly the paper method done one column per tick.
 :::
 
 :::definition{#serial-adder term="Serial adder" depth="standard"}
@@ -850,12 +935,17 @@ $0010\,0011$.
 
 ## Try it
 
-On the lab's **Delay vs width** tab, the table shows the worst-case delays of the three designs for 4 to 64
-bits, measured on the same netlists: the ripple column doubles with $n$ ($2n + 1$); the carry-select column (fixed
-4-bit blocks) still grows linearly, 2 units per extra block, so its steps double (9, 11, 15, 23, 39); the look-ahead
-column grows only by a few units per doubling (4, 7, 8, 11, 12), about 4 each time $n$ is multiplied by 4, which is
-$\Theta(\log n)$. On the **Race** tab, try 16 bits with $A = 1$, $B = -1$; its gate counters include the subtract XOR
-row and the two flag gates (18 more gates than the bare adders).
+On the lab's **Delay vs width** tab, the table shows the worst-case delays of the three designs
+for 4 to 64 bits, measured on the same circuits:
+
+- **Ripple** doubles whenever $n$ doubles ($2n + 1$).
+- **Carry-select** (fixed 4-bit blocks) still grows linearly, 2 units per extra block. So its steps
+  double: 9, 11, 15, 23, 39.
+- **Look-ahead** grows only by a few units per doubling: 4, 7, 8, 11, 12. That is about 4 each time
+  $n$ is multiplied by 4, which is $\Theta(\log n)$.
+
+On the **Race** tab, try 16 bits with $A = 1$, $B = -1$; its gate counters include the subtract
+XOR row and the two flag gates (18 more gates than the bare adders).
 
 :::lab{#lab-scaling lab="adder-race" tab="scaling" depth="standard"}
 :::
