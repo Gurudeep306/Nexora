@@ -25,10 +25,7 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [24.md](24.md) | the practice sets of stages 1 to 4 | PR 769, `468f5b1b`; again at `17c5b5f2` |
 | [25.md](25.md) | the practice sets of the twelve later stops | launch branch, `9fd7a3ac`; the fixes at `b25e34d5` |
 
-What comes next, in this order:
-
-1. Nothing. G21 and G22, two small points, are fixed.
-2. The language tracks, once each has its ten steps. C is ready.
+Nothing is open. A new lesson, or a large change to one, is read again before it goes live.
 
 ## The ten steps and the thirteenth line (2026-12-24)
 
