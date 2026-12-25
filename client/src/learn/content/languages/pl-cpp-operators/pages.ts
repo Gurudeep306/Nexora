@@ -25,6 +25,18 @@ const plus: Page = {
         ['Overload', 'A further function with the same name, for other types.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ope-story-till', caption: 'Try 30 and 40. What is left out this time?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the till do when it adds two prices?', 'More than one sum. It adds paise to paise and rupees to rupees, and it carries over.'],
+        ['Do I want to think of that at every sum?', 'No. I want to say "this price plus that price", and mean all of it.'],
+        ['Does C++ know how my two parts belong together?', 'No. It knows how to add ints and doubles. It has never seen a price.'],
+        ['So who tells it?', 'I do, once, in a function that takes two prices and gives back a third.'],
+        ['And why not just call it `add`?', 'It would work. But `a + b + c` reads as people write sums, and `add(add(a, b), c)` doesn’t.'],
+        ['What is the name of that function?', '**`operator+`**. When C++ sees `a + b`, it looks for exactly this function and calls it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-plus', caption: 'std::string has done this all along: "a" + "b".' },
     { t: 'syntax', id: 'plus', title: 'A function with an odd name' },
     {
@@ -59,6 +71,30 @@ const plus: Page = {
         { do: 'a += b adds x to x and y to y. a itself changes.', now: { a: '4, 6', b: '3, 4' }, out: '4 6' },
         { do: 'a + b gets a copy of a. b is added to that copy.', now: { a: '4, 6', c: '7, 10' } },
         { do: 'The copy is the result. a is still 4, 6.', out: '7 10' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Read it as a call',
+          ask: 'p, q and r are prices. Which two calls hide in `p + q + r`?',
+          work: ['+ is read from left to right.', '`operator+(p, q)` gives a new price.', '`operator+` is called again, with that price and r.'],
+          answer: 'First p + q, then that sum + r.',
+        },
+        {
+          title: 'Which one changes a?',
+          ask: 'a is 5 and b is 2. What is a after `a + b;`, and what after `a += b;`?',
+          work: ['a + b makes a new value. Nobody stores it here.', 'a is still 5.', 'a += b writes the sum into a.'],
+          answer: 'Still 5, then 7.',
+        },
+        {
+          title: 'Nothing to carry',
+          ask: 'The paise are 30 and 40 now. Which line does nothing useful this time?',
+          algo: 'pl-cpp-ope-plus',
+          input: { x: '30', y: '40' },
+          answer: 'The one that carries: 70 is under 100.',
+        },
       ],
     },
     {
@@ -151,6 +187,18 @@ const print: Page = {
         ['Stream', 'Something you can write to or read from, piece by piece: the screen, a file, a text.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ope-story-letters', caption: 'Look at line 3 with the form, and without it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What makes sorting these letters slow?', 'Every sender decided anew how an address is written. So I have to read each one to understand it.'],
+        ['What would help?', 'One form that everyone uses. Then I know where the town stands before I look.'],
+        ['Where does the same thing happen in a program?', 'Wherever a point is printed: `x`, a comma, `y`, by hand, each time a bit differently.'],
+        ['Who should know the form?', 'The type itself. There it stands once, and a change is made once.'],
+        ['`cout << 5` works. Why doesn’t `cout << p`?', 'Somebody wrote a `<<` for int. For my type, nobody has yet.'],
+        ['So what do I write?', 'An **`operator<<`** that takes the stream and my point, writes the form, and gives the stream back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-print', caption: 'The left side of << is always a stream. That is why it cannot be a member of Point.' },
     { t: 'syntax', id: 'print', title: 'Take the stream, hand it back' },
     {
@@ -186,6 +234,30 @@ const print: Page = {
         { do: '`text << Point{3, 4}` calls your function. out is `text` this time.' },
         { do: 'It writes a bracket, 3, a comma and a space, 4, a bracket: (3, 4)' },
         { do: 'Count them: ( 3 , space 4 ) makes six.', out: '6' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Why give the stream back?',
+          ask: '`cout << p << q` prints two points. What does the second `<<` work on?',
+          work: ['`cout << p` is done first.', 'It returns out, which is cout.', 'So `<< q` has a stream on its left again.'],
+          answer: 'On what the first one gave back: the stream.',
+        },
+        {
+          title: 'Into a file',
+          ask: 'Your `operator<<` was written for the screen. What must change so that it writes to a file?',
+          work: ['A file stream is an ostream too.', 'The function writes into whatever stream it gets.'],
+          answer: 'Nothing, if it takes a `std::ostream&`.',
+        },
+        {
+          title: 'Another point',
+          ask: 'Say what will be printed, bracket by bracket, before you play it.',
+          algo: 'pl-cpp-ope-print',
+          input: { x: '0', y: '12' },
+          answer: '(0, 12)',
+        },
       ],
     },
     {
@@ -256,6 +328,18 @@ const compare: Page = {
         ['`= default`', '"Dear compiler, please write this one for me."'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ope-story-cards', caption: 'Give both cards different ranks. The suits go grey.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I compare two cards?', 'I look at the rank. Only if that is equal do I look at the suit.'],
+        ['What do I know after that?', 'Everything about their order: whether mine is higher, lower or equal.'],
+        ['So how many times do I have to look?', 'Once. "Is it at least as high?" needs no new look at the cards.'],
+        ['And in a program with six operators?', 'The same holds: `<`, `<=`, `>`, `>=`, `==` and `!=` are six questions about one answer.'],
+        ['What do I write, then?', 'One function that gives the answer: less, equal or greater. That is **`<=>`**.'],
+        ['And if member by member is just what I want?', 'Then I don’t write a body at all: `= default` compares the members from top to bottom.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-three', caption: 'People call <=> the spaceship.' },
     { t: 'syntax', id: 'default', title: 'Let the compiler write it' },
     {
@@ -291,6 +375,30 @@ const compare: Page = {
         { do: '9 of clubs against 9 of spades. The ranks are equal, so the suits decide.' },
         { do: '"spades" comes after "clubs" in the alphabet, so it is larger.', now: { best: '9 spades' } },
         { do: 'Print the best one.', out: '9 of spades' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Order of the members',
+          ask: 'A date has the members `day`, `month`, `year`, in this order, and a default `<=>`. Is 2 Jan 2025 before 1 Feb 2025?',
+          work: ['Default goes from top to bottom, so day comes first.', '2 is more than 1: greater. That is the answer.', 'Write year, month, day, and it is right.'],
+          answer: 'No, it says. The day is compared first.',
+        },
+        {
+          title: 'Read the rest off',
+          ask: '`a <=> b` says greater. What do `a <= b`, `a != b` and `b < a` say?',
+          work: ['Greater means: not less, and not equal.', 'So a <= b is false, and a != b is true.', 'b < a is the same question from the other side.'],
+          answer: 'false, true, true.',
+        },
+        {
+          title: 'The major decides',
+          ask: 'The first numbers differ this time. How many members are compared?',
+          algo: 'pl-cpp-ope-three',
+          input: { a: '3 1', b: '2 9' },
+          answer: 'Only one. The second pair is never looked at.',
+        },
       ],
     },
     {
@@ -374,6 +482,18 @@ const index: Page = {
         ['Function object', 'An object that can be called like a function, because it has `operator()`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ope-story-cinema', caption: 'Try row 0. Then the row needs no walking at all.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find seat 2 in row 1?', 'I pass one whole row, that is four seats, and then two more. So it is number 6.'],
+        ['Can I write that as a sum?', 'Row times seats in a row, plus seat: `r * width + c`.'],
+        ['Why not write the sum wherever I need it?', 'Because one day I write `c * width + r`, and get a wrong seat without any warning.'],
+        ['Who does it in the cinema?', 'The usher. I show my ticket, and the usher knows how the seats are numbered.'],
+        ['Who is the usher in my program?', 'A function of the grid. It takes row and column, and gives back the cell.'],
+        ['What do I call it?', '**`operator()`**, so that I can write `g(1, 2)`. For a single index there is **`operator[]`**, as in vector.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ope-grid', caption: 'Images, game boards and matrices are stored like this.' },
     { t: 'syntax', id: 'index', title: 'Hand back the cell, not its value' },
     {
@@ -409,6 +529,30 @@ const index: Page = {
         { do: 'add(2): the sum is still there from before.', now: { x: '2', sum: '3' } },
         { do: 'add(3).', now: { x: '3', sum: '6' } },
         { do: 'Three calls, one line.', out: '1 3 6' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A wider hall',
+          ask: 'A grid has 10 columns. Which place in memory is row 3, column 4?',
+          work: ['Three whole rows come before it: 3 × 10 = 30.', 'Then 4 more in its own row.'],
+          answer: '34.',
+        },
+        {
+          title: 'Why the &?',
+          ask: '`int& operator()(int r, int c)` returns a reference. What goes wrong with `g(1, 2) = 5;` if the & is missing?',
+          work: ['Without &, the function returns a copy of the number.', 'A copy that nobody keeps can’t be assigned to.', 'With &, it is the cell itself.'],
+          answer: 'It does not compile.',
+        },
+        {
+          title: 'The last cell',
+          ask: 'Which number has the cell at the bottom right?',
+          algo: 'pl-cpp-ope-grid',
+          input: { r: '2', c: '3' },
+          answer: '2 × 4 + 3 = 11, the last of 12.',
+        },
       ],
     },
     {
