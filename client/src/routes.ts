@@ -56,6 +56,7 @@ export const pageLoaders = {
   NotesFontsPage: () => import('@/pages/gate/notes/NotesFontsPage'),
   SocialPage: () => import('@/pages/SocialPage'),
   MessagesPage: () => import('@/pages/MessagesPage'),
+  SqlEditorPage: () => import('@/pages/learn-ink/SqlEditorPage'),
   ExplorePage: () => import('@/pages/explore/ExplorePage'),
   JobsFeedPage: () => import('@/pages/jobs/JobsFeedPage'),
   JobPage: () => import('@/pages/jobs/JobPage'),

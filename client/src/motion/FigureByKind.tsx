@@ -15,6 +15,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   revision: lazy(() => import('./revision/RevisionFigure.tsx').then((m) => ({ default: m.RevisionFigure }))),
   compiler: lazy(() => import('./compiler/CompilerFigure.tsx').then((m) => ({ default: m.CompilerFigure }))),
   network: lazy(() => import('./network/NetworkFigure.tsx').then((m) => ({ default: m.NetworkFigure }))),
+  sql: lazy(() => import('./sql/SqlFigure.tsx').then((m) => ({ default: m.SqlFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

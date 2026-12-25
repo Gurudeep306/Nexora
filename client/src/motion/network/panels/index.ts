@@ -5,6 +5,8 @@
 */
 import { textWidth } from '../../layout.ts'
 import type { Panel, PanelKind } from '../picture.ts'
+import { layout as sql, problems as sqlProblems } from '../../sql/code.ts'
+import { layout as rel, problems as relProblems } from '../../sql/rel.ts'
 import { layout as bits } from './bits.ts'
 import { layout as formula } from './formula.ts'
 import { layout as header } from './header.ts'
@@ -19,9 +21,9 @@ import { layout as table } from './table.ts'
 import { layout as time } from './time.ts'
 import { layout as unit } from './unit.ts'
 
-const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes, sql, rel } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
 /** What is wrong with one step of a panel, by kind. */
-const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems }
+const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems, sql: sqlProblems, rel: relProblems }
 
 const TITLE = 24
 const TITLE_LINE = 17
@@ -97,7 +99,7 @@ export function layoutNet(steps: Panel[][], width: number): NetLayout {
   for (let i = 0; i < runs.length; i++) {
     const [a, b] = [runs[i], runs[i + 1]]
     const room = width - BETWEEN
-    const split = b?.beside && width >= 600 ? [0.5, 0.58, 0.42, 0.66, 0.34].map((k) => [room * k, room * (1 - k)]).map(([l, r]) => ({ l, r, pa: a.lay(a.shown, l), pb: b.lay(b.shown, r) })).find((c) => c.pa.need <= c.l && c.pb.need <= c.r && !c.pa.cut?.length && !c.pb.cut?.length) : undefined
+    const split = b?.beside && width >= 600 ? [0.5, 0.58, 0.42, 0.66, 0.34].map((k) => [room * k, room * (1 - k)]).map(([l, r]) => ({ l, r, pa: a.lay(a.shown, l), pb: b.lay(b.shown, r) })).find((c) => c.pa.need <= c.l && c.pb.need <= c.r && !c.pa.cut?.length && !c.pb.cut?.length && !c.pa.tight && !c.pb.tight) : undefined
     if (split) {
       const h = Math.max(put(a, split.pa, 0, split.l), put(b, split.pb, split.l + BETWEEN, split.r))
       y += h + BELOW
