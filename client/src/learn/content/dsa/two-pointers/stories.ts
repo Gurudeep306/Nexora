@@ -1,5 +1,5 @@
 import type { Algorithm } from '../../../engine/types'
-import { scene } from '../scene'
+import { scene } from '../fixed-scene'
 
 /* Two pointers: one everyday scene for each lesson, shown before its algorithm. */
 

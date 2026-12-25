@@ -1,5 +1,5 @@
 import type { Algorithm } from '../../../engine/types'
-import { neg, scene } from '../scene'
+import { neg, scene } from '../fixed-scene'
 
 /* Prefix sums: one everyday scene for each lesson, shown before its algorithm. */
 

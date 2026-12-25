@@ -1,6 +1,6 @@
 import type { Algorithm } from '../../../engine/types'
 import type { TArray } from '../../../engine/tracer'
-import { scene } from '../scene'
+import { scene } from '../fixed-scene'
 
 /* Binary search: one everyday scene for each lesson, shown before its algorithm. */
 

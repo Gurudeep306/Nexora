@@ -1,6 +1,6 @@
 import type { Algorithm, Scalar } from '../../../engine/types'
 import type { TGrid, Tracer } from '../../../engine/tracer'
-import { scene } from '../scene'
+import { scene } from '../fixed-scene'
 
 /* Intervals: one everyday scene for each lesson, shown before its algorithm. */
 

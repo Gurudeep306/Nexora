@@ -13,6 +13,33 @@ export const solvingRoutine: Page = {
       md: `An interviewer reads you a problem and waits. Many people freeze, or start typing at once. Strong candidates do the same six things every time, in the same order. Here they are, on one problem: **find two numbers that add up to a target.**`,
     },
     {
+      t: 'why',
+      problem: 'You have 45 minutes, a problem you have never seen, and someone watching. You must get from a story to working code.',
+      first: 'Start typing as soon as an idea appears.',
+      hurts: 'The idea may answer the wrong question. After 20 minutes you find that values can repeat, or that the plan is too slow, and you start again with half the time gone.',
+      idea: 'Use a fixed order in which **mistakes show up while they are cheap**. A wrong understanding costs one minute if you find it in a question, and twenty if you find it in code.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Brute force', md: 'The obvious answer that tries everything. It is slow, but surely right.' },
+        { term: 'Constraints', md: 'The limits of the input: how many values, and how large they are.' },
+        { term: 'Edge case', md: 'An unusual but allowed input: empty, one value, all the same.' },
+        { term: 'One pass', md: 'Walking over the data once.' },
+      ],
+    },
+    { t: 'viz', algo: 'int-rush-vs-plan', caption: 'The same mistake in both columns. Look at the minute in which it is found.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What can go wrong first?', md: 'I solve another problem than the one that was asked. So say it back in my own words, and ask about what is unclear.' },
+        { ask: 'How do I notice that I understood it?', md: 'I work out one small example **by hand**. If the answer is not the expected one, it has cost me two minutes.' },
+        { ask: 'What do I say when I have no good idea?', md: 'The slow way. It is always there, it is correct, and it shows what is asked. Now I have something to improve.' },
+        { ask: 'What do I improve?', md: 'Look at the innermost loop. Which question does it ask again and again? Can something remember the answer?' },
+        { ask: 'So what is the routine?', md: 'Restate, example, slow way, improve, code, test. Each step is there to find a mistake **before the next step makes it dear**.' },
+      ],
+    },
+    {
       t: 'steps',
       title: 'The routine',
       items: [
@@ -31,11 +58,6 @@ export const solvingRoutine: Page = {
       ask: [{ at: 'look', nth: 7, q: 'int-q-map-answer' }],
     },
     {
-      t: 'idea',
-      md: '**Say the brute force first, then improve it.** A correct slow answer is a foothold.',
-      points: ['The slow part is usually a question asked again and again', 'Remember the answers (a map, a running minimum) instead', 'Then code, then test by hand'],
-    },
-    {
       t: 'md',
       md: `**How to find the improvement.** Point at the inner loop and ask: what question does it answer? In two sum it asks "is the partner somewhere before me?". A map answers that in one step. In the stock problem below it asks "what was the cheapest earlier day?". One running minimum answers it.`,
     },
@@ -43,6 +65,22 @@ export const solvingRoutine: Page = {
       t: 'viz',
       algo: 'int-stock-one-pass',
       caption: 'Best day to buy and sell: the brute force tries every pair of days; keeping the cheapest day so far makes it one pass.',
+    },
+    {
+      t: 'idea',
+      md: '**Say the brute force first, then improve it.** A correct slow answer is a foothold.',
+      points: ['The slow part is usually a question asked again and again', 'Remember the answers (a map, a running minimum) instead', 'Then code, then test by hand'],
+    },
+    {
+      t: 'steps',
+      title: 'The routine on real values: 9 4 12 6 1 15 8, target 14',
+      items: [
+        { title: 'Understand', md: '"I return the places of two different entries that add up to 14. Is there always an answer?"' },
+        { title: 'Example', md: '6 + 8 = 14. A tricky one: with target 8, may I use the 4 twice? No, it is there once.' },
+        { title: 'Brute force', md: 'Try all pairs. Here it takes 18 checks, and for n values about n²/2.' },
+        { title: 'Improve', md: 'At 8, the inner loop asks "was there a 6 before me?". A map answers that in one look.' },
+        { title: 'Code and test', md: 'Seven looks in place of 18 checks. Then run the example through the code by hand.' },
+      ],
     },
     {
       t: 'code',
@@ -103,6 +141,40 @@ int two_sum(const long long *a, int n, long long target, int *oi, int *oj) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'On the job', md: 'A bug report is handled in the same order: what is wrong, one small case that shows it, then the fix.' },
+        { place: 'Exams', md: 'Reading the question twice and trying a small case saves more marks than fast writing.' },
+        { place: 'Contests', md: 'Strong contestants read the limits before they think of a method.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The questions to ask',
+          ask: '"Given a list of meetings, find the free time." Before you think of any solution: what do you ask?',
+          work: [
+            'Are the meetings sorted? May they overlap?',
+            'Does time before the first meeting count?',
+            'Two that touch, 9–10 and 10–11: is there free time in between?',
+            'What do I return when there is none?',
+          ],
+          answer: 'at least these four, and each one can change the program',
+        },
+        {
+          title: 'From the slow way to a better one',
+          ask: 'Is there a value that appears twice in a list of 100,000? The slow way compares all pairs. What does the inner loop ask, and what remembers the answer?',
+          work: [
+            'The inner loop asks: "have I seen this value before?"',
+            'A set answers that in one step.',
+            'Walk once: is it in the set? If not, put it in.',
+          ],
+          answer: 'a set; about 100,000 steps in place of 5 billion',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'interview',
       title: 'Questions worth asking first',
@@ -137,15 +209,37 @@ export const patternRecognition: Page = {
       md: `Most interview problems are one of about a dozen ideas, wearing a story. The story is about trains, marks or temperatures; the clues are what is sorted, what must be contiguous, and what is connected.`,
     },
     {
+      t: 'why',
+      problem: 'There are thousands of practice problems, and the one you get will probably be new to you.',
+      first: 'Solve as many as you can, and hope to meet one that you know.',
+      hurts: 'A new story hides an old idea. Someone who remembers "the banana problem" does not see it again when it is about ships and days.',
+      idea: 'Sort problems by **what they allow you to do**, not by their story. A few yes/no questions about the input lead to about a dozen ideas.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Pattern', md: 'A way of solving that fits a whole family of problems.' },
+        { term: 'Clue', md: 'A word or a limit in the problem that points to a pattern.' },
+        { term: 'Contiguous', md: 'Next to each other, without gaps: a stretch of the array.' },
+        { term: 'Monotone', md: 'It changes only one way. Once "yes", it stays "yes".' },
+      ],
+    },
+    { t: 'viz', algo: 'int-same-problem', caption: 'Three stories fall together when you cover the names. The fourth one looks the same, but it is not.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is the same in problems I have solved?', md: 'Not the stories. Knights, words and stations have nothing in common. The **questions** about them do.' },
+        { ask: 'Which questions tell the most?', md: 'What are the things? What is one step, and what does it cost? What is wanted: the fewest, all of them, how many, yes or no?' },
+        { ask: 'What else is written there?', md: 'Small words: *sorted*, *in a row*, *connected*, *at most k*. Each one allows a method that would be wrong without it.' },
+        { ask: 'And the size of n?', md: 'It says how fast I have to be. That rules out half of the ideas before I begin.' },
+        { ask: 'So what do I do?', md: 'Cover the story, write down things, step, wanted and n. Then look at the table of clues, and **check** the condition of the method.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-pattern-tree',
       caption: 'Each problem walks down the tree. Change the list of problems to try others.',
       ask: [{ at: 'card', nth: 3, q: 'int-q-knight-pattern' }],
-    },
-    {
-      t: 'idea',
-      md: '**Read the clues, not the story.** The constraints and the shape of the question name the technique.',
-      points: ['Sorted or monotone → binary search', 'Contiguous → window or prefix sums', 'Connected → BFS or DFS; choices → DP or backtracking'],
     },
     {
       t: 'md',
@@ -166,6 +260,22 @@ export const patternRecognition: Page = {
       t: 'viz',
       algo: 'int-binary-answer',
       caption: 'A disguised sorted input: "the slowest speed that still finishes". If a speed works, every faster one works, so binary search the speed.',
+    },
+    {
+      t: 'idea',
+      md: '**Read the clues, not the story.** The constraints and the shape of the question name the technique.',
+      points: ['Sorted or monotone → binary search', 'Contiguous → window or prefix sums', 'Connected → BFS or DFS; choices → DP or backtracking'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: piles of 3, 6, 7, 11 bananas, 8 hours, slowest speed?',
+      items: [
+        { title: 'Find the clue', md: '"The slowest speed that still works." If speed 5 works, 6 works too. That is monotone.' },
+        { title: 'Name the pattern', md: 'A yes/no answer that flips once: binary search, here on the speed from 1 to 11.' },
+        { title: 'Try 6', md: 'The piles take 1 + 1 + 2 + 2 = 6 hours. It works, so look at 6 and below.' },
+        { title: 'Try 3', md: '1 + 2 + 3 + 4 = 10 hours. Too slow, so look above 3.' },
+        { title: 'Try 5, then 4', md: 'Both take 8 hours and work. The answer is 4, after four tries.' },
+      ],
     },
     {
       t: 'code',
@@ -216,6 +326,39 @@ long long first_true(long long lo, long long hi, int (*ok)(long long)) {
 }`,
       },
     },
+    {
+      t: 'world',
+      items: [
+        { place: 'Doctors', md: 'They do not remember each patient. They ask questions that narrow the causes, one after another.' },
+        { place: 'Everyday programming', md: '"Have I seen this before?" is a map, whether it is about orders, users or web pages.' },
+        { place: 'When the clue misleads', md: 'A pattern is a first guess. Check what it needs before you trust it.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which pattern?',
+          ask: '"Ships must carry 500 parcels within 7 days, in the given order. How small can the ship be?"',
+          work: [
+            'The question: the smallest size that works.',
+            'If a ship of size x is large enough, then every larger one is too.',
+            'Yes and no do not alternate: no, no, no, yes, yes.',
+          ],
+          answer: 'binary search on the answer',
+        },
+        {
+          title: 'One word is different',
+          ask: '"The longest stretch with a sum of at most 100." Once all numbers are positive, and once some are negative. Is it the same pattern?',
+          work: [
+            'Positive: a longer stretch has a larger sum. So a window can grow and shrink.',
+            'Negative: a longer stretch may have a smaller sum. The window no longer knows when to shrink.',
+            'Then running totals are needed.',
+          ],
+          answer: 'no; a window for the first, prefix sums for the second',
+        },
+      ],
+    },
     { t: 'check', ids: ['int-q-clue-match', 'int-q-pattern-negatives', 'int-q-pattern-k-closest', 'int-q-monotone-answer'] },
     {
       t: 'deeper',
@@ -245,6 +388,33 @@ export const talking: Page = {
       md: `Interviewers grade what they hear as well as what compiles. Ten silent minutes look exactly like being stuck. Below, each frame is a sentence you could say aloud while solving.`,
     },
     {
+      t: 'why',
+      problem: 'The interviewer cannot see into your head. They must decide whether you think clearly, from what you say and write.',
+      first: 'Think quietly, and explain at the end.',
+      hurts: 'If the end does not come in time, there is nothing to judge. And if you took a wrong turn in minute 5, nobody could tell you before minute 30.',
+      idea: 'Say each **decision and its reason** when you make it. Then the interviewer can follow you, and a small hint at the right moment can save the round.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Narrate', md: 'To say aloud what you do and why, while you do it.' },
+        { term: 'Invariant', md: 'A sentence that stays true the whole time, such as "no letter repeats inside my window".' },
+        { term: 'Hint', md: 'A small push from the interviewer. It is an offer of help, not a mark against you.' },
+        { term: 'Trade-off', md: 'Something you win and something you pay for it, such as time against memory.' },
+      ],
+    },
+    { t: 'viz', algo: 'int-hint-line', caption: 'One sentence at the right moment, and the interviewer can help.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the interviewer want to know?', md: 'Not only whether it works. How do you think, and what is it like to work with you?' },
+        { ask: 'What can they see while I am silent?', md: 'Nothing. Somebody who is thinking well looks exactly like somebody who is stuck.' },
+        { ask: 'Should I say everything, then?', md: 'No. "Now I write a for loop" helps nobody. Say what I **decide**, and why: that is where mistakes sit.' },
+        { ask: 'And when I am stuck?', md: 'Say that, too. "The slow way reads the list again for each value. I am looking for something that remembers." Now a hint can come.' },
+        { ask: 'So what is the habit?', md: 'One sentence before each step: what I do, why, and what stays true. Then do it.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'int-narrated-window',
       caption: 'Longest stretch without a repeated letter. Read each note as something said out loud.',
@@ -265,6 +435,17 @@ export const talking: Page = {
 - "I'll keep this true: …"
 - "Let me trace my example through the code."
 - "Edge cases: empty, one element, all the same."`,
+    },
+    {
+      t: 'steps',
+      title: 'What you would say, on "abcbdeafbc"',
+      items: [
+        { title: 'At the start', md: '"I keep a window without repeats. The right end walks on, and the left end only moves forward."' },
+        { title: 'After a, b, c', md: '"The window is abc, so the best is 3."' },
+        { title: 'At the second b', md: '"b was last at place 1, inside my window. So the left end jumps to place 2."' },
+        { title: 'A few letters on', md: '"The window is now cbdeaf. That is 6, the best so far."' },
+        { title: 'At the end', md: '"The answer is 6. Each letter enters and leaves once, so the time is O(n)."' },
+      ],
     },
     {
       t: 'code',
@@ -324,6 +505,39 @@ export const talking: Page = {
     return best;
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Pair programming', md: 'Two people at one screen work this way: one types and says what, the other listens and checks.' },
+        { place: 'Code reviews', md: '"Why did you do it like this?" is the most common question. The habit gives you the answer.' },
+        { place: 'Pilots', md: 'They call out important settings aloud, so that the other pilot can catch a mistake.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Make it better',
+          ask: 'You say: "I\'ll use a map here." What is missing?',
+          work: [
+            'What does it hold? "From each value to its place."',
+            'Why? "So I can see in one step whether the partner came before."',
+            'What does it cost? "One walk, and memory for n entries."',
+          ],
+          answer: 'what it holds, why, and what it costs',
+        },
+        {
+          title: 'A hint has come',
+          ask: 'The interviewer says: "What if the list were sorted?" What do you say?',
+          work: [
+            'It is not a quiz question. It is a sign for the direction.',
+            'Think aloud: "Then equal values stand together, and I could move two pointers."',
+            'Then check: "Sorting costs n log n. Is that all right here?"',
+          ],
+          answer: 'say what it would make possible, and what it costs',
+        },
+      ],
     },
     {
       t: 'callout',

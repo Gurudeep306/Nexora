@@ -3,6 +3,7 @@ import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { algorithms3 } from './algorithms3'
 import { algorithms4 } from './algorithms4'
+import { scenes } from './stories'
 import { binaryLifting, mo, sqrtDecomposition } from './pages1'
 import { persistentSegmentTree, treap } from './pages2'
 import { centroid, chapterTest, cheatsheet, heavyLight } from './pages3'
@@ -19,5 +20,5 @@ export default assembleTopic({
   pages: [binaryLifting, sqrtDecomposition, mo, persistentSegmentTree, treap, heavyLight, centroid, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3, ...questions4],
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4],
+  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4, ...scenes],
 })
