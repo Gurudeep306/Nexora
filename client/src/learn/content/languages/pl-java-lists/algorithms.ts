@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * ArrayList and LinkedList: items that move over to make room, a walk from
@@ -184,4 +185,4 @@ export const part: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [shift, walk, notice, part]
+export const algorithms: Algorithm[] = [...stories, shift, walk, notice, part]

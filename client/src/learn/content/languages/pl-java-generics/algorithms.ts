@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { exact } from '../javaInput'
 import { wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Generics: a mistake found early or late, a type that must be able to
@@ -150,4 +151,4 @@ export const erase: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [early, bound, fits, erase]
+export const algorithms: Algorithm[] = [...stories, early, bound, fits, erase]

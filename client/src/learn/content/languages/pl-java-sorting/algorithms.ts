@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Comparable and Comparator: the sign that decides, a second question for
@@ -169,4 +170,4 @@ export const minus: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [sign, then, stable, minus]
+export const algorithms: Algorithm[] = [...stories, sign, then, stable, minus]

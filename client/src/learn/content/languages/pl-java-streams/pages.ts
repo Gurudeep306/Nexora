@@ -24,6 +24,17 @@ const collect: Page = {
         ['Collector', 'What gathers them at the end: a list, one text, or groups.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-st-story-post', caption: 'Send every letter to the same town. How many bags are opened?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I look at on each letter?', 'Only the town. It decides which bag the letter goes into.'],
+        ['Do I need to know the towns beforehand?', 'No. The first letter for a town opens the bag, the next ones find it there.'],
+        ['Which part of this is always the same?', 'Look for the bag, open it if it is missing, put the letter in. It is the same for towns, months and prices.'],
+        ['And what changes?', 'What is written on the bag. And sometimes what I want of each bag: all letters, or only how many.'],
+        ['Can I say only that?', 'Yes: `groupingBy` takes the label, and Java does the rest. What gathers the items at the end is a **collector**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-group', caption: 'Which words make a group with only one in it?' },
     { t: 'syntax', id: 'collectors', title: 'Four ways to end' },
     {
@@ -58,6 +69,30 @@ const collect: Page = {
         { do: 'egg has the label 3 too. The group counts one more.', now: { groups: '{3=2}' } },
         { do: 'plum has the label 4: another group.', now: { groups: '{3=2, 4=1}' } },
         { do: 'The stream has ended, and collect hands out the map.', now: { groups: '{3=2, 4=1}' }, out: '{3=2, 4=1}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'By first letter',
+          ask: 'The words are ant, bee, ape. You group them with `w -> w.charAt(0)`. What is in the map?',
+          work: ['ant: the label is a, so a new list.', 'bee: the label is b, another new list.', 'ape: a again, into the first list.'],
+          answer: 'a leads to ant and ape, b leads to bee.',
+        },
+        {
+          title: 'Passed or not',
+          ask: 'The marks are 35, 80, 62. You want two groups: 40 or more, and the rest. What is the label?',
+          work: ['The label may be any value, even a yes or a no.', '`m -> m >= 40` gives false, true, true.'],
+          answer: 'false leads to 35, true to 80 and 62. There is a ready one for this: `partitioningBy`.',
+        },
+        {
+          title: 'All alike',
+          ask: 'In the animation, take `tea egg fig`. How many groups?',
+          algo: 'pl-java-st-group',
+          input: { s: 'tea egg fig' },
+          answer: 'One: all have three letters. The map then has a single key.',
+        },
       ],
     },
     {
@@ -142,6 +177,17 @@ const one: Page = {
         ['End of a stream', 'The call that asks for the items, and gives a result.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-st-story-juice', caption: 'Set the customers to 0. How much work is done then?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How would I work with a whole sack?', 'Wash all, then cut all, then press all. It is easy to plan, and all of it is done before anyone comes.'],
+        ['What if only one customer comes?', 'Then nearly all the work was for nothing. The oranges are cut, and nobody wants them.'],
+        ['Who knows how much is needed?', 'The one at the end: the customer. So the work should start there, not at the sack.'],
+        ['What does that change?', 'One orange goes through all the steps, and only then the next one. If nobody asks, nothing happens.'],
+        ['What do I call this?', 'Working only when asked is called **lazy**. The steps of a stream are only a plan, until its end asks for an item.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-one', caption: 'Now set sorted to yes. Who is printed first, and when?' },
     { t: 'syntax', id: 'infinite', title: 'Streams without an end' },
     {
@@ -176,6 +222,30 @@ const one: Page = {
         { do: 'It asks again. 2 comes, and fails too.', now: { x: '2' }, out: 'saw 2' },
         { do: '3 comes, and passes the filter.', now: { x: '3' }, out: 'saw 3' },
         { do: 'findFirst has what it wants. 4 and 5 were never touched.', now: { first: '3' }, out: 'first: 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many are looked at?',
+          ask: 'A stream has 1 to 1000. `filter(x -> x > 3).limit(2)`. Which numbers does the filter see?',
+          work: ['1, 2 and 3 are refused, one after another.', '4 passes: that is one.', '5 passes: that is two, and `limit` is content.'],
+          answer: '1 to 5. The other 995 are never touched.',
+        },
+        {
+          title: 'Nobody asks',
+          ask: 'A line ends in `.map(x -> x * 2)`, and nothing follows. What is calculated?',
+          work: ['`map` only adds a step to the plan.', 'There is no end that asks for an item.'],
+          answer: 'Nothing at all. No error either. The end is missing, such as `toList()`.',
+        },
+        {
+          title: 'One that waits for all',
+          ask: 'In the animation, set sorted to `yes`. When is the first number printed?',
+          algo: 'pl-java-st-one',
+          input: { s: 'yes' },
+          answer: 'After all have come. Nobody can say which is the smallest before the last one is there.',
+        },
       ],
     },
     {
@@ -259,6 +329,17 @@ const flatten: Page = {
         ['Flat', 'No lists inside, only the items.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-st-story-bags', caption: 'The second bag is empty. Where do you see that on the table?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'Three bags. If I ask what there is, the honest answer is: three bags.'],
+        ['What do I want?', 'The things inside them, in one row. The bags are only in my way.'],
+        ['What does one bag turn into?', 'Into several things. Or one thing, or none, if it is empty.'],
+        ['Why isn’t map enough?', '`map` puts exactly one thing in the place of each bag. That could be a list, and then I have three lists.'],
+        ['So what is missing?', 'Tipping them all out onto one table. Changing each one, and then taking the borders away, is **flatMap**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-flat', caption: 'Leave one order empty: tea / / milk.' },
     { t: 'syntax', id: 'flat', title: 'One to many' },
     {
@@ -294,6 +375,30 @@ const flatten: Page = {
         { do: 'flatMap: “to be” becomes the words to and be, on the table.', now: { table: 'to, be' } },
         { do: '“or not” adds or and not. Four words in one row.', now: { table: 'to, be, or, not', b: '4' } },
         { do: 'Print both counts.', now: { a: '2', b: '4' }, out: '2 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'All pupils of a school',
+          ask: 'A school has classes, each class has a list of pupils. You want one list of all pupils.',
+          work: ['One class becomes many pupils.', 'So `flatMap`, with a stream of the pupils for each class.'],
+          answer: '`classes.stream().flatMap(c -> c.pupils().stream()).toList()`.',
+        },
+        {
+          title: 'Names of the classes',
+          ask: 'From the same school you want the names of the classes. `map` or `flatMap`?',
+          work: ['One class has one name.', 'As many come out as went in.'],
+          answer: '`map`. There is nothing to tip out.',
+        },
+        {
+          title: 'An empty order',
+          ask: 'In the animation, leave the middle order empty. What comes out for it?',
+          algo: 'pl-java-st-flat',
+          input: { s: 'tea / / milk' },
+          answer: 'Nothing, not even a gap. Two items are left, side by side.',
+        },
       ],
     },
     {
@@ -362,6 +467,16 @@ const optional: Page = {
         ['Optional', 'A box with one value, or with none. It is never null itself.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What can my friend answer?', 'Here is the number. Or: I don’t know any. Both are normal answers, and I should be ready for both.'],
+        ['What does Java do with “I don’t know”?', 'For a long time it was null. That looks like any other answer, until somebody uses it.'],
+        ['Why do people forget to check?', 'Because nothing reminds them. The type says User, and not: a User, perhaps.'],
+        ['Where should the “perhaps” stand?', 'In the type itself. Then I can’t get at the user without saying what happens if there is none.'],
+        ['What does that look like?', 'A box that holds one value or none, and that I have to open: an **Optional**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-st-maybe', caption: 'Ask for more than 100. Follow the empty box.' },
     { t: 'syntax', id: 'opt', title: 'Open the box safely' },
     {
@@ -396,6 +511,30 @@ const optional: Page = {
         { do: '`orElse(guest())`: Java works out the argument first, needed or not.', now: { user: 'Asha' }, out: 'making a guest' },
         { do: 'The box is full, so the guest is thrown away.', now: { user: 'Asha' }, out: 'Asha' },
         { do: '`orElseGet` gets only the recipe. The box is full, so nobody runs it.', now: { user: 'Asha' }, out: 'Asha' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A nickname',
+          ask: 'Some users have a nickname, others don’t. How do you greet each one in one line?',
+          work: ['The nickname is a box that may be empty.', 'If it is empty, take the normal name.'],
+          answer: '`user.nickname().orElse(user.name())`. Nobody is greeted as null.',
+        },
+        {
+          title: 'Two steps on a closed box',
+          ask: 'The box holds `" asha "`. What does `box.map(String::strip).map(String::length).orElse(0)` give?',
+          work: ['The first map takes the spaces off: asha.', 'The second one gives its length: 4.', 'The box is full, so the spare 0 isn’t needed.'],
+          answer: '4. With an empty box, both steps are left out, and it is 0.',
+        },
+        {
+          title: 'Nothing fits',
+          ask: 'In the animation, ask for more than 100. Where does the empty box go?',
+          algo: 'pl-java-st-maybe',
+          input: { x: '100' },
+          answer: 'Through every step, still empty. Only at the end does the spare take its place.',
+        },
       ],
     },
     {

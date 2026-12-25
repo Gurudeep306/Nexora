@@ -25,6 +25,17 @@ const deque: Page = {
         ['Ring', 'After the last place, it goes on at the first.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-q-story-bank', caption: 'Serve all five. In a line that moves up, how much walking would that be?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What makes a queue fair?', 'Whoever came first goes first. New ones go to the back.'],
+        ['Where is the work in a normal line?', 'In moving up. One is served, and all others take a step.'],
+        ['Do they have to move?', 'No. It is enough to know who is next. If the sign moves on, people can stay in their seats.'],
+        ['And the empty seats at the front?', 'New people can sit there, once the row is at its end. So the row becomes a ring.'],
+        ['What do I have to remember?', 'Two marks only: who is first, and the next free seat. An array used like this is an **ArrayDeque**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-q-ring', caption: 'Watch tail come round to the front again.' },
     { t: 'syntax', id: 'queue', title: 'In at the back, out at the front' },
     {
@@ -55,6 +66,30 @@ const deque: Page = {
       goal: 'Four are waiting. Serve three, then let three more in. Where do they sit?',
       algo: 'pl-java-q-ring',
       input: { a: '1 2 3 4', k: '3', b: '5 6 7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The printer',
+          ask: 'Three pages wait: A, B, C. The printer takes one, then D is sent. What comes next, in which order?',
+          work: ['`poll` gives A.', 'D joins at the back: B, C, D.'],
+          answer: 'B, C, D. Nobody jumps the queue.',
+        },
+        {
+          title: 'Hot potato',
+          ask: 'Asha, Ravi and Dev stand in a ring. Every second one leaves. Who stays?',
+          work: ['Count one: take the front one, and put them back at the end.', 'Asha goes to the back, Ravi leaves. The queue is Dev, Asha.', 'Dev goes to the back, Asha leaves.'],
+          answer: 'Dev. `offer(poll())` is all you need to go round.',
+        },
+        {
+          title: 'Everyone is served',
+          ask: 'In the animation, serve all four before the others come. Where do head and tail stand?',
+          algo: 'pl-java-q-ring',
+          input: { a: '10 20 30 40', k: '4', b: '50' },
+          answer: 'They meet on one seat, and then the new one sits down there.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -147,6 +182,17 @@ const ends: Page = {
         ['Top', 'The item you would take next.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-q-story-canteen', caption: 'Take all three. The two orders are exact mirror images.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same for plates and people?', 'They come one after another, and leave one after another. Nothing is taken from the middle.'],
+        ['What is different?', 'Only the end where they leave. Plates leave where they came. People leave at the other end.'],
+        ['When do I want the newest first?', 'When I go back the way I came: undo, or the last bracket still open.'],
+        ['When the oldest?', 'When it should be fair, or when things must happen in the order they came.'],
+        ['Do I need two classes for that?', 'No. A row with **two open ends** can do both: an `ArrayDeque`. The methods I call make it a **stack or a queue**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-q-ends', caption: 'Try push push push pop, then offer offer offer poll.' },
     { t: 'syntax', id: 'stack', title: 'The same class as a stack' },
     {
@@ -182,6 +228,30 @@ const ends: Page = {
         { do: 'c on top.', now: { deque: '[c, b, a]', old: '[a, b, c]' } },
         { do: 'Print both.', now: { deque: '[c, b, a]', old: '[a, b, c]' }, out: '[c, b, a] [a, b, c]' },
         { do: 'Pop both. The top is c in either.', now: { deque: '[b, a]', old: '[a, b]' }, out: 'c c' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The Back button',
+          ask: 'You visit home, news, sport. You press Back twice. Which pages do you see?',
+          work: ['You are on sport. The pages behind you: home, then news on top.', 'Back takes the top one: news.', 'Back again: home.'],
+          answer: 'news, then home. The last one left behind comes back first: a stack.',
+        },
+        {
+          title: 'Orders in a kitchen',
+          ask: 'Orders come in: tea, dosa, juice. Which should be made first? What if you used a stack?',
+          work: ['The guest with the tea has waited longest.', 'A stack would give the juice first.', 'If new orders keep coming, the tea never gets its turn.'],
+          answer: 'Tea: a queue. On a stack, the first one could wait for ever.',
+        },
+        {
+          title: 'Only pushes',
+          ask: 'In the animation, try `push push push pop`. Which one leaves?',
+          algo: 'pl-java-q-ends',
+          input: { s: 'push push push pop' },
+          answer: 'The last one pushed. It went in at the front, and leaves there.',
+        },
       ],
     },
     {
@@ -267,6 +337,17 @@ const heap: Page = {
         ['Priority', 'What decides who goes first. Here: the smaller number.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-q-story-urgent', caption: 'A 1 that comes last is still called first.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the doctor ask?', 'Always the same: who is the most urgent one now? Never: what is the order of all of them?'],
+        ['Why not sort the patients?', 'I could. But each new patient has to be put in the right place, and most of that order is never looked at.'],
+        ['Why not search each time?', 'With 1000 patients, that is 1000 looks for each one called.'],
+        ['Is there something in between?', 'Half an order: each one is at least as urgent as the two below. Then the most urgent is surely at the top.'],
+        ['And when the top one leaves?', 'Only one path from top to bottom has to be repaired. That half order is a **heap**, and the class is **PriorityQueue**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-q-heap', caption: 'How many numbers are looked at, out of all?' },
     { t: 'syntax', id: 'pq', title: 'Same calls, another order' },
     {
@@ -304,6 +385,30 @@ const heap: Page = {
         { do: 'poll takes the root. 2 becomes the new one.', now: { pq: '[2, 3]' }, out: '1' },
         { do: 'poll again.', now: { pq: '[3]' }, out: '2' },
         { do: 'And the last one.', now: { pq: '[]' }, out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What to do first',
+          ask: 'Homework is due in 5, 2 and 9 days. What do three calls of `poll` give?',
+          work: ['The smallest number is the nearest day: 2.', 'Of 5 and 9, the smaller one is 5.', '9 is left.'],
+          answer: '2, 5, 9. Whatever order you put them in.',
+        },
+        {
+          title: 'A late arrival',
+          ask: 'A queue holds 4 and 6. You poll once, offer 1, and poll again. What came out?',
+          work: ['The first poll gives 4. 6 is left.', '1 is offered, and rises to the top.', 'The second poll gives 1.'],
+          answer: '4, then 1. It never knows what is still to come, only what is there.',
+        },
+        {
+          title: 'Sorted already',
+          ask: 'In the animation, add 1 2 3 4, and poll once. Who is on top then?',
+          algo: 'pl-java-q-heap',
+          input: { a: '1 2 3 4' },
+          answer: '2. First the 4 jumps to the top, then it sinks below the smaller child.',
+        },
       ],
     },
     {
@@ -391,6 +496,17 @@ const topk: Page = {
         ['Top k', 'The k largest, for example the 10 best scores.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-q-story-show', caption: 'Look at who is compared: always the weakest, never the best.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Do I have to keep every singer?', 'No. Whoever is not among the best three now can never be again: later ones only push them further down.'],
+        ['So what do I keep?', 'Three chairs. When a fourth good one comes, one of the three has to go.'],
+        ['Which one?', 'The weakest of the three. So that is the one I must find quickly, each time.'],
+        ['What finds the smallest quickly?', 'A PriorityQueue. It has the smallest on top, and I never look at the rest.'],
+        ['Isn’t that the wrong way round?', 'It looks like it. But to keep the largest, I must throw out the smallest: that is **top k** with the smallest on top.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-q-topk', caption: 'To keep the largest, the smallest has to be on top.' },
     { t: 'syntax', id: 'orders', title: 'Tell it how to compare' },
     {
@@ -421,6 +537,30 @@ const topk: Page = {
       goal: 'Find the two best of 61, 48, 75, 52 and 90.',
       algo: 'pl-java-q-topk',
       input: { a: '61 48 75 52 90', k: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The cheapest two',
+          ask: 'You want the two **cheapest** of 30, 10, 50, 20. Which one should be on top?',
+          work: ['You keep two, and throw one out when a third comes.', 'The one to throw out is the dearest.', 'So the dearest must be on top: `reverseOrder()`.'],
+          answer: 'The largest on top. 10 and 20 are left.',
+        },
+        {
+          title: 'A million values',
+          ask: 'You want the 10 largest of a million. How many values are in memory at once?',
+          work: ['At most ten stay.', 'The new one is added before one is thrown out.'],
+          answer: 'Eleven, for a moment. Sorting would hold the whole million.',
+        },
+        {
+          title: 'Only one chair',
+          ask: 'In the animation, set k to 1. What does the queue do?',
+          algo: 'pl-java-q-topk',
+          input: { k: '1' },
+          answer: 'It keeps the largest so far. For one value, a simple `if` does the same.',
+        },
+      ],
     },
     {
       t: 'use',

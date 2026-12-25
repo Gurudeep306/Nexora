@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { different, words } from '../javaInput'
 import { whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Inside the JVM: bytecode on a stack, methods that get hot, a collector that
@@ -205,4 +206,4 @@ export const ages: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [bytecode, hot, marks, ages]
+export const algorithms: Algorithm[] = [...stories, bytecode, hot, marks, ages]

@@ -25,6 +25,17 @@ const extending: Page = {
         ['super', 'The way up: to the constructor or a method of the base class.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-in-story-plans', caption: 'Take one family. Then copying doesn’t hurt yet, and that is why people do it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the second family want?', 'Everything the first has, and one thing more. The kitchen should be the same.'],
+        ['Why not just copy the plan?', 'It is quick today. But from now on there are two kitchens to look after, and later twenty.'],
+        ['What do I really have to write down?', 'Only the difference: like that plan, with a garage.'],
+        ['When may I say “like that”?', 'When the new thing really is one of those. A house with a garage is a house. A garage alone is not.'],
+        ['How does Java say it?', '`class Dog extends Animal`: all that an Animal has, and what I add. This is **inheritance**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-build', caption: 'How many objects does one new Dog make?' },
     { t: 'syntax', id: 'extends', title: 'A Dog is an Animal' },
     {
@@ -60,6 +71,30 @@ const extending: Page = {
         { do: 'Animal is at the bottom of the building, so it runs first.', out: 'Animal' },
         { do: 'Then Dog.', out: 'Dog' },
         { do: 'Then Puppy itself.', out: 'Puppy' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A car and its engine',
+          ask: 'A car needs what an engine can do. Should `Car` extend `Engine`?',
+          work: ['Say the sentence: a car is an engine. That is wrong.', 'A car **has** an engine.'],
+          answer: 'No. Give `Car` a field of type `Engine`.',
+        },
+        {
+          title: 'Who can do what?',
+          ask: '`Animal a = new Dog("Rex", 3);` May you call a method that only Dog has?',
+          work: ['The object is a Dog, and could do it.', 'But the variable says only: some Animal.', 'The compiler goes by the variable.'],
+          answer: 'No, it does not compile. Declare it as a `Dog` if you need that.',
+        },
+        {
+          title: 'No tricks yet',
+          ask: 'In the animation, make a dog with 0 tricks. Which part is built first?',
+          algo: 'pl-java-in-build',
+          input: { s: 'Bo', k: '0' },
+          answer: 'The Animal part with the name. Only then come the tricks.',
+        },
       ],
     },
     {
@@ -145,6 +180,17 @@ const dispatch: Page = {
         ['Dispatch', 'Finding the method to run: start at the object’s own class, then go up.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-in-story-courier', caption: 'Put the same person at two doors. The courier’s sentence never changes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the courier want?', 'A signature. How it looks is not the courier’s business.'],
+        ['What would a list of rules cost?', 'For each new neighbour, one more line: if it is Gran, then a cross. And such a list in every place that asks.'],
+        ['Who knows best how Gran signs?', 'Gran. So the knowledge belongs to her, not to the courier.'],
+        ['What must all of them share, then?', 'The request. Everyone understands “please sign here”, and answers in their own way.'],
+        ['When is it decided who answers?', 'When the door opens. In Java, the object that is really there answers the call: **dynamic dispatch**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-climb', caption: 'Which object makes speak climb the furthest?' },
     { t: 'syntax', id: 'override', title: 'The same method, another answer' },
     {
@@ -179,6 +225,30 @@ const dispatch: Page = {
         { do: '`hello()`: Dog has none, so go up. Animal’s hello runs.', now: { object: 'a Dog' } },
         { do: 'It calls `speak()`. The search starts at the object again, not at Animal.', now: { object: 'a Dog' } },
         { do: 'Dog has a speak of its own, and that one answers.', now: { object: 'a Dog' }, out: 'Hello, Woof' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The area of shapes',
+          ask: 'A list holds circles and squares. You want the sum of all areas. Who works out each area?',
+          work: ['The loop only says `s.area()`.', 'A circle multiplies by pi, a square multiplies its sides.', 'Tomorrow a triangle comes, and the loop stays as it is.'],
+          answer: 'Each shape itself. The loop only adds up.',
+        },
+        {
+          title: 'Nothing of its own',
+          ask: '`Puppy` extends `Dog`, and doesn’t write `speak`. What does a puppy say?',
+          work: ['The search starts at Puppy: nothing there.', 'One up, at Dog: there is a `speak`.'],
+          answer: 'What a Dog says. The search goes up until it finds one.',
+        },
+        {
+          title: 'Another method',
+          ask: 'In the animation, call `eat` on a Dog. How far does the call climb?',
+          algo: 'pl-java-in-climb',
+          input: { s: 'Dog', m: 'eat' },
+          answer: 'One step, to Animal. Dog has no `eat` of its own.',
+        },
       ],
     },
     {
@@ -263,6 +333,16 @@ const lookalike: Page = {
         ['Declared type', 'The type written in front of the variable.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Who picks the right Ravi?', 'The post room, long before the letter is opened. It has only the envelope to go by.'],
+        ['What is the envelope in Java?', 'The type written in front of the variable. The compiler sees that, and nothing else.'],
+        ['And what is inside?', 'The object. What it really is shows only while the program runs, and by then the choice is made.'],
+        ['So are there two choices?', 'Yes. Which method, by name and parameter types: the compiler. Whose version of that method: the object.'],
+        ['Where does it go wrong?', 'I write the same name with another parameter, and think I replaced it. I added an **overload**, not an **override**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-overload', caption: 'Now give Point an equals(Object).' },
     { t: 'syntax', id: 'both', title: 'Overload or override?' },
     {
@@ -296,6 +376,30 @@ const lookalike: Page = {
         { do: 'o leads to the text hi. But it is written down as an Object.', now: { o: 'hi' } },
         { do: '`show(o)`: the compiler reads Object, and picks that one.', now: { o: 'hi' }, out: 'Object' },
         { do: '`show("hi")`: a text in quotes is a String, so the other one fits better.', out: 'String' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A char or an int?',
+          ask: "`print(int x)` and `print(char c)` both exist. Which one does `print('a')` call?",
+          work: ['The envelope says: a char.', 'There is one that takes exactly a char.'],
+          answer: 'The one for char. With only the int version, it would print 97.',
+        },
+        {
+          title: 'A letter too many',
+          ask: 'A class writes `public String tostring()`. What does `println(obj)` show?',
+          work: ['`println` calls `toString`, with a capital S.', '`tostring` is another name, so one more method.'],
+          answer: 'Something like `Cup@1b6d3586`. With `@Override`, the compiler would have told you.',
+        },
+        {
+          title: 'The right parameter',
+          ask: 'In the animation, give Point an `equals(Object)`. Does `contains` find it now?',
+          algo: 'pl-java-in-overload',
+          input: { s: 'Object' },
+          answer: 'Yes. Now it replaces the old one, and the list calls it.',
+        },
       ],
     },
     {
@@ -363,6 +467,16 @@ const downwards: Page = {
         ['Pattern', 'A test that names the thing when it fits: `Dog d`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know about a brown box?', 'That it is a box. I may carry it and stack it. Whether it breaks, the box doesn’t say.'],
+        ['When do I need to know more?', 'When I want to do something that only some of them can take. Before that, I have to ask.'],
+        ['What if I just claim it is glass?', 'If I am wrong, everything stops, in the middle of work. A claim is not a question.'],
+        ['What do I do after a yes?', 'I use it as what it is. So the answer should hand me the thing with its real type.'],
+        ['Can that be one step?', 'Yes: `if (a instanceof Dog d)`. It asks, and if it is true, d is that Dog. This is a **pattern**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-in-down', caption: 'Is a Puppy a Dog? Is a Dog a Puppy?' },
     { t: 'syntax', id: 'pattern', title: 'Ask and name in one go' },
     {
@@ -393,6 +507,30 @@ const downwards: Page = {
       goal: 'Ask each of three animals if it is a Dog.',
       algo: 'pl-java-in-down',
       input: { s: 'Cat Puppy Cat' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Better not to ask',
+          ask: 'A loop asks each animal: Dog? then bark. Cat? then miaow. Is there a better way?',
+          work: ['Every animal makes a sound: that is one request.', 'Each knows its own.', 'A new animal would need another `if` here.'],
+          answer: 'Yes: a method `speak()` that each class overrides. Then nobody asks.',
+        },
+        {
+          title: 'A number or a text',
+          ask: '`Object x = 7;` What does `x instanceof Integer n && n > 5` give?',
+          work: ['7 was put into an Integer box, so the first part is true.', 'n is 7 now, and 7 > 5 is true.'],
+          answer: 'true. With a text in x, the second part is never looked at.',
+        },
+        {
+          title: 'Puppies only',
+          ask: 'In the animation, take `Puppy Dog`. For how many is “is it a Dog?” true?',
+          algo: 'pl-java-in-down',
+          input: { s: 'Puppy Dog' },
+          answer: 'For both. A Puppy is a Dog as well.',
+        },
+      ],
     },
     {
       t: 'use',

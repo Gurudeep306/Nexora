@@ -27,6 +27,17 @@ const array: Page = {
         ['Capacity', 'How many would fit before it needs a longer array.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-li-story-bench', caption: 'Try seat 0, then seat 4. The seat decides how much has to be moved.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want from a list?', 'To find place 500 at once, and to have room for one more.'],
+        ['What finds a place at once?', 'Seats side by side, all of the same width. Place 500 lies 500 widths from the start, so I need not search.'],
+        ['And what does that cost?', 'There are no gaps. Whoever sits down in the middle needs everyone behind to move over.'],
+        ['What if the bench is full?', 'Then take a longer bench, and everybody changes over once. If it is much longer, that happens seldom.'],
+        ['Must I do all this by hand?', 'With an array, yes. An **ArrayList** is such a row of seats, and does the moving and changing over for you.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-shift', caption: 'Try position 0, then the last one.' },
     { t: 'syntax', id: 'by-position', title: 'Add, set, remove' },
     {
@@ -60,6 +71,30 @@ const array: Page = {
         { do: '`add(0, 9)`: all three move over, then 9 sits down in front.', now: { xs: '[9, 1, 2, 3]' } },
         { do: '`add(2, 8)`: position 2 is now the 2. It and the 3 move over.', now: { xs: '[9, 1, 8, 2, 3]' } },
         { do: 'Print the list. The second add counted in the new list, not in the old one.', now: { xs: '[9, 1, 8, 2, 3]' }, out: '[9, 1, 8, 2, 3]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The front of the queue',
+          ask: 'A list has 1000 items. How many move when you call `remove(0)`?',
+          work: ['Item 0 leaves a gap at the front.', 'There are no gaps in an ArrayList.', 'So items 1 to 999 each move back by one.'],
+          answer: '999. With `remove(999)`, the last one, nobody moves.',
+        },
+        {
+          title: 'Two adds in a row',
+          ask: 'The list is a, b. First `add(1, "x")`, then `add(1, "y")`. What is it now?',
+          work: ['x goes to position 1, and b moves over: a, x, b.', 'y goes to position 1 too, and x moves over: a, y, x, b.'],
+          answer: 'a, y, x, b. The later one stands in front.',
+        },
+        {
+          title: 'At the very end',
+          ask: 'In the animation, put the new item at position 5, behind the last one. Who moves?',
+          algo: 'pl-java-li-shift',
+          input: { i: '5' },
+          answer: 'Nobody. That is why `add(x)`, without a position, is quick.',
+        },
       ],
     },
     {
@@ -154,6 +189,17 @@ const linked: Page = {
         ['Iterator', 'A helper that walks along, and remembers where it is.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-li-story-hunt', caption: 'Note 4 is no further away than note 1, but you don’t know that.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What was the trouble with the bench?', 'One newcomer at the front, and everybody moves. They all sit side by side, so a place has to be made.'],
+        ['Must neighbours sit side by side?', 'Only if I find them by counting seats. If each one tells me where the next one is, they can be anywhere.'],
+        ['How does somebody join, then?', 'Two or three notes are rewritten: “after me comes the new one”. Nobody else notices.'],
+        ['What have I lost?', 'The numbers of the seats. To find the 500th, I have to ask 499 others on the way.'],
+        ['When is that a good bargain?', 'When I walk along anyway, and change things where I stand. Items with links from one to the next are a **linked list**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-walk', caption: 'Which position takes the longest?' },
     { t: 'syntax', id: 'ends', title: 'Both ends, and a cursor' },
     {
@@ -191,6 +237,30 @@ const linked: Page = {
         { do: 'After the middle, Java starts from the back, and the way gets shorter again.', now: { i: '999', arrows: '249500' } },
         { do: 'That was the cost of `get(i)`.', now: { arrows: '249500' }, out: 'with get(i): 249500' },
         { do: 'One walk only follows the links between 1000 items.', out: 'with for-each: 999' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The shorter way',
+          ask: 'A LinkedList has 8 items. How many links to `get(6)`?',
+          work: ['The list knows both ends.', 'From the front: 0, 1, 2 … 6, that is 6 links.', 'From the back: 7, then 6. That is 1 link.'],
+          answer: 'One link, from the back. The middle is the furthest away.',
+        },
+        {
+          title: 'Two new neighbours',
+          ask: 'Between b and c you want x. Which links change?',
+          work: ['b must say: after me comes x.', 'c must say: before me comes x.', 'x gets links to both of them.'],
+          answer: 'The links of b, c and x. All the others stay as they are.',
+        },
+        {
+          title: 'The last one',
+          ask: 'In the animation, ask for `get(5)`, the last of six. How far is the walk?',
+          algo: 'pl-java-li-walk',
+          input: { i: '5' },
+          answer: 'No walk at all: the list knows its last node.',
+        },
       ],
     },
     {
@@ -273,6 +343,17 @@ const removing: Page = {
         ['Exception', 'An error that stops the program, unless you catch it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-li-story-count', caption: 'Let place 3 leave. All is well, and that is what makes this mistake so hard to find.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I remember while I walk?', 'Only the place I am at. “I have done places 0 and 1, so next is 2.”'],
+        ['What does a removal change?', 'Everyone behind moves up by one. Place 2 now holds somebody else.'],
+        ['Who gets hurt?', 'The one who moved from place 2 to place 1. I am past that place, so I never look at them.'],
+        ['Can I notice it myself?', 'Hardly: the walk looks normal. But the list could count its changes, and the walk could compare the count.'],
+        ['And who may remove, then?', 'Whoever does the walking, because they know their place. That is `removeIf`, or the `remove` of the **iterator**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-mod', caption: 'Now try 1 4 5. The mistake is the same, and nothing warns you.' },
     { t: 'syntax', id: 'remove-if', title: 'Two ways that work' },
     {
@@ -306,6 +387,30 @@ const removing: Page = {
         { do: 'It reads 2. That is the one to remove.', now: { x: '2', xs: '[1, 3]' } },
         { do: 'The walk has seen two items, and the list now has two. So it thinks it is done.', now: { x: '2', xs: '[1, 3]' } },
         { do: '3 was never looked at, and no error came. That is luck, and a trap.', now: { xs: '[1, 3]' }, out: '1 2 [1, 3]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Sold out',
+          ask: 'The stock is 3, 0, 0, 5. You want every 0 out. Which line?',
+          work: ['The rule for one item: `x == 0`.', '`xs.removeIf(x -> x == 0)` asks each item once.', 'Two zeros side by side are no trouble: the list does the walk itself.'],
+          answer: '`removeIf`, and 3, 5 are left.',
+        },
+        {
+          title: 'Counting backwards',
+          ask: 'Someone walks from the last position to the first, and calls `remove(i)`. Is anyone skipped?',
+          work: ['Remove position 3, and only items after 3 move.', 'Those have been looked at already.', 'Position 2 is still the same item.'],
+          answer: 'Nobody is skipped. It works, but `removeIf` says it more clearly.',
+        },
+        {
+          title: 'The silent one',
+          ask: 'In the animation, take 1 4 5. Is there an error?',
+          algo: 'pl-java-li-mod',
+          input: { a: '1 4 5' },
+          answer: 'No error, and still 5 was never looked at. Quiet does not mean right.',
+        },
       ],
     },
     {
@@ -390,6 +495,16 @@ const sub: Page = {
         ['to', 'The first position after it. It is not included.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to work on?', 'Three photos in the middle of five. The others should stay as they are.'],
+        ['What if I take them out first?', 'Then I have two rows. After the work, I must put everything back at the right places.'],
+        ['Do I need photos of my own?', 'No. I want to change those that lie there. So all I need is to know where my part starts and ends.'],
+        ['How do I say that?', 'With two positions: the first one in, and the first one out. Their difference is the length.'],
+        ['And who works on it?', 'Anything that works on a list. The frame behaves like a list of its own: a **window**, made by `subList`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-li-sub', caption: 'One line clears a whole range.' },
     { t: 'syntax', id: 'sub', title: 'From here, up to there' },
     {
@@ -424,6 +539,30 @@ const sub: Page = {
         { do: '`subList(1, 4)` shows positions 1, 2 and 3.', now: { xs: '[5, 4, 3, 2, 1]', window: '[4, 3, 2]' } },
         { do: 'Sort the window. The items change places in the list itself.', now: { xs: '[5, 2, 3, 4, 1]', window: '[2, 3, 4]' } },
         { do: 'Print the whole list. 5 and 1 never moved.', now: { xs: '[5, 2, 3, 4, 1]' }, out: '[5, 2, 3, 4, 1]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Page 3',
+          ask: 'A shop shows 10 results per page. Which window is page 3?',
+          work: ['Page 1 is `subList(0, 10)`, page 2 is `subList(10, 20)`.', 'Each page begins where the last one ended.', 'So page 3 begins at 20.'],
+          answer: '`subList(20, 30)`, if there are that many. Otherwise, end at `size()`.',
+        },
+        {
+          title: 'The last two',
+          ask: 'How do you get the last two items of a list `xs`?',
+          work: ['The end is `xs.size()`, because the end is left out.', 'Two items: so the start is two before that.'],
+          answer: '`xs.subList(xs.size() - 2, xs.size())`.',
+        },
+        {
+          title: 'The whole list',
+          ask: 'In the animation, take from 0 to 5. What does `clear` leave?',
+          algo: 'pl-java-li-sub',
+          input: { from: '0', to: '5' },
+          answer: 'Nothing. The window covered all five items.',
+        },
       ],
     },
     {

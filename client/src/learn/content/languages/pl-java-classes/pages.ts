@@ -26,6 +26,17 @@ const objects: Page = {
         ['Method', 'A function that runs on one object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-cl-story-remotes', caption: 'Whoever presses: both hear the same TV.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What belongs to a TV?', 'What it remembers: how loud it is, which channel. And what you can do with it: louder, next channel.'],
+        ['Why keep these together?', 'If the sound is changed in one corner of the program and stored in another, nobody can say who does what.'],
+        ['How many TVs do I need?', 'As many as I like, all built alike. So I write the plan once, and build from it.'],
+        ['What do I hold in my hand, then?', 'Not the TV. I hold something that leads to it: a remote. I can give you a second one for the same TV.'],
+        ['What are these called in Java?', 'The plan is a **class**, the TV is an **object**, and the remote is a variable that holds a **reference**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-cl-arrows', caption: 'How often does new run? That is how many Cups there are.' },
     { t: 'syntax', id: 'class', title: 'A plan, and two objects' },
     {
@@ -60,6 +71,30 @@ const objects: Page = {
         { do: 'A second `new`, a second cup. b leads there.', now: { a: '5 ml', b: '5 ml' } },
         { do: 'println asks the cup for its text: `toString()`.', now: { a: '5 ml', b: '5 ml' }, out: '5 ml' },
         { do: '`a == b` asks: do both lead to the same cup? No, there are two.', now: { a: '5 ml', b: '5 ml' }, out: 'false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Count the objects',
+          ask: '`Cup a = new Cup(); Cup b = a; Cup c = new Cup();` How many cups are there?',
+          work: ['Each `new` builds one cup: that makes two.', '`b = a` copies the way to the first cup.'],
+          answer: 'Two cups, and three variables.',
+        },
+        {
+          title: 'Handed to a method',
+          ask: 'You call `wash(a)`, and the method sets `cup.ml = 0`. Is your cup empty?',
+          work: ['The method gets a copy of the reference.', 'It leads to the same cup.', 'So it changes the one cup there is.'],
+          answer: 'Yes. You gave away a second remote, not a second cup.',
+        },
+        {
+          title: 'Empty from the start',
+          ask: 'In the animation, fill to 0. How many cups are there?',
+          algo: 'pl-java-cl-arrows',
+          input: { x: '0' },
+          answer: 'Still two. Both hold 0, so they look the same, and are not the same.',
+        },
       ],
     },
     {
@@ -143,6 +178,16 @@ const constructors: Page = {
         ['Default value', 'What a field has before anyone writes: 0, false or null.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['When is a phone ready for use?', 'When all it needs has been set. Before that, it is a box that can do strange things.'],
+        ['Who should make sure of that?', 'Not the owner, weeks later. The best moment is right at the start, when it is switched on for the first time.'],
+        ['What must be asked then?', 'What it can’t do without, and can’t guess. For a cup: how much is in it.'],
+        ['And what can be set without asking?', 'What is the same for all, such as the size. That stands right beside the field.'],
+        ['How do I force it?', 'Let `new` run a piece of code that wants these values. Without them, it doesn’t compile. That code is the **constructor**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-cl-birth', caption: 'Pour 80 into a cup that holds 50.' },
     { t: 'syntax', id: 'construct', title: 'Same name as the class, no result' },
     {
@@ -177,6 +222,30 @@ const constructors: Page = {
         { do: 'Its first line is `this(1)`: go to the other one first.', now: { size: '1' } },
         { do: 'That one runs to its end.', now: { size: '1' }, out: 'any' },
         { do: 'Back to the first one, and on to its next line.', out: 'small' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A ticket for a train',
+          ask: 'A ticket has a passenger, a seat, a price and a “used” mark. What should the constructor ask for?',
+          work: ['Nobody can guess passenger, seat and price.', 'A new ticket is never used: false is right for all.'],
+          answer: 'Passenger, seat and price. `used` starts as false by itself.',
+        },
+        {
+          title: 'No constructor at all',
+          ask: 'A class has only `int ml;` and no constructor. Does `new Cup()` work? What is ml?',
+          work: ['If you write none, Java adds an empty one.', 'An int field starts with 0.'],
+          answer: 'It works, and ml is 0. As soon as you write one yourself, the free one is gone.',
+        },
+        {
+          title: 'Too much in it',
+          ask: 'In the animation, pour 80 into a cup for 50. What does the constructor do?',
+          algo: 'pl-java-cl-birth',
+          input: { n: '80' },
+          answer: 'It stores only 50. So there is never a cup with more in it than fits.',
+        },
       ],
     },
     {
@@ -259,6 +328,17 @@ const guarded: Page = {
         ['Getter', 'A method that only hands out a value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-cl-story-machine', caption: 'Ask for exactly what is left. Then ask for one more.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must always be true?', 'That the account never goes below zero. It is a rule about one number.'],
+        ['Who could break it?', 'Everyone who may write to that number. In a large program, that can be a thousand places.'],
+        ['Can I check in all of them?', 'I can try. But the next person who adds a line doesn’t know the rule.'],
+        ['What if there were only one place?', 'Then one check is enough. So nobody may touch the number, and all have to ask.'],
+        ['How do I say that in Java?', 'The field is **private**, and there is one public method that checks and then changes it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-cl-guard', caption: 'Try to pay 0, or −50. What would happen without the guard?' },
     { t: 'syntax', id: 'access', title: 'Who may touch what' },
     {
@@ -293,6 +373,30 @@ const guarded: Page = {
         { do: '`players()` hands out the list itself, not a copy.', now: { players: '[Asha, Ravi]' } },
         { do: '`clear()` empties it. That is the list inside the team.', now: { players: '[]' } },
         { do: 'Ask the team: nobody is left.', now: { players: '[]' }, out: '0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A thermostat',
+          ask: 'A room may be set from 5 to 30 degrees. Someone sends 300. What should the class offer?',
+          work: ['Not the field: then 300 goes straight in.', 'A method `set(int t)` that looks first.', 'If t is out of range, it changes nothing, and says so.'],
+          answer: 'A private field, and one method that knows the rule.',
+        },
+        {
+          title: 'Reading is harmless?',
+          ask: 'A class hands out its `List` of players with a getter. Can its rule still be broken?',
+          work: ['A number is copied when it is handed out.', 'For a list, only the way to it is copied.', 'So whoever gets it can add and remove.'],
+          answer: 'Yes. Hand out `List.copyOf(players)`.',
+        },
+        {
+          title: 'Paying nothing',
+          ask: 'In the animation, try to pay 0, then −50. What does the guard say?',
+          algo: 'pl-java-cl-guard',
+          input: { a: '0 -50' },
+          answer: 'No, twice. Without that check, paying −50 would add money.',
+        },
       ],
     },
     {
@@ -377,6 +481,17 @@ const statics: Page = {
         ['Constant', 'A value that never changes, such as `MAX`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-cl-story-school', caption: 'Which number is changed by each new pupil, and which never again?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does each pupil own?', 'Their own roll number and name. If Asha’s number changes, Ravi’s stays.'],
+        ['Can one pupil say how many there are?', 'No. Each knows only about themselves. The answer belongs to no pupil, but to the school.'],
+        ['So where should the count be?', 'In one place that all share, and that is there even before the first pupil comes.'],
+        ['How do I tell the two apart?', 'I ask: if there were ten objects, would I want ten of these, or one?'],
+        ['And how do I write “one”?', 'With the word **static**. The value then belongs to the class, and there is only one of it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-cl-static', caption: 'Which number changes at each new, and which never?' },
     { t: 'syntax', id: 'static', title: 'Ask the class, not an object' },
     {
@@ -412,6 +527,30 @@ const statics: Page = {
         { do: '`a.hit()` again.', now: { 'a.count': '2', 'b.count': '0', total: '2' } },
         { do: '`b.hit()`: b’s count starts from its own 0. The total goes on.', now: { 'a.count': '2', 'b.count': '1', total: '3' } },
         { do: 'Print a’s count and the total.', now: { 'a.count': '2', 'b.count': '1', total: '3' }, out: '2 and 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The interest rate',
+          ask: 'A bank has a thousand accounts, and one rate for all. Which is static: the balance or the rate?',
+          work: ['A thousand accounts have a thousand balances.', 'The rate is one number. If it changes, it changes for all.'],
+          answer: 'The rate. If each account can have its own, it is a field again.',
+        },
+        {
+          title: 'A method without an object',
+          ask: '`toCelsius(double f)` uses nothing but f. Should it be static?',
+          work: ['It reads no field of any object.', 'You would have to build an object just to ask it.'],
+          answer: 'Yes. Then you call it on the class: `Temp.toCelsius(98)`.',
+        },
+        {
+          title: 'Only one ticket',
+          ask: 'In the animation, make a single ticket. How many places are there for `made`, and how many for `no`?',
+          algo: 'pl-java-cl-static',
+          input: { k: '1' },
+          answer: 'One each. With five tickets, `made` still has one place, and `no` has five.',
+        },
       ],
     },
     {

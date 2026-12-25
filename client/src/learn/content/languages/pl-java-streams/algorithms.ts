@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { words } from '../javaInput'
 import { oneOf, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Streams: words dropped into groups, one item at a time through the whole
@@ -184,4 +185,4 @@ export const maybe: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [grouping, single, flat, maybe]
+export const algorithms: Algorithm[] = [...stories, grouping, single, flat, maybe]

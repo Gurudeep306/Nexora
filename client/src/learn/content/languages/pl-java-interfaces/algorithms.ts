@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { exact } from '../javaInput'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Interfaces and abstract classes: a promise with every slot filled, a new
@@ -133,4 +134,4 @@ export const row: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [promise, later, plan, row]
+export const algorithms: Algorithm[] = [...stories, promise, later, plan, row]

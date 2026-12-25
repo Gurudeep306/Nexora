@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Classes: two variables and one object, an object being born step by step,
@@ -153,4 +154,4 @@ export const shared: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [arrows, birth, guard, shared]
+export const algorithms: Algorithm[] = [...stories, arrows, birth, guard, shared]
