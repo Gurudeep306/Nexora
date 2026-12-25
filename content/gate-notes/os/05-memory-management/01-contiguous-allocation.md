@@ -21,55 +21,68 @@ sources:
 updated: "2026-12-03"
 ---
 
-A program is a list of instructions and data that lives on disk. To run it, the operating system must
-carry it into **main memory** and give it a place to live. But memory is shared: many processes want it
-at once, and none of them may be allowed to read, overwrite or crash another. This lesson is about the
-simplest way to organise that sharing: give each process **one contiguous block** of memory — a single
-stretch from some starting address to an ending address — and see what that buys and what it costs. We
-will learn how a program's addresses become real memory locations (address binding), how the MMU checks
-every access in hardware, how swapping moves whole processes in and out of memory, how fixed and
-variable partitions are carved up, why the four classic "fit" strategies behave differently, and why
-memory can be full of free space that nobody can use (fragmentation).
+Four friends get on a full bus and want to sit together. There are four free seats. But two of them are at the front and two at the back. The seats are there, and still the friends cannot sit as they wish.
+
+Main memory has the same trouble. Many programs share it, they come and go, and each one wants its place. The simplest plan is: everyone gets **one block, all in one piece**. We begin with this plan, see how far it goes, and find out where it breaks.
+
+:::why{#why-contiguous}
+- **The problem:** many processes must be in memory at the same time. None may read or overwrite the memory of another.
+- **The obvious way:** give each process one block in one piece, and note where it starts and how long it is. Two numbers, and every access can be checked.
+- **Where it hurts:** processes end at different times and leave gaps. After a while there is a lot of free memory, but in small pieces that nobody can use.
+- **The idea:** choose the gaps with care, push the blocks together now and then, or give up "in one piece". That last thought leads to the rest of this chapter.
+:::
+
+:::viz{#story-seats-viz spec="os-story-seats" mode="animate"}
+:::
+
+:::terms{#terms-contiguous}
+- **Address:** the number of a byte in memory, counted from 0.
+- **Logical address:** the number a program uses, counted from its own beginning.
+- **Physical address:** the real place in the memory chip.
+- **MMU:** the part of the hardware that turns the first into the second, at every access.
+- **Hole:** a free piece of memory between used ones.
+- **Contiguous:** all in one piece, without a gap.
+- **Fragmentation:** free memory that is there but cannot be used.
+:::
+
+:::world{#world-contiguous}
+- **Small devices:** in the chip of a washing machine, each part of the program has a fixed place, decided before it was built.
+- **`malloc` in your C program:** it looks for a gap in the heap with the same first-fit and best-fit ideas you will meet here.
+- **Files on a disk:** Chapter 7 meets the same question again. One piece is fast to read, and leaves gaps.
+- **Laptops and phones** no longer give a whole process one physical block. This lesson shows why.
+:::
+
+**The path:**
+
+1. How can a program run without knowing where it will live?
+2. The two registers that guard every access.
+3. **Swapping**, when there are too many processes.
+4. Cutting memory into parts, fixed or flexible, and choosing a gap.
+5. **Fragmentation**: how free memory becomes useless, and what helps.
 
 ## Where this fits
 
-This lesson needs only the idea of a **process** (a running program with its own state) from Chapter 1.
-Everything else — addresses, registers, the MMU — is introduced here from scratch. The next lessons in
-this chapter build directly on it: **segmentation** splits a process into named segments, **paging**
-chops memory into fixed-size frames so a process need not be contiguous at all, and the **TLB** lesson
-speeds up address translation. Chapter 6 then uses paging to build virtual memory. The allocation
-strategies of this lesson (first fit, best fit, worst fit, next fit) reappear in file allocation in
-Chapter 7.
-
-:::table{#radar title="GATE radar: contiguous allocation and fragmentation" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 12 (1994, 1995 ×2, 1996, 1998, 2001, 2005, 2015, 2020, 2007-IT, 2024, 2026) |
-| Marks | 8 one/two-mark MCQ/MSQ, 2 two-mark NAT, 2 descriptive |
-| Pattern 1 | First fit vs best fit on a given heap: which requests fit (1994, 1995, 2020) |
-| Pattern 2 | Fixed partitions + best fit queue: when does a job complete (1998, 2007-IT, 2015) |
-| Pattern 3 | Fragmentation: smallest request denied without compaction (1996), holes left after best fit (2026) |
-| Pattern 4 | Conceptual: swap space location and purpose (2001, 2005), MMU responsibilities (2024) |
-| What examiners test | Hole splitting and leftovers; best fit = smallest fitting hole; internal vs external fragmentation; compaction; the 50-percent rule; base + logical = physical, trap when logical ≥ limit; swap time = size / rate |
-:::
+- **You can already:** say what a process is (Chapter 1). Nothing else is needed.
+- **What is still missing:** where a process *lives* while it runs.
+- **What comes next:** segmentation cuts a process into a few meaningful parts. Paging cuts it into many small equal ones, and the gaps disappear. The TLB makes that fast, and Chapter 6 builds virtual memory on it.
 
 ## Logical and physical addresses, and address binding
 
 :::intuition{#address-intuition title="A program cannot know where it will live" depth="standard"}
-Imagine writing a program on your laptop and your friend running the very same file on theirs. Your
-machine may load it at physical address 14336; theirs at 2097152. The program still works on both. How?
-Because the program never uses real memory addresses directly. It uses its **own private numbering**,
-starting at 0, and the hardware translates each of those numbers into a real location at the moment of
-access. The program's numbers are **logical addresses** (also called virtual addresses); the real
-locations in memory are **physical addresses**.
+You send your program to a friend. On your machine it happens to land at address 14336, on your friend's at 2097152. The same file runs on both. How can that be?
+
+- The program never uses real addresses. It counts from **0**, in its own private numbering.
+- At every access, the hardware adds the place where the program really begins.
+
+The program's own numbers are **logical addresses** (or virtual addresses). The real places are **physical addresses**.
 :::
 
 :::definition{#logical-physical term="Logical and physical address spaces" depth="standard"}
-The **logical address space** of a process is the set of addresses the process itself generates, from 0
-up to some maximum. The **physical address space** is the set of real memory locations, from 0 up to
-the memory size minus one. The **memory-management unit (MMU)** is the hardware that maps one to the
-other: on every memory access it turns the logical address into a physical address. With contiguous
-allocation the mapping is a single addition: physical = base + logical.
+- **Logical address space:** all addresses that the process itself can use, from 0 up to a maximum.
+- **Physical address space:** all real places in memory, from 0 up to the memory size minus one.
+- **Memory-management unit (MMU):** the hardware that turns one into the other at every memory access.
+
+With one block per process, the MMU only has to add: physical = base + logical.
 :::
 
 When does the translation happen? There are three classic moments, and which one is used decides how
@@ -90,10 +103,9 @@ flexible the system is.
 :::viz{#binding-viz spec="os-mem-binding" mode="animate" depth="standard"}
 :::
 
-Modern general-purpose systems use **run-time binding** for exactly one reason: it is what makes
-swapping and compaction possible. If addresses were fixed at load time, a process could never be moved
-once loaded, and memory could never be rearranged. (Some embedded systems, where the program and the
-memory layout are both known in advance, do use compile-time binding and skip the MMU entirely.)
+Why do today's systems wait until **run time**? Because only then can a process be **moved**. If its addresses were fixed when it was loaded, it could never change its place, and neither swapping to another place nor pushing blocks together would work.
+
+Some small embedded systems know the program and the memory in advance. They bind at compile time and need no MMU.
 
 :::trick{#relocation-trick title="One addition per access" depth="quick"}
 With base/limit hardware, translating an address costs one comparison and one addition, done by the MMU
@@ -151,11 +163,12 @@ swapping and compaction.
 ## The MMU: base and limit registers
 
 :::intuition{#mmu-intuition title="A toll booth that checks and redirects every car" depth="standard"}
-Think of every memory access as a car arriving at a toll booth. The booth has two pieces of
-information: a **pass limit** (how far the car may go) and a **starting gate number** (where this
-car's journey begins in the real city). If the car's requested kilometre exceeds the pass limit,
-the booth **stops it** — no exception. Otherwise the booth stamps it with gate number + kilometre
-and waves it through. The booth is the MMU; the stamp is the physical address.
+Counting from 0 is only half of the job. What stops a program from asking for address 5,000,000, which belongs to somebody else? A guard who checks **every** access, with two numbers in hand:
+
+- the **limit**: how long is this block? If the address is not below it, stop.
+- the **base**: where does the block begin? Add this, and go on.
+
+First check, then add. The guard is the MMU, a piece of hardware, so this costs almost no time.
 :::
 
 :::definition{#base-limit-mmu term="Base and limit registers, and the MMU's two jobs" depth="standard"}
@@ -173,16 +186,17 @@ protection**: a process can touch only its own block.
 :::viz{#mmu-viz spec="os-mem-mmu" mode="animate" depth="standard"}
 :::
 
-The limit register holds a **size**, not an end address — a classic off-by-one trap: with limit 500 the
-legal logical addresses are 0…499, and logical 500 itself already traps. Note also that base and limit
-are per-process: the OS stores them in the process's PCB and loads them into the MMU registers on every
-context switch, which is why protection survives switching between processes.
+**A size, not an end.** With limit 500, the legal logical addresses are 0…499. Address 500 is already outside.
+
+**One pair per process.** The OS keeps base and limit in the PCB and loads them into the MMU at every context switch. So the protection always fits the process that is running now.
 
 :::theorem{#mmu-tasks name="What the MMU does in hardware" depth="standard"}
-In a base/limit (and later, paging) system the MMU — not the OS — (a) translates every logical address
-to a physical one, and (b) raises a trap whenever the address is illegal (outside the limit, or, in paged
-systems, a page not present or a write to a read-only page). Allocating memory, creating page tables and
-choosing victims are **OS** jobs, done in software.
+The **MMU**, in hardware, does two things at each access:
+
+- it translates the logical address into a physical one;
+- it raises a trap if the access is illegal: outside the limit, or with paging, a page that is not present or a write to a read-only page.
+
+The **OS**, in software, does the rest: it hands out memory, builds the tables and chooses who must leave.
 :::
 
 :::proof{#mmu-tasks-proof of="mmu-tasks" depth="standard"}
@@ -284,28 +298,28 @@ isolation — this is why the register save/restore is part of the context switc
 ## Swapping
 
 :::intuition{#swap-intuition title="When memory fills up, someone must leave" depth="standard"}
-Suppose memory holds three processes and a fourth arrives. There is no free block big enough. The OS
-has two choices: refuse the new process, or **swap** one of the residents out to disk, freeing its
-memory, and swap the newcomer in. Swapping is the oldest way to get more processes into memory than
-physically fit — at the price of disk traffic.
+Three processes fill the memory, and a fourth wants to run. One of the three is only waiting for the keyboard. Why should it keep its place?
+
+Write it to the disk, and give the place to the newcomer. Later, bring it back. More processes can take part than fit in at once. The price is disk time, and there is a lot of it.
 :::
 
 :::definition{#swap-space term="Swapping, roll out / roll in, and swap space" depth="standard"}
-**Swapping** means moving a whole process between main memory and a reserved area of the disk called the
-**swap space**. A process that is swapped out is not runnable until it is swapped back in (**roll
-out / roll in**). The swap space lives on the **disk**, not in RAM: disk is the only storage big and cheap
-enough, and its contents survive while the process waits. The time to swap a process of size $S$ at a
-disk transfer rate $r$ is $S / r$; swapping out and later back in costs $2S/r$ of disk time in total.
+**Swapping** means moving a whole process between main memory and a reserved area of the disk, the **swap space**.
+
+- While it is out, it cannot run. It must first be brought back (**roll out / roll in**).
+- The swap space is on the **disk**, not in RAM: there is much more room there, and it is cheap.
+- For a process of size $S$ and a disk that moves $r$ bytes per second, one way takes $S / r$. Out and back in takes $2S/r$.
 :::
 
 :::viz{#swapping-viz spec="os-mem-swapping" mode="animate" depth="standard"}
 :::
 
-The OS keeps a **swap-space map** of which disk regions are free, and a **ready queue** of processes
-waiting to be swapped in. When memory pressure rises, the swapper picks a victim — classically a
-low-priority or blocked process — rolls it out, and rolls in a process from the ready queue. If the disk
-is slow relative to memory, the CPU can sit idle while swaps run; that cost is why swapping whole
-processes is considered heavyweight and why paging (Chapter 6) swaps individual pages instead.
+The OS keeps a map of the free places in the swap space, and a queue of the processes that are ready but out on the disk. When memory gets tight, the swapper
+
+1. picks a victim, usually one that is blocked or has low priority, and rolls it out;
+2. rolls in a process from the queue.
+
+A whole process is a lot to move, and the CPU may have nothing to do meanwhile. That is why modern systems move single pages instead (Chapter 6).
 
 :::note{#recap-swapping title="Recap" depth="quick"}
 Swapping moves whole processes between memory and the swap space on disk. Swap time = size / rate,
@@ -393,10 +407,7 @@ on the disk and holds process data.)
 ## Contiguous allocation
 
 :::intuition{#contig-intuition title="One locker per student, all in a row" depth="standard"}
-A cloakroom assigns each student one locker, and a student's belongings must all fit inside that
-single locker — you cannot split them across two lockers. Memory with contiguous allocation works the
-same way: each process gets one unbroken stretch of addresses, and the OS must find a gap big enough
-for the whole process before it can be loaded.
+Back to the bus. The rule is now: a group sits together, all in one piece, or it does not get on. For memory this means that the OS must find one gap that is big enough for the *whole* process. Two gaps of half the size are of no use.
 :::
 
 With contiguous allocation, each process occupies **one single block** of memory: no holes inside, no
@@ -414,21 +425,20 @@ There are two ways to divide memory into partitions in the first place.
 ### Fixed partitions
 
 :::definition{#fixed-partitions-def term="Fixed partitions (MFT)" depth="standard"}
-The OS divides memory **once**, at boot, into a fixed number of partitions, possibly of different sizes.
-Each partition holds exactly one process. The **degree of multiprogramming** (how many processes are
-in memory) is fixed at the number of partitions. A process is placed in the first partition big enough
-(or the smallest big enough — the fit strategies below apply here too), and the partition is never
-split: whatever is left inside is wasted.
+The OS divides memory **once**, when it starts, into a fixed number of partitions. They may have different sizes.
+
+- Each partition holds exactly one process. So the number of partitions is the greatest number of processes in memory (the **degree of multiprogramming**).
+- A process gets a free partition that is big enough.
+- The partition is never cut. What is left over inside is wasted.
 :::
 
 :::viz{#fixed-viz spec="os-mem-fixed-partitions" mode="animate" depth="standard"}
 :::
 
 :::definition{#internal-fragmentation term="Internal fragmentation" depth="standard"}
-**Internal fragmentation** is memory that is allocated to a partition but unused inside it: the leftover
-of a fixed partition after a smaller process is placed there. It is "internal" because it sits inside
-an allocated region and no other process can ever use it. With fixed partitions of sizes $p_i$ and
-jobs of sizes $s_i$ placed in them, the internal fragmentation is $\sum (p_i - s_i)$.
+**Internal fragmentation** is memory that was handed out but is not used: the rest of a partition after a smaller process has moved in. It is "internal" because it lies *inside* a block that belongs to somebody. Nobody else can have it.
+
+With partitions of sizes $p_i$ and jobs of sizes $s_i$ in them, it adds up to $\sum (p_i - s_i)$.
 :::
 
 :::note{#internal-why title="Why it matters in GATE" depth="quick"}
@@ -461,11 +471,14 @@ address, which makes merging easy).
 ### The four fit strategies
 
 :::intuition{#fit-intuition title="Choosing a gap on a crowded shelf" depth="standard"}
-A shelf has gaps of different widths between the books. A new book of width $r$ must go into ONE gap
-of at least $r$; if the gap is wider, the leftover stays as a narrower gap. Which gap do you choose?
-The first one that fits (fast, but uses up low gaps), the smallest that fits (neatest leftover, but
-creates slivers), the largest (keeps big gaps big), or the first after where you last put a book
-(spreads the wear). Those four choices are exactly the four fit strategies.
+Somebody left the bus, and now there are several gaps. A pair gets on. Where should they sit?
+
+- In the **first** gap that is big enough. Quick to decide.
+- In the **smallest** gap that is big enough. It keeps the big gaps for big groups, but leaves tiny ones behind.
+- In the **largest** gap. What is left over is still useful, but the big gaps are soon gone.
+- In the next gap **after the last place** you used.
+
+These are the four fit strategies.
 :::
 
 Given a request of size $r$ and a list of holes, the strategies differ only in **which** hole they pick:
@@ -499,10 +512,9 @@ fails only when no hole is big enough.
 ### Keeping track of free memory: the free-space list
 
 :::intuition{#freelist-intuition title="The library's gap ledger" depth="standard"}
-A library that lends out shelf space keeps a ledger of every empty stretch of shelf, written in order
-of position so that when a section is returned, the librarian can instantly see whether it touches
-another empty stretch and merge them. The OS does the same with its list of holes — as a linked list
-of (start, size) entries, or as a bitmap with one bit per unit.
+To choose a gap, you must know the gaps. The OS keeps a list of them, sorted by address: where each begins and how long it is. Why sorted? When a block is given back, one look at its two neighbours shows whether they are free too. Then they are joined into one bigger hole.
+
+The other way is a bitmap: one bit for every small unit of memory.
 :::
 
 The OS must remember where the holes are. Two classic structures do this.
@@ -541,12 +553,13 @@ choices to make.
 | Classic verdict | fast, decent in practice | good locality, bad slivers | rarely better | spreads wear, avoids one hot region |
 :::
 
-Simulations (the classic Knuth study of first fit) show that first fit and next fit perform similarly
-and both beat best fit on **memory utilisation** over long random workloads, even though best fit wins
-on the single-request leftover — because best fit's slivers are exactly what later requests cannot use.
-Worst fit needs the full scan and destroys large holes, so it is used rarely. In practice most systems
-use first fit or next fit (or a buddy system, a tree-based variant of contiguous allocation that splits
-holes only into halves).
+Which one is best over a long time? Simulations, such as Knuth's well-known study, give a surprising answer:
+
+- **First fit** and **next fit** do about equally well, and usually no worse than best fit. They are also faster.
+- **Best fit** leaves the smallest rest *each time*. Exactly these slivers are too small for anybody later.
+- **Worst fit** must look at every hole and uses up the big ones. It is rarely used.
+
+A relative is the **buddy system**, which cuts holes only into halves, so joining them again is easy.
 
 :::note{#fit-why title="Why it matters in GATE" depth="quick"}
 GATE 1994, 1995, 2020 and 2026 (below) are all fit-strategy simulations on a given heap. The common
@@ -555,10 +568,12 @@ leftover but can fail a later request that first fit would place.
 :::
 
 :::trick{#queue-trick title="Simulate fixed-partition queues event by event" depth="quick"}
-When jobs queue for fixed partitions: at t=0 place every job that fits (best fit among free
-partitions); each time a job finishes, free its partition and immediately start the first waiting job
-that fits. Worked use: in example ex-fixed-3 this gives J4 completing at t = 3 — the same pattern as
-GATE 1998 and 2007-IT below, whose scenes os-mem-pyq-1998 and os-mem-pyq-2007 walk every event.
+When jobs queue for fixed partitions, go from event to event:
+
+1. At t = 0, place every job that fits, best fit among the free partitions.
+2. Whenever a job finishes, its partition is free. Start the first waiting job that fits.
+
+*Worked use:* in ex-fixed-3 this gives J4 completing at t = 3. GATE 1998 and 2007-IT below work in the same way, and their scenes walk through every event.
 :::
 
 :::trap{#trap-fit-choice title="Best fit is not always best" depth="standard"}
@@ -789,9 +804,12 @@ its leftover is ≤ any other strategy's leftover. (This is statement C of GATE 
 ## Fragmentation
 
 :::intuition{#frag-intuition title="Free space that cannot be used" depth="standard"}
-A bookshelf has 550 empty centimetres, but every gap is at most 250 cm — you cannot shelve a 300 cm
-encyclopedia. The space is free, yet useless. Memory behaves the same way when free blocks are scattered:
-that is fragmentation.
+You have now seen both ways in which free memory is lost. Give them their names:
+
+- **Internal:** a couple sits on a bench for four. The other two seats are free, but the bench is taken.
+- **External:** there are four free seats in the bus, but in four different corners.
+
+To tell them apart, ask one question: does the unused memory lie *inside* somebody's block, or *between* the blocks?
 :::
 
 ### Internal fragmentation
@@ -838,18 +856,16 @@ see the walkthrough scene os-mem-pyq-1996.
 ### Compaction
 
 :::intuition{#compact-intuition title="Sliding the books to one end of the shelf" depth="standard"}
-A shelf has books scattered with small gaps between them; a long encyclopedia does not fit in any gap,
-though the total empty space is more than enough. Slide every book to the left end of the shelf and all
-the gaps merge into one big gap at the right. Compaction does exactly that to memory — and it can only
-work because every book (process) is labelled with its new position (base register).
+What would you do in the bus? Ask everybody to move up. The small gaps come together at the end, and the four friends can sit side by side.
+
+In memory this is called **compaction**. It works only if a process may be moved while it is alive. With a base register it may: copy the block, change one number, done. But everybody has to get up, and that takes time.
 :::
 
 :::definition{#compaction-def term="Compaction" depth="standard"}
-**Compaction** removes external fragmentation by moving all allocated blocks to one end of memory
-(say, low addresses), so all free space merges into a single hole at the other end. It requires
-**run-time binding**: each moved process's base register is updated, and the process continues
-unaware. The cost is the copying time, proportional to the total used memory, plus a pause while the
-OS copies.
+**Compaction** removes external fragmentation: all used blocks are moved to one end of memory, and all the free space becomes one hole at the other end.
+
+- It needs **run-time binding**. The base register of each moved process gets its new value, and the process notices nothing.
+- It costs the copying time, which grows with the amount of memory in use, and nobody runs while the OS copies.
 :::
 
 :::viz{#compaction-viz spec="os-mem-compaction" mode="animate" depth="standard"}
@@ -958,6 +974,18 @@ Count = 2.
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: contiguous allocation and fragmentation" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 12 (1994, 1995 ×2, 1996, 1998, 2001, 2005, 2015, 2020, 2007-IT, 2024, 2026) |
+| Marks | 8 one/two-mark MCQ/MSQ, 2 two-mark NAT, 2 descriptive |
+| Pattern 1 | First fit vs best fit on a given heap: which requests fit (1994, 1995, 2020) |
+| Pattern 2 | Fixed partitions + best fit queue: when does a job complete (1998, 2007-IT, 2015) |
+| Pattern 3 | Fragmentation: smallest request denied without compaction (1996), holes left after best fit (2026) |
+| Pattern 4 | Conceptual: swap space location and purpose (2001, 2005), MMU responsibilities (2024) |
+| What examiners test | Hole splitting and leftovers; best fit = smallest fitting hole; internal vs external fragmentation; compaction; the 50-percent rule; base + logical = physical, trap when logical ≥ limit; swap time = size / rate |
+:::
 
 Each question below is preceded by one line on what it tests and what to revise, plus an animated
 walkthrough of the exact computation.

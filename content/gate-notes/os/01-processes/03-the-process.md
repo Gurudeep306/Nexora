@@ -22,44 +22,64 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a recipe printed in a cookbook. The recipe is just ink on paper — nothing is being cooked. The moment a
-cook opens the kitchen, measures the ingredients and starts following the steps, the recipe becomes a *cooking*:
-same paper, but now there is a stove, a pot, hands moving and a clock running. A **program** is the recipe; a
-**process** is the cooking. This lesson is about that transformation: what a process is, what it looks like in
-memory (text, data, heap, stack), the PCB that the kernel keeps for it, how processes are created and
-terminated, and the difference between CPU-bound and I/O-bound work — the ideas behind almost every GATE
-question about processes.
+Open the same notes app twice on your laptop. In one window you write a shopping list, in the other a letter. The app was installed once. It is one file on the disk. Yet the two windows never mix up their text, and closing one does not close the other.
+
+So there must be something that exists twice, while the app exists once. That something is a **process**. This lesson builds it from nothing: what it is made of, how it is born, how it is paused, and how it ends.
+
+:::why{#why-process}
+- **The problem:** the OS must run many programs in turns, and some of them several times at once. It must know, at every moment, who is where.
+- **The obvious way:** treat the program file as the thing that runs. Start the file, pause the file, stop the file.
+- **Where it hurts:** the file never changes while it runs. It cannot say which line has been reached, what has been typed, or which of the two windows is meant.
+- **The idea:** for every run, make a separate record: its own memory, its own place in the instructions, its own number. Pause it by keeping the record, and go on by reading it back.
+:::
+
+:::viz{#story-recipe-viz spec="os-story-recipe" mode="animate"}
+:::
+
+:::terms{#terms-process}
+- **Program:** the file with instructions, lying on the disk. It does nothing by itself.
+- **Register:** one of a few tiny, very fast storage places inside the CPU. The numbers being worked on sit there.
+- **Program counter (PC):** the register that holds the address of the next instruction.
+- **Address:** the number of one byte in memory, like a house number in a street.
+- **Variable:** a named place in memory: **global** if the whole program can use it, **local** if it belongs to one function call.
+- **PID:** process id, the number the OS gives to each run.
+:::
+
+:::world{#world-process}
+- **Task Manager or Activity Monitor:** the list you see there is a list of processes. One browser usually shows many.
+- **`ps` on Linux:** prints the same list with each PID. Run it twice, and `ps` itself has a new PID the second time.
+- **"Force quit":** ends one process. The program file on the disk is untouched, so you can start it again.
+:::
+
+## From a recipe to a cooking
+
+Follow one recipe, and watch what has to be added before anything gets cooked.
+
+1. **The recipe is printed in a book.** It is ink on paper. Nothing is cooking. This is the **program**.
+2. **A cook puts a bowl on the table** and collects the ingredients. They need their own space, or two dishes would land in one bowl. This is the **memory** of the run.
+3. **The cook keeps a finger on the current step.** Without it nobody knows what comes next. This is the **program counter**.
+4. **The phone rings.** The cook writes on a card: "step 4, onions half done, oven on". Later they go on exactly there. This card is the **process control block**.
+5. **A second cook uses the same book** for a second pot. One recipe, two cookings, two bowls, two cards.
+
+The recipe never changed. Everything that changed belongs to the *cooking*, and that is what a process is.
 
 ## Where this fits
 
-This lesson needs only the vocabulary of [Lesson 1](lesson:os-types): batch, multiprogramming, interrupt. The
-next lessons go deeper into mechanisms: process states and transitions, `fork`/`exec`/`wait` in detail, threads
-and IPC. We use `fork()` here only as a tool to show what the address space looks like — the full fork lesson
-comes later.
-
-:::table{#radar title="GATE radar: the process" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 3 (1999, 2000, 2005) — all in os/processes, about the process image, PCB and context switch |
-| Marks | 1 one-mark MCQ (2000) and 2 two-mark (1999 MSQ, 2005 MCQ) |
-| Pattern 1 | What a context switch does NOT do (swapping the image is not part of it): 1999 |
-| Pattern 2 | What need not be saved on a context switch (the TLB is a cache, flush it): 2000 |
-| Pattern 3 | fork() copies the address space: same virtual address, independent values: 2005 |
-| What examiners test | PCB contents vs hardware caches; which segments exist and which grow; program vs process; address-space size from address bits; CPU-bound vs I/O-bound |
-:::
+- **You can already:** say how a program asks the kernel for a service, from [Lesson 2](lesson:kernel-and-system-calls).
+- **What is still missing:** what exactly the kernel is looking after when it "runs a program".
+- **What comes next:** the states of a process, then `fork`, `exec` and `wait` in detail, threads, and communication. Here `fork()` is only a tool to look at the memory of a process.
 
 ## Program vs process
 
-Think of a railway timetable printed at the station. The timetable is the **program**: passive, stored, unchanging.
-A train actually moving along the route, with a driver, passengers and a live position, is the **process**. Many
-trains can run from the same timetable at once — one program, many processes.
+Put the two words side by side with a second picture. A railway timetable is the **program**: printed, stored, unchanging. A train that is moving right now, with a driver, passengers and a position on the track, is the **process**.
+
+Many trains can run from one timetable. Many processes can run from one program.
 
 :::definition{#prog-vs-proc term="Program vs process" depth="standard"}
-A **program** is passive: an executable file on disk containing machine code and initial data. A **process** is
-active: a program loaded into memory and being executed, with its own **address space**, its own **program
-counter** and CPU registers, and a **process control block (PCB)** in the kernel. One program can have many
-processes (run it twice); a process belongs to exactly one program. GATE's convention: the file is the
-program, the running instance is the process.
+- A **program** is passive: an executable file on disk with machine code and initial data.
+- A **process** is active: a program in memory and in execution. It has its own **address space**, its own **program counter** and registers, and a **process control block (PCB)** in the kernel.
+
+One program can have many processes; at any moment a process is running one program. GATE's convention: the file is the program, the running instance is the process.
 :::
 
 ::::example{#ex-prog-proc level="easy" title="One program, three processes" depth="quick"}
@@ -87,11 +107,16 @@ Questions that ask "which of these is a program and not a process" are answered 
 
 ## The process image in memory
 
-Picture a tall apartment building. The ground floor is fixed at opening: the lobby and the shop — that is the
-**text and data** of a program. Above them, rooms are rented dynamically as tenants arrive — that is the
-**heap**, growing upward. At the top floor, rooms are taken from the roof downward as more people need them —
-that is the **stack**, growing downward. Between the heap and the stack is empty space, and if the two ever
-meet, the building is full.
+The cook needed a bowl. What does a process need in memory? Collect it piece by piece:
+
+- **The instructions** themselves. They never change while running.
+- **The variables that live as long as the program** (globals). Their number is known before it starts.
+- **Space asked for during the run.** Nobody knows in advance how much: it depends on what the user opens.
+- **A notepad for function calls.** Each call needs room for its local variables, and gives it back when it returns.
+
+The first two have a fixed size. The last two grow and shrink. So where do you put two things that both grow, without them bumping into each other at once? At **opposite ends**, growing towards each other, with the free space between them.
+
+That arrangement is the **process image**:
 
 When the OS creates a process, it builds this building in the process's **address space**. The picture is the
 **process image**:
@@ -158,16 +183,24 @@ up). The stack starts at the top of the address space and grows **down**, toward
 The loader places text at a fixed base (0x00400000 on classic 32-bit Linux) and the stack at the top of the
 address space. All numbers above come from the layout function and are asserted in the check script.
 
-**Why it matters in GATE:** questions ask which segment holds a given variable (code → text, initialised global →
-data, uninitialised global → bss, `malloc` → heap, local → stack), which segments can grow (heap and stack only),
-and simple address arithmetic on a small address space. *Common mistake:* thinking the data segment holds
-locals, or that the heap grows down — it grows **up**, the stack grows **down**.
+**Why it matters in GATE:** questions ask three things.
+
+- Which segment holds a variable: code → text, initialised global → data, uninitialised global → bss, `malloc` → heap, local → stack.
+- Which segments can grow: heap and stack only.
+- Simple arithmetic on a small address space.
+
+*Common mistake:* thinking the data segment holds locals, or that the heap grows down. The heap grows **up**, the stack grows **down**.
 
 :::trick{#trick-layout title="Shortcut: compute a layout in five additions" depth="standard"}
-Write the segments in order — text, data, bss, heap, stack — and keep one running address: (1) text starts at
-the load base; (2) each next fixed segment starts where the previous ended; (3) the heap starts at the next
-page boundary after bss; (4) sp = stack top − stack used; (5) free gap = sp − heap end. *Worked use:* the
-16-bit example below — five additions, no memorised offsets.
+Write the segments in order (text, data, bss, heap, stack) and keep one running address:
+
+1. text starts at the load base;
+2. each next fixed segment starts where the previous one ended;
+3. the heap starts at the next page boundary after bss;
+4. sp = stack top − stack used;
+5. free gap = sp − heap end.
+
+*Worked use:* the 16-bit example below takes five additions and no memorised offsets.
 :::
 
 ::::example{#ex-layout level="medium" title="Where does each variable live?" depth="standard"}
@@ -331,17 +364,18 @@ of memory — stack overflow or heap exhaustion. Reversing the directions is the
 
 ## The address space
 
-Think of a large office building where every company gets the same floor numbers: "room 1001" means a different
-physical room in each company. The **virtual address space** works the same way: every process sees addresses
-from 0 up to a maximum, and those addresses mean *its own* memory. Two processes can both use address 0x1000 for
-completely different data.
+Our sample process puts its code at address 0x00400000. A second process, from another program, wants the same address. Who gets it?
+
+Both do. Think of an office building where every company numbers its own rooms: "room 1001" is a different real room in each company. In the same way every process has its own **virtual address space**, from 0 up to a maximum, and its addresses mean *its own* memory.
 
 :::definition{#address-space-def term="Address space" depth="standard"}
-The **address space** of a process is the set of virtual addresses it may use, from 0 to 2^n − 1 on an n-bit
-machine. Its size is **2^n bytes**: a 16-bit machine gives 64 KB (65536 bytes), a 32-bit machine 4 GiB
-(2^32 = 4,294,967,296 bytes), a 64-bit machine 2^64 = 18,446,744,073,709,551,616 bytes. Each process has its
-own address space, translated to physical memory by its own page table (Chapter 5); the CPU's page-table base
-register says which process's table is active.
+The **address space** of a process is the set of virtual addresses it may use, from 0 to 2^n − 1 on an n-bit machine. Its size is **2^n bytes**:
+
+- 16-bit: 64 KB (65536 bytes);
+- 32-bit: 4 GiB (2^32 = 4,294,967,296 bytes);
+- 64-bit: 2^64 = 18,446,744,073,709,551,616 bytes.
+
+Each process has its own, translated to physical memory by its own page table (Chapter 5). The CPU's page-table base register says whose table is in use.
 :::
 
 :::viz{#virtual-viz spec="os-the-process-virtual" mode="animate" depth="standard"}
@@ -366,9 +400,9 @@ the number of lines (32) instead of 2^32; or mixing up virtual (2^32) with physi
 
 ## The process control block (PCB)
 
-Picture a school registrar's card index: one card per student, holding the roll number, the class, the subjects
-and the current marks. Nobody can be in two classes at once because the card says exactly where each student is.
-The **PCB** is the OS's card for each process.
+The memory of the process is in place. Now the phone rings and the process must pause. What must be written on the card, so that it can go on later as if nothing happened?
+
+Picture a school's card index, one card per student: roll number, class, subjects, marks. The OS keeps one such card for each process, the **PCB**. The card is in the *kernel's* memory, so the process cannot change its own card.
 
 :::viz{#pcb-viz spec="os-the-process-pcb" mode="animate" depth="standard"}
 :::
@@ -425,21 +459,27 @@ PCB), but the **TLB need not** — it is a hardware cache, flushed or tagged ins
 
 ## Process creation
 
-Picture ordering a custom-built PC online. The shop (the OS) receives your order, registers it (a PCB), prepares
-a case with its own space (the address space), installs the components from the spec sheet (loads text and
-data, zeroes bss), plugs in the power-on self-test sequence (initial stack and entry PC), and puts the machine
-in the "ready to ship" queue. When it ships and powers on, it runs.
+You double-click an icon. What has to happen before the first instruction can run? Think of opening a new shop:
+
+1. register it, so that it officially exists (**a PCB with a new PID**);
+2. rent the rooms (**the address space**);
+3. bring in the goods (**load text and data, zero the bss**);
+4. lay the first task on the counter (**initial stack, PC at the entry point**);
+5. turn the sign to "open", and wait for the first customer (**the ready queue**).
 
 :::viz{#create-viz spec="os-the-process-create" mode="animate" depth="standard"}
 :::
 
 :::definition{#create-def term="Process creation" depth="standard"}
-To create a process the kernel: (1) allocates and initialises a **PCB** (fresh PID, PPID of the creator, state
-= created); (2) allocates an **address space**; (3) **loads** the program — copies the text and data segments
-into memory and zeroes the bss, heap starts empty; (4) builds the **initial stack** (arguments, environment) and
-sets the **PC to the entry point**; (5) sets state = **ready** and puts the PCB on the **ready queue**. On a
-Unix-like system this happens through `execve` (often after a `fork` — next lesson); on xv6 the function
-`allocproc` does steps 1–4.
+To create a process the kernel:
+
+1. allocates and fills a **PCB**: a new PID, the PPID of the creator, state = created;
+2. allocates an **address space**;
+3. **loads** the program: copies text and data into memory, zeroes the bss, leaves the heap empty;
+4. builds the **initial stack** (arguments, environment) and sets the **PC to the entry point**;
+5. sets the state to **ready** and puts the PCB on the **ready queue**.
+
+On a Unix-like system the program is loaded by `execve`, usually after a `fork` (that is Lesson 5).
 :::
 
 ::::example{#ex-create-fork level="medium" title="How many processes after a fork loop?" depth="standard"}
@@ -466,18 +506,22 @@ Creation questions are usually fork-count questions (2^n total, 2^n − 1 childr
 
 ## Process termination
 
-Picture a tenant handing in the keys. The landlord (the kernel) takes back the apartment (frees the address
-space), disconnects the utilities (closes files), and keeps a small record with the final meter reading (the
-exit status in the PCB) until the owner collects it — then the record itself is destroyed.
+A process that is done must give everything back. But one thing must outlive it: somebody wants to know *how it went*. Did the compiler succeed or fail?
+
+Picture a tenant handing in the keys. The landlord (the kernel) takes back the flat and cuts the electricity at once. Only the final bill stays on the desk, until the person who ordered the flat has picked it up.
 
 :::viz{#terminate-viz spec="os-the-process-terminate" mode="animate" depth="standard"}
 :::
 
 :::definition{#terminate-def term="Process termination" depth="standard"}
-A process terminates when it finishes (returns from `main` / calls `exit(status)`) or is killed. The kernel then:
-releases the address space and all resources (files, devices), keeps the PCB as a **zombie** holding the exit
-status, until the parent collects it with `wait()`; the kernel then **reaps** the zombie, frees the PCB and the
-PID may be reused. A child whose parent dies without waiting becomes an **orphan** and is adopted by init.
+A process terminates when it finishes (returns from `main` or calls `exit(status)`) or is killed. Then:
+
+1. the kernel releases the address space and all resources (files, devices);
+2. it keeps the PCB with the exit status; the process is now a **zombie**;
+3. the parent collects the status with `wait()`;
+4. the kernel **reaps** the zombie: it frees the PCB, and the PID may be used again.
+
+A child whose parent ends first is an **orphan** and is adopted by init.
 :::
 
 Here is termination in real code — a child exits with status 42 and the parent collects it with `wait()`:
@@ -529,18 +573,18 @@ swapped out; it simply waits in the PCB table. *Common mistake:* saying the PCB 
 
 ## fork(): the child gets a copy of the address space
 
-Picture a photocopier duplicating a full notebook. The copy has the same page numbers — address 0x1000 in the
-copy looks like address 0x1000 in the original — but it is a different physical sheet. After copying, each
-person can scribble on their own notebook without affecting the other.
+On Unix a new process is not built from nothing. It is made by **copying** a running one, with `fork()`. This gives a fact that surprises everybody the first time.
+
+Photocopy a notebook. Page 12 of the copy has the same number as page 12 of the original, but it is a different sheet. Write on one, and the other does not change. Memory after `fork()` behaves the same: **same address, separate value**.
 
 :::viz{#fork-copy-viz spec="os-the-process-fork-copy" mode="animate" depth="standard"}
 :::
 
 :::definition{#fork-copy-def term="What fork() copies" depth="standard"}
-`fork()` creates a child process whose **address space is a copy** of the parent's: same virtual addresses, but
-independent physical pages (on modern systems, copied lazily, copy-on-write). The child gets its own PCB with a
-new PID and the parent's PID as PPID, and `fork()` returns **0 in the child** and the **child's PID in the
-parent** — which is how each knows which branch to run.
+`fork()` creates a child process whose **address space is a copy** of the parent's: the same virtual addresses, but independent contents. (Modern systems copy lazily, copy-on-write.)
+
+- The child gets its own PCB, a new PID, and the parent's PID as PPID.
+- `fork()` returns **0 in the child** and the **child's PID in the parent**. That is how each one knows which it is.
 :::
 
 ::::example{#ex-fork-values level="gate" title="The GATE 2005 pattern" depth="standard"}
@@ -594,21 +638,25 @@ true for the physical address, but the program prints the virtual one.
 
 ## The context switch: what is saved, what is not
 
-Picture two drivers sharing one car. When the first parks it, he writes down the seat position, the mirror angle
-and the radio station — and throws away the map on the passenger seat, because the next driver will bring his
-own map. The written notes are the PCB; the map is the TLB.
+Now use the card. Two processes take turns on one CPU. Picture two drivers who share one car:
+
+- The first one writes down the seat position, the mirror angle and the radio station, because they want them back tomorrow. (**Saved in the PCB.**)
+- The road map on the seat belongs to the first driver's trip. The second driver has another trip, so the map is cleared away, not written down. (**The TLB, a small store of recent address translations, is flushed.**)
 
 :::viz{#context-viz spec="os-the-process-context" mode="animate" depth="standard"}
 :::
 
 :::definition{#context-switch-def term="Context switch and what it saves" depth="standard"}
-A **context switch** changes the process running on a CPU. The kernel **saves** into the old process's PCB its
-program counter, all CPU registers, state, scheduling, memory, I/O and accounting fields; it **switches the
-page-table base register** to the next process's address space; and it **loads** the next process's PC and
-registers from its PCB. Hardware caches are different: the **TLB** (translation look-aside buffer) and the CPU
-data cache are **flushed or tagged**, never saved — they are caches, so their contents can simply be discarded
-and rebuilt. A context switch never swaps the whole memory image to disk; swapping is a separate, much heavier
-operation done only under memory pressure.
+A **context switch** changes the process running on a CPU. The kernel:
+
+1. **saves** into the old PCB: program counter, all CPU registers, state, scheduling, memory, I/O and accounting fields;
+2. **switches the page-table base register** to the next address space;
+3. **loads** the next process's PC and registers from its PCB.
+
+What is *not* saved:
+
+- The **TLB** (translation look-aside buffer) and the CPU data cache are caches. They are **flushed or tagged**, and fill up again by themselves.
+- The memory image is **not** copied to disk. That is swapping, a separate and much heavier operation.
 :::
 
 ::::example{#ex-context level="medium" title="What happens on a switch from A to B?" depth="standard"}
@@ -671,20 +719,23 @@ heap allocation.
 
 ## CPU-bound vs I/O-bound processes
 
-Picture a kitchen with one stove. A CPU-bound cook uses the stove in long stretches and rarely leaves it. An
-I/O-bound cook uses the stove for a minute, then leaves the pot on the counter (the I/O device) for ten minutes —
-and while the pot simmers, the stove is free for someone else. That is why a system with several I/O-bound
-processes keeps the CPU busy: when one waits for I/O, another cooks.
+Not all processes treat the CPU alike. Picture a kitchen with one stove:
+
+- One cook stirs a sauce for an hour and never leaves the stove. (**CPU-bound**: compressing a video.)
+- Another heats a pan for one minute, then the dish rests for ten. (**I/O-bound**: a text editor waiting for your next key.)
+
+While the second dish rests, the stove is free for somebody else. That is why a mix of both keeps the stove busy and everybody served.
 
 :::viz{#cpu-io-viz spec="os-the-process-cpu-io" mode="animate" depth="standard"}
 :::
 
 :::definition{#cpu-io-def term="CPU bursts, I/O bursts, CPU-bound vs I/O-bound" depth="standard"}
-Every process alternates **CPU bursts** (using the processor) and **I/O bursts** (waiting for a device). A
-**CPU-bound** process has long CPU bursts and short I/O waits — it keeps the CPU busy for most of its lifetime. An
-**I/O-bound** process has short CPU bursts and long I/O waits — it is blocked most of the time, which is exactly
-what frees the CPU for other processes (this is why multiprogramming works). The **CPU utilisation** of a lone
-process is (total CPU time) / (its lifetime) = cpu / (cpu + io).
+Every process alternates **CPU bursts** (using the processor) and **I/O bursts** (waiting for a device).
+
+- A **CPU-bound** process has long CPU bursts and short I/O waits. It keeps the CPU busy most of its life.
+- An **I/O-bound** process has short CPU bursts and long I/O waits. It is blocked most of the time, which frees the CPU for others.
+
+The **CPU utilisation** of a lone process is (total CPU time) / (its lifetime) = cpu / (cpu + io).
 :::
 
 ::::example{#ex-cpu-io level="easy" title="Utilisation of a lone process" depth="quick"}
@@ -728,6 +779,17 @@ when every process is in I/O), makespan = end of the last segment. *Worked use:*
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: the process" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 3 (1999, 2000, 2005) — all in os/processes, about the process image, PCB and context switch |
+| Marks | 1 one-mark MCQ (2000) and 2 two-mark (1999 MSQ, 2005 MCQ) |
+| Pattern 1 | What a context switch does NOT do (swapping the image is not part of it): 1999 |
+| Pattern 2 | What need not be saved on a context switch (the TLB is a cache, flush it): 2000 |
+| Pattern 3 | fork() copies the address space: same virtual address, independent values: 2005 |
+| What examiners test | PCB contents vs hardware caches; which segments exist and which grow; program vs process; address-space size from address bits; CPU-bound vs I/O-bound |
+:::
 
 Each question below says what it tests and which part to revise; its walkthrough scene re-derives the key.
 

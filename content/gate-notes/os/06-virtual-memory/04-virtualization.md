@@ -22,38 +22,59 @@ sources:
 updated: "2026-12-03"
 ---
 
-Imagine a landlord who owns one large building but wants to rent it as ten separate apartments. She does not build ten buildings. She partitions the one building: each apartment gets its own front door, its own locks, its own electricity meter, its own address — and every tenant believes they live in a house of their own. If one apartment floods, the others stay dry; if one tenant stops paying the meter, the landlord can cut that apartment's power without touching the rest. A **virtual machine (VM)** is exactly that: one physical computer partitioned into several machines, each running a full operating system and believing it owns the hardware. A **container** is the lighter version: instead of partitioning the building into apartments with their own foundations, you give each tenant a room in one shared house — own door and meter, but the same roof and the same plumbing. This lesson builds both, from the hypervisor down to the Linux namespaces and cgroups that make a container, with every number computed and animated.
+A small company has three computers: one for the website, one for the mail and one for the accounts. Each is busy about 10 % of the time. Why not put all three on one machine? Because the mail program needs another version of the system than the website, and if one is broken into, the others should be safe.
+
+What if one real computer could *pretend* to be three? Each program would have "its own" computer, and only one would have to be bought. This is what every cloud provider does today.
+
+:::why{#why-virtualization}
+- **The problem:** computers stand idle most of the time, but programs should not get in each other's way.
+- **The obvious way:** one computer per task. Safe, but expensive, and it wastes power.
+- **A first idea:** one computer whose hardware is imitated in software, once per guest. These are **virtual machines**. Each has its own operating system.
+- **A lighter idea:** share one kernel, but let each group of processes see only its own things. These are **containers**.
+:::
+
+:::viz{#story-computers-viz spec="os-story-computers" mode="animate"}
+:::
+
+:::terms{#terms-virtualization}
+- **Virtual machine (VM):** a computer that exists only in software.
+- **Host / guest:** the real computer / the system that runs inside the VM.
+- **Hypervisor (VMM):** the program that creates and controls the VMs.
+- **Privileged instruction:** one that only the kernel may use. In user mode it traps.
+- **Container:** a group of processes with its own view of the system, on the same kernel.
+- **Namespace / cgroup:** what a container can *see* / how much it may *use*.
+:::
+
+:::world{#world-virtualization}
+- **The cloud:** when you rent a server from Amazon, Google or Microsoft, you normally get a VM.
+- **Windows and Linux together:** programs such as VirtualBox run a second system in a window.
+- **Docker:** starts a container in about a second, with everything a program needs in it.
+- **Online judges:** your solution runs in a closed box, so that a wrong or nasty program can do no harm.
+:::
+
+**The path.** What a VM is, and what a hypervisor must guarantee. How the guest is kept in the belief that it owns the machine: trap and emulate, binary translation, help from the CPU. How memory is translated twice. Then containers, namespaces and cgroups, and when to use which. This lesson goes beyond the GATE syllabus.
 
 ## Where this fits
 
-This lesson extends the paging model you already know: [the paging lesson](lesson:paging) gave every process its own virtual address space, and [the TLB lesson](lesson:tlb) cached the translations; [demand paging](lesson:demand-paging) showed pages moving between memory and disk. A hypervisor does the same trick one level up: it gives each **guest OS** its own "physical" memory that is really virtual, translated again by the hypervisor. Containers go the other way: instead of each process getting its own address space from a private page table, all processes in a container share the kernel's namespaces — the isolation is in what they can *name*, not in a second layer of address translation. Everything numeric in this lesson is computed by `content/gate-notes/_checks/os/oslib_c6_04.py` and re-derived in `content/gate-notes/_checks/os/ch6_l04_virtual-machines-containers.py`.
-
-:::table{#radar title="GATE radar: virtual machines and containers" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | **0** — no GATE question (1991–2026, whole bank) asks about VMs, hypervisors or containers; this lesson is `scope: beyond` |
-| Why it is in the course then | The complete OS course covers it; the GATE link is the paging/virtual-memory model (chapter 5–6) that VMs extend with a second translation layer |
-| What the practice set tests | Trap-and-emulate counts and overhead, Popek-Goldberg classification, hypervisor types, VT-x exits, shadow vs EPT walk costs, namespaces, cgroup quotas, VM-vs-container density |
-| Patterns | 14 practice questions (MCQ/MSQ/NAT), nx-os-06-04-q01…q14 |
-:::
+- **You can already:** follow a translation through the page table and the TLB ([paging](lesson:paging), [TLB](lesson:tlb)), and explain a trap and kernel mode (Chapter 1).
+- **What is new:** the same trick is used one storey higher. The OS gave each *process* its own memory. The hypervisor gives each *operating system* its own "physical" memory.
+- **And containers:** here nothing is translated twice. The kernel simply shows each group of processes a different view.
 
 ## What a virtual machine is
 
 :::intuition{#vm-analogy title="Ten apartments in one building" depth="standard"}
-A physical computer is a building: one CPU, one RAM, one disk, one network card. A virtual machine is an
-apartment in it: the tenant (the **guest operating system**) gets what looks like a complete machine — its
-own CPU instructions, its own memory addresses, its own disk blocks — but every one of those is translated
-by the landlord (the **hypervisor**, also called the **virtual machine monitor, VMM**) into actions on the
-real building. The tenant never meets the real hardware directly.
+What does an operating system expect when it starts? A CPU, some memory, a disk, a network card. It has no way to ask whether they are "real". So if some program *answers like* this hardware, the OS is content.
+
+- The system that is fooled in this way is the **guest**.
+- The program that does the fooling is the **hypervisor**, also called virtual machine monitor (VMM).
 :::
 
 :::definition{#vm-def term="Virtual machine, host, guest, hypervisor" depth="standard"}
-A **virtual machine (VM)** is an execution environment that presents the *interface* of a complete computer —
-CPU, memory, I/O devices — while actually being implemented by software on another computer. The
-underlying real system is the **host**; the hardware plus the hypervisor is the host. Each VM runs its own
-**guest** operating system and guest applications. The **hypervisor (VMM)** is the software layer between
-them that creates and runs VMs by multiplexing the real hardware: it intercepts every operation the guest
-attempts that would touch real hardware and emulates it on the virtual hardware.
+A **virtual machine (VM)** offers everything that a complete computer offers, CPU, memory and devices, but it is made by software on another computer.
+
+- **Host:** the real machine with its hypervisor.
+- **Guest:** the operating system in the VM, with its programs.
+- **Hypervisor (VMM):** the layer in between. It shares out the real hardware. Whatever the guest does that would touch real hardware, the hypervisor catches and carries out on the *virtual* hardware.
 :::
 
 :::definition{#host-guest term="Host and guest" depth="standard"}
@@ -69,20 +90,15 @@ Watch the layers of one VM and one privileged instruction trap down to the hyper
 :::
 
 :::note{#vm-why title="Why this matters" depth="quick"}
-GATE never asks about VMs directly, but everything in chapters 5–6 (page tables, TLB, page faults) is the
-machinery a hypervisor reuses one level up. If you understand how a page table translates a process's
-addresses, a shadow page table translating a guest OS's addresses is the same idea with one more hop.
-**Common mistake:** thinking a VM is "a program that runs Windows" — the VM is the whole virtual computer;
-the OS inside it is just software the virtual computer runs.
+Is it worth your time if GATE does not ask it directly? Yes, because it is Chapter 5 once more: a table that translates a guest's addresses is a page table with one more step. If you understand it here, you have understood paging.
+
+**Common mistake:** "a VM is a program that runs Windows". The VM is the whole imitated *computer*. Windows is just the software on it.
 :::
 
 ## Why virtualize at all
 
 :::intuition{#why-virtualize title="One busy machine instead of ten idle ones" depth="standard"}
-A typical dedicated server spends most of its life idle: utilisation of 5–15 % is common, because each
-application was given its own box "just in case". Ten mostly-idle machines cost ten times the money,
-power, cooling and floor space of one busy machine running ten VMs. Virtualization is the packing trick;
-isolation is what makes packing safe.
+Look at the bill of the small company. Three computers, each busy 10 % of the time, but all three need electricity, cooling and space, day and night. One computer with three VMs is busy about 30 % and does the same work. Saving money was the first reason for all this. The safety of separate machines should stay.
 :::
 
 :::table{#benefits title="What virtualization buys (Silberschatz 18.3)" depth="standard"}
@@ -97,18 +113,18 @@ isolation is what makes packing safe.
 | Cloud computing | VMs (and containers) are the units the cloud sells |
 :::
 
-**Why this matters:** the GATE syllabus stops at virtual memory, but "one address space per process" and
-"one machine per VM" are the same abstraction at two scales, and exam questions about paging assume you
-can reason about a second translation layer. **Common mistake:** believing isolation is automatic — it
-is a *requirement* the hypervisor must enforce (next section), not a free gift.
+**Why this matters:** "one address space per process" and "one machine per VM" are the same idea in two sizes. If you can think in two layers of translation, a question about one layer is easy.
+
+**Common mistake:** believing that the separation comes by itself. The hypervisor has to **enforce** it, at every step. How, is the next section.
 
 ## The three requirements, and the Popek-Goldberg theorem
 
 :::intuition{#req-analogy title="A good landlord keeps three promises" depth="standard"}
-The apartment must behave exactly like a real house (**fidelity**), a tenant must not be able to reach
-another apartment's rooms or the building's wiring (**isolation and safety**), and the rent must not cost
-more than the house is worth (**performance**). Tanenbaum's three requirements for virtualization are these
-three promises.
+What must we demand from a good imitation?
+
+- **It behaves the same:** the guest's programs give the same results as on a real machine (**fidelity**).
+- **It is safe:** no guest can get at the hypervisor or at another guest (**safety**).
+- **It is fast:** most instructions run directly on the CPU, without help (**efficiency**).
 :::
 
 :::definition{#requirements term="Requirements for virtualization (Tanenbaum 7.2)" depth="standard"}
@@ -140,13 +156,9 @@ instruction is also privileged**.
 :::
 
 :::proof{#popek-goldberg-proof of="popek-goldberg" depth="standard"}
-(=>) If some sensitive instruction is not privileged, it executes at CPL > 0 without trapping, so the
-hypervisor never sees it; but its result depends on real machine state, so the guest gets a wrong result
-— fidelity is violated, and no software trick can detect it. (<=) If every sensitive instruction is
-privileged, then every instruction that could reveal or change privileged state traps to the hypervisor,
-which can emulate it on the virtual machine; all remaining instructions are innocuous and run natively.
-Every instruction is therefore either emulated correctly or run natively — fidelity holds, and the guest
-can be run unmodified.
+**If every sensitive instruction is privileged, it works.** Let the guest's kernel run in user mode. Each sensitive instruction then traps to the hypervisor, which carries it out on the virtual machine. All other instructions do not depend on the privileged state, so they can run directly. Every instruction has the right effect, and the guest need not be changed.
+
+**If one is not, plain trap-and-emulate fails.** This instruction does not trap in user mode. It runs silently, and its result depends on the real state and not on the virtual one. The guest gets a wrong result, and the hypervisor is never asked. Other methods are needed: rewriting the code before it runs, or help from the hardware. ∎
 :::
 
 ::::example{#ex-pg-check level="gate" title="Is this instruction set virtualizable?" depth="standard"}
@@ -185,9 +197,7 @@ crashing.
 ## Hypervisor types: type 0, 1 and 2
 
 :::intuition{#hv-analogy title="Where does the landlord's office sit?" depth="standard"}
-In a firmware partition, the landlord's office is in the building's basement, below all apartments. In a
-bare-metal hypervisor, the office owns the building outright. In a hosted hypervisor, the office is itself
-an apartment inside someone else's building — a normal application on a host OS.
+Where does the hypervisor itself run? There are three possibilities: built into the machine's firmware (**type 0**), directly on the hardware in the place of an operating system (**type 1**, used in data centres), or as a normal program on your usual system (**type 2**, like VirtualBox on your laptop).
 :::
 
 :::definition{#hv-types term="Hypervisor types (Silberschatz 18.5, Tanenbaum 7.3)" depth="standard"}
@@ -225,10 +235,13 @@ the hypervisor is the kernel module.
 ## Trap-and-emulate: the basic mechanism
 
 :::intuition{#te-analogy title="A receptionist for every forbidden action" depth="standard"}
-The guest OS is moved to ring 1. Ordinary instructions run straight on the CPU — nobody notices. But the
-moment the guest executes a privileged instruction, the hardware itself raises a trap to ring 0, where the
-hypervisor sits like a receptionist: it looks at what the guest tried to do, performs the equivalent action
-on the *virtual* machine, and sends the guest on its way.
+The main trick is simple. Let the guest's kernel run **without** kernel rights.
+
+- Normal instructions run directly on the CPU, at full speed.
+- When the guest tries a privileged one, the CPU traps, as it does for any program that has no right to it.
+- The trap lands in the hypervisor. It looks at what the guest wanted, does it **for the virtual machine**, and lets the guest go on.
+
+The guest never notices.
 :::
 
 :::definition{#trap-emulate term="Trap-and-emulate" depth="standard"}
@@ -293,17 +306,17 @@ to *every* instruction instead of only the privileged ones.
 ## Binary translation: patching the unvirtualizable
 
 :::intuition{#bt-analogy title="Rewriting the recipe instead of asking every time" depth="standard"}
-If a recipe contains an ingredient you are not allowed to use, you can ask the landlord every time — or
-you can rewrite the recipe once, replacing that ingredient with an allowed substitute, and keep the
-rewritten copy in a drawer. The second time you cook, you use the drawer copy directly.
+But what if a forbidden instruction does *not* trap? Then the hypervisor must find it **before** it runs. Think of a translator who reads a page, replaces the few dangerous words and gives you the new page. The clever part is to keep the translated page: when it is needed again, nothing has to be translated.
 :::
 
 :::definition{#bin-translation term="Binary translation (VMware's technique)" depth="standard"}
-**Binary translation** scans each **basic block** of guest code *before* running it. Sensitive
-instructions are replaced by calls to the hypervisor (which emulates them); innocuous instructions are
-left untouched. The translated block is stored in a **translated-block cache**. First execution pays the
-scan; every later execution of the same block is a cache hit and runs at near-native speed, with only
-the patched instructions paying a call.
+**Binary translation** reads each **basic block** of the guest's kernel code before it runs.
+
+- Sensitive instructions are replaced by calls to the hypervisor.
+- All others stay as they are.
+- The result is kept in a **cache** of translated blocks.
+
+The first run of a block pays for the reading. Every later run takes the block from the cache and is nearly as fast as normal code. Only the replaced instructions still cost a call.
 :::
 
 :::viz{#viz-bintr spec="os-virtual-machines-containers-bintr" mode="animate" depth="standard"}
@@ -366,18 +379,18 @@ instructions call out.
 ## Hardware support: VT-x and AMD-V
 
 :::intuition{#vtx-analogy title="A CPU with two personalities" depth="standard"}
-VT-x gives the CPU two modes: **VMX root** (full privilege, where the hypervisor runs) and **VMX
-non-root** (de-privileged, where the whole guest runs). In non-root, *every* sensitive instruction —
-including the formerly silent ones — causes a **VM exit** to root. The hypervisor emulates it, then
-**VM entry** resumes the guest. The guest state lives in a **VMCS** (VM control structure).
+Later the CPU makers helped. They gave the processor a second pair of modes: one for the hypervisor (**VMX root**) and one for guests (**VMX non-root**). In the guest mode, the hypervisor can have every sensitive action stopped. The CPU then leaves the guest (a **VM exit**), the hypervisor deals with it, and the guest goes on (**VM entry**).
 :::
 
 :::definition{#vtx term="VT-x / AMD-V hardware virtualization" depth="standard"}
-With hardware support (Intel VT-x, AMD-V), the CPU itself de-privileges the guest: **VMXON** enters root
-mode; **VMLAUNCH/VMRESUME** enter non-root (the guest); a sensitive instruction in non-root causes a
-**VM exit** (the exit reason is recorded in the VMCS); the hypervisor handles it and re-enters with
-**VM entry**. Because the hardware traps *all* sensitive instructions in non-root, the Popek-Goldberg
-condition is satisfied by construction — no binary translation needed for correctness.
+With Intel VT-x (AMD-V is similar):
+
+- **VMXON** switches the feature on. The hypervisor runs in root mode.
+- **VMLAUNCH / VMRESUME** start or continue the guest in non-root mode.
+- A sensitive action in the guest causes a **VM exit**. The reason is written into the **VMCS**, the control structure of this VM.
+- The hypervisor handles it and returns with a **VM entry**.
+
+So the Popek-Goldberg condition can be met by the hardware, and no code has to be rewritten.
 :::
 
 :::viz{#viz-vtx spec="os-virtual-machines-containers-vtx" mode="animate" depth="standard"}
@@ -432,18 +445,16 @@ exits still cost; the win is correctness plus native speed for innocuous code.
 ## Memory virtualization I: shadow page tables
 
 :::intuition{#shadow-analogy title="A combined directory" depth="standard"}
-The guest keeps its own directory mapping apartment rooms to building wings (GVA → GPA); the host keeps
-one mapping wings to real floors (GPA → HPA). Instead of consulting two directories on every access, the
-landlord maintains a **combined directory** (GVA → HPA) — the **shadow page table** — so the MMU walks one
-table, exactly as in native paging.
+Now memory. The guest has a page table and believes that it leads to real frames. In truth, the guest's "physical" memory is itself imaginary. So there are two steps: guest virtual → guest physical → real.
+
+Two steps at every access would be slow. So the hypervisor works out the result of both in advance and writes it into **one** table, the **shadow page table**. The CPU uses only this one.
 :::
 
 :::definition{#shadow-pt term="Shadow page table" depth="standard"}
-The **shadow page table** maps the guest's virtual addresses directly to host physical frames: it is the
-composition of the guest page table (GVA → GPA) and the host page table (GPA → HPA). The MMU walks the
-shadow, so a translation costs the same as native paging: $k+1$ memory accesses for a $k$-level table
-($k$ PTE reads + 1 data access). The price: the guest's page-table pages are **write-protected**, so every
-guest write to its page table traps and the hypervisor updates the shadow.
+The **shadow page table** leads directly from guest virtual addresses (GVA) to real frames (HPA). It joins the guest's table (GVA → GPA) with the host's (GPA → HPA).
+
+- **A walk costs the same as without a VM:** $k+1$ memory accesses with $k$ levels.
+- **The price** comes when the guest changes its page table. Its table pages are **write-protected**, so each such write traps, and the hypervisor corrects the shadow table.
 :::
 
 :::viz{#viz-shadow spec="os-virtual-machines-containers-shadow" mode="animate" depth="standard"}
@@ -487,17 +498,15 @@ traps per guest PT write.
 ## Memory virtualization II: nested page tables (EPT/NPT)
 
 :::intuition{#ept-analogy title="Two directories consulted by the hardware itself" depth="standard"}
-Instead of maintaining a combined directory, the landlord lets the hardware consult both directories on
-every access: the tenant's room→wing list, and the building's wing→floor list. No combined copy to keep
-in sync — but each lookup now passes through two lists.
+The other way is to let the **hardware** go through both tables. Then nothing has to be kept in step, and the guest may change its table as it likes. The price is paid at a TLB miss: for every step in the first table, a whole walk through the second one is needed.
 :::
 
 :::definition{#ept term="Nested page tables (Intel EPT / AMD NPT / ARM Stage-2)" depth="standard"}
-With **nested page tables**, the hardware walks two tables per access: the guest page table (GVA → GPA,
-living in guest-physical memory) and the EPT (GPA → HPA). There is **no shadow** and **no write-protect
-trap**: the guest writes its own page table freely; the hypervisor only reprograms the EPT when the
-guest's physical memory layout changes. The cost is per cold walk: every guest-level PTE read is itself
-a guest-physical access, which the hardware translates through the EPT.
+With **nested page tables**, the hardware uses two tables: the guest's (GVA → GPA) and the host's (GPA → HPA, called EPT by Intel).
+
+- **No shadow table, no trap** when the guest writes to its page table.
+- The hypervisor changes the EPT only when the guest's physical memory itself changes.
+- **The price** is a longer walk after a TLB miss. Each entry of the guest's table lies at a guest-physical address, and that must be translated through the EPT first.
 :::
 
 :::derivation{#ept-walk-cost of="ept" depth="standard"}
@@ -563,18 +572,14 @@ through the EPT, hence $(k+1)(m+1)$.
 ## Paravirtualization: a guest that knows it is virtual
 
 :::intuition{#para-analogy title="Agreeing on a direct phone line" depth="standard"}
-Instead of the guest shouting a forbidden instruction and waiting for the receptionist to emulate it, a
-paravirtualized guest has a **direct phone line** to the landlord: explicit, documented **hypercalls**.
-The guest OS is modified to use them — so it is no longer "unmodified" — but every call is correct by
-construction and can be made cheap (batched, async).
+Until now we fooled the guest. What if we simply **tell it the truth**? If the guest knows that it runs in a VM, it does not have to try forbidden things and be caught. It can ask the hypervisor directly, and it can ask for many things at once. For this the guest's kernel must be changed.
 :::
 
 :::definition{#paravirt term="Paravirtualization and hypercalls" depth="standard"}
-In **paravirtualization** (Xen's original design) the guest OS is modified so that operations which would
-be sensitive instructions become explicit **hypercalls** — deliberate traps to the hypervisor with a
-documented API. Hypercalls can batch work (e.g. update 100 PTEs in one call) and use fast I/O paths
-(**virtio**: a front-end driver in the guest and a back-end in the hypervisor communicating through
-shared ring buffers, instead of emulating a real NIC).
+In **paravirtualization** (known from Xen) the guest's kernel is changed. In place of sensitive instructions it makes **hypercalls**, which are system calls to the hypervisor.
+
+- One call can do much, for example change 100 page-table entries.
+- Devices can be made for this purpose. With **virtio**, a driver in the guest and one in the host pass requests through shared memory. No real network card has to be imitated.
 :::
 
 :::viz{#viz-para spec="os-virtual-machines-containers-para" mode="animate" depth="standard"}
@@ -610,21 +615,24 @@ paravirtualization and they are everywhere.
 ## I/O virtualization and live migration (completing the picture)
 
 :::definition{#io-virt term="Device virtualization: emulation, passthrough, paravirtual" depth="standard"}
-The hypervisor gives each VM virtual devices by one of three models: (1) **emulation** — a software model
-of a real device (e.g. an e1000 NIC); simple, portable, slow; (2) **paravirtual (virtio)** — guest
-front-end + host back-end over shared rings; fast; (3) **passthrough (SR-IOV)** — the guest drives a
-real device directly (the hypervisor just maps its MMIO), fastest but the device is tied to that VM.
-Disks and NICs are virtualized this way; interrupts arrive as **posted interrupts** so the CPU does not
-exit for every packet.
+A VM needs a disk and a network card too. There are three ways:
+
+1. **Emulation:** a real card is imitated in software. Every guest has a driver for it, but it is slow.
+2. **Paravirtual (virtio):** a driver that knows about the VM. Fast.
+3. **Passthrough:** the guest gets a real device for itself. Fastest, but the VM is then tied to this machine. With SR-IOV, one card can appear as several.
+
+With **posted interrupts**, the CPU can deliver interrupts to the guest without an exit each time.
 :::
 
 :::definition{#live-migration term="Live migration" depth="standard"}
-**Live migration** moves a *running* VM from one physical host to another with no visible downtime: the
-hypervisor copies the VM's memory pages to the destination while the VM runs (dirtying pages are
-re-copied), then briefly pauses the VM, transfers the final dirty pages and the VMCS device state, and
-resumes it on the new host. It works because all guest-visible state lives in the VMCS and the guest's
-memory — both copyable — and the virtual devices are software. A native OS cannot be migrated this way
-because its state is smeared across hardware (device registers, firmware) that cannot be copied.
+**Live migration** moves a *running* VM to another computer, and its users hardly notice.
+
+1. Copy all memory pages while the VM keeps running.
+2. Copy again those that were changed in the meantime. Repeat until only a few are left.
+3. Stop the VM for a moment. Copy the last pages, the CPU state and the state of the virtual devices.
+4. Continue on the new computer.
+
+It is possible because the whole state of a VM is just data that the hypervisor can read. The state of real hardware cannot be copied so easily.
 :::
 
 ::::example{#ex-live-migration level="medium" title="Why migration is possible only for a VM" depth="standard"}
@@ -648,28 +656,31 @@ the operational backbone of cloud maintenance (move VMs off a host before servic
 ## Containers: OS-level virtualization
 
 :::intuition{#ct-analogy title="Rooms in one shared house" depth="standard"}
-A VM is a separate house with its own foundation (its own kernel). A container is a room in a shared house:
-own door (its own view of processes and files), own meter (its own resource limits) — but the same roof
-(the one host kernel) and the same plumbing (the same system calls). That sharing is why containers are
-light — and why they isolate less.
+Three VMs mean three complete operating systems in memory. But often all three are the same Linux! Do we need three kernels? If the programs only have to be **kept apart**, one kernel can do that: it shows each group its own processes, its own files and its own network.
+
+A **container** is such a group. It starts fast and needs little memory. But all containers depend on the same kernel.
 :::
 
 :::definition{#container-def term="Container" depth="standard"}
-A **container** is a group of processes isolated from the rest of the system by **Linux namespaces**
-(each namespace virtualizes one resource: PID, mount, UTS, IPC, network, user, cgroup, time) and limited
-by a **cgroup** (control group: CPU, memory, I/O, pids quotas). There is **no hypervisor and no second
-kernel** — containers share the host kernel; the isolation is enforced by the kernel checking the
-namespace of the calling process on every operation.
+A **container** is a group of processes that is
+
+- **separated by namespaces:** the kernel shows it only its own processes, files, network and so on;
+- **limited by a cgroup:** how much CPU, memory and I/O it may use.
+
+There is **no hypervisor and no second kernel**. All containers use the kernel of the host. At each system call, the kernel looks up the namespaces of the calling process.
 :::
 
 ### Namespaces: what a container can see
 
 :::definition{#ns-list term="The eight Linux namespaces" depth="standard"}
-`pid` — the process IDs the container can see (its own numbering, starting at 1); `mount` — its own
-filesystem tree and root (`/`); `uts` — its own hostname and domain name; `ipc` — its own System V IPC
-objects and POSIX message queues; `net` — its own network interfaces, IP addresses, routes, firewall;
-`user` — its own UID/GID mapping and capabilities (root inside can be an unprivileged user outside);
-`cgroup` — its own view of the cgroup tree; `time` — its own boot/monotonic clock offsets.
+- **`pid`:** its own process numbers, beginning with 1.
+- **`mount`:** its own file tree with its own root `/`.
+- **`uts`:** its own host name.
+- **`ipc`:** its own message queues and shared memory.
+- **`net`:** its own network interfaces, addresses and routes.
+- **`user`:** its own user numbers. *root* inside can be an ordinary user outside.
+- **`cgroup`:** its own view of the cgroup tree.
+- **`time`:** its own offsets for the system clocks that count from the start.
 :::
 
 :::viz{#viz-ns spec="os-virtual-machines-containers-ns" mode="animate" depth="standard"}
@@ -777,17 +788,16 @@ still shows the host kernel version.
 ### cgroups: how much a container may use
 
 :::intuition{#cg-analogy title="The electricity meter with a trip switch" depth="standard"}
-Namespaces decide what the apartment can *see*; the cgroup is the *meter with a trip switch*: it counts
-the container's CPU, memory, disk and processes, and when a limit is crossed the kernel throttles or
-kills — the container cannot talk its way past it.
+A container that sees only itself can still use up all the memory of the computer. So there is a second tool. A **cgroup** measures what the group uses, like an electricity meter, and it has a limit. Too much CPU: the group is slowed down. Too much memory: the kernel ends one of its processes.
 :::
 
 :::definition{#cgroups term="Control groups (cgroups)" depth="standard"}
-A **cgroup** is a kernel mechanism that accounts and limits a group of processes' use of resources.
-In cgroup v2, each group has files like `cpu.max` (`"<quota> <period>"` in µs — e.g. `50000 100000` =
-50 ms of CPU per 100 ms period), `memory.max` (usage above it → the group is OOM-killed), `pids.max`,
-`io.max`, `cpuset.cpus` (pin to cores). The CFS scheduler **throttles** a group that exceeds its quota
-until the next period.
+A **cgroup** measures and limits what a group of processes uses. In version 2, each group is a folder with files:
+
+- `cpu.max`: "quota period" in µs. `50000 100000` means 50 ms of CPU in every 100 ms. When it is used up, the group **waits** for the next period.
+- `memory.max`: if the group needs more and nothing can be freed, processes in it are killed.
+- `pids.max`, `io.max`: number of processes, disk traffic.
+- `cpuset.cpus`: which cores it may use.
 :::
 
 :::viz{#viz-cgroup spec="os-virtual-machines-containers-cgroup" mode="animate" depth="standard"}
@@ -834,9 +844,7 @@ demand 90 ms, 5 periods → runs 150 ms, throttled 300 ms.
 ### Building a container in code
 
 :::intuition{#build-analogy title="The moving-in checklist" depth="standard"}
-Moving into a container is a checklist of ordinary system calls: get new namespaces (`clone` with flags),
-switch the filesystem root (`chroot`/`pivot_root`), mount a fresh `/proc`, set the hostname, start the
-payload (`execve`) — and from outside, put the group in a cgroup with limits.
+There is no system call "make a container". It is put together from calls you already know: `clone` with flags for the new namespaces, a new root directory, a fresh `/proc`, a host name, limits in a cgroup, and at the end `execve`. That is what Docker does for you.
 :::
 
 :::viz{#viz-docker spec="os-virtual-machines-containers-docker" mode="animate" depth="standard"}
@@ -851,9 +859,12 @@ they do not; there is no trap-and-emulate, because the kernel is shared and chec
 ## VMs vs containers: the trade
 
 :::intuition{#compare-analogy title="Houses vs rooms" depth="standard"}
-A VM is a house: own foundation (kernel), own address, own everything — expensive to build, starts slowly,
-and a fire inside cannot cross the property line. A container is a room in a well-run building: starts in
-seconds, costs almost nothing, but shares the roof — a hole in the roof affects every room.
+When do you take which? Ask what you need most.
+
+- **Strong separation**, or a different operating system: a **VM**. Whoever breaks out of the guest's kernel still stands in front of the hypervisor.
+- **Fast starts and many copies** of programs you trust: a **container**. But a hole in the one kernel affects all of them.
+
+Often both are used: containers inside VMs.
 :::
 
 :::viz{#viz-compare spec="os-virtual-machines-containers-compare" mode="animate" depth="standard"}
@@ -934,6 +945,15 @@ are always better" or "VMs are obsolete" — they answer different questions (is
   answer depends on the trust boundary.
 
 ## Practice
+
+:::table{#radar title="GATE radar: virtual machines and containers" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | **0** — no GATE question (1991–2026, whole bank) asks about VMs, hypervisors or containers; this lesson is `scope: beyond` |
+| Why it is in the course then | The complete OS course covers it; the GATE link is the paging/virtual-memory model (chapter 5–6) that VMs extend with a second translation layer |
+| What the practice set tests | Trap-and-emulate counts and overhead, Popek-Goldberg classification, hypervisor types, VT-x exits, shadow vs EPT walk costs, namespaces, cgroup quotas, VM-vs-container density |
+| Patterns | 14 practice questions (MCQ/MSQ/NAT), nx-os-06-04-q01…q14 |
+:::
 
 Our own questions in GATE formats (this lesson is beyond the GATE syllabus, so these practise the same
 reasoning the exam applies to paging and traps):

@@ -1,0 +1,530 @@
+{
+ "version": 1,
+ "title": "A thick book with empty pages",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A train with 8000 numbered places for a group. The list has a line for each of them, on 8 sheets with 1000 lines each.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "top",
+   "label": "Front sheet",
+   "size": 14,
+   "hidden": true,
+   "x": 230,
+   "y": 40,
+   "w": 180,
+   "h": 44,
+   "narrow": {
+    "x": 80,
+    "y": 30
+   }
+  },
+  {
+   "type": "box",
+   "id": "p0",
+   "label": "0000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 32,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 18,
+    "y": 125,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p1",
+   "label": "1000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 105,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 96,
+    "y": 125,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p2",
+   "label": "2000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 178,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 174,
+    "y": 125,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p3",
+   "label": "3000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 251,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 252,
+    "y": 125,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p4",
+   "label": "4000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 324,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 18,
+    "y": 197,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p5",
+   "label": "5000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 397,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 96,
+    "y": 197,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p6",
+   "label": "6000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 470,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 174,
+    "y": 197,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "p7",
+   "label": "7000 ...",
+   "size": 12,
+   "mono": true,
+   "x": 543,
+   "y": 140,
+   "w": 66,
+   "h": 66,
+   "narrow": {
+    "x": 252,
+    "y": 197,
+    "w": 70,
+    "h": 60
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a0",
+   "hidden": true,
+   "from": "top",
+   "to": "p0"
+  },
+  {
+   "type": "arrow",
+   "id": "a7",
+   "hidden": true,
+   "from": "top",
+   "to": "p7"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 240,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 305
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Today the group has only thirty people. They have the numbers from 0 to 19 and from 7990 to 7999.",
+   "patches": [
+    {
+     "id": "p0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Used: sheet 0 and sheet 7"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two sheets have something on them"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The six sheets in between are empty. But we cannot simply leave them out, because the position in the book tells the number.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "8 sheets, 6 of them empty"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A lot of paper for nothing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So we add one front sheet. It has 8 lines and says for each sheet where it is, or that there is none.",
+   "patches": [
+    {
+     "id": "top",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a7",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A list of lists"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the empty sheets can go. Three sheets are enough instead of eight.",
+   "patches": [
+    {
+     "id": "top",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "p4",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "p5",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "p6",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 + 2 = 3 sheets"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A two-level page table"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Find number 7995. The first digit, 7, chooses the line on the front sheet. It leads to sheet 7. There, line 995 gives the seat.",
+   "patches": [
+    {
+     "id": "top",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "a7",
+     "set": {
+      "tone": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "7995: sheet 7, line 995"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two looks instead of one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "That is the bargain: much less paper, but one more look each time. With still more numbers, the front sheet gets a front sheet too.",
+   "patches": [
+    {
+     "id": "a7",
+     "set": {
+      "tone": "ink",
+      "hidden": false
+     }
+    },
+    {
+     "id": "top",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Less memory, longer way"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "More levels, more looks"
+     }
+    }
+   ]
+  }
+ ]
+}

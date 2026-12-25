@@ -1,0 +1,441 @@
+{
+ "version": 1,
+ "title": "From a name to the bytes",
+ "width": 640,
+ "height": 370,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "You want to read notes.txt. The disk itself knows no names, only numbered blocks.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "h0",
+   "text": "Directory",
+   "size": 13,
+   "tone": "muted",
+   "x": 105,
+   "y": 38,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 22
+   }
+  },
+  {
+   "type": "box",
+   "id": "d0",
+   "label": "notes.txt: 42",
+   "size": 14,
+   "x": 20,
+   "y": 50,
+   "w": 170,
+   "h": 42,
+   "narrow": {
+    "x": 40,
+    "y": 32,
+    "w": 260,
+    "h": 38
+   }
+  },
+  {
+   "type": "box",
+   "id": "d1",
+   "label": "",
+   "size": 14,
+   "x": 20,
+   "y": 98,
+   "w": 170,
+   "h": 42,
+   "narrow": {
+    "x": 40,
+    "y": 74,
+    "w": 260,
+    "h": 38
+   }
+  },
+  {
+   "type": "text",
+   "id": "h1",
+   "text": "Record 42 (inode)",
+   "size": 13,
+   "tone": "muted",
+   "x": 325,
+   "y": 38,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 138
+   }
+  },
+  {
+   "type": "box",
+   "id": "i0",
+   "label": "5000 bytes, owner Asha",
+   "size": 13,
+   "x": 235,
+   "y": 50,
+   "w": 180,
+   "h": 42,
+   "narrow": {
+    "x": 40,
+    "y": 148,
+    "w": 260,
+    "h": 38
+   }
+  },
+  {
+   "type": "box",
+   "id": "i1",
+   "label": "names: 1",
+   "size": 13,
+   "x": 235,
+   "y": 98,
+   "w": 180,
+   "h": 42,
+   "narrow": {
+    "x": 40,
+    "y": 190,
+    "w": 260,
+    "h": 38
+   }
+  },
+  {
+   "type": "text",
+   "id": "h2",
+   "text": "Blocks on the disk",
+   "size": 13,
+   "tone": "muted",
+   "x": 540,
+   "y": 38,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 254
+   }
+  },
+  {
+   "type": "box",
+   "id": "b0",
+   "label": "block 7",
+   "size": 13,
+   "x": 460,
+   "y": 68,
+   "w": 76,
+   "h": 50,
+   "narrow": {
+    "x": 62,
+    "y": 264,
+    "w": 104,
+    "h": 42
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "block 91",
+   "size": 13,
+   "x": 542,
+   "y": 68,
+   "w": 76,
+   "h": 50,
+   "narrow": {
+    "x": 174,
+    "y": 264,
+    "w": 104,
+    "h": 42
+   }
+  },
+  {
+   "type": "icon",
+   "id": "u",
+   "icon": "user",
+   "label": "You",
+   "cx": 320,
+   "cy": 205,
+   "r": 22,
+   "narrow": {
+    "cx": 60,
+    "cy": 350
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 14,
+   "x": 320,
+   "y": 270,
+   "anchor": "middle",
+   "narrow": {
+    "x": 205,
+    "y": 352
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 425
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The directory is only a list of names, each with a number. For notes.txt it says 42.",
+   "patches": [
+    {
+     "id": "u",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "notes.txt leads to 42"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First the name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Record 42 knows everything about the file: how long it is, who owns it, who may read it, and where it is. The name is not in the record.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "i0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "May Asha read it? Yes"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Then the record"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The record names the blocks: 7 and 91. Now the disk can be asked, because it understands numbers.",
+   "patches": [
+    {
+     "id": "i0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Read blocks 7 and 91"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "At last the bytes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All this is done once, when you open the file. You get a small number back. From now on it is enough to say: go on reading number 3.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "open() gives you: 3"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The file descriptor"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now give the file a second name. Only a second line is written into the directory, with the same number 42. The bytes are not copied.",
+   "patches": [
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "copy.txt: 42"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "names: 2"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Two names, one file"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A hard link"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Delete notes.txt. One line disappears, and the record counts one name. The file is still there, under the other name.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "names: 1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Still there: copy.txt"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Deleting removes a name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only when the last name is gone, and nobody has the file open, are the blocks free for others.",
+   "patches": [
+    {
+     "id": "d1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "i1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "names: 0"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "No name left"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Now the space is free"
+     }
+    }
+   ]
+  }
+ ]
+}

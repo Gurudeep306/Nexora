@@ -22,30 +22,60 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a small railway network with one locomotive and five stations: the **yard** (a train is built but not yet cleared to leave), the **siding** (cleared, waiting for the single track), the **main line** (the locomotive is pulling it right now), the **workshop** (broken down, waiting for a part), and the **scrap heap** (journey over). At every moment each train is at exactly one station, and only certain moves are possible: the yardmaster can clear a train to the siding, the signalman can start a siding train onto the main line, the driver can send the running train to the workshop, and so on. A train waiting in the workshop can never jump straight onto the main line.
+You click "Print". The document app shows a small spinner, but your music plays on and the mouse still moves. The document app has clearly stopped working on the CPU. Nobody killed it either. A moment later it goes on by itself, as if nothing had happened.
 
-An operating system is that railway. A **process** is the train; its **state** is the station it is at. This lesson covers the five stations (the five-state model), the extra two stations a memory-pressured system adds (the seven-state model), every allowed move between them and what causes it, the queues processes wait in, the three schedulers that move them, the PCB that records where each process is, and the context switch — the mechanism that lets one CPU serve many processes. GATE asks about all of it, mostly through "which transition is possible" questions and through diagrams whose edges must be read carefully: the whole answer is often in a single arrow.
+So a process can be alive and yet not running. The OS needs a word for each such condition, and a rule for how a process gets from one to another.
+
+:::why{#why-states}
+- **The problem:** one CPU, a hundred living processes. At any instant 99 of them are *not* running. When the CPU becomes free, the OS must find the next one at once.
+- **The obvious way:** keep all of them in one long list and go through it until one can run.
+- **Where it hurts:** most are waiting for a key, a disk or the network. Giving them the CPU is useless, and checking all of them each time wastes the CPU itself.
+- **The idea:** ask each process one question: *what are you waiting for?* Those waiting only for the CPU stand in one queue. Those waiting for something else stand elsewhere until it arrives.
+:::
+
+:::viz{#story-clinic-viz spec="os-story-clinic" mode="animate"}
+:::
+
+:::terms{#terms-states}
+- **State:** the condition a process is in right now, such as running or waiting.
+- **Transition:** a move from one state to another. Each has a cause.
+- **Event:** something a process can wait for: a key press, a finished disk read, the end of a child.
+- **Timer interrupt:** a hardware alarm that goes off every few milliseconds and hands the CPU to the kernel.
+- **Queue:** a line in which processes wait. The one that came first is usually served first.
+- **Swapping:** moving a whole process from memory to disk, and back later.
+:::
+
+:::world{#world-states}
+- **`top` on Linux:** the column `S` shows the state: `R` running or ready, `S` sleeping (waiting), `Z` zombie. On a quiet machine almost every line says `S`.
+- **An app that "does not respond":** often a process whose only thread waits for a slow disk or network.
+- **Your phone's background apps:** they stay in memory, waiting, and cost almost no CPU until an event wakes them.
+:::
+
+## One patient's morning at the clinic
+
+A clinic has one doctor (the CPU). Follow one patient, Asha, and notice *why* she moves each time.
+
+1. **At the desk** Asha fills in a form. She is not yet a patient. (**New**)
+2. **In the waiting room** she could go in at any moment. Only the doctor is missing. (**Ready**)
+3. **With the doctor** she is being treated. Only one patient can be here. (**Running**)
+4. **At the X-ray** she waits for a picture. Even if the doctor is free now, it would not help. (**Waiting**)
+5. **The picture is ready.** Asha does *not* walk straight in, because somebody else is with the doctor. She goes back to the waiting room. (**Ready** again)
+6. **She is treated and goes home.** (**Terminated**)
+
+Step 5 is the one people get wrong, and the one GATE asks about. The end of the wait makes you *ready*, not *running*.
 
 ## Where this fits
 
-[Lesson 3](lesson:the-process) defined the process, its memory image and its PCB. This lesson is about the process's *life*: the states it passes through, the queues it waits in, and what happens when the CPU changes from one process to another. The scheduling algorithms of Chapter 2 (which process to pick from the ready queue) assume everything here. `fork`, `exec` and threads (the next lessons) only make sense once you know what state a process is in.
-
-:::table{#radar title="GATE radar: process states, PCB, context switch" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 9 (1996, 2002, 2009, 2015, 2020, 2006 IT, 2024 set 1, 2024 set 2, 2025) |
-| Marks | 1 two-mark MCQ (2009); 1 two-mark descriptive (2002); 7 one-mark: 5 MCQ, 1 MSQ, 1 NAT |
-| Pattern 1 | Read a state diagram: does it have running→ready? preemptive or not: 1996, 2006 |
-| Pattern 2 | Which transitions are valid / NOT possible: 2020, 2024-1 |
-| Pattern 3 | What a context switch does and when it happens: 2024-2 |
-| Pattern 4 | Counting: ready-queue entries of a program (NAT): 2025; max ready with n CPUs: 2015 |
-| Pattern 5 | Draw the non-preemptive five-state diagram: 2002 |
-| What examiners test | waiting→running is impossible; ready→waiting is impossible; suspend moves to the *suspended* twin; queues hold PCBs; schedulers differ in frequency and job; context switch = save PCB + switch address space + load PCB, never swap to disk |
-:::
+- **You can already:** say what a process is made of: memory image, registers, PCB, from [Lesson 3](lesson:the-process).
+- **What is still missing:** what happens to it over time, while it shares the CPU with others.
+- **What comes next:** `fork`, `exec` and threads. Chapter 2 then answers the question left open here: *which* ready process goes first?
 
 ## The five states
 
-Picture a clinic with one doctor. A patient who has just filled in the form is **new**; a patient sitting in the waiting room with the form accepted is **ready**; the patient in the consulting room is **running**; a patient sent for an X-ray is **waiting** (blocked); a patient who has been treated and left is **terminated**. The doctor — the CPU — can only see one patient at a time, and patients move between rooms only for specific reasons.
+You met the five rooms in the clinic. Here are their official names. Two of them are easy to confuse, so ask what is missing:
+
+- **Ready:** has everything except the CPU.
+- **Waiting (blocked):** lacks something else. Giving it the CPU would not help.
 
 :::definition{#states5-def term="The five process states" depth="standard"}
 Every process is always in exactly one of five states:
@@ -68,7 +98,7 @@ Almost every "process states" PYQ is a state diagram with labelled arrows. The s
 
 ## The six transitions and what causes each
 
-Think of the clinic again: each move between rooms has exactly one cause. A patient does not move from the waiting room to the consulting room because the X-ray finished — that only moves them back to the waiting room. The moves are:
+Each move between rooms has exactly one cause. Read the table with Asha in mind: who sends her from one room to the next, and why? The kernel makes most of the moves. The process itself causes only the ones that start at *running*.
 
 :::table{#trans5-table title="The six transitions of the five-state model" depth="standard"}
 | From → To | Name | Caused by | Who does it |
@@ -88,7 +118,12 @@ The animation follows one process P through a whole life: admitted, dispatched, 
 
 ## Valid and invalid transitions at a glance
 
-Picture a railway signalman's rule book: it lists every move that is physically possible between the five stations, and everything else is simply not on the list. The same is true here — the complete rule is the six-arrow list, and any other ordered pair of states is impossible, whatever the reason.
+Five states could be joined by 20 arrows. Only six exist. Why so few? Because the others make no sense:
+
+- **Waiting → running** would let a patient walk past the waiting room.
+- **Ready → waiting** would need a process that asks for a disk read without executing an instruction.
+
+So the six-arrow list is the whole rule, and every other pair is impossible.
 
 :::viz{#transitions-viz spec="os-process-states-transitions" mode="animate" depth="standard"}
 :::
@@ -148,7 +183,13 @@ GATE 2020 and GATE 2024 ask exactly "which of these transitions are true/possibl
 :::
 
 :::trick{#trick-valid title="Shortcut: only the running process acts" depth="standard"}
-Of the six transitions, three *start* at running (preempt, I/O wait, exit) — because only the running process can do anything. The other three are kernel moves into running or out of new/waiting (admit, dispatch, event done). So a pair is a valid transition iff it is one of those six; everything else — including waiting→running and ready→waiting — is impossible. *Worked use:* GATE 2024-1 options "waiting→running" and "ready→waiting": neither starts from running in the allowed way, both are NOT possible; "running→ready" (preempt) and "running→terminated" (exit) are possible. Answer B;C in seconds.
+Only a **running** process can do anything. So three transitions *start* at running: preempt, I/O wait, exit. The other three are the kernel's: admit, dispatch, event done. Any other pair is impossible.
+
+*Worked use:* GATE 2024 Set 1.
+
+- "waiting → running" and "ready → waiting" are not on the list, so both are NOT possible.
+- "running → ready" (preempt) and "running → terminated" (exit) are possible.
+- The answer is B;C.
 :::
 
 ::::example{#ex-valid-1 level="medium" title="Which of these are real transitions?" depth="standard"}
@@ -229,10 +270,16 @@ new→ready (0), ready→running (0), running→ready (4), ready→running (6), 
 
 ## Preemptive vs non-preemptive: one arrow decides
 
-Picture two clinics. In the first, once the doctor starts with a patient, nobody interrupts — the patient leaves only when treated or sent for tests (non-preemptive). In the second, a buzzer sounds every ten minutes and the doctor may switch to the next waiting patient (preemptive).
+May the doctor send a patient out in the middle of a treatment? Two clinics answer differently.
+
+- **Clinic 1:** once you are in, you stay until you are treated or sent for a test. One long case blocks everybody. (**Non-preemptive**)
+- **Clinic 2:** a buzzer sounds every ten minutes, and the doctor may take the next patient. (**Preemptive**)
 
 :::definition{#preempt-def term="Preemptive vs non-preemptive scheduling" depth="standard"}
-An OS is **non-preemptive** if a running process keeps the CPU until it blocks or terminates — the state diagram has **no running → ready edge**. It is **preemptive** if the OS can take the CPU away from a running process — the diagram **has the running → ready edge**, caused by the timer interrupt (or a higher-priority process arriving). The five states are the same in both; the single extra arrow is the whole difference.
+- **Non-preemptive:** a running process keeps the CPU until it blocks or terminates. The state diagram has **no running → ready edge**.
+- **Preemptive:** the OS can take the CPU away from a running process. The diagram **has the running → ready edge**, caused by the timer interrupt or by the arrival of a more important process.
+
+The five states are the same in both. The single extra arrow is the whole difference.
 :::
 
 :::viz{#preempt-viz spec="os-process-states-preempt" mode="animate" depth="standard"}
@@ -272,7 +319,13 @@ A state diagram for some OS shows the five states and these edges: new→ready, 
 
 ## The seven-state model: suspend and resume
 
-Picture the same clinic, but the building is being renovated and some rooms must be vacated. A patient in the waiting room can be told to go home and come back later (**ready suspend**); a patient waiting for an X-ray can also be sent home (**waiting suspend**). Going home is **swapping out**; coming back is **swapping in**. A patient sent home while waiting for the X-ray who gets the results by phone does not come straight into the consulting room — they come back to the waiting room first.
+So far every process fits into memory. What if it does not? Say the waiting rooms of the clinic are full.
+
+- Someone in the waiting room is told: "go home, we will call you". (**Ready suspend**)
+- Someone waiting for an X-ray result is also sent home. (**Waiting suspend**)
+- The result arrives by phone. That person still sits at home, but is now ready to be called. (**Waiting suspend → ready suspend**)
+
+Going home is **swapping out** to disk. Coming back is **swapping in**.
 
 :::definition{#seven-def term="The seven-state model (suspended states)" depth="standard"}
 Under memory pressure the **medium-term scheduler** swaps a process out of memory entirely. Two states are added:
@@ -280,7 +333,18 @@ Under memory pressure the **medium-term scheduler** swaps a process out of memor
 - **ready suspend** — the process is ready but swapped out to disk;
 - **waiting suspend** (blocked suspend) — the process is waiting for an event and swapped out.
 
-The extra transitions are: ready → ready suspend (suspend), ready suspend → ready (activate), waiting → waiting suspend (suspend), waiting suspend → waiting (activate), and **waiting suspend → ready suspend** (its event completed while it was on disk — it cannot go to ready, because ready means in memory). The PCB stays in the kernel the whole time; only the memory image moves to disk. Suspending exists for two reasons: to free memory when it is over-committed, and to improve the *process mix* — swapping out a CPU-bound process to let more I/O-bound processes in can raise CPU and device utilisation together. On modern Linux this is exactly what happens under memory pressure; xv6, being tiny, does not swap at all and instead keeps the process count small.
+The five extra transitions:
+
+- ready → ready suspend, and waiting → waiting suspend (**suspend**: moved to disk);
+- ready suspend → ready, and waiting suspend → waiting (**activate**: moved back);
+- **waiting suspend → ready suspend**: its event completed while it was on disk. It cannot go to ready, because ready means *in memory*.
+
+The PCB stays in the kernel all the time. Only the memory image moves.
+
+Why suspend at all?
+
+- To free memory when too much of it is promised.
+- To improve the *process mix*: moving a CPU-bound process out can make room for I/O-bound ones, and both the CPU and the devices get busier.
 :::
 
 :::viz{#seven-viz spec="os-process-states-7state" mode="animate" depth="standard"}
@@ -353,7 +417,11 @@ waiting → waiting suspend → ready suspend → ready → running. The impossi
 
 ## The queues: job, ready and device
 
-Picture three waiting areas of a big office: the **in-tray on the director's desk** (jobs on disk waiting to be started — the **job queue**), the **seats outside the worker's cabin** (processes in memory waiting for the CPU — the **ready queue**), and the **queue at the printer** (processes waiting for one device — a **device queue**, one per device).
+"Waiting" is not one crowd. The disk must know who waits for the *disk*. So the OS keeps separate lines, like a big office:
+
+- the **in-tray**: jobs not yet started (the **job queue**, on disk);
+- the **seats outside the cabin**: everyone who only needs the CPU (the **ready queue**);
+- the **line at each printer**: one line per device (the **device queues**).
 
 :::definition{#queues-def term="Scheduling queues" depth="standard"}
 The kernel keeps every waiting process in a FIFO queue of **PCBs** (never of whole memory images):
@@ -362,7 +430,14 @@ The kernel keeps every waiting process in a FIFO queue of **PCBs** (never of who
 - the **ready queue** holds processes in memory that are ready to run — it is the queue the CPU scheduler reads;
 - each **device queue** (disk, printer, ...) holds processes waiting for that device.
 
-When a process is admitted it moves job queue → ready queue; when dispatched, ready queue → running; when it requests I/O, running → the device queue; when the device interrupt fires, device queue → ready queue. On a uniprocessor the "running" slot holds at most one PCB. The queues are FIFO in the simple model — the scheduling *policy* that picks from the ready queue (FCFS, SJF, round robin, …) is Chapter 2; here we only care that the queue exists and holds PCBs in some order.
+Follow one PCB through the lines:
+
+1. admitted: job queue → ready queue;
+2. dispatched: ready queue → running;
+3. asks for I/O: running → the queue of that device;
+4. the device interrupt fires: device queue → ready queue.
+
+On one CPU at most one PCB is running. The queues are FIFO in this simple model. *Which* ready process is taken is a question of policy, and that is Chapter 2.
 :::
 
 :::viz{#queues-viz spec="os-process-states-queues" mode="animate" depth="standard"}
@@ -434,7 +509,13 @@ ready = 10 − 3 − 2 = 5.
 
 ## The three schedulers and the dispatcher
 
-Picture the office again. The **director** decides which jobs from the in-tray get started at all (rare, big decisions). The **foreman at the cabin door** decides who enters next, every minute. And a **clerk** physically escorts the chosen worker in, saving the previous worker's notes and opening the new worker's file. Three different roles, three different speeds.
+Three decisions are hidden in those moves, and they are made at very different speeds:
+
+- **Who gets in at all?** The director decides, now and then. (**Long-term** scheduler)
+- **Who is next in the cabin?** The person at the door decides, all day long. (**Short-term** scheduler)
+- **Who has to leave for a while because it is too full?** (**Medium-term** scheduler)
+
+And one clerk does the walking: closes the old file, opens the new one. That is the **dispatcher**. It carries out the decision; it does not make it.
 
 :::definition{#schedulers-def term="Long-, short- and medium-term schedulers" depth="standard"}
 - The **long-term scheduler** (job scheduler) selects processes from the **job queue** on disk and loads them into memory (new → ready). It runs **rarely** — seconds to minutes — and controls the **degree of multiprogramming** (how many processes are in memory).
@@ -537,10 +618,19 @@ In our cost model a context switch = save PC+registers (4 µs) + address-space s
 
 ## The PCB: the kernel's record of a process
 
-Picture a hospital wristband plus a folder: the wristband says who the patient is and where they are in treatment; the folder holds the tests, the chart, the medicines. The **process control block** is both together — one per process, kept by the kernel.
+Every move so far was only a change in a record. The patient's folder says where she is and what has been done. The kernel's folder for a process is the **PCB** you met in Lesson 3. Now you can see what its *state* field is for.
 
 :::definition{#pcb-def term="Process control block (again, with the state field)" depth="standard"}
-The **PCB** holds everything the kernel knows about one process: PID and PPID; the **processor state** — program counter, all CPU registers, and the **process state** field (new/ready/running/waiting/terminated); scheduling information (priority, queue pointers, CPU time); memory information (segment limits, page-table base); open files and devices; accounting. Every transition in this lesson is just an update of the PCB's state field plus a move of the PCB between queues. On a context switch the CPU state is saved into / loaded from the PCB — that is the whole mechanism.
+The **PCB** holds everything the kernel knows about one process:
+
+- PID and PPID;
+- the **processor state**: program counter and all CPU registers;
+- the **process state** field: new, ready, running, waiting or terminated;
+- scheduling information: priority, queue pointers, CPU time;
+- memory information: segment limits, page-table base;
+- open files and devices; accounting.
+
+Every transition in this lesson is an update of the state field plus a move of the PCB from one queue to another.
 :::
 
 :::viz{#pcb-viz spec="os-process-states-pcb" mode="animate" depth="standard"}
@@ -588,18 +678,41 @@ PCB holds PID, PC, registers, state, priority, open files (and more: queue point
 
 ## The context switch: steps and cost
 
-Picture two chefs sharing one kitchen. When chef A is relieved, he writes down exactly where he stopped in the recipe (which step, what is in each pan — the PC and registers), the kitchen is switched to chef B's cookbook (the page-table base register), and chef B's own notes are opened at his bookmark. The hand-over itself takes time in which nobody cooks.
+Let us slow down the moment when the CPU goes from A to B. Two chefs share one kitchen:
+
+1. Chef A writes down where they stopped: which step, what is in each pan. (**PC and registers**)
+2. The cookbook on the stand is exchanged for B's. (**The page-table base register**)
+3. Chef B opens their own notes and goes on. (**B's PC and registers**)
+
+During the hand-over nobody cooks. That lost time is the price of sharing, and it is worth measuring.
 
 :::definition{#ctx-def term="Context switch" depth="standard"}
-A **context switch** changes which process is running on a CPU. In order, the kernel: (1) traps into kernel mode (interrupt or system call); (2) **saves** the old process's PC and all registers into its PCB and sets its state (e.g. running → ready); (3) runs the short-term scheduler to pick the next process; (4) **switches the address space** — loads the new process's page-table base register and flushes/tags the TLB (caches are never saved); (5) **loads** the new process's PC and registers from its PCB and sets its state to running; (6) returns from the interrupt and the new process resumes exactly where it stopped. A context switch **never** swaps the memory image to disk — that is swapping, a separate, heavier operation done by the medium-term scheduler.
+A **context switch** changes which process is running on a CPU. In order, the kernel:
+
+1. is entered by an interrupt or a system call;
+2. **saves** the old process's PC and registers in its PCB and sets its state (for example running → ready);
+3. runs the short-term scheduler to pick the next process;
+4. **switches the address space**: loads the new page-table base, flushes or tags the TLB (caches are never saved);
+5. **loads** the new process's PC and registers and sets its state to running;
+6. returns from the interrupt, and the new process goes on where it stopped.
+
+A context switch **never** swaps the memory image to disk. That is swapping, done by the medium-term scheduler.
 :::
 
 :::viz{#ctx-viz spec="os-process-states-ctxswitch" mode="animate" depth="standard"}
 :::
 
-A **mode switch** (user ↔ kernel, e.g. on a system call) is cheaper than a **context switch**: it saves only a little state and does not change the process or the address space. So the time for a mode switch $t_1$ is always less than the time for a process switch $t_2$ — which is exactly GATE 2011's statement ($t_1 < t_2$, asked in the kernel lesson).
+A **mode switch** (user ↔ kernel, for example on a system call) is cheaper than a **context switch**. It saves only a little state and keeps the same process and address space. So its time $t_1$ is always less than the time $t_2$ of a process switch: GATE 2011's statement, $t_1 < t_2$.
 
-In real kernels the switch is a small piece of assembly. In xv6, `swtch.S` saves the callee-saved registers onto the old process's kernel stack, switches stacks, and pops the new process's registers — the PC is saved on the stack by the call instruction itself; the scheduler loop then marks the old process RUNNABLE and the new one RUNNING. Linux does the same in `__switch_to`: it saves the registers, switches the stack pointer and the page-table base (via the CR3 register on x86), and returns into the new process. In every case the pattern is identical to the seven steps above: save, choose, switch address space, load, resume. The cost in a modern system is a few microseconds of pure overhead plus the *indirect* cost — the caches, TLB and branch predictor are now full of the other process's data, so the new process runs slowly for a short while until they warm up again.
+How real kernels do it:
+
+- **xv6:** a small piece of assembly, `swtch.S`, saves the old registers, switches stacks and loads the new registers. The scheduler marks the old process RUNNABLE and the new one RUNNING.
+- **Linux:** the same pattern. The page-table base is switched too (the CR3 register on x86), then the registers and the stack.
+
+The cost has two parts:
+
+- **Direct:** the save, choose and load work, typically a few microseconds or less.
+- **Indirect:** the caches and the TLB are full of the other process's data, so the new process runs slowly until they warm up.
 
 :::derivation{#ctx-cost-derivation of="ctx-def" depth="standard"}
 Let a context switch cost $s$ (in our model: save 4 µs + address-space switch 2 µs + load 4 µs = **10 µs**). If the CPU alternates quanta of length $q$ with switches of length $s$, the fraction of time spent switching is
@@ -613,7 +726,13 @@ With $s = 0.5$ ms: $q = 5$ ms gives $0.5/5.5 = 9.09\%$, $q = 10$ ms gives $4.76\
 :::
 
 :::note{#ctx-gate title="Why it matters in GATE" depth="quick"}
-GATE 2024 Set 2 asks which events *always* move the running process to a non-running state: a blocking system call (running → waiting) and a blocking page fault (page in swap space → the process waits) always do; a timer interrupt does not *always* (the scheduler may resume the same process), and a disk interrupt for another process does not touch P at all. **Common mistake:** counting the timer interrupt as "always" — preemption is a scheduler decision, not a hardware fact. Also remember the word "always": an interrupt *invokes* the kernel, but only a blocking event *forces* P out of the running state.
+GATE 2024 Set 2 asks which events *always* move the running process P out of the running state.
+
+- **Always:** a blocking system call, and a page fault whose page must come from the disk.
+- **Not always:** a timer interrupt. The scheduler may let the same process go on.
+- **Not at all:** a disk interrupt that belongs to another process.
+
+**Common mistake:** counting the timer interrupt as "always". An interrupt *invokes* the kernel; only a blocking event *forces* P to stop.
 :::
 
 ::::example{#ex-ctx-1 level="gate" title="Order the switch from A to B" depth="standard"}
@@ -720,7 +839,12 @@ $t_1 < t_2$ — the mode switch is a part of the context switch. (GATE 2011's st
 
 Think of a student who, at a library counter, asks the librarian for a book: the student waits at the side (I/O queue) while the librarian fetches it, then the student returns to the reading desk (ready queue) — twice per book, once to request and once to come back.
 
-Every I/O operation a process performs causes **two** context switches in the model GATE 2025 uses: the request (running → waiting, into the I/O queue) and the completion (waiting → ready, back into the ready queue). So the number of times a process *enters the ready queue* equals the number of its I/O operations — the initial entry at creation is not counted.
+In the model GATE 2025 uses, every I/O operation moves the process twice:
+
+- the request: running → waiting;
+- the completion: waiting → ready, back into the ready queue.
+
+So the number of times a process *returns to the ready queue* equals the number of its I/O operations. The first entry, at creation, is not counted.
 
 ::::example{#ex-readycount-1 level="gate" title="Ready-queue entries of a small program (GATE 2025 pattern)" depth="standard"}
 A process runs: one `scanf`, then a loop of 20 `printf` calls, then exits. Each I/O request and each return from I/O is a context switch. How many times does it enter the ready queue (excluding the initial entry)?
@@ -795,6 +919,19 @@ int main()
 ```
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: process states, PCB, context switch" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 9 (1996, 2002, 2009, 2015, 2020, 2006 IT, 2024 set 1, 2024 set 2, 2025) |
+| Marks | 1 two-mark MCQ (2009); 1 two-mark descriptive (2002); 7 one-mark: 5 MCQ, 1 MSQ, 1 NAT |
+| Pattern 1 | Read a state diagram: does it have running→ready? preemptive or not: 1996, 2006 |
+| Pattern 2 | Which transitions are valid / NOT possible: 2020, 2024-1 |
+| Pattern 3 | What a context switch does and when it happens: 2024-2 |
+| Pattern 4 | Counting: ready-queue entries of a program (NAT): 2025; max ready with n CPUs: 2015 |
+| Pattern 5 | Draw the non-preemptive five-state diagram: 2002 |
+| What examiners test | waiting→running is impossible; ready→waiting is impossible; suspend moves to the *suspended* twin; queues hold PCBs; schedulers differ in frequency and job; context switch = save PCB + switch address space + load PCB, never swap to disk |
+:::
 
 Each question below says what it tests and which section to revise; the animated walkthroughs re-derive every key.
 

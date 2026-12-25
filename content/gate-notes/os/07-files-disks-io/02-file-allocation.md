@@ -22,46 +22,50 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a warehouse with 10,000 numbered shelf slots. A file is a shipment of boxes, and the file
-system's job is to decide **which slots each shipment occupies** and to write that list down. If a
-shipment of 500 boxes must go into 500 slots that are all next to each other, a big shipment may not
-fit even when 600 slots are empty overall — the empty slots are scattered. If instead every box
-carries a sticker saying "the next box is in slot 4213", the boxes can go anywhere, but to reach the
-100th box you must open 99 stickers first. And if the warehouse keeps one master clipboard per
-shipment listing all its slots, any single box can be fetched directly. Those three ways of storing a
-file's block list — **contiguous, linked, indexed** — plus the Unix **inode** that mixes them, and the
-bookkeeping of which slots are free, are this whole lesson. GATE loves this chapter for its numbers:
-maximum file sizes from inode pointers, disk accesses to reach a block, and insert-in-the-middle
-counts are all pure arithmetic once you know the scheme.
+You write a story into a big notebook that you share with others. Every page has a number. Your first chapter fills pages 3 and 4. When you want to go on, page 5 already belongs to somebody else. What now?
+
+You can move the whole story to a place with more room. You can write at the bottom of page 4: "continued on page 9". Or you can put a small list in front: "my pages are 3, 4, 9, 12". A file system has the same three ways, and nothing more is needed for this lesson.
+
+:::why{#why-allocation}
+- **The problem:** a file needs several blocks. Which ones do we take, and how do we find them again?
+- **The obvious way:** all in a row. Then the start and the length are enough. But a file that grows bumps into its neighbour.
+- **The next idea:** each block says where the next one is. Any free block will do. But to reach the end, you must go through all blocks before it.
+- **The idea that stayed:** a list of all blocks in one place, an **index**. Unix makes this list so that small files are quick and huge ones still possible.
+:::
+
+:::viz{#story-notebook-viz spec="os-story-notebook" mode="animate"}
+:::
+
+:::terms{#terms-allocation}
+- **Block:** the unit in which the disk is read and written, often 4 KB.
+- **Contiguous:** all blocks in a row.
+- **Linked:** each block names the next one.
+- **FAT:** all these "next" notes together in one table.
+- **Index block:** a block that contains only block numbers.
+- **Direct pointer:** a block number in the inode itself.
+- **Indirect pointer:** the number of a block that contains more block numbers.
+:::
+
+:::world{#world-allocation}
+- **USB sticks and camera cards** mostly use FAT32 or exFAT, which are linked schemes with a table.
+- **Linux** (ext2, ext3) uses the inode with direct and indirect pointers from this lesson. Its successor ext4 notes whole runs of blocks.
+- **"Defragmenting"** an old hard disk meant moving the blocks of each file next to each other again.
+- **A DVD** is written once and never grows. So its files can simply lie in one piece.
+:::
+
+GATE likes this lesson for its numbers: the largest file, the disk accesses to reach a block, the cost of inserting in the middle. If you see the picture, each one is a short multiplication.
 
 ## Where this fits
 
-[Lesson 1](lesson:file-systems) ended at the file's record: the FCB (in Unix, the **inode**) stores the
-file's size and a **location** field — where its blocks are on the disk. This lesson fills in that
-field: the three classic allocation schemes, the inode's direct and indirect pointers, how many disk
-accesses each scheme needs, and how the system remembers which blocks are free. The next lesson (disk
-scheduling) shows how the disk arm visits those blocks once they are chosen.
-
-:::table{#radar title="GATE radar: file allocation and free space" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 14 (1998, 2002, 2003, 2004, 2004 IT, 2005 IT, 2008, 2012, 2014, 2017, 2019, 2022, 2025, 2026) |
-| Marks | 8 two-mark (2002, 2004, IT-2004, IT-2005, 2012, 2017, 2019, 2022, 2025, 2026 are 2-mark; 2003, 2008, 2014 are 1-mark) and 1 five-mark descriptive (1998) |
-| Pattern 1 | Inode maximum file size from direct + indirect pointers: 2004, 2012, 2019, IT-2004 |
-| Pattern 2 | Disk accesses to reach a block, and insert-in-the-middle counts: 2022 |
-| Pattern 3 | FAT: entry 0 = free block; FAT size caps the max file: 2014 |
-| Pattern 4 | Which schemes have no external fragmentation: 2017; indexed max size depends on three things: 2002; Unix = extension of indexed: 2008 |
-| Pattern 5 | Free-space structures: bit vector vs free list condition (1998); free-list block count (2026) |
-| Pattern 6 | Fragmentation arithmetic: block-size trade-off (2003), bookkeeping blocks (IT-2005), linked internal fragmentation (2025) |
-| What examiners test | apb = block_bytes / addr_bytes; max blocks = direct + apb + apb^2 + apb^3; accesses 1/2/3/4 by pointer range; contiguous insert = 2 x shifted + 1; linked insert = pos + 2; F*D < B; ceil division everywhere |
-:::
+- **You can already:** follow a name to the inode, the record of the file ([file systems](lesson:file-systems)). One field was still open: *where* are the blocks?
+- **What you get here:** three ways to fill in this field, and how the system knows which blocks are free.
+- **What comes next:** the blocks have been chosen. Now the disk arm has to go to them, in a clever order.
 
 ## From the FCB to the blocks: the allocation problem
 
-Think of a library where each book's catalogue card ends with a blank line: "shelf slots: ______".
-Filling in that line is **allocation**. The disk is a row of numbered **blocks** (the smallest unit the
-disk reads — typically 4 KiB on modern disks, but GATE questions give you the size); a file of $S$
-bytes occupies $\lceil S / B \rceil$ blocks, where $B$ is the block size.
+The disk is one long row of numbered blocks. A file of $S$ bytes needs $\lceil S / B \rceil$ of them, if a block has $B$ bytes. Example: 10,000 bytes with blocks of 4096 bytes need 3 blocks, and the third is not full.
+
+To **allocate** means: choose these blocks, and write down in the record of the file where they are.
 
 :::definition{#alloc-problem term="Blocks and allocation" depth="standard"}
 The disk is divided into fixed-size **blocks**, numbered $0, 1, 2, \dots$. A file is stored in some set
@@ -85,16 +89,15 @@ already in memory — read the question's assumptions before counting.
 
 ## Blocks, block size and fragmentation
 
-Imagine packing books into fixed-size cartons. A bigger carton carries more per trip (better
-**throughput** — fewer, larger reads), but the last carton of a small book is mostly empty (wasted
-space). The same trade-off decides the disk's block size.
+How large should a block be? Think of moving house with boxes of one size. With large boxes you walk less often, but a single lamp takes up a whole box. With small boxes nothing is wasted, but you walk all day.
 
 :::definition{#block-size term="Block size and its trade-off" depth="standard"}
-The **block size** $B$ is fixed when the disk is formatted. A larger $B$ means fewer blocks, smaller
-metadata (fewer pointers), and more data moved per disk read — better throughput. But a file occupies
-whole blocks, so on average half a block per file is wasted — **internal fragmentation** grows with $B$.
-A smaller $B$ wastes less per file but needs more blocks and more bookkeeping. (GATE 2003: a larger
-block size gives better throughput but poorer space utilisation.)
+The **block size** $B$ is chosen when the disk is formatted.
+
+- **Large blocks:** fewer blocks per file, fewer pointers, more data per disk access. So better **throughput**.
+- **Small blocks:** less waste. A file takes whole blocks, so on average half a block per file is lost (**internal fragmentation**).
+
+GATE 2003 puts it like this: larger blocks give better throughput but poorer use of the space.
 :::
 
 :::definition{#frag-def term="Internal vs external fragmentation" depth="standard"}
@@ -151,9 +154,7 @@ file's own blocks, so internal.
 
 ## Contiguous allocation
 
-Back to the warehouse: contiguous allocation insists that one shipment's boxes occupy **one
-unbroken row of slots**. The catalogue line then needs only two numbers: the **start block** and the
-**length**.
+The first way in the notebook: all pages of the story in a row. The record needs only two numbers, the **start** and the **length**. Page number 7 of the story? Start + 7. There is nothing to look up. But it must fit in one piece, and it must be able to grow.
 
 :::definition{#contiguous-def term="Contiguous allocation" depth="standard"}
 In **contiguous allocation**, each file occupies a set of consecutive blocks. The FCB stores the
@@ -250,26 +251,26 @@ answers.
 
 ## Linked allocation and the FAT
 
-The warehouse alternative: let every box carry a sticker with the slot number of the next box. Boxes
-can then go into **any** free slots — but finding the 100th box means opening 99 stickers.
+The second way: "continued on page 9". Now *any* free page will do, and the story can grow as long as there is paper. But try to open the 100th page of it. You have to read the note on each page before it, from the first one on.
 
 :::definition{#linked-def term="Linked allocation" depth="standard"}
-In **linked allocation**, each data block contains, besides its data, a **pointer to the next block** of
-the file (the last block points to a null/EOF marker). The FCB stores only the **head block**. To reach
-block $k$ you must read blocks $0, 1, \dots, k$ — that is $k + 1$ disk accesses. There is **no external
-fragmentation** (any free block is usable), but each block wastes pointer bytes (**internal
-fragmentation**), a lost pointer corrupts the whole tail, and there is no direct access.
+In **linked allocation** each data block also holds a **pointer to the next block**. The last one holds an end mark. The record of the file knows only the **first** block.
+
+- To reach block $k$ (counted from 0), blocks $0, 1, \dots, k$ are read: **$k + 1$** accesses.
+- **No external fragmentation**, because every free block can be used.
+- Each block loses a few bytes to the pointer. If one pointer is damaged, the rest of the file is lost. There is no direct access.
 :::
 
 :::viz{#linked-viz spec="os-file-allocation-linked" mode="animate" depth="standard"}
 :::
 
 :::definition{#fat-def term="The FAT (file allocation table)" depth="standard"}
-A **FAT** is linked allocation with all the next-pointers collected into one table kept at a fixed
-region of the disk. The directory entry stores only the file's **start block**; the chain lives in the
-FAT. An entry value of **0 marks a free block**, so the FAT doubles as the free-space list. The FAT is
-normally cached in memory, so following a chain costs no disk access for pointers. A FAT entry of $e$
-bits allows chains of at most $2^e$ blocks — the entry width caps the maximum file size per chain.
+A **FAT** takes all the "continued on" notes out of the blocks and puts them together in **one table** at a fixed place on the disk.
+
+- The directory entry holds the **first block**. Entry $b$ of the table names the block after $b$.
+- A special value, usually **0**, means "free". So the table is the list of free blocks too.
+- The table is normally kept in memory. Then following a chain needs **no** disk access.
+- With entries of $e$ bits, at most $2^e$ blocks can be named. This limits the size of the disk and of a file.
 :::
 
 :::viz{#fat-viz spec="os-file-allocation-fat" mode="animate" depth="standard"}
@@ -341,14 +342,14 @@ free; only the final data block is read from disk.
 
 ## Indexed allocation
 
-The third warehouse design: each shipment gets its own **clipboard** — a separate block that lists all
-its slot numbers. The catalogue card points only at the clipboard.
+The third way: a list in front. "My pages are 3, 4, 9, 12." Page 100 of the story? Look at line 100 of the list and go there. Any free page can be used, *and* you can jump. The price is one more page, just for the list.
 
 :::definition{#indexed-def term="Indexed allocation" depth="standard"}
-In **indexed allocation**, all of a file's block pointers are collected in one **index block** (the FCB
-stores the index block's address). Reading block $k$ of the file takes: read the index block (1 access),
-take pointer $k$, read the data block (1 access) = **2 accesses for any $k$** — direct access without
-contiguity. There is no external fragmentation. The maximum file size is
+In **indexed allocation** all block numbers of a file are in one **index block**, and the record of the file knows where that is. To read block $k$: read the index block, then the data block. That is **2 accesses for any $k$**. There is no external fragmentation.
+
+The largest file is
+$$\text{max size} = (\text{number of index blocks}) \times \frac{B}{A} \times B,$$
+with block size $B$ and address size $A$. So it depends on all three: the block size, the **number** of index blocks **and** the address size (GATE 2002).
 $$\text{max size} = (\text{number of index blocks}) \times \frac{B}{A} \times B,$$
 where $B$ is the block size and $A$ the address size: it depends on the block size, the **number** of
 index blocks, **and** the address size — all three (GATE 2002).
@@ -358,10 +359,9 @@ index blocks, **and** the address size — all three (GATE 2002).
 :::
 
 :::derivation{#indexed-access of="indexed-def" depth="standard"}
-With one index block on disk: 2 accesses per data block. If the index itself is too big, use a
-**two-level index**: an index block of pointers to index blocks. Reach becomes 3 accesses, and the
-file can span $(B/A)^2$ data blocks. In general, $L$ levels give $L + 1$ accesses and reach $(B/A)^L$
-blocks. (The index block itself is a real disk block, so it consumes space too.)
+With one index block on the disk, each data block takes 2 accesses. If the list does not fit into one block, make a **list of lists**: 3 accesses, and room for $(B/A)^2$ data blocks. In general, $L$ levels give $L + 1$ accesses and $(B/A)^L$ blocks.
+
+This is the idea of the multilevel page table again. The index blocks take up space too.
 :::
 
 ::::example{#ex-indexed-1 level="medium" title="One index block" depth="standard"}
@@ -420,14 +420,19 @@ of the disk — it is capped by the index structure, not by free space.
 
 ## The Unix inode: direct plus indirect blocks
 
-Unix does not pick one scheme — it **mixes** them inside the inode, so that small files are cheap and
-huge files are still reachable in a bounded number of reads.
+Most files are small, and a few are huge. A small file should not need an extra list, and a huge one needs a very long one. Unix does both: the inode names the first few blocks **directly**. Only a file that is larger gets a list, then a list of lists, and so on.
 
 :::definition{#inode-def term="The Unix inode structure" depth="standard"}
-A Unix **inode** holds a fixed number of **direct block pointers** (commonly 10 or 12) plus pointers to
-**indirect blocks**: a **single-indirect** block holds only data-block pointers; a **double-indirect**
-block holds pointers to single-indirect blocks; a **triple-indirect** block holds pointers to
-double-indirect blocks. If $P = B/A$ addresses fit in one block, the inode reaches
+A Unix **inode** holds
+
+- some **direct pointers**, usually 10 or 12, straight to data blocks;
+- a **single indirect** pointer: to a block full of data-block numbers;
+- a **double indirect** one: to a block full of single indirect blocks;
+- a **triple indirect** one: one level more.
+
+If $P = B/A$ addresses fit into one block, the inode reaches
+$$\text{max blocks} = D + S\cdot P + D_2\cdot P^2 + T\cdot P^3$$
+blocks. $D$ is the number of direct pointers, and $S, D_2, T$ are the numbers of single, double and triple indirect ones, usually 0 or 1.
 $$\text{max blocks} = D + S\cdot P + D_2\cdot P^2 + T\cdot P^3$$
 blocks, where $D$ is the number of direct pointers and $S, D_2, T \in \{0,1\}$ say which indirect
 pointers exist.
@@ -580,8 +585,7 @@ inode's pointers cap the file far below the disk size in 2012 (35 KB on a 300 GB
 
 ## Choosing among the schemes
 
-Picture three ways to store a moving company's boxes: one long row of garages (contiguous), boxes
-scattered with stickers (linked), or a clipboard per shipment (indexed). Each wins somewhere.
+None of the three is best for everything. Ask what is done with the file. Is it read from beginning to end, like a film? Does the program jump around in it, like a database? Does it grow all the time, like a log? The answer chooses the scheme.
 
 :::viz{#insert-viz spec="os-file-allocation-insert" mode="animate" depth="standard"}
 :::
@@ -629,8 +633,7 @@ system that must fetch any record of any file in at most 4 disk accesses regardl
 
 ## Free-space management
 
-The warehouse also needs a chalkboard of empty slots. Four classic ways to keep it, all trading space
-against speed.
+One question is left: when a new block is needed, how do we know which ones are free? You could mark each page of the notebook with yes or no on one sheet, or let each free page name the next free one. There are four classic ways.
 
 :::definition{#free-bitmap term="Bit vector (bit map)" depth="standard"}
 One bit per block: 1 = allocated, 0 = free. The whole vector for $B$ blocks is $B$ bits — a fixed cost.
@@ -738,6 +741,20 @@ block.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: file allocation and free space" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 14 (1998, 2002, 2003, 2004, 2004 IT, 2005 IT, 2008, 2012, 2014, 2017, 2019, 2022, 2025, 2026) |
+| Marks | 8 two-mark (2002, 2004, IT-2004, IT-2005, 2012, 2017, 2019, 2022, 2025, 2026 are 2-mark; 2003, 2008, 2014 are 1-mark) and 1 five-mark descriptive (1998) |
+| Pattern 1 | Inode maximum file size from direct + indirect pointers: 2004, 2012, 2019, IT-2004 |
+| Pattern 2 | Disk accesses to reach a block, and insert-in-the-middle counts: 2022 |
+| Pattern 3 | FAT: entry 0 = free block; FAT size caps the max file: 2014 |
+| Pattern 4 | Which schemes have no external fragmentation: 2017; indexed max size depends on three things: 2002; Unix = extension of indexed: 2008 |
+| Pattern 5 | Free-space structures: bit vector vs free list condition (1998); free-list block count (2026) |
+| Pattern 6 | Fragmentation arithmetic: block-size trade-off (2003), bookkeeping blocks (IT-2005), linked internal fragmentation (2025) |
+| What examiners test | apb = block_bytes / addr_bytes; max blocks = direct + apb + apb^2 + apb^3; accesses 1/2/3/4 by pointer range; contiguous insert = 2 x shifted + 1; linked insert = pos + 2; F*D < B; ceil division everywhere |
+:::
 
 Each question below says what it tests and which part of the lesson to revise. Every numeric or trace
 question also has its own animated walkthrough — watch it before you try the question.

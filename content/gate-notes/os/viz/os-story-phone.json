@@ -1,0 +1,557 @@
+{
+ "version": 1,
+ "title": "Three apps, one phone",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 470,
+  "below": 560
+ },
+ "intro": "Three things happen at once on your phone: a song plays, a message arrives, a photo is saved. Below them is the hardware they all need.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "song",
+   "icon": "music",
+   "label": "Song",
+   "cx": 150,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 60
+   }
+  },
+  {
+   "type": "icon",
+   "id": "msg",
+   "icon": "chat",
+   "label": "Message",
+   "cx": 320,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 170
+   }
+  },
+  {
+   "type": "icon",
+   "id": "pic",
+   "icon": "camera",
+   "label": "Photo",
+   "cx": 490,
+   "cy": 50,
+   "r": 26,
+   "narrow": {
+    "cx": 280
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cpu",
+   "icon": "cpu",
+   "label": "CPU",
+   "cx": 110,
+   "cy": 300,
+   "r": 26,
+   "narrow": {
+    "cx": 45,
+    "cy": 370,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "mem",
+   "icon": "memory",
+   "label": "Memory",
+   "cx": 250,
+   "cy": 300,
+   "r": 26,
+   "narrow": {
+    "cx": 128,
+    "cy": 370,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "dsk",
+   "icon": "disk",
+   "label": "Storage",
+   "cx": 390,
+   "cy": 300,
+   "r": 26,
+   "narrow": {
+    "cx": 211,
+    "cy": 370,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "spk",
+   "icon": "speaker",
+   "label": "Speaker",
+   "cx": 530,
+   "cy": 300,
+   "r": 26,
+   "narrow": {
+    "cx": 294,
+    "cy": 370,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "os",
+   "label": "Operating system",
+   "size": 16,
+   "hidden": true,
+   "x": 90,
+   "y": 150,
+   "w": 460,
+   "h": 56,
+   "narrow": {
+    "x": 20,
+    "y": 180,
+    "w": 300,
+    "h": 60
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "d-song",
+   "hidden": true,
+   "tone": "danger",
+   "from": "song",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "d-msg",
+   "hidden": true,
+   "tone": "danger",
+   "from": "msg",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "d-pic",
+   "hidden": true,
+   "tone": "danger",
+   "from": "pic",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "a-song",
+   "hidden": true,
+   "from": "song",
+   "to": "os"
+  },
+  {
+   "type": "arrow",
+   "id": "a-msg",
+   "hidden": true,
+   "from": "msg",
+   "to": "os"
+  },
+  {
+   "type": "arrow",
+   "id": "a-pic",
+   "hidden": true,
+   "from": "pic",
+   "to": "os"
+  },
+  {
+   "type": "arrow",
+   "id": "b-cpu",
+   "hidden": true,
+   "from": "os",
+   "to": "cpu"
+  },
+  {
+   "type": "arrow",
+   "id": "b-mem",
+   "hidden": true,
+   "from": "os",
+   "to": "mem"
+  },
+  {
+   "type": "arrow",
+   "id": "b-dsk",
+   "hidden": true,
+   "from": "os",
+   "to": "dsk"
+  },
+  {
+   "type": "arrow",
+   "id": "b-spk",
+   "hidden": true,
+   "from": "os",
+   "to": "spk"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 365,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 445
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Suppose the apps use the hardware directly. All three want the CPU at the same instant, and it can run only one of them.",
+   "patches": [
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d-song",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d-msg",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "d-pic",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everyone grabs at once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Say the song wins and never lets go. The message does not appear, the photo is not saved, and nobody has the right to interrupt the song.",
+   "patches": [
+    {
+     "id": "d-msg",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "d-pic",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "song",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "msg",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "pic",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One app owns the phone"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So we put one trusted program in between. Now the apps may only ask, and only the operating system touches the hardware.",
+   "patches": [
+    {
+     "id": "d-song",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "song",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "msg",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "pic",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a-song",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a-msg",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a-pic",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b-cpu",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b-mem",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b-dsk",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "b-spk",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Apps ask, the OS decides"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It gives the CPU to the song for a few thousandths of a second: enough to prepare the next bit of sound for the speaker.",
+   "patches": [
+    {
+     "id": "os",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "song",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "spk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Song's turn"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then it takes the CPU back and lends it to the message app, which draws the pop-up. The speaker is still playing the sound prepared a moment ago.",
+   "patches": [
+    {
+     "id": "song",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "msg",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Message's turn"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "While the slow storage writes the photo, the photo app needs no CPU at all. The OS lets it wait and runs the others.",
+   "patches": [
+    {
+     "id": "msg",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "pic",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "dsk",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "song",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Photo waits, others run"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The turns change so fast that you see all three happening together. That is the main trick of an operating system: share quickly, and nobody notices the sharing.",
+   "patches": [
+    {
+     "id": "song",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "msg",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "pic",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "os",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "cpu",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "mem",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "dsk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "spk",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "It looks like everything at once"
+     }
+    }
+   ]
+  }
+ ]
+}

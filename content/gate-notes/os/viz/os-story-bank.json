@@ -1,0 +1,409 @@
+{
+ "version": 1,
+ "title": "The money is there, and the answer is still no",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A banker has 10 in all. Three builders are building houses. 3 is still in the safe. A builder who gets the full amount finishes and pays everything back.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "v",
+   "icon": "bank",
+   "label": "In the safe: 3",
+   "cx": 320,
+   "cy": 55,
+   "r": 28,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 110,
+   "cy": 150,
+   "r": 22,
+   "narrow": {
+    "cx": 45,
+    "cy": 160
+   }
+  },
+  {
+   "type": "box",
+   "id": "ba",
+   "label": "has 4, may want 5 more",
+   "size": 13,
+   "x": 15,
+   "y": 208,
+   "w": 190,
+   "h": 44,
+   "narrow": {
+    "x": 95,
+    "y": 140,
+    "w": 225
+   }
+  },
+  {
+   "type": "icon",
+   "id": "r",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 320,
+   "cy": 150,
+   "r": 22,
+   "narrow": {
+    "cx": 45,
+    "cy": 235
+   }
+  },
+  {
+   "type": "box",
+   "id": "br",
+   "label": "has 2, may want 1 more",
+   "size": 13,
+   "x": 225,
+   "y": 208,
+   "w": 190,
+   "h": 44,
+   "narrow": {
+    "x": 95,
+    "y": 215,
+    "w": 225
+   }
+  },
+  {
+   "type": "icon",
+   "id": "m",
+   "icon": "user",
+   "label": "Meera",
+   "cx": 530,
+   "cy": 150,
+   "r": 22,
+   "narrow": {
+    "cx": 45,
+    "cy": 310
+   }
+  },
+  {
+   "type": "box",
+   "id": "bm",
+   "label": "has 1, may want 7 more",
+   "size": 13,
+   "x": 435,
+   "y": 208,
+   "w": 190,
+   "h": 44,
+   "narrow": {
+    "x": 95,
+    "y": 290,
+    "w": 225
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 415
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Is everything all right at the moment? Look for somebody who can finish with what is in the safe. Ravi needs 1 more. That fits into 3.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "gets 1 and finishes"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "In the safe: 2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who can finish?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi sells the house and pays back all 3. Now 5 is in the safe.",
+   "patches": [
+    {
+     "id": "br",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "finished"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "In the safe: 5"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everything comes back"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha needs 5. That fits. She finishes and pays back 9. Then there is enough for Meera too. So there is an order: Ravi, Asha, Meera.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "finished"
+     }
+    },
+    {
+     "id": "bm",
+     "set": {
+      "label": "finished"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "In the safe: 10"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everyone can finish: safe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Back to the beginning. 3 is in the safe, and Meera asks for 3 today. The money is there. Shall the banker pay?",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "In the safe: 3"
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "has 4, may want 5 more"
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "has 2, may want 1 more"
+     }
+    },
+    {
+     "id": "bm",
+     "set": {
+      "label": "asks for 3 now"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A request"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The banker tries it on paper. The safe would be empty, and Meera would still want 4 more.",
+   "patches": [
+    {
+     "id": "v",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "In the safe: 0"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "bm",
+     "set": {
+      "label": "has 4, may want 4 more"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "On paper only"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Who could finish now? Ravi needs 1, Asha 5, Meera 4. There is 0. If they all ask for the rest, nobody ever finishes and nobody pays back.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No order exists: unsafe"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the banker rubs it out and says: not yet. Meera waits until Ravi has paid back. The 3 stay in the safe, on purpose.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "In the safe: 3"
+     }
+    },
+    {
+     "id": "bm",
+     "set": {
+      "label": "waits"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "That is the Banker's algorithm"
+     }
+    }
+   ]
+  }
+ ]
+}

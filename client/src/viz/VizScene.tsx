@@ -10,6 +10,7 @@
 import { createContext, memo, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { VizArrow, VizCode, VizElement, VizGantt, VizLayout, VizSpec, VizTone } from './schema'
 import { canvasSize, type VizFrame } from './frames'
+import { VIZ_ICON } from './icons'
 import { arcLabelPoint, arcPath, gateShape, loopGeom } from './geometry'
 import { HEAD_LEN, headPath } from '@/motion/route'
 import '@/motion/motion.css'
@@ -76,6 +77,9 @@ function bounds(el: VizElement, byId?: Map<string, VizElement>): Box | { cx: num
     case 'box':
     case 'gate':
       return { x: el.x, y: el.y, w: el.w, h: el.h }
+    case 'icon':
+      // The name under the tile counts, so an arrow going down starts below it.
+      return { x: el.cx - el.r, y: el.cy - el.r, w: el.r * 2, h: el.r * 2 + (el.label ? (el.size ?? 13) * 1.7 : 0) }
     case 'circle':
     case 'node':
       return { cx: el.cx, cy: el.cy, r: el.r }
@@ -394,8 +398,10 @@ function FreeText({ el, color }: { el: Extract<VizElement, { type: 'text' }>; co
 const MT: Record<VizTone, string> = { ink: 'base', muted: 'muted', accent: 'active', subject: 'active', success: 'done', warning: 'warn', danger: 'error', info: 'focus' }
 /** The state a shape shows: its fill if it has one, else a coloured outline tone, else plain. */
 const faceTone = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => (el.fill && el.fill !== 'none' ? MT[el.fill] : el.tone && el.tone !== 'ink' ? MT[el.tone] : 'base')
+/** Text on a face: the current one is filled with ink, so its words are paper (motion.css, "current"). */
+const onFace = (t: string, color: string) => (t === 'active' ? `var(--fig-on-ink, ${color})` : color)
 /** Text inside a face: ink on plain and filled faces, the tone's colour on outline-only ones. */
-const faceText = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => (el.tone === 'muted' ? 'var(--color-text-secondary)' : el.fill && el.fill !== 'none' ? TEXT : el.tone && el.tone !== 'ink' ? tone(el.tone) : TEXT)
+const faceText = (el: { tone?: VizTone; fill?: VizTone | 'none' }) => onFace(faceTone(el), el.tone === 'muted' ? 'var(--color-text-secondary)' : el.fill && el.fill !== 'none' ? TEXT : el.tone && el.tone !== 'ink' ? tone(el.tone) : TEXT)
 
 /** A solid face (Nexora Motion): filled, lit from above, one soft shadow. */
 function Face({ x, y, w, h, t, rx = 9, dashed }: { x: number; y: number; w: number; h: number; t: string; rx?: number; dashed?: boolean }) {
@@ -562,7 +568,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
         return (
           <>
             <circle className="nm-set" data-tone={t} cx={el.cx} cy={el.cy} r={el.r} strokeDasharray={dashed ? '6 5' : undefined} />
-            {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={text} maxW={el.r * 2 - 6} maxH={el.r * 1.5} />}
+            {el.label && <Label x={el.cx} y={el.cy} text={el.label} mono={el.mono} size={el.size} color={el.fill && el.fill !== 'none' ? TEXT : text} maxW={el.r * 2 - 6} maxH={el.r * 1.5} />}
           </>
         )
       return (
@@ -601,6 +607,17 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             ))}
           </g>
           {el.label && <Label x={el.x + (single ? el.w * 0.32 : el.w * 0.42)} y={el.y + el.h / 2} text={el.label} mono={el.mono} size={el.size ?? Math.min(13, el.h * 0.3)} color={text} weight="bold" />}
+        </>
+      )
+    }
+    case 'icon': {
+      const Picture = VIZ_ICON[el.icon]
+      const s = el.r * (el.bare ? 1.7 : 1.15)
+      return (
+        <>
+          {!el.bare && <Face x={el.cx - el.r} y={el.cy - el.r} w={el.r * 2} h={el.r * 2} t={t} rx={el.r * 0.42} dashed={dashed} />}
+          <Picture x={el.cx - s / 2} y={el.cy - s / 2} width={s} height={s} strokeWidth={1.6} color={text} />
+          {el.label && <Label x={el.cx} y={el.cy + el.r + (el.size ?? 13) * 0.95} text={el.label} mono={el.mono} size={el.size ?? 13} color={el.tone === 'muted' ? 'var(--color-text-secondary)' : TEXT} />}
         </>
       )
     }
@@ -652,7 +669,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
                 <g key={`${r}-${c}`}>
                   {/* Solid tiles with a small gap; the header row is words only. */}
                   {!head && <Face x={x + g / 2} y={y + g / 2} w={cw - g} h={el.cellH - g} t={on ? 'active' : t} rx={6} />}
-                  <Label x={x + cw / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : text} weight={head ? 'bold' : 'normal'} maxW={cw - 10} maxH={el.cellH - 4} />
+                  <Label x={x + cw / 2} y={y + el.cellH / 2} text={cell} mono={el.mono} size={14} color={head ? 'var(--color-text-secondary)' : on ? onFace('active', TEXT) : text} weight={head ? 'bold' : 'normal'} maxW={cw - 10} maxH={el.cellH - 4} />
                 </g>
               )
             }),
@@ -672,7 +689,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
           cells.push(
             <g key={`${r}-${c}`}>
               <Face x={x + g / 2} y={y + g / 2} w={el.cell - g} h={el.cell - g} t={hi.has(`${r},${c}`) ? 'active' : t} rx={6} />
-              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={text} />}
+              {v !== undefined && <Label x={x + el.cell / 2} y={y + el.cell / 2} text={String(v)} mono={el.mono} size={Math.min(16, el.cell * 0.45)} color={hi.has(`${r},${c}`) ? onFace('active', TEXT) : text} />}
             </g>,
           )
         }
@@ -722,7 +739,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             return (
               <g key={`${b.from}:${b.label}`} className="nxv-grow-x">
                 <Face x={x0 + 1} y={el.y} w={Math.max(0, bw - 2)} h={el.h} t={bt} rx={7} dashed={idle} />
-                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, (bw / Math.max(2, b.label.length)) * 1.4))} color={idle ? 'var(--color-text-muted)' : TEXT} weight={idle ? 'normal' : 'bold'} maxW={bw - 6} maxH={el.h - 4} />}
+                {bw >= (idle ? 36 : 18) && <Label x={x0 + bw / 2} y={el.y + el.h / 2} text={b.label} mono size={Math.min(fs + 1, Math.max(10, (bw / Math.max(2, b.label.length)) * 1.4))} color={idle ? 'var(--color-text-muted)' : onFace(bt, TEXT)} weight={idle ? 'normal' : 'bold'} maxW={bw - 6} maxH={el.h - 4} />}
               </g>
             )
           })}
@@ -770,7 +787,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
               <g key={it} className="nxv-move" style={{ transform: `translate(${ix}px, ${iy}px)` }}>
                 <g className={isQ ? 'nxv-enter-q' : 'nxv-enter-s'}>
                   <Face x={2} y={2} w={cw - 4} h={ch - 4} t={on ? 'active' : t} rx={7} />
-                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={TEXT} weight={on ? 'bold' : 'normal'} />
+                  <Label x={cw / 2} y={ch / 2} text={it} mono={el.mono} size={fsz} color={onFace(on ? 'active' : t, TEXT)} weight={on ? 'bold' : 'normal'} />
                 </g>
               </g>
             )
@@ -842,7 +859,7 @@ const Element = memo(function Element({ el, byId }: { el: VizElement; byId: Map<
             return (
               <g key={i} className="nxv-cell">
                 <Face x={x + g / 2} y={el.y + g / 2} w={c - g} h={c - g} t={on ? 'active' : t} rx={7} />
-                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={TEXT} weight={on ? 'bold' : 'normal'} />
+                <Label x={x + c / 2} y={el.y + c / 2} text={bit} mono size={c * 0.42} color={onFace(on ? 'active' : t, TEXT)} weight={on ? 'bold' : 'normal'} />
                 {el.labels?.[i] && <Label x={x + c / 2} y={el.y - 14} text={el.labels[i]!} size={14} color="var(--color-text-secondary)" />}
                 {el.below?.[i] && <Label x={x + c / 2} y={el.y + c + 16} text={el.below[i]!} mono size={14} color={on ? TONE.accent : 'var(--color-text-secondary)'} weight={on ? 'bold' : 'normal'} />}
               </g>

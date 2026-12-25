@@ -208,7 +208,7 @@ for q in P.values():
             assert wrong <= set("ABCD") and wrong != key, q["id"]
 
 # ── Lesson structure: scenes, examples, practice embeds ─────────────────────
-scenes = sorted(set(re.findall(r':::viz\{[^}]*spec="([^"]+)"', LESSON)))
+scenes = sorted(set(re.findall(r':::viz\{[^}]*spec="((?!os-story-)[^"]+)"', LESSON)))
 assert len(scenes) >= 6, f"only {len(scenes)} viz scenes"
 assert set(scenes) <= set(viz.SCENES), scenes
 ex_blocks = re.findall(r"^::::example\{#([a-z0-9-]+)[^}]*\}\n(.*?)^::::\n", LESSON, re.S | re.M)

@@ -1,0 +1,441 @@
+{
+ "version": 1,
+ "title": "Which book has to go?",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "Three books are on the desk. So far you used them in this order: Maths, Physics, Atlas, Maths. Now you need a fourth one, Poems.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "d0",
+   "label": "Maths",
+   "size": 15,
+   "x": 38,
+   "y": 40,
+   "w": 160,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 30,
+    "w": 110
+   }
+  },
+  {
+   "type": "text",
+   "id": "n0",
+   "text": "",
+   "size": 13,
+   "tone": "muted",
+   "x": 118,
+   "y": 112,
+   "anchor": "middle",
+   "narrow": {
+    "x": 235,
+    "y": 60
+   }
+  },
+  {
+   "type": "box",
+   "id": "d1",
+   "label": "Physics",
+   "size": 15,
+   "x": 240,
+   "y": 40,
+   "w": 160,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 108,
+    "w": 110
+   }
+  },
+  {
+   "type": "text",
+   "id": "n1",
+   "text": "",
+   "size": 13,
+   "tone": "muted",
+   "x": 320,
+   "y": 112,
+   "anchor": "middle",
+   "narrow": {
+    "x": 235,
+    "y": 138
+   }
+  },
+  {
+   "type": "box",
+   "id": "d2",
+   "label": "Atlas",
+   "size": 15,
+   "x": 442,
+   "y": 40,
+   "w": 160,
+   "h": 50,
+   "narrow": {
+    "x": 15,
+    "y": 186,
+    "w": 110
+   }
+  },
+  {
+   "type": "text",
+   "id": "n2",
+   "text": "",
+   "size": 13,
+   "tone": "muted",
+   "x": 522,
+   "y": 112,
+   "anchor": "middle",
+   "narrow": {
+    "x": 235,
+    "y": 216
+   }
+  },
+  {
+   "type": "text",
+   "id": "f",
+   "text": "",
+   "size": 14,
+   "x": 320,
+   "y": 170,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 280
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 220,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 325
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 400
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One book must leave. Let us ask three different people for advice, and afterwards see who was right.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who has to go?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The first one says: the book that came first leaves first. Maths came first, so Maths goes.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "came 1st"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "came 2nd"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "came 3rd"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Victim: Maths"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "FIFO"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second one says: look at the last use. Maths was used a moment ago. Physics was not used for the longest time, so Physics goes.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "used just now"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "used 3 steps ago"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "used 2 steps ago"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Victim: Physics"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "LRU"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The third one knows the future. After Poems you will need Maths, then Physics, and the atlas never again. So the atlas goes.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "needed next"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "needed after that"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": "never again"
+     }
+    },
+    {
+     "id": "f",
+     "set": {
+      "text": "Next: Maths, Physics"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Victim: Atlas"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "OPT"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now count the walks for the next two books. FIFO sent Maths away and has to fetch it again at once. In this case it then loses Physics as well.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "walk"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "walk"
+     }
+    },
+    {
+     "id": "n2",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "FIFO: 2 more walks"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The oldest was the busiest"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LRU kept Maths. Only Physics has to be fetched. OPT needs no walk at all, but nobody can look into the future.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "n0",
+     "set": {
+      "text": "there"
+     }
+    },
+    {
+     "id": "n1",
+     "set": {
+      "text": "walk"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "LRU: 1 walk, OPT: 0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The past is a good guess"
+     }
+    }
+   ]
+  }
+ ]
+}
