@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/reserve",
+  "title": "RTS and CTS",
+  "data": {"frame": 10}
+}

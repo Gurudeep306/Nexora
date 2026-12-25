@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/front",
+  "title": "What do both ends share?",
+  "hint": "The second try has the right size and still fails.",
+  "data": {
+    "tries": [
+      "198.51.96.0 198.51.103.255",
+      "198.51.100.0 198.51.107.255"
+    ]
+  }
+}

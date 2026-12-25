@@ -1,0 +1,205 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Keep the frames that came early",
+  "hint": "Which frames cross the link twice in the first way, and which in the second?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "laptop",
+        "name": "Sender",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Receiver",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "f",
+        "part": "host",
+        "name": "The film file",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "f"
+      }
+    ],
+    "steps": [
+      {
+        "title": "3 is lost, 4 and 5 are close behind",
+        "why": "The same accident as before. 1 and 2 are in the file.",
+        "notes": {
+          "r": "waits for 3",
+          "f": "1 2"
+        },
+        "packets": [
+          {
+            "id": "p3",
+            "at": [
+              "s",
+              "r",
+              0.7
+            ],
+            "name": "3",
+            "tone": "bad"
+          },
+          {
+            "id": "p4",
+            "at": [
+              "s",
+              "r",
+              0.4
+            ],
+            "name": "4"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "r",
+              0.1
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "Go-Back-N throws good frames away",
+        "why": "4 and 5 arrive whole. A receiver without memory drops them, and both must cross the long link again.",
+        "result": "two good frames wasted",
+        "notes": {
+          "r": "keeps nothing"
+        },
+        "packets": [
+          {
+            "id": "p4",
+            "at": "r",
+            "name": "4",
+            "tone": "bad"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "Play it again, with memory",
+        "why": "This receiver has room. 4 goes into its buffer and waits there for 3.",
+        "notes": {
+          "r": "keeps 4"
+        },
+        "packets": [
+          {
+            "id": "m4",
+            "at": "r",
+            "name": "4",
+            "tone": "now"
+          },
+          {
+            "id": "m5",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "An ACK for each frame",
+        "why": "The receiver says exactly what it has: 4 and 5. About 3 there is silence.",
+        "notes": {
+          "s": "3 is missing",
+          "r": "keeps 4 5"
+        },
+        "packets": [
+          {
+            "id": "k4",
+            "at": [
+              "s",
+              "r",
+              0.3
+            ],
+            "name": "ACK 4",
+            "tone": "now"
+          },
+          {
+            "id": "k5",
+            "at": [
+              "s",
+              "r",
+              0.7
+            ],
+            "name": "ACK 5"
+          }
+        ]
+      },
+      {
+        "title": "Only frame 3 goes again",
+        "why": "The timer of 3 runs out. 4 and 5 have their ACKs, so nothing else is repeated.",
+        "notes": {
+          "s": "sends 3 again"
+        },
+        "packets": [
+          {
+            "id": "m3",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "3",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The gap closes",
+        "why": "3 arrives. Now 3, 4 and 5 go to the file together, in the right order.",
+        "result": "one loss, one repeat",
+        "notes": {
+          "s": "",
+          "r": "waits for 6"
+        },
+        "packets": [
+          {
+            "id": "m3",
+            "at": [
+              "r",
+              "f",
+              0.5
+            ],
+            "name": "3 4 5",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

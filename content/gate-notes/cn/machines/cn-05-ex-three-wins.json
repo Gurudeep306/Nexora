@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/capture",
+  "title": "Three races",
+  "data": {"rounds": 3, "fixed": true}
+}

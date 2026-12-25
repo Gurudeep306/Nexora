@@ -1,0 +1,319 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "A letter to Osaka",
+ "hint": "How much of the address does each office read?",
+ "data": {
+  "nodes": [
+   {
+    "id": "Y",
+    "part": "house",
+    "name": "You, in Pune",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "P",
+    "part": "post",
+    "name": "Pune office",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "M",
+    "part": "post",
+    "name": "Mumbai office",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "T",
+    "part": "post",
+    "name": "Tokyo office",
+    "at": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "O",
+    "part": "post",
+    "name": "Osaka office",
+    "at": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "F",
+    "part": "house",
+    "name": "Your friend",
+    "at": [
+     0,
+     1
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "Y",
+    "b": "P"
+   },
+   {
+    "a": "P",
+    "b": "M"
+   },
+   {
+    "a": "M",
+    "b": "T"
+   },
+   {
+    "a": "T",
+    "b": "O"
+   },
+   {
+    "a": "O",
+    "b": "F"
+   }
+  ],
+  "steps": [
+   {
+    "title": "One list with every house on earth?",
+    "why": "Then Pune needs billions of rows. And each new house anywhere changes the list in every office of the world.",
+    "tones": {
+     "P": "bad"
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "What the office must know",
+      "cols": [
+       "Letters for",
+       "Go to"
+      ],
+      "rows": [
+       {
+        "id": "0",
+        "cells": [
+         "every house",
+         "a row each"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "too long, never right"
+   },
+   {
+    "title": "Know your own city, and little else",
+    "why": "Pune knows its own streets one by one. All of Japan is a single row.",
+    "tones": {
+     "P": "now"
+    },
+    "packets": [
+     {
+      "id": "l",
+      "at": "P",
+      "name": "to Osaka",
+      "tone": "now",
+      "via": [
+       "Y"
+      ]
+     }
+    ],
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "What the office must know",
+      "cols": [
+       "Letters for",
+       "Go to"
+      ],
+      "rows": [
+       {
+        "id": "0",
+        "cells": [
+         "own streets",
+         "a row each"
+        ]
+       },
+       {
+        "id": "1",
+        "cells": [
+         "Japan",
+         "Mumbai"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Mumbai reads one word",
+    "why": "Japan. No street in Osaka is on any list in India, and none is needed.",
+    "tones": {
+     "M": "now"
+    },
+    "packets": [
+     {
+      "id": "l",
+      "at": "M",
+      "name": "to Osaka",
+      "tone": "now",
+      "via": [
+       "P"
+      ]
+     }
+    ],
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "What the office must know",
+      "cols": [
+       "Letters for",
+       "Go to"
+      ],
+      "rows": [
+       {
+        "id": "0",
+        "cells": [
+         "own streets",
+         "a row each"
+        ]
+       },
+       {
+        "id": "1",
+        "cells": [
+         "Japan",
+         "Tokyo"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Tokyo reads the next word",
+    "why": "Osaka. Only here, inside Japan, does the city matter.",
+    "tones": {
+     "T": "now"
+    },
+    "packets": [
+     {
+      "id": "l",
+      "at": "T",
+      "name": "to Osaka",
+      "tone": "now",
+      "via": [
+       "M"
+      ]
+     }
+    ],
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "What the office must know",
+      "cols": [
+       "Letters for",
+       "Go to"
+      ],
+      "rows": [
+       {
+        "id": "0",
+        "cells": [
+         "own streets",
+         "a row each"
+        ]
+       },
+       {
+        "id": "1",
+        "cells": [
+         "Osaka",
+         "Osaka"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Osaka reads the street",
+    "why": "Here the list is detailed again, and the letter is delivered.",
+    "tones": {
+     "O": "now",
+     "F": "done"
+    },
+    "packets": [
+     {
+      "id": "l",
+      "at": "F",
+      "name": "to Osaka",
+      "via": [
+       "O"
+      ]
+     }
+    ],
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "What the office must know",
+      "cols": [
+       "Letters for",
+       "Go to"
+      ],
+      "rows": [
+       {
+        "id": "0",
+        "cells": [
+         "own streets",
+         "a row each"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "1",
+        "cells": [
+         "other cities",
+         "Tokyo"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Two kinds of agreement",
+    "why": "Inside a country one post decides how its letters travel. Between two countries nobody is the boss: they sign contracts about who carries whose letters, and money counts.",
+    "links": {
+     "M>T": {
+      "tone": "now"
+     }
+    },
+    "tones": {
+     "M": "seen",
+     "T": "seen"
+    },
+    "result": "inside: speed. Between: contracts"
+   }
+  ]
+ }
+}

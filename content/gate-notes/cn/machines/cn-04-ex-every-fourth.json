@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "Every fourth sending is lost",
+  "data": {
+    "protocol": "gbn",
+    "window": 3,
+    "bits": 2,
+    "frames": 6,
+    "frameLoss": [
+      "4, 8"
+    ]
+  }
+}

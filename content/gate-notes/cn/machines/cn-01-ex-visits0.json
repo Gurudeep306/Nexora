@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "layers/visits",
+  "title": "One cable",
+  "data": {
+    "routers": 0,
+    "fixed": true
+  }
+}

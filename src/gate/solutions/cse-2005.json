@@ -1377,7 +1377,8 @@
       "pitfalls": [
         "Confusing a TCP connection with a virtual circuit — TCP does not reserve a path."
       ],
-      "verification": "TCP needs sequence numbers and reordering precisely because IP may deliver segments out of order over different paths."
+      "verification": "TCP needs sequence numbers and reordering precisely because IP may deliver segments out of order over different paths.",
+      "shortcut": "The path is chosen by **routers**, and routers read only the IP header. TCP and UDP look the same to them: (B).\n\n- **Works when:** the question is about what happens between the hosts.\n- **Fails when:** it asks in which order the program gets the data. There TCP puts it in order and UDP does not."
     },
     "cse-2005-cs-24": {
       "approach": "ARP maps a known network-layer (IP) address to the unknown link-layer (MAC) address on the same LAN, by broadcasting a request and receiving a unicast reply.",
@@ -1432,12 +1433,14 @@
           "reason": "Exactly what ARP does: IP address → MAC address on the local link."
         }
       ],
+      "shortcut": "The name says it: *address resolution* starts with the address you have. A sender has the IP address of the next hop and lacks the MAC address: option (D).\n\n- **Works when:** the question is about ARP.\n- **Fails when:** it is about **RARP**. That goes from MAC to IP, option (C).",
       "pitfalls": [
         "Do not confuse ARP (IP→MAC) with RARP (MAC→IP)."
       ],
       "verification": "RFC 826: ARP converts protocol (IP) addresses into 48-bit Ethernet addresses."
     },
     "cse-2005-cs-25": {
+      "shortcut": "Test $n = 1$: two numbers, 0 and 1, allow a window of 1. That leaves $2^{n-1}$ and $2^n - 1$. For $n = 2$ the window 3 goes wrong, so it is $2^{n-1}$.\n\n- **Works when:** both windows are equal, as in selective reject.\n- **Fails when:** the question asks for Go-Back-N. There $2^n - 1$ is right.",
       "approach": "With $n$-bit sequence numbers there are $2^n$ numbers; in selective repeat the sender and receiver windows must not overlap after a wrap-around, so each window can be at most half the sequence space.",
       "concepts": [
         "Selective repeat ARQ",
@@ -1497,6 +1500,7 @@
       "verification": "Checked with n = 3: window 4 works, window 5 fails when ACKs are lost."
     },
     "cse-2005-cs-26": {
+      "shortcut": "A tree is a graph without circles. That is its only purpose here: no frame can go round for ever. So the option with **loops** is right.\n\n- **Works when:** the question asks why bridges use a **spanning** tree.\n- **Fails when:** it asks why the second cable was laid. That is for fault tolerance, and the tree then closes it.",
       "approach": "Transparent bridges flood frames to unknown destinations; if the bridged LANs contain a cycle, frames circulate forever. The spanning tree algorithm disables redundant ports so the active topology is a loop-free tree.",
       "concepts": [
         "Transparent bridges",
@@ -1601,6 +1605,7 @@
           "reason": "$252 = 11111100_2$ borrows 6 bits → $2^6 = 64$ subnets."
         }
       ],
+      "shortcut": "64 = $2^6$, so the third octet begins with six ones: 1111 1100 = 252, option (D). 64 itself is no mask octet, because a mask has its ones in front.\n\n- **Works when:** the number of subnets is a power of two and all subnet numbers may be used.\n- **Fails when:** the old rule is meant, which drops the first and the last subnet. Then 6 bits give only 62, and 64 departments need 254.",
       "pitfalls": [
         "The mask encodes the number of subnet *bits*, not the number 64 itself."
       ],
@@ -5023,9 +5028,11 @@
         "Packet size in the options includes the 3-byte header.",
         "Hops = intermediate nodes + 1 = 3."
       ],
-      "verification": "Neighbouring sizes 8 (55) and 4 (56) are both worse than 6 (54)."
+      "verification": "Neighbouring sizes 8 (55) and 4 (56) are both worse than 6 (54).",
+      "shortcut": "Best data size $= \\sqrt{\\dfrac{MH}{h - 1}} = \\sqrt{\\dfrac{24 \\times 3}{2}} = 6$ bytes. Add the header: $9$, (D).\n\n- **Works when:** the root divides the message, and $h$ counts links: two nodes between make $3$.\n- **Fails when:** the root does not divide the message. Then try the divisors on both sides of it. Option (B) is the trap: $6$ is the data, not the packet."
     },
     "cse-2005-cs-74": {
+      "shortcut": "The round trip is given, so do not double it: $46.4 \\cdot 10 = 464$ bits. The question also states the jam: $464 + 48 = 512$ bits.\n\n- **Works when:** the question gives the length of the jam.\n- **Fails when:** no jam length is given. Then the answer is $2 T_p R$ alone, here 464.",
       "approach": "For CSMA/CD the sender must still be transmitting when a collision indication returns: frame time ≥ RTT, plus the jamming signal that is sent on collision.",
       "concepts": [
         "CSMA/CD",

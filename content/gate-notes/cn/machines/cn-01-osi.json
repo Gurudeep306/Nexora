@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "layers/osi",
+  "title": "Seven layers become five",
+  "hint": "Layer numbers are counted from the wire.",
+  "data": {},
+  "wide": true
+}

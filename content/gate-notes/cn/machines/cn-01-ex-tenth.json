@@ -1,0 +1,23 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "Your part of the middle link",
+  "data": {
+    "n": 4,
+    "bits": 10000,
+    "links": [
+      {
+        "mbps": 20,
+        "ms": 0
+      },
+      {
+        "mbps": 10,
+        "ms": 0
+      },
+      {
+        "mbps": 50,
+        "ms": 0
+      }
+    ]
+  }
+}

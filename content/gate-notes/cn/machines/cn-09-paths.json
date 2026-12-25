@@ -1,0 +1,30 @@
+{
+ "kind": "network",
+ "view": "routing/paths",
+ "title": "The path grows from network to network",
+ "hint": "Each cloud is one autonomous system.",
+ "data": {
+  "nets": [
+   {
+    "name": "Four networks",
+    "lines": [
+     "A B",
+     "B C",
+     "A C",
+     "C D"
+    ]
+   },
+   {
+    "name": "A ring",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "D E",
+     "A E"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

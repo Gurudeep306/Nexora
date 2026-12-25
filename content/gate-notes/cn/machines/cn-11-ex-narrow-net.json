@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/narrow",
+  "title": "A busy router",
+  "data": {
+    "net": 4,
+    "app": 12,
+    "fixed": true
+  }
+}

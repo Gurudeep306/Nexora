@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/split",
+  "title": "Each bit doubles the subnets",
+  "hint": "The line below shows the subnets side by side.",
+  "data": {
+    "whole": "198.51.100.0/24",
+    "most": 4,
+    "borrow": 3
+  }
+}

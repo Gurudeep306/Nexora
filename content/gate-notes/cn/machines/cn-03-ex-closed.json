@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/balls",
+  "title": "The lightest word gives the distance",
+  "data": {
+    "codes": [
+      {
+        "name": "closed",
+        "words": [
+          "000000",
+          "110100",
+          "011010",
+          "101110"
+        ]
+      }
+    ]
+  }
+}

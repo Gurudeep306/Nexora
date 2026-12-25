@@ -1,0 +1,202 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Three flats share one line",
+  "hint": "When is the sharing free, and when does it cost something?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "house",
+        "name": "Flat A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "house",
+        "name": "Flat B",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "house",
+        "name": "Flat C",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "box",
+        "part": "router",
+        "name": "Cellar",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "isp",
+        "part": "cloud",
+        "name": "Internet",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "box"
+      },
+      {
+        "a": "b",
+        "b": "box"
+      },
+      {
+        "a": "c",
+        "b": "box"
+      },
+      {
+        "a": "box",
+        "b": "isp",
+        "label": "30 Mbps"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Three flats, one line of 30 Mbps",
+        "why": "The easy way is to divide: 10 Mbps for each flat, day and night.",
+        "notes": {
+          "a": "10 Mbps",
+          "b": "10 Mbps",
+          "c": "10 Mbps"
+        }
+      },
+      {
+        "title": "At night only flat A is awake",
+        "why": "It loads a film with 10 Mbps. The other 20 Mbps are reserved for people who sleep.",
+        "result": "two thirds of the line are wasted",
+        "notes": {
+          "b": "asleep",
+          "c": "asleep"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "box",
+              "a",
+              0.5
+            ],
+            "name": "film",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "So nobody owns a part any more",
+        "why": "Whoever has a packet may send it. Flat A alone gets the whole line, and its film comes three times as fast.",
+        "notes": {
+          "a": "30 Mbps"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "isp",
+              "box",
+              0.5
+            ],
+            "name": "film",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "In the evening all three send at once",
+        "why": "Each uploads its photos, and three packets reach the cellar together. The line can take one at a time.",
+        "notes": {
+          "a": "sends",
+          "b": "sends",
+          "c": "sends"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "a",
+              "box",
+              0.6
+            ],
+            "name": "A"
+          },
+          {
+            "id": "q",
+            "at": [
+              "b",
+              "box",
+              0.6
+            ],
+            "name": "B",
+            "tone": "now"
+          },
+          {
+            "id": "r",
+            "at": [
+              "c",
+              "box",
+              0.6
+            ],
+            "name": "C"
+          }
+        ]
+      },
+      {
+        "title": "Two of them wait in a queue",
+        "why": "B goes first. A and C are kept in the memory of the router for a moment. This is why the evening feels slow.",
+        "notes": {
+          "a": "",
+          "b": "",
+          "c": "",
+          "box": "2 wait"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": [
+              "box",
+              "isp",
+              0.5
+            ],
+            "name": "B",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "A bit later the queue is empty",
+        "why": "The burst is over, and all three have crossed. Waiting now and then is the price for a line that nobody wastes.",
+        "notes": {
+          "box": ""
+        },
+        "packets": [
+          {
+            "id": "all",
+            "at": "isp",
+            "name": "A B C",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

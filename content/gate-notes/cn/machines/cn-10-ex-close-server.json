@@ -1,0 +1,37 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "The server closes first",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "server",
+        "do": "close"
+      },
+      {
+        "at": 360,
+        "who": "client",
+        "do": "close"
+      }
+    ],
+    "show": [
+      "states"
+    ],
+    "from": 200,
+    "start": {
+      "title": "The page is sent",
+      "text": "The web server has sent everything and has waited long enough. Now it calls close first."
+    }
+  }
+}

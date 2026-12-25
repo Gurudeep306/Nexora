@@ -1,0 +1,15 @@
+{
+ "kind": "network",
+ "view": "security/rsa",
+ "title": "Send 7 with n = 55",
+ "data": {
+  "sets": [
+   {
+    "p": 5,
+    "q": 11,
+    "e": 3
+   }
+  ],
+  "m": 7
+ }
+}

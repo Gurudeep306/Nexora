@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "physical/harmonics",
+  "title": "Bits are made of sines",
+  "hint": "Fast changes need fast sines, and a wire lets only the slow ones through.",
+  "data": {
+    "rate": 1000,
+    "bits": "101010",
+    "hz": 2000,
+    "tries": [
+      "101010",
+      "11001100",
+      "11110000"
+    ]
+  },
+  "wide": true
+}

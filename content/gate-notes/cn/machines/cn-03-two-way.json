@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/twoWay",
+  "title": "Rows and columns cross at the wrong bit",
+  "hint": "Count the bits row by row, 5 to a row, and flip others.",
+  "data": {
+    "rows": [
+      "1011",
+      "0100",
+      "1110"
+    ],
+    "wrong": [
+      "8",
+      "7, 9",
+      "1, 3, 6, 8"
+    ]
+  }
+}

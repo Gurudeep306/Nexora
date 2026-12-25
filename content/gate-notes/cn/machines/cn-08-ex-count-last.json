@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/count",
+  "title": "When D / s counts one too many",
+  "data": {
+    "total": [
+      "2776"
+    ],
+    "mtu": [
+      1400
+    ]
+  }
+}

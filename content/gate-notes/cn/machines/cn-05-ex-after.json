@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/blind",
+  "title": "A little later",
+  "data": {"length": 600, "at": 14, "fixed": true}
+}

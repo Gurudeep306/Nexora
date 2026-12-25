@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/most",
+  "title": "A short interval",
+  "data": {
+    "capacity": 6,
+    "fill": 2,
+    "peak": 5,
+    "time": 1,
+    "fixed": true
+  }
+}

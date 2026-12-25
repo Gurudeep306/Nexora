@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "addressing/route",
+  "title": "A route that nobody uses",
+  "data": {
+    "addresses": [
+      "198.51.100.200"
+    ],
+    "table": [
+      "198.51.100.0/24 R1",
+      "198.51.100.0/25 R2",
+      "198.51.100.128/25 R3"
+    ]
+  }
+}

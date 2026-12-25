@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/dijkstra",
+ "title": "An entry that is written three times",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "S D 10",
+     "S A 3",
+     "A D 5",
+     "S B 4",
+     "B D 3"
+    ]
+   }
+  ],
+  "from": "S"
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Ordering by phone, one dish at a time",
+ "hint": "What costs more, the dishes or the calls?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "shop",
+    "part": "shop",
+    "name": "Restaurant",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "shop"
+   }
+  ],
+  "steps": [
+   {
+    "title": "You call and say hello",
+    "why": "Before you can order, someone must pick up. That is one trip there and back.",
+    "notes": {
+     "you": "trips: 1"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "shop",
+       0.5
+      ],
+      "name": "hello",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "“What is on the menu?”",
+    "why": "The answer is a list. It names 4 dishes, but it is not the food.",
+    "notes": {
+     "you": "trips: 2",
+     "shop": "4 dishes"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "shop",
+       0.5
+      ],
+      "name": "menu",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "First way: hang up after each dish",
+    "why": "Hello, one dish, goodbye. Then again hello. 4 dishes cost 4 × 2 trips more.",
+    "result": "half of it is saying hello",
+    "notes": {
+     "you": "trips: 2 + 8 = 10"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "shop",
+       0.3
+      ],
+      "name": "hello",
+      "tone": "bad"
+     },
+     {
+      "id": "b",
+      "at": [
+       "you",
+       "shop",
+       0.7
+      ],
+      "name": "dish 1"
+     }
+    ]
+   },
+   {
+    "title": "Second way: stay on the line",
+    "why": "No more hello. Ask for a dish, get it, ask for the next: one trip for each.",
+    "notes": {
+     "you": "trips: 2 + 4 = 6"
+    },
+    "packets": [
+     {
+      "id": "b",
+      "at": [
+       "you",
+       "shop",
+       0.5
+      ],
+      "name": "dish 2",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Third way: say all four at once",
+    "why": "You do not wait for the first dish before you ask for the second. One trip brings them all.",
+    "result": "10, 6 or 3 trips for the same meal",
+    "notes": {
+     "you": "trips: 2 + 1 = 3"
+    },
+    "packets": [
+     {
+      "id": "a",
+      "at": [
+       "you",
+       "shop",
+       0.2
+      ],
+      "name": "1",
+      "tone": "done"
+     },
+     {
+      "id": "b",
+      "at": [
+       "you",
+       "shop",
+       0.4
+      ],
+      "name": "2",
+      "tone": "done"
+     },
+     {
+      "id": "c",
+      "at": [
+       "you",
+       "shop",
+       0.6
+      ],
+      "name": "3",
+      "tone": "done"
+     },
+     {
+      "id": "d",
+      "at": [
+       "you",
+       "shop",
+       0.8
+      ],
+      "name": "4",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

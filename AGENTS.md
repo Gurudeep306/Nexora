@@ -747,6 +747,12 @@ from a range, since test files run in parallel and a clash fails the run.
 
 ## Content authoring
 
+- **Every lesson follows the teaching flow** (owner, 2026-12-24; `docs/teaching/FLOW.md`): a real problem, why the
+  idea came, the words needed, the picture, one example by hand, and only then the algorithm, formula or question.
+  Points, not paragraphs, but never terse. Improve what exists, don't rewrite it. Blocks `why`, `terms`, `world`
+  (DSA and notes); a finished chapter sets `flow: true` and is then checked (`check-learn.mjs`,
+  `scripts/gate-notes/flow-check.mjs`). It outranks the subject guides on openings and word limits.
+
 - **Learn**: algorithms are written with `trace()`/`Tracer`, using
   `t.step(stepId, note, vars)`, and code lines are tagged `// @step`. Views are
   array, list, tree, graph, hash, grid, stack, queue and meter. Every
@@ -791,6 +797,13 @@ from a range, since test files run in parallel and a clash fails the run.
   one views file per chapter in `client/src/motion/compiler/views/`; the parser engine is `compiler/grammar.ts`). Figures
   named by a `_checks/cd/_figsNN.py` are written by it, never by hand; after adding or renaming a `:::trick`, run
   `python3 content/gate-notes/_checks/cd/ch14_trick_page.py --write`.
+- **GATE Computer Networks** (`content/gate-notes/cn/`; 72 lessons, 15 chapters, 2026-12) follows the same bar plus the teaching
+  flow (`docs/gate/cn/TEACHING.md`). Job book `docs/gate/notes-pipeline/cn.md`, outline `docs/gate/cn/OUTLINE.md`. Every figure is
+  drawn from a **view** in `client/src/motion/network/` (one views file per topic; panels do the layout; guide
+  `docs/ui/network-figures.md`), whose numbers come from `network/rules/`, compared with `_checks/cn/`. Every formula stands in the
+  ledger `docs/gate/cn/formulas/NN.json` with its derivation and a worked example (`_checks/cn/formulas.py`). `:::formulas{#id}` and
+  `:::tricks{#id}` draw the sheets of a whole subject from the lessons, so nothing is typed twice. The last chapter's
+  scene runs the whole syllabus as 23 acts on one network; the course home's map is view `course/map` (step = chapter number).
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

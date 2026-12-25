@@ -1177,6 +1177,7 @@
       "shortcut": "Strike out every name with LR in it: C and D. Operator precedence shifts and reduces, so it is bottom-up too. **A** is left.\n\n- **Works when:** the options are names of parsers.\n- **Fails when:** you take the first letter for the kind of parser. LR and LL both begin with L, and that L is only the reading direction."
     },
     "cse-2007-cs-19": {
+      "shortcut": "Think of 10 Mbps Ethernet: 20 million signals per second. So the bit rate is half the baud rate.\n\n- **Works when:** every bit has an edge in its middle, as in Manchester and differential Manchester.\n- **Fails when:** the code sends one signal for each bit, as NRZ or NRZ-I. Then both rates are the same. With four levels the bit rate is even twice the baud.",
       "approach": "Manchester encoding has a transition in the middle of every bit, so each bit uses two signal elements.",
       "concepts": [
         "Manchester encoding",
@@ -1276,7 +1277,8 @@
           "reason": "Uses TCP."
         }
       ],
-      "verification": "Port/protocol table: DNS 53/UDP."
+      "verification": "Port/protocol table: DNS 53/UDP.",
+      "shortcut": "Ask where a lost packet does no harm: a DNS question is short and can be asked again. Pages, mails and logins need TCP.\n\n- **Works when:** the normal case is meant.\n- **Fails when:** it says “only UDP”. DNS uses TCP for long answers and zone transfers."
     },
     "cse-2007-cs-21": {
       "approach": "Use the fundamental theorem of finite Abelian groups: count partitions of the exponent in $4=2^2$.",
@@ -4548,6 +4550,7 @@
       "verification": "Reordered $S_2$ by swapping non-conflicting adjacent operations into $r_2(X)r_2(Y)w_2(Y)r_1(X)r_1(Y)w_1(X)$ — a serial $T_2T_1$ schedule."
     },
     "cse-2007-cs-65": {
+      "shortcut": "Test the options with $n = 1$. A lone station succeeds with chance $p$. Only (A) and (C) give $p$. With $n = 2$ there are two ways to be the only one, so the factor $n$ is needed: (A).\n\n- **Works when:** some station, no matter which, is the only sender.\n- **Fails when:** the question names one station. Then (C) is right.",
       "approach": "Exactly one transmitter: choose which station ($n$ ways), it transmits ($p$), the other $n-1$ stay silent ($(1-p)^{n-1}$).",
       "concepts": [
         "Slotted ALOHA",
@@ -4599,6 +4602,7 @@
       "verification": "$n=2,\\ p=\\tfrac12$: exactly one of two transmits with probability $\\tfrac12$; formula (A) gives $2\\cdot\\tfrac12\\cdot\\tfrac12=\\tfrac12$."
     },
     "cse-2007-cs-66": {
+      "shortcut": "One bit is $\\frac{v}{R}$ long. $\\frac{200}{10} = 20$ metres.\n\n- **Works when:** the speed is in metres per µs and the rate in Mbps: the µs cancel.\n- **Fails when:** the units differ. $2 \\times 10^8$ m/s has to become 200 m/µs first.",
       "approach": "One bit time $=1/\\text{bit rate}$; the equivalent cable length is the distance the signal travels in that time.",
       "concepts": [
         "Token ring",
@@ -4700,7 +4704,7 @@
           "reason": "1024 counts the network and broadcast addresses as hosts, which is never allowed."
         }
       ],
-      "shortcut": "Hosts $=2^{16-s}-2$, subnets $=2^s-2$ (classical) with $s=6$.",
+      "shortcut": "Look at the hosts first. 16 − 6 = 10 host bits give $2^{10} - 2 = 1022$, and only option (C) has it. No need to decide between 62 and 64 subnets.\n\n- **Works when:** only one option has the right number of hosts.\n- **Fails when:** two options agree in the hosts. Then you must know the rule: 62 is the old one, 64 is used today.",
       "pitfalls": [
         "Forgetting that the 6 subnet bits come out of the 16 host bits, not added to them.",
         "Counting network/broadcast addresses as usable hosts."
@@ -4708,6 +4712,7 @@
       "verification": "$62$ subnets × $1024$ addresses each $=63488\\le 65536$, consistent with the class B space."
     },
     "cse-2007-cs-68": {
+      "shortcut": "$x^3 + 1$: cut the message into groups of 3 from the end and XOR them. `011` ⊕ `001` ⊕ `001` = `011`. So `11001001011`.\n\n- **Works when:** the generator has only its first and its last term. Then $x^3$ leaves 1, and moving by 3 places changes nothing.\n- **Fails when:** the generator is $x^3 + x + 1$. Folding still gives `011`, but the remainder is another one.",
       "approach": "The generator $x^3+1$ is $1001$ (degree 3), so append three 0s to the message, divide by $1001$ using XOR (mod-2) long division, and append the 3-bit remainder.",
       "concepts": [
         "CRC",
@@ -4768,6 +4773,7 @@
       "verification": "Recomputed by machine: $11001001000 \\bmod_2 1001 = 011$, and $11001001011 \\bmod_2 1001 = 0$."
     },
     "cse-2007-cs-69": {
+      "shortcut": "Put in numbers: $K = R = 1$ and $Lt = 1$, so $a = 1$ and $W = 1 + 2a = 3$. Only option C has 3 inside the logarithm.\n\n- **Works when:** the options differ for the numbers you choose. Here they give 4, 2, 3 and 1.5.\n- **Fails when:** you compare the rounded values: $\\log_2 3$ and $\\log_2 4$ both round up to 2. Compare what is inside.",
       "approach": "For full utilisation the sender must keep sending until the first ACK returns: the window must cover one frame time plus the round-trip propagation. The sequence number field must be able to number that many frames.",
       "concepts": [
         "Sliding window protocol",
@@ -4883,7 +4889,8 @@
       "pitfalls": [
         "BGP runs over TCP port 179, but its function is routing, so it is classified with the network layer."
       ],
-      "verification": "Only (B) and (C) have SMTP, BGP and TCP right; PPP (RFC 1661) is a data link protocol, which picks (B)."
+      "verification": "Only (B) and (C) have SMTP, BGP and TCP right; PPP (RFC 1661) is a data link protocol, which picks (B).",
+      "shortcut": "Start with the two sure ones. SMTP is application, so (A) and (D) fall. PPP makes frames, so S is 3, not 5: (B).\n\n- **Works when:** options differ in the protocols you are sure of. You then never have to decide about BGP.\n- **Fails when:** BGP is asked alone. It runs over TCP, so by what carries it, it is an application. GATE counted it by its job: routing."
     },
     "cse-2007-cs-71": {
       "approach": "Count only data accesses (not instruction fetches): find how many times the loop runs, and count the memory operands touched once before the loop and in each iteration.",

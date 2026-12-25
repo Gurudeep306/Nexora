@@ -9,6 +9,7 @@ import { R_BOX, R_CELL, legacyTone } from './grammar.ts'
 import { PartArt, ART_H, ART_W } from './parts.tsx'
 import { CARD, FONT, PART_ART, cardRows, lineHeight, textWidth, wrapLines, type FrameLayout, type Line as LayoutLine, type Rect, type Shape as LayoutShape } from './layout.ts'
 import { HEAD_LEN, headPath, pointAt, slice, toD } from './route.ts'
+import { Plots } from './Plots.tsx'
 import { dataCell, dotY, refCell, tagRect, type DrawBlock, type DrawTag, type DrawWire, type DrawZone, type Picture } from './choreo.ts'
 
 const show = (v: string | number | null) => (v === null ? '' : String(v))
@@ -605,6 +606,7 @@ function StageBody({ pic, view, label, selected, onPick, ink = false }: StagePro
         .map((t) => (
           <rect key={t.id} className="nm-tray" x={t.x} y={t.y} width={t.w} height={t.h} rx={ink ? R_BOX : 12} />
         ))}
+      <Plots plots={pic.plots} />
       {L.shapes.filter((c) => c.kind === 'set').map((c) => (
         <circle key={c.id} className="nm-set" cx={c.cx} cy={c.cy} r={c.r} opacity={pic.fresh.has(c.id) ? pic.fade : 1} />
       ))}

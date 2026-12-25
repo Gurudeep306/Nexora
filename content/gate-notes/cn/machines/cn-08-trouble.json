@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "packets/trouble",
+  "title": "Who reports what?",
+  "hint": "Guess who answers, then play.",
+  "data": {
+    "cases": [
+      "port closed",
+      "tcp",
+      "ttl",
+      "no route",
+      "host silent",
+      "too big",
+      "piece missing"
+    ]
+  }
+}

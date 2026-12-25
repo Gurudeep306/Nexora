@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/bits-for",
+  "title": "How many bits?",
+  "hint": "Change the speed and the lifetime."
+}

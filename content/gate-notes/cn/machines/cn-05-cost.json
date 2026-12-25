@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cost",
+  "title": "What CSMA/CD costs",
+  "data": {"tt": 100, "tp": 10}
+}

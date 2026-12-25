@@ -1,0 +1,30 @@
+{
+ "kind": "network",
+ "view": "apps/records",
+ "title": "Right name, wrong type",
+ "data": {
+  "zone": [
+   {
+    "name": "www.shop.example",
+    "type": "CNAME",
+    "value": "web.shop.example"
+   },
+   {
+    "name": "web.shop.example",
+    "type": "A",
+    "value": "192.0.2.8"
+   },
+   {
+    "name": "shop.example",
+    "type": "MX",
+    "value": "mx.shop.example"
+   }
+  ],
+  "asks": [
+   [
+    "web.shop.example",
+    "AAAA"
+   ]
+  ]
+ }
+}

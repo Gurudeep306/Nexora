@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/calls",
+  "title": "The server forgets bind",
+  "data": {
+    "order": "no-bind",
+    "fixed": true
+  }
+}

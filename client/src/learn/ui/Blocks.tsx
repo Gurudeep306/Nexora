@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidenote } from '@/components/reader/Sidenote'
+import { OPENING_LABEL, OpeningRows, type OpeningKind } from '@/components/reader/OpeningRows'
 import { useScrollSync } from '@/components/reader/useScrollSync'
 import { CheckCircle2, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -117,6 +118,17 @@ const BOOKS: Record<string, { title: string; authors: string; url: string }> = A
 // The 2D/3D engine is large, so it loads only on pages that have a stage block.
 const Stage = lazy(() => import('@/ai/stage/Stage'))
 
+/** One of the blocks that open a lesson (docs/teaching/FLOW.md). */
+function Opening({ kind, title, rows }: { kind: OpeningKind; title?: string; rows: { label: string; md: string }[] }) {
+  const label = title ?? OPENING_LABEL[kind]
+  return (
+    <section className="op-card" aria-label={label}>
+      <span className="nx-aside-label">{label}</span>
+      <OpeningRows kind={kind} rows={rows.map((r) => ({ label: r.label, text: <Inline text={r.md} /> }))} />
+    </section>
+  )
+}
+
 /** Renders one lesson block. */
 export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question> }) {
   switch (b.t) {
@@ -142,6 +154,23 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
           )}
         </section>
       )
+    case 'why':
+      return (
+        <Opening
+          kind="why"
+          title={b.title}
+          rows={[
+            { label: 'The problem', md: b.problem },
+            { label: 'The obvious way', md: b.first },
+            { label: 'Where it hurts', md: b.hurts },
+            { label: 'The idea', md: b.idea },
+          ]}
+        />
+      )
+    case 'terms':
+      return <Opening kind="terms" rows={b.items.map((x) => ({ label: x.term, md: x.md }))} />
+    case 'world':
+      return <Opening kind="world" rows={b.items.map((x) => ({ label: x.place, md: x.md }))} />
     case 'deeper':
       return (
         <details className="nr-deeper">
@@ -291,14 +320,17 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       )
     case 'steps':
       return (
-        <ol className="nx-steps">
-          {b.items.map((s, i) => (
-            <li key={i}>
-              <p className="lbi-step-title">{s.title}</p>
-              <Markdown md={s.md} />
-            </li>
-          ))}
-        </ol>
+        <>
+          {b.title && <p className="lbi-steps-head">{b.title}</p>}
+          <ol className="nx-steps" aria-label={b.title}>
+            {b.items.map((s, i) => (
+              <li key={i}>
+                <p className="lbi-step-title">{s.title}</p>
+                <Markdown md={s.md} />
+              </li>
+            ))}
+          </ol>
+        </>
       )
   }
 }

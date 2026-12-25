@@ -1001,9 +1001,11 @@
           "reason": "Correct."
         }
       ],
-      "verification": "RFC 5321 (SMTP HELO) and RFC 959 (FTP PORT)."
+      "verification": "RFC 5321 (SMTP HELO) and RFC 959 (FTP PORT).",
+      "shortcut": "HELO greets a mail server: SMTP. Only D begins with it. Check: PORT names the port for the data connection of FTP.\n\n- **Works when:** each option has another protocol in the first place.\n- **Fails when:** two options begin alike. Then the second word decides."
     },
     "it-2006-cs-19": {
+      "shortcut": "A link divides, the Internet adds. The Ethernet frame has a CRC, the IP packet a checksum.\n\n- **Works when:** the packet is IPv4. Its checksum covers the header only.\n- **Fails when:** the packet is IPv6. It has no checksum of its own, so no option would be right.",
       "approach": "Ethernet trailer has a 32-bit CRC (FCS); the IPv4 header has a 16-bit ones-complement header checksum.",
       "concepts": [
         "Ethernet frame",
@@ -1095,7 +1097,8 @@
           "reason": "Statement 2 is false."
         }
       ],
-      "verification": "E.g. SHA-256 always outputs 256 bits regardless of input length."
+      "verification": "E.g. SHA-256 always outputs 256 bits regardless of input length.",
+      "shortcut": "Statement 2 swaps the two lengths, so it is out, and with it B and D. Is 3 true? There are more messages than digests, so two must share one: yes. C.\n\n- **Works when:** the digest has a fixed length.\n- **Fails when:** the messages are fewer than the digests. Then a hash without clashes can be built."
     },
     "it-2006-cs-21": {
       "approach": "Concept tested: **valid / satisfiable / unsatisfiable**, and the duality with the negation.",
@@ -4152,12 +4155,14 @@
           "reason": "117 = 0111 0101 lies in .96–.127, not .64–.95."
         }
       ],
+      "shortcut": "The /27 from 64 ends at 95, and 117 is behind it. The /24 of 144.16.68 holds it: eth2, option (C).\n\n- **Works when:** the longest rows are tested first.\n- **Fails when:** the address ends with 90. Then eth3 is right.",
       "pitfalls": [
         "Assuming the most specific-looking entry (eth3) matches without masking."
       ],
       "verification": "117 in binary 01110101; top three bits 011 → 96, not 64 (010)."
     },
     "it-2006-cs-64": {
+      "shortcut": "Try a moment: at $i = 2N$ all packets of the first $N$ units are acknowledged. So the goodput is $N/2N = 1/2$. Only $1 - N/i$ gives that, and it goes to 1 later, as it must.\n\n- **Works when:** you may put numbers into the options and also check what happens for large $i$.\n- **Fails when:** you test one moment alone. two options agree at the moment you chose. Then test a second moment.",
       "approach": "With window N equal to the RTT in packet times, the sender transmits continuously; a packet sent at time t is acknowledged at t + N. Goodput at the transmitter counts acknowledged packets per unit time.",
       "concepts": [
         "Sliding window",
@@ -4208,6 +4213,7 @@
       "verification": "At $i=N$ no ack has arrived: $1-N/N=0$ ✓; as $i\\to\\infty$ goodput $\\to1$ ✓."
     },
     "it-2006-cs-65": {
+      "shortcut": "Fix the two bits that must not be 00 and count the free ones: $32 - 8 - 8 + 2 = 18$.\n\n- **Works when:** the bad words are easier to count than the good ones. Add the overlap `00x00` back.\n- **Fails when:** you forget the overlap. $32 - 8 - 8 = 16$ is option B.",
       "approach": "Count the 5-bit words that start with 00 or end with 00 and subtract them from 32 using inclusion–exclusion.",
       "concepts": [
         "Inclusion–exclusion",
@@ -4258,6 +4264,7 @@
       "verification": "Direct count: first two bits ∈ {01,10,11} (3 ways), last two ∈ {01,10,11} (3 ways), middle bit 2 ways → 3·2·3 = 18 ✓."
     },
     "it-2006-cs-66": {
+      "shortcut": "84 bytes are 672 bits, so one frame needs 6.72 µs on one cable. Two cables deliver, so share: $\\frac{6.72}{2} = 3.36$ µs.\n\n- **Works when:** every interface receives at full speed, and one processor handles all.\n- **Fails when:** the 84 bytes do not yet contain preamble and gap. Then add 20 bytes first.",
       "approach": "For wire-speed forwarding the router must finish one packet before the next one arrives. Minimum-size frames arrive on both interfaces simultaneously, so the per-packet budget is half the time of one frame on one link.",
       "concepts": [
         "Wire-speed forwarding",
@@ -4361,13 +4368,14 @@
           "reason": "15 x 10 = 150 Mbps peak overflows the unbuffered link; 22 is below the average-rate limit of 30."
         }
       ],
-      "shortcut": "$S_1 = C/\\text{peak}$, $S_2 = C/\\text{average}$, and average $= \\text{peak} \\times \\frac{\\text{on}}{\\text{on}+\\text{off}}$.",
+      "shortcut": "No buffer: count **peaks**, $100/10 = 10$. Large buffer: count **averages**. On : off $= 1 : 2$ means on one third of the time, so three times as many: $30$. (A).\n\n- **Works when:** the buffer is large enough for one whole burst.\n- **Fails when:** $1:2$ is read as one half. The ratio is on to **off**, so the share is $1/(1 + 2)$.",
       "pitfalls": [
         "Duty cycle here is on:off = 1:2, so the on-fraction is 1/3, not 1/2."
       ],
       "verification": "30 sources on for $T$: $300T$ Mb arrive; link sends $100 \\times 3T = 300T$ Mb per cycle — exactly balanced."
     },
     "it-2006-cs-68": {
+      "shortcut": "Packets ÷ share that arrives: $100/0.8 = 125$.\n\n- **Works when:** every sending is lost with the same chance, and ACKs are not lost.\n- **Fails when:** you add 20%: $100 \\times 1.2 = 120$ forgets that repeats get lost too.",
       "approach": "Each attempt succeeds independently with probability 0.8, so the number of attempts per packet is geometric with mean 1/0.8.",
       "concepts": [
         "Stop-and-wait ARQ",
@@ -4467,6 +4475,7 @@
           "reason": "Z replies with TCP RST, not ICMP."
         }
       ],
+      "shortcut": "TCP can say no itself, with RST. UDP has no such message and needs ICMP. So Y (UDP) sends it and Z (TCP) does not: option (A).\n\n- **Works when:** the hosts are up and only the port is closed.\n- **Fails when:** the hosts are off. Then neither answers, and the last router reports “host unreachable” for both.",
       "pitfalls": [
         "\"Opening a UDP connection\" just means sending a datagram — there is no handshake."
       ],
@@ -4522,6 +4531,7 @@
           "reason": "Correct: the host bits are all 1 for each of the three masks."
         }
       ],
+      "shortcut": "Add 1: 144.16.96.0. $96 = 3 \\times 32$, so 5 + 8 = 13 zeros stand at the end, and /19 is the shortest prefix. /20 and /21 fit too. Option (D).\n\n- **Works when:** you look for all masks that are possible.\n- **Fails when:** the network address is given as well. 144.16.64.0 with this broadcast address leaves only 255.255.224.0.",
       "pitfalls": [
         "A broadcast address only tells you the host bits are all ones; the trailing ones in 95 fit several prefix lengths."
       ],

@@ -1,0 +1,19 @@
+{
+ "kind": "network",
+ "view": "routing/rounds",
+ "title": "A good way with many links comes late",
+ "data": {
+  "nets": [
+   {
+    "name": "Five",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "D E 1",
+     "A E 9"
+    ]
+   }
+  ]
+ }
+}

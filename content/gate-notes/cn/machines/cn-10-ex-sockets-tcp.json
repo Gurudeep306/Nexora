@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/sockets",
+  "title": "Two connections and a stranger",
+  "data": {
+    "proto": "TCP"
+  }
+}

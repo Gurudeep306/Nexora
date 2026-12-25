@@ -1,0 +1,29 @@
+{
+ "kind": "network",
+ "title": "The whole network in one run",
+ "acts": [
+  "cn-14-act-layers",
+  "cn-14-act-packets",
+  "cn-14-act-bits",
+  "cn-14-act-delays",
+  "cn-14-act-frames",
+  "cn-14-act-errors",
+  "cn-14-act-collision",
+  "cn-14-act-dhcp",
+  "cn-14-act-near",
+  "cn-14-act-names",
+  "cn-14-act-nat",
+  "cn-14-act-rumours",
+  "cn-14-act-map",
+  "cn-14-act-prefix",
+  "cn-14-act-pieces",
+  "cn-14-act-reports",
+  "cn-14-act-connect",
+  "cn-14-act-windows",
+  "cn-14-act-full",
+  "cn-14-act-locked",
+  "cn-14-act-others",
+  "cn-14-act-first",
+  "cn-14-act-second"
+ ]
+}

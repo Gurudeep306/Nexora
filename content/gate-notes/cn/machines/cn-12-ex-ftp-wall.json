@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "view": "apps/ftp",
+ "title": "Behind a home router",
+ "hint": "Switch to passive mode.",
+ "data": {
+  "walls": [
+   true
+  ]
+ }
+}

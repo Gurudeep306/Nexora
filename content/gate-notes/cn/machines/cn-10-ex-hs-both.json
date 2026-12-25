@@ -1,0 +1,38 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Both sides speak",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "send",
+        "bytes": 200
+      },
+      {
+        "at": 160,
+        "who": "server",
+        "do": "send",
+        "bytes": 500
+      }
+    ],
+    "first": {
+      "client": 700,
+      "server": 90
+    },
+    "show": [
+      "segments"
+    ]
+  }
+}

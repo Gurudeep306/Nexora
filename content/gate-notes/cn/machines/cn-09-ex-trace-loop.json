@@ -1,0 +1,26 @@
+{
+ "kind": "network",
+ "view": "routing/trace",
+ "title": "Two tables that disagree",
+ "data": {
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "A C"
+    ]
+   }
+  ],
+  "from": "A",
+  "to": "D",
+  "next": {
+   "A": "B",
+   "B": "C",
+   "C": "A"
+  },
+  "ttl": 6
+ }
+}

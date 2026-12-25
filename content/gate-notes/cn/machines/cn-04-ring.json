@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/ring",
+  "title": "The numbers go round, and one comes back",
+  "hint": "Make the window as large as the ring. Which number is worn twice?",
+  "data": {
+    "bits": 3,
+    "sender": 5,
+    "receiver": 1
+  }
+}

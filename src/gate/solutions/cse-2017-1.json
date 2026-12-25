@@ -1292,7 +1292,8 @@
           "reason": "After FIN sent and ACKed, the client waits for the peer's FIN in FIN-WAIT-2."
         }
       ],
-      "verification": "RFC 793 figure 6: FIN-WAIT-1 —rcv ACK of FIN→ FIN-WAIT-2 —rcv FIN, snd ACK→ TIME-WAIT."
+      "verification": "RFC 793 figure 6: FIN-WAIT-1 —rcv ACK of FIN→ FIN-WAIT-2 —rcv FIN, snd ACK→ TIME-WAIT.",
+      "shortcut": "First FIN sent: FIN-WAIT-1. Its ACK is here: number 2. The waiting state with the number 2 is the one that waits for the other FIN.\n\n- **Works when:** the ACK came without a FIN.\n- **Fails when:** ACK and FIN come together: then the client goes straight to TIME-WAIT."
     },
     "cse-2017-1-cs-15": {
       "approach": "A birthday attack finds *some* pair of messages with the same hash; only someone who controls which message gets signed — the signer S — can exploit such a pair.",
@@ -1347,7 +1348,8 @@
       "pitfalls": [
         "Treating any hash-substitution as a birthday attack — the birthday bound applies only when the attacker generates both colliding messages."
       ],
-      "verification": "Matches the official GATE 2017 key (B)."
+      "verification": "Matches the official GATE 2017 key (B).",
+      "shortcut": "A birthday attack needs two texts with the same digest, both prepared before signing. Only S decides what S signs, so only (I): B.\n\n- **Works when:** the attacker must choose both texts.\n- **Fails when:** somebody else hands S the text to sign. Then this person can prepare the pair."
     },
     "cse-2017-1-cs-16": {
       "approach": "Compute a minimal (irreducible) cover: split right sides, remove extraneous left-side attributes, then drop redundant FDs.",
@@ -2320,6 +2322,7 @@
       "verification": "diag(5,5) has Σ A² = 50, rank 2, and largest |λ| = 5."
     },
     "cse-2017-1-cs-32": {
+      "shortcut": "For `1011` the powers from $x^3$ on leave `011, 110, 111, 101, 001, 010, 100`. The 1s of `01011011` are $x^3, x^4, x^6, x^7, x^9$. XOR: `101`.\n\n- **Works when:** the generator is short. The list repeats after 7 powers.\n- **Fails when:** you forget the three zeros. The last bit of the message is $x^3$ and not $x^0$.",
       "approach": "Generator x³+x+1 = 1011 has degree 3: append three 0s to the message, divide modulo 2, and append the 3-bit remainder.",
       "concepts": [
         "CRC",
@@ -3193,9 +3196,11 @@
       "pitfalls": [
         "Inverting modulo n = 221 instead of φ(n) = 192."
       ],
-      "verification": "$35\\times11=385=2\\times192+1\\equiv1\\pmod{192}$ ✓."
+      "verification": "$35\\times11=385=2\\times192+1\\equiv1\\pmod{192}$ ✓.",
+      "shortcut": "φ = 12 · 16 = 192. Go up: 193 leaves 18 when divided by 35, 385 = 35 · 11 leaves 0. So d = 11.\n\n- **Works when:** the first few multiples of φ are enough.\n- **Fails when:** k gets large. Then use the extended Euclid algorithm."
     },
     "cse-2017-1-cs-45": {
+      "shortcut": "Work in bytes at 1 Mbps: 125 bytes for each ms. The cycle is $1980 + 20 + 2 \\times 125 = 2250$ bytes long, with 1 ms (125 bytes) of way and handling in each direction. Data: $1960/2250 = 87.1\\%$.\n\n- **Works when:** both directions have the same rate, so every time can be written as bytes.\n- **Fails when:** you forget that handling happens twice, once at each end. The accepted range is wide, so 88% (header counted as data) passes too.",
       "approach": "One stop-and-wait cycle = frame transmission + propagation + processing at receiver + ACK transmission + propagation + processing at sender. Efficiency = time spent sending useful (non-overhead) bits ÷ cycle time.",
       "concepts": [
         "Stop-and-wait ARQ",

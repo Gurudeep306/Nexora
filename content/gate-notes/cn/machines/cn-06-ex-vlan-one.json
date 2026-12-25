@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/vlans",
+  "title": "A frame crosses the trunk",
+  "data": {"switches": ["S1", "S2"], "hosts": {"A": {"on": "S1", "vlan": 10}, "B": {"on": "S1", "vlan": 20}, "C": {"on": "S2", "vlan": 10}, "D": {"on": "S2", "vlan": 20}}, "at": {"S1": [1, 0], "S2": [1, 1], "A": [0, 0], "B": [2, 0], "C": [0, 1], "D": [2, 1]}, "from": "A", "to": "C"}
+}

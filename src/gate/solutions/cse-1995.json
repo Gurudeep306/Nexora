@@ -620,6 +620,7 @@
       "verification": "Same terminology as procedures: parameters in the declaration are formal, arguments at the call are actual."
     },
     "cse-1995-a-12": {
+      "shortcut": "Look for the pair that is most alike. `000111` and `010101` differ in 2 places. Then ask only whether any pair differs in 1.\n\n- **Works when:** the list is short. A pair at distance 1 would have an even and an odd count of 1s.\n- **Fails when:** you compare every word only with `000000`. That gives 3, but this code is not closed under XOR.",
       "approach": "The distance of a code is the minimum Hamming distance over all pairs of distinct codewords; one pair at distance 2 already fixes it once no pair is at distance 1.",
       "concepts": [
         "Hamming distance",
@@ -4325,6 +4326,7 @@
       "verification": "Traced with no match: HL takes 1C40H…1C49H at the 10 compares and is incremented 10 times in total → 1C4AH."
     },
     "cse-1995-b-65-a-i": {
+      "shortcut": "0 in front, 1 at the end. Between them the data and its parity bit: four 1s are even, so odd parity adds a 1. `0 0110101 1 1`.\n\n- **Works when:** the line rests at 1, and the parity bit covers the data only.\n- **Fails when:** the question wants the bits in the order of a real port. That sends the lowest bit first, and the data is turned round.",
       "approach": "A start-stop frame is: start bit 0, the data bits, the parity bit, then the stop bit 1. Odd parity makes the total count of 1s (data + parity) odd.",
       "concepts": [
         "Asynchronous (start-stop) framing",
@@ -4359,6 +4361,7 @@
       "verification": "Ones in data + parity = 4 + 1 = 5, which is odd."
     },
     "cse-1995-b-65-a-ii": {
+      "shortcut": "Add the start bit to the list in the question: $1 + 7 + 1 + 1 = 10$ bits. Divide: $1200/10 = 120$.\n\n- **Works when:** each string travels as a character of its own, with start and stop bits.\n- **Fails when:** many strings share one frame. Then the overhead is divided by all of them.",
       "approach": "Each character occupies a full 10-bit frame (1 start + 7 data + 1 parity + 1 stop), so divide the line rate by 10.",
       "concepts": [
         "Frame overhead",

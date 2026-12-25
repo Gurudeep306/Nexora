@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/rounds",
+ "title": "Three rounds of vectors",
+ "data": {
+  "nets": [
+   {
+    "name": "Five",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "D E 1",
+     "A C 5",
+     "B D 5"
+    ]
+   }
+  ]
+ }
+}

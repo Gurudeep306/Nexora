@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "packets/nat",
+  "title": "One address for a home",
+  "data": {}
+}

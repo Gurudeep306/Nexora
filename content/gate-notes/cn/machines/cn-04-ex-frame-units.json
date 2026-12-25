@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/pipe",
+  "title": "The cycle is four frames long",
+  "data": {
+    "window": 4,
+    "a": [
+      "1.5"
+    ]
+  }
+}

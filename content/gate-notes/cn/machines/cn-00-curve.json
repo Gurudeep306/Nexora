@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "example/curve",
+  "title": "A point to pull",
+  "wide": true,
+  "data": {
+    "a": 2
+  }
+}

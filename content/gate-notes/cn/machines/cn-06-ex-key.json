@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/padding",
+  "title": "One key press",
+  "data": {"data": 41, "fixed": true}
+}

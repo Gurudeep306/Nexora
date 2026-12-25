@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "security/birthday",
+ "title": "How many messages until two clash?",
+ "hint": "Change the number of values.",
+ "data": {
+  "sizes": [
+   365,
+   256,
+   4096
+  ]
+ }
+}

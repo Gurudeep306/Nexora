@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/count",
+  "title": "Three segments, one after the other",
+  "data": {
+    "first": 5000,
+    "sizes": [
+      1000,
+      1000,
+      500
+    ]
+  }
+}

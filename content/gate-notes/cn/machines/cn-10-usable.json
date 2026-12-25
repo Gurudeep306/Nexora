@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "tcp/usable",
+  "title": "What may leave now?",
+  "hint": "Change the two windows.",
+  "data": {
+    "acked": 8192,
+    "sent": 10240,
+    "cwnd": 4096,
+    "rwnd": 6144
+  }
+}

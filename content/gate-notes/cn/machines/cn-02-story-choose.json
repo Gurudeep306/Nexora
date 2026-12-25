@@ -1,0 +1,190 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One office, three places to reach",
+  "hint": "Why is one kind of cable not enough?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "o",
+        "part": "switch",
+        "name": "Your office",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "n",
+        "part": "laptop",
+        "name": "Next room",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "house",
+        "name": "Branch, 40 km",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "s",
+        "part": "satellite",
+        "name": "Satellite",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "g",
+        "part": "access",
+        "name": "Ship at sea",
+        "at": [
+          2,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "o",
+        "b": "n"
+      },
+      {
+        "a": "o",
+        "b": "b"
+      },
+      {
+        "a": "o",
+        "b": "s",
+        "state": "wireless"
+      },
+      {
+        "a": "s",
+        "b": "g",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The laptop in the next room",
+        "why": "20 metres of copper cable. It is cheap, easy to plug in, and fast enough.",
+        "links": {
+          "o>n": {
+            "tone": "now"
+          }
+        },
+        "notes": {
+          "n": "copper"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "o",
+              "n",
+              0.5
+            ],
+            "name": "data",
+            "tone": "now"
+          }
+        ],
+        "result": "copper for short ways"
+      },
+      {
+        "title": "The same cable to the branch",
+        "why": "After some hundred metres the signal is so weak that it drowns in noise. 40 km are out of reach.",
+        "links": {
+          "o>b": {
+            "state": "cut"
+          }
+        },
+        "notes": {
+          "b": "nothing comes"
+        }
+      },
+      {
+        "title": "Light in glass",
+        "why": "A fibre loses far less, and motors or lightning beside it do not disturb light. 40 km need no box on the way.",
+        "links": {
+          "o>b": {
+            "tone": "now"
+          }
+        },
+        "notes": {
+          "b": "fibre"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "o",
+              "b",
+              0.5
+            ],
+            "name": "light",
+            "tone": "now"
+          }
+        ],
+        "result": "glass for long ways"
+      },
+      {
+        "title": "The ship cannot drag a cable",
+        "why": "It moves, and there is no tower at sea. Only radio reaches it, from high above.",
+        "links": {
+          "o>s": {
+            "tone": "now",
+            "state": "wireless"
+          }
+        },
+        "notes": {
+          "g": "moves"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "o",
+              "s",
+              0.5
+            ],
+            "name": "radio",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Up, and down again",
+        "why": "A satellite takes the signal and sends it on to the ship.",
+        "notes": {
+          "g": "radio"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "s",
+              "g",
+              0.5
+            ],
+            "name": "radio",
+            "tone": "now"
+          }
+        ],
+        "result": "air where nothing can be laid"
+      },
+      {
+        "title": "Each medium has its price",
+        "why": "Copper ends early, glass must be laid with care, and everybody hears radio and has to share it. So all three are in use, often in one single way.",
+        "notes": {}
+      }
+    ]
+  }
+}

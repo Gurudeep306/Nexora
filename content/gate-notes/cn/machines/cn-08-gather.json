@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/gather",
+  "title": "Only the target joins them",
+  "hint": "Now let one piece get lost.",
+  "data": {
+    "total": 3820,
+    "mtu": 1400
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "Two different messages, one checksum",
+  "hint": "Play both and compare the results.",
+  "data": {
+    "words": [
+      "3A01 1200",
+      "3A02 11FF"
+    ]
+  }
+}

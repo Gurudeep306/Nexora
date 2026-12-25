@@ -1,0 +1,202 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A letter finds one house among millions",
+  "hint": "Watch which digits each office reads.",
+  "data": {
+    "nodes": [
+      {
+        "id": "asha",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "del",
+        "part": "post",
+        "name": "Delhi",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "maa",
+        "part": "post",
+        "name": "Chennai",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "off",
+        "part": "post",
+        "name": "Office 036",
+        "at": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": "ravi",
+        "part": "house",
+        "name": "Ravi, house 12",
+        "at": [
+          4,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "asha",
+        "b": "del"
+      },
+      {
+        "a": "del",
+        "b": "maa"
+      },
+      {
+        "a": "maa",
+        "b": "off"
+      },
+      {
+        "a": "off",
+        "b": "ravi"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Asha writes only a name",
+        "why": "“To Ravi.” The office in Delhi holds the letter. Which Ravi, and where? Only a list of every person in the country could tell.",
+        "tones": {
+          "del": "bad"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "del",
+            "name": "Ravi",
+            "tone": "bad",
+            "via": [
+              "asha"
+            ]
+          }
+        ],
+        "notes": {
+          "del": "which way?"
+        },
+        "result": "a name does not say where"
+      },
+      {
+        "title": "Now she writes the place",
+        "why": "600036 and house 12. The number is a way to the house, read from the front to the back.",
+        "tones": {
+          "asha": "now"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "asha",
+            "name": "600036 · 12",
+            "tone": "seen"
+          }
+        ],
+        "notes": {
+          "del": ""
+        }
+      },
+      {
+        "title": "Delhi reads only the front",
+        "why": "600 is the district of Chennai. That is enough to choose the right train. Delhi never looks at the house number.",
+        "tones": {
+          "del": "now"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "del",
+            "name": "600036 · 12",
+            "tone": "seen",
+            "via": [
+              "asha"
+            ]
+          }
+        ],
+        "notes": {
+          "del": "600: Chennai"
+        }
+      },
+      {
+        "title": "Chennai reads the next digits",
+        "why": "036 is one delivery office in this district. A van takes the letter there.",
+        "tones": {
+          "maa": "now"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "maa",
+            "name": "600036 · 12",
+            "tone": "seen",
+            "via": [
+              "del"
+            ]
+          }
+        ],
+        "notes": {
+          "del": "",
+          "maa": "036: this van"
+        }
+      },
+      {
+        "title": "Only the last office looks for the house",
+        "why": "It serves a few streets, so it can know every house in them.",
+        "tones": {
+          "off": "now"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "off",
+            "name": "600036 · 12",
+            "tone": "seen",
+            "via": [
+              "maa"
+            ]
+          }
+        ],
+        "notes": {
+          "maa": "",
+          "off": "house 12"
+        }
+      },
+      {
+        "title": "Delivered, and nobody knew everything",
+        "why": "Each office needed one short list for its own step. An IP address works the same way: its front says which network, its end says which machine.",
+        "tones": {
+          "ravi": "done"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": "ravi",
+            "name": "600036 · 12",
+            "tone": "done",
+            "via": [
+              "off"
+            ]
+          }
+        ],
+        "notes": {
+          "off": ""
+        },
+        "result": "the front finds the place, the end finds the house"
+      }
+    ]
+  }
+}

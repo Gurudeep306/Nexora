@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/split",
+  "title": "Sixteen addresses, cut twice",
+  "hint": "Small enough to count by hand.",
+  "data": {
+    "whole": "198.51.100.0/28",
+    "most": 2,
+    "borrow": 2
+  }
+}

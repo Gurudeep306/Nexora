@@ -89,6 +89,7 @@
 /* The hero (SubjectHero.tsx): your progress and the next lesson, beside the subject's weight in GATE.
    Two solid cards (the kit's pm-card); one column on phones and tablets. */
 :root[data-ui='ink'] .sj-hero { margin-block-end: var(--s6); }
+:root[data-ui='ink'] .sj-figure { margin-block-end: var(--s6); padding: var(--card-pad); }
 :root[data-ui='ink'] .sj-rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 /* The rail sits beside the chapters only from 1360px (beside the sidebar the chapters need their 760px). Narrower,
    the template would put it above everything: there it is drawn again under the progress card (.sj-rail-inline). */

@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "routing/best",
+ "title": "How many areas are best?",
+ "hint": "Choose the number of networks.",
+ "data": {
+  "sizes": [
+   12,
+   16,
+   36
+  ]
+ }
+}
