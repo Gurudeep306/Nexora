@@ -25,8 +25,7 @@ const cutter = story({
   play: (t, v) => {
     const n = whole(v.doughs, 1, 4, 'a number of doughs')
     const all = DOUGH.slice(0, n)
-    t.array('doughs', all, { label: 'the doughs', index: false })
-    t.step('start', `${n} kind${n === 1 ? '' : 's'} of dough, and you want a star from each.`)
+    t.step('start', `${n} kind${n === 1 ? '' : 's'} of dough: ${all.join(', ')}. You want a star from each.`)
     const C = t.array('cutters', [], { label: 'cutters', capacity: 4, index: false })
     all.forEach((d, i) => {
       C.clear()
@@ -38,7 +37,7 @@ const cutter = story({
     all.forEach((_, i) => C.role(i, 'write'))
     t.step('mend', `One point is crooked. ${n === 1 ? 'You mend the cutter.' : `All ${n} cutters were bent the same way, so you mend all ${n}.`}`)
     t.drop(C)
-    const O = t.array('one', ['any'], { label: 'the cutter', index: false })
+    const O = t.array('cutters', ['any'], { label: 'the cutter', index: false })
     O.role(0, 'new')
     t.step('one', 'The other way. The cutter has a shape. What it is pressed into is left open.')
     O.clear()
@@ -94,7 +93,8 @@ const factory = story({
     const k = n === 2 ? 3 : n - 1
     M.set(0, 1, k)
     M.role(0, 1, 'write')
-    t.array('box2', Array.from({ length: k }, () => '–'), { label: 'another box', index: false })
+    t.drop(B)
+    t.array('box', Array.from({ length: k }, () => '–'), { label: 'another box', index: false })
     t.step('other', `Turn one knob to ${k}, and you get another kind of box. The machine is the same, and nobody designed it twice.`)
   },
 })

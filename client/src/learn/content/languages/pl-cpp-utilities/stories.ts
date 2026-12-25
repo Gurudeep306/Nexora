@@ -107,14 +107,13 @@ const shop = story({
     if (!/^[a-z]{1,8}$/.test(thing)) throw new Error('Use one short word, such as cup.')
     const things = ['pen', 'cup', 'hat']
     const left = [12, 4, 0]
-    const S = t.array('shelf', things, { label: 'what the shop sells', index: false })
-    t.array('left', left, { label: 'how many are left', index: false })
+    const S = t.grid('shelf', [things, left], { label: 'the shelves', rowLabels: ['what', 'left'] })
     const B = t.array('box', [], { label: 'the box you get', capacity: 1, index: false })
     t.step('ask', `“How many of the ${thing} are left, please?”`)
     for (let i = 0; i < 3; i++) {
       S.clear()
-      for (let k = 0; k < i; k++) S.role(k, 'done')
-      S.role(i, 'active')
+      for (let k = 0; k < i; k++) S.role(0, k, 'done')
+      S.role(0, i, 'active')
       const hit = things[i] === thing
       t.step('look', `This shelf: ${things[i]}. ${hit ? 'That is it.' : 'No.'}`)
       if (!hit) continue

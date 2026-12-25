@@ -10,7 +10,7 @@ const cooks = story({
   title: 'One cook or two',
   blurb: 'Rice and curry. Each square is ten minutes of work.',
   legend: { active: 'cooking', compare: 'both at once', dim: 'waits' },
-  inputs: [num('rice', 'Rice, in tens of minutes', 2, 1, 2), num('curry', 'Curry, in tens of minutes', 3, 1, 3)],
+  inputs: [num('rice', 'Rice, in tens of minutes', 1, 1, 2), num('curry', 'Curry, in tens of minutes', 3, 1, 3)],
   random: () => ({ rice: String(rint(1, 2)), curry: String(rint(1, 3)) }),
   plain: [
     ['alone', 'one cook: first the rice'],
@@ -42,7 +42,8 @@ const cooks = story({
     A.clear()
     t.step('long', `Dinner after ${(r + c) * 10} minutes. While the rice cooked, nothing happened to the curry.`)
     const end = Math.max(r, c)
-    const B = t.grid('two', [blank(), blank()], { label: 'two cooks', rowLabels: ['Om, rice', 'Zoe, curry'], colLabels: cols })
+    t.drop(A)
+    const B = t.grid('one', [blank(), blank()], { label: 'two cooks', rowLabels: ['Om, rice', 'Zoe, curry'], colLabels: cols })
     t.step('two', 'The next day, Zoe comes to help. Om takes the rice, Zoe the curry.')
     for (let i = 0; i < end; i++) {
       B.clear()

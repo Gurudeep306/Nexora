@@ -118,7 +118,7 @@ const room = story({
     const n = whole(v.people, 1, 4, 'a number of people')
     const who = ['Om', 'Zoe', 'Ali', 'Mia'].slice(0, n)
     const R = t.array('room', [], { label: 'in the room', capacity: 4, index: false })
-    const N = t.array('door', [0], { label: 'number on the door', index: false })
+    const N = t.array('door', [0], { label: 'on the door', index: false })
     const L = t.array('light', ['off'], { label: 'light', index: false })
     t.step('empty', 'Nobody is in the meeting room.')
     who.forEach((x, i) => {

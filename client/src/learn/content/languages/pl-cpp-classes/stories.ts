@@ -131,10 +131,10 @@ const roll = story({
   play: (t, v) => {
     const n = whole(v.n, 1, 5, 'a number of patients')
     const R = t.array('roll', [1], { label: 'the roll at the door', index: false })
-    const P = t.array('tickets', [], { label: 'one ticket for each patient', capacity: n, index: false })
+    const P = t.array('tickets', Array.from({ length: n }, () => '–'), { label: 'one ticket for each patient', index: false })
     t.step('start', 'There is one roll for the whole practice. It shows 1.')
     for (let i = 1; i <= n; i++) {
-      P.push(i)
+      P.set(i - 1, i)
       P.role(i - 1, 'new')
       t.step('take', `Patient ${i} takes ${i}. That number is theirs, and will not change.`)
       P.clear()

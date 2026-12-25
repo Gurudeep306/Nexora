@@ -21,7 +21,7 @@ const piles = story({
   ],
   play: (t, v) => {
     const a = wholes(v.marks, 0, 100, 3, 6)
-    const P = t.array('papers', a, { label: 'the papers', index: false })
+    const P = t.array('papers', a, { label: 'the papers', index: false, dense: true })
     const fixed = new Set<number>()
     const paint = (lo: number, hi: number) => {
       P.clear()
@@ -75,26 +75,30 @@ const race = story({
   ],
   play: (t, v) => {
     const people = [['Om', 13, 140], ['Ali', 12, 160], ['Zoe', 11, whole(v.zoe, 100, 200, 'a height')]] as [string, number, number][]
-    const N = t.array('names', people.map((p) => p[0]), { label: 'the list', index: false })
-    const R = t.array('results', people.map((p) => p[1]), { label: 'seconds, or cm', index: false })
+    const G = t.grid('list', [people.map((p) => p[0]), people.map((p) => p[1])], { label: 'the list, first place on the left', rowLabels: ['who', 'result'] })
     const order = (col: 1 | 2, before: (a: number, b: number) => boolean, step: string, said: string) => {
-      people.forEach((p, i) => { N.set(i, p[0]); R.set(i, p[col]) })
-      N.clear()
+      let row = people.map((p) => ({ who: p[0], of: p[col] }))
+      const show = () => row.forEach((p, i) => {
+        G.set(0, i, p.who)
+        G.set(1, i, p.of)
+      })
+      show()
+      G.clear()
       t.step(step, said)
       for (const [i, j] of [[0, 1], [1, 2], [0, 1]]) {
-        const [a, b] = [R.get(j) as number, R.get(i) as number]
-        N.clear()
-        N.role(i, 'compare')
-        N.role(j, 'compare')
+        const [a, b] = [row[j].of, row[i].of]
+        G.clear()
+        G.role(1, i, 'compare')
+        G.role(1, j, 'compare')
         if (before(a, b)) {
-          N.swap(i, j)
-          R.swap(i, j)
-          t.step('swap', `Is ${a} better than ${b}? Yes. ${N.get(i)} goes before ${N.get(j)}.`)
+          row = row.map((p, k) => (k === i ? row[j] : k === j ? row[i] : p))
+          show()
+          t.step('swap', `Is ${a} better than ${b}? Yes. ${row[i].who} goes before ${row[j].who}.`)
         } else t.step('keep', `Is ${a} better than ${b}? No. They stay as they are.`)
       }
-      N.clear()
-      N.role(0, 'pick')
-      t.step('first', `${N.get(0)} is first.`)
+      G.clear()
+      G.role(0, 0, 'pick')
+      t.step('first', `${row[0].who} is first.`)
     }
     order(1, (a, b) => a < b, 'race', 'The race. Better means: fewer seconds.')
     order(2, (a, b) => a > b, 'jump', 'The high jump, with the same people. Better means: more centimetres.')

@@ -24,7 +24,7 @@ const phone = story({
   play: (t, v) => {
     const who = whole(v.who, 1, 7, 'a name')
     const name = BOOK[who - 1]
-    const B = t.array('book', BOOK, { label: 'the phone book', index: false, dense: true })
+    const B = t.array('book', BOOK.map((x) => x[0]), { label: 'the phone book, by first letter', index: false, dense: true })
     t.step('start', `You need ${name}’s number. Seven names, from A to Z.`)
     let [lo, hi, looks] = [0, 6, 0]
     const paint = () => {
@@ -69,29 +69,29 @@ const votes = story({
   play: (t, v) => {
     const said = String(v.votes ?? '').split(/[\s,]+/).filter(Boolean)
     if (!said.length || said.length > 6 || said.some((n) => !['Om', 'Ali', 'Zoe'].includes(n))) throw new Error('Use one to six votes for Om, Ali or Zoe.')
-    const N = t.array('names', [], { label: 'names on the sheet', capacity: 3, index: false })
-    const C = t.array('strokes', [], { label: 'strokes', capacity: 3, index: false })
+    const G = t.grid('sheet', [['', '', ''], ['', '', '']], { label: 'the sheet', rowLabels: ['name', 'strokes'] })
+    const names: string[] = []
+    const strokes: number[] = []
     t.step('start', `${said.length} vote${said.length === 1 ? '' : 's'} will be read out. No name is on the sheet yet.`)
     for (const n of said) {
-      N.clear()
-      C.clear()
-      let i = N.values().indexOf(n)
+      G.clear()
+      let i = names.indexOf(n)
       if (i < 0) {
-        i = N.length
-        N.push(n)
-        C.push(0)
-        N.role(i, 'new')
+        i = names.push(n) - 1
+        strokes.push(0)
+        G.set(0, i, n)
+        G.set(1, i, 0)
+        G.role(0, i, 'new')
         t.step('line', `“${n}”. This name is not on the sheet. Write it down, with no stroke yet.`)
-        N.clear()
+        G.clear()
       }
-      const now = (C.get(i) as number) + 1
-      C.set(i, now)
-      C.role(i, 'active')
+      const now = ++strokes[i]
+      G.set(1, i, now)
+      G.role(1, i, 'active')
       t.step('stroke', `One stroke for ${n}. That makes ${now}.`)
     }
-    N.clear()
-    C.clear()
-    t.step('done', `All votes are read, and ${N.length === 1 ? 'one name is' : `${N.length} names are`} on the sheet. Nobody had to list them beforehand.`)
+    G.clear()
+    t.step('done', `All votes are read, and ${names.length === 1 ? 'one name is' : `${names.length} names are`} on the sheet. Nobody had to list them beforehand.`)
   },
 })
 
@@ -151,21 +151,23 @@ const coats = story({
   play: (t, v) => {
     const mine = whole(v.mine, 10, 99, 'a ticket')
     const others = [12, 18, 31].filter((x) => x !== mine)
-    const H = t.hash('hooks', 5, { label: 'the hooks, 0 to 4' })
+    const coats = [...others, mine]
+    const most = Math.max(...[0, 1, 2, 3, 4].map((h) => coats.filter((x) => x % 5 === h).length))
+    const H = t.grid('hooks', Array.from({ length: most }, () => ['', '', '', '', '']), { label: 'the hooks', colLabels: ['0', '1', '2', '3', '4'] })
     const at = [0, 0, 0, 0, 0]
-    for (const x of [...others, mine]) {
+    for (const x of coats) {
       const h = x % 5
       H.clear()
-      H.insert(h, x)
-      H.role(h, at[h]++, 'new')
+      H.set(at[h], h, x)
+      H.role(at[h]++, h, 'new')
       t.step('hang', `${x === mine ? 'Your coat' : 'A coat'}, ticket ${x}. ${x} divided by 5 leaves ${h}: hook ${h}.`)
     }
     const h = mine % 5
     H.clear()
-    H.role(h, null, 'active')
+    H.role(0, h, 'active')
     t.step('go', `You come back with ticket ${mine}. The same sum gives ${h} again. Go straight to hook ${h}.`)
     H.clear()
-    H.role(h, at[h] - 1, 'found')
+    H.role(at[h] - 1, h, 'found')
     t.step('look', at[h] === 1 ? 'One coat hangs there, and it is yours. Nobody looked at the others.' : `${at[h]} coats share this hook. Compare their tickets, and here is yours. The other hooks were never looked at.`)
   },
 })

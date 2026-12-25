@@ -133,29 +133,29 @@ const hunt = story({
   ],
   play: (t, v) => {
     const after = whole(v.after, 1, 3, 'a note')
-    const places = ['oak', 'pub', 'zoo']
-    const L = t.list('notes', places, { label: 'the notes, and what they point to', showHead: false })
+    const places = [4, 9, 7]
+    const L = t.list('notes', places, { label: 'house numbers', showHead: false })
     const ids = [...L.order]
-    t.step('start', 'Three notes, hidden at the oak, the pub and the zoo. Each says where to go next.')
+    t.step('start', 'Three hidden notes. Each names the next house.')
     for (let i = 0; i < after; i++) {
       L.clear()
       for (let k = 0; k < i; k++) L.role(ids[k], 'done')
       L.role(ids[i], 'active')
-      t.step('walk', i ? `Its note leads to the ${places[i]}.` : 'Only the first place is known: the oak. Begin there.')
+      t.step('walk', i ? `Its note leads to house ${places[i]}.` : 'Only house 4 is known at first.')
     }
     const at = ids[after - 1]
     const next = L.next(at)
-    const n = L.add('bus', after)
+    const n = L.add(12, after)
     L.link(n, next)
     L.clear()
     L.role(n, 'pick')
-    t.step('write', next ? `The new note, at the bus stop, says: next, the ${places[after]}.` : 'The new note, at the bus stop, is the last one. It says: the treasure is here.')
+    t.step('write', next ? `The note at house 12 says: next, house ${places[after]}.` : 'The note at house 12 is the last: the treasure is here.')
     L.link(at, n)
     L.role(at, 'active')
-    t.step('change', `Now the note at the ${places[after - 1]} is changed. It says: next, the bus stop.`)
+    t.step('change', `The note at house ${places[after - 1]} is changed: next, house 12.`)
     L.clear()
     L.role(n, 'pick')
-    t.step('done', 'One new note and one changed note. No other hiding place was touched.')
+    t.step('done', 'One new note, one changed note. No other was touched.')
   },
 })
 

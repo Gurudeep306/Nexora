@@ -4,7 +4,7 @@ import { num, story, whole, wholes } from '../../dsa/story'
 
 /* stack, queue and priority_queue, before any code: the everyday problem of each page, played out. */
 
-const COLOURS = ['red', 'tan', 'sky', 'fir', 'ink']
+const COLOURS = ['red', 'tan', 'sky', 'fir']
 
 /** The last plate on is the first one off. */
 const plates = story({
@@ -12,8 +12,8 @@ const plates = story({
   title: 'The pile of plates',
   blurb: 'Plates are washed and piled up, then the table is laid. Which one do you hold first?',
   legend: { new: 'put on top', active: 'taken off the top' },
-  inputs: [num('n', 'Plates', 4, 1, 5)],
-  random: () => ({ n: String(rint(2, 5)) }),
+  inputs: [num('n', 'Plates', 3, 1, 4)],
+  random: () => ({ n: String(rint(2, 4)) }),
   plain: [
     ['start', 'no plate is washed yet'],
     ['put', 'put the clean plate on top'],
@@ -21,9 +21,8 @@ const plates = story({
     ['done', 'the pile is gone'],
   ],
   play: (t, v) => {
-    const n = whole(v.n, 1, 5, 'a number of plates')
+    const n = whole(v.n, 1, 4, 'a number of plates')
     const S = t.stack('pile', 'the pile')
-    const T = t.array('table', [], { label: 'on the table, first one left', capacity: n, index: false })
     t.step('start', `${n} plate${n === 1 ? '' : 's'} to wash, each in another colour.`)
     for (let i = 0; i < n; i++) {
       S.clear()
@@ -33,14 +32,11 @@ const plates = story({
     }
     for (let i = n - 1; i >= 0; i--) {
       S.clear()
-      T.clear()
-      S.pop()
-      T.push(COLOURS[i])
-      T.role(T.length - 1, 'active')
+      S.role(i, 'active')
       t.step('take', `Take the top one: ${COLOURS[i]}.`)
+      S.pop()
     }
     S.clear()
-    T.clear()
     t.step('done', n === 1 ? 'One plate: first and last at once.' : `First on was ${COLOURS[0]}, and it came off last. The whole order is turned round.`)
   },
 })
@@ -106,15 +102,15 @@ const clinic = story({
   ],
   play: (t, v) => {
     const x = whole(v.x, 1, 9, 'a number')
-    const T = t.tree('room', { binary: true, label: 'the waiting room, 9 is most urgent' })
+    const T = t.tree('room', { binary: true, dense: true, label: 'patients, 9 is most urgent' })
     const ids = [8, 5, 6, 2, 3].map((v) => T.node(v))
     ids.slice(1).forEach((id, k) => T.setChild(ids[k >> 1], k % 2, id))
     T.setRoot(ids[0])
-    t.step('wait', 'Five patients. The 8 is on top, so nobody is more urgent. The others are only half in order.')
+    t.step('wait', 'Five patients. The 8 is on top: nobody is more urgent.')
     const n = T.node(x)
     T.setChild(ids[2], 0, n)
     T.role(n, 'new')
-    t.step('come', `A new patient comes in, and is a ${x}. The free place at the bottom is theirs.`)
+    t.step('come', `A new patient, a ${x}, takes the free place at the bottom.`)
     let at = n
     for (;;) {
       const up = T.parent(at)
@@ -138,7 +134,7 @@ const clinic = story({
     T.clear()
     const root = ids[0]
     T.role(root, 'pick')
-    t.step('top', `The ${T.v(root)} on top goes in next. Patients on the other side were never asked.`)
+    t.step('top', `The ${T.v(root)} goes in next. The other side was never asked.`)
   },
 })
 

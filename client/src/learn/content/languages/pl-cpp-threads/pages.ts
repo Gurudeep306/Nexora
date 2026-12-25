@@ -29,7 +29,7 @@ const start: Page = {
     {
       t: 'reason',
       steps: [
-        ['Dinner takes 50 minutes. What could make it quicker?', 'Not cooking faster. But the rice and the curry don’t need each other, so both can cook at once.'],
+        ['Dinner takes 40 minutes. What could make it quicker?', 'Not cooking faster. But the rice and the curry don’t need each other, so both can cook at once.'],
         ['What do I need for that?', 'A second cook. One cook can only stir one pot at a time.'],
         ['When is dinner ready then?', 'When the slower dish is ready. The quicker cook has to wait.'],
         ['What if I serve as soon as my own dish is done?', 'Then there may be rice without curry. I have to wait before I use the result.'],
