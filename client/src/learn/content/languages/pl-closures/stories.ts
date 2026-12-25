@@ -216,7 +216,7 @@ const tickets = story({
   play: (t, v) => {
     const p = wholes(v.prices, 0, 999, 1, 4)
     const kind = p.map((_, i) => (i % 2 ? 'tea' : 'bus'))
-    const G = t.grid('pile', [kind, p], { label: 'the receipts', rowLabels: ['what', 'price'] })
+    const G = t.grid('pile', [kind, p], { label: 'the receipts', dense: true })
     t.step('start', 'Doing it all in one go is easy to get wrong. So three helpers take one small job each.')
     const kept: number[] = []
     kind.forEach((k, i) => {
