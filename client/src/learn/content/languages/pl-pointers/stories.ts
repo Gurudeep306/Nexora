@@ -4,7 +4,7 @@ import { num, story, whole, wholes } from '../../dsa/story'
 
 /* Pointers, before any code: the everyday problem, played out. */
 
-const COLOURS = ['white', 'yellow', 'blue', 'grey']
+const COLOURS = ['white', 'pink', 'blue', 'grey']
 /** address: a painter, and a slip with an address. */
 const painter = story({
   id: 'pl-ptr-story-painter',
