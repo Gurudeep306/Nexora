@@ -458,7 +458,9 @@ def practice():
 
 
 def must_contain(text, *snippets, where="lesson"):
-    missing = [s for s in snippets if s not in text]
+    """Every snippet is in the lesson. Where the lines break does not matter."""
+    flat = " ".join(text.split())
+    missing = [s for s in snippets if " ".join(s.split()) not in flat]
     assert not missing, f"{where} is missing: {missing}"
 
 

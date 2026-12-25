@@ -22,46 +22,64 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a photocopier in a busy office. The clerk loads a 100-page report and presses "copy": in a second
-there are two identical stacks, each 100 pages. The two stacks look exactly the same, but the moment someone
-writes on page 37 of one stack, only that stack changes — the other still says what it said. Now the clerk
-can also *replace* a whole stack: instead of editing the copy, they throw it away and put a completely
-different document in the tray. That is what a process does with `fork` and `exec`: `fork` photocopies the
-running program into a second process, `exec` swaps the copy's whole program for a new one, and `wait` is the
-clerk collecting the finished copy's receipt (its exit status). This lesson covers all three calls exactly
-as GATE tests them — return values, process trees, "how many times is this printed" closed forms, zombies,
-orphans and copy-on-write — with small C programs you can compile and run yourself.
+You type `ls` in a terminal and press Enter. A list of files appears, and the prompt comes back, waiting for your next command. It looks like one small event.
+
+It is not. For that short moment a second process came to life, turned into the program `ls`, did its work, ended, and left a small note about how it went. Three calls did this: `fork`, `exec` and `wait`. This lesson follows them one at a time.
+
+:::why{#why-fork}
+- **The problem:** a running program, such as a terminal, must start another program and still be there when it is finished.
+- **The obvious way:** let the terminal load `ls` into its own memory and jump to it.
+- **Where it hurts:** then the terminal itself is gone. Its code and its variables were overwritten. After `ls` ends, nobody is left to show the next prompt.
+- **The idea:** first make a **copy** of yourself (`fork`). Let the *copy* turn into the new program (`exec`). You stay as you are, and wait for the copy to finish (`wait`).
+:::
+
+:::viz{#story-shell-viz spec="os-story-shell" mode="animate"}
+:::
+
+:::terms{#terms-fork}
+- **Parent and child:** the process that called `fork` and the new process it made.
+- **Return value:** the number a call gives back to the program. After `fork` it tells you which copy you are.
+- **Exit status:** the small number a process leaves behind when it ends. 0 means "all went well".
+- **Shell:** the program behind the terminal prompt that reads your commands and starts them.
+- **File descriptor:** a small number a process uses for an open file: 0 is input, 1 is output, 2 is errors.
+- **Page:** a fixed-size piece of memory, usually 4 KB. Memory is copied and shared in pages.
+:::
+
+:::world{#world-fork}
+- **Every terminal command:** `ls`, `gcc` and `python` are all started by fork, exec and wait on Linux and macOS.
+- **`$?` in the shell:** type `echo $?` after a command. That is the exit status the shell collected with `wait`.
+- **Build tools:** `make` starts a compiler for each file and stops when one exit status is not 0.
+- **Not everywhere:** Windows starts a program with one call, `CreateProcess`, which makes a new process without copying the old one.
+:::
+
+## The office with a photocopier
+
+Take a clerk with a report of 100 pages, and give each call one action.
+
+1. **Copy.** The clerk photocopies the whole report. There are now two equal stacks. From this moment a note written on page 37 of one stack does not appear in the other. (**fork**)
+2. **Swap.** A helper takes the copy, throws its pages away and puts a completely different document into the same folder. The folder keeps its number. (**exec**)
+3. **Report back.** The helper finishes and leaves a slip: "done, no problems". The clerk picks up the slip, and only then is the folder number crossed off the list. (**exit** and **wait**)
+
+Everything in this lesson, including the tricky GATE counts, comes from step 1 done several times and step 3 done at the wrong time.
 
 ## Where this fits
 
-This lesson needs only what [Lesson 3](lesson:the-process) built: a process has an address space, a PCB and
-a program counter. Lesson 4 (process states) explains where the child goes after fork; Lesson 6 (threads)
-contrasts processes with threads, which share the address space instead of copying it. Later chapters use
-fork constantly: pipes and IPC (Lesson 7), and every synchronization example.
-
-:::table{#radar title="GATE radar: fork, exec and wait" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 7 (2004 IT, 2005, 2008, 2012, 2019, 2024-1, 2026-1), all in os/processes |
-| Marks | 4 one-mark (2012, 2019 NAT, 2026-1 NAT is 2-mark, 2019 is 1-mark NAT) — 3 MCQ 1–2 marks, 3 NAT 1–2 marks, 1 MCQ 2 marks |
-| Pattern 1 | fork() in a loop → 2^n − 1 children (closed form): 2008, 2012, IT 2004 |
-| Pattern 2 | fork() behind a loop condition → 2^ceil(n/k) − 1: 2019 (i%2==0, n=10 → 31) |
-| Pattern 3 | fork() + printf in loops → 2^n prints; with wait in the loop: 2024-1 (→ 14), 2026-1 (→ 4) |
-| Pattern 4 | fork() copies the address space: values diverge, virtual addresses equal: 2005 |
-| What examiners test | Return values (pid / 0 / −1), that children also run the rest of the loop, same virtual address after fork, zombie/orphan direction, exec replacing the image but not the pid, wait returning the status |
-:::
+- **You can already:** describe a process: address space, PCB, program counter ([Lesson 3](lesson:the-process)), and its states ([Lesson 4](lesson:process-states)).
+- **What is still missing:** how one process makes another, and how it learns the result.
+- **What comes next:** threads, which *share* memory instead of copying it, and pipes, which connect two processes made by `fork`.
 
 ## fork(): one call, two processes
 
-Think of a cell dividing under a microscope. Before the division there is one cell with one set of
-chromosomes; after it there are two cells, each with a full copy. Neither cell is "more original" — the
-parent continues its life, and the child starts a life of its own from the very same state.
+Start with the copy. Think of a cell dividing: before, one cell; after, two cells, each with everything. Neither starts again from birth. Both simply go on living from this moment.
+
+A program after `fork()` is the same. Two processes stand at the same line, with the same variables. They need a way to know who is who, and that is what the return value is for.
 
 :::definition{#fork-def term="fork()" depth="standard"}
-`pid_t fork(void)` is a system call that creates a **child process** which is a nearly exact duplicate of the
-calling (**parent**) process. The child gets a **copy of the parent's entire address space** — code, data,
-heap, stack — plus copies of the parent's open file descriptors and signal settings. Both processes resume
-execution at the statement **after** the fork() call, each with its own program counter and its own memory.
+`pid_t fork(void)` is a system call that creates a **child process**, a nearly exact duplicate of the calling (**parent**) process.
+
+- The child gets a **copy of the parent's entire address space**: code, data, heap, stack.
+- It also gets copies of the parent's open file descriptors and signal settings.
+- Both processes go on at the statement **after** the `fork()` call, each with its own program counter and its own memory.
 
 `fork()` returns **twice**:
 
@@ -84,11 +102,12 @@ values are different, the usual idiom is `if (fork() == 0) { /* child */ } else 
 :::viz{#viz-fork-copy spec="os-fork-exec-wait-fork-copy" mode="animate" depth="standard"}
 :::
 
-Two facts make GATE questions easy to get wrong, so say them out loud: **(1)** after fork, *both* processes
-continue from the same line — the child does not start the program from the beginning; **(2)** the child's
-memory is a *copy*, so later writes in one process are invisible in the other. The only things they share
-are the open file *descriptions* (a child's writes to a shared file do reach the file) and the return value
-trick above.
+Two facts decide most GATE questions here:
+
+1. After `fork`, *both* processes continue from the same line. The child does **not** start the program from the beginning.
+2. The child's memory is a *copy*. A later write in one process is invisible in the other.
+
+What they do share is the open files: if the child writes to a file both have open, the text really arrives in that file.
 
 ::::example{#ex-fork-returns level="easy" title="The three return values of fork()" depth="quick"}
 A process calls `pid_t p = fork();` and the call succeeds, creating child 4021. What is `p` in the parent,
@@ -167,11 +186,14 @@ the first fork, *two* processes reach the next line. That doubling is the whole 
 
 ### What fork shares and what it copies
 
-Copying the address space does **not** mean copying everything the process touches. The child gets its own
-*private copy* of all memory — but the **open file descriptions** are shared: if the parent has a file open
-at offset 100 and the child reads 10 bytes, the parent's offset is now 110. Both processes' fd 3 points to
-the same open file description in the kernel. That is how a shell pipeline works later (Lesson 7): the
-child inherits stdout, so its printf lands in the same pipe.
+Two people can own separate notebooks and still use one bookmark in one shared library book. `fork` is like that:
+
+- **Copied:** all memory. Each process has its own private version.
+- **Shared:** the *open file description*, the kernel's note about an open file, including the position reached in it.
+
+Example: the parent has a file open at position 100. The child reads 10 bytes. The parent's position is now 110, because both descriptors point to the same note.
+
+This sharing is what makes a shell pipeline possible (Lesson 7): the child inherits its output, so its `printf` lands in the same pipe.
 
 ::::example{#ex-fork-shared-file level="medium" title="One file, two offsets" depth="standard"}
 Parent opens a file and reads 100 bytes (offset now 100). It forks. The child reads 10 bytes. What offset
@@ -193,9 +215,14 @@ copied.
 
 ## Counting processes: the tree and the closed form
 
-Imagine a chain letter: one person sends it to one friend, and everyone who receives it sends it to one
-more friend. After 3 rounds, how many people hold the letter? 1 → 2 → 4 → 8. fork() in a loop is exactly
-this: every process that exists executes the loop body, so each fork doubles the population.
+One `fork` makes two processes. What do three make? Many people say four, "the first one plus three children". Let us count slowly with a chain letter: in each round, *everyone* who has the letter copies it once.
+
+- Start: 1 person.
+- Round 1: 1 copies → 2 people.
+- Round 2: both copy → 4 people.
+- Round 3: all four copy → 8 people.
+
+The point is that the copies copy too. `fork()` three times in a row does the same, because each child also reaches the later `fork` lines.
 
 :::viz{#viz-tree spec="os-fork-exec-wait-tree" mode="animate" depth="standard"}
 :::
@@ -321,8 +348,7 @@ does every existing process reach this fork()?
 
 ## fork() behind a condition in the loop
 
-A party invitation with a rule: "everyone who receives this invitation forwards it only on even-numbered
-rounds". The population then doubles only on the even rounds, not every round.
+Now add a rule: "copy the letter only in even rounds". In odd rounds nothing happens and the number stays. So only the rounds that *really copy* double it. A `fork` inside an `if` in a loop is counted the same way.
 
 :::theorem{#cond-count-def name="fork() behind a loop condition" depth="standard"}
 In `for (i = 0; i < n; i++) if (i % k == 0) fork();` the fork executes only in the iterations where the
@@ -380,8 +406,7 @@ the remaining iterations too — that is what makes the count exponential.
 
 ## Counting printed lines: "how many times is this printed"
 
-A notice board where every person who sees a "say hi" note says hi once and then passes the note on: after
-two rounds of doubling, four people have said hi. fork() followed by printf is exactly this board.
+GATE likes to ask for lines on the screen, not for processes. The step from one to the other is small: a line is printed once by **every process that reaches it**. Four people pass a notice board, and each says "hi" once: four times "hi". So ask first *how many processes are alive at this line*.
 
 :::theorem{#print-count-def name="A statement after k fork() calls runs 2^k times" depth="standard"}
 If a program executes k consecutive `fork();` calls and then a statement S, then S executes $2^k$ times —
@@ -451,11 +476,12 @@ Children: 7; processes at the end: 8.
 ::::
 
 :::trap{#trap-buffer title="The stdio buffer is copied by fork too" depth="standard"}
-printf does not write to the terminal immediately; it fills a stdio buffer that is flushed later. fork()
-**copies that buffer**, so a child can flush — and print — text the parent already printf'd but not yet
-flushed. Run the 2024 pattern *without* the fflush and pipe the output: you can see 24 lines instead of 14,
-even though printf executed only 14 times. GATE counts **executions of the statement**, not bytes flushed.
-Rule: fflush(stdout) before fork (or use write()), and the output matches the count.
+`printf` does not write at once. It collects text in a **buffer** in the process's memory, which is written out ("flushed") later. And memory is exactly what `fork()` **copies**.
+
+- So the child also owns text that the parent had printed but not yet flushed, and prints it a second time.
+- Run the 2024 pattern *without* the `fflush` and send the output into a pipe: you can see 24 lines instead of 14, though `printf` ran only 14 times.
+- GATE counts **executions of the statement**, not bytes flushed.
+- In your own programs, call `fflush(stdout)` before `fork` (or use `write()`), and the output matches the count.
 :::
 
 Here is the 2024 pattern as a runnable program (with the fflush fix):
@@ -502,10 +528,9 @@ doubles each iteration, so the prints are $2 + 4 + 8 + \dots$
 
 ## The exec family: run a different program in this process
 
-Back to the photocopier: sometimes you do not want the copy at all — you want to throw the copy away and
-run a different document in the same tray. `exec` does exactly that: it **replaces the calling process's
-entire image** (code, data, heap, stack) with a new program loaded from disk, and starts the new program
-from its entry point. The process itself — its pid, its PCB, its open files — survives.
+So far the child is only a second copy of the same program. The terminal does not want a second terminal. It wants `ls`.
+
+`exec` is the swap in the photocopier story: the pages go, the folder stays. It **replaces the whole image of the calling process** (code, data, heap, stack) with a new program from the disk, and starts that program at its entry point. The process itself survives, with its pid, its PCB and its open files.
 
 :::definition{#exec-def term="exec" depth="standard"}
 The **exec family** loads a new program over the calling process's memory. On **success** the call **never
@@ -591,7 +616,7 @@ thinking exec creates a new process (it does not — that is fork) or that it re
 
 ## The shell pattern: fork → exec → wait
 
-Every command you type at a shell — `ls`, `gcc`, `python` — is started by exactly this three-call loop.
+Now put the calls together. What does the terminal do between your Enter key and the next prompt? Exactly the scene at the top of this lesson, and it is a short loop.
 
 :::definition{#shell-def term="How a shell runs a command" depth="standard"}
 The shell loops: **read** a command line → **fork()** → in the **child**, **exec** the command (the child
@@ -624,22 +649,22 @@ fork (S → S,C), child execs echo, parent waits and reaps C. No zombie is left 
 
 ## exit() and wait(): ending a process cleanly
 
-A library book that must be returned: when you are done you do not vanish — you hand the book (your exit
-status) to the librarian (the parent's wait), and only then is your record (the PCB) closed.
+Now the end. A process cannot just vanish, because somebody wants to know the result. Think of returning a library book: you hand it in at the desk (**exit**), and only when the librarian has checked it is your record closed (**wait**).
 
 :::definition{#exit-def term="exit()" depth="standard"}
-`void exit(int status)` terminates the calling process. The kernel frees its address space, closes its
-files and releases its resources, but **keeps the PCB with the exit status** — the process is now a
-**zombie** — until the parent collects the status with `wait`. `status` is 8 bits; the parent reads it with
-`WIFEXITED(st)` / `WEXITSTATUS(st)` (or `WIFSIGNALED` if it was killed). `_exit()` skips the stdio flush.
+`void exit(int status)` ends the calling process.
+
+- The kernel frees its address space, closes its files and releases its resources.
+- It **keeps the PCB with the exit status**. The process is now a **zombie**, until the parent collects the status with `wait`.
+- `status` is 8 bits. The parent reads it with `WIFEXITED(st)` and `WEXITSTATUS(st)` (or `WIFSIGNALED` if the child was killed).
+- `_exit()` does the same but skips the stdio flush.
 :::
 
 :::definition{#wait-def term="wait() and waitpid()" depth="standard"}
-`pid_t wait(int *status)` **blocks** until any child terminates, returns that child's **pid**, writes the
-packed status into `*status`, and **reaps** the child (the zombie's PCB is freed). `waitpid(pid, &st, 0)`
-waits for a *specific* child (`pid = −1` means any child, like wait); with `WNOHANG` it returns **0
-immediately** if the child still runs (a non-blocking poll). With **no children at all**, wait/waitpid
-return **−1** and set `errno = ECHILD`.
+- **`pid_t wait(int *status)`** **blocks** until any child ends, returns that child's **pid**, writes the packed status into `*status`, and **reaps** the child (its PCB is freed).
+- **`waitpid(pid, &st, 0)`** waits for a *specific* child. `pid = −1` means any child, like `wait`.
+- **With `WNOHANG`** it returns **0 at once** if the child is still running: it looks, but does not wait.
+- **With no children at all**, both return **−1** and set `errno = ECHILD`.
 :::
 
 :::table{#wait-rules title="wait family at a glance" depth="standard"}
@@ -720,15 +745,18 @@ comes through the pointer) or that wait with no children blocks forever (it retu
 
 ## Zombies and orphans
 
-Two untidy situations at the library: you return the book but the librarian is busy and never stamps it —
-your record stays open (a **zombie**). Or the librarian's shift ends — your record is handed to the next
-librarian, init (an **orphan**).
+The tidy order is: child exits, parent waits. What if it does not go like that? Two things can happen at the library desk:
+
+- You hand in the book, but the librarian never checks it. Your record stays open. (**Zombie**: the child is dead, the parent has not waited.)
+- The librarian goes home while you are still reading. Another librarian takes over your record. (**Orphan**: the parent is dead, the child still runs, and init adopts it.)
 
 :::definition{#zombie-def term="Zombie" depth="standard"}
-A process that has called `exit()` but whose parent has **not yet called wait()** is a **zombie**: it is
-dead (no code runs, its memory is freed) but its **PCB and pid stay allocated** to hold the exit status.
-A zombie cannot be killed; only reaping removes it. If the parent never waits, the zombie persists until
-the parent itself exits, at which point init reaps it.
+A process that has called `exit()` but whose parent has **not yet called wait()** is a **zombie**.
+
+- It is dead: no code runs, its memory is freed.
+- Its **PCB and pid stay allocated**, to hold the exit status.
+- It cannot be killed, since it is already dead. Only reaping removes it.
+- If the parent never waits, the zombie stays until the parent itself exits. Then init reaps it.
 :::
 
 :::definition{#orphan-def term="Orphan" depth="standard"}
@@ -783,26 +811,30 @@ exhaust the pid table, which is why servers always wait for their children.
 
 ## Copy-on-write: fork is cheap because it copies almost nothing
 
-The photocopier again: a smart machine does not copy the 100 pages up front — it marks both stacks
-"shared, read-only" and only prints a fresh page the moment someone writes on it. That is **copy-on-write
-(COW)**, and it is why fork() is fast enough to run for every shell command.
+One worry is left. The shell copies *all* its memory, and `exec` throws the copy away a moment later. Is that not a great waste?
+
+It would be, if the copy were really made. A clever photocopier would print nothing at first. It lets both people read the same 100 pages, and copies a single page only when somebody wants to write on it. The kernel does just this. It is called **copy-on-write (COW)**.
 
 :::definition{#cow-def term="Copy-on-write after fork" depth="standard"}
-With COW, fork() copies the **page table** (the child must be able to unmap independently) but marks all
-**data pages shared and read-only** in both processes — no data page is copied yet. The first time either
-process **writes** a page, a protection fault occurs and the kernel copies *that one page* and marks both
-copies writable. Pages never written stay shared forever.
+With COW, `fork()` goes like this:
+
+1. It copies only the **page table** (the list that says where each page is), so that the two processes can change separately later.
+2. It marks all **data pages shared and read-only** in both processes. No data page is copied yet.
+3. The first time either process **writes** to a page, the hardware reports a protection fault. The kernel copies *that one page* and lets the write go ahead.
+4. Pages never written stay shared.
 :::
 
 :::viz{#viz-cow spec="os-fork-exec-wait-cow" mode="animate" depth="standard"}
 :::
 
 :::derivation{#cow-cost of="cow-def" depth="standard"}
-For an address space of $P$ data pages of which the child eventually writes $W$: without COW, fork copies
-$P$ pages; with COW it copies $W$ pages (plus the page table, roughly $P/512$ entries on a 4 KB-page,
-two-level table — the same order as the pages themselves). The saving is $P - W$ pages. In the extreme
-fork+exec (the shell), the child writes nothing before exec throws the copy away, so COW makes fork
-nearly free — the reason the fork/exec design works at all.
+Take an address space of $P$ data pages, of which $W$ are written after the fork.
+
+- Without COW, `fork` copies $P$ pages.
+- With COW, $W$ pages are copied, plus the page table. One entry per page and 512 entries in a 4 KB page make about $P/512$ pages of table, which is small.
+- The saving is about $P - W$ pages.
+
+In the shell, the child writes almost nothing before `exec` throws the copy away, so $W$ is close to 0 and `fork` is nearly free. That is why the fork-then-exec design works at all.
 :::
 
 ::::example{#ex-cow level="medium" title="Pages copied after fork" depth="standard"}
@@ -845,6 +877,18 @@ the pages before exec. Compare the pages copied.
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: fork, exec and wait" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 7 (2004 IT, 2005, 2008, 2012, 2019, 2024-1, 2026-1), all in os/processes |
+| Marks | 4 one-mark (2012, 2019 NAT, 2026-1 NAT is 2-mark, 2019 is 1-mark NAT) — 3 MCQ 1–2 marks, 3 NAT 1–2 marks, 1 MCQ 2 marks |
+| Pattern 1 | fork() in a loop → 2^n − 1 children (closed form): 2008, 2012, IT 2004 |
+| Pattern 2 | fork() behind a loop condition → 2^ceil(n/k) − 1: 2019 (i%2==0, n=10 → 31) |
+| Pattern 3 | fork() + printf in loops → 2^n prints; with wait in the loop: 2024-1 (→ 14), 2026-1 (→ 4) |
+| Pattern 4 | fork() copies the address space: values diverge, virtual addresses equal: 2005 |
+| What examiners test | Return values (pid / 0 / −1), that children also run the rest of the loop, same virtual address after fork, zombie/orphan direction, exec replacing the image but not the pid, wait returning the status |
+:::
 
 Each question says what it tests and which section to revise; every numeric/trace question has its own
 animated walkthrough — watch it before you try the question.

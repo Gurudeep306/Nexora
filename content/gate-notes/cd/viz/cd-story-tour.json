@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "title": "Same words, another order",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "A guide walks past two pictures, a and b, and calls out each name. Somewhere on the way the guide must also say “plus”.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "user",
+   "label": "Guide",
+   "cx": 75,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "photo",
+   "label": "a",
+   "cx": 290,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 125,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "photo",
+   "label": "b",
+   "cx": 510,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 125,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "p1",
+   "label": "plus?",
+   "size": 14,
+   "x": 27,
+   "y": 144,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 12,
+    "y": 194,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "p2",
+   "label": "plus?",
+   "size": 14,
+   "x": 227,
+   "y": 144,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 120,
+    "y": 194,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "p3",
+   "label": "plus?",
+   "size": 14,
+   "x": 427,
+   "y": 144,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 228,
+    "y": 194,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "out",
+   "label": "output:",
+   "size": 17,
+   "mono": true,
+   "x": 120,
+   "y": 215,
+   "w": 400,
+   "h": 48,
+   "narrow": {
+    "x": 30,
+    "y": 265,
+    "w": 280
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 310,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Say it before the first picture. Then come a and b.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "output: + a b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "At the front: prefix"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Say it between the two pictures: first a, then plus, then b.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "output: a + b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "In the middle: infix"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Say it after the second picture. Both names have been called already.",
+   "patches": [
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "output: a b +"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "At the end: postfix"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The pictures did not move and the words did not change. Only the place of the word “plus” on the way was another one.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "out",
+     "set": {
+      "label": "+ a b     a + b     a b +"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The place decides"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a grammar rule the action in braces stands at such a place. The parser walks past it, and at that moment it prints.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "label": "{ print + }",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A brace runs when it is passed"
+     }
+    }
+   ]
+  }
+ ]
+}

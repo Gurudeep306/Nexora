@@ -1,0 +1,518 @@
+{
+ "version": 1,
+ "title": "A list of rows becomes a circuit",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 360,
+  "height": 326
+ },
+ "intro": "A bank gives you a rule in words and no formula. The boxes are the eight ways three keys can stand.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The vault opens when two of the three officers turn their keys",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "The vault: two of three keys",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "r0",
+   "type": "box",
+   "x": 28,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "000",
+   "size": 17,
+   "narrow": {
+    "x": 14,
+    "y": 60,
+    "w": 78
+   }
+  },
+  {
+   "id": "r1",
+   "type": "box",
+   "x": 102,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "001",
+   "size": 17,
+   "narrow": {
+    "x": 98,
+    "y": 60,
+    "w": 78
+   }
+  },
+  {
+   "id": "r2",
+   "type": "box",
+   "x": 176,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "010",
+   "size": 17,
+   "narrow": {
+    "x": 182,
+    "y": 60,
+    "w": 78
+   }
+  },
+  {
+   "id": "r3",
+   "type": "box",
+   "x": 250,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "011",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "y": 60,
+    "w": 78
+   }
+  },
+  {
+   "id": "r4",
+   "type": "box",
+   "x": 324,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "100",
+   "size": 17,
+   "narrow": {
+    "x": 14,
+    "y": 104,
+    "w": 78
+   }
+  },
+  {
+   "id": "r5",
+   "type": "box",
+   "x": 398,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "101",
+   "size": 17,
+   "narrow": {
+    "x": 98,
+    "y": 104,
+    "w": 78
+   }
+  },
+  {
+   "id": "r6",
+   "type": "box",
+   "x": 472,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "110",
+   "size": 17,
+   "narrow": {
+    "x": 182,
+    "y": 104,
+    "w": 78
+   }
+  },
+  {
+   "id": "r7",
+   "type": "box",
+   "x": 546,
+   "y": 72,
+   "w": 66,
+   "h": 34,
+   "mono": true,
+   "label": "111",
+   "size": 17,
+   "narrow": {
+    "x": 266,
+    "y": 104,
+    "w": 78
+   }
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 320,
+   "y": 56,
+   "text": "officers A, B, C: 1 means the key is turned",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 46,
+    "size": 13
+   }
+  },
+  {
+   "id": "d0",
+   "type": "box",
+   "x": 100,
+   "y": 144,
+   "w": 96,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "A′BC",
+   "size": 16,
+   "narrow": {
+    "x": 14,
+    "y": 172,
+    "w": 78
+   }
+  },
+  {
+   "id": "d1",
+   "type": "box",
+   "x": 216,
+   "y": 144,
+   "w": 96,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "AB′C",
+   "size": 16,
+   "narrow": {
+    "x": 98,
+    "y": 172,
+    "w": 78
+   }
+  },
+  {
+   "id": "d2",
+   "type": "box",
+   "x": 332,
+   "y": 144,
+   "w": 96,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "ABC′",
+   "size": 16,
+   "narrow": {
+    "x": 182,
+    "y": 172,
+    "w": 78
+   }
+  },
+  {
+   "id": "d3",
+   "type": "box",
+   "x": 448,
+   "y": 144,
+   "w": 96,
+   "h": 36,
+   "mono": true,
+   "hidden": true,
+   "label": "ABC",
+   "size": 16,
+   "narrow": {
+    "x": 266,
+    "y": 172,
+    "w": 78
+   }
+  },
+  {
+   "id": "or",
+   "type": "box",
+   "x": 292,
+   "y": 212,
+   "w": 56,
+   "h": 34,
+   "hidden": true,
+   "label": "OR",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 240
+   }
+  },
+  {
+   "id": "door",
+   "type": "icon",
+   "cx": 440,
+   "cy": 227,
+   "r": 24,
+   "icon": "lock",
+   "tone": "muted",
+   "narrow": {
+    "cx": 290,
+    "cy": 255,
+    "r": 22
+   }
+  },
+  {
+   "id": "st",
+   "type": "text",
+   "x": 474,
+   "y": 227,
+   "text": "shut",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 320,
+    "y": 255,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 284,
+   "text": "Eight situations, and a rule in words",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 304,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "There are only 8 situations. Mark the ones where the vault must open: two or three keys are turned.",
+   "patches": [
+    {
+     "id": "r3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r6",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r7",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Open on rows 011, 101, 110 and 111",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Build a detector for row 011 alone: “A is not turned, B is turned, C is turned”. It is silent on the other 7 rows.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A′BC is 1 on row 011 and nowhere else",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Build one such detector for each marked row. That is four small AND gates, copied from the list.",
+   "patches": [
+    {
+     "id": "r3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One detector for each marked row",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Join them with an OR. If any detector fires, the door opens; if none does, it stays shut.",
+   "patches": [
+    {
+     "id": "or",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "f = A′BC + AB′C + ABC′ + ABC",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Officers A and C turn their keys: row 101. One detector fires, and the vault opens.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "d3",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r6",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r7",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "door",
+     "set": {
+      "icon": "unlock",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "st",
+     "set": {
+      "text": "open",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Any list of rows becomes a circuit this way",
+      "tone": "muted"
+     }
+    }
+   ]
+  }
+ ]
+}

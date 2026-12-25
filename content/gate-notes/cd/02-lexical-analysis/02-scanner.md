@@ -14,13 +14,70 @@ sources:
   - "Nexora's own text, examples and figures. Every cut and count is made by a longest-match scanner written in _checks/cd/_lib02.py."
   - "PYQs: src/gate/questions.json (cd/lexical, toc/regular); every key derived again in _checks/cd/ch02_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools, sections 3.2, 3.5 and 3.8."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-You give Lex a list of patterns. It gives you a scanner. Inside are one automaton and two rules: the longest match
-wins, and in a tie the earlier rule wins. By the end of this lesson you can play that scanner by hand on any string.
+You can cut a line by eye now. But a language has dozens of kinds of words, and a program may have a million characters. Who writes the code that does the cutting?
+
+Mostly nobody does. You write a list such as “a name is a letter, then letters and digits”, and a tool named **Lex** turns the list into a finished scanner. This lesson opens that scanner and shows what runs inside.
+
+:::why{#why-scanner}
+- **The problem:** about 30 keywords, 40 operators, names, numbers, strings and comments. For each character the scanner must know which of them are still possible.
+- **The obvious way:** write it by hand: `if` the character is `<` then look at the next one, `else if` it is a digit, and so on.
+- **Where it hurts:** hundreds of cases that disturb each other. Add `<<=` to the language, and you must find every place that thinks about `<`.
+- **The idea:** say only **what** each word looks like. One machine then follows all descriptions at the same time, and two simple rules settle every dispute.
+:::
+
+:::viz{#story-race-viz spec="cd-story-race" mode="animate"}
+:::
+
+:::terms{#terms-scanner}
+- **Regular expression:** a short way to write a pattern. `a*` means any number of a's, also none. `a|b` means a or b. `digit+` means one or more digits.
+- **Match:** a rule matches a text when the whole text fits its pattern.
+- **State:** where a machine stands. It sums up all it must remember of what it has read.
+- **DFA:** a machine that has exactly one next state for each character. It never has to guess.
+- **NFA:** a machine that may have several next states at once. Easier to draw, slower to run.
+- **Buffer:** a piece of memory that holds a part of the file.
+:::
+
+## From a list to a running scanner
+
+Let us build a tiny scanner for three kinds of words. The rules, in this order:
+
+1. keyword: `if`
+2. name: a letter, then letters or digits
+3. number: one or more digits
+
+Now it reads `iffy 42`. All three rules start together at the first character.
+
+| Read so far | keyword | name | number | Last whole match |
+|---|---|---|---|---|
+| `i` | still hoping | matches | dead | name `i` |
+| `if` | matches | matches | dead | keyword `if` |
+| `iff` | dead | matches | dead | name `iff` |
+| `iffy` | dead | matches | dead | name `iffy` |
+| `iffy` and a blank | dead | dead | dead | name `iffy` |
+
+All rules are dead, so the word ends at the last whole match: the name `iffy`. Now the scanner starts again behind it.
+
+Two decisions were made on the way, and you would have made the same ones:
+
+- After `if` it did **not** stop, though the keyword was complete. A longer word might come, and it did. This is **longest match**.
+- At `if` two rules matched the same two letters. Had the word ended there, the keyword would have won, because it stands **first** in the list.
+
+:::intuition{#int-one-machine title="Why one machine is enough" depth="quick"}
+Eighty rules side by side sound slow. But the set of rules that are still alive is all you must remember, and there are only finitely many such sets. Make each set a state. Then one table lookup per character does it all.
+:::
+
+:::world{#world-scanner}
+- **Lex and Flex:** Lex was written at Bell Labs in the 1970s. Flex is the free version found on most Linux systems.
+- **GCC and Clang:** use scanners written by hand, mainly for speed and good error messages. The two rules inside are the same.
+- **`grep`:** finds lines that fit a regular expression, with automata of the same kind.
+:::
 
 ## Longest match cuts the input
+
+**Picture it:** runners start together and drop out one by one. You do not stop the race when the first one passes a flag. You wait until nobody runs any more, and then look who passed the **last** flag. There the word ends.
 
 **Spot it:** token patterns, one input string, and “which sequence of tokens is produced?” or “how many tokens?”.
 
@@ -132,6 +189,8 @@ S S S with 6 reads. For $n$ letters it is $n(n+1)/2$.
 
 ## When two rules match the same text
 
+**Picture it:** two guests hold a ticket for the same seat. The usher needs a rule that never fails, so the first name on the list gets it. A scanner needs such a rule too, because every keyword also looks like a name.
+
 **Spot it:** a keyword and a name rule in one list, or “the order of the rules”.
 
 `if` is a keyword, and it also fits the pattern of a name. Both matches have length 2. Now the **order** decides.
@@ -237,6 +296,10 @@ Yes. The DFA only becomes much smaller. Most real compilers do this.
 
 ## The automaton of a token
 
+**Picture it:** a door with a code lock. It does not remember your whole typing, only how far you are: nothing yet, first digit right, second digit right, open.
+
+A word needs no more memory than that. These few places are the states of an automaton.
+
 **Spot it:** a pattern such as letter(letter | digit)*, and four automata, or “which machine is needed for lexical analysis?”.
 
 Tokens are regular. So a pattern becomes an NFA, and the NFA becomes a DFA that the scanner runs. You know both steps from [NFA to DFA](lesson:toc/subset-construction).
@@ -340,6 +403,10 @@ A number is digits, and perhaps a point with at least one digit behind it. How m
 :::
 
 ## Input buffer and sentinels
+
+**Picture it:** you do not run to the shop for each spoon of sugar. You bring a bag, and open the next one when it is empty.
+
+And to notice that the bag ends, you need not count spoons: a red paper at the bottom tells you. That paper is the **sentinel**.
 
 **Spot it:** “two buffers”, “sentinel”, or “why is input read in blocks?”.
 

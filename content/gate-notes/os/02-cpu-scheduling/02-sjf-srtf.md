@@ -21,56 +21,59 @@ sources:
 updated: "2026-12-02"
 ---
 
-Lesson 1 ended with an uncomfortable fact. Under first-come, first-served, the same jobs can give a
-small or a huge average waiting time, depending only on the order in which they happened to arrive.
-A two-millisecond job stuck behind a twelve-millisecond job waits six times its own length. The
-obvious repair is to stop trusting arrival order and look at the jobs themselves: **run the short ones
-first**. This lesson is about that one idea and everything that follows from it.
+You stand at a supermarket till with one bottle of water. In front of you, somebody is unloading a full trolley. Often that person turns round and says: "Only one thing? Go ahead." You save ten minutes. They lose one.
 
-The idea has a non-preemptive form, **shortest job first (SJF)**, and a preemptive form, **shortest
-remaining time first (SRTF)**. We prove that shortest-first is the best possible order for average
-waiting time, and we see exactly when that proof stops working. We meet the price of the idea, which is
-that long jobs can **starve**, and the two classic answers to it: guessing burst lengths from history
-(**exponential averaging**) and letting waiting time count (**highest response ratio next, HRRN**). We
-also cover the "opposite" policies, **LJF** and **LRTF**, that GATE uses to test whether you really
-follow the rules, the surprising case where the best non-preemptive schedule **idles on purpose**, how
-to **count context switches**, and SRTF when processes **do I/O**. With 22 past questions, this is the
-most examined lesson of the whole scheduling chapter.
+Lesson 1 ended with a small job stuck behind a long one. The kind person at the till has just found the cure: do not look at who came first, look at **how much each one needs**. This lesson follows that one idea to all its consequences.
+
+:::why{#why-sjf}
+- **The problem:** under first come, first served, the same jobs give a small or a huge average wait, just by the luck of who arrived first.
+- **The obvious way:** keep the order of arrival, since it looks fair.
+- **Where it hurts:** each minute of a long job at the front is paid by **everybody** behind it. A job of 2 ms may wait 12 ms.
+- **The idea:** run the shortest job first. A short job at the front costs the others almost nothing.
+- **The price:** long jobs may wait for ever, and the OS must somehow know the lengths in advance.
+:::
+
+:::viz{#story-till-viz spec="os-story-till" mode="animate"}
+:::
+
+:::terms{#terms-sjf}
+- **SJF:** shortest job first. The shortest ready job gets the CPU and keeps it.
+- **SRTF:** shortest remaining time first. The same idea, but a shorter newcomer may interrupt.
+- **Remaining time:** the part of its burst a process still has to do.
+- **To starve:** to be ready but never get a turn, because others are always preferred.
+- **Optimal:** no other order gives a better value of the thing we measure.
+:::
+
+:::world{#world-sjf}
+- **Express tills:** "10 items or fewer" is shortest-first for people.
+- **Web servers:** some send small files before large ones. Most visitors then wait less.
+- **Printers:** many offices print one page before a 300-page report.
+- **Not used in pure form on your laptop:** nobody tells the OS how long the next burst will be. Real schedulers guess, or give turns.
+:::
+
+**The way through this lesson.** With 22 past questions it is the most examined one of the chapter, so take it in four parts:
+
+1. **The two rules:** SJF, which never interrupts, and SRTF, which does.
+2. **Why shortest-first is best,** and exactly when that stops being true.
+3. **The price:** guessing the lengths (**exponential averaging**) and starvation, with one cure (**HRRN**).
+4. **What GATE adds:** the reversed rules LJF and LRTF, counting switches, idling on purpose, and I/O.
 
 ## Where this fits
 
-You need [scheduling basics](lesson:scheduling-basics): Gantt charts, the AT/BT/CT/TAT/WT table, the
-identity $\text{WT} = \text{CT} - \text{AT} - \text{BT}$, and the meaning of preemptive and
-non-preemptive. The next lessons build on this one: **round robin** gives every process a time slice
-instead of favouring short ones, and **priority scheduling** generalises SJF (SJF is priority scheduling
-with the predicted burst as the priority) and fixes starvation with **aging**, the same idea HRRN uses
-here. Exponential averaging comes back in page replacement and in network round-trip estimation (TCP
-uses the same formula).
-
-:::table{#radar title="GATE radar: SJF, SRTF and their relatives" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 22 (1995, 1998, 2001, 2002, 2004, 2006 ×3, 2007, 2010, 2011, 2014 ×2, 2015, 2016 ×2, 2017, 2019, 2021, 2024, 2025, 2026) |
-| Marks | 9 one-mark (MCQ and NAT), 12 two-mark (MCQ and NAT), 1 descriptive |
-| Pattern 1 | SRTF Gantt chart, then average waiting or turnaround time: 2004, 2011, 2014 ×2, 2016, 2017, 2024, 2025 |
-| Pattern 2 | Waiting time of one process, or an unknown burst from a given average: 2007, 2019 |
-| Pattern 3 | Optimality: which policy minimises average waiting or maximises throughput; order of jobs with an unknown length: 1998, 2001, 2015, 2016, 2021 |
-| Pattern 4 | Counting context switches; LRTF with a tie rule; SRTF with I/O and CPU idle time: 2006 ×3 |
-| Pattern 5 | Concepts: which policies are (non-)preemptive, which can starve: 2002, 2010, 2026 |
-| Pattern 6 | Optimal non-preemptive schedule that idles on purpose: 1995 |
-| What examiners test | Re-deciding at every arrival and completion; the strict "less than" for preemption; WT = CT − AT − BT (not start − arrival) under SRTF; that SJF is optimal only when all jobs are present; reading tie rules exactly |
-:::
+- **You can already:** draw a Gantt chart, fill the AT/BT/CT/TAT/WT table, and use $\text{WT} = \text{CT} - \text{AT} - \text{BT}$, from [scheduling basics](lesson:scheduling-basics).
+- **What is still missing:** a rule that does not let one long job hold up everybody.
+- **What comes next:** **round robin** gives every process a turn instead of favouring short ones. **Priority scheduling** is the general form: SJF is priority scheduling with the burst as the priority.
+- **Used again later:** exponential averaging also appears in page replacement, and in networks, where TCP uses it to estimate the round-trip time.
 
 ## The idea: short jobs first
 
 :::intuition{#sjf-intuition title="The express checkout" depth="standard"}
-A shop has one till. Ahead of you, one customer has a full trolley (ten minutes) and three customers
-hold one item each (one minute each). If the trolley goes first, the three quick customers wait 10, 11
-and 12 minutes. If the three quick customers go first, they wait 0, 1 and 2 minutes and the trolley
-customer waits 3. The till does the same thirteen minutes of work either way, and the last customer
-leaves at the same moment. But the total waiting drops from 33 minutes to 6. Nobody worked faster; we
-only changed the order. Every extra minute of a long job in front is paid by **everyone** behind it,
-while a short job in front costs the others very little.
+A shop has one till. A customer with a full trolley needs ten minutes. Three customers with one item each need one minute each.
+
+- **Trolley first:** the three quick ones wait 10, 11 and 12 minutes. Total 33.
+- **Quick ones first:** they wait 0, 1 and 2 minutes, and the trolley waits 3. Total 6.
+
+The till works thirteen minutes either way, and closes at the same time. Nobody worked faster. We only changed the order.
 :::
 
 That is the whole insight. A job's burst is added to the waiting time of every job that runs after it.
@@ -79,24 +82,22 @@ long jobs last, short jobs first.
 
 ## Shortest job first (SJF)
 
-Picture a library with one reading desk. A student who needs the desk for five minutes should not queue
-behind one who needs it for an hour — the desk is free at the same time either way, but the short user
-wastes almost nobody's time. SJF is that rule for the CPU: **short bursts first**.
+Turn that into a rule for the CPU, in its simplest form: whenever the CPU is free, look at everybody in the ready queue and take the one with the **shortest** burst.
 
 :::definition{#sjf term="Shortest job first (SJF)" depth="standard"}
-**Shortest job first** (also called shortest process next, SPN, or **non-preemptive SJF**) is the policy:
-whenever the CPU becomes free, give it to the process in the ready queue whose **next CPU burst** is the
-shortest. The chosen process keeps the CPU until that burst ends (it finishes or blocks). SJF is
-**non-preemptive**: a newly arriving short job waits for the running one to finish its burst.
+**Shortest job first** (also shortest process next, SPN, or **non-preemptive SJF**): whenever the CPU becomes free, give it to the ready process whose **next CPU burst** is the shortest.
+
+- The chosen process keeps the CPU until that burst ends: it finishes or blocks.
+- SJF is **non-preemptive**. A short job that arrives now waits until the running one has finished its burst.
 :::
 
 **Why it matters in GATE:** nearly every SJF question is "run this by hand" — the definition above is
 the whole algorithm, and the trap below is the mistake half the candidates make.
 
-Two points in this definition matter in exams. First, SJF looks at the **next CPU burst**, not the whole
-job. "Shortest next CPU burst" would be a more honest name; for a job with a single burst the two are the
-same, and GATE questions almost always give one burst per process. Second, SJF decides only when the CPU
-is free. While a long burst is running, SJF simply lets arrivals pile up in the queue.
+Two points matter in exams:
+
+- SJF looks at the **next CPU burst**, not at the whole job. If a job has a single burst, the two are the same, and most GATE questions are like that.
+- SJF decides **only when the CPU is free**. While a long burst runs, arrivals simply pile up.
 
 :::trick{#sjf-procedure title="How to run SJF by hand" depth="standard"}
 Keep a clock $t$, starting at the earliest arrival.
@@ -113,12 +114,10 @@ all run exactly these four lines.
 :::
 
 :::definition{#sjf-ties term="Ties in SJF and SRTF" depth="standard"}
-When two waiting processes have the same burst (or the same remaining time), the usual rule, and the
-one we use in every example, is **first come, first served**: the one that arrived earlier goes first;
-if they arrived together, the one listed first (the lower process number). A question may state its own
-tie rule (GATE 2006 did, for LRTF); then that rule wins. Ties change who goes first, but between two
-jobs of **equal** length they never change the average waiting time, because swapping two equal bursts
-changes nobody's wait except the two of them, and by equal amounts in opposite directions.
+When two waiting processes have the same burst (or remaining time), the usual rule, used in every example here, is **first come, first served**. If they also arrived together, the one listed first goes first.
+
+- A question may state its own tie rule, as GATE 2006 did for LRTF. Then that rule wins.
+- Between two jobs of **equal** length the order never changes the *average* waiting time. It only changes which of the two waits longer.
 :::
 
 Here is SJF on this lesson's running example. Five processes: P1 arrives at 0 with burst 6, P2 at 1
@@ -139,11 +138,12 @@ burst, not of arrival.
 | Average | | | | | 10.4 | 5.6 |
 :::
 
-FCFS on the same five processes gives an average waiting time of 8.6, so SJF saves 3 units per process.
-Notice two things. P1 runs first although it is not short, because at time 0 it is the **only** process
-present: SJF cannot choose among jobs that have not arrived. And P2, the longest job, arrives second but
-runs last and waits 15. Both facts come back later in the lesson, the first as the limit of SJF's
-optimality and the second as starvation.
+FCFS on the same five processes gives an average waiting time of 8.6, so SJF saves 3 units per process. Two details are worth a look:
+
+- **P1 runs first although it is not short.** At time 0 it is the *only* process present. SJF cannot choose a job that has not arrived.
+- **P2, the longest, arrives second but runs last** and waits 15.
+
+The first is why SJF is not always optimal. The second is the beginning of starvation.
 
 :::trap{#trap-sjf-nonpreemptive title="SJF does not stop the running job" depth="quick"}
 In plain SJF a job that arrives while another is running never takes the CPU, however short it is. In
@@ -252,18 +252,19 @@ the earlier arrival. Each process runs in one piece, so WT = start − arrival.
 
 ## Why shortest-first is optimal, and when it is not
 
-Think of a single-lane bridge under repair. Every vehicle that crosses adds its own crossing time to the
-queue behind it, so putting the slow lorry first makes everyone wait for the lorry; putting the two
-bicycles first costs the lorry only their two minutes. Shortest first is the same arithmetic.
+At the till, short-first felt right. Is it really the *best* order, or only a good one? The idea of the proof is short: if somewhere a longer job stands directly in front of a shorter one, swap the two and see what changes.
+
+- The shorter one now waits less, by the length of the long one.
+- The longer one waits more, but only by the length of the short one.
+
+Every such swap wins something. So the best order has nothing left to swap: it is sorted.
 
 Now the claim at the heart of SJF, stated carefully, because GATE asks about it in several disguises.
 
 :::theorem{#sjf-optimal name="Shortest-first minimises average waiting time when all jobs are present" depth="standard"}
-Let $n$ jobs with bursts $b_1, \dots, b_n$ all be in the ready queue at time 0, and let no other jobs
-arrive. Among all orders of running them one after another, running them in **non-decreasing order of
-burst** (SJF) gives the **smallest total, and hence average, waiting time**. Since
-$\text{TAT} = \text{WT} + \text{BT}$ and the sum of bursts is fixed, it also gives the smallest average
-turnaround time (also called average completion or response time in older papers).
+Let $n$ jobs with bursts $b_1, \dots, b_n$ all be ready at time 0, and let no others arrive. Among all orders, running them in **non-decreasing order of burst** (SJF) gives the **smallest total, and hence average, waiting time**.
+
+Since $\text{TAT} = \text{WT} + \text{BT}$ and the bursts are fixed, it also gives the smallest average turnaround time.
 :::
 
 :::proof{#sjf-optimal-proof of="sjf-optimal" depth="standard"}
@@ -334,16 +335,14 @@ completions out earlier.
 
 ### When arrivals break the proof
 
-The proof assumed something quietly: that **every job is already present**. With arrivals spread over
-time, a non-preemptive scheduler that starts the shortest job **present** may be making a mistake,
-because a much shorter job may arrive a moment later and then be stuck behind the one just started.
+The proof quietly assumed that **every job is already present**. Suppose the till is free, only the trolley is there, and the person with one bottle comes in ten seconds. SJF starts the trolley, because it is the shortest *present*. A moment later that looks like a mistake.
 
 :::trap{#trap-optimal-claim title="'SJF is optimal' needs a condition" depth="standard"}
-The correct statement is: SJF is optimal for average waiting time **for a given set of jobs that are all
-available at the same time**. With different arrival times, non-preemptive SJF is a good heuristic but
-not always optimal. Its preemptive form, SRTF, is the policy that is optimal with arrivals (proved
-below). In an MCQ, "SJF always gives the minimum average waiting time" is false unless all jobs arrive
-together.
+The correct statement: SJF is optimal for average waiting time **when all the jobs are available at the same time**.
+
+- With different arrival times, non-preemptive SJF is good, but not always optimal.
+- Its preemptive form, SRTF, *is* optimal with arrivals (proved below).
+- In an MCQ, "SJF always gives the minimum average waiting time" is false, unless all jobs arrive together.
 :::
 
 ::::example{#ex-sjf-not-optimal level="medium" title="SJF loses when a tiny job arrives just after" depth="standard"}
@@ -377,37 +376,37 @@ completions out earliest. With arrivals over time, non-preemptive SJF can be bea
 ## Shortest remaining time first (SRTF)
 
 :::intuition{#srtf-intuition title="Let the newcomer through if it will be quicker" depth="standard"}
-Back at the till. The trolley customer has started, and after one minute a person with one item arrives.
-A friendly cashier pauses the trolley ("one moment, sir"), serves the single item, and resumes. The
-trolley customer loses one minute; the newcomer saves nine. That pause is preemption, and the rule "serve
-whoever needs the least time from **now**" is SRTF.
+Back at the till. The trolley is being scanned, and after one minute somebody with one item arrives. The cashier says "one moment, please", serves the single item, and goes on with the trolley.
+
+- The trolley customer loses one minute.
+- The newcomer saves nine.
+
+That pause is preemption. "Serve whoever needs the least time **from now on**" is SRTF.
 :::
 
 :::definition{#srtf term="Shortest remaining time first (SRTF)" depth="standard"}
-**Shortest remaining time first** (also shortest remaining processing time, SRPT, shortest remaining time
-next, SRT, or **preemptive SJF**) always runs the ready process with the least **remaining** CPU time. A
-decision is made whenever a process **arrives** (or returns from I/O) and whenever the running process
-**finishes** (or blocks). On an arrival, the newcomer's burst is compared with the running process's
-**remaining** time, and the newcomer takes the CPU if it is shorter. The preempted process goes back to
-the ready queue with its remaining time.
+**Shortest remaining time first** (also SRPT, SRT or **preemptive SJF**) always runs the ready process with the least **remaining** CPU time.
+
+- It decides whenever a process **arrives** (or returns from I/O), and whenever the running one **finishes** (or blocks).
+- On an arrival, the newcomer's burst is compared with the **remaining** time of the running process. If it is shorter, the newcomer gets the CPU.
+- The preempted process goes back to the ready queue with its remaining time.
 :::
 
 **Why it matters in GATE:** SRTF is the most-tested policy in this chapter (2004, 2011, 2014 ×2, 2016,
 2017, 2024, 2025). Every one of those is solved by the hand method below; the trap is comparing with the
 original burst instead of the remaining time.
 
-Between two events nothing can change the order of remaining times except the running process's own
-time going down, which only makes it more attractive. So SRTF never needs to look at the clock between
-events: checking at arrivals and completions is enough. That is why GATE 2011 says "scheduling is carried
-out only at arrival or completion of processes"; it is not a different policy, it is just SRTF stated
-precisely.
+Must SRTF check all the time? No. Between two events, only the running process's remaining time changes. It goes down, so that process becomes even more attractive. Checking at arrivals and completions is enough.
+
+That is why GATE 2011 says "scheduling is carried out only at arrival or completion of processes". It is not a different policy. It is SRTF, stated precisely.
 
 :::definition{#srtf-tie-rule term="The strict-less rule" depth="standard"}
-An arriving process preempts the running one only if its burst is **strictly less** than the running
-process's remaining time. On a tie the running process **keeps** the CPU: switching would cost a context
-switch and gain nothing. Among waiting processes with equal remaining time, the earlier arrival goes
-first. This is the convention of every GATE question and of the standard books, and we use it
-throughout.
+An arriving process preempts the running one only if its burst is **strictly less** than the running one's remaining time.
+
+- On a tie the running process **keeps** the CPU. A switch would cost time and gain nothing.
+- Among waiting processes with equal remaining time, the earlier arrival goes first.
+
+This is the convention of the standard books and of GATE questions, and we use it throughout.
 :::
 
 :::trick{#srtf-procedure title="How to run SRTF by hand" depth="standard"}
@@ -453,16 +452,17 @@ And the hand method as code, the current line moving while the example runs:
 | Average | | | | | 10 | 5.2 | 4.2 |
 :::
 
-The chart is P1 0–2, P3 2–5, P4 5–7, P1 7–11, P5 11–16, P2 16–24. SRTF's average waiting time is 5.2
-against SJF's 5.6. The gain comes from one preemption: at time 2, P3 (3) is strictly less than P1's
-remaining 4. At time 4 the newcomer P4 (2) is **not** less than P3's remaining 1, and at 6 the newcomer
-P5 (5) is not less than P4's remaining 1, so no preemption happens there.
+The chart is P1 0–2, P3 2–5, P4 5–7, P1 7–11, P5 11–16, P2 16–24. The average waiting time is 5.2, against 5.6 for SJF. Follow the three arrivals that matter:
+
+- **At 2:** P3 needs 3, P1 still needs 4. 3 < 4, so P3 takes over. This one preemption is the whole gain.
+- **At 4:** P4 needs 2, P3 still needs 1. No change.
+- **At 6:** P5 needs 5, P4 still needs 1. No change.
 
 :::trap{#trap-srtf-waiting title="Under SRTF, waiting is not start minus arrival" depth="standard"}
-A preempted process waits more than once. P1 above starts at 0, so "start − arrival" says it waited 0;
-in fact it waited from 2 to 7, five units. Always use $\text{WT} = \text{CT} - \text{AT} - \text{BT}$, or
-add up every interval the process spends ready but not running. The response time (first run − arrival)
-is a different number, and under SRTF it can be much smaller than the waiting time.
+A preempted process waits more than once. P1 above starts at 0, so "start − arrival" says it waited 0. In fact it waited from 2 to 7, five units.
+
+- Always use $\text{WT} = \text{CT} - \text{AT} - \text{BT}$, or add up every interval in which the process was ready but not running.
+- The response time (first run − arrival) is a different number, and under SRTF it can be much smaller.
 :::
 
 ### Why SRTF is optimal even with arrivals
@@ -497,11 +497,11 @@ least as good as $\sigma$. As $\sigma$ was arbitrary, SRTF is optimal.
 statement in MCQs (2015, 2016) while "SJF is always optimal" is false — and the common mistake is dropping
 the "strictly less" or the known-bursts condition.
 
-Two remarks make the theorem safe to use. It ignores context-switch cost; with expensive switches SRTF's
-extra preemptions can lose. And it needs **exact** burst lengths, which a real operating system does not
-have. That second problem is the subject of the section on prediction. For GATE 2016 ("all processes
-submitted at the same time, which minimises average waiting time") note that with no later arrivals SRTF
-never preempts, so it is the same as SJF, and the answer is the policy listed, SRTF.
+Before you use the theorem, keep three things in mind:
+
+- It **ignores the cost of switching**. With expensive switches, the extra preemptions can make SRTF lose.
+- It needs **exact burst lengths**, which a real OS does not have. The section on prediction deals with that.
+- For GATE 2016 ("all processes submitted at the same time"): without later arrivals SRTF never preempts, so it is the same as SJF. The answer is the policy listed there, SRTF.
 
 ### Worked examples: SRTF
 
@@ -606,17 +606,14 @@ any arrivals, if switching is free and bursts are known.
 
 ## Counting context switches
 
-A context switch is like changing gear in a car: the car keeps moving, but for a moment the driver is doing
-nothing useful. GATE sometimes asks not for times but for the number of these gear changes, with its own
-rule about which ones to count.
+SRTF bought its better average with interruptions, and each one costs a switch. So GATE sometimes asks for the number of switches instead of times, with its own rule about which ones to count.
 
 :::definition{#cs-count term="Counting context switches in a Gantt chart" depth="standard"}
-A **context switch** happens each time the CPU stops running one process and starts a **different** one.
-In a Gantt chart, count the boundaries where the process name changes. The usual exam convention is "do
-not count the switch at time zero (loading the first process) and at the end (after the last process)",
-which leaves the number of name changes between consecutive bars. An idle gap between two **different**
-processes still costs one switch (into the second process); a process that is preempted and later resumed
-costs a switch each time it comes back.
+A **context switch** happens each time the CPU stops running one process and starts a **different** one. In a Gantt chart, count the boundaries where the name changes.
+
+- The usual exam rule: do not count loading the first process at time zero, nor the end after the last one.
+- An idle gap between two **different** processes still costs one switch.
+- A process that is preempted and later resumed costs a switch each time it comes back.
 :::
 
 ::::example{#ex-srtf-cs level="gate" title="How many switches, how many preemptions" depth="standard"}
@@ -653,8 +650,7 @@ one switch per arrival get 4 instead of 2. Count changes of the **name on the ba
 
 ## SJF, SRTF and FCFS side by side
 
-Four cashiers, one queue of the same five shoppers, four different rules at the till — that is the next
-figure. The animation lines up four policies on the same five jobs (HRRN is explained later in this lesson).
+Now see the rules next to each other. The animation runs four policies on the same five jobs. HRRN, the fourth, is explained later in this lesson.
 
 :::viz{#compare-viz spec="os-sjf-compare" mode="animate" depth="standard"}
 :::
@@ -690,16 +686,18 @@ event on which FCFS would ever take the CPU away, and a version that did would n
 
 ## Predicting the next CPU burst
 
-There is a catch in everything so far, and it is a practical one: SJF and SRTF need the length of the
-next CPU burst **before** it runs. A batch system can ask users to state a time limit for each job (and kill jobs that exceed it), but
-a general-purpose operating system cannot know how long a process will compute before its next I/O. It
-can only **predict**, from how long that process's previous bursts were.
+There is a catch in everything so far. At the till you can *see* the trolley. The OS cannot see a burst before it has run.
+
+- A batch system can ask the user for a time limit with each job.
+- A general-purpose OS cannot ask. It can only **predict**, from how long this process's earlier bursts were.
 
 :::intuition{#burst-prediction title="Guessing from history" depth="standard"}
-If your friend has arrived 10 minutes late to each of the last five meetings, you expect about 10 minutes
-today. If he was 30 minutes late yesterday, you raise your guess, but not all the way to 30: one day is
-not a habit. If he has been on time for the last month, you hardly remember the bad old days. A good guess
-gives the latest observation real weight and lets old observations fade. That is exponential averaging.
+How would you guess? A friend was 10 minutes late to each of the last five meetings, so you expect about 10 today.
+
+- Yesterday it was 30. You raise your guess, but not all the way to 30: one day is not a habit.
+- If your friend has been on time for a month, you hardly remember the bad old days.
+
+A good guess gives real weight to the latest observation and lets old ones fade. That is **exponential averaging**.
 :::
 
 :::definition{#exp-avg term="Exponential averaging of burst lengths" depth="standard"}
@@ -806,14 +804,14 @@ scheduling with priority = predicted burst.
 
 ## Starvation of long jobs
 
-A famous professor answers only quick questions at the door; the student with a long thesis waits by the
-wall while fresh quick questions keep arriving. That is starvation, and SJF/SRTF can do it to long jobs.
+The second price of the idea falls on the long jobs. A professor answers only quick questions at the door. One student has a long one. As long as quick questions keep coming, that student stands at the wall, perhaps all day.
 
 :::definition{#starvation term="Starvation (indefinite blocking)" depth="standard"}
-A process **starves** if it is ready to run but can be kept waiting for an unbounded time, because the
-policy always prefers someone else. SJF and SRTF can starve long jobs: as long as shorter jobs keep
-arriving, a long job is never the shortest. Any priority-based policy can starve its low-priority
-processes in the same way. FCFS and round robin cannot starve anyone.
+A process **starves** if it is ready to run but can be kept waiting without any limit, because the policy always prefers someone else.
+
+- **SJF and SRTF** can starve long jobs: while shorter ones keep arriving, a long job is never the shortest.
+- **Priority policies** can starve low-priority processes in the same way.
+- **FCFS and round robin** starve nobody.
 :::
 
 :::viz{#starvation-viz spec="os-starvation" mode="animate" depth="standard"}
@@ -824,19 +822,18 @@ units of work. If the stream never stopped, L would never finish. Real systems a
 but a busy server with steady short requests can delay a long batch job for a very long time.
 
 :::trap{#trap-starvation-statements title="'May cause starvation' statements" depth="standard"}
-GATE likes true/false lists such as "SRTF may cause starvation", "preemptive scheduling may cause
-starvation", "round robin is better than FCFS for response time". Read "may" literally: one bad case is
-enough. SRTF: true (a long job behind a stream of short ones). Preemptive scheduling in general: true
-(preemptive SRTF and preemptive priority both can). Round robin versus FCFS on response time: true (every
-ready process gets the CPU within one round). Starvation is about the **policy's preferences**, not about
-preemption as such: non-preemptive SJF starves long jobs too, and preemptive round robin starves nobody.
+GATE likes lists of statements. Read "may" literally: one bad case is enough.
+
+- "SRTF may cause starvation": **true**, a long job behind a stream of short ones.
+- "Preemptive scheduling may cause starvation": **true**, preemptive SRTF and preemptive priority both can.
+- "Round robin is better than FCFS for response time": **true** in GATE's sense, every ready process gets the CPU within one round.
+
+Starvation comes from the policy's **preferences**, not from preemption. Non-preemptive SJF starves long jobs too, and preemptive round robin starves nobody.
 :::
 
 ## The opposite policies: LJF and LRTF
 
-Now imagine a till that always calls the biggest trolley first. GATE sometimes reverses the rule exactly
-like that, to test whether you apply rules mechanically and correctly. These policies are not used in
-practice: they maximise waiting rather than minimise it.
+Now turn the rule upside down: a till that always calls the *biggest* trolley. Nobody would run a shop like this, because it makes people wait more. GATE uses it as a test: do you follow the stated rule, or only your habit?
 
 :::definition{#ljf term="Longest job first (LJF)" depth="standard"}
 **Longest job first** gives the free CPU to the waiting process with the **longest** burst and lets it
@@ -845,11 +842,11 @@ orders (the swap argument in reverse).
 :::
 
 :::definition{#lrtf term="Longest remaining time first (LRTF)" depth="standard"}
-**Longest remaining time first** always runs the ready process with the **most** remaining time. It is
-preemptive, and unlike SRTF it must re-decide while a process runs, not only at arrivals: as the running
-process's remaining time falls, it soon equals or drops below another's, and the CPU moves. Questions
-state a **tie rule** (for example "ties go to the lowest process id"); with such a rule, a tie is decided
-by the rule even against the running process. In practice you re-decide after every unit of time.
+**Longest remaining time first** always runs the ready process with the **most** remaining time.
+
+- It is preemptive, and it must decide again **while a process runs**, not only at arrivals. The running one's remaining time falls, and soon somebody else has more.
+- Questions state a **tie rule**, for example "ties go to the lowest process id". That rule decides even against the running process.
+- In practice you decide again after every unit of time.
 :::
 
 :::viz{#lrtf-viz spec="os-lrtf-trace" mode="animate" depth="standard"}
@@ -898,17 +895,16 @@ waiting time.
 ::::
 
 :::trap{#trap-lrtf-ties title="LRTF needs per-unit decisions" depth="quick"}
-If you treat LRTF like SRTF and decide only at arrivals and completions, you run the longest job to the end
-and get the wrong answer. With everyone arriving at 0 there are no arrivals at all after the start, yet the
-CPU changes hands many times. Re-decide after every unit, apply the stated tie rule, and write the
-remaining times after each unit.
+If you decide only at arrivals and completions, as in SRTF, you run the longest job to its end and get a wrong answer. Even when everyone arrives at 0, the CPU changes hands many times. So, after each unit of time:
+
+1. write down the remaining times;
+2. apply the stated tie rule;
+3. choose again.
 :::
 
 ## Highest response ratio next (HRRN)
 
-How do we keep the good average of SJF without starving long jobs? Back at the professor's door: after
-enough time by the wall, even the long-thesis student gets called in. Make waiting count. A job that has
-waited a long time should rise in the order, however long it is.
+Can we keep the good average of SJF without starving long jobs? Go back to the professor's door. After enough time at the wall, even the student with the long question should be called in. So let **waiting itself count**: the longer you have waited, compared with what you need, the higher you rise.
 
 :::definition{#hrrn term="Highest response ratio next (HRRN)" depth="standard"}
 When the CPU becomes free, compute for every waiting process its **response ratio**
@@ -919,10 +915,11 @@ where $W$ is the time it has waited so far and $S$ its (predicted) burst. Run th
 **highest** ratio to the end of its burst. HRRN is **non-preemptive**; ties go to the earlier arrival.
 :::
 
-The ratio is the job's turnaround time divided by its service time, if it were started now: how many
-times its own length it will have spent in the system. A new job has $R = 1$. Short jobs gain ratio
-quickly (a job with $S = 1$ gains 1 per unit of waiting), so HRRN still favours short jobs, but every
-waiting job's ratio grows without limit.
+What does the ratio say? It is the job's turnaround time divided by its service time, if it started now: *how many times its own length* it will have spent here.
+
+- A new job has $R = 1$.
+- Short jobs climb quickly: with $S = 1$, one unit of waiting adds 1. So HRRN still favours them.
+- But every waiting job climbs without limit, so its turn comes.
 
 **Why it matters in GATE:** HRRN questions ask you to compute ratios at each completion and notice the
 moment a long job overtakes a shorter one (`ex-hrrn-run` and the animation below do exactly that). The
@@ -1006,17 +1003,17 @@ so nothing starves. It needs burst estimates, like SJF.
 
 ## Idle time and inserted idle time
 
-An empty till with no customers is pure waste. But imagine a shopkeeper who sees a one-minute customer
-walking in a second from now: leaving the till idle for that second, on purpose, gets everyone home
-earlier. Usually an idle CPU is pure waste, and every policy in this lesson idles only when nobody is
-ready. But when the goal is the best **non-preemptive** schedule for known future arrivals, a scheduler
-may do better by **waiting on purpose**.
+Here is a strange question: can it be right to let the CPU do nothing although somebody is ready? The till is free, and the trolley is ready. But you *see* a customer with one item walking in, ten seconds away. If you may not interrupt the trolley later, those ten seconds of doing nothing can be a good deal.
+
+This works only for a **non-preemptive** schedule with **known** arrivals.
 
 :::definition{#idle-time term="Idle time and inserted idle time" depth="standard"}
-The CPU is **idle** in any interval where it runs no process. **Natural** idle time happens when the ready
-queue is empty. **Inserted idle time** is idle time chosen deliberately while some process is ready,
-because starting that process now would block a shorter job that is about to arrive. A schedule with no
-inserted idle time is called **work-conserving**. SJF, SRTF, HRRN and FCFS are all work-conserving.
+The CPU is **idle** in any interval where it runs no process.
+
+- **Natural** idle time: the ready queue is empty.
+- **Inserted** idle time: some process *is* ready, but starting it now would block a shorter one that is about to arrive.
+
+A schedule with no inserted idle time is called **work-conserving**. SJF, SRTF, HRRN and FCFS are all work-conserving.
 :::
 
 :::theorem{#inserted-idle name="An optimal non-preemptive schedule may insert idle time" depth="standard"}
@@ -1067,20 +1064,19 @@ process arrives after an idle gap, its waiting time starts at its own arrival, n
 
 ## SRTF when processes do I/O
 
-A process doing I/O is like a customer who has left the till to fetch something from the car: the till
-is free for the next customer, and when the first one returns, they compete again. When processes
-alternate CPU and I/O bursts, SRTF treats **each CPU burst as a separate job**. A process
-returning from I/O is like a new arrival: its new burst is compared with the remaining time of the running
-process, and it preempts if it is strictly shorter. The CPU is idle only when every process is either doing
-I/O or finished.
+One last step to real programs. A process doing I/O is like a customer who runs back to the shelf for something. The till is free for the next one, and when the first returns, they compete again.
+
+- SRTF treats **each CPU burst as a separate job**.
+- A process that returns from I/O counts as a new arrival: it preempts if its new burst is strictly shorter.
+- The CPU is idle only when every process is doing I/O or has finished.
 
 :::definition{#srtf-io term="SRTF with I/O bursts" depth="standard"}
-Under SRTF (or SJF) with I/O, the "remaining time" of a ready process is the remaining part of its
-**current CPU burst**. When a process blocks for I/O, the scheduler runs the least remaining time among the
-others. When its I/O completes, it re-enters the ready queue with its next CPU burst, and that moment is a
-decision point exactly like an arrival. Unless stated otherwise, I/O of different processes proceeds in
-parallel. Idle percentage $= \text{idle time}/\text{total time}$, where the total time runs from the start
-to the moment the last process finishes, including a final I/O burst.
+Under SRTF (or SJF) with I/O, the "remaining time" of a ready process is what is left of its **current CPU burst**.
+
+- When a process blocks for I/O, the scheduler runs the least remaining time among the others.
+- When its I/O is done, it joins the ready queue with its next burst. That moment is a decision point, like an arrival.
+- Unless stated otherwise, different processes do I/O in parallel.
+- Idle percentage $= \text{idle time}/\text{total time}$. The total runs until the last process finishes, including a final I/O burst.
 :::
 
 :::viz{#srtf-io-viz spec="os-srtf-io" mode="animate" depth="standard"}
@@ -1113,10 +1109,12 @@ someone was in I/O, someone else was computing.
 ::::
 
 ::::example{#ex-srtf-io-idle level="gate" title="CPU idle percentage with I/O at both ends" depth="standard"}
-Two processes start at time 0. X does I/O for 2, computes for 4, then does I/O for 2. Y does I/O for 1,
-computes for 6, then does I/O for 1. The scheduler runs the process with the shortest remaining compute time,
-and switches only when the running process blocks or finishes its compute burst. I/O overlaps fully. For what
-percentage of the time is the CPU idle?
+Two processes start at time 0.
+
+- X does I/O for 2, computes for 4, then does I/O for 2.
+- Y does I/O for 1, computes for 6, then does I/O for 1.
+
+The scheduler runs the process with the shortest remaining compute time, and switches only when the running process blocks or finishes its compute burst. I/O overlaps fully. For what percentage of the time is the CPU idle?
 
 :::step{why="Nobody can compute before its first I/O ends: Y is ready at 1, X at 2."}
 CPU idle 0–1. Y starts at 1 (the only ready process).
@@ -1139,6 +1137,20 @@ the question carefully: it changes the answer.
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: SJF, SRTF and their relatives" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 22 (1995, 1998, 2001, 2002, 2004, 2006 ×3, 2007, 2010, 2011, 2014 ×2, 2015, 2016 ×2, 2017, 2019, 2021, 2024, 2025, 2026) |
+| Marks | 9 one-mark (MCQ and NAT), 12 two-mark (MCQ and NAT), 1 descriptive |
+| Pattern 1 | SRTF Gantt chart, then average waiting or turnaround time: 2004, 2011, 2014 ×2, 2016, 2017, 2024, 2025 |
+| Pattern 2 | Waiting time of one process, or an unknown burst from a given average: 2007, 2019 |
+| Pattern 3 | Optimality: which policy minimises average waiting or maximises throughput; order of jobs with an unknown length: 1998, 2001, 2015, 2016, 2021 |
+| Pattern 4 | Counting context switches; LRTF with a tie rule; SRTF with I/O and CPU idle time: 2006 ×3 |
+| Pattern 5 | Concepts: which policies are (non-)preemptive, which can starve: 2002, 2010, 2026 |
+| Pattern 6 | Optimal non-preemptive schedule that idles on purpose: 1995 |
+| What examiners test | Re-deciding at every arrival and completion; the strict "less than" for preemption; WT = CT − AT − BT (not start − arrival) under SRTF; that SJF is optimal only when all jobs are present; reading tie rules exactly |
+:::
 
 The questions are grouped by pattern. Solve each with the method from the block named in its tags before
 opening the solution.

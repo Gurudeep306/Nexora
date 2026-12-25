@@ -1,0 +1,393 @@
+{
+ "version": 1,
+ "title": "Four guards, one question",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A visitor with a red badge wants to leave through a side door. Four guards know the rules more or less exactly.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "v",
+   "icon": "user",
+   "label": "Red badge",
+   "cx": 320,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 48
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g0",
+   "icon": "shield",
+   "label": "LR(0)",
+   "cx": 95,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 48,
+    "cy": 145,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g1",
+   "icon": "shield",
+   "label": "SLR",
+   "cx": 245,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 130,
+    "cy": 145,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g2",
+   "icon": "shield",
+   "label": "LALR",
+   "cx": 395,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 210,
+    "cy": 145,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g3",
+   "icon": "shield",
+   "label": "CLR",
+   "cx": 545,
+   "cy": 150,
+   "r": 26,
+   "narrow": {
+    "cx": 292,
+    "cy": 145,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "k0",
+   "label": "knows nothing",
+   "size": 12,
+   "x": 27,
+   "y": 204,
+   "w": 136,
+   "h": 52,
+   "narrow": {
+    "x": 12,
+    "y": 209,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "k1",
+   "label": "whole house",
+   "size": 12,
+   "x": 177,
+   "y": 204,
+   "w": 136,
+   "h": 52,
+   "narrow": {
+    "x": 94,
+    "y": 209,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "k2",
+   "label": "door type",
+   "size": 12,
+   "x": 327,
+   "y": 204,
+   "w": 136,
+   "h": 52,
+   "narrow": {
+    "x": 174,
+    "y": 209,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "k3",
+   "label": "this door",
+   "size": 12,
+   "x": 477,
+   "y": 204,
+   "w": 136,
+   "h": 52,
+   "narrow": {
+    "x": 256,
+    "y": 209,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "a",
+   "label": "?",
+   "size": 14,
+   "x": 120,
+   "y": 270,
+   "w": 400,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 290,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 338,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The first guard knows no list. Everybody may leave, red badge or not. This guard is often wrong.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "LR(0): reduce on every token"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No information"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second has a list for the whole house: red badges leave somewhere in it. This guard lets them out here too, and that is wrong.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "SLR(1): reduce on FOLLOW"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A list, but for the whole house"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The third has a list for all doors that look like this one. No red badge on it. Right.",
+   "patches": [
+    {
+     "id": "g1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "LALR(1): united lookaheads"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A list for doors of this kind"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The fourth has a list for this one door. More exact is not possible, but it means a list for every door.",
+   "patches": [
+    {
+     "id": "g2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "CLR(1): the item's own lookahead"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A list for this door"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All four know the same doors and the same ways. They differ only in when they say “finished”. So only that has to be checked.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "g3",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "k3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "label": "same shifts, different reductions"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Better informed, not different"
+     }
+    }
+   ]
+  }
+ ]
+}

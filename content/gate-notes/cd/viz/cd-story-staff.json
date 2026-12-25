@@ -1,0 +1,371 @@
+{
+ "version": 1,
+ "title": "Nobody does the whole job",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "A manager must check an order form: a customer part, a list of articles, and a signature. Each part has an expert.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "m",
+   "icon": "user",
+   "label": "order()",
+   "cx": 320,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "user",
+   "label": "customer()",
+   "cx": 120,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "l",
+   "icon": "users",
+   "label": "list()",
+   "cx": 320,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "pen",
+   "label": "sign()",
+   "cx": 520,
+   "cy": 170,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "f1",
+   "label": "Asha, Agra",
+   "size": 14,
+   "x": 27,
+   "y": 237,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 252,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "f2",
+   "label": "tea, rice",
+   "size": 14,
+   "x": 227,
+   "y": 237,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "y": 252,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "f3",
+   "label": "signature",
+   "size": 14,
+   "x": 427,
+   "y": 237,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "y": 252,
+    "w": 100
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a-c",
+   "hidden": true,
+   "from": "m",
+   "to": "c"
+  },
+  {
+   "type": "arrow",
+   "id": "a-l",
+   "hidden": true,
+   "from": "m",
+   "to": "l"
+  },
+  {
+   "type": "arrow",
+   "id": "a-g",
+   "hidden": true,
+   "from": "m",
+   "to": "g"
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 350
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The manager reads nothing alone. The form starts with a customer, so customer() is called. The manager waits.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "a-c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Call the first expert, and wait"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "customer() reads its part and returns. The manager goes on exactly where the work stopped.",
+   "patches": [
+    {
+     "id": "a-c",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Finished, back to the manager"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Next comes the list. The expert list() may read as many articles as there are. The manager need not know how.",
+   "patches": [
+    {
+     "id": "a-l",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Each expert knows one part"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Last the signature. If it is missing, sign() can say exactly what was expected here.",
+   "patches": [
+    {
+     "id": "a-l",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a-g",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Errors are found at the right place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Look at the calls: one on top, three below. This is the tree of the form. In a parser each variable is such an expert, a function of its own.",
+   "patches": [
+    {
+     "id": "a-c",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "a-l",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "l",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The calls draw the tree"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -17,20 +17,68 @@ sources:
 updated: "2026-12-22"
 ---
 
-The set $\varnothing$ has no strings. How many strings does $\varnothing^*$ have? If you said zero, GATE
-has a mark waiting for you to lose. By the end of this lesson you can read any language written in set
-notation and compute with it.
+Open any sign-up page and type a mobile number with nine digits. The page says no at once. It has never
+seen you, it does not know your number, and it is still right. How can a program that knows nothing about
+you judge what you typed?
+
+:::why{#why-strings-languages}
+- **The problem:** computers judge text all day. Is this a mobile number? Is this a correct C program? Is this a safe web address? Each answer is a yes or a no.
+- **The obvious way:** keep a list of all good texts and look the new one up.
+- **Where it hurts:** there are 4,000,000,000 possible mobile numbers, and there is no end to the number of correct C programs. No list can hold them.
+- **The idea:** describe the good texts by a **rule**, and build a small machine that checks the rule. This whole subject asks which rules a machine can check, and how strong the machine must be.
+:::
+
+:::viz{#story-field-viz spec="toc-01-story-field" mode="animate"}
+:::
+
+:::terms{#terms-strings-languages}
+- **Symbol:** one sign that can be typed: a letter, a digit, a bracket.
+- **Alphabet:** the list of symbols you allow, written $\Sigma$. For a phone number it is the ten digits.
+- **String:** symbols written one after another, such as `98765`.
+- **Length:** how many symbols a string has. `98765` has length 5.
+- **Language:** any collection of strings you decide to call good. English is one, and so is “all ten-digit numbers”.
+- **Machine:** here always an idea on paper, a fixed set of simple steps that reads a string and answers yes or no.
+:::
+
+:::world{#world-strings-languages}
+- **Form fields:** the pattern behind a phone or e-mail field describes a language, and the page tests if your text is in it.
+- **Compilers:** the first thing a compiler decides is whether your file is in the language “correct programs”.
+- **Search in an editor:** a search pattern stands for a set of strings, and the editor marks every place where one of them appears.
+- **DNA:** a gene can be written as a string over the four letters A, C, G and T, and searched like text.
+:::
+
+**The road through this course.** Each step gives the machine a little more power, because the step before failed at something:
+
+1. **No memory but its state:** finite automata and regular expressions. Enough for a phone number.
+2. **A stack added:** grammars and pushdown automata. Needed as soon as brackets must match.
+3. **An endless tape added:** the Turing machine, which can do whatever any computer can do.
+4. **The wall:** questions that no program will ever answer, however fast computers become.
+
+All of it is written in the words of this chapter, so we start with them.
 
 ## A language is a set of strings
 
-Start with a few symbols, the **alphabet** $\Sigma$. Write them one after another and you get a
-**string**. A **language** is any set of strings you choose to keep.
+We build three things, one on top of the other. Take only two symbols, a and b, so that you can write everything down:
+
+- **Symbols:** the alphabet is $\Sigma = \{a, b\}$.
+- **Strings:** of length 1 there are `a` and `b`. Of length 2 there are `aa`, `ab`, `ba`, `bb`. Each new place doubles the number.
+- **A language:** now choose. “Strings that end with b” keeps `b`, `ab`, `bb` and throws away `a`, `aa`, `ba`.
+
+Nothing more is hidden in the word. A language needs no meaning and no grammar book, only a clear yes or no for every string.
+
+In short: from the **alphabet** you build **strings**, and a **language** is any set of strings you choose to keep. Try the ones GATE likes:
 
 :::strings{#fig-languages spec="toc-01-languages" depth="quick"}
 :::
 
 $\Sigma^k$ is all strings of length $k$, so it has $\lvert\Sigma\rvert^k$ strings. $\Sigma^*$ is all
 strings of every length. A language is a part of $\Sigma^*$.
+
+**Reading $\Sigma^k$:** the small number says how many places to fill. With two symbols and three places
+that is $2 \cdot 2 \cdot 2 = 8$ strings. The star in $\Sigma^*$ means “any number of places”.
+
+One string looks strange at first. If somebody presses *Send* and has typed nothing, the form still gets
+a string, and its length is 0. It needs a name, because every machine must also answer for it.
 
 :::definition{#string-def term="The empty string ε" depth="quick"}
 $\varepsilon$ is the string with no symbols: $\lvert\varepsilon\rvert = 0$.
@@ -48,12 +96,20 @@ Put 0, 1 and 2 for the count and write the strings. Three strings show the patte
 
 ## Three ways to combine languages
 
+Real rules are put together from small ones. An e-mail address is a name, then `@`, then a site. So we need a way to
+say “first something from here, then something from there”, and a way to say “again and again”.
+
+- Think of two boxes of word cards. **Joining** the boxes means: draw one card from the first, one from the second, and lay them side by side.
+- With $\{a, ab\}$ and $\{\varepsilon, b\}$ the cards give `a`, `ab`, `ab` and `abb`. Two draws gave the same string, and a set keeps it once.
+
 **Join:** $L_1L_2$ takes one string from $L_1$, then one from $L_2$.
 
 :::strings{#fig-join spec="toc-01-join" depth="quick"}
 :::
 
 So $\lvert L_1L_2\rvert \le \lvert L_1\rvert \cdot \lvert L_2\rvert$. Two pairs can give the same string.
+
+**Repeating** is joining a box with itself. How often? You decide, and each choice has a name:
 
 :::definition{#star-def term="Power and star" depth="quick"}
 **Power:** $L^k$ joins exactly $k$ strings of $L$, and $L^0 = \{\varepsilon\}$.
@@ -66,7 +122,13 @@ So $\lvert L_1L_2\rvert \le \lvert L_1\rvert \cdot \lvert L_2\rvert$. Two pairs 
 You may pick a different string of $L$ each time. $\{a, b\}^2$ is `aa`, `ab`, `ba`, `bb`, not only
 `aa` and `bb`.
 
+Why does $L^0$ hold $\varepsilon$ and not nothing? Drawing zero cards is allowed, and what lies on the table is then the empty
+string. It is also the only choice that keeps $L^0L = L$ true.
+
 ## Count substrings, prefixes and suffixes
+
+**Picture it:** you type `exa` in a search box and the word `exam` lights up. The box looked at every piece of the word that has
+no gaps. How many pieces are there to look at?
 
 **Spot it:** “how many substrings can be formed from a string of length $n$?”
 
@@ -76,7 +138,14 @@ start, a **suffix** one fixed at the end.
 :::strings{#fig-substrings spec="toc-01-substrings" depth="quick"}
 :::
 
-A window of length $k$ fits in $n - k + 1$ places. Add this for $k = 1$ to $n$.
+**Count them for `exam`,** with $n = 4$, one window size at a time:
+
+- Size 1: `e`, `x`, `a`, `m`. That is 4.
+- Size 2: `ex`, `xa`, `am`. The window starts one place less often: 3.
+- Size 3: `exa`, `xam`: 2. Size 4: `exam`: 1.
+- Together $4 + 3 + 2 + 1 = 10$.
+
+In general a window of length $k$ fits in $n - k + 1$ places. Adding this for $k = 1$ to $n$ is adding all numbers from 1 to $n$.
 
 **Rule:** $\frac{n(n+1)}{2}$ non-empty substrings when all symbols differ, and one more for
 $\varepsilon$. There are $n + 1$ prefixes and $n + 1$ suffixes.
@@ -195,16 +264,22 @@ $10 \cdot 11 = 110$.
 
 ## The empty set and the empty string
 
+**Picture it:** two boxes stand on a table. One has no card in it. The other has one card, and the card is blank. They look
+alike from far away, and they behave in opposite ways.
+
 **Spot it:** $\varnothing$ (GATE also prints $\Phi$) inside an expression with joins and stars.
 
-$\varnothing$ is an empty box. $\{\varepsilon\}$ is a box with one string in it, a string of length 0.
-Joining needs one string from **each** box.
+- $\varnothing$ is the box with **no card**. Joining needs one card from **each** box, so joining with it gives nothing at all.
+- $\{\varepsilon\}$ is the box with **one blank card**. You can draw it, and it adds no symbol, so joining with it changes nothing.
 
 :::strings{#fig-empty spec="toc-01-empty" depth="quick"}
 :::
 
 **Rule:** $L\varnothing = \varnothing L = \varnothing$, but $L\{\varepsilon\} = \{\varepsilon\}L = L$. They act
 like 0 and 1 in multiplication.
+
+And the star of the empty box? Star allows zero draws. You do not open the box at all, and the empty string lies on the table.
+So $\varnothing^* = \{\varepsilon\}$: one string, not none. It is the case that costs the most marks.
 
 ::::example{#ex-empty level="easy" title="Clear the brackets one at a time" depth="quick"}
 Simplify $(\{\varepsilon\} \cup \varnothing)\,\{a, b\}\,\varnothing^*$.
@@ -320,9 +395,18 @@ $\{\varepsilon\}$ and $\varnothing$.
 
 ## Joining does not match the counts
 
+**Picture it:** one friend buys $n$ samosas and $n$ teas. Another buys $n$ teas and $n$ biscuits. Nobody would think that the two bought equally
+much. On paper, the same letter $n$ makes us believe it.
+
 **Spot it:** two sets that both use the letter $n$, and a claim about their product.
 
 The $n$ in each set is chosen inside that set. Two sets, two free choices.
+
+**Try it on values.** Take $\{a^n \mid n \ge 0\}$ and $\{b^n \mid n \ge 0\}$:
+
+- From the first set draw `aa`. Here $n$ was 2.
+- From the second draw `bbb`. Here $n$ was 3, and that is allowed.
+- Joined: `aabbb`. So the product is “some a's, then some b's”, not “equally many”.
 
 :::strings{#fig-dials spec="toc-01-dials" depth="quick"}
 :::
@@ -435,13 +519,24 @@ $\{a^ib^jc^j \mid i, j \ge 0\}$, and the string `a`.
 
 ## Is this string in L*?
 
+**Picture it:** a floor of length 7 and tiles of a few fixed lengths. Can you cover it without cutting a tile? You lay the first, then the
+next, and if the end does not fit you take one up and try another.
+
 **Spot it:** a small set $L$ and “which of these strings are in $L^*$?”
 
 Cut the string into pieces from $L$, with nothing left over. If a cut gets stuck, back up and try
 another piece. **One good cut is enough; to say no, every cut must fail.**
 
+**One by hand:** the pieces are `a`, `ab`, `ba`, and the string is `aba`.
+
+- Start with `a`. Left over: `ba`, which is a piece. Done, the answer is yes.
+- Start with `ab` instead. Left over: `a`, also a piece. A second good cut, but the first was already enough.
+
 :::strings{#fig-cut spec="toc-01-cut" depth="quick"}
 :::
+
+Why must every cut fail before you say no? The string is in $L^*$ if **somebody** can cut it. Your first try going wrong shows only
+that your first try was wrong.
 
 :::trick{#forced-cut title="Is the cut forced?" depth="quick"}
 If no piece begins another, only one piece fits at each place. Cut once from the left. The first time you are stuck, the answer is no.
@@ -556,6 +651,8 @@ No piece crosses the middle, because `ba` is not in $L$. So $2 \cdot 2$.
 :::
 
 ## Now make one
+
+So far you were given the pieces and asked about the strings. Designing goes the other way, and it shows whether the idea is really yours.
 
 Work backwards: here is $L^*$, find $L$. If your set is wrong, you get the shortest string it gets
 wrong.

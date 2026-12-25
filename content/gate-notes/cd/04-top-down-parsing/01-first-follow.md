@@ -14,12 +14,49 @@ sources:
   - "Nexora's own text, examples and figures. Every set is worked out by _checks/cd/ch04_lessons.py, _examples04.py and ch04_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch04_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A top-down parser starts at the root of the tree and sees **one token** of the input. From that one
-token it must choose a rule, and it may not go back. Two small sets make the choice possible. By the
-end of this lesson you can write both for any grammar, even one full of ε.
+You hold a train ticket and stand in a hall with five doors. Above each door hangs a list: “trains whose number starts with 1, 12, 16…”. You look at your ticket once and walk through the right door. Without the lists you would try doors.
+
+A parser stands in this hall at every step. This chapter builds the tree **from the top down**, and this lesson makes the lists above the doors.
+
+:::why{#why-first-follow}
+- **The problem:** the parser must replace a variable, and the variable has several rules. It sees only the next token of the input.
+- **The obvious way:** follow each rule downwards in your head until a token appears, and compare. Do it again at every step.
+- **Where it hurts:** a rule starts with a variable, which starts with another variable. You do the same long search thousands of times, and a variable that can vanish has no first token at all.
+- **The idea:** search **once**, before any input arrives. For each variable write down which tokens it can start with, and which can come after it.
+:::
+
+:::viz{#story-doors-viz spec="cd-story-doors" mode="animate"}
+:::
+
+:::terms{#terms-first-follow}
+- **Top-down parsing:** begin with the start variable and replace variables until the input stands there.
+- **Next token:** the first token of the input that is not used yet.
+- **Vanish:** a variable vanishes when it is replaced by nothing, by a rule `A → ε`.
+- **Set:** a collection without order and without repeats, such as `{a, b}`.
+- **`$`:** a mark for the end of the input. It is not a token of the program.
+- **Form:** any row of tokens and variables on the way from the start variable to the input.
+:::
+
+## Find the lists by hand
+
+A small grammar for a polite order: `S → P d`, `P → p | ε`. Here `d` is “a drink” and `p` is “please”. So an order is `p d` or only `d`.
+
+You start with S, its only rule is `P d`. Now replace P. **When do you use `P → p`, and when `P → ε`?**
+
+- The next token is `p`: then `P → p`, because this rule starts with p.
+- The next token is `d`: no rule of P makes a d. But P can vanish, and behind P stands d. So `P → ε` is right.
+- The next token is anything else: neither fits. The input is wrong.
+
+Look at what you used. For the first case you asked what P can **start** with. For the second you asked what can come **after** P. No third question was needed. These two lists have names, `FIRST` and `FOLLOW`.
+
+:::world{#world-first-follow}
+- **Error messages:** “expected `;` or `)` before …” lists the tokens that could have come at this place. That is what these sets hold.
+- **ANTLR, Yacc and other generators:** compute such sets from your grammar before they write the parser.
+- **Your phone keyboard:** offers the words that may come next. It uses likelihood instead of a grammar, but the question is the same.
+:::
 
 ## Two questions about a variable
 
@@ -35,6 +72,8 @@ GATE writes *non-terminal* for a variable. A **token** is a terminal that the sc
 :::
 
 ## Compute FIRST
+
+**Picture it:** you open a box to see what is on top. In it lies another box, so you open that too. You stop when you see a real thing. Only if a box is empty do you look at the box beside it.
 
 **Spot it:** “compute FIRST of…”, or a table whose cells you must fill.
 
@@ -192,6 +231,10 @@ Then C gives `a` and `c`, and it can vanish too.
 :::
 
 ## Compute FOLLOW
+
+**Picture it:** who can stand behind you in a queue? You cannot learn it by looking at yourself.
+
+You must look at the places where you queue. And if you are the last of your group, then whoever stands behind the **group** stands behind you.
 
 **Spot it:** “what is FOLLOW(Q)?”, or an ε-rule that needs its cells.
 
@@ -362,6 +405,8 @@ Now find two sets yourself.
 
 ## Claims about FIRST and FOLLOW
 
+**Picture it:** “All my neighbours have a dog.” To break this, you need no study, only one neighbour without a dog. A claim about every grammar falls in the same way, by one tiny grammar.
+
 **Spot it:** “which of the following statements is true?” about the two sets.
 
 Do not argue with words. Build a grammar of two or three rules and look.
@@ -482,6 +527,8 @@ With `A → a | ε`: `FIRST(S) = {a, b}`. The union would add ε, wrong again.
 :::
 
 ## Find the missing rules from the sets
+
+**Picture it:** a crossword. The solution letters around a gap tell you what can stand in it. Here the finished sets are the letters, and a missing rule is the gap.
 
 **Spot it:** a grammar with holes, and FIRST and FOLLOW are given.
 

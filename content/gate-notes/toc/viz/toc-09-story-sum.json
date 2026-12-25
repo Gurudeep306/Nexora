@@ -1,0 +1,270 @@
+{
+ "version": 1,
+ "title": "What you really do when you add",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "47 + 85 on paper. The cells show the two digits of each column and, later, the answer. Watch how little you need at each moment.",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "user",
+   "label": "You: start",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "icon": "pen",
+   "label": "Look, write, move",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 252,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 102,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 300,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "4 8",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 346,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "7 5",
+   "size": 15,
+   "narrow": {
+    "x": 196,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Look at the column on the right: 7 and 5. You see nothing else at this moment.",
+   "patches": [
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Look at one place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "7 + 5 is 12. Write 2 there. In your head you keep one thing only: carry 1.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "You: carry 1"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write 2, keep “carry 1”"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move one place to the left. Look: 4 and 8.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Move left"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "4 + 8 and the carry is 13. Write 3, keep the 1.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "3"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write 3, keep “carry 1”"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Move left. The place is empty, but there is still a carry. Write 1 and stop: 132.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "label": "You: done"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write 1, stop"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Look at one place, write, move, remember a little. A machine that does just this is a Turing machine. What you keep in your head is its state.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Head, tape, state"
+     }
+    }
+   ]
+  }
+ ]
+}

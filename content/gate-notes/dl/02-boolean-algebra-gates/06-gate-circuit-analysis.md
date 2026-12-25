@@ -18,12 +18,33 @@ sources:
 updated: "2026-10-17"
 ---
 
-GATE draws a circuit and asks what it does. Sometimes the gates are ordinary, sometimes they are
-whole functions given as minterm lists, sometimes they are switches on a staircase, and sometimes the
-question is not *what* the output is but *when*: how long it takes to settle, or whether it flickers
-on the way. This lesson gives one method for every kind of circuit question, the set algebra for
-"function block" circuits, and the timing ideas (propagation delay, glitches, edge detectors) that
-the last few GATE papers have tested.
+A farm's water pump is run by a small board: three wires go in, a few gates sit in the middle, and one
+wire goes out. The manual is lost. Before anyone repairs it, you must answer two questions from the
+drawing alone. **When does this pump run?** And **how long after a change does it react?**
+
+:::why{#why-analysis title="Why circuits have to be read" depth="quick"}
+- **The problem:** You have a drawing with 3 inputs and 3 gates, and no words that say what it does.
+- **The obvious way:** Try all 8 input combinations and follow each one through every gate.
+- **Where it hurts:** With 6 inputs that is 64 trips through the circuit. At the end you have a table of 0s and 1s, but still no sentence such as "runs when the tank is low".
+- **The idea:** Walk through once, from left to right, and write a **name** on every gate's output. Each name uses only names you already have, so the last one is the answer.
+:::
+
+:::viz{#world-pump spec="world-pump-board-without-manual" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-analysis depth="quick"}
+- **Combinational circuit:** its output depends only on the inputs now. It has no loops and no memory.
+- **Function block:** a box whose insides are hidden. You know only the rows where it gives 1.
+- **Propagation delay:** the time a gate takes to pass on a change, a few nanoseconds or less.
+- **Critical path:** the slowest route from an input to the output. It decides how fast the circuit is.
+- **Glitch:** a short wrong pulse, seen while the new values are still on their way.
+:::
+
+By the end of this lesson you can:
+
+- read any gate circuit, whether it is built from gates, hidden blocks or switches;
+- find an unknown block from the output that it must produce;
+- draw how the output changes **in time**, and point to the moment it flickers.
 
 ## Where this fits
 
@@ -59,7 +80,17 @@ The tools for both are already in your hands: De Morgan cancels the negations, a
 handles the lists.
 :::
 
+:::world{#world-analysis depth="quick"}
+- **Clock speed:** a processor's clock cannot tick faster than its slowest path settles. Designers measure that path and shorten it to raise the speed.
+- **Finding a faulty board:** a technician puts a probe on one gate output after another, and compares it with the name on the drawing. The first wrong one marks the fault.
+- **Glitches cost power:** each needless flip charges and discharges a wire. So tools look for paths of very different lengths.
+- **When a glitch does no harm:** if the result is read only after everything has settled, a flicker is never seen. That is what a clock is for, in Chapter 6.
+:::
+
 ## Reading a gate circuit
+
+The pump board needed three names, and the third was the answer. That is the method for every circuit
+of gates. Only two things get harder in the exam: more bubbles, and more chances to simplify on the way.
 
 :::definition{#analysis-method term="Method: analysing a combinational circuit" depth="quick"}
 1. **Label** every gate output ($G_1, G_2, \dots$), from the inputs towards the output.
@@ -194,11 +225,14 @@ An input is redundant when both cofactors agree.
 ## Circuits of function blocks
 
 :::intuition{#blocks-intuition title="Black boxes with known lists" depth="standard"}
-Sometimes a circuit's inputs are not variables but whole sub-circuits whose insides you are not shown,
-only their truth tables as lists of rows. You do not need their insides. A gate combines them row by
-row: on each row it sees one output from each box and produces one output. So the gate acts on the lists
-directly: AND keeps the rows common to both lists, OR merges the lists, XOR keeps the rows in exactly
-one. Solving for an unknown box is then a puzzle about lists, and an OR gate can only ever add rows.
+Sometimes a circuit's inputs are not variables but whole sub-circuits whose insides you are not
+shown, only their truth tables as lists of rows. You do not need their insides.
+
+A gate combines them row by row: on each row it sees one output from each box and produces one
+output. So the gate acts on the lists directly: AND keeps the rows common to both lists, OR
+merges the lists, XOR keeps the rows in exactly one.
+
+Solving for an unknown box is then a puzzle about lists, and an OR gate can only ever add rows.
 :::
 
 Some GATE circuits are drawn with whole functions as inputs: "$f_1$, $f_2$ and $f_3$ feed an AND and an
@@ -332,10 +366,12 @@ AND ∩, OR ∪, XOR △ on Σ lists. For $f = g + h$: need $g \subseteq f$, the
 ## Wrong gates and switch networks
 
 :::intuition{#switch-intuition title="Mistakes and mechanical switches follow the same rules" depth="standard"}
-A factory that fits a NAND where an AND was planned has simply added a bubble at that gate's output:
-recompute that one term with the bubble and keep everything else. A network of mechanical switches is
-logic too: current flows along a path only if every switch on it is closed (AND), and the lamp lights if
-any path conducts (OR). Both kinds of question reduce to the algebra you already have.
+A factory that fits a NAND where an AND was planned has simply added a bubble at that gate's
+output: recompute that one term with the bubble and keep everything else.
+
+A network of mechanical switches is logic too: current flows along a path only if every switch on
+it is closed (AND), and the lamp lights if any path conducts (OR). Both kinds of question reduce
+to the algebra you already have.
 :::
 
 :::definition{#wrong-gate term="Wrong-gate puzzles" depth="quick"}
@@ -349,16 +385,20 @@ and a single faulty gate on a two-literal term gives $\text{NAND}(a, d) = a' + d
 
 :::definition{#switch-networks term="Switch (contact) networks" depth="quick"}
 A switch that is closed when its variable is 1 is a contact. **Series** contacts compute AND,
-**parallel** contacts compute OR. For a network with crossing paths (a bridge), the output is the OR,
-over every simple path from input to output, of the AND of the contacts on that path. A path that
-contains both $x$ and $x'$ can never conduct and is dropped.
+**parallel** contacts compute OR.
+
+For a network with crossing paths (a bridge), the output is the OR, over every simple path from
+input to output, of the AND of the contacts on that path. A path that contains both $x$ and $x'$
+can never conduct and is dropped.
 :::
 
 :::definition{#staircase term="The staircase (two-way switch) circuit" depth="quick"}
-A two-way switch connects its pivot $a$ to terminal $b$ (ON, 1) or to terminal $c$ (OFF, 0). Two such
-switches with $b$ wired to $b$ and $c$ to $c$ close the loop exactly when both are in the same position:
-$L = S_1 S_2 + S_1' S_2' = S_1 \odot S_2$. Crossing the wires ($b$ to $c$) gives $S_1 \oplus S_2$.
-Either way, flipping either switch toggles the lamp, which is the whole point of a staircase light.
+A two-way switch connects its pivot $a$ to terminal $b$ (ON, 1) or to terminal $c$ (OFF, 0). Two
+such switches with $b$ wired to $b$ and $c$ to $c$ close the loop exactly when both are in the
+same position: $L = S_1 S_2 + S_1' S_2' = S_1 \odot S_2$.
+
+Crossing the wires ($b$ to $c$) gives $S_1 \oplus S_2$. Either way, flipping either switch
+toggles the lamp, which is the whole point of a staircase light.
 :::
 
 :::viz{#stair-viz spec="staircase-switch" mode="animate" depth="standard"}
@@ -439,11 +479,14 @@ $f = xy$: the $x'$ contact is useless in this position.
 ## Propagation delay and timing
 
 :::intuition{#timing-intuition title="News travels at a finite speed" depth="standard"}
-When an input changes, the news does not reach the output at once: each gate passes it on after a short
-delay. If the news travels along two paths of different lengths and the paths meet again at a gate,
-that gate briefly sees the new value on one input and the old value on the other. For that moment it
-can compute something the truth table never allows: a short wrong pulse, a glitch. Timing questions are
-about exactly these moments.
+When an input changes, the news does not reach the output at once: each gate passes it on after a
+short delay.
+
+If the news travels along two paths of different lengths and the paths meet again at a gate, that
+gate briefly sees the new value on one input and the old value on the other.
+
+For that moment it can compute something the truth table never allows: a short wrong pulse, a
+glitch. Timing questions are about exactly these moments.
 :::
 
 So far gates were instantaneous. Real gates are not, and GATE asks about the consequences.
@@ -502,23 +545,26 @@ transient, not the Boolean function.
 :::
 
 :::definition{#xor-edge-detector term="Edge detectors and pulse generators" depth="quick"}
-$P = A \oplus A(t - \delta)$, an XOR of a signal with a copy delayed by $\delta$, is 1 exactly while the
-two differ: for a time $\delta$ after **every** edge of $A$. So it turns each edge into a pulse of width
-$\delta$ (provided successive edges of $A$ are more than $\delta$ apart). Feeding $P$ into a second stage
-$B = P \oplus P(t - \delta_2)$ turns each pulse into two pulses of width $\min(\delta, \delta_2)$, except
-when $\delta_2 = \delta$: the two pulses then touch and merge into a single pulse of width $2\delta$ (2
-transitions instead of 4), a variant an examiner can exploit. Counting the transitions of such circuits
-is a standard timing question.
+$P = A \oplus A(t - \delta)$, an XOR of a signal with a copy delayed by $\delta$, is 1 exactly
+while the two differ: for a time $\delta$ after **every** edge of $A$. So it turns each edge into
+a pulse of width $\delta$ (provided successive edges of $A$ are more than $\delta$ apart).
+
+Feeding $P$ into a second stage $B = P \oplus P(t - \delta_2)$ turns each pulse into two pulses
+of width $\min(\delta, \delta_2)$, except when $\delta_2 = \delta$: the two pulses then touch and
+merge into a single pulse of width $2\delta$ (2 transitions instead of 4), a variant an examiner
+can exploit. Counting the transitions of such circuits is a standard timing question.
 :::
 
 :::viz{#xordelay-viz spec="xor-delay-timing" mode="animate" depth="standard"}
 :::
 
 :::aside{#ring-oscillator title="Ring oscillators: delay with feedback" depth="deep"}
-Connect an odd number $N$ of inverters in a ring. No stable state exists, so the ring oscillates; each
-half-period takes the signal once around the ring, so the period is $2N t_{pd}$ and the frequency is
-$f = 1 / (2N t_{pd})$. With an even number of inverters the ring is stable instead: that is the seed of
-the latch in Chapter 6. (Feedback makes a circuit sequential; everything in this chapter assumed none.)
+Connect an odd number $N$ of inverters in a ring. No stable state exists, so the ring oscillates;
+each half-period takes the signal once around the ring, so the period is $2N t_{pd}$ and the
+frequency is $f = 1 / (2N t_{pd})$.
+
+With an even number of inverters the ring is stable instead: that is the seed of the latch in
+Chapter 6. (Feedback makes a circuit sequential; everything in this chapter assumed none.)
 :::
 
 ### Worked examples: timing
@@ -703,9 +749,11 @@ care.
 :::
 
 :::note{#further-depth title="Further depth: hazards and how to remove them" depth="deep"}
-The glitch of $X \cdot X'$ is the simplest **static hazard**: an output that should stay constant briefly
-changes because two paths from one input have different delays. In a two-level SOP circuit the same thing
-happens between two product terms that "hand over" a 1 when one variable changes (for $AB + A'C$, at
-$B = C = 1$ when $A$ changes). Adding the consensus term $BC$ keeps the output at 1 during the hand-over;
-Chapter 3's lesson on implementation makes this a design rule.
+The glitch of $X \cdot X'$ is the simplest **static hazard**: an output that should stay constant
+briefly changes because two paths from one input have different delays.
+
+In a two-level SOP circuit the same thing happens between two product terms that "hand over" a 1
+when one variable changes (for $AB + A'C$, at $B = C = 1$ when $A$ changes). Adding the consensus
+term $BC$ keeps the output at 1 during the hand-over; Chapter 3's lesson on implementation makes
+this a design rule.
 :::

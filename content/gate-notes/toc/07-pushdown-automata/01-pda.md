@@ -17,11 +17,45 @@ sources:
 updated: "2026-12-22"
 ---
 
-No finite automaton can check that a string has as many a's as b's, because it cannot count without
-limit. Give it one stack and it can. By the end of this lesson you can run any stack machine, say what
-it accepts, and count its strings.
+You type `( [ )` in an editor, and it marks the last bracket red. How did it know? It did not count. At the closing bracket it looked at the bracket that was opened **last**, and that was a square one.
+
+:::why{#why-pda}
+- **The problem:** many things must be closed in the opposite order in which they were opened: brackets, HTML tags, function calls.
+- **The obvious way:** a finite automaton with one state for each situation.
+- **Where it hurts:** there is no limit to how deep they go, so any fixed number of states runs out.
+- **The idea:** give the machine one simple kind of endless memory: a **pile**. You may put something on top and take something from the top, and nothing else. What was opened last lies on top, exactly where it is needed next.
+:::
+
+:::viz{#story-brackets-viz spec="toc-07-story-brackets" mode="animate"}
+:::
+
+:::terms{#terms-pda}
+- **Stack:** a pile. You see and take only the top one.
+- **Push, pop:** put a symbol on top, take the top one away.
+- **Z:** a mark at the bottom, so that the machine can see “nothing is left above it”.
+- **Label `a, X/YX`:** read a, with X on top. Put YX in its place, so Y now lies above X.
+- **Label `b, X/ε`:** read b, take X away.
+- **Branch:** one of several runs, each with its own stack.
+:::
+
+:::world{#world-pda}
+- **Function calls:** when a function calls another, the place to return to goes on a stack. The last call returns first.
+- **Undo:** the last change is taken back first.
+- **Parsers:** the part of a compiler that understands the structure of a program works with a stack.
+- **Not enough for everything:** if you need something from deep inside the pile, you would have to throw away all that lies above. Chapter 8 lives from that weakness.
+:::
+
+**Where we are:** a grammar makes nested strings. This chapter builds the machine that **checks** them.
 
 ## States, and a stack
+
+Take $a^nb^n$, some a's and then as many b's, and use a pile of plates:
+
+- For every a, put one plate on the pile.
+- For every b, take one away.
+- At the end the pile must be empty, and it must never be empty too early.
+
+The pile is the count. Three plates mean “three b's are still to come”.
 
 Store one X for each a. Take one X away for each b. If the stack is back to its bottom when the string
 ends, the two numbers were equal.
@@ -31,6 +65,8 @@ ends, the two numbers were equal.
 
 The states still remember only a fixed amount: are we storing or matching? The **stack does the
 counting**, and only its top can be seen.
+
+**Run `aabb`,** with the stack written top first: Z, then XZ, then XXZ, then XZ, then Z. The string is over and only Z is left: accepted. With `aab` one X is left: rejected.
 
 :::definition{#pda-def term="PDA (pushdown automaton)" depth="quick"}
 A finite automaton with a stack. One move looks at the state, the next letter (or no letter, written
@@ -46,6 +82,8 @@ Unless a question says *deterministic*, a PDA may **guess**: several moves can b
 :::
 
 ## Run a string, or complete it
+
+**Picture it:** you play a card game with an open question, “was that the middle?”, and you may play all answers at the same table, each with its own pile. One pile that comes out right wins.
 
 **Spot it:** a list of moves, and “which string is accepted?” or “what must follow 101100?”
 
@@ -173,6 +211,8 @@ All of $a^*$. The machine can run forever without reading, and still accepts, be
 :::
 
 ## Which language does it accept?
+
+**Picture it:** a lift in a tower. You note only its height over time: up, up, level, down, down. From this line you can tell what kind of ride it was.
 
 **Spot it:** a figure or a list of moves, and four languages to choose from.
 
@@ -312,6 +352,8 @@ fifth move was surely meant to have X on top.
 
 ## Final state against empty stack
 
+**Picture it:** two ways to say that a job is finished: “the light is green”, or “the table is empty”. You can arrange any workshop so that both happen together. In a given workshop they may differ.
+
 **Spot it:** $L(P)$ and $N(P)$ in one question, or “accepted by empty stack”.
 
 There are two ways to accept, both only after the whole string is read. $L(P)$: stop in an accepting
@@ -404,6 +446,8 @@ A wrong string gets in. With `$` under Z the stack still holds `$`, so nothing i
 :::
 
 ## Count the accepted strings of one length
+
+**Picture it:** a train has 100 coaches, first the red ones, then the blue ones. How many different trains are there? You only choose where the colour changes.
 
 **Spot it:** “the number of strings of length 100 accepted by the PDA is…”
 
@@ -520,6 +564,8 @@ $n = 0, 1, 2, 3, 4, 5$
 
 ## A stack with a limit
 
+**Picture it:** a shelf with ten places for plates. You could give a name to every possible state of the shelf. There are many names, but the list ends.
+
 **Spot it:** “the stack can hold at most 10 items”.
 
 A limited stack has only finitely many contents. So put **the whole stack into the state**, and no stack
@@ -632,6 +678,8 @@ Yes. Balanced brackets of **any** depth are not regular. A fixed depth makes the
 :::
 
 ## Now build one
+
+Before you choose the first move, say what one plate on your pile means.
 
 Press a cell to choose what the machine does. Check tries every string up to length 10. If one is
 wrong, you get the shortest and can watch it.

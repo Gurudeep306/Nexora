@@ -1,0 +1,703 @@
+{
+ "version": 1,
+ "title": "Too many people at one table",
+ "width": 640,
+ "height": 360,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A table with room for six books. Each student needs three books for the exercise: text, notes and formulas.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "b0",
+   "label": "",
+   "size": 14,
+   "x": 68,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 29,
+    "y": 105,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "",
+   "size": 14,
+   "x": 154,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 125,
+    "y": 105,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "",
+   "size": 14,
+   "x": 240,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 221,
+    "y": 105,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "b3",
+   "label": "",
+   "size": 14,
+   "x": 326,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 29,
+    "y": 163,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "b4",
+   "label": "",
+   "size": 14,
+   "x": 412,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 125,
+    "y": 163,
+    "w": 90
+   }
+  },
+  {
+   "type": "box",
+   "id": "b5",
+   "label": "",
+   "size": 14,
+   "x": 498,
+   "y": 110,
+   "w": 78,
+   "h": 50,
+   "narrow": {
+    "x": 221,
+    "y": 163,
+    "w": 90
+   }
+  },
+  {
+   "type": "icon",
+   "id": "u0",
+   "icon": "user",
+   "label": "Asha",
+   "hidden": true,
+   "cx": 150,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 60,
+    "cy": 40
+   }
+  },
+  {
+   "type": "icon",
+   "id": "u1",
+   "icon": "user",
+   "label": "Ravi",
+   "hidden": true,
+   "cx": 320,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 170,
+    "cy": 40
+   }
+  },
+  {
+   "type": "icon",
+   "id": "u2",
+   "icon": "user",
+   "label": "Meera",
+   "hidden": true,
+   "cx": 490,
+   "cy": 45,
+   "r": 22,
+   "narrow": {
+    "cx": 280,
+    "cy": 40
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 215,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 255
+   }
+  },
+  {
+   "type": "box",
+   "id": "w0",
+   "label": "",
+   "size": 13,
+   "x": 190,
+   "y": 240,
+   "w": 260,
+   "h": 26,
+   "narrow": {
+    "x": 40,
+    "y": 280
+   }
+  },
+  {
+   "type": "box",
+   "id": "w",
+   "label": "",
+   "size": 13,
+   "hidden": true,
+   "tone": "accent",
+   "fill": "accent",
+   "x": 190,
+   "y": 240,
+   "w": 130,
+   "h": 26,
+   "narrow": {
+    "x": 40,
+    "y": 280
+   }
+  },
+  {
+   "type": "text",
+   "id": "wl",
+   "text": "Work done",
+   "size": 12,
+   "tone": "muted",
+   "x": 320,
+   "y": 288,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 328
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha is alone. All three books are on the table, and the work goes well. Half of the table is empty.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1 student, 3 places used"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Good, but there is still room"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi comes too. Six books, six places. Both can work without getting up. Together they do twice as much.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "w": 260,
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "2 students, 3 places each"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The table is just full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Meera wants to work as well. Now everybody has only two places, but still needs three books.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Meera"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Meera"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "w": 156.0,
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "3 students, 2 places each"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One place too few for each"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Whichever book is taken away, it is needed again a minute later. All three spend the day walking to the shelf.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "w": 20.8,
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Always walking, hardly working"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Thrashing"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Would a fourth student help, because so little is being done? No, that would make it worse. One has to wait outside instead.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u1",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Asha"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "label": "Ravi"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "w": 260,
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "2 work, 1 waits"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Less at once, more done"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When Asha is finished, Meera gets all three places. In the end she is ready earlier than she would have been in the crowd.",
+   "patches": [
+    {
+     "id": "u0",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "u2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Meera"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Meera"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Meera"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Everyone gets a full set"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The working-set strategy"
+     }
+    }
+   ]
+  }
+ ]
+}

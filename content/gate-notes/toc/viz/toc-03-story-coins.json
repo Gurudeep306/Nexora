@@ -1,0 +1,226 @@
+{
+ "version": 1,
+ "title": "Two states, one future",
+ "width": 640,
+ "height": 212,
+ "narrow": {
+  "width": 340,
+  "height": 192,
+  "below": 560
+ },
+ "intro": "A drink costs 15 rupees. The machine takes coins of 5 and 10. Its designer drew one state for “5 and 5” and another one for “one 10”.",
+ "elements": [
+  {
+   "id": "x",
+   "type": "icon",
+   "icon": "card",
+   "label": "Paid 5 + 5",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "Drink: 15",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "y",
+   "type": "icon",
+   "icon": "card",
+   "label": "Paid 10",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 158,
+   "narrow": {
+    "x": 170,
+    "y": 140
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 194,
+   "narrow": {
+    "x": 170,
+    "y": 174
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One customer has put in two coins of 5, the other one coin of 10. Two different stories, and the drawing has two states for them.",
+   "patches": [
+    {
+     "id": "x",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "10 rupees here, 10 rupees there"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two different pasts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Neither gets a drink yet. For now both states give the same answer.",
+   "patches": [
+    {
+     "id": "x",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Right now: both no"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both put in a 5. Both get a drink.",
+   "patches": [
+    {
+     "id": "x",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "y",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "10 + 5 = 15"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "After 5: both yes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Or both put in a 10. Both get a drink and 5 back. Try any row of coins you like, the machine always does the same for both.",
+   "patches": [
+    {
+     "id": "line",
+     "set": {
+      "text": "10 + 10 = 20"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Never a difference"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the two states are one. What it must remember is only “10 rupees are paid”, and not how they came. The past is over, the future decides.",
+   "patches": [
+    {
+     "id": "x",
+     "set": {
+      "label": "Paid 10"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "Remember 10, nothing else"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same future: one state"
+     }
+    }
+   ]
+  }
+ ]
+}

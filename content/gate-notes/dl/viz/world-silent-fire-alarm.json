@@ -1,0 +1,543 @@
+{
+ "version": 1,
+ "title": "The test that finds the broken wire",
+ "width": 640,
+ "height": 282,
+ "narrow": {
+  "width": 360,
+  "height": 282
+ },
+ "intro": "The alarm must ring for smoke or for the button. It has been quiet for a year. Is that good news?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Is this fire alarm working?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Is this alarm working?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sm",
+   "type": "icon",
+   "cx": 70,
+   "cy": 92,
+   "r": 22,
+   "icon": "cloud",
+   "tone": "muted",
+   "label": "smoke",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "bt",
+   "type": "icon",
+   "cx": 70,
+   "cy": 192,
+   "r": 22,
+   "icon": "hand",
+   "tone": "muted",
+   "label": "button",
+   "size": 14,
+   "narrow": {
+    "cx": 40,
+    "size": 13
+   }
+  },
+  {
+   "id": "or",
+   "type": "gate",
+   "x": 300,
+   "y": 110,
+   "w": 78,
+   "h": 64,
+   "kind": "or",
+   "narrow": {
+    "x": 170,
+    "w": 60
+   }
+  },
+  {
+   "id": "wa",
+   "type": "line",
+   "points": [
+    [
+     98,
+     92
+    ],
+    [
+     180,
+     92
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      68,
+      92
+     ],
+     [
+      100,
+      92
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wa2",
+   "type": "line",
+   "points": [
+    [
+     206,
+     92
+    ],
+    [
+     260,
+     92
+    ],
+    [
+     260,
+     131.33
+    ],
+    [
+     308.67,
+     131.33
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      120,
+      92
+     ],
+     [
+      146,
+      92
+     ],
+     [
+      146,
+      131.33
+     ],
+     [
+      176.67,
+      131.33
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wa1",
+   "type": "line",
+   "points": [
+    [
+     180,
+     92
+    ],
+    [
+     206,
+     92
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      100,
+      92
+     ],
+     [
+      120,
+      92
+     ]
+    ]
+   }
+  },
+  {
+   "id": "wb",
+   "type": "line",
+   "points": [
+    [
+     98,
+     192
+    ],
+    [
+     260,
+     192
+    ],
+    [
+     260,
+     152.67
+    ],
+    [
+     308.67,
+     152.67
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      68,
+      192
+     ],
+     [
+      146,
+      192
+     ],
+     [
+      146,
+      152.67
+     ],
+     [
+      176.67,
+      152.67
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bell",
+   "type": "icon",
+   "cx": 530,
+   "cy": 142,
+   "r": 30,
+   "icon": "bell",
+   "tone": "muted",
+   "label": "quiet",
+   "size": 14,
+   "narrow": {
+    "cx": 320,
+    "r": 22,
+    "size": 13
+   }
+  },
+  {
+   "id": "wo",
+   "type": "line",
+   "points": [
+    [
+     378.0,
+     142.0
+    ],
+    [
+     494,
+     142.0
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      230.0,
+      142.0
+     ],
+     [
+      294,
+      142.0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cut",
+   "type": "text",
+   "x": 193,
+   "y": 74,
+   "text": "",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "danger",
+   "weight": "bold",
+   "narrow": {
+    "x": 110
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 262,
+   "text": "Quiet for a whole year",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Nobody knows it, but the wire from the smoke sensor is broken. The gate always sees 0 there.",
+   "patches": [
+    {
+     "id": "wa1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cut",
+     "set": {
+      "text": "cut",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Stuck at 0",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "No smoke, no button: the alarm is quiet, exactly like a good one. A quiet year proves nothing.",
+   "patches": [
+    {
+     "id": "sm",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bt",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wa2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "muted",
+      "label": "quiet"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Should be quiet, is quiet: no information",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The inspector presses the button, and it rings. The inspector is happy, but the broken wire was not tested at all.",
+   "patches": [
+    {
+     "id": "sm",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bt",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wa2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "success",
+      "label": "ringing"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Should ring, rings: the button works",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Smoke and button together: it rings again. The button hides the fault, because one 1 is enough for this gate.",
+   "patches": [
+    {
+     "id": "sm",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "bt",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wa2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "success",
+      "label": "ringing"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Should ring, rings: the fault is hidden",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Smoke alone, with the button off: it should ring, and it stays quiet. Only this test finds the broken wire.",
+   "patches": [
+    {
+     "id": "sm",
+     "set": {
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "bt",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "wa2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "bell",
+     "set": {
+      "tone": "danger",
+      "label": "still quiet"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Should ring, is quiet: fault found",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A good test does two things: it tries to put a 1 on the broken wire, and it keeps the other input out of the way.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "Try the wire, and let its value be seen",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

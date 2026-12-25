@@ -37,8 +37,10 @@ def fences(text):
 
 
 part = lambda file, block: re.search(r"^(:{3,})\w+\{#" + block + r"[ }].*?\n\1$", TEXT[file], re.S | re.M)[0]
-SUM9, COUNT = fences(TEXT["01-basic-blocks.md"])[:2]
-SIX, FIVE, BACK = fences(TEXT["02-block-dag.md"])[:3]
+# The first code of each lesson is the small one worked by hand in its opening.
+HAND1, SUM9, COUNT = fences(TEXT["01-basic-blocks.md"])[:3]
+HAND2, SIX, FIVE, BACK = fences(TEXT["02-block-dag.md"])[:4]
+assert heads(HAND1) == [1, 3, 6] and flow(HAND1)[1] == [(1, 2), (2, 2), (2, 3)], "the hand-made cut in lesson 1 is wrong"
 assert COUNT == F.COUNTDOWN and FIVE == F.files()["cd-11-count"]["data"]["lines"], "a task's code is not the code printed above it"
 
 # ── Lesson 1 ────────────────────────────────────────────────────────────────

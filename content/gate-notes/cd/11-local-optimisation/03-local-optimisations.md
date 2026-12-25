@@ -14,13 +14,64 @@ sources:
   - "Nexora's own text, examples and figures. Every rewritten block, count and counterexample is worked out by _checks/cd/ch11_lessons.py and ch11_practice.py."
   - "PYQs: src/gate/questions.json (cd/optimization); every key derived again in _checks/cd/ch11_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 8.5, 8.7 and 9.1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-GATE asks four things about optimisation: what is this change called, is it allowed, how much does it
-save, and what happens in a loop. Each has a test that takes seconds. The names come first.
+You leave home, walk ten steps, and come back for the keys. Then for the phone. Then for the umbrella. Anyone who watches would say: take all three at once. You reach the same place with less walking.
+
+A compiler watches your code like this. It has about half a dozen fixed tricks. In this lesson you learn to know each by sight, and to ask the two questions that matter: is it **safe**, and what does it **save**?
+
+:::why{#why-local-opt}
+- **The problem:** the translated code does work that nobody needs, and a line inside a loop does it thousands of times.
+- **The obvious way:** ask programmers to write perfect code.
+- **Where it hurts:** they want to write `60 * 60 * 24`, because everybody can read it. Many repeats are not even in the source, but arise in the translation, as in array addresses.
+- **The idea:** small, safe rewrites, each easy to prove. Each one often makes the next possible, so they are repeated until nothing changes.
+:::
+
+:::viz{#story-errands-viz spec="cd-story-errands" mode="animate"}
+:::
+
+:::terms{#terms-local-opt}
+- **Constant:** a value known before the program runs.
+- **Dead code:** a line whose result nobody ever uses.
+- **Loop-invariant:** has the same value in every turn of the loop.
+- **Induction variable:** changes by the same amount in every turn, such as a counter.
+- **Aliasing:** two names for one place in memory.
+- **Load and store:** reading a value from memory, writing one to it.
+:::
+
+## Clean up four lines
+
+```
+n = 4
+t = n * 2
+y = x + t
+z = x + t
+```
+
+Suppose only y and z are needed afterwards.
+
+1. **Put known numbers in.** n is always 4 here. So write `t = 4 * 2`. (constant propagation)
+2. **Calculate now what is known.** `t = 8`. The program need not do it any more. (constant folding)
+3. **Do the same for t:** `y = x + 8` and `z = x + 8`.
+4. **See the repeat.** z is the same as y: `z = y`. (common subexpression elimination)
+5. **Throw away what nobody reads.** n and t are used nowhere now. Both lines go. (dead code elimination)
+
+Left are `y = x + 8` and `z = y`. Of a multiplication and two additions, one addition remains.
+
+Look how the steps lean on each other. Without step 1 there was no step 2. Without step 3 nobody could drop t. And at every step we could say why the result stays the same. **An optimisation without such a reason is a bug.**
+
+:::world{#world-local-opt}
+- **`gcc -O2`:** switches on dozens of such rewrites. Without an -O option GCC does very few, so that a debugger can follow your lines.
+- **Doubling:** compilers often write `x * 2` as an addition or a shift, and `x * 8` as a shift by three places.
+- **Clearing a register on Intel and AMD processors:** is usually written as `xor eax, eax`, a shorter instruction than “load 0”. This is a peephole trick.
+:::
 
 ## Name the optimisation
+
+**Picture it:** a “before” and an “after” photo of a room. What has changed? A chair is gone, a lamp was moved.
+
+You name the change by what you see, not by why it was done. Do the same with the two versions of a line.
 
 **Spot it:** a line before and after, or “which one is false?”
 
@@ -168,6 +219,10 @@ b is 6, so c is 6 − 6 = 0.
 
 ## Is the change safe?
 
+**Picture it:** you noted this morning that the milk is in the fridge. Can you still trust the note in the evening?
+
+Only if nobody was at the fridge in between. With values in memory it is the same: ask who could have been there.
+
 **Spot it:** two versions of a function, and “is the change valid for all inputs?”
 
 A value may be reused only if nothing in between could have changed it. Names are easy to check. **Stores** are the danger:
@@ -302,6 +357,8 @@ In **3** of 9. One is enough to make the change invalid.
 
 ## Count what is saved
 
+**Picture it:** saving one rupee once is nothing. Saving one rupee on each of 10,000 calls is real money. What stands inside a loop is multiplied by its turns, so look there first.
+
 **Spot it:** a loop, an optimisation by name, and “how many additions are executed?”
 
 :::machine{#fig-saved spec="cd-11-saved" depth="quick"}
@@ -417,6 +474,10 @@ From 400 to **11**.
 :::
 
 ## Loops and the peephole
+
+**Picture it:** you paint 20 chairs. Opening the tin for each chair is silly, so you open it once before you start.
+
+That is code motion. And you need not calculate the number of the next chair from scratch, you just add one. That is strength reduction.
 
 **Spot it:** “loop-invariant”, “induction variable”, “code motion” or “peephole”.
 

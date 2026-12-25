@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "title": "The result looks simple. Were the parts?",
+ "width": 640,
+ "height": 212,
+ "narrow": {
+  "width": 340,
+  "height": 192,
+  "below": 560
+ },
+ "intro": "Two people write guest lists for one party. Everybody on at least one list may come in. You see only the result.",
+ "elements": [
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "list",
+   "label": "List A",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "icon": "door",
+   "label": "Door",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "list",
+   "label": "List B",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 158,
+   "narrow": {
+    "x": 170,
+    "y": 140
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 194,
+   "narrow": {
+    "x": 170,
+    "y": 174
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "First party. List A: all students. List B: all teachers. Both rules are simple, so the rule at the door is simple too: students or teachers.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "A or B"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Simple + simple = simple"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second party. At the door the rule is as simple as can be: everybody may enter. So were both lists simple as well?",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "List A: ?"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "List B: ?"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "The result is simple"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everybody may enter"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "List A says “everybody”. That alone explains the result.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "A: all"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A alone gives everything"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "List B may now be anything at all, for example a rule that no small machine can check. Nobody at the door notices it.",
+   "patches": [
+    {
+     "id": "b",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "B: a wild rule"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "B can be as wild as it likes"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "From the parts to the result you may conclude. From the result back to the parts you may not. Keep “everybody” ready as the first example.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Forwards yes, backwards no"
+     }
+    }
+   ]
+  }
+ ]
+}

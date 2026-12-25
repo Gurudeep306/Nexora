@@ -1,4 +1,5 @@
 {
   "title": "Context-free or not?",
-  "summary": "Decide in seconds whether one stack is enough: the patterns, the pumping lemma, and which operations keep a language context-free."
+  "summary": "Decide in seconds whether one stack is enough: the patterns, the pumping lemma, and which operations keep a language context-free.",
+  "flow": true
 }

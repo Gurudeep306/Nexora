@@ -1,0 +1,769 @@
+{
+ "version": 1,
+ "title": "One number, two jobs",
+ "width": 640,
+ "height": 278,
+ "narrow": {
+  "width": 360,
+  "height": 324
+ },
+ "intro": "Each block has four rooms. The porter has only the room number. Which way should he walk?",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "A parcel for room 9, in a hostel of four blocks",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "A parcel for room 9",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "cx": 190,
+   "cy": 70,
+   "r": 20,
+   "icon": "box",
+   "tone": "muted",
+   "narrow": {
+    "cx": 60
+   }
+  },
+  {
+   "id": "num",
+   "type": "text",
+   "x": 230,
+   "y": 70,
+   "text": "room 9",
+   "size": 17,
+   "weight": "bold",
+   "narrow": {
+    "x": 96,
+    "size": 16
+   }
+  },
+  {
+   "id": "b0",
+   "type": "text",
+   "x": 28,
+   "y": 122,
+   "text": "block 00",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 16,
+    "size": 14
+   }
+  },
+  {
+   "id": "r00",
+   "type": "box",
+   "x": 28,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "0",
+   "size": 16,
+   "narrow": {
+    "x": 100,
+    "y": 104,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r01",
+   "type": "box",
+   "x": 94,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "1",
+   "size": 16,
+   "narrow": {
+    "x": 162,
+    "y": 104,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r02",
+   "type": "box",
+   "x": 28,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "2",
+   "size": 16,
+   "narrow": {
+    "x": 224,
+    "y": 104,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r03",
+   "type": "box",
+   "x": 94,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "3",
+   "size": 16,
+   "narrow": {
+    "x": 286,
+    "y": 104,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "b1",
+   "type": "text",
+   "x": 178,
+   "y": 122,
+   "text": "block 01",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 16,
+    "y": 166,
+    "size": 14
+   }
+  },
+  {
+   "id": "r10",
+   "type": "box",
+   "x": 178,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "4",
+   "size": 16,
+   "narrow": {
+    "x": 100,
+    "y": 148,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r11",
+   "type": "box",
+   "x": 244,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "5",
+   "size": 16,
+   "narrow": {
+    "x": 162,
+    "y": 148,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r12",
+   "type": "box",
+   "x": 178,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "6",
+   "size": 16,
+   "narrow": {
+    "x": 224,
+    "y": 148,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r13",
+   "type": "box",
+   "x": 244,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "7",
+   "size": 16,
+   "narrow": {
+    "x": 286,
+    "y": 148,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "b2",
+   "type": "text",
+   "x": 328,
+   "y": 122,
+   "text": "block 10",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 16,
+    "y": 210,
+    "size": 14
+   }
+  },
+  {
+   "id": "r20",
+   "type": "box",
+   "x": 328,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "8",
+   "size": 16,
+   "narrow": {
+    "x": 100,
+    "y": 192,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r21",
+   "type": "box",
+   "x": 394,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "9",
+   "size": 16,
+   "narrow": {
+    "x": 162,
+    "y": 192,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r22",
+   "type": "box",
+   "x": 328,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "10",
+   "size": 16,
+   "narrow": {
+    "x": 224,
+    "y": 192,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r23",
+   "type": "box",
+   "x": 394,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "11",
+   "size": 16,
+   "narrow": {
+    "x": 286,
+    "y": 192,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "b3",
+   "type": "text",
+   "x": 478,
+   "y": 122,
+   "text": "block 11",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 16,
+    "y": 254,
+    "size": 14
+   }
+  },
+  {
+   "id": "r30",
+   "type": "box",
+   "x": 478,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "12",
+   "size": 16,
+   "narrow": {
+    "x": 100,
+    "y": 236,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r31",
+   "type": "box",
+   "x": 544,
+   "y": 146,
+   "w": 60,
+   "h": 36,
+   "label": "13",
+   "size": 16,
+   "narrow": {
+    "x": 162,
+    "y": 236,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r32",
+   "type": "box",
+   "x": 478,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "14",
+   "size": 16,
+   "narrow": {
+    "x": 224,
+    "y": 236,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "r33",
+   "type": "box",
+   "x": 544,
+   "y": 188,
+   "w": 60,
+   "h": 36,
+   "label": "15",
+   "size": 16,
+   "narrow": {
+    "x": 286,
+    "y": 236,
+    "w": 56,
+    "size": 15
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 258,
+   "text": "Sixteen rooms, numbered 0 to 15",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 304,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Write the room number in bits: 9 is 1001. Now cut it in the middle: 10 and 01.",
+   "patches": [
+    {
+     "id": "num",
+     "set": {
+      "text": "9 = 10 01"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two halves with two different jobs",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The first half names the block. Only block 10 opens its door; the other three stay closed.",
+   "patches": [
+    {
+     "id": "r20",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r22",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r23",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r00",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r30",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r32",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r33",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "text": "block 10",
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 picks the block",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second half names the door inside a block. Every block has a door 01.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r20",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "r22",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r23",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r30",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "r32",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r33",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "text": "block 10",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "01 fits one door in every block",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both together leave exactly one door: room 9. Nobody searched through sixteen rooms.",
+   "patches": [
+    {
+     "id": "r01",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "10 and 01: room 9",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Memory chips work the same way. A block is a chip: some address bits pick the chip, the others the place inside.",
+   "patches": [
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "text": "chip 00",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "text": "chip 01",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "text": "chip 10",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "text": "chip 11",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Four small chips make one bigger memory",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

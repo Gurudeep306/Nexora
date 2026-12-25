@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "title": "One map instead of three friends",
+ "width": 640,
+ "height": 256,
+ "narrow": {
+  "width": 340,
+  "height": 236,
+  "below": 560
+ },
+ "intro": "Friends search a town with three places, and one person at home keeps a map. A pin stands wherever somebody is. Two friends in one place need one pin.",
+ "elements": [
+  {
+   "id": "home",
+   "type": "icon",
+   "icon": "map",
+   "label": "Map at home",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 260,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "p",
+   "size": 15,
+   "narrow": {
+    "x": 110,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 302,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "q",
+   "size": 15,
+   "narrow": {
+    "x": 152,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 344,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "r",
+   "size": 15,
+   "narrow": {
+    "x": 194,
+    "y": 116
+   }
+  },
+  {
+   "id": "line",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "anchor": "middle",
+   "x": 320,
+   "y": 202,
+   "narrow": {
+    "x": 170,
+    "y": 184
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 238,
+   "narrow": {
+    "x": 170,
+    "y": 218
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At the start all of them are at p. One pin.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Map 1: only p"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Signal 0 comes. Someone stays at p, someone steps to q. Now two pins stand on the map.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Map 2: p and q"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Signal 1. The one at p stays, the one at q goes on to r.",
+   "patches": [
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "0 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Map 3: p and r"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Signal 1 again. From r no road leads on, so this friend is out. The map looks as it did at the start.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "0 1 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Map 1 again"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With three places there are only 8 different maps, the empty one included. So the maps must repeat. Give each map a number, and one person can run everything.",
+   "patches": [
+    {
+     "id": "home",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "line",
+     "set": {
+      "text": "2 · 2 · 2 = 8 possible maps"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Each map is one state"
+     }
+    }
+   ]
+  }
+ ]
+}

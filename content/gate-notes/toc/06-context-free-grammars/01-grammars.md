@@ -17,11 +17,44 @@ sources:
 updated: "2026-12-22"
 ---
 
-No DFA can check that a string has as many a's as b's. One line can: `S → aSb |⁠ ε`. By the end of
-this lesson you can read a grammar the way you read a sentence, and say exactly which strings it
-makes.
+You put a gift into a small box, that box into a bigger one, and that one into a bigger one still. Whoever unpacks it meets the lids in exactly the opposite order. No machine with a fixed number of states can follow this for any number of boxes. One rule of a grammar can.
+
+:::why{#why-grammars}
+- **The problem:** in programs and in language, things stand **inside** each other: a bracket in a bracket, a loop in a loop. The end must match the beginning.
+- **The obvious way:** a finite automaton that remembers how many are open.
+- **Where it hurts:** there may be any number of them, and the last chapter showed that no fixed number of states is enough.
+- **The idea:** do not check from left to right. **Build** the string from the outside to the inside. One rule writes the opening and the closing sign **in the same step**, so they can never come apart.
+:::
+
+:::viz{#story-boxes-viz spec="toc-06-story-boxes" mode="animate"}
+:::
+
+:::terms{#terms-grammars}
+- **Rule $S \to aSb$:** wherever S stands, you may write a, S, b in its place.
+- **Variable, terminal:** a capital letter that will still be replaced, and a symbol that stays.
+- **Derivation:** the row of steps from S to a finished string.
+- **Sentential form:** what you have in between, still with variables in it.
+- **Leftmost derivation:** you always replace the first variable. **Rightmost:** always the last one.
+- **To generate:** a grammar generates all strings that some derivation can reach.
+:::
+
+:::world{#world-grammars}
+- **Programming languages:** the manual of a language describes a loop as `while ( condition ) statement`, where the statement may be a loop again.
+- **HTML and JSON:** lists in lists and tags in tags, each closed in the right order.
+- **Formulas:** a formula in brackets is a formula again. That sentence is already a grammar.
+- **Where the idea comes from:** Noam Chomsky used such rules in the 1950s to describe sentences of human languages.
+:::
+
+**The way through this chapter:** first read and write grammars, then ask if a string has more than one meaning, then tidy up a grammar, and at the end a table by which a computer tests any string.
 
 ## Replace a variable, again and again
+
+**One string from beginning to end.** The rules are $S \to aSb$ and $S \to \varepsilon$, and we want `aabb`:
+
+- Begin with $S$.
+- Use the first rule: $aSb$. The outer pair is there.
+- Use it again on the S inside: $aaSbb$. The second pair is inside the first.
+- Use the second rule: S disappears, and `aabb` is left.
 
 Start with `S`. Replace one variable by one of its right sides. Stop when no variable is left. What
 remains is a string of the language.
@@ -31,6 +64,8 @@ remains is a string of the language.
 
 The two ends grow in the same step, so they always match. **A variable in the middle is what lets a
 grammar compare two parts of a string.**
+
+Compare that with the grammars of chapter 4. There a rule wrote on one side only, $A \to aB$, and nothing tied the end to the beginning.
 
 :::definition{#cfg-def term="CFG (context-free grammar)" depth="quick"}
 Four things: $(V, T, P, S)$. The variables $V$, the terminals $T$, the rules $P$ and the start
@@ -107,6 +142,8 @@ The step `AbB ⇒ aAbB` is not rightmost.
 ::::
 
 ## Which language does it generate?
+
+**Picture it:** a machine for toys. You do not look at a hundred toys. You look at what each part of the machine adds: this one always puts two wheels on, that one paints as long as it likes.
 
 **Spot it:** a few rules, and four sets such as $\{a^n b^n \mid n \ge 1\}$ to choose from.
 
@@ -250,6 +287,8 @@ so mark B.
 
 ## Find the condition on the exponents
 
+**Picture it:** a shop bill. Every menu 1 has one drink and one cake, every menu 2 has one drink and two cakes. From the numbers of drinks and cakes you can work out how often each menu was sold.
+
 **Spot it:** “the grammar generates $a^i b^j c^k$. What is the relation between $i$, $j$ and $k$?”
 
 Do not list strings. Give each rule a counter and ask **what one use adds** to each exponent.
@@ -377,6 +416,8 @@ extra b's come only after some a. The exact condition is $j \ge i \ge 1$, or bot
 
 ## Grows in the middle, yet regular
 
+**Picture it:** you string beads on both ends of a thread. If all beads are the same, nobody can see at the end which ones came on the left. Then only the number counts.
+
 **Spot it:** a rule like `S → 0S0`, and options that say “regular” and “not regular”.
 
 A nested rule does not decide the matter. Ask: **do the two ends have to be compared?**
@@ -493,6 +534,8 @@ No finite machine can test it.
 :::
 
 ## Which of these strings is generated?
+
+**Picture it:** somebody shows you a toy and asks if your machine made it. First look for something your machine never does. Only if you find nothing, try to build it.
 
 **Spot it:** a grammar and four strings.
 
@@ -615,6 +658,8 @@ to the usual grammar for equal counts, with `B → xBB`. Use that rule.
 
 ## Which count relation always holds?
 
+**Picture it:** a pair of scales. If every rule puts the same weight on both sides, the scales are level at the end, no matter which rules were used and how often.
+
 **Spot it:** statements about $n_a(w)$ and $n_b(w)$, “for every string” or “there is a string”.
 
 :::machine{#fig-plane spec="toc-06-balance" depth="quick"}
@@ -733,6 +778,8 @@ S: #a = #b. A: one a more. B: one b more. But `aabb` is **not** generated: the v
 :::
 
 ## Three blocks: who is paired with whom?
+
+**Picture it:** three groups at a dance. One group is as large as the other two together, so it has a partner for everyone. Draw a line between partners. If lines cross, a nest cannot do it.
 
 **Spot it:** a condition such as $k = i + j$ on $a^i b^j c^k$.
 
@@ -858,6 +905,8 @@ Close with `Z → bZc |⁠ ε`.
 :::
 
 ## Write a grammar for a condition
+
+**Picture it:** two rows of people pair up from the inside. Those who are left over all stand on one side. So first write the pairs, then the rest.
 
 **Spot it:** “which grammar generates $\{a^i b^j \mid i \ne j\}$?”
 
@@ -991,6 +1040,8 @@ Then anything: `X → aX |⁠ bX |⁠ ε`
 :::
 
 ## How many steps does the derivation take?
+
+**Picture it:** a bill in a shop where every use of a rule costs one coin, also the rules that write nothing.
 
 **Spot it:** “the length of the derivation of $a^l b^m$”.
 

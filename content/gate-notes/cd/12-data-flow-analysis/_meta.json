@@ -1,4 +1,5 @@
 {
   "title": "Data-flow analysis",
-  "summary": "What is still needed, what is already known and what is constant, at every point of a program."
+  "summary": "What is still needed, what is already known and what is constant, at every point of a program.",
+  "flow": true
 }

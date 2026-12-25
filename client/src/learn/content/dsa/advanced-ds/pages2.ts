@@ -11,6 +11,33 @@ export const persistentSegmentTree: Page = {
       md: 'A shared document has an "undo to any version" button. Saving a full copy after every edit costs O(n) each time. A segment tree changes only one path per update. What if we copied just that path and kept the old one too?',
     },
     {
+      t: 'why',
+      problem: 'An online shop must answer: what was the total stock of shelves l to r **last Tuesday**? The numbers change thousands of times a day.',
+      first: 'Save a full copy of the data after each change.',
+      hurts: 'With 10⁵ shelves and 10⁵ changes, that is 10¹⁰ stored numbers, nearly all of them the same.',
+      idea: 'One change touches only one path of a segment tree, about 17 nodes. **Make new copies of just those, and share all the rest** with the old version. Old data is never erased.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Segment tree', md: 'A tree in which every node keeps the sum of a range, and its children keep the two halves.' },
+        { term: 'Version', md: 'The whole tree as it was after some change. It is found from its own root.' },
+        { term: 'Persistent', md: 'Old versions stay readable.' },
+        { term: 'Shared node', md: 'One node used by many versions, because its range did not change.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-backup', caption: 'Each evening only one page is new. The other places in the row point to old pages.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I lose the past?', md: 'Because I write over it. So: **never write over anything**. Whatever changes, gets a new place.' },
+        { ask: 'Do I need a new copy of everything?', md: 'No. What has not changed can be used by both, the old and the new version. Nobody will ever change it.' },
+        { ask: 'What changes in a segment tree, when one value changes?', md: 'Only the nodes from that leaf up to the root: about 17 for 10⁵ values. All other subtrees stay as they are.' },
+        { ask: 'How do I find an old version?', md: 'Each change creates a new root. Keep the list of roots. From an old root I see only old nodes.' },
+        { ask: 'So what is the method?', md: 'Copy the path, share the rest, and remember the root. That is a **persistent** structure.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-persist-update',
       caption: 'Each update makes one new node per level. Everything off the path is shared with the old version.',
@@ -34,6 +61,17 @@ Each version is just a pointer to its root. Old roots still see their old nodes,
       t: 'idea',
       md: '**Copy the path, share the rest**: O(log n) new nodes per update, and every version is a root you can still query.',
       points: ['Never change a node: make a new one', 'Version = root pointer', 'Range of an array = version r + 1 minus version l'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: [5, 2, 7, 1], then set place 2 to 4',
+      items: [
+        { title: 'Version 0', md: 'Seven nodes: the root 15, the halves 7 and 8, and four leaves.' },
+        { title: 'New leaf', md: 'Make a leaf with 4. The old leaf with 7 stays where it is.' },
+        { title: 'New parent', md: 'The right half becomes 4 + 1 = 5. It points to the new leaf and to the **old** leaf with 1.' },
+        { title: 'New root', md: '7 + 5 = 12. It points to the old left half and to the new right half.' },
+        { title: 'Two versions, ten nodes', md: 'Start at the old root and you read 15. Start at the new one and you read 12.' },
+      ],
     },
     {
       t: 'code',
@@ -178,6 +216,39 @@ int kth(int a, int b, int lo, int hi, int k) {
       },
     },
     {
+      t: 'world',
+      items: [
+        { place: 'Version control', md: 'A new Git commit stores new objects for what changed, and points to the old ones for the rest.' },
+        { place: 'File systems', md: 'Copy-on-write systems such as ZFS and Btrfs make snapshots by sharing unchanged blocks.' },
+        { place: 'Functional languages', md: 'Their standard maps and lists return a new version and keep the old one valid.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'How much memory?',
+          ask: '100,000 values and 100,000 changes. Compare full copies with copied paths.',
+          work: [
+            'Full copies: 100,000 × 100,000 = 10,000,000,000 values.',
+            'Paths: about 18 nodes for each change, so 1,800,000.',
+            'And about 200,000 nodes for the first tree.',
+          ],
+          answer: '2 million nodes against 10 thousand million values',
+        },
+        {
+          title: 'Undo and go on',
+          ask: 'Versions 0, 1 and 2 exist. You go back to version 1 and change something. What happens to version 2?',
+          work: [
+            'The new version copies a path of version 1.',
+            'Nothing in version 2 is touched.',
+            'Versions 2 and 3 both come from version 1, like two branches.',
+          ],
+          answer: 'it stays; now there is also a version 3 beside it',
+        },
+      ],
+    },
+    {
       t: 'callout',
       kind: 'pitfall',
       title: 'Size the node pool',
@@ -223,6 +294,33 @@ export const treap: Page = {
       md: 'A plain search tree becomes a long chain if keys arrive sorted. Red-black trees fix this with many rotation cases. A treap uses a coin: give every key a random priority and keep the highest on top. The shape then looks random, whatever the order of the keys.',
     },
     {
+      t: 'why',
+      problem: 'A leaderboard must insert scores, delete them and say who is 500th, while thousands play.',
+      first: 'Keep the scores in a binary search tree.',
+      hurts: 'If scores arrive in rising order, each new one hangs below the last. The tree becomes a chain, and each step costs up to n.',
+      idea: 'A tree built from keys in **random order** is nearly always short. We cannot choose the order of arrival, so give each key a random ticket, and shape the tree **as if** the highest tickets had come first.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Key', md: 'What we search by. Smaller keys are on the left, larger ones on the right.' },
+        { term: 'Priority', md: 'The random ticket. A parent always has a higher one than its children.' },
+        { term: 'Rotation', md: 'Swapping a node with its parent without disturbing the order of the keys.' },
+        { term: 'Treap', md: '*Tree* and *heap* in one: a search tree by key, a heap by priority.' },
+      ],
+    },
+    { t: 'viz', algo: 'ads-sorted-chain', caption: 'The same five scores twice. Only the order in which they go in is different.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When does a search tree go wrong?', md: 'When the keys arrive in order. Each goes below the last one, and a chain appears.' },
+        { ask: 'And when is it fine?', md: 'When they arrive in a mixed order. Then the root is some middle key, and both sides get their share.' },
+        { ask: 'I cannot choose the order. Can I pretend?', md: 'Give each key a random ticket when it arrives. Then build the tree that we **would have**, if the highest ticket had come first.' },
+        { ask: 'What does that tree look like?', md: 'Left and right follow the keys, as always. From top to bottom, the tickets get smaller. There is only one such tree.' },
+        { ask: 'So what is the method?', md: 'Put the key in, and repair the tree until the tickets are in order, with split and merge. Tree plus heap: a **treap**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'ads-treap-insert',
       caption: 'Insert as a leaf by key, then rotate up while the priority beats the parent’s.',
@@ -250,6 +348,17 @@ Insert is split, then merge twice. Delete is split twice, then merge.
       t: 'idea',
       md: '**Random priorities give expected depth O(log n)**, and split and merge turn every operation into one walk down the tree.',
       points: ['BST by key, heap by priority', 'split: one path; merge: higher priority on top', 'Keep subtree sizes for the k-th key and ranks'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: key 50 (ticket 40), 30 (70), then 40 (90)',
+      items: [
+        { title: '50 comes first', md: 'It is the root.' },
+        { title: '30 comes', md: 'It is smaller, so it goes to the left of 50. Its ticket 70 beats 40, so it rotates up and becomes the root.' },
+        { title: '40 comes', md: 'Larger than 30 and smaller than 50, so it goes down to the left of 50.' },
+        { title: 'Ticket 90 beats 40', md: 'It rotates above 50. It also beats 30\'s ticket 70, so it rotates once more, to the top.' },
+        { title: 'Look at it', md: '40 on top, 30 on the left, 50 on the right. The highest ticket is the root, and the keys are in order.' },
+      ],
     },
     {
       t: 'code',
@@ -444,6 +553,39 @@ int kth(int t, int k) {                          /* k from 1 */
     }
 }`,
       },
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Leaderboards', md: 'With the size of every subtree stored, "who is 500th?" is one walk down.' },
+        { place: 'Text editors', md: 'A text kept in an ordered tree can cut, paste and move long parts without shifting every letter.' },
+        { place: 'Skip lists', md: 'Redis keeps sorted sets in a skip list, another structure that stays fast because of random choices.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Draw the tree',
+          ask: 'Keys with tickets: 10 (5), 20 (9), 30 (2), 40 (7). What does the treap look like?',
+          work: [
+            'The highest ticket is the root: 20.',
+            'To its left is only 10. To its right are 30 and 40.',
+            '40 has the higher ticket (7), so it is on top, and 30 is its left child.',
+          ],
+          answer: 'root 20, left 10, right 40, and 30 below 40 on the left',
+        },
+        {
+          title: 'Who is third?',
+          ask: 'Each node also knows how many keys its subtree has. In the tree above (10, 20, 30, 40), find the third smallest key.',
+          work: [
+            'At 20: the left side has 1 key, so 20 is number 2.',
+            'Third means: go right, and look for the 3 − 2 = 1st key there.',
+            'At 40: the left side has 1 key, so the first one is there.',
+          ],
+          answer: '30',
+        },
+      ],
     },
     {
       t: 'callout',

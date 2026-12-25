@@ -16,15 +16,42 @@ sources:
 updated: "2026-12-22"
 ---
 
-Some questions look new and are not. One extra step turns them into a language you already know. This
-lesson collects the four steps that save the most time.
+You look for a ring in a heap of sand. You do not turn over every grain. You take a sieve that lets the sand through, and what stays is small enough to look at. Many hard questions about languages have such a sieve.
+
+:::why{#why-regular-shortcuts}
+- **The problem:** a language comes in a wild shape, with letters in any order, and none of the patterns you know fits.
+- **The obvious way:** start a pumping proof on it at once.
+- **Where it hurts:** with letters in any order there are many cases, and one forgotten case spoils the proof.
+- **The idea:** first **turn it into a language you know**, with an operation that is safe. If the simple one is not regular, the wild one was not regular either.
+:::
+
+:::viz{#story-sieve-viz spec="toc-05-story-sieve" mode="animate"}
+:::
+
+:::terms{#terms-regular-shortcuts}
+- **Sieve:** here a regular language that you intersect with, to let only one shape through.
+- **Homomorphism $h$:** a fixed table that replaces every letter by a string.
+- **Inverse $h^{-1}(L)$:** all strings that land in L when you use the table on them.
+- **Quotient $L / R$:** strings of L with an ending from R cut off.
+- **Common divisor:** a number that divides both. For 6 and 8 the greatest is 2.
+:::
+
+:::world{#world-regular-shortcuts}
+- **Cleaning data:** before you compare two texts you often turn all letters into small ones. That is a homomorphism.
+- **Codes:** writing every letter as bits is one too, and reading them back is its inverse.
+- **Stamps and coins:** “which amounts can I pay with 5s and 8s?” is the star of a language with one letter.
+:::
 
 ## Make it simpler first
+
+**Picture it:** the heap of sand. The sieve $a^*b^*$ keeps only strings with all a's in front. The order is gone as a problem, and only two numbers are left.
 
 **Spot it:** a mixed-up language, such as “as many a’s as b’s, in any order”.
 
 Do not start pumping. Intersect with a regular language that lets only one shape through. If the result
 is not regular, the language was not regular either.
+
+**Why is this allowed?** Suppose $L$ were regular. The sieve is regular, and the intersection of two regular languages is regular. So what stays in the sieve would be regular too. If it is not, the first sentence was wrong.
 
 :::pattern{#fig-sieve spec="toc-05-sieve" depth="quick"}
 :::
@@ -132,6 +159,8 @@ $L \cap R$ regular tells you nothing about $L$. Even $R = \varnothing$ gives a r
 
 ## Two non-regular languages can give a regular one
 
+**Picture it:** two torn halves of a page. Each edge is wild. Put them together, and you have a plain rectangle.
+
 **Spot it:** “$A$ and $B$ are not regular. Then $A \cup B$ is…”
 
 Two gaps can fill each other. Go through the four operations.
@@ -238,6 +267,8 @@ $A^* \cap a^*b^* = \{a^nb^n\}$.
 :::
 
 ## The star of one letter
+
+**Picture it:** you pay with notes of 3 and 5 only. Small amounts have gaps. After some point every amount is possible.
 
 **Spot it:** $\{a^n : \ldots\}^*$, $(aaa + aaaaa)^*$, “which lengths can be made?”
 
@@ -354,6 +385,8 @@ Every odd number from 9 on is a smaller odd block plus 3 + 3. So 3, 5 and 7 are 
 :::
 
 ## Replace letters, cut off endings
+
+**Picture it:** a secret code replaces every letter by a fixed group. If you know the machine for the plain text, you can also read the coded text: read one group, move as for one letter.
 
 **Spot it:** a homomorphism $h$, the inverse $h^{-1}(L)$, or a quotient $L / R$.
 

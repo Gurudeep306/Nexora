@@ -22,37 +22,70 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture two students sharing one notebook, and both wanting to add 1 to the page count written on the cover. Each reads the number (say 50), writes 51 on a scrap of paper, and then copies it onto the cover. If both read 50 before either copies, the cover ends at 51 — one increment is silently lost. The answer depended not on what the code says, but on the exact order in which the two students' hands moved. That is a **race condition**, and this whole lesson is about the one idea that fixes it: making the "read, modify, write" a **critical section** that only one process may enter at a time.
+One seat is left in the bus, seat 14. Two people press "Book" at the same second, on two phones. Both see "Booked". The next morning two people stand in front of one seat.
 
-This lesson builds the problem from machine instructions up: why a shared variable is dangerous, what a critical section is, the three requirements every solution must satisfy, and how to check the small software solutions GATE gives you — strict alternation, flag arrays, a single checked flag — against those requirements, including which property each one violates. Every number is animated and every PYQ is re-derived by code.
+The program had no wrong line in it. It checked that the seat was free, and then booked it. The mistake lies *between* the two lines, where nobody looked. This chapter is about that small gap.
+
+:::why{#why-critical-section}
+- **The problem:** two processes use the same data at the same time, and sometimes the result is wrong. Not always, which makes it worse.
+- **The obvious way:** write each program correctly, and test it well.
+- **Where it hurts:** each program *is* correct when it runs alone. The error appears only if the CPU switches at one unlucky moment, perhaps once in a million runs.
+- **The idea:** mark the lines that must not be mixed, call them a **critical section**, and let only one process in at a time.
+:::
+
+:::viz{#story-seat-viz spec="os-story-seat" mode="animate"}
+:::
+
+:::terms{#terms-critical-section}
+- **Shared variable:** a place in memory that more than one process uses.
+- **Load, add, store:** what the CPU really does for `x = x + 1`: fetch the value, calculate, write it back.
+- **Atomic:** cannot be divided. Nobody can come in between.
+- **Interleaving:** the order in which the instructions of several processes get mixed.
+- **Race condition:** the result depends on that order.
+- **Entry and exit section:** the lines before and after the critical section, which open and close the door.
+:::
+
+:::world{#world-critical-section}
+- **Bank accounts:** two payments at the same moment both read the old balance. Without protection, one of them disappears.
+- **A counter of visitors or likes:** two people add 1 and the number grows by only 1.
+- **Shared documents:** two people save the same file, and the last one wipes out the other's work.
+- **Not needed:** if everybody only *reads*, or everybody has their own copy, nothing can go wrong.
+:::
+
+**The path.** We go slowly from the accident to the rules:
+
+1. Look inside `x = x + 1` and find the gap.
+2. Name the dangerous lines: the critical section.
+3. Say exactly what a good door must do. There are **three requirements**.
+4. Test the first ideas everybody has, and see which requirement each one breaks. This is what GATE asks.
 
 ## Where this fits
 
-You already know from the processes chapter that several processes can exist at once and share memory. This lesson is the first of the synchronisation chapter: it defines the problem precisely. The next lesson (`synchronization`) gives the working solutions — Peterson's algorithm, hardware instructions, locks — and the lessons after that turn locks into semaphores, the classic problems and monitors. Nothing here needs a prerequisite lesson; everything here is needed by all of them.
+- **You can already:** say how processes take turns on a CPU, and that a timer can stop one at any moment.
+- **What is still missing:** what this does to data that two of them share.
+- **What comes next:** working doors (Peterson, hardware instructions, locks), then semaphores, the classic problems and monitors. All of them must meet the three requirements from this lesson.
 
-One mental model helps throughout: on a single CPU, "running at the same time" really means the scheduler rapidly switching between processes, running a few instructions of one, then a few of another. A timer interrupt, an I/O completion, or simply the end of a time slice can trigger the switch, at any instruction boundary. You cannot predict which instruction the switch will land on, and you cannot control it from inside the program — so any code that assumes "my three instructions will run together" is wrong. That assumption is the root of every race condition in this lesson.
+Keep one picture of the CPU in mind for the whole chapter:
 
-:::table{#radar title="GATE radar: race conditions and the critical-section problem" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 12 (1991 ×3, 1996, 1998, 2007 IT, 2010, 2015, 2016-2, 2019, 2024-1) |
-| Marks | 5 one-mark (1996, 1998, 2007 IT, 2015, 2019), 7 two-mark, 2 five-mark descriptive (1991) |
-| Pattern 1 | Definition questions: what is a critical section / a race condition: 1996, 1998, 1991-a-3-xi |
-| Pattern 2 | Numeric race questions: distinct possible final values of a shared variable: 2015, 2019, 2024-1 |
-| Pattern 3 | "Which requirement is violated" by a given two-process solution: 2007, 2010, 2016-2 |
-| Pattern 4 | Check-then-set flag fails mutual exclusion: IT 2007 |
-| Pattern 5 | A proposed multi-process flag scheme: does it ensure mutual exclusion / can it starve: 1991-b-11 |
-| What examiners test | load/add/store interleavings and lost updates; the three requirements and their exact wording; the order of check vs set in flag protocols; enumerating interleavings (C(n,k) orders); last-store-wins for extremes |
-:::
+- On one CPU, "at the same time" means the scheduler switches quickly: a few instructions of one process, then a few of another.
+- The switch can come after **any** instruction. A time slice ends, a device finishes.
+- You cannot foresee it, and you cannot forbid it from inside a normal program.
+
+So whoever thinks "my three instructions will surely run together" is wrong. Every race condition begins with that thought.
 
 ## Shared variables and interleaving
 
 :::intuition{#shared-intuition title="One notebook, many hands" depth="standard"}
-A **shared variable** is a memory location that more than one process can read and write. It is like a notebook on a shared desk: anyone may read the current page and anyone may write a new one. Two processes running "at the same time" on one CPU do not literally run at the same instant — the scheduler **interleaves** their machine instructions, a few from one process, then a few from another. The interleaving can change from run to run, so the final value of the notebook can change from run to run, even though the program never changed.
+Think of a notebook on a shared desk. Anyone may read the page, and anyone may write on it. Two processes that use it "at the same time" are **interleaved**: a few instructions of one, then a few of the other.
+
+The mix can be different on every run. So the last number in the notebook can also be different on every run, although nobody changed the program.
 :::
 
 :::definition{#shared-def term="Shared variable, concurrency, interleaving" depth="standard"}
-A variable is **shared** if more than one process accesses it, and at least one access is a write. Processes executing at the same time are **concurrent**; on a single CPU their instructions are **interleaved** by the scheduler, and the concrete order chosen is called an **interleaving** (or schedule) of the run. Each individual machine instruction is **atomic**: it runs to completion and cannot be interrupted halfway.
+- A variable is **shared** if more than one process accesses it and at least one access is a write.
+- Processes that are in progress at the same time are **concurrent**. On a single CPU their instructions are **interleaved** by the scheduler.
+- One particular order is called an **interleaving** (or schedule).
+- Each single machine instruction is **atomic**: on one CPU it runs to its end and cannot be interrupted halfway.
 :::
 
 :::definition{#race-def term="Race condition" depth="standard"}
@@ -89,7 +122,13 @@ C(6,3) = 6! / (3! · 3!) = 20.
 
 ## The anatomy of a lost update: load, add, store
 
-Think of a tally counter at a stadium gate: the official reads the counter (load), adds 1 in his head (add), and writes the new number back (store). If two officials share one counter and both read before both write, one click is lost. The machine instruction sequence is exactly this.
+Where exactly is the gap? In `x = x + 1` it is hidden, because one line of C becomes three machine instructions. Think of two people at a stadium gate who share one number on a board:
+
+1. Read the number (**load**).
+2. Add 1 in your head (**add**).
+3. Write the new number (**store**).
+
+If both have read before either has written, both write the same number. One visitor is lost.
 
 Every "counter = counter + 1" on a normal machine compiles to **three** instructions:
 
@@ -110,7 +149,10 @@ Follow the bad interleaving in the animation: P loads 0, Q loads 0 (both registe
 :::
 
 :::intuition{#interleaving-def title="Where interleavings come from" depth="standard"}
-The scheduler switches processes at instruction boundaries: when a process's time slice ends, when it blocks for I/O, or when a higher-priority process becomes ready. Each switch point is a place where another process's instructions can slip in. So the set of possible interleavings of a run is the set of all orders of the processes' instructions that keep each process's own order — nothing more, nothing less. Counting them is just combinatorics: two processes with 3 statements each give C(6,3) = 20 interleavings.
+The scheduler can switch after any instruction: when a time slice ends, when a process blocks for I/O, when a more important one becomes ready. At each of these places, instructions of others can slip in.
+
+- So every mix is possible that keeps **each process's own order**. Nothing more, nothing less.
+- How many are there? Two processes with 3 instructions each give C(6,3) = 20 interleavings.
 :::
 
 :::note{#lost-gate-note title="Why it matters in GATE" depth="quick"}
@@ -238,10 +280,13 @@ A single load or a single store is atomic; `counter++` is **not** (it is load/ad
 
 ## The critical-section problem
 
-Picture a one-lane bridge with a single toll booth: cars may queue, but only one car may be at the booth at a time, and a car that wants the booth must not wait forever while others keep barging in. Every process that shares data has such a booth.
+Now we know the danger, and can name it. Think of a bridge with a single lane. Off the bridge, cars drive as they like. On the bridge, only one car may be at a time. Every process that shares data has such a bridge in its code, and most of its code is *not* the bridge.
 
 :::definition{#cs-def term="Critical section" depth="standard"}
-A **critical section** is a segment of code in which a process accesses a shared resource (a shared variable, a file, a device) that must not be accessed concurrently by other processes. Each process has code structured as **remainder section → entry section → critical section → exit section**, looping forever; a correct **entry/exit protocol** (the "solution to the critical-section problem") makes the critical sections mutually exclusive without breaking the other two requirements below.
+A **critical section** is a piece of code in which a process uses a shared resource (a variable, a file, a device) that must not be used by others at the same time.
+
+- Each process runs **entry section → critical section → exit section → remainder section**, again and again.
+- The entry and exit sections are the door. A correct pair makes the critical sections mutually exclusive, and also meets the other two requirements below. Finding one is the **critical-section problem**.
 :::
 
 :::viz{#structure-viz spec="os-critical-section-structure" mode="animate" depth="standard"}
@@ -258,7 +303,7 @@ A **critical section** is a segment of code in which a process accesses a shared
 :::
 
 :::definition{#req-me term="Requirement 1: mutual exclusion" depth="standard"}
-**Mutual exclusion**: if a process is executing in its critical section, no other process may be executing in its critical section. At most one process inside at any time.
+A door must first of all keep others out. **Mutual exclusion**: if a process is executing in its critical section, no other process may be executing in its critical section. At most one process is inside at any time.
 :::
 
 :::definition{#req-progress term="Requirement 2: progress" depth="standard"}
@@ -274,7 +319,13 @@ GATE 2016-2 asks exactly "which requirement does this solution violate". *Common
 :::
 
 :::trick{#trick-checklist title="The property checklist (how to answer 'which property is violated')" depth="standard"}
-For a proposed entry/exit section, test the three requirements one by one with a tiny witness interleaving: (1) can two processes be inside at once? (2) with nobody inside and one process parked in its remainder, can another wanting process enter? (3) can a waiter be overtaken more than n − 1 times? Worked use: strict alternation — (1) no, the turn variable prevents it; (2) no, if turn points at the parked process, the other blocks forever; (3) yes it is bounded. So strict alternation violates **progress** only.
+For a proposed door, test the three requirements one by one, and look for **one small bad example** each time:
+
+1. Can two processes be inside at once?
+2. With nobody inside and one process busy elsewhere, can another that wants to enter do so?
+3. Can a waiting process be overtaken again and again, without a limit?
+
+*Worked use:* strict alternation. (1) No, the turn variable prevents it. (2) No: if the turn points to the process that is busy elsewhere, the other waits. (3) No, at most once. So it violates **progress** only.
 :::
 
 ### Worked examples
@@ -309,7 +360,7 @@ Progress is violated — GATE 2016-2's answer (option C).
 
 ## Checking the classic two-process software solutions
 
-GATE's favourite questions hand you a small entry section and ask which of the three properties it has. The candidates are the first attempts anyone would write: strict alternation with a `turn` variable, and flag arrays. We check each with a concrete witness interleaving. All witnesses below are verified by exhaustive state-space exploration in the check script (`oslib_c3_01.py`).
+Now build a door yourself. The first ideas everybody has are a variable that says whose turn it is, and a flag that says "I want in". GATE's favourite questions hand you one of these and ask what is wrong. For each we look for one bad example. The check script (`oslib_c3_01.py`) has also tried *every* possible interleaving.
 
 ### Solution 1: strict alternation (the `turn` variable)
 
@@ -317,10 +368,14 @@ GATE's favourite questions hand you a small entry section and ask which of the t
 :::
 
 :::definition{#alternation term="Strict alternation" depth="standard"}
-A shared variable `turn` names whose turn it is. Process i's entry section is `while (turn == 1 - i);` and its exit section sets `turn = 1 - i`. The two processes must enter their critical sections in strict alternation: P0, P1, P0, P1, …
+First idea: take turns. A shared variable `turn` names whose turn it is. Process i waits with `while (turn == 1 - i);` and leaves with `turn = 1 - i`. So the two must enter in strict alternation: P0, P1, P0, P1, …
 :::
 
-Strict alternation satisfies **mutual exclusion** (only the process whose turn it is can pass) and **bounded waiting** (a waiter is overtaken at most once). But it violates **progress**: the decision of who enters next is made by a process that may be in its **remainder** section — exactly what the progress requirement forbids. If P0 wants to enter twice in a row and P1 never asks, P0 waits forever while the CPU sits idle.
+- **Mutual exclusion:** yes. Only the process whose turn it is can pass.
+- **Bounded waiting:** yes. A waiter is overtaken at most once.
+- **Progress:** **no.** The turn may belong to a process that is busy with its remainder section and does not want to enter.
+
+Example: P0 wants to enter twice in a row, and P1 never asks. P0 waits for ever in front of an empty bridge.
 
 :::note{#alternation-note title="Why it matters in GATE" depth="quick"}
 GATE 2016-2 is this exact code; the answer is "violates progress" (C). *Common mistake:* answering "it is a correct solution" because mutual exclusion holds.
@@ -336,7 +391,7 @@ GATE 2016-2 is this exact code; the answer is "violates progress" (C). *Common m
 
 ### Solution 2: flag arrays, in both orders
 
-The natural next idea is a flag per process: "I want in". There are two possible orders of the two statements — and they fail in opposite ways:
+What went wrong? The door asked "whose turn is it?" although only one wanted in. So the next idea is to say what you *want*: one flag per process, "I want in". But do you first look at the other's flag, or first raise your own? Both orders fail, in opposite ways:
 
 :::viz{#flagorder-viz spec="os-critical-section-flagorder" mode="animate" depth="standard"}
 :::
@@ -359,7 +414,7 @@ Entry: `flag[i] = true; while (flag[j]);` — raise your own flag, then wait for
 :::viz{#checkset-viz spec="os-critical-section-checkset" mode="animate" depth="standard"}
 :::
 
-The routine `if (flag == FALSE) { flag = TRUE; critical_region(); flag = FALSE; }` looks reasonable, but the `if` and the assignment are separate instructions. Two processes can both pass the `if` while the flag is still FALSE, both set it TRUE, and both run `critical_region()` together.
+The routine `if (flag == FALSE) { flag = TRUE; critical_region(); flag = FALSE; }` looks sensible. But the `if` and the assignment are separate instructions. Two processes can both pass the `if` while the flag is still FALSE. Then both are in the critical region. It is the bus seat again: *check*, then *book*.
 
 **Which statements about this routine hold** — tests that check-then-set is not atomic; revise "Solution 3":
 
@@ -371,7 +426,12 @@ The routine `if (flag == FALSE) { flag = TRUE; critical_region(); flag = FALSE; 
 :::viz{#s1s2-viz spec="os-critical-section-s1s2" mode="animate" depth="standard"}
 :::
 
-P1 uses `while (S1 == S2); CS; S1 = S2;` and P2 uses `while (S1 != S2); CS; S2 = not(S1);`, with S1, S2 initialised randomly. The two entry conditions are exact opposites, so both processes can never pass at the same time — **mutual exclusion holds for every initial assignment**. But when S1 == S2 and only P1 wants in, P1 blocks forever because P2, parked in its remainder, never changes the variables — **progress fails**.
+P1 uses `while (S1 == S2); CS; S1 = S2;` and P2 uses `while (S1 != S2); CS; S2 = not(S1);`. S1 and S2 start with random values.
+
+- **Mutual exclusion holds.** The two waiting conditions are exact opposites, so both can never pass at the same time, whatever the start values are.
+- **Progress fails.** If S1 == S2 and only P1 wants in, P1 waits for ever, because P2 is busy elsewhere and never changes the variables.
+
+It is strict alternation in disguise.
 
 **Which properties does the S1/S2 method achieve** — tests complementary conditions for mutual exclusion and the remainder-blocking failure of progress; revise "Solution 4":
 
@@ -434,7 +494,9 @@ P1 enters — which shows the method's behaviour depends on the random initial v
 :::
 
 :::intuition{#bw-intuition title="The queue at the booth" depth="standard"}
-Bounded waiting is the promise that the queue at the toll booth is fair: once you raise your hand, at most n − 1 other cars may pass the booth before you do. Without the promise, a stream of new cars can keep barging ahead of you forever — starvation.
+The third requirement is about fairness. The bridge may never be blocked, and still one driver could stand there all day while others squeeze past.
+
+Bounded waiting promises a limit: once you have said that you want to cross, only a fixed number of others can cross before you. In a fair queue of n that is at most n − 1.
 :::
 
 :::definition{#bwait-detail term="Bounded waiting, formally" depth="standard"}
@@ -471,7 +533,10 @@ Yes, bounded waiting holds for strict alternation with two processes — its onl
 
 ## The 1991 three-process scheme
 
-GATE 1991 gave a three-process scheme combining flags and a `turn` variable: each Pi sets `flag[i] := true`, and while any other flag is true it defers to `turn` (lowering its own flag until its turn). Two five-mark questions ask about it. The scheme **does ensure mutual exclusion** — a process can only reach its critical section when all other flags are false or it is its turn, and the turn handover prevents two from being inside together. But it **can starve a waiter**: because the exit hands `turn` to a fixed next process (`if turn = i then turn := j`), a process that keeps wanting in can be overtaken repeatedly by the others — bounded waiting fails, and a waiting process may never enter.
+GATE 1991 gave a scheme for three processes that mixes both ideas. Each Pi sets `flag[i] := true`. While another flag is up, it looks at `turn`, and lowers its own flag until its turn comes. Two five-mark questions ask about it.
+
+- **It does ensure mutual exclusion.** A process gets in only while its own flag is up and it has seen all others down.
+- **It can starve a waiter.** The exit hands `turn` to a fixed next process (`if turn = i then turn := j`). So a process can be overtaken again and again. Bounded waiting fails.
 
 **Does the scheme ensure mutual exclusion?** — tests analysis of a flag+turn protocol against requirement 1; revise "Solution 2" and the requirements:
 
@@ -497,7 +562,11 @@ GATE 1991 gave a three-process scheme combining flags and a `turn` variable: eac
 
 ## Numeric race questions: enumerate the interleavings
 
-GATE's numeric race questions all reduce to one method: write each process's access as load/modify/store statements, enumerate every interleaving that preserves each process's own order (C(total, per-process) of them), compute the final value of each, and answer from the set of outcomes.
+"Two processes add to x. Which final values are possible?" Do not try to feel the answer. All these questions have one method:
+
+1. Write each process as load, modify and store steps.
+2. List the interleavings that keep each process's own order.
+3. Work out the final value of each, and read the answer from the set.
 
 :::trick{#trick-enum title="Enumerate, don't guess" depth="standard"}
 (1) Split each process's update into atomic statements. (2) The number of interleavings is the multinomial of the statement counts, e.g. C(6,3) = 20 for two processes with 3 statements each. (3) Run them all (or reason about which store is last) and collect the distinct final values. Worked use: GATE 2015 below — 6 interleavings, distinct values {2, 3, 4}, answer 3.
@@ -648,6 +717,19 @@ C(9,6) = 84 interleavings; final values {1, 2, 3}.
 ::::
 
 ## Practice
+
+:::table{#radar title="GATE radar: race conditions and the critical-section problem" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 12 (1991 ×3, 1996, 1998, 2007 IT, 2010, 2015, 2016-2, 2019, 2024-1) |
+| Marks | 5 one-mark (1996, 1998, 2007 IT, 2015, 2019), 7 two-mark, 2 five-mark descriptive (1991) |
+| Pattern 1 | Definition questions: what is a critical section / a race condition: 1996, 1998, 1991-a-3-xi |
+| Pattern 2 | Numeric race questions: distinct possible final values of a shared variable: 2015, 2019, 2024-1 |
+| Pattern 3 | "Which requirement is violated" by a given two-process solution: 2007, 2010, 2016-2 |
+| Pattern 4 | Check-then-set flag fails mutual exclusion: IT 2007 |
+| Pattern 5 | A proposed multi-process flag scheme: does it ensure mutual exclusion / can it starve: 1991-b-11 |
+| What examiners test | load/add/store interleavings and lost updates; the three requirements and their exact wording; the order of check vs set in flag protocols; enumerating interleavings (C(n,k) orders); last-store-wins for extremes |
+:::
 
 Our own questions in GATE formats: warm-ups first, then exam-level questions.
 

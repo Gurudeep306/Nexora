@@ -1,0 +1,339 @@
+{
+ "version": 1,
+ "title": "Which car is “the car”?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 400,
+  "below": 560
+ },
+ "intro": "Ravi's family has a red car. Tonight Ravi visits Mira, whose family has a blue one. Ravi says: wash the car.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "h",
+   "icon": "building",
+   "label": "Ravi's home",
+   "cx": 170,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "m",
+   "icon": "building",
+   "label": "Mira's home",
+   "cx": 470,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c1",
+   "icon": "car",
+   "label": "red",
+   "cx": 170,
+   "cy": 160,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 155,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c2",
+   "icon": "car",
+   "label": "blue",
+   "cx": 470,
+   "cy": 160,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 155,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "r",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 320,
+   "cy": 110,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 105
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "s",
+   "hidden": true,
+   "from": "r",
+   "to": "c1"
+  },
+  {
+   "type": "arrow",
+   "id": "d",
+   "hidden": true,
+   "from": "r",
+   "to": "c2"
+  },
+  {
+   "type": "box",
+   "id": "q",
+   "label": "“wash the car”",
+   "size": 16,
+   "x": 150,
+   "y": 235,
+   "w": 340,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 245,
+    "w": 312,
+    "h": 48
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Ravi owns no car. So the word must mean a car from somewhere further out. But from where?",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No car in Ravi's own hands"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "First rule: ask where Ravi comes from. The word was learned at home, so it means the red car, today and always.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Static: where it was written"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Second rule: ask where Ravi is now. Tonight it means the blue car, tomorrow perhaps another one.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "d",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Dynamic: where it was called"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a program Ravi is a function that uses x without declaring it. Home is the text around it, the visit is the call.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "label": "show()"
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "label": "Text around"
+     }
+    },
+    {
+     "id": "m",
+     "set": {
+      "label": "Caller",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "label": "x = 1"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "label": "x = 2",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "label": "print(x)"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same question, in a program"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "With static scope the program prints 1, with dynamic scope 2. Most languages chose static, because then the text alone tells the meaning.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "label": "static prints 1, dynamic prints 2",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Most languages: static"
+     }
+    }
+   ]
+  }
+ ]
+}

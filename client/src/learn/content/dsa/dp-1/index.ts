@@ -1,4 +1,5 @@
 import { assembleTopic } from '../../assemble'
+import { algorithmsIntro } from './algorithms-intro'
 import { algorithms1 } from './algorithms1'
 import { algorithms2 } from './algorithms2'
 import { algorithms3 } from './algorithms3'
@@ -14,5 +15,5 @@ export default assembleTopic({
   pages: [recursionToDp, statesTransitions, memoVsTable, oneDDp, gridPaths, knapsack01, coins, lis, cheatsheet, chapterTest],
   questions,
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2, ...algorithms3],
+  algorithms: [...algorithmsIntro, ...algorithms1, ...algorithms2, ...algorithms3],
 })

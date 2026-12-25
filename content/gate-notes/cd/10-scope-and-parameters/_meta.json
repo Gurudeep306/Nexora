@@ -1,4 +1,5 @@
 {
   "title": "Scope and parameter passing",
-  "summary": "Which variable a name means under static and dynamic scope, and what a call does to its arguments by value, reference, value-result, name and need."
+  "summary": "Which variable a name means under static and dynamic scope, and what a call does to its arguments by value, reference, value-result, name and need.",
+  "flow": true
 }

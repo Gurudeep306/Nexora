@@ -17,10 +17,39 @@ sources:
 updated: "2026-12-22"
 ---
 
-Two states are worth keeping apart only if some string can tell them apart. That one sentence gives you
-the smallest DFA, and there is only one. This lesson turns it into a table you can fill in two minutes.
+A drinks machine takes 5 and 10 rupee coins, and a drink costs 15. Its designer drew one state for “5 and then 5” and another for “one 10”. Does the machine ever behave
+differently in these two? No. Then why pay for both?
+
+:::why{#why-minimise-dfa}
+- **The problem:** a machine that came out of a conversion or a product often has far more states than it needs.
+- **The obvious way:** look at the picture and merge what looks alike.
+- **Where it hurts:** looks deceive. Two states with different arrows can mean the same, and two that look like twins can differ three steps later.
+- **The idea:** ask only about the **future**. If every possible continuation gives the same answer from both states, they are one state. If one continuation differs, they must stay apart.
+:::
+
+:::viz{#story-coins-viz spec="toc-03-story-coins" mode="animate"}
+:::
+
+:::terms{#terms-minimise-dfa}
+- **Future of a state:** all strings that are accepted when you start there.
+- **Separate, distinguish:** a string separates two states if it is accepted from one and rejected from the other.
+- **Group (class):** states that nothing has separated so far.
+- **Refine:** split a group into smaller groups.
+- **Unreachable state:** no string leads to it from the start. It does no work.
+:::
+
+:::world{#world-minimise-dfa}
+- **Scanner generators:** after building a DFA from your patterns, they shrink its table before writing the program.
+- **Chip design:** fewer states can mean fewer flip-flops. Digital Logic teaches the same method as state reduction.
+- **Comparing machines:** two DFAs accept the same language exactly when their smallest forms are the same drawing.
+:::
 
 ## The same future
+
+The past does not count. How you came to a state is over, and the machine has kept nothing of it but the state. So two questions are enough:
+
+- Right now: do both accept, or both reject?
+- After any further string: still the same answer?
 
 Put a token on each of two states and let both read the same string. If one ends in a double ring and the
 other does not, the string **separates** them.
@@ -33,12 +62,25 @@ Two states are **distinguishable** when at least one string is accepted from one
 the other. If no string does that, they are **equivalent** and can be merged.
 :::
 
+**Why do we begin from “different”?** One string is enough to prove that two states differ. To prove that they are equal you would have to try all strings. So we
+search for differences until none is left.
+
 ## Minimise a given DFA
+
+**Picture it:** a teacher sorts pupils into groups. First only two: passed and failed. Then the question is asked again inside each group: does the same next test
+send you all to the same group? Whoever answers differently gets a group of their own.
 
 **Spot it:** a figure, and “the minimum state automaton”, or “is this DFA minimal?”
 
 Begin with the coarsest split and refine it. Two states stay together only while every symbol sends them
 to the **same group**.
+
+**The rounds:**
+
+1. Accepting states in one group, all others in another. The string $\varepsilon$ separates them.
+2. Look at each group, symbol by symbol: to which group does each member go?
+3. Different answers? Split. Then repeat, as the new groups may cause new splits.
+4. A round without a split: finished. Each group is one state.
 
 :::machine{#fig-min spec="toc-03-minimise" depth="quick"}
 :::
@@ -157,10 +199,15 @@ They stay apart.
 
 ## The table of pairs
 
+**Picture it:** a league table where each team meets each other team once. There is one box for every pair, and you cross out the pairs that are decided.
+
 **Spot it:** “table-filling method”, “mark the distinguishable pairs”, or a triangle of boxes.
 
 This is the same idea, kept pair by pair. Mark a box when some string tells the two states apart. Work in
 rounds, and stop when a round adds no mark.
+
+When do you cross out a box? When a symbol leads the pair to a box that is **already** crossed out. Then the string that separated those two, with this symbol in front,
+separates these.
 
 :::machine{#fig-pairs spec="toc-03-pair-table" depth="quick"}
 :::
@@ -264,6 +311,8 @@ The table is wrong. Empty boxes always form full groups, as AB, AC and BC do in 
 
 ## Are these two states distinguishable?
 
+**Picture it:** two twins, and you want to find out if they always act alike. You put both in the same situations and watch. You need no list of all people for that.
+
 **Spot it:** “states 3 and 4 are distinguishable”, inside a list of statements.
 
 You do not need the whole table. Follow the **pair** of states. Stop when exactly one accepts, or when no
@@ -357,6 +406,8 @@ So each pair has equal rows.
 :::
 
 ## What the smallest size tells you
+
+**Picture it:** a family photograph is turned into its negative. Black becomes white, but no person disappears. The complement is such a negative.
 
 **Spot it:** “L has a minimal DFA with $k$ states. Which language must also have $k$?”
 
@@ -462,6 +513,9 @@ have 2-state minimal DFAs, so “either odd or even” is not the full list.
 :::
 
 ## Minimise a machine that writes output
+
+**Picture it:** two doors that lead to the same room. You could use one door less, but not if a bell rings at one of them and stays silent at the other. Somebody
+would hear the difference.
 
 **Spot it:** a state table with a next state **and an output** in each cell. In recent papers this
 comes under Digital Logic.

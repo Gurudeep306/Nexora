@@ -18,26 +18,50 @@ sources:
 updated: "2026-10-19"
 ---
 
-Every circuit so far was designed for one function: you minimised it, then wired gates (or a MUX, or a
-decoder) to match. This lesson meets three chips that are built **before** anyone knows the function.
-A **ROM** stores the whole truth table and looks the answer up. A **PLA** builds only the product terms
-you ask for and lets several outputs share them. A **PAL** builds product terms too, but each output has
-its own private set. GATE asks one thing about them again and again: how big must the ROM be to hold a
-given table (four questions, all about multipliers). Behind that one question sit two ideas worth
-learning properly: a ROM is a decoder plus an OR array, and the product of two $n$-bit numbers needs
-exactly $2n$ bits.
+A metro ticket costs ₹10 for one stop, ₹20 for two, still ₹20 for three, and ₹40 for five. There is no neat
+formula. The clerk does not calculate. The clerk runs a finger down a printed chart and reads the
+answer. Could a circuit do the same: **stop calculating, and look it up**?
+
+Then the fares change next year. Must the whole circuit be designed again?
+
+:::why{#why-rom title="Why programmable tables exist" depth="quick"}
+- **The problem:** Each new function so far needed a new design: a map, a minimal form, and new wiring.
+- **The obvious way:** Do that work again for every product and every change of the rules.
+- **Where it hurts:** Making a new chip costs months and a great deal of money, and a change of one fare would mean a new chip.
+- **The idea:** Build one regular grid before anybody knows the function. Then **store** the answers in it (ROM), or connect only the product terms you need (PLA and PAL). A change is new contents, not a new circuit.
+:::
+
+:::viz{#world-fares spec="world-fare-chart-on-the-wall" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-rom depth="quick"}
+- **ROM:** read-only memory. It holds one stored answer for every input pattern.
+- **Address and word:** the input picks the row, and the word is the answer stored there.
+- **AND plane, OR plane:** the two grids of a two-level circuit. The first makes product terms, the second collects them.
+- **PLA:** both planes can be programmed, and outputs may share terms.
+- **PAL:** only the AND plane can be programmed. Each output has its own fixed group of terms.
+:::
+
+By the end of this lesson you can:
+
+- say how big a ROM must be for any table, which is **the** GATE question here;
+- show why the product of two $n$-bit numbers needs exactly $2n$ bits;
+- read and write a PLA table, and choose between ROM, PLA and PAL for a job.
 
 ## Where this fits
 
-[Lesson 3](lesson:decoders-encoders) proved that the outputs of an $n$:$2^n$ decoder are the $2^n$
-minterms, and that ORing the right outputs realises any function. A ROM is exactly that circuit with
-the OR connections left programmable, so this lesson is Lesson 3 made into a product. The PLA and PAL
-come from the other end: they are the two-level AND–OR circuits of
+[Lesson 3](lesson:decoders-encoders) proved that the outputs of an $n$:$2^n$ decoder are the
+$2^n$ minterms, and that ORing the right outputs realises any function. A ROM is exactly that
+circuit with the OR connections left programmable, so this lesson is Lesson 3 made into a
+product.
+
+The PLA and PAL come from the other end: they are the two-level AND–OR circuits of
 [Chapter 3, Lesson 4](lesson:two-level-implementation) printed as a grid, with the shared product
-terms of multi-output minimisation becoming shared rows. The arithmetic that fills a multiplier or
-adder table (how wide a sum or a product is) is in [Chapter 1, Lesson 9](lesson:code-arithmetic);
-adder and multiplier **circuits** were built from gates in Chapter 4 (arithmetic circuits), and here we
-only count their inputs and outputs.
+terms of multi-output minimisation becoming shared rows.
+
+The arithmetic that fills a multiplier or adder table (how wide a sum or a product is) is in
+[Chapter 1, Lesson 9](lesson:code-arithmetic); adder and multiplier **circuits** were built from
+gates in Chapter 4 (arithmetic circuits), and here we only count their inputs and outputs.
 
 :::table{#radar title="GATE radar: ROM, PLA and PAL" depth="quick"}
 | What | Detail |
@@ -54,10 +78,13 @@ only count their inputs and outputs.
 
 :::intuition{#rom-intuition title="A printed truth table" depth="standard"}
 Imagine the truth table of a 3-input, 2-output function printed on a card: eight rows, each row a
-line of two answer bits. To use it you do not simplify anything. You read the input as a row number,
-put your finger on that row, and read the two bits across. A **read-only memory** is that card in
-silicon. The input bits are the **address** (the row number), a decoder puts its finger on exactly one
-row (one word line goes high), and the stored bits of that row appear on the outputs.
+line of two answer bits. To use it you do not simplify anything.
+
+You read the input as a row number, put your finger on that row, and read the two bits across. A
+**read-only memory** is that card in silicon.
+
+The input bits are the **address** (the row number), a decoder puts its finger on exactly one row
+(one word line goes high), and the stored bits of that row appear on the outputs.
 
 The striking consequence: a ROM never needs minimisation. A function with 200 product terms and a
 function with one cost the same, because the ROM stores every row whether the expression is short or
@@ -82,10 +109,11 @@ wherever it has a 0, leave it open. In array drawings a cross (×) at a crosspoi
 connection that is made, a dot marks a fixed connection, and no mark means no connection.
 :::
 
-The decoder's job is the one Lesson 3 described: for every address exactly one word line is 1, and
-that line is the minterm of the address. Each OR gate then outputs 1 exactly when the active word line
-is one of the lines connected to it. That is all a ROM is, and it already explains why it can store any
-function at all.
+The decoder's job is the one Lesson 3 described: for every address exactly one word line is 1,
+and that line is the minterm of the address.
+
+Each OR gate then outputs 1 exactly when the active word line is one of the lines connected to
+it. That is all a ROM is, and it already explains why it can store any function at all.
 
 :::theorem{#rom-any-function name="A ROM realises every function of its inputs" depth="standard"}
 A $2^n \times m$ ROM can be programmed to realise **any** $m$ Boolean functions $f_1, \dots, f_m$ of its
@@ -110,11 +138,13 @@ is combinational.
 :::viz{#rom-viz spec="rom-grid" mode="animate" depth="standard"}
 :::
 
-The animation stores a **3-bit squarer**: the address is a 3-bit number $x$, word $x$ holds $x^2$, and
-there are six output columns $Q_5 \dots Q_0$ because the largest square, $7^2 = 49 = 110001_2$, has six
-bits. So it is an $8 \times 6$ ROM, 48 stored bits. Its last step points out that two of those six
-columns never need storing; why that is so is proved under "Sizing a ROM" below, so take it on trust
-for now.
+The animation stores a **3-bit squarer**: the address is a 3-bit number $x$, word $x$ holds
+$x^2$, and there are six output columns $Q_5 \dots Q_0$ because the largest square,
+$7^2 = 49 = 110001_2$, has six bits.
+
+So it is an $8 \times 6$ ROM, 48 stored bits. Its last step points out that two of those six
+columns never need storing; why that is so is proved under "Sizing a ROM" below, so take it on
+trust for now.
 
 Any other table goes in the same way. Here is an $8 \times 2$ ROM programmed with two other columns:
 the majority of three bits and their odd parity. (They are the carry and the sum of adding three bits,
@@ -150,13 +180,17 @@ combinational logic only the read behaviour matters, so the sizing rules below a
 :::
 
 :::aside{#rom-2d-aside title="Two-dimensional decoding: fewer wires, the same bits" depth="deep"}
-A $1024 \times 1$ ROM drawn as above needs a 10:1024 decoder: 1024 word lines. Real chips fold the
-array into a square. Split the 10 address bits into 5 row bits and 5 column bits: a 5:32 decoder picks
-one of 32 rows, the row delivers 32 stored bits at once, and a 32:1 MUX driven by the other 5 bits picks
-one of them. The number of stored bits (1024) does not change, but the 5:32 decoder has 32 outputs and
-the 32:1 MUX has 32 data inputs: $32 + 32 = 64$ lines instead of 1024 word lines. An uneven split costs more (4 + 6 bits
-gives $16 + 64 = 80$, 3 + 7 bits gives $8 + 128 = 136$), so the balanced split is the cheapest. Nothing
-about the size questions changes: the ROM still holds $2^n \times m$ bits.
+A $1024 \times 1$ ROM drawn as above needs a 10:1024 decoder: 1024 word lines. Real chips fold
+the array into a square. Split the 10 address bits into 5 row bits and 5 column bits: a 5:32
+decoder picks one of 32 rows, the row delivers 32 stored bits at once, and a 32:1 MUX driven by
+the other 5 bits picks one of them.
+
+The number of stored bits (1024) does not change, but the 5:32 decoder has 32 outputs and the
+32:1 MUX has 32 data inputs: $32 + 32 = 64$ lines instead of 1024 word lines.
+
+An uneven split costs more (4 + 6 bits gives $16 + 64 = 80$, 3 + 7 bits gives $8 + 128 = 136$),
+so the balanced split is the cheapest. Nothing about the size questions changes: the ROM still
+holds $2^n \times m$ bits.
 :::
 
 :::note{#recap-rom title="Recap" depth="quick"}
@@ -165,14 +199,24 @@ A $2^n \times m$ ROM is an $n$:$2^n$ decoder (fixed AND plane: every minterm) an
 inputs with no minimisation at all.
 :::
 
+:::world{#world-rom depth="quick"}
+- **Switching a device on:** a processor starts with empty memory. Its first instructions come from a ROM or flash chip that keeps its contents without power.
+- **Sine tables:** small music and motor controllers read $\sin x$ from a stored table, because reading is much quicker than calculating it.
+- **Characters on simple displays:** the shape of each letter is a small block of stored dots. The letter's code is the address.
+- **When a ROM is the wrong choice:** each extra input bit doubles it. An adder for two 32-bit numbers would need $2^{64}$ rows, while the gates of Chapter 4 do the job with a few hundred.
+:::
+
 ## Sizing a ROM
 
 :::intuition{#rom-sizing-intuition title="Count the rows, count the columns" depth="standard"}
-Because a ROM stores the whole truth table, its size is the size of the table. The table has one row
-for every combination of the inputs and one column for every output. Nothing else matters: not how
-complicated the function is, not how many 1s it has, not which rows will "really" be used. So sizing a
-ROM is two counts. How many input bits form the address? That gives the number of words. How many
-output bits does each row need? That gives the word width.
+Because a ROM stores the whole truth table, its size is the size of the table. The table has one
+row for every combination of the inputs and one column for every output.
+
+Nothing else matters: not how complicated the function is, not how many 1s it has, not which rows
+will "really" be used. So sizing a ROM is two counts.
+
+How many input bits form the address? That gives the number of words. How many output bits does
+each row need? That gives the word width.
 :::
 
 :::definition{#rom-sizing term="ROM size for a truth table" depth="standard"}
@@ -205,23 +249,29 @@ $8 \times 2 = 16$ bits: the sixteen 0/1 entries of the programming table above.
 :::
 
 :::trick{#trick-rom-size title="Inputs → words, outputs → width" depth="quick"}
-Write two numbers before anything else: $n$ = total input bits (of **all** operands together) and $m$ =
-output bits. The answer is $2^n \times m$. **Why it works:** the ROM stores one word per input row and one
-bit per output column, so nothing else can enter. **When it fails:** only when outputs can be removed
-(a constant column or a column equal to an input is wired, not stored) or when a question deliberately
-asks for the minimum after such removals; and it is about ROMs only. A PLA or PAL is sized by product
-terms, not by rows.
+Write two numbers before anything else: $n$ = total input bits (of **all** operands together) and
+$m$ = output bits. The answer is $2^n \times m$.
+
+**Why it works:** the ROM stores one word per input row and one bit per output column, so nothing
+else can enter.
+
+**When it fails:** only when outputs can be removed (a constant column or a column equal to an
+input is wired, not stored) or when a question deliberately asks for the minimum after such
+removals; and it is about ROMs only. A PLA or PAL is sized by product terms, not by rows.
 :::
 
 ### Multiplier ROMs
 
 :::intuition{#multiplier-rom-intuition title="A times table you look up instead of working out" depth="standard"}
-Think of the times table on the back of a school notebook: a 10 × 10 grid where you find row 7 and
-column 8 and read 56. Nobody multiplies; they look up. A multiplier ROM is that grid in silicon. The
-key observation is that you need **both** numbers to find the cell: the row alone (7) does not tell
-you the answer. So the ROM's address must be the two operands written side by side, and every cell
-must be wide enough for the biggest answer in the grid, which sits in the bottom-right corner. Those
-two facts are the whole of every GATE multiplier question.
+Think of the times table on the back of a school notebook: a 10 × 10 grid where you find row 7
+and column 8 and read 56. Nobody multiplies; they look up.
+
+A multiplier ROM is that grid in silicon. The key observation is that you need **both** numbers
+to find the cell: the row alone (7) does not tell you the answer.
+
+So the ROM's address must be the two operands written side by side, and every cell must be wide
+enough for the biggest answer in the grid, which sits in the bottom-right corner. Those two facts
+are the whole of every GATE multiplier question.
 :::
 
 :::definition{#multiplier-rom term="A ROM that multiplies" depth="standard"}
@@ -271,38 +321,47 @@ product always holds an $n$-bit × $n$-bit signed product.
 :::
 
 :::trick{#trick-product-bits title="An n-bit × m-bit product has n + m bits" depth="quick"}
-Add the operand widths: 4 × 4 → 8 bits, 8 × 8 → 16, 6 × 4 → 10. **Why it works:** each operand is
-below $2^{\text{width}}$, so the product is below $2^{n+m}$, and the theorem shows the top bit is reached.
-**When it fails:** a 1-bit operand ($1 \times m$ needs only $m$ bits, since multiplying by 0 or 1 just
-copies or clears), and when the operands are restricted (a BCD digit is at most 9, so $9 \times 9 = 81$
-needs 7 bits, not 8). Contrast with addition: an $n$-bit + $n$-bit sum needs only $n + 1$ bits.
+Add the operand widths: 4 × 4 → 8 bits, 8 × 8 → 16, 6 × 4 → 10.
+
+**Why it works:** each operand is below $2^{\text{width}}$, so the product is below $2^{n+m}$,
+and the theorem shows the top bit is reached.
+
+**When it fails:** a 1-bit operand ($1 \times m$ needs only $m$ bits, since multiplying by 0 or 1
+just copies or clears), and when the operands are restricted (a BCD digit is at most 9, so
+$9 \times 9 = 81$ needs 7 bits, not 8). Contrast with addition: an $n$-bit + $n$-bit sum needs
+only $n + 1$ bits.
 :::
 
 :::trap{#trap-rom-width title="A multiplier word of n bits or 2n + 1 bits" depth="standard"}
-Two wrong widths appear in the options of every multiplier question. **$n$ bits** comes from storing
-"a number the size of the operands": for 8 × 8 it gives 64K × 8 (option B in 1996), and the ROM would
-lose the top half of every product above 255. **$2n + 1$ bits** comes from
-mixing up the product with a sum: a sum gains one bit, a product doubles the width, and $(2^n - 1)^2 <
-2^{2n}$ never reaches bit $2n$. The width is the bit-length of the **largest output value**: compute
-$(2^n - 1)^2$ if in doubt.
+Two wrong widths appear in the options of every multiplier question. **$n$ bits** comes from
+storing "a number the size of the operands": for 8 × 8 it gives 64K × 8 (option B in 1996), and
+the ROM would lose the top half of every product above 255.
+
+**$2n + 1$ bits** comes from mixing up the product with a sum: a sum gains one bit, a product
+doubles the width, and $(2^n - 1)^2 < 2^{2n}$ never reaches bit $2n$. The width is the bit-length
+of the **largest output value**: compute $(2^n - 1)^2$ if in doubt.
 :::
 
 :::trap{#trap-bits-vs-words title="Answering in words when the question asks for bits (and K = 1000)" depth="standard"}
-"Size" (1993, 1996, IT 2004) means words × width. "Amount of ROM" or "number of bits" (2012) means the
-product: $256 \times 8 = 2048$ bits $= 2$ Kbit, because $1\text{K} = 1024$. The expected wrong answers:
-**256** (the number of words, forgetting the width), **1 Kbit** (a 4-bit-wide word, $256 \times 4$), and
-**128 bits** ($16 \times 8$, from using one operand as the address). Also watch the prefix: $2^{16} = 64\text{K}$,
-not 65K, and $64\text{K} \times 16$ bits $= 1$ Mbit $= 128$ KB.
+"Size" (1993, 1996, IT 2004) means words × width. "Amount of ROM" or "number of bits" (2012)
+means the product: $256 \times 8 = 2048$ bits $= 2$ Kbit, because $1\text{K} = 1024$.
+
+The expected wrong answers: **256** (the number of words, forgetting the width), **1 Kbit** (a
+4-bit-wide word, $256 \times 4$), and **128 bits** ($16 \times 8$, from using one operand as the
+address). Also watch the prefix: $2^{16} = 64\text{K}$, not 65K, and $64\text{K} \times 16$ bits
+$= 1$ Mbit $= 128$ KB.
 :::
 
 ### Other tables in a ROM
 
 :::intuition{#rom-tables-intuition title="Every table is just inputs and outputs" depth="standard"}
 A ROM never asks what a table means. An adder, a code converter and a squarer look completely
-different as circuits, but to a ROM each is a list of rows (one per input combination) and columns
-(one per output bit). So once you can count the input bits and the output bits of a table, you can
-size its ROM. The only care needed is in the counting itself: a carry-in is an input too, a sum is
-one bit wider than its operands, and some outputs turn out to need no column at all.
+different as circuits, but to a ROM each is a list of rows (one per input combination) and
+columns (one per output bit).
+
+So once you can count the input bits and the output bits of a table, you can size its ROM. The
+only care needed is in the counting itself: a carry-in is an input too, a sum is one bit wider
+than its operands, and some outputs turn out to need no column at all.
 :::
 
 :::definition{#rom-tables term="Sizing common tables" depth="standard"}
@@ -325,10 +384,11 @@ $(2^n - 1) + (2^n - 1) + 1 = 2^{n+1} - 1$; see [Chapter 1, Lesson 9](lesson:code
 
 :::intuition{#rom-constant-bits-intuition title="A column that remembers nothing" depth="standard"}
 A ROM column is memory: it earns its place by holding a pattern of 0s and 1s that nothing else
-supplies. A column that never changes (always 0, or always 1) remembers nothing, and neither does a
-column that always repeats one of the address bits, because that bit is already on a wire. Such a
-column can be a wire to ground, to the supply or to the address bit instead. The surprise is that
-squares have two such columns, for every width.
+supplies. A column that never changes (always 0, or always 1) remembers nothing, and neither does
+a column that always repeats one of the address bits, because that bit is already on a wire.
+
+Such a column can be a wire to ground, to the supply or to the address bit instead. The surprise
+is that squares have two such columns, for every width.
 :::
 
 :::theorem{#rom-constant-bits name="Output columns that need no storage; bit 1 of a square is always 0" depth="standard"}
@@ -453,11 +513,13 @@ K = 1024.
 ## Building a bigger ROM from smaller chips
 
 :::intuition{#expansion-intuition title="Wider by standing side by side, taller by taking turns" depth="standard"}
-Suppose your chips are too narrow: they store 4 bits per word and you need 8. Put two chips side by
-side, feed both the same address, and read 4 bits from each: together every address yields 8 bits.
-Now suppose your chips are too short: they hold 1K words and you need 4K. Stack four of them and let
-them take turns: the extra two address bits decide **which** chip answers, through a decoder driving the
-chips' enable (chip-select) inputs, and only that chip drives the outputs.
+Suppose your chips are too narrow: they store 4 bits per word and you need 8. Put two chips side
+by side, feed both the same address, and read 4 bits from each: together every address yields 8
+bits. Now suppose your chips are too short: they hold 1K words and you need 4K.
+
+Stack four of them and let them take turns: the extra two address bits decide **which** chip
+answers, through a decoder driving the chips' enable (chip-select) inputs, and only that chip
+drives the outputs.
 :::
 
 :::definition{#rom-expansion term="ROM expansion" depth="standard"}
@@ -485,11 +547,13 @@ holds $w b$ bits; for $4\text{K} \times 16$ from $1\text{K} \times 4$ the ratio 
 $\frac{4096 \cdot 16}{1024 \cdot 4} = 16$ and the formula gives $4 \times 4 = 16$.
 :::
 
-The animation builds exactly that $4\text{K} \times 16$ memory. Watch the two directions separately.
-Along a row, four chips stand side by side and each hands over 4 of the 16 bits; across the rows, the
-2:4 decoder on $A_{11}A_{10}$ lights one enable line, so only one row of four chips answers. The low
-address bits $A_9 \dots A_0$ run to all sixteen chips at once: every chip looks up the same word
-number inside itself, and the decoder decides whose answer counts.
+The animation builds exactly that $4\text{K} \times 16$ memory. Watch the two directions
+separately. Along a row, four chips stand side by side and each hands over 4 of the 16 bits;
+across the rows, the 2:4 decoder on $A_{11}A_{10}$ lights one enable line, so only one row of
+four chips answers.
+
+The low address bits $A_9 \dots A_0$ run to all sixteen chips at once: every chip looks up the
+same word number inside itself, and the decoder decides whose answer counts.
 
 :::viz{#rom-expansion-viz spec="rom-expansion" mode="animate" depth="standard"}
 :::
@@ -585,32 +649,41 @@ enables). Chips $= (W/w) \times \lceil B/b \rceil$. Remove constant output bits 
 ## PLA: build only the terms you need
 
 :::intuition{#pla-intuition title="A ROM wastes rows; a PLA rents only what it uses" depth="standard"}
-A 16-input ROM builds all 65 536 minterms, even if the functions you want are $AB + C'D$ and $AB + E$.
-Those two functions need only three product terms. A **programmable logic array** keeps the ROM's
-grid idea but makes the AND plane programmable too: instead of a fixed decoder that builds every
-minterm, it has a modest number of AND gates, and you choose which literals each one takes. Then the OR
-plane picks, for each output, which of those AND gates to OR together. A term used by two outputs is
-built once and connected to both, exactly the sharing of multi-output minimisation.
+A 16-input ROM builds all 65 536 minterms, even if the functions you want are $AB + C'D$ and
+$AB + E$. Those two functions need only three product terms.
+
+A **programmable logic array** keeps the ROM's grid idea but makes the AND plane programmable
+too: instead of a fixed decoder that builds every minterm, it has a modest number of AND gates,
+and you choose which literals each one takes.
+
+Then the OR plane picks, for each output, which of those AND gates to OR together. A term used by
+two outputs is built once and connected to both, exactly the sharing of multi-output
+minimisation.
 :::
 
 :::definition{#pla-def term="Programmable logic array (PLA)" depth="standard"}
-A PLA of size **$n \times p \times m$** has $n$ inputs (each available true and complemented through
-input buffers, so $2n$ literal lines), $p$ AND gates (the **product terms**, the AND plane, programmable:
-each AND may take any of the $2n$ literals), and $m$ OR gates (the outputs, the OR plane, programmable:
-each OR may take any of the $p$ terms). Many PLAs also have an XOR on each output with a programmable
-second input, so each output can be taken true or complemented.
+A PLA of size **$n \times p \times m$** has $n$ inputs (each available true and complemented
+through input buffers, so $2n$ literal lines), $p$ AND gates (the **product terms**, the AND
+plane, programmable: each AND may take any of the $2n$ literals), and $m$ OR gates (the outputs,
+the OR plane, programmable: each OR may take any of the $p$ terms).
+
+Many PLAs also have an XOR on each output with a programmable second input, so each output can be
+taken true or complemented.
 
 Programmable crosspoints: $2n \cdot p$ in the AND plane plus $p \cdot m$ in the OR plane (plus $m$
 polarity fuses if the outputs can be inverted). A ROM, in comparison, has $2^n \cdot m$.
 :::
 
 :::intuition{#pla-table-intuition title="Writing a PLA program down" depth="standard"}
-A ROM's program is its truth table. A PLA has no truth table inside it, only a list of product terms
-and a list of which outputs use which terms, so it needs its own way of being written down. The idea
-is to give every AND gate one line of text: for each input, say whether the gate takes the true
-literal, the complemented literal or neither; for each output, say whether that output's OR gate is
-connected to this AND gate. A fuse programmer reads exactly such a table, and GATE-style questions
-often hand you one and ask what it computes.
+A ROM's program is its truth table. A PLA has no truth table inside it, only a list of product
+terms and a list of which outputs use which terms, so it needs its own way of being written down.
+
+The idea is to give every AND gate one line of text: for each input, say whether the gate takes
+the true literal, the complemented literal or neither; for each output, say whether that output's
+OR gate is connected to this AND gate.
+
+A fuse programmer reads exactly such a table, and GATE-style questions often hand you one and ask
+what it computes.
 :::
 
 :::definition{#pla-program-table term="The PLA programming table" depth="standard"}
@@ -632,10 +705,12 @@ For $f_1 = AB + BC'$ and $f_2 = AB + A'C$ (the easy example below):
 | $A'C$ | 0 | – | 1 | – | 1 |
 | polarity | | | | T | T |
 
-**Reading it back:** each input pattern is a cube (the 1/0 entries are fixed, the dashes are free),
-and each output is the OR of the rows marked 1 in its column, complemented if its polarity is C. The
-number of rows is $p$. A dash costs nothing: it only means that both of that input's links into the
-AND gate are left open.
+**Reading it back:** each input pattern is a cube (the 1/0 entries are fixed, the dashes are
+free), and each output is the OR of the rows marked 1 in its column, complemented if its polarity
+is C. The number of rows is $p$.
+
+A dash costs nothing: it only means that both of that input's links into the AND gate are left
+open.
 :::
 
 :::viz{#pla-viz spec="pla-planes" mode="animate" depth="standard"}
@@ -657,11 +732,13 @@ inputs.
 :::
 
 :::derivation{#pla-term-count of="the PLA term count and link count" depth="standard"}
-Each output $f_j$ is an OR of some product lines, so the lines connected to $f_j$ form an SOP of $f_j$:
-every line is an implicant of $f_j$ and together they cover its 1s. The set of all lines is the union of
-these SOPs, and its size is $p$. Minimising $p$ is therefore exactly the multi-output problem "fewest
-distinct implicants such that each output's 1s are covered by its own implicants", which is what
-`pla_min_terms` searches exhaustively in the checks.
+Each output $f_j$ is an OR of some product lines, so the lines connected to $f_j$ form an SOP of
+$f_j$: every line is an implicant of $f_j$ and together they cover its 1s.
+
+The set of all lines is the union of these SOPs, and its size is $p$. Minimising $p$ is therefore
+exactly the multi-output problem "fewest distinct implicants such that each output's 1s are
+covered by its own implicants", which is what `pla_min_terms` searches exhaustively in the
+checks.
 
 **Links.** For $n = 3$, $p = 4$, $m = 2$: $2 \cdot 3 \cdot 4 + 4 \cdot 2 = 24 + 8 = 32$ crosspoints (34 with
 output polarity), against $2^3 \cdot 2 = 16$ for an $8 \times 2$ ROM. **Sanity check:** for small $n$ the
@@ -671,11 +748,13 @@ $2^{16} \cdot 2 = 131\,072$.
 :::
 
 :::definition{#pla-complement term="The complement trick" depth="standard"}
-With programmable output polarity, an output may be built as $f'$ and inverted at the output. Since $f'$
-is the OR of the 0-cells, its minimal SOP can have far fewer terms than $f$'s, and its terms may be
-shareable with other outputs. For each output, minimise **both** $f$ and $f'$, and choose the
-combination of polarities whose terms, shared, are fewest. With $m$ outputs there are $2^m$
-combinations to try (4 for two outputs).
+With programmable output polarity, an output may be built as $f'$ and inverted at the output.
+Since $f'$ is the OR of the 0-cells, its minimal SOP can have far fewer terms than $f$'s, and its
+terms may be shareable with other outputs.
+
+For each output, minimise **both** $f$ and $f'$, and choose the combination of polarities whose
+terms, shared, are fewest. With $m$ outputs there are $2^m$ combinations to try (4 for two
+outputs).
 :::
 
 :::trap{#trap-pla-literal title="Counting a single-literal output as free" depth="quick"}
@@ -817,22 +896,29 @@ program is written as a table: one row per term, 1 / 0 / – per input, 1 / – 
 ## PAL, and choosing between the three
 
 :::intuition{#pal-intuition title="Private AND gates for each output" depth="standard"}
-A PLA's two programmable planes make it flexible but slow and costly (every signal crosses two fuse
-arrays). A **PAL** (programmable array logic) keeps the programmable AND plane but **hard-wires** the OR
-plane: each output OR gate is permanently connected to its own small group of AND gates, say 2 to 8.
-Programming is simpler and the chip is faster, and the price is that no product term can be shared:
-if two outputs need $AB$, the PAL builds it twice, once in each group.
+A PLA's two programmable planes make it flexible but slow and costly (every signal crosses two
+fuse arrays). A **PAL** (programmable array logic) keeps the programmable AND plane but
+**hard-wires** the OR plane: each output OR gate is permanently connected to its own small group
+of AND gates, say 2 to 8.
+
+Programming is simpler and the chip is faster, and the price is that no product term can be
+shared: if two outputs need $AB$, the PAL builds it twice, once in each group.
 :::
 
 :::definition{#pal-def term="Programmable array logic (PAL)" depth="standard"}
-A PAL has a **programmable AND plane** and a **fixed OR plane**: output $j$ is the OR of a fixed group of
-$k_j$ AND gates that feed no other output. An output $f$ fits only if its minimal SOP has at most $k_j$
-terms (for an output with a fixed inverter, it is $f'$ whose SOP must fit, since the group's OR is
-complemented on its way out). Don't-cares may be used in that minimisation, because the PAL is free to
-output anything on rows that never occur. The AND gates needed are the **sum** of the outputs' minimal term counts, and a PAL with the same
-$k$ for every output needs $k \ge$ the largest count, so $k \times m$ AND gates in all. Many PALs add
-flip-flops and feedback at the outputs (registered PALs); that is sequential logic and outside this
-lesson.
+A PAL has a **programmable AND plane** and a **fixed OR plane**: output $j$ is the OR of a fixed
+group of $k_j$ AND gates that feed no other output.
+
+An output $f$ fits only if its minimal SOP has at most $k_j$ terms (for an output with a fixed
+inverter, it is $f'$ whose SOP must fit, since the group's OR is complemented on its way out).
+
+Don't-cares may be used in that minimisation, because the PAL is free to output anything on rows
+that never occur.
+
+The AND gates needed are the **sum** of the outputs' minimal term counts, and a PAL with the same
+$k$ for every output needs $k \ge$ the largest count, so $k \times m$ AND gates in all. Many PALs
+add flip-flops and feedback at the outputs (registered PALs); that is sequential logic and
+outside this lesson.
 :::
 
 :::table{#pld-compare title="ROM vs PLA vs PAL" depth="standard"}
@@ -848,22 +934,27 @@ lesson.
 :::
 
 :::trap{#trap-pal-sharing title="Sharing product terms in a PAL" depth="standard"}
-Counting a PAL like a PLA is the classic slip. For $f_1 = AB + BC'$ and $f_2 = AB + A'C$ the PLA needs 3
-terms, so students answer 3 for the PAL too. The PAL's OR plane is fixed: $AB$ must be built in
-$f_1$'s group **and** in $f_2$'s group, so the answer is 4. The reverse slip also costs marks: a PAL
-whose groups have 2 AND gates cannot hold a 3-term output at all, even if another output leaves
-gates unused (the parity example below works the same slip through, with 3-gate groups and a 4-term
-output).
+Counting a PAL like a PLA is the classic slip. For $f_1 = AB + BC'$ and $f_2 = AB + A'C$ the PLA
+needs 3 terms, so students answer 3 for the PAL too. The PAL's OR plane is fixed: $AB$ must be
+built in $f_1$'s group **and** in $f_2$'s group, so the answer is 4.
+
+The reverse slip also costs marks: a PAL whose groups have 2 AND gates cannot hold a 3-term
+output at all, even if another output leaves gates unused (the parity example below works the
+same slip through, with 3-gate groups and a 4-term output).
 :::
 
 :::aside{#lut-aside title="FPGA look-up tables are tiny ROMs" depth="deep"}
 Larger programmable chips keep the same ideas. A **CPLD** is many PAL-like blocks joined by a
-programmable switch matrix. An **FPGA** is a grid of logic blocks in a mesh of programmable wiring, and
-each block's logic is a **look-up table (LUT)**: a $k$-input LUT is a $2^k \times 1$ memory (typically
-$k = 4$ to 6) holding the truth table of any $k$-input function, read through a $2^k$:1 MUX tree
-driven by the inputs. It is a ROM in the sense of this lesson, except that its contents sit in SRAM
-cells loaded at power-up, so in most FPGAs the configuration is lost at power-off and reloaded from a
-separate non-volatile memory. Sizing a LUT is the ROM rule: $k$ inputs → $2^k$ bits per output.
+programmable switch matrix.
+
+An **FPGA** is a grid of logic blocks in a mesh of programmable wiring, and each block's logic is
+a **look-up table (LUT)**: a $k$-input LUT is a $2^k \times 1$ memory (typically $k = 4$ to 6)
+holding the truth table of any $k$-input function, read through a $2^k$:1 MUX tree driven by the
+inputs.
+
+It is a ROM in the sense of this lesson, except that its contents sit in SRAM cells loaded at
+power-up, so in most FPGAs the configuration is lost at power-off and reloaded from a separate
+non-volatile memory. Sizing a LUT is the ROM rule: $k$ inputs → $2^k$ bits per output.
 :::
 
 ### Worked examples: PAL
@@ -996,12 +1087,13 @@ a fixed inverting output it is $f'$ that must fit. ROM = fixed AND (all minterms
 
 ## Try it
 
-Pick a 3-variable function in the **implement** tab and choose the decoder + OR target. The OR gate's
-inputs are exactly the word lines a ROM column would connect: one ROM output column is one decoder + OR
-realisation, and a ROM with $m$ outputs is $m$ such OR gates sharing one decoder. If the lab shows a NOR
-of the 0-rows instead (it does when that list is shorter than the list of 1-rows), that is the
-complement form. A ROM column always stores the 1-rows, so connect the other word lines: the ones the NOR
-leaves out.
+Pick a 3-variable function in the **implement** tab and choose the decoder + OR target. The OR
+gate's inputs are exactly the word lines a ROM column would connect: one ROM output column is one
+decoder + OR realisation, and a ROM with $m$ outputs is $m$ such OR gates sharing one decoder.
+
+If the lab shows a NOR of the 0-rows instead (it does when that list is shorter than the list of
+1-rows), that is the complement form. A ROM column always stores the 1-rows, so connect the other
+word lines: the ones the NOR leaves out.
 
 :::lab{#lab-rom lab="comb-workbench" tab="implement" depth="standard"}
 :::

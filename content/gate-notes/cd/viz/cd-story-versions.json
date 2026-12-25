@@ -1,0 +1,330 @@
+{
+ "version": 1,
+ "title": "Which report do you mean?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Three people work with one file named report. Asha writes it, Ben changes it, Chitra reads it.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "user",
+   "label": "Chitra",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "f1",
+   "icon": "file",
+   "label": "report",
+   "cx": 120,
+   "cy": 165,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "f2",
+   "icon": "file",
+   "label": "report",
+   "hidden": true,
+   "cx": 320,
+   "cy": 165,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "f3",
+   "icon": "file",
+   "label": "report",
+   "hidden": true,
+   "cx": 520,
+   "cy": 165,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "q",
+   "label": "Chitra: “the report is wrong”",
+   "size": 14,
+   "hidden": true,
+   "x": 100,
+   "y": 230,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 260,
+    "w": 312,
+    "h": 48
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 312,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha writes the report. Ben opens it, changes it and saves it under the same name.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Same name, new content"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chitra says: the report is wrong. Which one? The first is gone, and nobody can tell which one was read.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One name, two meanings"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a new rule: never save over a file. Every change gets a new number.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "report 1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "report 2",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Every write makes a new name"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Report 2 is wrong. Now the sentence has one meaning, today and next year.",
+   "patches": [
+    {
+     "id": "f1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "label": "“report 2 is wrong”",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A name says where it was made"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two people may change report 1 in different ways. Later somebody has to say which one counts: report 3 is one of the two. In a compiler this line is called φ.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "f1",
+     "set": {
+      "label": "report 2a"
+     }
+    },
+    {
+     "id": "f2",
+     "set": {
+      "label": "report 2b",
+      "hidden": false
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "f3",
+     "set": {
+      "label": "report 3",
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Where two ways meet: φ"
+     }
+    }
+   ]
+  }
+ ]
+}

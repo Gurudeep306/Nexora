@@ -20,40 +20,78 @@ sources:
 updated: "2026-12-03"
 ---
 
-A program does not see memory as one long row of bytes. It sees **itself**: its code, its global data, its stack, its heap, and the libraries it uses. Each of those parts wants to be addressed from zero — "the first byte of my code", "the top of my stack" — and each wants to be protected from the others. **Segmentation** is the memory-management scheme built on exactly that view: memory is divided into named **segments**, and every address a program uses is a pair — which segment, and how far into it. This lesson builds segmentation from that idea, shows the hardware that makes it work (a **segment table** of base and limit registers), then follows a program's journey from source file to running process: **linking** (static and dynamic), **loading**, **relocation**, **overlays** and **dynamic loading**.
+A group of seven gets on the bus, and there are not seven free seats side by side. But look at the group: it is made of three families, and only the families really need to sit together. There is a gap for three, a gap for two and another gap for two. Suddenly everybody has a seat.
+
+A program is like this group. It consists of parts: the code, the global data, the stack, the heap, the libraries. Each part must stay together. The whole does not have to.
+
+:::why{#why-segmentation}
+- **The problem:** a whole process needs one big gap, and big gaps are rare.
+- **The obvious way:** wait for one, or push all blocks together. Both cost time.
+- **What we overlooked:** a program is not one thing. Its parts are of different kinds. Code should never be written to, a stack grows, a library could be shared.
+- **The idea:** give every part its own block, its own start, its own length and its own rights. An address then says *which part* and *how far into it*.
+:::
+
+:::viz{#story-families-viz spec="os-story-families" mode="animate"}
+:::
+
+:::terms{#terms-segmentation}
+- **Segment:** one part of a program that belongs together, such as the code or the stack.
+- **Base:** the physical address where a segment begins.
+- **Limit:** the length of the segment.
+- **Offset:** how far into the segment, counted from 0.
+- **Segment table:** the list with base and limit for each segment of a process.
+- **Module:** the machine code made from one source file.
+- **To relocate:** to correct addresses when the place changes.
+:::
+
+:::world{#world-segmentation}
+- **"Segmentation fault":** the message you get when a C program uses a wrong pointer. The name comes from this lesson, although today it is usually paging that finds the mistake.
+- **Program files:** a Linux program file is still divided into parts such as `.text` for code and `.data` for variables.
+- **Shared libraries:** the `.so` files on Linux and the `.dll` files on Windows are linked when the program starts or runs.
+- **Old PCs:** Intel's 8086 formed each address from a segment and an offset.
+:::
+
+**The path.** First the parts, the table and the check. Then sharing and protection, and segments that are themselves cut into pages. In the second half we follow a program from source file to running process: **linking**, **loading**, **relocation**, and **overlays**.
 
 ## Where this fits
 
-The previous lesson of this chapter (contiguous allocation) put each whole process in one block of physical memory, which leads to fragmentation and to a hard ceiling: the process must fit. Segmentation removes the ceiling by giving each *part* of the process its own block. The next lessons (paging, the TLB, multilevel page tables) solve fragmentation itself; **segmentation with paging**, covered in the middle of this lesson, is the scheme real machines (x86, MULTICS) actually used, and it is where several GATE questions live. Linking and loading answer a different question — how the bytes on disk become a process in memory at all — and GATE asks about relocation constants, overlay sizes and dynamic linking by name.
-
-:::table{#radar title="GATE radar: segmentation, linking and loading" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 10 (1994, 1995, 1998 ×2, 1999 ×3, 2002, 2003, IT-2006) |
-| Marks | 2 one-mark MCQ (1995, 1998-a-28), 2 two-mark MCQ (1998-a-51, 2002, 2003, IT-2006 — five 2-mark), 1 two-mark DESC ×3 (1999), 1 MCQ (1994) |
-| Pattern 1 | Segment-table / paged-segmentation facts: why the segment table is paged (1995), segmented-paging sizing (1999 a/b/c) |
-| Pattern 2 | Relocation constants of modules loaded in order (1998) |
-| Pattern 3 | Overlay tree → required partition size (1998), overlay vs virtual memory statement (1994) |
-| Pattern 4 | Dynamic linking: security concern (2002), NOT an advantage (2003) |
-| Pattern 5 | Storage-overhead ordering: segmentation vs paging vs segmentation+paging (IT-2006) |
-| What examiners test | limit check before base+d; protection bits; <s,p,d> walk; page table fitting one page; TLB tag bits; PTE spare bits; prefix-sum relocation constants; max root-to-leaf overlay path; S < P < T overheads |
-:::
+- **You can already:** place a whole process in one block, with one base and one limit ([contiguous allocation](lesson:contiguous-allocation)).
+- **What is still missing:** the process must fit into one gap, and all of its memory has the same rights.
+- **What you get here:** a base, a limit and rights for *each part*. And the answer to another question: how does a file on the disk become a process at all?
+- **What comes next:** a big segment still needs a big gap. Paging removes that problem for good.
 
 ## The user's view of memory: segments
 
 :::intuition{#seg-intuition title="A program is a collection of named parts, each addressed from zero" depth="standard"}
-Open any C program: there is `main` and the other functions (code), global variables (data), local variables that live and die with each call (stack), memory from `malloc` (heap), and library code such as `printf`. Programmers think of each of these separately: "offset 40 in the stack frame", "the third global". A good memory scheme should let the machine think the same way: give each part a **name** (the segment number) and let addresses inside it start at zero. The hardware then maps (name, offset) to a physical address.
+Open any C program and look at its parts:
+
+- `main` and the other functions: **code**;
+- the global variables: **data**;
+- the local variables, which come and go with each call: **stack**;
+- memory from `malloc`: **heap**;
+- `printf` and its friends: a **library**.
+
+You already think of them separately: "the third global", "the top of the stack". So let the machine do it too. Each part gets a number, and inside each part we count from zero.
 :::
 
 :::definition{#logical-address term="Logical (virtual) address and address space" depth="standard"}
-The **address space** of a process is the set of addresses it can use. When the machine uses segmentation, each address the CPU generates is a **logical address** of the form $\langle s, d \rangle$: a **segment number** $s$ and an **offset** $d$ inside that segment. The collection of all segments with their limits is the process's **logical address space**; the range of physical memory actually available is the **physical address space**. The memory-management unit (MMU) translates one into the other.
+The **address space** of a process is the set of addresses it can use. With segmentation, each **logical address** is a pair $\langle s, d \rangle$: a **segment number** $s$ and an **offset** $d$ inside this segment.
+
+- All segments with their limits form the **logical address space**.
+- The real memory is the **physical address space**.
+- The MMU translates one into the other.
 :::
 
 :::definition{#segment term="Segment" depth="standard"}
 A **segment** is a logically distinct part of a process's address space — code, data, stack, heap, a library — with its own name (number) and its own length. A segment is a *contiguous* block of physical memory, but different segments of the same process need not be contiguous with each other.
 :::
 
-Segmentation therefore has two big wins over one big flat block per process. First, each segment can grow or shrink independently (the stack grows, the heap grows). Second, **protection and sharing are natural**: the code segment can be marked read-execute only, the stack read-write, and a library segment can be shared by many processes. Both wins come from the segment table, next.
+What have we gained compared with one block for everything?
+
+- **The parts can grow on their own.** The stack and the heap do not get in each other's way so easily.
+- **Rights and sharing come naturally.** Code: read and execute only. Stack: read and write. A library: one copy for many processes.
+
+Both come from a small table, which is next.
 
 :::note{#recap-segments title="Recap" depth="quick"}
 Segmentation matches the programmer's view: a logical address is $\langle s, d\rangle$, and each segment is a named, contiguous, independently sized block of physical memory.
@@ -62,11 +100,17 @@ Segmentation matches the programmer's view: a logical address is $\langle s, d\r
 ## The segment table: base and limit
 
 :::intuition{#seg-table-intuition title="Two numbers per segment are enough to place and police it" depth="standard"}
-To place a segment in physical memory you need to know where it starts — the **base**. To police accesses you need to know how long it is — the **limit**. One pair of registers per segment does the whole job: any offset smaller than the limit is legal, and the physical address is just base + offset. Anything else is a trap.
+What must the machine know about each part? Only two numbers, the same two as before: where it **begins** and how **long** it is. One process had one pair. Now it has one pair *per part*, and the pairs are written under each other in a table. The segment number tells which line to read.
 :::
 
 :::definition{#segment-table term="Segment table, base and limit" depth="standard"}
-The **segment table** holds one entry per segment of the process. Each entry stores the **base** (the segment's starting physical address) and the **limit** (the segment's length in bytes; legal offsets are $0 \le d < \text{limit}$), plus **protection bits** (next section) and a valid bit. Small machines keep the table in special hardware registers with a **segment-table base register (STBR)** pointing at it; big machines keep it in memory. Address translation for $\langle s, d\rangle$:
+The **segment table** has one entry per segment of the process. Each entry holds
+
+- the **base**, the physical address where the segment begins;
+- the **limit**, its length in bytes. Legal offsets are $0 \le d < \text{limit}$;
+- **protection bits** and a valid bit (next section).
+
+A small table can sit in fast registers. A large one is in memory, and a **segment-table base register (STBR)** points to it. Translation of $\langle s, d\rangle$:
 
 1. if $s$ is outside the table or the entry is invalid → trap;
 2. if $d \ge \text{limit}[s]$ → trap (segmentation fault);
@@ -189,13 +233,18 @@ s0 (32000, 900), s1 (48000, 300), s2 (1000, 500); translations 1499 and 48299. N
 ## Protection and sharing
 
 :::intuition{#protect-intuition title="A hotel key card that opens only your floor, and only your door" depth="standard"}
-A hotel key card carries permissions, not addresses: it may open your floor's lift but not another floor, and your room but not the safe. Segment protection bits work the same way — each segment says which operations (read, write, execute) are allowed, and the hardware checks the card on every access. Sharing is handing the same door to two guests: both key cards can point at the same room.
+Now each part has its own line in the table, so each part can have its own rights. Think of a hotel key card: it opens your room and the gym, but not the kitchen. In the same way a line says "read, but do not write".
+
+And sharing? Two guests can have a key to the same room. Two processes can each have a line that points to the **same** segment.
 :::
 
 **Why it matters in GATE:** protection questions ask which access traps (write to code, execute data) and sharing questions ask who sees a write — both are just "which bits does this entry allow". **Common mistake:** thinking a shared segment is writable by everyone; each process is policed by its own entry's bits.
 
 :::definition{#seg-protect term="Protection bits and the valid bit" depth="standard"}
-Each segment-table entry carries **protection bits**: read, write and execute permissions (some machines add more, e.g. a dirty bit). An access of a type the bits forbid traps to the OS. A **valid bit** marks whether the segment exists in this process; referencing an invalid segment traps. Together the limit and the protection bits mean a process can never read, write or jump outside what its own table allows.
+- **Protection bits** say what is allowed: read, write, execute. An access of another kind traps to the OS.
+- A **valid bit** says whether this segment exists in the process at all. If not, the access traps.
+
+Together with the limit this means: a process cannot read, write or jump anywhere its own table does not allow.
 :::
 
 :::viz{#seg-protect-viz spec="os-mem-seg-protect" mode="animate" depth="standard"}
@@ -204,7 +253,10 @@ Each segment-table entry carries **protection bits**: read, write and execute pe
 The classic use of protection bits is making **code read-execute only**: a bug that writes over its own instructions traps instead of corrupting the program. Data and stack are read-write, not executable, so data cannot be run as code by accident or on purpose.
 
 :::definition{#seg-sharing term="Sharing segments" depth="standard"}
-**Sharing** is done by giving two processes' segment tables entries that point to the *same* base and limit for some segment. Both processes then translate the same $\langle s, d\rangle$ in that segment to the same physical address, so they see the same bytes. A shared library is shared this way; private segments simply have different bases. Sharing is per segment, read/write control still applies per process via its own protection bits.
+**Sharing** means that the segment tables of two processes each have an entry with the *same* base and limit. Both reach the same bytes. This is how a library can be shared.
+
+- Private segments simply have different bases.
+- The rights are kept per process: one may write to the shared segment while the other may only read it.
 :::
 
 :::viz{#seg-sharing-viz spec="os-mem-seg-sharing" mode="animate" depth="standard"}
@@ -253,7 +305,9 @@ Limit check: $d < \text{limit}[s]$ else trap. Protection bits police the *kind* 
 ## Segmentation with paging
 
 :::intuition{#segpaging-intuition title="A library with shelves and a catalogue per shelf" depth="standard"}
-Pure segmentation is like a library where every book must sit on one long shelf: a big encyclopedia (the stack) needs one contiguous run of shelf, and the library fragments. Now imagine each book is instead shelved in fixed-size boxes (pages) that can go on any shelf in any order, while a small catalogue per book (the page table) lists which shelf holds each box. The book no longer needs contiguous space — only its catalogue does.
+One problem has come back. The stack or the heap can be huge, and each segment still has to lie in *one piece*. The families are together, but what about a family of fifty?
+
+So take one more step: cut each segment into small pieces of equal size (**pages**) that can lie anywhere, and keep a small list per segment of where they are. The segment keeps its meaning and its rights, and it no longer needs a big gap.
 :::
 
 Pure segmentation has one awkward leftover: each segment must be one **contiguous** physical block, so a big stack or heap can fragment memory even though the pieces exist. The fix used by real systems: **page each segment**. The segment table entry then points to a **page table** for that segment, and the segment itself is scattered across frames.
@@ -274,7 +328,9 @@ The page tables live in main memory; the segment table may live in hardware regi
 **Why it matters in GATE:** the $\langle s, p, d\rangle$ walk, the two trap conditions, and the cost in memory accesses are all asked (1999, IT-2006, our q14). **Common mistake:** forgetting that the offset is bounded by the page size, not by anything in the segment table.
 
 :::definition{#seg-table-paged term="Why the segment table itself gets paged" depth="standard"}
-A process can have thousands of segments, so its segment table can be far larger than one page. Keeping a huge table contiguous in memory is exactly the problem paging was invented to avoid, so in a paged segmented scheme **the segment table itself is paged**: it is stored in pages and its own page table is walked first. That is why, in a paged segmented scheme, the segment table must have a page table — because the segment table is often too large to fit in one page.
+A process can have thousands of segments. Then the segment table itself is larger than one page, and it would need a big piece of memory in one block. That is exactly what we wanted to get rid of.
+
+So **the segment table is cut into pages too**, and it gets a page table of its own, which is read first. This is the answer to GATE's question "why must the segment table have a page table?": because it is often too large for one page.
 :::
 
 ::::example{#ex-segpaging-1 level="medium" title="A three-part translation" depth="standard"}
@@ -441,7 +497,13 @@ EMAT $= 88 + 42 = 130$ ns. No TLB: $2 t_m = 200$ ns. Pure segmentation (table in
 GATE IT-2006 asks for the *order* of the memory-management overheads. The rule: paging pays one PTE **per page**; segmentation pays one entry **per segment**; segmentation with paging pays both. Since a process usually has far more pages than segments, $S < P$, and the combination is the most expensive, $T > P$.
 
 :::derivation{#segpage-overhead depth="standard"}
-For processes with sizes $s_i$ KB, page size 1 KB, PTE 4 bytes (so 256 entries per page table): two-level paging needs $\sum s_i$ inner PTEs plus $\sum_i \lceil s_i / 256 \rceil$ outer entries — call the byte total $P$. Segmentation needs $\sum_i n_i$ segment-table entries of $S$ bytes — call it $S_{ovh} = S \cdot \sum n_i$ bytes. Segmented paging needs every segment's page table (at least $\sum s_i$ PTEs) **plus** the segment table, so $T \ge P + S_{ovh} - \text{(small overlap)}$, in fact $T = P_{inner} + S_{ovh}$ when segments are paged independently. Hence $S_{ovh} < P < T$ whenever entry sizes are comparable and there are more pages than segments.
+Take processes of sizes $s_i$ KB, with pages of 1 KB and 4-byte entries, so 256 entries fit into one page of a page table.
+
+- **Two-level paging** needs $\sum s_i$ inner entries and $\sum_i \lceil s_i / 256 \rceil$ outer ones. Call the total in bytes $P$.
+- **Segmentation** needs one entry per segment. Call this total $S$.
+- **Segmentation with paging** needs the page-table entries for all pages *and* the segment tables, $T$.
+
+There are far fewer segments than pages, so $S < P$. The combination pays both, so $T > P$. Hence $S < P < T$, as long as the entries are of similar size.
 :::
 
 :::viz{#pyq-it2006-viz spec="os-mem-pyq-it2006" mode="animate" depth="standard"}
@@ -480,7 +542,11 @@ Segmented paging: $\langle s,p,d\rangle$ → segment table (hardware) gives page
 ## From source to running program: linking and loading
 
 :::intuition{#link-intuition title="A program on disk is pieces; a running program is one placed image" depth="standard"}
-A compiler turns one source file into one **object module** full of addresses that are still relative ("call the function at offset 120 in this file"). A big program is many such modules plus libraries, and their pieces must be stitched together and placed into physical memory at addresses that were not known when they were compiled. **Linking** stitches; **loading** places; **relocation** fixes up the addresses during placement.
+You write `main.c`, a friend writes `list.c`, and `printf` was written by somebody else long ago. Each file is translated on its own. When `main.c` calls a function in `list.c`, the compiler does not know its address. It leaves a blank.
+
+- **Linking** joins the pieces and fills in the blanks.
+- **Loading** puts the result into memory.
+- **Relocation** corrects the addresses for the place it got.
 :::
 
 :::definition{#link-pipeline term="Compile → object module → link → load module → process" depth="standard"}
@@ -492,7 +558,13 @@ In **static linking** the linker runs before the program ever runs: it copies th
 :::
 
 :::definition{#dynamic-linking term="Dynamic linking (shared libraries)" depth="standard"}
-In **dynamic linking** the executable contains only a small stub/reference for each library routine. At load time (or first call, run-time linking) the **dynamic linker/loader** finds the library (searching a path known only at run time), maps the **one shared copy** into the process's address space, and patches the calls. Many processes share one physical copy of the library.
+In **dynamic linking** the executable does not contain the library routines, only a small reference to each.
+
+1. When the program starts, or at the first call, the **dynamic linker** looks for the library.
+2. It maps the **one shared copy** into the address space of the process.
+3. It fills in the addresses of the calls.
+
+Many processes use one physical copy of the library.
 :::
 
 :::viz{#dynlink-viz spec="os-mem-dynlink" mode="animate" depth="standard"}
@@ -500,7 +572,13 @@ In **dynamic linking** the executable contains only a small stub/reference for e
 
 **Why it matters in GATE:** 2002 and 2003 pick the two facts students mix up — the run-time search path is the security concern, and "faster startup" is NOT an advantage. **Common mistake:** choosing "faster startup" as an advantage of dynamic linking.
 
-The advantages of shared, dynamically linked libraries over static ones are: **smaller executables**, a **lower total page-fault rate** (one copy of the library's pages is shared by all processes instead of one private copy each), and **no re-linking** of existing programs when the library is updated. What dynamic linking does **not** give is faster startup: the linking work happens at load/run time, so starting is *slower* than a statically linked program. Its security concern is that the **search path for the libraries is not known until run time**, so a hostile library planted on that path can be loaded in place of the real one (DLL hijacking).
+What does it bring, and what does it cost?
+
+- **Smaller program files**, because the library is not inside them.
+- **Fewer page faults in total**, because all processes share one copy of the library's pages.
+- **No re-linking** when the library is updated.
+- **But not a faster start.** The linking is done at load or run time, so the start is *slower* than with static linking.
+- **And a risk.** Where the library is found is **not known until run time**. Somebody may put a harmful file on the search path (DLL hijacking).
 
 :::trap{#trap-dynlink-startup title="Dynamic linking is slower to start, not faster" depth="standard"}
 "Faster program startup" is the classic wrong option (it is the NOT-advantage in GATE 2003). The startup cost of dynamic linking includes resolving the library path and patching calls; static linking paid all of that once, at link time.
@@ -545,11 +623,17 @@ Only the statically linked one. "Existing programs need not be re-linked to take
 ## Loading and relocation
 
 :::intuition{#loading-intuition title="Moving into a hostel: your things are labelled relative to your own box" depth="standard"}
-When you move into a hostel room, you do not know your final bed number when you pack. So you label every item "my box + 3" instead of "bed 42 + 3". On arrival, the warden tells you your base (bed 42) and every label becomes correct by adding that one number. Relocatable loading does exactly this with a relocation constant.
+You pack for a hostel and do not know your room yet. So you do not write "room 42, shelf 3" on the box. You write "my room, shelf 3". On arrival you hear "42", and every label makes sense.
+
+A relocatable program is packed in this way: all addresses are counted from its own start, and one number is added when the place is known.
 :::
 
 :::definition{#loading term="Absolute, relocatable and dynamic loading" depth="standard"}
-**Loading** is placing a load module into physical memory. In **absolute loading** the module carries final physical addresses and must be loaded exactly there (used when a program is always run at the same place). In **relocatable loading** the module carries addresses relative to its start; the loader picks a free base and adds it to every address — this is **relocation**, and the amount added is the module's **relocation constant** (its load base). In **dynamic loading** nothing is loaded until it is first needed (below).
+**Loading** means putting a load module into physical memory.
+
+- **Absolute loading:** the module contains final physical addresses. It must go exactly there.
+- **Relocatable loading:** the addresses are counted from the start of the module. The loader chooses a free place and adds its address everywhere. This is **relocation**, and the number added is the **relocation constant**.
+- **Dynamic loading:** a part is not loaded until it is needed (see below).
 :::
 
 :::definition{#relocation term="Relocation constants" depth="standard"}
@@ -566,7 +650,7 @@ If modules of lengths $L_1, L_2, \dots, L_n$ are loaded contiguously starting at
 If modules of lengths $L_1, L_2, \dots$ are loaded in order from 0, the constants are $0$, $L_1$, $L_1+L_2$, … — never the individual lengths. Worked use (GATE 1998): lengths 200, 800, 600, 500 give $0, 200, 1000, 1600$ (option B), and the sanity check $1600 + 500 = 2100$ equals the total. **Common mistake:** listing $0, 200, 500, 600$, which adds each module's own length instead of the running total.
 :::
 
-There is a second kind of relocation: **run-time relocation**, where addresses are not fixed at load time at all. The hardware adds a **relocation (base) register** to every address the program generates, so the whole program can be moved in physical memory (even repeatedly, e.g. during swapping/compaction) without touching its code. This is the base/limit scheme of the previous chapter's contiguous allocation; segmentation generalises it to per-segment bases.
+There is a second kind: **run-time relocation**. Here nothing in the code is changed. The hardware adds a **relocation (base) register** to every address while the program runs. So the program can be moved again and again, for swapping or compaction. This is the base and limit scheme you know, and segmentation has one such base per segment.
 
 ::::example{#ex-reloc-1 level="gate" title="GATE 1998's relocation constants, re-derived" depth="standard"}
 A linker reads four modules of lengths 200, 800, 600 and 500 words and loads them in that order starting at 0. What are the relocation constants?
@@ -639,11 +723,15 @@ Match: (a) an OS that always runs one fixed program at a fixed address; (b) a mu
 ## Overlays and dynamic loading
 
 :::intuition{#overlay-intuition title="If only one branch of the program runs at a time, keep only that branch in memory" depth="standard"}
-A program often has parts that are never needed together: a compiler's pass 1 and pass 2, an editor's spell-checker and its file saver. If the call structure is a tree — the root calls A or B, A calls D or E — then at any moment only one root-to-leaf path is active. **Overlays** load exactly that path: when A finishes and B is needed, B is read into the same memory A occupied.
+Long before virtual memory, programmers had this problem: the program is larger than the memory. But are all parts needed at the same time? A compiler reads the text first and writes the code later. While it does the second, the first is not needed.
+
+So let the two parts use the **same place**, one after the other. This is an **overlay**.
 :::
 
 :::definition{#overlays term="Overlays and the overlay tree" depth="standard"}
-An **overlay** is a module loaded into a memory region that another module (its sibling) previously occupied. The program's call structure is drawn as an **overlay tree**: the root (always resident) at the top, each node a module with its size, children the modules it may call. At run time the resident set is the root plus one root-to-leaf path. The **partition size** needed to run the program is therefore the **maximum, over all root-to-leaf paths, of the sum of module sizes on the path** — not the sum of all modules.
+An **overlay** is a module that is loaded into the place where another module was before. The calls are drawn as an **overlay tree**: the root is always in memory, and below each module are those it may call.
+
+At any moment, only one path from the root downwards is in memory. So the program needs a partition as large as the **longest path**: the maximum, over all paths from root to leaf, of the sum of the sizes on the path. It does not need the sum of all modules.
 :::
 
 :::viz{#overlays-viz spec="os-mem-overlays" mode="animate" depth="standard"}
@@ -705,7 +793,13 @@ Which statement is true: (i) overlaying runs a program longer than the computer'
 ::::
 
 :::definition{#dynamic-loading term="Dynamic loading and run-time relocation of routines" depth="standard"}
-In **dynamic loading**, a routine is not loaded until it is first called. The call first traps to the OS ("module not loaded"); the loader reads the routine from disk, allocates memory for it, **relocates it at run time** to wherever it landed, patches the call, and only then lets it run. Later calls are direct. Dynamic loading needs no special hardware — just relocatable code and a loader — and it is combined with overlays when memory is tight.
+In **dynamic loading**, a routine is loaded when it is called for the first time:
+
+1. The call finds that the routine is not in memory, and the loader takes over.
+2. It reads the routine from the disk, finds a place for it and **relocates it**.
+3. It corrects the call and lets the routine run.
+
+Later calls go straight there. No special hardware is needed. A routine that is never called never takes up memory.
 :::
 
 :::viz{#dynload-viz spec="os-mem-dynload" mode="animate" depth="standard"}
@@ -740,6 +834,19 @@ Relocation constants are prefix sums of module lengths. Overlays: partition = ma
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: segmentation, linking and loading" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 10 (1994, 1995, 1998 ×2, 1999 ×3, 2002, 2003, IT-2006) |
+| Marks | 2 one-mark MCQ (1995, 1998-a-28), 2 two-mark MCQ (1998-a-51, 2002, 2003, IT-2006 — five 2-mark), 1 two-mark DESC ×3 (1999), 1 MCQ (1994) |
+| Pattern 1 | Segment-table / paged-segmentation facts: why the segment table is paged (1995), segmented-paging sizing (1999 a/b/c) |
+| Pattern 2 | Relocation constants of modules loaded in order (1998) |
+| Pattern 3 | Overlay tree → required partition size (1998), overlay vs virtual memory statement (1994) |
+| Pattern 4 | Dynamic linking: security concern (2002), NOT an advantage (2003) |
+| Pattern 5 | Storage-overhead ordering: segmentation vs paging vs segmentation+paging (IT-2006) |
+| What examiners test | limit check before base+d; protection bits; <s,p,d> walk; page table fitting one page; TLB tag bits; PTE spare bits; prefix-sum relocation constants; max root-to-leaf overlay path; S < P < T overheads |
+:::
 
 Tests why the segment table itself must be paged when it is too large for one page. Revise `seg-table-paged` and the scene `os-mem-segpaging`.
 

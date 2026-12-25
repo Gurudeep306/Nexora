@@ -17,11 +17,39 @@ sources:
 updated: "2026-12-22"
 ---
 
-Every NFA has a DFA that accepts the same strings. The price is states: sometimes none, sometimes
-exponentially many. This lesson gives you the table that does the conversion, and the two facts that
-answer every GATE question about its size.
+Three friends search the town at the same time, and one person at home follows them on a map. That person never splits up. The map shows a few pins, a signal
+comes, the pins move. One person, one map, one next move: that is a DFA again.
+
+:::why{#why-subset-construction}
+- **The problem:** an NFA is easy to draw, but a computer has one finger. How does it run a machine that is in many places?
+- **The obvious way:** try the runs one after the other, and go back when one fails.
+- **Where it hurts:** the number of runs can double with every symbol. For 30 symbols that is over a thousand million.
+- **The idea:** do not follow runs. Follow the **set of places** that are occupied. There are only finitely many such sets, so each set can be one state of a DFA.
+:::
+
+:::viz{#story-pins-viz spec="toc-03-story-pins" mode="animate"}
+:::
+
+:::terms{#terms-subset-construction}
+- **Subset:** any choice of elements from a set, also none or all of them. A set of 3 has $2^3 = 8$ subsets.
+- **Equivalent machines:** they accept exactly the same strings.
+- **Determinise:** turn an NFA into an equivalent DFA.
+- **Empty set $\varnothing$:** no pin is left on the map. All runs are dead, and they stay dead.
+:::
+
+:::world{#world-subset-construction}
+- **Scanner generators:** tools such as `lex` take patterns, build an NFA and turn it into a table for a DFA, which then reads each character once.
+- **Search tools:** some build the DFA states only when the text needs them, because the full table could be huge.
+- **When it is too big:** the program carries the set along instead. That is slower per symbol and needs no big table.
+:::
 
 ## The sets come back
+
+Take “ends with `01`” with its states p, q, r, and read `01101`:
+
+- Start: $\{p\}$. Read 0: p stays and also bets, so $\{p, q\}$.
+- Read 1: p stays, q goes to r: $\{p, r\}$. Read 1: r is stuck, only $\{p\}$ is left.
+- Read 0: $\{p, q\}$ **again**. Read 1: $\{p, r\}$ **again**.
 
 Run an NFA on longer and longer strings and watch the live set.
 
@@ -33,9 +61,18 @@ subsets, so the sets must repeat. **Make each set one state, and the machine is 
 
 ## Do the conversion
 
+**Picture it:** give each possible map its own card. On the card stands: “if a comes, take card 2, if b comes, take card 5”. With all cards written, you never need
+the friends again.
+
 **Spot it:** an NFA, and “give an equivalent DFA” or “how many states does the DFA have?”
 
 Write one row per set, starting from the closure of the start state. Add a set only when it **appears**.
+
+**The first rows for “ends with `aba`”:**
+
+- Card $\{p\}$. On a: p stays and bets, so a new card $\{p, q\}$. On b: $\{p\}$, known already.
+- Card $\{p, q\}$. On a: $\{p, q\}$, known. On b: $\{p, r\}$, a new card.
+- Go on until no new card appears. Here 4 cards are enough, though 16 would be possible.
 
 :::machine{#fig-subset spec="toc-03-subset" depth="quick"}
 :::
@@ -141,10 +178,14 @@ p and ∅ reject, but `a` is accepted from p only. q and pq accept, but `a` is a
 
 ## Read a machine backwards
 
+**Picture it:** a film played backwards. Every step is still there, only the arrows of time point the other way, and the last scene comes first.
+
 **Spot it:** “the reversal of L”, $L^R$, or a condition on the **end** that would be easy at the start.
 
 Turn every arrow round. The old ring becomes the start and the old start gets the ring. The result is
 usually an NFA, so finish with the subset construction.
+
+Why an NFA? Two arrows that met in one state now leave from it, perhaps with the same symbol.
 
 :::machine{#fig-reverse spec="toc-03-reverse" depth="quick"}
 :::
@@ -239,10 +280,15 @@ $L^R = L$
 
 ## The k-th symbol from the end
 
+**Picture it:** a security camera that keeps the last three pictures. When the alarm rings, somebody wants to see the picture from three steps ago. You do not know when it
+will ring, so you must have all three ready at every moment.
+
 **Spot it:** “third symbol from the right is 1”, or an expression like $(a+b)^*b(a+b)$.
 
 Reading left to right, you never know when the end comes. So a DFA must keep the last $k$ symbols
 **all the time**. An NFA just guesses.
+
+For $k = 3$ the memory is the last three symbols, each “right” or “wrong”: $2 \cdot 2 \cdot 2 = 8$ memories. No two can be merged, because the alarm may ring now, or one step later, or two.
 
 :::machine{#fig-window spec="toc-03-window" depth="quick"}
 :::
@@ -344,6 +390,8 @@ $1 + 1 + 4 = 6$ states.
 :::
 
 ## What must be true of the two sizes?
+
+**Picture it:** a shop sells boxes for up to 32 things. You learn only the size of the box. How much is in it? Anything from very little up to the limit.
 
 **Spot it:** “an NFA with $n$ states, a minimal DFA with $m$ states. Which is *necessarily* true?”
 
@@ -456,6 +504,8 @@ Its table has 7 rows, and no two of them merge.
 :::
 
 ## Now build one
+
+Write the cards in the order in which they appear. That is also the safest way in the exam.
 
 :::machine{#try-subset spec="toc-03-try-subset" depth="quick"}
 :::

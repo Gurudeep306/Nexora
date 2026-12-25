@@ -14,11 +14,54 @@ sources:
   - "Nexora's own text, examples and figures. Every class, order and stack position is worked out twice: by the figure engine and by _checks/cd/_lib07.py."
   - "PYQs: src/gate/questions.json (cd/sdt); every key derived again in _checks/cd/ch07_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapter 5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Some values cannot rise from the leaves. In `int a, b` the names stand far from the word `int`, so the type has to
-travel. Which way it travels decides whether a parser can do the work while it reads. That is the question GATE asks.
+“Two teas, one coffee, all **without sugar**.” The waiter hears the drinks first and the sugar last, and has to go back over the list. Said the other way round, “without sugar, please: two teas, one coffee”, everything could be written down at once.
+
+In `int a, b, c` the word int is said first, and every name after it needs it. So this time the news does not rise from the leaves.
+
+It must travel **across** the tree and **down**. When can a parser do that while it reads, without going back?
+
+:::why{#why-sl}
+- **The problem:** some nodes need a value from far away. The name `c` must learn the type that stands at the start of the line.
+- **The obvious way:** build the whole tree first, then run over it as often as needed until every note is filled.
+- **Where it hurts:** it takes memory and several rounds, and with bad rules two notes may wait for each other forever.
+- **The idea:** allow values to come down, but only from places the parser **has already passed**. Then one walk is enough, and nobody waits in a circle.
+:::
+
+:::viz{#story-chain-viz spec="cd-story-chain" mode="animate"}
+:::
+
+:::terms{#terms-sl}
+- **Brothers:** the nodes that share one parent.
+- **Synthesized:** a node gets the value from its children. It moves up.
+- **Inherited:** a node gets the value from its parent or its brothers. It moves down or across.
+- **Dependency:** b depends on a when b cannot be worked out before a.
+- **S-attributed:** only values that move up.
+- **L-attributed:** L stands for left. Every value comes from above or from what stands to the left.
+:::
+
+## Hand the word “int” down the line
+
+The rules are `D → T L` and `L → L1 , id | id`. The input is `int a , b`. T knows the type, and each `id` needs it.
+
+1. **T reads `int`** and writes the note `T.type = int`. This one comes from its own child, so it rises.
+2. **At D** the two parts meet. T stands before L and is ready. So D's rule can hand it over: `L.type = T.type`.
+3. **L passes it on** to the smaller list inside it: `L1.type = L.type`.
+4. **Each L tells its name:** a is an int, b is an int. Both go into the symbol table.
+
+Every step used something that was already known. Now turn the language round, as in Pascal: `a , b : int`.
+
+When the parser meets a, the type has not been read. The note would have to come from a **later** brother. One walk from left to right cannot do it.
+
+That is the whole difference between the two classes. Ask of every value: **was its source there before me?**
+
+:::world{#world-sl}
+- **CSS on web pages:** set the text colour on a box, and all text inside gets it. The style sheet standard calls this inheritance. The size of a box often comes from its content, the other way.
+- **Go:** writes `var a, b int`, with the type last. Its compiler collects the names first and gives them the type afterwards.
+- **Email threads:** a reply inherits the subject from the mail above it.
+:::
 
 ## Values that come down
 
@@ -36,6 +79,8 @@ inherited attributes of the parent and the attributes of the brothers written **
 Every S-attributed definition is also L-attributed: it has no inherited attribute that could break the rule.
 
 ## S-attributed, L-attributed, both or neither
+
+**Picture it:** a queue of people who pass on news. If everyone hears only from people in front, the news moves through in one go. If somebody in the middle must first hear from the last person, everybody stops.
 
 **Spot it:** short rules such as `A → P Q { P.i = A.i; Q.i = P.s }` and the words S-attributed or L-attributed.
 
@@ -178,6 +223,8 @@ Not L-attributed, only because of `Y.k = Z.s`. Without that rule it would be.
 
 ## Send the type through a declaration
 
+**Picture it:** a teacher says “this table gets red pens” and gives the box to the first pupil, who hands it on. Nobody at the table has to know who said it. Each takes it from one neighbour and gives it to the next.
+
 **Spot it:** `D → T L`, a list of names, and a call such as `addtype(id, …)` or `put(…)`.
 
 Ask who **knows** the type first and who **needs** it. In C the type stands in front, so it can be handed down to the
@@ -313,6 +360,8 @@ $3 \cdot 4 = 12$, then $2 \cdot 12 = 24$
 
 ## Dependency graph
 
+**Picture it:** getting dressed. Socks before shoes, shirt before jacket. Between socks and shirt there is no rule, so several orders are fine. But “shoes before socks before shoes” leaves you barefoot. A circle has no order.
+
 **Spot it:** “which of these is a possible evaluation order”, or “how many orders”.
 
 Every attribute in the tree is a dot. Draw an arrow from a value to each value that needs it. An order is possible
@@ -424,6 +473,8 @@ In no order: the graph has a circle. It is not L-attributed either, since A.i ne
 :::
 
 ## Evaluate while parsing
+
+**Picture it:** a pile of plates with a note on each. You work at the top. What you need from earlier lies just below, and you can still read it if you know how many plates cover it.
 
 **Spot it:** “in the framework of bottom-up parsing”, “marker”, or `val[top - 2]`.
 

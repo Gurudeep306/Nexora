@@ -13,6 +13,7 @@ const arr = (id: string, page: string, difficulty: D, title: string, prompt: str
 const fill = (id: string, page: string, difficulty: D, title: string, prompt: string, code: string, blanks: string[][], explain: string, lang = 'python'): Question => ({ id, topic: T, page, kind: 'fill', difficulty, title, prompt, code, blanks, explain, lang })
 const match = (id: string, page: string, difficulty: D, title: string, prompt: string, left: string[], right: string[], explain: string): Question => ({ id, topic: T, page, kind: 'match', difficulty, title, prompt, left, right, explain })
 
+const WH = 'what-is-hashing'
 const HF = 'hash-functions'
 const CH = 'chaining'
 const OA = 'open-addressing'
@@ -24,6 +25,13 @@ const GR = 'grouping'
 const PF = 'pitfalls'
 
 export const questions: Question[] = [
+  /* ── What hashing is ── */
+  num('hash-q-parcel-shelf', WH, 'easy', 'Which shelf?', 'You ask for parcel **5518**. Shelves are chosen by the last digit. Which shelf does the clerk walk to?', 8, '5518 ends in 8, so it was stored on shelf 8 and must be looked for on shelf 8. The first digit, 5, plays no part in the rule.'),
+  mcq('hash-q-why-same-rule', WH, 'easy', 'Why one rule for both?', 'A new clerk stores parcels by the **first** digit, but still finds them by the **last** digit. What happens?', ['Most parcels are not found, though they are in the office', 'Finding is a little slower', 'Nothing changes, because the shelves are the same', 'Shelves fill up faster'], 0, 'A parcel is only found if the finder walks to the shelf where the storer put it. With two different rules they usually name different shelves. It is not merely slower: the clerk looks on one shelf, sees nothing and says "not here".'),
+  num('hash-q-heap-vs-shelf', WH, 'medium', 'How many checks now?', 'An office has 2,000 parcels on **100** shelves, chosen by the last **two** digits, and the digits are evenly spread. About how many parcels are on the one shelf you look at?', 20, '2,000 parcels ÷ 100 shelves = 20 per shelf. The heap could need 2,000 checks. More shelves means fewer parcels on each.'),
+  mcq('hash-q-hash-order-lost', WH, 'medium', 'What shelves are bad at', 'Parcels are on shelves by last digit. Which request is **not** made easy by the shelves?', ['Give me the parcel with the smallest number above 5000', 'Is parcel 7720 here?', 'Store parcel 1234', 'Remove parcel 8091'], 0, 'Numbers just above 5000 can end in any digit, so they are spread over all ten shelves and every shelf must be searched. The other three name one exact number, so its last digit gives the shelf.'),
+  match('hash-q-office-match', WH, 'easy', 'Office to program', 'Match each part of the parcel office to its name in a hash table.', ['Phone number', 'Shelf', '"Take the last digit"', 'Two parcels on one shelf'], ['Key', 'Bucket', 'Hash function', 'Collision'], 'The key is what you look things up by, the hash function turns it into a bucket number, and a collision is two keys in one bucket.'),
+
   /* ── Hash functions ── */
   num('hash-q-bucket-30', HF, 'easy', 'Where does 30 go?', 'The table has m = 7 buckets and h(k) = k mod 7. Which bucket does **30** go to?', 2, '30 = 4 × 7 + 2, so 30 mod 7 = 2. A common slip is to answer 4, the quotient, instead of the remainder.'),
   mcq('hash-q-same-key', HF, 'easy', 'Same key, same bucket', "A table's hash function sent the key \"mango\" to bucket 4 yesterday. The table has not been resized. Where must it send \"mango\" today?", ['Bucket 4', 'Any bucket, as long as it is not full', 'A random bucket', 'The next empty bucket'], 0, 'A hash function must be deterministic: the same key always gives the same bucket. Otherwise a lookup would compute a different bucket from the one the key was stored in and miss it. "The next empty bucket" describes probing after a collision, not the hash itself.'),

@@ -1,0 +1,528 @@
+{
+ "version": 1,
+ "title": "The stadium counter that stops",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 360,
+  "height": 286
+ },
+ "intro": "People walk through a gate, and a 32-bit float keeps the count. It shows 16777214.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "A stadium counter that keeps its total in a float",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "A counter that keeps a float",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "cx": 80,
+   "cy": 110,
+   "r": 34,
+   "icon": "users",
+   "tone": "muted",
+   "label": "at the gate",
+   "size": 14,
+   "narrow": {
+    "cx": 60,
+    "cy": 82,
+    "r": 28,
+    "size": 13
+   }
+  },
+  {
+   "id": "t",
+   "type": "box",
+   "x": 190,
+   "y": 82,
+   "w": 260,
+   "h": 56,
+   "mono": true,
+   "label": "16777214",
+   "size": 28,
+   "narrow": {
+    "x": 118,
+    "y": 56,
+    "w": 226,
+    "size": 26
+   }
+  },
+  {
+   "id": "real",
+   "type": "text",
+   "x": 320,
+   "y": 160,
+   "text": "really inside: 16777214",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 231,
+    "y": 130,
+    "size": 13
+   }
+  },
+  {
+   "id": "add",
+   "type": "text",
+   "x": 540,
+   "y": 110,
+   "text": "",
+   "size": 20,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 60,
+    "y": 146,
+    "size": 18
+   }
+  },
+  {
+   "id": "ax",
+   "type": "line",
+   "points": [
+    [
+     50,
+     222
+    ],
+    [
+     590,
+     222
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      20,
+      206
+     ],
+     [
+      340,
+      206
+     ]
+    ]
+   }
+  },
+  {
+   "id": "k16777214",
+   "type": "line",
+   "points": [
+    [
+     80.0,
+     214
+    ],
+    [
+     80.0,
+     230
+    ]
+   ],
+   "tone": "ink",
+   "narrow": {
+    "points": [
+     [
+      36.0,
+      198
+     ],
+     [
+      36.0,
+      214
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kt16777214",
+   "type": "text",
+   "x": 80.0,
+   "y": 246,
+   "text": "…214",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 36.0,
+    "y": 230,
+    "size": 13
+   }
+  },
+  {
+   "id": "k16777215",
+   "type": "line",
+   "points": [
+    [
+     200.0,
+     214
+    ],
+    [
+     200.0,
+     230
+    ]
+   ],
+   "tone": "ink",
+   "narrow": {
+    "points": [
+     [
+      108.0,
+      198
+     ],
+     [
+      108.0,
+      214
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kt16777215",
+   "type": "text",
+   "x": 200.0,
+   "y": 246,
+   "text": "…215",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 108.0,
+    "y": 230,
+    "size": 13
+   }
+  },
+  {
+   "id": "k16777216",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     214
+    ],
+    [
+     320.0,
+     230
+    ]
+   ],
+   "tone": "ink",
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      198
+     ],
+     [
+      180.0,
+      214
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kt16777216",
+   "type": "text",
+   "x": 320.0,
+   "y": 246,
+   "text": "…216",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 180.0,
+    "y": 230,
+    "size": 13
+   }
+  },
+  {
+   "id": "k16777218",
+   "type": "line",
+   "points": [
+    [
+     560.0,
+     214
+    ],
+    [
+     560.0,
+     230
+    ]
+   ],
+   "tone": "ink",
+   "narrow": {
+    "points": [
+     [
+      324.0,
+      198
+     ],
+     [
+      324.0,
+      214
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kt16777218",
+   "type": "text",
+   "x": 560.0,
+   "y": 246,
+   "text": "…218",
+   "size": 14,
+   "anchor": "middle",
+   "mono": true,
+   "narrow": {
+    "x": 324.0,
+    "y": 230,
+    "size": 13
+   }
+  },
+  {
+   "id": "now",
+   "type": "circle",
+   "cx": 80.0,
+   "cy": 222,
+   "r": 7,
+   "tone": "accent",
+   "fill": "accent",
+   "only": "wide"
+  },
+  {
+   "id": "now-n",
+   "type": "circle",
+   "cx": 36.0,
+   "cy": 206,
+   "r": 7,
+   "tone": "accent",
+   "fill": "accent",
+   "only": "narrow"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 284,
+   "text": "The marks are the values a float can hold",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 266,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "One person walks in. 16777215 can be stored, so the total is right.",
+   "patches": [
+    {
+     "id": "add",
+     "set": {
+      "text": "+ 1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "16777215",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "cx": 200.0
+     }
+    },
+    {
+     "id": "real",
+     "set": {
+      "text": "really inside: 16777215",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "now-n",
+     "set": {
+      "cx": 108.0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One more: 16777216. Every person so far has been counted.",
+   "patches": [
+    {
+     "id": "add",
+     "set": {
+      "text": "+ 1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "16777216",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "cx": 320.0
+     }
+    },
+    {
+     "id": "real",
+     "set": {
+      "text": "really inside: 16777216",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "now-n",
+     "set": {
+      "cx": 180.0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One more. The exact sum 16777217 has no mark here. It is halfway, and the tie goes back to 16777216.",
+   "patches": [
+    {
+     "id": "add",
+     "set": {
+      "text": "+ 1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "16777216",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "cx": 320.0
+     }
+    },
+    {
+     "id": "real",
+     "set": {
+      "text": "really inside: 16777217",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "now-n",
+     "set": {
+      "cx": 180.0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The next person is lost in the same way. The program adds 1 for ever and the total stays where it is.",
+   "patches": [
+    {
+     "id": "add",
+     "set": {
+      "text": "+ 1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "16777216",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "cx": 320.0
+     }
+    },
+    {
+     "id": "real",
+     "set": {
+      "text": "really inside: 16777218",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "now-n",
+     "set": {
+      "cx": 180.0
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 2 people in one go and it works: 16777218 has a mark. Up here the marks are 2 apart.",
+   "patches": [
+    {
+     "id": "add",
+     "set": {
+      "text": "+ 2"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "label": "16777218",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "now",
+     "set": {
+      "cx": 560.0
+     }
+    },
+    {
+     "id": "real",
+     "set": {
+      "text": "really inside: 16777218",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "From 16777216 on, neighbours are 2 apart",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "now-n",
+     "set": {
+      "cx": 324.0
+     }
+    }
+   ]
+  }
+ ]
+}

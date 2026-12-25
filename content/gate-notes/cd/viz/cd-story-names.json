@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "title": "Who remembers count?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 430,
+  "below": 560
+ },
+ "intro": "The name count is declared on line 1. Much later other phases meet it again, and each has a question.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "sc",
+   "icon": "search",
+   "label": "Scanner",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ty",
+   "icon": "shield",
+   "label": "Type check",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cg",
+   "icon": "gear",
+   "label": "Code gen.",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "l1",
+   "label": "line 1:  int count;",
+   "size": 14,
+   "mono": true,
+   "x": 40,
+   "y": 130,
+   "w": 250,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 125,
+    "w": 312,
+    "h": 40
+   }
+  },
+  {
+   "type": "box",
+   "id": "l9",
+   "label": "line 90:  count = count + 1;",
+   "size": 13,
+   "mono": true,
+   "x": 350,
+   "y": 130,
+   "w": 250,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 172,
+    "w": 312,
+    "h": 40
+   }
+  },
+  {
+   "type": "icon",
+   "id": "bk",
+   "icon": "notebook",
+   "label": "Table",
+   "cx": 80,
+   "cy": 245,
+   "r": 26,
+   "narrow": {
+    "cx": 50,
+    "cy": 275
+   }
+  },
+  {
+   "type": "box",
+   "id": "nm",
+   "label": "name: count",
+   "size": 13,
+   "hidden": true,
+   "x": 150,
+   "y": 222,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 95,
+    "y": 235,
+    "w": 230,
+    "h": 34
+   }
+  },
+  {
+   "type": "box",
+   "id": "tp",
+   "label": "type: int, 4 bytes",
+   "size": 13,
+   "hidden": true,
+   "x": 305,
+   "y": 222,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 95,
+    "y": 275,
+    "w": 230,
+    "h": 34
+   }
+  },
+  {
+   "type": "box",
+   "id": "of",
+   "label": "offset: 0",
+   "size": 13,
+   "hidden": true,
+   "x": 460,
+   "y": 222,
+   "w": 140,
+   "h": 46,
+   "narrow": {
+    "x": 95,
+    "y": 315,
+    "w": 230,
+    "h": 34
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 325,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 405
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "On line 90 the type checker asks: may I add 1 to count? The five letters do not tell it.",
+   "patches": [
+    {
+     "id": "l9",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ty",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "What is count?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It could read the program from the top until it finds the declaration. With thousands of uses, that is thousands of readings.",
+   "patches": [
+    {
+     "id": "l1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "l9",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "ty",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Read everything again? Too slow"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So we go back to line 1 and take a note. The scanner meets the name for the first time and opens a row.",
+   "patches": [
+    {
+     "id": "l9",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ty",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "sc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "bk",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "nm",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First meeting: a new row"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The word int in front tells the type, and so the size. Nothing stands before it in memory, so its offset is 0.",
+   "patches": [
+    {
+     "id": "tp",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "of",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The declaration fills the row"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now line 90 again. The type checker looks once into the row: int plus 1 is allowed.",
+   "patches": [
+    {
+     "id": "sc",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "nm",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "of",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "l9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ty",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tp",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One look is enough"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The code generator opens the same row and reads something else: the place of count in memory.",
+   "patches": [
+    {
+     "id": "ty",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tp",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "cg",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "of",
+     "set": {
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One table, many readers"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -220,7 +220,7 @@ for name, fn in viz.SCENES.items():
     assert spec.get("narrow"), name
     assert len(name) <= 40 and name.startswith("os-threads-"), name
 assert len(viz.SCENES) >= 12
-used = set(re.findall(r'spec="([^"]+)"', LESSON))
+used = set(re.findall(r'spec="((?!os-story-)[^"]+)"', LESSON))
 assert used == set(viz.SCENES), used ^ set(viz.SCENES)
 
 # ── Lesson shape ────────────────────────────────────────────────────────────
@@ -233,7 +233,7 @@ words = len(re.findall(r"[A-Za-z0-9$\\']+|-", body))
 assert words >= 5000, words
 # Every teaching ## section carries >= 4 worked examples; each example has
 # >= 2 why-steps and ends with a :::answer (the build enforces the answer).
-NO_EXAMPLES_NEEDED = {"Where this fits", "Common mistakes", "GATE questions on this lesson",
+NO_EXAMPLES_NEEDED = {"One kitchen, several cooks", "Where this fits", "Common mistakes", "GATE questions on this lesson",
                       "Practice", "Summary"}
 for sec in re.split(r"^## ", body, flags=re.M)[1:]:
     head, _, secbody = sec.partition("\n")

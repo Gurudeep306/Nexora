@@ -20,51 +20,59 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a teacher at a doubt-clearing session with a long line of students. If she answers each student
-completely before the next one may speak, a student with a twenty-minute question holds everyone else up,
-and a student with a ten-second question may wait half an hour. A fairer teacher gives each student two
-minutes. If the doubt is not cleared, the student goes to the back of the line and gets two more minutes
-on the next round. Nobody waits very long for a first answer, and nobody can hold the room for ever.
+Thirty students wait outside a teacher's door with doubts. One needs twenty minutes. Another needs ten seconds. The teacher cannot know in advance who is who, because the students cannot tell either.
 
-That is **round robin (RR)**, the scheduling policy behind every time-sharing system. It is FCFS with one
-change: a **timer**. Each process may use the CPU for at most one **time quantum** (also called a **time
-slice**) at a time; when the quantum runs out, the process is sent to the back of the ready queue. This
-lesson builds round robin carefully, because GATE asks about it in many ways: drawing the Gantt chart
-exactly (including what happens when two processes join the queue at the same instant), bounding the
-response time, choosing the quantum when switches cost time, counting context switches, scheduling
-processes that do I/O, and comparing RR with FCFS and SJF.
+So shortest-first is out. First come, first served may keep the ten-second student waiting for half an hour. What would *you* do? Many teachers find the answer by themselves: two minutes each, then the next, and whoever is not finished joins the line again.
+
+:::why{#why-rr}
+- **The problem:** many people sit at one computer, or many apps run on one phone, and each wants a sign of life soon.
+- **The obvious way:** run the shortest first. It gives the best average.
+- **Where it hurts:** the OS does not know the lengths, and a long job may never get its turn.
+- **The idea:** ask nobody. Give everyone the same short turn, take the CPU back with a timer, and send whoever is not finished to the back of the line.
+:::
+
+:::viz{#story-teacher-viz spec="os-story-teacher" mode="animate"}
+:::
+
+:::terms{#terms-rr}
+- **Time quantum (time slice), $q$:** the longest turn a process gets before the CPU is taken away.
+- **Tail and front of the queue:** you join at the tail, and the next turn goes to the front.
+- **To expire:** a quantum expires when the time is used up and the process still has work.
+- **Response time:** from arrival to the first turn on the CPU.
+- **Context switch cost, $s$:** the time lost at each change of process.
+:::
+
+:::world{#world-rr}
+- **Linux offers it by name:** the policy `SCHED_RR` for real-time threads is round robin among threads of equal priority.
+- **Your laptop's normal apps:** they also take turns under a timer, though the length of a turn and the order are chosen in a cleverer way.
+- **Networks:** routers often take one packet from each flow in turn, so that one big download cannot block everybody.
+- **When not to:** if nobody is waiting for an answer, as in a night-long computation, short turns only add switches.
+:::
+
+That is **round robin (RR)**. It is FCFS with one change: a **timer**. We build it step by step, because GATE asks about it in many ways:
+
+1. drawing the chart exactly, even when two processes join the queue at the same instant;
+2. how long anybody can wait;
+3. how to choose the quantum when switches cost time;
+4. counting switches, adding I/O, and comparing with FCFS and SJF.
 
 ## Where this fits
 
-This lesson needs everything from [Lesson 1](lesson:scheduling-basics): the ready queue, the dispatcher,
-preemption by a timer interrupt, the five criteria, Gantt charts, and the cost of a context switch. Lesson 2
-(FCFS, SJF and SRTF) gives the policies we compare round robin with; you can read this lesson first, since
-we restate what we need. Lesson 4 (priority scheduling and multilevel queues) uses round robin inside each
-priority level, and a multilevel feedback queue is a stack of round-robin queues with different quanta.
-
-:::table{#radar title="GATE radar: round robin" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 9 (1993, 1996, 1997, 1998, 2008 IT, 2012, 2014, 2020, 2022) |
-| Marks | 1 one-mark matching question (1997); 8 two-mark questions: 5 MCQ, 2 NAT, 1 single-answer MSQ |
-| Pattern 1 | Completion time of one job under RR with quantum 1, all jobs present at the start: 1993, 1996 |
-| Pattern 2 | Completion order or average turnaround under RR against FCFS or SJF: 2012, 2020 |
-| Pattern 3 | Choosing the quantum: the response bound with switching cost (1998); a huge quantum turns RR into FCFS (2008) |
-| Pattern 4 | RR with processes that loop CPU and I/O: 2014 |
-| Pattern 5 | Counting context switches, or working backwards from them to the bursts: 2022 |
-| Pattern 6 | Which policy suits time-sharing (round robin): 1997 |
-| What examiners test | Exact queue order after every quantum, the same-instant rule, that unused quantum is not carried over, (n − 1)q + ns, q/(q + s), that turnaround is not monotonic in q |
-:::
+- **You can already:** draw Gantt charts and use the five criteria, from [Lesson 1](lesson:scheduling-basics). You have also seen what shortest-first costs. We repeat the little we need.
+- **What is still missing:** a rule that promises *everyone* an early turn, without knowing any lengths.
+- **What comes next:** Lesson 4 uses round robin inside each priority level. A multilevel feedback queue is a stack of round-robin queues with different quanta.
 
 ## The idea: FCFS plus a timer
 
 :::intuition{#rr-intuition title="Take turns, a little at a time" depth="standard"}
-FCFS is fair in one sense: nobody is overtaken. But once a process has the CPU it keeps it for its whole
-burst, so a short interactive job can be stuck behind a long computation (the convoy effect). Round robin
-keeps the fairness of a FIFO line and removes the convoy: every process gets a short turn, and anyone who
-needs more must line up again. Short jobs finish within one or two turns, so they leave quickly; long jobs
-still make steady progress; and **every** process gets the CPU again within a bounded time. That bounded
-wait is exactly what a person typing at a terminal needs.
+Compare the teacher's rule with FCFS:
+
+- **What stays:** the line. Nobody is overtaken, and newcomers go to the back.
+- **What changes:** nobody may stay longer than one turn. So there is no convoy.
+- **Short jobs** finish in one or two turns and leave quickly.
+- **Long jobs** still move forward, a piece at a time.
+
+And **every** process gets the CPU again within a limited time. That is just what a person at a keyboard needs.
 :::
 
 :::definition{#rr-def term="Round-robin scheduling" depth="standard"}
@@ -182,8 +190,7 @@ and no real context switch happens.
 
 ## When two processes join the queue at the same instant
 
-Picture two students reaching the teacher's door at the exact moment the previous student's two minutes end.
-Who goes to the back of the line first? The answer changes the whole chart, so we must fix a rule.
+A small detail can change the whole chart. Asha's two minutes end at 10:14 exactly. At 10:14 exactly, Ravi comes through the door. Both go to the back of the line. Who stands in front? We need a fixed rule.
 
 Look again at the running example at $t = 2$. Two things happen at the very same moment: P1's quantum
 expires, and P3 arrives. Both must go to the tail. In which order?
@@ -211,11 +218,12 @@ first the averages are turnaround 11.5 and waiting 7; with preempted first they 
 convention is not a detail: it changes numeric answers.
 
 :::trap{#trap-tie title="An arrival during the slice is not a tie" depth="standard"}
-The rule only matters for an arrival at **exactly** the instant the quantum ends. A process that arrived
-earlier, during the slice, is already in the queue and is certainly ahead of the preempted process under
-both conventions. And a process that finishes its burst at $t$ leaves the system, so there is nothing to
-order. Many GATE questions are built so that no exact tie happens, and then both conventions give the same
-chart; check for a tie before you worry.
+The rule matters only for an arrival at **exactly** the instant the quantum ends.
+
+- A process that arrived *during* the slice is already in the queue, ahead of the preempted one, under both conventions.
+- A process that finishes its burst at that instant leaves, so there is nothing to order.
+
+In many GATE questions no exact tie happens, and both conventions give the same chart. So check for a tie before you worry.
 :::
 
 ::::example{#ex-rr-tie level="medium" title="The same jobs, two answers" depth="standard"}
@@ -250,17 +258,16 @@ an expiry happen at the same instant, GATE's usual rule queues the newcomer firs
 
 ## How long can a process wait? The response-time bound
 
-Think of a token counter at a busy bank: you take a token when your turn ends, and the board promises the
-next token of yours within a fixed time. Round robin makes the same promise to every process, and we can
-prove exactly how long that wait can be.
+Shortest-first could promise nobody anything. Round robin can. If you know how many are in the line and how long a turn is, you can work out the longest time until your next turn. Try it with four students and two minutes: at most three others go before you, so at most six minutes.
 
 The great promise of round robin is that nobody waits long for a turn. We can make that exact.
 
 :::theorem{#rr-response-bound name="The (n − 1)q bound" depth="standard"}
-Suppose $n$ processes share the CPU under round robin with quantum $q$, no process arrives or leaves, and
-switching is free. Then after a process's turn ends, it gets the CPU again within $(n - 1)q$. If each
-switch costs $s$, the gap is at most $(n - 1)q + ns$, and the time from the start of one turn to the
-start of the next is at most $n(q + s)$.
+Suppose $n$ processes share the CPU under round robin with quantum $q$, and no process arrives or leaves.
+
+- **Free switching:** after its turn ends, a process gets the CPU again within $(n - 1)q$.
+- **Each switch costs $s$:** the gap is at most $(n - 1)q + ns$.
+- **From the start of one turn to the start of the next:** at most $n(q + s)$.
 :::
 
 :::proof{#rr-response-bound-proof of="rr-response-bound" depth="standard"}
@@ -334,9 +341,12 @@ quanta among the five other processes.
 
 ## Choosing the quantum
 
-Think of a phone call where every interruption costs a pause while you re-explain where you were: the
-longer you can speak before being cut off, the less time is lost to the switch itself — but the longer
-everyone else waits to be heard. The quantum is that uninterrupted speaking time.
+How long should a turn be? Go back to the teacher, who needs a few seconds each time a new student sits down.
+
+- **Turns of ten seconds:** everybody is seen soon, but most of the time goes into sitting down and standing up.
+- **Turns of an hour:** almost no time is lost, but the line stands still. It is FCFS again.
+
+The good value lies in between. Let us make both ends exact.
 
 The quantum is the one knob of round robin, and both ends of its range are bad.
 
@@ -351,10 +361,10 @@ arrival, and the dispatcher always takes the front. That is the definition of FC
 still set each time, which adds a tiny cost but changes nothing in the schedule.)
 :::
 
-So as $q$ grows, round robin slides towards FCFS and its convoy effect. As $q$ shrinks, the opposite
-happens: turns become short, response becomes quick, and in the limit every one of $n$ processes seems to
-run on its own processor at $1/n$ of the speed. Silberschatz calls that limit **processor sharing**. But it
-is only a limit, because every turn costs a context switch.
+- **As $q$ grows,** round robin slides towards FCFS and its convoy effect.
+- **As $q$ shrinks,** response becomes quick. In the limit, each of $n$ processes seems to have its own processor at $1/n$ of the speed. Silberschatz calls this limit **processor sharing**.
+
+But it is only a limit, because every turn costs a context switch.
 
 :::derivation{#rr-utilisation of="rr-def" depth="standard"}
 Suppose every process is CPU-bound, so every turn uses the full quantum, and each switch costs $s$. Then
@@ -363,10 +373,9 @@ useful fraction is
 
 $$ U = \frac{q}{q + s}, \qquad \text{wasted fraction} = \frac{s}{q + s}. $$
 
-If instead a process's bursts are shorter than the quantum (an I/O-bound process with bursts of length
-$b < q$), each burst still costs one switch, so for such processes the useful fraction is $b/(b + s)$: the
-quantum no longer matters, because they never use it all. In general, useful utilisation is
-$W/(W + I + ks)$ for work $W$, idle time $I$ and $k$ switches, as in Lesson 1.
+What if a process's bursts are shorter than the quantum, say $b < q$, as for an I/O-bound process? Each burst still costs one switch, so its useful fraction is $b/(b + s)$. The quantum no longer matters, because it is never used up.
+
+In general, useful utilisation is $W/(W + I + ks)$ for work $W$, idle time $I$ and $k$ switches, as in Lesson 1.
 :::
 
 :::viz{#overhead-viz spec="os-rr-overhead" mode="animate" depth="standard"}
@@ -470,9 +479,7 @@ $q = 7$ already differs, because P3 would be preempted after 7 units.
 
 ## Turnaround time against the quantum
 
-Imagine four friends sharing one pencil, each allowed to write for q seconds at a time. Making q longer
-clearly lets each friend finish sooner in total — or does it? Sometimes a shorter pencil-time lets a friend
-with a short note slip in and out before the others, and the totals move in surprising ways.
+A tempting guess: a longer quantum means fewer interruptions, so everybody finishes sooner on average. Is it true? Do not trust the guess. Look at the same four processes with one quantum after another.
 
 It is natural to guess that a longer quantum always lowers the average turnaround, since fewer
 interruptions should mean faster completion. It is not true, and GATE likes to test it.
@@ -487,19 +494,22 @@ interruptions should mean faster completion. It is not true, and GATE likes to t
 | Context switches | 13 | 8 | 5 | 5 | 4 | 4 | 4 | 3 |
 :::
 
-The turnaround goes up, down, up, down. What drives it is **whether processes finish in fewer turns**. At
-$q = 5$, P1 (burst 5) finishes in its first turn instead of coming back at the end; at $q = 6$
-nothing new fits in one turn, but P3 now runs 6 units in one go before P4, which pushes P4 later. The
-general lesson, which Silberschatz also draws, is that average turnaround improves when **most processes
-finish their next CPU burst within a single quantum**; between those points it can move either way. The
-number of switches, by contrast, never increases as $q$ grows in this example, because each burst needs
-$\lceil b/q \rceil$ turns.
+The turnaround goes up, down, up, down. What drives it is **whether processes finish in fewer turns**:
+
+- At $q = 5$, P1 (burst 5) finishes in its first turn instead of coming back at the end.
+- At $q = 6$ nothing new fits into one turn, but P3 now runs 6 units before P4, which pushes P4 later.
+
+The general lesson, also in Silberschatz: average turnaround is good when **most processes finish their burst within one quantum**. Between those points it can move either way.
+
+The number of switches never increases here as $q$ grows, because each burst needs $\lceil b/q \rceil$ turns.
 
 :::derivation{#rr-equal-jobs of="rr-def" depth="standard"}
-Round robin is at its worst when the jobs are all the same length. Take $n$ jobs, each of length $L$, all
-present at time 0, with $q$ dividing $L$ and free switching. Every round gives each job $q$, so all jobs
-are still running in the last round, which starts at $nL - nq$. In that round they finish one after
-another, at $nL - (n-1)q, \dots, nL - q, nL$. The average completion (and turnaround) time is
+Round robin is at its worst when all jobs have the same length. Take $n$ jobs of length $L$, all present at time 0, with $q$ dividing $L$ and free switching.
+
+- Every round gives each job $q$, so all of them are still running in the last round, which starts at $nL - nq$.
+- In that round they finish one after another, at $nL - (n-1)q, \dots, nL - q, nL$.
+
+The average completion (and turnaround) time is
 
 $$ nL - \frac{(n - 1)q}{2}. $$
 
@@ -648,25 +658,24 @@ turn), so count turns carefully, or draw the chart. With $q = 1$ the formula abo
 
 ## Counting context switches
 
-Think of a relay race: every time the baton changes hands, the team loses a moment. Counting the handovers
-is exactly counting the context switches — and GATE sometimes asks you to run the count backwards.
+Each hand-over costs time, so it is worth counting them. In a Gantt chart that is easy: count the places where the name changes. GATE sometimes asks it backwards: here are the switches, which bursts are possible?
 
 :::definition{#cs-count term="Counting context switches in round robin" depth="standard"}
-A **context switch** happens whenever the CPU changes from one process to a **different** one: after a
-quantum expires, and also after a process finishes or blocks and another one is dispatched. If the same
-process is dispatched again (it was alone in the queue), there is no switch. Whether the very first
-dispatch counts is a convention that questions state. With everyone present and no idle time, the number
-of switches is the number of pieces in the merged Gantt chart minus one.
+A **context switch** happens whenever the CPU changes from one process to a **different** one: after a quantum expires, or after a process finishes or blocks.
+
+- If the same process is dispatched again, because it was alone in the queue, there is no switch.
+- Whether the very first dispatch counts is a convention that the question states.
+- With everyone present and no idle time, the number of switches is the number of pieces in the merged Gantt chart minus one.
 :::
 
 :::viz{#cs-count-viz spec="os-rr-cs-count" mode="animate" depth="standard"}
 :::
 
-A process with burst $b$ gets $\lceil b/q \rceil$ turns. If no two turns of the same process are adjacent
-in the chart, the number of pieces is $\sum \lceil b_i/q \rceil$ and the number of switches is one less.
-In the animation the turns add up to $2 + 3 + 1 + 2 = 8$ pieces, no two of the same process side by
-side, so there are 7 switches. When a process is alone at the end, its turns merge into one piece and the
-count is smaller (option (b) of the backwards example below has one).
+A process with burst $b$ gets $\lceil b/q \rceil$ turns.
+
+- If no two turns of the same process are side by side, there are $\sum \lceil b_i/q \rceil$ pieces, and one switch fewer.
+- In the animation the turns add up to $2 + 3 + 1 + 2 = 8$ pieces, so there are 7 switches.
+- When a process is alone at the end, its turns merge into one piece and the count is smaller. Option (b) of the backwards example below is such a case.
 
 :::trick{#trick-cs-count title="Count the switches in one line" depth="standard"}
 Merged-chart pieces minus one. Worked use: for A, B, C with bursts 5, 3, 4 and $q = 2$ (the example below),
@@ -694,9 +703,12 @@ $\lceil 5/2 \rceil + \lceil 3/2 \rceil + \lceil 4/2 \rceil = 3 + 2 + 2 = 7$ piec
 ::::
 
 ::::example{#ex-rr-reverse level="gate" title="Working backwards from the switches" depth="standard"}
-X, Y and Z arrive at 0 in that order and run under round robin with $q = 3$. There are exactly two
-context switches from Y to Z, exactly one from Z to Y, and none into X after its first turn. Which burst
-set is NOT possible: (a) X 2, Y 5, Z 5; (b) X 3, Y 6, Z 9; (c) X 1, Y 4, Z 4; (d) X 3, Y 7, Z 5?
+X, Y and Z arrive at 0 in that order and run under round robin with $q = 3$. There are exactly two context switches from Y to Z, exactly one from Z to Y, and none into X after its first turn. Which burst set is NOT possible?
+
+- (a) X 2, Y 5, Z 5
+- (b) X 3, Y 6, Z 9
+- (c) X 1, Y 4, Z 4
+- (d) X 3, Y 7, Z 5
 
 :::step{why="X never runs again, so X ≤ 3 (it finishes in its first turn). All options satisfy this."}
 The order starts X, Y, Z.
@@ -720,24 +732,25 @@ turns, then into inequalities on the bursts.
 
 ## Round robin with I/O
 
-Think of a kitchen with one stove and several pots: a cook uses the stove for a while, then leaves the pot
-on the side counter (the I/O device) while the food cooks, and comes back later. While a pot is on the
-counter it takes no turn at the stove.
+A student who must fetch a book from the library does not stay in the line. The student leaves, comes back later, and joins at the end. A process that starts I/O does the same.
 
-Real processes do not compute once and exit; they alternate CPU and I/O bursts. Round robin handles them
-with no new rule: a process that finishes a CPU burst and starts I/O leaves the ready queue (giving up the
-rest of its quantum); when its I/O finishes it **rejoins the tail**, exactly like a new arrival, and the
-same-instant rule applies when its return coincides with a quantum expiry.
+Real processes alternate CPU and I/O bursts. Round robin needs no new rule for this:
+
+- When a CPU burst ends and I/O starts, the process leaves the ready queue. The rest of its quantum is given up.
+- When the I/O is done, it **rejoins the tail**, exactly like a new arrival.
+- The same-instant rule applies if its return falls exactly on the end of somebody's quantum.
 
 :::viz{#rr-io-viz spec="os-rr-io" mode="animate" depth="standard"}
 :::
 
 :::definition{#rr-io term="Round robin with CPU–I/O loops" depth="standard"}
-For a process that loops "compute $t_c$, then I/O for $t_{io}$": each CPU burst of $t_c$ is cut into turns
-of at most $q$; when the burst's last turn ends at time $e$, the process is in I/O from $e$ to $e + t_{io}$
-and is not in the ready queue meanwhile; at $e + t_{io}$ it joins the tail with its next CPU burst. Unless
-the question says the device is shared, every process has its own device, so I/O overlaps with the CPU and
-with other processes' I/O.
+A process loops "compute $t_c$, then I/O for $t_{io}$":
+
+- each CPU burst of $t_c$ is cut into turns of at most $q$;
+- when the burst's last turn ends at time $e$, the process is in I/O from $e$ to $e + t_{io}$, and not in the ready queue;
+- at $e + t_{io}$ it joins the tail with its next burst.
+
+Unless the question says the device is shared, every process has its own, so I/O overlaps with the CPU and with other I/O.
 :::
 
 ::::example{#ex-rr-io level="gate" title="When does the first I/O finish? (GATE 2014 style)" depth="standard"}
@@ -772,18 +785,20 @@ the ready queue, so it does not take turns.
 
 ### Round robin and I/O-bound processes: virtual round robin
 
-Round robin treats every process alike, but processes are not alike. A CPU-bound process uses its whole
-quantum every time. An I/O-bound process uses a little of its quantum, blocks for I/O, and then rejoins the
-**back** of the queue behind all the CPU-bound processes. Stallings points out that this is unfair: the
-I/O-bound process gets a much smaller share of the CPU, and the devices it could keep busy sit idle while
-it waits. His fix, **virtual round robin (VRR)**, is beyond the GATE syllabus but worth knowing.
+The student who came back from the library is a little unlucky. Compare two kinds of processes:
+
+- A CPU-bound process uses its whole quantum every time.
+- An I/O-bound one uses a little, blocks, and then rejoins at the **back**, behind all the long ones.
+
+So the I/O-bound process gets a much smaller share, and its device sits idle while it waits (Stallings points this out). His cure is **virtual round robin (VRR)**. It is beyond the GATE syllabus but worth knowing.
 
 :::definition{#vrr term="Virtual round robin (beyond GATE)" depth="deep"}
-**Virtual round robin** adds an **auxiliary queue** (FIFO) for processes returning from I/O. When the
-dispatcher chooses, the auxiliary queue has preference over the main ready queue. A process dispatched from
-the auxiliary queue runs only for the **rest** of the quantum it did not use before it blocked; then it
-goes to the main queue as usual. I/O-bound processes thus get their fair share without being allowed to
-exceed it.
+**Virtual round robin** adds a second, **auxiliary queue** (FIFO) for processes returning from I/O.
+
+- When the dispatcher chooses, the auxiliary queue goes before the main ready queue.
+- A process taken from it runs only for the **rest** of the quantum it did not use before. Then it goes to the main queue as usual.
+
+So I/O-bound processes get their fair share, but not more.
 :::
 
 ::::example{#ex-vrr level="medium" title="What virtual round robin gives an I/O-bound process" depth="deep"}
@@ -807,9 +822,7 @@ far more often. B still never exceeds its quantum, so the CPU-bound processes ke
 
 ## Round robin against FCFS, SJF and SRTF
 
-Picture four people debating at a round table: FCFS lets one person talk until they finish, SJF gives the
-chair to whoever has the shortest point, and round robin gives everyone two minutes per turn. Each rule
-wins on a different measure.
+You now know four rules. Which is best? That depends on which of the five numbers you care about, so put them side by side.
 
 :::viz{#compare-viz spec="os-rr-compare" mode="animate" depth="standard"}
 :::
@@ -826,11 +839,14 @@ wins on a different measure.
 | Suits | Batch, as a tie-breaker | Batch with known lengths | Batch with known lengths | Time-sharing, interactive systems |
 :::
 
-On the running example the averages are: FCFS waiting 5.5 / response 5.5; SJF 3.75 / 3.75; SRTF 3.25 /
-2; round robin ($q = 2$) 7 / 1.75. Round robin has the worst waiting time and the best response time, and
-it is the only one of the four that needs no knowledge of burst lengths and gives every process a
-guaranteed next turn. That is why **time-sharing** systems use it, and why it is the standard answer when
-GATE pairs "time sharing" with a policy.
+On the running example, average waiting and response times are:
+
+- FCFS: 5.5 and 5.5
+- SJF: 3.75 and 3.75
+- SRTF: 3.25 and 2
+- round robin ($q = 2$): 7 and 1.75
+
+Round robin has the worst waiting time and the best response time. It also needs no burst lengths and guarantees everybody a next turn. That is why **time-sharing** systems use it, and why it is the answer when GATE pairs "time sharing" with a policy.
 
 :::table{#policy-matching title="Which discipline goes with which job" depth="quick"}
 | Job | Natural discipline | Why |
@@ -891,6 +907,20 @@ useful? (b) What is the longest time between the end of one of a process's turns
 ::::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: round robin" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 9 (1993, 1996, 1997, 1998, 2008 IT, 2012, 2014, 2020, 2022) |
+| Marks | 1 one-mark matching question (1997); 8 two-mark questions: 5 MCQ, 2 NAT, 1 single-answer MSQ |
+| Pattern 1 | Completion time of one job under RR with quantum 1, all jobs present at the start: 1993, 1996 |
+| Pattern 2 | Completion order or average turnaround under RR against FCFS or SJF: 2012, 2020 |
+| Pattern 3 | Choosing the quantum: the response bound with switching cost (1998); a huge quantum turns RR into FCFS (2008) |
+| Pattern 4 | RR with processes that loop CPU and I/O: 2014 |
+| Pattern 5 | Counting context switches, or working backwards from them to the bursts: 2022 |
+| Pattern 6 | Which policy suits time-sharing (round robin): 1997 |
+| What examiners test | Exact queue order after every quantum, the same-instant rule, that unused quantum is not carried over, (n − 1)q + ns, q/(q + s), that turnaround is not monotonic in q |
+:::
 
 Each question below says what it tests and which part of the lesson to revise. Every numeric or trace
 question also has its own animated walkthrough — watch it before you try the question.
