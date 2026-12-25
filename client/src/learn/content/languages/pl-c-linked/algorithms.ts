@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Records that point to records: walking a list, a new node in front, taking
@@ -168,4 +169,4 @@ export const tree: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [walk, push, remove, tree]
+export const algorithms: Algorithm[] = [...stories, walk, push, remove, tree]
