@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "recovery/pass2",
+  "title": "A loser is repeated",
+  "data": {
+    "run": "start T1; start T2; T1 P1 5 8; T2 P2 6 9; commit T1"
+  }
+}

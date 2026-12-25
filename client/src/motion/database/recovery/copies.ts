@@ -61,9 +61,10 @@ export const shadow = view<Shadow>({
     const dir = (id: string, name: string, to: number[], now?: number, tone?: Tone): Relation => ({ id, name, cols: ['page', 'block'], tone, rows: to.map((b, i) => ({ id: String(i + 1), cells: [i + 1, `b${b + 1}`], tone: i === now ? 'now' : tone })) })
     const at = (o: { root: 'old' | 'new'; copy?: boolean; now?: number; lost?: boolean; free?: number[] }): AnyPanel[] => {
       const tables: Relation[] = [
-        { id: 'root', name: 'Root', cols: ['in use'], rows: [{ id: 'r', cells: [o.root], tone: o.now === -1 ? 'now' : undefined }] },
         dir('old', 'Old page table', old, undefined, o.root === 'new' ? 'gone' : undefined),
-        ...(o.copy && !o.lost ? [dir('new', 'New page table', cur, o.now)] : []),
+        { id: 'root', name: 'Root', cols: ['in use'], rows: [{ id: 'r', cells: [o.root], tone: o.now === -1 ? 'now' : undefined }] },
+        // Its place is there from the start, so that nothing moves when it is filled.
+        o.copy && !o.lost ? dir('new', 'New page table', cur, o.now) : { ...dir('new', 'New page table', []), tone: 'gone' },
         { id: 'disk', name: 'Blocks', cols: ['block', 'value'], rows: blocks.map((v, i) => ({ id: `b${i + 1}`, cells: [`b${i + 1}`, v], tone: o.free?.includes(i) ? 'gone' : i === cur[o.now ?? -2] ? 'now' : undefined })) },
       ]
       const p: RelationsPanel = { id: 'x', kind: 'relations', tables, arrows: [{ id: 'root', from: 'root.r', to: `${o.root}.1`, tone: o.now === -1 ? 'now' : undefined }] }

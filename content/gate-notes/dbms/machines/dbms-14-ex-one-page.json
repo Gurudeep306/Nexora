@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "recovery/shadow",
+  "title": "One page changes",
+  "data": {
+    "pages": [
+      5,
+      6
+    ],
+    "change": [
+      {
+        "page": 1,
+        "value": 8
+      }
+    ]
+  }
+}

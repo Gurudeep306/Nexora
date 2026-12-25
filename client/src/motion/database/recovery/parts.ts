@@ -10,8 +10,8 @@ export const say = (v: Values) => Object.entries(v).map(([x, n]) => `${x} = ${n}
 
 export interface Mark { tone?: Tone; cells?: string[] }
 /** The log, one record on a line. `more` names further columns; `mark` fills them. */
-export const logTable = (log: LogRec[], mark: (i: number, r: LogRec) => Mark = () => ({}), more: string[] = [], title = 'Log'): TablePanel => ({
-  id: 'log', kind: 'table', title, cols: ['', 'Record', ...more],
+export const logTable = (log: LogRec[], mark: (i: number, r: LogRec) => Mark = () => ({}), more: string[] = [], beside = false): TablePanel => ({
+  id: 'log', kind: 'table', title: 'Log', beside, cols: ['', 'Record', ...more],
   rows: log.map((r, i) => {
     const m = mark(i, r)
     return { id: `r${i}`, cells: [String(i + 1), showRec(r), ...more.map((_, c) => m.cells?.[c] ?? '')], tone: m.tone }

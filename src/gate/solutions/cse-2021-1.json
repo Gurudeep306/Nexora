@@ -1340,7 +1340,8 @@
         "Thinking the first recovery leaves a record of its progress. That is what a checkpoint would do, and the question rules it out.",
         "Mixing up \"it is harmless to repeat\" (true) with \"it is not repeated\" (false)."
       ],
-      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted."
+      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted.",
+      "shortcut": "Ask what the second crash has changed in the log: nothing. The same log gives the same lists, so A. The repairs set fixed values, so doing them again is harmless: B and D fall. They are done again: C falls.\n\n- **Works when:** no checkpoint is taken during the recovery.\n- **Fails when:** a checkpoint is written after the repairs. Then finished transactions leave the lists."
     },
     "cse-2021-1-cs-14": {
       "approach": "A library call always enters the kernel only if its job inherently needs a kernel service every time; check each function for a path that stays in user space.",

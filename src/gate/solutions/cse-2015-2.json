@@ -4015,7 +4015,8 @@
       "pitfalls": [
         "Ignoring T1 because its `start` is before the checkpoint — it was still active at the checkpoint."
       ],
-      "verification": "Every transaction in the log is accounted for exactly once."
+      "verification": "Every transaction in the log is accounted for exactly once.",
+      "shortcut": "Look only at commits and the checkpoint. T4 committed before it: in no list, so B, C and D fall. T2 committed after it: redo. T3 and T1 have no commit: undo, the youngest change first.\n\n- **Works when:** the checkpoint writes all changed pages.\n- **Fails when:** there is no checkpoint, or it writes no pages. Then T4 is redone too."
     },
     "cse-2015-2-cs-47": {
       "approach": "Compute the PTE size from the frame number plus 5 control bits, divide the page-table size by it to get the number of pages, then add the offset bits.",

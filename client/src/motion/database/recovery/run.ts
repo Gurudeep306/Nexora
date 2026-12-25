@@ -35,7 +35,7 @@ const both = (m: Moment, o: { dark?: boolean; memory?: Record<string, Tone>; dis
     { id: 'disk', name: 'Disk', pages: pages(m.disk, o.disk) },
   ],
 })
-const tail = (m: Moment, now?: number, dark = false) => logTable(m.log, (i) => ({ tone: dark && i >= m.safe ? 'gone' : i === now ? 'now' : undefined, cells: [i < m.safe ? 'on disk' : dark ? 'lost' : 'in memory'] }), ['Where'])
+const tail = (m: Moment, now?: number, dark = false) => logTable(m.log, (i) => ({ tone: dark && i >= m.safe ? 'gone' : i === now ? 'now' : undefined, cells: [i < m.safe ? 'on disk' : dark ? 'lost' : 'in memory'] }), ['Where'], true)
 
 interface Run {
   start: Values
@@ -78,7 +78,7 @@ export const run = view<Run>({
       open.length ? `${and(open)} will be taken back.` : '',
     ].join(' ')
     n.step(ok ? 'What the restart can still do' : 'This cannot be repaired', ok ? `${verdict} The log has every value that is needed.` : `${and(wrong)} should be ${and(wrong.map((x) => String(c.right[x])))} again, but no record on the disk knows that value.`,
-      [both({ ...m, disk: c.after, sent: { log: false, pages: [] } }, { dark: true, disk: Object.fromEntries(Object.keys(c.right).map((x) => [x, wrong.includes(x) ? 'bad' as const : c.after[x] !== m.disk[x] ? 'now' as const : 'done' as const])) }), logTable(c.log, (_i, r) => ({ cells: ['on disk'], tone: r.kind === 'commit' ? 'done' : undefined }), ['Where'])],
+      [both({ ...m, disk: c.after, sent: { log: false, pages: [] } }, { dark: true, disk: Object.fromEntries(Object.keys(c.right).map((x) => [x, wrong.includes(x) ? 'bad' as const : c.after[x] !== m.disk[x] ? 'now' as const : 'done' as const])) }), logTable(c.log, (_i, r) => ({ cells: ['on disk'], tone: r.kind === 'commit' ? 'done' : undefined }), ['Where'], true)],
       { result: ok ? `after the restart: ${say(c.after)}` : `stays wrong: ${say(Object.fromEntries(wrong.map((x) => [x, c.after[x]])))}` })
     return n.done()
   },
@@ -97,7 +97,7 @@ export const policy = view<{ start: Values; one: { x: string; new: number }; two
     const all = runs(parseEvents(text), d.start, { ahead: true, force })
     const n = db('Steal and force')
     const row = (s: boolean, f: boolean) => ({ id: `${s}${f}`, cells: [s ? 'steal' : 'no-steal', f ? 'force' : 'no-force', s ? 'yes' : 'no', f ? 'no' : 'yes'], tone: s === steal && f === force ? ('now' as const) : undefined })
-    const all4 = (known: boolean): AnyPanel => ({ id: 'four', kind: 'table', title: 'What the restart needs', cols: ['Pages', 'Commit', 'Undo', 'Redo'], rows: [row(true, false), row(true, true), row(false, false), row(false, true)].map((r) => (known ? r : { ...r, cells: [r.cells[0], r.cells[1], '?', '?'] })) })
+    const all4 = (known: boolean): AnyPanel => ({ id: 'four', kind: 'table', beside: true, title: 'What the restart needs', cols: ['Pages', 'Commit', 'Undo', 'Redo'], rows: [row(true, false), row(true, true), row(false, false), row(false, true)].map((r) => (known ? r : { ...r, cells: [r.cells[0], r.cells[1], '?', '?'] })) })
     n.step('Two transactions change a page each', `T1 writes ${a.x} = ${a.new}, T2 writes ${b.x} = ${b.new}. Both changes are only in memory.`, [both(all[4], { memory: { [a.x]: 'now', [b.x]: 'now' } }), all4(false)])
     n.step(steal ? `Memory is full: page ${b.x} goes out` : `Page ${b.x} has to stay in memory`, steal ? 'T2 is not finished. With steal, its page may give up its place. Its log record goes first.' : 'T2 is not finished. With no-steal, its page may not go out, however full memory is.', [both(all[steal ? 5 : 4], steal ? { disk: { [b.x]: 'now' } } : { memory: { [b.x]: 'now' } }), all4(false)])
     const m = all.at(-1)!

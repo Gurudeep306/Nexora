@@ -90,5 +90,66 @@ def needs(log):
     return out
 
 
+def lists(log):
+    """The lists of the lessons: (undo, redo, nothing), by commit records and the last checkpoint."""
+    line = max((i for i, r in enumerate(log) if r[0] == "checkpoint"), default=-1)
+    undo, redo, none = [], [], []
+    for t in started(log):
+        end = next(((i, r[0]) for i, r in enumerate(log) if r[0] in ("commit", "abort") and r[1] == t), None)
+        (none if end and end[0] < line else redo if end and end[1] == "commit" else undo).append(t)
+    return undo, redo, none
+
+
+def repairs(log):
+    """The recipe of the lessons: [("undo", item, old value), ...] from the end back, then [("redo", item, new value), ...] forward."""
+    line = max((i for i, r in enumerate(log) if r[0] == "checkpoint"), default=-1)
+    undo, redo, _ = lists(log)
+    return [("undo", r[2], r[3]) for r in reversed(log) if r[0] == "write" and r[1] in undo] + [("redo", r[2], r[4]) for i, r in enumerate(log) if i > line and r[0] == "write" and r[1] in redo]
+
+
+def write_all(disk, todo):
+    disk = dict(disk)
+    for _, x, v in todo:
+        disk[x] = v
+    return disk
+
+
+def oldest_needed(log):
+    """The place (from 1) of the oldest record that the lists or a repair need."""
+    line = max((i for i, r in enumerate(log) if r[0] == "checkpoint"), default=0)
+    undo = lists(log)[0]
+    return 1 + min([line] + [i for i, r in enumerate(log) if r[0] == "write" and r[1] in undo])
+
+
+def wal(text, start, ahead=True):
+    """A run with write-ahead logging, event by event: "page A" writes a page, "log" the tail of the log. Returns one state for each event:
+    memory, disk, the whole log and how much of it is on the disk."""
+    memory, disk, log, safe, out = dict(start), dict(start), [], 0, []
+    for s in filter(None, (p.strip() for p in text.split(";"))):
+        w = s.split()
+        if s == "log":
+            safe = len(log)
+        elif w[0] == "page":
+            mine = [i for i, r in enumerate(log) if r[0] == "write" and r[2] == w[1]]
+            if ahead and mine and mine[-1] >= safe:
+                safe = len(log)
+            disk[w[1]] = memory[w[1]]
+        else:
+            r = parse(s)[0]
+            log.append(r)
+            if r[0] == "write":
+                memory[r[2]] = r[4]
+            if r[0] == "commit":
+                safe = len(log)
+        out.append(dict(memory=dict(memory), disk=dict(disk), log=list(log), safe=safe))
+    return out
+
+
+def after(state, start):
+    """Who is committed on the disk, and the values that must be there after the restart."""
+    log = state["log"][:state["safe"]]
+    return ends(log), {**start, **right(log)}
+
+
 if __name__ == "__main__" and "--json" in sys.argv:
     print(json.dumps([{"right": right(x), "disks": disks(x), "needs": needs(x)} for x in map(parse, json.load(sys.stdin))]))

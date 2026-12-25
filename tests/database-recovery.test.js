@@ -100,3 +100,18 @@ test('ARIES: only what the disk lacks is repeated, and the end is right, also af
     }
   });
 });
+
+test('a restore loads the fewest copies that hold everything, and stops at the wanted hour', async () => {
+  const B = await load('rules/backup.ts');
+  let seed = 3;
+  const rnd = (k) => (seed = (seed * 48271) % 2147483647) % k;
+  const cases = Array.from({ length: 200 }, () => {
+    const copies = [{ at: 0, kind: 'full' }];
+    for (let i = 1; i < 6; i++) copies.push({ at: i * 10, kind: ['full', 'inc', 'diff'][rnd(3)] });
+    return { copies, want: rnd(65), log: [null, rnd(65)][rnd(2)] };
+  });
+  python('_lib_backup.py', cases).forEach(([loaded, reached], i) => {
+    const c = cases[i], r = B.restore(c.copies, c.want, c.log ?? undefined);
+    assert.deepEqual([r.chain.map((x) => x.at), r.to, r.lost], [loaded, reached, c.want - reached], JSON.stringify(c));
+  });
+});

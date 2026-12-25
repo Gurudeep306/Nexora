@@ -1178,7 +1178,8 @@
       "pitfalls": [
         "Assuming committed means already on disk."
       ],
-      "verification": "After recovery $B=10000$, $M=2000$, consistent with T1 committed and T2 aborted. (The printed old value 1200 in record 2 is a typo for 12000; it does not affect the reasoning.)"
+      "verification": "After recovery $B=10000$, $M=2000$, consistent with T1 committed and T2 aborted. (The printed old value 1200 in record 2 is a typo for 12000; it does not affect the reasoning.)",
+      "shortcut": "Find the commit records above the crash: T1 has one, T2 has none. So undo record 6 and redo records 2 and 3. Only B says both. A redoes a loser, C leaves out the redo.\n\n- **Works when:** pages may be written at any time, so committed work may be missing on the disk.\n- **Fails when:** all pages are written before each commit (force). Then T1 needs no redo."
     },
     "cse-2006-cs-21": {
       "approach": "The number of heads in $2n$ fair tosses is Binomial$(2n,\\tfrac12)$; exactly $n$ heads has probability $\\binom{2n}{n}/2^{2n}$.",

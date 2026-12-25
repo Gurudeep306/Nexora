@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "recovery/pass3",
+  "title": "Two losers",
+  "data": {
+    "run": "start T1; start T2; T1 P1 5 8; T2 P2 6 9; T1 P3 1 2"
+  }
+}
