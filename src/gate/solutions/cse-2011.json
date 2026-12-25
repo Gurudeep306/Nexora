@@ -649,7 +649,8 @@
       "pitfalls": [
         "Assuming the source port identifies a user — ephemeral ports are assigned per connection, not per user."
       ],
-      "verification": "Options A–C each map to a header field (port, protocol number, IP address); D maps to none."
+      "verification": "Options A–C each map to a header field (port, protocol number, IP address); D maps to none.",
+      "shortcut": "Name the header field for each wish. A: port 80. B: protocol number 1. C: source address. D: a user name, and no header up to TCP has one. D.\n\n- **Works when:** the device sees only headers up to layer 4.\n- **Fails when:** every user has an address of their own. Then the address stands for the user."
     },
     "cse-2011-cs-3": {
       "approach": "Use conditional probability on the reduced sample space: conditioning on \"at least one head\" removes TT and leaves three equally likely outcomes.",
@@ -759,7 +760,8 @@
       "pitfalls": [
         "Using SMTP for retrieval — SMTP only pushes mail toward a server."
       ],
-      "verification": "Each option has exactly one protocol per activity; only (C) has a push protocol for m1 and a pull protocol for m2."
+      "verification": "Each option has exactly one protocol per activity; only (C) has a push protocol for m1 and a pull protocol for m2.",
+      "shortcut": "Take the surest one first: a browser speaks HTTP, so m3 leaves B and C. Downloading mail is POP, not FTP: C.\n\n- **Works when:** one activity fixes its protocol alone.\n- **Fails when:** it says only “read mail”. Without the word browser it may be POP3 or IMAP."
     },
     "cse-2011-cs-5": {
       "approach": "Write the total cost (development + 5 years of maintenance) of each language as a function of the L1 line count $x$, remembering that L2 needs $2x$ lines, and equate.",
@@ -4121,7 +4123,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "The options differ only in the first and last entry, so work out two. N3 now has N2 at 2 and N4 at 2. To N1: $\\min(2+1,\\ 2+8)=3$. To N5: $\\min(2+3,\\ 2+4)=5$. Answer A.\n\n- **Works when:** the options agree in all other entries.\n- **Fails when:** two rounds are asked. Then N2 and N4 have new vectors too, and the old ones may not be used."
     },
     "cse-2011-cs-53": {
       "approach": "Find the vectors that N2 and N4 hold after the Q52 round. Set N2's N1 entry to ∞, then run one more Bellman–Ford update at N3 for destination N1.",
@@ -4232,7 +4235,8 @@
         "reveal": 0,
         "mono": true,
         "caption": "Entries for N1, N2, N3"
-      }
+      },
+      "shortcut": "N3 can only believe N2 or N4. N2 says $\\infty$. N4 still says 8, its value from the round before. So N3 writes $2+8=10$.\n\n- **Works when:** everyone uses the vectors from before the round.\n- **Fails when:** the true cost is asked. N1 hung on this one link, so the truth is $\\infty$; 10 is a rumour."
     },
     "cse-2011-cs-54": {
       "approach": "Run Kruskal on the structure. The cheapest edge is $v_1v_2$ (3). After that, the edge $(v_i,v_{i+2})$ (weight $2i+2$) always attaches the new vertex $v_{i+2}$ more cheaply than $(v_{i+1},v_{i+2})$ (weight $2i+3$). Sum the resulting weights.",

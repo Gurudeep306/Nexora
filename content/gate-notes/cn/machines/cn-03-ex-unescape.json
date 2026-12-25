@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/bytes",
+  "title": "The byte after an E is taken as it is",
+  "data": {
+    "tries": [
+      "E F A"
+    ]
+  }
+}

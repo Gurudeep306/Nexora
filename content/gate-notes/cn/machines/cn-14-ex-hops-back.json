@@ -1,0 +1,9 @@
+{
+ "kind": "network",
+ "view": "journey/hops",
+ "title": "The answer, on its way home",
+ "data": {
+  "packet": "synAck"
+ },
+ "wide": true
+}

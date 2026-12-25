@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/fields",
+  "title": "The largest frame",
+  "data": {"data": 1500, "fixed": true}
+}

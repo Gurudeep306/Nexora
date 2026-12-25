@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/sign",
+ "title": "Sign and check, with real numbers",
+ "hint": "Let Eve try three ways.",
+ "data": {}
+}

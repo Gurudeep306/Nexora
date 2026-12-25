@@ -277,6 +277,7 @@
           "reason": "Queueing delay is not controlled by TTL."
         }
       ],
+      "shortcut": "TTL is a counter that every router lowers. A counter can only stop endless travelling: option (C). It is no clock, so (A), (B) and (D) fall.\n\n- **Works when:** the options speak of time.\n- **Fails when:** the question is about reassembly at the target. There a real timer runs, in seconds.",
       "verification": "RFC 791 describes TTL as an upper bound on datagram lifetime, decremented per hop."
     },
     "cse-2006-cs-6": {
@@ -3119,6 +3120,7 @@
       "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong)."
     },
     "cse-2006-cs-44": {
+      "shortcut": "Rate × round trip ÷ packet: $128$ kbps are 16 bytes in a ms, $16 \\times 80 = 1280$ bytes, $1280/32 = 40$.\n\n- **Works when:** the **round trip** is given. It is not doubled.\n- **Fails when:** the one-way propagation delay is given. Then double it and add one packet.",
       "approach": "The optimal window keeps the pipe full for one round trip: window = bandwidth × RTT / packet size.",
       "concepts": [
         "Sliding window",
@@ -3227,13 +3229,14 @@
           "reason": "C1 does consider C2 local, since bit 7 of the third octet is 0 in both 2 and 75."
         }
       ],
-      "shortcut": "Under /17 only the top bit of octet 3 matters (both 0 → same). Under /18 the top two bits matter: 75 starts 01, 2 starts 00 → different.",
+      "shortcut": "Only 2 and 75 differ. C1 has the step 128: 0 and 0, near. C2 has the step 64: 0 and 1, far. So option (C).\n\n- **Works when:** each host is judged with **its own** mask for both addresses.\n- **Fails when:** you put each mask on its own address and compare. That gives .0.0 and .64.0 and would say that both see two networks.",
       "pitfalls": [
         "Using one common mask for both hosts — each host applies its own configured mask."
       ],
       "verification": "C1 /17 range: 203.197.0.0–203.197.127.255 contains 75.x. C2 /18 range: 203.197.64.0–203.197.127.255 does not contain 2.x."
     },
     "cse-2006-cs-46": {
+      "shortcut": "Write rows of sendings; bold is lost. `1 2 3 4` **5** `6 7`, then `5 6` **7** `8 9`, then `7 8` **9**, then `9`: $7 + 5 + 3 + 1 = 16$.\n\n- **Works when:** losses are counted by sendings, and the window (3) is always used up before the timer runs out.\n- **Fails when:** you add one window for each loss without counting on. The repeats decide which sending is the next 5th.",
       "approach": "Simulate Go-Back-3 transmission by transmission, counting every send (including retransmissions) and dropping each 5th one. On a loss, the timed-out frame and everything after it in the window are resent.",
       "concepts": [
         "Go-Back-N",
@@ -5813,6 +5816,7 @@
       "verification": "A column needs 512 blocks but only 8 lines are available to it, so no reuse survives."
     },
     "cse-2006-cs-82": {
+      "shortcut": "Distances: B1 0, B5 and B3 1, B4 and B2 2. B4 and B2 both hang on LANs that B3 serves, because 3 is smaller than 5. So B5 has no children, and B3 has B4 and B2: B1, B5, B3, B4, B2.\n\n- **Works when:** you give each LAN to the nearest bridge first, then to the smaller number.\n- **Fails when:** you draw a parent over a LAN that another bridge serves.",
       "approach": "Build the shortest-path spanning tree from the root B1: pick each bridge's root port (lowest cost, ties to the lower port index), then one designated bridge per LAN (closest to root, ties to lower serial). Read the DFS order off the resulting bridge tree.",
       "concepts": [
         "Spanning tree protocol",
@@ -6083,6 +6087,7 @@
       "verification": "Each LAN has exactly one designated bridge and each non-root bridge exactly one root port, so the result is a tree on all 5 bridges."
     },
     "cse-2006-cs-83": {
+      "shortcut": "B3's port 4 is blocked, because its root port is 3. So no host may stand behind port 4, and options with port 4 are out. H1 to H4 lie towards the root, behind port 3.\n\n- **Works when:** the table is asked after the tree is built.\n- **Fails when:** two options are free of blocked ports. Then cut the tree at one open port, and see who falls off.",
       "approach": "In the Q82 tree, B3 uses only its unblocked ports: root port 3 (toward B1), port 1 (LAN H5,H6 and B4 behind it), port 2 (LAN H7,H8 and B2 behind it). Port 4 is blocked. Map each host to the active port on its path from B3.",
       "concepts": [
         "Learning bridges",

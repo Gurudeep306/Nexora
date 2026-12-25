@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-probe",
+  "title": "A probe asks again",
+  "hint": "Without the probe both sides could wait for ever."
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/grow",
+  "title": "Five slices",
+  "data": {
+    "mode": "avoid",
+    "start": 5,
+    "fixed": true
+  }
+}

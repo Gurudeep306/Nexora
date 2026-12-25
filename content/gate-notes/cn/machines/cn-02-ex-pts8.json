@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/points",
+  "title": "Eight phases",
+  "data": {
+    "kind": "psk",
+    "m": 8,
+    "baud": 3000,
+    "push": 0.3
+  }
+}

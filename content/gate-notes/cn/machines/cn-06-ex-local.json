@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/address",
+  "title": "An address made up by a phone",
+  "data": {"addresses": ["da:4f:10:22:9c:01"]}
+}

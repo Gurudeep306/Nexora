@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/narrow",
+  "title": "A slow reader",
+  "data": {
+    "net": 10,
+    "app": 3,
+    "fixed": true
+  }
+}

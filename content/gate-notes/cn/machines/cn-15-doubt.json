@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "revision/doubt",
+  "title": "Which of the two is right?",
+  "hint": "Try a tiny case on paper before you go on.",
+  "data": {
+    "about": [
+      "wait",
+      "window",
+      "hosts",
+      "frame"
+    ]
+  }
+}

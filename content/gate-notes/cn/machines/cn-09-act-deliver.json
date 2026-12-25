@@ -1,0 +1,14 @@
+{
+ "kind": "network",
+ "view": "routing/forward",
+ "title": "Deliver a packet",
+ "hint": "Watch which table is open: always the one where the packet is.",
+ "wide": true,
+ "data": {
+  "world": true,
+  "from": "Home",
+  "to": "Web",
+  "ask": "What does a router do with a packet?",
+  "can": "You can now follow any packet through any tables."
+ }
+}

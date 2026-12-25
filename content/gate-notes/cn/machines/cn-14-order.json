@@ -1,0 +1,14 @@
+{
+ "kind": "network",
+ "view": "journey/order",
+ "title": "What leaves the laptop, one by one",
+ "hint": "Start from another situation.",
+ "data": {
+  "states": [
+   "empty",
+   "restart",
+   "name",
+   "open"
+  ]
+ }
+}

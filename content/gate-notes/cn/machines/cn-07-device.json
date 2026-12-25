@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "addressing/device",
+  "title": "One laptop, four values",
+  "hint": "Try both ways and compare who does the work.",
+  "data": {
+    "setups": [
+      "hand",
+      "dhcp"
+    ]
+  }
+}

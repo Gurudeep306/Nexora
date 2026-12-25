@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/choose",
+  "title": "A question to a name server",
+  "data": {
+    "app": "dns"
+  }
+}

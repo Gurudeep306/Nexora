@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/dhcp",
+  "title": "Two servers offer",
+  "data": {
+    "two": true
+  }
+}

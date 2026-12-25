@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/cut",
+  "title": "Cut, and cut again",
+  "hint": "Swap the two MTUs. Is the number of pieces the same?",
+  "data": {
+    "sizes": [
+      "3820 1400 700",
+      "3820 700 1400",
+      "3820 700"
+    ]
+  }
+}

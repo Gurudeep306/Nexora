@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/device",
+  "title": "The gateway is on another network",
+  "data": {
+    "setups": [
+      "gateway"
+    ]
+  }
+}

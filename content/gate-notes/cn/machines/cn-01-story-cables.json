@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "layers/cables",
+  "title": "A cable for every pair, or one box for all",
+  "hint": "How many new cables does the next house need?",
+  "wide": true
+}

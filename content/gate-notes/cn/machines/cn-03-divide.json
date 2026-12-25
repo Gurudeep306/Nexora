@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "framing/crc",
+  "title": "Long division, one XOR at a time",
+  "hint": "Try your own message and generator. Say the remainder first.",
+  "data": {
+    "messages": [
+      "1101",
+      "11010011",
+      "100100"
+    ],
+    "generators": [
+      "1011",
+      "1001",
+      "10011"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "network",
+  "view": "physical/tdm",
+  "title": "Mostly silent sources",
+  "data": {
+    "users": [
+      [
+        "A1",
+        "A2"
+      ],
+      [
+        "",
+        ""
+      ],
+      [
+        "",
+        "C2"
+      ]
+    ],
+    "rate": 50,
+    "stat": true
+  }
+}

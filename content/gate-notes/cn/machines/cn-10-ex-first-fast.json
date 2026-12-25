@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "tcp/first-number",
+  "title": "Faster than the clock",
+  "data": {
+    "from": "clock",
+    "rate": 2000,
+    "fixed": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/six",
+  "title": "From short to full",
+  "data": {
+    "tries": [
+      "fe80::8a2e:370:7334"
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Everybody picks a number",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "phone",
+        "name": "Ravi",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "h",
+        "part": "router",
+        "name": "Router",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "w",
+        "part": "server",
+        "name": "Web server",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "h",
+        "state": "wireless"
+      },
+      {
+        "a": "r",
+        "b": "h",
+        "state": "wireless"
+      },
+      {
+        "a": "h",
+        "b": "w"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two devices join the Wi-Fi",
+        "why": "Each needs an address. Nobody is there to ask, so each picks one.",
+        "notes": {
+          "a": "no address",
+          "r": "no address"
+        }
+      },
+      {
+        "title": "Both like number 23",
+        "why": "Asha's laptop and Ravi's phone know nothing of each other. Each believes that .23 is its own.",
+        "notes": {
+          "a": "I am .23",
+          "r": "I am .23"
+        },
+        "tones": {
+          "a": "bad",
+          "r": "bad"
+        },
+        "result": "one number, two owners"
+      },
+      {
+        "title": "Asha asks for a page",
+        "why": "Her address stands in the packet as the sender. The way there works.",
+        "tones": {
+          "a": "now"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": "w",
+            "name": "from .23",
+            "tone": "seen",
+            "via": [
+              "a",
+              "h"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The answer goes to the wrong one",
+        "why": "“To 192.168.1.23.” The router last heard this number from Ravi's phone. So the page of Asha arrives there, and the phone throws it away.",
+        "tones": {
+          "r": "bad"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "to .23",
+            "tone": "bad",
+            "via": [
+              "w",
+              "h"
+            ]
+          }
+        ],
+        "result": "Asha waits, now and then it works"
+      },
+      {
+        "title": "Let one place hand out the numbers",
+        "why": "The router keeps a list. Asha asks first and gets 10, Ravi gets 11. Nobody gets a number twice, because there is only one list.",
+        "notes": {
+          "a": "I am .10",
+          "r": "I am .11",
+          "h": "keeps the list"
+        },
+        "tones": {
+          "h": "now"
+        },
+        "packets": [
+          {
+            "id": "x",
+            "at": "a",
+            "name": ".10",
+            "tone": "done",
+            "via": [
+              "h"
+            ]
+          },
+          {
+            "id": "y",
+            "at": "r",
+            "name": ".11",
+            "tone": "done",
+            "via": [
+              "h"
+            ]
+          }
+        ],
+        "result": "one list, no doubles"
+      },
+      {
+        "title": "Now every answer finds its owner",
+        "why": "The page for .10 can only mean Asha.",
+        "tones": {
+          "a": "done"
+        },
+        "packets": [
+          {
+            "id": "z",
+            "at": "a",
+            "name": "to .10",
+            "tone": "done",
+            "via": [
+              "w",
+              "h"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cost",
+  "title": "A long frame",
+  "data": {"tt": 500, "tp": 10, "fixed": true}
+}

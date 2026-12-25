@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "packets/read",
+  "title": "A last piece",
+  "data": {
+    "hlen": 5,
+    "total": 348,
+    "offset": 344,
+    "more": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/silly",
+  "title": "Silly windows",
+  "hint": "Switch Clark’s rule on.",
+  "data": {
+    "mode": "off"
+  }
+}

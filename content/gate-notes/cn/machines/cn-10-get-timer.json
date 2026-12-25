@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-timer",
+  "title": "Only the timer helps",
+  "hint": "No later segment means no duplicate ACK."
+}

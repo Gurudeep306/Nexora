@@ -1,0 +1,8 @@
+{
+ "kind": "network",
+ "view": "security/sign",
+ "title": "Pay 900 instead of 100",
+ "data": {
+  "only": "change"
+ }
+}

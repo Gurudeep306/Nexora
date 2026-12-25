@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "routing/first",
+ "title": "The news is first",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "P Q",
+     "Q R"
+    ]
+   }
+  ],
+  "who": "Q"
+ }
+}

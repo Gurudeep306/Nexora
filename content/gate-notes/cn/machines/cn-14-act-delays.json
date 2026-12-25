@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/delays",
+ "title": "How long is it on the way?",
+ "data": {},
+ "wide": true
+}

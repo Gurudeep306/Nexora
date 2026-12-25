@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "tcp/pieces",
+  "title": "Writes go in, segments come out",
+  "hint": "Change the first write or the MSS. The writes leave no trace.",
+  "data": {
+    "writes": [
+      700,
+      2000,
+      300
+    ],
+    "mss": 1000
+  }
+}

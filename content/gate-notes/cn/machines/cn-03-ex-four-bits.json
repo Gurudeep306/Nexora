@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "The same rule with 4 bits",
+  "data": {
+    "words": [
+      "1011 0110 1100"
+    ],
+    "bits": 4
+  }
+}

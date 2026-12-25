@@ -1,0 +1,31 @@
+{
+ "kind": "network",
+ "view": "routing/copies",
+ "title": "Count the copies where they leave",
+ "hint": "The number at a router is how often it sends.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B",
+     "A C",
+     "B C",
+     "B D",
+     "C D",
+     "D E"
+    ]
+   },
+   {
+    "name": "A tree",
+    "lines": [
+     "A B",
+     "A C",
+     "C D",
+     "C E"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

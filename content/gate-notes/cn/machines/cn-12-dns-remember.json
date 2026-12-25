@@ -1,0 +1,38 @@
+{
+ "kind": "network",
+ "view": "apps/remember",
+ "title": "What the resolver remembers",
+ "hint": "A longer TTL saves questions, but a changed address is noticed later.",
+ "data": {
+  "visits": [
+   {
+    "at": 0,
+    "name": "www.example.com"
+   },
+   {
+    "at": 20,
+    "name": "mail.example.com"
+   },
+   {
+    "at": 40,
+    "name": "www.example.com"
+   },
+   {
+    "at": 90,
+    "name": "www.example.com"
+   },
+   {
+    "at": 95,
+    "name": "www.example.org"
+   }
+  ],
+  "ttl": {
+   "ns": 1000,
+   "a": 60
+  },
+  "ttls": [
+   60,
+   300
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "network",
+ "view": "routing/levels",
+ "title": "Many rows become a few",
+ "hint": "Choose how the networks are grouped.",
+ "data": {
+  "sizes": [
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "network",
+ "view": "routing/dijkstra",
+ "title": "Dijkstra, one router at a time",
+ "hint": "The cheapest open router is settled in each step.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B 2",
+     "A C 5",
+     "B C 1",
+     "B D 7",
+     "C D 3",
+     "D E 1"
+    ]
+   },
+   {
+    "name": "A ring",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "C D 1",
+     "D E 1",
+     "A E 9"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

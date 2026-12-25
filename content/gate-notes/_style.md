@@ -3,6 +3,9 @@
 This file adds the owner's feedback to the build prompt (§4 lesson template, §6 diagrams, §7
 questions, §10 checklist). Where they differ, this file wins.
 
+**The teaching flow in `docs/teaching/FLOW.md` comes first** (2026-12-24): how a lesson opens, and points instead of heavy
+paragraphs. Where it and this file differ, the flow wins.
+
 ## Depth: fuller, "bulky" explanations
 The owner wants explanations that are **generous and complete**, not terse. Concretely:
 - **Every concept gets the full arc:** intuition (analogy or puzzle) → precise definition → why it

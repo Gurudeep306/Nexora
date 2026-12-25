@@ -1,0 +1,159 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Two radio stations in one town",
+  "hint": "How can one receiver keep two voices apart?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "tower",
+        "name": "City radio",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "tower",
+        "name": "Jazz radio",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "h",
+        "part": "house",
+        "name": "Your radio",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "h",
+        "state": "wireless"
+      },
+      {
+        "a": "b",
+        "b": "h",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Both send their bare sound",
+        "why": "Why not turn the sound straight into radio waves? A voice is made of waves below about 4 kHz.",
+        "notes": {
+          "a": "voice",
+          "b": "music"
+        },
+        "packets": [
+          {
+            "id": "x",
+            "at": [
+              "a",
+              "h",
+              0.5
+            ],
+            "name": "voice",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The antenna would be a monster",
+        "why": "A good antenna is about a quarter of a wave long. At 3 kHz a radio wave has 100 km, so the mast would need 25.",
+        "notes": {
+          "a": "25 km high?"
+        }
+      },
+      {
+        "title": "And everything lands in one mix",
+        "why": "Both stations use the same low frequencies. Your radio cannot pull them apart again.",
+        "notes": {
+          "a": "voice",
+          "h": "a mix"
+        },
+        "packets": [
+          {
+            "id": "x",
+            "at": [
+              "a",
+              "h",
+              0.8
+            ],
+            "name": "voice",
+            "tone": "bad"
+          },
+          {
+            "id": "y",
+            "at": [
+              "b",
+              "h",
+              0.8
+            ],
+            "name": "music",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Each station gets a fast wave of its own",
+        "why": "100 MHz for the one, 101 MHz for the other. Such a wave is 3 metres long, and an antenna of 75 cm is enough.",
+        "notes": {
+          "a": "100 MHz",
+          "b": "101 MHz",
+          "h": ""
+        }
+      },
+      {
+        "title": "The sound rides on the wave",
+        "why": "The wave itself says nothing. The station changes it a little, in step with the sound. These changes are the message.",
+        "packets": [
+          {
+            "id": "x",
+            "at": [
+              "a",
+              "h",
+              0.5
+            ],
+            "name": "100 MHz",
+            "tone": "now"
+          },
+          {
+            "id": "y",
+            "at": [
+              "b",
+              "h",
+              0.5
+            ],
+            "name": "101 MHz"
+          }
+        ]
+      },
+      {
+        "title": "You turn the knob to 101",
+        "why": "Your radio lets only this one wave in, and reads the changes. The other station is still there, and does not disturb.",
+        "result": "one air, many stations",
+        "notes": {
+          "h": "101: music"
+        },
+        "packets": [
+          {
+            "id": "y",
+            "at": "h",
+            "name": "music",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

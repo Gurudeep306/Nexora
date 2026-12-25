@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "tcp/tiny",
+  "title": "Small and large writes",
+  "data": {
+    "writes": [
+      100,
+      300,
+      900,
+      200
+    ],
+    "every": 10,
+    "mode": "on",
+    "fixed": true
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Find a student by the roll number",
+  "data": {
+    "nodes": [
+      {
+        "id": "t",
+        "part": "person",
+        "name": "Teacher",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "b",
+        "part": "person",
+        "name": "Ravi",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "person",
+        "name": "Meera",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "t",
+        "b": "a",
+        "state": "wireless"
+      },
+      {
+        "a": "t",
+        "b": "b",
+        "state": "wireless"
+      },
+      {
+        "a": "t",
+        "b": "c",
+        "state": "wireless"
+      }
+    ],
+    "turn": false,
+    "steps": [
+      {
+        "title": "A paper for roll number 23",
+        "why": "The teacher knows the number, but not the face. To hand the paper over, the face is needed.",
+        "tones": {
+          "t": "now"
+        },
+        "notes": {
+          "t": "23 = who?"
+        }
+      },
+      {
+        "title": "Is there a way to calculate it?",
+        "why": "No. The numbers were given out by the college, the faces were there before. Nothing connects the two.",
+        "tones": {
+          "t": "bad"
+        }
+      },
+      {
+        "title": "Ask the whole room",
+        "why": "“Who has number 23?” Everybody has to look up for a moment. That is the price.",
+        "tones": {
+          "t": "now"
+        },
+        "packets": [
+          {
+            "id": "q1",
+            "at": "a",
+            "name": "23?",
+            "tone": "seen",
+            "via": [
+              "t"
+            ]
+          },
+          {
+            "id": "q2",
+            "at": "b",
+            "name": "23?",
+            "tone": "seen",
+            "via": [
+              "t"
+            ]
+          },
+          {
+            "id": "q3",
+            "at": "c",
+            "name": "23?",
+            "tone": "seen",
+            "via": [
+              "t"
+            ]
+          }
+        ],
+        "result": "the question goes to everybody"
+      },
+      {
+        "title": "Only one answers",
+        "why": "Ravi says “that is me”, and says it to the teacher alone. The others go on with their work.",
+        "tones": {
+          "b": "now"
+        },
+        "packets": [
+          {
+            "id": "r",
+            "at": "t",
+            "name": "that is me",
+            "tone": "done",
+            "via": [
+              "b"
+            ]
+          }
+        ],
+        "result": "the answer goes to one"
+      },
+      {
+        "title": "Write it down",
+        "why": "The next paper for 23 goes straight to Ravi, without a question. But not for ever: next term another student may have number 23.",
+        "tones": {
+          "t": "done"
+        },
+        "notes": {
+          "t": "23 = Ravi"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "b",
+            "name": "paper",
+            "tone": "done",
+            "via": [
+              "t"
+            ]
+          }
+        ],
+        "result": "remember it, for a while"
+      }
+    ]
+  }
+}

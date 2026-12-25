@@ -1400,7 +1400,8 @@
       "pitfalls": [
         "Remembering only FTP and missing that HTTP also allows parallel connections."
       ],
-      "verification": "Kurose and Ross describe FTP as sending control information \"out-of-band\" on a separate connection, and note that browsers open 5 to 10 parallel TCP connections for HTTP."
+      "verification": "Kurose and Ross describe FTP as sending control information \"out-of-band\" on a separate connection, and note that browsers open 5 to 10 parallel TCP connections for HTTP.",
+      "shortcut": "FTP always has two, for commands and data. HTTP opens several to load faster. Telnet and SMTP are one talk on one connection. Only A is without them.\n\n- **Works when:** you strike options with Telnet or SMTP.\n- **Fails when:** HTTP/2 is meant. It sends all over one connection."
     },
     "cse-2015-1-cs-18": {
       "approach": "With $U$ having a unit diagonal (Crout form), multiply a general lower $L$ by a unit upper $U$ and match entries in order.",
@@ -1498,7 +1499,8 @@
       "pitfalls": [
         "Thinking TCP numbers segments. It numbers bytes."
       ],
-      "verification": "Matches the official GATE key B."
+      "verification": "Matches the official GATE key B.",
+      "shortcut": "Attack “always” and “never” first. A segment of 1000 bytes breaks I; a program that stops reading breaks III. RTO = SRTT + 4 · RTTVAR is never below SRTT, so II stands. IV is the rule of the window. False: I and III.\n\n- **Works when:** one case is enough to break a statement.\n- **Fails when:** the statement says “can” or “may”. Then one case makes it true."
     },
     "cse-2015-1-cs-20": {
       "approach": "Concept tested: **the counting sequence of a Johnson counter**. The complement of the last stage enters the first, so from 0000 the register fills with 1s from the left and then with 0s; read each state with the first stage as the MSB.",
@@ -1658,7 +1660,8 @@
           "reason": "$(N-1)^2$ has no counting meaning here."
         }
       ],
-      "verification": "$N = 3$ people (A, B, C) need keys AB, AC and BC, which is 3 keys, and $3 \\cdot 2/2 = 3$ ✓"
+      "verification": "$N = 3$ people (A, B, C) need keys AB, AC and BC, which is 3 keys, and $3 \\cdot 2/2 = 3$ ✓",
+      "shortcut": "Try N = 2: one key, so A (4) and B (2) are out. Try N = 3: three keys. C gives 3, D gives 4. So C.\n\n- **Works when:** each two people need a key of their own.\n- **Fails when:** a central server hands out the keys. Then one key for each person is enough."
     },
     "cse-2015-1-cs-22": {
       "approach": "A router decrements TTL, which forces a checksum recalculation, and fragmentation changes the length. It never rewrites the source address (NAT is not typical routing).",
@@ -1717,6 +1720,7 @@
           "reason": "Changes when the router fragments the datagram."
         }
       ],
+      "shortcut": "Without its source address no answer could come back, so a normal router leaves it alone: option (B). Length changes in a cut, TTL and checksum always.\n\n- **Works when:** the router is “typical”, so without NAT.\n- **Fails when:** the box does NAT. Then the source address is exactly what changes.",
       "verification": "Matches RFC 791 forwarding behaviour and the official GATE key B."
     },
     "cse-2015-1-cs-23": {
@@ -2002,6 +2006,7 @@
       "verification": "Row $(1, 1, 1)$: $(1 \\neq 1) \\neq 1 = 0 \\neq 1 = 1$ and $1 \\neq (1 \\neq 1) = 1 \\neq 0 = 1$."
     },
     "cse-2015-1-cs-29": {
+      "shortcut": "All silent: $Q = 0.9 \\cdot 0.8 \\cdot 0.7 \\cdot 0.6 = 0.3024$. Add the odds: $\\frac19 + \\frac14 + \\frac37 + \\frac23 = 1.456$. The product is 0.440.\n\n- **Works when:** exactly one of several different stations may send.\n- **Fails when:** “at least one sends” is asked. That is $1 - Q = 0.698$.",
       "approach": "A frame goes out without collision in slot 1 exactly when **one** station transmits and the other three stay silent. Add the four disjoint cases.",
       "concepts": [
         "Slotted access",
@@ -2027,7 +2032,6 @@
         "number": 0.4404,
         "matchesKey": true
       },
-      "shortcut": "Let $Q = 0.9 \\cdot 0.8 \\cdot 0.7 \\cdot 0.6 = 0.3024$. The answer is $Q \\sum \\frac{p_i}{1-p_i} = 0.3024\\left(\\tfrac19 + \\tfrac14 + \\tfrac37 + \\tfrac23\\right) = 0.3024 \\times 1.4563 = 0.4404$.",
       "pitfalls": [
         "Adding the probabilities that stations transmit without requiring the others to stay silent.",
         "Computing only the probability that nobody transmits (0.3024)."
@@ -3876,6 +3880,7 @@
       "shortcut": "Say each machine in words. M: ends in $a$. N: ends in $b$. No string does both, so the intersection is empty, and its minimal DFA has 1 state.\n\n- **Works when:** the question asks for the **intersection**.\n- **Fails when:** it asks for the union. That is every string except $\\varepsilon$, with 2 states."
     },
     "cse-2015-1-cs-53": {
+      "shortcut": "One half means: the frame fills the round trip. $64$ kbps are 8 bytes in a ms, and $8 \\times 40 = 320$ bytes.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** the target is another one. For 80% the frame must be four times as long as for 50%.",
       "approach": "Stop-and-wait utilisation is $U = \\dfrac{T_t}{T_t + 2T_p}$. Set $U \\ge 0.5$, solve for $T_t$, convert to bits and bytes.",
       "concepts": [
         "Stop-and-wait ARQ",

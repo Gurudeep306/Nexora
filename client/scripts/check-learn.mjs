@@ -218,7 +218,7 @@ try {
     }
     if (meta.format === 2)
       topic.pages.forEach((p, i) => {
-        for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length))) err(T, `page ${p.id} (format 2): ${m}`)
+        for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length), meta.flow === true)) err(T, `page ${p.id} (format 2): ${m}`)
       })
     const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
     if (unused.length) warn(T, `animations not used on any page: ${unused.join(', ')}`)

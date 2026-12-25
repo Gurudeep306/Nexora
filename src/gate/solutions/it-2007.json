@@ -958,7 +958,8 @@
           "reason": "(ii) is true."
         }
       ],
-      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR."
+      "verification": "RFC 6298 defines adaptive RTO from SRTT and RTTVAR.",
+      "shortcut": "Two statements fix the timeout to one number: (i) to the first sample, (iii) to a delay that TCP does not know. TCP measures all the time and computes the timeout again after each sample. Only (ii) is true.\n\n- **Works when:** the question is about TCP.\n- **Fails when:** it is about a protocol with a fixed timer, such as Stop-and-Wait in a numerical question."
     },
     "it-2007-cs-14": {
       "approach": "TCP sequence numbers count bytes, and the ACK number is the next in-order byte the receiver expects.",
@@ -1005,7 +1006,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing."
+      "verification": "Cumulative ACK cannot pass a gap; bytes 230–289 are missing.",
+      "shortcut": "X: subtract the two SEQ numbers, 290 − 230 = 60. Y: point at the first missing byte, which is 230. No other option has both.\n\n- **Works when:** the segments follow each other and the first one is lost.\n- **Fails when:** the first one arrives and the second is lost: then the ACK is 290."
     },
     "it-2007-cs-15": {
       "approach": "Check each property by definition: a hash compresses an unbounded domain to a fixed size; a block cipher must be invertible on its block space.",
@@ -1053,7 +1055,8 @@
           "reason": "(i) is false — hashes have collisions."
         }
       ],
-      "verification": "Collision resistance is only computational; collisions exist mathematically."
+      "verification": "Collision resistance is only computational; collisions exist mathematically.",
+      "shortcut": "(i) Any length in, fixed length out: two inputs must share an output, so it is not injective: false. (ii) A block must come back when it is decrypted, so two blocks never share an output: a permutation, true. C.\n\n- **Works when:** you ask “can it be undone?”. What can be undone is one-to-one.\n- **Fails when:** a cipher adds random bits; then its output is longer than its input."
     },
     "it-2007-cs-16": {
       "approach": "The order of 3 mod 17 divides 16, so only test p = 1, 2, 4, 8.",
@@ -1193,7 +1196,8 @@
           "reason": "Two stacks = Turing machine power — far more than needed."
         }
       ],
-      "verification": "Real stateful firewalls use a finite connection-tracking table with a TCP state machine."
+      "verification": "Real stateful firewalls use a finite connection-tracking table with a TCP state machine.",
+      "shortcut": "Ask what must be remembered. For each connection only its state: not open, opening, open. The table is limited. Finite memory: a finite automaton, B. A combinational circuit remembers nothing.\n\n- **Works when:** the number of connections has a limit.\n- **Fails when:** something must be counted without limit. Then a stack or more is needed."
     },
     "it-2007-cs-19": {
       "approach": "Evaluate each statement: geometry for (i), client-side image map behaviour for (ii), URL resolution for (iii), link following for (iv).",
@@ -3122,6 +3126,7 @@
       "verification": "$(135103.412)_8 = 47683 + \\tfrac48 + \\tfrac1{64} + \\tfrac2{512} = 47683.51953125$."
     },
     "it-2007-cs-43": {
+      "shortcut": "All words have an even number of 1s, so every distance is even. No pair is 2 apart, so $d = 4$, and $\\lfloor 3/2 \\rfloor = 1$ error is corrected.\n\n- **Works when:** all counts of 1s are even, or all are odd.\n- **Fails when:** the question asks for detected errors: that is $d - 1 = 3$, option D here.",
       "approach": "A code corrects t errors when its minimum Hamming distance d ≥ 2t + 1. Find d over all pairs of code words.",
       "concepts": [
         "Hamming distance",
@@ -4416,9 +4421,11 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "Test the options, not the whole table. An entry is 0 to itself: C is out. It is never above the direct link: B says 21 for A, the link costs 8. It is never below the cheapest link plus the smallest report: D says 8 for B, but $6+8=14$. A is left.\n\n- **Works when:** the options differ in entries that such a bound can refuse.\n- **Fails when:** the next hops are asked too, or an option differs by 1 or 2. Then do the sums."
     },
     "it-2007-cs-61": {
+      "shortcut": "Read (a) once, and flip all bits for the other convention. Then test (b): does it have an edge at the start of just the cells that hold a 0? Cells 2 to 5 and 7: so high to low is 1.\n\n- **Works when:** (b) is a differential code. It fixes the convention for (a).\n- **Fails when:** you take Ethernet's convention without a test. It reads `0111101000`, and then the edges of (b) do not stand at the 0s.",
       "approach": "Decode waveform (a) from its mid-bit transitions (high-to-low = 1, low-to-high = 0, as in Tanenbaum). Then check how (b) behaves at the bit boundaries: in differential Manchester a 0 has a transition at the start of the bit and a 1 has none.",
       "concepts": [
         "Manchester encoding",
@@ -4702,7 +4709,8 @@
         ],
         "reveal": 0,
         "mono": true
-      }
+      },
+      "shortcut": "Subtract $5$ from every number first: $1, 4, -2, 2, -3, \\dots$ Now add along the row and write $0$ whenever the sum would go below it. The results add to $89$, and $89/20 = 4.45$: (B).\n\n- **Works when:** what cannot be sent waits, and nothing is thrown away.\n- **Fails when:** you add all the differences at once. An idle moment is lost, so the sum must be stopped at $0$ each time."
     },
     "it-2007-cs-63": {
       "approach": "A message from i to j travels depth(i) hops up to the root and depth(j) hops down. With all pairs equally likely, the mean is twice the mean depth of a node.",
@@ -4756,6 +4764,7 @@
       "verification": "Including the pairs with i = j does not change the mean, since $E[d_i + d_j] = 2 \\cdot 34/15$ either way."
     },
     "it-2007-cs-64": {
+      "shortcut": "One turn: 8000 bits take 800 µs, and the poll 80 µs. $\\frac{8000}{880} = \\frac{100}{11}$ Mbps.\n\n- **Works when:** every polled node has a full frame to send.\n- **Fails when:** some nodes are silent. Then take a whole round with all ten polls.",
       "approach": "Each polling cycle per node sends at most 1000 bytes and then wastes 80 µs on polling. Maximum throughput = bits sent / (transmission time + polling delay).",
       "concepts": [
         "polling",
@@ -5064,7 +5073,8 @@
       "pitfalls": [
         "Calling POP3 or SMTP stateless — both run a command/state sequence."
       ],
-      "verification": "Recounted all 20 pairs; no option other than D reaches 3."
+      "verification": "Recounted all 20 pairs; no option other than D reaches 3.",
+      "shortcut": "Test the two surest clauses: stateless (ii) is HTTP, two ports (v) is FTP. Only D has both.\n\n- **Works when:** you count matches and do not expect all of them to fit.\n- **Fails when:** two options share the sure ones. Then compare the rest."
     },
     "it-2007-cs-70": {
       "approach": "Concatenate the 32 bits, cut them into 6-bit groups (padding the last with zeros) and map each group through the Base64 alphabet.",
@@ -5114,7 +5124,8 @@
         "Encoding bytes as 8-bit ASCII instead of regrouping into 6-bit chunks.",
         "Mapping 26–51 to A–Z (they are lowercase)."
       ],
-      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected."
+      "verification": "4 bytes = 32 bits → 6 characters (the last with 4 zero bits) + \"==\" padding: length 8 as expected.",
+      "shortcut": "Write the 32 bits in one line and cut after every 6: 101000 110011 011111 101001 101010 11. Values 40, 51, 31, 41, 42. Capitals are 0 to 25, small letters 26 to 51: o, z, f, p, q. Only B is in a row there.\n\n- **Works when:** you know where the small letters begin: 26 is a.\n- **Fails when:** the options reach the last, short piece. Then fill it with zeros first."
     },
     "it-2007-cs-71": {
       "approach": "R = strings containing aa or bb. A correct NFA can loop anywhere before the pair, must reach the final state only by reading two equal symbols, and then loop on anything.",
@@ -5398,6 +5409,7 @@
       "verification": "abaa = a(ba)·a, ababb = a(ba)·bb, baa = b·aa all match C; ab, aba match neither part."
     },
     "it-2007-cs-74": {
+      "shortcut": "One turn = hold + $\\frac{5}{10}$. The key takes early release: hold 3 ms, so $\\frac{3}{3.5} = 0.857$.\n\n- **Works when:** the token goes on as soon as the last bit has left.\n- **Fails when:** the holder must first see its frame return. Hold is then 5 ms, and $\\frac{3}{5.5} = 0.545$ is option A. The question does not state the rule.",
       "approach": "Use the textbook token-ring utilisation with a = t_p/t_t: U = 1/(1 + a/N) when a < 1 and U = 1/(a(1 + 1/N)) when a > 1. Here a > 1.",
       "concepts": [
         "Token ring",
@@ -5450,6 +5462,7 @@
       "verification": "Cycle per station = t_p + t_p/N = 5.5 ms for 3 ms of data: 3/5.5 = 0.545."
     },
     "it-2007-cs-75": {
+      "shortcut": "One turn = hold + one hop: $5 + \\frac{3}{15} = 5.2$ ms. $\\frac{5}{5.2} = 0.961$.\n\n- **Works when:** the frame lasts longer than the ring latency. Then early release and one token give the same.\n- **Fails when:** the frame is shorter than the ring. Then the rule for releasing the token must be known.",
       "approach": "Here a = t_p/t_t < 1, so the station releases the token right after its frame and the token walks 1/N of the ring: U = 1/(1 + a/N).",
       "concepts": [
         "Token ring",

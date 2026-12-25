@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/two-msl",
+  "title": "Where 2 MSL comes from",
+  "hint": "Time runs down. The slope shows a segment living its whole life.",
+  "data": {
+    "msl": 30
+  }
+}

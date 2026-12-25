@@ -76,7 +76,7 @@ export function SideView({ s }: { s: Structure }) {
  * first one is followed by a sliding bar and kept in view (the panel
  * scrolls, never the page).
  */
-export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', room }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string; /** Keep room for this many lines. */ room?: number }) {
+export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', room, plain }: { lines: string[]; hot: Set<number>; /** Lines this step skips. */ off?: Set<number>; lang: Lang | PlLang; layoutKey: string; label?: string; /** Keep room for this many lines. */ room?: number; /** Steps in everyday words: they wrap, in the interface face, with nothing coloured. */ plain?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const first = Math.min(...[...hot])
   useEffect(() => {
@@ -87,7 +87,7 @@ export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', ro
     el.scrollTo({ top: Math.max(0, row.offsetTop - el.clientHeight / 3), behavior: 'smooth' })
   }, [first, lang])
   return (
-    <div ref={box} tabIndex={0} role="group" aria-label={label} className="viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 font-mono text-[12.5px] leading-[1.75]" style={room ? { minHeight: `min(360px, calc(${room} * 1lh + 1rem))` } : undefined}>
+    <div ref={box} tabIndex={0} role="group" aria-label={label} data-plain={plain || undefined} className={cn('viz-code relative max-h-[360px] overflow-auto rounded-xl py-2 leading-[1.75]', plain ? 'text-sm' : 'font-mono text-[12.5px]')} style={room ? { minHeight: `min(360px, calc(${room} * 1lh + 1rem))` } : undefined}>
       {lines.map((line, i) => (
         <div key={i} data-line={i} className={cn('viz-code-line relative flex pr-3', hot.has(i) && 'viz-code-hot', hot.size > 0 && !hot.has(i) && 'viz-code-cold', off?.has(i) && 'viz-code-off')}>
           {off?.has(i) && <span className="sr-only">Skipped: </span>}
@@ -98,13 +98,17 @@ export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', ro
               <span className="viz-code-bar absolute inset-y-0 left-0 w-full" />
             ))}
           <span className="viz-code-no relative w-9 shrink-0 pr-3 text-right select-none">{hot.has(i) ? '▸' : i + 1}</span>
-          <span className="relative whitespace-pre">
-            {tokenize(line, lang).map((t, k) => (
-              <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
-                {t.t}
-              </span>
-            ))}
-          </span>
+          {plain ? (
+            <span className="relative min-w-0" style={{ paddingInlineStart: `${line.search(/\S|$/) / 4}em` }}>{line.trim()}</span>
+          ) : (
+            <span className="relative whitespace-pre">
+              {tokenize(line, lang).map((t, k) => (
+                <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
+                  {t.t}
+                </span>
+              ))}
+            </span>
+          )}
         </div>
       ))}
     </div>
