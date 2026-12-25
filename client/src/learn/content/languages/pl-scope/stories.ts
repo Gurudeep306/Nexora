@@ -16,8 +16,8 @@ const slips = story({
   inputs: [{ name: 'marks', label: 'Marks, two for each pupil (2, 4 or 6 numbers)', type: 'array', default: '7 5 9 6', maxLen: 6 }],
   random: () => ({ marks: rarr(rint(1, 3) * 2, 0, 10).join(' ') }),
   plain: [
-    ['board', 'write 0 on the board, for the whole class'],
-    ['slip', 'for each pupil: take a fresh slip, with 0 on it'],
+    ['board', 'write 0 on the board, once'],
+    ['slip', 'each pupil: a fresh slip with 0'],
     ['add', '    add the marks on the slip'],
     ['copy', '    add the slip to the board'],
     ['bin', '    throw the slip away'],
@@ -65,10 +65,10 @@ const till = story({
   inputs: [{ name: 'money', label: 'In (or out with a minus), 2 to 5 numbers', type: 'array', default: '30 50 -30', maxLen: 5 }],
   random: () => ({ money: [rint(2, 9) * 10, rint(2, 9) * 10, -rint(1, 3) * 5].join(' ') }),
   plain: [
-    ['open', 'put one till where everyone can reach it'],
-    ['change', 'each person puts money in, or takes some out'],
+    ['open', 'one till, within everyone’s reach'],
+    ['change', 'someone puts in, or takes out'],
     ['count', 'at night: count the till'],
-    ['who', 'the sum is wrong? ask everyone who could reach it'],
+    ['who', 'the sum is wrong? ask everyone'],
   ],
   play: (t, v) => {
     const money = wholes(v.money, -500, 500, 2, 5)
@@ -102,27 +102,27 @@ const priya = story({
   inputs: [num('sister', 'Stars your sister has', 3, 0, 9), num('friend', 'Stars the girl in class has', 5, 0, 9)],
   random: () => ({ sister: String(rint(0, 9)), friend: String(rint(0, 9)) }),
   plain: [
-    ['home', 'at home, “Priya” is your sister'],
-    ['school', 'at school, “Priya” is the girl in your class'],
-    ['prize', '    “Priya gets a star”: the nearest one does'],
-    ['back', 'home again: “Priya” is your sister, as before'],
+    ['home', 'at home: Priya is your sister'],
+    ['school', 'at school: the girl in your class'],
+    ['prize', '    “a star for Priya”: the near one'],
+    ['back', 'home again: your sister, as before'],
   ],
   play: (t, v) => {
     const sister = whole(v.sister, 0, 9, 'a number of stars')
     const friend = whole(v.friend, 0, 9, 'a number of stars')
-    const G = t.grid('priyas', [['Priya', sister]], { label: 'who is called Priya?', rowLabels: ['at home'], colLabels: ['name', 'stars'] })
+    const G = t.grid('priyas', [[sister]], { label: 'who is Priya?', rowLabels: ['at home'], colLabels: ['stars'] })
     G.role(0, 0, 'active')
     t.step('home', `At home. Someone says “Priya”, and you think of your sister. She has ${sister} stars.`)
     t.drop(G)
-    const H = t.grid('priyas', [['Priya', sister], ['Priya', friend]], { label: 'who is called Priya?', rowLabels: ['at home', 'at school'], colLabels: ['name', 'stars'] })
-    H.role(0, 0, 'dim').role(0, 1, 'dim').role(1, 0, 'active')
+    const H = t.grid('priyas', [[sister], [friend]], { label: 'who is Priya?', rowLabels: ['at home', 'at school'], colLabels: ['stars'] })
+    H.role(0, 0, 'dim').role(1, 0, 'active')
     t.step('school', `At school. The same word now means the girl in your class. She has ${friend}.`)
-    H.set(1, 1, friend + 1)
-    H.role(1, 0, null).role(1, 1, 'write')
+    H.set(1, 0, friend + 1)
+    H.role(1, 0, 'write')
     t.ask({ q: '“Priya gets a star.” How many stars does your sister have now?', answer: String(sister), wrong: [String(sister + 1), String(friend + 1)].filter((x, i, a) => x !== String(sister) && a.indexOf(x) === i) })
     t.step('prize', `“Priya gets a star.” The one in class gets it: ${friend + 1}. Your sister was hidden, not changed.`)
     H.clear()
-    H.role(0, 0, 'active').role(1, 0, 'dim').role(1, 1, 'dim')
+    H.role(0, 0, 'active').role(1, 0, 'dim')
     t.step('back', `Home again. “Priya” is your sister once more, with ${sister} stars, exactly as you left her.`)
   },
 })
@@ -136,10 +136,10 @@ const tickets = story({
   inputs: [num('last', 'Last number yesterday', 40, 0, 90), num('people', 'People today', 3, 1, 4)],
   random: () => ({ last: String(rint(0, 90)), people: String(rint(2, 4)) }),
   plain: [
-    ['on', 'switch the machine on, once: it holds a number'],
-    ['press', 'somebody presses: the number goes up by one'],
-    ['ticket', '    it is printed on a ticket'],
-    ['gone', '    the ticket is thrown away, the number stays'],
+    ['on', 'switch it on, once: it has a number'],
+    ['press', 'a press: the number goes up by one'],
+    ['ticket', '    print it on a ticket'],
+    ['gone', '    the ticket goes, the number stays'],
     ['done', 'the next one gets the next number'],
   ],
   play: (t, v) => {
@@ -172,7 +172,7 @@ const signs = story({
   id: 'pl-scope-story-signs',
   title: 'The nearest sign counts',
   blurb: 'Look close by first. Go one step out only when there is nothing.',
-  legend: { compare: 'looking here', found: 'this one counts', dim: 'not looked at' },
+  legend: { compare: 'looking here', pick: 'this one counts', dim: 'not looked at' },
   inputs: [
     { name: 'street', label: 'Sign in this street (0: none)', type: 'number', default: '0', min: 0, max: 90 },
     { name: 'part', label: 'Sign in this part of town (0: none)', type: 'number', default: '30', min: 0, max: 90 },
@@ -180,7 +180,7 @@ const signs = story({
   ],
   random: () => ({ street: String([0, 0, 20][rint(0, 2)]), part: String([0, 30][rint(0, 1)]), town: '50' }),
   plain: [
-    ['start', 'you are in this street and need a limit'],
+    ['start', 'you need the limit for this street'],
     ['look', 'look at the nearest place first'],
     ['none', '    no sign: go one step further out'],
     ['found', '    a sign: take it, and stop looking'],
@@ -196,7 +196,7 @@ const signs = story({
       t.step('look', `Look at ${PLACES[i]}.`)
       G.clear()
       if (values[i]) {
-        G.role(i, 0, 'found')
+        G.role(i, 0, 'pick')
         for (let k = i + 1; k < 3; k++) G.role(k, 0, 'dim')
         const hidden = values.slice(i + 1).filter(Boolean)
         t.step('found', `A sign: ${values[i]}. That counts.${hidden.length ? ` The ${hidden[0]} further out is not even looked at.` : ''}`)

@@ -243,9 +243,9 @@ export const globalsPage: Page = {
       t: 'tries',
       items: [
         {
-          title: 'The visitor counter',
-          ask: 'A museum has a function for each of its two doors. 12 people use one, 7 the other. Where is the count made?',
-          work: ['Both functions add to it, and the program shows it at the end.', 'So it belongs to neither of the two doors.', 'Outside both it goes from 0 to 12, and then to 19.'],
+          title: 'How much paper is gone?',
+          ask: 'One function prints letters and used 12 sheets. Another prints photos and used 7. Where is the count of sheets made?',
+          work: ['Both functions add to it, and the program shows it at the end.', 'So it belongs to neither of the two.', 'Outside both it goes from 0 to 12, and then to 19.'],
           answer: 'Outside every function. In the end it says 19.',
         },
         {
