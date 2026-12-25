@@ -38,6 +38,10 @@
 .nt .db-head[data-tone='bad'] { fill: var(--err); }
 .nt .db-arrow[data-tone='gone'] { stroke: var(--fig-faint); }
 .nt .db-head[data-tone='gone'] { fill: var(--fig-faint); }
+.nt .db-arrow.db-flow1 { stroke-width: 1.5px; }
+.nt .db-arrow.db-flow2 { stroke-width: 4px; }
+.nt .db-arrow.db-flow3 { stroke-width: 8px; }
+.nt .db-arrow.db-flow4 { stroke-width: 13px; }
 
 /* ER diagrams */
 .nt .db-er.db-dashed { stroke-dasharray: 5 4; }
@@ -89,3 +93,22 @@
 .nt .db-head[data-tone='seen'] { fill: var(--fig-faint); }
 .nt .db-fd[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
 .nt .db-dot[data-tone='bad'] { fill: var(--err); }
+
+/* fields of pairs, the ring, the cube */
+.nt .db-field { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.5px; }
+.nt .db-area { fill: var(--fig-faint); stroke: none; }
+.nt .db-area[data-tone='seen'] { fill: color-mix(in oklab, var(--fig-line) 26%, var(--fig-paper)); }
+.nt .db-area[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 34%, var(--fig-paper)); }
+.nt .db-area[data-tone='done'] { fill: color-mix(in oklab, var(--fig-line) 48%, var(--fig-paper)); }
+.nt .db-area[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 38%, var(--fig-paper)); }
+.nt .db-area[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+.nt text.db-area-t { font-weight: 600; fill: var(--fig-ink); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+.db-ring { fill: none; stroke: var(--fig-faint); stroke-width: 6px; }
+.nt .db-arc { fill: none; stroke: color-mix(in oklab, var(--fig-line) 40%, var(--fig-paper)); stroke-width: 6px; }
+.nt .db-arc[data-tone='now'] { stroke: var(--fig-accent); }
+.nt .db-slab { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.25px; stroke-linejoin: round; }
+.nt .db-slab.db-slab-side { fill: var(--fig-wash); }
+.nt .db-slab[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt .db-slab.db-slab-side[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 24%, var(--fig-paper)); }
+.nt .db-slab[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+.nt text.db-cell-n { font: 600 12.5px var(--fig-mono); }

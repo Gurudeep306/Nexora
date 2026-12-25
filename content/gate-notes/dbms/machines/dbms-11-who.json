@@ -1,0 +1,61 @@
+{
+  "kind": "database",
+  "view": "processing/choose",
+  "title": "Your turn: who notices it?",
+  "wide": true,
+  "data": {
+    "ask": "Three things go wrong. Which part of the system finds each of them?",
+    "clue": "What must be known to see the mistake: the grammar, the names, or the rows?",
+    "yes": "Yes. The text, then the names, and only at the very end the values.",
+    "gaps": [
+      {
+        "key": "g0",
+        "label": "SELECT title FORM course",
+        "options": [
+          "parser",
+          "catalog",
+          "optimiser",
+          "executor"
+        ],
+        "answer": "parser",
+        "no": {
+          "catalog": "Nothing was looked up yet: FORM is no word of the language at that place.",
+          "optimiser": "It never gets this query.",
+          "executor": "It never gets this query."
+        }
+      },
+      {
+        "key": "g1",
+        "label": "There is no column titel",
+        "options": [
+          "parser",
+          "catalog",
+          "optimiser",
+          "executor"
+        ],
+        "answer": "catalog",
+        "no": {
+          "parser": "The grammar is fine: any name could stand there. Somebody has to look the name up.",
+          "optimiser": "It works on a tree whose names are known to be right.",
+          "executor": "Then half of the rows could be out before anybody notices. Names are checked before."
+        }
+      },
+      {
+        "key": "g2",
+        "label": "100 / credits, and one course has 0 credits",
+        "options": [
+          "parser",
+          "catalog",
+          "optimiser",
+          "executor"
+        ],
+        "answer": "executor",
+        "no": {
+          "parser": "It sees the text, not the rows.",
+          "catalog": "It knows the columns, not each value in them.",
+          "optimiser": "It chooses the way. It does not compute the rows."
+        }
+      }
+    ]
+  }
+}

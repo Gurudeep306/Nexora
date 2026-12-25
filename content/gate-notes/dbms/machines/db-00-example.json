@@ -8,6 +8,9 @@
     "db-00-push",
     "db-00-conflict",
     "db-00-buffer",
-    "db-00-closure"
+    "db-00-closure",
+    "db-00-field",
+    "db-00-ring",
+    "db-00-cube"
   ]
 }

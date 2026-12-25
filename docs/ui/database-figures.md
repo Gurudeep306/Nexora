@@ -37,11 +37,14 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `relations` | Tables side by side, below each other on a phone | A column's `mark`: `key`, `foreign`. `null` is drawn as a quiet NULL. A new row's `from: 'student.1'` (or two rows, for a join): each cell flies from the column of the same name. `arrows` from a cell (`student.1.dept_id`) to a row. Row tone `gone` strikes it out. `tones` marks single cells |
 | `er` | ER diagrams in Chen's notation | `part`: `entity`, `weak`, `rel`, `idrel`, `attr`, `key`, `partial`, `multi`, `derived`, `isa`. `at` is a column and a row, halves allowed; `small` is the place on a phone. A link's `label` stands at its `a` end, `total` draws a double line |
 | `keys` | B-trees and B+ trees | `slots`: most keys in a node. Keys glide when nodes split; a key **copied** up needs its own `id` and `from`. `next` links leaves, `path` lights arrows (`"r>b"`). One key too many stands outside the node. Lies on its side on a phone |
-| `plan` | Operator trees | `note` over a node: rows or blocks that come out. A node keeps its id when it moves |
+| `plan` | Operator trees | `note` over a node: rows or blocks that come out; `flow` 1 to 4 makes the line above it thicker. A node keeps its id when it moves |
 | `graph` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
 | `schedule` | Transactions as columns, time running down | At most 14 operations. A swap is seen as a swap. `arrows` for conflicts |
 | `pages` | Blocks on a disk, frames of a buffer, buckets, sorted runs | `size`: records in a page. `frames` draws empty places. `from: 'disk.b2'` copies a page |
 | `fds` | Attributes and dependency arrows under them | At most 7 dependencies. `groups` are brackets over some attributes: a key, a part of a decomposition |
+| `grid` | A field of all pairs of two lists, with rectangles painted on it | Shares of rows, blocks against blocks, bars. An area's `tag` stands in where its `label` has no room |
+| `ring` | Machines and keys at places on a circle | Consistent hashing. `arcs` run clockwise |
+| `cube` | A cube of numbers as slabs, the first one in front | `out` draws the first slab forward. Only slabs that nothing covers show numbers |
 
 All network panels work as well: `table` (a matrix, a log), `formula`, `plot`, `line`, `lanes`, `bits`, `map` for stories (parts `database` and `file` are new). Combine at most three.
 

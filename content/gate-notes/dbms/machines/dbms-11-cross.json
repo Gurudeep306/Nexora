@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "processing/cross",
+  "title": "When is the index worth it?",
+  "hint": "Pull the point along the line.",
+  "wide": true,
+  "data": {
+    "outer": {
+      "name": "student",
+      "n": 6000,
+      "b": 200
+    },
+    "inner": {
+      "name": "enrolled",
+      "n": 24000,
+      "b": 400
+    },
+    "probe": 4,
+    "m": 22,
+    "max": 1000,
+    "step": 50
+  }
+}

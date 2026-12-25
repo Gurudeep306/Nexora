@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "processing/share",
+  "title": "Everything but one value",
+  "data": {
+    "n": 1200,
+    "a": {
+      "name": "A",
+      "min": 1,
+      "max": 6,
+      "op": "≠",
+      "v": 4
+    },
+    "b": {
+      "name": "B",
+      "min": 1,
+      "max": 10,
+      "op": "≤",
+      "v": 2
+    },
+    "how": "or"
+  }
+}

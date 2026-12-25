@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "processing/fingers",
+  "title": "Equal values on both sides",
+  "data": {
+    "r": "r",
+    "s": "s",
+    "on": "B",
+    "left": [
+      2,
+      5,
+      5
+    ],
+    "right": [
+      5,
+      5,
+      5,
+      6
+    ]
+  }
+}

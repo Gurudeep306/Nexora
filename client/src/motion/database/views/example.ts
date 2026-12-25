@@ -135,4 +135,35 @@ export const views: Views = {
       return d.done()
     },
   }),
+  /** Panel `grid`: a field of all pairs, and the part that a condition paints. */
+  field: view({
+    make: () => {
+      const d = db('A field of pairs')
+      const at = (areas: { id: string; c: [number, number]; r: [number, number]; tone: 'now' | 'seen' }[]): AnyPanel[] => [{ id: 'g', kind: 'grid', cols: { name: 'A', n: 5 }, rows: { name: 'B', n: 4 }, areas }]
+      d.step('All pairs', 'Each cell is one value of A with one value of B.', at([]))
+      d.step('A condition on A', 'Two of five columns pass, whatever B is.', at([{ id: 'a', c: [3, 5], r: [0, 4], tone: 'now' }]), { result: '2/5' })
+      return d.done()
+    },
+  }),
+  /** Panel `ring`: a key belongs to the next machine clockwise. */
+  ring: view({
+    make: () => {
+      const d = db('A ring of machines')
+      const at = (tone?: 'now'): AnyPanel[] => [{ id: 'r', kind: 'ring', max: 100, machines: [{ id: 'a', name: 'M1', at: 10, tone }, { id: 'b', name: 'M2', at: 60 }], keys: [{ id: 'k', name: 'k', at: 85, tone: 'now' }], arcs: tone && [{ id: 'k', from: 85, to: 10, tone }] }]
+      d.step('A key has a place', 'Its place is worked out from the key itself.', at())
+      d.step('Walk clockwise', 'The first machine on the way keeps the key.', at('now'), { result: 'M1' })
+      return d.done()
+    },
+  }),
+  /** Panel `cube`: a cube of numbers, and one slab drawn out of it. */
+  cube: view({
+    make: () => {
+      const d = db('A cube of numbers')
+      const cells = [[3, 1], [2, 4]]
+      const at = (out: boolean): AnyPanel[] => [{ id: 'c', kind: 'cube', cols: { name: 'month', values: ['Jan', 'Feb'] }, rows: { name: 'book', values: ['A', 'B'] }, slabs: [{ id: 'p', name: 'Pune', cells, out, tone: out ? 'now' : undefined }, { id: 'd', name: 'Delhi', cells }] }]
+      d.step('Three dimensions', 'Months across, books down, and one slab for each city.', at(false))
+      d.step('One slab', 'The city is fixed, so a table is left.', at(true))
+      return d.done()
+    },
+  }),
 }
