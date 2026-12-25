@@ -21,6 +21,13 @@ const CS = 'cheatsheet'
 const CT = 'chapter-test'
 
 export const questions: Question[] = [
+  /* ── What an interval is ── */
+  num('iv-q-rel-share', 'what-is-an-interval', 'easy', 'Shared hours', 'A holds hours 4 to 8 and B holds hours 3 to 5, all included. How many hours do they share?', 2, 'From the later start, 4, to the earlier end, 5: hours 4 and 5, so two hours. With both ends included the length is end − start + 1.'),
+  mcq('iv-q-rel-rule', 'what-is-an-interval', 'easy', 'The rule', 'When do [a, b] and [c, d] **not** share a point?', ['When b < c or d < a', 'When a < c and b < d', 'When a ≠ c', 'When b − a ≠ d − c'], 0, 'They are apart exactly when one is over before the other starts. The second choice describes two intervals that are shifted, such as [1, 5] and [3, 8], and those do overlap.'),
+  arr('iv-q-rel-common', 'what-is-an-interval', 'easy', 'The common part', 'Which interval do **[3, 10]** and **[6, 14]** share? Write its start and its end.', [6, 10], 'The larger start is 6 and the smaller end is 10.'),
+  mcq('iv-q-rel-half', 'what-is-an-interval', 'medium', 'Two hotel guests', 'One guest stays [3, 7) and the next [7, 9), counted in days. Can they have the same room?', ['Yes: day 7 belongs only to the second stay', 'No: both contain day 7', 'Only if the first guest leaves on day 6', 'It depends on the length of the stays'], 0, 'In a half-open interval the end is left out. The first guest uses nights 3, 4, 5 and 6. "Both contain day 7" would be right for closed intervals [3, 7] and [7, 9].'),
+  num('iv-q-rel-apart', 'what-is-an-interval', 'medium', 'How many clash?', 'Booking A is [10, 20], ends included. Of [1, 9], [5, 10], [12, 15], [8, 30], [21, 25], how many clash with A?', 3, '[5, 10] touches in 10, [12, 15] lies inside, [8, 30] covers A: three clashes. [1, 9] ends before 10 and [21, 25] starts after 20. An interval that covers the other is the case most often forgotten.'),
+
   /* ── Merging ── */
   num('iv-q-merge-end', MG, 'easy', 'Where the block ends', 'Sorted intervals are being merged (both ends included). The current block is [8, 12], and the next interval is [12, 13]. What is the block\'s end after reading it?', 13, '12 ≤ 12, so [12, 13] touches the block and overlaps it. The end becomes max(12, 13) = 13.'),
   mcq('iv-q-covered-next', MG, 'easy', 'Covered or not?', 'Sorted by start, longer first on ties: [1, 4], [2, 8], [2, 5], … After [1, 4] and [2, 8] the farthest end is 8. Is [2, 5] covered?', ['Yes: 5 ≤ 8, and [2, 8] starts no later', 'No: it starts at 2, like [2, 8]', 'No: 5 > 4', 'Only if it is shorter than [1, 4]'], 0, 'Every earlier interval starts at or before 2. The one with end 8 therefore contains [2, 5]: an end at most the farthest end means covered.'),
