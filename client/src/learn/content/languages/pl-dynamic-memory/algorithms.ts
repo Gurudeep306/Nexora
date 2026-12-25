@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Dynamic memory in C and C++: the life of a block, growing by doubling, who
@@ -187,4 +188,4 @@ export const leak: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [block, grow, own, dangle, leak]
+export const algorithms: Algorithm[] = [...stories, block, grow, own, dangle, leak]

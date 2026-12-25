@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Threads in Java: a pool that shares out work, an update that gets lost, a
@@ -200,4 +201,4 @@ export const virtual: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [pool, race, lock, virtual]
+export const algorithms: Algorithm[] = [...stories, pool, race, lock, virtual]

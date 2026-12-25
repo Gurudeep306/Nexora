@@ -25,6 +25,18 @@ const malloc: Page = {
         ['Block', 'The piece you get.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dyn-story-hall', caption: 'Then let only 2 guests come.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when I write the program?', 'That there will be numbers. Not how many: that is known only when somebody types it in.'],
+        ['Why not take an array that is surely large enough?', 'Nothing is surely large enough. And most of the time, nearly all of it would lie empty.'],
+        ['When is the right moment to decide on the size?', 'While the program runs, as soon as n is known.'],
+        ['Can a function make such an array and hand it on?', 'Not a local one. It goes when the function ends. The memory has to belong to nobody’s call.'],
+        ['Then who decides when it goes?', 'I do. Nobody else can know when I have finished with it.'],
+        ['What is that kind of memory called?', { any: 'The **heap**. `malloc` asks for a block and gives its address, `free` hands it back.', cpp: 'The **heap**. `new[]` asks for a block and gives its address, `delete[]` hands it back.' }],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-block' },
     { t: 'syntax', id: 'malloc', title: 'Asking and giving back' },
     {
@@ -55,6 +67,37 @@ const malloc: Page = {
       goal: 'Ask for 2 numbers. Watch who lives longer: the variable, or the block?',
       algo: 'pl-dyn-block',
       input: { n: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A photo',
+          ask: 'A photo is 1200 wide and 800 high, with 3 bytes for each dot. How large is the block?',
+          work: [
+            '1200 × 800 = 960000 dots.',
+            '960000 × 3 bytes.',
+            'The next photo has another size, so it is worked out for each.',
+          ],
+          answer: '2880000 bytes, known only when the file is opened.',
+        },
+        {
+          title: 'Bytes or items?',
+          ask: 'You need room for 50 doubles of 8 bytes. What do you ask for?',
+          work: [
+            '50 × 8 is 400 bytes.',
+            { any: 'malloc counts in bytes, so the size of one item belongs in the call.', cpp: 'new[] counts in items, and works out the bytes itself.' },
+          ],
+          answer: { any: '`malloc(50 * sizeof(double))`. With only 50, there is room for six of them.', cpp: '`new double[50]`. The 400 is not your business.' },
+        },
+        {
+          title: 'Room for one',
+          ask: 'Is it worth it for a single number?',
+          algo: 'pl-dyn-block',
+          input: { n: '1' },
+          answer: 'The steps are the same for one. For a single int you would rather take a variable.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -133,6 +176,18 @@ const grow: Page = {
         ['Count', 'How many are in use.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dyn-story-moving', caption: 'Watch the last column.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do when I don’t even know n while the program runs?', 'Begin with a small block, and see what comes.'],
+        ['What if it is full?', 'A block can’t simply be made longer: something else may lie behind it. So I need another one.'],
+        ['What does moving cost?', 'Every item has to be copied. With 1000 items, 1000 copies.'],
+        ['One place more each time: is that good?', 'Then I move with every single item. The copies add up: 1 + 2 + 3 and so on.'],
+        ['How do I move less often?', 'By taking more room than I need just now. If I take twice as much, the next move is far away.'],
+        ['What is that called?', 'A **growing array**. C++ calls it `vector`, Java `ArrayList`, and a Python list grows in much the same way.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-grow' },
     { t: 'syntax', id: 'grow', title: 'Move into a larger one' },
     {
@@ -163,6 +218,37 @@ const grow: Page = {
       goal: 'Put in only 3. How many moves are there, and how much room at the end?',
       algo: 'pl-dyn-grow',
       input: { n: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Full at eight',
+          ask: 'The block has 8 places, and 8 are taken. Number 9 comes. What happens?',
+          work: [
+            'count is cap, so there is no room.',
+            'A block for 16, and 8 copies.',
+            'Then number 9 goes to place 8.',
+          ],
+          answer: '8 copies once. The next 7 numbers cost none.',
+        },
+        {
+          title: 'When no memory is left',
+          ask: { any: 'You write `a = realloc(a, more);`. What is lost if it gives NULL?', cpp: 'In which order: `delete[] a`, copy, `new int[more]`?' },
+          work: [
+            { any: 'When realloc fails, the old block stays as it was.', cpp: 'The copy needs both blocks at the same time.' },
+            { any: 'But a holds NULL now, so its address is gone.', cpp: 'So the new one has to be there first, and the old one goes last.' },
+          ],
+          answer: { any: 'All of it. Put the answer into a second variable, and check it first.', cpp: 'New block, copy, then `delete[] a`, then `a` gets the new address.' },
+        },
+        {
+          title: 'It never got full',
+          ask: 'What does the animation copy for two numbers?',
+          algo: 'pl-dyn-grow',
+          input: { n: '2' },
+          answer: 'Nothing. Room for two was there from the start.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -240,6 +326,18 @@ const objects: Page = {
         ['Borrow', 'To use an address without giving the memory back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dyn-story-book', caption: 'How many hold the book, and how many take it back?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What has to happen to every block?', 'It has to be given back, exactly once.'],
+        ['How many pointers can lead to one block?', 'As many as you like. Each call that gets the address has one.'],
+        ['Can the computer tell which of them has to give it back?', 'No. All of them hold the same number, and nothing is written beside it.'],
+        ['What if each of them does it?', 'Then it is given back twice. And if each waits for another, never.'],
+        ['So what do I need?', 'A rule that everybody who reads the program knows: one is responsible, the others only look.'],
+        ['What is that called?', '**Ownership**. The owner gives it back, all others borrow. Write in a comment who it is.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-own' },
     { t: 'syntax', id: 'objects', title: 'One struct on the heap' },
     {
@@ -270,6 +368,36 @@ const objects: Page = {
       goal: 'Make the point 1, 2. Who has its address, and who gives it back?',
       algo: 'pl-dyn-own',
       input: { x: '1', y: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A greeting',
+          ask: '`char *greeting(const char *name)` hands back a new block with a text. Who gives it back?',
+          work: [
+            'greeting is over, so it can’t.',
+            'The caller is the only one who has the address.',
+          ],
+          answer: 'The caller. The comment above the function should say: “the caller gives it back”.',
+        },
+        {
+          title: 'A song in two playlists',
+          ask: 'Two playlists point to the same song. One playlist is deleted. Does the song go too?',
+          work: [
+            'The other playlist still leads to it.',
+            'If the song goes, that one leads to nothing.',
+          ],
+          answer: 'No. Neither playlist owns it. Let one place own all the songs, and the playlists only point.',
+        },
+        {
+          title: 'An empty point',
+          ask: 'Does a Point with 0 and 0 have to be given back?',
+          algo: 'pl-dyn-own',
+          input: { x: '0', y: '0' },
+          answer: 'Yes. What counts is that the block was asked for, not what is in it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -347,6 +475,18 @@ const bugs: Page = {
         ['Leak', 'Never giving it back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dyn-story-key', caption: 'Then come back on day 1. Is that better, or worse?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does giving back really do?', 'The block is marked as free. The address in my pointer stays, and so do the bytes, for now.'],
+        ['So what do I see if I look again?', 'Perhaps the old value. It looks as if all were well.'],
+        ['When does it go wrong?', 'When the place is given to somebody else. That may be in the next line, or next week.'],
+        ['Why is the fault so hard to find?', 'Because it shows somewhere else: another part of the program finds its number changed.'],
+        ['What can I do about it?', 'Not hold on to old addresses. After giving back, put null into the pointer.'],
+        ['What are the names of these faults?', '**Use after free**, **double free**, **overflow** and **leak**: too late, twice, too short, never.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-dangle' },
     { t: 'syntax', id: 'bugs', title: 'Four mistakes, four habits' },
     {
@@ -377,6 +517,38 @@ const bugs: Page = {
       goal: 'The first block holds 8. What does the old address show later?',
       algo: 'pl-dyn-dangle',
       input: { v: '8' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One place too few',
+          ask: { any: 'You ask for `malloc(strlen(s))` and copy `chai` into it. What goes wrong?', cpp: 'You ask for `new char[strlen(s)]` and copy `chai` into it. What goes wrong?' },
+          work: [
+            'strlen says 4.',
+            'With the end mark, five characters are copied.',
+            'The fifth lands behind the block.',
+          ],
+          answer: 'An overflow of one byte. Ask for `strlen(s) + 1`.',
+        },
+        {
+          title: 'A slow leak',
+          ask: 'A server loses 200 bytes for each request, and gets 100 requests a second. How much is that in a day?',
+          work: [
+            '200 × 100 is 20000 bytes a second.',
+            'A day has 86400 seconds.',
+            '20000 × 86400 = 1728000000.',
+          ],
+          answer: 'About 1.7 gigabytes a day. In a short test, nobody would have noticed.',
+        },
+        {
+          title: 'A different number',
+          ask: 'Does it depend on the value whether the fault shows?',
+          algo: 'pl-dyn-dangle',
+          input: { v: '1' },
+          answer: 'No, it depends on whether somebody has got the place meanwhile.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -460,6 +632,18 @@ const tools: Page = {
         ['Debug information', 'With `-g`, a report can name your lines.'],
       ],
     },
+    { t: 'viz', algo: 'pl-dyn-story-chairs', caption: 'Then let nobody forget.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I see a fault of this kind when I run the program?', 'Often not. The output is right, and a leak never shows at all.'],
+        ['Can I find it by reading?', 'In a small program. In a large one, the place where it is taken and the place where it is given back are far apart.'],
+        ['What would I have to know?', 'For every block: who took it, and whether it came back.'],
+        ['Who could write that down without getting tired?', 'The program itself, if every taking and giving goes through a list.'],
+        ['Do I have to write that list?', 'No. The compiler has one ready: I switch it on with a flag, and run my program as always.'],
+        ['What is it called?', '**AddressSanitizer**, with `-g -fsanitize=address`. It names the fault, and the lines in your program.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-dyn-leak' },
     { t: 'syntax', id: 'tools', title: 'What to type' },
     {
@@ -490,6 +674,39 @@ const tools: Page = {
       goal: { any: 'The same program, with `true` instead of `false`. What is still there at the end?' },
       algo: 'pl-dyn-leak',
       input: { first: 'true' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Reading a report',
+          ask: 'It says: 40 bytes leaked, in 1 object, allocated in main, line 7. What do you know?',
+          work: [
+            '40 bytes may be ten ints of 4 bytes.',
+            'Line 7 is where the block was **taken**.',
+            'Where it was lost, the report does not say.',
+          ],
+          answer: 'Go to line 7, and follow that address until nobody gives it back.',
+        },
+        {
+          title: 'Half a table',
+          ask: 'A table: one block of 3 pointers, and 3 rows of 16 bytes. Only the pointers are given back. What is lost?',
+          work: [
+            'With it went the only addresses of the rows.',
+            'Three rows of 16 bytes are left.',
+          ],
+          answer: '48 bytes in 3 blocks. The rows go first, and the pointers last.',
+        },
+        {
+          title: 'No report at all',
+          ask: 'You run the program once, and the tool says nothing. Is it free of faults?',
+          work: [
+            'It sees only what really happened in this run.',
+            'A fault in a branch that was not taken stays hidden.',
+          ],
+          answer: 'Not for sure. Run your tests with it: empty input, one item, many items, wrong input.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -24,6 +24,18 @@ const macros: Page = {
         ['Macro', 'A name that is replaced by a text.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-bld-story-letters', caption: 'The helper swaps words. The reading comes later.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Something that stands in many places should be written down in one.'],
+        ['Who could put it into all the places?', 'Somebody who goes through the text first, before anybody works with it.'],
+        ['How much does that helper have to understand?', 'Nothing. It looks for a word, and writes another text there.'],
+        ['What is good about that?', 'It works for anything: a number, a type, half a line. No rule of the language stands in the way.'],
+        ['And what is dangerous?', 'Just the same. If I put in `a + 1`, it does not become a value first. The text is set in as it is.'],
+        ['What are the word and the helper called?', 'The word is a **macro**, made with `#define`. The helper is the **preprocessor**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-macro' },
     { t: 'syntax', id: 'macros', title: 'Lines that start with #' },
     {
@@ -54,6 +66,37 @@ const macros: Page = {
       goal: 'The same call, but the macro is `((x) * (x))`. What does the compiler get to read?',
       algo: 'pl-c-bld-macro',
       input: { body: '((x) * (x))', a: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Six times two',
+          ask: '`#define N 5 + 1` and then `int a[N * 2];`. How many places has a?',
+          work: [
+            'The text is set in: `5 + 1 * 2`.',
+            '`1 * 2` comes first.',
+            '5 + 2.',
+          ],
+          answer: '7, not 12. Write `(5 + 1)`, or better a constant: `enum { N = 6 };`.',
+        },
+        {
+          title: 'Counted twice',
+          ask: '`SQ(x)` is `((x) * (x))`. What is wrong with `SQ(i++)`?',
+          work: [
+            'The text becomes `((i++) * (i++))`.',
+            'i goes up two times, in one line, with no order.',
+          ],
+          answer: 'It is undefined, brackets or not. A function takes its argument once: prefer `static inline int sq(int x)`.',
+        },
+        {
+          title: 'Two instead of three',
+          ask: 'How far off is `x * x` without brackets when a is 2?',
+          algo: 'pl-c-bld-macro',
+          input: { a: '2' },
+          answer: 'It says 5, and 9 was meant.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -141,6 +184,17 @@ const headers: Page = {
         ['Include guard', 'Three lines that let a header count only once.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Why can’t main.c simply call a function from prices.c?', 'Each file is compiled alone. While it reads main.c, the compiler has never seen prices.c.'],
+        ['What must it know for the call?', 'The name, what goes in, and what comes out. Not how it works.'],
+        ['Where do I write that?', 'At the top of main.c. But the next file that calls it needs the same line.'],
+        ['What if the function changes one day?', 'Then every one of these lines has to change with it. So there should be only one.'],
+        ['How does one line get into many files?', 'It stands in a file of its own, and each `.c` file copies that text in.'],
+        ['What are the two called?', 'The file is a **header**, and `#include` does the copying. A guard keeps it from counting twice.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-paste' },
     { t: 'syntax', id: 'headers', title: 'A header, line by line' },
     {
@@ -171,6 +225,40 @@ const headers: Page = {
       goal: 'The same two includes, but cup.h has no guard. What happens to `struct Cup`?',
       algo: 'pl-c-bld-paste',
       input: { guard: 'false' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'In or out?',
+          ask: 'What belongs in `prices.h`: `struct Item`, the line `int total(const Item *a, int n);`, the body of total, a helper that only prices.c uses?',
+          work: [
+            'Others have to know the struct and the line for total.',
+            'The body would be made again in every file.',
+            'The helper is nobody else’s business.',
+          ],
+          answer: 'The struct and the declaration. The body and the helper stay in `prices.c`.',
+        },
+        {
+          title: 'A promise that is not kept',
+          ask: 'The header says `int total(…)`, and prices.c makes `double total(…)`. When is it noticed?',
+          work: [
+            'If prices.c includes its own header, the compiler sees both lines.',
+            'If not, no single file shows the difference.',
+          ],
+          answer: 'At once, if prices.c includes prices.h. That is why every `.c` file includes its own header.',
+        },
+        {
+          title: 'A file from the library',
+          ask: 'What does `#include <stdio.h>` really bring into a program of five lines?',
+          work: [
+            'It is only text, like any other header.',
+            'It includes more headers itself.',
+            '`gcc -E hello.c` shows the result.',
+          ],
+          answer: 'Hundreds of lines, nearly all declarations. The code of printf is not among them; the linker finds that.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -259,6 +347,18 @@ const linking: Page = {
         ['`static`', 'In front of a function: only this file may use it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-bld-story-kitchens', caption: 'Try 0 kitchens, then 2.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the compiler do with a name it can’t find in this file?', 'If it was declared, it believes me: it exists somewhere. It leaves a gap for the address.'],
+        ['Who fills the gaps?', 'Somebody who sees all the files at once, after each has been compiled.'],
+        ['What does that one look for?', 'For each name that is used, the place where it was made.'],
+        ['What if there is none?', 'Then a gap stays open, and there can be no program.'],
+        ['And if there are two?', 'Then nobody can say which one is meant. That is refused as well.'],
+        ['Who is it, and what is the rule?', 'The **linker**. The rule: declare as often as you like, **define once**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-link', caption: 'Then put int count = 0; into the header.' },
     { t: 'syntax', id: 'linking', title: 'Who may see it?' },
     {
@@ -289,6 +389,39 @@ const linking: Page = {
       goal: 'Now count.h says `int count = 0;`. How many kitchens are there?',
       algo: 'pl-c-bld-link',
       input: { line: 'int count = 0;' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'undefined reference',
+          ask: '`gcc main.c -o shop` says: undefined reference to `total`. The function is written, in prices.c. What is missing?',
+          work: [
+            'main.c compiled without a fault, so the header is fine.',
+            'The linker saw only main.o.',
+            'Nobody told it about prices.c.',
+          ],
+          answer: 'The file in the command: `gcc main.c prices.c -o shop`.',
+        },
+        {
+          title: 'The same helper twice',
+          ask: 'Two files each have a function `check`, for their own use. The linker complains. What helps?',
+          work: [
+            'Both are visible to all files, so there are two of one name.',
+            'Neither is meant for others.',
+          ],
+          answer: '`static` in front of both. Then each belongs to its own file, and the linker never compares them.',
+        },
+        {
+          title: 'Two mains',
+          ask: 'Why does `gcc a.c b.c` fail when each of them is a finished program?',
+          work: [
+            'Each has a `main`.',
+            'Together that makes two of one name.',
+          ],
+          answer: 'multiple definition of `main`. One program has one main.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -374,6 +507,18 @@ const makefile: Page = {
         ['Rule', 'A target, what it needs, and the command that makes it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-bld-story-shirts', caption: 'Try 0, then 4.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want after a small change?', 'The new program, and as little waiting as possible.'],
+        ['What has to be done again?', 'Only what is made from the file that I changed. All else would come out the same.'],
+        ['How does one know what is made from what?', 'It can’t be guessed. Somebody writes it down once: main.o comes from main.c and prices.h.'],
+        ['How does one know that a file was changed?', 'By its time. If a source is newer than what was made from it, the result is old.'],
+        ['And when main.o is new?', 'Then whatever is made from main.o is old too. So it goes on, up to the program.'],
+        ['Who does all this?', '**make**, and the notes are the rules in the **Makefile**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-bld-make', caption: 'Then change prices.h.' },
     { t: 'syntax', id: 'make', title: 'A Makefile' },
     { t: 'project', id: 'steps', title: 'The three commands by hand', say: 'This is what make types for you.' },
@@ -405,6 +550,35 @@ const makefile: Page = {
       goal: 'Now `prices.h` has changed. Which commands run?',
       algo: 'pl-c-bld-make',
       input: { edit: 'prices.h' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A line that is missing',
+          ask: 'The rule says `main.o: main.c`, but main.c includes prices.h. You change prices.h and type make. What happens?',
+          work: [
+            'make knows nothing about prices.h.',
+            'main.c is older than main.o.',
+            'So main.o is left alone.',
+          ],
+          answer: 'It keeps the old version, and the program may do strange things. `gcc -MMD` writes these lines for you.',
+        },
+        {
+          title: 'Only the kitchen changed',
+          ask: 'How many of the three commands run after a change in prices.c?',
+          algo: 'pl-c-bld-make',
+          input: { edit: 'prices.c' },
+          answer: 'Two: prices.o, and then the program. main.o has nothing to do with it.',
+        },
+        {
+          title: 'Nothing to do',
+          ask: 'You type make twice in a row. What does the second one do?',
+          algo: 'pl-c-bld-make',
+          input: { edit: 'nothing' },
+          answer: 'It compares the times, says “up to date”, and runs nothing.',
+        },
+      ],
     },
     {
       t: 'use',

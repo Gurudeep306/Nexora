@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Interfaces: the check that a type has the methods, the two words inside an
@@ -188,4 +189,4 @@ export const nil: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [satisfy, inside, errors, typeSwitch, nil]
+export const algorithms: Algorithm[] = [...stories, satisfy, inside, errors, typeSwitch, nil]

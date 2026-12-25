@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The number headers of C: four ways to round, what fits into which type,
@@ -210,4 +211,4 @@ export const seed: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [round, fit, tol, secs, seed]
+export const algorithms: Algorithm[] = [...stories, round, fit, tol, secs, seed]

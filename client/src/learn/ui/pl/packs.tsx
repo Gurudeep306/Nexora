@@ -103,7 +103,7 @@ export function FromPack<T>({ pick, title, height = 160, children }: { pick: (p:
       </Beat>
     ) : (
       <Beat title={title} kind="wait">
-        <div className="plb-wait" style={{ blockSize: height }} aria-busy="true" aria-label={`Loading: ${title}`} />
+        <div className="plb-wait" role="status" style={{ blockSize: height }} aria-busy="true" aria-label={`Loading: ${title}`} />
       </Beat>
     )
   const entry = pick(t.pack)

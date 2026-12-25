@@ -3,6 +3,7 @@ import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { different, words } from '../javaInput'
 import { oneOf, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Maps and sets: a key finds its bucket, two equal seats that miss each
@@ -231,4 +232,4 @@ export const floor: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [buckets, same, merge, orders, floor]
+export const algorithms: Algorithm[] = [...stories, buckets, same, merge, orders, floor]

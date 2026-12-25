@@ -26,6 +26,17 @@ const buckets: Page = {
         ['null', 'No object at all. `get` gives it for a missing key.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-map-story-cloak', caption: 'Look at hook 0 and hook 4. Only the search depends on the place.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What takes so long without a ticket?', 'Not taking the coat, but looking for it. Each hook I look at in vain costs time.'],
+        ['Why does the ticket help?', 'It says the place. If I know the place, it doesn’t matter how many others there are.'],
+        ['But a phone book has names, not numbers?', 'Then turn the name into a number. Any rule will do, as long as the same name always gives the same number.'],
+        ['What if two names give the same number?', 'They share a hook. I look at the few things on it, and compare the names.'],
+        ['What do I call this?', 'The number is the **hash**, the hook is the bucket. A map that works this way is a **HashMap**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-hash', caption: 'Ask for a word that is not there. How many buckets are opened?' },
     { t: 'syntax', id: 'map', title: 'Put, get, walk' },
     {
@@ -56,6 +67,30 @@ const buckets: Page = {
       goal: 'Store rice, dal and tea, then find dal.',
       algo: 'pl-java-map-hash',
       input: { s: 'rice dal tea', k: 'dal' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Prices in a shop',
+          ask: 'You scan a code, and want the price. What is the key, and what is the value?',
+          work: ['You have the code in your hand: you ask with it.', 'You want the price back.', 'Two things may cost the same. Two things never share a code.'],
+          answer: 'The code is the key, the price is the value.',
+        },
+        {
+          title: 'The other way round',
+          ask: 'The same map: which things cost 20? How quick is that?',
+          work: ['The hooks are ordered by code, not by price.', 'So no ticket leads to 20.', 'You have to look at every pair.'],
+          answer: 'As slow as a list. A map is quick from key to value only.',
+        },
+        {
+          title: 'Not there',
+          ask: 'In the animation, ask for `jam`. How many buckets are opened?',
+          algo: 'pl-java-map-hash',
+          input: { k: 'jam' },
+          answer: 'One. If it is not in its own bucket, it is nowhere. `get` gives null.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -149,6 +184,16 @@ const same: Page = {
         ['Override', 'To write your own version of a method that every object has.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['When are two tickets for the same seat?', 'When row and number are equal. The paper, the colour and the date of printing play no part.'],
+        ['Does Java know that?', 'No. For my own class it compares only this: is it the very same object? Two papers are then two seats.'],
+        ['So what must I tell it?', 'Which parts count. That is `equals`: same row and same number, so the same seat.'],
+        ['Is that enough for a HashMap?', 'No. It goes to a bucket first, and compares only there. Two equal tickets in two buckets never meet.'],
+        ['How do I make them meet?', 'Work out the bucket from the same parts. So the two always go together: **equals and hashCode**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-same', caption: 'Go through all four: only equals, only hashCode, both, neither.' },
     { t: 'syntax', id: 'both', title: 'Two methods, the same fields' },
     {
@@ -184,6 +229,30 @@ const same: Page = {
         { do: 'The other set takes the first Place.', now: { seats: '2', places: '1' } },
         { do: 'A record compares its parts: 3 and 2, the same. The set refuses it.', now: { seats: '2', places: '1' } },
         { do: 'Print both sizes.', now: { seats: '2', places: '1' }, out: '2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same book',
+          ask: 'A library has three copies of one book. By which parts are two copies “the same book”?',
+          work: ['The number on the back is different for each copy.', 'The ISBN, a number for the title, is the same on all three.', 'You ask about the book, not about the copy.'],
+          answer: 'By the ISBN alone, in `equals` and in `hashCode`.',
+        },
+        {
+          title: 'Everyone in one bucket',
+          ask: 'Somebody writes `return 1` in `hashCode`. Is the answer still right?',
+          work: ['Equal objects get equal numbers: that rule is kept.', 'But all others get 1 too, so all share one bucket.', 'Each search has to compare one after another.'],
+          answer: 'Right, but slow: a cloakroom with a single hook.',
+        },
+        {
+          title: 'Both methods',
+          ask: 'In the animation, choose `both`. Is the seat found?',
+          algo: 'pl-java-map-same',
+          input: { s: 'both' },
+          answer: 'Yes. The same bucket, and there the comparison says yes.',
+        },
       ],
     },
     {
@@ -268,6 +337,17 @@ const update: Page = {
         ['Lambda', 'A small function written on the spot, such as `k -> new ArrayList<>()`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-map-story-votes', caption: 'For each slip there are just two cases. Watch how the board tells them apart.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do with one vote?', 'I look for the name on the board. What I do next depends on whether it is there.'],
+        ['What are the two cases?', 'New: write the name with one stroke. Known: add one stroke to those that are there.'],
+        ['What goes wrong by hand?', 'I forget the first case. Then I try to add a stroke to a line that doesn’t exist.'],
+        ['Is it different for amounts, or for lists?', 'The shape is the same: a value to begin with, and a way to join it with the old one.'],
+        ['Can I hand over just these two?', 'Yes. `merge` takes the starting value and the way to join, and looks at the board itself: **update in one line**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-merge', caption: 'New key or known key: the same line does both.' },
     { t: 'syntax', id: 'one-line', title: 'Three lines that save an if' },
     {
@@ -302,6 +382,30 @@ const update: Page = {
         { do: 'plum has 4. Again a new list.', now: { groups: '{3=[fig], 4=[plum]}' } },
         { do: 'egg has 3. The list is there already, so just add.', now: { groups: '{3=[fig, egg], 4=[plum]}' } },
         { do: 'Print the map.', now: { groups: '{3=[fig, egg], 4=[plum]}' }, out: '{3=[fig, egg], 4=[plum]}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The takings',
+          ask: 'Sales come in: Agra 50, Pune 20, Agra 30. What does `merge(city, amount, Integer::sum)` leave?',
+          work: ['Agra is new: it starts with 50.', 'Pune is new: 20.', 'Agra is known: 50 and 30 are joined to 80.'],
+          answer: 'Agra 80, Pune 20.',
+        },
+        {
+          title: 'The best score',
+          ask: 'Each player should keep the highest score only. What changes in the line?',
+          work: ['A new player starts with the score itself.', 'A known one: which of the two scores should stay?', 'The larger one. So the way to join is `Integer::max`.'],
+          answer: '`best.merge(name, score, Integer::max)`.',
+        },
+        {
+          title: 'Twice the same',
+          ask: 'In the animation, take `tea tea`. Which cases do you see?',
+          algo: 'pl-java-map-merge',
+          input: { s: 'tea tea' },
+          answer: 'Both, once each: first new, then known.',
+        },
       ],
     },
     {
@@ -372,6 +476,17 @@ const order: Page = {
         ['Sorted', 'From small to large, or by the alphabet.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-map-story-cards', caption: 'The heap is missing here: in a heap, there is no order to show.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Do all three boxes hold the same cards?', 'Yes. Nothing is lost in any of them. They differ only when I go through them.'],
+        ['What does the heap give me?', 'It is the least work: I throw the card in. When I go through it, the cards come as they like.'],
+        ['When do I need the order they came in?', 'When it means something: the menu as the cook wrote it, the steps of a recipe.'],
+        ['And when the alphabet?', 'When people look for something in a long list, or when I ask for the first or the next.'],
+        ['Do I have to sort it myself?', 'No. I pick the map that keeps it: **HashMap, LinkedHashMap or TreeMap**. All three take the same calls.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-order', caption: 'Give it 1 2 3 4. The HashMap looks sorted now. It isn’t.' },
     { t: 'syntax', id: 'three', title: 'Choose with one word' },
     {
@@ -406,6 +521,30 @@ const order: Page = {
         { do: 'b comes second.', now: { m: '{a=1, b=2}' } },
         { do: 'a again: its value is replaced, and its place stays.', now: { m: '{a=9, b=2}' } },
         { do: 'Print it. The first time counts.', now: { m: '{a=9, b=2}' }, out: '{a=9, b=2}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The menu',
+          ask: 'A menu maps each dish to its price. Guests should see it as the cook wrote it.',
+          work: ['The alphabet would put the dessert before the soup.', 'A HashMap gives any order.', 'The order of writing is the order of the puts.'],
+          answer: '`LinkedHashMap`.',
+        },
+        {
+          title: 'The timetable',
+          ask: 'Trains are stored by their time, but they were typed in at random. The board shows them by time.',
+          work: ['The order of typing is worth nothing.', 'The time is the key.', 'A map that sorts by key does all the work.'],
+          answer: '`TreeMap`.',
+        },
+        {
+          title: 'Looks sorted',
+          ask: 'In the animation, take 1 2 3 4. Is a HashMap a sorted map?',
+          algo: 'pl-java-map-order',
+          input: { a: '1 2 3 4' },
+          answer: 'No. Small numbers just happen to fall into their buckets in order.',
+        },
       ],
     },
     {
@@ -487,6 +626,17 @@ const nearest: Page = {
         ['Entry', 'A key and its value together.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-map-story-parcel', caption: 'Try 5 kg exactly, then 4. An edge belongs to the step that begins there.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Is 7 on the price list?', 'No, and it never will be. Nobody writes down each weight. The list has only the weights where the price changes.'],
+        ['Which line is mine, then?', 'The last one that I have reached: from 5 kg. From 10 kg is too far.'],
+        ['Why can I see that so quickly?', 'Because the list is in order. As soon as one step is too high, so are all after it.'],
+        ['Could a HashMap do it?', 'No. It can only tell me whether exactly 7 is there. Neighbours mean nothing to it.'],
+        ['So what do I need?', 'A map that keeps its keys sorted, and can look to both sides: a **TreeMap**, with `floorKey` and `ceilingKey`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-map-floor', caption: 'Try a trip of exactly 10 km, then one of 9.' },
     { t: 'syntax', id: 'near', title: 'Below, above, first, last' },
     {
@@ -521,6 +671,30 @@ const nearest: Page = {
         { do: 'Floor of 20: the largest up to 20. 20 itself counts.', out: '20' },
         { do: 'Lower than 20 is stricter: 20 does not count.', out: '10' },
         { do: 'Ceiling of 35: nothing from 35 on.', out: 'null' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The next bus',
+          ask: 'Buses leave at 810, 830 and 900. It is 831. Which call, and what does it say?',
+          work: ['You want the first one that is not before now.', 'That is the smallest key from 831 on: `ceilingKey(831)`.', '810 and 830 are gone, so it is 900.'],
+          answer: '`ceilingKey(831)` gives 900.',
+        },
+        {
+          title: 'Just in time',
+          ask: 'It is exactly 830. What do `ceilingKey(830)` and `higherKey(830)` say?',
+          work: ['Ceiling: 830 itself counts.', 'Higher: only what is really above.'],
+          answer: '830, and 900. The one word decides if you can still catch that bus.',
+        },
+        {
+          title: 'Exactly at an edge',
+          ask: 'In the animation, make a trip of 10 km. Which price?',
+          algo: 'pl-java-map-floor',
+          input: { x: '10' },
+          answer: 'The one from 10 km on. The floor of an exact hit is the key itself.',
+        },
       ],
     },
     {

@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { exact } from '../javaInput'
 import { oneOf } from '../own'
+import { stories } from './stories'
 
 /*
  * Exceptions in Java: which ones you must deal with, how one travels up the
@@ -151,4 +152,4 @@ export const lastly: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [family, travel, closing, lastly]
+export const algorithms: Algorithm[] = [...stories, family, travel, closing, lastly]

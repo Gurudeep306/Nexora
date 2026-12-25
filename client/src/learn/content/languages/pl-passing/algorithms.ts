@@ -2,6 +2,7 @@ import { trace, type TCalls } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Copies and references: what a call really hands over. A number is copied
@@ -290,4 +291,4 @@ export const text: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [copy, swap, share, lend, text]
+export const algorithms: Algorithm[] = [...stories, copy, swap, share, lend, text]

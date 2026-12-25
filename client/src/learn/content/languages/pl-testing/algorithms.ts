@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Testing: a row of tests over three versions; two versions that differ in one
@@ -238,4 +239,4 @@ export const tool: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [guard, edges, ring, fresh, tool]
+export const algorithms: Algorithm[] = [...stories, guard, edges, ring, fresh, tool]

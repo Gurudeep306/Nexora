@@ -25,6 +25,18 @@ const layout: Page = {
         ['Padding', 'Bytes that nobody uses.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-str-story-shelf', caption: 'The same things, twice. Then try 4 1 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I expect the size to be?', 'The sum of the fields: 1 + 4 + 1 is 6.'],
+        ['How does the machine fetch an int?', 'In one go, four bytes at once. It does that best when the int begins at 0, 4, 8 and so on.'],
+        ['What if a char stands in front of the int?', 'Byte 0 is taken, and 1 is no good place to begin. So the int waits until byte 4.'],
+        ['Who uses the bytes 1, 2 and 3?', 'Nobody. They belong to the struct, but to no field.'],
+        ['Why can there be empty bytes at the end too?', 'In an array, a second struct follows at once. Its int has to begin well too.'],
+        ['What are the rule and the gaps called?', 'The rule is **alignment**, the empty bytes are **padding**. Large fields first keeps them few.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-layout', caption: 'Now make a an int, b and c a char.' },
     { t: 'syntax', id: 'layout', title: 'Never add up the sizes yourself' },
     {
@@ -55,6 +67,37 @@ const layout: Page = {
       goal: 'The same fields, ordered int, char, char. How large is it now?',
       algo: 'pl-c-str-layout',
       input: { a: 'int', b: 'char', c: 'char' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A price in the middle',
+          ask: 'A `char`, a `double` and a `char`, where a double begins at multiples of 8. What is sizeof?',
+          work: [
+            'The char takes byte 0, then 7 bytes stay empty.',
+            'The double takes bytes 8 to 15.',
+            'The last char takes byte 16, and 7 more fill up to a multiple of 8.',
+          ],
+          answer: '24 bytes for 10 bytes of data. With the double first it is 16.',
+        },
+        {
+          title: 'A million of them',
+          ask: 'You keep a million such records in memory. What does the better order save?',
+          work: [
+            '24 − 16 is 8 bytes for each.',
+            '8 × 1000000.',
+          ],
+          answer: '8 million bytes, by moving one line.',
+        },
+        {
+          title: 'All small',
+          ask: 'What happens with three chars?',
+          algo: 'pl-c-str-layout',
+          input: { a: 'char', b: 'char', c: 'char' },
+          answer: 'No gap at all: 3 bytes. A char may begin anywhere.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +181,18 @@ const array: Page = {
         ['Offset', 'How many bytes a field lies behind the start of its struct.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-str-story-piles', caption: 'Look what the check finds after the first sorting.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What belongs together here?', 'A grade and the marks of the same student. They should never be parted.'],
+        ['How do I keep them together?', 'Both go into one struct, and the class is an array of such structs.'],
+        ['Where does student number 2 begin, then?', 'Every struct has the same size, so it is a multiplication: 2 times that size.'],
+        ['Do I have to work that out myself?', 'No. A pointer knows the type it points to, and so it knows how large one step is.'],
+        ['And how do I get to the marks inside?', 'Go to the struct first, then on by the distance of that field. That distance is always the same.'],
+        ['How is it written?', '`p + 1` is **the next struct**, and `p->marks` is a **field through a pointer**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-walk' },
     { t: 'syntax', id: 'array', title: 'An array you can read' },
     {
@@ -168,6 +223,38 @@ const array: Page = {
       goal: 'Walk over C 64 and A 90.',
       algo: 'pl-c-str-walk',
       input: { s: 'C 64 A 90' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A cinema plan',
+          ask: 'Each seat is a struct of 12 bytes, and `p` points to seat 0, at byte 1000. Where does `p + 5` point?',
+          work: [
+            'Five whole seats further on.',
+            '5 × 12 = 60.',
+            '1000 + 60.',
+          ],
+          answer: 'To byte 1060, the start of seat 5.',
+        },
+        {
+          title: 'Star or arrow?',
+          ask: '`*p.marks` does not compile. Why, and what is meant?',
+          work: [
+            'The dot binds more strongly than the star.',
+            'So C looks for a field in p, but p is an address and has none.',
+            'With brackets: `(*p).marks`.',
+          ],
+          answer: '`(*p).marks`, and `p->marks` is the short way to write just that.',
+        },
+        {
+          title: 'One of them has nothing',
+          ask: 'Does the walk stop at marks of 0?',
+          algo: 'pl-c-str-walk',
+          input: { s: 'A 100 B 0 C 50' },
+          answer: 'No. The place where p stands ends the loop, not what lies there.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -251,6 +338,18 @@ const copies: Page = {
         ['Deep copy', 'What they point to is copied as well.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-str-story-letter', caption: 'Two letters. How many folders?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does `=` do with an int?', 'It copies the value. After that, the two have nothing to do with each other.'],
+        ['What does it do with a whole struct?', 'The same, for every field.'],
+        ['What is the value of a field such as `char *name`?', 'An address, not letters. The letters lie somewhere else.'],
+        ['So what is copied?', 'The address. Now two structs lead to the same letters.'],
+        ['When does that hurt?', 'When one of them changes the letters, or gives their memory back. The other one sees it, or finds nothing.'],
+        ['What are the two kinds of copy called?', 'Copying only the fields is a **shallow copy**. Copying what they lead to as well is a **deep copy**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-copy' },
     { t: 'syntax', id: 'copy', title: 'Fill it, copy it' },
     {
@@ -281,6 +380,39 @@ const copies: Page = {
       goal: 'Copy `meena`, 31, and then change the copy.',
       algo: 'pl-c-str-copy',
       input: { name: 'meena', age: '31' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two dates',
+          ask: 'A Date has three ints. After `b = a`, b.day is changed. Is a.day changed too?',
+          work: [
+            'An int lies in the struct itself.',
+            'So b has three ints of its own.',
+          ],
+          answer: 'No. Without a pointer inside, `=` is a full copy.',
+        },
+        {
+          title: 'Freed twice',
+          ask: '`b = a`, and both have the same `name` from malloc. Then `free(a.name)` and `free(b.name)`. What goes wrong?',
+          work: [
+            'There are two addresses, but only one block.',
+            'The first free gives it back.',
+            'The second gives back what is no longer yours.',
+          ],
+          answer: 'A double free, often a crash. Decide who owns the name, or make a deep copy.',
+        },
+        {
+          title: 'Asking for equality',
+          ask: 'Can you write `if (a == b)` with two structs?',
+          work: [
+            'C has no `==` for structs.',
+            'Comparing all bytes is no good either: the gaps may hold anything.',
+          ],
+          answer: 'No, it does not compile. Compare field by field.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +499,18 @@ const pass: Page = {
         ['const', 'A promise not to change it, checked by the compiler.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-str-story-form', caption: 'Then try 1: they send the address.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens to an int that I hand to a function?', 'It is copied into the parameter. The function can change its copy as it likes.'],
+        ['Is a struct treated in another way?', 'No. All of it is copied, however large it is.'],
+        ['What if the function should change mine?', 'Then a copy is of no use. It has to know where mine lies.'],
+        ['How do I tell it?', 'I hand over the address: `&p`. The address is copied too, but a copied address leads to the same place.'],
+        ['What if the function should only look?', 'Then an address is still good, because it is small. But I want to be sure that nothing is changed.'],
+        ['What are the three ways?', '`Box b` is **by value**, `Box *b` is **by address**, and `const Box *b` is by address, for looking only.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-pass' },
     { t: 'syntax', id: 'pass', title: 'Three ways to take a struct' },
     {
@@ -397,6 +541,37 @@ const pass: Page = {
       goal: 'Start with 10 and 1. Which of the two calls changes main’s struct?',
       algo: 'pl-c-str-pass',
       input: { x: '10', y: '1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which one for these?',
+          ask: 'You write `area`, which only reads a Box, and `grow`, which changes it. What do they take?',
+          work: [
+            'area changes nothing: `const Box *b`.',
+            'grow has to reach yours: `Box *b`.',
+          ],
+          answer: 'A const pointer for looking, a plain one for changing. The reader sees at once who changes what.',
+        },
+        {
+          title: 'A chess board',
+          ask: 'A Board has 64 ints. `print(b)` is called for each of 100 moves. How many bytes are copied?',
+          work: [
+            'One board is 64 × 4 = 256 bytes.',
+            '100 calls copy 25600 bytes.',
+            'With `&b` it is 8 bytes a call.',
+          ],
+          answer: '25600, against 800 with the address.',
+        },
+        {
+          title: 'From nought',
+          ask: 'Is it any different when p starts at 0, 0?',
+          algo: 'pl-c-str-pass',
+          input: { x: '0', y: '0' },
+          answer: 'No. The first function leaves p.x at 0, the second one makes it 10.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -483,6 +658,18 @@ const bits: Page = {
         ['Mask', '`x & 15` keeps only the lowest four bits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-str-story-switches', caption: 'How many for the 7 days of a week?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many bits has an int, and how many does a month need?', 'An int has 32. A month has 12 values, and I need just enough bits to tell 12 things apart.'],
+        ['How many things can some bits tell apart?', 'Each bit doubles it: 2, 4, 8, 16. So 4 bits are enough for 12.'],
+        ['What happens to the other 28 bits?', 'They are always 0. For one date that is nothing, for a hundred million dates it is a lot.'],
+        ['Can several small numbers live in one int?', 'Yes, if each keeps to its own bits: the day in the lowest five, the month in the next four.'],
+        ['Who keeps them apart?', 'Either I do, by shifting and masking, or I give the widths and let the compiler do it.'],
+        ['What is that called?', '`unsigned month : 4;` is a **bit-field**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-str-bits' },
     { t: 'syntax', id: 'bits', title: 'A number behind the colon' },
     {
@@ -513,6 +700,37 @@ const bits: Page = {
       goal: 'Pack 26 January 2000 into 16 bits.',
       algo: 'pl-c-str-bits',
       input: { d: '26', m: '1', y: '0' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A playing card',
+          ask: '4 suits and 13 values. How many bits does a card need?',
+          work: [
+            'Suits: 2 bits tell 4 apart.',
+            'Values: 3 bits give 8, too few. 4 bits give 16.',
+            '2 + 4.',
+          ],
+          answer: '6 bits. It fits into one byte, with two bits to spare.',
+        },
+        {
+          title: 'One too many',
+          ask: 'A bit-field has 3 bits, and you store 9 in it. What is kept?',
+          work: [
+            '3 bits go from 0 to 7.',
+            '9 is 1001 in bits, and the lowest three are 001.',
+          ],
+          answer: '1. A constant such as 9 gives a warning, but a value from the input is cut without a word.',
+        },
+        {
+          title: 'The largest date',
+          ask: 'Which day, month and year fill the most bits?',
+          algo: 'pl-c-str-bits',
+          input: { d: '31', m: '12', y: '127' },
+          answer: '31 and 127 fill theirs completely. The month could still go up to 15.',
+        },
+      ],
     },
     {
       t: 'use',

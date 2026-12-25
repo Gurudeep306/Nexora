@@ -24,6 +24,18 @@ const show: Page = {
         ['Special method', 'A method that Python calls by itself, at a certain moment.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dun-story-names', caption: 'Try a friend, and no short name.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does Python know about my object by itself?', 'Its class and its place in memory. That is what it prints, and it helps nobody.'],
+        ['Who knows a better answer?', 'I do, because I made the class. So Python should ask me.'],
+        ['How can it ask, if it doesn’t know my class?', 'By a name that was agreed beforehand. If my class has a method with that name, Python calls it.'],
+        ['Is one answer enough?', 'People want it short. Someone who looks for a fault wants it exact. So there are two questions.'],
+        ['What if I answer only one of them?', 'The exact answer can stand in for the short one. So I write that first.'],
+        ['What are the two names?', '**`__repr__`** for the exact answer, **`__str__`** for the short one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-show', caption: 'Now write __str__ in the second box.' },
     { t: 'syntax', id: 'both', title: 'One for people, one for programmers' },
     {
@@ -54,6 +66,30 @@ const show: Page = {
       goal: 'The money is 20, and the class now has `__str__`. Who asks for what?',
       algo: 'pl-py-dun-show',
       input: { r: '20', s: '__str__' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A date in two forms',
+          ask: 'Python’s own `date` has both answers. What do `print(d)` and `print([d])` show for 25 December 2026?',
+          work: ['`print(d)` wants it for people, and asks `__str__`: 2026-12-25.', 'A list shows what is inside with `__repr__`: `datetime.date(2026, 12, 25)`.'],
+          answer: 'The second one could be typed back into Python.',
+        },
+        {
+          title: 'A point on a map',
+          ask: 'The class `Point` has x and y. What would a good `__repr__` give for x = 2 and y = 5?',
+          work: ['It should look like the code that makes this object.', 'So: the name of the class, and the values in brackets.'],
+          answer: '`Point(2, 5)`. One look, and you know everything about it.',
+        },
+        {
+          title: 'One rupee',
+          ask: 'The money is 1, and the class has only `__repr__`. What does print show?',
+          algo: 'pl-py-dun-show',
+          input: { r: '1', s: 'text' },
+          answer: 'Money(1). There is no `__str__`, so `__repr__` answers for both.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +174,18 @@ const equal: Page = {
         ['Drawer', 'One of the places in a set or dict. The hash says which.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dun-story-drawers', caption: 'Ask for row 2, seat 9. How many tickets are compared?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When do two tickets mean the same?', 'When row and seat agree. That it is another piece of paper plays no part.'],
+        ['Does Python know that?', 'No. By itself it only says whether it is **the same object**. What counts, I have to say.'],
+        ['Is that enough for a large pile?', 'To find one ticket, I would compare it with all of them. That is slow.'],
+        ['How could I look at fewer?', 'Sort them into drawers. Then only one drawer has to be opened.'],
+        ['What must I take care of?', 'Equal tickets must go into the same drawer. Otherwise I look in the wrong one and say “not there”.'],
+        ['What are the two answers called?', '**`__eq__`** says what counts. **`__hash__`** says which drawer, and it uses the same values.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-hash', caption: 'First the drawer, then the comparison.' },
     { t: 'syntax', id: 'pair', title: 'Always the two together' },
     {
@@ -168,6 +216,30 @@ const equal: Page = {
       goal: '12, 7 and 9 lie in their drawers. Is 7 there?',
       algo: 'pl-py-dun-hash',
       input: { a: '12 7 9', x: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Playing cards',
+          ask: 'A card has a suit and a number, and also a scratch on its back. When are two cards equal in a game?',
+          work: ['Suit and number count, the scratch doesn’t.', '`__eq__` compares suit and number.', '`__hash__` uses the same two: `hash((self.suit, self.nr))`.'],
+          answer: 'The scratch is in neither of the two.',
+        },
+        {
+          title: 'A ticket that changes',
+          ask: 'A ticket for seat 4 lies in a set. Then you change its seat to 5. Is it still found?',
+          work: ['It lies in the drawer that belongs to 4.', 'Asked for 5, the set opens another drawer.', 'It isn’t there.'],
+          answer: 'No, though you can see it when you print the set. So never change these values.',
+        },
+        {
+          title: 'Not there',
+          ask: '3 and 5 are in the set. Is 4?',
+          algo: 'pl-py-dun-hash',
+          input: { a: '3 5', x: '4' },
+          answer: 'No. Only the drawer of 4 is opened, never the others.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -258,6 +330,18 @@ const maths: Page = {
         ['`other`', 'The usual name for what stands on the right of the sign.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dun-story-cake', caption: 'Plus is easy to write. What had to be done for it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does + do in Python?', 'With numbers it adds, with texts it joins. So the sign itself has no fixed meaning.'],
+        ['Who decides, then?', 'The value on the left. Python asks it: what do you do with this other one?'],
+        ['How can my class be asked?', 'As with print: by a method whose name is agreed. For + it is `__add__`.'],
+        ['What should come out?', 'A **new** value of my kind. If 2 + 3 changed the 2, nobody could use it any more.'],
+        ['What if the left one doesn’t know my class?', '`5 + Rs(30)`: the 5 has no idea. Then Python asks the right one, with **`__radd__`**.'],
+        ['What does it bring me?', '`sum`, `sorted` and `max` use these signs too. So they now work with my class.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-plus', caption: 'Left first, then right.' },
     { t: 'syntax', id: 'ops', title: 'One sign, one method' },
     {
@@ -288,6 +372,30 @@ const maths: Page = {
       goal: 'Money 12 plus the plain number 8. Who is asked first?',
       algo: 'pl-py-dun-plus',
       input: { m: '12', n: '8' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Adding times',
+          ask: '1:50 plus 0:25. What should `__add__` give back?',
+          work: ['50 and 25 minutes are 75.', 'That is one hour and 15 minutes.', 'The hours: 1 + 0 + 1.'],
+          answer: 'A new time, 2:15. The rule stands in the class once, and everybody writes `a + b`.',
+        },
+        {
+          title: 'Who is first in the list?',
+          ask: 'You want to sort songs by length with `sorted(songs)`. Which sign does it use?',
+          work: ['`sorted` asks again and again: is this one smaller than that one?', 'That is `<`, so the class needs `__lt__`.', 'It gives `self.sec < other.sec`.'],
+          answer: '`<`. With `key=lambda s: s.sec` it works without a method.',
+        },
+        {
+          title: 'Adding nothing',
+          ask: 'Money 40 plus the number 0. Is something new made even so?',
+          algo: 'pl-py-dun-plus',
+          input: { m: '40', n: '0' },
+          answer: 'Yes, a new `Rs(40)`. `sum` begins just like this, with 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -378,6 +486,17 @@ const collection: Page = {
         ['Hand on', 'To pass the question to the list you keep inside.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dun-story-bus', caption: 'Which questions are asked? You never see the inside.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do people want from my bus?', 'How many, who sits there, is someone on board, and all the names one by one.'],
+        ['Why not let them use my list?', 'Then their code depends on my list. I could never store it in another way.'],
+        ['Do I need names of my own, such as `count_people`?', 'I could. But everyone knows `len(x)` and `for` already. It would be good if these worked.'],
+        ['How does `len` ask my object?', 'It calls `__len__`. In the same way `x[2]` calls `__getitem__`, and `for` calls `__iter__`.'],
+        ['What does `for` need?', 'Someone who hands out one after the other, and says when it is over: an **iterator**. My inner list can give me one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dun-iter', caption: 'Python asks. Your class answers.' },
     { t: 'syntax', id: 'box', title: 'Hand the question on' },
     {
@@ -408,6 +527,30 @@ const collection: Page = {
       goal: 'What does Python ask when a loop goes through Dhun and Taal?',
       algo: 'pl-py-dun-iter',
       input: { a: 'Dhun Taal' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A deck of cards',
+          ask: 'Your class `Deck` answers `__len__` and `__getitem__`. Does `random.choice(deck)` work?',
+          work: ['`choice` asks how many there are: `len(deck)`.', 'It picks a place, and asks for `deck[i]`.', 'Your class answers both questions.'],
+          answer: 'Yes, though its writers never heard of your class.',
+        },
+        {
+          title: 'An empty playlist',
+          ask: '`if playlist:` stands in a program. The class has a `__len__` that gives 0. What happens?',
+          work: ['Python asks whether the object counts as true.', 'It finds no `__bool__`, so it asks `__len__`.', '0 counts as false.'],
+          answer: 'The block is skipped, just as with an empty list.',
+        },
+        {
+          title: 'Two songs with the same name',
+          ask: 'The list is Dhun and Dhun. How often does the loop run?',
+          algo: 'pl-py-dun-iter',
+          input: { a: 'Dhun Dhun' },
+          answer: 'Twice. `for` asks for the next one, not for a new one.',
+        },
+      ],
     },
     {
       t: 'use',

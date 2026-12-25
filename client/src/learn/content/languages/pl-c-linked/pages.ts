@@ -25,6 +25,18 @@ const walk: Page = {
         ['Linked list', 'Nodes, each of which leads to the next.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-lnk-story-hunt', caption: 'You only ever need one place at a time.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why do I know where item 5 of an array is?', 'Because all lie side by side. The place follows from the number.'],
+        ['What if they do not lie side by side?', 'Then no sum helps. Somebody has to tell me where each one is.'],
+        ['Do I need a list of all the places?', 'That would be an array again. It is enough if each item knows where the next one is.'],
+        ['What does one item look like, then?', 'The value, and an address. In C: a struct with a field that points to the same kind of struct.'],
+        ['How do I know that I have reached the last one?', 'Its address says so: it holds `NULL`, which leads nowhere.'],
+        ['What do I keep, and what is it called?', 'Only the address of the first, the head. The whole is a **linked list**, and each item is a **node**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-lnk-walk' },
     { t: 'syntax', id: 'walk', title: 'A node, and the walk' },
     {
@@ -55,6 +67,37 @@ const walk: Page = {
       goal: 'Walk along 6, 1, 8 and 3. When does the loop stop?',
       algo: 'pl-c-lnk-walk',
       input: { a: '6 1 8 3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The next song',
+          ask: 'A playlist is a linked list: Dawn, Rain, Home. Rain is playing. What does “next” do?',
+          work: [
+            'p points to the node of Rain.',
+            'Its `next` holds the address of Home.',
+            '`p = p->next`.',
+          ],
+          answer: 'p points to Home. The player needs no numbers and no count.',
+        },
+        {
+          title: 'Number 1000',
+          ask: 'You want item 1000 of a list, and item 1000 of an array. What does each cost?',
+          work: [
+            'The array works out the place: one step.',
+            'The list knows only its head, and must follow one address after the other.',
+          ],
+          answer: 'One step against a thousand. A list is for walking and changing, not for jumping.',
+        },
+        {
+          title: 'All alone',
+          ask: 'What does the walk do with a list of one node?',
+          algo: 'pl-c-lnk-walk',
+          input: { a: '7' },
+          answer: 'It visits 7, finds NULL and stops. An empty list would not even start: head is NULL.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +180,18 @@ const push: Page = {
         ['`Node **`', 'The address of a pointer. With it, a function can change the caller’s head.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-lnk-story-bench', caption: 'Count who has to move.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should be different afterwards?', 'The new node is the first, and all the old ones follow as before.'],
+        ['Which pointers must change for that?', 'Two: the `next` of the new node, and head. The old nodes know nothing about it.'],
+        ['Does it matter which one I set first?', 'Yes. Only head knows where the old list begins. If I write over it first, the list is lost.'],
+        ['So what is the order?', 'First copy that address into the new node. Then head may change.'],
+        ['How can a function change the head that belongs to main?', 'As with every variable of main: it needs its address. head is a `Node *`, so that is a `Node **`.'],
+        ['What does it cost?', 'Two pointers, for ten nodes or ten million. This is **inserting at the head**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-lnk-push' },
     { t: 'syntax', id: 'push', title: 'Change the head from inside a function' },
     {
@@ -167,6 +222,36 @@ const push: Page = {
       goal: 'The list is only 9. Put a 1 in front.',
       algo: 'pl-c-lnk-push',
       input: { a: '9', x: '1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Undo',
+          ask: 'An editor pushes each step to the front of a list: type, bold, delete. Which one does “undo” take?',
+          work: [
+            'The last one pushed is the head.',
+            'That is delete.',
+          ],
+          answer: 'delete, then bold, then type. Pushing and taking in front makes a list a stack.',
+        },
+        {
+          title: 'In the middle',
+          ask: 'Put 5 between 4 and 7. `p` points to the 4. Which two lines?',
+          work: [
+            'First the new node points on: `n->next = p->next;`',
+            'Then 4 points to it: `p->next = n;`',
+          ],
+          answer: 'The same order as in front: first the new one, then the old one.',
+        },
+        {
+          title: 'A number that is there already',
+          ask: 'May a list hold the same number twice?',
+          algo: 'pl-c-lnk-push',
+          input: { a: '3 8', x: '3' },
+          answer: 'Yes. push never looks at the values.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -251,6 +336,18 @@ const remove: Page = {
         ['Dangling', 'A pointer to memory that was given back.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-lnk-story-leave', caption: 'Then let the first one go. Whose hand moves?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What keeps a node in the list?', 'One thing only: the node before it holds its address.'],
+        ['So how do I take it out?', 'I change that address. The node before it has to lead to the one behind it.'],
+        ['Do I have the node before it?', 'Not when I stand on the node itself. A node knows only what follows. So I remember the last one while I walk.'],
+        ['What if there is none before it?', 'Then it is the first, and head holds its address. So head is what changes.'],
+        ['When may I free it?', 'Last of all. As long as I still read its `next`, it must be there.'],
+        ['What are the two steps called?', '**Unlink, then free**: first nobody points to it any more, then its memory goes back.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-lnk-remove', caption: 'Try to remove the first one, 4.' },
     { t: 'syntax', id: 'remove', title: 'The first node is special' },
     {
@@ -281,6 +378,37 @@ const remove: Page = {
       goal: 'Take 5 out of 5, 8 and 2. What changes: a next, or head?',
       algo: 'pl-c-lnk-remove',
       input: { a: '5 8 2', x: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Free the whole list',
+          ask: 'Why is `for (p = head; p; p = p->next) free(p);` wrong?',
+          work: [
+            'free(p) gives the node back.',
+            'Then `p->next` is read from memory that is gone.',
+            'So take the next address first, and keep it in a variable.',
+          ],
+          answer: 'It reads after the free. `next = p->next; free(p); p = next;`',
+        },
+        {
+          title: 'A song leaves the playlist',
+          ask: 'Dawn, Rain, Home, Rain. You remove the first Rain. What does the list say, and what changed?',
+          work: [
+            'Dawn is the node before it.',
+            'Its next now leads to Home.',
+          ],
+          answer: 'Dawn, Home, Rain. One pointer changed, and the second Rain was never looked at.',
+        },
+        {
+          title: 'Nobody by that name',
+          ask: 'What happens when the number is not in the list?',
+          algo: 'pl-c-lnk-remove',
+          input: { a: '4 7 2', x: '5' },
+          answer: 'The walk ends at NULL, and nothing changes. There is nothing to free either.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -366,6 +494,18 @@ const tree: Page = {
         ['Search tree', 'A tree in which smaller is left and larger is right, everywhere.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-lnk-story-guess', caption: '64 numbers, and never more than 6 questions.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is slow about a linked list?', 'Finding. Each node leads to one other, so one step rules out one item.'],
+        ['How did the guessing game get on faster?', 'Every answer ruled out a whole side.'],
+        ['What would a node need for that?', 'Two ways on: one to the smaller values, one to the larger.'],
+        ['Where does a new value go, then?', 'I ask at each node: smaller or larger? I follow that way until there is no node. That is its place.'],
+        ['Does anything have to move?', 'No. Only one address changes: the empty one becomes the address of the new node.'],
+        ['What have I built?', 'A **binary search tree**: smaller left, larger right, and that holds at every node.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-lnk-tree' },
     { t: 'syntax', id: 'tree', title: 'A tree is a node with two trees' },
     {
@@ -396,6 +536,37 @@ const tree: Page = {
       goal: 'Put in 4, 6, 2 and 5. Where does the 5 end up?',
       algo: 'pl-c-lnk-tree',
       input: { a: '4 6 2 5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is 6 in it?',
+          ask: 'The tree has 5 on top, 3 and 8 below it, 4 under the 3. Look for 6.',
+          work: [
+            '6 is larger than 5: right, to the 8.',
+            '6 is smaller than 8: left.',
+            'There is nobody.',
+          ],
+          answer: 'No, after two comparisons. The 3 and the 4 were never looked at.',
+        },
+        {
+          title: 'The smallest one',
+          ask: 'How do you find the smallest value in such a tree?',
+          work: [
+            'Smaller always hangs on the left.',
+            'So go left, and left again, until there is no left any more.',
+          ],
+          answer: 'The last node on the way to the left. In the tree above: 3.',
+        },
+        {
+          title: 'In order already',
+          ask: 'What becomes of the tree when 1, 2, 3, 4 come in this order?',
+          algo: 'pl-c-lnk-tree',
+          input: { a: '1 2 3 4' },
+          answer: 'A chain to the right: a list again, and just as slow. Trees that keep themselves balanced solve that.',
+        },
+      ],
     },
     {
       t: 'use',

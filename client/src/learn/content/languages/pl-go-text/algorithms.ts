@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed } from '../own'
+import { stories } from './stories'
 
 /*
  * Text: letters made of bytes, strings.Cut with its three results, a parse
@@ -190,4 +191,4 @@ export const verbs: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [runes, cut, parse, verbs]
+export const algorithms: Algorithm[] = [...stories, runes, cut, parse, verbs]

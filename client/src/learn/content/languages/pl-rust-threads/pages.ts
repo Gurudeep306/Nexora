@@ -25,6 +25,18 @@ const spawn: Page = {
         ['Handle', 'What `spawn` gives you, so that you can wait for the thread.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-thr-story-kitchen', caption: 'Alone, or with a friend. When can dinner be served?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which work can be done at the same time?', 'Work that doesn’t need the other’s result. The sauce doesn’t wait for the vegetables.'],
+        ['What does my friend need from me?', 'The vegetables. And I must not cut them as well at the same moment.'],
+        ['Could I leave the kitchen meanwhile?', 'Only if my friend has everything they need. If they use my knife, I can’t just go home with it.'],
+        ['When do I need the result?', 'Before serving. If I get there first, I have to wait.'],
+        ['How long does it all take, then?', 'As long as the longer of the two jobs, not both added up.'],
+        ['What are the three steps called?', '**`spawn`** starts the helper, **`move`** hands over what is needed, **`join`** waits for the result.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-spawn' },
     { t: 'syntax', id: 'spawn', title: 'Start, and wait' },
     {
@@ -55,6 +67,30 @@ const spawn: Page = {
       goal: 'The list 2, 9, 4 is added up by the other thread. Who owns it when?',
       algo: 'pl-rust-thr-spawn',
       input: { a: '2 9 4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three downloads',
+          ask: 'They take 4, 6 and 5 seconds. How long one after the other, and how long with a thread for each?',
+          work: ['One after the other: 4 + 6 + 5.', 'At the same time, the slowest one decides.'],
+          answer: '15 seconds against about 6, if the line is fast enough for all three.',
+        },
+        {
+          title: 'Joined too early',
+          ask: '`for part in parts { let t = thread::spawn(…); t.join().unwrap(); }` Why is that no faster?',
+          work: ['The first is started, and at once waited for.', 'Only then does the second start.', 'So never do two run at the same time.'],
+          answer: 'Start all of them first and keep the handles in a list. Then join them.',
+        },
+        {
+          title: 'A list with one number',
+          ask: 'v is only [7]. Is the thread worth it?',
+          algo: 'pl-rust-thr-spawn',
+          input: { a: '7' },
+          answer: 'It gives the right answer, 7. But starting it took far longer than adding.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -140,6 +176,18 @@ const mutex: Page = {
         ['Arc', 'Like Rc, but with a count that is safe between threads.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-thr-story-board', caption: 'Two people add one each. Try it without the key, then with it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does “add one” consist of?', 'Three things: read the number, work out the next, write it down.'],
+        ['What can happen in between?', 'Someone else reads the old number as well. Then both write the same, and one of the two is lost.'],
+        ['What would help?', 'That nobody can come between the first and the last of the three.'],
+        ['How do people manage that with a room?', 'There is one key. Whoever has it is alone inside, and the others wait at the door.'],
+        ['What if someone goes in without the key?', 'Then it was no use. So it mustn’t be possible: the number lies **in** the room, not beside it.'],
+        ['What is that room called?', 'A **`Mutex`**. `lock()` gives you the key, and when it goes out of scope the door is open again.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-mutex' },
     { t: 'syntax', id: 'both', title: 'Arc around, Mutex inside' },
     {
@@ -171,6 +219,29 @@ const mutex: Page = {
       goal: 'This time B gets the lock first. Is the result another one?',
       algo: 'pl-rust-thr-mutex',
       input: { s: 'B' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The bank transfer',
+          ask: 'There are 100 in the account. Two machines pay out 80 at the same moment. Both check first. What must one lock cover?',
+          work: ['With a lock for each step, both read 100 and both say: enough.', 'So checking and taking off belong together, under one lock.'],
+          answer: 'Both steps. Then the second one sees 20 and refuses.',
+        },
+        {
+          title: 'Locked twice',
+          ask: '`let a = m.lock().unwrap(); let b = m.lock().unwrap();` in the same thread. What happens?',
+          work: ['a has the key and keeps it up to the brace.', 'The second `lock` waits for that key.', 'But the only one who could give it back is waiting.'],
+          answer: 'It never goes on, or it panics. Rust doesn’t find this for you. Let a go first: `drop(a);`',
+        },
+        {
+          title: 'Why Arc as well?',
+          ask: 'Two threads need one `Mutex`. Why is `move` alone not enough?',
+          work: ['`move` gives the Mutex to the first thread.', 'Nothing is left for the second one.', 'Each needs an owner of its own for the same room.'],
+          answer: '`Arc` counts the owners, so each thread gets one. The `Mutex` sees to it that they take turns.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -258,6 +329,17 @@ const channel: Page = {
         ['Sender, receiver', 'The two ends, often called `tx` and `rx`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Where does trouble begin with two people and one plate?', 'When both have their hands on it at the same time.'],
+        ['Do they have to?', 'No. First the one has it, then the other. In between it is on its way.'],
+        ['What must the first one do after putting it down?', 'Let go. Whoever still salts a plate on the belt ruins it for the other.'],
+        ['Does the second one have to ask when something comes?', 'No. They stand at the end of the belt and wait for the next plate.'],
+        ['How do they know that nothing more will come?', 'When nobody is left who could put something on the belt.'],
+        ['What is this belt called?', 'A **channel**. `send` gives the value away for good, and `recv` gets it at the other end.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-channel' },
     { t: 'syntax', id: 'channel', title: 'Two ends' },
     {
@@ -288,6 +370,30 @@ const channel: Page = {
       goal: '8, 3 and 5 go over the belt. When does main know that nothing more comes?',
       algo: 'pl-rust-thr-channel',
       input: { a: '8 3 5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'It never ends',
+          ask: 'Three threads each get a clone of tx. All of them have finished, but `for x in rx` in main goes on waiting. Why?',
+          work: ['The loop ends when the last sender is gone.', 'The three clones have gone with their threads.', 'main itself still has the first tx.'],
+          answer: '`drop(tx);` before the loop.',
+        },
+        {
+          title: 'Who is first?',
+          ask: 'Thread A sends 1 and 2, thread B sends 10. Which orders are possible in main?',
+          work: ['What one thread sends stays in its order: 1 before 2.', 'When B gets its turn is open.'],
+          answer: '1 2 10, 1 10 2, or 10 1 2. Never the 2 before the 1.',
+        },
+        {
+          title: 'Three times the same',
+          ask: '5, 5 and 5 are sent. Does main get three values, or one?',
+          algo: 'pl-rust-thr-channel',
+          input: { a: '5 5 5' },
+          answer: 'Three. A channel passes on every value that was sent, and compares nothing.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -376,6 +482,17 @@ const safe: Page = {
         ['Atomic', 'In one step that nobody can interrupt.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What two things can a thread do with a value?', 'Get it for itself. Or look at it together with others.'],
+        ['Is every value fit for both?', 'No. A counter that isn’t protected goes wrong as soon as two people count.'],
+        ['Who knows that?', 'Whoever built the type. Those who use it shouldn’t have to find out by themselves.'],
+        ['How does the knowledge get to the user?', 'Not through a manual that nobody reads. It must stick to the type, like a sign on a parcel.'],
+        ['And who reads the sign?', 'The gate: `spawn` lets nothing through that lacks it. So a mistake shows before the program runs.'],
+        ['What are the signs called?', '**`Send`**: may go to another thread. **`Sync`**: several may look at it at once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-thr-safe' },
     { t: 'syntax', id: 'traits', title: 'Two traits without methods' },
     {
@@ -406,6 +523,30 @@ const safe: Page = {
       goal: 'Arc, Rc and Mutex at the gate: who may pass?',
       algo: 'pl-rust-thr-safe',
       input: { s: 'Arc Rc Mutex' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What sticks to a struct?',
+          ask: '`struct Job { id: i32, name: Rc<String> }`. May a Job go to another thread?',
+          work: ['i32 may.', '`Rc` may not: its count isn’t made for two threads.', 'One field without the sign is enough.'],
+          answer: 'No. With `Arc<String>` instead, it may.',
+        },
+        {
+          title: 'Read the message',
+          ask: '`Rc<i32>` cannot be sent between threads safely. What do you do?',
+          work: ['An `Rc` was taken into a `move ||`.', 'What you want is one value with several owners, over threads.'],
+          answer: 'Take `Arc` instead of `Rc`. The two are used in the same way.',
+        },
+        {
+          title: 'Arc around a RefCell',
+          ask: 'Is an `Arc<RefCell<i32>>` fit for two threads? Look at both parts.',
+          algo: 'pl-rust-thr-safe',
+          input: { s: 'Arc RefCell' },
+          answer: 'No. An `Arc` is only as good as what is in it, and a `RefCell` may not be looked at by several. Take `Arc<Mutex<i32>>`.',
+        },
+      ],
     },
     {
       t: 'use',

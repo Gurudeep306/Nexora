@@ -24,6 +24,17 @@ const paths: Page = {
         ['Ending', 'The part from the last point on. It hints at what is inside.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-fil-story-piles', caption: 'Which part of the name decides?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know about a file?', 'Often only its name, its kind, or the folder it lies in. Not what is in it.'],
+        ['Where is all that written?', 'In its address: `photos/goa.jpg`. Folder, name and ending, one after the other.'],
+        ['Can’t I cut the text myself?', 'Yes, at the slash and at the last point. But then I have to think of every special case.'],
+        ['Which cases?', 'A folder with a point in its name, a file without an ending, and Windows, which uses another slash.'],
+        ['So what would I like to have?', 'An address that knows its own parts, so that I only ask for them. That is a **`Path`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-path', caption: 'No cutting at slashes and points by hand.' },
     { t: 'syntax', id: 'path', title: 'Build, look, read' },
     {
@@ -54,6 +65,30 @@ const paths: Page = {
       goal: 'Take docs/letter.txt apart.',
       algo: 'pl-py-fil-path',
       input: { p: 'docs/letter.txt' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A copy beside it',
+          ask: 'From `docs/cv.pdf` you want the address `docs/cv.txt`. What do you ask the path for?',
+          work: ['Folder and name stay, only the ending changes.', '`p.with_suffix(".txt")` does just that.', 'No text was cut.'],
+          answer: '`docs/cv.txt`. The file itself is not made or changed.',
+        },
+        {
+          title: 'All the photos',
+          ask: 'In the folder `trip` lie a.jpg, b.txt and c.jpg. You want only the photos.',
+          work: ['`Path("trip").glob("*.jpg")` asks for all names that end in .jpg.', 'a.jpg fits, b.txt doesn’t, c.jpg fits.'],
+          answer: 'a.jpg and c.jpg. The order isn’t fixed, so sort them if it matters.',
+        },
+        {
+          title: 'Three levels',
+          ask: 'Take `home/om/song.mp3` apart. What is the parent?',
+          algo: 'pl-py-fil-path',
+          input: { p: 'home/om/song.mp3' },
+          answer: '`home/om`: everything in front of the last slash.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -145,6 +180,18 @@ const text: Page = {
         ['Byte', 'The unit in which files are measured. In UTF-8 one letter takes 1 to 4 bytes.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-fil-story-fridge', caption: 'Which word makes things disappear?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where are my variables when the program has ended?', 'Gone. They live in memory, and that is cleared.'],
+        ['What stays?', 'What is on the disk. So I must write it there: into a file.'],
+        ['The file is there already. What should happen to the old text?', 'That is a real choice. A diary must grow. A score of today replaces the old one.'],
+        ['How does Python know which I mean?', 'I say it when I open the file: `"w"` for a fresh sheet, `"a"` for writing below.'],
+        ['When is the old text lost?', 'With `"w"`, already when the file is **opened**. Even if I then write nothing.'],
+        ['What must I do at the end?', 'Close it, so that everything really gets to the disk. A `with` line does that for me.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-modes', caption: 'Each letter opens the file once and writes one line.' },
     { t: 'syntax', id: 'open', title: 'Always say which encoding' },
     {
@@ -175,6 +222,30 @@ const text: Page = {
       goal: 'Open the file with a, then a, then w. What is in it at the end?',
       algo: 'pl-py-fil-modes',
       input: { m: 'a a w' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'High score',
+          ask: 'A game keeps one number, the best score. Which letter do you open the file with?',
+          work: ['There should be one number in the file, not a list.', 'The old one is of no use any more.', 'So replace: `"w"`. But first read the old one, to compare.'],
+          answer: '`"r"` to read it, then `"w"` to write the new one.',
+        },
+        {
+          title: 'Who came in today?',
+          ask: 'A door writes a line for every person. Yesterday’s lines must stay.',
+          work: ['Each new line goes below the others.', 'That is `"a"`. If there is no file yet, it is made.', 'Each line ends with `"\\n"`, or they all run together.'],
+          answer: '`"a"`, once for each person.',
+        },
+        {
+          title: 'Always a fresh sheet',
+          ask: 'The file is opened with w, w and w. What is in it?',
+          algo: 'pl-py-fil-modes',
+          input: { m: 'w w w' },
+          answer: 'Only the last word. The two before are gone.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -259,6 +330,17 @@ const json: Page = {
         ['null', 'The JSON word for “nothing”. In Python it becomes `None`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-fil-story-call', caption: 'What travels, the card or a text?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why can’t I just send my dict?', 'It only exists inside my program. A file or a cable takes text.'],
+        ['So what do I have to do?', 'Turn the data into a text, and on the other side turn the text back into data.'],
+        ['Who decides what the text looks like?', 'If I do, only my own program can read it. Both sides need the same rules.'],
+        ['Are there such rules already?', 'Yes, and nearly every language knows them: **JSON**.'],
+        ['Does everything survive the journey?', 'Texts, numbers, lists and dicts do. A tuple comes back as a list, because JSON has only one kind of row.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-json', caption: 'Nearly the same. Nearly.' },
     { t: 'syntax', id: 'json', title: 'With s for text, without for files' },
     {
@@ -289,6 +371,30 @@ const json: Page = {
       goal: 'Send Ravi and the marks 5 and 10 on the way and back.',
       algo: 'pl-py-fil-json',
       input: { w: 'Ravi', a: '5 10' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Settings of a game',
+          ask: 'You want to keep `{"sound": True, "level": 3}` until tomorrow. What stands in the file?',
+          work: ['Text needs quotes: `"sound"`.', '`True` is written the way JSON does it: `true`.', 'The number stays 3.'],
+          answer: '`{"sound": true, "level": 3}`. Read back, it is `True` again.',
+        },
+        {
+          title: 'Numbers as keys',
+          ask: 'Seats: `{12: "Asha"}`. You write it as JSON and read it back. What is the key now?',
+          work: ['In JSON, a key is always a text.', 'So 12 becomes `"12"`.', '`loads` can’t know that it was a number.'],
+          answer: 'The text `"12"`. `seats[12]` is a `KeyError` now.',
+        },
+        {
+          title: 'Short names, small marks',
+          ask: 'Send Om with the marks 0 and 1. What is changed when it comes back?',
+          algo: 'pl-py-fil-json',
+          input: { w: 'Om', a: '0 1' },
+          answer: 'Only the tuple, as before. It is `[0, 1]` now.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -375,6 +481,17 @@ const csv: Page = {
         ['Field', 'One cell of the table.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-fil-story-line', caption: 'Try “Goa” first, then “Pune, MH”.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is a table, if I may only use text?', 'Rows are lines. That is easy. But a line must also show where each cell ends.'],
+        ['What can I put between the cells?', 'One sign that everybody knows: a comma.'],
+        ['What if that sign is inside a cell?', 'Then nobody can tell a border from a comma. The sign needs a way to say “I am only a comma”.'],
+        ['How can a cell say that?', 'With quotes around it. Inside them, nothing is a border.'],
+        ['Is `split(",")` still right?', 'No, it doesn’t look at quotes. I need someone who reads the line sign by sign. That is the **`csv`** module.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-fil-csv', caption: 'The grey part stands between quotes.' },
     { t: 'syntax', id: 'csv', title: 'Rows as dicts' },
     {
@@ -405,6 +522,30 @@ const csv: Page = {
       goal: 'Cut 5,"a,b",7 into its fields.',
       algo: 'pl-py-fil-csv',
       input: { s: '5,"a,b",7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An address book',
+          ask: 'The line is `Om,"12, Lake Road",Pune`. How many cells are there?',
+          work: ['Om ends at the first comma.', 'Then a quote opens. The comma after 12 is inside, so it is no border.', 'Then Pune.'],
+          answer: 'Three: Om / 12, Lake Road / Pune.',
+        },
+        {
+          title: 'Adding up',
+          ask: 'The marks column says 8, 9 and 7. You add them with `+`. What do you get?',
+          work: ['In a CSV file, everything is text.', '`"8" + "9" + "7"` puts texts side by side: `"897"`.', 'So turn each one into a number: `int(row["marks"])`.'],
+          answer: '24, but only after `int`.',
+        },
+        {
+          title: 'No quotes at all',
+          ask: 'Cut the line a,b,c. Is it any different from split?',
+          algo: 'pl-py-fil-csv',
+          input: { s: 'a,b,c' },
+          answer: 'No. As long as no cell has a comma, both give three.',
+        },
+      ],
     },
     {
       t: 'use',

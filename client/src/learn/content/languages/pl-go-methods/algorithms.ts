@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Methods: the receiver is a parameter, a value receiver is a copy, a plain
@@ -155,4 +156,4 @@ export const make: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [method, receiver, types, make]
+export const algorithms: Algorithm[] = [...stories, method, receiver, types, make]

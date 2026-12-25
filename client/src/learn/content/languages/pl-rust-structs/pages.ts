@@ -25,6 +25,17 @@ const method: Page = {
         ['Method', 'A function whose first parameter is self. You call it with a dot.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['How many facts make up one room?', 'Two sides. Alone, neither of them says anything about the area.'],
+        ['What goes wrong when they are apart?', 'Nothing tells me which width belongs to which height. With ten rooms I have twenty loose numbers.'],
+        ['So what comes first?', 'One value that holds both, with a name for each: a width, a height.'],
+        ['Who knows how to work out the area?', 'It needs nothing but the room itself. So the question belongs to the room.'],
+        ['How does the function know which room is meant?', 'By the one that is asked. It stands in front of the dot, and inside it is called self.'],
+        ['What are the two parts called?', 'The bundle is a **struct**, the question a **method**: `r.area()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-method' },
     { t: 'syntax', id: 'parts', title: 'Fields here, methods there' },
     {
@@ -55,6 +66,30 @@ const method: Page = {
       goal: 'A room of 5 by 2 is made wider. What does it say about its area?',
       algo: 'pl-rust-sct-method',
       input: { w: '5', h: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A phone plan',
+          ask: 'A plan has a price of ₹300 for 28 days. What are the fields, and what would be a method?',
+          work: ['What it is: `price: 300`, `days: 28`.', 'What one can ask it: the price per day.', '`self.price / self.days` needs only its own fields.'],
+          answer: 'Two fields and a method `per_day(&self)`. It gives 10 in whole rupees.',
+        },
+        {
+          title: 'With a dot or with ::?',
+          ask: '`Rect::square(4)` or `r.square(4)`?',
+          work: ['Before the call there is no r. It is only being made.', 'So nobody can stand in front of a dot.', 'The function belongs to the type, and has no self.'],
+          answer: '`Rect::square(4)`. Once you have one, ask it with a dot.',
+        },
+        {
+          title: 'A square room',
+          ask: 'Both sides are 1. What does it say before and after `widen`?',
+          algo: 'pl-rust-sct-method',
+          input: { w: '1', h: '1' },
+          answer: 'First 1, then 3: only the width has grown, by 2.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +174,17 @@ const selves: Page = {
         ['`Self`', 'With a capital S: the type itself, a short word for its name.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I fear when I hand over my car?', 'Not that someone looks. I want to know beforehand whether it comes back changed, or at all.'],
+        ['How many things can happen to it?', 'Three: it stays as it is, it comes back different, or it doesn’t come back.'],
+        ['Can the name of a workshop tell me?', 'It can mislead me. A promise is better, one that somebody checks.'],
+        ['Where would I look for that promise?', 'In the first line of the method, before I call it. There stands how it takes the value.'],
+        ['Which of them should I give when I write one?', 'The smallest that does the job. Whoever only looks needs no paint.'],
+        ['How are the three written?', '**`&self`** looks, **`&mut self`** changes, **`self`** takes it for good.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-selves' },
     { t: 'syntax', id: 'three', title: 'Three promises' },
     {
@@ -169,6 +215,30 @@ const selves: Page = {
       goal: '4 teas, then 1 more. Which call ends it?',
       algo: 'pl-rust-sct-selves',
       input: { n: '4', m: '1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three questions to a bank account',
+          ask: 'balance, deposit, close. Which self for each?',
+          work: ['balance only reads: `&self`.', 'deposit changes the amount: `&mut self`.', 'After close nobody may use it: `self`.'],
+          answer: '`&self`, `&mut self`, `self`. After `close`, a deposit doesn’t even compile.',
+        },
+        {
+          title: 'Why does it not compile?',
+          ask: '`let p = Purse { money: 5 }; p.add(3);` with `fn add(&mut self, n: i32)`.',
+          work: ['add wants to change p.', 'p was made without `mut`, so it may not be changed.', 'The message: cannot borrow `p` as mutable.'],
+          answer: 'Write `let mut p`. Both sides must agree: the method and the owner.',
+        },
+        {
+          title: 'The smallest order',
+          ask: '1 tea, and 1 more. Which call can come only once?',
+          algo: 'pl-rust-sct-selves',
+          input: { n: '1', m: '1' },
+          answer: 'send. It takes the order with it. Looking and adding could be repeated.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -253,6 +323,18 @@ const door: Page = {
         ['Module', 'A closed part of the program: `mod bank { … }`, or a file.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-sct-story-counter', caption: 'Only the counter touches the safe. So the rule is kept, whoever comes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which rule should always be true?', 'A mark lies between 0 and 100. In the safe, the money and the book agree.'],
+        ['Who can break it?', 'Anyone who can write into the value. With open doors, that is the whole program.'],
+        ['Can I check before every use?', 'Yes, in 200 places. And in the 201st I forget it.'],
+        ['Is there a better moment?', 'When the value comes in. If a wrong one never gets in, nobody has to look for it later.'],
+        ['What must I lock for that?', 'The field itself. Then the only ways in are the few functions I offer, and each of them checks.'],
+        ['What does that look like?', 'A **private field**, and `pub` functions as its doors. `new` is the first one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-door' },
     { t: 'syntax', id: 'new', title: 'new, and what is private' },
     {
@@ -283,6 +365,30 @@ const door: Page = {
       goal: '101 and 60, then plus 50. What does the score show?',
       algo: 'pl-rust-sct-door',
       input: { a: '101', b: '60', k: '50' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A percentage',
+          ask: 'A battery shows 0 to 100. Which doors does it need, and what does each check?',
+          work: ['`new(n)`: refuse what is above 100.', '`use_up(n)`: never below 0.', '`level()`: only reads, so it checks nothing.'],
+          answer: 'Two doors that check, one that shows. Nobody can set 140.',
+        },
+        {
+          title: 'Start before end',
+          ask: 'A booking has from and to, and from must not be after to. Why not two open fields?',
+          work: ['Each field alone may be fine: 5 and 3.', 'The rule is about **both**, so only a function that sees both can check it.', '`new(from, to)` compares them once.'],
+          answer: 'Keep them private and let `new` refuse 5 to 3.',
+        },
+        {
+          title: 'Right at the edge',
+          ask: 'The first try is 101, the second is 100. Then 1 is added. What happens?',
+          algo: 'pl-rust-sct-door',
+          input: { a: '101', b: '100', k: '1' },
+          answer: '101 is refused, 100 is fine, and it stays at 100. The edge belongs to the rule.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -366,6 +472,18 @@ const drop: Page = {
         ['Trait', 'A list of methods that a type promises to have. A later chapter shows them in full.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-sct-story-doors', caption: 'In through every door, and out again. Which one must be shut first?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What belongs to opening something?', 'Closing it. The two are a pair, but in the program they are far apart.'],
+        ['How do I forget the second half?', 'I leave early: a `return`, an error, a `?`. The line at the end is never reached.'],
+        ['Which moment comes in every case?', 'The end of the variable. However I leave, it stops existing.'],
+        ['Could the closing hang on that moment?', 'Yes. Then it belongs to the value, and not to each function that uses it.'],
+        ['In which order should several close?', 'The last first. What was opened later may still need what was opened before it.'],
+        ['Where do I write it?', 'In **`drop`**, once for the type. Rust calls it at the end of every value.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-sct-drop' },
     { t: 'syntax', id: 'impl', title: 'What should happen at the end' },
     {
@@ -396,6 +514,30 @@ const drop: Page = {
       goal: 'Doors 5, 6 and 7: one is closed early. In which order do they close?',
       algo: 'pl-rust-sct-drop',
       input: { n: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Leaving through the side door',
+          ask: 'A file is opened in line 1. In line 3 a `?` leaves the function with an error. Is the file closed?',
+          work: ['The variable with the file ends when the function is left.', 'It doesn’t matter which line does it.', 'At its end, `drop` closes the file.'],
+          answer: 'Yes. In C, line 3 would have needed its own `fclose`.',
+        },
+        {
+          title: 'Given away',
+          ask: 'a is moved into a function, and the function ends. When does a’s drop run: there, or at the end of main?',
+          work: ['The move made the parameter the owner.', 'The parameter ends with the function.', 'Later, main has nothing left to close.'],
+          answer: 'At the end of that function, and only once.',
+        },
+        {
+          title: 'Other numbers',
+          ask: 'Doors 8, 9 and 10, and the middle one is closed early. What is the order?',
+          algo: 'pl-rust-sct-drop',
+          input: { n: '8' },
+          answer: '9, then 10, then 8. Early ones first, then the rest from the last to the first.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -3,6 +3,7 @@ import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { exact, words } from '../javaInput'
 import { whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Inheritance: an object built from the base up, a call that climbs until it
@@ -148,4 +149,4 @@ export const down: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [build, climb, overload, down]
+export const algorithms: Algorithm[] = [...stories, build, climb, overload, down]

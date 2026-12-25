@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Goroutines: a start and a wait, two processors with a queue, two that add
@@ -193,4 +194,4 @@ export const own: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [start, scheduler, race, own]
+export const algorithms: Algorithm[] = [...stories, start, scheduler, race, own]

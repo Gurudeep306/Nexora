@@ -25,6 +25,18 @@ const settle: Page = {
         ['Rejected', 'It went wrong, and the error is there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-prom-story-buzzer', caption: 'The buzzer rings once. What if the kitchen has run out?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do you hold right after you have paid?', 'Not the dish. A thing that will tell you about the dish. That is already worth something: you can sit down with it.'],
+        ['What can happen to the buzzer?', 'It is silent, and then it rings: ready, or sorry. There is nothing else.'],
+        ['Can it first say “ready” and later “sorry”?', 'No. Once it has rung, the matter is decided. Otherwise you could never start to eat.'],
+        ['What if you put it into your bag and look later?', 'You still see that it has rung. You do not have to be there at that very moment.'],
+        ['What do you decide before it rings?', 'What you will do then. “If it is ready, I get it. If not, I order something else.”'],
+        ['What is this buzzer in JavaScript?', 'A **promise**. `then` says what you do when it is ready, and `catch` what you do when it is not.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-settle', caption: 'Now let yes be the faster one.' },
     { t: 'syntax', id: 'states', title: 'Make one, use one' },
     {
@@ -59,6 +71,38 @@ const settle: Page = {
         { do: 'The first line prints.', out: '1' },
         { do: '`new Promise` calls its function immediately, not later.', now: { promise: 'pending' }, out: '2' },
         { do: 'The program goes on. Nobody has decided the promise, so it stays pending.', now: { promise: 'pending' }, out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Yes comes first',
+          ask: 'yes comes after 10 ms, no after 30 ms. How does the promise end?',
+          algo: 'pl-js-pro-settle',
+          input: { a: '10', b: '30' },
+          answer: 'Fulfilled, with yes. The no comes too late and changes nothing.',
+        },
+        {
+          title: 'What does the next one get?',
+          ask: '`Promise.resolve(3).then((x) => x + 1).then((x) => x * 10)`. What result does it have in the end?',
+          work: [
+            'It starts fulfilled with 3.',
+            'The first `then` returns 4, so its promise holds 4.',
+            'The second gets the 4 and returns 40.',
+          ],
+          answer: '40. Each step gets what the one before returned.',
+        },
+        {
+          title: 'Asked too late?',
+          ask: 'The promise was fulfilled an hour ago. Only now somebody writes `p.then(show)`. Is it too late?',
+          work: [
+            'A promise keeps its result.',
+            '`then` sees that it is decided already.',
+            '`show` goes into the queue at once, and runs after the present lines.',
+          ],
+          answer: 'No. `show` still gets the result.',
+        },
       ],
     },
     {
@@ -149,6 +193,18 @@ const aside: Page = {
         ['await', 'Wait here for a promise, and take its result out.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-prom-story-kettle', caption: 'The table is laid meanwhile. Then stand there and stare at the kettle.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which step really needs the hot water?', 'Only pouring. Laying the table does not.'],
+        ['What do you do about pouring?', 'You interrupt it. “As soon as it whistles, I go on here.” You remember exactly where you were.'],
+        ['And the rest of the kitchen?', 'It goes on. The kettle holds up one task, not the whole flat.'],
+        ['Why not write “when it whistles, then do this, and when that is done, then …”?', 'It works, but the story leans further to the right each time. You lose the thread.'],
+        ['How would you tell it to a child?', '“Put the kettle on. Wait until it boils. Pour.” Three lines, one below the other, and everybody understands them.'],
+        ['How does a function say “wait here, but let others go on”?', 'With **`await`**. And **`async`** in front of the function tells everybody that it may do so.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-await', caption: 'Then type await make(). The tea comes in time.' },
     { t: 'syntax', id: 'async', title: 'async and await' },
     {
@@ -182,6 +238,38 @@ const aside: Page = {
         { do: '`seven` is async. Calling it runs its body at once.' },
         { do: '`return 7` fulfils the promise of the call.', now: { 'the call': 'Promise { 7 }' } },
         { do: 'Nobody has waited, so the promise itself is printed.', now: { 'the call': 'Promise { 7 }' }, out: 'Promise { 7 }' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Now with await',
+          ask: 'In main stands `await make()` now. Which line is last?',
+          algo: 'pl-js-pro-await',
+          input: { how: 'await make()' },
+          answer: 'The one of main that needs the tea. main steps aside until the tea is there, and then goes on.',
+        },
+        {
+          title: 'Three cups, one after the other',
+          ask: '`boil()` takes 2 seconds. A loop runs three times, with `await boil()` in it. How long does it take?',
+          work: [
+            'First round: 2 seconds, and only then goes the loop on.',
+            'Second round: 4. Third round: 6.',
+            'They do not need each other, so the waiting is wasted.',
+          ],
+          answer: '6 seconds. Started together, it would take 2.',
+        },
+        {
+          title: 'The forgotten await',
+          ask: '`const user = load(); print(user.name)`. `load` is async and gives `{ name: "Ila" }`. What is printed?',
+          work: [
+            '`load()` gives back a promise, not the user.',
+            'A promise has no field `name`.',
+            'Reading a field that is not there is no error.',
+          ],
+          answer: '`undefined`. With `await load()` it is Ila.',
+        },
       ],
     },
     {
@@ -268,6 +356,18 @@ const chain: Page = {
         ['To catch', 'To take the error and decide what happens now.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-prom-story-parcel', caption: 'Back it goes, past everybody. What if nobody accepts it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who notices that something is wrong?', 'The one at the door. But that person often cannot do anything about it.'],
+        ['Who can do something?', 'Somebody further back: the shop can send another one. So the news must get there.'],
+        ['Must each station in between deal with it?', 'No. They let it pass. That keeps their work simple: they know only good parcels.'],
+        ['What happens after somebody has accepted it?', 'It is settled. From there on, all goes its usual way again, perhaps with something in its place.'],
+        ['And if nobody accepts it?', 'It arrives at the very top, and there it makes a noise. That is good: a mistake nobody hears of is worse.'],
+        ['What are the words for it?', 'The error is **thrown**, it passes each `then`, and **`catch`** accepts it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-chain', caption: 'Then try 5, and 12.' },
     { t: 'syntax', id: 'catching', title: 'Two ways to catch' },
     {
@@ -303,6 +403,38 @@ const chain: Page = {
         { do: '`catch` takes the error and gives back 5. All is well again.', now: { state: 'fulfilled: 5' } },
         { do: 'The next `then` adds 1.', now: { state: 'fulfilled: 6' } },
         { do: 'The last one prints.', now: { state: 'fulfilled: 6' }, out: '6' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'With a 5',
+          ask: 'Now n is 5. Look which steps are skipped, and where it goes on.',
+          algo: 'pl-js-pro-chain',
+          input: { n: '5' },
+          answer: 'The error passes the `then` behind it and lands in `catch`. What comes after the `catch` runs as usual.',
+        },
+        {
+          title: 'Where does the reserve belong?',
+          ask: '`load().then(show).catch(() => [])`, or `load().catch(() => []).then(show)`? `show` should get a list in any case.',
+          work: [
+            'First way: if `load` fails, `show` is skipped. Only then comes the empty list.',
+            'Nobody uses the list any more.',
+            'Second way: `catch` puts `[]` in its place, and `show` goes on with it.',
+          ],
+          answer: 'The second. A `catch` helps those that stand after it.',
+        },
+        {
+          title: 'Try without await',
+          ask: '`try { save(); } catch { print("failed") }`. `save` is async and is rejected. Is “failed” printed?',
+          work: [
+            '`save()` gives back a promise at once. Nothing has failed up to here.',
+            'The `try` is over.',
+            'Later the promise is rejected, and nobody is there to catch.',
+          ],
+          answer: 'No. Node ends the program with an error. Write `await save()`.',
+        },
       ],
     },
     {
@@ -395,6 +527,18 @@ const together: Page = {
         ['Settled', 'Decided: fulfilled or rejected.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-prom-story-film', caption: 'Four ways of different length. When does the film begin?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Would you ask the second friend to set out only when the first has arrived?', 'No. The journeys have nothing to do with each other. All leave now.'],
+        ['How long do you wait then?', 'As long as the longest way. All the others arrive during it.'],
+        ['Is that always when it should begin?', 'It depends on what you want. For a film together, all must be there. To get a table, one is enough.'],
+        ['And if somebody does not come at all?', 'Again it depends. Cancel the evening, or note who is missing and begin with the others.'],
+        ['So what must I decide in a program?', 'Not how to wait, but **what counts as done**. For each answer there is a method.'],
+        ['Which ones?', 'All of them: **`all`**. Note each one: **`allSettled`**. The first good one: **`any`**. The first of any kind: **`race`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-together', caption: 'Let b fail, and try all three.' },
     { t: 'syntax', id: 'four', title: 'Four ways to wait' },
     {
@@ -430,6 +574,38 @@ const together: Page = {
         { do: '`Promise.all` treats 1 like a promise that is fulfilled.', now: { results: '[1, …]' } },
         { do: 'It takes the 2 out of the other one.', now: { results: '[1, 2]' } },
         { do: '`then` gets the list of results.', now: { results: '[1, 2]' }, out: '[ 1, 2 ]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'b fails, and one is enough',
+          ask: 'b fails after 20 ms, a succeeds after 40. The method is `any`. What happens?',
+          algo: 'pl-js-pro-together',
+          input: { how: 'any', a: '40', b: '20', ok: 'false' },
+          answer: '`any` passes over the failure and takes a, after 40 ms.',
+        },
+        {
+          title: 'Who stands where?',
+          ask: '`Promise.all([slow(), fast()])`. `slow` takes 3 seconds and gives `"s"`, `fast` takes 1 and gives `"f"`. What is the result?',
+          work: [
+            'Both are started at once.',
+            '`fast` is there after 1 second and is put in place 2.',
+            '`slow` is there after 3 seconds and is put in place 1.',
+          ],
+          answer: '`["s", "f"]`, after 3 seconds. The place counts, not the speed.',
+        },
+        {
+          title: 'Ten requests, one fails',
+          ask: 'A page loads ten small pictures with `Promise.all`. One server is down. What does the visitor see?',
+          work: [
+            'The first error rejects the whole of `all`.',
+            'Nine good pictures are lost for you, although they arrive.',
+            '`allSettled` says for each one: fulfilled or rejected.',
+          ],
+          answer: 'None at all. With `allSettled`, you show nine and one grey box.',
+        },
       ],
     },
     {

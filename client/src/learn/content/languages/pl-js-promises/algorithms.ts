@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Promises: settled once, a function that steps aside at await, an error that
@@ -202,4 +203,4 @@ export const together: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [settle, aside, chain, together]
+export const algorithms: Algorithm[] = [...stories, settle, aside, chain, together]

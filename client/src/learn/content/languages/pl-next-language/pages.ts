@@ -11,9 +11,79 @@ const numbers: Page = {
   title: 'Same sign, other number',
   summary: 'Dividing is the first trap.',
   blocks: [
+    {
+      t: 'start',
+      title: 'Who is right?',
+      scene: 'Seven sweets for two children. One says: three each, and one is left. The other says: three and a half each. Who is right?',
+      before: 'You carry your program over and keep every line that the new language accepts.',
+      trouble: 'It runs, nothing complains, and one number is wrong. That kind of mistake is the hardest to find.',
+      idea: 'Both answers are right, for different questions. So ask every new language: **which of the two does `/` give you?**',
+      like: [
+        ['people', 'Three sweets each', 'the **whole part**'],
+        ['coins', 'One sweet left over', 'the **rest**'],
+        ['scale', 'Three and a half kilos each', 'the **exact** result'],
+        ['clock', 'One hour before 0 is 23', 'a rest that is **never below 0**'],
+      ],
+      terms: [
+        ['Whole part', 'What stands before the point: 3 in 3.5.'],
+        ['Rest', 'What is left after giving out equal whole parts: 1 in 7 by 2. Its sign is `%`.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-next-story-sweets', caption: 'Whole sweets with a rest, or a knife for the last one.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is `7 / 2` a question at all?', 'It doesn’t come out even. So somebody has to decide what happens to the rest.'],
+        ['Which two answers make sense?', '3 with 1 left over, and 3.5. For people in cars, only the first one. For litres of milk, the second.'],
+        ['What did the makers of the languages do?', 'Some look at the numbers: whole by whole stays whole. Others always give the exact answer.'],
+        ['How will I notice that my new language does it the other way?', 'Not by an error. Only by a number that looks odd, often much later.'],
+        ['So what do I do on the first day?', 'I try `7 / 2`, and then `-1 % 24`. Two lines, and I know the rules.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-next-groups', caption: 'Try 6 and 2 as well.' },
     { t: 'md', md: 'You know how to program now. In a new language you learn new words, and a few traps. Pick **the language you want next** below; it stays picked for this stop.' },
     { t: 'syntax', id: 'exact', title: 'Whole, exact, and the rest' },
+    {
+      t: 'recipe',
+      title: 'Dividing in a new language, and why',
+      steps: [
+        ['Decide what you want: whole pieces, or an exact number.', 'No language can decide that for you.'],
+        ['Look at the two numbers: are both whole?', 'In C, C++, Java, Go and Rust, the answer is then whole as well.'],
+        ['Try it with 7 and 2.', 'That doesn’t come out even, so the answer shows the rule.'],
+        ['Try the rest with −1 and 24.', 'Below 0, the languages disagree.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Two other numbers, step by step',
+      goal: 'The same line with 9 and 4. Who says 2, and who says 2.25?',
+      algo: 'pl-next-groups',
+      input: { a: '9', b: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Boxes of eggs',
+          ask: '50 eggs go into boxes of 12. How many boxes do you need?',
+          work: ['Whole boxes: 50 by 12 is 4, and the rest is 2.', 'Those 2 eggs need a box as well.', 'So one more, because the rest is not 0.'],
+          answer: '5 boxes. Neither 4 nor 4.17 is the answer: the rest decides.',
+        },
+        {
+          title: 'Three hours before one o’clock',
+          ask: 'It is 1 o’clock, and you count back 3 hours on a clock with 24. What do the languages say to `(1 - 3) % 24`?',
+          work: ['1 − 3 is −2.', 'In Python the rest is 22: that is the time.', 'In C, Java, Go, JavaScript and Rust it is −2.', 'Add 24 first: `(1 - 3 + 24) % 24` is 22 everywhere.'],
+          answer: '22, if you add 24 first.',
+        },
+        {
+          title: 'When it comes out even',
+          ask: 'Take 8 and 2. Can you still see which rule a language follows?',
+          algo: 'pl-next-groups',
+          input: { a: '8', b: '2' },
+          answer: 'No. All say 4, even if Python writes it as 4.0. A good try-out needs numbers that don’t come out even.',
+        },
+      ],
+    },
     {
       t: 'lab',
       id: 'minus',
@@ -25,6 +95,22 @@ const numbers: Page = {
         miss: ['', 'Many languages say that. This one never goes below 0 here.', 'The sign is not just dropped.'],
         why: 'The rest is counted from the next multiple below, -24. From there to -1 it is 23.',
       },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Dates', 'Many computers count the seconds since 1970. Divided by 86,400, the whole part is the day, and the rest is the time.'],
+        ['Card numbers', 'The last digit is a check. It is worked out with the rest after dividing by 10.'],
+      ],
+      avoid: ['Money with a point. In most languages 0.1 + 0.2 is not exactly 0.3. Count whole paise.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Dividing two whole numbers in C or Java, and storing the result as exact.', '7 / 2 becomes 3.0. The half was lost before.', 'Make one of the two exact first.'],
+        ['Using `/` for a place in a list in Python or JavaScript.', 'The middle is place 3.5, and there is no such place.', 'Take the whole part.'],
+      ],
+      points: ['The same sign can mean two things.', 'Whole part, rest, exact: know which one you need.', 'Try 7 / 2 and −1 % 24 on the first day.'],
     },
     {
       t: 'make',
@@ -80,6 +166,34 @@ const marks: Page = {
   title: 'One list, two names',
   summary: 'A sign that copies, or does not.',
   blocks: [
+    {
+      t: 'start',
+      title: 'The list, or a photo of it?',
+      scene: 'A friend asks for your shopping list, and then crosses things out. Is your list changed? That depends: did you hand over the list, or a photo?',
+      before: 'You give the list a second name and sort that, as you have always done.',
+      trouble: 'In one language that was a copy. In the next it is the same list, and your old order is gone.',
+      idea: 'Ask every new language: does `=` make **a second list**, or only **a second name**?',
+      like: [
+        ['people', 'Two people hold one sheet', '**two names**, one list'],
+        ['copy', 'A photo of the sheet', 'a **real copy**'],
+        ['pencil', 'Crossing something out', '**changing** the list through one of its names'],
+      ],
+      terms: [
+        ['Copy', 'A second list with the same numbers. What happens to one doesn’t touch the other.'],
+        ['Shared', 'One list with two names. Whoever changes it changes it for both.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-next-story-photo', caption: 'A friend crosses something out. Is it gone from your list too?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does `=` do with a number?', 'In every language, the second name gets a value of its own. No surprise there.'],
+        ['And with a list of a million numbers?', 'Copying takes time and room. So some languages hand over only the way to the list.'],
+        ['How would I notice?', 'Not as long as I only read. Both ways look alike until someone **changes** something.'],
+        ['So how do I find out?', 'I change one number through the second name, and print the list by its first name.'],
+        ['What do I do when I really want two?', 'I ask for a copy in so many words. Then it doesn’t matter what `=` does here.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-next-shared', caption: 'Watch the arrows, not the names.' },
     {
       t: 'move',
@@ -97,6 +211,47 @@ const marks: Page = {
     },
     { t: 'syntax', id: 'copy', title: 'A real copy, in order' },
     {
+      t: 'recipe',
+      title: 'How to find out, and why',
+      steps: [
+        ['Make a short list and give it a second name.', 'That is the line in question.'],
+        ['Change one number through the second name.', 'Without a change, you can’t see any difference.'],
+        ['Print the list by its first name.', 'Changed as well: one list. Unchanged: two.'],
+        ['Need both orders? Make a real copy, then sort it.', 'A copy you ask for is a copy in every language.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Three other marks, step by step',
+      goal: 'The marks are 40, 85 and 10. The first one is changed through the second name.',
+      algo: 'pl-next-shared',
+      input: { marks: '40, 85, 10' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is it yours?',
+          ask: 'A function in a new language sorts the list you hand in. Is your own list sorted afterwards?',
+          work: ['The same question again: did it get the list, or a copy?', 'Hand in `3 1 2`, then print your own list.', '`1 2 3`: it was yours. `3 1 2`: it was a copy.'],
+          answer: 'Three lines tell you. Try it, and don’t guess.',
+        },
+        {
+          title: 'Two tables from one row',
+          ask: 'In Python, `[[0] * 3] * 2` looks like two rows of three. You set one place to 5. What do you see?',
+          work: ['The row is made once: `0 0 0`.', '`* 2` takes the same row twice. It doesn’t copy it.', 'So one 5 shows in both rows.'],
+          answer: 'Two 5s. It is one row with two places in the table.',
+        },
+        {
+          title: 'Other marks',
+          ask: 'The marks are 5, 6 and 7. Is what happens to them any different?',
+          algo: 'pl-next-shared',
+          input: { marks: '5, 6, 7' },
+          answer: 'No. The numbers don’t matter, only what `=` does. So a list of three is enough to find out.',
+        },
+      ],
+    },
+    {
       t: 'lab',
       id: 'order',
       title: 'Sorted, but how?',
@@ -107,6 +262,22 @@ const marks: Page = {
         miss: ['', 'That is how text is sorted: letter by letter.', 'The list was sorted before it was printed.'],
         why: 'These are numbers here, and they are compared as numbers.',
       },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Web pages', 'React, a library for web pages, asks you to make a new list and not to change the old one.'],
+        ['Both orders at once', 'JavaScript’s `toSorted` hands back a sorted copy, and Python’s `sorted` does too.'],
+      ],
+      avoid: ['A long list that you only read. Two names for one list are fine, and a copy costs time and memory.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Sorting the second name to keep the first in order.', 'Where `=` shares, both are sorted now.', 'Copy first, then sort the copy.'],
+        ['Handing your list to a function that sorts it.', 'After the call, your own list may stand in another order.', 'Find out whether it changes the list. If it does, hand it a copy.'],
+      ],
+      points: ['`=` copies in some languages and shares in others.', 'Change, then look: that settles it.', 'Before you sort, ask who else needs the old order.'],
     },
     { t: 'arrange', id: 'median', title: 'The middle, and the old order', goal: 'Print the first mark as it was, then the middle of the sorted marks. The old list must not change.' },
     {
@@ -152,8 +323,78 @@ const text: Page = {
   title: 'How long is a name?',
   summary: 'Letters, or bytes?',
   blocks: [
+    {
+      t: 'start',
+      title: 'Too long, says the computer',
+      scene: 'A form has room for ten letters. नमस्ते is short on paper, yet the form says it is too long. Did it count wrong?',
+      before: 'You take the length of a text, as in your old language.',
+      trouble: 'For English words, all languages agree. For José, one says 4 and another says 5.',
+      idea: 'Two things can be counted: **letters** and **bytes**. Find out which one the new language counts.',
+      like: [
+        ['letters', 'The letters on a name tag', 'what you **read**'],
+        ['boxes', 'The boxes they are packed in', 'the **bytes** in memory'],
+        ['scale', 'Paying by weight, not by the piece', 'a length that counts **bytes**'],
+      ],
+      terms: [
+        ['UTF-8', 'The usual way to pack letters into bytes: one byte for a to z, two to four for others.'],
+        ['Place in memory', 'Where a text is kept. Two equal texts can be kept in two places.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-next-story-form', caption: 'Four signs to read, and boxes that run out.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a computer store when I type a letter?', 'Numbers. Each letter has one, and it is packed into bytes.'],
+        ['How many letters are there?', 'Far more than 100,000, in all the scripts of the world. One byte can tell only 256 apart.'],
+        ['So how do they fit?', 'The common English ones take one byte, and the others take two, three or four.'],
+        ['What does “length” mean, then?', 'It depends on what I count. The number of bytes and the number of letters are not the same any more.'],
+        ['Which one does my new language count?', 'I try a word with an é. If José is 4, it counts letters. If it is 5, it counts bytes.'],
+        ['When do I need which?', 'Letters when people read it. Bytes when it is stored or sent.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-next-bytes', caption: 'Type your own name.' },
     { t: 'syntax', id: 'letters', title: 'Counting and comparing' },
+    {
+      t: 'recipe',
+      title: 'Text in a new language, and why',
+      steps: [
+        ['Ask what you need: letters or bytes.', 'People read letters. Files and networks count bytes.'],
+        ['Take the length of José.', 'The é needs two bytes, so 4 or 5 tells you what is counted.'],
+        ['Look up how the other one is counted.', 'One day you will need it.'],
+        ['Compare two equal texts from different places.', 'Some languages compare the letters, others the place in memory.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another name, step by step',
+      goal: 'Zoë has three letters. How many bytes is that?',
+      algo: 'pl-next-bytes',
+      input: { name: 'Zoë' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Cutting a text short',
+          ask: 'You show only the first 4 bytes of “José”. What does the reader see?',
+          work: ['J, o and s take one byte each: 3.', 'é takes the bytes 4 and 5.', 'Cut after 4, and half of the é is left.'],
+          answer: 'Jos and a broken sign. Cut between letters, never between bytes.',
+        },
+        {
+          title: 'A message in Hindi',
+          ask: 'A text message holds 160 signs in English, but only 70 in Hindi. Why?',
+          work: ['A message has room for 140 bytes.', 'English signs are packed into 7 bits each: 160 fit.', 'For Hindi, each sign takes 2 bytes: 70 fit.'],
+          answer: 'The room is the same. The signs need more of it.',
+        },
+        {
+          title: 'A plain name',
+          ask: 'Take Anna instead of José. What do the languages say now?',
+          algo: 'pl-next-bytes',
+          input: { name: 'Anna' },
+          answer: 'All say 4. With English letters only, you never find out what is counted.',
+        },
+      ],
+    },
     {
       t: 'lab',
       id: 'equal',
@@ -165,6 +406,22 @@ const text: Page = {
         miss: ['', 'The letters are compared, and they are the same.', 'Two texts can always be compared.'],
         why: 'Here `==` compares the letters. In Java and C it asks for the place in memory.',
       },
+    },
+    {
+      t: 'use',
+      good: [
+        ['Text messages', 'One SMS usually holds 160 plain letters. With a single Hindi letter in it, only 70 fit.'],
+        ['The web', 'A server says beforehand how long its answer is: in bytes, not in letters.'],
+      ],
+      avoid: ['Counting what a reader sees, such as emoji. Neither bytes nor letters are right there. Take a library.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Testing only with English words.', 'All is well, until somebody called José signs up.', 'Test with é and with न.'],
+        ['Cutting a text after ten bytes.', 'The last letter may be cut in half, and a strange sign appears.', 'Cut between letters.'],
+      ],
+      points: ['Letters and bytes are two different numbers.', 'Try José, not sea.', 'Compare what the texts say, not where they are kept.'],
     },
     {
       t: 'make',
@@ -218,8 +475,76 @@ const missing: Page = {
   title: 'When nothing is there',
   summary: 'Every language has its own “nothing”.',
   blocks: [
+    {
+      t: 'start',
+      title: 'None left, or never sold?',
+      scene: 'You ask in a shop for cups. “None left” is one answer. “We never sold cups” is another. Would you come back tomorrow?',
+      before: 'You take the number out of the stock and trust that there is one.',
+      trouble: 'One language stops there, another says 0, a third hands back a sign for “nothing”. Your program expects only one of them.',
+      idea: '**Ask first** whether the thing is there. **Then take** its number. That works in every language.',
+      like: [
+        ['tag', 'A shelf with the label “cups”, empty', 'the key is there, with the value **0**'],
+        ['question', 'No shelf for cups at all', 'the key is **missing**'],
+        ['clipboard', 'Looking at the list before you walk', '**asking** before you take'],
+      ],
+      terms: [
+        ['A sign for “nothing”', 'A value that says: there is no value here. It is `None`, `null`, `nil` or `undefined`.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-next-story-shop', caption: 'Cups are sold out, and kites were never sold.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I ask a map?', '“How many cups?” And I take it for granted that it knows what cups are.'],
+        ['What if it doesn’t?', 'Then there is no number. The map must do **something**, and each language does something else.'],
+        ['Why not simply 0?', '0 already means “sold out”. With one answer for two things, I can’t tell them apart.'],
+        ['Must I learn by heart what each language does?', 'No. I ask first: is this key there? That question exists in all of them.'],
+        ['And after that?', 'If it is there, I take the number. If not, **I** decide what to do, and not the language.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-next-missing', caption: 'Then ask for tea.' },
     { t: 'syntax', id: 'maybe', title: 'Ask first, then take' },
+    {
+      t: 'recipe',
+      title: 'How to ask safely, and why',
+      steps: [
+        ['Ask whether the key is there.', 'Only then does the number mean anything.'],
+        ['If it is, take the number, even if it is 0.', 'Sold out is an answer too.'],
+        ['If it is not, decide what should happen.', 'Say `none`, begin with 0, or stop: that is your choice, not the language’s.'],
+        ['Try it once with a key that is missing.', 'You want to see the language’s “nothing” before your users do.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another question, step by step',
+      goal: 'Now somebody asks for a pen, and pens are in stock. Do the languages still disagree?',
+      algo: 'pl-next-missing',
+      input: { key: 'pen' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Counting words',
+          ask: 'You count words with a map. A word comes up for the first time. What must happen?',
+          work: ['Is the word there? No.', 'So begin with 0, and add 1.', 'The next time it is there: take the number and add 1.'],
+          answer: 'Here “missing” does mean 0. You decided that, so it is right.',
+        },
+        {
+          title: 'A phone book',
+          ask: 'You look up Ravi’s number, and there is no Ravi. Is 0 a good answer?',
+          work: ['Somebody might really dial 0.', '“Not found” can’t be dialled.', 'So ask first, and say it in words.'],
+          answer: 'No. A number that isn’t one should never look like one.',
+        },
+        {
+          title: 'A thing that is there',
+          ask: 'Ask for tea, which is in stock. Do the languages still go different ways?',
+          algo: 'pl-next-missing',
+          input: { key: 'tea' },
+          answer: 'No, all seven say 3. They differ only when a key is missing, so that is what you try out.',
+        },
+      ],
+    },
     {
       t: 'lab',
       id: 'absent',
@@ -232,7 +557,23 @@ const missing: Page = {
         why: 'A missing number is a plain 0 here. It looks the same as a stock of 0.',
       },
     },
+    {
+      t: 'use',
+      good: [
+        ['Databases', 'In SQL, `NULL` stands for a value nobody knows. It is neither 0 nor an empty text.'],
+        ['Data between programs', 'JSON, a common way to send data, has the word `null` for “nothing here”.'],
+      ],
+      avoid: ['The thing must be there, such as the price of something you sell. Don’t go on quietly: stop with a clear message.'],
+    },
     { t: 'arrange', id: 'ask', title: 'Sold out, or never sold?', goal: 'Print the stock of tea, pen and cup. A pen is sold out, so say 0; a cup was never there, so say `none`.' },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Asking whether the number is 0.', '“Sold out” and “never sold” look the same.', 'Ask for the key, not for the number.'],
+        ['Doing sums with “nothing”.', 'JavaScript goes on with `NaN`. Java stops with a `NullPointerException`.', 'Ask first, then add.'],
+      ],
+      points: ['0 is a value. “Nothing” is the lack of one.', 'Stop, 0, or a sign: every language chose one.', 'Ask, then take.'],
+    },
     {
       t: 'make',
       id: 'stock',

@@ -13,6 +13,32 @@ export const firstJudgedProblem: Page = {
       md: `Add two numbers. Easy, until one test sends 2,000,000,000 and 2,000,000,000. Press play and watch what the judge does with your program.`,
     },
     {
+      t: 'why',
+      problem: 'Your program works on the example in the question. How would anyone know that it works on every input?',
+      first: 'Run it on the sample, see the right number, and call it done.',
+      hurts: 'The sample is one small, friendly case. Bugs live in the others: the largest value, a negative, a single item.',
+      idea: 'Let a machine try many hidden inputs and compare each answer, character by character. That machine is the **judge**, and its replies are short and always mean the same thing.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Test case', md: 'One input together with its correct output.' },
+        { term: 'Verdict', md: 'The reply of the judge: Accepted, Wrong Answer, Time Limit Exceeded or Runtime Error.' },
+        { term: 'Overflow', md: 'A number too big for its box. In C++ and Java an int silently wraps round to a wrong value.' },
+        { term: 'Standard input and output', md: 'Where the judge types your input and reads your answer. No files, no prompts.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-odometer', caption: 'When the wheels run out, the counter goes on as if nothing had happened.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'It works for 2 and 3. Why does the judge say "wrong"?', md: 'The judge does not read my code. It only runs many inputs and compares what is printed. One of them must behave in another way.' },
+        { ask: 'Which inputs did I not try?', md: 'The largest ones that the text allows. Also 0, 1 and negative numbers. Mistakes live at the borders.' },
+        { ask: 'What happens at the largest one?', md: '2,000,000,000 + 2,000,000,000 is 4,000,000,000. My box ends at 2,147,483,647.' },
+        { ask: 'What do I change?', md: 'Not the method, only the size of the box: a 64-bit type. From now on I look at the limits **before** I choose a type.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'st-judge',
       ask: [{ at: 'run', nth: 4, q: 'st-q-judge-int' }],
@@ -32,6 +58,16 @@ export const firstJudgedProblem: Page = {
         { op: 'Time Limit (TLE)', time: 'speed', note: 'a better algorithm, faster input' },
         { op: 'Runtime Error (RE)', time: 'crash', note: 'index out of range, division by zero, deep recursion' },
         { op: 'Compilation Error (CE)', time: 'build', note: 'the right language, class Main in Java' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: a = b = 2,000,000,000',
+      items: [
+        { title: 'What we want', md: 'The sum is 4,000,000,000.' },
+        { title: 'What an int can hold', md: 'At most 2,147,483,647. The sum is past the end.' },
+        { title: 'What happens', md: 'The value wraps round and comes out as −294,967,296. No error is shown.' },
+        { title: 'What the judge sees', md: 'Expected 4000000000, got −294967296: Wrong Answer. With a 64-bit box the same line of code is accepted.' },
       ],
     },
     {
@@ -76,6 +112,37 @@ int main(void) {
       title: 'Overflow is silent',
       md: 'In C, C++ and Java an int that goes past 2,147,483,647 wraps around to a negative number with no error. If values or answers can pass about 2·10⁹, use 64 bits.',
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Which test breaks it?',
+          ask: 'A program finds the largest number and starts with `best = 0`. Give a test that breaks it.',
+          work: ['It goes wrong if no number is above 0.', 'Try −5 −2 −9: it prints 0.'],
+          answer: 'any list with only negative numbers',
+        },
+        {
+          title: 'Same answer, wrong output',
+          ask: 'The expected output is `7`. You print `The sum is 7`. What does the judge say?',
+          work: ['It compares the text that was printed.', '`The sum is 7` is not `7`.'],
+          answer: 'wrong answer; print only what is asked',
+        },
+        {
+          title: 'How big is the product?',
+          ask: 'a and b are up to 10⁶. Does a · b fit in 32 bits?',
+          work: ['10⁶ · 10⁶ = 10¹².', 'That is about 500 times more than an int can hold.'],
+          answer: 'no, multiply in 64 bits',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Campus coding tests', md: 'The same thing with a timer: hidden tests decide the marks.' },
+        { place: 'Automatic tests at work', md: 'Teams run hundreds of checks on every change before it reaches users.' },
+        { place: 'Real overflow bugs', md: 'In 2014 YouTube moved its view counter to 64 bits, because a music video was about to pass 2,147,483,647 views.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-verdicts', 'st-q-int-max', 'st-q-long-fit', 'st-q-crash-verdict', 'st-q-sample-pass'] },
     {
       t: 'deeper',
@@ -102,7 +169,33 @@ export const toolkit: Page = {
   blocks: [
     {
       t: 'md',
-      md: `You will rarely build a list or a sort by hand. Every language gives you a **growable list**, a **sort** and a **map**. Learn their names in your language once, and most problems get shorter.`,
+      md: 'A canteen notes every order of the day: tea, dosa, tea, samosa, tea, dosa. In the evening the owner asks three things. What was ordered, in what order would a sorted menu show it, and **how many of each**? You need a list, a sort and a tally sheet.',
+    },
+    {
+      t: 'why',
+      problem: 'Nearly every program has to collect items without knowing how many will come, put them in order, and look one up by name.',
+      first: 'Build each of these yourself, every time, with a fixed array and loops.',
+      hurts: 'You write the same fifty lines again and again, with the same small bugs. In a one-hour test there is no time for it.',
+      idea: 'Your language ships all three, tested and fast: a list that grows, a sort, and a map from name to value. Learn what they are called and what they cost.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Growable list', md: 'An array that makes itself bigger when it is full: `vector`, `ArrayList`, `list`, `Array`.' },
+        { term: 'Map', md: 'A table from a key to a value, like a tally sheet from a dish to its count.' },
+        { term: 'Key and value', md: 'The key is what you look up. The value is what you find there.' },
+        { term: 'O(1), O(log n)', md: 'Short names for cost. O(1): the same work however much is stored. O(log n): a few more steps each time the data doubles.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-gate', caption: 'The guard asks the same question for each guest: have I seen this number?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What will I ask the data, again and again?', md: 'The canteen owner asks three things: what was ordered, in sorted order, and how many of each. Three questions, so maybe three tools.' },
+        { ask: 'Do I need the order in which things came?', md: 'Then keep a **list**: it only grows at the end. Everything stays as it came.' },
+        { ask: 'Do I only ask "is it there"?', md: 'Then a **set** is enough. It keeps each value once and finds it at once.' },
+        { ask: 'Does each thing have something belonging to it?', md: 'Tea → 3, dosa → 2. A **map** goes from a key to its value. Learn to hear these questions in the text, and the right tool names itself.' },
+      ],
     },
     {
       t: 'viz',
@@ -120,6 +213,16 @@ export const toolkit: Page = {
       t: 'idea',
       md: 'A growable list, a sort and a hash map solve a huge share of problems.',
       points: ['Append: O(1) on average', 'Sort: O(n log n)', 'Map lookup: O(1) on average (hash), O(log n) if sorted'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: tea, dosa, tea, samosa, tea, dosa',
+      items: [
+        { title: 'Collect', md: 'Append each order to a list. Nobody had to say in advance that there would be six.' },
+        { title: 'Tally with a map', md: 'tea → 1, dosa → 1, tea → 2, samosa → 1, tea → 3, dosa → 2. A new dish starts at 0 and then gets 1.' },
+        { title: 'Sort the dishes', md: 'dosa, samosa, tea.' },
+        { title: 'Read the answer', md: 'dosa 2, samosa 1, tea 3. The counts add up to 6, the number of orders.' },
+      ],
     },
     {
       t: 'code',
@@ -203,6 +306,37 @@ int main(void) {
       title: 'The JavaScript sort',
       md: '`[10, 9, 1].sort()` gives `[1, 10, 9]`: without a compare function JavaScript sorts as text. Write `a.sort((x, y) => x - y)`.',
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Pick the tool',
+          ask: 'A teacher calls names, and wants to know if anybody was called twice. List, set or map?',
+          work: ['The question for each name: was it called before?', 'No count and no order is needed.'],
+          answer: 'a set',
+        },
+        {
+          title: 'Votes',
+          ask: 'Votes: Riya, Aman, Riya, Riya, Aman, Zoya. Who wins? Do the tally with a map.',
+          work: ['Riya 1, Aman 1, Riya 2, Riya 3, Aman 2, Zoya 1.', 'The largest value is 3.'],
+          answer: 'Riya, with 3 votes',
+        },
+        {
+          title: 'Two tools together',
+          ask: 'Print the different words of "to be or not to be" in alphabetical order.',
+          work: ['Put them in a set: to, be, or, not.', 'Copy it to a list and sort: be, not, or, to.'],
+          answer: 'be, not, or, to',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'A shopping cart', md: 'A growable list: nobody knows how many things you will add.' },
+        { place: 'Word counts and trending topics', md: 'A map from each word to how often it appeared.' },
+        { place: 'A results page', md: 'A sort by marks, with a rule for equal marks.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-append-names', 'st-q-js-sort', 'st-q-map-cost', 'st-q-sorted-keys'] },
     {
       t: 'deeper',
@@ -240,6 +374,31 @@ export const loopsAndPatterns: Page = {
       md: `Print a triangle of stars: one on the first row, two on the second, up to n. Pattern questions open many campus coding tests, and they train the most important loop skill: **what does row i need?**`,
     },
     {
+      t: 'why',
+      problem: 'Print a triangle of stars that is 5 rows high. Then 50. Then as high as the user asks.',
+      first: 'Write one print line for each row.',
+      hurts: 'Five lines work for 5 rows only. The program must know the shape for **any** n, and you cannot type a line for every possible n.',
+      idea: 'Find what changes from row to row and write it as a formula of the row number. One loop picks the row, a second loop draws it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Outer loop', md: 'Runs once for each row.' },
+        { term: 'Inner loop', md: 'Runs through the places inside one row. It starts afresh for every row.' },
+        { term: 'i and n', md: 'i is the number of the row being drawn, n the number of rows.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-calendar', caption: 'A calendar is a pattern too: some empty places, then numbers, then a new row.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The whole picture looks hard. What is one row?', md: 'Cover everything but one row. Row 3 of the pyramid with n = 4 has 1 space, then 5 stars. That is easy to print.' },
+        { ask: 'What changes from row to row?', md: 'Make a small table. Row 1: 3 and 1. Row 2: 2 and 3. Row 3: 1 and 5. Row 4: 0 and 7.' },
+        { ask: 'What is the rule in terms of the row number i?', md: 'The spaces go down by 1: n − i. The stars go up by 2: 2i − 1. Check with row 4: 0 and 7. Right.' },
+        { ask: 'So where do the loops go?', md: 'The outer loop walks through the rows. For each row, inner loops print n − i spaces and 2i − 1 stars. Every pattern falls to the same three questions.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'st-triangle',
       ask: [{ at: 'row', nth: 3, q: 'st-q-tri-total' }],
@@ -249,6 +408,16 @@ export const loopsAndPatterns: Page = {
       t: 'idea',
       md: 'For any pattern, write **what row i contains** as a formula in i and n, then loop over rows and print exactly that.',
       points: ['Triangle: i stars', 'Pyramid: n − i spaces, then 2i − 1 stars', 'Check the formula on row 1 and row n'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: a pyramid with n = 4',
+      items: [
+        { title: 'Look at each row', md: 'Row 1 is 3 spaces and 1 star. Row 2 is 2 spaces and 3 stars. Row 3 is 1 and 5. Row 4 is 0 and 7.' },
+        { title: 'Find the rule for spaces', md: '3, 2, 1, 0 goes down by one: `n − i`.' },
+        { title: 'Find the rule for stars', md: '1, 3, 5, 7 goes up by two: `2i − 1`.' },
+        { title: 'Test the rule at both ends', md: 'Row 1: 4 − 1 = 3 spaces and 1 star. Row 4: 0 spaces and 7 stars. Both are right, so write the loops.' },
+      ],
     },
     {
       t: 'viz',
@@ -300,6 +469,37 @@ int main(void) {
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A triangle standing on its head',
+          ask: 'n = 4. Row 1 has 4 stars, row 4 has 1. How many stars are in row i?',
+          work: ['Table: 4, 3, 2, 1.', 'It goes down by 1, and starts at n: n − i + 1. Check row 4: 4 − 4 + 1 = 1.'],
+          answer: 'n − i + 1',
+        },
+        {
+          title: 'Counting the stars',
+          ask: 'How many stars has a triangle with rows 1, 2, … , 10?',
+          work: ['1 + 2 + … + 10.', 'Pair them: 1 + 10, 2 + 9, … are five pairs of 11.'],
+          answer: '55',
+        },
+        {
+          title: 'A chessboard',
+          ask: '8 rows, 8 columns. Square (r, c) is dark in a simple rule. Which one, if (0, 0) is dark?',
+          work: ['(0, 0) dark, (0, 1) light, (1, 0) light, (1, 1) dark.', 'Dark when r + c is even.'],
+          answer: 'print dark if (r + c) mod 2 = 0',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Screens and images', md: 'A picture is rows of pixels, drawn by a loop inside a loop.' },
+        { place: 'Spreadsheets', md: 'Every cell is reached by row, then by column.' },
+        { place: 'Seat maps', md: 'A cinema hall is printed row by row, and rows may differ in length.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-pyr-spaces', 'st-q-nested-count', 'st-q-inverted-fill', 'st-q-pattern-predict'] },
     {
       t: 'deeper',
@@ -334,7 +534,33 @@ export const howToPractise: Page = {
   blocks: [
     {
       t: 'md',
-      md: `How many pairs of numbers add up to k? Don't look for the clever trick first. Write the obvious answer, see why it is slow, then make it fast. Watch both.`,
+      md: `You have ₹10 to spend and must buy exactly two sweets. The prices are 1, 3, 4, 6, 7 and 9. How many pairs cost exactly ₹10? Don't look for the clever trick first. **Write the obvious answer, see why it is slow, then make it fast.**`,
+    },
+    {
+      t: 'why',
+      problem: 'You read a solution, it makes perfect sense, and a week later you cannot solve the same problem.',
+      first: 'Read more solutions. Solve 500 problems as fast as possible.',
+      hurts: `Following someone else's steps is not the same as finding them. Without a way to start, every new problem feels like the first one.`,
+      idea: 'Use one routine for every problem: understand, examples, brute force, improve, code, test. It always gives you a next move, even when no idea comes.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Brute force', md: 'Trying every possibility. Slow, but correct and easy to write.' },
+        { term: 'Two pointers', md: 'Two positions that move towards each other through sorted data.' },
+        { term: 'Pair', md: 'Two items at different positions. (3, 7) and (7, 3) are the same pair.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-handshakes', caption: 'Small cases in a row show the rule that the big case hides.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I have no idea. What can I always do?', md: 'Solve a tiny case by hand. Six prices, target 10: 1 + 9, 3 + 7, 4 + 6. Now watch what your own hand did.' },
+        { ask: 'What would a patient but simple person do?', md: 'Try all pairs. That is right, though slow. A slow right answer is something to improve. A blank page is not.' },
+        { ask: 'What does the slow way do for nothing?', md: '9 + 3 is above 10 already. It still tries 9 + 4, 9 + 6 and 9 + 7, which are larger still.' },
+        { ask: 'Which fact would let me skip that?', md: 'The prices are **in order**. If the smallest and largest are too much together, the largest fits with nobody. So drop it, and move in from both ends.' },
+        { ask: 'And after it works?', md: 'Write one line: "Sorted, and I need a pair: walk in from both ends." That line is what helps you next month.' },
+      ],
     },
     {
       t: 'viz',
@@ -352,6 +578,16 @@ export const howToPractise: Page = {
       t: 'idea',
       md: 'Solve every problem the same way: **understand, examples, brute force, improve, code, test.**',
       points: ['A brute force is a correct answer to check against', 'Ask what the brute force repeats, and remove it', 'Constraints tell you how fast you must be'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 1 3 4 6 7 9, pairs that add up to 10',
+      items: [
+        { title: 'Brute force', md: 'Six prices make 15 pairs. Trying them all finds 1 + 9, 3 + 7 and 4 + 6.' },
+        { title: 'See the waste', md: 'Once 9 is found too big beside 3, trying 9 with 4, 6 and 7 is pointless. They are bigger still.' },
+        { title: 'Improve', md: 'The prices are in order. Start at both ends: 1 + 9 = 10, count it and move both inwards.' },
+        { title: 'Go on', md: '3 + 7 = 10, then 4 + 6 = 10. The pointers meet. Three looks instead of 15, and the same answer.' },
+      ],
     },
     {
       t: 'code',
@@ -482,6 +718,37 @@ int main(void) {
         { title: 'Take one hint', md: 'Open the first section of the solution only, then try again.' },
         { title: 'Read, then close it', md: 'Understand the idea, close the solution, write the code yourself.' },
         { title: 'Solve it again later', md: 'Come back in three days and solve it from a blank page.' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Walk in from both ends',
+          ask: 'Prices 2, 5, 8, 11, 14. Which two cost 19?',
+          work: ['2 + 14 = 16: too little, so drop the 2.', '5 + 14 = 19.'],
+          answer: '5 and 14, after 2 looks',
+        },
+        {
+          title: 'Small cases first',
+          ask: 'In how many ways can you climb 5 stairs, taking 1 or 2 at a time?',
+          work: ['1 stair: 1 way. 2 stairs: 2. 3 stairs: 3. 4 stairs: 5.', 'Each is the sum of the two before it: the last step was a 1 or a 2.', '5 stairs: 3 + 5.'],
+          answer: '8',
+        },
+        {
+          title: 'What is repeated?',
+          ask: 'For each day you add all sales from day 1 again. What do you do for nothing?',
+          work: ['The sum up to yesterday is worked out once more each day.', 'Keep it in a box and add only today.'],
+          answer: 'one running total is enough',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Interviews', md: 'Saying the brute force first shows that you understood the problem. Then you improve it together.' },
+        { place: 'Work', md: 'Engineers write the simple version, measure it, and make only the slow part clever.' },
+        { place: 'Checking yourself', md: 'The brute force stays useful: run both on small random inputs and compare the answers.' },
       ],
     },
     { t: 'check', ids: ['st-q-routine', 'st-q-stuck', 'st-q-brute-big', 'st-q-review'] },

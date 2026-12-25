@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf } from '../own'
+import { stories } from './stories'
 
 /*
  * Where a value lives and when it goes: the desk and the shelf, marking what
@@ -198,4 +199,4 @@ export const leak: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [escape, mark, pace, leak]
+export const algorithms: Algorithm[] = [...stories, escape, mark, pace, leak]

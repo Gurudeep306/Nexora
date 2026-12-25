@@ -28,6 +28,18 @@ const escapePage: Page = {
         ['Escape', 'A value escapes if it may still be needed after its function has ended.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gc-story-desk', caption: '1 is needed tomorrow, 0 is not. What if nothing is needed?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens to the desk in the evening?', 'All that is on it goes, in one sweep. Nobody looks at the single things.'],
+        ['When would that be wrong?', 'When I need one of them tomorrow.'],
+        ['What has to be decided for each thing, then?', 'Whether it is still needed after this evening.'],
+        ['Who can know that beforehand?', 'Whoever has read the plan for the whole day. For a program, that is the compiler.'],
+        ['What does the compiler look for?', 'Whether an address gets out: it is returned, stored somewhere outside, or given to a goroutine.'],
+        ['And what does it do then?', 'The value **escapes**: its place is on the heap, and not on the stack.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gc-escape', caption: 'Let build return s instead. What stays empty?' },
     { t: 'syntax', id: 'escape', title: 'Ask the compiler' },
     {
@@ -62,6 +74,30 @@ const escapePage: Page = {
         { do: 'So 100 calls make no trip to the heap.', now: { 'x lies': 'on the stack' }, out: '0' },
         { do: 'kept puts &x into a global variable. x must live on.', now: { 'x lies': 'on the heap' } },
         { do: 'So each call makes one trip.', now: { 'x lies': 'on the heap' }, out: '1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A copy goes out',
+          ask: 'A function makes a point p. It ends with `return p`, not with `return &p`. Where can p lie?',
+          work: ['The caller gets a copy of the two numbers.', 'Nobody needs the p of the function any more.'],
+          answer: 'On the stack. Its place is free at once, without any tidying.',
+        },
+        {
+          title: 'A rule from C',
+          ask: 'In C, you must never return the address of a local variable. Is it a mistake in Go, too?',
+          work: ['In C, the place is gone when the function ends.', 'In Go, the compiler sees that the address gets out, and puts the value on the heap.'],
+          answer: 'No, it is safe. It only costs some tidying later.',
+        },
+        {
+          title: 'Without the address',
+          ask: 'The animation now returns s itself, a copy. Where does s live?',
+          algo: 'pl-go-gc-escape',
+          input: { back: 's' },
+          answer: 'On the stack of build. The collector never hears of it.',
+        },
       ],
     },
     {
@@ -144,6 +180,18 @@ const markPage: Page = {
         ['Root', 'Where the search begins: global variables, and variables of running functions.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gc-story-cellar', caption: 'Then type 1: now somebody owns the box, too.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I see that something belongs to nobody?', 'I can’t. Nothing says of itself that it is garbage.'],
+        ['What can I find out, then?', 'What does belong to someone. I ask everybody in the house, and mark what they name.'],
+        ['And if a thing belongs to a thing, like the pump to the bicycle?', 'Then I go on from there: from the bicycle to the pump.'],
+        ['When am I done?', 'When no mark leads to anything new.'],
+        ['What about two things that only belong to each other?', 'Nobody named them, so neither gets a mark. Both can go.'],
+        ['What is this method called?', '**Mark and sweep**: mark what can be reached from the roots, and clear away the rest.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gc-mark', caption: 'Let main point to D. Who goes now?' },
     { t: 'syntax', id: 'measure', title: 'Look at the heap' },
     {
@@ -178,6 +226,30 @@ const markPage: Page = {
         { do: 'From first to a, from a to b: both are reached. 8 MB each.', now: { first: 'a' }, out: '16' },
         { do: 'first lets go.', now: { first: 'nil' } },
         { do: 'No way leads to the ring any more. That they hold each other does not help.', now: { first: 'nil' }, out: '0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who stays?',
+          ask: 'main points to A, and A points to B. C points to B as well, but nothing points to C. What goes?',
+          work: ['From main you reach A, and from A you reach B.', 'No way leads to C. That it points somewhere does not help.'],
+          answer: 'Only C.',
+        },
+        {
+          title: 'One link is cut',
+          ask: 'main points to A, A to B, and B to C. Now A lets go of B. What happens?',
+          work: ['From main, only A can be reached.', 'B still points to C, but nobody comes to B.'],
+          answer: 'B and C both go. One nil can free a whole chain.',
+        },
+        {
+          title: 'Another beginning',
+          ask: 'In the animation, main holds D, and not A. What is garbage now?',
+          algo: 'pl-go-gc-mark',
+          input: { root: 'D' },
+          answer: 'A, B and C. D and E stay, though they point to each other: this time a way leads there.',
+        },
       ],
     },
     {
@@ -261,6 +333,18 @@ const pacePage: Page = {
         ['GOGC', 'How much the heap may grow until the next cleaning, in percent.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gc-story-cups', caption: 'How often do you wash up, and how many cups do you need?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does washing up cost?', 'A walk to the sink and hot water, for one cup as well as for ten.'],
+        ['And what does it cost to wait?', 'Room. The used cups stand around.'],
+        ['So when is a good moment?', 'When enough of them have come together, so that the walk is worth it.'],
+        ['Is “enough” always the same number?', 'No. With ten people in the house it is more than with two. It depends on how many cups are in use.'],
+        ['What rule follows from that?', 'Wait until as many have been added as were in use after the last time.'],
+        ['Where can I change this share?', 'With **GOGC**. 100 is this rule, 200 waits for twice as many, 50 for half as many.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gc-pace', caption: 'Set GOGC to 200. What do you win, and what do you pay?' },
     { t: 'syntax', id: 'pace', title: 'Two settings' },
     {
@@ -294,6 +378,30 @@ const pacePage: Page = {
         { do: 'With make and 1000 places: one trip, then all 1000 fit.', now: { 'with room': '1' } },
         { do: 'Without room, append must move again and again to a larger array.', now: { 'with room': '1', without: 'more than 5' } },
         { do: 'Print the first number, and whether the second is above 5.', now: { 'with room': '1', without: 'more than 5' }, out: '1 true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Half as many',
+          ask: 'After cleaning, 10 MB are in use, and GOGC is 50. When does the collector run again?',
+          work: ['50 percent of 10 MB are 5 MB.', '10 plus 5 is 15.'],
+          answer: 'At about 15 MB.',
+        },
+        {
+          title: 'A container with a wall',
+          ask: '300 MB are in use, GOGC is 100, and the container allows 500 MB. What can go wrong?',
+          work: ['The next goal is 600 MB.', 'The container ends the program at 500.'],
+          answer: 'The program is stopped before the collector starts. GOMEMLIMIT, a little below 500, makes it run earlier.',
+        },
+        {
+          title: 'More in use, more room',
+          ask: 'The animation has 8 MB in use, and GOGC is 200. Where is the goal?',
+          algo: 'pl-go-gc-pace',
+          input: { live: '8', gogc: '200' },
+          answer: 'At 24 MB: the 8, and twice as much on top.',
+        },
       ],
     },
     {
@@ -375,6 +483,18 @@ const leakPage: Page = {
         ['Leak', 'Memory that is no longer needed, but still held by something.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gc-story-magazines', caption: 'Then type 1: cut the photo out each year.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who holds on to the magazine?', 'I do. Nobody else would keep it.'],
+        ['Do I want it?', 'No, only one photo. But the photo is a part of the magazine.'],
+        ['Can whoever tidies up know that?', 'No. They see that I hold it, and leave it alone.'],
+        ['So what has to change?', 'Not the tidying. What I hold.'],
+        ['How do I hold only the photo?', 'I cut it out. It is a small thing of its own, and I let go of the rest.'],
+        ['What is that in Go?', '`title = slices.Clone(file[:2])`. What is held but no longer needed is called a **leak**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gc-leak', caption: 'Type clone. What is different at the end?' },
     { t: 'syntax', id: 'let-go', title: 'Let go' },
     {
@@ -409,6 +529,30 @@ const leakPage: Page = {
         { do: 'title sees only the first two bytes, but in the same array.', now: { 'in use': '8 MB' } },
         { do: 'file lets go. title still points into the array.', now: { 'in use': '8 MB' } },
         { do: 'An array is freed as a whole or not at all.', now: { 'in use': '8 MB' }, out: '2 8' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A thousand previews',
+          ask: 'You read 1000 files of 2 MB, and keep the first 100 bytes of each as a slice. How much memory stays in use?',
+          work: ['Each slice holds its whole array: 2 MB.', 'A thousand of them make 2 GB.', 'With Clone, it is 1000 times 100 bytes.'],
+          answer: '2 GB. With `slices.Clone`, only about 100 KB.',
+        },
+        {
+          title: 'One who waits for ever',
+          ask: 'Each request starts a goroutine that waits for a value, and nobody ever sends it. What is there after 10,000 requests?',
+          work: ['A goroutine that waits is still there, with a stack of a few KB.', 'The collector does not end it.'],
+          answer: '10,000 goroutines, and some 20 MB or more. Give each one a way out, such as `ctx.Done()`.',
+        },
+        {
+          title: 'Cut out',
+          ask: 'The animation now takes a clone. What can go when the function ends?',
+          algo: 'pl-go-gc-leak',
+          input: { how: 'clone' },
+          answer: 'The whole 8 MB. The two bytes have an array of their own.',
+        },
       ],
     },
     {

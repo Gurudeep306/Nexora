@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Pointers in C and C++: following an address, walking an array, a search
@@ -206,4 +207,4 @@ export const twice: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [deref, arith, nothing, arrow, twice]
+export const algorithms: Algorithm[] = [...stories, deref, arith, nothing, arrow, twice]

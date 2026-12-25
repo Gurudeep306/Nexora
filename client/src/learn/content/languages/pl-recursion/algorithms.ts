@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Recursion: frames pile up to the base case and unwind with their answers.
@@ -262,4 +263,4 @@ export const depth: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [fact, sum, order, fib, depth]
+export const algorithms: Algorithm[] = [...stories, fact, sum, order, fib, depth]

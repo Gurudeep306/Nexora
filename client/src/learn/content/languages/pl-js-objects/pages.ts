@@ -24,6 +24,18 @@ const paths: Page = {
         ['undefined', 'What you get when a field is not there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-obj-story-courier', caption: 'One line of the address is missing. Then let the street be missing.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the courier do with an address?', 'Reads it from the large to the small: town, street, house, floor. Each line only makes sense inside the one before.'],
+        ['What if the floor is missing?', 'Then there is no floor to read. The house is still there, so that is no reason to panic.'],
+        ['What if the street is missing?', 'Then I need not ask for a house in it. A house in a street that isn’t there makes no sense.'],
+        ['So what must be checked, and where?', 'At each step, before going on: is there anything here at all?'],
+        ['Must I write that check by hand every time?', 'It would be the same words again and again. A short sign between two steps would do.'],
+        ['What is that sign?', '**`?.`** means: go on if there is something, otherwise stop here with `undefined`. After it, `??` can name a reserve.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-path', caption: 'Then type null: not even a user.' },
     { t: 'syntax', id: 'reach', title: 'Ways to reach a field' },
     {
@@ -58,6 +70,37 @@ const paths: Page = {
         { do: 'The variable `key` holds the word name.', now: { user: "name: 'Om', key: 'k7'", key: 'name' } },
         { do: '`user.key` reads the field called key.', now: { key: 'name' }, out: 'k7' },
         { do: '`user[key]` first looks into the variable. So it reads the field name.', now: { key: 'name' }, out: 'Om' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A user without a home',
+          ask: 'Now the user is `{}`. Where does the path stop, and what is printed?',
+          algo: 'pl-js-obj-path',
+          input: { u: '{}' },
+          answer: 'It stops at `home`, and nobody asks for a city. The reserve is printed: none.',
+        },
+        {
+          title: 'A name with a space',
+          ask: 'A table gives you the object `{ "first name": "Ila" }`. How do you read the name?',
+          work: [
+            'After a dot, a name ends at the space. `row.first name` is a SyntaxError.',
+            'In square brackets stands a text, and a text may have a space.',
+          ],
+          answer: '`row["first name"]`',
+        },
+        {
+          title: 'The ground floor',
+          ask: 'The floor is 0. What do `home.floor || "none"` and `home.floor ?? "none"` give?',
+          work: [
+            'The field is there, and its value is 0.',
+            '`||` treats 0 like a no, and takes the reserve.',
+            '`??` asks only whether there is a value.',
+          ],
+          answer: '“none” and 0. The courier needs the 0, so take `??`.',
+        },
       ],
     },
     {
@@ -142,6 +185,18 @@ const copies: Page = {
         ['Identical', '`===` asks whether two ways lead to the same object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-obj-story-flat', caption: 'A second key, and one red wall for both. Then type flat.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my friend get from me?', 'A key. With it, the friend comes into my flat, the very same one.'],
+        ['Who sees the red wall?', 'Everybody who has a key, because the wall exists only once.'],
+        ['How could the friend paint without changing mine?', 'Only in another flat. Somebody must build one that looks like mine.'],
+        ['What does `=` do, then: a key, or a flat?', 'A key. The variable holds the way to the object, and `=` copies this way. Nothing is built.'],
+        ['How do I ask for a second flat?', 'By making a new object and pouring the fields in: `{ ...a }`. If there are flats inside the flat, I need `structuredClone`.'],
+        ['How can I tell which of the two I have?', 'Ask `a === b`. It is true only when both hold the same **reference**, the way to one and the same object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-copies', caption: 'Then try a, and structuredClone(a).' },
     { t: 'syntax', id: 'ways', title: 'Copy and compare' },
     {
@@ -177,6 +232,37 @@ const copies: Page = {
         { do: '`c = a` makes no object. It is a second way to the first.', now: { a: 'object 1', b: 'object 2', c: 'object 1' } },
         { do: 'Compare a and b: two objects.', now: { a: 'object 1', b: 'object 2', c: 'object 1' }, out: 'false' },
         { do: 'Compare a and c: the same one.', now: { a: 'object 1', b: 'object 2', c: 'object 1' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Only a second name',
+          ask: 'Now `const b = a`, then `b.n = 2` and `b.box.k = 2`. What does `a` show?',
+          algo: 'pl-js-obj-copies',
+          input: { how: 'a' },
+          answer: '2 and 2. There was only one object all the time.',
+        },
+        {
+          title: 'The team for next week',
+          ask: '`team` is Om and Ila. You write `const next = team` and `next.push("Raj")`. How many play this week?',
+          work: [
+            '`next` is a second name for the same array.',
+            'The push puts Raj into this one array.',
+            'So `team` has three as well.',
+          ],
+          answer: 'Three. With `const next = [...team]`, it would still be two.',
+        },
+        {
+          title: 'Two empty boxes, two words',
+          ask: 'What do `[] === []` and `"tea" === "tea"` give?',
+          work: [
+            'Each `[]` in the code makes a new array. They are two objects.',
+            'Texts are no objects. They are compared letter by letter.',
+          ],
+          answer: 'false and true. Only objects are compared by which one they are.',
+        },
       ],
     },
     {
@@ -266,6 +352,18 @@ const methods: Page = {
         ['this', 'In a method: the object before the dot.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-obj-story-age', caption: 'Written down once, it is wrong a year later. Let more years pass.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is on the form?', 'A birth date and an age. The two say almost the same.'],
+        ['Which of them changes by itself?', 'The age, every year. The birth date never does.'],
+        ['What happens if I write both down?', 'One day they disagree, and nobody knows which one is right.'],
+        ['Could I leave the age out?', 'Yes, because it can be worked out from the date and today. Nothing is lost.'],
+        ['But who works it out?', 'Whoever asks. It would be a pity if each of them had to know how. Better the object knows it itself.'],
+        ['How does an object know how to work something out?', 'It has a function as a field, a **method**. With `get` in front, it even reads like a plain field: a **getter**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-get', caption: 'Any width: fixed stays 8.' },
     { t: 'syntax', id: 'inside', title: 'Functions inside an object' },
     {
@@ -299,6 +397,38 @@ const methods: Page = {
         { do: 'The circle stores only r. There is no stored d.', now: { 'circle.r': '2' } },
         { do: '`circle.d = 100`: d has a getter but no setter. Nothing is stored.', now: { 'circle.r': '2' } },
         { do: 'Reading `circle.d` runs the getter: 2 times 2.', now: { 'circle.r': '2' }, out: '4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A much wider box',
+          ask: 'The width goes from 4 to 10. What do `fixed` and `area` say?',
+          algo: 'pl-js-obj-get',
+          input: { n: '10' },
+          answer: '8 and 20. The stored number stayed behind, the getter did not.',
+        },
+        {
+          title: 'A total that is stored',
+          ask: 'A cart has the prices 20 and 30, and a field `total: 50`. You push 10 into the prices. What does `total` say?',
+          work: [
+            '`push` changes the array and nothing else.',
+            '`total` is a number that was written down before.',
+            'A getter that adds up the prices would say 60.',
+          ],
+          answer: '50, and that is wrong. Write `get total()`.',
+        },
+        {
+          title: 'A phone as an object',
+          ask: 'A phone has an owner, a battery level, the minutes that are left, and it can call. What is what?',
+          work: [
+            'The owner can’t be worked out: a field. The battery level is measured: a field.',
+            'The minutes follow from the level: a getter.',
+            'Calling does something and needs a number: a method.',
+          ],
+          answer: 'Two fields, one getter, one method: `phone.owner`, `phone.level`, `phone.minutes`, `phone.call("112")`.',
+        },
       ],
     },
     {
@@ -385,6 +515,18 @@ const listed: Page = {
         ['Entry', 'One field as a pair: `["tea", 10]`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-obj-story-prices', caption: 'Line by line over the whole list. Then change the money.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have on the wall?', 'A list with a name and a price in each line. In my program, it is an object with a field for each name.'],
+        ['How do I answer “what costs at most 30”?', 'Take the first line, look at its price, keep it or not. Then the next line.'],
+        ['Can I take the “next line” of an object?', 'Not directly. An object answers when I give it a name. It has no first and no next.'],
+        ['Could I write all the names into my program?', 'Until a new item comes. Then the program does not see it, and nobody notices.'],
+        ['What has a first and a next?', 'An array. If I had all fields in an array, each with its name and its price, I could walk and filter.'],
+        ['Who makes that array?', '**`Object.entries(o)`** gives a pair for each field. **`Object.fromEntries`** makes an object of the pairs again.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-obj-order', caption: 'Then write one key twice.' },
     { t: 'syntax', id: 'lists', title: 'From object to list and back' },
     {
@@ -420,6 +562,38 @@ const listed: Page = {
         { do: '`a.n = 5` does nothing. In strict mode, it would be an error.', now: { 'a.n': '1', 'box.k': '1' } },
         { do: '`a.box.k = 5` changes box. That object is not frozen.', now: { 'a.n': '1', 'box.k': '5' } },
         { do: 'Print both.', now: { 'a.n': '1', 'box.k': '5' }, out: '1 5' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The same key again',
+          ask: 'The keys are written in this order: k, 5, k, 1. How are they listed?',
+          algo: 'pl-js-obj-order',
+          input: { ks: 'k 5 k 1' },
+          answer: '1, 5, k. Whole numbers go first, and the second k changes only the value.',
+        },
+        {
+          title: 'Who has this number?',
+          ask: 'A phone book is `{ om: 12, ila: 34 }`. You want to look up by number. How do you turn it round?',
+          work: [
+            '`Object.entries(book)` gives the pairs om, 12 and ila, 34.',
+            '`map(([name, no]) => [no, name])` swaps each pair.',
+            '`Object.fromEntries` makes an object of them.',
+          ],
+          answer: '`{ 12: "om", 34: "ila" }`, so `byNumber[34]` is `"ila"`.',
+        },
+        {
+          title: 'Two at the same price',
+          ask: 'Turn `{ tea: 10, milk: 10 }` round in the same way. What do you get?',
+          work: [
+            'The pairs are 10, tea and 10, milk.',
+            'An object can have the key 10 only once.',
+            'The later pair wins.',
+          ],
+          answer: '`{ 10: "milk" }`. The tea is lost. Turn round only what is there once.',
+        },
       ],
     },
     {

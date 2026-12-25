@@ -68,13 +68,20 @@ function micromamba() {
   return bin
 }
 
+/** Whether every one of these Ubuntu packages is installed on this machine. */
+const hasPackages = (names) => {
+  const r = spawnSync('dpkg-query', ['-W', '-f=${db:Status-Status}\\n', ...names], { encoding: 'utf8' })
+  return r.status === 0 && r.stdout.trim().split('\n').every((s) => s === 'installed')
+}
+
 export function install(id, runner) {
   if (!runsHere(runner)) throw new Error(`${id} needs ${runner.on}, this is ${process.platform}`)
   const home = homeOf(id)
   const want = JSON.stringify(runner.install ?? {})
   const mark = path.join(home, '.installed')
-  if (fs.existsSync(mark) && fs.readFileSync(mark, 'utf8') === want) return false
   const { conda, get = [], apt } = runner.install ?? {}
+  // CI keeps this folder between runs, but Ubuntu packages live outside it: ask the system itself.
+  if (fs.existsSync(mark) && fs.readFileSync(mark, 'utf8') === want && (!apt || hasPackages(apt))) return false
   if (apt) {
     const env = { ...process.env, DEBIAN_FRONTEND: 'noninteractive' }
     const [cmd, pre] = process.getuid?.() === 0 ? ['apt-get', []] : ['sudo', ['-E', 'apt-get']]

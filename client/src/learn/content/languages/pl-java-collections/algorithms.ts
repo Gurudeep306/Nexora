@@ -3,6 +3,7 @@ import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { exact } from '../javaInput'
 import { oneOf, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * The collections: finding the right family, one interface with many classes
@@ -69,12 +70,13 @@ export const plug: Algorithm = {
   run: (inp) => {
     const cls = exact(inp.s, CLASSES)
     const fits = cls !== 'HashSet'
+    const an = cls === 'ArrayList' ? 'an' : 'a'
     return trace((t) => {
       const S = t.calls('s')
       S.push('main')
-      S.object('o', `a ${cls}`, ['tea', 'milk'])
+      S.object('o', `${an} ${cls}`, ['tea', 'milk'])
       S.ref('xs', 'o').role('xs', 'active')
-      t.step('make', `main makes a ${cls}, and puts two items in.`)
+      t.step('make', `main makes ${an} ${cls}, and puts two items in.`)
       t.ask({ q: 'show wants a List<String>. May we hand this over?', answer: fits ? 'Yes' : 'No', wrong: ['Yes', 'No'], why: fits ? `${cls} implements List. That is all show asks for.` : 'A HashSet is a Set. It has no positions, so it is no List.' })
       S.clear()
       if (!fits) {
@@ -165,4 +167,4 @@ export const view: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [family, plug, boxes, view]
+export const algorithms: Algorithm[] = [...stories, family, plug, boxes, view]

@@ -237,6 +237,8 @@ export interface Structure {
   dense?: boolean
   /** array: one short row with its name beside it, and no room kept for indexes or tags. */
   inline?: boolean
+  /** A caption (an address) stands above every cell, so the title keeps clear of it. */
+  capped?: boolean
   /** array: each cell as wide as its own text (words of a program), rows close together; for a line without pointers. */
   fitted?: boolean
   /** array: a line of program text. The characters stand close together without frames, and a range is a solid piece cut out of the line (a token). */

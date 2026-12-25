@@ -12,8 +12,106 @@ const ledger: Page = {
   title: 'An expense tracker',
   summary: 'It remembers what you spent.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A program that remembers',
+      scene: 'The month is over, and so is the money. You wrote down every tea and every bus ticket. How much was it, and what if one entry is wrong?',
+      before: 'With a calculator you add as you go. It shows one number: the total so far.',
+      trouble: 'Take one entry back? You can’t: the calculator has forgotten the single amounts. You begin again.',
+      idea: 'Keep **every amount in a list**, and work out the total from it at the end. Then an entry can still be taken back.',
+      like: [
+        ['list', 'The page in your notebook', 'the **list** of expenses'],
+        ['pencil', 'Write one more line', '**add** to the end of the list'],
+        ['undo', 'Cross out the last line', 'take the **last one** off'],
+        ['calculator', 'Add it all up', 'the **total**, worked out at the end'],
+      ],
+      terms: [
+        ['Command', 'The first word of a line. It says what to do: `add` or `undo`.'],
+        ['End of input', 'There is no more line to read. The loop stops there.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-notebook', caption: 'The last amount was a mistake. Who can take it back?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should the program tell me in the end?', 'One number: how much I spent.'],
+        ['Then why not keep just that number?', 'Because I make mistakes. To take one back, I must know what it was.'],
+        ['So what do I keep?', 'Everything I typed, in order: a list of amounts. The total can be worked out from it at any time.'],
+        ['How do I say “add” and “take back”?', 'With the first word of a line. The program reads it and chooses what to do.'],
+        ['When is the program over?', 'When no more line comes. Nobody has to say beforehand how many there are.'],
+        ['What have I found?', 'Keep the **facts**, work out the **results**. It holds for almost every program that stores something.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-proj-ledger', caption: 'Type your own amounts.' },
     { t: 'syntax', id: 'commands', title: 'Read until the input ends' },
+    {
+      t: 'recipe',
+      title: 'How the tracker is built, and why in this order',
+      steps: [
+        ['Read one line, as long as there is one.', 'Nobody tells you beforehand how many expenses will come.'],
+        ['Look at the first word.', 'It decides what the rest of the line means.'],
+        ['Refuse a bad amount before you keep it.', 'What never gets into the list can’t spoil the total.'],
+        ['Change only the list.', 'One place holds the truth, so taking one back is one small line.'],
+        ['Work out the total after the loop.', 'Only then has every line had its say.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another month, step by step',
+      goal: 'The amounts are 50, 0, 30, −5 and 20. A 0 takes one back, and a number below 0 is refused.',
+      algo: 'pl-proj-ledger',
+      input: { amounts: '50, 0, 30, -5, 20' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A game of chess',
+          ask: 'You want to be able to take moves back. Do you keep the board, or the list of moves?',
+          work: ['From the board alone, you can’t see what stood there before.', 'From the moves, you can play the game again, up to any point.', 'To take one back: remove the last move and play the rest again.'],
+          answer: 'The moves. The board can be worked out from them, and not the other way round.',
+        },
+        {
+          title: 'The average as well',
+          ask: 'Next month you also want the average and the largest amount. What must be changed in what you keep?',
+          work: ['The average needs all the amounts, and how many there are: both are in the list.', 'The largest is in there too.'],
+          answer: 'Nothing. That is the reward for keeping the facts.',
+        },
+        {
+          title: 'Taking back too much',
+          ask: 'In the animation, a 0 is an undo. What happens if the very first line is one?',
+          algo: 'pl-proj-ledger',
+          input: { amounts: '0, 30, 20' },
+          answer: 'There is nothing to take back, so nothing happens. The program must look before it removes.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['The commands you typed', 'Bash, the usual command line on Linux, keeps your last 500 commands in a list, so you can go back to one.'],
+        ['Taking a change back', 'Git keeps every saved version of a program, not only the newest.'],
+      ],
+      avoid: ['You need only the sum and will never look back, as with a million numbers from a meter. Then one running total is enough.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Keeping only the sum.', 'The first two steps pass. At `undo`, there is nothing to take back.', 'Keep the list, and work the sum out from it.'],
+        [
+          'Reading a category and an amount on every line.',
+          {
+            any: 'The line `undo` has only one word, and the program stops there.',
+            c: 'After `undo`, the next words land in the wrong variables, and the total is wrong.',
+            cpp: 'After `undo`, the next words land in the wrong variables, and the total is wrong.',
+            go: 'After `undo`, the next words land in the wrong variables, and the total is wrong.',
+            js: 'The amount of `undo` is `undefined`, and the total becomes `NaN`.',
+          },
+          'Read the first word, and then decide.',
+        ],
+      ],
+      points: ['Read a line, decide, change the list.', 'Every total comes from the list.', 'One small step at a time, and the program works after each.'],
+    },
     {
       t: 'make',
       id: 'total',
@@ -114,8 +212,97 @@ const report: Page = {
   title: 'Where the money went',
   summary: 'From a list to a report.',
   blocks: [
+    {
+      t: 'start',
+      title: 'One row for each category',
+      scene: 'Forty small payments are on your list: food, bus, tea, food again. A friend asks: what did you spend the most on?',
+      before: 'You go through all forty for food, then through all forty for the bus, and so on.',
+      trouble: 'Ten categories mean ten walks. And a category you did not think of is never added up.',
+      idea: 'Walk through the list **once**. Give each new category a row of its own, and add every amount to its row.',
+      like: [
+        ['table', 'A sheet with one row per category', { any: 'the **map** from name to sum', c: 'two **arrays**: names and sums', cpp: 'a **list of pairs**: name and sum', rust: 'a **list of pairs**: name and sum' }],
+        ['tag', 'The word at the start of a row', 'the **name** you look up'],
+        ['coins', 'The number at its end', 'the **sum** so far'],
+        ['ordered', 'Copy the rows, the largest first', '**sorting** by the sum'],
+      ],
+      terms: [
+        ['Category', 'What the money was for, such as food or bus.'],
+        ['Stable', 'A sort is stable when equal things keep the order they had.'],
+        ['Limit', 'The most a category may cost.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-piles', caption: 'Five receipts, three kinds, one walk.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is asked?', 'Which kind cost the most. So I need one sum for each kind.'],
+        ['Do I know the kinds beforehand?', 'No. They come up while I read. So the sums can’t be fixed variables.'],
+        ['Which picture fits?', 'A pile for each kind. I take a receipt, look at its kind, and put it on its pile.'],
+        ['What does the program need for that?', 'A table that finds the sum when I say the kind.'],
+        ['What if a kind comes up for the first time?', 'Then it has no row. I give it one, beginning at 0, and add to it as usual.'],
+        ['When do I put them in order?', 'At the end. As long as receipts come in, any pile can still become the biggest.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-proj-report', caption: 'Make tea the largest.' },
     { t: 'syntax', id: 'add', title: 'Add to one category' },
+    {
+      t: 'recipe',
+      title: 'How to add up by category, and why',
+      steps: [
+        ['Walk through the expenses once.', 'Each belongs to exactly one category, so one walk is enough.'],
+        ['Is the category new? Give it a row.', 'There must be something to add to.'],
+        ['Add the amount to its row.', 'All sums grow side by side.'],
+        ['Sort the finished rows.', 'While amounts still come in, the order can change.'],
+        ['Then print them.', 'Working out and showing stay apart, so each can change alone.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Six other payments, step by step',
+      goal: 'The amounts are now 30, 30, 10, 50, 20 and 5. Watch which row each one goes to.',
+      algo: 'pl-proj-report',
+      input: { amounts: '30, 30, 10, 50, 20, 5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Votes for the class trip',
+          ask: 'The slips say: sea, hills, sea, zoo, sea, hills. What does the table hold after each slip?',
+          work: ['sea is new: 1. hills is new: 1.', 'sea again: 2. zoo is new: 1.', 'sea again: 3. hills again: 2.'],
+          answer: 'sea 3, hills 2, zoo 1. The same walk, adding 1 each time in place of an amount.',
+        },
+        {
+          title: 'Which street gets the most post?',
+          ask: 'A postman has 500 letters for 30 streets. How many looks with one walk, and how many with a walk for each street?',
+          work: ['One walk: each letter once, so 500.', 'A walk for each street: 30 times 500.'],
+          answer: '500 against 15,000. The answer is the same.',
+        },
+        {
+          title: 'Two that are equal',
+          ask: 'All kinds end at the same sum. Which one is on top?',
+          algo: 'pl-proj-report',
+          input: { amounts: '10, 20, 30, 15, 20, 25' },
+          answer: 'bus, because it came up first. The sort is **stable**: equal ones keep their order.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Databases', 'In SQL, `GROUP BY` makes one row for each group, with its sum beside it.'],
+        ['Spreadsheets', 'A pivot table does the same: one row per category, one number for each.'],
+      ],
+      avoid: ['You want one sum for everything. A plain total needs no rows.', 'Only one category matters. Then skip the others and add.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Sorting the payments, not the sums.', 'The largest single payment is on top, not the largest category.', 'First add up, then sort the rows.'],
+        ['Printing inside the walk.', 'food is printed three times, each time with another sum.', 'Print after the walk, once per row.'],
+      ],
+      points: ['One walk, one row per category.', 'New: make a row. Known: add to it.', 'Add up first, sort second, print last.', 'Equal sums keep the order they came in.'],
+    },
     {
       t: 'make',
       id: 'groups',
@@ -228,7 +415,95 @@ const words: Page = {
   title: 'A word counter',
   summary: 'Hand it any text.',
   blocks: [
+    {
+      t: 'start',
+      title: 'What is a word?',
+      scene: 'Your essay may have 500 words, and none should come up too often. You count by hand. Then you change a sentence, and you count again.',
+      before: 'Without cleaning, a program cuts the text at its spaces and compares the pieces as they are.',
+      trouble: '“The”, “the” and “the,” are three different texts to a computer. One word is counted as three.',
+      idea: 'First make the pieces **look alike**: small letters, no marks. Then count them.',
+      like: [
+        ['scissors', 'Cut the text at its gaps', '**split** at the spaces'],
+        ['filter', 'Take off commas and capitals', '**clean** one piece'],
+        ['list', 'Note each word you have not seen yet', { any: 'the **set** of different words', c: 'the **array** of different words' }],
+      ],
+      but: 'Here only a to z count as letters. A word in Hindi would be wiped away whole.',
+      terms: [
+        ['Piece', 'What stands between two spaces, with its commas and capitals still on it.'],
+        ['Clean', 'Here: every letter small, and everything except a to z gone.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-jars', caption: 'One label, one jar. But what is “the same” label?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How would I count by hand?', 'I would put a mark beside each word I meet. “The” and “the” get marks on the same line.'],
+        ['Would a computer do that?', 'No. It compares sign by sign, and `T` is another sign than `t`.'],
+        ['How can I make it see them as the same?', 'I change them until they really are the same: all small, with no comma on them.'],
+        ['When do I do that?', 'Before the comparison, at one single place. Then the rest of the program only ever sees clean words.'],
+        ['What if nothing is left of a piece?', 'A dash alone becomes an empty text. That is no word, so I leave it out.'],
+        ['What do I call this step?', '**Cleaning** the data. In real programs it is often more work than the counting itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-proj-clean', caption: 'Try a text of your own.' },
+    {
+      t: 'recipe',
+      title: 'From a text to words, and why each step',
+      steps: [
+        ['Cut each line at its spaces.', 'What stands between two gaps may be a word.'],
+        ['Make each piece small, and drop what is no letter.', 'Now the same word always looks the same.'],
+        ['Is anything left? If not, go on.', 'A lone dash or a number is no word here.'],
+        ['Look it up among the words you have.', 'A new one goes in. A known one is only counted.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another text, step by step',
+      goal: 'The text is: Tea, tea - Cup! How many different words does it have?',
+      algo: 'pl-proj-clean',
+      input: { text: 'Tea, tea - Cup!' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Phone numbers',
+          ask: 'Are `98765 43210`, `98765-43210` and `+91 9876543210` the same number?',
+          work: ['Drop everything that is no digit.', 'That leaves 9876543210 twice, and 919876543210 once.', 'Drop the 91 in front when there are 12 digits.'],
+          answer: 'Yes. Clean them once when they come in, then a plain comparison is enough.',
+        },
+        {
+          title: 'Cleaning too much',
+          ask: 'We drop everything but a to z. What becomes of “can’t” and of “COVID-19”?',
+          work: ['“can’t” becomes `cant`. That will do.', '“COVID-19” becomes `covid`: the number is gone.', 'If the number matters, digits must stay.'],
+          answer: 'Cleaning throws something away. Decide what you can do without.',
+        },
+        {
+          title: 'Only marks',
+          ask: 'The text is “Sun - sun!”. How many words are there?',
+          algo: 'pl-proj-clean',
+          input: { text: 'Sun - sun!' },
+          answer: 'One. The dash is empty after cleaning, and the two suns are alike.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Counting on Linux', '`wc` prints how many lines, words and bytes a file has.'],
+        ['Searching', 'A search engine cleans the words of a page and of your question in the same way, so that they match.'],
+        ['Catching spam', 'A filter counts which words come up more often in spam than in other mail.'],
+      ],
+      avoid: ['Capitals or marks mean something, as in a password.', 'The text is not English. Then ask the language’s own library what a letter is.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Counting first, cleaning later.', '“The” and “the” already have two counts.', 'Clean each piece before you look it up.'],
+        ['Forgetting pieces with nothing left.', 'An empty word turns up in the counts.', 'After cleaning, ask whether anything is left.'],
+      ],
+      points: ['Cut, clean, check, count: in this order.', 'Two texts are equal only if every character is.', 'What counts as a word is your decision. Make it once, in one function.'],
+    },
     {
       t: 'make',
       id: 'count',
@@ -327,7 +602,94 @@ const lines: Page = {
   title: 'Which words, and where?',
   summary: 'The counter becomes an index.',
   blocks: [
-    { t: 'viz', algo: 'pl-proj-index' },
+    {
+      t: 'start',
+      title: 'From counting to finding',
+      scene: 'A thick book said something about the sea. Do you read all its pages again, or do you open the list at the back?',
+      before: 'Without such a list, every question means reading the whole text from the top.',
+      trouble: 'Ten questions, ten long walks. The longer the text, the longer each answer takes.',
+      idea: 'Walk through the text **once**, and note for each word the lines it is on. After that, an answer is one look.',
+      like: [
+        ['book', 'The list at the back of a book', 'the **index**'],
+        ['tag', 'A word in that list', 'the **word** you look up'],
+        ['pages', 'The page numbers beside it', 'its **list of lines**'],
+      ],
+      terms: [
+        ['Index', 'A list of words, each with the places where it stands.'],
+        ['Constant', 'A name for a value that never changes, such as TOP for 3.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-index', caption: 'Turn all the pages for each question, or once for all of them.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I answer one question?', 'I read the text from the top, and note where the word comes up.'],
+        ['And the second question?', 'I read the same text again. It hasn’t changed, so I do the same work twice.'],
+        ['Can I do the work before anyone asks?', 'Yes. In one walk I note the lines of **every** word, not only of one.'],
+        ['What do I keep for a word?', 'How often it came up, and on which lines. Two things that belong together: a record.'],
+        ['How do I find its record quickly?', 'With a map: I say the word, and it leads me to the record.'],
+        ['What do I call the whole thing?', 'An **index**, like the one at the back of a book. Every search engine is built on this.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-index', caption: 'Type your own words. A / starts a new line.' },
+    {
+      t: 'recipe',
+      title: 'How to build an index, and why',
+      steps: [
+        ['Number the lines as you read them.', 'The number is the place you will note.'],
+        ['Look the word up. Is it new?', 'A new word starts with a count of 0 and no lines.'],
+        ['Add 1 to its count.', 'Every time it comes up counts.'],
+        ['Note the line, if it is not noted yet.', 'A word twice on one line is still on one line.'],
+        ['Choose what to print at the end.', 'Only then are the counts final.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another text, step by step',
+      goal: 'Three lines: “tea cup”, “tea tea” and “cup”. How often does each word come up, and where?',
+      algo: 'pl-proj-index',
+      input: { text: 'tea cup / tea tea / cup' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which films is she in?',
+          ask: 'You have 1000 films, each with its actors. You want to know the films of one actor, again and again.',
+          work: ['Go through the films once.', 'For each actor in a film, add the film to the list of that actor.', 'Now one look gives you all of them.'],
+          answer: 'You turned “film to actors” round into “actor to films”. That is what an index is.',
+        },
+        {
+          title: 'Is it always worth it?',
+          ask: 'You look for one word, one time, in a short text. Do you build an index?',
+          work: ['Building it means reading everything once.', 'Searching means reading everything once, too.', 'With one question there is nothing to win.'],
+          answer: 'No. It pays from the second question on.',
+        },
+        {
+          title: 'The same word again and again',
+          ask: 'The lines are “tea tea”, “tea” and “cup”. How often is tea counted, and how many lines does it get?',
+          algo: 'pl-proj-index',
+          input: { text: 'tea tea / tea / cup' },
+          answer: 'Three times, on two lines. The count and the lines answer different questions.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Search in a database', 'PostgreSQL can keep one entry for each word, with a list of the places where it stands.'],
+        ['Search engines', 'They look your words up in an index they made before you asked.'],
+      ],
+      avoid: ['You search a short text once. Reading it through is quicker than building a list.', 'The text changes all the time. Then the index has to change with it.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Counting the first line of the input as text.', 'Every line number is one too high.', 'It holds the words to leave out. Start counting after it.'],
+        ['Building the index again for every question.', 'Each answer is as slow as reading the text.', 'Build it once, then only look things up.'],
+      ],
+      points: ['One walk fills the counts and the places.', 'A line is noted once for each word.', 'Work first, questions later: then answers are quick.'],
+    },
     {
       t: 'make',
       id: 'ignore',
@@ -437,7 +799,96 @@ const map: Page = {
   title: 'A game on a map',
   summary: 'Walk around, and mind the walls.',
   blocks: [
+    {
+      t: 'start',
+      title: 'A room on squared paper',
+      scene: 'A vacuum robot is told: east, east, south. After one step there is a wall. How does it know that it can’t go on?',
+      before: 'Without a map, the program needs a question for every single wall: in row 1, column 4, don’t go east.',
+      trouble: 'Move one wall, and you have to rewrite the program.',
+      idea: 'Write the room down as a **grid** of characters. Then one question fits every wall: what stands on the next place?',
+      like: [
+        ['grid', 'Squared paper', 'the **grid**, a list of rows'],
+        ['place', 'Where you stand', 'a **row** and a **column**'],
+        ['route', 'One step north', 'row − 1, the same column'],
+        ['cone', 'A wall', 'the character `#`'],
+      ],
+      but: 'In a maths graph, up means more. In a grid, row 0 is at the top, so north means less.',
+      terms: [
+        ['Place', 'Two numbers: the row and the column.'],
+        ['Direction', 'Two numbers as well: how much the row and the column change.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-robot', caption: 'One robot knows a sentence by heart. The other one looks.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the robot have to know?', 'Where it is, and what is around it.'],
+        ['Can I write a rule for every wall?', 'For this room, yes. For the next room, all over again.'],
+        ['What do all these rules have in common?', 'Each asks: is there a wall on the next place? Only the place is different.'],
+        ['So where do the walls go?', 'Into data: a grid of characters, one for each place. The rule stays in the code, once.'],
+        ['How do I say “the next place”?', 'My row and column, plus a small change: east is column + 1, south is row + 1.'],
+        ['And at the rim of the map?', 'There may be no next place. So I first ask “is it on the map?”, and only then “is it free?”'],
+      ],
+    },
     { t: 'viz', algo: 'pl-proj-walk', caption: 'Can you get both coins?' },
+    {
+      t: 'recipe',
+      title: 'How one move works, and why',
+      steps: [
+        ['Turn the letter into two numbers.', 'Then one line of code does all four directions.'],
+        ['Work out the next place, but don’t go yet.', 'It may be a wall, or lie outside the map.'],
+        ['Is it on the map?', 'Ask this first: outside the map there is nothing to look at.'],
+        ['Is it free?', 'Only now can you look at the character there.'],
+        ['Then move.', 'A lost move has changed nothing, so there is nothing to put right.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Another walk, step by step',
+      goal: 'The same map with the moves w, s, e, s and e. Which of them are lost?',
+      algo: 'pl-proj-walk',
+      input: { moves: 'wsese' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A knight on a chessboard',
+          ask: 'A knight on row 0, column 1 goes 2 one way and 1 the other. Which of its 8 moves stay on the board?',
+          work: ['Up is impossible: the rows −1 and −2 don’t exist.', 'Two down, one to the side: (2, 0) and (2, 2).', 'One down, two to the side: (1, 3), but not (1, −1).'],
+          answer: 'Three. It is the same question for each: is the next place on the board?',
+        },
+        {
+          title: 'A theatre',
+          ask: 'The seats are a grid, with x for taken. Is there a pair of free seats side by side?',
+          work: ['Go through all places.', 'For each free one, look at the place to the east.', 'On the last column there is none: ask that first.'],
+          answer: 'The same two questions as in the game: on the map? free?',
+        },
+        {
+          title: 'Off the map',
+          ask: 'You start in the corner at the top left. The moves are n, n and w. Where does the walk end?',
+          algo: 'pl-proj-walk',
+          input: { moves: 'nnw' },
+          answer: 'Where it began. All three moves are lost, and nothing has to be put right.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Robots', 'ROS, a toolkit for robots, keeps a room as a grid. A cell also says when nobody knows.'],
+        ['Board games', 'A chess board is 8 rows of 8 squares, so a program can keep it as a grid.'],
+      ],
+      avoid: ['Towns and roads. In a grid only neighbours are joined, and a road can lead anywhere.', 'A huge map that is nearly empty. Keep only the places where something stands.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Moving first, asking later.', 'You stand in the wall and have to find the way back.', 'Work out the next place, ask, then move.'],
+        ['Mixing up row and column.', 'You say south, and the player goes east.', 'Row first, then column, everywhere in the program.'],
+      ],
+      points: ['A place is a row and a column. A direction is a change of both.', 'First the edge, then the wall, then the step.', 'New walls change the map, never the program.'],
+    },
     {
       t: 'make',
       id: 'place',
@@ -536,7 +987,94 @@ const lampPage: Page = {
   title: 'The key, the door, the lamp',
   summary: 'Now it can be won, and lost.',
   blocks: [
+    {
+      t: 'start',
+      title: 'When two rules meet',
+      scene: 'A cave has one door, one key and one way out. Your lamp has oil for six steps. With the last drop you reach the way out. Did you win?',
+      before: 'Without thinking about the order, you write each rule where it comes to mind.',
+      trouble: 'Sooner or later two rules fit the same step. Then the one that stands first wins, and nobody decided that.',
+      idea: 'Note what the game must **remember**, and decide the **order** of the questions. Then every step has one clear result.',
+      like: [
+        ['key', 'The key in your pocket', 'a variable that says **yes or no**'],
+        ['door', 'The door', 'a wall, until you have the key'],
+        ['steps', 'The steps you have walked', 'a **counter**, compared with the oil'],
+        ['flag', 'How it ended', 'a word: `inside`, `out` or `dark`'],
+      ],
+      terms: [
+        ['State', 'Everything the program remembers from one step to the next.'],
+        ['Turn', 'One round of the loop: one move, and all it causes.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-proj-story-oil', caption: 'One walk, two judges, and two questions in another order.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What has to be remembered from step to step?', 'Where I am, the steps so far, and whether I have the key. Not more.'],
+        ['Why is that worth writing down?', 'It is all the program knows. If something is missing there, no rule can ask about it.'],
+        ['What happens in one step?', 'Several things: I move, I pick something up, the oil goes down, the game may end.'],
+        ['Can two rules fit at the same time?', 'Yes. With the last drop I reach the way out: “no oil” and “out” are both true.'],
+        ['Who decides then?', 'The rule that stands first in the code. So the order is a decision, and I want to make it myself.'],
+        ['How do I make sure that it stays so?', 'With a test for exactly that moment: oil for six steps, way out on the sixth.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-proj-lamp', caption: 'Is oil for 5 steps enough?' },
+    {
+      t: 'recipe',
+      title: 'The order of the questions, and why',
+      steps: [
+        ['Can the next place be entered?', 'A bump is no step, so it must not use oil.'],
+        ['Move, and count the step.', 'From here on, the step has happened.'],
+        ['What do you stand on: a coin, the key, the way out?', 'The way out ends the game, even with the last drop.'],
+        ['Is the oil used up?', 'This comes last, because reaching the way out should win.'],
+      ],
+    },
+    {
+      t: 'worked',
+      title: 'Less oil, step by step',
+      goal: 'The same cave, with oil for only 4 steps. Where does it get dark?',
+      algo: 'pl-proj-lamp',
+      input: { oil: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A lift',
+          ask: 'The doors are closing. Someone presses “open”, and someone else has pressed floor 5. What comes first?',
+          work: ['State: the floor, the doors, and the buttons pressed.', '“Open” and “go to 5” both fit now.', 'Going off with somebody in the door is dangerous.'],
+          answer: 'Open first. Where safety is at stake, its question stands on top.',
+        },
+        {
+          title: 'A discount and a voucher',
+          ask: 'A cart of 1000 rupees gets 10% off and a voucher of 100. In which order?',
+          work: ['First 10% off: 900. Then the voucher: 800.', 'First the voucher: 900. Then 10% off: 810.'],
+          answer: '800 or 810. Both are right sums, so the shop has to decide. The code will do one of the two in any case.',
+        },
+        {
+          title: 'Exactly enough',
+          ask: 'The way takes 5 steps. What happens with oil for exactly 5?',
+          algo: 'pl-proj-lamp',
+          input: { oil: '5' },
+          answer: 'You are out. The way out is asked before the oil, so the last drop is enough.',
+        },
+      ],
+    },
+    {
+      t: 'use',
+      good: [
+        ['Firewalls', 'They go through their rules from the top. A rule that says “drop” ends the search at once.'],
+        ['Connections', 'A TCP connection is always in one named state, such as LISTEN or ESTABLISHED.'],
+      ],
+      avoid: ['Rules that can never meet. Any order works, so take the one that reads best.', 'A value you can work out from others. Remember it as well, and one day the two disagree.'],
+    },
+    {
+      t: 'recap',
+      mistakes: [
+        ['Counting the step before you ask about the place.', 'Bumping into the door uses up oil.', 'Count after the move.'],
+        ['Letting the loop go on after the end.', 'The player walks on in the dark.', 'Leave the loop as soon as the game is won or lost.'],
+      ],
+      points: ['State is what the next step needs to know.', 'When two rules meet, their order decides. Choose it.', 'Win, lose, still inside: each ending has its own word.'],
+    },
     {
       t: 'make',
       id: 'door',

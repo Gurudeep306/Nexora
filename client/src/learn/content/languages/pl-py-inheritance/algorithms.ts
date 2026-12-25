@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Inheritance: the way up to a method, what super() does, the order with two
@@ -152,4 +153,4 @@ export const has: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [up, sup, mro, has]
+export const algorithms: Algorithm[] = [...stories, up, sup, mro, has]

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Properties and dataclasses: an attribute that is worked out, a setter that
@@ -163,4 +164,4 @@ export const factory: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [prop, setter, made, factory]
+export const algorithms: Algorithm[] = [...stories, prop, setter, made, factory]

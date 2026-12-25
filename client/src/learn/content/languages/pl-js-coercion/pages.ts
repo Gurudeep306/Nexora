@@ -24,6 +24,17 @@ const plus: Page = {
         ['NaN', '“Not a number”: the result when a calculation makes no sense.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-coe-story-signs', caption: 'Two people, the same signs. Try 1 and 5.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why do both people think they are right?', 'Each has a good way to read the signs. One counts, the other hangs them side by side. Nobody said which one is wanted.'],
+        ['What would you have to ask them?', '“Is this an amount, or is it something written?” An amount can be added. Written things can only be put next to each other.'],
+        ['Can you see it in the sign itself?', 'Not in the shape: a 2 looks the same in both cases. In a program you see it by the quotes: `2` or `"2"`.'],
+        ['Who decides, if nobody asks?', 'JavaScript does, by a fixed rule. With one text next to `+`, it hangs them side by side. Both can be written, but not both can be added.'],
+        ['So where should I decide?', 'At the entrance, once: what comes in is made an amount right there. This turning is called **conversion**, and `Number(text)` does it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-plus', caption: 'Then put the text first.' },
     { t: 'syntax', id: 'convert', title: 'Convert it yourself' },
     {
@@ -57,6 +68,38 @@ const plus: Page = {
         { do: '`"6" / "2"`: division knows only numbers. Both are converted, and 6 / 2 is 3.' },
         { do: '`"6" + "2"`: plus knows texts, too. Both are texts, so they are glued: 62.' },
         { do: 'Print both.', out: '3 62' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Nothing, and then a text',
+          ask: 'What becomes of `7 + null + "5"`? Go from left to right.',
+          algo: 'pl-js-coe-plus',
+          input: { e: '7 + null + "5"' },
+          answer: '`"75"`. First two that can be added: 7 and null, which counts as 0. Then a text comes, and it glues.',
+        },
+        {
+          title: 'The total of a form',
+          ask: 'A form gives `"250"` for the price and `"40"` for the delivery. The page shows 25040. What went wrong, and where?',
+          work: [
+            'Both fields give text, although only digits were typed in.',
+            'Text plus text is glued: `"25040"`.',
+            'Turn both into numbers where they come in: 250 and 40.',
+          ],
+          answer: '`Number("250") + Number("40")` is 290.',
+        },
+        {
+          title: 'Only one of the two is converted',
+          ask: 'Somebody repairs it with `Number("250") + "40"`. Is it enough?',
+          work: [
+            'On the left stands the number 250 now.',
+            'On the right there is still a text.',
+            'One text is enough: glue.',
+          ],
+          answer: 'No, it is still `"25040"`. Both sides must be numbers.',
+        },
       ],
     },
     {
@@ -143,6 +186,17 @@ const loose: Page = {
         ['Strict', '`===` compares kind and value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-coe-story-money', caption: 'One friend changes the money without a word. Now ask the strict one.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Can I say whether 90 and 180 are the same?', 'As numbers, no. As money, I can’t say yet. First I must know which money it is.'],
+        ['What are the two ways to go on?', 'Say “different money, so not the same”, and stop. Or change one into the other, and then compare.'],
+        ['What is bad about changing it silently?', 'You get a yes, and don’t see that something was changed. Next time the rate is another one, and nobody knows why the answer is.'],
+        ['How would a careful person do it?', 'They say aloud: “I change your rupees into yen now.” Then they compare. Everybody can check both steps.'],
+        ['How is this said in JavaScript?', '**`===`** never changes anything. **`==`** changes silently. The careful way is `Number(a) === b`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-loose', caption: 'Then compare null with 0, and "" with 0.' },
     { t: 'syntax', id: 'equal', title: 'Ways to ask' },
     {
@@ -177,6 +231,38 @@ const loose: Page = {
         { do: '`"0" == 0`: the text becomes the number 0: true.' },
         { do: '`"" == "0"`: both are texts, nothing is converted. They differ: false.' },
         { do: 'Print all three.', out: 'true true false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Null and zero',
+          ask: 'Nothing and zero look alike. Does `==` think so, too?',
+          algo: 'pl-js-coe-loose',
+          input: { a: 'null', b: '0' },
+          answer: '`false` with both. For `==`, null is equal only to null and undefined.',
+        },
+        {
+          title: 'The question of the ticket machine',
+          ask: 'The age comes from a form as `"18"`. The program asks `age === 18`. What does it say to somebody who is 18?',
+          work: [
+            'On the left is a text, on the right a number.',
+            '`===` changes nothing. Two kinds: not equal.',
+            'The machine says no, although the age is right.',
+          ],
+          answer: '`false`. Convert first: `Number(age) === 18`.',
+        },
+        {
+          title: 'Two carts with the same things',
+          ask: '`{ tea: 2 } === { tea: 2 }`. And with two signs?',
+          work: [
+            'Each pair of braces makes a new object.',
+            'For objects, both ways ask: is it the very same one?',
+            'They are of the same kind already, so `==` changes nothing either.',
+          ],
+          answer: '`false`, both times. Compare the fields instead.',
+        },
       ],
     },
     {
@@ -270,6 +356,17 @@ const truthy: Page = {
         ['Truthy', 'Everything else, also `"0"`, `[]` and `{}`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-coe-story-sugar', caption: 'Watch the guest who says zero. Then send the other waiter.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many different answers can a guest give?', 'A number of spoons, also zero. Or no answer at all, because the guest did not hear the question.'],
+        ['What do zero and no answer have in common?', 'In both cases you see no sugar on the paper. That is why a hurried waiter mixes them up.'],
+        ['Why does it matter?', '“Zero” is a wish. Whoever brings two spoons ignores it. Silence is no wish, so the usual two are fine.'],
+        ['What must the good waiter ask himself?', 'Not “is there any sugar on it?”, but “did the guest say something?” These are two questions.'],
+        ['Which sign asks which question?', '**`||`** asks “does it count as something?”, and 0 does not. **`??`** asks “is anything there at all?”, and 0 is.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-or', caption: 'Then try "0", and null.' },
     { t: 'syntax', id: 'false-ones', title: 'What counts as false' },
     {
@@ -304,6 +401,38 @@ const truthy: Page = {
         { do: '`[]` is an object, even with nothing in it: true.' },
         { do: '`""` is the empty text: false.' },
         { do: 'Print all three.', out: 'true true false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A zero in quotes',
+          ask: 'Now v is `"0"`, a text with one character. Who brings the 5?',
+          algo: 'pl-js-coe-or',
+          input: { v: '"0"' },
+          answer: 'Nobody. A text that is not empty counts as true, so both keep the `"0"`.',
+        },
+        {
+          title: 'The number of children',
+          ask: 'A form stores `children: 0`. The page prints `user.children || "not said"`. What does it print, and what should it?',
+          work: [
+            '0 counts as false, so `||` goes on to the right.',
+            'It prints “not said”, though the person did say it.',
+            '`??` looks only for null and undefined. 0 is neither.',
+          ],
+          answer: 'It prints `not said`. With `??` it prints 0.',
+        },
+        {
+          title: 'A name of no letters',
+          ask: 'Somebody leaves the field for the name empty and sends `""`. Which sign gives `"guest"`?',
+          work: [
+            '`"" ?? "guest"`: something is there, a text. It stays empty.',
+            '`"" || "guest"`: the empty text counts as false.',
+            'Here an empty text means “missing”, so this is what we want.',
+          ],
+          answer: '`||` this time. First ask what an empty value means.',
+        },
       ],
     },
     {
@@ -392,6 +521,18 @@ const objects: Page = {
         ['toString', 'A method that gives the object as a text.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-coe-story-parcels', caption: 'One parcel has no label. What happens to the sum?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the clerk need from each parcel?', 'One number that can be added. Not the colour, not what is in it.'],
+        ['Does the clerk want to open each one?', 'No. Then the clerk would have to know how each kind is packed. The parcel should say it by itself.'],
+        ['What does a label change?', 'The question “how much?” now has an answer, on the outside. The clerk reads it and goes on.'],
+        ['And if there is no label?', 'All one can write down is “a parcel”. It is true, and of no use for a sum.'],
+        ['And if somebody wants to know what it is?', 'Then the number does not help. It takes a second label with words on it.'],
+        ['How does an object get these two labels?', 'With two methods: **`valueOf`** answers “how much?”, and **`toString`** answers “what is it?”'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-coe-object', caption: 'Then try String(price). Another method is asked.' },
     { t: 'syntax', id: 'speak', title: 'How an object answers' },
     {
@@ -426,6 +567,39 @@ const objects: Page = {
         { do: 'So it asks `toString`: the text `1,2`.', now: { left: '"1,2"' } },
         { do: 'The same for `[3]`.', now: { left: '"1,2"', right: '"3"' } },
         { do: 'Two texts are glued. No comma comes between them.', now: { left: '"1,2"', right: '"3"' }, out: '1,23' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The price, twice',
+          ask: 'The price holds 7. Which method is asked for `price * 2`?',
+          algo: 'pl-js-coe-object',
+          input: { e: 'price * 2', n: '7' },
+          answer: '`valueOf`, because `*` wants a number. It says 7, so the result is 14.',
+        },
+        {
+          title: 'How many days until the exam?',
+          ask: '`today` and `exam` are two Dates. Why can you write `exam - today`?',
+          work: [
+            '`-` wants numbers, so each Date is asked for `valueOf`.',
+            'It says the milliseconds since the start of 1970.',
+            'The difference is in milliseconds, too.',
+            'One day has 1000 · 60 · 60 · 24 of them.',
+          ],
+          answer: 'Divide by 86,400,000, and you have days.',
+        },
+        {
+          title: 'A person on the screen',
+          ask: '`const p = { name: "Ila" }`, and the page shows `"Hello " + p`. What stands there?',
+          work: [
+            '`+` asks for `valueOf`, and gets the object itself. That does not help.',
+            'Then `toString`. A plain object has only the usual one.',
+            'It says `[object Object]`.',
+          ],
+          answer: '`Hello [object Object]`. You meant the field: `"Hello " + p.name`.',
+        },
       ],
     },
     {

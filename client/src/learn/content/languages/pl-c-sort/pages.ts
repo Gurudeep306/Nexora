@@ -24,6 +24,18 @@ const functions: Page = {
         ['Callback', 'A function that you hand over, for another one to call.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-srt-story-garden', caption: 'Watch what changes on the second day, and what does not.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do my three loops have in common?', 'Everything but one line: the walk, the counter, the end. Only the question about each number differs.'],
+        ['Can I hand a number to a function?', 'Yes, as an argument. The function works with whatever value it gets.'],
+        ['Can I hand over a question as well?', 'A question is code. For that, code would have to be something a variable can hold.'],
+        ['Where is the code of a function while the program runs?', 'In memory, like everything else. So it begins at an address.'],
+        ['And an address fits into a variable?', 'Yes, that is what a pointer is for. Its type also says what the function takes and gives.'],
+        ['What have I got now?', 'A variable that says which function to run: a **function pointer**. The function you hand over is a **callback**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-srt-fp' },
     { t: 'syntax', id: 'functions', title: 'Read it from the name outwards' },
     {
@@ -54,6 +66,38 @@ const functions: Page = {
       goal: 'The same call with 6 and 2, for two functions.',
       algo: 'pl-c-srt-fp',
       input: { a: '6', b: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two filters',
+          ask: '`count` walks over 4, 12, 7, 30. The test is “10 or more”, then “odd”. What does it give each time?',
+          work: [
+            '10 or more: 12 and 30 pass.',
+            'Odd: only 7 passes.',
+            'The loop in count was the same both times.',
+          ],
+          answer: '2, then 1.',
+        },
+        {
+          title: 'Brackets too early',
+          ask: '`count(xs, 4, is_odd)` or `count(xs, 4, is_odd(3))`: which one hands over the function?',
+          work: [
+            '`is_odd` alone is its address.',
+            '`is_odd(3)` runs it now, and gives a number: 1.',
+            'count wants something it can call for each item.',
+          ],
+          answer: 'The first one. The name without brackets means the function itself.',
+        },
+        {
+          title: 'A nought in it',
+          ask: 'Which of the two functions gives 0 for 0 and 5?',
+          algo: 'pl-c-srt-fp',
+          input: { a: '0', b: '5' },
+          answer: 'mul. The call `op(0, 5)` is written the same way both times. What op holds decides.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +182,18 @@ const compare: Page = {
         ['Cast', 'Telling the compiler which type is meant, as in `(const int *)a`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-srt-story-backs', caption: 'Then give both the same height.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need to know to put things in order?', 'Which of two goes first. If I can say that for every two of them, the whole order is settled.'],
+        ['How many answers are there?', 'Three: the first one, the second one, or it does not matter.'],
+        ['How can a function give one of three answers?', 'With a number. Its sign is enough: minus, zero, plus.'],
+        ['What does the function get to see?', 'It should serve ints, prices and names. So it gets two addresses, with no type at all.'],
+        ['How do I get from an address to the value?', 'I know what lies there, so I say it: a cast to the right pointer type, then follow it.'],
+        ['What is such a function called?', 'A **compare function**: two `const void *` in, one sign out.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-srt-cmp' },
     { t: 'syntax', id: 'compare', title: 'From an address to a number' },
     {
@@ -168,6 +224,38 @@ const compare: Page = {
       goal: 'Go through 2, 9, 9 and 4, two neighbours at a time.',
       algo: 'pl-c-srt-cmp',
       input: { a: '2 9 9 4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The dearest first',
+          ask: 'Prices should go from high to low. What does cmp give for 40 and 90?',
+          work: [
+            '90 belongs in front.',
+            'So the second one goes first, and that is plus.',
+            'In code: `(x < y) - (x > y)`.',
+          ],
+          answer: '1. Turning the two signs round turns the whole order round.',
+        },
+        {
+          title: 'Prices with a point',
+          ask: 'For doubles, someone writes `return x - y;`. What comes out for 9.9 and 9.5?',
+          work: [
+            '9.9 − 9.5 is about 0.4.',
+            'cmp returns an int, so what is behind the point is cut off.',
+            '0 means equal.',
+          ],
+          answer: '0, and that is wrong. `(x > y) - (x < y)` works for every number type.',
+        },
+        {
+          title: 'Two twins',
+          ask: 'What does it say about 5 and 5?',
+          algo: 'pl-c-srt-cmp',
+          input: { a: '5 5' },
+          answer: '0. Neither has to go first, and qsort may leave them in any order.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -249,6 +337,18 @@ const qsort: Page = {
         ['Generic', 'Made for every type, because the type’s part is handed in.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-srt-story-office', caption: 'Your part is only the answers.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does it take to sort?', 'Two different things: moving items about, and knowing which of two goes first.'],
+        ['Which of the two depends on my data?', 'Only the second. Moving is the same for numbers, names and records.'],
+        ['What does somebody need who only moves?', 'Where the items begin, how many there are, and how many bytes one of them has.'],
+        ['And when they need an order?', 'Then they ask me. I hand over my compare function, and they call it as often as they like.'],
+        ['How often will that be?', 'Sorting by hand with two loops: about half a million times for 1000 items. A good method needs some 10000.'],
+        ['Who has written the good method already?', 'The library: `qsort`. You bring the four things, and it is a **generic sort**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-srt-qsort' },
     { t: 'syntax', id: 'qsort', title: 'Where, how many, how big, which order' },
     {
@@ -279,6 +379,38 @@ const qsort: Page = {
       goal: 'Sort 3, 1 and 2. The answers of cmp decide each move.',
       algo: 'pl-c-srt-qsort',
       input: { a: '3 1 2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Eight prices',
+          ask: '`double p[8]` is to be sorted. Which four things does qsort get?',
+          work: [
+            'Where: `p`.',
+            'How many: 8.',
+            'Bytes of one: `sizeof p[0]`, 8 on most machines.',
+            'How to compare: a function for doubles.',
+          ],
+          answer: '`qsort(p, 8, sizeof p[0], cmp_double);`',
+        },
+        {
+          title: 'The middle value',
+          ask: 'Five times for a run: 14, 11, 19, 12, 15. Which one is in the middle?',
+          work: [
+            'Sort them: 11, 12, 14, 15, 19.',
+            'The middle place of five is place 2.',
+          ],
+          answer: '14. Sorting first makes many questions easy: the middle, the largest three, doubles.',
+        },
+        {
+          title: 'In order already',
+          ask: 'How many questions does the animation ask about 1, 2, 3?',
+          algo: 'pl-c-srt-qsort',
+          input: { a: '1 2 3' },
+          answer: 'Two, and nothing moves. The real qsort may ask more often.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -365,6 +497,17 @@ const records: Page = {
         ['Tie', 'Two items with the same key.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I want the list to look?', 'High marks on top. And two with the same marks by their names.'],
+        ['What are the items now?', 'Whole students. When one moves, the marks and the name have to move together.'],
+        ['What do I hand to the compare function?', 'The addresses of two students. From there it can read any field.'],
+        ['Which field do I ask first?', 'The one that matters most. If the marks differ, the answer is there, and nothing else counts.'],
+        ['And if they are the same?', 'Then the first question gave no answer. Only now do I ask the second one.'],
+        ['What do I call that?', 'Sorting by **two keys**: leave with the first difference, else go on to the next key.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-srt-keys' },
     { t: 'syntax', id: 'records', title: 'Two keys' },
     {
@@ -395,6 +538,38 @@ const records: Page = {
       goal: 'dev 70, asha 90 and ravi 70. Which pair needs the alphabet?',
       algo: 'pl-c-srt-keys',
       input: { s: 'dev 70 asha 90 ravi 70' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Cheap flights',
+          ask: 'Cheapest first, then the earliest. 4500 at 9:00, 3900 at 18:00, 3900 at 7:00. In which order?',
+          work: [
+            '3900 beats 4500, so both cheap ones go in front.',
+            '3900 and 3900 are a tie, so look at the time.',
+            '7:00 is before 18:00.',
+          ],
+          answer: '3900 at 7:00, 3900 at 18:00, 4500 at 9:00.',
+        },
+        {
+          title: 'Birthdays',
+          ask: 'Sort dates that have a day, a month and a year. Which is asked first?',
+          work: [
+            'The year weighs most: any day of 2004 is before any day of 2005.',
+            'Same year: the month.',
+            'Same month: the day.',
+          ],
+          answer: 'Year, month, day. Three keys, and the same pattern: leave with the first difference.',
+        },
+        {
+          title: 'Everybody the same',
+          ask: 'om and ira both have 60 marks. What decides?',
+          algo: 'pl-c-srt-keys',
+          input: { s: 'om 60 ira 60' },
+          answer: 'Only the name. ira moves up, and takes the 60 along.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -477,6 +652,18 @@ const search: Page = {
         ['Key', 'What you are looking for.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-srt-story-book', caption: 'Try dog: a word that is not in the book.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'A long row of items, and one I am looking for.'],
+        ['What does one look tell me in an unsorted row?', 'Only that it is this one, or not. The others may still be anywhere.'],
+        ['And in a sorted row?', 'More: whether mine lies before or behind it. So one look answers for many items at once.'],
+        ['Which item should I look at, then?', 'The one that rules out the most, whatever the answer. That is the one in the middle.'],
+        ['How fast does that get small?', '1000, 500, 250, 125: after ten looks, nothing is left of a thousand.'],
+        ['Who does it for me?', '`bsearch`, with the same compare function that sorted the row. The method is called **binary search**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-srt-bsearch', caption: 'Try a number that is not there.' },
     { t: 'syntax', id: 'search', title: 'It gives an address, or NULL' },
     {
@@ -507,6 +694,37 @@ const search: Page = {
       goal: 'Look for 10 in the same seven numbers.',
       algo: 'pl-c-srt-bsearch',
       input: { a: '3 8 12 20 31 44 57', key: '10' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A class list',
+          ask: '1000 names in order. How many looks does it take at most?',
+          work: [
+            'Each look halves what is left.',
+            '1000, 500, 250, 125, 62, 31, 15, 7, 3, 1.',
+          ],
+          answer: '10. For 2000 names it is just one more.',
+        },
+        {
+          title: 'Not sorted',
+          ask: 'Look for 5 in 5, 1, 4, 2, 3 by halving. Is it found?',
+          work: [
+            'The middle one is 4, and 5 is larger.',
+            'So the left half is thrown away, and the 5 with it.',
+            'In 2 and 3 there is no 5.',
+          ],
+          answer: 'No, although it stands right in front. Without order, the look at the middle says nothing about the rest.',
+        },
+        {
+          title: 'The very first one',
+          ask: 'How many looks for 3, the smallest of the seven numbers?',
+          algo: 'pl-c-srt-bsearch',
+          input: { key: '3' },
+          answer: 'Three. No item of seven needs more than three looks.',
+        },
+      ],
     },
     {
       t: 'use',

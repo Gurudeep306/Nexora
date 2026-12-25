@@ -8,6 +8,31 @@ const change: Page = {
   summary: 'Some methods give a new array. Others change the one you have.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this track is for',
+      points: [
+        ['page', 'Why JavaScript was made', 'In May 1995, Brendan Eich built the first version at Netscape in ten days. A few lines should bring a page to life.'],
+        ['hand', 'What a page has to do', 'It waits for a click, a key, an answer from far away. It must not stand still while it waits.'],
+        ['people', 'Where it runs today', 'In every browser, and with Node on servers and on your own computer, too.'],
+        ['bulb', 'What you know already', 'Variables, loops, functions, lists and maps work as on the shared path. Here they get their JavaScript tools.'],
+        ['fork', 'What is different here', 'Objects without a class, a word `this` that changes its meaning, and work that finishes later.'],
+      ],
+      stops: [
+        ['Array methods', 'You can change, sort, search and sum a list, and know whether the old one stays.'],
+        ['Map, Set and WeakMap', 'You can look things up by any key, and compare two groups.'],
+        ['Spread, rest and destructuring', 'You can take values apart and put them together in one line.'],
+        ['JSON, dates and regular expressions', 'You can send data, count days and check what somebody typed.'],
+        ['Objects', 'You can read, copy and list objects without surprises.'],
+        ['this', 'You can say which object a function is working for.'],
+        ['Prototypes', 'You know where a method is found when the object does not have it.'],
+        ['Classes', 'You can make many objects from one plan and protect what is inside.'],
+        ['== and ===', 'You know when JavaScript changes a value by itself, and how to prevent it.'],
+        ['The event loop', 'You can say in which order things run, and why a page freezes.'],
+        ['Promises, async and await', 'You can write work that takes time, line by line.'],
+        ['Modules', 'You can split a program into files that find each other.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'A copy, or the one you have',
       scene: 'A family keeps one shopping list on the fridge. You tear off two lines to shop for them. Now those two are missing for everybody else.',
@@ -22,6 +47,18 @@ const change: Page = {
       terms: [
         ['Array', 'JavaScript’s list: items in a row, counted from 0.'],
         ['Method', 'A function that belongs to a value. You call it with a dot: `xs.push(4)`.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-js-arr-story-fridge', caption: 'One list for the whole family. Then type copy instead of tear.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need from the list?', 'Two of its lines, in my hand, so that I can shop for them.'],
+        ['Who else reads this list?', 'The whole family. There is one sheet, and everybody looks at that one.'],
+        ['What if I tear the two lines off?', 'I have them, and nobody else does. The next person never learns that they were on the list.'],
+        ['What if I copy them onto a new sheet?', 'I have my two lines, and the fridge still shows all five. It costs a moment of writing.'],
+        ['So which way is right?', 'It depends on one thing: does anybody else read this sheet? If it is only mine, tearing is quicker.'],
+        ['What must I know about a method, then?', 'Whether it tears or copies. Every array method is one of the two: it **changes the array**, or it **gives you a new one**.'],
       ],
     },
     { t: 'viz', algo: 'pl-js-arr-cut', caption: 'Now type splice, and look at xs.' },
@@ -58,6 +95,39 @@ const change: Page = {
         { do: '`reverse` turns this array round and hands the same one back. So `b` points to it, too.', now: { a: '[3, 2, 1]', b: '[3, 2, 1]' } },
         { do: 'Push 9 through `b`. There is only one array, so `a` sees the 9 as well.', now: { a: '[3, 2, 1, 9]', b: '[3, 2, 1, 9]' } },
         { do: 'Print `a`.', now: { a: '[3, 2, 1, 9]', b: '[3, 2, 1, 9]' }, out: '[ 3, 2, 1, 9 ]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two waiting numbers are called',
+          ask: 'Now with `splice` and five numbers: 6, 2, 9, 4, 7. What is left in xs?',
+          algo: 'pl-js-arr-cut',
+          input: { m: 'splice', xs: '6 2 9 4 7' },
+          answer: '6, 4 and 7. The two that were called have left the array.',
+        },
+        {
+          title: 'Monday’s seats, Tuesday’s seats',
+          ask: 'Monday’s plan is Ana, Raj, Sam. On Tuesday, Om sits in Sam’s place. Both plans must stay. What do you write?',
+          work: [
+            '`const tuesday = monday` makes no second plan, only a second name.',
+            'So `tuesday[2] = "Om"` would change Monday’s plan, too.',
+            '`monday.with(2, "Om")` gives a new array: Ana, Raj, Om.',
+            'Monday’s plan still says Ana, Raj, Sam.',
+          ],
+          answer: '`const tuesday = monday.with(2, "Om")`',
+        },
+        {
+          title: 'More than there is',
+          ask: 'Three buses: 5, 6, 7. What does `buses.slice(1, 9)` give?',
+          work: [
+            'It wants the places 1 to 8.',
+            'Only the places 1 and 2 exist.',
+            '`slice` takes what is there. It does not complain.',
+          ],
+          answer: '`[ 6, 7 ]`, and no error. `buses.slice(5)` gives an empty array.',
+        },
       ],
     },
     {
@@ -144,6 +214,18 @@ const sort: Page = {
         ['Comparing function', 'Gets two items. Below 0: the first goes first. Above 0: the second. 0: equal.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-arr-story-houses', caption: 'Put 7, 8 and 9 in: then even the letter rule is right.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'The houses in the order in which they stand in the street: 1, 9, 10.'],
+        ['How were they filed?', 'Like words: first sign against first sign. “10” begins with 1, and 1 comes before 9.'],
+        ['Is that way wrong?', 'Not for words. A dictionary does exactly this. The drawer can’t know that these signs mean numbers.'],
+        ['Who does know it?', 'I do. So I have to say how two of them are compared.'],
+        ['Do I need a rule for the whole row?', 'No. If I can say for any two which one goes first, the whole row can be put in order.'],
+        ['How short can my answer be?', 'One number: below 0 means the first goes first. For numbers, `a - b` says just that. This small rule is a **comparing function**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-sort', caption: 'Compare as number, and the same three end differently.' },
     { t: 'syntax', id: 'rules', title: 'The rule is a function' },
     {
@@ -178,6 +260,38 @@ const sort: Page = {
         { do: 'Ravi and Asha: 90 - 75 is above 0, so Asha goes before Ravi.' },
         { do: 'Zoya and Asha: 90 - 90 is 0. The second rule is asked, and “Asha” comes before “Zoya”.' },
         { do: 'Print the names in the new order.', out: 'Asha\nZoya\nRavi' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three prices, no rule',
+          ask: 'The prices are 25, 3 and 100. In which order does `sort()` put them?',
+          algo: 'pl-js-arr-sort',
+          input: { by: 'text', xs: '25 3 100' },
+          answer: '100, 25, 3: just the wrong way round. As texts, 1 comes before 2, and 2 before 3.',
+        },
+        {
+          title: 'A class list',
+          ask: 'The names are raj, Zoya and Asha. What do `sort()` and `localeCompare` make of them?',
+          work: [
+            'Without a rule, all capital letters come before all small ones: Asha, Zoya, raj.',
+            '`localeCompare` looks at the letters first, as a person would.',
+            'Then a comes before r, and r before z.',
+          ],
+          answer: '`sort()` gives Asha, Zoya, raj. With `localeCompare` it is Asha, raj, Zoya.',
+        },
+        {
+          title: 'Two films of the same length',
+          ask: 'The film Sea lasts 120 minutes, Fog 95 and Ice 120. Sort them by length. Which comes second?',
+          work: [
+            '95 is the smallest, so Fog goes first.',
+            'Sea and Ice: 120 - 120 is 0, so the rule calls them equal.',
+            'Equal items keep the order they had, and Sea stood before Ice.',
+          ],
+          answer: 'Sea. The order is Fog, Sea, Ice.',
+        },
       ],
     },
     {
@@ -266,6 +380,18 @@ const ask: Page = {
         ['undefined', 'JavaScript’s word for “there is no value here”.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-arr-story-guests', caption: 'One question for each guest. Put the allergy at 0: nobody has one.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the cook want to know?', 'Only yes or no. Not who it is, and not how many.'],
+        ['What do I ask each guest?', 'The same question every time: are you allergic to nuts?'],
+        ['Must I ask all forty?', 'No. After the first yes, no other answer can change the result.'],
+        ['When am I sure of a no?', 'Only after the last guest. Anyone I have not asked could be the one.'],
+        ['What if I ask whether everybody has paid?', 'Then it is turned round. The first no settles it, and a yes is sure only at the end.'],
+        ['What is left for me to write?', 'Only the question. Walking and stopping are the same each time, so a method does them: **`some`**, **`every`** or **`find`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-ask', caption: 'Try every, then find. When does each one stop?' },
     { t: 'syntax', id: 'search', title: 'What do you want to know?' },
     {
@@ -300,6 +426,38 @@ const ask: Page = {
         { do: '`every` looks for a no. There is none, so its answer is true.', now: { xs: '[]' } },
         { do: '`some` looks for a yes. There is none, so its answer is false.', now: { xs: '[]' } },
         { do: 'Print both.', now: { xs: '[]' }, out: 'true false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first bus with a seat',
+          ask: 'Four buses have 0, 0, 3 and 12 free seats. What do `find` and `findIndex` give for “more than 0”?',
+          work: [
+            '0: no. The next 0: no.',
+            '3: yes. Both stop here.',
+            'The bus with 12 seats is never asked.',
+          ],
+          answer: '`find` gives 3, the seats. `findIndex` gives 2, the place.',
+        },
+        {
+          title: 'Did everybody pass?',
+          ask: 'The marks are 6, 9, 5 and 8. Does `every` stop early when it asks for “above 4”?',
+          algo: 'pl-js-arr-ask',
+          input: { m: 'every', xs: '6 9 5 8', k: '4' },
+          answer: 'No. No mark says no, so all four are asked. The answer is `true`.',
+        },
+        {
+          title: 'A zero that was found',
+          ask: 'The stock is 5, 0, 8. You write `const gone = stock.find((n) => n < 1)`, then `if (gone)`. What goes wrong?',
+          work: [
+            '5: no. 0: yes, so `find` gives 0.',
+            '`if (0)` counts as no, although something was found.',
+            'The sign for “not found” is `undefined`, not 0.',
+          ],
+          answer: 'The sold-out item is missed. Ask `gone !== undefined`, or use `some`.',
+        },
       ],
     },
     {
@@ -387,6 +545,18 @@ const reduce: Page = {
         ['Start value', 'What the result is before the first item: 0 for a sum, `{}` for counting.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-arr-story-bill', caption: 'Only one number is kept in mind, however long the bill is.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'Many lines on a bill, and one number at the end.'],
+        ['Must I keep all the lines in mind?', 'No. After each line, one number says everything I need about the lines so far.'],
+        ['What happens at each line?', 'The old number and the new line go in, and a new number comes out. It is the same small step every time.'],
+        ['What do I have in mind before the first line?', '0, because nothing is added up yet. For a bill with no lines, 0 is right as well.'],
+        ['Must it be a number?', 'No. To know how much each customer spent, I would carry a small table from line to line.'],
+        ['What do I have to say, then?', 'The small step, and what to begin with. Carrying one result from item to item is what **`reduce`** does.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-arr-reduce', caption: 'sum is an object here. Each turn gets it and hands it on.' },
     { t: 'syntax', id: 'groups', title: 'Bring together, or flatten' },
     {
@@ -422,6 +592,39 @@ const reduce: Page = {
         { do: '`flatMap` opens each result and puts the words in one row.', now: { b: "['a', 'b', 'tea']" } },
         { do: '`a` has two items.', out: '2' },
         { do: '`b` has three.', out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The wettest day',
+          ask: 'It rained 12, 30 and 7 mm. Find the largest number with `reduce`. What is carried along?',
+          work: [
+            'Carry the largest so far. Begin with 0: rain is never less.',
+            '12 is more than 0, so carry 12.',
+            '30 is more than 12, so carry 30.',
+            '7 is less than 30. Carry 30 on.',
+          ],
+          answer: '30. The step is `(most, mm) => Math.max(most, mm)`.',
+        },
+        {
+          title: 'Two customers',
+          ask: 'The sales are ana 20, raj 5, ana 10, raj 30. What is in the object at the end?',
+          algo: 'pl-js-arr-reduce',
+          input: { s: 'ana 20 raj 5 ana 10 raj 30' },
+          answer: '`{ ana: 30, raj: 35 }`. Each turn changes one name and hands the object on.',
+        },
+        {
+          title: 'A box in a box',
+          ask: 'How many items has `[[1, 2], [3, [4]]].flat()`?',
+          work: [
+            '`flat` opens the outer boxes: 1 and 2 come out of the first.',
+            '3 and `[4]` come out of the second.',
+            '`[4]` was one level deeper, so it stays shut.',
+          ],
+          answer: 'Four: 1, 2, 3 and `[4]`. `flat(2)` opens that one, too.',
+        },
       ],
     },
     {

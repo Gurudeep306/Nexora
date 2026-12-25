@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Booleans and conditions: a question turning into an answer, a range asked
@@ -349,4 +350,4 @@ export const truthy: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [question, range, leap, shortCircuit, deMorgan, truthy]
+export const algorithms: Algorithm[] = [...stories, question, range, leap, shortCircuit, deMorgan, truthy]

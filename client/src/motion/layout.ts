@@ -598,7 +598,7 @@ const TAG_BAND = 34
 /** The room a structure keeps for pointer tags, and for the captions under its blocks: in a snug run only what the run has. */
 const tagRoom = (m: Metrics, id: string) => (!m.snug || m.snug.tagged.has(id) ? TAG_BAND : 0)
 const underRoom = (m: Metrics, id: string) => (!m.snug || m.snug.under.has(id) || m.snug.tagged.has(id) ? 22 : 0)
-const headRoom = (s: Structure, m: Metrics) => (s.title && !s.inline ? (m.snug ? 22 : TITLE_H) : 0)
+const headRoom = (s: Structure, m: Metrics) => (s.title && !s.inline ? (m.snug ? 22 : TITLE_H) + (s.capped ? 14 : 0) : 0)
 /** Rows and tables: in a tight picture, without a pointer anywhere in the run, they give up the room for its tag. */
 const QUIET = new Set(['array', 'grid', 'table'])
 const TITLE_H = 26

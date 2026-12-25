@@ -25,6 +25,18 @@ const hints: Page = {
         ['Checker', 'A program such as mypy or Pyright. It reads your code without running it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-typ-story-holes', caption: 'When do you notice the mistake: with the label, or without?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When does a wrong value show itself?', 'Only when the line that uses it runs. If that line runs seldom, it can take weeks.'],
+        ['Could someone see it earlier?', 'Someone who reads the code could, if it said what each value is meant to be.'],
+        ['Where would I write that?', 'Right at the function: what goes in, and what comes out. That is where everybody looks.'],
+        ['Who reads it?', 'People do. But a program could do it too, every time, and it never gets tired.'],
+        ['Does Python itself stop a wrong value, then?', 'No. It keeps the note and goes on. Comparing is the work of another program, the **checker**.'],
+        ['What are these notes called?', '**Type hints**: `n: int` for what goes in, `-> str` for what comes out.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-two', caption: 'Two programs read the same file.' },
     { t: 'syntax', id: 'hints', title: 'After a colon, after an arrow' },
     {
@@ -55,6 +67,30 @@ const hints: Page = {
       goal: 'Now x is 21. What does each of the two programs say?',
       algo: 'pl-py-typ-two',
       input: { x: '21' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Reading a label',
+          ask: '`def bill(prices: list[int], name: str) -> str:` What may you hand in, and what do you get?',
+          work: ['First a list with whole numbers in it.', 'Then a text, the name.', 'After the arrow: a text comes back.'],
+          answer: '`bill([40, 25], "Om")` fits. You didn’t need to read one line of its code.',
+        },
+        {
+          title: 'Which call is wrong?',
+          ask: '`area(w: int, h: int) -> int` is called as `area(3, 4)` and as `area("3", 4)`. What happens?',
+          work: ['The first one fits.', 'In the second, `"3"` is a `str`, and w is an `int`. The checker reports it.', 'Python runs it all the same: `"3" * 4` is `"3333"`.'],
+          answer: 'The second. No error when it runs, only a silly area.',
+        },
+        {
+          title: 'Zero',
+          ask: 'Now x is 0. Does either of the two complain?',
+          algo: 'pl-py-typ-two',
+          input: { x: '0' },
+          answer: 'Neither. 0 is an `int`, and 0 · 2 is 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -146,6 +182,18 @@ const none: Page = {
         ['Narrow', 'After your test, the checker knows more: of “int or None”, only int is left.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-typ-story-phone', caption: 'Call asha too. What do you know after you have asked?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What can come out when I look something up?', 'What I looked for, or nothing. Both are normal.'],
+        ['Why do I forget the second one?', 'Because it didn’t happen when I tried it. The names I tried were all in the list.'],
+        ['Who could remind me?', 'The function, if its label says: “a number, or nothing”.'],
+        ['What must I do with such an answer?', 'Ask which of the two it is, before I use it.'],
+        ['And after I have asked?', 'Then I know. In the branch behind the `if` it is a number, and I may do what I do with numbers.'],
+        ['How is that written?', '**`int | None`**. After `if x is None: return`, the checker knows that x is an `int`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-none', caption: 'The checker thinks along with your if.' },
     { t: 'syntax', id: 'none', title: 'This or that' },
     {
@@ -176,6 +224,30 @@ const none: Page = {
       goal: 'Ask for zoya. What happens on the way?',
       algo: 'pl-py-typ-none',
       input: { k: 'zoya' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A nickname',
+          ask: '`nick: str | None`. You want to print it in capitals. What is missing in `print(nick.upper())`?',
+          work: ['nick may be `None`, and `None` has no `upper`.', 'So first ask: `if nick is not None:`.', 'Inside, nick is a `str`.'],
+          answer: 'The question. The checker marks this line until you ask.',
+        },
+        {
+          title: 'Zero is not nothing',
+          ask: '`marks: int | None`. Somebody writes `if marks:` to see whether there are any. The mark is 0. What happens?',
+          work: ['0 counts as false.', 'So a real mark of 0 is treated like “no mark”.', '`if marks is not None:` asks the right question.'],
+          answer: 'The 0 is lost. Say `is None` when you mean it.',
+        },
+        {
+          title: 'Asha is there',
+          ask: 'Ask for asha. Which way does the code go?',
+          algo: 'pl-py-typ-none',
+          input: { k: 'asha' },
+          answer: 'Past the `if`, to `a + 1`: 20.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -265,6 +337,18 @@ const generics: Page = {
         ['`Callable`', 'The type of a function. `Callable[[int], str]` takes an int and gives a str.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-typ-story-cloak', caption: 'Compare the two rules, the one with T and the one with “a thing”.' },
+    {
+      t: 'reason',
+      steps: [
+        ['My function gives the last item of a list. Which type is that?', 'It depends on the list. From numbers a number, from texts a text.'],
+        ['Can I write one hint for all of these?', '`object` fits everything. But then the checker knows nothing about the result any more.'],
+        ['Should I write one function for each type?', 'The code would be the same each time. That can’t be right.'],
+        ['What do I really want to say?', '“Whatever is in the list, the same comes out.” It is about two places being **equal**, not about one type.'],
+        ['How do you say that two places are equal?', 'As in maths: use the same letter twice. T here, and T there.'],
+        ['What is that called?', 'A **type parameter**, and the function is **generic**: `def last[T](xs: list[T]) -> T`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-typ-letter', caption: 'Look at the three cells. They change together.' },
     { t: 'syntax', id: 'gen', title: 'Square brackets behind the name' },
     {
@@ -295,6 +379,30 @@ const generics: Page = {
       goal: 'Call it with 3. What is T, and what may you do with the result?',
       algo: 'pl-py-typ-letter',
       input: { n: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Turning a pair round',
+          ask: '`swap(("Om", 19))` gives `(19, "Om")`. How many letters does its hint need?',
+          work: ['The two values may have different types. So one letter isn’t enough.', 'In: a tuple of A and B. Out: a tuple of B and A.', '`def swap[A, B](p: tuple[A, B]) -> tuple[B, A]`'],
+          answer: 'Two.',
+        },
+        {
+          title: 'Does it need a letter?',
+          ask: '`def count(xs: list[int]) -> int` gives the number of items. Should it also take a list of texts?',
+          work: ['It never looks at the items, so any list will do.', 'The result is always an `int`. Nothing has to be equal to it.', '`list[object]` would refuse a `list[str]`, so use `Sequence[object]`.'],
+          answer: 'Yes, but no letter is needed: a letter that stands only once says nothing.',
+        },
+        {
+          title: 'Another number',
+          ask: 'Call it with 0. Is T still int?',
+          algo: 'pl-py-typ-letter',
+          input: { n: '0' },
+          answer: 'Yes. T comes from the type, not from the value.',
+        },
+      ],
     },
     {
       t: 'use',

@@ -23,6 +23,18 @@ const duck: Page = {
         ['Duck typing', 'If it walks and quacks like a duck, it is good enough as a duck.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-pro-story-write', caption: 'Put the spoon first. When do you notice?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my function need from the object?', 'One thing: that it can write. What else it can do is not my business.'],
+        ['Should I ask what class it is?', 'Then I would have to list all the good ones. Tomorrow someone makes a new pen, and it isn’t on my list.'],
+        ['So what should I ask?', 'Whether it can do the job. The shortest way to ask is: do it.'],
+        ['And if it can’t?', 'Then there is an error, right there, and it says which method is missing.'],
+        ['Why does this work without any preparation?', 'Because Python looks for a method only at the moment it is called, in whatever object is there.'],
+        ['What is this way of thinking called?', '**Duck typing**. If it walks like a duck and quacks like a duck, it will do.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-duck', caption: 'The class is never asked for.' },
     { t: 'syntax', id: 'duck', title: 'Just use it' },
     {
@@ -53,6 +65,30 @@ const duck: Page = {
       goal: 'Radio, Duck and Stone are asked to speak. Where does it stop?',
       algo: 'pl-py-pro-duck',
       input: { a: 'Radio, Duck, Stone' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Printing into a list',
+          ask: '`print(x, file=f)` calls `f.write(…)`. Can f be an object of your own that collects texts in a list?',
+          work: ['`print` doesn’t ask whether f is a file.', 'It calls `f.write(text)`.', 'Your class has a `write` that appends to its list.'],
+          answer: 'Yes. That is how a test can look at what was printed.',
+        },
+        {
+          title: 'Too strict',
+          ask: '`def total(xs): if type(xs) is not list: raise TypeError`. Someone hands in a tuple with prices. What is wrong?',
+          work: ['`sum(xs)` would work with a tuple, with a set, and with a generator.', 'The check refuses all of these.'],
+          answer: 'The check. Leave it out: if something can’t be added up, `sum` says so.',
+        },
+        {
+          title: 'Stone comes first',
+          ask: 'The order is Stone, then Duck. Is the duck ever asked?',
+          algo: 'pl-py-pro-duck',
+          input: { a: 'Stone, Duck' },
+          answer: 'No. The error at the stone ends the program.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -140,6 +176,18 @@ const abc: Page = {
         ['ABC', 'Abstract base class. You inherit from `ABC` to get the check.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-pro-story-pay', caption: 'Who finds the gap: the shop, or a customer?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does duck typing leave open?', 'A missing method shows only when it is called. For a refund, that may be months later.'],
+        ['Who could know earlier?', 'Whoever writes down what is needed. Then it can be compared as soon as a class is used.'],
+        ['Is a comment enough for that?', 'No, nobody checks comments. The list must stand where Python can read it.'],
+        ['Where is that?', 'In a parent class. It names the methods, and has no code for them.'],
+        ['When should Python say no?', 'When someone wants to **make** an object of a class that isn’t finished. No unfinished object ever gets around.'],
+        ['What is such a parent called?', 'An **abstract base class**, `ABC`. Each method on the list has `@abstractmethod` above it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-abc', caption: 'Give the child both methods, and see what changes.' },
     { t: 'syntax', id: 'abc', title: 'ABC and abstractmethod' },
     {
@@ -170,6 +218,30 @@ const abc: Page = {
       goal: 'Now the child has pay and refund. What changes?',
       algo: 'pl-py-pro-abc',
       input: { m: 'pay refund' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Shapes',
+          ask: 'Every shape must have an `area`. All of them say “I cover … cm²”. What is abstract, and what isn’t?',
+          work: ['How to get the area differs from shape to shape: `area` is abstract.', 'The sentence is the same for all, and uses `self.area()`: a normal method.'],
+          answer: '`area` is on the list. The sentence comes for free.',
+        },
+        {
+          title: 'Can I make a plain Payment?',
+          ask: '`Payment()` itself, not a child. What does Python say?',
+          work: ['`Payment` has two methods without code.', 'So it isn’t finished either.'],
+          answer: '`TypeError`. That is meant to be so: there is no payment “in general”.',
+        },
+        {
+          title: 'Only the refund',
+          ask: 'The child has only refund. What does the error name?',
+          algo: 'pl-py-pro-abc',
+          input: { m: 'refund' },
+          answer: 'pay, the one that is missing.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -257,6 +329,18 @@ const proto: Page = {
         ['Signature', 'Name, parameters and result of a method.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-pro-story-plugs', caption: 'Give the lamp three pins. Did you have to switch anything on?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is good about ducks?', 'Anything with the right methods will do, even a class whose maker never heard of me.'],
+        ['And what is good about the list with demands?', 'A gap is found early, not at the customer’s.'],
+        ['What is annoying about that list?', 'Everyone has to inherit from my class. Somebody else’s library won’t do that for me.'],
+        ['Can I have the two good sides together?', 'Yes, if I describe only the **shape**, and let the type checker compare. Nobody has to sign anything.'],
+        ['Is a method with the same name enough?', 'No. What goes in and what comes out must fit as well, as with the pins of a plug.'],
+        ['What is such a description called?', 'A **`Protocol`**: a class that lists methods with their types, and `...` where the code would be.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-pro-proto', caption: 'Change int to None and look at Door again.' },
     { t: 'syntax', id: 'proto', title: 'A list of what is needed' },
     {
@@ -287,6 +371,29 @@ const proto: Page = {
       goal: '`close` of Door now returns None. Does it fit?',
       algo: 'pl-py-pro-proto',
       input: { r: 'None' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Anything with a name',
+          ask: '`def greet(x)` uses only `x.name`. You want to say so in a hint. What does the Protocol contain?',
+          work: ['Not a method this time, but a value.', 'One line is enough: `name: str`.', 'Person, Dog and Shop all fit, if they have a name.'],
+          answer: '`class Named(Protocol): name: str`',
+        },
+        {
+          title: 'ABC or Protocol?',
+          ask: 'You write a game, and others write figures for it. All figures share 50 lines of code. Which one do you take?',
+          work: ['The shared code has to come from somewhere: from a parent.', 'A Protocol only describes. An ABC describes **and** gives.'],
+          answer: 'An ABC. Take a Protocol when you only use something, and don’t want to give anything.',
+        },
+        {
+          title: 'It can do more',
+          ask: 'A `Drawer` has `close()` that gives nothing back, and also `open()` and `paint()`. Does it fit `Closes`?',
+          work: ['`Closes` asks for one method: `close`, with nothing coming out.', 'The drawer has just that.', 'Nobody asked about the other two.'],
+          answer: 'Yes. Being able to do more never hurts.',
+        },
+      ],
     },
     {
       t: 'use',

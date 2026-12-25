@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * The collections module: a queue whose front is cheap, a window that forgets,
@@ -173,4 +174,4 @@ export const groups: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [front, windowed, tally, groups]
+export const algorithms: Algorithm[] = [...stories, front, windowed, tally, groups]

@@ -27,6 +27,18 @@ const selectPage: Page = {
         ['default', 'The case for “nothing is ready now”. With it, select never waits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-sy-story-taxis', caption: 'Then let both take more than 6 minutes.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What if I wait at the front door only?', 'I see a taxi there. If the other one stands at the back door, I miss it.'],
+        ['Does it matter which one comes?', 'No. The first one is as good as the other.'],
+        ['So where do I stand?', 'Where I can see both doors.'],
+        ['What do I do when one is there?', 'I stop waiting and get in. What comes next may depend on which one it is.'],
+        ['And if none of them comes?', 'After some minutes, I want to walk. So the clock is a third thing that I wait for.'],
+        ['How do I wait for all of them at once?', 'With **select**: one case for each channel, and the first one that is ready runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sy-select', caption: 'Let both need the same time. Who wins?' },
     { t: 'syntax', id: 'select', title: 'Several channels at once' },
     {
@@ -61,6 +73,30 @@ const selectPage: Page = {
         { do: 'Now a 5 goes in.', now: { ch: '5' } },
         { do: 'Look again: the case is ready. It takes the 5 out.', now: { ch: 'empty' }, out: 'got 5' },
         { do: 'Look once more. It is empty again.', now: { ch: 'empty' }, out: 'nothing yet' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Both at the same moment',
+          ask: 'Two channels are ready when select looks. Which case runs?',
+          work: ['Both could go on.', 'Go takes one of them by chance, so that none is always the second.'],
+          answer: 'You can’t know. So both cases must be right at any time.',
+        },
+        {
+          title: 'A game must not stand still',
+          ask: '60 times a second, a game asks: was a key pressed? If not, it goes on drawing. What do you write?',
+          work: ['`<-keys` alone would wait for a key.', 'A select with default does not wait.'],
+          answer: 'A select with `case k := <-keys` and an empty default.',
+        },
+        {
+          title: 'Red is faster now',
+          ask: 'In the animation, red takes 2 minutes and blue 4. Does the program have to change?',
+          algo: 'pl-go-sy-select',
+          input: { a: '2', b: '4' },
+          answer: 'No. Whoever is first is taken first, wherever the case stands.',
+        },
       ],
     },
     {
@@ -145,6 +181,18 @@ const contextPage: Page = {
         ['Cancel', 'To say that the result is no longer needed.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-sy-story-slip', caption: 'Let the guest leave later: type 4.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who should hear that the guest has left?', 'Everyone who works for this guest: the waiter, the cook, and whoever fetches the wine.'],
+        ['Can the guest tell each of them?', 'No. The guest only knows the waiter.'],
+        ['What goes through all these hands?', 'The slip with the order. Everyone who works on it has it.'],
+        ['So where should the news appear?', 'On the slip. Whoever looks at it sees whether the order is still wanted.'],
+        ['Does the cook stop by itself, then?', 'Only if the cook looks. So every longer work looks at the slip between two steps.'],
+        ['What is the slip in Go?', 'A **context**. It is handed on as the first argument, and `<-ctx.Done()` says that it is over.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sy-context', caption: 'Give the cook more time than needed. What changes?' },
     { t: 'syntax', id: 'context', title: 'A limit, and how to see it' },
     {
@@ -179,6 +227,30 @@ const contextPage: Page = {
         { do: 'Ask the child: nothing is wrong.', now: { parent: 'runs', child: 'runs' }, out: '<nil>' },
         { do: 'Cancel the parent. This also ends all that were made from it.', now: { parent: 'ended', child: 'ended' } },
         { do: 'Ask again. The hour is not over, but the child has ended.', now: { parent: 'ended', child: 'ended' }, out: 'context canceled' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two seconds for everything',
+          ask: 'ctx has a limit of 2 seconds. The first step takes 1.5. How much is left for the second?',
+          work: ['Both steps get the same ctx.', 'Its time began when it was made, not at each step.'],
+          answer: 'Half a second. The limit is for the whole way.',
+        },
+        {
+          title: 'Parent and child',
+          ask: 'You make `child` from `parent`, and cancel only the child. Does the work with parent stop?',
+          work: ['A cancel goes to everything that was made from it.', 'It never goes the other way.'],
+          answer: 'No. But if you cancel the parent, the child ends as well.',
+        },
+        {
+          title: 'The food is in time',
+          ask: 'In the animation, you wait 5 minutes, and the cook needs 2. Which case runs?',
+          algo: 'pl-go-sy-context',
+          input: { limit: '5', work: '2' },
+          answer: 'The one with the food. Afterwards, `defer cancel()` clears away the clock that is still running.',
+        },
       ],
     },
     {
@@ -261,6 +333,18 @@ const mutexPage: Page = {
         ['Deadlock', 'All wait for each other, and nobody can go on.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-sy-story-key', caption: 'First without a key: type 0. Then with it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What did the two at the machine do wrong?', 'Each of them nothing. Looked: 100, enough. Then took 80.'],
+        ['Where is the gap, then?', 'Between looking and taking. In that time, what I saw can become wrong.'],
+        ['What must not happen in the gap?', 'That somebody else looks, or takes.'],
+        ['How do I keep all others out?', 'With one single key. Without it, nobody goes to the money.'],
+        ['When do I give it back?', 'When I am done, even if there was not enough money. Otherwise all others wait for ever.'],
+        ['What is the key in Go?', 'A **mutex**: `mu.Lock()`, and on the next line `defer mu.Unlock()`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sy-mutex', caption: 'Try 50. May both pay now?' },
     { t: 'syntax', id: 'mutex', title: 'Lock and Unlock' },
     {
@@ -295,6 +379,30 @@ const mutexPage: Page = {
         { do: 'After 40 ms, it gives the lock back. The next one goes in.', now: { inside: '1', waiting: '1' } },
         { do: 'After 80 ms, the last one.', now: { inside: '1', waiting: '0' } },
         { do: 'After 120 ms, all are done: one after the other.', now: { inside: '0', waiting: '0' }, out: '120ms' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Goods and money',
+          ask: 'A sale takes 1 from the stock and adds 30 to the till. Someone reads both numbers in between. What do they see?',
+          work: ['The stock is lower already, and the till is still the old one.', 'The two numbers belong together.'],
+          answer: 'A shop that lost a pen. One lock around both changes, and also around the reading, prevents it.',
+        },
+        {
+          title: 'The key is in your own pocket',
+          ask: 'deposit locks mu and then calls balance, which also locks mu. What happens?',
+          work: ['deposit has the key, and will give it back at its end.', 'balance waits for the key.', 'So deposit never comes to its end.'],
+          answer: 'A deadlock. Lock in the outer method only, or let both call an inner one without a lock.',
+        },
+        {
+          title: 'Enough for both',
+          ask: 'Both want to pay 40 now. Does the second one still have to wait?',
+          algo: 'pl-go-sy-mutex',
+          input: { n: '40' },
+          answer: 'Yes. Only then does Ravi see the right balance, 60, and it is enough.',
+        },
       ],
     },
     {
@@ -377,6 +485,18 @@ const oncePage: Page = {
         ['sync.Once', 'Remembers whether its work was done, and does it only one time.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-sy-story-oven', caption: 'Three cooks come at different times. Who waits how long?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Should somebody heat the oven beforehand?', 'No. Perhaps nobody bakes today.'],
+        ['Then the first one who needs it?', 'Yes. But the second one comes a moment later, and it is not hot yet.'],
+        ['Should the second one heat it, too?', 'No. The second one waits for the same heat.'],
+        ['And the tenth, an hour later?', 'Just uses it. There is nothing to do, and nothing to wait for.'],
+        ['What must someone remember for that?', 'Whether it was switched on, and whether it is hot.'],
+        ['Who remembers it for me?', '`sync.OnceValue(read)`. The first call runs read, and all others get **the same result**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-sy-once', caption: 'Take 4 cooks. How many wait, and how many heat?' },
     { t: 'syntax', id: 'once', title: 'Once, with and without a result' },
     {
@@ -410,6 +530,30 @@ const oncePage: Page = {
         { do: 'once has done nothing yet.', now: { done: 'no' } },
         { do: 'Do gets the function for tea. It is the first call, so it runs.', now: { done: 'yes' }, out: 'tea' },
         { do: 'Do gets another function. But once only knows that its one time is over.', now: { done: 'yes' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three calls',
+          ask: '`prices := sync.OnceValue(read)`, and read prints “reading”. You call `prices()` three times. How often is it printed?',
+          work: ['The first call runs read, and keeps the result.', 'The other two get what was kept.'],
+          answer: 'Once.',
+        },
+        {
+          title: 'The first try fails',
+          ask: '`once.Do(load)` runs while the network is down, and load gives up. What does the next `once.Do(load)` do?',
+          work: ['once only remembers that load has run.', 'Whether it went well, it does not know.'],
+          answer: 'Nothing. If you want a second try, use a lock, and keep only a good result.',
+        },
+        {
+          title: 'A small kitchen',
+          ask: 'Only 2 cooks are in the animation. Is there still one who waits?',
+          algo: 'pl-go-sy-once',
+          input: { n: '2' },
+          answer: 'Yes, the second one. The oven is heated once, however many there are.',
+        },
       ],
     },
     {

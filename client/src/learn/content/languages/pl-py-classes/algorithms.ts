@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Classes: self is the object in front of the dot, a name is looked up in the
@@ -169,4 +170,4 @@ export const hidden: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [self, lookup, kinds, hidden]
+export const algorithms: Algorithm[] = [...stories, self, lookup, kinds, hidden]

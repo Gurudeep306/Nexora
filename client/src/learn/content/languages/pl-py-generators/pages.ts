@@ -25,6 +25,18 @@ const pause: Page = {
         ['`next(g)`', 'Wakes the generator up and gives its next value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-gen-story-bookmark', caption: 'Try 5 evenings. What happens when no page is left?' },
+    {
+      t: 'reason',
+      steps: [
+        ['I need the values one at a time. Why not make them all?', 'Because perhaps only one is needed, and all the others would be made for nothing.'],
+        ['What would a function have to do, then?', 'Give back one value, and be able to **go on** later. But `return` ends it, and everything it knew is gone.'],
+        ['What does it need to go on?', 'What a reader needs: the place where it stopped, and what it had in mind there.'],
+        ['So what is the difference to `return`?', 'Not “I am finished”, but “here is one, I am going to sleep”.'],
+        ['Who wakes it?', 'Whoever wants the next value. As long as nobody asks, it sleeps, and costs nearly nothing.'],
+        ['What are the names?', 'The word is **`yield`**. A function with a `yield` in it is a **generator**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-pause', caption: 'Watch n: it survives between the calls.' },
     { t: 'syntax', id: 'yield', title: 'yield instead of return' },
     {
@@ -55,6 +67,30 @@ const pause: Page = {
       goal: 'Start at 2. When does the generator sleep, and when is it over?',
       algo: 'pl-py-gen-pause',
       input: { n: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rounds of a clock',
+          ask: 'A generator should give 12, 1, 2, … 11, and then 12 again, for ever. Can you write `while True`?',
+          work: ['In a normal function that would never end.', 'Here it sleeps at each `yield`, until someone asks.', 'The one who asks decides when it is enough.'],
+          answer: 'Yes. `while True` with a `yield` inside is quite normal.',
+        },
+        {
+          title: 'What has run so far?',
+          ask: 'The first line of a generator is `print("hello")`. You write `g = greet()`, and nothing else. What do you see?',
+          work: ['The call makes the generator, asleep before the first line.', 'Nobody has asked for a value.'],
+          answer: 'Nothing. “hello” comes with the first `next(g)`.',
+        },
+        {
+          title: 'Only one page',
+          ask: 'Count down from 1. How often does it fall asleep at the yield?',
+          algo: 'pl-py-gen-pause',
+          input: { n: '1' },
+          answer: 'Once. When it is woken up, the loop is over, and so is the function.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,18 @@ const once: Page = {
         ['Used up', 'It has given its last value. Asking again gives nothing.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-gen-story-aloud', caption: 'What do you still know at the end?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many of the prices do I need at the same time?', 'To add up, just one, and the sum so far. The ones before have done their work.'],
+        ['What does a list do?', 'It keeps them all, though nobody will look at them again.'],
+        ['What if they came one by one?', 'Then memory holds one value, whether there are ten or ten million.'],
+        ['What do I give up for that?', 'I can’t go back. What has gone by is gone.'],
+        ['When is that a problem?', 'When I need the values a second time: the sum, and then the largest. Then I should write them down.'],
+        ['What are the two ways to write it?', 'Square brackets make a list: all are kept. Round ones make a **generator expression**: each value comes **once**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-once', caption: 'Each value exists only for a moment.' },
     { t: 'syntax', id: 'expr', title: 'Round brackets, not square ones' },
     {
@@ -169,6 +217,30 @@ const once: Page = {
       goal: 'The squares of 1, 5 and 2, added up twice.',
       algo: 'pl-py-gen-once',
       input: { a: '1 5 2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Is anyone late?',
+          ask: '5000 bus times, and you want to know whether one is later than 23:00. Must all be looked at?',
+          work: ['`any(x > 2300 for x in times)` asks for one value after the other.', 'At the first True, `any` stops asking.'],
+          answer: 'Only up to the first late one. With square brackets, all 5000 would be compared first.',
+        },
+        {
+          title: 'The average',
+          ask: 'g gives marks, one by one. `sum(g) / len(list(g))` should be the average. What goes wrong?',
+          work: ['`sum(g)` goes through all of them.', '`list(g)` finds nothing any more: its length is 0.', 'Dividing by 0 is an error.'],
+          answer: 'g is used up after the `sum`. Make a list first: `m = list(g)`.',
+        },
+        {
+          title: 'Just one number',
+          ask: 'The list holds only 6. What do the two sums say?',
+          algo: 'pl-py-gen-once',
+          input: { a: '6' },
+          answer: '36, then 0. Even one value comes only once.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -255,6 +327,18 @@ const pipe: Page = {
         ['Pull', 'The last step asks, and the question goes back to the beginning.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-gen-story-washing', caption: 'After how many jobs is the first plate ready, each way?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What has to happen to each value?', 'Always the same steps, one after the other: read, clean, choose.'],
+        ['Do I have to finish a step for all of them first?', 'No. The second plate doesn’t need to be washed before the first one is dried.'],
+        ['What do I save if each one goes through alone?', 'I never need a place for all the half-finished ones. And the first result is there early.'],
+        ['Who sets it going?', 'The last step. It asks the one before it for a value, which asks the one before that.'],
+        ['What if the last one stops asking?', 'Then nothing moves any more, and the rest is never even read.'],
+        ['What is such a row called?', 'A **pipeline**. Each step is a small generator that takes from the one before.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-pipe', caption: 'The end pulls. The beginning only answers.' },
     { t: 'syntax', id: 'chain', title: 'Each step takes the one before' },
     {
@@ -285,6 +369,30 @@ const pipe: Page = {
       goal: 'From 5, −2, 6, 8 and 9, take three. Which numbers are never looked at?',
       algo: 'pl-py-gen-pipe',
       input: { a: '5 -2 6 8 9', k: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first error of the day',
+          ask: 'A log file has a million lines. You want the first one with “error” in it. How many are read?',
+          work: ['`lines = (x.strip() for x in f)`, then `bad = (x for x in lines if "error" in x)`.', '`next(bad)` pulls one line after the other through both.', 'At the first hit it stops.'],
+          answer: 'Only the lines up to that one.',
+        },
+        {
+          title: 'Nobody asks',
+          ask: 'You write three steps, and no `for`, no `sum`, no `list` at the end. What does the program do?',
+          work: ['Each step waits for the one behind it to ask.', 'Behind the last one there is nobody.'],
+          answer: 'Nothing, and without an error. Something at the end has to pull.',
+        },
+        {
+          title: 'None gets through',
+          ask: 'All the numbers are negative. What comes out, and how many were looked at?',
+          algo: 'pl-py-gen-pipe',
+          input: { a: '-3 -1 -8', k: '2' },
+          answer: 'Nothing comes out, and all three were looked at. It could not know that no good one follows.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -376,6 +484,18 @@ const from: Page = {
         ['Recursion', 'A function that calls itself for a smaller part.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-gen-story-museum', caption: 'Try 0 pictures in room 2.' },
+    {
+      t: 'reason',
+      steps: [
+        ['My generator should also give the values of another one. What is the simple way?', 'A loop: take each value from the other, and yield it again.'],
+        ['What does this loop really do?', 'Nothing of its own. It only passes things through.'],
+        ['Can I say that in one go?', 'Yes: “all of yours now, and then it is my turn again”.'],
+        ['Where is this most useful?', 'In a tree. A tree is a value with two smaller trees. The smaller ones need the very same function.'],
+        ['In which order do the values come?', 'In the order I write it: the left part, then my own value, then the right part.'],
+        ['How do I write “all of yours”?', '**`yield from`** and the other generator.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-gen-from', caption: 'Left, itself, right. At every node.' },
     { t: 'syntax', id: 'from', title: 'All that the other one gives' },
     {
@@ -406,6 +526,30 @@ const from: Page = {
       goal: '4, 2, 6 and 1 are in the tree. In which order do they come out?',
       algo: 'pl-py-gen-from',
       input: { a: '4 2 6 1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Boxes in boxes',
+          ask: '`[1, [2, 3], [4, [5]]]` should come out as 1, 2, 3, 4, 5. What does the function do with each item?',
+          work: ['A number: yield it.', 'A list: `yield from flat(item)`, the same function for the smaller list.', 'For `[4, [5]]` that happens a second time, inside.'],
+          answer: 'Two cases, and it works however deep the boxes go.',
+        },
+        {
+          title: 'Three lists in a row',
+          ask: 'You have morning, noon and evening, three lists of songs. One generator should play all of them.',
+          work: ['`yield from morning`, `yield from noon`, `yield from evening`.', 'It works with lists too, not only with generators.'],
+          answer: 'Three lines. An empty list simply gives nothing.',
+        },
+        {
+          title: 'Already in order',
+          ask: '1, 2 and 3 are put in, in this order. What comes out?',
+          algo: 'pl-py-gen-from',
+          input: { a: '1 2 3' },
+          answer: '1 2 3. The tree leans to the right, but the walk is the same.',
+        },
+      ],
     },
     {
       t: 'use',

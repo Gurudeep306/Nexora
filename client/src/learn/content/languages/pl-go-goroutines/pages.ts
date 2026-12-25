@@ -25,6 +25,18 @@ const startPage: Page = {
         ['WaitGroup', 'A counter. Wait stops until it is 0.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gr-story-cook', caption: 'Make the rice slower. When does the whole meal get slower?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do while the rice cooks?', 'I could stand beside it. But the rice does not need me.'],
+        ['Which works can overlap?', 'Those that don’t need the results of each other.'],
+        ['How do I begin a work without staying with it?', 'I say “begin”, and go on with my own next line.'],
+        ['What goes wrong if I only do that?', 'I come to the end and serve, and the rice is hard. When main ends, everything ends.'],
+        ['What must I know at the end, then?', 'How many are still at work. I count up at each start and down at each end, and wait for 0.'],
+        ['What are these two in Go?', '`go f()` starts a **goroutine**, and a `sync.WaitGroup` is the counter.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-start', caption: 'What is wg when the last worker has started?' },
     { t: 'syntax', id: 'go', title: 'go and a WaitGroup' },
     {
@@ -60,6 +72,30 @@ const startPage: Page = {
         { do: 'main comes to Wait. The counter is 1, so it waits.', now: { counter: '1' } },
         { do: 'The goroutine wakes up, prints and counts down.', now: { counter: '0' }, out: 'A' },
         { do: 'Now Wait lets main go on, and the program ends.', now: { counter: '0' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three servers',
+          ask: 'Their answers take 1, 3 and 2 seconds. How long do you wait, one by one and side by side?',
+          work: ['One by one, the times add up: 1 + 3 + 2 is 6.', 'Side by side, all begin at 0.', 'The last one is there after 3.'],
+          answer: '6 seconds, or 3. Side by side, only the slowest one counts.',
+        },
+        {
+          title: 'Nobody waits',
+          ask: 'main starts a goroutine that prints tea, and then main is at its end. What do you see?',
+          work: ['The goroutine is started, but perhaps it has not run yet.', 'main ends, and the program with it.'],
+          answer: 'Most of the time nothing. Wait is missing.',
+        },
+        {
+          title: 'Only one worker',
+          ask: 'The animation starts a single worker. Does main still have to wait?',
+          algo: 'pl-go-gr-start',
+          input: { n: '1' },
+          answer: 'Yes. One that is not ready is enough to lose something.',
+        },
       ],
     },
     {
@@ -143,6 +179,18 @@ const schedulerPage: Page = {
         ['Thread', 'A line of work that the operating system runs.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gr-story-bank', caption: 'A fills in a form. Watch the free place at the counter.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a visitor do at the counter?', 'Talk for a while, and then fill in a form. For the form, nobody needs the counter.'],
+        ['Who should stand there meanwhile?', 'The next one in the line.'],
+        ['So does everyone need a counter of their own?', 'No. Four of them are enough for fifty visitors, if nobody blocks one.'],
+        ['What if someone talks for an hour?', 'Then they are interrupted, so that the others get a turn.'],
+        ['Who looks after all this?', 'Someone who knows who is waiting, who is ready, and which place is free.'],
+        ['Who is that in Go?', 'The **scheduler**. It shares a few processors among many goroutines, and you never have to call it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-scheduler', caption: 'Follow G1. When does it run again?' },
     { t: 'syntax', id: 'runtime', title: 'Ask the runtime' },
     {
@@ -177,6 +225,30 @@ const schedulerPage: Page = {
         { do: 'A sleeper needs no processor. So all of them sleep at the same time.', now: { asleep: '10000' } },
         { do: 'After about 50 ms, they wake up and count down.', now: { asleep: '0' } },
         { do: 'All together it took far less than a second.', now: { asleep: '0' }, out: 'less than a second: true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Ten downloads',
+          ask: 'Each takes a second, and nearly all of that is waiting. There is one processor. How long do ten take, side by side?',
+          work: ['Whoever waits does not need the processor.', 'So all ten can wait at the same time.'],
+          answer: 'About a second.',
+        },
+        {
+          title: 'Ten long sums',
+          ask: 'Now each keeps a processor busy for a whole second, and there are 2 processors. How long do ten take?',
+          work: ['Two of them run at a time.', 'That makes 5 rounds of a second.'],
+          answer: 'About 5 seconds. More goroutines would not make it faster.',
+        },
+        {
+          title: 'A short line',
+          ask: 'The animation has only 3 goroutines for its 2 processors. Who has to stand in line?',
+          algo: 'pl-go-gr-scheduler',
+          input: { n: '3' },
+          answer: 'Only G3 at first. And it gets its place as soon as G1 waits for an answer.',
+        },
       ],
     },
     {
@@ -261,6 +333,18 @@ const racePage: Page = {
         ['Atomic', 'In one step. Others see it before or after, never halfway.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gr-story-board', caption: 'Then type 0: one after the other.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does each of the two do?', 'Read the board, add one in the head, and write the new number.'],
+        ['How many steps are that?', 'Three. And between two steps, there is time.'],
+        ['What can happen in that time?', 'The other one reads the same old number.'],
+        ['Who made the mistake?', 'Neither. Each did it right. Only together they lost one.'],
+        ['What would help?', 'If the three steps were a single one, with no gap for anybody to come between.'],
+        ['Does Go have that?', 'Yes: `n.Add(1)` with an `atomic.Int64`. Without it, two who write at the same time are a **data race**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-race', caption: 'Find an order that gives 2.' },
     { t: 'syntax', id: 'atomic', title: 'A number that is safe to share' },
     {
@@ -296,6 +380,30 @@ const racePage: Page = {
         { do: 'Both sleep. Neither knows of the other.', now: { n: '0', 'x of A': '0', 'x of B': '0' } },
         { do: 'One writes 0 + 1.', now: { n: '1', 'x of B': '0' } },
         { do: 'The other also writes 0 + 1. Nothing changes.', now: { n: '1' }, out: '1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The last seat',
+          ask: 'One seat is free. Two goroutines do `if free > 0 { free-- }` and sell a ticket. What is the worst that can happen?',
+          work: ['Both look: 1 is more than 0.', 'Both sell, and only then does each subtract.'],
+          answer: 'Two tickets for one seat. Looking and taking belong together, so this needs a lock.',
+        },
+        {
+          title: 'Only readers',
+          ask: 'Ten goroutines read the same price list. Nobody changes it. Is that a race?',
+          work: ['A race needs two at the same place, and at least one who writes.', 'Here nobody writes.'],
+          answer: 'No. Reading together is safe.',
+        },
+        {
+          title: 'One after the other',
+          ask: 'In the animation, A does all three steps, and then B. What is n?',
+          algo: 'pl-go-gr-race',
+          input: { s: 'AAABBB' },
+          answer: '2, as it should be. The program is still wrong: this order was only luck.',
+        },
       ],
     },
     {
@@ -374,6 +482,18 @@ const ownPage: Page = {
         ['eye', 'Looking at them at the end', 'main, after **Wait**'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-gr-story-sheets', caption: 'They finish in any order. Do the sheets change places?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do the children fight over?', 'The single sheet. Not over the time, and not over the colours.'],
+        ['What if each has a sheet?', 'Then nobody is in the way of anybody, and nobody has to wait.'],
+        ['How many sheets do I need?', 'One for each child. I know that number before they begin.'],
+        ['How do I know later whose picture it is?', 'The sheets have numbers, and each child has the same number as their sheet.'],
+        ['When may I look at them?', 'When all are done. Before that, a picture may be only half finished.'],
+        ['What is that in Go?', 'A slice with **a place for each goroutine**: `out[i] = …`, then `wg.Wait()`, and only then read.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-gr-own', caption: 'Change the seconds. Does the last line change?' },
     { t: 'syntax', id: 'own', title: 'One place per goroutine' },
     {
@@ -408,6 +528,30 @@ const ownPage: Page = {
         { do: 'After 30 ms, the first is done.', now: { 'at work': '2' } },
         { do: 'After 60 ms, the second.', now: { 'at work': '1' } },
         { do: 'After 90 ms, the third. The longest one decides, and not the sum of 180.', now: { 'at work': '0' }, out: 'true true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A million numbers',
+          ask: 'Four goroutines add up a quarter each. Where do they put their sums?',
+          work: ['Make `sums` with 4 places.', 'Goroutine i writes only into `sums[i]`.', 'After Wait, main adds the four numbers.'],
+          answer: 'Each into its own place. No lock is needed, and main has only 4 numbers to add.',
+        },
+        {
+          title: 'The same number twice',
+          ask: 'By mistake, two goroutines both write into `out[0]`. What then?',
+          work: ['Two of them write to one place.', 'The later one wins, and nobody knows which that is.'],
+          answer: 'A race, as with a single variable. The idea works only if all numbers are different.',
+        },
+        {
+          title: 'The first is ready first',
+          ask: 'The three works take 1, 2 and 3 seconds. Is anything different in out?',
+          algo: 'pl-go-gr-own',
+          input: { ms: '1, 2, 3' },
+          answer: 'No. out is the same, whoever finishes first.',
+        },
       ],
     },
     {

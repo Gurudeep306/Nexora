@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Building in C: a macro swaps text, a header is pasted once, the linker
@@ -181,4 +182,4 @@ export const make: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [macro, paste, link, make]
+export const algorithms: Algorithm[] = [...stories, macro, paste, link, make]

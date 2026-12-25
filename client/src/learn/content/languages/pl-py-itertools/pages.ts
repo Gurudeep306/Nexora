@@ -24,6 +24,18 @@ const lazy: Page = {
         ['Lazy', 'Working out a value only when it is asked for.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-itt-story-machine', caption: 'What does the machine have to remember between two people?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many tickets will be needed today?', 'Nobody knows. So any number printed in the morning is wrong: too many or too few.'],
+        ['What does the machine need for the next ticket?', 'One number. From 7 it knows how to make 8. It needs no list of the rest.'],
+        ['When should it make it?', 'When someone asks. A ticket nobody wants is never printed.'],
+        ['Can it go on without an end?', 'Yes, because the end is never made. “All numbers” is a rule, not a pile.'],
+        ['Who stops it, then?', 'The one who asks. Three tickets, please, and no fourth question.'],
+        ['What is such a machine called?', 'An **iterator**: it hands out the next value when asked. Making values only then is called **lazy**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-lazy', caption: 'Without islice, list would never come back.' },
     { t: 'syntax', id: 'lazy', title: 'Four small machines' },
     {
@@ -54,6 +66,30 @@ const lazy: Page = {
       goal: 'Start at 1, go up by 7, and take four values.',
       algo: 'pl-py-itt-lazy',
       input: { a: '1', s: '7', n: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who washes up?',
+          ask: 'Asha, Om and Ravi take turns. Who washes up on day 5?',
+          work: ['`cycle` hands them out for ever: Asha, Om, Ravi, Asha, Om, …', 'Day 4 is Asha again, and day 5 is Om.', '`islice` or a `break` ends it.'],
+          answer: 'Om. Nobody wrote a list with every day in it.',
+        },
+        {
+          title: 'Two shopping lists',
+          ask: 'One list has tea and milk, the other rice. You go through both. Do you have to join them?',
+          work: ['`chain(a, b)` first asks a: tea, milk.', 'a has nothing left, so it asks b: rice.', 'No third list is built.'],
+          answer: 'No. `chain` walks through one after the other.',
+        },
+        {
+          title: 'Only one, please',
+          ask: 'Count from 10 in steps of 10, but take just one. What has `count` made?',
+          algo: 'pl-py-itt-lazy',
+          input: { a: '10', s: '10', n: '1' },
+          answer: 'One value, 10. The other numbers were never made.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,18 @@ const combos: Page = {
         ['Product', 'One from the first list with one from the second, in every way.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-itt-story-matches', caption: 'Which squares are left out, and why?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is one match?', 'Two different teams. So I choose two out of four.'],
+        ['What does a loop inside a loop give me?', 'Every square of the table, 16 of them. Too many.'],
+        ['Which ones are wrong?', 'A with A is no match. And B with A is the same one as A with B.'],
+        ['How do I get each pair only once?', 'For each team, take only the teams that stand **behind** it in the list. Then no pair can come back turned round.'],
+        ['When would both orders count?', 'Gold and silver: “A before B” is not “B before A”. Then I want all orders.'],
+        ['What are the names?', 'Order doesn’t count: **`combinations`**. Order counts: **`permutations`**. One from each of several lists: **`product`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-pairs', caption: 'Watch the partners: always to the right.' },
     { t: 'syntax', id: 'three', title: 'Which one?' },
     {
@@ -169,6 +217,30 @@ const combos: Page = {
       goal: 'All matches between X, Y and Z.',
       algo: 'pl-py-itt-pairs',
       input: { w: 'XYZ' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Shirts and trousers',
+          ask: 'Three shirts and two pairs of trousers. How many days can you look different?',
+          work: ['One from each of two lists: `product(shirts, trousers)`.', 'Each of the 3 shirts goes with 2 pairs.', '3 · 2 = 6.'],
+          answer: '6 days.',
+        },
+        {
+          title: 'Gold, silver, bronze',
+          ask: 'Three runners are in the final. In how many ways can they come in?',
+          work: ['The order counts: `permutations(runners)`.', 'Three can be first. Then two are left for second place, and one for third.', '3 · 2 · 1 = 6.'],
+          answer: '6 ways.',
+        },
+        {
+          title: 'Only two teams',
+          ask: 'How many matches do P and Q play?',
+          algo: 'pl-py-itt-pairs',
+          input: { w: 'PQ' },
+          answer: 'One. By the rule, 2 · 1 / 2.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -255,6 +327,18 @@ const groups: Page = {
         ['Key', 'What is compared to decide whether two items belong together.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-itt-story-beads', caption: 'When do you say something? Not at every bead.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need to know at each bead?', 'Whether it has the same colour as the one before. Older beads don’t matter.'],
+        ['The colour is the same. What changes?', 'Only the count.'],
+        ['And when it is another one?', 'The group before is complete. I say it, and begin a new one.'],
+        ['What ends the last group?', 'No new colour, but the end of the string. That is why it is easily forgotten.'],
+        ['If red comes back later, is it the old group?', 'No. It is a new one, because something else was in between. I only ever compare **neighbours**.'],
+        ['Who does the watching for me?', '**`groupby`**. It ends a group at each change, and the last one at the end.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-runs', caption: 'The a comes back at the end. What does that mean for the groups?' },
     { t: 'syntax', id: 'groupby', title: 'A key and its items' },
     {
@@ -285,6 +369,30 @@ const groups: Page = {
       goal: 'Which runs are there in hello?',
       algo: 'pl-py-itt-runs',
       input: { w: 'hello' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rainy days',
+          ask: 'The days were wet, wet, dry, wet, wet, wet. How long was the longest rainy spell?',
+          work: ['The groups: 2 wet, 1 dry, 3 wet.', 'Keep only the wet ones: 2 and 3.', 'The larger is 3.'],
+          answer: '3 days in a row, though it rained on 5.',
+        },
+        {
+          title: 'Orders by town',
+          ask: 'The orders are from Pune, Goa, Pune. You want one group for each town. What comes out?',
+          work: ['As they stand, there are three groups: Pune, Goa, Pune.', 'Sorted by town first, they are Goa, Pune, Pune.', 'Now there are two groups.'],
+          answer: 'First sort, then group, and both by the same key.',
+        },
+        {
+          title: 'Nothing changes',
+          ask: 'The text is “zzzz”. How many groups?',
+          algo: 'pl-py-itt-runs',
+          input: { w: 'zzzz' },
+          answer: 'One, with 4 in it. It ends only because the text does.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -369,6 +477,18 @@ const cache: Page = {
         ['Recursion', 'A function that calls itself with a smaller problem.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-itt-story-notes', caption: 'How many of the questions were really worked out?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is annoying here?', 'I do the same sum again, though I know that I did it before. I only forgot the answer.'],
+        ['What would I have to keep?', 'The question and its answer, side by side.'],
+        ['What do I do when a question comes?', 'First look for a note. Only if there is none, work it out and write one.'],
+        ['When would a note be wrong?', 'If the same question had another answer tomorrow. The price must depend on nothing else.'],
+        ['Where does this help most?', 'Where a function asks itself the same small things again and again, as `fib` does.'],
+        ['Must I write that into every function?', 'No. It is the same around all of them. **`@cache`** puts it around yours.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-itt-cache', caption: 'fib(0) is 0, fib(1) is 1. Every other one is the sum of the two before it.' },
     { t: 'syntax', id: 'tools', title: 'Three from functools' },
     {
@@ -399,6 +519,30 @@ const cache: Page = {
       goal: 'Work out fib(4) with a cache. Which calls find a note?',
       algo: 'pl-py-itt-cache',
       input: { n: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Climbing stairs',
+          ask: 'You take 1 or 2 steps at a time. In how many ways can you climb 5 stairs?',
+          work: ['The last step comes from stair 4 or from stair 3. So ways(5) = ways(4) + ways(3).', 'ways(1) is 1, and ways(2) is 2.', 'Then 3, 5 and 8.'],
+          answer: '8 ways. With a cache, each stair is worked out only once.',
+        },
+        {
+          title: 'The weather',
+          ask: 'A function asks a website for the temperature in Pune. Should it get `@cache`?',
+          work: ['The first call asks the website and keeps 31 degrees.', 'Every later call reads the note: 31 degrees.', 'In the evening it is still 31, on the note.'],
+          answer: 'No. The answer changes though the question is the same.',
+        },
+        {
+          title: 'The smallest case that calls itself',
+          ask: 'Work out fib(2). Does the cache help already?',
+          algo: 'pl-py-itt-cache',
+          input: { n: '2' },
+          answer: 'No. fib(1) and fib(0) are two different questions. From fib(3) on, one comes back.',
+        },
+      ],
     },
     {
       t: 'use',

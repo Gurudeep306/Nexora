@@ -27,6 +27,18 @@ const owner: Page = {
         ['Free', 'To give memory back, so that others can use it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-own-story-lockers', caption: 'Some guests keep the key in their pocket. What is left for the next ones?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must happen to memory that nobody needs any more?', 'It has to go back, exactly once. Never too early, or somebody is still using it.'],
+        ['Who could know when that is?', 'Whoever uses it last. With five users, each of them can think it is another one.'],
+        ['What if only one is responsible?', 'Then nobody has to ask around. When this one leaves, the thing goes back.'],
+        ['When does a variable leave?', 'At a place I can see in the text: the brace that ends its block.'],
+        ['Then who can write the giving back?', 'The compiler. It knows the one who is responsible, and it knows the brace. Nobody has to remember anything.'],
+        ['What is this rule called?', '**Ownership**: each value has one owner, and goes when its owner goes.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-own-owner' },
     { t: 'syntax', id: 'owned', title: 'A text you own' },
     {
@@ -62,6 +74,29 @@ const owner: Page = {
         { do: 'len gets the number of letters. A number is a value of its own.', now: { a: '"chai"', b: '"coffee"', len: '6' } },
         { do: 'The brace: b ends, and "coffee" is freed.', now: { a: '"chai"', len: '6' } },
         { do: 'a and len were made outside, so both can be printed.', now: { a: '"chai"', len: '6' }, out: 'chai 6' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Inside a loop',
+          ask: 'A loop runs 1000 times, and in each pass it makes a text of 1 MB. How much memory is in use at most?',
+          work: ['The text belongs to a variable of the body.', 'Each pass ends with the brace of the body.', 'There the text is freed, before the next one is made.'],
+          answer: 'About 1 MB, not 1000.',
+        },
+        {
+          title: 'A list of texts',
+          ask: 'v owns a list with three names. v ends. What is freed?',
+          work: ['v owns the list, and the list owns the names.', 'When v ends, the list goes, and with it everything it owns.'],
+          answer: 'All of it: three names and the block of the list. You free the top, the rest follows.',
+        },
+        {
+          title: 'A new value for the same name',
+          ask: '`let mut s = String::from("a"); s = String::from("b");` When does "a" go?',
+          work: ['s can own only one text.', 'At the second line, "a" has lost its owner.'],
+          answer: 'At once, in that line. It doesn’t wait for the brace.',
+        },
       ],
     },
     {
@@ -149,6 +184,18 @@ const move: Page = {
         ['Moved value', 'A variable whose value was given away.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-own-story-scooter', caption: 'Watch what moves, and what stays where it is parked.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a text variable really hold?', 'An arrow to the letters, and two sizes. The letters lie elsewhere.'],
+        ['What are my choices when I write `b = a`?', 'Copy the letters too, or only the arrow.'],
+        ['What is wrong with copying the letters?', 'It is slow with long texts. And often nobody needs a second one.'],
+        ['And with copying only the arrow?', 'Then two variables lead to the same letters. At the end, both would free them.'],
+        ['How do I keep the fast way without the danger?', 'I copy the arrow, and strike out the old variable. Then one is left that frees.'],
+        ['What is that called?', 'A **move**. The compiler does the striking out: it refuses the old name from there on.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-own-move' },
     { t: 'syntax', id: 'move', title: 'Give away, and fill again' },
     {
@@ -179,6 +226,29 @@ const move: Page = {
       goal: 'Zoya goes from a to b. Watch what is copied, and what isn’t.',
       algo: 'pl-rust-own-move',
       input: { w: 'Zoya' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Into a list',
+          ask: '`v.push(name); println!("{name}");` What happens?',
+          work: ['push takes the value: the list keeps it.', 'So the text has moved from name into the list.', 'The next line reads a name that was struck out.'],
+          answer: 'Refused: `borrow of moved value`. Print first, or read it as `v[v.len() - 1]`.',
+        },
+        {
+          title: 'Moved in a loop',
+          ask: 'name is a `String`. A loop calls `greet(name)` three times. Why is that refused?',
+          work: ['The first pass gives name away.', 'In the second pass there is nothing left to give.', 'The compiler sees that a loop can run twice.'],
+          answer: 'It was moved in the pass before. Lend it: `greet(&name)`.',
+        },
+        {
+          title: 'Only one of two',
+          ask: '`let pair = (String::from("a"), 5); let t = pair.0;` Can you still use `pair.1`? And pair?',
+          work: ['The text has moved out of place 0.', 'Place 1 holds a number, and nobody touched it.', 'The pair as a whole has a hole.'],
+          answer: '`pair.1` yes, `pair` no.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -262,6 +332,17 @@ const copy: Page = {
         ['Clone', 'A second, complete value, made on request with `.clone()`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does it cost to copy a number?', 'Nothing worth mentioning. An arrow to it would be just as large.'],
+        ['And a list with a million items?', 'A million numbers to copy, and a second block of memory for them.'],
+        ['Should both happen with the same sign?', 'If they did, I couldn’t see in the code where it gets slow.'],
+        ['Where is the line between the two?', 'Does the value own anything outside itself? If not, copying it is copying all of it.'],
+        ['And if I do want two complete lists?', 'Then I should have to say so. A word that everyone sees when reading.'],
+        ['What are the two called?', '**`Copy`** happens by itself with `=`, for plain values. **`.clone()`** is the word for all others.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-own-copy' },
     { t: 'syntax', id: 'clone', title: 'Three lines that look alike' },
     {
@@ -296,6 +377,30 @@ const copy: Page = {
         { do: 'An array of numbers is copied by `=`.', now: { a: '[1, 2, 3]', b: '[1, 2, 3]' } },
         { do: 'Only b changes.', now: { a: '[1, 2, 3]', b: '[9, 2, 3]' } },
         { do: 'Both are good, and they are different.', now: { a: '[1, 2, 3]', b: '[9, 2, 3]' }, out: '[1, 2, 3] [9, 2, 3]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Copied or moved?',
+          ask: '`let b = a;` for a = 3.5, a = \'x\', a = "tea", a = vec![1], a = (1, true). Where is a gone?',
+          work: ["3.5, 'x' and (1, true) are plain values: copied.", '"tea" in quotes is a `&str`, only an arrow: copied.', 'The Vec owns a block on the heap: moved.'],
+          answer: 'Only with the Vec.',
+        },
+        {
+          title: 'Before and after',
+          ask: 'You want to sort scores and also know the old order. Where does the `clone` go?',
+          work: ['Two lists are really needed, and they will differ.', 'Clone before you change: `let old = scores.clone();`', 'Then `scores.sort();`'],
+          answer: 'In front of the sort. After it, the old order is lost.',
+        },
+        {
+          title: 'The smallest number',
+          ask: 'x is 0, and the text is “Om”. After `let y = x`, are there two zeros?',
+          algo: 'pl-rust-own-copy',
+          input: { n: '0', w: 'Om' },
+          answer: 'Yes. Being small or zero makes no difference: it is a value of its own.',
+        },
       ],
     },
     {
@@ -381,6 +486,17 @@ const functions: Page = {
         ['Hand back', 'The last line of a function, without a semicolon, is its result. It moves to the caller.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know when I hand something over?', 'Whether I get it back, and whether it is still the same.'],
+        ['Where can I look without reading the whole function?', 'At its first line. That is all a caller sees.'],
+        ['What must stand there?', 'What it does with the thing: only look, change it, or keep it.'],
+        ['Is a comment enough?', 'No. A comment can be old or wrong, and nobody checks it.'],
+        ['What does get checked?', 'The type. If it says “the text itself”, the text moves in. If it says “only a look”, it stays with me.'],
+        ['So how do I read a function?', 'By its **signature**: `String` takes, `&str` looks, `-> String` gives you one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-own-call' },
     { t: 'syntax', id: 'params', title: 'The signature says who keeps it' },
     {
@@ -411,6 +527,29 @@ const functions: Page = {
       goal: 'The text rain goes into two calls. Who owns it after each?',
       algo: 'pl-rust-own-call',
       input: { w: 'rain' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Read three signatures',
+          ask: '`fn len(s: &str) -> usize`, `fn save(s: String)`, `fn upper(s: &str) -> String`. What do you still have after each?',
+          work: ['len only looks: you keep your text and get a number.', 'save takes it: your text is gone.', 'upper looks, and gives you a new one.'],
+          answer: 'Your text; nothing; both texts.',
+        },
+        {
+          title: 'Does it have to take it?',
+          ask: '`fn is_long(s: String) -> bool { s.len() > 9 }`. What would you change?',
+          work: ['It reads the length, and that is all.', 'Yet the caller loses the text for it.'],
+          answer: 'Take `s: &str`. Then the call is `is_long(&name)`, and name stays good.',
+        },
+        {
+          title: 'The function returns nothing',
+          ask: 'The last line is `s;` in a function with `-> String`. Why does the compiler complain?',
+          work: ['With the semicolon, the line is finished and gives nothing on.', 'So the function hands back `()`.', '`mismatched types: expected String, found ()`.'],
+          answer: 'Leave out the semicolon: the last line without one is the result.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -501,6 +640,17 @@ const out: Page = {
         ['Empty value', 'What `take` leaves behind: `""` for a text, `[]` for a list, 0 for a number.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the list do at its end?', 'It frees every item, from the first to the last. It relies on each place being good.'],
+        ['What if I had taken one out, and left the place as it was?', 'Then the list would free something that belongs to me by now. Twice freed.'],
+        ['Could the list remember which places are empty?', 'It would have to check at every access. And i is known only while the program runs.'],
+        ['So what must be true right after I take something?', 'Each place in the list holds a real value again.'],
+        ['How can I reach that?', 'Close the gap. Or put something else in the place. Or take only a copy.'],
+        ['What are these three called?', '**`remove`**, **`mem::take`** and **`clone`**. A bare `v[i]` can do none of them, so it is refused.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-own-out' },
     { t: 'syntax', id: 'takes', title: 'Four ways to get an item' },
     {
@@ -531,6 +681,30 @@ const out: Page = {
       goal: 'Take out place 2 this time, the last of three.',
       algo: 'pl-rust-own-out',
       input: { i: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'All of them, one by one',
+          ask: 'You want to own every name in v, and v isn’t needed later. Do you call `remove(0)` in a loop?',
+          work: ['Each `remove(0)` moves all the others up.', '`for name in v` hands them out one after another.', 'Nothing shifts, because the list is used up as a whole.'],
+          answer: '`for name in v`. With 1000 names it saves about half a million moves.',
+        },
+        {
+          title: 'Swap two of them',
+          ask: 'You want to exchange places 0 and 2. Do you need `clone`?',
+          work: ['Taking one out would leave a hole for a moment.', '`v.swap(0, 2)` does both in one step.'],
+          answer: 'No. After `swap` each place is full, and nothing was copied.',
+        },
+        {
+          title: 'The first one',
+          ask: 'This time place 0 is removed. Which text does `take` get afterwards?',
+          algo: 'pl-rust-own-out',
+          input: { i: '0' },
+          answer: 'milk. After the removal it has moved up to place 0.',
+        },
+      ],
     },
     {
       t: 'use',

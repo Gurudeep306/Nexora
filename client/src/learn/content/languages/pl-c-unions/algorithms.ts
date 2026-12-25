@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Enums count, declarations are read from the name outwards, a union keeps
@@ -168,4 +169,4 @@ export const tag: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [enums, read, bytes, tag]
+export const algorithms: Algorithm[] = [...stories, enums, read, bytes, tag]

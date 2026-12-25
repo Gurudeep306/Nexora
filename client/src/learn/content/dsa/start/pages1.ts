@@ -10,7 +10,49 @@ export const howThisCourseWorks: Page = {
   blocks: [
     {
       t: 'md',
-      md: `A program that adds three numbers. Before reading any code, guess: how many steps does the computer take, and what does it remember along the way?`,
+      md: 'Your phone finds one name among 2,000 contacts while you are still typing. A map app picks one route out of millions in about a second. The computer is fast, but speed alone does not explain it. **What is the program doing that is so clever?**',
+    },
+    {
+      t: 'why',
+      title: 'Why this subject exists',
+      problem: 'A program works on data: names, marks, roads, messages. When the data grows from 100 items to 10 crore, the same program that felt instant can take hours.',
+      first: 'Buy a faster computer, or write any code that gives the right answer.',
+      hurts: 'A computer twice as fast only halves the wait. If the method compares every item with every other item, ten times the data means a hundred times the work.',
+      idea: 'Change the **method**. Keep the data in a shape that suits the question (a **data structure**), and take fewer steps to the answer (an **algorithm**). That is DSA.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Data structure', md: 'A way of arranging data so that some questions become quick. A phone book sorted by name is one.' },
+        { term: 'Algorithm', md: 'Exact steps that turn an input into the right answer. A recipe is close, if nothing in it is left to taste.' },
+        { term: 'Program', md: 'An algorithm written in a language a computer can run.' },
+        { term: 'Variable', md: 'A named box that holds one value. The program can read it or replace it.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-library', caption: 'The same books and the same question. Watch how much one good arrangement saves.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does the computer do that I would not?', md: 'Nothing magic. It can only look at one thing, compare two things, and move one thing. It does so very fast.' },
+        { ask: 'Then why is one program slow and another quick?', md: 'They take a different **number of steps**. In the pile every look ruled out one book. On the shelf one look ruled out half of them.' },
+        { ask: 'What made the shelf better?', md: 'Somebody put it in order before. Work done once, in arranging, is saved again at every search.' },
+        { ask: 'So what do I ask of a new problem?', md: 'Which question will be asked again and again? Which arrangement answers it in few steps? That is how you will choose a **data structure** and an **algorithm** in every chapter.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The whole subject on one page
+
+| What you need to do | What helps | Where you see it |
+|---|---|---|
+| Reach item number i | array | seats in a hall |
+| Look a thing up by name | hash map | phone contacts |
+| Undo the last action | stack | text editor |
+| Serve in order of arrival | queue | printer |
+| Always take the most urgent | heap | hospital desk |
+| Keep things sorted while they change | search tree | price lists |
+| Find a way through connections | graph | maps |
+| Avoid solving the same part twice | dynamic programming | spelling correction |`,
     },
     {
       t: 'viz',
@@ -30,7 +72,17 @@ export const howThisCourseWorks: Page = {
     {
       t: 'idea',
       md: 'Every lesson goes **see it, predict it, code it, check it, practise it**.',
-      points: ['Text is short; the picture does the explaining', 'Proofs and details wait under "Go deeper"', 'Practice problems are judged in five languages'],
+      points: ['First the reason, then the picture, then the code', 'Proofs and details wait under "Go deeper"', 'Practice problems are judged in five languages'],
+    },
+    {
+      t: 'steps',
+      title: 'One small program, by hand: add 4, 7 and 2',
+      items: [
+        { title: 'Read the input', md: 'Three boxes are filled: `a = 4`, `b = 7`, `c = 2`.' },
+        { title: 'Start the total', md: '`total = 0`, because nothing has been added yet.' },
+        { title: 'Add one at a time', md: '`total` becomes 4, then 11, then 13. The old value is gone each time; only the new one stays in the box.' },
+        { title: 'Print the answer', md: 'The program prints 13. The animation above does these same moves on your numbers.' },
+      ],
     },
     {
       t: 'code',
@@ -88,6 +140,38 @@ int main(void) {
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A dictionary',
+          ask: 'A dictionary has 1,000 pages. You open it in the middle, and keep the half that can hold your word. How many openings at most?',
+          work: ['Each opening halves the pages: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2, 1.', 'That is 10 halvings.'],
+          answer: 'about 10, and not 1,000',
+        },
+        {
+          title: 'Which arrangement?',
+          ask: 'A help desk must always call the person who has waited longest. Which row of the table fits?',
+          work: ['The question that repeats is "who came first?"', 'That is serving in order of arrival.'],
+          answer: 'a queue',
+        },
+        {
+          title: 'A faster computer',
+          ask: 'A method compares every item with every other one. For 1,000 items it takes 1 second. How long for 10,000 items? And on a computer twice as fast?',
+          work: ['Ten times the items make 10 · 10 = 100 times the pairs: 100 seconds.', 'Twice as fast: 50 seconds. The better machine did not save the method.'],
+          answer: '100 seconds, and 50 seconds',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Searching contacts', md: 'Names kept in order, so most of them never have to be looked at.' },
+        { place: 'Maps', md: 'Roads stored as a graph, and a shortest-path algorithm that runs on it.' },
+        { place: 'Undo in an editor', md: 'A stack: the last thing done is the first thing undone.' },
+        { place: 'Coding interviews', md: 'A small problem that has a slow answer and a fast one. You are asked to find the fast one and say why it works.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-tour-output', 'st-q-tour-line', 'st-q-tour-change', 'st-q-tour-order'] },
     {
       t: 'deeper',
@@ -114,7 +198,33 @@ export const whatIsAnAlgorithm: Page = {
   blocks: [
     {
       t: 'md',
-      md: `Seven cards lie face down. You may turn them over one at a time. How do you find the tallest, and how do you **know** you have it?`,
+      md: 'A sports teacher wants the tallest student for the basketball team. Seven students stand behind a curtain and step out one at a time. How do you find the tallest, and how do you **know** you have the right one?',
+    },
+    {
+      t: 'why',
+      problem: 'You can see at a glance who is tallest in a group of seven. A computer cannot glance. It can look at **one** value, or compare **two**, and nothing more.',
+      first: 'Tell it "pick the tallest one".',
+      hurts: 'That says what you want, not how to get it. A computer follows steps. A step it cannot carry out exactly is no step at all.',
+      idea: 'Break the wish into moves so small that no judgement is left: look at one, compare it with the best so far, keep the taller. Such a list of moves is an algorithm.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Input', md: 'What the steps are given. Here: the seven heights.' },
+        { term: 'Output', md: 'What they must hand back. Here: the largest height.' },
+        { term: 'Step', md: 'One simple action, such as reading a value or comparing two of them.' },
+        { term: 'Best so far', md: 'The largest value seen up to now, kept in a variable while we go on looking.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-robot', caption: 'The robot follows the letters and nothing else. Change one letter and press Run.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'I can see the tallest child at once. Why write steps?', md: 'Your eyes see seven children together. The computer sees **one value at a time**. So ask what you would do if they came out from behind the curtain one by one.' },
+        { ask: 'When a new child steps out, what must I still know?', md: 'Not everybody from before. Only the tallest so far. One box is enough.' },
+        { ask: 'What do I do with the new child?', md: 'Compare it with that box. If it is taller, it takes the place in the box. If not, forget it.' },
+        { ask: 'How do I know that I am right at the end?', md: 'After each child the box holds the tallest of **all seen so far**. When all were seen, that is the tallest of all. A fact that stays true after each step is what makes you sure.' },
+      ],
     },
     {
       t: 'viz',
@@ -126,6 +236,17 @@ export const whatIsAnAlgorithm: Page = {
       t: 'idea',
       md: 'An **algorithm** is a finite list of exact steps that turns every valid input into the right output.',
       points: ['Exact: anyone, or any computer, does the same thing', 'Finite: it always stops', 'Correct: right for every input, not just the example'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: heights 150, 162, 158, 171',
+      items: [
+        { title: 'Start with the first', md: '`best = 150`. It is the tallest of the one student seen so far.' },
+        { title: 'Meet 162', md: '162 is more than 150, so `best = 162`.' },
+        { title: 'Meet 158', md: '158 is less than 162. Nothing changes, and 158 can never win now.' },
+        { title: 'Meet 171', md: '171 is more than 162, so `best = 171`.' },
+        { title: 'Nobody is left', md: 'Each one was compared with the best of all before it, so 171 is the tallest. It took 3 comparisons for 4 students.' },
+      ],
     },
     {
       t: 'code',
@@ -205,6 +326,37 @@ Guess a secret number from 1 to 64. Guessing 1, 2, 3, … is an algorithm: it al
       title: 'Why this course exists',
       md: 'Both strategies are correct. One needs up to 64 guesses, the other at most 7. **Choosing the faster correct algorithm is what DSA is about.**',
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The cheapest bus',
+          ask: 'Fares come one by one: 90, 75, 120, 60, 85. Find the cheapest with one box.',
+          work: ['Start with `best = 90`.', '75 is less: 75. 120 is not. 60 is less: 60. 85 is not.'],
+          answer: '60, after 4 comparisons',
+        },
+        {
+          title: 'Is this an algorithm?',
+          ask: '"Pick a number. If it is not the answer, pick another one, until you are lucky." Is anything missing?',
+          work: ['It does not say **which** number to pick next, so two people act differently.', 'It may never end, because the same wrong number can come again.'],
+          answer: 'no: the steps are not exact, and it may not stop',
+        },
+        {
+          title: 'The two tallest',
+          ask: 'Heights 150, 171, 162, 168. Keep the tallest and the second tallest.',
+          work: ['Start with 150, and no second.', '171 is the tallest now, and 150 becomes second.', '162 is more than 150: second is 162. Then 168 beats 162.'],
+          answer: '171 and 168, with two boxes',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'An exam topper list', md: 'The same pass over the marks finds the highest score.' },
+        { place: 'A shopping site', md: '"Lowest price" is this algorithm with the comparison turned round.' },
+        { place: 'A weather app', md: `Today's maximum temperature is the best so far, updated with each new reading.` },
+      ],
+    },
     { t: 'check', ids: ['st-q-alg-props', 'st-q-max-compares', 'st-q-halving-64', 'st-q-alg-order'] },
     {
       t: 'deeper',
@@ -243,7 +395,33 @@ export const dryRuns: Page = {
 
 \`s = 0; while n > 0: s += n % 10; n = n // 10\`
 
-Don't guess the idea; follow the lines. That is a **dry run**.`,
+Guessing what the code is "about" goes wrong quickly. There is a surer way.`,
+    },
+    {
+      t: 'why',
+      problem: 'Your program runs and prints 13. The right answer is 14. No error, no red line. The computer did exactly what you wrote, which is not what you meant.',
+      first: 'Stare at the code, change a `<` to `<=`, run it again, and hope.',
+      hurts: 'You are guessing. A change that repairs one input often breaks another, and you never learn which line was wrong.',
+      idea: 'Be the computer. Take a tiny input, go line by line, and write down every box after every line. The first line where your paper differs from what you meant is the bug.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Trace table', md: 'A table with one column for each variable and one row for each step.' },
+        { term: 'Turn', md: 'One pass through the body of a loop. Also called an iteration.' },
+        { term: 'Edge case', md: 'An unusual but allowed input: 0, one item, all equal, all negative.' },
+        { term: 'n % 10', md: 'The remainder after dividing by 10, which is the last digit of n.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-passbook', caption: 'Each line can be checked by itself. The first wrong line is where the mistake is.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'The program prints a wrong number. Where do I look?', md: 'The end shows only **that** it is wrong. The mistake happened earlier, at one single line.' },
+        { ask: 'What would show me that line?', md: 'The values of all boxes after every line. If I write them down, the first wrong value points at the line that made it.' },
+        { ask: 'Do I have to do it for big inputs?', md: 'No. Take the smallest input that still goes wrong. Three or four turns of the loop are usually enough.' },
+        { ask: 'What do I write in the table?', md: 'A column for each variable and a row for each turn. Read a line, change one box, go to the next. That is a **dry run**.' },
+      ],
     },
     {
       t: 'viz',
@@ -255,6 +433,17 @@ Don't guess the idea; follow the lines. That is a **dry run**.`,
       t: 'idea',
       md: 'A **dry run** is running the code by hand on a small input, writing down every variable after every line.',
       points: ['Trace the start, one middle turn, and the end', 'Watch loop bounds: the first and last turn', 'Try an edge case: 0, one item, negatives'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the digits of 4721',
+      items: [
+        { title: 'Before the loop', md: '`n = 4721`, `s = 0`.' },
+        { title: 'Turn 1', md: 'The last digit is 1, so `s = 1`. Dropping it leaves `n = 472`.' },
+        { title: 'Turn 2', md: 'The last digit is 2, so `s = 3`, and `n = 47`.' },
+        { title: 'Turns 3 and 4', md: '`s = 10`, `n = 4`. Then `s = 14`, `n = 0`.' },
+        { title: 'The loop stops', md: '`n > 0` is false, so it prints 14. That is 4 + 7 + 2 + 1.' },
+      ],
     },
     {
       t: 'md',
@@ -341,6 +530,37 @@ This version of "find the largest" starts \`best\` at 0. Predict its output befo
       title: 'Starting values',
       md: 'Start a maximum at the first element, not at 0. Start a minimum at the first element, not at a "big" number you made up.',
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Swap that does not swap',
+          ask: '`a = 3`, `b = 8`. Then `a = b` and `b = a`. What are a and b?',
+          work: ['After `a = b`: a is 8. The 3 is gone.', 'After `b = a`: b is 8.'],
+          answer: 'both are 8; you need a third box to keep the 3',
+        },
+        {
+          title: 'Doubling',
+          ask: '`x = 1`. Repeat while `x < 50`: `x = x * 2`. What is x at the end?',
+          work: ['1, 2, 4, 8, 16, 32: all less than 50, so go on.', '64 is not less than 50, so stop.'],
+          answer: '64',
+        },
+        {
+          title: 'One turn too few',
+          ask: 'To add 1 to 5: `s = 0`, and for i from 1 while `i < 5`: `s = s + i`. What comes out?',
+          work: ['i takes 1, 2, 3, 4. With 5 the test fails.', 's is 1, 3, 6, 10.'],
+          answer: '10 and not 15; the test must be `i <= 5`',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Debuggers', md: 'A debugger does a dry run for you: it stops at a line and shows every variable.' },
+        { place: 'Interviews', md: 'You walk through your own code on a small input, aloud, before you call it finished.' },
+        { place: 'Written exams', md: '"What is the output?" questions are dry runs and nothing else.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-digit-final', 'st-q-trace-loop', 'st-q-trace-while', 'st-q-loop-count', 'st-q-dry-why'] },
     {
       t: 'deeper',
@@ -370,6 +590,32 @@ export const pseudocode: Page = {
       md: `A teacher gives A for 90 and above, B for 75 and above, C for 60, D for 40, F below. Write the steps so that a computer can never be unsure which grade to give.`,
     },
     {
+      t: 'why',
+      problem: 'You know what you want the program to do, and you start typing. Ten minutes later you are fixing brackets and have forgotten the idea.',
+      first: 'Think and type at the same time, in C++ or Java.',
+      hurts: 'Two hard things at once: finding the steps, and spelling them the way a compiler wants. A mistake in the first hides behind errors in the second.',
+      idea: 'Split them. First write the steps in plain words, exact enough that nobody could misread them. Then turning them into code is translation, one line at a time.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Pseudocode', md: 'Steps written in plain words with the shape of code. No compiler reads it, so spelling does not matter.' },
+        { term: 'Condition', md: 'A question whose answer is yes or no, such as "is marks at least 90?"' },
+        { term: 'Branch', md: 'The part that runs only when its condition is true.' },
+        { term: 'Loop', md: 'Steps that are repeated, a known number of times or until a condition changes.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-conductor', caption: 'One rule, asked in the same order for every passenger.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How would I explain the job to a new helper?', md: 'Say it aloud: "For each passenger, look at the age and say the fare." That sentence already holds a **repeat** and a **question**.' },
+        { ask: 'What could the helper misunderstand?', md: '"Children pay half." Is 12 a child? Is 4? Put numbers at every border: under 5, under 12.' },
+        { ask: 'In which order do I ask?', md: 'If "under 12" came first, a child of 4 would pay half. The narrower group has to be asked first.' },
+        { ask: 'Which small thing did I leave out?', md: 'The total must start at 0, and be told at the end. Start, repeat, decide, answer: write these lines down and you have **pseudocode**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'st-grade',
       ask: [{ at: 'check', nth: 2, q: 'st-q-grade-next' }],
@@ -379,6 +625,16 @@ export const pseudocode: Page = {
       t: 'idea',
       md: '**Pseudocode** is the algorithm in plain words, exact enough to turn line by line into any language.',
       points: ['Decide with if / else if / else', 'Repeat with for (known count) or while (until a condition)', 'Name the input and the output first'],
+    },
+    {
+      t: 'steps',
+      title: 'From words to steps: marks = 78',
+      items: [
+        { title: 'Say the wish', md: '"Give A for 90 and above, B for 75 and above, C for 60, D for 40, F below."' },
+        { title: 'Ask one question at a time', md: 'Is 78 at least 90? No. Go to the next question.' },
+        { title: 'Stop at the first yes', md: 'Is 78 at least 75? Yes, so the grade is B. The questions after it are never asked.' },
+        { title: 'See why the order matters', md: 'Ask "at least 40?" first, and 78 gets a D. The highest limit has to come first.' },
+      ],
     },
     {
       t: 'md',
@@ -459,6 +715,37 @@ int main(void) {
       title: 'Odd numbers below zero',
       md: 'In C, C++, Java and JavaScript, `-3 % 2` is `-1`. Test odd with `x % 2 != 0`, never `x % 2 == 1`.',
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Leap year',
+          ask: 'Write the rule: divisible by 4, but full hundreds only if divisible by 400. Test 2024, 1900 and 2000.',
+          work: ['if year mod 400 = 0: yes. Else if year mod 100 = 0: no. Else if year mod 4 = 0: yes. Else: no.', '2024: the third question says yes. 1900: the second says no. 2000: the first says yes.'],
+          answer: '2024 yes, 1900 no, 2000 yes',
+        },
+        {
+          title: 'A phone lock',
+          ask: 'Three wrong codes lock the phone. Put it into steps.',
+          work: ['wrong ← 0', 'repeat: read a code; if it is right, open and stop', 'else wrong ← wrong + 1; if wrong = 3, lock and stop'],
+          answer: 'a box, a repeat, and two ways to stop',
+        },
+        {
+          title: 'Wrong order',
+          ask: 'Marks 95. The rule asks "60 or more? C" first, then "75 or more? B", then "90 or more? A". Which grade comes out?',
+          work: ['95 is 60 or more, so the first question fits.', 'The others are never asked.'],
+          answer: 'C; ask the highest border first',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Textbooks and papers', md: 'Algorithms are published in pseudocode, so readers of any language can use them.' },
+        { place: 'Interviews', md: 'Agreeing on the steps in words first saves you from coding the wrong idea.' },
+        { place: 'Team design', md: 'A few lines of steps are easy to correct. Three hundred lines of code are not.' },
+      ],
+    },
     { t: 'check', ids: ['st-q-grade-reversed', 'st-q-max3-fill', 'st-q-leap', 'st-q-odd-negative'] },
     {
       t: 'deeper',
@@ -496,6 +783,32 @@ export const readingAProblem: Page = {
       md: `A problem says: "The first line has n. The second line has n integers, each at most 10⁹. n ≤ 2·10⁵. Print their sum." Hidden in those lines: how to read, which type to use, and how fast you must be.`,
     },
     {
+      t: 'why',
+      problem: 'Your method is right and your code is clean. The judge still says "Time Limit Exceeded", or worse, "Wrong Answer" on test 9.',
+      first: 'Read the story, understand what is asked, start coding.',
+      hurts: 'The story hides three facts that decide everything: how the numbers arrive, how big they get, and how many there are. Missing one costs the whole problem.',
+      idea: 'Read it like a contract. Three passes: what comes in, what must go out, and how large it can be. The sizes already tell you which methods are fast enough.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Constraint', md: 'A promise about the size of the input, such as n ≤ 2·10⁵.' },
+        { term: 'Token', md: 'One piece of input between spaces or line breaks.' },
+        { term: '64-bit integer', md: 'A box for whole numbers up to about 9·10¹⁸. It is `long long` in C and C++, `long` in Java.' },
+        { term: 'n log n', md: 'A little more work than n itself. For n = 2·10⁵ it is about 35 lakh steps.' },
+      ],
+    },
+    { t: 'viz', algo: 'st-slip', caption: 'A row of numbers means nothing until the text says what each one is.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What do I get?', md: 'Go through the text with a pencil and mark every value that comes in, and in which order. "First n, then n integers."' },
+        { ask: 'What do they want back?', md: 'One number, a list, or YES and NO? Write down the answer for the given example by hand. If yours differs, you misread something.' },
+        { ask: 'How large can it get?', md: '2·10⁵ numbers of up to 10⁹ add up to 2·10¹⁴. That does not fit in 32 bits, so the text just told me which type to take.' },
+        { ask: 'How fast must it be?', md: 'With n = 2·10⁵, all pairs would be 4·10¹⁰ steps, far too many. The limits already rule out methods, before I have had a single idea.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'st-read-input',
       ask: [{ at: 'item', nth: 2, q: 'st-q-read-next' }],
@@ -516,6 +829,16 @@ export const readingAProblem: Page = {
         { op: 'n ≤ 5,000', time: 'O(n²)', note: 'every pair' },
         { op: 'n ≤ 2·10⁵ to 10⁶', time: 'O(n log n) or O(n)', note: 'sort, or one pass' },
         { op: 'n ≤ 10¹⁸', time: 'O(log n) or O(1)', note: 'a formula or halving' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Three passes over one statement',
+      items: [
+        { title: 'Input', md: '"The first line has n, the second has n integers." So read one number, then that many more.' },
+        { title: 'Output', md: '"Print their sum." One number and nothing else. No "Sum =", or the judge calls it wrong.' },
+        { title: 'Size of the answer', md: '2·10⁵ numbers of up to 10⁹ add up to 2·10¹⁴. An int stops near 2·10⁹, so use 64 bits.' },
+        { title: 'Size of the work', md: 'One pass is 2·10⁵ steps. Comparing all pairs would be about 2·10¹⁰, which is far too slow.' },
       ],
     },
     {
@@ -569,6 +892,37 @@ int main(void) {
     return 0;
 }`,
       },
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Find the parts',
+          ask: '"The first line has t, the number of tests. Each test has two numbers a and b. For each test print the larger." Input: 2, then 5 9, then 7 3. What is printed?',
+          work: ['t = 2, so read two pairs.', 'Of 5 and 9 it is 9. Of 7 and 3 it is 7.'],
+          answer: '9 and 7, each on its own line',
+        },
+        {
+          title: 'Which type?',
+          ask: 'n is up to 10⁵ and each value up to 10⁶. Does the sum fit in a 32-bit int?',
+          work: ['The largest sum is 10⁵ · 10⁶ = 10¹¹.', 'An int ends near 2.1 · 10⁹.'],
+          answer: 'no, take a 64-bit type',
+        },
+        {
+          title: 'Hidden cases',
+          ask: '"Print the largest of n integers, each from −10⁹ to 10⁹." Which start value is wrong: 0 or the first integer?',
+          work: ['If all are negative, 0 is larger than all of them.', 'Then the program prints 0, which was never in the input.'],
+          answer: '0 is wrong; start with the first integer',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Contests and online tests', md: 'The constraints line is a hint about the method the setter had in mind.' },
+        { place: 'Real systems', md: 'Engineers ask the same thing first: how many users, how many rows, how big is one record?' },
+        { place: 'File formats', md: 'A CSV reader has to know exactly what separates one value from the next.' },
+      ],
     },
     { t: 'check', ids: ['st-q-constraint-ops', 'st-q-overflow-type', 'st-q-match-n', 'st-q-io-exact', 'st-q-tokens'] },
     {

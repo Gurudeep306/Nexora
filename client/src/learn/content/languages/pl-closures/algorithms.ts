@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * Functions as values: handing one over, writing one in place, a function that
@@ -224,4 +225,4 @@ export const pipeline: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [value, lambda, closure, binding, pipeline]
+export const algorithms: Algorithm[] = [...stories, value, lambda, closure, binding, pipeline]

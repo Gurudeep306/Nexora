@@ -25,6 +25,17 @@ const promises: Page = {
         ['Abstract method', 'A method with a name, but no body.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-if-story-photo', caption: 'Now ask for music. Who fits changes, the way of asking doesn’t.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I need right now?', 'A photo. Not a camera: that is only the first thing that came to my mind.'],
+        ['What do the things that can do it have in common?', 'Nothing but this one ability. A phone is no kind of camera, and a camera is no kind of phone.'],
+        ['So can one plan for all of them help?', 'No. They have different parts and different makers. There is nothing to inherit.'],
+        ['What can I write down, then?', 'The request alone: “can take a photo”. No word about how.'],
+        ['And who may sign that?', 'Anything that can do it, and it may sign several such promises. A list of requests is an **interface**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-promise', caption: 'Take away off(). What will the compiler say?' },
     { t: 'syntax', id: 'implements', title: 'Say what, then say how' },
     {
@@ -58,6 +69,30 @@ const promises: Page = {
         { do: 'Make one phone. It has promised both.', now: { p: 'a Phone' } },
         { do: '`shoot(p)`: it is a Camera, so it fits. In there, only `photo` can be called.', now: { c: 'the same Phone' }, out: 'click' },
         { do: '`listen(p)`: it is a Player too. In there, only `play` can be called.', now: { p: 'the same Phone' }, out: 'la la' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Ways to send a message',
+          ask: 'An app sends messages by email or by SMS, and next year perhaps in a third way. What does the rest need to know?',
+          work: ['It wants only one thing: `send(text)`.', 'How the message travels is not its business.', 'So `Email` and `Sms` each sign that promise.'],
+          answer: 'An interface `Sender` with `send(String text)`. The third way will just be one more class.',
+        },
+        {
+          title: 'Two abilities',
+          ask: 'A duck can swim and fly, a fish can only swim. How do you write that?',
+          work: ['Two promises: `Swims` and `Flies`.', 'The duck signs both, the fish one.', 'With `extends`, the duck could have only one parent.'],
+          answer: '`class Duck implements Swims, Flies`, and `class Fish implements Swims`.',
+        },
+        {
+          title: 'Nothing kept',
+          ask: 'In the animation, take `none`. When do you hear about it?',
+          algo: 'pl-java-if-promise',
+          input: { s: 'none' },
+          answer: 'Before the program runs. A broken promise doesn’t get past the compiler.',
+        },
       ],
     },
     {
@@ -125,6 +160,16 @@ const defaults: Page = {
         ['Implement', 'To write the body that the interface asks for.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the club want?', 'Something new for all members. Also for those who joined years ago, and never heard of it.'],
+        ['What happens if it is simply demanded?', 'All old members break the rules overnight. They would have to leave, or change at once.'],
+        ['Can the club help?', 'Yes. It gives a simple badge to everyone who has none.'],
+        ['What if a member has a better one?', 'Then they keep their own. The badge of the club is only for those without.'],
+        ['How does an interface do that?', 'The new method comes with a body of its own. Classes may use it or replace it: a **default method**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-default', caption: 'Now make toggle a default method.' },
     { t: 'syntax', id: 'default', title: 'A little code in the interface' },
     {
@@ -158,6 +203,30 @@ const defaults: Page = {
         { do: 'Guest writes no `hi` of its own.' },
         { do: 'Its class above, Base, has one. The interface Polite offers a default as well.' },
         { do: 'A class always wins over a default. So no clash, and no error.', out: 'Base' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A new wish',
+          ask: '`Shape` promises `area()`, and 40 classes keep it. Now you want `isLarge()`. What do you write?',
+          work: ['As a bare promise, 40 classes stop compiling.', '`isLarge` can be said with `area()` alone.'],
+          answer: '`default boolean isLarge() { return area() > 100; }`. The 40 classes stay as they are.',
+        },
+        {
+          title: 'Counting',
+          ask: 'Could a default method count how often it was called?',
+          work: ['For that it has to remember a number, for each object.', 'An interface has no fields for its objects.'],
+          answer: 'No. That needs a class, for example an abstract one.',
+        },
+        {
+          title: 'With a body',
+          ask: 'In the animation, make toggle a `default` method. Does Lamp compile?',
+          algo: 'pl-java-if-default',
+          input: { s: 'default' },
+          answer: 'Yes, without one new line in Lamp.',
+        },
       ],
     },
     {
@@ -226,6 +295,17 @@ const abstracts: Page = {
         ['final method', 'A method that nobody below may replace.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-if-story-form', caption: 'Only the gap is ever filled in. Head and foot are nobody’s work any more.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same on every bill?', 'The head, the foot, and the order: head, middle, foot.'],
+        ['What is different?', 'Only the middle. And that I can’t write beforehand.'],
+        ['Where should the common part be?', 'In one place above all bills, so that a change reaches every one of them.'],
+        ['And the part I don’t know yet?', 'I leave a gap there, and say its name. Whoever makes a real page must fill it.'],
+        ['Can I print the form as it is?', 'No, it isn’t finished. A class with such gaps can’t be built with `new`: it is an **abstract class**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-plan', caption: 'Print a Letter. Which steps stay the same?' },
     { t: 'syntax', id: 'abstract', title: 'Partly done' },
     {
@@ -259,6 +339,30 @@ const abstracts: Page = {
         { do: '`new Page()` would not compile. `new Bill()` does.' },
         { do: 'A Bill has a Page part, and that is built first.', out: 'a new page' },
         { do: 'A second Bill, and a second Page part.', out: 'a new page' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A board game',
+          ask: 'Chess and Ludo both run like this: set up, take turns, name the winner. What goes above, what below?',
+          work: ['The order of the three is the same: above, once.', 'Setting up, a turn and the winner differ: three gaps.'],
+          answer: '`abstract class Game` with a final `play()`, and three abstract methods.',
+        },
+        {
+          title: 'Interface or abstract class?',
+          ask: 'Many things can be printed: a photo, a ticket, a map. They share no fields and no order. What do you take?',
+          work: ['There is nothing to write once for all.', 'A map may have a parent class already.'],
+          answer: 'An interface. An abstract class is for shared parts.',
+        },
+        {
+          title: 'Another gap',
+          ask: 'In the animation, print a `Letter`. Which steps are the same as for the bill?',
+          algo: 'pl-java-if-plan',
+          input: { s: 'Letter' },
+          answer: 'All but one: what stands in the middle.',
+        },
       ],
     },
     {
@@ -345,6 +449,17 @@ const functional: Page = {
         ['Method reference', '`String::length`: a method that exists already, handed over by name.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-if-story-tailor', caption: 'Change the slip, not the trousers. The way of working stays the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the tailor need from me?', 'Not a finished pair. Only the rule, because the tailor will use it many times.'],
+        ['Which part of the work is mine?', 'What to do with one pair. Going through the heap is the tailor’s part.'],
+        ['How do I hand over “what to do”?', 'Java hands over objects. So I need an object that can do just this one thing.'],
+        ['Why is a whole class too much?', 'It has a name, braces and a method head. Only one line in it is mine. All the rest can be guessed.'],
+        ['When can it be guessed?', 'When the interface has just one method. Then I write only its input and its body: a **lambda**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-if-row', caption: 'Is there an x for which both give the same? Try a few.' },
     { t: 'syntax', id: 'lambda', title: 'A lambda fills in one method' },
     {
@@ -378,6 +493,30 @@ const functional: Page = {
         { do: 'even leads to an object whose `ok` is the lambda. Nothing has run yet.' },
         { do: '`ok(7)`: x is 7, and 7 % 2 is 1.', now: { x: '7' }, out: 'false' },
         { do: '`ok(8)`: x is 8, and 8 % 2 is 0.', now: { x: '8' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Out with the short ones',
+          ask: 'You have words, and want all with fewer than three letters gone. What is the rule for one word?',
+          work: ['One word comes in, a yes or no comes out.', 'Yes means: remove it.'],
+          answer: '`words.removeIf(w -> w.length() < 3)`.',
+        },
+        {
+          title: 'When does it run?',
+          ask: '`Runnable r = () -> System.out.println("hi");` What is printed by this line?',
+          work: ['The line only writes the slip of paper.', 'Nobody has called `r.run()`.'],
+          answer: 'Nothing. It prints at each `r.run()`.',
+        },
+        {
+          title: 'A round number',
+          ask: 'In the animation, set x to 0. Does it matter which rule comes first?',
+          algo: 'pl-java-if-row',
+          input: { x: '0' },
+          answer: 'Yes: 3 one way, and 6 the other. The order counts, even for 0.',
+        },
       ],
     },
     {

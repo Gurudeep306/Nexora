@@ -1,5 +1,6 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
+import { stories } from './stories'
 
 /*
  * Reading input and printing output: five pictures. Typed characters wait in
@@ -187,4 +188,4 @@ export const buffer: Algorithm = {
     }),
 }
 
-export const algorithms: Algorithm[] = [streams, lines, numbers, width, buffer]
+export const algorithms: Algorithm[] = [...stories, streams, lines, numbers, width, buffer]

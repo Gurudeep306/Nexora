@@ -27,6 +27,18 @@ const rows: Page = {
         ['Binary', 'Writing numbers with bits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-bit-story-fingers', caption: 'Hold up your own hand and count along.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does my hand end at 5?', 'Because every finger counts 1. Two fingers up is 2, whichever two they are.'],
+        ['What do I waste that way?', 'The place. Thumb and little finger could mean different things, and I treat them alike.'],
+        ['What should each finger be worth?', 'The first one 1. For 2 I need a new finger, so that one is 2. Both together give 3.'],
+        ['And the next one?', 'With 1 and 2, I reach 3. So the next has to be 4. Then I reach 7, and the next is 8. Each is twice the one before.'],
+        ['Does every number get its own hand?', 'Yes, exactly one. Nothing is missing between 0 and 31, and nothing comes twice.'],
+        ['What is a finger in a computer?', 'A switch, on or off: a **bit**. Numbers written with bits are **binary** numbers.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-bit-row', caption: 'Each place is worth twice the place to its right: 1, 2, 4, 8, 16.' },
     { t: 'syntax', id: 'binary', title: 'Write the bits yourself' },
     {
@@ -51,6 +63,30 @@ const rows: Page = {
       id: 'read-row',
       title: 'Read a row',
       ask: { q: 'The row is 1010. What is printed?', options: ['1010', '10', '5', '2'], answer: 1, miss: ['Those are the bits. The print shows the number in digits.', '', '5 is 0101. Here the places worth 8 and 2 are on.', 'You counted the ones. Add what they are worth.'], why: 'The places are worth 8, 4, 2 and 1. The ones worth 8 and 2 are on.' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Weights on a scale',
+          ask: 'You have one weight each of 1, 2, 4 and 8 kilos. Which do you put on the scale for 11 kilos?',
+          work: ['The largest that fits is 8, and 3 are left.', '4 is too much. 2 fits, and 1 is left.', '1 fits, and nothing is left.'],
+          answer: '8, 2 and 1. Written as bits: 1011.',
+        },
+        {
+          title: 'One more finger',
+          ask: 'With five switches you reach 31. How far do you get with six?',
+          work: ['The new switch is worth 32.', 'All the others together make 31.', '32 + 31 is 63.'],
+          answer: '63. Each new switch doubles how many numbers there are.',
+        },
+        {
+          title: 'No switch at all',
+          ask: 'What does the row look like for 0?',
+          algo: 'pl-bit-row',
+          input: { n: '0' },
+          answer: 'All five are off: 00000. Zero is a row like any other.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -136,6 +172,18 @@ const combine: Page = {
         ['swap', 'Exactly one of the two', '`^`, **xor**'],
       ],
     },
+    { t: 'viz', algo: 'pl-bit-story-storm', caption: 'Each lamp is compared with itself, and with nobody else.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I compare?', 'Lamp 1 with lamp 1, lamp 2 with lamp 2. Never lamp 1 with lamp 2.'],
+        ['What can I find at one lamp?', 'Four things: off and off, on and on, off then on, on then off. More cases don’t exist.'],
+        ['When do I make a mark?', 'In two of the four: when the two differ. That is my rule for this question.'],
+        ['What if I ask something else, such as “on both times”?', 'The comparing stays the same. Only the rule changes: now one of the four cases gets the mark.'],
+        ['Do I have to go lamp by lamp?', 'No place waits for another, so all can be done at once. A computer does that in a single step.'],
+        ['What are these rules called?', 'The **bitwise operators**: `&` both, `|` at least one, `^` exactly one.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-bit-combine', caption: '& needs both. | needs one. ^ needs them to differ.' },
     { t: 'syntax', id: 'ops', title: 'Combine two rows' },
     {
@@ -165,6 +213,30 @@ const combine: Page = {
         { do: 'Middle column: 1 and 1. Both, so 1.' },
         { do: 'Right column: 0 and 1. Not both, so 0.' },
         { do: 'The row is 010, and that is 2.', out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who has which key?',
+          ask: 'Four doors. Asha’s keys are 1100, Ravi’s are 0110. Which doors can they open together, with both sets?',
+          work: ['Door by door: is at least one of the two a 1?', '1 or 0 is 1. 1 or 1 is 1. 0 or 1 is 1. 0 or 0 is 0.'],
+          answer: '1110: the first three doors. “At least one” is `|`.',
+        },
+        {
+          title: 'A row against itself',
+          ask: 'Compare 1011 with 1011 and mark where they differ. What comes out?',
+          work: ['Every place meets its own twin.', 'They never differ, so there is no mark.'],
+          answer: '0000. So `x ^ x` is always 0.',
+        },
+        {
+          title: 'A row against zeros',
+          ask: 'What do the three signs make of 9 and 0?',
+          algo: 'pl-bit-combine',
+          input: { a: '9', b: '0' },
+          answer: '`&` gives 0, because nobody agrees with a 0. `|` and `^` both leave the 9 as it was.',
+        },
       ],
     },
     {
@@ -250,6 +322,17 @@ const shifts: Page = {
         ['steps', 'Three steps: × 2 × 2 × 2', '`<< 3` is × 8'],
       ],
     },
+    { t: 'viz', algo: 'pl-bit-story-slide', caption: 'In our usual tens. In bits it works in the same way, with twos.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why is 350 ten times 35?', 'The 3 was worth 30 and is now worth 300. The 5 went from 5 to 50. Each digit moved to a place worth ten times as much.'],
+        ['So did I multiply?', 'I only moved the digits and filled the gap with a 0. The places did the rest.'],
+        ['What if a place is worth twice the next, not ten times?', 'Then the same move makes the number twice as large. 11 becomes 110: from 3 to 6.'],
+        ['And back again?', 'Cut the last digit off, and everything moves down. That halves it. If the last bit was a 1, it is lost.'],
+        ['What is this move called?', 'A **shift**: `<<` to the left, `>>` to the right.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-bit-shift', caption: 'Zeros move in at one end. Bits that fall off the other end are gone.' },
     { t: 'syntax', id: 'shift', title: 'Slide it' },
     {
@@ -277,6 +360,29 @@ const shifts: Page = {
         { do: '3 is 11 in bits. Two places to the left: 1100, which is 8 + 4.', out: '12' },
         { do: '20 is 10100. Two places to the right: 101. The two zeros fell off.', out: '5' },
         { do: 'Check: 3 × 4 is 12, and 20 ÷ 4 is 5.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Five doublings',
+          ask: 'A video has 1 view and doubles every hour. How many are there after 5 hours, as a shift?',
+          work: ['Start with the bit 1.', 'Every doubling moves it one place to the left.', 'After five moves: 100000, and that place is worth 32.'],
+          answer: '32, written `1 << 5`.',
+        },
+        {
+          title: 'Dropping the paise',
+          ask: 'In tens: how do you get 73 from 7349 without dividing?',
+          work: ['Cut off the last digit: 734.', 'Cut off one more: 73.'],
+          answer: 'Two places to the right. The 49 is gone, and nothing was rounded.',
+        },
+        {
+          title: 'Too far',
+          ask: 'What is `5 >> 3`?',
+          work: ['5 is 101, three places long.', 'One step: 10. Two steps: 1.', 'Three steps: nothing is left.'],
+          answer: '0. When every bit has fallen off, only zeros remain.',
+        },
       ],
     },
     {
@@ -365,6 +471,18 @@ const masks: Page = {
         ['lock', 'A cover over the others', 'the **zeros** of the mask'],
       ],
     },
+    { t: 'viz', algo: 'pl-bit-story-cover', caption: 'The card doesn’t know the lamps. It only knows one place.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to change?', 'One lamp. And I want to be sure that the others stay as they are.'],
+        ['What could go wrong if I press by feel?', 'I hit the neighbour. Or I press twice, and the lamp is on again.'],
+        ['What do I know, even in the dark?', 'The place of the switch. I don’t know which lamps are on, and I don’t need to.'],
+        ['Can I write down a place?', 'Yes, as a row that has a mark in that place and nothing anywhere else.'],
+        ['How do I lay that row over the lamps?', 'By joining the two rows, column by column. `|` can only switch on, `&` with the turned row can only switch off.'],
+        ['What is such a row called?', 'A **mask**. A 1 says “here”, a 0 says “leave this alone”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-bit-masks', caption: 'File permissions, game settings and hardware switches are kept like this.' },
     { t: 'syntax', id: 'mask', title: 'Switch one on' },
     {
@@ -393,6 +511,29 @@ const masks: Page = {
         { do: 'The mask 1000 has a 1 only at the switch worth 8.' },
         { do: '`&` keeps that place and clears the rest: 1000.', out: '8' },
         { do: '8 is not 0, so the switch is on.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Switching on twice',
+          ask: 'The row is 0101. You switch on the place worth 4 with `|`, although it is on. What happens?',
+          work: ['The mask is 0100.', '0101 or 0100: every 1 stays, and nothing new appears.'],
+          answer: '0101, as before. Adding 4 would have made 1001, a different set of lamps.',
+        },
+        {
+          title: 'Which days is the shop open?',
+          ask: 'Seven bits, Monday worth 1, Tuesday 2, and so on. The shop has the number 31. Is it open on Saturday, worth 32?',
+          work: ['31 is 0011111: Monday to Friday.', 'The mask for Saturday is 0100000.', '`31 & 32` finds no common place.'],
+          answer: '0, so no. One small number holds the whole week.',
+        },
+        {
+          title: 'Two places at once',
+          ask: 'What does the mask 0110 do with `|`?',
+          work: ['It has two marks, so it means two places.', 'Both are switched on in one step. The two outer ones stay.'],
+          answer: 'It switches both middle places on. A mask may have as many marks as you like.',
+        },
       ],
     },
     {
@@ -484,6 +625,18 @@ const packing: Page = {
         ['Hex', 'Numbers with 16 digits, 0 to 9 and A to F. One hex digit is 4 bits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-bit-story-label', caption: 'Six squares, three amounts. Give green a 0 and look at the label.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have to keep?', 'Three small numbers, always together, and millions of such threes.'],
+        ['How much room does one of them need?', 'It never passes 255, and eight bits reach exactly that far. Any more would stay empty.'],
+        ['Could they share one large number?', 'If each has its own fixed places, yes. On the paint label it was two squares for each colour.'],
+        ['How do I find the middle one again?', 'I know where it begins. So I slide the row until it stands at the end.'],
+        ['And what stands in front of it?', 'The first one, and I don’t want it. So I keep only the last places, as with a card that has a hole.'],
+        ['What is this called?', '**Packing**: shift into place and join. **Unpacking**: shift back and mask.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-bit-colour', caption: 'Slide the part you want to the right end, then mask away the rest.' },
     { t: 'syntax', id: 'unpack', title: 'Take out the green' },
     {
@@ -511,6 +664,29 @@ const packing: Page = {
         { do: 'Slide 8 places to the right: `0x0A14`. Blue has fallen off.' },
         { do: '`0xFF` is eight ones. It keeps the last two hex digits: 14.' },
         { do: 'Hex 14 is 16 + 4.', out: '20' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A date in one number',
+          ask: 'You write 24 December 2026 as 20261224. How do you get the month back?',
+          work: ['Cut off the last two digits: 202612.', 'Keep only the last two of what is left: 12.'],
+          answer: '12. Slide, then keep the end, exactly as with a colour.',
+        },
+        {
+          title: 'How many bits for a clock?',
+          ask: 'A clock shows hours 0 to 23 and minutes 0 to 59. How many bits does each need?',
+          work: ['Five bits reach 31, four only 15. So the hours need 5.', 'Six bits reach 63, five only 31. So the minutes need 6.'],
+          answer: '5 and 6, together 11. Two bytes hold the time, and five bits stay free.',
+        },
+        {
+          title: 'Black and white',
+          ask: 'What does the colour number look like when all three parts are 0? And when all are 255?',
+          work: ['Three times eight zeros: the number 0.', 'Three times eight ones: `0xFFFFFF`.'],
+          answer: '0 is black, `0xFFFFFF` is white. In hex you can read the three parts at once.',
+        },
       ],
     },
     {

@@ -24,6 +24,18 @@ const orderPage: Page = {
         ['defer', 'Puts off a call until the function ends.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-de-story-doors', caption: 'Let the phone ring after the first door, too: type 1.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When do I know that a door has to be shut?', 'At the moment when I open it. Later I think of other things.'],
+        ['When should it be shut?', 'Not now. When I leave the kitchen, for whatever reason.'],
+        ['How many reasons are there to leave?', 'Many: I am done, the phone rings, something is wrong. And tomorrow somebody adds one more.'],
+        ['Can I write “shut it” at every way out?', 'I can. But one day I will forget one of them.'],
+        ['So what do I want to say, and when?', 'Right at the opening: when this is over, shut it.'],
+        ['Which word says that in Go?', '`defer f.Close()`. The call goes on a pile, and Go works off the pile when the function ends.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-order', caption: 'Which word is printed last?' },
     { t: 'syntax', id: 'defer', title: 'Open, and defer the closing' },
     {
@@ -58,6 +70,30 @@ const orderPage: Page = {
         { do: 'defer puts the b on a pile. Nothing is printed yet.', now: { screen: 'a', pile: 'b' } },
         { do: 'Print c.', now: { screen: 'ac', pile: 'b' } },
         { do: 'main ends, and the pile is worked off: b.', now: { screen: 'acb' }, out: 'acb' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Socks and shoes',
+          ask: 'You defer a line that prints “socks off”, and then one that prints “shoes off”. What is printed first?',
+          work: ['socks goes on the pile first, and shoes on top of it.', 'The function ends, and the top one goes first.'],
+          answer: 'shoes off, then socks off. It is the only order that works with real feet, too.',
+        },
+        {
+          title: 'Out through the middle',
+          ask: 'A function opens a file, defers Close, finds that the file is empty, and returns at once. Is it closed?',
+          work: ['The line with defer has run, so Close is on the pile.', 'return ends the function, and the pile is worked off.'],
+          answer: 'Yes. Only a return above the defer line would have left the pile empty.',
+        },
+        {
+          title: 'Other names',
+          ask: 'The animation defers a, b and c. In which order do they come out?',
+          algo: 'pl-go-de-order',
+          input: { w: 'a b c' },
+          answer: 'c, b, a. The names don’t matter, only when each one went on the pile.',
+        },
       ],
     },
     {
@@ -149,6 +185,18 @@ const argsPage: Page = {
         ['Closure', 'A function that uses variables from around it. It sees them as they are when it runs.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-de-story-note', caption: 'Two notes on the fridge. Only one of them is still right in the evening.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What stands on the first note?', 'A 3. That was true when I wrote it.'],
+        ['What does the note do when two more are added?', 'Nothing. Paper does not change by itself.'],
+        ['When does defer write its note?', 'At once. It works out the arguments on that very line, and keeps them.'],
+        ['When do I want to know the number?', 'In the evening, when everything has been added.'],
+        ['What should stand on the note, then?', 'Not the number, but what to do: look into the book, and say what stands there.'],
+        ['How do I write down something to do?', 'As a function without arguments: `defer func() { fmt.Println(n) }()`. It looks at n only when it runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-args', caption: 'Look at the pile when x changes.' },
     { t: 'syntax', id: 'closure', title: 'Two ways to defer' },
     {
@@ -183,6 +231,30 @@ const argsPage: Page = {
         { do: 'Rounds 1 and 2 add theirs. Since Go 1.22, each round has its own i.', now: { pile: '0 1 2' } },
         { do: 'main ends. The top one runs first, and prints 2.', now: { pile: '0 1', screen: '2' } },
         { do: 'Then the others follow.', now: { screen: '210' }, out: '210' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long did it take?',
+          ask: 'The first line is `defer report(time.Now())`, and the function runs for 3 seconds. Which time does report get?',
+          work: ['The argument is worked out at once, so it is the start.', 'report runs at the end, and looks at the clock again itself.'],
+          answer: 'The start. The difference is 3 seconds. Here the early note is what you want.',
+        },
+        {
+          title: 'Two notes',
+          ask: 'x is 1. You defer `fmt.Println(x)`, set x to 5, and defer the same line again. What is printed?',
+          work: ['The first note says 1, the second says 5.', 'The second lies on top of the pile.'],
+          answer: '5, then 1.',
+        },
+        {
+          title: 'Beginning with 0',
+          ask: 'x starts at 0 in the animation. Which number does each of the two print?',
+          algo: 'pl-go-de-args',
+          input: { x: '0' },
+          answer: 'The function looks at the end and prints 10. The plain call prints its old 0.',
+        },
       ],
     },
     {
@@ -273,6 +345,18 @@ const panicPage: Page = {
         ['Stack trace', 'The list of functions that were running, with file and line.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-de-story-fire', caption: 'Out, floor by floor. But nobody forgets the gas.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Is “we have no eggs” an emergency?', 'No. It happens, and the guest chooses something else.'],
+        ['Who decides what to do then?', 'Whoever ordered. So I hand the news back, as an error.'],
+        ['Is a fire the same?', 'No. Nobody should go on cooking, and nobody has to be asked first.'],
+        ['What is a fire in a program?', 'A place in a slice that does not exist, for example. The program itself is wrong, so its next results would be wrong, too.'],
+        ['Is everything dropped at once?', 'Nearly. On the way down, each floor turns off its gas: the deferred calls still run.'],
+        ['What is that called?', 'A **panic**. It leaves one function after the other, until the program ends and says why.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-panic', caption: 'Compare place 5 with place 1. Which lines run in both?' },
     { t: 'syntax', id: 'panic', title: 'Error or panic?' },
     {
@@ -306,6 +390,30 @@ const panicPage: Page = {
         { do: 'defer puts bye on the pile.', now: { pile: 'bye' } },
         { do: 'Print hi.', now: { pile: 'bye' }, out: 'hi' },
         { do: 'os.Exit ends the program on the spot. The pile is not worked off, so bye never comes.', now: { pile: 'thrown away' } },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Error or panic?',
+          ask: 'A user types abc as an age. And your own code asks for weekday number 9. What does each deserve?',
+          work: ['Users type anything, every day. That can happen.', 'Weekday 9 can only come from a mistake in your code.'],
+          answer: 'An error for the user, a panic for the mistake.',
+        },
+        {
+          title: 'The average of nothing',
+          ask: '`average(xs)` divides by `len(xs)`. What happens with an empty slice?',
+          work: ['len is 0.', 'An int divided by 0 is a panic.', 'But an empty list is nothing strange.'],
+          answer: 'It panics. So look at len first, and return an error, as it is an ordinary case.',
+        },
+        {
+          title: 'A place that exists',
+          ask: 'The animation asks for shelf place 1. Which steps are different?',
+          algo: 'pl-go-de-panic',
+          input: { i: '1' },
+          answer: 'take returns, the line after it runs, and the door is closed as well. defer works on the good way, too.',
+        },
       ],
     },
     {
@@ -387,6 +495,18 @@ const recoverPage: Page = {
         ['recover', 'Stops a panic and returns what was given to it. Without a panic, it returns nil.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-de-story-parcels', caption: '1 is a good parcel, 0 bursts open. Let all of them burst.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should happen to a burst parcel?', 'It is put aside. The others have nothing to do with it.'],
+        ['And if nobody takes care?', 'The panic leaves function after function, and in the end the whole program.'],
+        ['Where could I stop it?', 'On its way out. And on the way out, only deferred functions run.'],
+        ['So where does the net belong?', 'Into a deferred function that is set up before the work begins.'],
+        ['What should the others hear about it?', 'An ordinary error, so that they can decide as they always do.'],
+        ['How do I see whether something fell into the net?', 'With `recover()`. It stops the panic and gives the reason, or nil if nothing has happened.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-de-recover', caption: 'Share between 3 people. What does recover say?' },
     { t: 'syntax', id: 'recover', title: 'The usual shape' },
     {
@@ -420,6 +540,30 @@ const recoverPage: Page = {
         { do: 'The function goes on the pile.', now: { pile: '1' } },
         { do: 'Print the line. No panic comes.', now: { pile: '1' }, out: 'all is well' },
         { do: 'main ends. recover finds no panic, and returns nil.', now: { pile: '0' }, out: '<nil>' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One net for ten parcels',
+          ask: 'One function has a net and a loop over 10 parcels. Number 3 bursts. What about the rest?',
+          work: ['The panic leaves the loop and the function.', 'The net catches it, but the function is over.'],
+          answer: 'They are never sorted. Put each parcel into a function of its own, with its own net.',
+        },
+        {
+          title: 'A net beside the bridge',
+          ask: 'Somebody writes `recover()` as an ordinary line, without defer. Does it catch a panic that comes later?',
+          work: ['When that line runs, there is no panic yet. It returns nil.', 'When the panic comes, the lines below it never run.'],
+          answer: 'No. Only a deferred function runs on the way out.',
+        },
+        {
+          title: 'Four children',
+          ask: 'The animation shares 12 sweets among 4. What does the net do?',
+          algo: 'pl-go-de-recover',
+          input: { n: '4' },
+          answer: 'It runs and finds nothing: recover gives nil, and err stays nil.',
+        },
       ],
     },
     {

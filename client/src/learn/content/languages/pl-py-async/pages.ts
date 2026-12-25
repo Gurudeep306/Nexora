@@ -25,6 +25,18 @@ const loop: Page = {
         ['Task', 'A coroutine that the loop has started.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-asy-story-kitchen', caption: 'Give both 2 minutes. How long does it take?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does my program do while it waits for a server?', 'Nothing. The waiting happens elsewhere, and the program just stands there.'],
+        ['Could it do something else in that time?', 'Yes, if it knew that it is waiting, and what else there is to do.'],
+        ['Who tells it that it is waiting?', 'I do. I mark the places in the code where a wait begins.'],
+        ['And who knows what else there is to do?', 'Someone who has the list of all jobs, and gives the turn to one that is ready. That is the **event loop**.'],
+        ['Does anything happen at the same moment, then?', 'No, there is one cook. Only the waiting overlaps, never the work.'],
+        ['How do I mark such a place?', 'With **`await`**, inside a function that begins with `async def`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-loop', caption: 'Like in a kitchen: the kettle does not need you.' },
     { t: 'syntax', id: 'async', title: 'Two words' },
     {
@@ -55,6 +67,30 @@ const loop: Page = {
       goal: 'Tea takes 2 now, and toast takes 4. Who is ready first?',
       algo: 'pl-py-asy-loop',
       input: { a: '2', b: '4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Chess against twenty',
+          ask: 'A master plays twenty people. A move takes 5 seconds, and each opponent thinks for a minute. How does one play them all?',
+          work: ['Sitting with one person means waiting a minute each time.', 'The master moves, goes to the next board, and comes back later.', 'Twenty moves take 100 seconds in all.'],
+          answer: 'Like the event loop: go on where a move is ready.',
+        },
+        {
+          title: 'No `await` in it',
+          ask: 'A job adds up ten million numbers, inside an `async def`, without any `await`. What do the others do?',
+          work: ['The turn changes only at an `await`.', 'There is none, so the job keeps it to the end.'],
+          answer: 'They all wait. Async helps with waiting, not with calculating.',
+        },
+        {
+          title: 'The long one first',
+          ask: 'Tea takes 5 seconds, toast 4. How long is it?',
+          algo: 'pl-py-asy-loop',
+          input: { a: '5', b: '4' },
+          answer: '5 seconds, not 9. The toast is waited for while the tea is, too.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,18 @@ const gather: Page = {
         ['Semaphore', 'A gate that lets a fixed number through at the same time.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-asy-story-laundry', caption: 'Make one load much longer than the others.' },
+    {
+      t: 'reason',
+      steps: [
+        ['I have three downloads, and use `await` for each. Why is it still slow?', '`await` means: wait here until this one is there. The second isn’t even asked for yet.'],
+        ['What should happen first?', 'All three should be **started**. The waiting comes afterwards.'],
+        ['When is everything there?', 'When the slowest one is. The others are ready by then.'],
+        ['So how long does it take?', 'As long as the longest, not all of them added up.'],
+        ['Could I start ten thousand at once?', 'The server on the other side may not like that. Let in only a few at a time.'],
+        ['What are the words?', '**`gather`** starts them together and waits for all. A **`Semaphore`** lets in only so many.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-gather', caption: 'A cell is a second. Compare the two pictures.' },
     { t: 'syntax', id: 'gather', title: 'Start, limit, give up' },
     {
@@ -169,6 +217,30 @@ const gather: Page = {
       goal: '2, 1 and 2 seconds. How long in a row, how long together?',
       algo: 'pl-py-asy-gather',
       input: { d: '2 1 2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three questions',
+          ask: 'Your page needs the weather (2 s), the news (3 s) and the score (1 s). How long does the reader wait?',
+          work: ['In a row: 2 + 3 + 1 = 6 s.', 'Together: the longest is the news, 3 s.'],
+          answer: '3 seconds with `gather`.',
+        },
+        {
+          title: 'One needs the other',
+          ask: 'First you get the user’s id (1 s), and with it the orders (2 s) and the messages (2 s). What can go together?',
+          work: ['Orders and messages both need the id. So that comes first: 1 s.', 'Those two don’t need each other: together, 2 s.'],
+          answer: '3 seconds. What depends on something has to wait for it.',
+        },
+        {
+          title: 'All the same',
+          ask: 'Three times 1 second. In a row, and together?',
+          algo: 'pl-py-asy-gather',
+          input: { d: '1 1 1' },
+          answer: '3 s and 1 s. With equal waits you gain the most.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -260,6 +332,18 @@ const threads: Page = {
         ['Lock', 'Only one thread can hold it. The others wait.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-asy-story-sellers', caption: 'Now with a key. Who has to wait, and for how long?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is new with threads?', 'They change at **any** moment, not only where I allow it. Also between looking and writing.'],
+        ['When is that dangerous?', 'When two of them use the same thing, and at least one changes it.'],
+        ['What exactly goes wrong?', 'One looks, and before it writes, the other changes the number. Then the first writes something that is out of date.'],
+        ['Why do I hardly ever see it?', 'The change has to come in just that short moment. In a test it goes well, and in the evening rush it doesn’t.'],
+        ['What has to be prevented?', 'That someone comes in between looking and writing. The two steps must be like one.'],
+        ['How?', 'With a **lock**. Who has it may look and write. The others wait for a moment.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-race', caption: 'Play it with a lock as well: write yes.' },
     { t: 'syntax', id: 'threads', title: 'A pool, and a lock' },
     {
@@ -290,6 +374,30 @@ const threads: Page = {
       goal: 'n is 7, and both threads add 1. What waits, and what comes out?',
       algo: 'pl-py-asy-race',
       input: { n: '7', l: 'yes' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The last piece of cake',
+          ask: '`if cakes > 0: cakes = cakes − 1`. There is one cake, and two threads. Can both get it?',
+          work: ['Thread 1 asks: 1 is more than 0.', 'Before it takes the cake, thread 2 asks as well: still 1.', 'Both take one.'],
+          answer: 'Yes. The question and the taking belong in one `with lock:`.',
+        },
+        {
+          title: 'Too much in the lock',
+          ask: 'In the block with the lock, a thread also downloads a file, for 5 seconds. What do the others notice?',
+          work: ['They need the lock as well, only for a moment.', 'It is held for all of the 5 seconds.'],
+          answer: 'Everyone waits 5 seconds. Download first, and take the lock only to write.',
+        },
+        {
+          title: 'One seat, no lock',
+          ask: 'n is 0, and both add 1 without a lock. What comes out?',
+          algo: 'pl-py-asy-race',
+          input: { n: '0', l: 'no' },
+          answer: '1, though 1 was added twice.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -376,6 +484,18 @@ const gil: Page = {
         ['Core', 'A part of the processor. Each can calculate by itself.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-asy-story-workshop', caption: 'Then choose “drying”. Why does it help now?' },
+    {
+      t: 'reason',
+      steps: [
+        ['My program is slow. What is the first question?', 'Does it **wait** or does it **work**? The two need different help.'],
+        ['It waits for the network. What helps?', 'More waits side by side: asyncio, or threads. Nobody needs the saw for that.'],
+        ['It calculates all the time. Do more threads help?', 'No. In the usual Python, only the thread that holds the one key can calculate.'],
+        ['Why is there only one key?', 'It protects Python’s own bookkeeping, such as the counting of names. That made the rest of Python simple and quick.'],
+        ['How do I get a second key?', 'With a second workshop: a **process**. It has its own Python, and its own memory.'],
+        ['What does that cost?', 'Whatever one needs from the other has to be packed and sent. So give each a few **large** jobs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-asy-gil', caption: 'Write waiting, and look at the seconds again.' },
     { t: 'syntax', id: 'pools', title: 'One word makes the difference' },
     {
@@ -406,6 +526,23 @@ const gil: Page = {
       goal: 'The work is waiting now. How many seconds do both need?',
       algo: 'pl-py-asy-gil',
       input: { w: 'waiting' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What would you take?',
+          ask: 'Three programs: one fetches 500 pages, one makes 200 photos smaller, one reads a small file.',
+          work: ['500 pages: mostly waiting. asyncio, or threads.', '200 photos: hard calculating. Processes, one per core.', 'A small file: it is ready at once.'],
+          answer: 'The last one needs nothing at all. Measure before you make it complicated.',
+        },
+        {
+          title: 'Many tiny jobs',
+          ask: 'You hand a million small additions to 4 processes, one by one. It gets slower. Why?',
+          work: ['Each addition is packed, sent, worked out, packed, and sent back.', 'The sending takes far longer than the adding.'],
+          answer: 'The jobs are too small. Send four large parts in place of a million small ones.',
+        },
+      ],
     },
     {
       t: 'use',

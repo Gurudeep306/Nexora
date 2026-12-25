@@ -5,6 +5,16 @@ worked example, says where it is used and where not, and ends with the mistakes 
 This page says what each of the 61 pages is missing and what goes in. The lesson format's new blocks are `start`,
 `recipe`, `worked`, `use` and `recap`; the text is written into them once they are in the launch branch.
 
+**Raised on 2026-12-25.** Nothing was taken away. New on the pages:
+
+- `reason` ("How to think of it yourself") and `tries` (examples from other settings) on all 61 pages.
+- 41 stories, at least two in each chapter, in `pl-java-<chapter>/stories.ts`: the scene played out with no programming in it.
+- `opening` on the first page of the track, `pl-java-collections/family`.
+- Checked: `verify.mjs --strict` on all 15 chapters, `first-screen.cjs --steps` on all 61 pages, axe on all 61 in dark
+  (1280 px) and light (390 px).
+- One shared file changed: `story()` in `content/dsa/story.ts` takes `snug: true`, the tight spacing that `trace()` had
+  already. A story with two or three rows of boxes needs it to stay readable on a phone.
+
 ## What is missing everywhere
 
 All 61 pages were read on 2026-12-24. The same five things are missing on every one:

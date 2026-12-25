@@ -25,6 +25,17 @@ const insert: Page = {
         ['Hash', 'A number worked out from the key. It says where to look, so the search is quick.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-map-story-coats', caption: 'The same ticket, handed in twice. What do you hear each time?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find a thing without looking at all of them?', 'By a name or a number that belongs to it alone, and that leads straight to its place.'],
+        ['What can happen when I ask for a name?', 'Something is there, or nothing is. There is no third way.'],
+        ['Would an empty value do for “nothing”?', 'No. Someone would take it for a real value and work on with it.'],
+        ['And when I put something in: is there news as well?', 'Yes. Perhaps a value was there already, and it would be lost without a word.'],
+        ['So what should every such question give back?', 'A clear “here it is” or “nothing there”. In a **`HashMap`**, that is **`Some` or `None`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-insert' },
     { t: 'syntax', id: 'ask', title: 'Putting in and asking' },
     {
@@ -55,6 +66,30 @@ const insert: Page = {
       goal: 'zoya gets a mark, and then a new one. What does each call answer?',
       algo: 'pl-rust-map-insert',
       input: { k: 'zoya', m: '77' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Seat 12 on the bus',
+          ask: '`seats.insert(12, "Om")` gives `Some("Ravi")`. What do you know now?',
+          work: ['insert hands back what was there before.', 'It was Ravi, so the seat was taken.', 'Om is in now: one key, one value.'],
+          answer: 'The seat was sold twice. The answer of `insert` is how you notice.',
+        },
+        {
+          title: 'Price of something new',
+          ask: 'prices has tea and milk. What do `prices.get("rice")` and `prices["rice"]` do?',
+          work: ['get asks carefully: nothing there, so `None`.', 'The square brackets claim that it is there.', 'That is wrong, so the program stops.'],
+          answer: '`None`, and a panic. Use the brackets only when you are sure.',
+        },
+        {
+          title: 'Put in what was there',
+          ask: 'asha has a mark, and gets the very same mark again. Does insert say `None`?',
+          algo: 'pl-rust-map-insert',
+          input: { k: 'asha', m: '82' },
+          answer: 'No: `Some(82)`. It hands back the old value, whatever it was. `None` means only: this key is new.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +174,16 @@ const entry: Page = {
         ['Dereference', 'The star `*`: go along the arrow, to the value itself.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do for a drink that is on the sheet?', 'Find its line, and add a stroke.'],
+        ['And for one that isn’t?', 'Make a line, start at zero, and then add a stroke. The end is the same.'],
+        ['Can I make the two cases one?', 'Yes, if I first make sure that the line is there. From then on nobody has to know which case it was.'],
+        ['How often do I have to search for the line?', 'Once. When my finger is on it, I can fill it in and add to it.'],
+        ['What do I need for that?', 'A finger on the **place** itself, whether it is full or empty. The map calls it an **`entry`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-entry' },
     { t: 'syntax', id: 'line', title: 'One line for both cases' },
     {
@@ -169,6 +214,30 @@ const entry: Page = {
       goal: 'How often does each one come?',
       algo: 'pl-rust-map-entry',
       input: { w: 'tea om tea milk' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Points in a game',
+          ask: 'The rounds: asha 5, om 3, asha 4. How do you add up the points of each?',
+          work: ['The same line as for counting, but add the points: `*m.entry(name).or_insert(0) += p;`', 'asha: 0, then 5. om: 0, then 3.', 'asha is there already: 5 + 4.'],
+          answer: 'asha 9, om 3. Counting is adding up ones.',
+        },
+        {
+          title: 'When did it first come?',
+          ask: 'Words in a row: tea, om, tea. You want the place where each came first.',
+          work: ['Place 0, tea: new, so `or_insert(0)` puts in 0.', 'Place 1, om: new, so 1.', 'Place 2, tea: there already, so `or_insert(2)` changes nothing.'],
+          answer: 'tea 0, om 1. `or_insert` without `+=` keeps the first.',
+        },
+        {
+          title: 'All the same',
+          ask: 'The word om comes three times, and nothing else. How often does a 0 go in?',
+          algo: 'pl-rust-map-entry',
+          input: { w: 'om om om' },
+          answer: 'Once. The count is 3, and the map has one key.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -256,6 +325,17 @@ const group: Page = {
         ['Default', 'The usual empty value of a type: `[]`, `""` or 0.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do the letters in one hole have in common?', 'The street. Everything else about them may differ.'],
+        ['So what do I need for each street?', 'Not a number this time, but a place for as many letters as may come.'],
+        ['What can hold any number of things?', 'A list. So: a name, and under it a list.'],
+        ['What about the first letter for a street?', 'Its list doesn’t exist yet. It needs an empty one, exactly as a count needs a zero.'],
+        ['Do I have to ask whether it is there?', 'No. “The list of this street, or a new empty one” is one step. Then I put the letter in.'],
+        ['How do I write that?', 'As a map of **lists**: `m.entry(street).or_default().push(letter)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-group' },
     { t: 'syntax', id: 'lists', title: 'A list for each key' },
     {
@@ -286,6 +366,30 @@ const group: Page = {
       goal: 'Four words by their first letter. How many groups are there?',
       algo: 'pl-rust-map-group',
       input: { w: 'om oil rice red' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who lives on which floor?',
+          ask: 'asha 2, om 1, ravi 2. What is the key, what is the value, and what comes out?',
+          work: ['They share the floor, so the floor is the key.', 'Under it stands a list of names.', 'Floor 2: asha, then ravi. Floor 1: om.'],
+          answer: '1: [om], 2: [asha, ravi]. Within a group, the order stays as it came.',
+        },
+        {
+          title: 'Words by length',
+          ask: 'Group fig, kiwi, nut, om by the number of letters. How many groups?',
+          work: ['The key can be worked out: `w.len()`.', '3: fig, nut. 4: kiwi. 2: om.'],
+          answer: 'Three. You choose the question that makes the key.',
+        },
+        {
+          title: 'Everyone in one group',
+          ask: 'All words begin with the same letter. What does the map look like?',
+          algo: 'pl-rust-map-group',
+          input: { w: 'tea tulsi toast' },
+          answer: 'One key with all the words. One new list, and three pushes.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -370,6 +474,18 @@ const order: Page = {
         ['Range', 'All keys from one value to another, such as `9..12`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-map-story-bus', caption: 'Nobody asks for the bus at exactly that hour. Try 18.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I really ask at the bus stop?', 'Not “is there a bus at 12?”, but “which is the first one from 12 on?”.'],
+        ['Why can’t a cloakroom ticket answer that?', 'It knows only its own hook. It says nothing about the hooks nearby.'],
+        ['When is “the next one” easy to find?', 'When the times stand in order. Then it is right behind the spot where 12 would be.'],
+        ['Could I sort the list each time a bus is added?', 'Yes, but then everything is sorted again for one new line.'],
+        ['Or put each new one straight into its place?', 'Then it is in order all the time, and nobody has to sort.'],
+        ['Which map does that?', 'A **`BTreeMap`**. And `range(12..)` begins at the first key from 12 on.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-map-order' },
     { t: 'syntax', id: 'btree', title: 'What only this one can do' },
     {
@@ -400,6 +516,30 @@ const order: Page = {
       goal: 'Buses at 16, 7 and 10. Now it is 9.',
       algo: 'pl-rust-map-order',
       input: { a: '16 7 10', x: '9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which class of ticket?',
+          ask: 'Fares by distance: from 0 km ₹10, from 5 km ₹20, from 12 km ₹35. What does 9 km cost?',
+          work: ['You want the last key that is not above 9.', '`fares.range(..=9)` has the keys 0 and 5.', '`.next_back()` takes the last of them: 5.'],
+          answer: '₹20. A range can be read from its end, too.',
+        },
+        {
+          title: 'Oldest and youngest',
+          ask: 'Birth years as keys: 2009, 1998, 2004. Who is the oldest, who the youngest?',
+          work: ['The map keeps them in order: 1998, 2004, 2009.', '`first_key_value()` gives 1998, `last_key_value()` 2009.'],
+          answer: '1998 is the oldest, 2009 the youngest, without going through all.',
+        },
+        {
+          title: 'The last bus has gone',
+          ask: 'Buses at 14, 9 and 11. It is 20 o’clock. What does the map say?',
+          algo: 'pl-rust-map-order',
+          input: { a: '14 9 11', x: '20' },
+          answer: '`None`. The range from 20 on is empty, and `next` says so.',
+        },
+      ],
     },
     {
       t: 'use',

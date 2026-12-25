@@ -63,7 +63,7 @@ function Mover({ b, mine, pack, topic }: { b: Move; mine: PackMove; pack: LangPa
         ) : ready ? (
           <Pieces key={to} b={b} from={{ lang: pack.lang, move: mine }} to={{ lang: to, move: ready }} />
         ) : (
-          <div className="plb-wait" style={{ blockSize: 400 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
+          <div className="plb-wait" role="status" style={{ blockSize: 400 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
         )}
       </div>
     </Beat>

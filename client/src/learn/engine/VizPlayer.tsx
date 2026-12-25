@@ -23,8 +23,12 @@ function readLang(): Lang {
   return 'pseudo'
 }
 
-export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room, plain }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number; plain?: boolean }) {
+/** A story animation whose only "code" is its method in everyday words. */
+const isPlain = (algo: Algorithm) => !!algo.story && Object.keys(algo.code).length === 1
+
+export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number }) {
   const { lines, steps } = parsed(src)
+  const plain = isPlain(algo)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
   return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`${plain ? 'Steps' : 'Code'}: ${algo.title}`} room={room} plain={plain} />
 }
@@ -160,7 +164,7 @@ export function VizPlayer({
           aria-pressed={codeLang === l.id}
           className="vzi-tab"
         >
-          {l.label}
+          {isPlain(algo) ? 'In words' : l.label}
         </button>
       ))}
     </div>
@@ -176,7 +180,7 @@ export function VizPlayer({
       header={own ? undefined : header}
       compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} plain={!!own && algo.story} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}

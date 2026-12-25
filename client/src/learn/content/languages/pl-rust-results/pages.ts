@@ -24,6 +24,18 @@ const option: Page = {
         ['Unwrap', 'To take the value out. `unwrap()` stops the program if there’s none.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-res-story-letterbox', caption: 'Open first, then read. Never the other way round.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when I stand in front of the letterbox?', 'That there may be a letter. Not that there is one.'],
+        ['Where does the mistake begin?', 'When I act as if there were one: I reach in, and hold nothing in my hand.'],
+        ['Who could remind me?', 'My memory, sometimes. Better: something that doesn’t let me read before I have looked.'],
+        ['Where would such a reminder have to be?', 'In the type. If “perhaps a number” is another type than “a number”, I can’t mix them up.'],
+        ['And how do I get at the letter?', 'I open it and say what I do in both cases. Then I have a plain value.'],
+        ['What is this type called?', 'An **`Option`**: `Some(value)` or `None`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-option' },
     { t: 'syntax', id: 'open', title: 'Four ways to open it' },
     {
@@ -54,6 +66,29 @@ const option: Page = {
       goal: 'This time asha is looked up. Which lines behave differently?',
       algo: 'pl-rust-res-option',
       input: { k: 'asha' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The tallest of nobody',
+          ask: '`heights.iter().max()` gives an `Option`. Why not simply a number?',
+          work: ['A list can be empty.', 'The tallest of nobody doesn’t exist. 0 would be a lie.', 'So: `Some(&172)`, or `None`.'],
+          answer: 'Because there isn’t always an answer, and the type says so.',
+        },
+        {
+          title: 'A second name',
+          ask: 'middle is `None` for Om and `Some("Rani")` for Asha. How do you print it only when it is there?',
+          work: ['Only one of the two cases needs any work.', '`if let Some(m) = middle { println!("{m}"); }`', 'For Om, nothing happens.'],
+          answer: '`if let`. With `match` you would need an empty arm for `None`.',
+        },
+        {
+          title: 'A stand-in that lies',
+          ask: 'A sensor gives `None` when it is broken. You write `temp.unwrap_or(0)`. What is wrong?',
+          work: ['0 degrees is a real temperature.', 'Whoever reads it later can’t tell frost from a broken sensor.'],
+          answer: 'Take a stand-in only if it is true for “nothing”. Here, keep the `None`.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +172,17 @@ const chain: Page = {
         ['`and_then`', 'For a step that can itself say None.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do my steps have in common?', 'Each needs what the one before it made. If that is missing, it can’t even begin.'],
+        ['What do I do each time something is missing?', 'The same: skip all that follows. I write that decision again and again.'],
+        ['Could the steps pass “missing” on by themselves?', 'Yes. A step for `Some` does its work. For `None` it hands the `None` on.'],
+        ['Are all steps alike?', 'No. Some always succeed, like doubling. Others may find nothing themselves, like reading a number.'],
+        ['When do I decide what “missing” means?', 'Once, at the very end. By then it no longer matters where it was lost.'],
+        ['What are the two kinds of step called?', '**`map`** for one that always works, **`and_then`** for one that may come back with nothing.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-chain' },
     { t: 'syntax', id: 'steps', title: 'What each one does' },
     {
@@ -167,6 +213,30 @@ const chain: Page = {
       goal: '“km” instead of “21 km”. Where does it stop?',
       algo: 'pl-rust-res-chain',
       input: { s: 'km' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The first letter, large',
+          ask: 'name is "om". You want "O", or "?" for an empty name.',
+          work: ["`name.chars().next()` gives `Some('o')`.", "`.map(|c| c.to_ascii_uppercase())` gives `Some('O')`.", "`.unwrap_or('?')` takes the `Some` off."],
+          answer: 'O. For "", `next` gives `None`, `map` is skipped, and out comes ?.',
+        },
+        {
+          title: 'map or and_then?',
+          ask: '`Some("7").map(|s| s.parse::<i32>().ok())`: what type comes out?',
+          work: ['The step gives an `Option` itself: `Some(7)`.', '`map` wraps whatever it gets in a `Some`.', 'That makes `Some(Some(7))`.'],
+          answer: 'An Option in an Option. With `and_then` it is `Some(7)`.',
+        },
+        {
+          title: 'Nothing at all',
+          ask: 'The text is a word that is no number: "x 5". At which step is it lost?',
+          algo: 'pl-rust-res-chain',
+          input: { s: 'x 5' },
+          answer: 'At the reading. The first word is there, but “x” is no number. The doubling never runs.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -258,6 +328,18 @@ const question: Page = {
         ['`?`', 'After a call: take the value out of Ok, or return with the Err.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-res-story-checks', caption: 'Three checks. Where does a traveller turn back? Try 0 for “all is well”.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What should happen after a step that failed?', 'Nothing more of this kind. Every further step would build on something that isn’t there.'],
+        ['Who can repair it?', 'Seldom the place where it happens. More likely the one who asked for the whole thing.'],
+        ['What does that one need to know?', 'That it failed, and why. A bare “no” doesn’t help.'],
+        ['So what does my function do at a failure?', 'It stops at once, and hands the reason up to its caller.'],
+        ['How often do I write that?', 'After every step that can fail. Always the same four lines, and they hide the real work.'],
+        ['Can it be said in one sign?', 'Yes: **`?`** behind the step. Good: take the value out and go on. Bad: leave with the `Err`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-question' },
     { t: 'syntax', id: 'mark', title: 'What the ? stands for' },
     {
@@ -288,6 +370,30 @@ const question: Page = {
       goal: '4, 9 and 2: no word is wrong. Which way does it take?',
       algo: 'pl-rust-res-question',
       input: { s: '4 9 2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Three lines in one',
+          ask: 'What does `let n = s.parse::<i32>()?;` stand for, written out with `match`?',
+          work: ['`Ok(n) => n,` the value goes into n.', '`Err(e) => return Err(e.into()),` the function ends here.', 'Nothing else is hidden in it.'],
+          answer: 'A `match` with a `return` in one arm. That is why the function itself must give a `Result`.',
+        },
+        {
+          title: 'A bill in two steps',
+          ask: 'read("12 x")?; then pay()?; The reading fails. Is anything paid?',
+          work: ['The first ? meets an `Err`.', 'The function ends in that line.', 'pay() stands below it.'],
+          answer: 'No. What stands below a `?` runs only if all above it went well.',
+        },
+        {
+          title: 'Wrong at the very end',
+          ask: 'The words are 7, 1 and “x”. What does the caller get: 8, or an error?',
+          algo: 'pl-rust-res-question',
+          input: { s: '7 1 x' },
+          answer: 'The error. The 8 was only a value on the way, and nobody gets to see it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -379,6 +485,17 @@ const reason: Page = {
         ['`into()`', 'Turns a value into the type that is wanted here, such as a text in quotes into a `String`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Who reads the error?', 'Someone in front of a shut door. Or another part of the program, which has to decide what to do.'],
+        ['What do they want to know first?', 'What they can do now: another ticket, another day, another word.'],
+        ['What do I know at the moment it fails?', 'Everything: which rule was broken, and by which value. Later, nobody knows that.'],
+        ['Is the message I got from below good enough?', '“invalid digit” is true, but it doesn’t say in which field. I can add that.'],
+        ['Text or a type of its own?', 'A sentence is right for people. If the program must choose between reasons, give each one a name.'],
+        ['So what goes into the `Err`?', 'What is wrong, and with what. **`map_err`** turns a foreign error into **my own**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-res-reason' },
     { t: 'syntax', id: 'make', title: 'Making an error' },
     {
@@ -409,6 +526,30 @@ const reason: Page = {
       goal: 'Which of them is good, and what is the reason for the others?',
       algo: 'pl-rust-res-reason',
       input: { s: '130 5 abc' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Make it better',
+          ask: 'A form answers `Err("bad input")` for the date 31/02. What would help?',
+          work: ['Say which field: the date.', 'Say what is wrong with it: February has no 31st.', 'Say the value that came: `format!("no such day: {d}/{m}")`.'],
+          answer: '“no such day: 31/2”. The user can correct that without calling you.',
+        },
+        {
+          title: 'Try again, or give up?',
+          ask: 'Loading can fail in two ways: no network, or no such page. The program should try again only for one of them.',
+          work: ['With a text it would have to compare sentences. Change a word, and it breaks.', '`enum LoadError { Offline, NotFound }` gives each reason a name.', '`match` then decides.'],
+          answer: 'An enum. `Offline` tries again, `NotFound` doesn’t.',
+        },
+        {
+          title: 'At the edge',
+          ask: 'The rule says: not above 120. What about 120 and 121? And 0?',
+          algo: 'pl-rust-res-reason',
+          input: { s: '120 121 0' },
+          answer: '120 and 0 are good, 121 is refused. Test your own rules at the edge, too.',
+        },
+      ],
     },
     {
       t: 'use',

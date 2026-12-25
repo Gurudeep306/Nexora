@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The heart of each project, two pictures a project: the list of expenses and
@@ -160,24 +161,37 @@ export const index: Algorithm = {
   title: 'Every word remembers its lines',
   blurb: 'One walk through the text fills the counts and the line numbers together.',
   legend: { active: 'being read', compare: 'changed now' },
-  inputs: [],
+  inputs: [{ name: 'text', label: 'Three lines, with / between them', type: 'string', default: 'sea big sea / big / a sea', hint: 'Up to 3 words a line' }],
+  random: () => ({ text: Array.from({ length: 3 }, () => Array.from({ length: rint(1, 3) }, () => ['sea', 'big', 'a', 'tea'][rint(0, 3)]).join(' ')).join(' / ') }),
   code: {},
-  run: () => {
-    const lines = [['sea', 'big', 'sea'], ['big'], ['a', 'sea']]
+  run: (inp) => {
+    const typed = String(inp.text ?? '').toLowerCase().split('/').slice(0, 3).map((l) => l.split(/[^a-z]+/).filter(Boolean).slice(0, 3).map((w) => w.slice(0, 5)))
+    const lines = typed.some((l) => l.length) ? typed : [['sea', 'big', 'sea'], ['big'], ['a', 'sea']]
+    const all = lines.flat()
+    const again = all.findIndex((w, i) => all.indexOf(w) < i) // the first word that comes a second time
+    const asked = again > 0 ? again : all.length - 1
+    const rows = new Set(all).size
     return trace((t) => {
-      const L = t.grid('text', lines.map((l) => [0, 1, 2].map((c) => l[c] ?? '')), { rowLabels: ['line 1', 'line 2', 'line 3'], dense: true })
+      const L = t.grid('text', lines.map((l) => [0, 1, 2].map((c) => l[c] ?? '')), { rowLabels: lines.map((_, r) => `line ${r + 1}`), dense: true })
       const order: string[] = []
       const count = new Map<string, number>()
       const on = new Map<string, number[]>()
-      const I = t.grid('index', [0, 1, 2].map(() => ['', '', '']), { colLabels: ['word', 'count', 'lines'], dense: true })
-      t.step('start', 'A text of three lines. The table under it is still empty.')
+      let at0 = 0
+      const I = t.grid('index', Array.from({ length: rows }, () => ['', '', '']), { colLabels: ['word', 'count', 'lines'], dense: true })
+      t.step('start', `A text of ${lines.length === 1 ? 'one line' : `${lines.length} lines`}. The table under it is still empty.`)
       lines.forEach((words, r) =>
         words.forEach((w, c) => {
-          if (r === 0 && c === 2) t.ask({ q: 'sea again, still on line 1. What changes?', answer: 'The count', wrong: ['The lines', 'Both'], why: 'Line 1 is in its list already.' })
-          if (!count.has(w)) order.push(w)
-          count.set(w, (count.get(w) ?? 0) + 1)
           const known = on.get(w) ?? []
           const add = !known.includes(r + 1)
+          if (at0++ === asked && asked > 0)
+            t.ask({
+              q: `${w}${count.has(w) ? ' again' : ''}, on line ${r + 1}. What changes?`,
+              answer: add ? 'Its count and its lines' : 'Only its count',
+              wrong: [add ? 'Only its count' : 'Its count and its lines', 'Only its lines'],
+              why: add ? `Line ${r + 1} is not in its list yet.` : `Line ${r + 1} is in its list already.`,
+            })
+          if (!count.has(w)) order.push(w)
+          count.set(w, (count.get(w) ?? 0) + 1)
           if (add) known.push(r + 1)
           on.set(w, known)
           const at = order.indexOf(w)
@@ -194,7 +208,8 @@ export const index: Algorithm = {
       L.clear()
       I.clear()
       t.step('done', 'One walk, two answers: how often, and where.')
-      t.print('sea 1 3')
+      const top = [...order].sort((x, y) => count.get(y)! - count.get(x)! || (x < y ? -1 : 1))[0]
+      t.print([top, ...on.get(top)!].join(' '))
       t.step('print', 'The word used most is looked up, and its lines are printed.')
     })
   },
@@ -310,4 +325,4 @@ export const lamp: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ledger, report, clean, index, walk, lamp]
+export const algorithms: Algorithm[] = [...stories, ledger, report, clean, index, walk, lamp]

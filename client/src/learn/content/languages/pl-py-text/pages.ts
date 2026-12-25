@@ -25,6 +25,18 @@ const format: Page = {
         ['Decimals', 'The digits after the point.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-txt-story-bill', caption: 'Which side does the empty space go to?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What makes a column easy to read?', 'Ones stand under ones, tens under tens. So the numbers must **end** at the same place.'],
+        ['What do I need to know for that?', 'How wide the column is. The longest number decides.'],
+        ['Where does the empty space go?', 'In front of a number. Behind a name, because names begin at the same place.'],
+        ['And the part after the point?', 'It must have the same length everywhere. Two places, also for 62.5: then it is 62.50.'],
+        ['Does the price itself change?', 'No. I only decide how it **looks**. The number behind it stays exact.'],
+        ['How do I tell Python?', 'With a short note after a colon: `{price:>10.2f}`. Right side, 10 wide, 2 decimals. That is a **format**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-txt-format', caption: '␣ stands for a space. x itself never changes.' },
     { t: 'syntax', id: 'spec', title: 'The wishes, one by one' },
     {
@@ -55,6 +67,30 @@ const format: Page = {
       goal: 'Show 98765.432 in the same ways.',
       algo: 'pl-py-txt-format',
       input: { x: '98765.432' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A clock',
+          ask: 'It is 9 hours and 5 minutes. The display must show 09:05. How do you write it?',
+          work: ['Both parts need two places.', 'The empty place should hold a 0, not a space: `02`.', 'So it is `f"{h:02}:{m:02}"`.'],
+          answer: '09:05. Without the format it would be 9:5.',
+        },
+        {
+          title: 'Half price',
+          ask: 'A share is 0.125. The poster should say it in percent, with one decimal.',
+          work: ['`%` multiplies by 100 and adds the sign.', '0.125 is 12.5 of a hundred.', '`f"{0.125:.1%}"`'],
+          answer: '12.5%. The number in the program is still 0.125.',
+        },
+        {
+          title: 'A whole number',
+          ask: 'The value is 7. What happens with `.2f` and with the comma?',
+          algo: 'pl-py-txt-format',
+          input: { x: '7' },
+          answer: '7.00. There is no thousand, so the comma changes nothing.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -146,6 +182,18 @@ const search: Page = {
         ['Match', 'The piece of text that fits, together with where it stands.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-txt-story-amounts', caption: 'Try a text with no number in it.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Do I know what I am looking for?', 'Not the amount itself. But I know its shape: digits, side by side.'],
+        ['How would I say the shape to a helper?', '“One digit, or more.” Three words are enough, and they fit 5 as well as 48210.'],
+        ['Where could it begin?', 'Anywhere. So the helper tries at the first letter, then at the second, and so on.'],
+        ['When does it end?', 'At the first thing that is no digit, or at the end of the text.'],
+        ['Could there be nothing?', 'Yes. So the answer may be “none”, and I must ask before I use it.'],
+        ['What is such a description called?', 'A **regular expression**. `\\d+` says “one digit or more”, and `re` does the trying.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-txt-search', caption: 'Try a text without any digit.' },
     { t: 'syntax', id: 'pattern', title: 'The words of a pattern' },
     {
@@ -176,6 +224,30 @@ const search: Page = {
       goal: 'Where are some digits followed by a letter in “no 7, 15c”?',
       algo: 'pl-py-txt-search',
       input: { s: 'no 7, 15c' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'PIN codes',
+          ask: 'An address says “Pune 411001, floor 3”. Find the PIN code, not the floor.',
+          work: ['`\\d+` would find 411001, and also 3.', 'A PIN code has exactly six digits: `\\d{6}`.', 'The 3 stands alone, so it doesn’t fit.'],
+          answer: '411001. Say the shape as exactly as you know it.',
+        },
+        {
+          title: 'Is all of it a number?',
+          ask: 'In the field “age” someone types “19 years”. Should the program take it?',
+          work: ['`search` finds 19 somewhere in the text and is content.', '`fullmatch` wants the **whole** text to fit.', '“ years” is left over, so there is no match.'],
+          answer: 'No. For checking a field, take `fullmatch`.',
+        },
+        {
+          title: 'Nothing to find',
+          ask: 'The text is “no bus”. What does m hold in the end?',
+          algo: 'pl-py-txt-search',
+          input: { s: 'no bus' },
+          answer: '`None`. So `m.group()` would be an error, and the `if` is needed.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -262,6 +334,17 @@ const groups: Page = {
         ['Greedy', '`+` and `*` take as much as they can. A `?` after them makes them take as little as they can.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-txt-story-form', caption: 'The digits stay the same. What changes?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'The same three numbers, in another order and with other signs between them.'],
+        ['How do I know where a piece begins and ends?', 'By its shape: four digits, a line, two digits, a line, two digits.'],
+        ['Finding all of it is not enough. Why?', 'Because I need the pieces one by one. I must mark them while I find them.'],
+        ['How do I mark a piece?', 'With round brackets around its part of the pattern. That is a **group**.'],
+        ['How do I use it afterwards?', 'By its number, `\\1`, or by a name I give it. Then I can lay the pieces down in any order.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-txt-groups', caption: 'From the way computers write a date to the way we do.' },
     { t: 'syntax', id: 'sub', title: 'Groups with names' },
     {
@@ -292,6 +375,30 @@ const groups: Page = {
       goal: 'Cut 1999-08-07 into its pieces.',
       algo: 'pl-py-txt-groups',
       input: { s: '1999-08-07' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'First name first',
+          ask: 'The list says “Rao, Asha”. The letter should begin with “Asha Rao”.',
+          work: ['The shape is: a word, a comma, a space, a word.', 'Two groups: `(\\w+), (\\w+)`.', 'The new text is `\\2 \\1`.'],
+          answer: '“Asha Rao”. `sub` does it for every line of the list.',
+        },
+        {
+          title: 'Hide the number',
+          ask: 'On a receipt, only the last four digits of 9876543210 may be seen.',
+          work: ['The shape: six digits, then four digits.', 'Only the last four are needed again, so only they get brackets: `\\d{6}(\\d{4})`.', 'The new text is `******\\1`.'],
+          answer: '******3210',
+        },
+        {
+          title: 'New Year’s Day',
+          ask: 'Which text comes out of 2030-01-01?',
+          algo: 'pl-py-txt-groups',
+          input: { s: '2030-01-01' },
+          answer: '01/01/2030. Day and month look the same here, but they come from different groups.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -381,6 +488,17 @@ const dates: Page = {
         ['Format code', 'A sign such as `%d` that stands for one part of the date.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-txt-story-loan', caption: 'Try 10 days from day 5, then from day 25.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Is adding to the day enough?', 'Only inside one month. 20 + 14 is 34, and no month has a day 34.'],
+        ['What do I need to know then?', 'How long the month is. And for February, also whether it is a leap year.'],
+        ['Who knows all of this already?', 'The calendar. It is the same for everyone, so it needs to be written only once.'],
+        ['What must the program know, so that it can use a calendar?', 'That “2026-02-20” is a day, and not ten characters. So I turn the text into a **date** first.'],
+        ['And 14 days, are they a date?', 'No, a distance: a **`timedelta`**. A date plus a distance is a date. A date minus a date is a distance.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-txt-days', caption: '2028 is a leap year. Try 2027, too.' },
     { t: 'syntax', id: 'datetime', title: 'In, count, out' },
     {
@@ -410,6 +528,30 @@ const dates: Page = {
       goal: 'Start on 30 December 2026 and add 3 days.',
       algo: 'pl-py-txt-days',
       input: { s: '2026-12-30', n: '3' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long until the holidays?',
+          ask: 'Today is 20 December 2026, and the holidays begin on 2 January 2027. How many days?',
+          work: ['Two dates, and the question is their distance: subtract.', 'From 20 to 31 December there are 11 days.', 'Two more bring you to 2 January.'],
+          answer: '13. `(end - today).days`',
+        },
+        {
+          title: 'Which came first?',
+          ask: 'Two texts: “9-10-2026” and “10-2-2026”, day first. Which day is earlier?',
+          work: ['Compared as texts, “1” comes before “9”. That is chance.', 'Read as dates, one is in October, the other in February.'],
+          answer: '10 February. Turn them into dates before you compare or sort.',
+        },
+        {
+          title: 'The end of February',
+          ask: 'Add 2 days to 27 February 2027. Where do you land?',
+          algo: 'pl-py-txt-days',
+          input: { s: '2027-02-27', n: '2' },
+          answer: 'On 1 March. 2027 is no leap year, so February ends on the 28th.',
+        },
+      ],
     },
     {
       t: 'use',

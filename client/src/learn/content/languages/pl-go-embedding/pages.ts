@@ -25,6 +25,18 @@ const promotePage: Page = {
         ['Promoted', 'A name from inside that can be used from outside.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-em-story-label', caption: 'Ask for the title, then for the pages. Where is each one found?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do a book and a song have in common?', 'The title and the shelf mark, and everything that is done with them.'],
+        ['What does each have alone?', 'The pages of the one, the length of the other.'],
+        ['Where should the common part stand?', 'Once, in a type of its own. Then a change is made in one place.'],
+        ['How does it get into the book?', 'The book holds it, like any other field.'],
+        ['Must I write `b.item.title` each time?', 'No. If the field has no name of its own, Go looks into it by itself.'],
+        ['What is that called?', '**Embedding**. In the struct stands only the type, `item`, and `b.title` is enough.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-promote', caption: 'Look for legs, then for tricks.' },
     { t: 'syntax', id: 'embed', title: 'A field without a name' },
     {
@@ -58,6 +70,30 @@ const promotePage: Page = {
         { do: 'The dog has an animal inside, with the name rex.', now: { 'd.animal.name': 'rex' } },
         { do: 'd.name is short for d.animal.name. So this changes it.', now: { 'd.animal.name': 'max' } },
         { do: 'Both ways show the same.', now: { 'd.animal.name': 'max' }, out: 'max max' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How old is the letter?',
+          ask: 'A stamp has a day and a method age(today), which subtracts. A letter embeds a stamp with day 3. What is `l.age(10)`?',
+          work: ['A letter has no method age of its own.', 'The stamp inside has one, and gets its own day, 3.', '10 minus 3 is 7.'],
+          answer: '7. The letter can use the methods of the stamp, too, not only its fields.',
+        },
+        {
+          title: 'With a name',
+          ask: 'Now it says `type letter struct { s stamp }`. Is `l.day` still allowed?',
+          work: ['The field has a name now, so nothing is embedded.', 'Go does not look into it by itself.'],
+          answer: 'No, you write `l.s.day`. Choose this if others should not use the inside.',
+        },
+        {
+          title: 'Its own field',
+          ask: 'Look for tricks in the animation. How far does Go have to look?',
+          algo: 'pl-go-em-promote',
+          input: { x: 'tricks' },
+          answer: 'Only at the dog. It never looks into the animal.',
+        },
       ],
     },
     {
@@ -142,6 +178,18 @@ const depthPage: Page = {
         ['Hide', 'An outer name stands before an inner one with the same name.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-em-story-family', caption: 'Call om, then ali, then ria. Who answers?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Whom do I mean when I call “Ravi!”?', 'The one who is near. Nobody looks upstairs first.'],
+        ['What is “near” for a type?', 'Its own fields and methods. Those of an embedded type are one step further away.'],
+        ['When do I get the inner one, then?', 'When the outer type has nothing with that name.'],
+        ['If both have the name, is the inner one lost?', 'No. I can still say the whole way: `d.animal.name`.'],
+        ['And if two are equally near?', 'Then Go does not guess. It refuses the line, until I say the way.'],
+        ['What is this good for?', 'I can change one thing and keep the rest. The outer method **hides** the inner one, and may still call it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-depth', caption: 'Look for size, and then for note.' },
     { t: 'syntax', id: 'override', title: 'Your own method over theirs' },
     {
@@ -175,6 +223,30 @@ const depthPage: Page = {
         { do: 'The dog has a name, and the animal inside has another.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' } },
         { do: 'd.name finds one at once, so Go looks no further.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' }, out: 'rex' },
         { do: 'The full way leads to the inner one.', now: { 'd.name': 'rex', 'd.animal.name': 'mammal' }, out: 'mammal' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A larger bell',
+          ask: 'bell has a method ring that gives ding. big embeds bell, and its own ring gives `b.bell.ring() + "!"`. What is `b.ring()`?',
+          work: ['big has a ring of its own, so that one runs.', 'It calls the inner one by its full name: ding.', 'Then it adds the !.'],
+          answer: 'ding!',
+        },
+        {
+          title: 'Two with the same name',
+          ask: 'A type embeds a and b, and both have the field id. Is the type allowed? And `x.id`?',
+          work: ['The type is fine. Nobody has asked for id yet.', 'In `x.id`, both are equally near.', '`x.a.id` says which one is meant.'],
+          answer: 'The type is allowed, `x.id` is refused, and `x.a.id` works.',
+        },
+        {
+          title: 'Only one has it',
+          ask: 'Look for size in the animation. Does anyone have to choose?',
+          algo: 'pl-go-em-depth',
+          input: { x: 'size' },
+          answer: 'No. The button has no size of its own, and only one of its parts has one.',
+        },
       ],
     },
     {
@@ -256,6 +328,18 @@ const parentPage: Page = {
         ['Inheritance', 'A type that takes over everything from a parent and counts as one of its kind. Go has none.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-em-story-taxi', caption: 'The form asks for a person. Send the taxi, then the driver.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is a taxi with a driver?', 'Two things that belong together. The taxi has a driver.'],
+        ['A form asks for a person. Can I send the taxi?', 'No. I can send the driver who sits in it.'],
+        ['What does the driver know about the taxi?', 'Nothing. In the same way, an inner method never sees the outer value.'],
+        ['How do other languages see it?', 'With classes, a dog **is** an animal, and can stand in for one. Go has left that out.'],
+        ['What do I want when I ask for “any animal”?', 'Something that makes a sound. That is about what it can do, not about what is inside it.'],
+        ['How do I say both in Go?', 'Embedding is for what it **has**. An **interface** is for what it **can do**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-parent', caption: 'Whatever the dog says, look at the last line.' },
     { t: 'syntax', id: 'pass', title: 'Pass an interface instead' },
     {
@@ -289,6 +373,30 @@ const parentPage: Page = {
         { do: 'The dog has an animal and a number of tricks.', now: { d: '{{rex} 3}' } },
         { do: 'Println shows the inner braces: a record in a record.', now: { d: '{{rex} 3}' }, out: '{{rex} 3}' },
         { do: '%+v also shows the names. The field is called animal.', now: { d: '{{rex} 3}' }, out: '{animal:{name:rex} tricks:3}' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Start the car',
+          ask: 'A car embeds an engine, and there is a function `start(e engine)`. May you write `start(c)` with a car?',
+          work: ['start asks for an engine.', 'A car has one, but it is not one.'],
+          answer: 'No. `start(c.engine)` is right: you hand over the part.',
+        },
+        {
+          title: 'Does the fish fit?',
+          ask: 'speaker asks for `sound()`. A fish has none of its own, but it embeds animal, which has one. Does the fish fit?',
+          work: ['Go looks for sound in the fish: not there.', 'It looks one step further, in the animal: there it is.', 'What you can call also counts for an interface.'],
+          answer: 'Yes. It speaks with the voice of animal.',
+        },
+        {
+          title: 'Another sound',
+          ask: 'The dog of the animation now says miau. What does intro print?',
+          algo: 'pl-go-em-parent',
+          input: { s: 'miau' },
+          answer: '“I say …”, as before. intro belongs to the animal, and the animal knows nothing about the dog.',
+        },
       ],
     },
     {
@@ -369,6 +477,18 @@ const wrapPage: Page = {
         ['Wrapper', 'A value around another one, with the same methods and something added.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-em-story-present', caption: 'Ask the outer layer for the price. It asks further in.' },
+    {
+      t: 'reason',
+      steps: [
+        ['How many extras are there?', 'Loud, twice, and in quotes. And every mix of them, in any order.'],
+        ['Could I write a type for each mix?', 'Three extras make 8 mixes, and four make 16. I would never finish.'],
+        ['What does one extra really do?', 'It listens to the thing, changes a little, and passes that on.'],
+        ['Does it matter what the thing is?', 'No, it only has to speak. It may even be another extra.'],
+        ['How does an extra look from outside?', 'Like the thing itself: it can speak. That is why one can go around the other.'],
+        ['How do I build such a layer?', 'A type that **holds** the interface and also **fits** it: `type loud struct{ speaker }`, with a method speak of its own.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-em-wrap', caption: 'Count the calls on the way in. Then watch the way out.' },
     { t: 'syntax', id: 'wrap', title: 'An interface as a part' },
     {
@@ -403,6 +523,30 @@ const wrapPage: Page = {
         { do: 'Fprintln calls c.Write with hi and a line break: 3 bytes.', now: { 'c.n': '3' } },
         { do: 'Then c passes them on to the inner writer, the screen.', now: { 'c.n': '3' }, out: 'hi' },
         { do: 'Print the count.', now: { 'c.n': '3' }, out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two layers, two orders',
+          ask: 'The word is ha. Is quote around twice the same as twice around quote?',
+          work: ['twice inside: first ha ha. Then quote puts it in quotes.', 'quote inside: first ha in quotes. Then twice says all of that two times.'],
+          answer: 'No. You get `"ha ha"` or `"ha" "ha"`.',
+        },
+        {
+          title: 'Counting what is read',
+          ask: 'A reader that counts letters is put around a file. The program reads as before. What does it notice?',
+          work: ['The program asks the outer reader.', 'That one asks the file, counts what comes, and hands it on.'],
+          answer: 'Nothing. It gets the same text, and at the end you can look at the count.',
+        },
+        {
+          title: 'A shorter word',
+          ask: 'The dog in the middle says hi. What comes out of the two layers?',
+          algo: 'pl-go-em-wrap',
+          input: { w: 'hi' },
+          answer: 'HI HI. The layers never look at what the word is.',
+        },
       ],
     },
     {

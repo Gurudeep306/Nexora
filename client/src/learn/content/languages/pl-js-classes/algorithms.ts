@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Classes: a field for each object and a method for all, the order in which
@@ -169,4 +170,4 @@ export const hidden: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [fields, built, over, hidden]
+export const algorithms: Algorithm[] = [...stories, fields, built, over, hidden]

@@ -218,7 +218,27 @@ try {
     }
     if (meta.format === 2)
       topic.pages.forEach((p, i) => {
-        for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length), meta.flow === true)) err(T, `page ${p.id} (format 2): ${m}`)
+        for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length), !!meta.flow)) err(T, `page ${p.id} (format 2): ${m}`)
+      })
+    // A chapter with flow: 'full' has a story animation and more worked examples in every lesson (docs/teaching/FLOW.md §7).
+    if (meta.flow === 'full')
+      topic.pages.forEach((p, i) => {
+        if (pageKind(p, i, topic.pages.length) !== 'lesson') return
+        const shown = [...walk(p.blocks)].filter((x) => !x.deep).map((x) => x.b)
+        if (!shown.some((b) => b.t === 'viz' && reg.getAlgorithm(b.algo)?.story)) err(T, `page ${p.id}: no story animation (story: true) of the everyday problem`)
+        const th = shown.findIndex((b) => b.t === 'think')
+        const n = shown[th]?.items?.length ?? 0
+        if (n < 3 || n > 6) err(T, `page ${p.id}: the think block has ${n} questions (3 to 6)`)
+        else {
+          for (const k of ['idea', 'code']) { const at = shown.findIndex((b) => b.t === k); if (at >= 0 && at < th) err(T, `page ${p.id}: the think block must come before the first ${k}`) }
+          for (const x of shown[th].items) { const w = `${x.ask} ${x.md}`.split(/\s+/).length; if (w > 50) err(T, `page ${p.id}: "${x.ask}" has ${w} words (at most 50)`) }
+        }
+        const ex = shown.filter((b) => b.t === 'examples').flatMap((b) => b.items)
+        if (ex.length < 2) err(T, `page ${p.id}: ${ex.length} more worked examples (at least 2, in an examples block)`)
+        for (const x of ex) if (!x.ask?.trim() || !x.answer?.trim() || !x.work?.length) err(T, `page ${p.id}: the example "${x.title}" lacks its question, working or answer`)
+        // "100111. The lowest …" is read as item 100111 of a numbered list, and the number vanishes from the page.
+        for (const b of shown) if (['think', 'examples', 'steps'].includes(b.t))
+          for (const x of b.items ?? []) for (const s of [x.md, x.answer, ...(x.work ?? [])]) if (/^\s*\d+[.)] /.test(s ?? '')) err(T, `page ${p.id}: "${s.slice(0, 30)}…" starts like a numbered list; begin with a word`)
       })
     const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
     if (unused.length) warn(T, `animations not used on any page: ${unused.join(', ')}`)

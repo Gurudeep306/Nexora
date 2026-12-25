@@ -99,7 +99,7 @@ export function CodeLines({ lines, hot, off, lang, layoutKey, label = 'Code', ro
             ))}
           <span className="viz-code-no relative w-9 shrink-0 pr-3 text-right select-none">{hot.has(i) ? '▸' : i + 1}</span>
           {plain ? (
-            <span className="relative min-w-0" style={{ paddingInlineStart: `${line.search(/\S|$/) / 4}em` }}>{line.trim()}</span>
+            <span className="relative min-w-0 flex-1 font-sans" style={{ paddingInlineStart: `${line.search(/\S|$/) / 4}em` }}>{line.trim()}</span>
           ) : (
             <span className="relative whitespace-pre">
               {tokenize(line, lang).map((t, k) => (

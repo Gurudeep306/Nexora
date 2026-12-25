@@ -26,6 +26,17 @@ const pool: Page = {
         ['Future', 'A ticket for a result that is still to come.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-th-story-kitchen', caption: 'Give 5 orders to 1 cook, then to 3. What does the third cook change?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why not one cook?', 'Because everyone waits for the slowest dish. Three hobs are free, and nobody stands at them.'],
+        ['Why not one cook for each order?', 'A hundred cooks in one kitchen: each needs room and wages, and there are still only a few hobs.'],
+        ['How many are right?', 'About as many as can work at the same time. The number depends on the kitchen, not on the orders.'],
+        ['Who gets which order?', 'Nobody has to plan that. Orders hang on a rail, and whoever is free takes the next.'],
+        ['And how do I get my dish?', 'I get a number, and ask with it later. The cooks are a **thread pool**, the number is a `Future`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-pool', caption: 'Four tasks of length 1. When are they done?' },
     { t: 'syntax', id: 'executor', title: 'Hand in work, get a ticket' },
     {
@@ -60,6 +71,30 @@ const pool: Page = {
         { do: '`t.run()` is a plain call. The one who calls does the work, and that is main.', now: { 'who works': 'main' }, out: 'main' },
         { do: '`t.start()` lets the new thread go. Now it does the work itself.', now: { 'who works': 'helper' }, out: 'helper' },
         { do: '`t.join()` waits until the helper is done.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long does it take?',
+          ask: 'Six tasks of one second each, and three threads. When is everything done?',
+          work: ['Second 1: three tasks are done.', 'Second 2: the other three.'],
+          answer: 'After about 2 seconds. With one thread it is 6, and with six threads 1, if there are six cores.',
+        },
+        {
+          title: 'Asked too early',
+          ask: 'A loop does `pool.submit(task).get()` for each task. Why is it no faster than one thread?',
+          work: ['`submit` hands in the task.', '`get()` waits until it is done.', 'Only then is the next one handed in.'],
+          answer: 'There is never more than one at work. Hand in all of them first, then ask.',
+        },
+        {
+          title: 'All alike',
+          ask: 'In the animation, give four tasks of length 1. When are they done?',
+          algo: 'pl-java-th-pool',
+          input: { s: '1 1 1 1' },
+          answer: 'After two rounds: two threads take two each.',
+        },
       ],
     },
     {
@@ -130,6 +165,17 @@ const race: Page = {
         ['Lost update', 'One writes over what the other has just written.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-th-story-note', caption: 'Try A A B B. The same people, the same moves, and all is well.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Did anybody make a mistake?', 'No. Each read the note correctly, and each wrote one less than they had read.'],
+        ['So where is the fault?', 'Between reading and writing. In that moment the number in the head grew old, and nobody noticed.'],
+        ['When does it go well?', 'Whenever one has finished before the other begins. In a quiet shop that is nearly always so.'],
+        ['Why don’t tests find it?', 'Because a test is a quiet shop. The unlucky order needs two people in the very same moment.'],
+        ['How do I find it, then?', 'By reading. Is something shared, and does somebody read and then write it? Then there is a **race**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-race', caption: 'Find an order of moves that ends with 2.' },
     { t: 'syntax', id: 'shared', title: 'What is shared, and what is not' },
     {
@@ -166,6 +212,30 @@ const race: Page = {
         { do: 'The first one writes 0 + 1.', now: { count: '1', a: '0', b: '0' } },
         { do: 'The second one also writes 0 + 1. The first update is lost.', now: { count: '1', a: '0', b: '0' } },
         { do: 'Two have counted, and the sum is one.', now: { count: '1' }, out: '1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The last seat',
+          ask: 'Two people book at once. The code: `if (free > 0) free--;`. free is 1. How can both get the seat?',
+          work: ['Asha’s thread looks: 1 is above 0.', 'Before it goes on, Ravi’s thread looks: still 1.', 'Now both take one off.'],
+          answer: 'free ends at −1, and one seat is sold twice. Looking and taking must not be split.',
+        },
+        {
+          title: 'Is this one safe?',
+          ask: 'Ten threads read the same `List.of(…)`, and none of them changes it. Is there a race?',
+          work: ['It is shared, that is true.', 'But nobody writes.'],
+          answer: 'No. Only shared **and** changed is dangerous.',
+        },
+        {
+          title: 'One after the other',
+          ask: 'In the animation, let A make all its moves first: `A A A B B B`. What is the count?',
+          algo: 'pl-java-th-race',
+          input: { s: 'A A A B B B' },
+          answer: '2, as it should be. B begins with what A has written.',
+        },
       ],
     },
     {
@@ -234,6 +304,16 @@ const lock: Page = {
         ['Atomic', 'In one step that nobody can split.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What was the trouble with the note?', 'Someone came in between reading and writing. If that can’t happen, all is well.'],
+        ['Can I make them faster?', 'That only makes it rarer. The moment gets shorter, but it is still there.'],
+        ['What works for a bathroom?', 'One key. Whoever has it is alone in there, for as long as they need.'],
+        ['Does it matter who holds which key?', 'Very much. If there are two keys to the same door, two people can be inside.'],
+        ['What does that look like in Java?', 'One object is the key, and each part that uses the data asks for that same one: a **lock**, with `synchronized`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-lock', caption: 'Now let B lock another object. What goes wrong?' },
     { t: 'syntax', id: 'locks', title: 'Three ways to be safe' },
     {
@@ -265,6 +345,29 @@ const lock: Page = {
       goal: 'Each thread locks, but with another object. Does it help?',
       algo: 'pl-java-th-lock',
       input: { s: 'another object' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Only half locked',
+          ask: '`add` takes the lock, `read` doesn’t. Is that enough?',
+          work: ['While `add` is at work, `read` may walk in.', 'It sees a half-finished change, or an old value.'],
+          answer: 'No. A lock helps only if everyone who uses the data asks for it.',
+        },
+        {
+          title: 'Two keys, two people',
+          ask: 'Asha moves money from account 1 to 2, Ravi from 2 to 1. Each locks the first account, then the second. What can happen?',
+          work: ['Asha holds 1, and waits for 2.', 'Ravi holds 2, and waits for 1.', 'Neither gives back what they hold.'],
+          answer: 'Both wait for ever: a **deadlock**. Always take the locks in the same order, say, the smaller number first.',
+        },
+        {
+          title: 'Is a lock needed?',
+          ask: 'Several threads only add 1 to a counter. Must you write `synchronized`?',
+          work: ['It is one number, and one small step.', 'There is a ready class that does this step in one go.'],
+          answer: 'No. `AtomicInteger` with `incrementAndGet()` is enough.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -352,6 +455,17 @@ const virtual: Page = {
         ['Carrier', 'The real thread that it runs on just now.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-th-story-waiter', caption: 'Take 5 tables. How many minutes does the waiter really work?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a table need from the waiter?', 'One minute for the order. After that it needs the kitchen, and time.'],
+        ['What if a waiter stayed at each table?', 'Twenty tables would need twenty waiters, and nearly all of them would only stand there.'],
+        ['What do most tasks on a server do?', 'The same: ask the database, then wait. Working takes a moment, and waiting takes long.'],
+        ['Why was waiting so dear?', 'Each waiting task kept a real thread, with a lot of memory, though it did nothing with it.'],
+        ['What if it let go of the thread while it waits?', 'Then a few real threads are enough for thousands of tasks. Such a task runs on a **virtual thread**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-th-virtual', caption: 'Run it on a pool of 1. How much of the time is wasted?' },
     { t: 'syntax', id: 'cheap', title: 'One for each task' },
     {
@@ -387,6 +501,30 @@ const virtual: Page = {
         { do: 'Each one waits, and steps aside. So they all wait at the same time.', now: { done: '0' } },
         { do: 'They wake up, and each adds one. The try waits for the last.', now: { done: '10000' } },
         { do: 'One after another, it would have taken over 16 minutes.', now: { done: '10000' }, out: '10000 done, under 10 seconds: true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A thousand answers',
+          ask: 'You ask 1000 servers, and each answers after one second. How long does it take with 10 real threads? And with virtual ones?',
+          work: ['Ten at a time: 100 rounds of one second.', 'Virtual: all 1000 wait at the same time.'],
+          answer: 'About 100 seconds, against a little more than one.',
+        },
+        {
+          title: 'A thousand sums',
+          ask: 'Now 1000 tasks each calculate for one second, on 10 cores. Do virtual threads help?',
+          work: ['No task ever waits, so none steps aside.', 'Ten cores can do ten sums at a time.'],
+          answer: 'No. It takes about 100 seconds either way. They help with waiting only.',
+        },
+        {
+          title: 'Everything on one',
+          ask: 'In the animation, use `a pool of 1`. For how much of the time does the thread do nothing?',
+          algo: 'pl-java-th-virtual',
+          input: { s: 'a pool of 1' },
+          answer: 'For half of it. The other tasks could have used that time.',
+        },
       ],
     },
     {

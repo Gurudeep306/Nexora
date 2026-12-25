@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Ownership: a text on the heap with one owner, the arrow that moves, what is
@@ -180,4 +181,4 @@ export const out: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [owner, move, copy, call, out]
+export const algorithms: Algorithm[] = [...stories, owner, move, copy, call, out]

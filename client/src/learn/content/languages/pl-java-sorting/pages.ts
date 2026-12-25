@@ -24,6 +24,17 @@ const natural: Page = {
         ['Sign', 'Minus, zero or plus. How large the number is doesn’t matter.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-so-story-back', caption: 'No one is ever measured. Count how often two children stand back to back.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does it take to line up a class?', 'Many small steps, each between two children: who is shorter? Then they change places, or they don’t.'],
+        ['Which part is the same for everything?', 'The walking about and changing places. It works for children, for prices and for dates.'],
+        ['And which part is different?', 'The small question. For children it is the height, for times it is the hour, then the minute.'],
+        ['How many answers does it have?', 'Three: I go first, you go first, or it makes no difference. A minus, a plus or a zero can say that.'],
+        ['So what do I write?', 'Only the answer to that question. My class says it can answer, with **Comparable**, and Java does the rest.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-sign', caption: 'The answer is only a sign. How large it is does not matter.' },
     { t: 'syntax', id: 'comparable', title: 'Teach your class its order' },
     {
@@ -57,6 +68,30 @@ const natural: Page = {
         { do: 'a against d: a stands three letters earlier, so the answer is minus.', now: { a: '97', d: '100' }, out: '-3' },
         { do: 'd against a: the other way round, so plus.', now: { a: '97', d: '100' }, out: '3' },
         { do: '5 against 500: far apart, but the answer is just −1. Only the sign counts.', out: '-1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two dates',
+          ask: 'You compare 5 March with 20 January. Which part do you look at first?',
+          work: ['The day alone would say: 5 comes before 20.', 'But the month weighs more: January is before March.', 'Only in the same month does the day decide.'],
+          answer: 'The month. 20 January goes first, so `compareTo` gives a plus.',
+        },
+        {
+          title: 'Read the sign',
+          ask: '`Integer.compare(9, 4)`: is it minus, zero or plus? And with 4 and 4?',
+          work: ['The first number is larger, so the other one goes first: plus.', '4 and 4 are a tie.'],
+          answer: 'Plus, then zero. How large the plus is doesn’t matter.',
+        },
+        {
+          title: 'All the same',
+          ask: 'In the animation, take 5 5 5. Who moves?',
+          algo: 'pl-java-so-sign',
+          input: { a: '5 5 5' },
+          answer: 'Nobody. Each answer is 0, and a tie is no reason to change places.',
+        },
       ],
     },
     {
@@ -141,6 +176,16 @@ const comparator: Page = {
         ['Student::marks', 'Short for `s -> s.marks()`: how to get at the property.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Is there one right order for students?', 'No. The teacher wants names, the prize list wants marks. Both are right, at different times.'],
+        ['Where should such an order live, then?', 'Not in the student. It belongs to the question I am asking now.'],
+        ['What does a rule for an order consist of?', 'Which property counts, whether small or large comes first, and what happens if two are equal.'],
+        ['Can I put it together from these three?', 'Yes, just as I say it: by marks, turned round, then by name.'],
+        ['And who uses it?', 'I hand it to `sort`, like a slip of paper with the rule on it. Such an order as an object is a **Comparator**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-then', caption: 'Give all three the same marks. Now only names decide.' },
     { t: 'syntax', id: 'comparing', title: 'An order in one line' },
     {
@@ -177,6 +222,30 @@ const comparator: Page = {
         { do: '`reversed()` turns all of it round, the names too. Zoya is on top.', now: { order: 'Zoya, Asha, Ravi' }, out: 'Zoya' },
         { do: 'Then Asha.', out: 'Asha' },
         { do: 'Ravi has the fewest marks, and comes last.', out: 'Ravi' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Flights',
+          ask: 'You want the cheapest flight first. With the same price, the shorter one. How do you say that?',
+          work: ['Main property: the price, small to large.', 'Nothing has to be turned round.', 'For ties: the duration.'],
+          answer: '`comparingInt(Flight::price).thenComparing(Flight::minutes)`.',
+        },
+        {
+          title: 'Oldest first',
+          ask: 'People have an `age()`. The oldest should come first, and ties go by name from A to Z.',
+          work: ['By age, turned round: `comparingInt(Person::age).reversed()`.', 'Then the name. It comes after `reversed`, so it is not turned round.'],
+          answer: '`comparingInt(Person::age).reversed().thenComparing(Person::name)`.',
+        },
+        {
+          title: 'Nobody ties',
+          ask: 'In the animation, give 4 7 9. Is the name ever asked?',
+          algo: 'pl-java-so-then',
+          input: { a: '4 7 9' },
+          answer: 'No. The marks decide each time, so the second rule stays unused.',
+        },
       ],
     },
     {
@@ -244,6 +313,17 @@ const stable: Page = {
         ['Tie', 'The comparator says 0.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-so-story-deal', caption: 'Put all five in one class. Does anything change its place?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have after the first sort?', 'Cards in order of names. That order is worth something, and I would like to keep it.'],
+        ['What does the second sort ask?', 'Only for the class. Asha and Ela are both in class 2, so for this question they are equal.'],
+        ['Where do equal cards go?', 'The question doesn’t say. The sort could leave them, or swap them without breaking any rule.'],
+        ['Which would I like?', 'That it leaves them. Then the names are still in order inside each class, and my first sort was not in vain.'],
+        ['Does Java promise that?', 'For lists, yes. A sort that never lets equal ones pass each other is called **stable**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-stable', caption: 'Give all the same number. What does sorting change?' },
     { t: 'syntax', id: 'which-sort', title: 'Three ways to sort' },
     {
@@ -277,6 +357,30 @@ const stable: Page = {
         { do: 'Sort by name.', now: { xs: 'Asha 2, Dev 1, Ravi 1, Zoya 2' } },
         { do: 'Sort by grade. Dev stood before Ravi, and still does.', now: { xs: 'Dev 1, Ravi 1, Asha 2, Zoya 2' }, out: '1 Dev\n1 Ravi' },
         { do: 'Asha stood before Zoya, and still does.', now: { xs: 'Dev 1, Ravi 1, Asha 2, Zoya 2' }, out: '2 Asha\n2 Zoya' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A list of songs',
+          ask: 'Songs are sorted by title. You click on “artist”. In which order are the songs of one artist?',
+          work: ['For the second sort, two songs of one artist are equal.', 'A stable sort leaves them as they were.', 'They were in order of titles.'],
+          answer: 'By title. That is why clicking two columns works.',
+        },
+        {
+          title: 'The wrong way round',
+          ask: 'You want: by class, and by name inside. You sort by class first, then by name. What do you get?',
+          work: ['The last sort counts most: all are now in order of names.', 'The class only decides between two people of the same name.'],
+          answer: 'A list by name. Sort by the most important thing **last**.',
+        },
+        {
+          title: 'No ties at all',
+          ask: 'In the animation, take 3 1 2. Does it matter here that the sort is stable?',
+          algo: 'pl-java-so-stable',
+          input: { a: '3 1 2' },
+          answer: 'No. Without equal items, there is only one right order.',
+        },
       ],
     },
     {
@@ -366,6 +470,17 @@ const traps: Page = {
         ['int', 'Holds up to about 2.1 billion, plus or minus.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-so-story-scale', caption: 'Two small parcels are always read right. So who would suspect the scale?' },
+    {
+      t: 'reason',
+      steps: [
+        ['How do I find out which is larger?', 'I could subtract. If the result is below zero, the first one is smaller. In maths, that is always true.'],
+        ['Is an int a number as in maths?', 'Not quite. It has an end, at about 2.1 billion. After the end, it goes on at the other end.'],
+        ['When do I get that far?', 'When a large number and a very negative one are subtracted. The distance between them doesn’t fit.'],
+        ['Why does nobody notice?', 'With 1, 2 and 3 it is right. Tests use small numbers, and life brings large ones.'],
+        ['What do I do instead?', 'I don’t need the distance, only which one is larger. `Integer.compare` just looks, so there is no **overflow**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-so-minus', caption: 'Now try 5 and 3. This is why tests don’t find it.' },
     { t: 'syntax', id: 'safe', title: 'The safe ways' },
     {
@@ -396,6 +511,30 @@ const traps: Page = {
       goal: 'Compare 1 500 000 000 and −1 500 000 000 in both ways.',
       algo: 'pl-java-so-minus',
       input: { a: '1500000000', b: '-1500000000' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Prices with a point',
+          ask: 'Someone compares prices with `(int) (x - y)`. What about 10.5 and 10.2?',
+          work: ['10.5 − 10.2 is about 0.3.', '`(int)` cuts off everything after the point: 0.', '0 means a tie.'],
+          answer: 'It says they are equal. `Double.compare(x, y)` says which is larger.',
+        },
+        {
+          title: 'Is minus always wrong?',
+          ask: 'All marks lie between 0 and 100. Is `a - b` safe here?',
+          work: ['The largest distance is 100, the smallest −100.', 'Both fit into an int easily.'],
+          answer: 'Here it is safe. But the next person copies the line for other numbers, so write `compare` anyway.',
+        },
+        {
+          title: 'Two small ones',
+          ask: 'In the animation, compare 5 and 3. Do both ways agree?',
+          algo: 'pl-java-so-minus',
+          input: { a: '5', b: '3' },
+          answer: 'Yes. That is what makes the trap so quiet.',
+        },
+      ],
     },
     {
       t: 'use',

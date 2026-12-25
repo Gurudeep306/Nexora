@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Files, JSON and CSV: a path in its parts, what each way of opening does to
@@ -178,4 +179,4 @@ export const quotes: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [parts, modes, json, quotes]
+export const algorithms: Algorithm[] = [...stories, parts, modes, json, quotes]

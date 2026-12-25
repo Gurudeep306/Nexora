@@ -25,6 +25,18 @@ const table: Page = {
         ['Vtable', 'The table with the addresses of its methods, one for each type.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-dyn-story-taxi', caption: 'You say the same sentence each time. Who comes is decided only then.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when I call for a taxi?', 'Someone will come who can drive. Not who, and not in which car.'],
+        ['When is it decided?', 'When I call, not when I learned the number. In a program: while it runs, not while it compiles.'],
+        ['Then how does the compiler know which method to call?', 'It doesn’t. It can only write: “look it up when it is time”.'],
+        ['Where could that be looked up?', 'Beside the value. If each type has a list of where its methods are, one arrow to that list is enough.'],
+        ['And how large is such a value?', 'That differs. But an arrow to it is always the same size, and so is the arrow to the list.'],
+        ['So what do I hold in my hand?', 'Two arrows: to the value, and to the table of its type. That is **`&dyn Speak`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-dyn-table' },
     { t: 'syntax', id: 'ref', title: 'A reference to some type' },
     {
@@ -55,6 +67,30 @@ const table: Page = {
       goal: 'cat, dog, cat: which table is read each time?',
       algo: 'pl-rust-dyn-table',
       input: { s: 'cat dog cat' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What may I ask?',
+          ask: 'Dog also has a method `fetch()`, which isn’t in the trait. a is a `&dyn Speak` that leads to a Dog. Does `a.fetch()` work?',
+          work: ['The table holds the methods of the trait Speak.', 'fetch isn’t one of them.', 'For the compiler, a is only “someone who can speak”.'],
+          answer: 'No. Through `dyn` you see only the promise, not the type behind it.',
+        },
+        {
+          title: 'Write it anywhere',
+          ask: '`fn report(out: &mut dyn Write)` writes a report. How do you test it without a file?',
+          work: ['It asks only for something that can be written to.', 'A file can do that, the screen can, and so can a `Vec<u8>`.'],
+          answer: 'Pass it a `Vec<u8>`, and look at what is in it afterwards.',
+        },
+        {
+          title: 'The same one twice',
+          ask: 'dog and dog. Is there one table or two?',
+          algo: 'pl-rust-dyn-table',
+          input: { s: 'dog dog' },
+          answer: 'One. The table belongs to the type, and both arrows lead to it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +173,17 @@ const list: Page = {
         ['Mixed list', 'A list whose items have different types behind the same trait.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the till need from the things in the basket?', 'A price from each, in the order in which they lie there.'],
+        ['Why can’t they lie in a list as they are?', 'The places of a list are all equally large. A tea and a book are not.'],
+        ['How do I make different things equally large?', 'I don’t put the thing itself there, only where it is. All such notes are the same size.'],
+        ['Who owns the things then?', 'The note should. When the basket is thrown away, everything in it goes too.'],
+        ['What do I still know about them?', 'Only what I asked for: each has a price. That is enough for the till.'],
+        ['What is that list called?', '**`Vec<Box<dyn Price>>`**: a list of boxes, and in each something with a price.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-dyn-list' },
     { t: 'syntax', id: 'vec', title: 'Vec<Box<dyn Price>>' },
     {
@@ -167,6 +214,30 @@ const list: Page = {
       goal: '1 cup and a book with 200 pages. What does the basket cost?',
       algo: 'pl-rust-dyn-list',
       input: { c: '1', p: '200' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What moves in memory?',
+          ask: 'A huge picture (5 MB) lies in a `Box<dyn Draw>`. The list of boxes is sorted. How much is moved?',
+          work: ['Only the boxes change places.', 'Each has two arrows, 16 bytes.', 'The picture stays on the heap.'],
+          answer: '16 bytes for each move, however large the picture is.',
+        },
+        {
+          title: 'The type must be said',
+          ask: '`let all = vec![Box::new(Tea(1)), Box::new(Pen)];` is refused. Why?',
+          work: ['The first item fixes the type: `Box<Tea>`.', 'A `Box<Pen>` is another type.', 'Nobody has said that “something with a price” is enough.'],
+          answer: 'Write it: `let all: Vec<Box<dyn Price>> = …`',
+        },
+        {
+          title: 'The largest basket',
+          ask: '9 cups, and a book with 990 pages. Does the loop need another line?',
+          algo: 'pl-rust-dyn-list',
+          input: { c: '9', p: '990' },
+          answer: 'No. It asks for the price and adds up: 90 and 149, so 239.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -256,6 +327,17 @@ const choice: Page = {
         ['Dynamic', 'Settled while running, through the table.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do all three ways have in common?', 'One piece of code works for several types. They differ in **when** the type is known, and by whom.'],
+        ['What do I ask first?', 'Do different kinds lie side by side, in one list or one variable?'],
+        ['If not?', 'Then each place has one type, and it is known while compiling. Nothing has to be looked up.'],
+        ['If they do: what do I ask next?', 'Do I know all the kinds, today and tomorrow? Or will others bring their own?'],
+        ['What do I gain if I know them all?', 'I can list them. Then the compiler tells me about every place where a new kind is missing.'],
+        ['So what is the answer?', 'One kind at a time: **generic**. Several, all known: **enum**. Open to others: **`dyn`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-dyn-choice' },
     { t: 'syntax', id: 'three', title: 'The same function, three times' },
     {
@@ -286,6 +368,30 @@ const choice: Page = {
       goal: 'Different kinds in one list, but nobody adds any. What is left?',
       algo: 'pl-rust-dyn-choice',
       input: { m: 'yes', n: 'no' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A chess program',
+          ask: 'Six kinds of pieces on one board. Which way?',
+          work: ['Different kinds side by side: so no plain generic.', 'Nobody will add a seventh kind.', 'Every rule needs an answer for each piece.'],
+          answer: 'An enum. `match` reminds you of the knight.',
+        },
+        {
+          title: 'Plugins for an editor',
+          ask: 'Others write extensions, and the editor calls all of them when you save. Which way?',
+          work: ['All in one list, and of different types.', 'The editor can’t know them: they are written later.'],
+          answer: '`Vec<Box<dyn Plugin>>`. This is what `dyn` is for.',
+        },
+        {
+          title: 'Neither the one nor the other',
+          ask: 'One kind at a time, and nobody adds any. All three would work. Which do you take?',
+          algo: 'pl-rust-dyn-choice',
+          input: { m: 'no', n: 'no' },
+          answer: 'The generic: the simplest, with the most direct call.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -372,6 +478,18 @@ const steps: Page = {
         ['Capture', 'A closure takes a value from around it along.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-dyn-story-photos', caption: 'The steps are written down once, and used for each photo.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the app remember when I edit a photo?', 'Not the finished picture. What I **did**, in order.'],
+        ['How do you write down “brighter by 3”?', 'As a number for “brighter” and a 3 beside it? Then someone must know what the numbers mean, and where the 3 lies.'],
+        ['What would be better?', 'To keep the doing itself: something that takes a value and gives back a changed one.'],
+        ['Where does the 3 go?', 'Into it. When the step is made, it takes its 3 along.'],
+        ['Why can’t these steps lie in a list as they are?', 'Each brings something else along, so each is another type, of another size. I know the cure for that: boxes.'],
+        ['What is such a step called?', 'A **closure**. And the list is a **`Vec<Box<dyn Fn(i32) -> i32>>`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-dyn-steps' },
     { t: 'syntax', id: 'fn', title: 'Box<dyn Fn(i32) -> i32>' },
     {
@@ -402,6 +520,30 @@ const steps: Page = {
       goal: 'Start with 4, take 1 off, then double twice.',
       algo: 'pl-rust-dyn-steps',
       input: { x: '4', s: '-1 *2 *2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Does the order matter?',
+          ask: 'Start with 10. First + 5, then · 2. And the other way round?',
+          work: ['10 + 5 is 15, and doubled it is 30.', '10 doubled is 20, and with 5 it is 25.'],
+          answer: '30 and 25. A list keeps the order, and that is part of the recipe.',
+        },
+        {
+          title: 'A chosen filter',
+          ask: 'The user picks “below ₹50” or “tea only”. How do you keep the choice in one variable?',
+          work: ['Both take a product and say yes or no.', '“Below ₹50” brings its 50 along.', '`let keep: Box<dyn Fn(&Item) -> bool>`'],
+          answer: 'In a box with a closure. The list is then filtered with `keep`, whatever it is.',
+        },
+        {
+          title: 'Back to the start',
+          ask: 'x is 0, and the steps are times 9 and plus 0. What comes out?',
+          algo: 'pl-rust-dyn-steps',
+          input: { x: '0', s: '*9 +0' },
+          answer: '0. The steps ran all the same. A list with no steps at all would give x back, too.',
+        },
+      ],
     },
     {
       t: 'use',

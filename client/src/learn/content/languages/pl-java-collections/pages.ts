@@ -8,6 +8,22 @@ const family: Page = {
   summary: 'List, Set, Queue, and Map beside them.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this part is for',
+      points: [
+        ['book', 'What you can do already', 'Variables, loops, methods and arrays: you can write a whole program.'],
+        ['question', 'What is missing', 'Real programs keep thousands of things, are written by many people, and run for years. Arrays and loops alone get in the way.'],
+        ['flag', 'Why Java was made', 'Sun Microsystems began it in 1991 for small devices of many kinds. One program had to run on all of them.'],
+        ['shield', 'What it is good at', 'Large programs that last. The compiler finds many mistakes before anything runs, and old programs still work.'],
+        ['puzzle', 'What is different here', 'Almost everything is an object of some class, and the library that comes with Java is huge.'],
+      ],
+      stops: [
+        ['Library', 'You can pick the right collection, sort it, and ask it questions in one line.'],
+        ['Types and OOP', 'You can build your own types, and let the compiler guard them.'],
+        ['Only in Java', 'You know what the JVM does with your program, with errors and with threads.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Four needs, four families',
       scene: 'A tea stall notes each sale: tea, milk, tea. How many sales were there? How many different things? Who is next? What does milk cost?',
@@ -24,6 +40,17 @@ const family: Page = {
         ['Collection', 'One object that holds many others.'],
         ['Key and value', 'What you look up, and what you find there.'],
         ['Interface', 'A list of what an object can do. The class behind it does the work.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-java-col-story-stall', caption: 'The same sales, and two different answers. Sell only tea, and look again.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What will I ask later?', 'Four things: how many sales, which different things, who is next, and what one thing costs.'],
+        ['Can one notebook answer them all?', 'A list of all sales could. But for each question I would have to read it from top to bottom.'],
+        ['What does each question need?', 'All sales in order. Each thing once. Who came first. And a price, found by its name.'],
+        ['So what do I decide first?', 'Not what I store, but what I will ask. The same tea can stand in a list, in a set or in a map.'],
+        ['Does somebody have to build these four?', 'No. Java brings them: **List, Set, Queue and Map**, and at least one ready class for each.'],
       ],
     },
     { t: 'viz', algo: 'pl-java-col-tree', caption: 'Try all four needs. Most programs get by with these four classes.' },
@@ -61,6 +88,36 @@ const family: Page = {
         { do: 'milk comes. It is new for both.', now: { list: '[tea, milk]', set: '{tea, milk}' } },
         { do: 'tea again. The list takes it. The set has it already, and stays as it is.', now: { list: '[tea, milk, tea]', set: '{tea, milk}' } },
         { do: 'Print the two sizes: three sales, two different things.', now: { list: '[tea, milk, tea]', set: '{tea, milk}' }, out: '3 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Seats on a bus',
+          ask: 'You store who sits on seat 1, 2, 3 and so on. Which family?',
+          work: ['You will ask: who sits on seat 12?', 'A seat number is a position, and the order matters.', 'Two people may have the same name, so repeats must be allowed.'],
+          answer: 'A `List`. `get(11)` is seat 12, because positions start at 0.',
+        },
+        {
+          title: 'Who has voted?',
+          ask: 'Nobody may vote twice. At the door you type the voter’s number. Which family?',
+          work: ['You will ask only one thing: is this number there already?', 'The order of the voters plays no part.', 'Each number should be in there once.'],
+          answer: 'A `Set`. `add` even answers: false means that the number was there.',
+        },
+        {
+          title: 'Marks by roll number',
+          ask: 'Teachers type a roll number, and want to see the marks. Which family?',
+          work: ['Two things belong together: a number, and marks.', 'You ask with one, and want the other.'],
+          answer: 'A `Map`, from roll number to marks.',
+        },
+        {
+          title: 'Next in line',
+          ask: 'In the animation, choose “next in line”. Which family, and which class?',
+          algo: 'pl-java-col-tree',
+          input: { s: 'next in line' },
+          answer: 'A `Queue`, and usually an `ArrayDeque`.',
+        },
       ],
     },
     {
@@ -145,6 +202,16 @@ const plug: Page = {
         ['Implements', 'A class says: I can do all that this interface lists.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do with the shopping list?', 'I read it out, item by item. I never look at how it is bound.'],
+        ['So what do I need from it?', 'That it can give me the next item. A notebook can do that, and loose cards can too.'],
+        ['What happens if I ask for a notebook?', 'Then a friend with cards is sent away, though the cards would do.'],
+        ['Can I ask for the ability alone?', 'Yes, if it has a name that everyone knows. In Java, `List` is such a name: things in order, with positions.'],
+        ['Who does the work, then?', 'Some class that says it can. I name what I need, the **interface**, and leave the class to whoever makes the object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-plug', caption: 'Now hand over a HashSet.' },
     { t: 'syntax', id: 'declare', title: 'Two names in one line' },
     {
@@ -178,6 +245,30 @@ const plug: Page = {
         { do: 'Make a LinkedList with the same items. b is a List too.', now: { a: '[tea, milk]', b: '[tea, milk]' } },
         { do: '`a.equals(b)` compares the items one by one: tea with tea, milk with milk.', now: { a: '[tea, milk]', b: '[tea, milk]' } },
         { do: 'All are equal, and both end here. The classes were never asked.', now: { a: '[tea, milk]', b: '[tea, milk]' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Any collection will do',
+          ask: 'A method prints all items. Should it ask for an `ArrayList`, a `List` or a `Collection`?',
+          work: ['It walks through the items, and does nothing else.', 'Every List and every Set can be walked.', 'The name for all of them is `Collection`.'],
+          answer: 'A `Collection`. Ask for the least that is enough.',
+        },
+        {
+          title: 'The third item',
+          ask: 'Another method prints the third item. Is a `Collection` still enough?',
+          work: ['The third one: that is a position.', 'A Set is a Collection, and it has no positions.', '`Collection` therefore has no `get`.'],
+          answer: 'No. Ask for a `List`.',
+        },
+        {
+          title: 'An ArrayList goes in',
+          ask: 'In the animation, make an `ArrayList`. Does anything change for `show`?',
+          algo: 'pl-java-col-plug',
+          input: { s: 'ArrayList' },
+          answer: 'Nothing. `show` asks for a List, and gets one.',
+        },
       ],
     },
     {
@@ -260,6 +351,16 @@ const boxes: Page = {
         ['Reference', 'The way to an object. A list holds references, not the objects.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a courier accept?', 'Parcels. A thing with a shape that can be carried, stacked and handed over.'],
+        ['And what does a collection accept?', 'Objects. It keeps the way to each object, not the object itself.'],
+        ['Is an int an object?', 'No. It is just a number, with nothing around it. So a list has no way to it that it could keep.'],
+        ['Then how do numbers get into lists?', 'As with the coin: put the number into a small object, and keep that.'],
+        ['Do I have to do this by hand?', 'Not any more. Java packs an int into an `Integer`, and unpacks it, by itself: **boxing** and unboxing.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-box', caption: 'Try 127, then 128.' },
     { t: 'syntax', id: 'boxing', title: 'In and out of the box' },
     {
@@ -294,6 +395,30 @@ const boxes: Page = {
         { do: '`==` on the two 100s: the same box.', out: 'true' },
         { do: '`==` on the two 1000s: two boxes, so no.', out: 'false' },
         { do: '`equals` on the two 1000s looks inside: the same number.', out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Follow the boxes',
+          ask: 'The list `xs` holds 4. What happens in `int y = xs.get(0) + 1`?',
+          work: ['`get(0)` hands over an Integer: the box with 4.', 'A box can’t be added to, so Java takes the 4 out.', '4 + 1 is 5, a plain int again, and it goes into y.'],
+          answer: 'Out of the box, then add. y is 5, and the list still holds 4.',
+        },
+        {
+          title: 'A price that nobody knows',
+          ask: 'A price may be unknown. Is an `int` enough, or do you need an `Integer`?',
+          work: ['An int always holds a number. 0 would mean: it is free.', 'An Integer is an object, so the variable may also hold null.'],
+          answer: 'An `Integer` can say “unknown”. But ask for null before you calculate with it.',
+        },
+        {
+          title: 'The last shared box',
+          ask: 'In the animation, take 127, not 1000. How many boxes are there?',
+          algo: 'pl-java-col-box',
+          input: { n: '127' },
+          answer: 'One. 127 is the last number whose box Java promises to share.',
+        },
       ],
     },
     {
@@ -379,6 +504,17 @@ const readonly: Page = {
         ['final', 'The variable always leads to the same object. The object may change.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-col-story-glass', caption: 'The glass shows the list of today. The photo shows the list of yesterday.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to give away?', 'What is in my list. Not the right to change it.'],
+        ['What happens if I hand out the list?', 'The other side gets the way to my own list. If they clear it, mine is empty.'],
+        ['Which two things can I protect?', 'That nobody else changes it. And, if I like, that it stays as it is now, even when I change mine.'],
+        ['What is enough for the first one?', 'Something they look through, which refuses to change anything. My later changes still show.'],
+        ['And for both?', 'A sheet of its own. So there are two answers: a **view** to look through, and a **copy** to keep.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-col-view', caption: 'A window shows what happens behind it. A photo stays as it was.' },
     { t: 'syntax', id: 'three-ways', title: 'Three lists you can’t change' },
     {
@@ -412,6 +548,30 @@ const readonly: Page = {
         { do: 'Add 1. The list changes, not the variable, so it is allowed.', now: { xs: '[1]' } },
         { do: 'Add 2. The same again.', now: { xs: '[1, 2]' } },
         { do: 'Print it. A line such as `xs = other` would not even compile.', now: { xs: '[1, 2]' }, out: '[1, 2]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The score on the wall',
+          ask: 'A screen shows the players of a game, and must always be up to date. View or copy?',
+          work: ['The game goes on adding and removing players.', 'The screen should show each change.', 'But it must never change the list itself.'],
+          answer: 'A view: `Collections.unmodifiableList(players)`.',
+        },
+        {
+          title: 'The bill of yesterday',
+          ask: 'An order is paid. Its items must stay as they were, whatever happens to the basket. View or copy?',
+          work: ['The basket is filled again tomorrow.', 'A view would then show tomorrow’s things.', 'The bill needs the items of today.'],
+          answer: 'A copy: `List.copyOf(basket)`.',
+        },
+        {
+          title: 'Another number',
+          ask: 'In the animation, add 40. Which of the lists knows it?',
+          algo: 'pl-java-col-view',
+          input: { n: '40' },
+          answer: 'The list itself, and the view. The copy keeps the old items.',
+        },
       ],
     },
     {

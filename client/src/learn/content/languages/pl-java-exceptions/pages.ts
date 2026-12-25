@@ -25,6 +25,16 @@ const family: Page = {
         ['Unchecked', 'It may come from anywhere. Nobody makes you catch it.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What can go wrong with my walk?', 'Rain, or a hole in my shoe. Both make my feet wet, but they are not the same kind of trouble.'],
+        ['Could I have prevented it?', 'The hole, yes: I should have looked. The rain, never. I can only be ready for it.'],
+        ['What does that mean for a program?', 'An index that is too large is a hole: mend the line. A file that is gone is rain: have a plan.'],
+        ['Would I remember the plan?', 'Not always. Rain is rare, and everything works without the umbrella, until it doesn’t.'],
+        ['Who reminds me?', 'The compiler, for the rain only. It won’t go on until I have a plan: that is a **checked** exception.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ex-family', caption: 'Now a NumberFormatException. Where is it decided?' },
     { t: 'syntax', id: 'catches', title: 'Catch what you can deal with' },
     {
@@ -59,6 +69,30 @@ const family: Page = {
         { do: 'The rest of the try is skipped. Java looks at the catches from top to bottom.' },
         { do: 'The first one wants a NumberFormatException. It fits.', out: 'first' },
         { do: 'The second would fit too, but only one catch ever runs.' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Rain or a hole?',
+          ask: 'Sort these: the server does not answer, a list is asked for item −1, a variable is null by mistake.',
+          work: ['The server: outside my program. I can’t prevent it.', 'Item −1: I calculated wrongly.', 'null by mistake: I forgot to set it.'],
+          answer: 'The first is rain, and checked. The other two are holes, and unchecked: mend them.',
+        },
+        {
+          title: 'Swallowed',
+          ask: 'Someone writes `catch (IOException e) {}` and is happy that it compiles. What happens on a rainy day?',
+          work: ['The file can’t be read.', 'The catch takes the error, and does nothing.', 'The program goes on without the data, and nobody knows why.'],
+          answer: 'The worst of all: an error that no one ever sees. At least write it down.',
+        },
+        {
+          title: 'Woken up',
+          ask: 'In the animation, take an `InterruptedException`. Must you plan for it?',
+          algo: 'pl-java-ex-family',
+          input: { s: 'InterruptedException' },
+          answer: 'Yes: it is no RuntimeException, so it is checked.',
+        },
       ],
     },
     {
@@ -127,6 +161,17 @@ const travel: Page = {
         ['Stack trace', 'The list of calls that were open, the newest on top.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-ex-story-refund', caption: 'Ask for 5, for 50 and for 100. The one who may decide is the last to be asked.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who notices the trouble first?', 'The one at the desk. But noticing it and being able to solve it are two things.'],
+        ['What should the assistant do?', 'Not invent an answer, and not hide the question. Just pass it on as it is.'],
+        ['Where does it stop?', 'With the first one who may decide. Those above are not troubled with it.'],
+        ['Who is “above” in a program?', 'The method that called this one, and the one that called that. They are all still waiting for an answer.'],
+        ['Do I carry it up by hand?', 'No. I **throw** it, and it climbs by itself through the open calls, until a `catch` fits.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ex-travel', caption: 'Put the catch into load. Does main notice anything?' },
     { t: 'syntax', id: 'throwing', title: 'One letter makes a difference' },
     {
@@ -163,6 +208,30 @@ const travel: Page = {
         { do: 'main has one that fits. It prints the trace: first where it happened.', now: { open: 'main' }, out: 'read' },
         { do: 'Then who called that.', out: 'load' },
         { do: 'And who called that.', out: 'main' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A missing photo',
+          ask: '`page()` calls `photo()`, and that calls `read()`. The file is gone. Who should catch it?',
+          work: ['`read` knows only: no such file.', '`photo` could show a grey picture in its place.', '`page` need not hear of it: the rest of the page is fine.'],
+          answer: '`photo()`: the first one that can do something useful.',
+        },
+        {
+          title: 'After the throw',
+          ask: 'A method has `throw new …;` in line 3, and `count++` in line 4. Does line 4 run?',
+          work: ['A throw leaves the method at once.', 'It looks for a catch further up.'],
+          answer: 'No. The compiler even says so: unreachable statement.',
+        },
+        {
+          title: 'Nobody can',
+          ask: 'In the animation, put no catch at all: `none`. Where does it end?',
+          algo: 'pl-java-ex-travel',
+          input: { s: 'none' },
+          answer: 'Above main there is nobody. The program stops, and prints the way it came: the stack trace.',
+        },
       ],
     },
     {
@@ -247,6 +316,17 @@ const resources: Page = {
         ['AutoCloseable', 'The promise to have a `close()`. Only such things may go in there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-ex-story-fridge', caption: 'On a quiet day both doors are shut. That is why the first kitchen feels safe.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does the door stay open?', 'Not because I don’t know the rule. Something came between opening and shutting.'],
+        ['Would a better plan help?', '“Shut the door” is the last line of the plan. If I never get there, it doesn’t matter how good it is.'],
+        ['When is the best moment to think of shutting?', 'When I open it. Then I surely think of the door.'],
+        ['What does the spring do?', 'It ties the two together. With the opening, the shutting is settled too, whatever comes.'],
+        ['Where is the spring in Java?', 'In the brackets after `try`. What is opened there is closed at the end: **try-with-resources**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ex-closing', caption: 'Let copy() work. Is the order of closing the same?' },
     { t: 'syntax', id: 'with', title: 'Open it in the brackets' },
     {
@@ -282,6 +362,30 @@ const resources: Page = {
         { do: 'Before anyone catches it, the door has to be closed. `close()` throws as well.', now: { flying: 'work' } },
         { do: 'The first one is the reason, so it stays the main one.', now: { flying: 'work' }, out: 'work' },
         { do: 'The second is not lost. It hangs on the first.', out: 'and close' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Copying a file',
+          ask: 'You open one file to read, and one to write. Writing fails halfway. What must still be closed, and in which order?',
+          work: ['Both are open.', 'The last one opened is closed first.', 'Both stand in the brackets, so this happens by itself.'],
+          answer: 'First the writer, then the reader.',
+        },
+        {
+          title: 'A Scanner for the keyboard',
+          ask: 'Should `new Scanner(System.in)` go into the brackets?',
+          work: ['Closing the Scanner also closes `System.in`.', 'After that, nobody in the program can read from the keyboard.', 'You didn’t open the keyboard.'],
+          answer: 'Better not. Whoever opens something closes it, and Java opened this one.',
+        },
+        {
+          title: 'All goes well',
+          ask: 'In the animation, let `copy()` work. Is the order of closing the same?',
+          algo: 'pl-java-ex-closing',
+          input: { s: 'works' },
+          answer: 'Yes. Closing doesn’t depend on whether the work was a success.',
+        },
       ],
     },
     {
@@ -349,6 +453,16 @@ const lastly: Page = {
         ['Cause', 'The older exception inside a new one.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['When do I turn off the gas?', 'When I leave the kitchen. It doesn’t matter whether dinner was a success.'],
+        ['How many ways out are there?', 'More than I think: all done, something burnt, or somebody calls me away in the middle.'],
+        ['Can I put a reminder at each one?', 'I can, until somebody adds a new way out and forgets it.'],
+        ['What is the one thing they share?', 'That I leave. So the reminder belongs to leaving, not to each door.'],
+        ['How does Java say that?', 'With `finally`: do this on the way out, whichever way it is. The **clean-up** then stands there once.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ex-finally', caption: 'Try “throws another”. What still runs?' },
     { t: 'syntax', id: 'cause', title: 'Wrap it, but keep the cause' },
     {
@@ -382,6 +496,30 @@ const lastly: Page = {
         { do: 'main calls f. The try says: return 1.', now: { result: '1' } },
         { do: 'The 1 is put aside. Before f ends, finally has its turn.', now: { result: '1' }, out: 'bye' },
         { do: 'Now f ends, and main prints what it got.', now: { result: '1' }, out: '1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The waiting sign',
+          ask: 'A page shows “please wait”, loads something, and hides the sign. Loading may fail. Where does the hiding go?',
+          work: ['At the end of `try`? Then the sign stays for ever if loading fails.', 'In the `catch` as well? Then it is written twice.'],
+          answer: 'In `finally`. It is hidden in every case.',
+        },
+        {
+          title: 'The letter inside',
+          ask: 'A program says only “can’t start”. In the trace below it stands “Caused by: port 80 is in use”. Which line helps you?',
+          work: ['The first says what did not work.', 'The second says why.', 'It is there only because someone handed on the old exception.'],
+          answer: 'The last “Caused by”. That is where you begin to look.',
+        },
+        {
+          title: 'A good day',
+          ask: 'In the animation, let `work()` be `is fine`. Which blocks run?',
+          algo: 'pl-java-ex-finally',
+          input: { s: 'is fine' },
+          answer: '`try` and `finally`. The `catch` has nothing to do.',
+        },
       ],
     },
     {

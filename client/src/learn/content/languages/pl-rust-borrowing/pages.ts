@@ -25,6 +25,17 @@ const look: Page = {
         ['Borrow', 'To use a value through a reference, without becoming its owner.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does somebody need who only wants to read?', 'To get to the value. Not to have it.'],
+        ['What happens if they get it all the same?', 'I don’t have it meanwhile. They must hand it back, or it is gone.'],
+        ['Can I let them see it without giving it away?', 'Yes, if I only tell them where it is. The value stays with me.'],
+        ['How many may I tell?', 'As many as I like. Readers don’t get in each other’s way, as long as nobody changes anything.'],
+        ['And who clears up in the end?', 'Still me. Whoever only looked is responsible for nothing.'],
+        ['What is that called?', 'To **borrow**: `&v` is a **reference**, an arrow to a value that belongs to somebody else.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-look' },
     { t: 'syntax', id: 'ref', title: 'Lend, look, read' },
     {
@@ -55,6 +66,30 @@ const look: Page = {
       goal: 'Two readers look at the list 8 2 6. Does it change?',
       algo: 'pl-rust-bor-look',
       input: { v: '8 2 6' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Twice on one list',
+          ask: '`let n = total(&v); let m = largest(&v);` May you do that? And use v afterwards?',
+          work: ['Each call gets only an arrow.', 'After the call the arrow is gone.', 'v was never given away.'],
+          answer: 'Yes, and yes. With `total(v)` the second call would be refused.',
+        },
+        {
+          title: 'What is copied?',
+          ask: 'v has a million numbers of 8 bytes. How many bytes go into `total(&v)`?',
+          work: ['Not the numbers. Only where they are.', 'An arrow has 8 bytes on a 64-bit computer.'],
+          answer: '8 bytes instead of 8 million. (As a `&[i64]` it is 16: the length goes along.)',
+        },
+        {
+          title: 'A single number',
+          ask: 'The list holds only a 5. Do two readers get in each other’s way?',
+          algo: 'pl-rust-bor-look',
+          input: { v: '5' },
+          answer: 'No, whatever its length. Both arrows lead to the same 5.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -144,6 +179,17 @@ const change: Page = {
         ['Mutable reference', '`&mut T`: an arrow through which the value may be changed.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the helper need this time?', 'More than a look: they have to write into **my** list, not into a copy.'],
+        ['Do I have to give them the list?', 'No. I want it back anyway. Lending is enough, if they may write.'],
+        ['What do I risk?', 'That something changes and I don’t know where. So the place where I allow it should be easy to see.'],
+        ['What if two write at once?', 'Then neither knows what the other has just done. So only one gets the pen.'],
+        ['And what do I do meanwhile?', 'I leave my hands off. Until the pen is back, what I would read might be half finished.'],
+        ['How do I write “here, with the pen”?', '**`&mut v`**. It stands in the signature and in the call, so both sides have agreed.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-change' },
     { t: 'syntax', id: 'refmut', title: 'mut in three places' },
     {
@@ -174,6 +220,30 @@ const change: Page = {
       goal: 'The list 5 9 gets a 7 at the end, through a reference.',
       algo: 'pl-rust-bor-change',
       input: { v: '5 9', x: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Turn it up',
+          ask: '`fn louder(v: &mut i32)` should add 5. What is in the body, and how is it called for `let mut vol = 20;`?',
+          work: ['v is an arrow, so write to where it leads: `*v += 5;`', 'The call hands over the pen: `louder(&mut vol);`'],
+          answer: 'After it, vol is 25, without a `return`.',
+        },
+        {
+          title: 'Swap two values',
+          ask: 'Why does `swap(a: i32, b: i32)` not help, and what does?',
+          work: ['With plain numbers the function gets copies.', 'It swaps the copies, and yours stay as they were.', 'It needs both pens: `fn swap(a: &mut i32, b: &mut i32)`.'],
+          answer: '`std::mem::swap(&mut x, &mut y)` is ready-made, and works for every type.',
+        },
+        {
+          title: 'Just a zero',
+          ask: 'The list holds one 0, and another 0 is put in. Has anything changed?',
+          algo: 'pl-rust-bor-change',
+          input: { v: '0', x: '0' },
+          answer: 'Yes: the length is 2 now. A push changes the list, whatever the value.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -261,6 +331,18 @@ const either: Page = {
         ['Data race', 'Two threads at one value at the same time, and one of them writes. The same rule prevents it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-bor-story-wall', caption: 'Someone takes the timetable down too early. Whose sheet is still right?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When is reading safe?', 'As long as the thing stays as it is. For one reader or for a hundred.'],
+        ['When is writing safe?', 'When nobody is looking. A half-written line is of no use to anyone.'],
+        ['I only add something at the end. Why should a reader care?', 'If the list is full, it moves to another block. An arrow to its first item then leads to a place that was given back.'],
+        ['Will I notice when I try it out?', 'Often not. Usually there is room. It goes wrong on the day when there isn’t.'],
+        ['So what must hold at every moment?', 'Either some are reading, or one is writing. Never both.'],
+        ['Who keeps watch?', 'The compiler, for every line. This part of it is called the **borrow checker**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-either' },
     { t: 'syntax', id: 'rule', title: 'What may stand side by side' },
     {
@@ -291,6 +373,30 @@ const either: Page = {
       goal: 'first looks at the 6, and then a 2 should go in. What would happen?',
       algo: 'pl-rust-bor-either',
       input: { v: '6 8', x: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Remove while you walk',
+          ask: '`for x in &v { if *x < 0 { v.pop(); } }` Why is that refused?',
+          work: ['The loop looks into v the whole time.', '`pop` wants to write into v.', 'Reader and writer at the same moment.'],
+          answer: 'Use `v.retain(|x| *x >= 0)`: one tool that does both, in the right order.',
+        },
+        {
+          title: 'Two pens',
+          ask: '`let a = &mut v; let b = &mut v; a.push(1);` Many or one?',
+          work: ['a has the pen, and is used in the third line.', 'b wants a second pen in between.'],
+          answer: 'Refused: two writers at once. Without the last line it would be fine: a would be finished.',
+        },
+        {
+          title: 'Three in it already',
+          ask: 'The list is 1 2 3, and a 4 should go in while first is still looking. What would become of first?',
+          algo: 'pl-rust-bor-either',
+          input: { v: '1 2 3', x: '4' },
+          answer: 'The same: the block is full, everything moves, and first would lead to the old place.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -377,6 +483,18 @@ const until: Page = {
         ['Last use', 'The last line that reads or writes through a reference.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-bor-story-room', caption: 'Booked until six. When may the next group really go in?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a booked room protect?', 'The people in it. Not the booking on the wall.'],
+        ['From when on does it protect nobody?', 'From the moment the last one has left. After that, waiting helps no one.'],
+        ['How do I see that in a program?', 'I look for the last line in which the arrow is used.'],
+        ['And the brace further down?', 'There the variable’s name ends. But nobody has looked through it for a long time.'],
+        ['So how long must the value stay unchanged?', 'From the line where it is lent to the line of its last use. Not one line more.'],
+        ['What do I do when the compiler complains?', 'I look for the **last use** below the change. Often I can move that one line up.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-until' },
     { t: 'syntax', id: 'span', title: 'From the & to the last use' },
     {
@@ -407,6 +525,30 @@ const until: Page = {
       goal: 'This time a 7 goes in. From which line on is that allowed?',
       algo: 'pl-rust-bor-until',
       input: { x: '7' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Swap two lines',
+          ask: '`let first = &v[0]; v.push(9); println!("{first}");` Which two lines do you exchange?',
+          work: ['The loan goes from line 1 to line 3.', 'The push stands in the middle.', 'With the print above the push, the loan ends before it.'],
+          answer: 'The push and the print.',
+        },
+        {
+          title: 'You need it afterwards',
+          ask: 'first should be printed **after** the push. What now?',
+          work: ['Moving lines won’t do: the order is wanted.', 'You need the number, not the arrow.', '`let first = v[0];` copies it.'],
+          answer: 'Keep the value instead of the loan. For a text: `v[0].clone()`.',
+        },
+        {
+          title: 'Another number',
+          ask: 'A 0 goes in instead. Does the loan end at another line?',
+          algo: 'pl-rust-bor-until',
+          input: { x: '0' },
+          answer: 'No. How long a loan lasts depends on the lines, never on the values.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -488,6 +630,17 @@ const message: Page = {
         ['Immutable, mutable', 'In messages: a loan for reading, and a loan for writing.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know when the compiler refuses?', 'That two things don’t fit together. Not yet which two.'],
+        ['What is needed for a clash of loans?', 'Someone who has borrowed, and someone who wants something else meanwhile.'],
+        ['Is that enough for an error?', 'No. If the first loan were over, there would be no harm. Somebody must still use it later.'],
+        ['So how many places are there?', 'Three: where it was lent, where it clashes, and where it is used again.'],
+        ['Which of them do I change?', 'The third is often the easiest: move it up, and the loan is over before the clash.'],
+        ['Where do I find them?', 'In the message. It marks all three with their lines: **borrow occurs**, **`^^^`**, **later used here**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-bor-message' },
     { t: 'syntax', id: 'parts', title: 'One message, taken apart' },
     {
@@ -519,6 +672,29 @@ const message: Page = {
       goal: 'A 5 is pushed this time. Find the three places.',
       algo: 'pl-rust-bor-message',
       input: { x: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which cure?',
+          ask: 'Line 4: borrow. Line 7: change. Line 8: later used here, only a `println!`. What do you do?',
+          work: ['The print doesn’t need the changed list.', 'So it can stand above line 7.'],
+          answer: 'Move line 8 up, over line 7. No copy, no new variable.',
+        },
+        {
+          title: 'E0499',
+          ask: 'It says: cannot borrow `v` as mutable more than once at a time. What are the three places now?',
+          work: ['The first `&mut`: the first loan.', 'The second `&mut`: the clash.', 'And a line in which the first one is used again.'],
+          answer: 'The same three. Only this time both want to write.',
+        },
+        {
+          title: 'E0382',
+          ask: 'It says: value borrowed here after move. Is that a clash of loans?',
+          work: ['“move” says that the value was given away.', 'So nothing is lent: it is gone.', 'The message shows where it moved, and where it is used after that.'],
+          answer: 'No, it is about ownership. Lend it at the first place instead of giving it.',
+        },
+      ],
     },
     {
       t: 'use',

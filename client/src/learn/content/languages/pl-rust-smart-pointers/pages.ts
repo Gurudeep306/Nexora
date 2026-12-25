@@ -25,6 +25,17 @@ const box: Page = {
         ['Recursive type', 'A type that contains itself, such as a list made of an item and a list.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the station save me with a locker?', 'Carrying. The large thing stands still, and I walk about with a small key.'],
+        ['How large is a list that contains a list?', 'As large as a number and one more list. Which is as large as a number and one more list. It never ends.'],
+        ['Where does this go wrong in a program?', 'Each variable needs a fixed size before the program runs. For “endless” there is none.'],
+        ['What has a fixed size, whatever is behind it?', 'A key. Or an arrow: 8 bytes, whether it leads to a number or to a thousand of them.'],
+        ['Who empties the locker?', 'The one with the key. If the key has a single owner, the old rule does it by itself.'],
+        ['What is such a key called?', 'A **`Box`**: an arrow that **owns** what it leads to.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-box' },
     { t: 'syntax', id: 'box', title: 'Into the box, and out of it' },
     {
@@ -55,6 +66,30 @@ const box: Page = {
       goal: 'Build a list from 6, 2 and 9, then add it up from the front.',
       algo: 'pl-rust-ptr-box',
       input: { a: '6 2 9' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A family tree',
+          ask: 'A person has a name and perhaps a mother, who is also a person. What is the type of the field mother?',
+          work: ['A person in a person would be endless: so a `Box<Person>`.', 'Nobody may be known: so an `Option` around it.'],
+          answer: '`mother: Option<Box<Person>>`. It ends at the first `None`.',
+        },
+        {
+          title: 'Is it worth it?',
+          ask: 'Someone writes `let n = Box::new(5);` to save memory. Does it?',
+          work: ['The 5 takes 4 bytes on the heap.', 'The arrow takes 8 more.'],
+          answer: 'No, it takes more, and one more step to read it. A Box is for sizes that are unknown or endless.',
+        },
+        {
+          title: 'Two zeros',
+          ask: 'The numbers are 0 and 0. How many nodes has the chain, and what is the sum?',
+          algo: 'pl-rust-ptr-box',
+          input: { a: '0 0' },
+          answer: 'Two nodes and an End. The sum is 0, like that of an empty list, but the chain isn’t empty.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -145,6 +180,18 @@ const rc: Page = {
         ['Shared ownership', 'Several owners of one value. It lives as long as the last of them.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-ptr-story-flat', caption: 'People move out one by one. When is the key handed in?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who should give the flat back?', 'The last one to leave. Before that, someone still needs it.'],
+        ['Do I know at the start who that will be?', 'No. It depends on what happens.'],
+        ['Do I have to know the names?', 'No. It is enough to know whether anyone is still there.'],
+        ['What is the least I must write down for that?', 'A number: how many live there. One moves in, plus one. One moves out, minus one.'],
+        ['When do I look at the number?', 'Each time someone leaves. If it is 0 then, that was the last one.'],
+        ['Who does this counting for me?', 'An **`Rc`**, a pointer that counts: *reference counted*. `Rc::clone` adds one owner.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-rc' },
     { t: 'syntax', id: 'rc', title: 'Share, count, let go' },
     {
@@ -175,6 +222,29 @@ const rc: Page = {
       goal: 'song is shared. How high does the count get, and who frees it?',
       algo: 'pl-rust-ptr-rc',
       input: { w: 'song' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Follow the count',
+          ask: '`let a = Rc::new(1); let b = Rc::clone(&a); let c = Rc::clone(&b); drop(a);` What is the count?',
+          work: ['a: 1. b: 2.', 'c is cloned from b, but it is one more owner of the same value: 3.', 'a goes: 2.'],
+          answer: '2. It doesn’t matter from which one you clone.',
+        },
+        {
+          title: 'How much is copied?',
+          ask: '50 parts of a program want one text of 10 MB. How much memory with `Rc::clone`? And with a copy each?',
+          work: ['`Rc::clone` copies a pointer: 8 bytes each.', 'A clone of the text copies 10 MB each time.'],
+          answer: 'About 10 MB against about 500 MB.',
+        },
+        {
+          title: 'Changing it',
+          ask: '`let a = Rc::new(String::from("hi")); a.push(\'!\');` Why is that refused?',
+          work: ['There may be other owners who are reading it.', 'Many readers, so no writer.', 'An `Rc` lets everyone only look.'],
+          answer: 'Because it is shared. How you change it nevertheless is on the next page.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -261,6 +331,17 @@ const refcell: Page = {
         ['Interior mutability', 'Changing something inside, though from outside you only have a `&`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the rule really forbid?', 'Reading and writing at the same moment. Not that two people have a key.'],
+        ['Why does the compiler refuse my two owners, then?', 'It sees that both could write. It can’t see that they take turns.'],
+        ['When would one know for sure?', 'In the moment itself. Then one only has to look whether anyone is inside.'],
+        ['What do I need for that?', 'A note on the door: free, so many readers, or one writer. Whoever goes in or out changes it.'],
+        ['What if it doesn’t fit?', 'Then it must be noticed at once. Stopping is better than a book with half a line in it.'],
+        ['What is this door called?', 'A **`RefCell`**. The rule stays, but it is checked at the door, while the program runs.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-refcell' },
     { t: 'syntax', id: 'both', title: 'Rc around, RefCell inside' },
     {
@@ -291,6 +372,30 @@ const refcell: Page = {
       goal: '30 in the account, and 15 more. When does it go wrong?',
       algo: 'pl-rust-ptr-refcell',
       input: { x: '30', n: '15' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Good or not?',
+          ask: '`let c = RefCell::new(5); let a = c.borrow(); let b = c.borrow();` And with `borrow_mut` for b?',
+          work: ['Two readers at once: allowed.', 'With `borrow_mut`, a writer wants to get in while a is reading.'],
+          answer: 'The first is fine. The second panics: a `BorrowMutError`, already borrowed.',
+        },
+        {
+          title: 'The guard stays too long',
+          ask: '`let mut g = c.borrow_mut(); *g += 1; println!("{}", c.borrow());` Why does it stop, and what helps?',
+          work: ['g is the writer, and it lives up to the brace.', 'The print wants to read while g is still inside.', 'Without a name, the writer leaves at the end of the line.'],
+          answer: '`*c.borrow_mut() += 1;` in a line of its own.',
+        },
+        {
+          title: 'An empty account',
+          ask: 'There are 0 in it, and 1 is added. Does asha see the 1?',
+          algo: 'pl-rust-ptr-refcell',
+          input: { x: '0', n: '1' },
+          answer: 'Yes. There is only one account, and both look into the same one.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -381,6 +486,18 @@ const weak: Page = {
         ['Upgrade', 'To make an Rc of a Weak for a moment, if the value is still there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-rust-ptr-story-goodbye', caption: 'Try 2 and then 1: how many of them wait for the other?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When does the count fail?', 'When two hold each other. Each is there only because the other one is.'],
+        ['Does anybody outside notice?', 'No. Nobody can reach them any more, but both counts say: still needed.'],
+        ['Do both really have to hold on?', 'Mostly not. The folder needs its files. The file only wants to know where it belongs.'],
+        ['What is the difference between the two?', 'One says “it must stay as long as I am here”. The other says “if it is still there, I know where”.'],
+        ['What must I do before I use the second kind?', 'Look whether it is still there. It could be gone, and that is all right.'],
+        ['What is it called?', 'A **`Weak`**: it knows the place and doesn’t count. `upgrade()` looks, and answers with an `Option`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-rust-ptr-weak' },
     { t: 'syntax', id: 'weak', title: 'downgrade and upgrade' },
     {
@@ -411,6 +528,29 @@ const weak: Page = {
       goal: 'The same folder and file, but the way back is Weak. What is left at the end?',
       algo: 'pl-rust-ptr-weak',
       input: { k: 'Weak' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which way is Weak?',
+          ask: 'A team has players, and each player knows the team. Where does the `Rc` go, where the `Weak`?',
+          work: ['Without the team there would be no list of players: it holds them.', 'A player shouldn’t keep a dissolved team alive.'],
+          answer: 'Team to player: `Rc`. Player to team: `Weak`.',
+        },
+        {
+          title: 'Is anyone there?',
+          ask: '`let w; { let a = Rc::new(5); w = Rc::downgrade(&a); } println!("{:?}", w.upgrade());`',
+          work: ['In the block, the count is 1. w doesn’t count.', 'At the brace a goes: 0, so the 5 is freed.', 'w is still there and looks.'],
+          answer: '`None`. A `Weak` never leads into nothing: it tells you.',
+        },
+        {
+          title: 'A circle of one',
+          ask: 'A person has an `Rc` to their best friend, and is that friend themselves. What is the count when the last variable goes?',
+          work: ['The variable and the field: 2.', 'The variable goes: 1.', 'The field is part of the value, and the value waits for it.'],
+          answer: '1, for ever. Even a single value can hold itself.',
+        },
+      ],
     },
     {
       t: 'use',

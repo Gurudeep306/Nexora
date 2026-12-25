@@ -25,6 +25,17 @@ const parameters: Page = {
         ['Cast', 'Telling the compiler: treat this as a String.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-ge-story-jars', caption: 'Type only sugar. Which jar is still the better one?' },
+    {
+      t: 'reason',
+      steps: [
+        ['When do I want to hear about salt in the sugar?', 'While I am pouring. Not days later, when I drink the tea and can’t say who did it.'],
+        ['How can the jar tell me?', 'By a label. Then each spoon can be compared with it, before it goes in.'],
+        ['Do I need another kind of jar for each powder?', 'No. The jar is the same, and only the label is different.'],
+        ['So what do I write in the class?', 'Everything about the jar, and a gap where the label goes. I call the gap T.'],
+        ['Who fills it in?', 'Whoever uses the jar: `Box<String>`. From then on the compiler checks every spoon. This is called **generics**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ge-early', caption: 'Now make it a List<Integer>. How far does the program get?' },
     { t: 'syntax', id: 'box', title: 'T stands for any type' },
     {
@@ -59,6 +70,30 @@ const parameters: Page = {
         { do: 'It gives a `List<Integer>` with 7 two times.', now: { T: 'Integer' }, out: '[7, 7]' },
         { do: '`twice("hi")`: now T is String. Nobody had to say so.', now: { T: 'String' } },
         { do: 'It gives a `List<String>`.', now: { T: 'String' }, out: '[hi, hi]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A pair',
+          ask: 'A `Pair` holds two things of different kinds, such as a name and an age. How many gaps does it need?',
+          work: ['The name is a text, the age is a number.', 'One T would force both to be the same.', 'So take two gaps, for example A and B.'],
+          answer: 'Two: `record Pair<A, B>(A first, B second) {}`.',
+        },
+        {
+          title: 'Without a cast',
+          ask: '`List<String> xs = …; String s = xs.get(0);` Why is no `(String)` needed?',
+          work: ['The label says String.', 'Nothing else could go in, so nothing else can come out.'],
+          answer: 'The compiler knows it already. Without the label, you had to claim it each time.',
+        },
+        {
+          title: 'With a label',
+          ask: 'In the animation, make it a `List<Integer>`. How far does the wrong line get?',
+          algo: 'pl-java-ge-early',
+          input: { s: 'List<Integer>' },
+          answer: 'Not even to the start. The mistake is found while compiling.',
+        },
       ],
     },
     {
@@ -126,6 +161,16 @@ const bounds: Page = {
         ['Bound', 'The condition on T, written after `extends`.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Who may take part in the race?', 'Anyone at all. I don’t ask for age or town, as it makes no difference to the race.'],
+        ['Is there really no condition?', 'One: they must be able to run. Without that, there is no race.'],
+        ['What does my method do with the values?', 'It asks which of two is larger. So each value must be able to answer that.'],
+        ['Does “any type” promise that?', 'No. A door or a user has no larger and smaller. So the compiler won’t let me ask.'],
+        ['How do I say the condition?', 'Right where T is introduced: T, but only one that can compare itself. This condition is a **bound**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ge-bound', caption: 'Same digits, once as text, once as numbers.' },
     { t: 'syntax', id: 'bound', title: 'Ask for an ability' },
     {
@@ -161,6 +206,30 @@ const bounds: Page = {
         { do: 'T is String now. Start with fig.', now: { best: 'fig' } },
         { do: 'tea comes after fig in the alphabet: a new best.', now: { best: 'tea' } },
         { do: 'dal comes before tea. tea stays.', now: { best: 'tea' }, out: 'tea' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A sum of anything',
+          ask: 'A method adds up a `List<T>` with `x.doubleValue()`. What must T be able to do?',
+          work: ['It must have `doubleValue()`.', 'Every `Number` has it: Integer, Double, Long.', 'A String doesn’t.'],
+          answer: '`<T extends Number>`.',
+        },
+        {
+          title: 'No bound needed',
+          ask: 'A method gives back the last item of a list. Which bound does T need?',
+          work: ['It calls `xs.get(xs.size() - 1)`: a method of the list.', 'It calls nothing on the item itself.'],
+          answer: 'None. With a bound, you would send types away for no reason.',
+        },
+        {
+          title: 'As numbers',
+          ask: 'In the animation, make T an `Integer`. Which one is the largest now?',
+          algo: 'pl-java-ge-bound',
+          input: { s: 'Integer' },
+          answer: '11. As text, 7 was larger, because it starts with a 7.',
+        },
       ],
     },
     {
@@ -229,6 +298,16 @@ const wildcards: Page = {
         ['Consumer', 'A list you put into.'],
       ],
     },
+    {
+      t: 'reason',
+      steps: [
+        ['Is a basket of apples a basket of fruit?', 'If I only want to eat something: yes. Whatever I take out is a fruit.'],
+        ['And if I want to put a pear in?', 'Then no. The owner takes out a pear, and expected an apple.'],
+        ['So what decides whether it fits?', 'Not the basket alone, but what I will do with it: take out, or put in.'],
+        ['How do I tell the compiler that I only take?', '“Some kind of Number, I don’t mind which”: `? extends Number`. It then forbids me to put anything in.'],
+        ['And if I only put in Integers?', 'Then any list that has room for an Integer: `? super Integer`. The `?` is called a **wildcard**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ge-fits', caption: 'Try all three. Which one takes a List<Object>?' },
     { t: 'syntax', id: 'wild', title: 'Read from one, write to the other' },
     {
@@ -259,6 +338,30 @@ const wildcards: Page = {
       goal: 'Which lists fit when it asks for some kind of Number?',
       algo: 'pl-java-ge-fits',
       input: { s: 'List<? extends Number>' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Print any list',
+          ask: 'A method prints each item of a list, whatever it is. What does it ask for?',
+          work: ['It takes items out, and puts none in.', 'It doesn’t even need to know the type.'],
+          answer: '`List<?>`. `List<Object>` would refuse a `List<String>`.',
+        },
+        {
+          title: 'From one into the other',
+          ask: '`copy(from, to)` moves Integers from one list into another. Which `?` goes where?',
+          work: ['`from` is only read: `? extends Integer`.', '`to` is only written: `? super Integer`.', 'So `to` may also be a `List<Number>`.'],
+          answer: '`copy(List<? extends Integer> from, List<? super Integer> to)`.',
+        },
+        {
+          title: 'Only putting in',
+          ask: 'In the animation, ask for `List<? super Integer>`. Which lists fit?',
+          algo: 'pl-java-ge-fits',
+          input: { s: 'List<? super Integer>' },
+          answer: 'All those into which an Integer may go, even a `List<Object>`.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -343,6 +446,17 @@ const erasure: Page = {
         ['Erasure', 'The types in `< >` are left out of the finished program.'],
       ],
     },
+    { t: 'viz', algo: 'pl-java-ge-story-truck', caption: 'Whichever box you point at: on the road, the answer is the same.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What was the label good for?', 'For the check while packing. If each thing was compared once, it doesn’t have to be compared again.'],
+        ['What would happen if old boxes had none?', 'If the truck needed labels, it couldn’t take the old boxes. And there were millions of them.'],
+        ['So what was the way out?', 'Check at the start, then take the labels off. On the road, old and new boxes are alike.'],
+        ['What does that cost?', 'On the road, nobody can ask what a box was meant for. Only the things inside still know what they are.'],
+        ['Where do I meet this?', 'In questions like `instanceof List<String>`, which Java can’t answer. The labels are gone: this is **erasure**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-java-ge-erase', caption: 'Take Integer. Which cell on the right changes?' },
     { t: 'syntax', id: 'left', title: 'What you can’t write, and what helps' },
     {
@@ -377,6 +491,30 @@ const erasure: Page = {
         { do: 'When the program runs, both are only an ArrayList.', now: { a: 'ArrayList', b: 'ArrayList' } },
         { do: 'So the two classes are the same one.', now: { a: 'ArrayList', b: 'ArrayList' }, out: 'true' },
         { do: 'And its name has no `<String>` in it.', out: 'class java.util.ArrayList' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two methods',
+          ask: 'A class has `show(List<String> xs)` and `show(List<Integer> xs)`. Does it compile?',
+          work: ['Take off the labels: `show(List xs)`, twice.', 'Two methods that are quite alike can’t be told apart.'],
+          answer: 'No: “name clash … same erasure”. Give them different names.',
+        },
+        {
+          title: 'What does the list hold?',
+          ask: 'You get a `List<?>`, and must know if there are texts in it. How do you find out?',
+          work: ['The list can’t say.', 'The items can: they are still Strings.', 'So ask one of them.'],
+          answer: '`!xs.isEmpty() && xs.get(0) instanceof String`. For a mixed list, ask each.',
+        },
+        {
+          title: 'Another label',
+          ask: 'In the animation, take `Integer`. What is different in the finished program?',
+          algo: 'pl-java-ge-erase',
+          input: { s: 'Integer' },
+          answer: 'Not the box: that is the same class. Only the cast where you read from it.',
+        },
       ],
     },
     {

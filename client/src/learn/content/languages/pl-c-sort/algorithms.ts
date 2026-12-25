@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint, sorted } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Sorting in C: a function kept in a variable, what a compare function
@@ -235,4 +236,4 @@ export const bs: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [fp, compare, qs, keys, bs]
+export const algorithms: Algorithm[] = [...stories, fp, compare, qs, keys, bs]

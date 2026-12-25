@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { oneOf, typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Array methods: a copy beside a cut, sorting as text or as numbers, asking
@@ -187,4 +188,4 @@ export const fold: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [cut, sorted, asking, fold]
+export const algorithms: Algorithm[] = [...stories, cut, sorted, asking, fold]

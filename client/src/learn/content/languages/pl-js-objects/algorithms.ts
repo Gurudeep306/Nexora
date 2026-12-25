@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Objects: a path that may end early, three ways to "copy", a field that is
@@ -177,4 +178,4 @@ export const order: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [path, copies, getter, order]
+export const algorithms: Algorithm[] = [...stories, path, copies, getter, order]

@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { typed, whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Sorting: in place, with your own comparison, with a second key for ties, and
@@ -192,4 +193,4 @@ export const search: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [sort, compare, ties, search]
+export const algorithms: Algorithm[] = [...stories, sort, compare, ties, search]

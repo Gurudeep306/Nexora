@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Vec and slices: room that doubles, a view of a part, what a change in the
@@ -193,4 +194,4 @@ export const sorted: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [grow, slice, change, sorted]
+export const algorithms: Algorithm[] = [...stories, grow, slice, change, sorted]
