@@ -1,0 +1,223 @@
+[
+  {
+    "id": "nx-dbms-04-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$r(P, Q, S)$ holds the tuples $(1, a, 4)$, $(2, b, 4)$, $(3, a, 6)$, $(4, a, 4)$, $(5, b, 2)$ and $(6, a, 6)$. How many tuples has $\\pi_{Q, S}(\\sigma_{P < 6 \\wedge S \\ge 4}(r))$?",
+    "answer": 3,
+    "solution": [
+      "$P < 6$ and $S \\ge 4$ leave $(1, a, 4)$, $(2, b, 4)$, $(3, a, 6)$ and $(4, a, 4)$.",
+      "Without $P$ these are $(a, 4)$, $(b, 4)$, $(a, 6)$ and $(a, 4)$.",
+      "$(a, 4)$ stands twice, so 3 tuples are left."
+    ],
+    "concept": "Test first, then close the column, then strike the copies.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The copy of $(a, 4)$ was not removed. A relation is a set."
+      },
+      {
+        "answer": 2,
+        "why": "This forgets that $(b, 4)$ and $(a, 4)$ differ in $Q$."
+      }
+    ],
+    "blocks": [
+      "rule-sizes",
+      "ex-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C)$ has key $A$ and 60 tuples. $B$ takes 6 different values in it, and $C$ takes 8. Let $x$ be the largest and $y$ the smallest possible number of tuples in $\\pi_{B, C}(R)$. What is $x - y$?",
+    "answer": 40,
+    "solution": [
+      "At most every combination of a $B$ and a $C$: $6 \\times 8 = 48$. The 60 tuples are enough for that, so $x = 48$.",
+      "Each of the 8 values of $C$ must appear, so at least 8 pairs. They can hold all 6 values of $B$ as well: $y = 8$.",
+      "$48 - 8 = 40$."
+    ],
+    "concept": "The product of the two counts is the most, the larger count is the least.",
+    "common_wrong": [
+      {
+        "answer": 42,
+        "why": "6 pairs cannot hold 8 different values of $C$."
+      },
+      {
+        "answer": 52,
+        "why": "The 60 tuples of $R$ do not matter for the largest size: there are only 48 different pairs."
+      }
+    ],
+    "blocks": [
+      "ex-bounds",
+      "rule-sizes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B, C)$ is a relation with key $A$, at least one tuple and no NULLs. Which statements are true for every such $r$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A, B}(r)$ has as many tuples as $r$."
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{B = 1}(r)$ has fewer tuples than $r$."
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{B}(r)$ has at least one tuple."
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{B = 1}(r) \\cup \\sigma_{B \\ne 1}(r) = r$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: the key $A$ is kept, so no two rows become equal.",
+      "B: if every tuple has $B = 1$, none is lost. False.",
+      "C: a table with a row still has a row after some columns are closed.",
+      "D: without NULL, each tuple passes exactly one of the two tests."
+    ],
+    "concept": "σ may lose nothing, π may lose nothing, but only π always leaves something.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "“Fewer” is wrong when all tuples pass the test."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Without NULLs a value is either 1 or not 1, so D holds."
+      }
+    ],
+    "blocks": [
+      "trick-key-in-pi",
+      "ex-null"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which expression is equivalent to $\\pi_{A}(\\sigma_{F}(\\pi_{A, B}(\\sigma_{G}(r))))$ for a relation $r(A, B, C)$, a condition $F$ on $B$ and a condition $G$ on $C$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A}(\\sigma_{F \\vee G}(r))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A}(\\sigma_{F \\wedge G}(r))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, B}(\\sigma_{F \\wedge G}(r))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{F \\wedge G}(\\pi_{A}(r))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$F$ reads $B$, which the inner $\\pi$ keeps. So $\\sigma_{F}$ may go below it.",
+      "Now $\\pi_{A}(\\pi_{A, B}(\\dots))$ is $\\pi_{A}(\\dots)$, and the two tests become $F \\wedge G$.",
+      "D closes $B$ and $C$ before they are tested."
+    ],
+    "concept": "Tests go down and join with ∧, only the outer π stays.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A tuple had to pass both tests, one after the other."
+      },
+      {
+        "answer": "C",
+        "why": "The outermost operator keeps only $A$."
+      }
+    ],
+    "blocks": [
+      "trick-outer-wins",
+      "rule-laws"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(A, B)$ are relations without NULLs. Which equations hold for all $r$ and $s$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A}(r \\cup s) = \\pi_{A}(r) \\cup \\pi_{A}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A}(r - s) = \\pi_{A}(r) - \\pi_{A}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1}(r - s) = \\sigma_{A = 1}(r) - \\sigma_{A = 1}(s)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1 \\vee B = 1}(r) = \\sigma_{A = 1}(r) \\cup \\sigma_{B = 1}(r)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: an $A$ value is in the result when a row of $r$ or of $s$ has it. Both sides say this.",
+      "B: $r = \\{(1, 1)\\}$, $s = \\{(1, 2)\\}$. On the left stands 1, on the right nothing.",
+      "C: the test looks only at the row itself, so it does not matter when it is asked.",
+      "D: “or” in a test is a union of two results."
+    ],
+    "concept": "Only a closed column can make different rows equal.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Two rows with the same $A$ and another $B$ break the second equation."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "$\\pi$ and $\\cup$ do go together: no row is taken away."
+      }
+    ],
+    "blocks": [
+      "ex-minus",
+      "ex-or",
+      "rule-laws"
+    ],
+    "source": "nexora"
+  }
+]

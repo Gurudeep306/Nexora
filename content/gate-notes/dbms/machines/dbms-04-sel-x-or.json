@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "∨ is a union",
+  "data": {
+    "a": "σ[year = 1 ∨ cgpa > 9](student)",
+    "b": "σ[year = 1](student) ∪ σ[cgpa > 9](student)",
+    "names": [
+      "one σ",
+      "two σ"
+    ],
+    "same": "A row passes ∨ when it passes the first test or the second: that is the union.",
+    "cases": [
+      {
+        "name": "students",
+        "tables": {
+          "student": {
+            "of": "student",
+            "cols": "roll year cgpa"
+          }
+        }
+      }
+    ]
+  }
+}

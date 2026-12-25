@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Not in CS",
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "name dept_id"
+      }
+    },
+    "ask": [
+      {
+        "name": "dept_id ≠ 'CS'",
+        "expr": "σ[dept_id ≠ 'CS'](student)"
+      }
+    ]
+  }
+}

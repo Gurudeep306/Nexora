@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "How many salaries?",
+  "data": {
+    "tables": {
+      "teacher": {
+        "of": "teacher",
+        "cols": "name salary"
+      }
+    },
+    "ask": [
+      {
+        "name": "salary",
+        "expr": "π[salary](teacher)"
+      }
+    ]
+  }
+}

@@ -3250,7 +3250,8 @@
           "reason": "Incorrect: projecting to $A_2$ first may remove attributes used in $C_1$."
         }
       ],
-      "verification": "Counterexample for D: $R_1(A_1,A_2)$, $C_1: A_1=5$ — after $\\pi_{A_2}$ the attribute $A_1$ is gone."
+      "verification": "Counterexample for D: $R_1(A_1,A_2)$, $C_1: A_1=5$ — after $\\pi_{A_2}$ the attribute $A_1$ is gone.",
+      "shortcut": "Look only at the columns. In D the right side closes everything except $A_2$ before $C_1$ is tested, and $C_1$ may read $A_1$. In B the left side already tests after $\\pi$, so nothing can go wrong.\n\n- **Works when:** $\\sigma$ and $\\pi$ change places on one table.\n- **Fails when:** the test reads only the kept column. For $C_1$: $A_2 = 5$ even D would be right, so “incorrect” means “not always correct”."
     },
     "cse-1998-a-55": {
       "approach": "Compare bytes: character form needs one byte per digit plus one for the sign; the range $-9999..9999$ fits in a 2-byte integer.",

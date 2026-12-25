@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "A chain, from the inside out",
+  "hint": "The number over a box says how many rows leave it.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": "student"
+    },
+    "label": "Expression",
+    "ask": [
+      {
+        "name": "σ, then π",
+        "expr": "π[dept_id, year](σ[cgpa > 7](student))"
+      },
+      {
+        "name": "Two σ, then π",
+        "expr": "π[name](σ[year = 3](σ[cgpa > 7](student)))"
+      },
+      {
+        "name": "π inside π",
+        "expr": "π[year](π[dept_id, year](student))"
+      }
+    ]
+  }
+}

@@ -2172,7 +2172,8 @@
           "reason": "Wrong projection and wrong connective."
         }
       ],
-      "verification": "Both are standard equivalences (cascade of σ and cascade of π)."
+      "verification": "Both are standard equivalences (cascade of σ and cascade of π).",
+      "shortcut": "Strike the inner $\\pi_{A2}$: the outer one decides, so C and D are out. Two tests one after the other are $\\wedge$, so B is out. **A** is left.\n\n- **Works when:** only $\\sigma$ and $\\pi$ stand in the chain and $A1 \\subset A2$.\n- **Fails when:** the two $\\sigma$ stand side by side with $\\cup$ between them. Then the tests join with $\\vee$."
     },
     "cse-2014-3-cs-22": {
       "approach": "By definition, an attribute is prime if it belongs to at least one candidate key.",

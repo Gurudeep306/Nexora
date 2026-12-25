@@ -5049,7 +5049,8 @@
       "pitfalls": [
         "In (a) the selection after projection still works because User# is kept by the projection."
       ],
-      "verification": "Both queries only use attributes kept by their inner operations (User# in (a), AuthorName in (b))."
+      "verification": "Both queries only use attributes kept by their inner operations (User# in (a), AuthorName in (b)).",
+      "shortcut": "Read each as a sentence from the inside. (a) “Users with their issued books, only the number and the title, those of user 6.” (b) “Users with their issues, those from Delhi, with the books, only the authors.”\n\n- **Works when:** every operator uses columns that are still there: in (a) the inner $\\pi$ keeps User#, so the test may stand outside.\n- **Fails when:** the $\\pi$ inside closes the tested column. With $\\pi_{BookTitle}$ inside, (a) would mean nothing."
     }
   }
 }

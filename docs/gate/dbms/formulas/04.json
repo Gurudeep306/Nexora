@@ -1,0 +1,22 @@
+[
+  {
+    "id": "size-of-projection",
+    "name": "Sizes of a selection and a projection",
+    "tex": "0 \\le |\\sigma_\\theta(r)| \\le |r| \\qquad 1 \\le |\\pi_X(r)| \\le |r|",
+    "when": "r has at least one row; π keeps all |r| rows when X contains a key",
+    "wrong": "taking |π_X(r)| = |r| without a key in X: equal rows become one",
+    "lesson": "select-project",
+    "derive": "fig-sel-close",
+    "example": "ex-chain"
+  },
+  {
+    "id": "select-project-swap",
+    "name": "When σ and π change places",
+    "tex": "\\pi_{X}(\\sigma_{F}(r)) = \\sigma_{F}(\\pi_{X}(r))",
+    "when": "F uses only columns of X",
+    "wrong": "swapping when F reads a column that π closes",
+    "lesson": "select-project",
+    "derive": "fig-sel-swap",
+    "example": "ex-swap"
+  }
+]

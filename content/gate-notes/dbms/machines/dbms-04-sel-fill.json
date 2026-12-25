@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "algebra/fill",
+  "title": "Your turn: fill the chain",
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name year cgpa"
+      }
+    },
+    "ask": "The names of all students in year 3 with a cgpa over 8.",
+    "expr": "π[{0}](σ[{1} {2} cgpa > 8](student))",
+    "clue": "Which column does the answer show? Which rows may stay?",
+    "yes": "Yes. Nisha and Divya.",
+    "gaps": [
+      {
+        "label": "kept columns",
+        "options": [
+          "name",
+          "year",
+          "name, cgpa"
+        ],
+        "right": "name"
+      },
+      {
+        "label": "first test",
+        "options": [
+          "year = 3",
+          "year > 3",
+          "name = 3"
+        ],
+        "right": "year = 3"
+      },
+      {
+        "label": "between the tests",
+        "options": [
+          "∧",
+          "∨"
+        ],
+        "right": "∧"
+      }
+    ]
+  }
+}
