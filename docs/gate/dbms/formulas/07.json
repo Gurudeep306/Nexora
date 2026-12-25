@@ -1,0 +1,22 @@
+[
+  {
+    "id": "implied-dependency",
+    "name": "When a dependency follows",
+    "tex": "X \\to Y \\text{ follows from } F \\iff Y \\subseteq X^+",
+    "when": "the closure is taken under the given list F, and all of Y is inside",
+    "wrong": "looking for X → Y in the list, or taking one attribute of Y for all of them",
+    "lesson": "closure",
+    "derive": "fig-agree",
+    "example": "ex-follows"
+  },
+  {
+    "id": "candidate-key-test",
+    "name": "The two tests of a candidate key",
+    "tex": "X^+ = R \\quad\\text{and}\\quad (X - \\{a\\})^+ \\ne R \\text{ for every } a \\in X",
+    "when": "R is the set of all attributes; it is enough to take out one attribute at a time",
+    "wrong": "X⁺ = R alone: that is a superkey",
+    "lesson": "closure",
+    "derive": "fig-key",
+    "example": "ex-circle"
+  }
+]

@@ -1,0 +1,271 @@
+[
+  {
+    "id": "nx-dbms-07-04-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(A, B, C, D, E, G)$ has the dependencies $AB \\to C$, $C \\to D$, $DE \\to G$ and $G \\to A$. How many attributes are in $(BG)^+$?",
+    "answer": 5,
+    "solution": [
+      "$BG$ is inside. $G \\to A$ adds $A$.",
+      "Now $A$ and $B$ are both there: $C$ comes in, and then $D$.",
+      "$DE \\to G$ needs $E$, but $G$ is there anyway. Nothing gives $E$.",
+      "$(BG)^+ = ABCDG$: 5 attributes."
+    ],
+    "concept": "Go through the list again after every success.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "This stops after $G \\to A$ and does not go back to $AB \\to C$."
+      },
+      {
+        "answer": 6,
+        "why": "$E$ stands on no right side, so it cannot come in."
+      }
+    ],
+    "blocks": [
+      "rule-follows",
+      "ex-unlucky-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$F = \\{K \\to L,\\; LM \\to N,\\; N \\to K\\}$ on $R(K, L, M, N)$. Which of these dependencies follow from $F$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$KM \\to N$"
+      },
+      {
+        "l": "B",
+        "t": "$MN \\to L$"
+      },
+      {
+        "l": "C",
+        "t": "$K \\to N$"
+      },
+      {
+        "l": "D",
+        "t": "$N \\to L$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "$(KM)^+$: $L$, then $N$. So $KM \\to N$ follows.",
+      "$(MN)^+$: $K$, then $L$. So $MN \\to L$ follows.",
+      "$K^+ = KL$ has no $N$: $K \\to N$ does not follow, because $M$ is missing.",
+      "$N^+ = KLN$, so $N \\to L$ follows."
+    ],
+    "concept": "One closure for each left side.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "$N \\to L$ is true in two steps: $N \\to K$ and $K \\to L$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$LM \\to N$ needs $M$ too. $K$ alone never gives it."
+      }
+    ],
+    "blocks": [
+      "ex-one-by-one",
+      "trick-hardest-letter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$F = \\{A \\to B,\\; B \\to C,\\; A \\to C,\\; C \\to D\\}$. Which dependency can be deleted from $F$ without changing any closure?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$"
+      },
+      {
+        "l": "B",
+        "t": "$B \\to C$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\to C$"
+      },
+      {
+        "l": "D",
+        "t": "$C \\to D$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A dependency can go when the **other** three still give it.",
+      "Without $A \\to C$: $A$ gives $B$, and $B$ gives $C$. It is still there.",
+      "Without $A \\to B$, nothing gives $B$. Without $B \\to C$, $B^+ = B$. Without $C \\to D$, nothing gives $D$."
+    ],
+    "concept": "A dependency is not needed when the rest implies it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "No other arrow ends at $B$, so $B$ would be lost from $A^+$."
+      },
+      {
+        "answer": "B",
+        "why": "$A$ would still give $C$, but $B$ would not."
+      }
+    ],
+    "blocks": [
+      "rule-follows",
+      "trick-who-gives-it"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(V, W, X, Y, Z)$ has the dependencies $VW \\to X$, $X \\to Y$ and $Y \\to V$. Which set is a candidate key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$VWX$"
+      },
+      {
+        "l": "B",
+        "t": "$WYZ$"
+      },
+      {
+        "l": "C",
+        "t": "$WZ$"
+      },
+      {
+        "l": "D",
+        "t": "$WXYZ$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Nothing gives $W$ or $Z$, so both are in every key. That strikes $VWX$.",
+      "$(WYZ)^+$: $V$, then $X$. That is everything.",
+      "$WZ$ alone gives nothing, so $Y$ is needed.",
+      "$WXYZ$ contains $WYZ$ and is only a superkey, and $WZ$ does not reach $V$."
+    ],
+    "concept": "Strike what lacks a must, then test the smallest.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It reaches everything, but $X$ is spare."
+      },
+      {
+        "answer": "C",
+        "why": "$W$ and $Z$ must be in every key, but alone they give nothing more."
+      }
+    ],
+    "blocks": [
+      "trick-only-left",
+      "trick-smallest-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has the dependencies $A \\to B$, $B \\to A$ and $AC \\to D$. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$BC$ is a candidate key."
+      },
+      {
+        "l": "B",
+        "t": "$A$ is a superkey."
+      },
+      {
+        "l": "C",
+        "t": "$ABC$ is a superkey, but no candidate key."
+      },
+      {
+        "l": "D",
+        "t": "$C$ is in every candidate key."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "$(BC)^+$: $A$, then $D$. Everything is reached, and neither $B$ nor $C$ can go: $BC$ is a candidate key.",
+      "$(ABC)^+$ is everything, but $B$ is spare. So it is a superkey and no candidate key.",
+      "$C$ is on no right side, so it is in every key.",
+      "$A^+ = AB$, so $A$ is not a superkey."
+    ],
+    "concept": "Two attributes that give each other can stand in for each other in a key.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$A^+ = AB$ lacks $C$ and $D$."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "$BC$ works too: $B$ gives $A$, and then $AC \\to D$ fires."
+      }
+    ],
+    "blocks": [
+      "rule-key",
+      "ex-two-keys"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A library stores `loan(book, copy, member, day, due, city)`. A copy number belongs to one book. A member lives in one city. A copy is lent at most once a day, and the due date follows from the day. How many attributes does the only candidate key have?",
+    "answer": 2,
+    "solution": [
+      "`copy → book`, `member → city`, `copy, day → member`, `day → due`.",
+      "No sentence gives `copy` or `day`, so both are in every key.",
+      "`copy, day` gives `book`, `due`, `member`, and then `city`: everything.",
+      "The key is `{copy, day}`: 2 attributes."
+    ],
+    "concept": "Turn each sentence into an arrow, then start with what no arrow gives.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The member is given by the copy and the day, so it is spare."
+      },
+      {
+        "answer": 1,
+        "why": "The copy alone does not say on which day it was lent."
+      }
+    ],
+    "blocks": [
+      "ex-timetable",
+      "trick-only-left"
+    ],
+    "source": "nexora"
+  }
+]

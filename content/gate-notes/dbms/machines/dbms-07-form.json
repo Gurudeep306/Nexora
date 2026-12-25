@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "A form that fills itself",
+  "hint": "Start with roll and course, then with the department alone.",
+  "wide": true,
+  "data": {
+    "from": [
+      "roll, course",
+      "roll",
+      "dept"
+    ],
+    "schema": "roll, name, dept, building, course, marks",
+    "fds": "roll -> name, dept; dept -> building; roll, course -> marks"
+  }
+}

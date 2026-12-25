@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
 const dir = path.join(root, 'content/gate-notes/dbms/machines');
@@ -109,4 +110,30 @@ test('dependencies are worked out right', async () => {
   assert.ok(F.equivalent(f, F.minimal(f)));
   assert.deepEqual(F.attrs('roll, name'), ['roll', 'name']);
   assert.throws(() => F.fd('A B'), /Write a dependency/);
+});
+
+test('the figures and the checks in Python work out the same closures and keys', async () => {
+  const F = await load('database/rules/fd.ts');
+  let seed = 11;
+  const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n;
+  const some = (all) => { const s = all.filter(() => rnd(3) === 0); return s.length ? s : [all[rnd(all.length)]]; };
+  const cases = Array.from({ length: 150 }, () => {
+    const all = [...'ABCDE'].slice(0, 3 + rnd(3));
+    return { schema: all.join(''), fds: Array.from({ length: 1 + rnd(5) }, () => `${some(all).join('')} -> ${some(all).join('')}`).join('; '), from: some(all).join('') };
+  });
+  const lib = path.join(root, 'content/gate-notes/_checks/dbms/_lib_fd.py');
+  const said = JSON.parse(execFileSync('python3', ['-B', lib, '--json'], { input: JSON.stringify(cases), encoding: 'utf8' }));
+  cases.forEach((c, i) => {
+    const all = F.attrs(c.schema), fs_ = F.fds(c.fds), ks = F.keys(all, fs_);
+    assert.deepEqual({ plus: F.closure(F.attrs(c.from), fs_).set.toSorted().join(''), keys: ks.map((k) => k.join('')).toSorted(), superkeys: F.superkeys(all, ks) }, said[i], JSON.stringify(c));
+    assert.ok(F.equivalent(fs_, F.minimal(fs_)), JSON.stringify(c));
+  });
+});
+
+test('the figures and the checks in Python use one college', async () => {
+  const { COLLEGE, table } = await load('database/college.ts');
+  const py = JSON.parse(execFileSync('python3', ['-B', path.join(root, 'content/gate-notes/_checks/dbms/college.py'), '--json'], { encoding: 'utf8' }));
+  assert.deepEqual(Object.fromEntries(Object.entries(COLLEGE).map(([n, t]) => [n, t.cols.map((c) => c.name)])), py.columns);
+  assert.deepEqual(Object.fromEntries(Object.entries(COLLEGE).map(([n, t]) => [n, t.rows])), py.rows);
+  assert.deepEqual(table('student', { cols: ['name'], rows: (r) => r.dept_id === null }).rows.map((r) => [r.id, r.cells]), [['8', ['Zoya']]]);
 });

@@ -1,6 +1,6 @@
 /* Chapter 7, functional dependencies: closures that grow, keys, covers. Every step is worked out by ../rules/fd.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
-import { db, type AnyPanel, type FdsPanel } from '../picture.ts'
+import { db, type AnyPanel, type FdsPanel, type Value } from '../picture.ts'
 import { attrs, closure, fds, keys, show, showFd, type Fd } from '../rules/fd.ts'
 
 interface Grow {
@@ -16,6 +16,8 @@ interface Grow {
 
 const tones = (all: string[], set: string[], gives: string[], want: string[]) => all.map((a) => ({ id: a, tone: gives.includes(a) ? ('now' as const) : set.includes(a) ? ('done' as const) : want.includes(a) ? ('seen' as const) : undefined }))
 const rules = (fs: Fd[], used: number[], now: number): FdsPanel['fds'] => fs.map((f, i) => ({ id: `f${i}`, left: f.left, right: f.right, tone: i === now ? 'now' : used.includes(i) ? 'seen' : undefined }))
+/** A set as it is written before ⁺ and after =: AB, or {roll, name}. */
+const setOf = (a: string[]) => (/^[^,]*$/.test(show(a)) ? show(a) : `{${show(a)}}`)
 const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0])
 
 /** The words after the last move: what the closure says about the question. */
@@ -47,7 +49,7 @@ export const views: Views = {
       const want = attrs(d.want ?? '')
       const n = db(`The closure of ${show(x)}`)
       const at = (set: string[], used: number[], now: number, gives: string[]): AnyPanel[] => [{ id: 'f', kind: 'fds', attrs: tones(all, set, gives, want), fds: rules(fs, used, now) }]
-      const is = (set: string[]) => ({ result: `${show(x)}⁺ = ${show(all.filter((a) => set.includes(a)))}` })
+      const is = (set: string[]) => ({ result: `${setOf(x)}⁺ = ${setOf(all.filter((a) => set.includes(a)))}` })
       n.step(`Start with ${show(x)}`, x.length > 1 ? 'Every attribute gives itself, so these are inside from the beginning.' : 'An attribute gives itself, so it is inside from the beginning.', at(x, [], -1, x), is(x))
       const { moves, set } = closure(x, fs)
       const used: number[] = []
@@ -61,8 +63,69 @@ export const views: Views = {
       return n.done()
     },
   }),
+  /** Why the arrows may be followed: two rows that agree in X, and every column in which they are then forced to agree. */
+  agree: view<{ cols: string[]; fds: string; from: string; one: Value[]; other: Value[] }>({
+    problems: (d) => (d.one.length === d.cols.length && d.other.length === d.cols.length ? [] : ['each row needs a value for every column']),
+    make: (d) => {
+      const fs = fds(d.fds)
+      const x = attrs(d.from)
+      const n = db(`Two rows that agree in ${show(x)}`)
+      const { moves, set } = closure(x, fs)
+      const at = (have: string[], lit: string[], by: string[], last = false): AnyPanel[] => [{
+        id: 'rows', kind: 'relations', tables: [{
+          id: 't', cols: d.cols.map((c) => ({ name: c, tone: lit.includes(c) ? 'now' : undefined })),
+          rows: [
+            { id: 'one', cells: d.one, tones: d.cols.map((c) => (lit.includes(c) ? 'now' : by.includes(c) ? 'seen' : undefined)) },
+            { id: 'two', cells: d.cols.map((c, i) => (have.includes(c) ? d.one[i] : last ? d.other[i] : '?')), tones: d.cols.map((c) => (lit.includes(c) ? 'now' : by.includes(c) ? 'seen' : last && !have.includes(c) ? 'bad' : undefined)) },
+          ],
+        }],
+      }]
+      n.step(`The same ${show(x)} twice`, `Take any two rows with the same ${show(x)}. About the other columns of the second row nothing is known yet.`, at(x, x, []))
+      for (const m of moves) n.step(`${showFd(fs[m.fd])}`, `The rows agree in ${list(fs[m.fd].left)}. The dependency then forces the same ${list(m.gives)}.`, at(m.set, m.gives, fs[m.fd].left), { result: `agree in ${list(d.cols.filter((c) => m.set.includes(c)))}` })
+      const free = d.cols.filter((c) => !set.includes(c))
+      if (free.length) n.step('Here the rows may differ', `No dependency reaches ${list(free)}. This table breaks no rule, so it is allowed.`, at(set, [], [], true), { result: `${show(x)} does not give ${list(free)}` })
+      return n.done()
+    },
+  }),
+  /** Superkey? Then: is every part of it needed? */
+  key: view<{ schema: string; fds: string; from: string | string[] }>({
+    controls: (d) => (Array.isArray(d.from) && d.from.length > 1 ? [{ kind: 'choice', key: 'from', label: 'Test', options: d.from.map((f): [string, string] => [f, show(attrs(f))]) }] : []),
+    make: (d, input) => {
+      const all = attrs(d.schema)
+      const fs = fds(d.fds)
+      const x = attrs(input.from ?? [d.from].flat()[0])
+      const n = db(`Is ${show(x)} a key?`)
+      const reach = (s: string[]) => closure(s, fs)
+      const at = (s: string[], out?: string): AnyPanel[] => {
+        const { set, moves } = s.length ? reach(s) : { set: [], moves: [] }
+        return [{
+          id: 'f', kind: 'fds',
+          attrs: all.map((a) => ({ id: a, tone: a === out && !set.includes(a) ? 'now' : set.includes(a) ? 'done' : 'bad' })),
+          fds: fs.map((f, i) => ({ id: `f${i}`, ...f, tone: moves.some((m) => m.fd === i) ? undefined : 'gone' })),
+          groups: [{ id: 'x', name: out ? `${show(s) || 'nothing'} (without ${out})` : show(s), attrs: s, tone: 'now' }],
+        }]
+      }
+      const { set } = reach(x)
+      const lost = all.filter((a) => !set.includes(a))
+      if (lost.length) {
+        n.step(`${show(x)} does not reach everything`, `${list(lost)} ${lost.length > 1 ? 'are' : 'is'} missing. Two rows could agree in ${show(x)} and differ there, so ${show(x)} is not even a superkey.`, at(x), { result: `${show(x)}⁺ = ${show(all.filter((a) => set.includes(a)))}` })
+        return n.done()
+      }
+      n.step(`${show(x)} reaches everything`, `The closure is the whole table: ${show(x)} is a superkey. Is every part of it needed?`, at(x), { result: `${show(x)}⁺ = ${show(all)}` })
+      const spare: string[] = []
+      for (const a of x) {
+        const less = x.filter((b) => b !== a)
+        const got = less.length ? reach(less).set : []
+        const miss = all.filter((b) => !got.includes(b))
+        if (!miss.length) spare.push(a)
+        n.step(miss.length ? `Without ${a}: something is lost` : `Without ${a}: still everything`, miss.length ? `${list(miss)} cannot be reached any more. ${a} is needed.` : `${show(less)} reaches the whole table alone. ${a} was not needed.`, at(less, a), { result: `${less.length ? `${show(less)}⁺` : '∅⁺'} = ${show(all.filter((b) => got.includes(b))) || '∅'}` })
+      }
+      n.step(spare.length ? `${show(x)} is only a superkey` : `${show(x)} is a candidate key`, spare.length ? `It carries ${list(spare)}, which a smaller set can do without. A candidate key has nothing to spare.` : 'It reaches everything, and no part can be left out.', at(x))
+      return n.done()
+    },
+  }),
   /** The reader's own table: any dependencies, any start. */
-  lab: view<{ tries: { name: string; schema: string; fds: string; from: string }[] }>({
+  lab: view<{ tries: { name: string; fds: string; from: string }[] }>({
     controls: (d) => [
       { kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 6 },
       { kind: 'text', key: 'from', label: 'Start with', tries: [...new Set(d.tries.map((t) => t.from))], max: 8 },

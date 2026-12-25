@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "Nothing fires",
+  "data": {
+    "schema": "ABCD",
+    "fds": "A -> B; BC -> D",
+    "from": "B"
+  }
+}

@@ -3358,7 +3358,8 @@
       "pitfalls": [
         "Accepting R → T by dropping S from RS → T — left sides cannot be shrunk."
       ],
-      "verification": "Counter-instance for B: tuples (r, s1, t1) and (r, s2, t2) with t1 ≠ t2 satisfy RS → T but violate R → T."
+      "verification": "Counter-instance for B: tuples (r, s1, t1) and (r, s2, t2) with t1 ≠ t2 satisfy RS → T but violate R → T.",
+      "shortcut": "Strike what the left side has already, then ask who gives the rest. $T$ comes only from $RS$: $P$ gives $R$, so $PS$ has both, while $R$ alone lacks $S$. $R$ and $Q$ come straight from $P$. So A, C and D.\n\n- **Works when:** few arrows end at each wanted letter.\n- **Fails when:** you drop a letter on the left: from $RS \\to T$ you do not get $R \\to T$."
     },
     "cse-2021-2-cs-41": {
       "approach": "Simplify each language first. Choosing $w$ or $x$ empty often collapses a language (C becomes $\\Sigma^*$, D becomes even palindromes). Only A forces crossing matches, which a single stack cannot check.",

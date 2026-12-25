@@ -1,0 +1,5 @@
+{
+  "title": "Functional dependencies",
+  "summary": "Which value fixes which other one: anomalies, closures, keys and covers, each worked out arrow by arrow.",
+  "flow": true
+}

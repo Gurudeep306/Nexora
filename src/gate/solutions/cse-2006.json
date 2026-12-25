@@ -4939,7 +4939,8 @@
       "pitfalls": [
         "Firing $C\\to G$ for $AF$ without having $C$."
       ],
-      "verification": "Recomputed all four closures; only C fails for a reason other than the printed misprint."
+      "verification": "Recomputed all four closures; only C fails for a reason other than the printed misprint.",
+      "shortcut": "Ask who gives $C$: only $AB \\to CD$. Option C starts from $AF$, and nothing gives $B$. So $C$ can never come in, and the claimed closure with $C$ and $G$ is false.\n\n- **Works when:** a claimed closure holds a letter that only one arrow gives.\n- **Fails when:** the left side of that arrow can be reached: from $BG$ you get $A$, then $C$."
     },
     "cse-2006-cs-71": {
       "approach": "A vertex is isolated exactly when no other subset can share two elements with it, i.e. when the set has fewer than 2 elements.",

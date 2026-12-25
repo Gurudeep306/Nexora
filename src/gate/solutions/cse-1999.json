@@ -1597,7 +1597,7 @@
           "reason": "$(AC)^+=\\{A,B,C,F\\}$ — misses $E$ and $D$."
         }
       ],
-      "shortcut": "Attributes never on any right-hand side ($E$, $C$) must be in every key; check if they alone suffice.",
+      "shortcut": "No arrow ends at $C$ or $E$, so both are in every key. Only option B has both, and no closure is needed.\n\n- **Works when:** just one option holds all the attributes that no arrow gives.\n- **Fails when:** two options hold them. Then the closure of the smaller one decides.",
       "verification": "Re-derived each closure attribute-by-attribute."
     },
     "cse-1999-a-25": {

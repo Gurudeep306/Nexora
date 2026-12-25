@@ -1,5 +1,5 @@
 'use strict';
-// Every Theory of Computation, Compiler Design and Computer Networks lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
+// Every Theory of Computation, Compiler Design, Computer Networks and Databases lesson meets the measurable part of docs/gate/toc/BENCHMARK.md.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -22,6 +22,13 @@ test('every Computer Networks lesson meets it too', async () => {
   const { checkCourse } = await load();
   const rows = checkCourse(undefined, '', 'cn');
   assert.ok(rows.length >= 72);
+  for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
+});
+
+test('every Databases lesson meets it too', async () => {
+  const { checkCourse } = await load();
+  const rows = checkCourse(undefined, '', 'dbms');
+  assert.ok(rows.length);
   for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
 });
 

@@ -30,6 +30,8 @@ function walk(p: KeysPanel) {
 
 function place(p: KeysPanel, way: Way, cell: number, note: boolean) {
   const { by, order } = walk(p)
+  // A node that holds one key too many shows it outside its box, until it splits.
+  const more = order.some((o) => o.n.keys.length > p.slots)
   const node = way === 'stack' ? { w: cell, h: p.slots * 21 } : { w: p.slots * cell, h: H }
   const depth = Math.max(...order.map((o) => o.level))
   const spots = new Map<string, Spot>()
@@ -52,8 +54,9 @@ function place(p: KeysPanel, way: Way, cell: number, note: boolean) {
     return at
   }
   go(p.root, 0)
-  const w = way === 'down' ? Math.max(next - gap, node.w) : (depth + 1) * node.w + depth * 26
-  const h = way === 'down' ? depth * LEVEL + H + (note ? 16 : 0) + 4 : next - gap + 2
+  if (more && way !== 'stack') for (const s of spots.values()) s.x += cell
+  const w = way === 'down' ? Math.max(next - gap, node.w) + (more ? 2 * cell : 0) : (depth + 1) * node.w + depth * 26 + (more && way === 'side' ? 2 * cell : 0)
+  const h = way === 'down' ? depth * LEVEL + H + (note ? 16 : 0) + 4 : next - gap + (more && way === 'stack' ? 21 : 2)
   return { spots, w, h, order, by }
 }
 
@@ -83,10 +86,9 @@ export const layout: Layout<KeysPanel> = (steps, width) => {
         for (let k = 1; k < s.slots; k++) out.push({ k: 'path', id: `n.${n.id}.s${k}`, cls: 'db-slot', d: way === 'stack' ? line([x + 5, y + k * step], [x + at.w - 5, y + k * step]) : line([x + k * step, y + 5], [x + k * step, y + H - 5]) })
         n.keys.forEach((key, k) => {
           const c: Pt = way === 'stack' ? [x + at.w / 2, y + (k + 0.5) * step] : [x + (k + 0.5) * step, y + H / 2]
-          // A node that holds one key too many shows it outside its box, until it splits.
           const from = key.from === undefined ? undefined : `${s.id}.k.${key.from}`
           if (key.tone || k >= s.slots) texts.push({ k: 'rect', id: `k.${keyId(key)}.box`, cls: 'db-key', x: c[0] - cell / 2 + 2, y: c[1] - 9, w: cell - 4, h: 18, r: 4, tone: key.tone ?? 'bad' })
-          texts.push({ k: 'text', id: `k.${keyId(key)}`, cls: 'db-key-t', x: c[0], y: c[1], t: String(key.v), anchor: 'middle', tone: key.tone, from })
+          texts.push({ k: 'text', id: `k.${keyId(key)}`, cls: 'db-key-t', x: c[0], y: c[1], t: String(key.v), anchor: 'middle', tone: key.tone ?? (k >= s.slots ? 'bad' : undefined), from })
         })
         if (n.note) texts.push({ k: 'text', id: `n.${n.id}.note`, cls: 'db-note', x: way === 'down' ? x + at.w / 2 : x, y: y + at.h + 9, t: n.note, anchor: way === 'down' ? 'middle' : undefined, tone: n.tone })
         const kids = (n.children ?? []).filter((c) => by.has(c))

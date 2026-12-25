@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "Is it a key?",
+  "hint": "Test ABC next: it reaches everything too.",
+  "data": {
+    "schema": "ABCDE",
+    "fds": "AB -> C; C -> D; B -> E",
+    "from": [
+      "AB",
+      "ABC",
+      "AC"
+    ]
+  }
+}

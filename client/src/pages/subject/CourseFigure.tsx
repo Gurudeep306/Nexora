@@ -8,13 +8,14 @@ import { FigureByKind } from '@/motion/FigureByKind'
 import type { FigureSpec } from '@/motion/figures.ts'
 import type { BookChapter } from './subjectData'
 
-const FIGURES: Record<string, { view: string; title: string; hint: string }> = {
-  cn: { view: 'course/map', title: 'Where each chapter lives', hint: 'One small Internet, from your laptop to a web server. Go through the chapters step by step.' },
+const FIGURES: Record<string, { kind: string; view: string; title: string; hint: string }> = {
+  cn: { kind: 'network', view: 'course/map', title: 'Where each chapter lives', hint: 'One small Internet, from your laptop to a web server. Go through the chapters step by step.' },
+  dbms: { kind: 'database', view: 'course/map', title: 'Where each chapter works', hint: 'The way of one question, from people to the tables on the disk. Go through the chapters step by step.' },
 }
 
 export function CourseFigure({ subject, chapters }: { subject: string; chapters: BookChapter[] }) {
   const f = FIGURES[subject]
-  const spec = useMemo(() => f && ({ kind: 'network', ...f, data: { chapters: chapters.map(({ id, n, title }) => ({ id, n, title })) } } as unknown as FigureSpec), [f, chapters])
+  const spec = useMemo(() => f && ({ ...f, data: { chapters: chapters.map(({ id, n, title }) => ({ id, n, title })) } } as unknown as FigureSpec), [f, chapters])
   if (!spec) return null
   return (
     <section className="pm-card sj-figure" aria-label={f.title}>

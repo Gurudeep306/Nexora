@@ -4834,7 +4834,7 @@
           "reason": "$A\\to B$ gives $AC\\to BC$ by augmentation."
         }
       ],
-      "shortcut": "Only B and D can come from {B, D}; no FD starts from B or D alone except B → D, so C is unreachable.",
+      "shortcut": "Strike what the left side has already. $BD \\to CD$ asks only for $C$, and $C$ comes only from $A$. From $B$ and $D$ no arrow leads to $A$. So B is not implied.\n\n- **Works when:** you want the one option that fails: look for a letter that cannot come in.\n- **Fails when:** the letter is reached in several steps: $CD$ gives $A$ by way of $E$.",
       "pitfalls": [
         "Forgetting to chain FDs (e.g. CD → E → A → B) when computing a closure."
       ],
