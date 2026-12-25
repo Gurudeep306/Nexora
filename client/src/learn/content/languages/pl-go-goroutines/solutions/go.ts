@@ -7,7 +7,7 @@ ${GO_NUMS}	for _, n := range xs {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			time.Sleep(time.Duration(n) * 20 * time.Millisecond)
+			time.Sleep(time.Duration(n) * 40 * time.Millisecond)
 			fmt.Println(n)
 		}()
 	}

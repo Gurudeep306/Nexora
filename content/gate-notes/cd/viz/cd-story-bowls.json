@@ -1,0 +1,296 @@
+{
+ "version": 1,
+ "title": "Two bowls on the counter",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "The cake needs a glaze and a dough. The glaze takes one bowl. The dough takes two while you mix it, and one when it is done.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "ck",
+   "icon": "user",
+   "label": "Cook",
+   "cx": 75,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 45,
+    "cy": 55
+   }
+  },
+  {
+   "type": "box",
+   "id": "b1",
+   "label": "bowl 1",
+   "size": 14,
+   "x": 148,
+   "y": 40,
+   "w": 149,
+   "h": 60,
+   "narrow": {
+    "x": 90,
+    "w": 75
+   }
+  },
+  {
+   "type": "box",
+   "id": "b2",
+   "label": "bowl 2",
+   "size": 14,
+   "x": 311,
+   "y": 40,
+   "w": 149,
+   "h": 60,
+   "narrow": {
+    "x": 173,
+    "w": 75
+   }
+  },
+  {
+   "type": "box",
+   "id": "b3",
+   "label": "bowl 3?",
+   "size": 14,
+   "hidden": true,
+   "x": 474,
+   "y": 40,
+   "w": 149,
+   "h": 60,
+   "narrow": {
+    "x": 256,
+    "w": 75
+   }
+  },
+  {
+   "type": "box",
+   "id": "p1",
+   "label": "1. glaze",
+   "size": 15,
+   "x": 65,
+   "y": 162,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "w": 154
+   }
+  },
+  {
+   "type": "box",
+   "id": "p2",
+   "label": "2. dough",
+   "size": 15,
+   "x": 365,
+   "y": 162,
+   "w": 210,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "w": 154
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 370
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "You begin with the easy part. The glaze is made and waits in bowl 1.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "glaze",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Easy part first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the dough wants two bowls, one for dry and one for wet. Only one is free. You would need a third.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "dry",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "label": "wet",
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three bowls needed"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Start again, the other way round. First the dough, with both bowls.",
+   "patches": [
+    {
+     "id": "b3",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "label": "dry",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "wet",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "label": "1. dough",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "label": "2. glaze",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Greedy part first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When it is mixed, the dough lies in one bowl, and the other is free again.",
+   "patches": [
+    {
+     "id": "b1",
+     "set": {
+      "label": "dough"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "free",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Finished work takes one place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The glaze goes into the free bowl. Two bowls were enough, only because of the order.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "label": "glaze",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two bowls are enough"
+     }
+    }
+   ]
+  }
+ ]
+}

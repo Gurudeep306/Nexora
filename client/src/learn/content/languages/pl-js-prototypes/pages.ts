@@ -505,13 +505,13 @@ const builtin: Page = {
     {
       t: 'start',
       title: 'Everybody knows how',
-      scene: 'In a workshop, a new helper is told: “Everything you need is in the big manual on the shelf.” Nobody gives each helper an own manual.',
+      scene: 'In a workshop, a new helper is told: “Everything you need is in the big manual on the shelf.” Nobody gives each helper a manual of their own.',
       before: 'Without the built-in chains, you import `map` or `toString` for every kind of value.',
       trouble: 'You would have to know where each one lives, and pass the value in each time.',
       idea: 'Lists, texts, functions and errors have **prototypes, too**. Their methods stand there once, for all of them.',
       like: [
         ['book', 'The manual on the shelf', '`Array.prototype`'],
-        ['person', 'A helper without an own manual', 'your array'],
+        ['person', 'A helper without a manual of their own', 'your array'],
         ['library', 'One more shelf behind it, for all', '`Object.prototype`'],
       ],
       terms: [

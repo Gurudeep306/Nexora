@@ -87,7 +87,7 @@ const house = story({
   },
 })
 
-const SOUND: Record<string, string> = { dog: 'wuff', cat: 'miau', duck: 'quack', fish: '…' }
+const SOUND: Record<string, string> = { dog: 'woof', cat: 'meow', duck: 'quack', fish: '…' }
 /** One order, and each obeys in its own way. */
 const hello = story({
   id: 'pl-js-cls-story-hello',

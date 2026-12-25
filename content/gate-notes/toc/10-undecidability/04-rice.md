@@ -17,10 +17,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-GATE shows a set of machine codes and asks: decidable, only RE, or not even RE? Two questions settle
-it. Is the condition about the language or about the machine? And can a yes be seen after finite time?
+You get a sealed device with a slot. You put in a question, and sometimes a light goes on. You want to know: “will it say yes to **anything** at all?” or “does it say yes to 101?” You may study its wiring as long as you like.
+
+In the early 1950s Henry Rice proved: about what such a device **does**, no such question can be answered for all devices.
+
+:::why{#why-rice-lesson}
+- **The problem:** GATE asks about ever new properties of machines. “Is the language empty?”, “is it finite?”, “does it contain 101?”
+- **The obvious way:** one reduction from halting for each.
+- **Where it hurts:** all of these proofs look the same. Only the last line changes.
+- **The idea:** write this one proof for **all** properties at once. Then only two questions are left: is it about the language, and can a yes be seen?
+:::
+
+:::viz{#story-device-viz spec="toc-10-story-device" mode="animate"}
+:::
+
+:::terms{#terms-rice}
+- **$L(M)$:** all strings to which M says yes. It is what M does, not how.
+- **Property of the language:** two machines with the same language always get the same answer.
+- **Property of the machine:** it is about the wiring, such as the number of states or steps.
+- **Nontrivial:** some machines have it and others do not. If all have it, or none, there is nothing to find out.
+- **To verify a yes:** to see it after a finite time.
+:::
+
+:::world{#world-rice}
+- **Marking programs:** “does this solution always give the right result?” is a question about what a program does. So no perfect automatic check exists, and judges use test cases.
+- **Counting lines** or looking for a forbidden word is about the text. Any tool can do that.
+- **Compilers** cannot always tell whether two functions do the same.
+:::
 
 ## The two questions
+
+**Try both on two sentences:** “M says yes to `101`” and “M has 5 states”. Add a useless state to M. The first answer stays the same, the second changes. So only the first is about the language.
 
 Underline the condition. If two machines with the **same language** always get the same answer, it is
 about $L(M)$. If they can differ, it is about the machine: its steps, states or tape.
@@ -29,6 +56,8 @@ about $L(M)$. If they can differ, it is about the machine: its steps, states or 
 - About a limited number of steps: run it and look. Decidable.
 
 ## A property of the language: undecidable, and is it RE?
+
+**Picture it:** a pond. “There is a fish in it” is proved as soon as you see one. “There is no fish in it” is never proved by looking, however long you stand there.
 
 **Spot it:** $L(M)$ is empty, is finite, is regular, contains a given string, has at least 21 members.
 
@@ -157,6 +186,8 @@ At most 3: **not RE**. At least 4: **RE only**.
 :::
 
 ## A property of the first k steps: decidable
+
+**Picture it:** a guest will stay for five minutes at most. In that time they can look at no more than the first few pages of your book. How thick it is does not matter.
 
 **Spot it:** a number next to “steps”: “takes at least 2016 steps on some input”.
 

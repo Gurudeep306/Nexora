@@ -23,7 +23,7 @@ export const buf: Algorithm = {
   id: 'pl-c-fil-buf',
   title: 'Where does the text wait?',
   blurb: 'Between your program and the file there is a buffer.',
-  legend: { active: 'just printed', done: 'safe in the file', dim: 'waiting' },
+  legend: { active: 'just printed', done: 'in the file', dim: 'waiting' },
   inputs: [{ name: 'w', label: 'Words', type: 'string', default: 'tea milk', hint: 'one to three short words' }],
   random: () => ({ w: pick(['tea milk', 'rice', 'pen ink cap', 'red blue']) }),
   code: {},
@@ -40,7 +40,7 @@ export const buf: Algorithm = {
         B.role(i, 'active')
         t.step('put', `fprintf puts ${x} into the buffer. Nothing goes to the disk yet.`)
       })
-      t.ask({ q: 'The power goes off now. What is in the file?', answer: 'nothing', wrong: [w.join(' '), w.length > 1 ? w[0] : 'half of it'], why: 'Everything is still in the buffer, and that is memory.' })
+      t.ask({ q: 'The program crashes now. What is in the file?', answer: 'nothing', wrong: [w.join(' '), w.length > 1 ? w[0] : 'half of it'], why: 'Everything is still in the buffer, and the buffer ends with the program.' })
       B.clear()
       for (let k = 0; k < w.length; k++) B.role(k, 'dim')
       t.step('wait', 'All printed, and the file is still empty.')
@@ -52,7 +52,7 @@ export const buf: Algorithm = {
       })
       t.step('close', 'fclose sends what is left, in one trip, and closes the file.')
       F.clear()
-      t.step('after', 'Now it is safe, also when the program ends or the power goes.')
+      t.step('after', 'Now the file has it, even if the program crashes in its next line.')
     }, { snug: true })
   },
 }

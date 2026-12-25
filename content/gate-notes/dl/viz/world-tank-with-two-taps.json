@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "title": "Inside a gate: a tank and two taps",
+ "width": 640,
+ "height": 298,
+ "narrow": {
+  "width": 360,
+  "height": 298
+ },
+ "intro": "The output wire of a gate is like a small tank. Full is read as 1, empty as 0. Two taps decide.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One tank, one tap to fill it, one tap to empty it",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "One tank and two taps",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "sup",
+   "type": "text",
+   "x": 320,
+   "y": 54,
+   "text": "supply",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  },
+  {
+   "id": "up",
+   "type": "box",
+   "x": 272,
+   "y": 66,
+   "w": 96,
+   "h": 34,
+   "label": "closed",
+   "size": 15,
+   "narrow": {
+    "x": 132,
+    "size": 14
+   }
+  },
+  {
+   "id": "lv",
+   "type": "box",
+   "x": 254,
+   "y": 116,
+   "w": 132,
+   "h": 64,
+   "narrow": {
+    "x": 114
+   }
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 320,
+   "y": 148,
+   "text": "0",
+   "size": 24,
+   "anchor": "middle",
+   "weight": "bold",
+   "narrow": {
+    "x": 180,
+    "size": 22
+   }
+  },
+  {
+   "id": "dn",
+   "type": "box",
+   "x": 272,
+   "y": 196,
+   "w": 96,
+   "h": 34,
+   "label": "open",
+   "size": 15,
+   "narrow": {
+    "x": 132,
+    "size": 14
+   }
+  },
+  {
+   "id": "gnd",
+   "type": "text",
+   "x": 320,
+   "y": 244,
+   "text": "drain",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  },
+  {
+   "id": "l1",
+   "type": "line",
+   "points": [
+    [
+     320,
+     100
+    ],
+    [
+     320,
+     116
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      100
+     ],
+     [
+      180,
+      116
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "type": "line",
+   "points": [
+    [
+     320,
+     180
+    ],
+    [
+     320,
+     196
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      180,
+      180
+     ],
+     [
+      180,
+      196
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lu",
+   "type": "text",
+   "x": 200,
+   "y": 83,
+   "text": "fill tap",
+   "size": 15,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 100,
+    "size": 13
+   }
+  },
+  {
+   "id": "lt",
+   "type": "text",
+   "x": 200,
+   "y": 148,
+   "text": "tank",
+   "size": 15,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 100,
+    "size": 13
+   }
+  },
+  {
+   "id": "ld",
+   "type": "text",
+   "x": 200,
+   "y": 213,
+   "text": "empty tap",
+   "size": 15,
+   "anchor": "end",
+   "tone": "muted",
+   "narrow": {
+    "x": 100,
+    "size": 13
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 276,
+   "text": "Empty tank means 0, full tank means 1",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Open the top tap and close the lower one. The tank fills up: that is a clean 1.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Only the top tap is open: 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now the other way round. The water runs out: a clean 0. Exactly one tap is open each time.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Only the lower tap is open: 0",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If both are closed, the tank holds whatever was left in it. Nobody can rely on that.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "?",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Both closed: the output floats",
+      "tone": "warning"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "If both are open, water runs straight from the supply to the drain. That is pure waste, and heat.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "?",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Both open: a short circuit",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So a good gate never opens both or none. Its two taps are always opposite, driven by the same input.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "1",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One input moves both taps",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Even then, each change fills or empties a tank. Billions of changes a second make a phone warm.",
+   "patches": [
+    {
+     "id": "up",
+     "set": {
+      "label": "closed",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "dn",
+     "set": {
+      "label": "open",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "lv",
+     "set": {
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "0",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Fewer changes and smaller tanks save battery",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

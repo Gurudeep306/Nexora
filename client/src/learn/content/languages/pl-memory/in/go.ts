@@ -627,27 +627,26 @@ func main() {
 }
 `,
     },
-    total: {
-      idiom: '`int` has 64 bits on today’s machines, so the sum fits.',
+    fits: {
+      idiom: '`/` between two ints drops the rest, and that is just what you need here.',
       starter: prog`
 package main
 
 import "fmt"
 
-func total(n int) int {
-	// add 1 to n with a loop
-	return n
-}
-
 func main() {
-	var n int
-	fmt.Scan(&n)
-	fmt.Println(total(n))
+	var stack, frame, calls int
+	fmt.Scan(&stack, &frame, &calls)
+	fit := 0  // how many frames fit?
+	fmt.Println(fit)
+	fmt.Println("fits")  // or too deep?
 }
 `,
     },
   },
   questions: {
+    'mem-dep-catch': { answer: 2, miss: ['recover doesn’t help here. This one can’t be caught.', 'No call is ever skipped quietly.', ''], explain: 'The program is ended on the spot. So the depth has to be right from the start, or you write a loop.' },
+    'mem-obj-which': { prompt: 'a is a slice of three numbers. What does `b := a` copy?', options: ['Every number in the slice', 'Only the slice itself: the arrow, the length and the capacity', 'Nothing. b is empty', 'Only the first number'], miss: ['For that there is slices.Clone or copy.', '', 'b shows the same three numbers.', 'The arrow leads to the whole row, not to one number.'], explain: 'After it, two slices lead to one row of numbers. A change through b is seen through a.' },
     'mem-stk-local': { code: prog`
 func tick() int {
 	n := 10

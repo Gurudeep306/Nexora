@@ -14,11 +14,27 @@ sources:
   - "Nexora's own text, examples, figures and questions. Every answer is worked out by _checks/cd/ch14_practice.py, ch14_tricks.py and _examples14.py."
   - "Each fact is proved in its own chapter's checks."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, and Cooper and Torczon, Engineering a Compiler."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-You have about an hour before a test. First learn what to do with each kind of question. Then follow one
-grammar, one block of code and one program through the whole subject. Spend the rest on two mixed tests.
+You began with one line, `position = initial + rate * 60`, and a processor that could not read a letter of it. Now you know every step in between.
+
+Go through the story once more, slowly. If you can tell it to a friend without looking, the rules will come back by themselves.
+
+After the story there are first moves for every kind of question, then one grammar, one block of code and one program taken through the whole subject, and two mixed tests.
+
+## The whole story, once more
+
+1. **Letters are not words.** The scanner cuts them by the longest match, with a DFA.
+2. **Words need rules.** A grammar says which sentences are allowed. It must give each only one tree, or a line has two meanings.
+3. **The tree must be built from one look ahead.** From the top you must choose a rule early, and FIRST and FOLLOW help. From the words up you choose late, and items tell you how far you are.
+4. **A tree is not yet a meaning.** Attributes carry values and types through it.
+5. **A machine does one thing at a time.** So the tree becomes lines with one operation and jumps.
+6. **Data needs a home.** It depends on how long it lives: static, stack or heap. Scope says which variable a name means, and passing rules say what a call hands over.
+7. **The lines are clumsy.** Inside a block a DAG finds repeats. Across blocks facts travel along the arrows until they settle.
+8. **There are few registers.** Values that are never needed together share one.
+
+Each step exists because the one before left something open. That is the thread to hold on to.
 
 ## First moves for grammars
 

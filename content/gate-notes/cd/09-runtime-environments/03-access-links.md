@@ -14,11 +14,56 @@ sources:
   - "Nexora's own text, programs and figures. Every link and display is worked out by _checks/cd/ch09_lessons.py and ch09_tricks.py."
   - "PYQs: src/gate/questions.json (cd/runtime); every key derived again in _checks/cd/ch09_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 7.3."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A procedure written inside another may use its variables. Those variables sit in some older record on the stack, and
-not always in the one just below. By the end you can draw the pointer that leads there, for any chain of calls.
+You work in a team inside a department inside a company. You need the department's printer code. Whom do you ask: the person who gave you this job, or the department you **belong** to?
+
+A colleague from another building may have given you the job, and that one does not know the code.
+
+Functions written inside other functions have the same question. They need a variable from outside, and the caller is not always the one who has it.
+
+:::why{#why-access-links}
+- **The problem:** a function inside another may use its variables. They lie in some older record on the stack. Which one?
+- **The obvious way:** look into the caller's record, just below.
+- **Where it hurts:** the caller may be a neighbour, or the function itself, called again. Then the variable is one or many records deeper, and how many changes from run to run.
+- **The idea:** when a record is made, store in it a pointer to the record of the function **around** it. Following such pointers always leads outwards in the text.
+:::
+
+:::viz{#story-printer-viz spec="cd-story-printer" mode="animate"}
+:::
+
+:::terms{#terms-access-links}
+- **Nested function:** written inside another function, as in Pascal, Python or JavaScript.
+- **Non-local variable:** used here, declared in a function around this one.
+- **Link:** a pointer from one record to an older one.
+- **Level:** how deep a function is nested in the text.
+- **Display:** a small table with one pointer for each level.
+:::
+
+## Find one variable by hand
+
+```
+main:  x = 5
+  P inside main:  prints x
+  Q inside main:  x = 9 (its own),  calls P
+main calls Q
+```
+
+The stack holds main, then Q, then P. Now P wants to print x.
+
+1. P has no x of its own. So the x of a function **around** P is meant.
+2. Look at the text: P is written in main. So the x of main is meant, and that is 5.
+3. Look at the stack: the record below P is Q, with an x = 9. Whoever asks the caller gets **9**, and that is wrong here.
+4. So P's record needs a pointer that jumps over Q, straight to main. That pointer is the **access link**.
+
+P has another pointer too, to Q. It is used when P is finished, because then Q goes on. That is the **control link**. Two pointers, for two questions: “where do I go back to?” and “where do I belong?”
+
+:::world{#world-access-links}
+- **JavaScript and Python:** functions inside functions are used every day. The engine keeps a link from each to the variables around it.
+- **C:** does not allow a function inside a function, so standard C needs no access links at all.
+- **Pascal and Ada:** allow it, and their compilers are the classic home of links and displays.
+:::
 
 ## Two links, two questions
 
@@ -38,6 +83,8 @@ level never depends on who calls. Some books start at 0. Only differences matter
 :::
 
 ## Draw the links
+
+**Picture it:** on a form you write “sent by” and “department”. Often both name the same place. When someone from outside sent you, they differ. Exam questions are always about this case.
 
 **Spot it:** “the correct set of activation records along with their access links”, “static link and dynamic link”.
 
@@ -180,6 +227,8 @@ It prints **1**. The newest record of `a` would give 2, so here “newest” is 
 :::
 
 ## The display
+
+**Picture it:** on the tenth floor you want to reach the ground floor. The stairs take you past every floor. A lift with one button for each floor takes you there at once. The display is the panel with the buttons.
 
 **Spot it:** “an array of pointers to activation records”, “faster access to non-local variables”.
 

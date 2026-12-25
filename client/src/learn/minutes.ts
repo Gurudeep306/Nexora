@@ -19,7 +19,7 @@ function cost(b: Block): number {
   if (b.t === 'only') return blocksMinutes(b.blocks)
   if (b.t === 'check') return b.ids.length * PER_QUESTION
   if (isStepBlock(b)) return (EACH[b.t] ?? 0) + words(sentencesOf(b).map((s) => saidIn(s) || saidIn(Object.values(s)[0] ?? '')).join(' ')) / WORDS_A_MINUTE
-  const text = b.t === 'md' || b.t === 'callout' ? b.md : b.t === 'viz' ? b.caption : b.t === 'make' ? b.task : b.t === 'arrange' ? b.goal : b.t === 'breakit' || b.t === 'move' ? b.say : undefined
+  const text = b.t === 'md' || b.t === 'callout' ? b.md : b.t === 'viz' ? b.caption : b.t === 'make' ? b.task : b.t === 'arrange' ? b.goal : b.t === 'breakit' ? (b.say && (saidIn(b.say) || saidIn(Object.values(b.say)[0] ?? ''))) : b.t === 'move' ? b.say : undefined
   return (EACH[b.t] ?? 0) + words(text) / WORDS_A_MINUTE
 }
 

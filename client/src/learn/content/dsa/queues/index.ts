@@ -9,6 +9,8 @@ import { codeQuestions } from './problems'
 import { questions1 } from './questions1'
 import { questions2 } from './questions2'
 import { questions3 } from './questions3'
+import { scenes } from './scenes'
+import { stories } from './stories'
 
 export default assembleTopic({
   id: 'queues',
@@ -17,5 +19,5 @@ export default assembleTopic({
   pages: [fifo, circularBuffer, queueFromStacks, deque, slidingWindowMax, monotonicQueue, queueSimulations, cheatsheet, chapterTest],
   questions: [...questions1, ...questions2, ...questions3],
   codeQuestions,
-  algorithms: [...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4],
+  algorithms: [...stories, ...scenes, ...algorithms1, ...algorithms2, ...algorithms3, ...algorithms4],
 })

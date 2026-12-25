@@ -12,7 +12,7 @@ const json: Page = {
       title: 'Send it as text',
       scene: 'You send a cake by post. Only what fits into the box arrives. The candles that were burning do not burn at the other end.',
       before: 'Before JSON, many programs exchanged XML, a format made for documents. JSON was first sent in 2001.',
-      trouble: 'XML was more work to read, and some pages ran the text they received as code. That was unsafe.',
+      trouble: 'At first, pages read JSON by running it as code. That was unsafe. Since 2009 there is `JSON.parse`.',
       idea: 'Turn the data into **one text**, send it, and build **new data** from the text. Only simple kinds survive.',
       like: [
         ['parcel', 'Pack the box', '`JSON.stringify(o)`'],

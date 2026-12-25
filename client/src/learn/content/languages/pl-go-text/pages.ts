@@ -544,9 +544,9 @@ const verbsPage: Page = {
         },
         {
           title: 'Eight letters, three digits',
-          ask: 'The animation gets biscuits and 120. What happens to the first gap?',
+          ask: 'The animation gets biscuits and 120.0. What happens to the first gap?',
           algo: 'pl-go-tx-verbs',
-          input: { w: 'biscuits', p: '120' },
+          input: { w: 'biscuits', p: '120.0' },
           answer: 'It grows from 6 to 8, because no letter may be lost. The price still has its two digits.',
         },
       ],

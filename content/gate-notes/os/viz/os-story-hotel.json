@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "title": "Who may open which door?",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A hotel with many guests and a few people who work there. Not every door is for everybody.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "user",
+   "label": "Guest",
+   "cx": 110,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "r",
+   "icon": "bell",
+   "label": "Reception",
+   "cx": 320,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "k",
+   "icon": "key",
+   "label": "Card",
+   "hidden": true,
+   "cx": 530,
+   "cy": 70,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d0",
+   "icon": "doorclosed",
+   "label": "Room 12",
+   "cx": 180,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 185
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d1",
+   "icon": "doorclosed",
+   "label": "Gym",
+   "cx": 320,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 185
+   }
+  },
+  {
+   "type": "icon",
+   "id": "d2",
+   "icon": "doorclosed",
+   "label": "Kitchen",
+   "cx": 460,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 185
+   }
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 275,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 285
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 335,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 395
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At the reception the guest shows a passport. This is not about doors yet, only about the question: who are you?",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Passport checked"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Authentication"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then the guest gets a card. It says what the guest may do: open room 12 and the gym. Nothing about the kitchen.",
+   "patches": [
+    {
+     "id": "k",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Room 12: yes. Gym: yes."
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Rights"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At the door of room 12, nobody asks for the passport again. The door only looks at the card.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "icon": "door"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Card opens room 12"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Checked at every door"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The guest is curious and tries the kitchen. It is not on the card. No right means no.",
+   "patches": [
+    {
+     "id": "d0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "icon": "doorclosed"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Kitchen: not on the card"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Default: no"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The card gets lost, and a stranger finds it. In the worst case the stranger can open two doors, not the whole hotel.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "The damage is small"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Least privilege"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One call to the reception, and the locks of these doors no longer accept the old card.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "k",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "Old card",
+      "hidden": false
+     }
+    },
+    {
+     "id": "d0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "d1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "The old card is worthless"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Revocation"
+     }
+    }
+   ]
+  }
+ ]
+}

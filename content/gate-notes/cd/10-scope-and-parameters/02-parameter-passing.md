@@ -14,13 +14,66 @@ sources:
   - "Nexora's own text, programs and figures. Every output is worked out by _checks/cd/ch10_lessons.py and ch10_tricks.py with a second interpreter, _lib09.py."
   - "PYQs: src/gate/questions.json (cd/runtime, and seven from C programming and recursion); every key derived again in _checks/cd/ch10_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 1.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A call `f(a)` can print five different things, depending on how `a` travels. Draw one box for each variable, decide what
-the parameter is, and every output question becomes bookkeeping.
+A friend wants to work on your essay. You can hand over a photocopy. You can share the one online document, so that every change appears at once.
+
+Or you can give a copy and take over the finished version in the evening. Each time you “gave the essay”, and each time something else happens to yours.
+
+A call `f(a)` also “gives a”. What the function may do to **your** a depends on how it was given.
+
+:::why{#why-passing}
+- **The problem:** a function needs values from its caller. Sometimes it should also change them, and sometimes it must never do so.
+- **The obvious way:** always hand over a copy. That is safe.
+- **Where it hurts:** a copy of an array with a million numbers costs time. And `swap(a, b)` with copies swaps the copies, while a and b stay as they were.
+- **The idea:** let the language offer several ways: a copy, the address of the original, a copy that is written back, or even the unworked text of the argument.
+:::
+
+:::viz{#story-essay-viz spec="cd-story-essay" mode="animate"}
+:::
+
+:::terms{#terms-passing}
+- **Argument:** what stands in the call, `a` in `f(a)`.
+- **Parameter:** the name inside the function that receives it, `p` in `f(p)`.
+- **Cell:** one place in memory that holds one value.
+- **Address:** the number of a cell. Who has it can change the cell.
+- **Alias:** a second name for the same cell.
+- **Side effect:** a change outside the function that the caller can see.
+:::
+
+## Try to swap two numbers
+
+```
+void swap(p, q) { t = p;  p = q;  q = t; }
+a = 1;  b = 2;  swap(a, b);
+```
+
+Draw boxes. The caller has a: 1 and b: 2.
+
+1. **With copies (value).** The function gets boxes of its own, p: 1 and q: 2. It swaps them: p: 2, q: 1. Then it returns, and p and q are thrown away. The caller still has **1 and 2**. Nothing happened.
+2. **With addresses (reference).** Now p and q are not boxes. They are other names for a and b. “p = q” writes into the box of a. After the return the caller has **2 and 1**.
+3. **With copies that go back (value-result).** The function works on its own boxes, as in case 1. But at the return p is stored into a, and q into b. The caller has **2 and 1** as well.
+
+Cases 2 and 3 end alike here, but on the way they differ. In case 2, a changed in the middle of the call.
+
+In case 3 only at the end. Whoever looks at a **during** the call sees the difference, and many exam questions are about just that.
+
+There is also a stranger way: do not work out the argument at all, but hand over its text, and work it out when it is used. That is call by **name**.
+
+:::world{#world-passing}
+- **C and Java:** always pass a copy. If the copy is an address, the function can still reach the original.
+- **C++:** `int& p` asks for reference. Then `swap` works as written above.
+- **Swift:** `inout` parameters are described as copy in, copy out, which is value-result.
+- **Haskell:** works an argument out only when it is needed, and at most once. That is call by need.
+- **C macros:** paste the text of the argument into the body, much like call by name.
+:::
 
 ## Name the mechanism
+
+**Picture it:** look at what lies on the friend's desk: a photocopy, a link to your document, or a note saying “ask me when you need it”.
+
+And look at whether something comes back to you in the evening. These two looks name the rule.
 
 **Spot it:** steps such as “create a local z, copy, run the body, copy back”, or “what is pushed for a and b?”
 
@@ -176,6 +229,8 @@ Into **A[1]**. The output is 0 8.
 
 ## Reference: two names for one cell
 
+**Picture it:** “Mum” and “Dr Rao” are one person. If Dr Rao cuts her hair, Mum has short hair too. Two names, one thing. By reference the parameter is only another name.
+
 **Spot it:** “call by reference”, `var`, `&x`, FORTRAN.
 
 By reference the parameter gets **no box of its own**. It is a second name for the caller's cell, so a store through one
@@ -327,6 +382,8 @@ finished first, the result is 6561, option B.
 
 ## Value-result against reference
 
+**Picture it:** two editors, one online document: each sees the other's changes at once. Two editors, each with a copy, both saved back in the evening: the last one to save wins, and the other's work is gone.
+
 **Spot it:** “copy-restore”, “copy-in copy-out”, or both rules in one question.
 
 Both rules change the caller's variable. They differ in **when**: reference changes it at once, value-result only at the
@@ -470,6 +527,8 @@ exception, reference has already changed the variable and value-result has not.
 :::
 
 ## Name and need
+
+**Picture it:** “What is the time?” By name you look at the clock each time you use the answer, and it has moved on. By need you look once, write it down, and use the note for the rest of the day.
 
 **Spot it:** “call by name”, “call by need”, “lazy evaluation”.
 
@@ -616,6 +675,8 @@ By value the loop adds A[0] = 0 three times.
 :::
 
 ## Scope and passing together
+
+**Picture it:** a parcel for “Asha”. First you find out which Asha is meant, then you hand it over in the agreed way. If you mix up the two steps, the right parcel reaches the wrong person.
 
 **Spot it:** a scope rule **and** a passing rule in one question.
 

@@ -494,7 +494,7 @@ const lists: Page = {
       ],
       avoid: ['You keep taking from the front of a long list. A queue with two ends does that without moving the others.', 'You mostly ask “is it in there?”. A set answers that faster, later in this stage.'],
     },
-    { t: 'breakit', id: 'slip', title: 'A small change', say: 'Every language has its own classic. Read what the program wants to do, then look for the line that does something else.' },
+    { t: 'breakit', id: 'slip', title: 'A small change', say: { any: 'A 4 goes to the end. It should print `[1, 2, 3, 4]`.', go: 'A 4 goes to the end. It should print `[1 2 3 4]`.', c: 'A 15 goes in at position 1. It should print 10, 15, 20, 30 and 40.', cpp: 'The list should have three items, and the first one is a 7.', java: 'The 1 should go. It should print `[5, 7]`.', js: 'The 7 should go. It should print `2 [ 5, 1 ]`.' } },
     {
       t: 'recap',
       mistakes: [

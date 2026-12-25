@@ -176,7 +176,7 @@ export const hide: Algorithm = {
   random: () => ({ words: oneBad(40, 99) }),
   code: {},
   run: (inp) => {
-    const words = split(inp.words, '80 x 90').slice(0, 3)
+    const words = split(inp.words, '80 x 90').slice(0, 4)
     const good = words.filter(isNum).map(Number)
     const sum = good.reduce((a, b) => a + b, 0)
     const low = Math.floor(sum / words.length)

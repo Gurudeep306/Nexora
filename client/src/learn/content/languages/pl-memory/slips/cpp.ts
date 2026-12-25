@@ -26,9 +26,10 @@ const slips: PackSlips = {
     'copy-only': swap(right.raised, ['m + 10', 'm']),
     'wrong-list': swap(right.raised, ['raised(const std::vector<int>& marks)', 'raised(std::vector<int>& marks)'], ['    std::vector<int> fresh;\n    for (int m : marks) fresh.push_back(m + 10);', '    std::vector<int> fresh = marks;\n    for (int& m : marks) m += 10;']),
   },
-  total: {
-    'stops-early': swap(right.total, ['i <= n', 'i < n']),
-    'only-last': swap(right.total, ['sum += i', 'sum = i']),
+  fits: {
+    full: swap(right.fits, ['calls <= fit', 'calls < fit']),
+    'one-more': swap(right.fits, ['stack / frame', 'stack / frame + 1']),
+    bytes: swap(right.fits, ['calls <= fit', 'calls <= stack']),
   },
 }
 export default slips

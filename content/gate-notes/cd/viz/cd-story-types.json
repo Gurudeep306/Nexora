@@ -1,0 +1,356 @@
+{
+ "version": 1,
+ "title": "May these two be added?",
+ "width": 640,
+ "height": 350,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "x is a real number, n is a whole number, done is a truth value. To the machine all three are only bits.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "tb",
+   "icon": "notebook",
+   "label": "Table",
+   "cx": 120,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ck",
+   "icon": "shield",
+   "label": "Checker",
+   "cx": 320,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "cu",
+   "icon": "cpu",
+   "label": "Processor",
+   "cx": 520,
+   "cy": 55,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 50,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "x",
+   "label": "x",
+   "size": 18,
+   "x": 27,
+   "y": 121,
+   "w": 186,
+   "h": 48,
+   "narrow": {
+    "x": 12,
+    "y": 116,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "op",
+   "label": "+",
+   "size": 18,
+   "x": 227,
+   "y": 121,
+   "w": 186,
+   "h": 48,
+   "narrow": {
+    "x": 120,
+    "y": 116,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "n",
+   "label": "n",
+   "size": 18,
+   "x": 427,
+   "y": 121,
+   "w": 186,
+   "h": 48,
+   "narrow": {
+    "x": 228,
+    "y": 116,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "tx",
+   "label": "?",
+   "size": 14,
+   "x": 27,
+   "y": 189,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 12,
+    "y": 184,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "to",
+   "label": "?",
+   "size": 14,
+   "x": 227,
+   "y": 189,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 120,
+    "y": 184,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "tn",
+   "label": "?",
+   "size": 14,
+   "x": 427,
+   "y": 189,
+   "w": 186,
+   "h": 42,
+   "narrow": {
+    "x": 228,
+    "y": 184,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "res",
+   "label": "0110 + 0011: bits plus bits",
+   "size": 14,
+   "x": 120,
+   "y": 255,
+   "w": 400,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 265,
+    "w": 312
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 330,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The processor sees bits. It would add anything to anything, and it would never complain.",
+   "patches": [
+    {
+     "id": "cu",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The machine does not mind"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the checker asks the table first. x is real, n is int.",
+   "patches": [
+    {
+     "id": "cu",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "tb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ck",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tx",
+     "set": {
+      "label": "real",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "tn",
+     "set": {
+      "label": "int",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "label": "types come from the table",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ask before you add"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "They differ, but an int can become a real: 3 becomes 3.0. The checker puts the conversion in and chooses the real plus.",
+   "patches": [
+    {
+     "id": "tn",
+     "set": {
+      "label": "int to real"
+     }
+    },
+    {
+     "id": "to",
+     "set": {
+      "label": "real plus",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "label": "x + real(n), result: real"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "An adapter helps"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now n is replaced by done, a truth value. What should 3.5 plus true be? There is no answer, and no conversion.",
+   "patches": [
+    {
+     "id": "n",
+     "set": {
+      "label": "done",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "tn",
+     "set": {
+      "label": "bool",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "to",
+     "set": {
+      "label": "?",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "label": "real + bool: no rule",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Nothing fits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The checker reports it with the line and both types. The program has not run even once.",
+   "patches": [
+    {
+     "id": "ck",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "res",
+     "set": {
+      "label": "error in line 7: real + bool"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Found before the first run"
+     }
+    }
+   ]
+  }
+ ]
+}

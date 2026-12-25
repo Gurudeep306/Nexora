@@ -225,10 +225,10 @@ const list: Page = {
           answer: '16 bytes for each move, however large the picture is.',
         },
         {
-          title: 'The type must be said',
-          ask: '`let all = vec![Box::new(Tea(1)), Box::new(Pen)];` is refused. Why?',
-          work: ['The first item fixes the type: `Box<Tea>`.', 'A `Box<Pen>` is another type.', 'Nobody has said that “something with a price” is enough.'],
-          answer: 'Write it: `let all: Vec<Box<dyn Price>> = …`',
+          title: 'Someone brings a new kind',
+          ask: 'A friend wants to put a `Sweet` into your basket. What do they write, and what do you change?',
+          work: ['They write `impl Price for Sweet`.', 'Then `all.push(Box::new(Sweet))` works.', 'Your loop asks each box for its price, as before.'],
+          answer: 'Nothing changes on your side. The trait is all that the two of you share.',
         },
         {
           title: 'The largest basket',
@@ -254,7 +254,7 @@ const list: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing `vec![Box::new(tea), Box::new(book)]` without a type.', '`mismatched types` at the second one', '`let all: Vec<Box<dyn Price>> = …`.'],
+        ['Taking one out with `let x = all[0];`.', '`cannot move out of index of \'Vec<Box<dyn Price>>\'`', 'The list owns it. Look at it with `&all[0]`.'],
         ['Wanting to know later whether it was a tea.', 'There is no field for it.', 'Ask through the trait, or use an enum if you need the kind.'],
       ],
       points: [
@@ -408,7 +408,7 @@ const choice: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Giving back `impl Speak`, and sometimes a Dog, sometimes a Cat.', '`mismatched types`', '`impl` stands for one type. Use `Box<dyn Speak>` or an enum.'],
+        ['An enum, and a `_ =>` in every `match`.', 'A new kind falls in there, and nobody tells you.', 'Name each kind. Then the compiler shows every place that needs a line.'],
         ['An enum in a library that others should extend.', 'They can’t add a variant.', 'Offer a trait.'],
       ],
       points: [
@@ -421,16 +421,16 @@ const choice: Page = {
       t: 'make',
       id: 'rule',
       title: 'Which discount?',
-      task: 'The input has a rule and a price. `half` halves it, `minus` takes 20 off (but never goes below 0), and any other word leaves it. Finish `find`.',
+      task: 'The input has a rule and a price. `half` halves it, `minus` takes 20 off (but never goes below 0), and any other word leaves it. All rules are known, so an enum fits: give it the missing kind, and an arm for it.',
       tests: [
         { input: 'half 90\nminus 90\nnone 90\n', output: '45\n70\n90\n' },
         { input: 'minus 15\nhalf 7\n', output: '0\n3\n' },
         { input: 'gift 8\n', output: '8\n' },
       ],
-      hints: ['find gives back a `Box<dyn Rule>`. So each arm may hold another type.', '`match name { "half" => Box::new(Half), … }`', 'In Minus: `(p - 20).max(0)`.'],
+      hints: ['Add `Minus` to the enum. The compiler then shows the `match` that has no arm for it.', 'Its arm in pay: `Rule::Minus => (p - 20).max(0),`', 'In find: `"minus" => Rule::Minus,`, and `_` for the words that change nothing.'],
       slips: [
         { id: 'below', out: ['45\n70\n90\n', '-5\n3\n', '8\n'], say: 'With a price of 15, you would pay money to the customer. Stop at 0.' },
-        { id: 'other', out: ['45\n70\n70\n', '0\n3\n', '0\n'], say: 'An unknown word should leave the price as it is.' },
+        { id: 'other', out: ['45\n70\n90\n', '0\n3\n', '0\n'], say: 'An unknown word should leave the price as it is.' },
       ],
     },
     { t: 'check', ids: ['dyn-ch-known', 'dyn-ch-open', 'dyn-ch-impl'] },
@@ -543,6 +543,12 @@ const steps: Page = {
           input: { x: '0', s: '*9 +0' },
           answer: '0. The steps ran all the same. A list with no steps at all would give x back, too.',
         },
+        {
+          title: 'A trait that doesn’t fit',
+          ask: 'Closures fit behind `dyn`. A trait `Shape: Clone` is refused there: “not dyn compatible”. Why?',
+          work: ['`clone` gives back a `Self`. How large is that, if nobody knows the type?', 'A method with a `<T>` of its own doesn’t fit either: it is many functions, and the table holds one address.'],
+          answer: 'A trait fits only if its methods give back no `Self` and have no `<T>` of their own.',
+        },
       ],
     },
     {
@@ -556,7 +562,7 @@ const steps: Page = {
         'One function, passed on directly. `impl Fn(i32) -> i32` does it without a box.',
       ],
     },
-    { t: 'breakit', id: 'clone', title: 'A dog in a box', say: 'It should print woof.' },
+    { t: 'breakit', id: 'pair', title: 'Two steps in a list', say: 'It should print 21.' },
     {
       t: 'recap',
       mistakes: [

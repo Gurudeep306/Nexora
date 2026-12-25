@@ -18,22 +18,45 @@ sources:
 updated: "2026-10-17"
 ---
 
-So far every number was positive. Hardware has no minus sign, only bits, so a negative number
-must be *encoded* in the same bits as everything else. In this lesson you meet the three classic
-encodings (sign-magnitude, 1's complement and 2's complement), learn why 2's complement won,
-and become fast at the things GATE asks again and again: the range of an $n$-bit format,
-encoding and decoding negative values, the invert-and-add-1 rule and its copy-to-the-first-1
-shortcut, complements in any base, the smallest width that holds a value, sign extension, and
-arithmetic shifts. It is one of the two most-tested lessons of the chapter: fifteen previous-year
-questions.
+In a mall lift the ground floor is 0, and the car parks below it are −1 and −2. The display can
+draw a minus sign. The chip behind it cannot: it has wires that are on or off, and nothing else.
+How do you store a number **below zero** when you have no minus sign?
+
+:::why{#why-signed title="Why signed codes exist" depth="quick"}
+- **The problem:** Temperatures, bank balances and lift floors go below zero, and a register holds only 0s and 1s.
+- **The obvious way:** Keep one bit as the sign, 0 for plus and 1 for minus, and write the size in the rest. This is **sign-magnitude**.
+- **Where it hurts:** There are now two zeros, $+0$ and $-0$. And the adder breaks: 5 is 0101 and $-2$ is 1010, and adding them as they stand gives 1111, which reads $-7$ instead of 3.
+- **The idea:** Let the counter itself say what $-1$ is: the pattern that comes **one step before zero**. Then the ordinary adder gives the right answer for signed numbers too. This is **2's complement**.
+:::
+
+:::viz{#world-meter spec="world-meter-below-zero" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-signed depth="quick"}
+- **Unsigned:** every bit counts size, so there are no negative numbers.
+- **Signed:** the patterns are shared between negative and non-negative numbers.
+- **Width ($n$):** how many bits the register has. It never grows by itself.
+- **MSB, LSB:** the most significant (leftmost) and least significant (rightmost) bit.
+- **Complement:** what is missing to reach a full round. The complement of 3 on a ten-step dial is 7.
+- **Overflow:** the true answer lies outside what $n$ bits can hold, so the stored answer is wrong.
+:::
+
+This is one of the two most-tested lessons of the chapter: fifteen previous-year questions. They
+ask for:
+
+- the range of an $n$-bit format, and how negative values are encoded and decoded;
+- the invert-and-add-1 rule and its copy-to-the-first-1 shortcut;
+- complements in any base, and the smallest width that holds a value;
+- sign extension and arithmetic shifts.
 
 ## Where this fits
 
-[Lesson 1](lesson:place-value) gave place value and [Lesson 2](lesson:power-of-two-bases) gave
-the hex shorthand used for long patterns. Here one place value turns negative. [Lesson 9](lesson:code-arithmetic) does arithmetic with
-these patterns (overflow, complement subtraction), and Chapter 4 builds the adder–subtractor circuit. The next three lessons
-([5](lesson:floating-point-basics), [6](lesson:ieee-754) and [7](lesson:floating-point-arithmetic))
-use the biased (excess-K) code from the end of this lesson for floating-point exponents.
+- [Lesson 1](lesson:place-value) gave place value. Here one place value turns negative.
+- [Lesson 2](lesson:power-of-two-bases) gave the hex shorthand used for long patterns.
+- [Lesson 9](lesson:code-arithmetic) does arithmetic with these patterns, and Chapter 4 builds the adder–subtractor circuit.
+- The floating-point lessons ([5](lesson:floating-point-basics), [6](lesson:ieee-754) and
+  [7](lesson:floating-point-arithmetic)) use the biased (excess-K) code from the end of this
+  lesson for their exponents.
 
 :::table{#radar title="GATE radar: signed numbers and complements" depth="quick"}
 | What | Detail |
@@ -52,21 +75,38 @@ use the biased (excess-K) code from the end of this lesson for floating-point ex
 ## The idea: a counter that runs backwards
 
 :::intuition{#wheel-idea title="What does an odometer show one step before zero?" depth="standard"}
-A 4-digit binary counter at 0000, stepped backwards once, shows 1111. Stepped back again, 1110.
-If "one step back" means "subtract 1", then 1111 deserves to be called $-1$ and 1110 $-2$.
-Bend the 16 patterns into a circle: going clockwise adds 1, anticlockwise subtracts 1, and after
-1111 the counter wraps to 0000 because a 4-bit register simply drops the fifth bit.
+The electricity meter showed 999 just before 000. Do the same with a 4-bit binary counter:
 
-That is arithmetic **modulo 16**: 1111 and $-1$ leave the same remainder when divided by 16.
-2's complement is nothing more than choosing, for each pattern, the representative between $-8$
-and $+7$. Because it *is* ordinary modular arithmetic, the same adder circuit adds signed and
-unsigned numbers. That one fact is why every modern processor uses it.
+- one step back from 0000 is 1111, so 1111 deserves to be called $-1$;
+- one more step back is 1110, which is $-2$.
+
+Bend the 16 patterns into a circle. Going clockwise adds 1 and going anticlockwise subtracts 1.
+After 1111 the counter wraps to 0000, because a 4-bit register simply drops the fifth bit.
+
+This is arithmetic **modulo 16**: 1111 (fifteen) and $-1$ leave the same remainder when divided
+by 16. 2's complement only chooses, for each pattern, the name between $-8$ and $+7$.
+
+Nothing about adding has changed, so the same adder circuit serves signed and unsigned numbers.
+That one fact is why every modern processor uses it.
 :::
 
 :::viz{#wheel spec="twos-complement-wheel" mode="animate" depth="quick"}
 :::
 
+:::world{#world-where-signed title="Where you meet signed codes" depth="quick"}
+- **Integers in C and Java:** a Java `int` is 32 bits in 2's complement, so it runs from $-2147483648$ to $2147483647$. One more than the largest wraps round to the smallest.
+- **Sound:** a microphone's signal swings above and below zero. A 16-bit sample holds $-32768$ to $32767$.
+- **Temperature sensors:** many send readings in 2's complement, so 1111 1011 in 8 bits means $-5$ °C.
+- **Floating-point exponents:** these use the excess code instead, because they must be easy to **compare**.
+:::
+
 ## Four ways to read n bits
+
+A pattern such as 1011 has no meaning of its own. It is like the date 03/04: March the fourth or
+the third of April, depending on who wrote it. The writer and the reader must share a rule.
+
+Four rules matter. The first has no negative numbers. The next two are the natural first
+attempts, and each has a flaw. The fourth repairs both flaws.
 
 :::definition{#unsigned-range term="Unsigned" depth="quick"}
 All $n$ bits are magnitude: value $= \sum b_i 2^i$. Range $0$ to $2^n - 1$; $2^n$ values.
@@ -138,6 +178,10 @@ The same identity shows that 1's complement stores $-x$ as $\bar x = 2^n - 1 - x
 **Sanity check (4 bits).** $x = 0011 = 3$: $\bar x = 1100$, $\bar x + 1 = 1101$, and
 $-8 + 4 + 1 = -3$. ✓
 :::
+
+Adding 1 at the end is where hands slip, because of the carries. There is a way to write the
+answer directly, in one pass from the right. Try it on 0010 1000 (40): the last four bits, 1000,
+stay as they are, and every bit before them flips. That gives 1101 1000, which is $-40$.
 
 :::derivation{#copy-first-one of="the copy-to-the-first-1 shortcut" depth="quick"}
 Write $x = (\text{anything})\,1\,0\dots0$: some bits, then its **rightmost 1**, then $k$ zeros.
@@ -446,6 +490,13 @@ than once.
 
 ## Complements in any base
 
+Subtraction needs borrowing, and borrowing is slow. In a shop, ₹100 − ₹37 is usually done the
+other way: "37 and 63 make 100". The 63 is what is **missing** from 37 to reach a full hundred,
+its complement.
+
+If a machine can find that missing part without borrowing, it can subtract by adding. The trick
+is to measure from 99 instead of 100: $99 - 37 = 62$ needs no borrow at all, and then add 1.
+
 :::definition{#radix-complement term="Radix and diminished-radix complements" depth="quick"}
 For an $n$-digit base-$r$ number $N$:
 
@@ -547,6 +598,13 @@ Subtract by adding the $r$'s complement and dropping the carry.
 
 ## Changing the width: sign extension
 
+A sensor sends an 8-bit reading, and your program adds it to a 16-bit total. Eight new places
+appear on the left. What goes into them?
+
+For 5 it is clearly zeros. For $-5$, zeros would be a disaster: 1111 1011 would become 251. On
+the wheel, "one step before zero" is all 1s at **every** width, so negative numbers must be
+filled with 1s.
+
 :::theorem{#sign-extension name="Sign extension preserves the value" depth="quick"}
 To widen an $n$-bit 2's-complement number to $m > n$ bits, **copy the sign bit** into all
 $m - n$ new places on the left. The value does not change. (Unsigned numbers are widened with
@@ -573,6 +631,12 @@ converting a signed integer to a wider size; it is not a shift and not part of a
 
 ## Arithmetic shifts
 
+In decimal, moving every digit one place left multiplies by ten. In binary it multiplies by two,
+and moving right halves. A shift costs almost nothing in hardware, so compilers use it in place
+of a multiplication or division by 2, 4 or 8.
+
+The only question is what to put into the empty place when the number may be negative.
+
 :::derivation{#arithmetic-shift of="what shifts do to a 2's-complement value" depth="quick"}
 **Arithmetic shift right by 1:** move every bit right, drop the last bit, and **copy the sign bit**
 into the top. The result is $\lfloor x / 2 \rfloor$, rounding towards $-\infty$ (so $-7 \to -4$).
@@ -580,7 +644,9 @@ Reason: dropping bit $b_0$ removes $b_0$ and halves the rest, and copying the si
 negative weight at $-2^{n-1}$ (as in sign extension).
 
 **Shift left by 1:** move every bit left, insert 0 at the right. As unsigned arithmetic this is
-$2x \bmod 2^n$. The signed value is exactly $2x$ **if and only if** the top two bits were equal
+$2x \bmod 2^n$.
+
+The signed value is exactly $2x$ **if and only if** the top two bits were equal
 ($b_{n-1} = b_{n-2}$); otherwise the new sign bit differs from the old one and the result has
 overflowed. Shifting left by $k$ is exact when the top $k + 1$ bits are all equal.
 
@@ -740,26 +806,42 @@ It overflows; $-2^{n-1}$ is the one value whose negation does not fit.
 
 ## A first look at overflow
 
+A road that is a circle has one awkward spot. Walk clockwise from $+7$ and the next pattern is
+called $-8$. Any sum that crosses this seam comes out with the wrong sign, and nothing in the
+bits warns you.
+
 :::viz{#overflow spec="overflow-wheel" mode="animate" depth="standard"}
 :::
 
-:::aside{#overflow-preview title="Overflow, in one paragraph" depth="standard"}
-A 2's-complement sum overflows exactly when two operands of the **same sign** give a result of
-the other sign: on the wheel, the sum crosses the $+7/-8$ seam. Operands of opposite signs never
-overflow in addition. (For subtraction $A - B = A + (-B)$, so it is the opposite-sign pairs that
-can overflow.) A carry out of the top bit alone is **not** overflow for signed numbers.
-[Lesson 9](lesson:code-arithmetic#overflow-theorem) proves the carry rule; Chapter 4 builds the detector.
+:::aside{#overflow-preview title="Overflow, in short" depth="standard"}
+- A 2's-complement sum overflows exactly when two operands of the **same sign** give a result of
+  the other sign: on the wheel, the sum crosses the $+7/-8$ seam.
+- Operands of opposite signs never overflow in addition.
+- For subtraction, $A - B = A + (-B)$, so it is the opposite-sign pairs that can overflow.
+- A carry out of the top bit alone is **not** overflow for signed numbers.
+
+[Lesson 9](lesson:code-arithmetic#overflow-theorem) proves the carry rule; Chapter 4 builds the
+detector.
 :::
 
 ## Biased (excess-K) codes
 
+2's complement adds beautifully and compares badly. Read as plain binary, $-1$ is 1111 and $+1$
+is 0001, so the negative number looks larger. A circuit that only has to **sort** numbers wants
+small values to look small.
+
+The cure is what the lift could have done: call the lowest basement floor 0 and count up from
+there. Shift every value by the same amount $K$, so nothing is negative any more.
+
 :::definition{#biased term="Excess-K (biased) representation" depth="quick"}
 Store the value $v$ as the unsigned pattern of $v + K$, so that **value = pattern − K**. With $n$
 bits and $K = 2^{n-1}$ the range is $-2^{n-1}$ to $2^{n-1} - 1$, the same as 2's complement, and
-the code is just 2's complement with the top bit flipped. Its advantage is that bigger values
-have bigger unsigned patterns, so comparison is plain unsigned comparison.
-Examples: excess-8 in 4 bits, $1011 = 11 - 8 = 3$ and $0000 = -8$; IEEE-754 single precision
-stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$ ([Lesson 6](lesson:ieee-754)).
+the code is just 2's complement with the top bit flipped.
+
+Its advantage is that bigger values have bigger unsigned patterns, so comparison is plain
+unsigned comparison. Examples: excess-8 in 4 bits, $1011 = 11 - 8 = 3$ and $0000 = -8$; IEEE-754
+single precision stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$
+([Lesson 6](lesson:ieee-754)).
 :::
 
 ## All the representations side by side
@@ -779,21 +861,17 @@ stores the exponent in excess-127, so $1000\,0010 = 130 - 127 = 3$ ([Lesson 6](l
 ## More worked examples: drills, edge cases and GATE-hard patterns
 
 The examples below are grouped by pattern: encoding, decoding, radix complements,
-shifts and traps. Every number in them is recomputed by the lesson's check script.
+shifts and traps.
 ::::example{#ex2-enc-1 level="easy" title="Encode +100 in 8 bits" depth="quick"}
 Write $+100$ in 8-bit 2's complement.
-
-
 
 :::step{why="Non-negative values are stored exactly as unsigned, with a 0 top bit."}
 $100 = 0110\,0100$.
 :::
 
-
 :::step{why="Check the top bit is 0."}
 It is, so the signed and unsigned readings agree: $+100$.
 :::
-
 
 :::answer
 $0110\,0100$
@@ -804,22 +882,17 @@ $0110\,0100$
 ::::example{#ex2-enc-2 level="medium" title="Encode −100 in 8 bits and verify two ways" depth="standard"}
 Write $-100$ in 8-bit 2's complement and verify the pattern two ways.
 
-
-
 :::step{why="Start from $+100 = 01100100$; invert every bit."}
 $1001\,1011$.
 :::
-
 
 :::step{why="Add 1."}
 $1001\,1100$.
 :::
 
-
 :::step{why="Verify: unsigned value minus 256, and copy-to-the-first-1."}
 $156 - 256 = -100$, and copy-to-first-1 of $01100100$ gives $1001\,1100$.
 :::
-
 
 :::answer
 $1001\,1100$, i.e. $(9C)_{16}$
@@ -830,17 +903,13 @@ $1001\,1100$, i.e. $(9C)_{16}$
 ::::example{#ex2-enc-3 level="gate" title="Encode −1 at three widths" depth="standard"}
 Write $-1$ in 2's complement at 4, 8 and 16 bits.
 
-
-
 :::step{why="$-1 = 2^n - 1$: all ones at every width."}
 4 bits: $1111$; 8 bits: $11111111$; 16 bits: $1111111111111111$.
 :::
 
-
 :::step{why="Check by negation."}
 invert+1 of $1111$ is $0000 + 1 = 0001$ dropped to $0000$… more precisely $\bar{1111} + 1 = 0000 + 1 = 0001$ with the carry out dropped gives $0000$, i.e. $-(-1) = 1$.
 :::
-
 
 :::answer
 $1111$, $11111111$, $1111111111111111$ — all ones at any width
@@ -851,17 +920,13 @@ $1111$, $11111111$, $1111111111111111$ — all ones at any width
 ::::example{#ex2-enc-4 level="gate" title="Minimum width for a range with both ends negative" depth="standard"}
 What is the minimum 2's-complement width for every integer in $[-200, -130]$, and how is $-200$ encoded there?
 
-
-
 :::step{why="Range $[-200, -130]$: need $-2^{n-1} \le -200$ and $-130 \le 2^{n-1}-1$."}
 $n = 8$ gives $-128$: $-200$ does not fit. $n = 9$ gives $-256 \le -200$ and $-130 \le 255$. So $n = 9$.
 :::
 
-
 :::step{why="Encode $-200$ in 9 bits as a check."}
 $100111000$ decodes to -200 and $-130$ is $101111110$, both inside.
 :::
-
 
 :::answer
 9 bits
@@ -872,8 +937,6 @@ $100111000$ decodes to -200 and $-130$ is $101111110$, both inside.
 ::::example{#ex2-dec-1 level="easy" title="Decode a positive 12-bit pattern" depth="quick"}
 What is the decimal value of the 12-bit pattern $0000\,1111\,1101$?
 
-
-
 :::step{why="$0000\,1111\,1101$ has top bit 0, so it is its unsigned value."}
 $= 253 = 256 + 128 + 64 + 32 + 16 + 8 + 4 + 1 = 253$.
 :::
@@ -881,7 +944,6 @@ $= 253 = 256 + 128 + 64 + 32 + 16 + 8 + 4 + 1 = 253$.
 :::step{why="A leading 0 means the signed and unsigned readings agree, so no $2^{12}$ correction is needed."}
 Check: a pattern like $0111\\,1111\\,1101$ would still be positive here; only top bit 1 triggers the $-2^{12}$ correction.
 :::
-
 
 :::answer
 $+253$
@@ -892,17 +954,13 @@ $+253$
 ::::example{#ex2-dec-2 level="medium" title="Decode a hex word as signed" depth="standard"}
 What is $(FE37)_{16}$ read as a 16-bit 2's-complement integer?
 
-
-
 :::step{why="$(FE37)_{16}$ expands to $1111\,1110\,0011\,0111$."}
 Unsigned: 65079. Signed: $65079 - 65536 = -457$.
 :::
 
-
 :::step{why="Cross-check by negation."}
 invert $(FE37)_{16}$ $\to (01C8)_{16}$, add 1 $\to (01C9)_{16} = 457$, so the value is $-457$.
 :::
-
 
 :::answer
 $-457$
@@ -913,22 +971,17 @@ $-457$
 ::::example{#ex2-dec-3 level="gate" title="One pattern read three ways, 5 bits" depth="standard"}
 Read the 5-bit pattern $11010$ as sign-magnitude, 1's complement and 2's complement.
 
-
-
 :::step{why="Pattern $11010$. SM: sign 1, size $1010 = 10$ → $-10$."}
 computed: -10.
 :::
-
 
 :::step{why="1's complement: flip all bits → $00101 = 5$ → $-5$."}
 computed: -5.
 :::
 
-
 :::step{why="2's complement: $-16 + 8 + 2 = -6$."}
 computed: -6.
 :::
-
 
 :::answer
 SM -10, 1's -5, 2's -6
@@ -939,17 +992,13 @@ SM -10, 1's -5, 2's -6
 ::::example{#ex2-dec-4 level="gate" title="Sign extension read as unsigned grows the pattern" depth="standard"}
 The 4-bit pattern $1010$ is sign-extended to 8 bits. Give the new pattern, its unsigned value and its signed value.
 
-
-
 :::step{why="$1010$ (4-bit, $-6$) extended to 8 bits."}
 $1111\,1010$ = unsigned 250.
 :::
 
-
 :::step{why="The value is unchanged."}
 -6 = -6.
 :::
-
 
 :::answer
 $11111010$, unsigned 250, signed value $-6$
@@ -960,17 +1009,13 @@ $11111010$, unsigned 250, signed value $-6$
 ::::example{#ex2-rc-1 level="easy" title="9's and 10's complements of a decimal number" depth="quick"}
 Find the 9's and 10's complements of the 4-digit number $2083$.
 
-
-
 :::step{why="Number $2083$, 4 digits. 9's complement: each digit $d \to 9-d$."}
 $2083 \to 7916$.
 :::
 
-
 :::step{why="10's complement = 9's + 1."}
 $7917$. Check: $2083 + 7917 = 10000$.
 :::
-
 
 :::answer
 9's: 7916; 10's: 7917
@@ -981,17 +1026,13 @@ $7917$. Check: $2083 + 7917 = 10000$.
 ::::example{#ex2-rc-2 level="medium" title="Decimal subtraction via the 10's complement" depth="standard"}
 Compute $8000 - 0456$ using the 4-digit 10's complement of $0456$.
 
-
-
 :::step{why="Compute $8000 - 0456$ with 4 digits. 10's complement of $0456$."}
 9's: $9543$, 10's: $9544$.
 :::
 
-
 :::step{why="Add and drop the carry out of 4 digits."}
 $8000 + 9544 = 17544 \to 7544$.
 :::
-
 
 :::answer
 7544
@@ -1002,17 +1043,13 @@ $8000 + 9544 = 17544 \to 7544$.
 ::::example{#ex2-rc-3 level="medium" title="Octal subtraction via the 8's complement" depth="standard"}
 Compute $(6420)_8 - (0175)_8$ using the 8's complement.
 
-
-
 :::step{why="Compute $(6420)_8 - (0175)_8$. 8's complement of $(0175)_8$."}
 7's: $(7602)_8$; 8's: $(7603)_8$.
 :::
 
-
 :::step{why="Add, drop the carry."}
 $(6420)_8 + (7603)_8 \to (6223)_8 = 3219 decimal.
 :::
-
 
 :::answer
 $(6223)_8$
@@ -1023,17 +1060,13 @@ $(6223)_8$
 ::::example{#ex2-rc-4 level="gate" title="A negative result read in complement form" depth="standard"}
 Compute $0371 - 7520$ with 4-digit 10's complements, and say how a negative result is read.
 
-
-
 :::step{why="Compute $0371 - 7520$ with 4-digit 10's complement."}
 10's complement of $7520$ is $2480$; $0371 + 2480 = 2851$, no carry out of 4 digits.
 :::
 
-
 :::step{why="No carry means the result is negative and is itself in 10's-complement form."}
 The low 4 digits are $2851$; its 10's complement is $7149$, so the value is $-7149 = -7149$.
 :::
-
 
 :::answer
 $-7149$ (the low digits $2851$ are the 10's-complement pattern of the negative result)
@@ -1044,17 +1077,13 @@ $-7149$ (the low digits $2851$ are the 10's-complement pattern of the negative r
 ::::example{#ex2-sh-1 level="easy" title="Arithmetic right shift of a positive number" depth="quick"}
 What is $0101\,1000$ ($+88$, 8-bit 2's complement) after an arithmetic right shift by 1?
 
-
-
 :::step{why="$0101\,1000$ ($+88$) ASR 1."}
 $0010\,1100 = 44$.
 :::
 
-
 :::step{why="Check: $\lfloor 88/2 \rfloor = 44$."}
 Yes.
 :::
-
 
 :::answer
 $0010\,1100$ ($+44$)
@@ -1065,17 +1094,13 @@ $0010\,1100$ ($+44$)
 ::::example{#ex2-sh-2 level="medium" title="Arithmetic vs logical right shift of a negative" depth="standard"}
 Shift $1100\,0000$ ($-64$) right by 2, arithmetically and logically. Compare the values.
 
-
-
 :::step{why="$-64 = 1100\,0000$. ASR 2 copies the sign: $1111\,0000$."}
 value -16 = $\lfloor -64/4 \rfloor$.
 :::
 
-
 :::step{why="LSR 2 inserts zeros: $0011\,0000$."}
 value 48 unsigned.
 :::
-
 
 :::answer
 ASR: $1111\,0000$ (-16); LSR: $0011\,0000$ (48)
@@ -1086,17 +1111,13 @@ ASR: $1111\,0000$ (-16); LSR: $0011\,0000$ (48)
 ::::example{#ex2-sh-3 level="gate" title="Left shift by 3 with the exactness test" depth="standard"}
 Shift $-9$ left by 3, and $+40$ left by 3, in 8-bit 2's complement. Which is exact?
 
-
-
 :::step{why="$-9 = 1111\,0111$ in 8 bits. Top 4 bits are all 1, so a left shift by 3 is exact."}
 Shift: $10111000$, value -72 = $8 \times (-9)$.
 :::
 
-
 :::step{why="Contrast: $+40 = 0010\,1000$; top 4 bits $0010$ are not all equal, so ASL 3 overflows."}
 Shift: $01000000$, overflow flag True, value 64 instead of 320.
 :::
-
 
 :::answer
 $-72$ exactly; the $+40$ case overflows to 64
@@ -1107,17 +1128,13 @@ $-72$ exactly; the $+40$ case overflows to 64
 ::::example{#ex2-trap-1 level="gate" title="−128 ÷ −1 overflows" depth="standard"}
 In 8-bit 2's complement, what is $-(-128)$, and why is that an overflow?
 
-
-
 :::step{why="True quotient is $+128$, outside $-128 \dots 127$."}
 So the hardware result is the pattern of $-128$ again (or an exception).
 :::
 
-
 :::step{why="Mechanically: $-(-128)$ by invert+1 returns $1000\,0000$."}
 computed: $10000000$.
 :::
-
 
 :::answer
 Overflow: the result pattern is $1000\,0000$ ($-128$)
@@ -1128,17 +1145,13 @@ Overflow: the result pattern is $1000\,0000$ ($-128$)
 ::::example{#ex2-trap-2 level="gate" title="Excess-K encode and decode round trip" depth="standard"}
 Encode $-100$ in 8-bit excess-128, and decode $11001110$ in excess-128.
 
-
-
 :::step{why="Encode $-100$ in 8-bit excess-128: pattern $= -100 + 128 = 28 = 00011100$."}
 $0001\,1100$.
 :::
 
-
 :::step{why="Decode $11001110$ (excess-128): $206 - 128 = 78$."}
 computed: 78.
 :::
-
 
 :::answer
 $-100 \to 00011100$; $11001110 \to +78$
@@ -1377,7 +1390,6 @@ All fifteen previous-year questions for this lesson, from the easiest to the har
 :::practice{id="nx-dl-01-04-q60" depth="standard"}
 :::
 
-
 ## Summary
 
 :::summary{#summary-card title="Signed numbers on one card" depth="quick"}
@@ -1399,9 +1411,11 @@ All fifteen previous-year questions for this lesson, from the easiest to the har
 
 :::note{#further-depth title="Further depth: why 2's complement is a ring" depth="deep"}
 The $n$-bit patterns with addition and multiplication mod $2^n$ form the ring
-$\mathbb{Z}/2^n\mathbb{Z}$. Unsigned and 2's-complement are two choices of representatives for the
-same residue classes ($0 \dots 2^n - 1$ versus $-2^{n-1} \dots 2^{n-1} - 1$), so one adder and one
-(low-half) multiplier serve both. Only operations that look at the size of a result, such as
-comparison, division, right shifts and overflow detection, need to know which reading is meant;
-that is why instruction sets have separate signed and unsigned compares and shifts.
+$\mathbb{Z}/2^n\mathbb{Z}$. Unsigned and 2's-complement are two choices of representatives for
+the same residue classes ($0 \dots 2^n - 1$ versus $-2^{n-1} \dots 2^{n-1} - 1$), so one adder
+and one (low-half) multiplier serve both.
+
+Only operations that look at the size of a result, such as comparison, division, right shifts and
+overflow detection, need to know which reading is meant; that is why instruction sets have
+separate signed and unsigned compares and shifts.
 :::

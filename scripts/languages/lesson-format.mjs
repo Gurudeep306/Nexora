@@ -32,6 +32,9 @@ const words = (md = '') =>
     .split(/\s+/)
     .filter((w) => /[\p{L}\p{N}]/u.test(w)).length
 
+/** The same for a sentence that each language may say in its own way: the longest one counts. */
+const wordsSaid = (s) => (typeof s === 'object' ? Math.max(...Object.values(s).map(words)) : words(s))
+
 /** The words a block puts before its beat and after it. */
 function prose(b) {
   switch (b.t) {
@@ -40,7 +43,7 @@ function prose(b) {
     case 'callout':
       return [words(b.title) + words(b.md), 0]
     case 'door':
-      return [words(b.say), 0]
+      return [wordsSaid(b.say), 0]
     case 'viz':
       return [0, words(b.caption)]
     case 'lab':
@@ -48,7 +51,7 @@ function prose(b) {
     case 'breakit':
     case 'move':
     case 'project':
-      return [words(b.say), 0]
+      return [wordsSaid(b.say), 0]
     case 'arrange':
       return [words(b.goal), 0]
     case 'make':

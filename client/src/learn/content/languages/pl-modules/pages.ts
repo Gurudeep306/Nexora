@@ -126,7 +126,7 @@ const split: Page = {
       ],
       avoid: ['A script of 50 lines. One file is easier to read than five.', 'Splitting by size alone. Two halves of one subject always change together.'],
     },
-    { t: 'breakit', id: 'missing', title: 'Why does this stop?', say: 'Nothing is misspelled.' },
+    { t: 'breakit', id: 'missing', title: 'Why does this stop?', say: { any: 'Nothing is misspelled. It should print `3`.', c: 'Nothing is misspelled. It should print `1`.', python: 'Nothing is misspelled. It should print `distance 5.0`.', js: 'Nothing is misspelled. It should print `notes.txt`.', go: 'Nothing is misspelled. It should print `distance 5`.' } },
     {
       t: 'recap',
       mistakes: [

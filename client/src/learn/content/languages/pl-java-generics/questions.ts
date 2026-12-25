@@ -86,8 +86,8 @@ export const questions: Question[] = [
   {
     id: 'ge-er-new', topic: T, page: 'erasure', kind: 'multi', difficulty: 'hard',
     title: 'What is not possible?',
-    prompt: 'Which of these can’t you write inside a class `Box<T>`?',
-    options: ['new T()', 'T x = value;', 'new T[10]', 'x instanceof T'],
+    prompt: 'Which of these can’t you write inside a class `Box<T>`? o is an Object.',
+    options: ['new T()', 'T x = value;', 'new T[10]', 'o instanceof T'],
     answers: [0, 2, 3],
     explain: 'At run time, nobody knows what T is. Declaring a variable needs no knowledge.',
   },

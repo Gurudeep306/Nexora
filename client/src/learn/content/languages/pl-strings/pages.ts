@@ -1080,7 +1080,7 @@ const parse: Page = {
 - Brian Kernighan and Dennis Ritchie, *The C Programming Language*, 2nd edition, section 5.5: text as characters that end in a zero.
 - Joshua Bloch, *Effective Java*, 3rd edition, item 63: what joining text costs.
 - Robert Sedgewick and Kevin Wayne, *Algorithms*, 4th edition, section 5.3: searching in a text.
-- The official pages: [Python](https://docs.python.org/3/builtins/stdtypes.html), [Java](https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String), [C](https://en.cppreference.com/c/string/byte), [C++](https://en.cppreference.com/cpp/string/basic_string/substr), [Go](https://pkg.go.dev/strings), [Rust](https://doc.rust-lang.org/book/ch08-02-strings.html).`,
+- The official pages: [Python](https://docs.python.org/3/library/stdtypes.html), [Java](https://docs.oracle.com/javase/tutorial/java/data/manipstrings.html), [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String), [C](https://en.cppreference.com/c/string/byte), [C++](https://en.cppreference.com/cpp/string/basic_string/substr), [Go](https://pkg.go.dev/strings), [Rust](https://doc.rust-lang.org/book/ch08-02-strings.html).`,
         },
       ],
     },

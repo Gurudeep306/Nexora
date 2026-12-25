@@ -23,7 +23,7 @@ export const questions: Question[] = [
   {
     id: 'jscl-fi-parts', topic: T, page: 'fields', kind: 'mcq', difficulty: 'medium',
     title: 'What is written wrongly?',
-    prompt: '`class A { x = 1, get() { return this.x; } }`',
+    prompt: 'What is wrong in this line? `class A { x = 1, get() { return this.x; } }`',
     options: ['The comma', '`x = 1` needs a `let`', '`get` needs the word `function`'],
     miss: ['', 'Fields have no let and no const.', 'Methods are written without it.'],
     answer: 0,

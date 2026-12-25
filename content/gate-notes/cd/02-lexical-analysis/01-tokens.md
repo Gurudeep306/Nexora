@@ -14,17 +14,75 @@ sources:
   - "Nexora's own text, examples and figures. Every count is made by a scanner written in _checks/cd/_lib02.py."
   - "PYQs: src/gate/questions.json (cd/lexical); every key derived again in _checks/cd/ch02_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools, sections 3.1 and 3.3, and the ANSI standard X3.9-1978 (FORTRAN 77)."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-The scanner cuts a row of characters into words. It asks nothing else: not whether the words fit together, not what
-they mean. By the end of this lesson you can count the tokens of any line, and tell a lexical error from every other one.
+Read this: `if(count<10)`. You saw it at once: `if`, a bracket, `count`, smaller than, `10`, a bracket. But the file on the disk holds no words. It holds 12 characters in a row, and nothing marks where one word stops and the next begins.
+
+In the last chapter you were the compiler and cut the line into words without thinking. A machine must be told how. That is the first real job, and this chapter is about it.
+
+:::why{#why-tokens}
+- **The problem:** a program is one long row of characters. Grammar rules speak about names, numbers and signs, not about single letters.
+- **The obvious way:** let the parser work on characters, one by one.
+- **Where it hurts:** then every grammar rule must also allow blanks, line ends and comments everywhere. And for `count` it makes five steps, though only one thing is there: a name.
+- **The idea:** first cut the row into words, throw away what means nothing, and pass on only the **kind** of each word. The parser then sees `if ( id < num )`.
+:::
+
+:::viz{#story-cut-viz spec="cd-story-cut" mode="animate"}
+:::
+
+:::terms{#terms-tokens}
+- **Scanner (lexical analyzer):** the part that cuts characters into words.
+- **Token:** the kind of a word, such as “name” or “number”.
+- **Lexeme:** the piece of text itself, such as `count` or `10`.
+- **Pattern:** the rule that says which texts belong to a kind.
+- **Keyword:** a word the language keeps for itself, such as `if` or `while`.
+- **Operator:** a sign that does something, such as `+` or `<=`.
+- **Lookahead:** peeking at the next character before you decide.
+:::
+
+## Cut one line by hand
+
+Take `if(count<10)` and move your finger from left to right. At every character ask one question: **does it still belong to the word I am building?**
+
+1. `i`, `f`: letters. The next one is `(`, and no word holds a bracket. So the word ends: `if`.
+2. `(`: a word of its own. No longer word starts with a bracket.
+3. `c`, `o`, `u`, `n`, `t`: letters. Then `<` stops it: `count`.
+4. `<`: careful. It could become `<=`. Peek: the next character is `1`, so it stays `<`.
+5. `1`, `0`: digits. Then `)` stops it: `10`.
+6. `)`: a word of its own.
+
+Six words. The scanner passes them on like this:
+
+| Text (lexeme) | Kind (token) | What else is kept |
+|---|---|---|
+| `if` | keyword if | nothing |
+| `(` | ( | nothing |
+| `count` | id | its row in the symbol table |
+| `<` | < | nothing |
+| `10` | num | the value 10 |
+| `)` | ) | nothing |
 
 :::definition{#token-def term="Token, lexeme, pattern" depth="quick"}
 A **lexeme** is the piece of text, such as `count`. A **token** is its kind with a value, such as (id, entry 3). A **pattern** says which lexemes belong to a token: a letter, then letters and digits.
 :::
 
+The parser asks only for the kind. For its grammar `count` and `total` are the same thing: a name. Which name it was matters later, so the table keeps it.
+
+Three kinds of question grow out of this small job: how many words there are, when a peek is needed, and what happens when no word fits. The sections below take them in turn.
+
+:::world{#world-tokens}
+- **Colours in your editor:** keywords in one colour and strings in another. Many editors cut the text into tokens to do this.
+- **A search box:** `"red shoes" -nike` is first cut into a quoted phrase and a word with a minus.
+- **Language models:** also cut text into tokens before they read it, but by other rules: long words may become several pieces.
+- **SQL and JSON:** every reader of these formats starts with a scanner.
+:::
+
 ## Count the tokens in a C statement
+
+**Picture it:** a cashier counts articles, not letters on the packets. A pack of six bottles is **one** article, and the paper bag is none.
+
+In a program a string is such a pack, and a comment is the bag. Counting tokens shows that you know what the scanner hands over.
 
 **Spot it:** “the number of tokens in the following C statement is”.
 
@@ -125,6 +183,10 @@ $3 + 3 + 2 + 5 = 13$
 
 ## Must the scanner look one character further?
 
+**Picture it:** somebody dictates a phone number: “nine, eight, four…”. After each digit you do not know whether another one follows, so you wait.
+
+After a full stop you know at once. Some words end by themselves, others end only when you have heard what comes next.
+
 **Spot it:** “without looking at the next character”, or “needs lookahead”.
 
 After each piece the scanner asks one question: **could this grow?** Only if a longer token starts with it, the next character is needed.
@@ -212,6 +274,8 @@ Strings and `;`.
 :::
 
 ## Is this a lexical error?
+
+**Picture it:** a proofreader who knows the dictionary but no grammar. “Dog the bites” passes, since each word is fine. “D%g” does not. The scanner is this proofreader, only more generous: any run of letters counts as a good name.
 
 **Spot it:** a line with several mistakes, and “find the lexical errors”.
 
@@ -312,6 +376,8 @@ In the usual exam model it is cut into `2.5` and `A`, as in GATE 2026. Standard 
 :::
 
 ## Languages that ignore spaces
+
+**Picture it:** GODISNOWHERE. Is it “God is now here” or “God is nowhere”? Without blanks you must read on before you can cut. Early FORTRAN programs were typed on punched cards, and the language ignored blanks. So its scanner had exactly this trouble.
 
 **Spot it:** a FORTRAN statement with `DO`, and a comma or a dot.
 

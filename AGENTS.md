@@ -780,9 +780,10 @@ from a range, since test files run in parallel and a clash fails the run.
   (`README.md`, `animations.md`, one file per subject). Digital Logic is the
   bar. The reference notes PDFs are third-party: they live in a private repo,
   never in this one.
-- **GATE Theory of Computation** (`content/gate-notes/toc/`; 42 lessons, 2026-12) is short and to the
-  point, not a notes-style course: every topic is taught by its categories of problems, each with one
-  animated figure. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
+- **GATE Theory of Computation** (`content/gate-notes/toc/`; 42 lessons, 2026-12) opens every lesson
+  with a real situation and why the idea exists, then teaches each topic by its categories of problems, each
+  with one animated figure. The opening stories are written in `_checks/toc/chNN_stories.py` (drawn by
+  `_scenes.py`, run with `--write`), never by hand. Every chapter meets `docs/gate/toc/BENCHMARK.md`, partly measured by
   `node scripts/gate-notes/toc-benchmark.mjs` (also a test). Automata are drawn with `:::machine`
   (`docs/ui/automata.md`), regular expressions and linear grammars with `:::regex`
   (`docs/ui/regex-figures.md`), strings and languages with `:::strings` (`docs/ui/strings-figures.md`);

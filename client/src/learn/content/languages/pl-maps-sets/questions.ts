@@ -181,7 +181,7 @@ export const questions: Question[] = [
     kind: 'numeric',
     difficulty: 'hard',
     title: 'How many comparisons?',
-    prompt: 'A flat search tree holds about 1,000,000 keys. About how many comparisons does it take to find one?',
+    prompt: 'A sorted list holds about 1,000,000 keys. You compare with the one in the middle, and drop the half where yours can’t be. About how many comparisons does it take?',
     answer: 20,
     tolerance: 1,
     explain: 'Every comparison halves what is left. Halve a million 20 times and one key remains.',

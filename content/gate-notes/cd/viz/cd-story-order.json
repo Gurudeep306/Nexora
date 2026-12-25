@@ -1,0 +1,339 @@
+{
+ "version": 1,
+ "title": "Take the plate, or wait?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "A guest has eaten the soup. The kitchen rule says: soup is a full meal. Another says: soup, then rice, is a meal.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "gu",
+   "icon": "user",
+   "label": "Guest",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "wa",
+   "icon": "user",
+   "label": "Waiter",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "so",
+   "icon": "food",
+   "label": "Soup, eaten",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "r1",
+   "label": "meal → soup •",
+   "size": 16,
+   "x": 40,
+   "y": 135,
+   "w": 270,
+   "h": 50,
+   "narrow": {
+    "x": 14,
+    "y": 130,
+    "w": 312,
+    "h": 46
+   }
+  },
+  {
+   "type": "box",
+   "id": "r2",
+   "label": "meal → soup • rice",
+   "size": 16,
+   "x": 330,
+   "y": 135,
+   "w": 270,
+   "h": 50,
+   "narrow": {
+    "x": 14,
+    "y": 186,
+    "w": 312,
+    "h": 46
+   }
+  },
+  {
+   "type": "box",
+   "id": "a1",
+   "label": "bring the bill",
+   "size": 14,
+   "hidden": true,
+   "x": 40,
+   "y": 210,
+   "w": 270,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 250,
+    "w": 152
+   }
+  },
+  {
+   "type": "box",
+   "id": "a2",
+   "label": "bring rice",
+   "size": 14,
+   "hidden": true,
+   "x": 330,
+   "y": 210,
+   "w": 270,
+   "h": 46,
+   "narrow": {
+    "x": 174,
+    "y": 250,
+    "w": 152
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 375
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The first rule is complete: the meal is over. So the waiter should reduce, and bring the bill.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Complete: reduce"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second rule is in the middle: rice may still come. So the waiter should go on, and shift.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Not complete: shift"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both orders hold at the same moment. A waiter who does not look at the guest cannot decide.",
+   "patches": [
+    {
+     "id": "r1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "hidden": false
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two orders: a conflict"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One look helps. The guest is waving for rice: go on. The guest reaches for the coat: bring the bill.",
+   "patches": [
+    {
+     "id": "wa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "gu",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One look decides"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "LR(0) is the waiter who never looks. The parsers of the next chapter look at the next token before they reduce.",
+   "patches": [
+    {
+     "id": "r2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "gu",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "0 means: no look ahead"
+     }
+    }
+   ]
+  }
+ ]
+}

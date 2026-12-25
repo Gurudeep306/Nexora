@@ -105,7 +105,7 @@ const card = story({
     G.role(0, 1, 'found').role(1, 1, 'found')
     t.step('times', `What do they cost together? ${price} times ${pieces} is ${price * pieces}. Two numbers can be multiplied.`)
     G.clear().role(2, 1, 'removed')
-    t.step('name', `“Pen” times ${pieces}? Nobody can work that out. A name is not an amount.`)
+    t.step('name', `“Pen” times ${pieces}? In a shop that means nothing. A name is not an amount.`)
     G.clear().role(2, 1, 'found')
     t.step('letters', 'Its first letter? P. That question fits a name, and it would make no sense for a price.')
     G.clear().role(3, 1, 'active')

@@ -116,7 +116,7 @@ const owner: Page = {
       t: 'recap',
       mistakes: [
         ['Calling `drop(s)` and reading s afterwards.', '`borrow of moved value`', 'Drop it after its last use, or let the brace do it.'],
-        ['Making a big list outside a loop and only using it inside.', 'It keeps its memory until the outer block ends.', 'Make it in the smallest block that needs it.'],
+        ['Making a big list outside a loop and only using it inside.', 'It keeps its memory until the outer block ends.', '`drop(list)` after the loop, or a block around both.'],
       ],
       points: [
         'One value, one owner.',
@@ -419,7 +419,7 @@ const copy: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Expecting that a `Vec` of numbers is copied, because numbers are.', '`borrow of moved value`', 'The list owns a block on the heap, so it moves.'],
+        ['Cloning a whole list to look at one number: `v.clone()[0]`.', 'It’s right, but a million numbers were copied for it.', '`v[0]` copies only that number.'],
         ['Changing the clone and looking for the change in the original.', 'The original is as before.', 'They are two values. Change the one you want to print.'],
       ],
       points: [
@@ -566,7 +566,7 @@ const functions: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Passing a text and using it on the next line.', '`borrow of moved value`', 'Lend it: `show(&a)`, with `s: &str` in the signature.'],
+        ['Not storing what a function hands back: `polite(name);`.', 'The new text is freed at once, and nobody has seen it.', 'Give it an owner: `let name = polite(name);`.'],
         ['Putting a semicolon after the last line `s`.', '`mismatched types`: the function gives back nothing', 'Leave the semicolon off the result.'],
       ],
       points: [

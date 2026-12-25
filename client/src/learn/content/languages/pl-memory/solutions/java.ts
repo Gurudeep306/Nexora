@@ -88,19 +88,16 @@ public class Main {
     }
 }
 `,
-  total: prog`
+  fits: prog`
 import java.util.Scanner;
 
 public class Main {
-    static long total(int n) {
-        long sum = 0;
-        for (int i = 1; i <= n; i++) sum += i;
-        return sum;
-    }
-
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println(total(in.nextInt()));
+        int stack = in.nextInt(), frame = in.nextInt(), calls = in.nextInt();
+        int fit = stack / frame;
+        System.out.println(fit);
+        System.out.println(calls <= fit ? "fits" : "too deep");
     }
 }
 `,

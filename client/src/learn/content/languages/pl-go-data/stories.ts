@@ -3,7 +3,7 @@ import { rint } from '../../../algorithms/util'
 import { num, story, whole } from '../../dsa/story'
 import { typed } from '../own'
 
-/* Data, before any code: a thick book, the bag of a postman, a date on a ticket, a form that goes out and one that comes in. */
+/* Data, before any code: a thick book, a bag of letters, a date on a ticket, a form that goes out and one that comes in. */
 
 const PAGES = ['om', 'eva', 'ria', 'eva', 'ali']
 const book = story({
@@ -48,7 +48,7 @@ const book = story({
 
 const post = story({
   id: 'pl-go-da-story-post',
-  title: 'The bag of the postman',
+  title: 'The bag of letters',
   blurb: 'Drive when the bag is full, and once more at the end.',
   legend: { active: 'put into the bag', done: 'has arrived' },
   inputs: [num('letters', 'Letters today', 5, 1, 7)],

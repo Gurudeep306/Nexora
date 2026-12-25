@@ -489,7 +489,7 @@ const gil: Page = {
       t: 'reason',
       steps: [
         ['My program is slow. What is the first question?', 'Does it **wait** or does it **work**? The two need different help.'],
-        ['It waits for the network. What helps?', 'More waits side by side: asyncio, or threads. Nobody needs the saw for that.'],
+        ['It waits for the network. What helps?', 'More waits side by side: asyncio, or threads. Nobody needs the key for that.'],
         ['It calculates all the time. Do more threads help?', 'No. In the usual Python, only the thread that holds the one key can calculate.'],
         ['Why is there only one key?', 'It protects Python’s own bookkeeping, such as the counting of names. That made the rest of Python simple and quick.'],
         ['How do I get a second key?', 'With a second workshop: a **process**. It has its own Python, and its own memory.'],

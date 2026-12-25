@@ -1,0 +1,279 @@
+{
+ "version": 1,
+ "title": "Turn to page …",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "You write an adventure book, page by page. Page 9 has a choice, and the way back starts on a page you have not written yet.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "pen",
+   "label": "Writer",
+   "cx": 170,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 89,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "li",
+   "icon": "list",
+   "label": "Waiting list",
+   "cx": 470,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 251,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "p9",
+   "label": "9: door shut? go to ___",
+   "size": 15,
+   "x": 30,
+   "y": 140,
+   "w": 285,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 125,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "p10",
+   "label": "10: you go through",
+   "size": 15,
+   "hidden": true,
+   "x": 325,
+   "y": 140,
+   "w": 285,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 177,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "p11",
+   "label": "11: a dark room",
+   "size": 15,
+   "hidden": true,
+   "x": 30,
+   "y": 200,
+   "w": 285,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 229,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "box",
+   "id": "p12",
+   "label": "12: outside again",
+   "size": 15,
+   "hidden": true,
+   "x": 325,
+   "y": 200,
+   "w": 285,
+   "h": 48,
+   "narrow": {
+    "x": 14,
+    "y": 281,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 385
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "If the door is shut, the reader must skip the room behind it. But to which page? You have not written that far.",
+   "patches": [
+    {
+     "id": "p9",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The target does not exist yet"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You leave a gap and note on a list: page 9 is waiting.",
+   "patches": [
+    {
+     "id": "li",
+     "set": {
+      "label": "Waiting: 9",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Leave a gap, keep a note"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then you write on, one page after the other. This is the part that must be skipped.",
+   "patches": [
+    {
+     "id": "p9",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "li",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Write on"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Page 12 is the first one after the room. Now you know the number.",
+   "patches": [
+    {
+     "id": "p10",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p11",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p12",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Now the place is known: 12"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You take the list, go back to page 9 and fill the gap. A compiler does the same with jumps, and calls it backpatching.",
+   "patches": [
+    {
+     "id": "p9",
+     "set": {
+      "label": "9: door shut? go to 12",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "li",
+     "set": {
+      "label": "Waiting: nobody",
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Go back and fill it: backpatching"
+     }
+    }
+   ]
+  }
+ ]
+}

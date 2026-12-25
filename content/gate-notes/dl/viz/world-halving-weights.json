@@ -1,0 +1,486 @@
+{
+ "version": 1,
+ "title": "Weighing 0.3 kg with halves of halves",
+ "width": 640,
+ "height": 250,
+ "narrow": {
+  "width": 360,
+  "height": 260
+ },
+ "intro": "Six weights: a half, a quarter, an eighth and so on. The green line marks the 0.3 kg to be weighed.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Weigh 0.3 kg when every weight is half the last one",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Weigh 0.3 kg with halving weights",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "w0",
+   "type": "box",
+   "x": 50,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/2 kg",
+   "size": 15,
+   "narrow": {
+    "x": 22,
+    "y": 44,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "w1",
+   "type": "box",
+   "x": 142,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/4 kg",
+   "size": 15,
+   "narrow": {
+    "x": 130,
+    "y": 44,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "w2",
+   "type": "box",
+   "x": 234,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/8 kg",
+   "size": 15,
+   "narrow": {
+    "x": 238,
+    "y": 44,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "w3",
+   "type": "box",
+   "x": 326,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/16 kg",
+   "size": 15,
+   "narrow": {
+    "x": 22,
+    "y": 88,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "w4",
+   "type": "box",
+   "x": 418,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/32 kg",
+   "size": 15,
+   "narrow": {
+    "x": 130,
+    "y": 88,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "w5",
+   "type": "box",
+   "x": 510,
+   "y": 48,
+   "w": 80,
+   "h": 36,
+   "tone": "muted",
+   "label": "1/64 kg",
+   "size": 15,
+   "narrow": {
+    "x": 238,
+    "y": 88,
+    "w": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "pan",
+   "type": "text",
+   "x": 320,
+   "y": 118,
+   "text": "On the pan: nothing",
+   "size": 15,
+   "anchor": "middle",
+   "narrow": {
+    "x": 180,
+    "y": 146,
+    "size": 13
+   }
+  },
+  {
+   "id": "bar",
+   "type": "box",
+   "x": 50,
+   "y": 182,
+   "w": 2,
+   "h": 24,
+   "tone": "accent",
+   "fill": "accent",
+   "only": "wide"
+  },
+  {
+   "id": "bar-n",
+   "type": "box",
+   "x": 26,
+   "y": 198,
+   "w": 2,
+   "h": 24,
+   "tone": "accent",
+   "fill": "accent",
+   "only": "narrow"
+  },
+  {
+   "id": "axis",
+   "type": "line",
+   "points": [
+    [
+     50,
+     206
+    ],
+    [
+     590,
+     206
+    ]
+   ],
+   "tone": "muted",
+   "narrow": {
+    "points": [
+     [
+      26,
+      222
+     ],
+     [
+      334,
+      222
+     ]
+    ]
+   }
+  },
+  {
+   "id": "goal",
+   "type": "line",
+   "points": [
+    [
+     320.0,
+     172
+    ],
+    [
+     320.0,
+     216
+    ]
+   ],
+   "tone": "success",
+   "narrow": {
+    "points": [
+     [
+      180.0,
+      188
+     ],
+     [
+      180.0,
+      232
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gl",
+   "type": "text",
+   "x": 320.0,
+   "y": 228,
+   "text": "0.3 kg",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "success",
+   "narrow": {
+    "x": 180.0,
+    "y": 244,
+    "size": 13
+   }
+  },
+  {
+   "id": "sum",
+   "type": "text",
+   "x": 590,
+   "y": 228,
+   "text": "total 0",
+   "size": 14,
+   "anchor": "end",
+   "mono": true,
+   "narrow": {
+    "x": 334,
+    "y": 244,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Try 1/2 kg: that makes 0.5 kg, too heavy. Take it off, and note a 0.",
+   "patches": [
+    {
+     "id": "w0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 2
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: nothing"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 2
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 1/4 kg: the total is 0.25 kg, still not over 0.3. Keep it, and note a 1.",
+   "patches": [
+    {
+     "id": "w1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 225.0
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: 1/4"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0.25"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 128.33
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Try 1/8 kg: that makes 0.375 kg, too heavy. Take it off, and note a 0.",
+   "patches": [
+    {
+     "id": "w2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 225.0
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: 1/4"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0.25"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 128.33
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Try 1/16 kg: that makes 0.3125 kg, too heavy. Take it off, and note a 0.",
+   "patches": [
+    {
+     "id": "w3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 225.0
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: 1/4"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0.25"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 128.33
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 1/32 kg: the total is 0.28125 kg, still not over 0.3. Keep it, and note a 1.",
+   "patches": [
+    {
+     "id": "w4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 253.12
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: 1/4 + 1/32"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0.28125"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 144.38
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Add 1/64 kg: the total is 0.296875 kg, still not over 0.3. Keep it, and note a 1.",
+   "patches": [
+    {
+     "id": "w5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "bar",
+     "set": {
+      "w": 267.19
+     }
+    },
+    {
+     "id": "pan",
+     "set": {
+      "text": "On the pan: 1/4 + 1/32 + 1/64"
+     }
+    },
+    {
+     "id": "sum",
+     "set": {
+      "text": "total 0.296875"
+     }
+    },
+    {
+     "id": "bar-n",
+     "set": {
+      "w": 152.4
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Six weights give 0.296875 kg, short by 0.003125. The notes 0.010011 are 0.3 in binary, cut after six places.",
+   "patches": [
+    {
+     "id": "pan",
+     "set": {
+      "text": "0.3 is about 0.010011 in binary"
+     }
+    }
+   ]
+  }
+ ]
+}

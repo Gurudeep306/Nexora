@@ -14,12 +14,30 @@ sources:
   - "Nexora's own text, examples and figures. Every grammar is compared with a description of its language on all short strings by _checks/cd/ch03_lessons.py, ch03_examples.py and ch03_tricks.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch03_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, chapters 2 and 4; Jensen and Wirth, Pascal User Manual and Report."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Now the other direction: from a piece of a programming language to its rules. Almost everything is
-built from three shapes: a **list**, a **bracket** with something inside, and a **ladder** of
-operators.
+Someone asks you: “What exactly is allowed in a parameter list?” You answer “names with commas between them”. Then come the questions. May it be empty? May a comma stand at the end? What about just one name?
+
+So far you were given grammars and judged them. Now you write them. It is less about rules than about noticing what your own description left open.
+
+:::why{#why-write-grammar}
+- **The problem:** you invented a small language, or a new kind of statement. The parser needs its rules in a form without any gap.
+- **The obvious way:** look at one example and write a rule that makes it.
+- **Where it hurts:** a rule made from `int a, b;` may also accept `int a, ;` or refuse `int a;`. One example cannot show what must be refused.
+- **The idea:** take the language apart into very few shapes you know (list, bracket, ladder), write each alone, and test with the smallest and the wrong strings too.
+:::
+
+:::viz{#story-list-viz spec="cd-story-list" mode="animate"}
+:::
+
+:::terms{#terms-write}
+- **Construct:** one kind of thing in a language, such as a declaration or a loop.
+- **Statement:** a line that does something, such as `x := 1`.
+- **Block:** several statements packed into one, between `begin` and `end` or `{` and `}`.
+- **Separator:** a sign **between** items. Three items have two commas.
+- **Terminator:** a sign **after each** item. Three items have three semicolons.
+:::
 
 :::machine{#fig-lists spec="cd-03-lists" depth="quick"}
 :::
@@ -27,7 +45,28 @@ operators.
 After this lesson you can write a short grammar with one tree for each program, and find the option
 that makes one string too many.
 
+## Write your first grammar
+
+The wish: declarations such as `int a;` and `int a, b, c;`. Go in four small steps.
+
+1. **Describe it in words, with the borders.** The word int, then one or more names with commas between them, then a semicolon. Never zero names, never a comma at the end.
+2. **Give each kind of thing a variable.** D is the whole declaration, L the list of names.
+3. **Write each one alone.** `D → int L ;` is one line, because it uses L by name. For L say: a name, or a list with one more name behind a comma. `L → L , id | id`.
+4. **Test it.** The smallest: `int id ;` comes out. One more: `int id , id ;` comes out. The mistake: for `int id , ;` a comma would need an id behind it, and no rule gives a comma without one. Refused, as it should be.
+
+Now change one word of the wish: the list **may** be empty, as in `f()`. Is `L → L , id | id | ε` enough? Test it: L becomes `L , id`, and the inner L vanishes. Out comes `, id`, a list that starts with a comma.
+
+So “empty” must be decided **once**, at the start, and not in every round: `P → L | ε` with the old L. That is why such a list needs two variables.
+
+:::world{#world-write}
+- **The JSON standard:** gives its whole grammar on one page. A comma after the last item is not allowed, and the grammar is where it says so.
+- **Python, Rust and Go:** allow a comma after the last item of a list on several lines. One rule more, decided on purpose.
+- **C against Pascal:** in C `;` ends most statements, in Pascal it stands between them. Two different list rules.
+:::
+
 ## Which grammar generates this declaration?
+
+**Picture it:** you test a new lock. That your own key opens it proves little. You also try a wrong key. A grammar that makes the example in the question has only passed the first test.
 
 **Spot it:** two or four grammars and one example such as `int a[10][3];`.
 
@@ -155,6 +194,8 @@ Only **G1**. A special first item gets its own variable.
 :::
 
 ## Statements, blocks and expressions
+
+**Picture it:** building with bricks of a few kinds. A wall has places for windows, and it does not care which window. A rule for `while` also has places: here an expression, there a statement. What those are is written once, somewhere else.
 
 **Spot it:** “write a context-free grammar for this small language”, usually for 5 marks.
 
@@ -291,6 +332,8 @@ Statements `id = E` and `if C S`. E has only `+`, from the left. C is one compar
 :::
 
 ## No redundant brackets
+
+**Picture it:** a coat you wear in summer. Take it off, and if nothing changes, you did not need it. A pair of brackets is tested in the same way: remove it, and look whether the tree changes.
 
 **Spot it:** “redundant parentheses”, “which brackets can be removed?”
 

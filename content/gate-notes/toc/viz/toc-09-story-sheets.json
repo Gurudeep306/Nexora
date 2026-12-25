@@ -1,0 +1,291 @@
+{
+ "version": 1,
+ "title": "Three sheets on one roll",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "You work with three sheets, A, B and C. Now you get one long roll of paper instead. Can you still do the same work?",
+ "elements": [
+  {
+   "id": "m",
+   "type": "icon",
+   "icon": "file",
+   "label": "Three sheets",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "r",
+   "type": "icon",
+   "icon": "list",
+   "label": "One roll",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 252,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "A",
+   "size": 15,
+   "narrow": {
+    "x": 102,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 300,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "B",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 346,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "C",
+   "size": 15,
+   "narrow": {
+    "x": 196,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "On three sheets you look at three places at once. That is one step.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "1 step"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On the roll you rule three lines, one for each sheet, and put a dot where you are in each.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "A •"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B •"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C •"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Three lines, three dots"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now you walk along the roll and look for the first dot, then the second, then the third.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Walk and collect"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You know the three signs. Walk back, change them, and move the dots. That was one step of the old work.",
+   "patches": [
+    {
+     "id": "r",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Many steps for one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It takes longer. But every step can be done, and at the end the same answer stands there. More paper gives speed, not new answers.",
+   "patches": [
+    {
+     "id": "m",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Slower, same answers"
+     }
+    }
+   ]
+  }
+ ]
+}

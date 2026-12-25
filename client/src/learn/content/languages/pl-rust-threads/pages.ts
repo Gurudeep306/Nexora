@@ -273,16 +273,16 @@ const mutex: Page = {
       t: 'make',
       id: 'word',
       title: 'Count a word',
-      task: 'The first line is a word, the others are texts. One thread per text counts how often the word is in it, as a whole word, and adds that to the shared total.',
+      task: 'The first line is a word, the others are texts. `count` says how often the word is in a text. Let one thread per text do that, and add it to a total that all of them share.',
       tests: [
-        { input: 'tea\ntea or tea\ncoffee\nsteam tea\n', output: '3\n' },
+        { input: 'tea\ntea or tea\ncoffee\nsteam tea\ntea tea\n', output: '5\n' },
         { input: 'a\na b a\nba\n', output: '2\n' },
         { input: 'x\nno\n', output: '0\n' },
       ],
-      hints: ['`text.split_whitespace()` gives the words. Count those that are equal to `word`.', '`.filter(|w| *w == word).count()`', '`*total.lock().unwrap() += n;` Count first and lock afterwards. So the threads hardly wait.'],
+      hints: ['At the top `use std::sync::{Arc, Mutex};` and `use std::thread;`. Then `let total = Arc::new(Mutex::new(0));`, and in the loop a clone of it and of the word.', 'In the thread, count first, and then `*total.lock().unwrap() += n;`. So the threads hardly wait.', 'Keep what `thread::spawn` gives you in a list, and `join` all of them before you print.'],
       slips: [
-        { id: 'texts', out: ['2\n', '1\n', '0\n'], say: 'You count the texts that have the word. It may be in one of them twice.' },
-        { id: 'part', out: ['4\n', '3\n', '0\n'], say: 'steam has tea in it, but it is not the word tea. Compare whole words.' },
+        { id: 'ones', out: ['4\n', '2\n', '1\n'], say: 'You add 1 for each text. Add the n that was counted in it.' },
+        { id: 'own-total', out: ['0\n', '0\n', '0\n'], say: 'Each thread had a total of its own. Make one before the loop, and clone the Arc.' },
       ],
     },
     { t: 'check', ids: ['thr-mu-arc', 'thr-mu-guard', 'thr-mu-dead'] },
@@ -375,10 +375,10 @@ const channel: Page = {
       t: 'tries',
       items: [
         {
-          title: 'It never ends',
-          ask: 'Three threads each get a clone of tx. All of them have finished, but `for x in rx` in main goes on waiting. Why?',
-          work: ['The loop ends when the last sender is gone.', 'The three clones have gone with their threads.', 'main itself still has the first tx.'],
-          answer: '`drop(tx);` before the loop.',
+          title: 'A long list on the belt',
+          ask: 'A thread sends a `Vec` with a million numbers. How much is copied?',
+          work: ['`send` moves the Vec, just as `=` does.', 'A move takes its address, length and capacity along.', 'The numbers stay where they are on the heap.'],
+          answer: 'Three numbers, 24 bytes, and not the million. From now on the receiver owns the list.',
         },
         {
           title: 'Who is first?',
@@ -410,7 +410,7 @@ const channel: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Keeping the first `tx` when you gave out clones.', 'The loop never ends.', 'The channel stays open as long as one sender is left: `drop(tx)`.'],
+        ['Calling `rx.recv()` once, although several values come.', 'Only the first one arrives, the others are lost.', '`for x in rx` takes them all.'],
         ['Expecting an order between two senders.', 'The values come mixed.', 'Only what one sender sends stays in order. Send a number along.'],
       ],
       points: [
@@ -424,13 +424,13 @@ const channel: Page = {
       t: 'make',
       id: 'order',
       title: 'Back in order',
-      task: 'One thread per number squares it and sends the place and the result. They arrive in any order. Put them back, so that main prints the squares in the order of the input.',
+      task: 'One thread per number squares it and sends the place and the result. They arrive in any order. main puts them back into the order of the input. Write the threads, and let the loop end.',
       tests: [
         { input: '3 1 2\n', output: '9 1 4\n' },
         { input: '5\n', output: '25\n' },
         { input: '2 3\n', output: '4 9\n' },
       ],
-      hints: ['The tuple `(i, y)` tells you the place and the result.', '`out` has a cell for each number already.', 'In the loop: `out[i] = y;`'],
+      hints: ['Each thread needs a sender of its own: `let tx = tx.clone();`', '`thread::spawn(move || tx.send((i, x * x)).unwrap());`, with `use std::thread;` at the top.', '`try_iter` takes only what is there already. `for (i, y) in rx` waits, and ends when no sender is left: `drop(tx);` before it.'],
       slips: [
         { id: 'sorted', out: ['1 4 9\n', '25\n', '4 9\n'], say: 'They are sorted by size. They should stand in the order of the input: use i.' },
         { id: 'plain', out: ['3 1 2\n', '5\n', '2 3\n'], say: 'The places are right, but these are not the squares yet.' },
@@ -574,18 +574,18 @@ const safe: Page = {
     },
     {
       t: 'make',
-      id: 'transfer',
-      title: 'From one account to the other',
-      task: 'Write `transfer`: n goes from a to b. If there is not enough in a, nothing happens. The input has a, b and n.',
+      id: 'helpers',
+      title: 'Make it fit for threads',
+      task: 'This adds up numbers, all in one thread. Give each job a thread of its own: `thread::spawn(job)`. The compiler will refuse a type. Find the ones that fit. main prints the sum, and how many jobs ran in a helper thread.',
       tests: [
-        { input: '100 50 30\n', output: '70 80\n' },
-        { input: '10 0 20\n', output: '10 0\n' },
-        { input: '5 5 5\n', output: '0 10\n' },
+        { input: '3 8 5\n', output: '16 3\n' },
+        { input: '7\n', output: '7 1\n' },
+        { input: '0 0\n', output: '0 2\n' },
       ],
-      hints: ['Lock both first: `let mut x = a.lock().unwrap();` and the same for b.', 'Look and take under the same lock. Otherwise someone could come between.', '`if *x >= n { *x -= n; *y += n; }`'],
+      hints: ['Read the message: which type “cannot be sent between threads safely”?', '`Rc` becomes `Arc`, and `RefCell` becomes `Mutex`. `borrow_mut()` then is `lock().unwrap()`, and `borrow()` too.', 'Keep what `spawn` gives you in a list, and `join` all of them before you print.'],
       slips: [
-        { id: 'below', out: ['70 80\n', '-10 20\n', '0 10\n'], say: 'There were only 10 in a, and 20 were taken. Look before you take.' },
-        { id: 'edge', out: ['70 80\n', '10 0\n', '5 5\n'], say: '5 out of 5 is just enough. Use >= and not >.' },
+        { id: 'alone', out: ['16 0\n', '7 0\n', '0 0\n'], say: 'The sum is right, but main did all the work. Give each job to thread::spawn.' },
+        { id: 'own-tally', out: ['0 0\n', '0 0\n', '0 0\n'], say: 'Each thread had a tally of its own. All of them need a clone of the same Arc.' },
       ],
     },
     { t: 'check', ids: ['thr-sa-which', 'thr-sa-race', 'thr-sa-own'] },

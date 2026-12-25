@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "title": "The same result with less walking",
+ "width": 640,
+ "height": 380,
+ "narrow": {
+  "width": 340,
+  "height": 460,
+  "below": 560
+ },
+ "intro": "The plan for today, written down without thinking. In the end you want to have bread and a letter in the post.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 75,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 45,
+    "cy": 45
+   }
+  },
+  {
+   "type": "box",
+   "id": "l0",
+   "label": "shop: buy bread",
+   "size": 14,
+   "x": 160,
+   "y": 25,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 95,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "l1",
+   "label": "walk home",
+   "size": 14,
+   "x": 160,
+   "y": 79,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 149,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "l2",
+   "label": "shop: buy a stamp",
+   "size": 14,
+   "x": 160,
+   "y": 133,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 203,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "l3",
+   "label": "write a note nobody reads",
+   "size": 14,
+   "x": 160,
+   "y": 187,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 257,
+    "w": 312
+   }
+  },
+  {
+   "type": "box",
+   "id": "l4",
+   "label": "post the letter next to the shop",
+   "size": 14,
+   "x": 160,
+   "y": 241,
+   "w": 440,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 311,
+    "w": 312
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 345,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 425
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The plan works, and you get what you want. But look at the walks: two times to the same shop.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Correct, but clumsy"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Once you are at the shop, buy the stamp as well. The second walk is a repeat of the first.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "label": "shop: buy bread and a stamp",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Repeat: do it once"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now nobody needs the walk home in between. The first change has made the second possible.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "l1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One change opens the next"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The note is read by nobody. Whether you write it or not, the evening is the same.",
+   "patches": [
+    {
+     "id": "l3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Nobody uses it: drop it"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Two lines are left, and the result is the same: bread at home, letter in the post. Every step had a reason why nothing is lost.",
+   "patches": [
+    {
+     "id": "l0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "l4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Less work, same result"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -489,9 +489,9 @@ const masks: Page = {
       t: 'recipe',
       title: 'The four moves',
       steps: [
-        ['On: `p | mask`', 'Or with 1 gives 1; or with 0 changes nothing.'],
-        [{ any: 'Off: `p & ~mask`', go: 'Off: `p &^ mask`', rust: 'Off: `p & !mask`' }, 'The turned mask has a 0 only at your switch, and and with 0 gives 0.'],
-        ['Flip: `p ^ mask`', 'Xor with 1 changes the bit; with 0 it stays.'],
+        ['On: `p | mask`', '`|` with 1 gives 1. `|` with 0 changes nothing.'],
+        [{ any: 'Off: `p & ~mask`', go: 'Off: `p &^ mask`', rust: 'Off: `p & !mask`' }, 'The turned mask has a 0 only at your switch, and `&` with 0 gives 0.'],
+        ['Flip: `p ^ mask`', '`^` with 1 changes the bit. With 0 it stays.'],
         ['Ask: `(p & mask) != 0`', 'Only your switch comes through. What is left is 0 or its worth.'],
       ],
     },

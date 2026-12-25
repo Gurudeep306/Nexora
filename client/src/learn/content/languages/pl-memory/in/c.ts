@@ -604,26 +604,27 @@ int main(void) {
 }
 `,
     },
-    total: {
-      idiom: '`long long` for sums: an int ends near two billion.',
+    fits: {
+      idiom: '`/` between two ints drops the rest, and that is just what you need here.',
       starter: prog`
 #include <stdio.h>
 
-long long total(int n) {
-    // add 1 to n with a loop
-    return n;
-}
-
 int main(void) {
-    int n;
-    if (scanf("%d", &n) != 1) return 1;
-    printf("%lld\n", total(n));
+    int stack, frame, calls;
+    if (scanf("%d %d %d", &stack, &frame, &calls) != 3) return 1;
+    int fit = 0;  // how many frames fit?
+    printf("%d\n%s\n", fit, "fits");  // or too deep?
     return 0;
 }
 `,
     },
   },
   questions: {
+    'mem-dep-catch': { answer: 2, miss: ['There is no error to catch. The system ends the program.', 'No call is ever skipped quietly.', ''], explain: 'The program is ended on the spot. So the depth has to be right from the start, or you write a loop.' },
+    'mem-cln-after': { title: 'Using it too late', prompt: 'A program frees a block and then reads from it. What happens?', options: ['The compiler always refuses it', 'It always stops with an error', 'It always reads 0', 'Anything: old numbers, wrong numbers or a crash'], answer: 3, miss: ['Some compilers warn, but this may be compiled.', 'Sometimes it does. You can’t count on it.', 'Nobody clears a block when it is freed.', ''], explain: 'The block may already hold something else. C calls this undefined behaviour.' },
+    'mem-cln-match': { prompt: 'You no longer need a block. When is it freed?', options: ['When its last pointer goes away', 'When a collector next runs', 'At the end of the function', 'When the line with free runs'], answer: 3, miss: ['Then nobody can free it any more: that is a leak.', 'C has no collector.', 'Only the pointer in the frame goes. The block stays.', ''], explain: 'Nothing happens until you say so. The line with free is the moment.' },
+    'mem-obj-which': { prompt: 'a holds the address of three numbers, and b is a pointer too. What does `b = a` copy?', options: ['All three numbers', 'Only the address', 'Nothing. b leads nowhere', 'Only the first number'], miss: ['For that you need a second block, and a loop or memcpy.', '', 'b leads to the same block as a.', 'That would be `*b = *a`.'], explain: 'After it, two pointers hold one address. A change through b is seen through a.' },
+    'mem-heap-who': { answer: 0, miss: ['', 'A name can go away while its block stays.', 'Nothing runs beside your program to look for old blocks.', 'Nobody counts how many addresses lead to a block.'], explain: 'C leaves it to you: one free for each malloc.' },
     'mem-stk-local': { code: prog`
 int tick(void) {
     int n = 10;

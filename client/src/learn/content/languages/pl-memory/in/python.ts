@@ -430,19 +430,19 @@ print(*marks)
 print(*new)
 `,
     },
-    total: {
-      idiom: '`sum(range(1, n + 1))` says it in one line.',
+    fits: {
+      idiom: '`//` divides and drops the rest, and that is just what you need here.',
       starter: prog`
-def total(n):
-    # add 1 to n with a loop
-    return n
-
-
-print(total(int(input())))
+stack, frame, calls = [int(word) for word in input().split()]
+fit = 0  # how many frames fit?
+print(fit)
+print("fits")  # or too deep?
 `,
     },
   },
   questions: {
+    'mem-cln-match': { answer: 0, miss: ['', 'The count reaches 0 at once. The collector is only for rings of blocks.', 'Then a server that runs for months would fill the memory.', 'There is no such call here.'], explain: 'The last arrow went, so the count is 0, and CPython frees the block at that moment.' },
+    'mem-heap-who': { answer: 3, miss: ['You can only let go of a block. There is no call that frees it.', 'No single name owns a block here. Several may lead to it.', 'There is one, but only for blocks that lead to each other in a ring.', ''], explain: 'CPython counts the arrows to each block. When the last one goes, the block goes too.' },
     'mem-stk-local': { code: prog`
 def tick():
     n = 10

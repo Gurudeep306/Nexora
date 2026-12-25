@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "title": "Three friends and one station",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 298,
+  "below": 560
+ },
+ "intro": "The road is a row of corners. The description says: at some corner turn left, and at the next one turn right. Nobody knows which corner is meant.",
+ "elements": [
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 95,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 245,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "user",
+   "label": "Chitra",
+   "cx": 395,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "train",
+   "label": "Station",
+   "cx": 545,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 138,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 185,
+   "y": 132,
+   "w": 86,
+   "h": 38,
+   "label": "corner 1",
+   "size": 15,
+   "narrow": {
+    "x": 35,
+    "y": 208
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 277,
+   "y": 132,
+   "w": 86,
+   "h": 38,
+   "label": "corner 2",
+   "size": 15,
+   "narrow": {
+    "x": 127,
+    "y": 208
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 369,
+   "y": 132,
+   "w": 86,
+   "h": 38,
+   "label": "corner 3",
+   "size": 15,
+   "narrow": {
+    "x": 219,
+    "y": 208
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 280
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "At corner 1 Asha turns left. She bets that this is the corner in the description. Ben and Chitra walk on.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha bets on corner 1"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For Asha the next corner has no road to the right. Her bet was wrong, and her search is over. That is no problem for the others.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha is stuck"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At corner 2 Ben turned left, and at the next one he can turn right. He sees the station.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Ben arrives"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Chitra still waits for a corner of her own. It does not matter any more. One arrival is enough for a yes.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One success is enough"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "For a no it is different: all of them must have failed. This is how an NFA answers, and nobody has to be a good guesser. All tries are made.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "No means: everybody failed"
+     }
+    }
+   ]
+  }
+ ]
+}

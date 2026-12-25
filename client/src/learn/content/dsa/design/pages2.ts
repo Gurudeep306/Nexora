@@ -15,6 +15,56 @@ export const hashMap: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A phone book holds 100,000 names. Somebody types a name, and you must show the number at once.',
+      first: 'Keep the names in an array and compare one after another.',
+      hurts: 'Up to 100,000 comparisons for one name. Sorting helps, but then every new name must be squeezed into its place.',
+      idea: 'An array is instant if you know the index. So **turn the name into an index** with a calculation, and look only there.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Key and value', md: 'What you search by, and what is stored with it.' },
+        { term: 'Hash function', md: 'A calculation that turns a key into a number. The same key always gives the same number.' },
+        { term: 'Bucket', md: 'One cell of the array.' },
+        { term: 'Collision', md: 'Two different keys that get the same cell.' },
+        { term: 'Load', md: 'Keys divided by buckets: how crowded it is.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-coats',
+      caption: 'Choose the ticket that comes back. Only one hook is ever searched.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'When is finding free?', md: 'In an array, if I know the index. So the question is: can the name tell me its index?' },
+        { ask: 'Can I turn a name into a number?', md: 'Yes, calculate one from its letters. The same name always gives the same number.' },
+        { ask: 'The number is huge. Now what?', md: 'Take the remainder: number mod 10 gives a hook from 0 to 9.' },
+        { ask: 'Two names, one hook?', md: 'It will happen, there are more names than hooks. So let a hook hold several, and compare the names there.' },
+        { ask: 'When does it get slow?', md: 'When hooks are crowded. So keep items ÷ hooks small and take more hooks in time. That is a **hash map**.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## A cloakroom with 10 hooks
+
+You hand in your coat, and the attendant uses the last digit of your phone number as the hook. When you return, they go straight to that hook. No searching.
+
+Two guests may share a last digit. That is a **collision**, and it is normal. Either hang both coats on the same hook and check the names (**chaining**), or use the next free hook (**open addressing**).`,
+    },
+    {
+      t: 'steps',
+      title: 'Keys 15, 22, 35 in 10 buckets, h(k) = k mod 10',
+      items: [
+        { title: 'put 15', md: '15 mod 10 = 5. Bucket 5 holds 15.' },
+        { title: 'put 22', md: 'Bucket 2 holds 22.' },
+        { title: 'put 35', md: 'Bucket 5 again: a collision. Its chain is now 15, 35.' },
+        { title: 'get 35', md: 'Go to bucket 5, compare with 15, then with 35. Found in two looks. The other nine buckets were never opened.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'des-hashmap',
       ask: [{ at: 'put', nth: 4, q: 'des-q-ask-chain' }],
@@ -135,6 +185,42 @@ int get(int k) {
       caption: 'After every call the array has no holes and the map agrees with it. The order changes, but a set has no order.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Eight buckets',
+          ask: 'Keys 9, 17, 4, 12 with h(k) = k mod 8. Which share a bucket?',
+          work: ['9 mod 8 = 1, 17 mod 8 = 1.', '4 mod 8 = 4, 12 mod 8 = 4.'],
+          answer: '9 with 17, and 4 with 12',
+        },
+        {
+          title: 'The next free place',
+          ask: 'A table of 5 cells, h(k) = k mod 5. Insert 6, 11, 7 with linear probing.',
+          work: ['6 goes to cell 1.', '11: cell 1 is taken, so cell 2.', '7: cell 2 is taken, so cell 3.'],
+          answer: 'cells 1, 2, 3',
+        },
+        {
+          title: 'Delete from the middle',
+          ask: 'Array A B C D and a map key → index. Remove B without moving C.',
+          work: ['Put the last one, D, into the place of B.', 'Correct the map: D → 1.', 'Remove the last cell.'],
+          answer: 'A D C, in O(1)',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Language dictionaries', md: 'Python’s `dict`, Java’s `HashMap` and C++’s `unordered_map` are hash tables.' },
+        { place: 'Database joins', md: 'To match two tables, a database often builds a hash table on one of them.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Why it stays fast',
+      md: 'With about as many buckets as keys, a chain holds about one key on average. When it gets crowded, make the array bigger and put every key in again. That is rare, so the average cost stays O(1).',
+    },
+    {
       t: 'check',
       ids: ['des-q-ask-chain', 'des-q-ask-probe', 'des-q-hash-load', 'des-q-hash-worst', 'des-q-hash-delete', 'des-q-hash-random', 'des-q-hash-twosum'],
     },
@@ -176,6 +262,53 @@ export const rateLimiters: Page = {
       md: `
         APIs refuse you after too many requests; dashboards count hits in the last five minutes; databases answer "what was this value at 9 am?". All of these lean on one fact: **time only moves forward**, so old data can be dropped or found by binary search.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'Somebody writes a program that tries passwords on your login page, a thousand a second. You want at most 3 tries in any 10 seconds.',
+      first: 'Count the tries in each clock minute and start again from zero.',
+      hurts: 'A user can send the full amount at 0:59 and again at 1:00: double the limit within two seconds.',
+      idea: 'Look back from **now**. Remember the times of the allowed tries, and forget those that are too old.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Timestamp', md: 'The moment when something happened, stored as a number.' },
+        { term: 'Sliding window', md: 'The last w seconds, counted back from now.' },
+        { term: 'Expired', md: 'Older than the window.' },
+        { term: 'Token bucket', md: 'A bucket that slowly fills with permits. Each request takes one.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-door',
+      caption: 'Six tries in five seconds pass the first rule. The second one stops the fourth.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Where does the simple rule leak?', md: 'At the full minute, where everything is forgotten at once. Two halves on both sides add up.' },
+        { ask: 'What do I really want to know?', md: '"How many in the last 60 seconds?", counted back from this moment, not from the clock.' },
+        { ask: 'What must I remember for that?', md: 'The times of the allowed tries. Older than 60 seconds: no longer needed.' },
+        { ask: 'In which order do they expire?', md: 'As they came. So a queue: remove old ones at the front, add the new one at the back.' },
+        { ask: 'So what is the method?', md: 'A **sliding window** over a queue. If times take too much memory, keep one number that fills with time: the **token bucket**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'At most 3 requests in 10 seconds',
+      items: [
+        { title: 'Requests at 1, 4, 6', md: 'All allowed. Remembered: 1 4 6.' },
+        { title: 'Request at 9', md: 'The three before it are all less than 10 seconds old. Refused.' },
+        { title: 'Request at 12', md: 'The one at 1 is 11 seconds old and no longer counts. Remembered: 4 6. Allowed, now 4 6 12.' },
+        { title: 'Notice', md: 'Only the oldest can expire, and it is always at the front. So the memory is a queue.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## A simpler rule that leaks
+
+"Count per clock minute and reset at zero" needs only one number. But a user can send the full amount at 0:59 and again at 1:00: twice the limit within two seconds. The queue looks at the **last** 10 seconds from now, so it has no such gap.`,
     },
     {
       t: 'viz',
@@ -279,6 +412,43 @@ int allow(Log *d, long long t, int k, long long w) {
       caption: 'Several sets before one snap keep only the last. A cell never set reads as its start value.',
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two in 10 seconds',
+          ask: 'Limit 2 in 10 seconds. Requests at 1, 5, 9, 12. Which pass?',
+          work: ['1 and 5 pass.', '9: both are younger than 10 seconds. Refused.', '12: the 1 is 11 seconds old and leaves. Passes.'],
+          answer: '1, 5 and 12',
+        },
+        {
+          title: 'A bucket of 5',
+          ask: '5 tokens at most, 1 comes back per second. 5 requests at once, then 3 seconds of rest. How many can pass now?',
+          work: ['The bucket is empty.', '3 seconds bring 3 tokens.'],
+          answer: '3',
+        },
+        {
+          title: 'What was the price at 7?',
+          ask: 'set(1, 20), set(5, 25), set(9, 30). get(7)?',
+          work: ['Look for the last time not after 7.', 'Times 1, 5, 9: it is 5.'],
+          answer: '25',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Web APIs', md: 'Many services answer "429 Too Many Requests" when you call too often.' },
+        { place: 'Login pages', md: 'A few wrong passwords, and you must wait.' },
+        { place: 'Version history', md: '"How did this file look last Monday?" finds the last version before that time.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Spot the pattern',
+      md: 'Whenever data arrives with growing timestamps, you get two gifts: old things leave from the front, and the history is already sorted, so binary search works on it.',
+    },
+    {
       t: 'check',
       ids: ['des-q-ask-hits', 'des-q-rate-boundary', 'des-q-rate-refused', 'des-q-rate-bucket', 'des-q-rate-fixed', 'des-q-time-search', 'des-q-snap-trace'],
     },
@@ -318,6 +488,53 @@ export const feedsLeaderboards: Page = {
       md: `
         "Design Twitter", "design a leaderboard", "top k trending words": the question is always **which items are biggest, newest or most frequent right now**. A heap answers that without sorting everything.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A game has ten million players. The screen shows the 10 best, and scores change all the time.',
+      first: 'Sort all the scores and show the first ten.',
+      hurts: 'Sorting ten million scores takes over 200 million comparisons, only to use ten of the results. Then someone scores again.',
+      idea: 'Keep a small **podium** that is always right. A newcomer must beat only one player: the weakest on it.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Top k', md: 'The k best items, for example k = 10.' },
+        { term: 'Heap', md: 'A box that hands you its smallest item quickly. The Heaps chapter opens it.' },
+        { term: 'Feed', md: 'Posts of many people in one list, newest first.' },
+        { term: 'Stale entry', md: 'An old value still inside the heap although it has changed since.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'des-scene-podium',
+      caption: 'Each new score asks one question: am I better than the weakest here?',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is shown?', md: 'Ten names. The order of the other ten million interests nobody.' },
+        { ask: 'What can a new score change?', md: 'It can only push out one of the ten. If it does not beat the weakest, nothing changes.' },
+        { ask: 'Then what must be quick?', md: 'Finding the weakest of the ten, and replacing it. A min-heap of size ten has it on top.' },
+        { ask: 'And a feed from 300 people?', md: 'Each one’s posts are already in order. So the newest of all is the newest of somebody. Compare 300 fronts, not all posts.' },
+        { ask: 'So what is the method?', md: 'Keep only what can still be shown: a **heap of size k** for "the best k", and a **heap of fronts** for merging sorted lists.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'A podium of 3: scores 50, 20, 70, 40, 90',
+      items: [
+        { title: '50, 20, 70', md: 'The podium is filling. The weakest is 20.' },
+        { title: '40', md: 'It beats 20. Out goes 20. Now 40, 50, 70; the weakest is 40.' },
+        { title: '90', md: 'It beats 40. Now 50, 70, 90.' },
+        { title: 'What did we ask each time?', md: 'Only "who is the weakest here?" A **min-heap** answers that at once, and replacing the weakest costs O(log k).' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## And a feed?
+
+You follow 300 people. Each one’s posts are already sorted by time. The newest post overall must be the newest of **somebody**. So compare only 300 candidates, take the best, and let that person offer their next post.`,
     },
     {
       t: 'viz',
@@ -417,6 +634,42 @@ long long top_k(long long *score, int n, int k) {
       t: 'viz',
       algo: 'des-autocomplete',
       caption: 'Once a prefix matches nothing, every longer prefix matches nothing too.',
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The best 2',
+          ask: 'Scores 3 8 5 1 9 arrive. Which two are on the podium after each?',
+          work: ['3; 3 8.', '5 beats 3: 5 8. 1 changes nothing.', '9 beats 5: 8 9.'],
+          answer: '8 and 9',
+        },
+        {
+          title: 'The newest 3 posts',
+          ask: 'Asha posted at 9 and 4, Ravi at 7 and 6. Which come first?',
+          work: ['Fronts 9 and 7: take 9, Asha offers 4.', '7, Ravi offers 6. Take 6.'],
+          answer: '9, 7, 6',
+        },
+        {
+          title: 'A corrected price',
+          ask: 'A heap holds 90 (time 1) and 70 (time 2). Time 1 is corrected to 60. What is the maximum?',
+          work: ['Add 60 (time 1), leave the 90 inside.', 'The top says 90, but time 1 is now 60: throw it away.', 'Next: 70 (time 2) is still true.'],
+          answer: '70',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Trending lists', md: 'The most searched words of the day are a top k by count.' },
+        { place: 'Order books', md: 'A stock exchange needs the best buy and sell price at every moment, while orders keep changing.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Heaps in this chapter',
+      md: 'If heaps are new to you, think of one as a box that always hands you the smallest item quickly. The Heaps chapter opens the box.',
     },
     {
       t: 'check',

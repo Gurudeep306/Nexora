@@ -17,10 +17,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-Some machines always answer. Others only ever say yes, and stay silent when the answer is no. That one
-difference decides more than twenty past questions. This lesson turns each of them into a short check.
+You have lost your key somewhere on a beach without end. If you find it, you know. But if you have searched for ten years and not found it, do you know that it is not there? You never know. A **yes** can be shown. A **no** cannot.
+
+:::why{#why-decidable-recognisable}
+- **The problem:** a Turing machine can run for ever. Then you sit in front of it and do not know whether to wait.
+- **The obvious way:** wait a certain time, and then say no.
+- **Where it hurts:** perhaps the yes would have come one second later. No fixed time is safe.
+- **The idea:** keep two kinds of languages apart. For the first a machine always answers, yes or no. For the second it answers only when the answer is yes.
+:::
+
+:::viz{#story-beach-viz spec="toc-09-story-beach" mode="animate"}
+:::
+
+:::terms{#terms-decidable-recognisable}
+- **Recursive** or **decidable:** some machine always stops and answers rightly.
+- **RE** (recursively enumerable) or **recognisable:** some machine says yes exactly when the answer is yes. Otherwise it may stay silent.
+- **Undecidable:** not recursive. It may still be RE.
+- **Complement $\overline{L}$:** the opposite question.
+- **To enumerate:** to print all strings of a language one after the other.
+- **Certificate:** a hint with which a yes can be checked quickly.
+- **Total function:** it has a value for every input.
+:::
+
+:::world{#world-decidable-recognisable}
+- **Testing a program:** a test can show that there is an error. That no test fails does not show that there is none.
+- **Looking up a password:** trying all words finds it if it is in the list. If the words never end, you can never say “it is not there”.
+- **A spell checker** always answers. Its language is decidable, and even finite.
+:::
 
 ## Two kinds of yes
+
+**Two shopkeepers:** the first looks into a **finished list** and says yes or no. The second reads a list that is still being printed. If your name comes, the answer is yes. If it has not come yet, nothing follows.
 
 :::definition{#rec-re term="Recursive and RE" depth="quick"}
 **Recursive (decidable):** some machine says yes on L, no outside L, and always halts.
@@ -37,6 +64,8 @@ Undecidable means not recursive. Such a language may still be RE. Read which of 
 :::
 
 ## L and its complement
+
+**Picture it:** two people search, one for a proof that you are right, the other for a proof that you are wrong. One of the two proofs exists. So let both work at the same time, and one of them will call.
 
 **Spot it:** L and $\overline{L}$ in one question, or “which pair is impossible?”
 
@@ -150,6 +179,8 @@ N is RE, $\overline{N}$ is not even RE.
 
 ## Closure of recursive and RE languages
 
+**Picture it:** boxes with two lamps, green for yes and red for no. With a recursive language one of them always lights. With an RE language only the green one can be trusted.
+
 **Spot it:** “closed under”, or $L_1 - L_2$ with recursive and RE languages.
 
 Wire the old machines into a new box. If you can always light its lamps from theirs, the class is closed.
@@ -258,6 +289,8 @@ No, it need not even be RE. Closure promises something for two languages, so for
 
 ## Mixing regular, CFL, recursive and RE
 
+**Picture it:** you pour a small bucket into a larger one. What you hold now fits into the larger one. So look for the smallest bucket that takes both and does not leak.
+
 **Spot it:** $L_1$ regular, $L_2$ context-free, $L_3$ recursive, and four combinations.
 
 Two steps. First replace every complement by its class. Then **climb**: find the smallest class that holds both
@@ -359,6 +392,8 @@ First: no. Second: yes, $L_2$ is regular.
 
 ## Listing a language, and listing it in order
 
+**Picture it:** in a waiting room numbers are called out, and yours is 40. Called in any order, it may always come next. Called in rising order, you know as soon as you hear 41 that yours will not come.
+
 **Spot it:** “enumerates”, “lists the strings”, “in lexicographic order”.
 
 :::machine{#fig-print spec="toc-09-printers" depth="quick"}
@@ -453,6 +488,8 @@ Read “lexicographic” as length order: shorter strings first. In plain dictio
 :::
 
 ## Computable functions and their graphs
+
+**Picture it:** a price list. If you can work out each price, you can check whether “tea: 20” is right. And if you can check every entry, you can find the price of tea by trying 1, 2, 3 and so on.
 
 **Spot it:** a function $f$, and a language such as $\{x\#f(x)\}$.
 
@@ -549,6 +586,8 @@ total. A is the stronger statement.
 
 ## Decidable although nobody knows the answer
 
+**Picture it:** two sealed envelopes. One says yes, the other no, and one of them is right. The right answer is lying on the table, even if you do not know in which envelope.
+
 **Spot it:** “nobody knows yet whether…”, or a set about the digits of $\pi$.
 
 :::machine{#fig-switch spec="toc-09-nobody-knows" depth="quick"}
@@ -641,6 +680,8 @@ search the digits and wait, so S is RE, and nothing more is known.
 
 ## Subsets of RE languages, and NP
 
+**Picture it:** a white sheet is as simple as can be. What you can cut out of it is as complicated as you like.
+
 **Spot it:** “every subset of…”, or “a language in NP”.
 
 A subset can be anything. $\Sigma^*$ is regular, and **every** language is a subset of it. NP is the opposite
@@ -727,6 +768,8 @@ Recursive and RE.
 :::
 
 ## Now build a decider
+
+Ask for every situation: where does the machine say **no**?
 
 Both answers are needed. A machine that only says yes is not enough here.
 

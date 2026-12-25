@@ -9,6 +9,7 @@ const slips: PackSlips = {
   },
   close: {
     exactly: swap(s.close, ['    apart = want - got\n    if apart < 0:\n        apart = -apart\n    print("ok" if apart < 0.01 else "FAIL")', '    print("ok" if want == got else "FAIL")']),
+    'too-wide': swap(s.close, ['0.01', '0.1']),
     'one-way': swap(s.close, ['    apart = want - got\n    if apart < 0:\n        apart = -apart', '    apart = want - got']),
   },
   'should-fail': {

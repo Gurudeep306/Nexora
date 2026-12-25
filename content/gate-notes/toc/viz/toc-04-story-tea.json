@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "title": "All orders on one line",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "The rule of a tea stall: a tea or a coffee, then any number of biscuits. Write t, c and b. Which orders follow the rule?",
+ "elements": [
+  {
+   "id": "t",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "t: tea",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c",
+   "type": "icon",
+   "icon": "coffee",
+   "label": "c: coffee",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "b",
+   "type": "icon",
+   "icon": "food",
+   "label": "b: biscuit",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 215,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The shortest order is one tea. The word “or” lets you choose between tea and coffee.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "t"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "or: t + c"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a biscuit after it. “Then” puts one thing behind the other.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "then: (t + c) b"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Three biscuits. You do not want a new line for every number, so the star says: again, as often as you like. Not at all is allowed too.",
+   "patches": [
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "again: (t + c) b*"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A biscuit first, then tea? The recipe cannot make that. “Then” has a direction.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "b"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "t"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "bt is not made"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One short line describes endlessly many orders and keeps out all others. That is a regular expression.",
+   "patches": [
+    {
+     "id": "t",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "c"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "b"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "or, then, again"
+     }
+    }
+   ]
+  }
+ ]
+}

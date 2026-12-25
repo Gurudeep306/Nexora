@@ -609,6 +609,7 @@ func main() {
     },
   },
   questions: {
+    'rec-cp-who': { answer: 0, miss: ['', 'For that t would have to be a pointer.', 's keeps its record.', 't gets every field.'], explain: 'A struct is a value. All its fields are copied, and from then on the two go their own ways.' },
     'rec-out': { code: prog`
 type Point struct{ x, y int }
 

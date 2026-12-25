@@ -122,7 +122,7 @@ export const stack: Page = {
       ],
       avoid: ['A list that must live on after the call: the next page has another kind of memory for that.'],
     },
-    { t: 'breakit', id: 'stack', title: 'One number from a call', say: 'A call works out one number and hands it back. The program prints it.' },
+    { t: 'breakit', id: 'stack', title: 'One number from a call', say: { any: 'It adds 1, 2 and 3. It should print `6`.', c: 'make hands its number to main. It should print `42`.', cpp: 'make hands its number to main. It should print `42`.', rust: 'make hands its number to main. It should print `42`.', go: 'It looks for the smallest of 7, 3 and 9. It should print `3`.' } },
     {
       t: 'recap',
       mistakes: [
@@ -450,7 +450,7 @@ export const objects: Page = {
       ],
       avoid: ['Don’t copy a long list in every round of a loop “to be safe”. Each copy takes time and room.'],
     },
-    { t: 'breakit', id: 'objects', title: 'A change in the right place', say: 'Every change should land, and nothing else should move.' },
+    { t: 'breakit', id: 'objects', title: 'A change in the right place', say: { any: 'Only the first row should change. It should print `1 0`, and under it `0 0`.', cpp: 'Every mark should go up by 10. It should print `80 90 100`.', rust: 'Only b should change. It should print `1 9`.' } },
     {
       t: 'recap',
       mistakes: [
@@ -626,7 +626,7 @@ export const cleanup: Page = {
         { any: 'Don’t wait for the collector to close a file. Close files yourself, at a line you can point to.', python: 'Don’t rely on this to close a file. Use `with`, so that you can point to the line.', c: 'Don’t use a block after its `free`. Even reading it is an error.', cpp: 'Don’t write `new` and `delete` yourself where a vector or a string does the job.', rust: 'You rarely need to call `drop` yourself. The closing brace does it.' },
       ],
     },
-    { t: 'breakit', id: 'cleanup', title: 'Blocks in and out', say: 'Each block should go back once, as soon as nobody needs it.' },
+    { t: 'breakit', id: 'cleanup', title: 'Blocks in and out', say: { any: 'Only the newest page is needed. It should print `pages held: 1`.', c: 'It should print `hi`, give the block back, and end quietly.', cpp: 'It should print `hi`, give the block back, and end quietly.', rust: 'It should give the list back and print `done`.' } },
     {
       t: 'recap',
       mistakes: [
@@ -696,7 +696,7 @@ export const depth: Page = {
     {
       t: 'start',
       title: 'Why waiting has a limit',
-      scene: 'Children in a row hold the numbers 1, 2, 3 and so on. To add them, the last asks the one before, who asks again. Everybody waits.',
+      scene: 'In Recursion you saw it stop after too many calls. Here is why. Children in a row add up numbers: each asks the one before, and waits.',
       before: 'Without a limit in mind, you let every child ask the next one.',
       trouble: 'With ten children that is fine. With a million, there is no room to stand.',
       idea: 'A waiting call keeps its frame, and the stack has an end. Keep the waiting **short**, or use a **loop**.',
@@ -710,7 +710,6 @@ export const depth: Page = {
         go: 'A room stays as it is. Go moves the stack to a larger one, up to a limit.',
       },
       terms: [
-        ['Recursion', 'A function that calls itself, each time with something smaller.'],
         ['Depth', 'How many calls are waiting at the same time.'],
         ['Stack overflow', 'The stack is full, and one more call finds no room.'],
       ],
@@ -773,8 +772,8 @@ export const depth: Page = {
     {
       t: 'lab',
       id: 'depth',
-      title: 'Half each time',
-      ask: { q: 'steps calls itself with half of n until n is 1. How many calls for 1,000,000?', options: ['1000000', '20', '1000', '500000'], answer: 1, miss: ['That would be one step at a time. Here n halves.', '', 'That is far more than halving needs.', 'That is n after the first halving.'], why: 'Halving gets to 1 in no time: 20 frames at most. Depth that halves is safe; depth that grows with n is not.' },
+      title: 'Half each time, in bytes',
+      ask: { q: 'You know this one from Recursion: 20 calls for a million. Say one frame takes 100 bytes. How much stack is that at the deepest point?', options: ['About 100 bytes', 'About 2,000 bytes', 'About 8 million bytes, the whole stack', 'About 100 million bytes'], answer: 1, miss: ['That is one frame. The others wait under it.', '', 'It is nowhere near full.', 'That would be one frame for each number up to a million.'], why: '20 frames of 100 bytes. One call for each number would need 100 million bytes. Depth that halves is safe; depth that grows with n is not.' },
     },
     {
       t: 'use',
@@ -801,21 +800,21 @@ export const depth: Page = {
     },
     {
       t: 'make',
-      id: 'total',
-      title: 'No waiting frames',
-      task: 'Finish `total` with a **loop**: add 1 to n. It must also work for a million.',
+      id: 'fits',
+      title: 'Will it fit?',
+      task: 'The input is three whole numbers: the bytes of the **stack**, the bytes of one **frame**, and how many **calls** wait at the deepest point. Print how many frames fit, then `fits` or `too deep`.',
       tests: [
-        { input: '10\n', output: '55\n' },
-        { input: '1\n', output: '1\n' },
-        { input: '0\n', output: '0\n' },
-        { input: '1000000\n', output: '500000500000\n' },
+        { input: '1000 100 7\n', output: '10\nfits\n' },
+        { input: '1000 100 10\n', output: '10\nfits\n' },
+        { input: '1000 300 4\n', output: '3\ntoo deep\n' },
+        { input: '8000000 80 1000000\n', output: '100000\ntoo deep\n' },
+        { input: '8000000 80 20\n', output: '100000\nfits\n' },
       ],
-      hints: ['One variable collects the sum, so no call has to wait.', 'Start at 0 and add each number from 1 to n.', 'The last answer is larger than two billion, so the sum needs the wide number type already in the code.'],
+      hints: ['How often does one frame go into the stack? That is a division.', 'Half a frame is no use to a call, so what is left over does not count.', 'Compare the calls with the frames that fit. If they are equal, there is just enough room.'],
       slips: [
-        { id: 'stops-early', out: ['45\n', '0\n', '0\n', '499999500000\n'], say: 'The answer is too small by exactly n. Does the loop reach n itself?' },
-        { id: 'only-last', out: ['10\n', '1\n', '0\n', '1000000\n'], say: 'This is just n. Does each number get added, or does it replace the sum?' },
-        { id: 'narrow', out: ['55\n', '1\n', '0\n', '1784293664\n'], say: 'Right for small n, wrong for a million. How large a number fits in an int?', langs: ['java'] },
-        { id: 'waits', out: ['55\n', '1\n', '0\n', { stops: { python: 'RecursionError', js: 'call stack', java: 'StackOverflowError' } }], say: 'It stops at a million: every call waits for the next one, and the stack is full. How many frames does a loop need?', langs: ['python', 'js', 'java'] },
+        { id: 'full', out: ['10\nfits\n', '10\ntoo deep\n', '3\ntoo deep\n', '100000\ntoo deep\n', '100000\nfits\n'], say: 'Ten frames fit, and ten calls wait. Is there one too many?' },
+        { id: 'one-more', out: ['11\nfits\n', '11\nfits\n', '4\nfits\n', '100001\ntoo deep\n', '100001\nfits\n'], say: 'You count one frame too many. The last one would stand partly outside the stack.' },
+        { id: 'bytes', out: ['10\nfits\n', '10\nfits\n', '3\nfits\n', '100000\nfits\n', '100000\nfits\n'], say: 'A million calls are said to fit. Did you compare the calls with the bytes, or with the frames?' },
       ],
     },
     {

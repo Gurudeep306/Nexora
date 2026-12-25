@@ -42,10 +42,11 @@ let r = sum("{=s}");       // @back
 fn age(s: &str)
     -> Result<u32, String> { // @start
   let n: u32 = s.parse()
-    .map_err(              // @parse
-      |_| "no number")?;   // @parse
+    .map_err(|_| format!(  // @parse
+      "{s} is no number"))?; // @parse
   if n > 120 {             // @check
-    return Err("too old".into()); // @check
+    return Err(format!(    // @check
+      "{n} is too old"));  // @check
   }
   Ok(n)                    // @ok
 }
@@ -284,7 +285,7 @@ fn main() {
     }
 }
 `,
-      idiom: 'As in this solution, ? works on an Option too: None goes straight back.',
+      idiom: 'Later in this chapter you meet `?`. With it, the first line is `let top = v.iter().max()?;`: None goes straight back.',
     },
     port: {
       starter: prog`

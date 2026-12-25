@@ -14,11 +14,55 @@ sources:
   - "Nexora's own text, examples and figures. Every run, count and derivation is worked out by _checks/cd/ch05_lessons.py, ch05_practice.py and ch05_tricks.py."
   - "GATE past questions with their official or proved keys, checked by _checks/cd/ch05_pyqs.py."
   - "Definitions checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, section 4.5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A top-down parser starts with S and guesses its way down to the tokens. A bottom-up parser starts with the
-tokens and glues them together until only S is left. It decides later, so it can read more grammars.
+You read a long sentence word by word. After “the”, you wait. After “the old”, you still wait. After “the old man” something clicks: that is one thing, a person. You put the three words together in your head and read on.
+
+You did not guess at the start what kind of sentence it would be. You collected words until a group was complete. This chapter builds parsers that read in the same patient way, **from the words up**.
+
+:::why{#why-shift-reduce}
+- **The problem:** a top-down parser must choose a rule before it has seen what the rule makes. One token is all it knows.
+- **The obvious way:** reshape the grammar until one token is enough, by removing left recursion and common starts.
+- **Where it hurts:** the natural rule `E → E + T` is lost, the tree leans the wrong way, and for some languages no reshaping helps.
+- **The idea:** do not choose early. Put tokens on a pile, and decide only when the **whole** right side of a rule lies there.
+:::
+
+:::viz{#story-dough-viz spec="cd-story-dough" mode="animate"}
+:::
+
+:::terms{#terms-shift-reduce}
+- **Bottom-up:** from the tokens to the start variable. The tree grows from its leaves.
+- **Stack:** a pile. New things go on top, and only the top can be taken off.
+- **Shift:** move the next token onto the stack.
+- **Reduce:** take a complete right side off the top and put its variable there.
+- **LR parser:** the common name of these parsers. They read from the **l**eft, and find a **r**ightmost derivation.
+:::
+
+## Parse one line with a pile of cards
+
+Write each token on a card. The rules are `E → E + T | T` and `T → n`, and the input is `n + n`.
+
+| Pile, top at the right | Still to read | What you do, and why |
+|---|---|---|
+| (empty) | `n + n` | Nothing to group yet. Take a card. |
+| `n` | `+ n` | `n` is a complete T. Replace it. |
+| `T` | `+ n` | A single T, with nothing before it, is an E. Replace it. |
+| `E` | `+ n` | An E may go on with `+`. Take a card. |
+| `E +` | `n` | Not complete. Take a card. |
+| `E + n` | | `n` is a T. Replace it. |
+| `E + T` | | This is the whole rule `E → E + T`. Replace all three. |
+| `E` | | One card, nothing to read. Done. |
+
+Look at the seventh row. The T on top could also become an E, by the rule `E → T`. Then `E + E` would lie there, and no rule fits that.
+
+So “it matches” is not reason enough. **The skill of a bottom-up parser is to know which group is the right one.** The rest of this chapter and the next are about that question.
+
+:::world{#world-shift-reduce}
+- **Yacc and Bison:** build parsers of this kind. PostgreSQL reads its SQL with a Bison grammar.
+- **Reverse Polish calculators:** push numbers on a stack and combine the top two when an operator comes.
+- **Your own head:** in `3 + 4 * 5` you keep `3 +` in mind and finish `4 * 5` first. Keeping it in mind is a shift.
+:::
 
 ## Two moves are enough
 
@@ -37,6 +81,8 @@ We write the stack with its top at the right end, so stack and unread input form
 A **variable** is what exam papers call a non-terminal. A **token** is a terminal.
 
 ## Find the handle
+
+**Picture it:** in a jigsaw two pieces may fit by their edges and still be wrong, because the picture does not go on. The right pair is the one after which the whole can still be finished. That right pair is the handle.
 
 **Spot it:** the word “handle”, or “which reduction comes next”.
 
@@ -198,6 +244,8 @@ It depends on the next token. A parser that never looks ahead cannot read this g
 
 ## Count the reductions
 
+**Picture it:** in a knock-out tournament each match removes one player. With 16 players there are 15 matches, whatever the draw. When every reduction makes the line shorter, you can count them without playing.
+
 **Spot it:** “number of reduction steps”, “maximum number of reduce moves”.
 
 Each reduction makes one inner node of the parse tree. So count nodes, not moves.
@@ -357,6 +405,8 @@ With $k$ uses there are $k + k + 1 = 9$ reductions, so $k = 4$.
 
 ## Which derivation, which parser
 
+**Picture it:** film a wall being built, then play the film backwards. Now you see it being taken down, last brick first. A bottom-up run, played backwards, is a derivation from the start variable.
+
 **Spot it:** “derivation used by LR parsers”, “which of these are bottom-up parsers”.
 
 Write down the lines of a bottom-up run and read them from the last to the first. A derivation appears, and
@@ -489,6 +539,8 @@ Only `A b` and `a A b`. The other two are lines of leftmost derivations.
 :::
 
 ## What the stack can hold
+
+**Picture it:** a half-packed suitcase. If the heavy shoes lie on top of the glasses, you know that something went wrong before. Some piles can be part of a good run, others never.
 
 **Spot it:** “viable prefix”, or “which of these can be on the stack”.
 

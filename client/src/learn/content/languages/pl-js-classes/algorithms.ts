@@ -104,7 +104,7 @@ export const over: Algorithm = {
         S.object('x', 'x', { proto: '' }).object('k', `${c}.prototype`, dog ? { hi: 'ƒ', proto: '' } : { proto: '' }).object('m', 'Animal.prototype', { hi: 'ƒ' })
         S.aim('x', 'proto', 'k', null).aim('k', 'proto', 'm', null)
         t.step('new', dog ? 'x is a Dog. Behind it stands Dog.prototype, and behind that Animal.prototype.' : 'x is a Cat. Cat.prototype is empty: the class has no method.')
-        t.ask({ q: 'x.hi(): what will it say?', answer: dog ? 'Hi, wuff' : 'Hi', wrong: dog ? ['Hi', 'wuff'] : ['Nothing', 'Hi, wuff'], why: dog ? 'Dog calls the hi of Animal and adds to it.' : 'Cat has no hi, so the one of Animal runs.' })
+        t.ask({ q: 'x.hi(): what will it say?', answer: dog ? 'Hi, woof' : 'Hi', wrong: dog ? ['Hi', 'woof'] : ['Nothing', 'Hi, woof'], why: dog ? 'Dog calls the hi of Animal and adds to it.' : 'Cat has no hi, so the one of Animal runs.' })
         if (dog) {
           S.put('k', 'hi', 'ƒ', 'active')
           t.step('new', 'The first hi on the way is the one in Dog.prototype. It runs.')
@@ -113,7 +113,7 @@ export const over: Algorithm = {
           t.step('base', 'super.hi() goes one class up and calls the hi there. It gives "Hi".')
           S.clear()
           S.put('k', 'hi', 'ƒ', 'active')
-          t.step('sub', 'Back in Dog: ", wuff" is added.')
+          t.step('sub', 'Back in Dog: ", woof" is added.')
         } else {
           S.aim('k', 'proto', 'm', 'active')
           t.step('new', 'No hi in Cat.prototype. Go on.')
@@ -122,7 +122,7 @@ export const over: Algorithm = {
           t.step('base', 'Animal.prototype has one. It runs and gives "Hi".')
         }
         S.clear()
-        t.print(dog ? 'Hi, wuff' : 'Hi')
+        t.print(dog ? 'Hi, woof' : 'Hi')
         t.step('after', dog ? 'super.hi() lets you add to a method instead of writing it all again.' : 'What a class does not write itself, it gets from above.')
       },
       { snug: true },

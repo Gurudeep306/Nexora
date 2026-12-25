@@ -1,0 +1,281 @@
+{
+ "version": 1,
+ "title": "Who knows the printer code?",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "You belong to the sales department. A colleague from the workshop gave you today's job. You need the printer code of your department.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "sa",
+   "icon": "building",
+   "label": "Sales",
+   "cx": 110,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 60,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "wo",
+   "icon": "factory",
+   "label": "Workshop",
+   "cx": 530,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 280,
+    "cy": 50
+   }
+  },
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "You",
+   "cx": 320,
+   "cy": 190,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 200
+   }
+  },
+  {
+   "type": "text",
+   "id": "c1",
+   "text": "code 5",
+   "size": 14,
+   "x": 110,
+   "y": 125,
+   "anchor": "middle",
+   "narrow": {
+    "x": 60,
+    "y": 112
+   }
+  },
+  {
+   "type": "text",
+   "id": "c2",
+   "text": "code 9",
+   "size": 14,
+   "x": 530,
+   "y": 125,
+   "anchor": "middle",
+   "narrow": {
+    "x": 280,
+    "y": 112
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ctl",
+   "hidden": true,
+   "from": "me",
+   "to": "wo"
+  },
+  {
+   "type": "arrow",
+   "id": "acc",
+   "hidden": true,
+   "from": "me",
+   "to": "sa"
+  },
+  {
+   "type": "box",
+   "id": "q",
+   "label": "printer code: ?",
+   "size": 15,
+   "x": 170,
+   "y": 250,
+   "w": 300,
+   "h": 40,
+   "narrow": {
+    "x": 14,
+    "y": 275,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 320,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 370
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The workshop sent you. When the job is done, you report back there. That is your way back.",
+   "patches": [
+    {
+     "id": "ctl",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who sent me? The workshop"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You ask the workshop for the code and get 9. But that is the code of the workshop's own printer.",
+   "patches": [
+    {
+     "id": "q",
+     "set": {
+      "label": "printer code: 9",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "wo",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The sender does not know mine"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The right question is another one: where do I belong? To sales. The code there is 5.",
+   "patches": [
+    {
+     "id": "wo",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "acc",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "sa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "label": "printer code: 5",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Where do I belong? Sales"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So you carry two notes: one for the way back, one for where you belong. Often they name the same place. Today they do not.",
+   "patches": [
+    {
+     "id": "wo",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "sa",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two notes, two questions"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A function's record has the same two: the control link leads to the caller, the access link to the function it is written in.",
+   "patches": [
+    {
+     "id": "wo",
+     "set": {
+      "label": "Caller"
+     }
+    },
+    {
+     "id": "sa",
+     "set": {
+      "label": "Written in"
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "label": "Function"
+     }
+    },
+    {
+     "id": "q",
+     "set": {
+      "label": "access link finds the variable"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Control link and access link"
+     }
+    }
+   ]
+  }
+ ]
+}

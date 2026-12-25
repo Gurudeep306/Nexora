@@ -1,0 +1,536 @@
+{
+ "version": 1,
+ "title": "A car park with a number at the gate",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 440,
+  "below": 560
+ },
+ "intro": "A small car park with two places. A board at the gate shows a number: the free places. This number is the semaphore.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "lot",
+   "label": "",
+   "size": 13,
+   "x": 380,
+   "y": 50,
+   "w": 220,
+   "h": 110,
+   "narrow": {
+    "x": 60,
+    "y": 30,
+    "h": 95
+   }
+  },
+  {
+   "type": "text",
+   "id": "ll",
+   "text": "Car park",
+   "size": 14,
+   "x": 490,
+   "y": 38,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 20
+   }
+  },
+  {
+   "type": "icon",
+   "id": "g",
+   "icon": "parking",
+   "label": "Gate",
+   "cx": 320,
+   "cy": 100,
+   "r": 22,
+   "narrow": {
+    "cx": 170,
+    "cy": 190
+   }
+  },
+  {
+   "type": "box",
+   "id": "v",
+   "label": "2",
+   "size": 20,
+   "mono": true,
+   "x": 270,
+   "y": 175,
+   "w": 100,
+   "h": 50,
+   "narrow": {
+    "x": 120,
+    "y": 240,
+    "h": 46
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "car",
+   "label": "A",
+   "cx": 235,
+   "cy": 97,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "car",
+   "label": "A",
+   "cx": 285,
+   "cy": 350,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "b-w",
+   "icon": "car",
+   "label": "B",
+   "cx": 145,
+   "cy": 97,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "b-n",
+   "icon": "car",
+   "label": "B",
+   "cx": 200,
+   "cy": 350,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "c-w",
+   "icon": "car",
+   "label": "C",
+   "cx": 55,
+   "cy": 97,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "c-n",
+   "icon": "car",
+   "label": "C",
+   "cx": 115,
+   "cy": 350,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "d-w",
+   "icon": "car",
+   "label": "D",
+   "cx": 55,
+   "cy": 230,
+   "r": 20,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "d-n",
+   "icon": "car",
+   "label": "D",
+   "cx": 40,
+   "cy": 350,
+   "r": 20,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 490,
+   "y": 205,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 303
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 425
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A arrives. Driving in takes 1 off the number. This operation is called P. The result is 1, so A may pass.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 435,
+      "cy": 97
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 115,
+      "cy": 70
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "cx": 235,
+      "cy": 97
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "cx": 285,
+      "cy": 350
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "cx": 145,
+      "cy": 97
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "cx": 200,
+      "cy": 350
+     }
+    },
+    {
+     "id": "d-w",
+     "set": {
+      "cx": 55,
+      "cy": 97
+     }
+    },
+    {
+     "id": "d-n",
+     "set": {
+      "cx": 115,
+      "cy": 350
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "P: 2 becomes 1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take one place"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "B does the same: 1 becomes 0. The car park is full now, but nobody is waiting yet.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 545,
+      "cy": 97
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 225,
+      "cy": 70
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "cx": 235,
+      "cy": 97
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "cx": 285,
+      "cy": 350
+     }
+    },
+    {
+     "id": "d-w",
+     "set": {
+      "cx": 145,
+      "cy": 97
+     }
+    },
+    {
+     "id": "d-n",
+     "set": {
+      "cx": 200,
+      "cy": 350
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "0"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "P: 1 becomes 0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "0: full, nobody waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "C also takes 1 off, and the result is -1. Below zero means: there is no place for you. C switches off the engine and sleeps in the line.",
+   "patches": [
+    {
+     "id": "b-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "-1",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "P: 0 becomes -1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "-1: one car waits"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "D comes: -2. You can read from the number how many are waiting, without counting them.",
+   "patches": [
+    {
+     "id": "d-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "d-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "-2"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "P: -1 becomes -2"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "-2: two cars wait"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A leaves and adds 1. This operation is called V. The result is -1, so somebody is still waiting, and the first in line is woken: C.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 435,
+      "cy": 97
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 115,
+      "cy": 70
+     }
+    },
+    {
+     "id": "d-w",
+     "set": {
+      "cx": 235,
+      "cy": 97
+     }
+    },
+    {
+     "id": "d-n",
+     "set": {
+      "cx": 285,
+      "cy": 350
+     }
+    },
+    {
+     "id": "v",
+     "set": {
+      "label": "-1"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "V: -2 becomes -1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Give back, wake the first"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The number is -1: C has a place, and D is the one still waiting. Nobody drove round and round looking. They slept until they were called.",
+   "patches": [
+    {
+     "id": "c-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One number and one line"
+     }
+    }
+   ]
+  }
+ ]
+}

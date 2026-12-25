@@ -15,6 +15,48 @@ export const topK: Page = {
       md: `"The 10 best scores out of a million." Sorting everything costs O(n log n) and needs all the data at once. A heap of just k entries does it in one pass, even on a stream that never ends.`,
     },
     {
+      t: 'why',
+      problem: 'A national exam has a million candidates. The website shows the 10 best scores, while results are still coming in.',
+      first: 'Sort all million scores, and take the first ten.',
+      hurts: 'That is about 20 million comparisons, and you must wait until the last score has arrived.',
+      idea: 'Keep a **list of ten** only. A new score needs to beat just one of them: the weakest. So have the weakest on top, ready to leave.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Top k', md: 'The k best items.' },
+        { term: 'Stream', md: 'Data that arrives one by one, perhaps without end.' },
+        { term: 'The bar', md: 'The weakest of the current best k. A newcomer has to pass it.' },
+        { term: 'k-th largest', md: 'That bar, at the end.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-bar',
+      caption: 'Who sits next to the door? Count how many must be asked.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What does sorting do too much?', md: 'It orders 999,990 scores that will never be shown.' },
+        { ask: 'What must I keep while scores come in?', md: 'The best ten so far. A score outside them can never come back in.' },
+        { ask: 'What do I ask when a new one arrives?', md: '"Does it beat the weakest of the ten?" Nothing else.' },
+        { ask: 'So who should be easy to find?', md: 'The weakest. That is why the heap for the **largest** ten has the **smallest** on top. It looks odd, and it is the point.' },
+        { ask: 'So what is the method?', md: 'A heap of size k with the weakest on top: push, and pop when it has k + 1. O(n log k): **top-k**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'The best 3 of 5 9 2 7 8 1',
+      items: [
+        { title: '5 9 2', md: 'Everybody gets in. The weakest is 2.' },
+        { title: '7', md: '7 > 2: out goes 2. Now 5 7 9, and the bar is 5.' },
+        { title: '8', md: '8 > 5: out goes 5. Now 7 8 9, and the bar is 7.' },
+        { title: '1', md: '1 < 7: it does not get in. One comparison, and nothing changes.' },
+        { title: 'Result', md: '7 8 9. The top of the heap, 7, is the 3rd largest.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'heap-topk',
       caption: 'A min-heap of the k largest so far. A new value only gets in by beating the root.',
@@ -81,6 +123,43 @@ int kthLargest(const int *a, int n, int k, int *h) {
       caption: 'Top-k by a score: count first, then keep the k best counts in a min-heap keyed by count.',
       ask: [{ at: 'push', nth: 4, q: 'heap-q-freq-evict' }],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The 2nd largest',
+          ask: 'Values 6 1 8 7. Keep a heap of size 2.',
+          work: ['6; then 1 6.', '8 comes, 1 leaves: 6 8. 7 comes, 6 leaves: 7 8.'],
+          answer: 'the top is 7',
+        },
+        {
+          title: 'Two smallest',
+          ask: 'Which heap do you keep for the 2 smallest of 5 3 9 1?',
+          work: ['The weakest is now the largest of the two: a max-heap.', '5 3; 9 is not better; 1 comes, 5 leaves.'],
+          answer: 'max-heap, result 3 1',
+        },
+        {
+          title: 'Most frequent',
+          ask: 'a b a c a b: the 1 most frequent letter?',
+          work: ['Count first: a 3, b 2, c 1.', 'Then top-k over the counts.'],
+          answer: 'a',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Trending words', md: 'Count each word first, then keep the k largest counts.' },
+        { place: 'Nearest places', md: 'The 5 closest restaurants: keep the 5 smallest distances, with the largest of them on top.' },
+        { place: 'Search engines', md: 'Of many matching pages, only the best page of results is wanted.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Say it aloud',
+      md: '"I keep the best k, so I must be able to throw out the **worst** of them quickly." That sentence tells you which heap to take.',
+    },
     { t: 'check', ids: ['heap-q-freq-key', 'heap-q-topk-closest'] },
     {
       t: 'deeper',
@@ -110,6 +189,46 @@ export const kWayMerge: Page = {
     {
       t: 'md',
       md: `Merging two sorted lists needs one comparison per step. With k lists, comparing all k fronts every step costs O(k). A heap of the fronts picks the smallest in O(log k).`,
+    },
+    {
+      t: 'why',
+      problem: 'Fifty shops send their sales of the day, each list sorted by time. You need one list for the whole company.',
+      first: 'Look at the first entry of all 50 lists, take the earliest, and repeat.',
+      hurts: 'With 1,000,000 entries that is about 50 million looks. In each round, 49 of the 50 first entries are the same as before.',
+      idea: 'Remember them in a heap. When one entry leaves, only **one new entry** comes in, from the same shop. That costs about 6 steps instead of 50.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'k-way merge', md: 'Joining k sorted lists into one sorted list.' },
+        { term: 'Front', md: 'The first entry of a list that has not been taken yet.' },
+        { term: 'N', md: 'The number of entries in all lists together.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-shops',
+      caption: 'Only the shop that has just given a sale sends a new one.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Who can be the first of all?', md: 'Only the first of some list, because each list is sorted. So 50 candidates, not a million.' },
+        { ask: 'After taking one, how many candidates change?', md: 'One. The next entry of the same list comes in, 49 stay.' },
+        { ask: 'Why compare all 50 again?', md: 'No reason. I want a structure that keeps 50 values, gives the smallest, and takes in one new.' },
+        { ask: 'Which one does that?', md: 'A heap. And each entry must say from which list it came, or I do not know who sends the next.' },
+        { ask: 'So what is the method?', md: 'A heap with one entry (value, list, position) per list: **k-way merge**, O(n log k).' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Merge A = 1 5, B = 2 6 and C = 3 4',
+      items: [
+        { title: 'Fill the heap', md: 'The three fronts: 1 (A), 2 (B), 3 (C).' },
+        { title: 'Take 1', md: 'It came from A, so A offers its next: 5. Heap: 2, 3, 5.' },
+        { title: 'Take 2, then 3', md: 'B offers 6, then C offers 4. Heap: 4, 5, 6.' },
+        { title: 'Take 4, 5, 6', md: 'No list has anything left. The result: 1 2 3 4 5 6.' },
+      ],
     },
     {
       t: 'viz',
@@ -197,6 +316,31 @@ int mergeK(int **L, const int *len, int k, int *out, E *h) {
       caption: 'The same idea on a grid of sums: a[i] + b[j] is sorted along each row, so each row is a list.',
       ask: [{ at: 'pop', nth: 3, q: 'heap-q-pairs-next' }],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three lists',
+          ask: '1 4, 2 2 and 3. What does the heap hold after two values were taken?',
+          work: ['Fronts: 1 2 3. Take 1, 4 comes: 2 3 4.', 'Take 2, the other 2 comes: 2 3 4.'],
+          answer: '2 3 4',
+        },
+        {
+          title: 'Smallest sums',
+          ask: 'A = 1 7, B = 2 5. The two smallest sums of one from each?',
+          work: ['Start: 1 + 2 = 3.', 'Next to it: 1 + 5 = 6 and 7 + 2 = 9.'],
+          answer: '3 and 6',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Sorting huge files', md: 'Sort parts that fit into memory, write them out, then merge the parts.' },
+        { place: 'Log viewers', md: 'Logs of many machines are shown as one timeline.' },
+        { place: 'Social feeds', md: 'The newest posts of everyone you follow, joined by time.' },
+      ],
+    },
     { t: 'check', ids: ['heap-q-pairs-start', 'heap-q-matrix-kth'] },
     {
       t: 'deeper',
@@ -224,6 +368,48 @@ export const runningMedian: Page = {
     {
       t: 'md',
       md: `A stream of prices arrives and after every one you must report the median. Re-sorting each time is O(n log n) per value. Two heaps make it O(log n) per value and O(1) per query.`,
+    },
+    {
+      t: 'why',
+      problem: 'A flat costs 40, others 42, 45, 48 and 900 lakh. The average says 215, which describes none of them. The middle value, 45, does. New flats are listed every minute.',
+      first: 'Keep all prices sorted, and read the middle one.',
+      hurts: 'Reading is quick. But each new price must be squeezed into the sorted list, and up to n prices move.',
+      idea: 'Only the **middle** matters. Cut the prices into a lower half and an upper half, and keep the two values that face each other at the cut on top of two heaps.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Median', md: 'The middle value when all are sorted. With an even count, the average of the two in the middle.' },
+        { term: 'Lower half', md: 'A max-heap: its largest is on top.' },
+        { term: 'Upper half', md: 'A min-heap: its smallest is on top.' },
+        { term: 'Rebalance', md: 'Move one value across, so that the halves stay equally large.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-flats',
+      caption: 'Watch the cut. Only the two values beside it are used.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which values does the median need?', md: 'Only the one or two in the middle. All others just have to be on the correct side.' },
+        { ask: 'So how much order do I need?', md: 'Two groups: lower and upper. Inside a group the order does not matter.' },
+        { ask: 'Which member of each group must I reach?', md: 'The largest of the lower one and the smallest of the upper one: those that face each other.' },
+        { ask: 'Which structure gives that?', md: 'A max-heap for the lower half and a min-heap for the upper half.' },
+        { ask: 'What keeps it true?', md: 'A new value goes to its side, then one may move across so that the sizes differ by at most 1: the **two-heap median**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Add 5, 2, 8, 9',
+      items: [
+        { title: '5', md: 'Lower half: 5. Upper half: empty. The median is 5.' },
+        { title: '2', md: 'It belongs to the lower half, which now has two and the other none. Move 5 across. Lower: 2. Upper: 5. Median: 3.5.' },
+        { title: '8', md: 'Upper half: 5 8. One too many, so 5 goes back. Lower: 2 5. Upper: 8. Median: 5.' },
+        { title: '9', md: 'Upper half: 8 9. Both have two. Median: (5 + 8) / 2 = 6.5.' },
+        { title: 'Check', md: 'Sorted: 2 5 8 9. The middle two are 5 and 8.' },
+      ],
     },
     {
       t: 'viz',
@@ -312,6 +498,30 @@ double median(void) {
 }`,
       },
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Three numbers',
+          ask: '7, 1, 4 arrive. The median after each?',
+          work: ['7: 7.', '1 and 7: (1 + 7) / 2 = 4.', '1 4 7: 4.'],
+          answer: '7, 4, 4',
+        },
+        {
+          title: 'Who moves across?',
+          ask: 'Lower: 2 5, upper: 8. Now 4 arrives. What happens?',
+          work: ['4 < 5: it goes to the lower half: 2 4 5.', 'Sizes 3 and 1: the largest, 5, moves across.'],
+          answer: 'lower 2 4, upper 5 8; median 4.5',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Salaries and house prices', md: 'The median is reported because a few extreme values do not pull it.' },
+        { place: 'Response times', md: 'Servers watch the median and the 95th percentile. The same idea works with the cut in another place.' },
+      ],
+    },
     { t: 'check', ids: ['heap-q-median-window'] },
     {
       t: 'deeper',
@@ -343,6 +553,48 @@ export const scheduling: Page = {
       md: `Interviewers love scheduling: meeting rooms, task servers, CPU queues. Under the stories hides one pattern: sort by time, and keep the active things in a heap ordered by when they end.`,
     },
     {
+      t: 'why',
+      problem: 'A college has a list of classes with start and end times. How many rooms does it need, so that no two classes meet in one room?',
+      first: 'For each class, check every room for one that is free.',
+      hurts: 'With 10,000 classes and hundreds of rooms that is millions of checks. Nearly all of them ask about rooms that are still busy.',
+      idea: 'Only one room matters: the one that **gets free first**. If even that one is busy, all are. A heap of end times has it on top.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Interval', md: 'A start time and an end time.' },
+        { term: 'Overlap', md: 'Two intervals that share some time.' },
+        { term: 'End-time heap', md: 'The end times of all busy rooms, the earliest on top.' },
+        { term: 'Greedy', md: 'Always taking the choice that is best right now.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'heap-scene-rooms',
+      caption: 'Each class asks one room only: the one that gets free first.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'In which order should I decide?', md: 'As the day runs: by start time. Then all earlier classes already have their rooms.' },
+        { ask: 'Which room should a new class ask?', md: 'Any free one will do. If the room that ends first is still busy, all others are too.' },
+        { ask: 'So what do I need from the rooms?', md: 'Only the earliest end. Then replace it by the new end.' },
+        { ask: 'Which structure is that?', md: 'A min-heap of end times. Its size is the number of rooms in use.' },
+        { ask: 'So what is the method?', md: '**Sort by start, keep the running ones in a heap by end.** The same pattern plans processors, servers and machines.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Classes 9–11, 9:30–10, 10–12, 10:30–11:30',
+      items: [
+        { title: '9–11', md: 'No room yet. Open room 1. Ends: 11.' },
+        { title: '9:30–10', md: 'The earliest end is 11, which is too late. Open room 2. Ends: 10, 11.' },
+        { title: '10–12', md: 'The earliest end is 10. That room is free. Use it again. Ends: 11, 12.' },
+        { title: '10:30–11:30', md: 'The earliest end is 11, still busy. Open room 3. Ends: 11, 11:30, 12.' },
+        { title: 'Answer', md: '3 rooms. At 10:30 three classes really are running at once.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'heap-rooms',
       caption: 'The heap holds the end time of each busy room. Its root is the room that frees up first.',
@@ -371,6 +623,37 @@ export const scheduling: Page = {
       t: 'idea',
       md: '**Greedy + heap.** When the cheapest choice now is always safe, a min-heap serves it in O(log n). Huffman coding is the same algorithm as the ropes, with letter frequencies.',
       points: ['ropes = Huffman', 'task servers: two heaps (free, busy)', 'Dijkstra: heap of distances'],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two rooms?',
+          ask: 'Classes 1–4, 2–3, 3–5. How many rooms?',
+          work: ['1–4: room 1. 2–3: the earliest end is 4, so room 2.', '3–5: the earliest end is 3, room 2 again.'],
+          answer: '2',
+        },
+        {
+          title: 'Join ropes cheaply',
+          ask: 'Ropes 2 3 4. Joining costs the sum of both lengths. The cheapest total?',
+          work: ['Join the two shortest: 2 + 3 = 5.', 'Then 5 + 4 = 9.'],
+          answer: '5 + 9 = 14',
+        },
+        {
+          title: 'The shortest job first',
+          ask: 'At time 0 the jobs A (5) and B (2) wait. Which first, and what is the average waiting time?',
+          work: ['B first: B waits 0, A waits 2.'],
+          answer: 'B; average 1 instead of 2.5',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Cloud servers', md: 'Each new task goes to the machine that gets free first.' },
+        { place: 'Trains', md: '"How many platforms does the station need?" is the same question.' },
+        { place: 'Data compression', md: 'Huffman coding joins the two rarest symbols again and again, like the ropes below.' },
+      ],
     },
     { t: 'check', ids: ['heap-q-ropes-cost', 'heap-q-sched-pick'] },
     {

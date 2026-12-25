@@ -380,7 +380,7 @@ const refcell: Page = {
           title: 'Good or not?',
           ask: '`let c = RefCell::new(5); let a = c.borrow(); let b = c.borrow();` And with `borrow_mut` for b?',
           work: ['Two readers at once: allowed.', 'With `borrow_mut`, a writer wants to get in while a is reading.'],
-          answer: 'The first is fine. The second panics: a `BorrowMutError`, already borrowed.',
+          answer: 'The first is fine. The second stops the program: `RefCell already borrowed`.',
         },
         {
           title: 'The guard stays too long',

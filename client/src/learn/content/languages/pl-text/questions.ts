@@ -158,7 +158,7 @@ export const questions: Question[] = [
     kind: 'mcq',
     difficulty: 'medium',
     title: 'What happened to s?',
-    prompt: 'In Java, Python, JavaScript or Go, `s` is "cat". A line asks for `s` in capitals and doesn\'t store the answer. What is `s` now?',
+    prompt: '`s` is "cat". A line asks for `s` in capitals and doesn\'t store the answer. What is `s` now?',
     options: ['"CAT"', 'Empty', '"cat"', '"Cat"'],
     answer: 2,
     miss: ['The capitals went into a new text, not into s.', 'Nothing was taken out of s.', '', 'Every letter gets a capital, but in the new text.'],

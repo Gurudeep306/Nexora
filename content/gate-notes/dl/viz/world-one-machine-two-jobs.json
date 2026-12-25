@@ -1,0 +1,1019 @@
+{
+ "version": 1,
+ "title": "One machine that adds and subtracts",
+ "width": 640,
+ "height": 306,
+ "narrow": {
+  "width": 360,
+  "height": 306
+ },
+ "intro": "A small machine adds two 4-bit numbers. It has one switch and one warning lamp.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "One adding machine, and a switch that makes it subtract",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "An adder with a subtract switch",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "n0",
+   "type": "text",
+   "x": 24,
+   "y": 78,
+   "text": "A",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 13
+   }
+  },
+  {
+   "id": "r00",
+   "type": "box",
+   "x": 190,
+   "y": 60,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "r01",
+   "type": "box",
+   "x": 232,
+   "y": 60,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "r02",
+   "type": "box",
+   "x": 274,
+   "y": 60,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "r03",
+   "type": "box",
+   "x": 316,
+   "y": 60,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 370,
+   "y": 78,
+   "text": "",
+   "size": 16,
+   "weight": "bold",
+   "narrow": {
+    "x": 282,
+    "size": 14
+   }
+  },
+  {
+   "id": "n1",
+   "type": "text",
+   "x": 24,
+   "y": 130,
+   "text": "B",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 13
+   }
+  },
+  {
+   "id": "r10",
+   "type": "box",
+   "x": 190,
+   "y": 112,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "r11",
+   "type": "box",
+   "x": 232,
+   "y": 112,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "r12",
+   "type": "box",
+   "x": 274,
+   "y": 112,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "r13",
+   "type": "box",
+   "x": 316,
+   "y": 112,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 370,
+   "y": 130,
+   "text": "",
+   "size": 16,
+   "weight": "bold",
+   "narrow": {
+    "x": 282,
+    "size": 14
+   }
+  },
+  {
+   "id": "n2",
+   "type": "text",
+   "x": 24,
+   "y": 182,
+   "text": "B, after the switch",
+   "size": 15,
+   "tone": "muted",
+   "only": "wide"
+  },
+  {
+   "id": "n2-n",
+   "type": "text",
+   "x": 10,
+   "y": 182,
+   "text": "B switched",
+   "size": 13,
+   "tone": "muted",
+   "only": "narrow"
+  },
+  {
+   "id": "r20",
+   "type": "box",
+   "x": 190,
+   "y": 164,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "r21",
+   "type": "box",
+   "x": 232,
+   "y": 164,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "r22",
+   "type": "box",
+   "x": 274,
+   "y": 164,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "r23",
+   "type": "box",
+   "x": 316,
+   "y": 164,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 370,
+   "y": 182,
+   "text": "",
+   "size": 16,
+   "weight": "bold",
+   "narrow": {
+    "x": 282,
+    "size": 14
+   }
+  },
+  {
+   "id": "n3",
+   "type": "text",
+   "x": 24,
+   "y": 242,
+   "text": "answer",
+   "size": 15,
+   "tone": "muted",
+   "narrow": {
+    "x": 10,
+    "size": 13
+   }
+  },
+  {
+   "id": "r30",
+   "type": "box",
+   "x": 190,
+   "y": 224,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 118,
+    "w": 33
+   }
+  },
+  {
+   "id": "r31",
+   "type": "box",
+   "x": 232,
+   "y": 224,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 156,
+    "w": 33
+   }
+  },
+  {
+   "id": "r32",
+   "type": "box",
+   "x": 274,
+   "y": 224,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 194,
+    "w": 33
+   }
+  },
+  {
+   "id": "r33",
+   "type": "box",
+   "x": 316,
+   "y": 224,
+   "w": 37,
+   "h": 36,
+   "mono": true,
+   "label": "",
+   "size": 18,
+   "narrow": {
+    "x": 232,
+    "w": 33
+   }
+  },
+  {
+   "id": "v3",
+   "type": "text",
+   "x": 370,
+   "y": 242,
+   "text": "",
+   "size": 16,
+   "weight": "bold",
+   "narrow": {
+    "x": 282,
+    "size": 14
+   }
+  },
+  {
+   "id": "sw",
+   "type": "box",
+   "x": 490,
+   "y": 112,
+   "w": 110,
+   "h": 36,
+   "tone": "muted",
+   "label": "+",
+   "size": 18,
+   "narrow": {
+    "x": 300,
+    "w": 50
+   }
+  },
+  {
+   "id": "lamp",
+   "type": "icon",
+   "cx": 545,
+   "cy": 238,
+   "r": 22,
+   "icon": "bulb",
+   "tone": "muted",
+   "narrow": {
+    "cx": 325,
+    "r": 18
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 288,
+   "text": "Four bits, with a minus sign: −8 to 7",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The switch is at plus. B goes through unchanged, and the machine adds: 5 + 2 = 7.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r20",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r22",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r23",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r30",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r32",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r33",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "text": "7",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "label": "+",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Switch at +: B passes through",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Turn the switch to minus. Now each bit of B is flipped, and one extra 1 goes in at the right: 5 − 2 = 3.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r20",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r22",
+     "set": {
+      "label": "0",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r23",
+     "set": {
+      "label": "1",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r30",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "label": "0",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r32",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "r33",
+     "set": {
+      "label": "1",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "text": "5"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "text": "2"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "text": "+ 1"
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "text": "3",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "label": "−",
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Switch at −: flip B, and add 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It is still only adding: 0101 + 1101 + 1. No second machine was needed, only a flip on four wires.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One switch does both: the flip and the + 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Back to plus: 6 + 3. The answer reads −7! Nine does not fit, because the largest number here is 7.",
+   "patches": [
+    {
+     "id": "r00",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r01",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r02",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r03",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r10",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r11",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r12",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r13",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r20",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r21",
+     "set": {
+      "label": "0",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r22",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r23",
+     "set": {
+      "label": "1",
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r30",
+     "set": {
+      "label": "1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r31",
+     "set": {
+      "label": "0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r32",
+     "set": {
+      "label": "0",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r33",
+     "set": {
+      "label": "1",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "v0",
+     "set": {
+      "text": "6"
+     }
+    },
+    {
+     "id": "v1",
+     "set": {
+      "text": "3"
+     }
+    },
+    {
+     "id": "v2",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "v3",
+     "set": {
+      "text": "−7",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "sw",
+     "set": {
+      "label": "+",
+      "tone": "muted",
+      "fill": "muted"
+     }
+    },
+    {
+     "id": "lamp",
+     "set": {
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "The bits are 1001, and a leading 1 means minus",
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the machine has a warning lamp. It lights when the last two carries differ, and then the answer is not trusted.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "text": "This lamp is the overflow flag",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

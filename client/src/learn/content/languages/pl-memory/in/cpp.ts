@@ -547,25 +547,26 @@ int main() {
 }
 `,
     },
-    total: {
-      idiom: '`long long` for sums, and a plain `for` loop.',
+    fits: {
+      idiom: '`/` between two ints drops the rest, and that is just what you need here.',
       starter: prog`
 #include <iostream>
 
-long long total(int n) {
-    // add 1 to n with a loop
-    return n;
-}
-
 int main() {
-    int n;
-    std::cin >> n;
-    std::cout << total(n) << "\n";
+    int stack, frame, calls;
+    std::cin >> stack >> frame >> calls;
+    int fit = 0;  // how many frames fit?
+    std::cout << fit << "\n" << "fits" << "\n";  // or too deep?
 }
 `,
     },
   },
   questions: {
+    'mem-dep-catch': { answer: 2, miss: ['There is no error to catch. The system ends the program.', 'No call is ever skipped quietly.', ''], explain: 'The program is ended on the spot. So the depth has to be right from the start, or you write a loop.' },
+    'mem-cln-after': { title: 'Using it too late', prompt: 'A program deletes a block and then reads from it. What happens?', options: ['The compiler always refuses it', 'It always stops with an error', 'It always reads 0', 'Anything: old numbers, wrong numbers or a crash'], answer: 3, miss: ['Some compilers warn, but this may be compiled.', 'Sometimes it does. You can’t count on it.', 'Nobody clears a block when it is freed.', ''], explain: 'The block may already hold something else. C++ calls this undefined behaviour. With an owner such as a vector you rarely get there.' },
+    'mem-cln-match': { prompt: 'A vector is a local variable. When is its block freed?', options: ['When you call delete', 'At the closing brace of the vector’s room', 'When a collector next runs', 'Only when the program ends'], miss: ['The vector does that for you.', '', 'C++ has no collector.', 'Then every call would leave a block behind.'], explain: 'The room ends, the owner goes, and it takes its block along.' },
+    'mem-obj-which': { prompt: 'a is a vector of three numbers. What does `auto b = a;` copy?', options: ['Every number in the vector', 'Only the address of the numbers', 'Nothing. b is empty', 'Only the first number'], answer: 0, miss: ['', 'That is what a pointer does. A vector copies its numbers.', 'b has the same three numbers.', 'A vector is copied as a whole.'], explain: 'b gets a block of its own. A change in b is not seen in a.' },
+    'mem-heap-who': { answer: 1, options: ['You, by calling delete each time', 'Its owner, when the owner’s room ends', 'A collector, some time later', 'A count of the arrows, when it reaches 0'], miss: ['With an owner such as a vector you never write that.', '', 'Nothing runs beside your program to look for old blocks.', 'Only a shared_ptr counts. A vector or a unique_ptr is the only owner.'], explain: 'A vector or a unique_ptr owns its block and frees it at the closing brace.' },
     'mem-stk-local': { code: prog`
 int tick() {
     int n = 10;

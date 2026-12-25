@@ -20,6 +20,13 @@ const CT = 'counting-windows'
 const WM = 'window-maximum'
 
 export const questions: Question[] = [
+  /* ── What a sliding window is ── */
+  num('sw-q-overlap-total', 'what-is-a-sliding-window', 'easy', 'The third block', 'Rain is 4 0 7 2 9 1 3. The block of days 1 to 3 has total 9. Day 4 (9 mm) comes in and day 1 (0 mm) goes out. What is the new total?', 18, '9 + 9 − 0 = 18. Check: 7 + 2 + 9 = 18. The days 2 and 3 were never added again.'),
+  num('sw-q-overlap-share', 'what-is-a-sliding-window', 'easy', 'Shared days', 'Two neighbouring blocks of **30** days: one starts on day 0, the next on day 1. How many days are in both?', 29, 'Only day 0 is left out and only day 30 is new. Days 1 to 29 are in both blocks: 29 days.'),
+  mcq('sw-q-overlap-fit', 'what-is-a-sliding-window', 'medium', 'Is it a window question?', 'Which question can **not** be answered with a sliding window?', ['The largest total of any 5 days, not necessarily in a row', 'The largest total of 5 days in a row', 'The longest run of days without rain', 'The number of vowels in each stretch of 10 letters'], 0, 'A window is a stretch of neighbours. "Any 5 days" may be far apart, so nothing slides; you would simply take the 5 largest values. The other three all ask about cells side by side.'),
+  num('sw-q-overlap-moves', 'what-is-a-sliding-window', 'medium', 'Work per slide', 'The window is **1,000** cells long and you keep its sum. How many additions and subtractions does one slide need?', 2, 'One addition for the cell that comes in and one subtraction for the cell that goes out. The length of the window does not matter.'),
+  order('sw-q-overlap-order', 'what-is-a-sliding-window', 'easy', 'Best block of k days', 'Put the steps in order.', ['Add up the first k days', 'Take in the next day', 'Take away the day that is now too old', 'Compare the total with the best so far'], 'The first block has to be added in full. After that every slide brings one day in, lets one go, and only then holds exactly k days, so only then may it be compared.'),
+
   /* ── Fixed window ── */
   num('sw-q-fixed-next', FX, 'easy', 'The next sum', 'a = 2 −1 3 4 −2 6 −5 1 4, k = 3. The window a[1..3] = −1 3 4 has sum 6. It slides to a[2..4]. What is the new sum?', 5, 'Add the value entering, a[4] = −2, and drop the value leaving, a[1] = −1: 6 + (−2) − (−1) = 5.', 'New sum = old sum + entering − leaving.'),
   num('sw-q-fixed-count', FX, 'easy', 'How many windows?', 'An array has n = 10 values. How many windows of size k = 4 does it have?', 7, 'Windows start at 0, 1, …, n − k = 6: that is n − k + 1 = 7 windows.'),

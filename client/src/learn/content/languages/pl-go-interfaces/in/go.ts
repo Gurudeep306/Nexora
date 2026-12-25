@@ -194,7 +194,7 @@ func (c *counter) Write(p []byte) (int, error) {
   },
   breaks: {
     star: goMistake({
-      code: goMain([], `	var s speaker = dog{"wuff"}
+      code: goMain([], `	var s speaker = dog{"woof"}
 	fmt.Println(s.speak())
 `, `type speaker interface{ speak() string }
 
@@ -206,8 +206,8 @@ func (d *dog) speak() string { return d.sound }`),
       shows: 'main.go:12:18: cannot use dog{…} (value of struct type dog) as speaker value in variable declaration: dog does not implement speaker (method speak has pointer receiver)\n',
       match: 'dog does not implement speaker (method speak has pointer receiver)',
       why: 'speak belongs to *dog, the pointer. So a dog does not have it, but &dog does.',
-      fix: [['dog{"wuff"}', '&dog{"wuff"}']],
-      out: 'wuff\n',
+      fix: [['dog{"woof"}', '&dog{"woof"}']],
+      out: 'woof\n',
     }),
     field: goMistake({
       code: goMain([], `	var s shape = square{3}

@@ -14,7 +14,7 @@ const slips: PackSlips = {
   },
   rule: {
     below: swap(s.rule, ['(p - 20).max(0)', 'p - 20']),
-    other: swap(s.rule, ['_ => Box::new(Same)', '"same" => Box::new(Same),\n        _ => Box::new(Minus)']),
+    other: swap(s.rule, ['_ => Rule::Same', '"none" => Rule::Same,\n        _ => Rule::Minus']),
   },
   pipe: {
     back: swap(s.pipe, ['for f in &steps {', 'for f in steps.iter().rev() {']),

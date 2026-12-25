@@ -17,11 +17,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-Give a Turing machine ten tapes, or let it guess. It becomes faster and easier to design, and it accepts
-**no new language**. Take away its scratch space, and it falls all the way back to a DFA. This lesson
-shows which changes matter.
+You solve a long problem with one narrow strip of paper. Then somebody gives you three sheets and a friend to help. Everything goes faster. But is there a problem you can solve **now** and could not solve before, even with all the time in the world?
+
+:::why{#why-tm-variants}
+- **The problem:** Turing's machine looks poor. Real computers have more: many memories, jumps, several processors.
+- **The obvious way:** define a stronger machine for each of them, and prove everything again.
+- **Where it hurts:** what would a sentence such as “this cannot be computed” be worth, if the next machine could do it?
+- **The idea:** show that the plain machine can **play** the richer one, step by step. It takes longer, and it comes to the same answer. So we may use whichever machine is easiest to think with.
+:::
+
+:::viz{#story-sheets-viz spec="toc-09-story-sheets" mode="animate"}
+:::
+
+:::terms{#terms-tm-variants}
+- **To simulate:** to do step by step what another machine would do.
+- **Track:** one of several rows that lie on the same tape.
+- **Queue:** a line of people. Put in at the back, take out at the front.
+- **Counter:** a memory that knows only one number, and whether it is zero.
+- **Nondeterministic:** several moves may be possible, and one good run is enough.
+- **RE:** the languages that Turing machines accept. The next lesson explains the word.
+- **Constant space:** a fixed number of work cells, however long the input is.
+:::
+
+:::world{#world-tm-variants}
+- **Phones play old game consoles:** a program imitates the old machine step by step. That is a simulation.
+- **Virtual machines:** one computer plays several others.
+- **All programming languages are equally strong:** what can be computed in Python can be computed in C. They differ in speed and comfort, not in what is possible.
+:::
 
 ## Which changes matter?
+
+**Look at what is taken away or added.** More places, more hands and more guesses only save time. What matters is whether the machine can still **store without a limit** and **come back** to what it has stored.
 
 The test is always the same: can the plain machine **imitate** the new one, move by move?
 
@@ -40,6 +66,8 @@ The test is always the same: can the plain machine **imitate** the new one, move
 prove this, because “procedure” has no exact definition. Every model tried so far agrees with it.
 
 ## Many tapes on one tape
+
+**Picture it:** you have three notebooks but only one roll of paper. Rule three lines on it, one for each notebook, and mark with a dot where you are in each.
 
 **Spot it:** “a multi-tape machine”, “two-way infinite tape”, “k heads”.
 
@@ -139,6 +167,8 @@ Yes, although no PDA can. “More heads add nothing” is true only for machines
 
 ## Two stacks, a queue, two counters
 
+**Picture it:** a pile of cards on the left and one on the right. Move the top card across, and you have gone one step along the row. Nothing gets lost any more.
+
 **Spot it:** “a PDA with two stacks”, “a finite automaton with a queue”, “with two counters”.
 
 One stack loses what it pops. A second stack can keep it.
@@ -232,6 +262,8 @@ Doubling gives `11010`.
 :::
 
 ## Nondeterministic machines
+
+**Picture it:** you look for the way out of a cave with many branches, and some have no end. Do not run down one of them. Look one step into all, then two steps into all.
 
 **Spot it:** “a nondeterministic Turing machine”, “at most k choices”, “some branch accepts”.
 
@@ -339,6 +371,8 @@ No. Swapping works only for deterministic machines that always halt.
 
 ## Read-only input and constant work space
 
+**Picture it:** a book you may read but not write in, and a slip of paper with room for three digits. However thick the book is, the slip can show only a fixed number of things.
+
 **Spot it:** “read-only input tape”, “constant-size work tape”, “may not write”.
 
 Count what the machine can remember. The work tape has a **fixed number of possible contents**, and the
@@ -437,6 +471,8 @@ language is regular. The other direction is short: a DFA is such a machine that 
 :::
 
 ## Now build one
+
+Without a pencil only the state can remember. So say what it has to remember.
 
 This machine cannot write, so the table has no write column. It may still walk back.
 

@@ -14,12 +14,33 @@ sources:
   - "Nexora's own text, examples and figures. Every repaired grammar is compared with the given one on all short strings by _checks/cd/ch03_lessons.py, ch03_examples.py and ch03_tricks.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch03_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.3; Hopcroft, Motwani and Ullman, chapter 7."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A top-down parser starts at the start variable and sees **one** token of the input. That token must be
-enough to choose the rule. Two shapes make this impossible: a variable that comes first in its own
-rule, and two rules that begin in the same way.
+You stand at a fork with two signs. Both begin with “To the station, then…”, and a bush hides the rest. Which road is yours? You cannot tell until the signs differ.
+
+A parser that reads from left to right stands at such forks all the time. It sees **one** token and must choose a rule.
+
+This lesson finds the two shapes of rules that make the choice impossible, and rewrites them so that nothing of the language is lost.
+
+:::why{#why-repair}
+- **The problem:** the simplest kind of parser starts at the top of the tree and picks a rule by looking at the next token only.
+- **The obvious way:** if the choice is not clear, try the first rule. If it fails, come back and try the next.
+- **Where it hurts:** with several tries at every step, the work can double again and again: 20 such steps may mean a million tries. And the rule `E → E + T` is worse: it asks for an E before anything is read, forever.
+- **The idea:** keep the strings and change only the rules. Put a real token first, and delay each choice until the tokens show the answer.
+:::
+
+:::viz{#story-fork-viz spec="cd-story-fork" mode="animate"}
+:::
+
+:::terms{#terms-repair}
+- **Top-down parser:** starts with the start variable and replaces variables until the input appears.
+- **Left recursive:** a variable that can stand first in what it makes, as E does in `E → E + T`.
+- **ε (epsilon):** the empty string, “nothing at all”. A rule `A → ε` lets A vanish.
+- **Left factoring:** writing a common beginning once, as you write `x(a + b)` for `xa + xb`.
+- **α and β:** stand for any row of symbols, so one rule can speak about many.
+- **A':** read “A prime”. A fresh variable that continues the work of A.
+:::
 
 :::machine{#fig-one-token spec="cd-03-one-token" depth="quick"}
 :::
@@ -27,7 +48,32 @@ rule, and two rules that begin in the same way.
 After this lesson you can find both shapes, remove them, and say what a repaired grammar still does
 not promise.
 
+## Be the parser for a moment
+
+Your grammar is `L → L , id | id`, a list of names. The input is `a , b , c`. You are at the start and see `a`.
+
+1. Rule 1 says: first find an L. You have read nothing, and see `a`.
+2. To find an L you ask rule 1 again: first find an L. You still see `a`.
+3. And again. You never get to read a letter. A program would do this until its memory is full.
+
+Rule 2 would have worked for the first name, but then you could not go on with the comma. What helps? Say in your own words what such a list **is**: one name, and then any number of “comma, name”. Write exactly that:
+
+- `L → id L'`: first the name. Something is read at once.
+- `L' → , id L' | ε`: if a comma comes, go on. If not, stop.
+
+Now play again. You see `a` and read it. You see a comma, so you take the first rule of L'. You see `b`. After `c` no comma follows, so L' becomes nothing. **Every choice was made by one look.**
+
+The lists are the same as before. Only the order in which the rules find them has changed.
+
+:::world{#world-repair}
+- **Hand-written parsers:** the code for a list usually reads “one item, then while a comma follows, another item”. That is the repaired rule as a loop.
+- **ANTLR 4:** this parser generator rewrites direct left recursion by itself, so that you may write `E → E + E` style rules.
+- **Phone menus:** “for billing press 1, for new orders press 2” ask one question at a time, and never start two options with the same key.
+:::
+
 ## Is it left recursive?
+
+**Picture it:** you look up “big” in a dictionary and find “see large”. Under “large” stands “see big”. You turn pages and learn nothing. A left recursive variable sends the parser round the same way, directly or through others.
 
 **Spot it:** “which grammar is free from left recursion?”
 
@@ -161,6 +207,8 @@ Only **I**. In III the ε does not matter: the loop uses `A' → S`.
 :::
 
 ## Remove direct left recursion
+
+**Picture it:** a train. You could describe it as “a train and one more wagon”, and you would never reach the engine. Or you say “an engine, then wagons”. Same trains, but now the description starts with something you can touch.
 
 **Spot it:** a rule `A → A …`, and “remove the left recursion”.
 
@@ -323,6 +371,8 @@ Two trees are left.
 
 ## Remove indirect left recursion
 
+**Picture it:** A says “ask B”, and B says “ask A”. To end this, write B's answer directly into A's paper. Then only A still points at itself, and you already know how to repair that.
+
 **Spot it:** no rule starts with its own variable, but the arrows make a loop.
 
 Make it direct. Put the rules of one variable into the other, and the loop becomes one step. Then
@@ -453,6 +503,8 @@ the same strings with 6.
 
 ## Left factoring
 
+**Picture it:** two bus lines run the same way for five stops and then part. You need not decide at your door. Take either for five stops, and decide where they part. Left factoring moves the decision to that stop.
+
 **Spot it:** two rules of one variable start with the same symbols.
 
 The parser sees `id` and both rules fit. Do not choose yet. Write the common start once and let a
@@ -568,6 +620,8 @@ On `else` both rules of S' still fit.
 :::
 
 ## What can always be done to a grammar?
+
+**Picture it:** a garage lists what it repairs on any car: brakes yes, lights yes, making it fly no. For grammars such a list exists too. It is worth knowing which wishes can always be granted, because exam statements like to promise too much.
 
 **Spot it:** “which statements are true?”, “any context-free grammar can be converted …”
 

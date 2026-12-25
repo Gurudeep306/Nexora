@@ -1,0 +1,423 @@
+{
+ "version": 1,
+ "title": "The gate with two states",
+ "width": 640,
+ "height": 290,
+ "narrow": {
+  "width": 360,
+  "height": 290
+ },
+ "intro": "A metro gate gets two signals: a valid card was shown, or somebody walks through. It must know what to do.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "What must a metro gate remember?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "What must the gate remember?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "L",
+   "type": "circle",
+   "cx": 210,
+   "cy": 118,
+   "r": 48,
+   "label": "locked",
+   "size": 15,
+   "narrow": {
+    "cx": 86,
+    "r": 42,
+    "size": 13
+   }
+  },
+  {
+   "id": "O",
+   "type": "circle",
+   "cx": 430,
+   "cy": 118,
+   "r": 48,
+   "label": "open",
+   "size": 15,
+   "narrow": {
+    "cx": 274,
+    "r": 42,
+    "size": 13
+   }
+  },
+  {
+   "id": "lo",
+   "type": "line",
+   "points": [
+    [
+     252,
+     102
+    ],
+    [
+     388,
+     102
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      122,
+      102
+     ],
+     [
+      238,
+      102
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ol",
+   "type": "line",
+   "points": [
+    [
+     388,
+     134
+    ],
+    [
+     252,
+     134
+    ]
+   ],
+   "narrow": {
+    "points": [
+     [
+      238,
+      134
+     ],
+     [
+      122,
+      134
+     ]
+    ]
+   }
+  },
+  {
+   "id": "tlo",
+   "type": "text",
+   "x": 320.0,
+   "y": 89,
+   "text": "card →",
+   "size": 15,
+   "anchor": "middle",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "tol",
+   "type": "text",
+   "x": 320.0,
+   "y": 148,
+   "text": "← walk",
+   "size": 15,
+   "anchor": "middle",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "g",
+   "type": "icon",
+   "cx": 80,
+   "cy": 222,
+   "r": 22,
+   "icon": "doorclosed",
+   "tone": "muted",
+   "narrow": {
+    "cx": 60
+   }
+  },
+  {
+   "id": "ev",
+   "type": "text",
+   "x": 130,
+   "y": 222,
+   "text": "nobody here",
+   "size": 16,
+   "weight": "bold",
+   "narrow": {
+    "x": 100,
+    "size": 14
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 270,
+   "text": "It has seen nothing yet",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Someone pushes the gate without a card. It is locked, and it stays locked.",
+   "patches": [
+    {
+     "id": "L",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "O",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ol",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "icon": "doorclosed",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "push, no card",
+      "tone": "danger"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "locked + walk: still locked",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A card is shown. The same gate is now in another state: open.",
+   "patches": [
+    {
+     "id": "O",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "L",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ol",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "icon": "door",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "card shown",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "locked + card: go to open",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now a push goes through, and the gate locks behind the person. The same push had another result before.",
+   "patches": [
+    {
+     "id": "L",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "O",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ol",
+     "set": {
+      "tone": "success"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "icon": "doorclosed",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "walks through",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "open + walk: go to locked",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A person shows the card twice by mistake. The first makes it open, the second changes nothing.",
+   "patches": [
+    {
+     "id": "O",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "L",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "lo",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "ol",
+     "set": {
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "icon": "door",
+      "tone": "success"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "card, card again",
+      "tone": "warning"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "open + card: still open",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "It need not remember names, times or how many people passed. One of two words is enough: that is a state.",
+   "patches": [
+    {
+     "id": "L",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "O",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "ev",
+     "set": {
+      "text": "two states: one flip-flop",
+      "tone": "ink"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "What it must remember is its state",
+      "tone": "ink"
+     }
+    }
+   ]
+  }
+ ]
+}

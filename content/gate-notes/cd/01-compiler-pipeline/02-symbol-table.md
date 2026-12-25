@@ -14,14 +14,61 @@ sources:
   - "Nexora's own text, examples and figures. Every offset, count and binding is worked out by _checks/cd/ch01_lessons.py and ch01_practice.py."
   - "PYQs: src/gate/questions.json (cd/runtime, cd/lexical); every key derived again in _checks/cd/ch01_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools, sections 1.2 and 2.7."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-The scanner throws the letters of a name away. The type checker needs its type, and the code generator needs its
-address. One table remembers all of it. By the end of this lesson you can say who writes and who reads it, and find
-the declaration that a name means.
+You write `int count;` on line 1 and `count = count + 1;` on line 90. How does the compiler still know on line 90 that `count` is a whole number, and where it lies in memory?
+
+The words themselves do not say it. The scanner sees five letters, the parser sees “a name”. Somebody must have written it down on line 1 and kept the note.
+
+:::why{#why-symbol-table}
+- **The problem:** a name is declared once and used in many places, by many phases. Each use needs its type, its size and its address.
+- **The obvious way:** when a name turns up, read the program again from the top until its declaration appears.
+- **Where it hurts:** a file with 2,000 lines and 5,000 uses of names would be read thousands of times. And two blocks may both declare an `x`: which one did you mean?
+- **The idea:** write each declaration into one shared table the moment it is read. After that a single look answers everything.
+:::
+
+:::viz{#story-names-viz spec="cd-story-names" mode="animate"}
+:::
+
+:::terms{#terms-symbol-table}
+- **Declaration:** the line that introduces a name and its type, such as `int count;`.
+- **Attribute:** one fact about a name: its type, its size, the line where it was declared.
+- **Offset:** how many bytes the variable stands behind the start of its memory area.
+- **Block:** the part of a program between `{` and `}`.
+- **Scope:** the part of the program in which a declaration counts.
+- **Hash table:** a table that computes from the name itself where its row is, so it hardly ever has to search.
+:::
+
+## Keep the table by hand
+
+Think of the visitors' book at the gate of an office. A visitor signs once in the morning. Later the canteen, the lift guard and the parking man all look into the same book, and nobody asks the visitor again.
+
+Now do it for this small program:
+
+```
+1  int n;
+2  char c;
+3  n = n + 1;
+4  total = n;
+```
+
+1. **Line 1** introduces `n`. New row: name `n`, type `int`, size 4, offset 0.
+2. **Line 2** introduces `c`. New row: name `c`, type `char`, size 1. The first 4 bytes are taken, so its offset is 4.
+3. **Line 3** uses `n`. Look it up: an `int`, so adding 1 is fine. The code generator will read offset 0 from the same row.
+4. **Line 4** uses `total`. No declaration ever filled in its type. So the compiler can say “total is not declared”, and it can say it only because it keeps the book.
+
+Notice what is **not** in the book: the value of `n`. The compiler is finished before the program runs, so it cannot know the value. It only knows where the value will be.
+
+:::world{#world-symbol-table}
+- **Your editor:** “Go to definition” and “Rename” look the name up in a table of the same kind.
+- **A debugger:** shows `count = 7` in place of a bare address, because the compiler can save names, types and places beside the program.
+- **Error messages:** “did you mean `count`?” compares your misspelt name with the names in the table.
+:::
 
 ## What is in it, and who uses it
+
+**Picture it:** a patient's file in a hospital. The reception opens it with a name only. The nurse adds the weight, the doctor the diagnosis, and the pharmacy only reads. One file, many hands, and each adds or needs something else.
 
 **Spot it:** “which statement about the symbol table is false?”, or “which data structure holds the attributes of variables?”.
 
@@ -140,6 +187,10 @@ Hash table: 1
 :::
 
 ## Find a name through nested blocks
+
+**Picture it:** in your class there is one Ravi, and in the whole school another. Someone in your classroom calls “Ravi!”, and everyone there looks at the near one.
+
+Only if the class has none do you think of the other. Blocks inside blocks work the same way.
 
 **Spot it:** the same name is declared in several blocks, and you say which one is meant.
 

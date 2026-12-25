@@ -18,12 +18,36 @@ sources:
 updated: "2026-10-18"
 ---
 
-A minimal expression is only useful once it is built. This lesson measures what "minimal" costs in
-hardware (literals, gates, gate inputs), turns minimal SOPs and POSs into NAND–NAND and NOR–NOR
-circuits, counts the fewest 2-input gates a function needs, and then meets a surprise: the cheapest
-circuit can **glitch** when an input changes, and the cure is to add back a term that minimisation threw
-away. Finally, circuits with several outputs can share product terms, which changes what "minimal"
-means.
+A gate must be guarded day and night. Two guards are the cheapest plan: one until 8:00, the other from
+8:00. On paper nothing is missing. But the day guard needs a minute to walk to the gate, and for that
+minute **nobody is there**. The cheapest plan was correct, and still it had a hole.
+
+Circuits have the same trouble. So far you made expressions as short as possible. Now you build them,
+count what they cost, and find out when the shortest one is not the one you want.
+
+:::why{#why-two-level title="Why the short form is not the end" depth="quick"}
+- **The problem:** You have the minimal expression $AB + A'C$. It has to become real gates, from the parts you have, and it must behave.
+- **The obvious way:** Draw one AND per term, one OR at the end, and stop thinking.
+- **Where it hurts:** The parts may be NANDs only. The 0s might have given a cheaper circuit. And when $A$ changes, one term lets go before the other takes hold, so the output can dip for a moment.
+- **The idea:** Count the cost of both forms, move bubbles to fit the parts, and add one overlapping term wherever two terms hand over.
+:::
+
+:::viz{#world-guards spec="world-guards-at-shift-change" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-two-level depth="quick"}
+- **Two-level circuit:** a row of gates that feeds one final gate.
+- **Literal count:** how many variable letters the expression uses. It is the number of input wires.
+- **Fan-in:** how many inputs one gate has.
+- **Static hazard:** the output should stay the same, but may flicker once while an input changes.
+- **Consensus term:** the extra term that covers a hand-over. For $AB + A'C$ it is $BC$.
+:::
+
+By the end of this lesson you can:
+
+- compare an SOP and a POS by literals and gates, and count the fewest 2-input NANDs or NORs;
+- find a hazard on the map, as two touching 1s with no loop in common, and remove it;
+- share a term between two outputs, so that both become cheaper together.
 
 ## Where this fits
 
@@ -45,11 +69,12 @@ minimum NOR-gate counts (2017, 2019) and hazard-free covers (2006).
 ## What does a circuit cost?
 
 :::intuition{#what-cost title="Wires and boxes" depth="standard"}
-A two-level circuit is a row of AND gates feeding one OR gate (or ORs feeding an AND). Every literal is a
-wire into an AND gate; every term is one AND gate and one wire into the OR gate. So fewer literals means
-fewer wires, and fewer terms means fewer gates. A one-literal term needs no AND gate at all: the input
-wire goes straight to the OR. Minimisation is simply buying the fewest boxes and wires that still
-compute $f$.
+A two-level circuit is a row of AND gates feeding one OR gate (or ORs feeding an AND). Every
+literal is a wire into an AND gate; every term is one AND gate and one wire into the OR gate. So
+fewer literals means fewer wires, and fewer terms means fewer gates.
+
+A one-literal term needs no AND gate at all: the input wire goes straight to the OR. Minimisation
+is simply buying the fewest boxes and wires that still compute $f$.
 :::
 
 :::definition{#cost-measures term="Cost measures" depth="standard"}
@@ -86,11 +111,15 @@ SOP $A'D + C'D$ (4).
 :::
 
 :::trap{#trap-dc-shared title="Reusing the SOP's don't-care choices for the POS" depth="standard"}
-After finding the SOP, students often fix the Xs to the values the SOP used and then derive the POS of
-that completed function. That POS can cost more: the POS is allowed to choose the Xs again. In the GATE-level
-example below the SOP sets $X_1 = 1$; with that choice frozen the best POS is $(B + D)(A + B' + C)$, 5 literals,
-instead of the true minimum 4, so the student answers "POS 5". In GATE 2003 it depends on which minimal SOP you
-froze: one leaves the POS at 9, the other ($\dots + xy\overline{z}$, with $X_{13} = 1$) pushes it to the wrong value 10.
+After finding the SOP, students often fix the Xs to the values the SOP used and then derive the
+POS of that completed function. That POS can cost more: the POS is allowed to choose the Xs
+again.
+
+In the GATE-level example below the SOP sets $X_1 = 1$; with that choice frozen the best POS is
+$(B + D)(A + B' + C)$, 5 literals, instead of the true minimum 4, so the student answers "POS 5".
+
+In GATE 2003 it depends on which minimal SOP you froze: one leaves the POS at 9, the other
+($\dots + xy\overline{z}$, with $X_{13} = 1$) pushes it to the wrong value 10.
 :::
 
 ### Worked examples: literal counts
@@ -169,13 +198,22 @@ Count literals (or gate inputs). POS cost of $f$ = SOP cost of $f'$; it can be h
 cost of $f$. With don't-cares, SOP and POS choose the Xs independently.
 :::
 
+:::world{#world-two-level depth="quick"}
+- **Programmable logic arrays:** these chips have one row of ANDs and one row of ORs, and every OR can use any AND. A shared term is paid for once.
+- **Wires that count or reset:** a flicker on a counter's clock wire counts one too many. A flicker on a reset wire clears what you wanted to keep. Such wires need hazard-free logic.
+- **When a hazard is harmless:** in most of a processor, results are read only at the clock tick, after everything has settled. There designers keep the cheap form and do not add the extra term.
+:::
+
 ## Two-level NAND and NOR circuits
 
 :::intuition{#nand-intuition title="Two bubbles cancel" depth="standard"}
-Factories prefer one kind of gate, and NAND (or NOR) can do everything. Take an AND–OR circuit and draw
-two inversion bubbles on every wire between the levels: nothing changes, because two inversions cancel.
-But now each AND carries a bubble at its output (a NAND), and the OR has bubbles at its inputs, which by De
-Morgan is also a NAND. The minimal SOP you looped on the map is, gate for gate, a NAND–NAND circuit.
+Factories prefer one kind of gate, and NAND (or NOR) can do everything. Take an AND–OR circuit
+and draw two inversion bubbles on every wire between the levels: nothing changes, because two
+inversions cancel.
+
+But now each AND carries a bubble at its output (a NAND), and the OR has bubbles at its inputs,
+which by De Morgan is also a NAND. The minimal SOP you looped on the map is, gate for gate, a
+NAND–NAND circuit.
 :::
 
 :::theorem{#nand-nand-min name="AND–OR = NAND–NAND, OR–AND = NOR–NOR" depth="standard"}
@@ -212,9 +250,11 @@ a gate and must be counted.
 :::
 
 :::definition{#min-gate-count term="Method: the fewest 2-input NAND or NOR gates" depth="standard"}
-1. Find the minimal SOP (for NAND) or POS (for NOR); a two-level form gives an upper bound: one gate per
-   two-literal term plus one output gate. With 2-input gates, wider terms cost more, because NAND is not
-   associative: a 3-literal NAND term $\overline{xyz}$ needs NAND(AND($x$, $y$), $z$), and AND($x$, $y$) itself costs two
+1. Find the minimal SOP (for NAND) or POS (for NOR); a two-level form gives an upper bound: one
+   gate per two-literal term plus one output gate.
+
+   With 2-input gates, wider terms cost more, because NAND is not associative: a 3-literal NAND
+   term $\overline{xyz}$ needs NAND(AND($x$, $y$), $z$), and AND($x$, $y$) itself costs two
    NANDs, so the term costs 3 gates (and a 3-input output NAND costs 3 more in the same way).
 2. Look for shortcuts: a single literal or a single gate ($\overline{A + B}$ is one NOR; $A'C = \text{NOR}(A, C')$
    with complements).
@@ -336,10 +376,13 @@ output gate complemented. With complements free, check for one-gate answers befo
 ## Static hazards
 
 :::intuition{#hazard-intuition title="A hand-over between two terms" depth="standard"}
-Suppose $f$ stays 1 while one input changes, but the term that held $f$ at 1 before the change is not the
-term that holds it afterwards. During the change one term switches off and the other switches on. Real
-gates have delays, so for a moment both can be off, and the output dips to 0 and comes back: a **glitch**.
-If some single term is 1 both before and after, it holds $f$ up throughout and nothing can dip.
+Suppose $f$ stays 1 while one input changes, but the term that held $f$ at 1 before the change is
+not the term that holds it afterwards. During the change one term switches off and the other
+switches on.
+
+Real gates have delays, so for a moment both can be off, and the output dips to 0 and comes back:
+a **glitch**. If some single term is 1 both before and after, it holds $f$ up throughout and
+nothing can dip.
 :::
 
 :::definition{#static-hazard-def term="Static hazards" depth="quick"}
@@ -394,12 +437,17 @@ $f = (A + B)(A' + C)(B + C)$ is hazard-free.
 :::aside{#dynamic-hazard title="Dynamic hazards" depth="deep"}
 A **dynamic hazard** is an output that should change once (0 → 1) but changes three or more times
 (0 → 1 → 0 → 1). It needs the changing signal to reach the output along three or more paths with
-different delays, which is typical of multi-level circuits. In a two-level AND–OR circuit where no AND gate
-receives a variable together with its complement, a single input change cannot cause one. Suppose the
-output should rise when $x$ changes. Before the change every term is 0; a term whose $x$-literal becomes false
-was already 0 and stays 0, so the only AND outputs that move are terms turning on, and the OR output rises
-exactly once. A falling output is the mirror case. Such a circuit also has no static-0 hazard: a term that is 0 at both cells has a fixed 0 literal
-and stays 0. So removing the static-1 hazards (as above) makes it hazard-free for single-input changes.
+different delays, which is typical of multi-level circuits.
+
+In a two-level AND–OR circuit where no AND gate receives a variable together with its complement,
+a single input change cannot cause one. Suppose the output should rise when $x$ changes.
+
+Before the change every term is 0; a term whose $x$-literal becomes false was already 0 and stays
+0, so the only AND outputs that move are terms turning on, and the OR output rises exactly once.
+
+A falling output is the mirror case. Such a circuit also has no static-0 hazard: a term that is 0
+at both cells has a fixed 0 literal and stays 0. So removing the static-1 hazards (as above)
+makes it hazard-free for single-input changes.
 
 **Function hazards.** If two inputs change at once, the output can glitch for a reason no cover can fix:
 the intermediate cell visited first may be a 0. That is why hazard questions, like GATE 2006, say that only
@@ -487,17 +535,20 @@ pair. POS circuits: the same with 0-cells and sum terms. Check wrap-around pairs
 ## Multiple outputs sharing terms
 
 :::intuition{#multi-intuition title="One gate, several customers" depth="standard"}
-A circuit with two outputs has two OR gates, but its AND gates can feed both. A product term that is
-useful to both outputs costs one AND gate instead of two. Sometimes the best shared term is not the best
-term for either output alone: a slightly smaller loop that both outputs can use beats two bigger loops
-that each output uses alone.
+A circuit with two outputs has two OR gates, but its AND gates can feed both. A product term that
+is useful to both outputs costs one AND gate instead of two.
+
+Sometimes the best shared term is not the best term for either output alone: a slightly smaller
+loop that both outputs can use beats two bigger loops that each output uses alone.
 :::
 
 :::definition{#multi-output term="Multiple-output minimisation" depth="standard"}
-Minimise the **total** cost of all outputs, where an AND gate used by several outputs is paid for once.
+Minimise the **total** cost of all outputs, where an AND gate used by several outputs is paid for
+once.
+
 Candidate terms are implicants of at least one output (including products of outputs, such as
-implicants of $f_1 f_2$, which may be non-prime for each output). Cost: AND gates (terms with at least two
-literals, counted once) and gate inputs (AND inputs plus OR inputs).
+implicants of $f_1 f_2$, which may be non-prime for each output). Cost: AND gates (terms with at
+least two literals, counted once) and gate inputs (AND inputs plus OR inputs).
 :::
 
 :::viz{#multi-viz spec="multi-output-sharing" mode="animate" depth="standard"}

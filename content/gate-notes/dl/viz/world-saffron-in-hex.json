@@ -1,0 +1,986 @@
+{
+ "version": 1,
+ "title": "A colour in 24 bits and in 6 symbols",
+ "width": 640,
+ "height": 230,
+ "narrow": {
+  "width": 360,
+  "height": 340
+ },
+ "intro": "One colour of a web page, drawn as the 24 bits that store it.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "The colour of a web page, as the machine stores it",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "A web page's colour, as stored",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 22,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 45,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 58,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 68,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 94,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 91,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 130,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b4",
+   "type": "box",
+   "x": 122,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 182,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b5",
+   "type": "box",
+   "x": 145,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 218,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b6",
+   "type": "box",
+   "x": 168,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 254,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b7",
+   "type": "box",
+   "x": 191,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 290,
+    "y": 48,
+    "w": 32
+   }
+  },
+  {
+   "id": "b8",
+   "type": "box",
+   "x": 222,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 22,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b9",
+   "type": "box",
+   "x": 245,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 58,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b10",
+   "type": "box",
+   "x": 268,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 94,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b11",
+   "type": "box",
+   "x": 291,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 130,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b12",
+   "type": "box",
+   "x": 322,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 182,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b13",
+   "type": "box",
+   "x": 345,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 218,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b14",
+   "type": "box",
+   "x": 368,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 254,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b15",
+   "type": "box",
+   "x": 391,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 290,
+    "y": 122,
+    "w": 32
+   }
+  },
+  {
+   "id": "b16",
+   "type": "box",
+   "x": 422,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 22,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b17",
+   "type": "box",
+   "x": 445,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 58,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b18",
+   "type": "box",
+   "x": 468,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 94,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b19",
+   "type": "box",
+   "x": 491,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 130,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b20",
+   "type": "box",
+   "x": 522,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 182,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b21",
+   "type": "box",
+   "x": 545,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "0",
+   "size": 15,
+   "narrow": {
+    "x": 218,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b22",
+   "type": "box",
+   "x": 568,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 254,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "b23",
+   "type": "box",
+   "x": 591,
+   "y": 56,
+   "w": 22,
+   "h": 28,
+   "mono": true,
+   "tone": "muted",
+   "label": "1",
+   "size": 15,
+   "narrow": {
+    "x": 290,
+    "y": 196,
+    "w": 32
+   }
+  },
+  {
+   "id": "h0",
+   "type": "box",
+   "x": 50,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "F",
+   "size": 18,
+   "narrow": {
+    "x": 76,
+    "y": 80,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "h1",
+   "type": "box",
+   "x": 150,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "F",
+   "size": 18,
+   "narrow": {
+    "x": 236,
+    "y": 80,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "h2",
+   "type": "box",
+   "x": 250,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "9",
+   "size": 18,
+   "narrow": {
+    "x": 76,
+    "y": 154,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "h3",
+   "type": "box",
+   "x": 350,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "9",
+   "size": 18,
+   "narrow": {
+    "x": 236,
+    "y": 154,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "h4",
+   "type": "box",
+   "x": 450,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "3",
+   "size": 18,
+   "narrow": {
+    "x": 76,
+    "y": 228,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "h5",
+   "type": "box",
+   "x": 550,
+   "y": 104,
+   "w": 34,
+   "h": 34,
+   "mono": true,
+   "tone": "accent",
+   "fill": "accent",
+   "hidden": true,
+   "label": "3",
+   "size": 18,
+   "narrow": {
+    "x": 236,
+    "y": 228,
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "id": "c0",
+   "type": "text",
+   "x": 118,
+   "y": 168,
+   "text": "red: 255 of 255",
+   "size": 15,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "wide"
+  },
+  {
+   "id": "c0-n",
+   "type": "text",
+   "x": 60,
+   "y": 288,
+   "text": "red 255",
+   "size": 13,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "narrow"
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 318,
+   "y": 168,
+   "text": "green: 153 of 255",
+   "size": 15,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "wide"
+  },
+  {
+   "id": "c1-n",
+   "type": "text",
+   "x": 180,
+   "y": 288,
+   "text": "green 153",
+   "size": 13,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "narrow"
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 518,
+   "y": 168,
+   "text": "blue: 51 of 255",
+   "size": 15,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "wide"
+  },
+  {
+   "id": "c2-n",
+   "type": "text",
+   "x": 300,
+   "y": 288,
+   "text": "blue 51",
+   "size": 13,
+   "anchor": "middle",
+   "hidden": true,
+   "only": "narrow"
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 206,
+   "text": "24 bits. Could you read this out over the phone?",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 318,
+    "size": 12.5
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "A screen mixes red, green and blue light. This orange is stored as 24 bits, and one wrong bit is another colour.",
+   "patches": [
+    {
+     "id": "note",
+     "set": {
+      "tone": "danger"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Cut the row into groups of four. Four bits can only count from 0 to 15.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b4",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b5",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b6",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b7",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b8",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b9",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b10",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b11",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b12",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b13",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b14",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b15",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b16",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b17",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b18",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b19",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b20",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b21",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b22",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b23",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 groups of 4 bits",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Give each group one symbol: 0 to 9, then A to F for ten to fifteen. 1111 is F, 1001 is 9, 0011 is 3.",
+   "patches": [
+    {
+     "id": "h0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h3",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h4",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "h5",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One symbol for each group",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now it is six symbols: FF9933. Designers write exactly this, #FF9933, in the code of a web page.",
+   "patches": [
+    {
+     "id": "h0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "h1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "h2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "h3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "h4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "h5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "#FF9933",
+      "tone": "ink"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Each pair is one colour amount: FF is 255, 99 is 153 and 33 is 51. No bit was lost, and no division was done.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Short for people, exact for the machine",
+      "tone": "muted"
+     }
+    },
+    {
+     "id": "c0-n",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c1-n",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "c2-n",
+     "set": {
+      "hidden": false
+     }
+    }
+   ]
+  }
+ ]
+}

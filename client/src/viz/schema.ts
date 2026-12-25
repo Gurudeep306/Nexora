@@ -32,11 +32,25 @@
 export const VIZ_TONES = ['ink', 'muted', 'accent', 'subject', 'success', 'warning', 'danger', 'info'] as const
 export type VizTone = (typeof VIZ_TONES)[number]
 
-export const VIZ_ELEMENT_TYPES = ['box', 'circle', 'node', 'text', 'arrow', 'line', 'table', 'grid', 'bits', 'arc', 'gate', 'loop', 'gantt', 'queue', 'stack', 'code', 'chart'] as const
+export const VIZ_ELEMENT_TYPES = ['box', 'circle', 'node', 'text', 'arrow', 'line', 'table', 'grid', 'bits', 'arc', 'gate', 'loop', 'gantt', 'queue', 'stack', 'code', 'chart', 'icon'] as const
 export type VizElementType = (typeof VIZ_ELEMENT_TYPES)[number]
 /** Logic-gate symbols (the `gate` element). */
 export const VIZ_GATE_KINDS = ['and', 'or', 'not', 'buf', 'nand', 'nor', 'xor', 'xnor'] as const
 export type VizGateKind = (typeof VIZ_GATE_KINDS)[number]
+
+/** Pictures of real things (the `icon` element; drawn in icons.ts). */
+export const VIZ_ICONS = [
+  'laptop', 'phone', 'desktop', 'server', 'cpu', 'memory', 'disk', 'usb', 'printer', 'keyboard', 'mouse', 'camera',
+  'speaker', 'network', 'globe', 'cloud', 'clock', 'timer', 'hourglass', 'user', 'users', 'file', 'folder', 'code',
+  'terminal', 'browser', 'music', 'video', 'game', 'mail', 'chat', 'photo', 'download', 'upload', 'trash', 'copy',
+  'search', 'lock', 'unlock', 'key', 'shield', 'bell', 'battery', 'bug', 'power', 'gear', 'database', 'container',
+  'box', 'layers', 'bank', 'card', 'cart', 'shop', 'ticket', 'bus', 'car', 'truck', 'train', 'plane',
+  'road', 'parking', 'building', 'warehouse', 'door', 'doorclosed', 'bed', 'kitchen', 'food', 'coffee', 'fridge', 'book',
+  'library', 'notebook', 'pen', 'map', 'pin', 'heart', 'factory', 'medal', 'hand', 'baby', 'ghost', 'flag',
+  'stamp', 'list',
+  'bulb', 'fan', 'thermometer', 'toggle', 'gauge', 'washer', 'calculator', 'satellite', 'scale', 'rain', 'sun', 'microphone', 'seat', 'vote', 'watch', 'radio', 'palette', 'ruler',
+] as const
+export type VizIconName = (typeof VIZ_ICONS)[number]
 
 export const VIZ_LAYOUTS = ['wide', 'narrow'] as const
 export type VizLayout = (typeof VIZ_LAYOUTS)[number]
@@ -305,7 +319,26 @@ export interface VizChart extends Common {
   unit?: string
   label?: string
 }
-export type VizElement = VizBox | VizCircle | VizText | VizArrow | VizLine | VizTable | VizGrid | VizBits | VizArc | VizGate | VizLoop | VizGantt | VizQueue | VizStack | VizCode | VizChart
+/**
+ * A picture of a real thing (a phone, a printer, a cook at a stove) on a round-cornered
+ * tile, its name under it. For the story at the start of a lesson: the reader
+ * sees the situation before any box or table stands for it. The tile takes the
+ * tone and fill; `bare` leaves the tile out. Arrows meet the tile.
+ */
+export interface VizIcon extends Common {
+  type: 'icon'
+  cx: number
+  cy: number
+  /** Half the tile's side. */
+  r: number
+  icon: VizIconName
+  /** Written under the tile, on one line. */
+  label?: string
+  mono?: boolean
+  size?: number
+  bare?: boolean
+}
+export type VizElement = VizIcon | VizBox | VizCircle | VizText | VizArrow | VizLine | VizTable | VizGrid | VizBits | VizArc | VizGate | VizLoop | VizGantt | VizQueue | VizStack | VizCode | VizChart
 
 export interface VizPatch {
   id: string
@@ -538,6 +571,7 @@ const FIELDS: Record<VizElementType, { required: string[]; props: Record<string,
       label: str(60),
     },
   },
+  icon: { required: ['cx', 'cy', 'r', 'icon'], props: { cx: num(), cy: num(), r: num(8, 120), icon: oneOf(VIZ_ICONS), bare: bool, ...LABEL } },
   loop: {
     required: ['on'],
     props: { on: end, angle: num(-720, 720), size: num(2, 200), label: str(80), mono: bool, head: oneOf(['end', 'none']) },

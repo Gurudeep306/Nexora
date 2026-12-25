@@ -319,7 +319,7 @@ const plug: Page = {
           t: 'md',
           md: `Ask for the least you need. \`Collection\` if you only walk the items, \`List\` if you use positions, \`ArrayList\` almost never. Then callers are free to choose, and so are you, later.
 
-The other way round, the name on the left decides what you may call. \`List<String> xs = new LinkedList<>()\` has no \`getMiddle\` and no way to ask for a node, even if the object could do more.
+The other way round, the name on the left decides what you may call. After \`List<String> xs = new LinkedList<>()\`, neither \`xs.push("tea")\` nor \`xs.poll()\` compiles. The object can do both, but List doesn’t promise them.
 
 Read more: Bloch, *Effective Java*, Item 64: refer to objects by their interfaces.`,
         },

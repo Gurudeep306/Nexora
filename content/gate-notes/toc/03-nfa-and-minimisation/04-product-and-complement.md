@@ -17,10 +17,40 @@ sources:
 updated: "2026-12-22"
 ---
 
-Two DFAs can run side by side on the same string. That one trick gives you *and*, *or* and *but not*.
-Together with the complement, it also decides whether one language lies inside another.
+A new password must contain a digit **and** a capital letter. Two people check it. One looks only for digits, the other only for capitals. Both read along, letter by
+letter. At the end you ask both. How would you build one machine that does their work?
+
+:::why{#why-product-and-complement}
+- **The problem:** real rules are joined with *and*, *or* and *not*. You have a machine for each small rule.
+- **The obvious way:** read the string twice, once with each machine.
+- **Where it hurts:** the input may come only once, key by key. And the result is not a machine, so you cannot minimise it or compare it with another.
+- **The idea:** let both machines read **at the same time**, and write down the pair of their states. The pair is a state of one new machine. For *not*, keep the machine and turn its answers round.
+:::
+
+:::viz{#story-password-viz spec="toc-03-story-password" mode="animate"}
+:::
+
+:::terms{#terms-product-and-complement}
+- **Pair $(p, q)$:** the first machine is in p, the second in q, at the same moment.
+- **Product machine:** the machine whose states are such pairs.
+- **Intersection $\cap$:** in both. **Union $\cup$:** in at least one. **Difference:** in the first and not in the second.
+- **Complement $\overline{L}$:** all strings that are not in $L$.
+- **Subset $\subseteq$:** every string of the first language is also in the second.
+:::
+
+:::world{#world-product-and-complement}
+- **Access rules:** “has a ticket and is over 18” is an intersection. “Everyone except those on the list” is a complement.
+- **Checking a program against a rule:** model checkers put a system and the forbidden behaviour side by side, and search for a state where both can happen.
+- **Comparing two filters:** is the new spam rule stricter than the old one? That is a subset question.
+:::
 
 ## Two fingers, one pair
+
+M asks if the number of a's is even. N asks if the string ends in b. Let both read `abab`:
+
+- Start: M is in e (even), N in x (no b at the end). The pair is (e, x).
+- a: (o, x). b: (o, y). a: (e, x). b: (e, y).
+- Both parts accept at the end, so `abab` passes *and*. There are only $2 \cdot 2 = 4$ pairs, however long the string is.
 
 :::machine{#fig-together spec="toc-03-together" depth="quick"}
 :::
@@ -29,6 +59,8 @@ Each finger obeys its own machine. **A state of the new machine is a pair**: whe
 and where the second is.
 
 ## Build the product machine
+
+**Picture it:** two clocks on one wall, one with 2 marks and one with 3. One look at the wall tells you both. The wall as a whole can look in $2 \cdot 3 = 6$ ways.
 
 **Spot it:** two DFAs, and “the automaton for $L(M) \cap L(N)$”, or “the product automaton”.
 
@@ -150,6 +182,9 @@ A misprint in the paper: row S of the accepted option, A, should read a → P, b
 
 ## Complement by swapping the rings
 
+**Picture it:** a doorkeeper lets in everyone on a list. For tomorrow's party the same list is the list of people who may **not** come in. The work is the same, only the
+answer at the end is turned round.
+
 **Spot it:** “final and non-final states are interchanged”, for a **DFA**.
 
 In a complete DFA every string ends in exactly one state. Swap the rings, and every string changes its
@@ -255,10 +290,14 @@ $2^5 - 8 = 24$
 
 ## Is one language inside the other?
 
+**Picture it:** “every student of this class has a library card.” You do not check that by reading the list of cards. You look for **one** student without a card.
+
 **Spot it:** “decide whether $L(M_1) \subseteq L(M_2)$”, or “are the two machines equivalent?”
 
 Hunt for the opposite: one string that $M_1$ accepts and $M_2$ rejects. That is a **bad pair** in the
 product, and there are finitely many pairs to look at.
+
+That is why the complement helps. “In the first and **not** in the second” is an *and* of two machines, and you can build it.
 
 :::machine{#fig-inside spec="toc-03-inside" depth="quick"}
 :::
@@ -361,6 +400,9 @@ Yes, but not equal. $L_2$ is regular, although it seems to count.
 
 ## Do two DFAs accept the same language?
 
+**Picture it:** two people claim to follow the same rule. Ask them the same questions at the same time. As long as they answer alike in every situation that can come up,
+nobody can tell them apart.
+
 **Spot it:** “are $M_1$ and $M_2$ equivalent?”, or options that say $L_1 = L_2$.
 
 Start both machines together and walk through the pairs. Both must accept or both must reject, in **every**
@@ -456,6 +498,8 @@ The witness is `aaa`. It is only sure to be shorter than $m \cdot n = 20$.
 :::
 
 ## Now build one
+
+Name each circle by its pair first, for example “even, ends in b”. Then the arrows are only bookkeeping.
 
 :::machine{#try-product spec="toc-03-try-product" depth="quick"}
 :::

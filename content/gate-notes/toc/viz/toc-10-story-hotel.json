@@ -1,0 +1,405 @@
+{
+ "version": 1,
+ "title": "A hotel with endless rooms",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "The rooms are numbered 1, 2, 3 and so on, without end. Every room is taken. Can the hotel still take somebody?",
+ "elements": [
+  {
+   "id": "h",
+   "type": "icon",
+   "icon": "building",
+   "label": "Hotel: full",
+   "cx": 170,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 87,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "g",
+   "type": "icon",
+   "icon": "user",
+   "label": "A new guest",
+   "cx": 470,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 253,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 206,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "A",
+   "size": 15,
+   "narrow": {
+    "x": 56,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 252,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "B",
+   "size": 15,
+   "narrow": {
+    "x": 102,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 300,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "C",
+   "size": 15,
+   "narrow": {
+    "x": 150,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 346,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "D",
+   "size": 15,
+   "narrow": {
+    "x": 196,
+    "y": 116
+   }
+  },
+  {
+   "id": "c4",
+   "type": "box",
+   "x": 394,
+   "y": 132,
+   "w": 41,
+   "h": 38,
+   "label": "…",
+   "size": 15,
+   "narrow": {
+    "x": 244,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "All rooms are taken. In a normal hotel that is the end of it.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Full"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The host asks everybody to move one room up. A goes to room 2, B to room 3, and so on. There is no last guest who has no room.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": ""
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "A"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "B"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "C"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everybody moves up"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Room 1 is free. The new guest goes in. So one more always fits, and in the same way a thousand.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "new"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Room 1 is free"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "All programs fit in as well. Each is a text with an end. Sort them by length, and equally long ones by the alphabet, and give each a room.",
+   "patches": [
+    {
+     "id": "g",
+     "set": {
+      "label": "All programs"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "label": "P1"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P2"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P3"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "P4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "All programs fit"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now all languages come. Whatever list the host makes, one can be built that differs from room 1 in its first answer, from room 2 in its second, and so on. It has no room.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "All languages"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "L1"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "L2"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "L3"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "label": "L4"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One is always left out"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Programs fit, languages do not. So there are languages without a program.",
+   "patches": [
+    {
+     "id": "h",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "label": "Some have no program"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "More languages than programs"
+     }
+    }
+   ]
+  }
+ ]
+}

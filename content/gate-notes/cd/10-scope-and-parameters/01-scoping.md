@@ -14,21 +14,67 @@ sources:
   - "Nexora's own text, programs and figures. Every output is worked out by _checks/cd/ch10_lessons.py and ch10_tricks.py with a second interpreter, _lib09.py."
   - "PYQs: src/gate/questions.json (cd/runtime, and two from C programming); every key derived again in _checks/cd/ch10_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 1.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A procedure prints `x`, and it has no `x` of its own. Which `x` is meant? There are two rules, and one program can
-give two outputs. After this lesson you can find the variable under either rule and write both outputs down.
+In your family “the car” means your parents' car. You visit a friend, and you say “the car is red”. Do you still mean your family's car, or the one that stands in front of your friend's house?
+
+Both answers make sense. A function that says `x` without having an x of its own raises the same question: the x where the function was **written**, or the x where it was **called**? The language must choose, and this lesson shows both choices.
+
+:::why{#why-scoping}
+- **The problem:** big programs reuse short names such as `i`, `x` or `count`. When a function uses a name it did not declare, someone must say which variable is meant.
+- **The obvious way:** let every name exist only once in the whole program.
+- **Where it hurts:** with 500 functions and several authors you would soon write `count_of_lines_in_file_reader_2`, and two people would still collide.
+- **The idea:** allow the same name many times, and fix a **search order**. Look near first, then further out. The only choice left is what “further out” means: in the text, or along the calls.
+:::
+
+:::viz{#story-car-viz spec="cd-story-car" mode="animate"}
+:::
+
+:::terms{#terms-scoping}
+- **Scope:** the part of a program in which a declaration counts.
+- **Static scope:** search in the text around the function. Also called lexical scope.
+- **Dynamic scope:** search in the functions that called, newest first.
+- **Hidden:** an outer variable that cannot be reached because a nearer one has the same name.
+- **Binding:** the tie between a name and the thing it means.
+:::
+
+## One tiny program, two answers
+
+```
+int x = 1;
+void show() { print(x); }
+void test() { int x = 2; show(); }
+main: test();
+```
+
+`show` has no x. Ask both ways.
+
+1. **By the text (static):** what stands around `show`? Only the global level, and there x is 1. It prints **1**.
+2. **By the calls (dynamic):** who called `show`? `test`, and it has an x with the value 2. It prints **2**.
+
+Now think as the author of `show`. With static scope you can read your ten lines and know which x is meant.
+
+With dynamic scope anybody who calls you can change the meaning of your code, even by accident. That is why nearly all languages today chose static scope.
 
 | Rule | A missing name is searched in |
 |---|---|
 | **Static** (lexical) scope | the text around the procedure, from the inside out |
 | **Dynamic** scope | the procedures that are still waiting, newest first |
 
-Both rules try the procedure's own variables first and the globals last. C, Java, Pascal and Python use static scope. If
-a question names no rule, static is meant.
+Both rules try the procedure's own variables first and the globals last. C, Java, Pascal and Python use static scope. If a question names no rule, static is meant.
+
+:::world{#world-scoping}
+- **C, Java, Python, JavaScript, Go, Rust:** static scope.
+- **The Bash shell:** a `local` variable is seen by the functions you call. That is dynamic scope, still in daily use.
+- **Emacs Lisp:** was dynamic for decades, and today offers static scope file by file.
+:::
 
 ## Which variables are visible here?
+
+**Picture it:** you stand in a room with a window to the hall, and the hall has a window to the street.
+
+You see your room, the hall and the street. You do not see into the next room, and nobody outside sees into yours.
 
 **Spot it:** “the variables accessible in S1”, “which declaration applies to this occurrence?”
 
@@ -199,6 +245,8 @@ The scan of options A and C is damaged. They are read as “y and i in S2” and
 
 ## Same program, two outputs
 
+**Picture it:** a cook takes “salt” from the shelf. One rule says: always from the kitchen where the cook learned. The other says: from the kitchen where the cook works tonight. Same cook, same recipe, another taste.
+
 **Spot it:** “assuming static scoping … assuming dynamic scoping”, “what is printed?”
 
 Switch the rule and watch the search. Static scope follows the link to the text around, dynamic scope the link to the caller.
@@ -366,6 +414,10 @@ void main() {
 :::
 
 ## Early and late binding
+
+**Picture it:** a wedding invitation with a printed address, and one that says “call me on the day”.
+
+The printed one is quick to use and cannot change. The call costs time, but fits the day. Bindings are early or late in the same sense.
 
 **Spot it:** “early binding”, “late binding”, “at compile time or at run time?”
 

@@ -21,52 +21,58 @@ sources:
 updated: "2026-12-03"
 ---
 
-Picture a lift in a tall office building. The lift cabin is the **read-write head**, the floors are the
-**tracks**, and the people waiting on each floor are the pending **disk requests**. First-come-first-served
-sends the cabin up and down in arrival order — sometimes crossing the whole building twice for one person.
-Always-send-it-to-the-nearest-floor saves travel but a busy ground floor can starve the top floor. The
-*elevator* goes in one direction to the top, then sweeps back down, serving everyone on the way. Those three
-policies — FCFS, SSTF and SCAN — are exactly the disk scheduling algorithms of this lesson, and the number
-of floors travelled is the **total head movement** GATE keeps asking for.
+A courier has parcels for four houses in one long street: numbers 9, 0, 8 and 1. That is the order in which the calls came in. If the courier follows it, the day looks like this: all the way up the street, all the way down, up again, down again. The driving takes much longer than the delivering.
 
-A hard disk is the slowest part of a computer by orders of magnitude: one access costs milliseconds while
-the CPU works in nanoseconds, and a typical program issues thousands of them. Because the disk is slow, the
-single biggest win is not a faster disk but a **smarter arm**: the order in which the head visits the
-requested cylinders can cut total movement by a factor of two or more, for free. This lesson builds the disk
-from the platter up — geometry, addressing, and the three parts of an access time — and then animates every
-scheduling algorithm on one request queue, computing each total head movement as you watch.
+You would sort the stops first. In a hard disk, an arm moves over the disk just like this courier along the street, and it can sort its stops too.
+
+:::why{#why-disk-scheduling}
+- **The problem:** the arm of a hard disk is a mechanical part. One move takes milliseconds, and in that time the CPU could do millions of steps.
+- **The obvious way:** serve the requests as they come. Fair, but the arm runs to and fro.
+- **A better way:** always take the nearest one. Short moves, but somebody far away may wait for ever.
+- **The idea:** move like a **lift**. Go in one direction, take everybody on the way, then turn round. Short moves, and nobody is forgotten.
+:::
+
+:::viz{#story-courier-viz spec="os-story-courier" mode="animate"}
+:::
+
+:::terms{#terms-disk-scheduling}
+- **Track:** one circle on the surface of a disk.
+- **Sector:** a piece of a track, the smallest unit that can be read.
+- **Cylinder:** the tracks that lie above each other on all surfaces.
+- **Head / arm:** the part that reads / the part that carries it.
+- **Seek time:** moving the arm to the right cylinder.
+- **Rotational latency:** waiting until the sector comes round.
+- **Head movement:** how many cylinders the arm crosses in total.
+:::
+
+:::world{#world-disk-scheduling}
+- **A lift** does not jump to and fro between the floors in the order of the button presses. That is where the name "elevator algorithm" comes from.
+- **The noise** of an old computer when a big program starts: that is the arm, seeking.
+- **SSDs** have no arm. Every place is reached equally fast, so sorting by distance brings nothing. Large hard disks in data centres still need it.
+- **Food delivery apps** plan several stops on one tour, for the same reason.
+:::
+
+**The path.** First the disk itself: its parts, how a sector is addressed, and the three pieces of time in one access. Then six ways to order the requests, all on the same queue, so that you can compare them. The number to work out is always the same: the **total head movement**.
+
+
 
 ## Where this fits
 
-Files live in **blocks** on the disk (the file-allocation lesson); this lesson explains the disk those blocks
-sit on and the order in which the arm serves block requests. It feeds into the I/O-systems lesson (how a
-request travels from a process to the disk and back) and back into file systems: a contiguously allocated
-file wants the arm to move as little as possible, which is why placement and scheduling are two halves of
-the same performance story.
-
-:::table{#radar title="GATE radar: disk structure and scheduling" depth="quick"}
-| What | Detail |
-|:--|:--|
-| PYQs mapped to this lesson | 21 (1993, 1995 ×3, 1998 ×2, 1999, 2001 ×3, 2004 ×2, 2008, 2009, 2014, 2015 ×2, 2016, 2018, 2020, IT-2004) |
-| Marks | 4 one-mark (1999, 2004, 2008, 2014), 17 two-mark or descriptive |
-| Pattern 1 | Rotational latency, transfer rate, capacity, access-time numericals: 1993, 1995-b-62, 2001-b-56, 2001-b-68, 2015-1-cs-48, 1998-b-69 |
-| Pattern 2 | Total head movement under FCFS / SSTF / SCAN / C-LOOK: 1995-b-68, 2009, 2015-1-cs-30, 2016 |
-| Pattern 3 | Service order under SSTF and which statement is false: 2014, 2020, 2018 (power) |
-| Pattern 4 | Direction changes of the arm: IT-2004 |
-| Pattern 5 | CHS addressing formula: 1998-b-77-b |
-| Pattern 6 | Concept MCQs: best throughput strategy (1999), SSTF vendor claim (2004), why seek is non-linear (2008) |
-| What examiners test | access time = seek + ½ revolution + transfer; rate = track capacity × rpm/60; total = Σ&#124;Δ&#124; along the arm path; SCAN sweeps to the disk end, LOOK only to the last request; SSTF can starve |
-:::
+- **You can already:** say in which blocks a file lies ([file allocation](lesson:file-allocation)).
+- **What is still missing:** where these blocks are on the round disk, and how long it takes to get there.
+- **Good to see:** the two belong together. If the blocks of a file lie close together, the arm hardly has to move.
+- **What comes next:** the way of one request from the program to the device and back.
 
 ## The disk: geometry and addressing
 
 :::intuition{#disk-anatomy title="A stack of vinyl records with one comb of needles" depth="standard"}
-A hard disk is a stack of **platters** — shiny magnetic discs — spinning on one **spindle** at a fixed
-speed (5400, 7200, 10000, 15000 rpm are common). Each surface has its own **read-write head**, and all heads
-are mounted on one **arm**, so they move together and always sit on the same-radius track. The circles on a
-surface are **tracks**; the set of same-numbered tracks on all surfaces is a **cylinder**; each track is cut
-into **sectors**, the smallest readable unit. Data is addressed as **(cylinder, track/head, sector)** — the
-CHS address.
+Look inside a hard disk. Several round **platters** turn together on one **spindle**, for example 7200 times a minute. Over each surface floats a **head**. All heads sit on *one* arm and move together.
+
+- A circle on a surface is a **track**.
+- All tracks with the same radius form a **cylinder**. The arm can read them without moving.
+- Each track is cut into **sectors**.
+
+So a place has three numbers: (cylinder, head, sector).
 :::
 
 :::viz{#anatomy-viz spec="os-disk-scheduling-anatomy" mode="animate" depth="standard"}
@@ -180,9 +186,13 @@ the linear block number.
 ## How long one disk access takes
 
 :::intuition{#access-intuition title="Parking, waiting for the gate, then driving through" depth="standard"}
-Reading one sector is like collecting a parcel: you **drive to the right street** (seek), **wait for the
-parcel to be brought out** (rotational latency — the disk keeps spinning under the stationary head), then
-**drive through the gate while it is handed over** (transfer). The first two dominate; the third is tiny.
+What must happen before a sector is read? Think of picking up your suitcase at the airport.
+
+- You walk to the right belt: **seek**.
+- You wait until the suitcase comes round: **rotational latency**. On average that is half a turn.
+- You lift it off: **transfer**.
+
+The first two take nearly all the time. The last is short.
 :::
 
 :::definition{#access-def term="Disk access time" depth="standard"}
@@ -309,34 +319,25 @@ could cost a full revolution instead — read the question's assumptions.
 ### Seek time is not linear in distance
 
 :::derivation{#seek-shape of="access-def" depth="standard"}
-The arm has mass, so it must accelerate and decelerate: seek time grows with the square root-ish of the
-distance for short hops and approaches a linear regime only for long ones. Silberschatz and Stallings both
-note that seek time is **not** proportional to the number of tracks crossed. GATE 2008-cs-32 tests exactly
-this: the reason is the **arm's starting and stopping inertia** (option B), not request distribution, track
-capacities or scheduling policy.
+The arm is a piece of metal. It must first get faster and then brake again. For a short way it never reaches full speed. So twice the distance does **not** take twice the time.
+
+GATE 2008-cs-32 asks for the reason: it is the **inertia when the arm starts and stops** (option B), not the capacity of the tracks and not the scheduling.
 :::
 
 ### Track skew: why the first sector of the next track is not sector 0
 
 :::derivation{#skew of="access-def" depth="standard"}
-Reading consecutive sectors of a file that spans tracks, the arm needs a few milliseconds to step to the
-next track. In that time the disk has rotated — so if sector 0 of the next track were physically right after
-the last sector of the previous one, it would already have passed under the head. Disks therefore **skew**
-the sectors: sector 0 of each track is rotated by a few sector positions relative to the neighbouring track
-(track skew), and cylinders are offset too (cylinder skew). GATE 1998-b-69's remark that "if sector 1 of the
-next track is not skewed, each step costs a full revolution" is exactly this: without skew you wait 200 ms
-for the sector to come round again instead of stepping in 8 ms. Skew is a formatting decision, invisible to
-the scheduler.
+A long file goes on from one track to the next. The arm needs a few milliseconds to get there, and the disk does not stop turning. If sector 0 of the new track were exactly beside sector 0 of the old one, it would just have passed when the arm arrives. You would wait nearly a **whole turn**.
+
+So the sectors of the next track are shifted a little. This is **track skew**, and between cylinders **cylinder skew**. In GATE 1998-b-69 this makes the difference between a step of 8 ms and a wait of up to 200 ms. The scheduler does not notice any of it.
 :::
 
 ## Disk scheduling: the arm's path
 
 :::intuition{#sched-model title="A queue of floors for one lift" depth="standard"}
-While the disk is busy, new read/write requests pile up in a **request queue** held by the disk controller
-or the OS. The **disk scheduler** picks the order in which the arm visits the requested cylinders. The cost
-model is simple: total head movement = the sum of absolute differences between consecutive positions of the
-arm. Everything else (rotation, transfer) is the same for every order, so GATE compares algorithms by head
-movement alone.
+While the disk is busy with one request, others arrive and wait in a **queue**. The **disk scheduler** decides which one is next.
+
+How do we compare two orders? By the way the arm has to go: add up the distances from each stop to the next. Rotation and transfer are about the same for every order, so GATE leaves them out.
 :::
 
 :::definition{#sched-model-def term="The scheduling problem" depth="standard"}
@@ -361,7 +362,7 @@ or counting the return jump of C-SCAN/C-LOOK twice.
 ### FCFS: first come, first served
 
 :::definition{#fcfs-def term="FCFS disk scheduling" depth="standard"}
-Serve the requests in queue (arrival) order. No lookahead: the arm may zigzag across the whole disk.
+Take the requests as they come. It is fair and simple, but the arm may cross the whole disk for each one.
 :::
 
 :::viz{#fcfs-viz spec="os-disk-scheduling-fcfs" mode="animate" depth="standard"}
@@ -386,9 +387,9 @@ Head at 55; queue 10, 70, 75, 23, 65 on a 100-track disk. Find the FCFS total he
 ### SSTF: shortest seek time first
 
 :::definition{#sstf-def term="SSTF disk scheduling" depth="standard"}
-Always serve the pending request **nearest** the current head position. On a tie, either choice gives the
-same total; GATE questions avoid ties or accept both. SSTF minimises movement *locally* at every step, but
-— unlike SJF for the CPU — it does **not** always minimise the total.
+Always go to the request that is **nearest** to the head now. Every single step is as short as possible, but the *whole* way is not always the shortest. If two are equally near, the question must say which to take.
+
+This is different from SJF for the CPU, which really is the best for the average waiting time.
 :::
 
 :::viz{#sstf-viz spec="os-disk-scheduling-sstf" mode="animate" depth="standard"}
@@ -454,10 +455,9 @@ Sum = 119 cylinders = **119 ms** (GATE 2009-cs-31, option B). FCFS on the same q
 ### SCAN: the elevator
 
 :::definition{#scan-def term="SCAN (elevator) disk scheduling" depth="standard"}
-The arm sweeps in one direction **to the end of the disk**, servicing requests on the way, then reverses
-and sweeps back to the other end, servicing on the way back. The head's initial direction is given (or
-assumed towards larger cylinders). Total movement for an upward start on an $n$-cylinder disk (0…n−1) with
-lowest request $L$ and highest $H$:
+The arm moves in one direction **to the end of the disk** and serves everyone on the way. There it turns round and does the same on the way back. The question says in which direction it starts.
+
+For a start upwards on cylinders 0…n−1, with lowest request $L$ and highest $H$:
 
 $$ \text{SCAN total} = (n - 1 - h) + (n - 1 - L) \quad \text{(sweep up to the end, then down to } L\text{)}. $$
 
@@ -527,8 +527,7 @@ Extra distance = 140 − 130 = 10.
 ### C-SCAN: sweep one way only
 
 :::definition{#cscan-def term="C-SCAN disk scheduling" depth="standard"}
-Like SCAN, but the return sweep **does not service**: at the end the arm jumps (the jump counts in the
-movement) to the other end and sweeps again in the same direction. Upward C-SCAN on 0…n−1:
+With SCAN, somebody at the edge who has just been missed waits for two sweeps, somebody in the middle for only one. To treat all alike, C-SCAN serves in **one direction only**. At the end it runs back to the beginning without stopping. This way back is counted. Upwards on 0…n−1:
 
 $$ \text{C-SCAN total} = (n - 1 - h) + (n - 1) + \max(L) $$
 
@@ -554,11 +553,12 @@ Total = 49 + 99 + 45 = 193.
 ### LOOK and C-LOOK: don't travel where nobody waits
 
 :::definition{#look-def term="LOOK and C-LOOK" depth="standard"}
-**LOOK** is SCAN with the empty end runs removed: the arm reverses at the **last request** in the current
-direction. **C-LOOK** is C-SCAN likewise: the return jump goes to the **lowest pending request**, not to
-cylinder 0. Upward LOOK total = $(H - h) + (H - L)$; upward C-LOOK total = $(H - h) + (H - L) + (\max L - L)$
-with $H$ the highest and $L$ the lowest request. LOOK/C-LOOK are what modern disks actually use (the arm
-never touches the physical ends unless a request is there).
+Why drive to the end of the street if nobody lives there?
+
+- **LOOK** is SCAN, but it turns round at the **last request**.
+- **C-LOOK** is C-SCAN, but it runs back only to the **lowest waiting request**.
+
+With $H$ the highest and $L$ the lowest request, and a start upwards at $h$ with requests on both sides: LOOK takes $(H - h) + (H - L)$. C-LOOK takes $(H - h) + (H - L) + (\max L - L)$, where $\max L$ is the highest of the requests below $h$.
 :::
 
 :::viz{#look-viz spec="os-disk-scheduling-look" mode="animate" depth="standard"}
@@ -607,10 +607,14 @@ that is the whole point of C-LOOK.
 :::
 
 :::derivation{#prop-compare of="sched-model-def" depth="standard"}
-On one fixed queue, FCFS is usually the worst (it ignores distance). SSTF is greedy and usually close to the
-best but not always optimal, and can starve. SCAN/LOOK bound every request's wait to about one sweep and are
-fair; C-SCAN/C-LOOK make the wait even more uniform at the price of a longer counted jump. Throughput-wise
-GATE 1999-a-10 picks "nearest cylinder next" (SSTF) as best; fairness-wise the elevator family wins.
+What do the numbers say on one queue?
+
+- **FCFS** is usually the longest way. It does not look at distance at all.
+- **SSTF** is usually short, but not always the shortest, and somebody can starve.
+- **SCAN and LOOK** let nobody wait longer than about two sweeps.
+- **C-SCAN and C-LOOK** make the waiting times more equal, for a longer way.
+
+For throughput, GATE 1999-a-10 chooses "nearest cylinder next" (SSTF). For fairness, take the lift.
 :::
 
 ::::example{#ex-dirchange-1 level="gate" title="Counting direction changes" depth="standard"}
@@ -687,13 +691,12 @@ moving 50% less, but for a single sequential user process the expected improveme
 ### Who actually schedules: the controller and the OS
 
 :::derivation{#real-sched of="sched-model-def" depth="standard"}
-On a real disk there are two levels. The **disk controller** has a small on-board queue and often does
-command queuing (NCQ): it may reorder requests *within its own buffer* using elevator logic — the disk's
-firmware knows the head position and the rotational position of each sector, so it can pick the request
-that finishes soonest (SATF: shortest access time first, seek plus rotation). The **OS** sees only the
-block layer queue and applies FCFS or an elevator (Linux historically: CFQ, then deadline and BFQ, all
-elevator-flavoured; xv6 keeps it simple and serves the buffer queue in order). GATE questions always mean
-the OS-level algorithm applied to the given queue, ignoring rotation — unless the question says otherwise.
+In a real computer, two parts sort the requests:
+
+- **The operating system** has a queue of blocks and sorts it, with a method related to the lift. Linux had several of these over the years, such as *deadline* and BFQ.
+- **The disk itself** has a small queue of its own. It knows exactly where the head is and how far the disk has turned, so it can choose the request that is finished soonest. This is called command queuing (NCQ).
+
+GATE means the algorithm that is named, on the queue that is given, without rotation, unless the question says otherwise.
 :::
 
 :::trap{#trap-scope title="What counts as movement" depth="standard"}
@@ -703,6 +706,20 @@ of order, so they never enter a comparison of algorithms. If a question asks for
 :::
 
 ## GATE questions on this lesson
+
+:::table{#radar title="GATE radar: disk structure and scheduling" depth="quick"}
+| What | Detail |
+|:--|:--|
+| PYQs mapped to this lesson | 21 (1993, 1995 ×3, 1998 ×2, 1999, 2001 ×3, 2004 ×2, 2008, 2009, 2014, 2015 ×2, 2016, 2018, 2020, IT-2004) |
+| Marks | 4 one-mark (1999, 2004, 2008, 2014), 17 two-mark or descriptive |
+| Pattern 1 | Rotational latency, transfer rate, capacity, access-time numericals: 1993, 1995-b-62, 2001-b-56, 2001-b-68, 2015-1-cs-48, 1998-b-69 |
+| Pattern 2 | Total head movement under FCFS / SSTF / SCAN / C-LOOK: 1995-b-68, 2009, 2015-1-cs-30, 2016 |
+| Pattern 3 | Service order under SSTF and which statement is false: 2014, 2020, 2018 (power) |
+| Pattern 4 | Direction changes of the arm: IT-2004 |
+| Pattern 5 | CHS addressing formula: 1998-b-77-b |
+| Pattern 6 | Concept MCQs: best throughput strategy (1999), SSTF vendor claim (2004), why seek is non-linear (2008) |
+| What examiners test | access time = seek + ½ revolution + transfer; rate = track capacity × rpm/60; total = Σ&#124;Δ&#124; along the arm path; SCAN sweeps to the disk end, LOOK only to the last request; SSTF can starve |
+:::
 
 Each question says what it tests and which section to revise; every numeric or trace question also has its
 own animated walkthrough — watch it before you try the question.

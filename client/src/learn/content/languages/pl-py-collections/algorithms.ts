@@ -25,7 +25,7 @@ export const front: Algorithm = {
     return trace((t) => {
       const L = t.array('L', a, { label: 'list', index: false })
       const D = t.array('D', a, { label: 'deque', index: false })
-      t.step('start', `The same ${n} people wait twice: in a list and in a deque.`)
+      t.step('start', n === 1 ? 'The same person waits twice: in a list and in a deque.' : `The same ${n} people wait twice: in a list and in a deque.`)
       L.role(0, 'removed')
       t.step('pop0', `pop(0) takes ${a[0]} from the list. The first place is empty now.`)
       t.ask({ q: 'How many of the others must move?', answer: String(n - 1), wrong: ['0', '1', String(n)].filter((x) => x !== String(n - 1)), why: 'A list has no gap at the front, so everyone behind it moves up.' })

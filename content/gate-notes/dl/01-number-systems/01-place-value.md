@@ -18,19 +18,55 @@ sources:
 updated: "2026-10-17"
 ---
 
-Every number a digital system stores is a row of digits, and every digit means *how many* of
-something. In this lesson you learn to read a numeral in **any** base, to write any number in
-any base, to move between bases, to count how many digits a number needs, and to solve the GATE
-puzzles where the base itself is the unknown. By the end, a question like "for which base $b$
-is $(312)_b \div (20)_b = (13.1)_b$?" will be a two-minute calculation, not a guess.
+Press a lift button, tap your metro card, or open a photo on your phone. Inside each of these is a
+chip, and the chip can do only one thing: tell a wire that is **on** from a wire that is **off**.
+How do floors, money and pictures come out of on and off?
+
+That question is this whole subject. **Digital Logic** builds a computer from the ground up, and
+each chapter uses only what the one before it made:
+
+1. **Numbers** (this chapter): how rows of 0s and 1s stand for quantities, minus signs, fractions and text.
+2. **Gates and Boolean algebra:** the smallest circuits that take a decision, and the rules for simplifying them.
+3. **Minimisation:** the same decision made with the fewest gates.
+4. **Arithmetic circuits:** gates that add, subtract and multiply.
+5. **Combinational blocks:** ready-made parts that choose, decode and compare.
+6. **Sequential circuits:** circuits that remember, count and follow steps.
+
+Everything starts with writing a number down, so this lesson starts there too.
+
+:::why{#why-place-value title="Why place value exists" depth="quick"}
+- **The problem:** 46 sticks lie on a table. You must write down how many there are, and later the same for a crowd of 40,000.
+- **The obvious way:** Draw one mark for each stick, as people did on bones and walls.
+- **Where it hurts:** 46 marks are slow to read and easy to miscount. The crowd would need 40,000 marks, and adding two such rows means counting everything again.
+- **The idea:** Tie the sticks in equal bundles, then tie bundles into bigger bundles. Write only **how many of each size**. Then 46 needs two symbols, and the crowd needs five.
+:::
+
+:::viz{#world-sticks spec="world-sticks-in-bundles" mode="animate" depth="standard"}
+:::
+
+:::terms{#terms-place-value depth="quick"}
+- **Digit:** one symbol that says how many. 0 to 9 are digits, and larger bases use letters after 9.
+- **Numeral:** the written form of a number, such as 46. The number is the amount; the numeral is its spelling.
+- **Base (or radix):** the bundle size. Ten in everyday writing, two inside a chip.
+- **Place value:** the size of the bundle that a position counts: ones, tens, hundreds in base ten.
+- **Bit:** a digit in base 2, so it is 0 or 1. One wire carries one bit.
+:::
+
+By the end of this lesson you can:
+
+- read a numeral in **any** base, and write any number in any base;
+- say how many digits a number will need before you write it;
+- solve the GATE puzzles where the base itself is the unknown, such as "for which base $b$ is
+  $(312)_b \div (20)_b = (13.1)_b$?".
 
 ## Where this fits
 
-This is the first lesson of Digital Logic, and almost everything later leans on it. Binary,
-octal and hexadecimal (next lesson) are just bases 2, 8 and 16. Fractions and fixed point
-(Lesson 3) extend place value to the right of the point. Signed numbers (Lesson 4) reuse the
-same digits with one place given a negative weight. Later chapters read counter states, memory
-addresses and IEEE-754 fields with exactly the tools built here.
+This is the first lesson of Digital Logic, and almost everything later leans on it:
+
+- Binary, octal and hexadecimal ([Lesson 2](lesson:power-of-two-bases)) are bases 2, 8 and 16.
+- Fractions and fixed point ([Lesson 3](lesson:fractions-fixed-point)) extend place value to the right of the point.
+- Signed numbers ([Lesson 4](lesson:signed-numbers)) keep the same digits and give one place a negative weight.
+- Later chapters read counter states, memory addresses and IEEE-754 fields with the tools built here.
 
 :::table{#radar title="GATE radar: place value and base conversion" depth="quick"}
 | What | Detail |
@@ -47,15 +83,20 @@ addresses and IEEE-754 fields with exactly the tools built here.
 ## The idea: a digit counts bundles
 
 :::intuition{#bundles title="Digits count bundles, positions name the bundle size" depth="standard"}
-Think of a shop that only uses bundles of three: loose items, packets of 3, boxes of 3 packets
-(9 items), crates of 3 boxes (27 items). To record 46 items you fill crates first: one crate
-(27), then two boxes (18), no packets, and one loose item. The record reads **1 2 0 1**.
+Think of a shop that only uses bundles of three:
 
-Each position holds the number of bundles of one size, and the sizes grow by the same factor
-(here 3) as you move left. A position can never hold 3 or more, because three of anything
-would be packed into one bundle of the next size. That one rule, "pack as soon as you reach
-the base", is all of positional notation. Our everyday decimal is the same shop with bundles
-of ten.
+- loose items, worth 1 each;
+- packets of 3 items;
+- boxes of 3 packets, which is 9 items;
+- crates of 3 boxes, which is 27 items.
+
+To record 46 items you fill crates first: one crate (27), then two boxes (18), no packets, and
+one loose item. The record reads **1 2 0 1**. The 0 matters: it says "no packets", and it keeps
+the 1 and the 2 in their own places.
+
+A position can never hold 3 or more, because three of anything would be packed into one bundle of
+the next size. That one rule, "pack as soon as you reach the base", is all of positional
+notation. Our everyday decimal is the same shop with bundles of ten.
 :::
 
 An odometer is the same shop in motion. Watch a counter whose wheels only know the digits 0, 1
@@ -98,9 +139,10 @@ digit**. For example $(4072)_b$ forces $b \ge 8$, and $(19)_8$ is not an octal n
 
 Why insist on this? Two reasons, and both matter for GATE. First, a digit equal to $b$ or more
 would be a full bundle that should have been carried into the next place, so allowing it would
-let one number have several spellings ($(13)_2$ would equal $(101)_2$). Second, in every
-"find the base" question the digit limit is the condition that throws away fake solutions. The
-equation alone is never the whole question.
+let one number have several spellings ($(13)_2$ would equal $(101)_2$).
+
+Second, in every "find the base" question the digit limit is the condition that throws away fake
+solutions. The equation alone is never the whole question.
 
 ::::check{#check-limit title="Spot the invalid numerals" depth="standard"}
 Which of these are valid numerals? $(3021)_3$, $(777)_8$, $(1G)_{16}$, $(10)_2$.
@@ -111,6 +153,13 @@ $(1G)_{16}$ uses G = 16, which needs base 17 or more.
 :::
 ::::
 
+:::world{#world-place-value title="Different bases around you" depth="quick"}
+- **A clock:** 60 seconds are packed into a minute and 60 minutes into an hour. 1:02:05 is a numeral in base 60: $1 \cdot 3600 + 2 \cdot 60 + 5 = 3725$ seconds.
+- **An odometer:** each wheel turns over after 9 and pushes the next one, which is counting in base ten done by gears.
+- **A chip:** a wire that is on or off holds one bit, so the bundle size inside a computer is two.
+- **A 4-digit PIN:** four places with ten choices each give $10^4 = 10{,}000$ PINs, 0000 to 9999.
+:::
+
 :::note{#recap-idea title="Recap" depth="quick"}
 A digit says how many bundles; its position says which bundle size, $b^{\,i}$. Every digit is
 at most $b-1$, so the base exceeds the largest digit. "10" in base $b$ is $b$ itself.
@@ -118,8 +167,11 @@ at most $b-1$, so the base exceeds the largest digit. "10" in base $b$ is $b$ it
 
 ## Reading a numeral: base b to decimal
 
-To find the value of a numeral, you simply add up digit × place value. There are two ways to
-organise that sum, and you should be fluent in both.
+You are handed $(1201)_3$ and asked how many items that is. Nothing new is needed: open every
+bundle and count, which means adding up digit × place value.
+
+There are two ways to organise that sum. One goes place by place; the other goes from left to
+right with a single running total, and is faster by hand.
 
 :::derivation{#expansion of="the value of a numeral, and Horner's form" depth="quick"}
 **Expansion.** By the definition, a numeral with digits $d_k \dots d_0$ is worth
@@ -319,11 +371,15 @@ Reading went from digits to a value. Writing goes the other way: given a value, 
 
 :::intuition{#packing title="Pack the loose items, then pack the packets" depth="standard"}
 Go back to the shop with bundles of 3 and 46 loose items on the counter. Pack them into packets
-of 3: you get 15 packets and **1** item left over. That leftover can never be packed, so it *is*
-the units digit. Now treat the 15 packets as the new pile and pack them into boxes of 3 packets:
-5 boxes, **0** packets left over, which is the next digit. Pack 5 boxes into crates: 1 crate,
-**2** boxes over. Pack the 1 crate: 0 bigger units, **1** crate over. Reading the leftovers
-from the last to the first gives $1201$, exactly the record we started the lesson with.
+of 3: you get 15 packets and **1** item left over.
+
+That leftover can never be packed, so it *is* the units digit. Now treat the 15 packets as the
+new pile and pack them into boxes of 3 packets: 5 boxes, **0** packets left over, which is the
+next digit.
+
+Pack 5 boxes into crates: 1 crate, **2** boxes over. Pack the 1 crate: 0 bigger units, **1**
+crate over. Reading the leftovers from the last to the first gives $1201$, exactly the record we
+started the lesson with.
 :::
 
 :::derivation{#repeated-division of="why repeated division gives the digits" depth="quick"}
@@ -632,6 +688,14 @@ against its base before you start, and check the answer by converting back.
 
 ## How many digits does a number need?
 
+Before you print a form you decide how many boxes to draw for the phone number. Before a chip is
+built, someone decides the same thing: how many wires must carry this number? Too few, and large
+values do not fit. Too many, and every wire is paid for and never used.
+
+The answer comes from one observation: with $k$ places in base $b$ you can count from 0 up to all
+places full, and one more item needs a new place. Two decimal places reach 99, and 100 needs a
+third.
+
 :::derivation{#digit-count of="the number of base-b digits of N" depth="quick"}
 A $k$-digit base-$b$ numeral (leading digit non-zero) runs from $(10\dots0)_b = b^{k-1}$ to
 $(b-1 \dots b-1)_b = b^k - 1$. So $N$ has exactly $k$ digits when
@@ -765,8 +829,12 @@ $3.32\,k$ itself can be one short, e.g. $k = 25$ needs 84 bits, not 83).
 
 ## When the base is the unknown
 
-GATE loves to hand you an equation between numerals and ask for the base. The method never
-changes, and it has exactly two halves: the algebra, then the digit limit.
+So far the base was printed next to the numeral. Now imagine finding a note that says "12 + 4 = 20".
+In base ten it is wrong. If the writer counted in sixes it is right, because $(12)_6 = 8$, and
+$8 + 4 = 12 = (20)_6$. **The equation itself tells you the base.**
+
+GATE asks exactly this. The method never changes, and it has two halves: the algebra, then the
+digit limit.
 
 :::definition{#find-base term="Method: solving for an unknown base" depth="quick"}
 1. **Translate.** Expand every numeral as a polynomial in the unknown base, *each numeral
@@ -954,9 +1022,11 @@ is "every base above the largest digit".
 
 ## Counting solutions with two unknowns
 
-When both a base and a digit (or two bases) are unknown, one equation cannot pin down a single
-answer. GATE then asks **how many** pairs work. The equation gives a family of candidates; the
-digit limits decide which candidates are real.
+"A certain numeral 25 in one base equals the numeral 52 in some other base": two things are
+unknown, and one equation cannot pin down a single answer. So GATE asks **how many** pairs work.
+
+Think of it as shortlisting. The equation gives the list of candidates, and the digit limits
+strike out the ones that cannot exist.
 
 :::definition{#count-solutions term="Method: counting the solutions of a base equation" depth="quick"}
 1. Translate both numerals and simplify to a relation between the unknowns (often a product
@@ -1338,7 +1408,9 @@ The two habits that win marks: **check the digit limit** in every base question,
 :::note{#further-depth title="Further depth: other ways to write numbers" depth="deep"}
 Positional notation does not need a fixed base. In the **factorial number system** the place
 values are $1!, 2!, 3!, \dots$ and the digit in place $i$ may go up to $i$; it numbers the
-permutations of a set. In **balanced ternary** the digits are $-1, 0, 1$, so negative numbers
-need no sign. Both still obey the two rules of this lesson: a digit counts units of its place,
-and the digit range is exactly what makes each spelling unique.
+permutations of a set.
+
+In **balanced ternary** the digits are $-1, 0, 1$, so negative numbers need no sign. Both still
+obey the two rules of this lesson: a digit counts units of its place, and the digit range is
+exactly what makes each spelling unique.
 :::

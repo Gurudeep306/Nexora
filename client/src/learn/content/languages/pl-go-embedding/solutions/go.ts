@@ -75,11 +75,11 @@ func (a animal) sound() string { return "nothing" }
 
 type dog struct{ animal }
 
-func (d dog) sound() string { return "wuff" }
+func (d dog) sound() string { return "woof" }
 
 type cat struct{ animal }
 
-func (c cat) sound() string { return "miau" }
+func (c cat) sound() string { return "meow" }
 
 type fish struct{ animal }
 

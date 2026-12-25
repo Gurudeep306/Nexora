@@ -391,6 +391,7 @@ fn main() {
     walk: { idiom: 'A tuple of numbers can be a key at once: it has `Eq` and `Hash`.', starter: main(`${READ}    let moves = text.trim();\n\n    // your code here\n    println!("{moves}");\n`) },
   },
   questions: {
+    'ms-ord-cost': { prompt: 'A search tree holds about 1,000,000 keys, and it isn’t lopsided: left and right are about equally large everywhere. About how many comparisons does it take to find one?' },
     'ms-map-none': { code: 'm.get("john")', options: ['It gives None', 'It stops with a panic', 'It gives 0'], answer: 0, miss: ['', 'That is what `m["john"]` does.', 'Rust never makes up a value for you.'], explain: 'You get an Option: `Some(value)` or `None`.' },
     'ms-set-ask': { options: ['s.has(&7)', 's.contains(&7)', 's[7]'], answer: 1, miss: ['A HashSet has no has.', '', 'A set has no positions, so there is nothing to look up with [ ].'], explain: '`contains` only borrows the number, hence the `&`.' },
     'ms-cnt-walk': { prompt: 'A `HashMap` counts the words of “the cat and the dog”. Then a loop walks over it. In which order do the words come?', explain: 'The hash holds a secret random number, so the order differs from run to run.' },

@@ -1,0 +1,428 @@
+{
+ "version": 1,
+ "title": "Look, then lock: the gap in between",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "One washroom with an ordinary door. Outside hangs a sign with two sides: free and busy. Two people want to go in.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "d",
+   "icon": "door",
+   "label": "Washroom",
+   "cx": 320,
+   "cy": 70,
+   "r": 30,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "box",
+   "id": "sg",
+   "label": "free",
+   "size": 15,
+   "x": 260,
+   "y": 140,
+   "w": 120,
+   "h": 42,
+   "narrow": {
+    "x": 110,
+    "y": 110
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a-w",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 100,
+   "cy": 80,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "a-n",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 60,
+   "cy": 215,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "r-w",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 540,
+   "cy": 80,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "r-n",
+   "icon": "user",
+   "label": "Ravi",
+   "cx": 280,
+   "cy": 215,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 225,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 295
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The rule: look at the sign. If it says free, turn it to busy and go in. Asha looks: free.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "sg",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Asha reads: free"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "First look"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Before Asha has turned the sign, Ravi looks too. It still says free.",
+   "patches": [
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Ravi reads: free"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The gap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now both turn the sign to busy, and both go in. The sign itself has become the thing they collide over.",
+   "patches": [
+    {
+     "id": "sg",
+     "set": {
+      "label": "busy",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 230,
+      "cy": 80
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 95,
+      "cy": 45
+     }
+    },
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 410,
+      "cy": 80
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger",
+      "cx": 245,
+      "cy": 45
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Both are inside"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Replace the sign by a real lock. Turning it does two things in one movement: it finds out whether the door was free, and it closes it.",
+   "patches": [
+    {
+     "id": "d",
+     "set": {
+      "icon": "doorclosed"
+     }
+    },
+    {
+     "id": "sg",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "label": "lock: open"
+     }
+    },
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 100,
+      "cy": 80
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 60,
+      "cy": 215
+     }
+    },
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 540,
+      "cy": 80
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 280,
+      "cy": 215
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One movement, no gap"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha turns the lock first. It was open, so she is in, and it is closed in the same moment.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 230,
+      "cy": 80
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 95,
+      "cy": 45
+     }
+    },
+    {
+     "id": "sg",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "lock: closed"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Asha got: was open"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Test-and-set"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi turns it a moment later and feels: closed. He has to wait. There is no moment at which both can feel: open.",
+   "patches": [
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Ravi got: was closed"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only one can win"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Asha comes out and opens the lock. Ravi's next try succeeds.",
+   "patches": [
+    {
+     "id": "a-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 100,
+      "cy": 80
+     }
+    },
+    {
+     "id": "a-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 60,
+      "cy": 215
+     }
+    },
+    {
+     "id": "r-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 410,
+      "cy": 80
+     }
+    },
+    {
+     "id": "r-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 245,
+      "cy": 45
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Ravi got: was open"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Then it is the other's turn"
+     }
+    }
+   ]
+  }
+ ]
+}

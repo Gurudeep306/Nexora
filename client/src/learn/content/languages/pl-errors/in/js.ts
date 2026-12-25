@@ -488,5 +488,8 @@ console.log(total, skipped);
 `,
     },
   },
+  questions: {
+    'err-says': { options: ['It throws an exception', 'It hands back an error beside the number', 'It hands back a box: either the number or an error', 'It hands back something that looks like an answer, without a word'], answer: 3, miss: ['Nothing is thrown. The program goes on.', 'There is only one value.', 'What comes back is a plain value, not a box.', ''], explain: '`Number("x")` is NaN, and every sum with it is NaN too. So test with `Number.isNaN`.' },
+  },
 }
 export default pack

@@ -331,7 +331,7 @@ const types: Page = {
     {
       t: 'start',
       title: 'What kind of value is it?',
-      scene: 'A shop lists the price 99.5, the number of pieces 3, the name “Pen”, and whether it is in stock: yes. You can add prices. You can’t add names.',
+      scene: 'A shop lists the price 99.5, the pieces 3, the name “Pen”, and in stock: yes. Prices can be added up. What would two names add up to?',
       before: 'You could keep everything as text, just as it stands on the price tag.',
       trouble: 'Then you can’t multiply 99.5 by 3, and 10 is sorted before 9.',
       idea: 'Every value has a **type**. It says what the value is, how it is kept, and what you can do with it.',
@@ -342,7 +342,7 @@ const types: Page = {
         ['switch', 'In stock: yes or no', 'a **boolean**: true or false'],
       ],
     },
-    { t: 'viz', algo: 'pl-var-story-card', caption: 'The same question fits one line of the card and makes no sense for another.' },
+    { t: 'viz', algo: 'pl-var-story-card', caption: 'The same question fits one line of the card and makes no sense for another. Some languages give such a line a meaning of their own.' },
     {
       t: 'reason',
       steps: [
@@ -574,7 +574,7 @@ const constants: Page = {
       t: 'use',
       good: [
         ['Limits and rates', 'A tax rate, the number of tries, the size of a page.'],
-        ['Facts of nature', 'π is ready to use in the maths part of every language here.'],
+        ['Facts of nature', { any: 'π is ready to use in the maths part of the language.', c: 'Standard C has no π. A program writes it down once, as a constant.' }],
       ],
       avoid: [
         'The value changes while the program runs: a score, a total, a counter. That is an ordinary variable.',

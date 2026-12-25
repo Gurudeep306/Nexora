@@ -71,6 +71,7 @@ ${GO_WORDS}	store := map[string]bool{}
 		fmt.Println("miss")
 		if len(order) == k {
 			delete(store, order[0])
+			order[0] = ""
 			order = order[1:]
 		}
 		store[w] = true

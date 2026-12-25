@@ -6,7 +6,7 @@ import s from '../solutions/rust'
 const short = '    if n < 6 {\n        return Err(format!("too short: {n}"));\n    }\n'
 const slips: PackSlips = {
   second: {
-    equal: swap(s.second, ['    let top = v.iter().max()?;\n    v.iter().filter(|n| *n < top).max().copied()', '    let mut w = v.to_vec();\n    w.sort();\n    w.pop();\n    w.pop()']),
+    equal: swap(s.second, ['    let Some(top) = v.iter().max() else {\n        return None;\n    };\n    v.iter().filter(|n| *n < top).max().copied()', '    let mut w = v.to_vec();\n    w.sort();\n    w.pop();\n    w.pop()']),
     zero: swap(s.second, ['println!("none")', 'println!("0")']),
   },
   port: {

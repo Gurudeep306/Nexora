@@ -14,13 +14,54 @@ sources:
   - "Nexora's own text, examples and figures. Every relation and run is worked out by _checks/cd/ch05_lessons.py, ch05_practice.py and ch05_tricks.py; the relations are also read off the parse trees of all short strings."
   - "GATE past questions with their official or proved keys, checked by _checks/cd/ch05_pyqs.py."
   - "Definitions checked against Aho, Sethi and Ullman, Compilers: Principles, Techniques, and Tools (first edition), section 4.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-For expressions there is a simpler bottom-up parser. It has no item sets. It compares two neighbouring tokens
-and asks one question: which of them is done first?
+You read `2 + 3 * 4` and your eye jumps to the `*`. Then you read `2 * 3 + 4` and it stays at the front. You used no states and no items. You only compared **two neighbouring signs** and asked which one goes first.
+
+For expressions that is enough to build a whole parser. It is the oldest and simplest of the bottom-up family.
+
+:::why{#why-operator-precedence}
+- **The problem:** expressions are everywhere, and a full LR table for them is large.
+- **The obvious way:** build the item sets, the states and the table all the same.
+- **Where it hurts:** by hand this is hours of work, for something your eye does in a second.
+- **The idea:** for two operators with one number between them, write down once who gets the number. A small table of these answers steers the whole parse.
+:::
+
+:::viz{#story-tug-viz spec="cd-story-tug" mode="animate"}
+:::
+
+:::terms{#terms-operator-precedence}
+- **Neighbours:** two tokens with at most one variable between them.
+- **a ⋗ b:** a is done before b. The number between them belongs to a.
+- **a ⋖ b:** a has to wait, b is done first.
+- **a ≐ b:** both belong together, such as `(` and `)`.
+- **Handle:** the group that is complete and is reduced now.
+- **`$`:** marks both ends of the line. It always waits for everyone else.
+:::
+
+## Two numbers, two operators
+
+Take `2 + 3 * 4` with an end mark on both sides: `$ 2 + 3 * 4 $`. Read the operators only, and compare each with the one before it.
+
+1. `$` and `+`: the end mark waits. Go on.
+2. `+` and `*`: who gets the 3? The `*`. So `+` waits. Go on.
+3. `*` and `$`: nothing stronger comes. So `*` is done now: 3 * 4 = 12. The line is `$ 2 + 12 $`.
+4. `+` and `$`: the same. 2 + 12 = 14. Finished.
+
+Now `2 * 3 + 4`. At step 2 the pair is `*` and `+`. The `*` gets the 3 and is done at once: 6 + 4 = 10.
+
+You see the rhythm. **While the new operator is stronger, wait. As soon as it is not, finish the last one.** The three signs ⋖, ≐ and ⋗ only write down these answers.
+
+:::world{#world-operator-precedence}
+- **The shunting-yard method:** Dijkstra described it in 1961. Many calculators and spreadsheets work like it.
+- **Inside big compilers:** the hand-written parsers of Clang and GCC switch to an operator table when they reach an expression.
+- **Its limit:** it cannot tell the minus in `a - b` from the one in `- b` without help, since it looks only at the sign.
+:::
 
 ## Is this an operator grammar?
+
+**Picture it:** in a queue with a rope post between every two people, everyone knows where one place ends. Take one post away, and two people blur into one group. The tokens are the posts, and this method sees nothing else.
 
 **Spot it:** “operator grammar”, or “which rules violate its requirements”.
 
@@ -128,6 +169,8 @@ Check both conditions again.
 :::
 
 ## Parse with the relations
+
+**Picture it:** water runs downhill and collects in the first valley. ⋖ goes down, ⋗ goes up again. What lies between a ⋖ and the first ⋗ is the valley, and that is what you reduce.
 
 **Spot it:** the signs ⋖, ≐, ⋗, or a table with them.
 
@@ -256,6 +299,8 @@ Given `+ ⋗ *`, `* ⋖ +`, `+ ⋗ +`, `* ⋗ *`. What is the value of `2 * 3 + 
 :::
 
 ## Fill the relation table
+
+**Picture it:** two teams stand side by side for a photo. Who touches whom? The last of the left team and the first of the right team. TRAILING is the edge of the left group, LEADING the edge of the right group.
 
 **Spot it:** “LEADING”, “TRAILING”, or “which relation holds between + and *”.
 

@@ -155,7 +155,7 @@ However many returns follow, the file gets closed. Look at err first: if Open fa
 
 When you **write** a file, Close can fail, for example if the disk is full. Then do not throw its error away.
 
-A defer costs only a few nanoseconds today. The only thing that skips it is \`os.Exit\`, and \`log.Fatal\`, which calls it.
+A defer costs only a few nanoseconds today. \`os.Exit\` skips it, and so does \`log.Fatal\`, which calls it. So does a crash that begins in another goroutine.
 
 Read more: the Go blog, [Defer, Panic, and Recover](https://go.dev/blog/defer-panic-and-recover). Donovan and Kernighan, 5.8. Bodner, *Learning Go*, chapter 5, “defer”.`,
         },

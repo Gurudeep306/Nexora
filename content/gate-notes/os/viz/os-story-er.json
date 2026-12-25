@@ -1,0 +1,443 @@
+{
+ "version": 1,
+ "title": "The most urgent goes first",
+ "width": 640,
+ "height": 340,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "An emergency room with one doctor. Every patient gets a level: 1 is the most urgent, 5 the least.",
+ "elements": [
+  {
+   "type": "text",
+   "id": "lw",
+   "text": "Waiting",
+   "size": 14,
+   "x": 170,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "y": 28
+   }
+  },
+  {
+   "type": "box",
+   "id": "w",
+   "label": "",
+   "size": 13,
+   "x": 30,
+   "y": 55,
+   "w": 330,
+   "h": 110,
+   "narrow": {
+    "x": 15,
+    "y": 42,
+    "w": 310,
+    "h": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "ld",
+   "text": "Doctor",
+   "size": 14,
+   "x": 510,
+   "y": 40,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 185
+   }
+  },
+  {
+   "type": "box",
+   "id": "d",
+   "label": "",
+   "size": 13,
+   "x": 440,
+   "y": 55,
+   "w": 140,
+   "h": 110,
+   "narrow": {
+    "x": 100,
+    "y": 200,
+    "h": 100
+   }
+  },
+  {
+   "type": "icon",
+   "id": "ank-w",
+   "icon": "user",
+   "label": "Ankle: 5",
+   "cx": 90,
+   "cy": 100,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "ank-n",
+   "icon": "user",
+   "label": "Ankle: 5",
+   "cx": 65,
+   "cy": 82,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "cut-w",
+   "icon": "user",
+   "label": "Deep cut: 3",
+   "cx": 195,
+   "cy": 100,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "cut-n",
+   "icon": "user",
+   "label": "Deep cut: 3",
+   "cx": 170,
+   "cy": 82,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "icon",
+   "id": "hrt-w",
+   "icon": "heart",
+   "label": "Heart: 1",
+   "hidden": true,
+   "cx": 300,
+   "cy": 100,
+   "r": 26,
+   "only": "wide"
+  },
+  {
+   "type": "icon",
+   "id": "hrt-n",
+   "icon": "heart",
+   "label": "Heart: 1",
+   "hidden": true,
+   "cx": 275,
+   "cy": 82,
+   "r": 26,
+   "only": "narrow"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 215,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 335
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 390
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The ankle came first, then the deep cut. The doctor looks at the level, not at who came first, and takes the cut.",
+   "patches": [
+    {
+     "id": "cut-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "cut-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 240
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Level 3 goes before level 5"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A heart attack comes in. Level 1 is more urgent than the cut. The doctor puts a pressure bandage on it and changes patients at once. That is preemption.",
+   "patches": [
+    {
+     "id": "cut-w",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 195,
+      "cy": 100
+     }
+    },
+    {
+     "id": "cut-n",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "cx": 170,
+      "cy": 82
+     }
+    },
+    {
+     "id": "hrt-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false,
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "hrt-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false,
+      "cx": 170,
+      "cy": 240
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The more urgent one interrupts"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When that patient is stable, the doctor returns to the cut. The ankle is still waiting.",
+   "patches": [
+    {
+     "id": "hrt-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "hrt-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cut-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "cut-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 240
+     }
+    },
+    {
+     "id": "ank-w",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ank-n",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Ankle: waiting for 3 hours"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "And the ankle?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On a busy night, more urgent patients keep arriving. The ankle is never the most urgent. It may wait for ever: this is starvation.",
+   "patches": [
+    {
+     "id": "cut-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "cut-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "hrt-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false,
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "hrt-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false,
+      "cx": 170,
+      "cy": 240
+     }
+    },
+    {
+     "id": "ank-w",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "ank-n",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Ankle: waiting for 6 hours"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Never the most important"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So the nurse adds a rule: for every two hours of waiting, your level improves by one. The ankle climbs from 5 to 4, to 3, to 2.",
+   "patches": [
+    {
+     "id": "ank-w",
+     "set": {
+      "label": "Ankle: now 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ank-n",
+     "set": {
+      "label": "Ankle: now 2",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "Waiting counts"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Aging"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now its turn comes for certain. Urgent patients still go first, but nobody is forgotten.",
+   "patches": [
+    {
+     "id": "hrt-w",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "hrt-n",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "ank-w",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 510,
+      "cy": 100
+     }
+    },
+    {
+     "id": "ank-n",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "cx": 170,
+      "cy": 240
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Everyone's turn comes"
+     }
+    }
+   ]
+  }
+ ]
+}

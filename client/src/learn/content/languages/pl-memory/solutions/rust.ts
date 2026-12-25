@@ -83,19 +83,15 @@ fn main() {
     show(&fresh);
 }
 `,
-  total: prog`
-fn total(n: u64) -> u64 {
-    let mut sum = 0;
-    for i in 1..=n {
-        sum += i;
-    }
-    sum
-}
-
+  fits: prog`
 fn main() {
     let mut line = String::new();
     std::io::stdin().read_line(&mut line).unwrap();
-    println!("{}", total(line.trim().parse().unwrap()));
+    let n: Vec<u32> = line.split_whitespace().map(|word| word.parse().unwrap()).collect();
+    let (stack, frame, calls) = (n[0], n[1], n[2]);
+    let fit = stack / frame;
+    println!("{fit}");
+    println!("{}", if calls <= fit { "fits" } else { "too deep" });
 }
 `,
 }

@@ -350,7 +350,7 @@ const over: Page = {
       like: [
         ['loud', 'The order: “Say hello”', '`pet.hi()`'],
         ['person', 'Each one does it its own way', '`hi()` in each class'],
-        ['plus', 'First as usual, then a bit more', '`super.hi() + ", wuff"`'],
+        ['plus', 'First as usual, then a bit more', '`super.hi() + ", woof"`'],
       ],
       terms: [
         ['To override', 'To write a method again in a lower class. It is found first.'],
@@ -432,7 +432,7 @@ const over: Page = {
             'A Dog answers with its own version, the Cat with the one from above.',
             'There is no `if` in this line. A new animal needs no change here.',
           ],
-          answer: "`[ 'Hi, wuff', 'Hi', 'Hi, wuff' ]`",
+          answer: "`[ 'Hi, woof', 'Hi', 'Hi, woof' ]`",
         },
       ],
     },
@@ -446,7 +446,7 @@ const over: Page = {
         'The classes stand four or five deep. Nobody finds out any more which version runs.',
       ],
     },
-    { t: 'breakit', id: 'itself', title: 'Two sounds', say: 'It should print Hi, wuff.' },
+    { t: 'breakit', id: 'itself', title: 'Two sounds', say: 'It should print Hi, woof.' },
     {
       t: 'recap',
       mistakes: [

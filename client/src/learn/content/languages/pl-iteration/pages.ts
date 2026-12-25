@@ -320,7 +320,7 @@ const comprehensions: Page = {
       scene: 'A shop has a sale: whatever costs 100 or more is 10 cheaper. What do these things cost now, and what is it all together?',
       before: 'One loop does it all at once: test, calculate, print and add, all mixed up.',
       trouble: 'Another rule comes along, and you have to look through the whole loop to find the right spot.',
-      idea: 'See **three stations**: one lets items through, one changes them, one brings them all together.',
+      idea: 'You met filter, map and reduce in Closures. Now put them in one line, like **three stations**: each does its job and hands on.',
       like: [
         ['filter', 'Only what costs 100 or more', '**filter**: keep some'],
         ['pencil', 'A new price on every tag', '**map**: change each one'],
@@ -341,7 +341,7 @@ const comprehensions: Page = {
         ['Which of them changes something?', 'Only the second. It makes one new price from each old one, and never leaves one out.'],
         ['And the third?', 'It sees all the new prices, and keeps just one number.'],
         ['Does the order matter?', 'Yes. With 10 taken off first, 105 would be 95 and fall out of the sale. The question was about the old price.'],
-        ['What are the three called?', 'Letting through is **filter**, changing each one is **map**, bringing them all together is **reduce**.'],
+        ['Where have I met these three?', 'In Closures: **filter** lets through, **map** changes each one, **reduce** brings them together. New is the short form: all three in one line, as long as it can be read aloud.'],
       ],
     },
     { t: 'viz', algo: 'pl-it-ride', caption: 'Follow the 4. Then follow the 5.' },

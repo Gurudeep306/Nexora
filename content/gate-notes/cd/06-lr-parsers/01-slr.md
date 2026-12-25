@@ -13,12 +13,47 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every table, count and conflict is worked out by _checks/cd/ch06_examples.py, ch06_tricks.py and ch06_practice.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.6."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-An LR(0) parser reduces without looking at the next token. That is why so few grammars suit it. SLR(1) adds one
-look, at a set you can already compute: FOLLOW. By the end you can fill the table and say in a minute whether a
-grammar is SLR(1).
+The waiter of the last chapter had two orders at once: bring the bill, or bring the rice. The answer was sitting at the table. One look at the guest, and the doubt was gone.
+
+LR(0) never looks at the next token before it reduces, and so it stumbles over harmless grammars. This chapter teaches it to look. SLR(1) is the first and simplest way, and it uses a list you can already make: FOLLOW.
+
+:::why{#why-slr}
+- **The problem:** a state holds a finished rule and one that wants to go on. LR(0) reports a conflict and gives up, even for a plain sum such as `n + n`.
+- **The obvious way:** rewrite the grammar until no state has such a pair.
+- **Where it hurts:** nearly every real grammar has these pairs, in every list and every expression. You would bend all of it.
+- **The idea:** before you reduce to A, ask whether the next token could stand after an A at all. If it could not, reducing must be wrong.
+:::
+
+:::viz{#story-look-viz spec="cd-story-look" mode="animate"}
+:::
+
+:::terms{#terms-slr}
+- **Finished item:** a rule with the dot at its end, `A → α •`. Its right side lies complete on the stack.
+- **Lookahead:** the next token, which the parser sees but has not taken yet.
+- **FOLLOW(A):** all tokens that can stand right after A somewhere in the grammar.
+- **ACTION and GOTO:** the two halves of the table: what to do on a token, and where to go after a reduction.
+- **SLR(1):** simple LR with 1 token of lookahead.
+:::
+
+## Settle one conflict by hand
+
+The rules are `E → T + E`, `E → T` and `T → n`. The input is `n + n`, and T lies on the stack. The state holds `E → T •` and `E → T • + E`. The next token is `+`.
+
+1. **Suppose you reduce.** Then E lies on the stack, and `+` comes next. So somewhere an E would have to be followed by `+`.
+2. **Can that be?** Look for E on the right sides. It stands only at the end of `E → T + E`. After it comes whatever follows the whole sum, and that is the end of the input.
+3. **So FOLLOW(E) holds only `$`.** A `+` never comes after an E. Reducing here would lead nowhere.
+4. **Shift is right.** And at the end of the input, when `$` comes, the finished item gets its turn.
+
+One small list settled it, and nothing had to be rewritten. The states stay the same too. SLR(1) only strikes out reductions that make no sense.
+
+:::world{#world-slr}
+- **Frank DeRemer:** described this method around 1970, because the full LR tables were too big for the computers of that time.
+- **A shop assistant:** “Anything else?” Only when no further wish can come is the bill written.
+- **Reading aloud:** you lower your voice at the end of a sentence only after your eye has seen the full stop.
+:::
 
 ## Look before you reduce
 
@@ -43,6 +78,8 @@ SLR(1) conflict does not prove that the grammar is bad.
 :::
 
 ## Build the SLR(1) table
+
+**Picture it:** you get a list of 40 invitations and a pencil. You add nobody. You only strike out those who cannot come. The SLR(1) table is the LR(0) table after this striking.
 
 **Spot it:** “the entry in state 3 under `+`”, “how many reduce entries”, or a table with gaps to fill.
 
@@ -149,6 +186,8 @@ $9 - 6 = 3$ fewer. All three stood under `id`.
 :::
 
 ## SLR(1) or not?
+
+**Picture it:** two neighbours share a wall. Trouble needs both of them, and they must want the same spot. So look only at states where a finished item has a neighbour, and compare the tokens they want.
 
 **Spot it:** a small grammar and “is it SLR(1)?”, or a set of items and “which conflict?”
 

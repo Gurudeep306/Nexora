@@ -82,19 +82,14 @@ int main() {
     show(fresh);
 }
 `,
-  total: prog`
+  fits: prog`
 #include <iostream>
 
-long long total(int n) {
-    long long sum = 0;
-    for (int i = 1; i <= n; i++) sum += i;
-    return sum;
-}
-
 int main() {
-    int n;
-    std::cin >> n;
-    std::cout << total(n) << "\n";
+    int stack, frame, calls;
+    std::cin >> stack >> frame >> calls;
+    int fit = stack / frame;
+    std::cout << fit << "\n" << (calls <= fit ? "fits" : "too deep") << "\n";
 }
 `,
 }

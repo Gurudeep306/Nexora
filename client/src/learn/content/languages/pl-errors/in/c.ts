@@ -612,6 +612,8 @@ int main(void) {
     },
   },
   questions: {
+    'err-value': { title: 'An error as a value', prompt: 'a calls b. b fails and hands an error back to a. What happens to that error if a does nothing about it?', options: ['It jumps to main by itself', 'It goes no further than a', 'The program always ends', 'b runs again'], miss: ['This is an ordinary value. It jumps nowhere.', '', 'Only if a says so, for example with exit.', 'A returned call is over.'], explain: 'A value stays where it is handed. So a must look at it, and hand it on if it can’t help.' },
+    'err-says': { prompt: 'The text is “x”. You ask `atoi` for a whole number. What does the call do?', options: ['It ends the program', 'It hands back an error beside the number', 'It hands back a box: either the number or an error', 'It hands back something that looks like an answer, without a word'], answer: 3, miss: ['Nothing ends. The program goes on with a wrong number.', 'atoi hands back one number and nothing else.', 'What comes back is a plain int, so there is no room for an error in it.', ''], explain: '`atoi` gives 0, just as it would for the text “0”. `strtol` lets you see the difference.' },
     'err-try': {
       prompt: 'A function makes four calls. After each one it checks for an error, and hands it back at once. The second call fails. Which calls were made?',
       miss: ['The function is left at the check after the failure.', '', 'What was done before the failure has happened, and stays.', 'It never comes back to finish the rest.'],

@@ -226,6 +226,11 @@
   border: 0; border-radius: var(--r-sm); background-color: var(--surface-2); box-shadow: none;
 }
 :root[data-ui='ink'] .rf-prose .nb :is(.nb-icon, .nb-emoji) { display: none; }
+/* A scene on a phone gets the box's width: two paddings inside each other left it 198 of 360 px and cut its labels. */
+@media (max-width: 640px) {
+  :root[data-ui='ink'] .rf-prose .nb.nb-viz { padding-inline: var(--s2); }
+  :root[data-ui='ink'] .rf-prose .nb.nb-viz .nxv.nxv:not(.nxv--full) { padding-inline: 0; }
+}
 :root[data-ui='ink'] .rf-prose .nb-head { display: flex; gap: var(--s2); align-items: baseline; margin-block-end: var(--s2); }
 :root[data-ui='ink'] .rf-prose .nb-kicker { font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text); }
 :root[data-ui='ink'] .rf-prose .nb-title { font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }

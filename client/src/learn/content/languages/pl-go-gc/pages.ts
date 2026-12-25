@@ -592,7 +592,7 @@ const leakPage: Page = {
         { id: 'never-out', out: ['miss\nmiss\nhit\nmiss\nhit\nhit\n', 'miss\nhit\nmiss\nhit\n', 'miss\nmiss\nmiss\nhit\n'], say: 'Your store only grows. Throw one out when it holds k words.' },
         { id: 'by-use', out: ['miss\nmiss\nhit\nmiss\nhit\nmiss\n', 'miss\nhit\nmiss\nmiss\n', 'miss\nmiss\nmiss\nhit\n'], say: 'A hit must not move the word to the back. The time of coming in counts.' },
       ],
-      hints: ['A map for the question, and a slice `order` for who came first.', 'Before you put one in: `if len(order) == k { … }`.', 'Throw out: `delete(store, order[0])`, then `order = order[1:]`.'],
+      hints: ['A map for the question, and a slice `order` for who came first.', 'Before you put one in: `if len(order) == k { … }`.', 'Throw out: `delete(store, order[0])`. Then `order[0] = ""`, so that the array lets go of the word, and `order = order[1:]`.'],
     },
     { t: 'check', ids: ['gc-le-which', 'gc-le-goroutine', 'gc-le-map'] },
     {

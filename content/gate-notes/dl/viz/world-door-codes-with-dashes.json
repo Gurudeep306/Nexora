@@ -1,0 +1,616 @@
+{
+ "version": 1,
+ "title": "Six codes, two patterns",
+ "width": 640,
+ "height": 332,
+ "narrow": {
+  "width": 360,
+  "height": 332
+ },
+ "intro": "An office door accepts six 4-bit codes. Its lock checks them one after another, so a long list is slow.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Six door codes are allowed. Can the list be shorter?",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Six door codes: a shorter list?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "text",
+   "x": 125.0,
+   "y": 56,
+   "text": "the list",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 60.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 320.0,
+   "y": 56,
+   "text": "pairs",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 515.0,
+   "y": 56,
+   "text": "fours",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 300.0,
+    "size": 13
+   }
+  },
+  {
+   "id": "a0",
+   "type": "box",
+   "x": 70,
+   "y": 72,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "0100",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "a1",
+   "type": "box",
+   "x": 70,
+   "y": 108,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "0101",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "a2",
+   "type": "box",
+   "x": 70,
+   "y": 144,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "0110",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "a3",
+   "type": "box",
+   "x": 70,
+   "y": 180,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "0111",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "a4",
+   "type": "box",
+   "x": 70,
+   "y": 216,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "1101",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "a5",
+   "type": "box",
+   "x": 70,
+   "y": 252,
+   "w": 110,
+   "h": 30,
+   "mono": true,
+   "label": "1111",
+   "size": 17,
+   "narrow": {
+    "x": 16,
+    "w": 88
+   }
+  },
+  {
+   "id": "b0",
+   "type": "box",
+   "x": 265,
+   "y": 84,
+   "w": 110,
+   "h": 32,
+   "mono": true,
+   "hidden": true,
+   "label": "010-",
+   "size": 17,
+   "narrow": {
+    "x": 136,
+    "w": 88
+   }
+  },
+  {
+   "id": "b1",
+   "type": "box",
+   "x": 265,
+   "y": 134,
+   "w": 110,
+   "h": 32,
+   "mono": true,
+   "hidden": true,
+   "label": "011-",
+   "size": 17,
+   "narrow": {
+    "x": 136,
+    "w": 88
+   }
+  },
+  {
+   "id": "b2",
+   "type": "box",
+   "x": 265,
+   "y": 184,
+   "w": 110,
+   "h": 32,
+   "mono": true,
+   "hidden": true,
+   "label": "01-1",
+   "size": 17,
+   "narrow": {
+    "x": 136,
+    "w": 88
+   }
+  },
+  {
+   "id": "b3",
+   "type": "box",
+   "x": 265,
+   "y": 234,
+   "w": 110,
+   "h": 32,
+   "mono": true,
+   "hidden": true,
+   "label": "11-1",
+   "size": 17,
+   "narrow": {
+    "x": 136,
+    "w": 88
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 460,
+   "y": 109,
+   "w": 110,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "01--",
+   "size": 18,
+   "narrow": {
+    "x": 256,
+    "w": 88
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 460,
+   "y": 209,
+   "w": 110,
+   "h": 34,
+   "mono": true,
+   "hidden": true,
+   "label": "-1-1",
+   "size": 18,
+   "narrow": {
+    "x": 256,
+    "w": 88
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 312,
+   "text": "The lock compares each code, one by one",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "0100 and 0101 differ only in the last bit. So the last bit does not matter here. Write a dash: 010-.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "One dash: this bit may be 0 or 1",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "0110 and 0111 also differ in the last bit only. They become 011-.",
+   "patches": [
+    {
+     "id": "a0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "A second pair",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The same trick works on pairs. 010- and 011- differ in one bit, so they join as 01--: four codes in one.",
+   "patches": [
+    {
+     "id": "a2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "01-- stands for the first four codes",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "0101 with 0111 gives 01-1, and 1101 with 1111 gives 11-1. A code may be used in more than one pair.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "hidden": false,
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Two more pairs",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "These two differ in the first bit only, so they join as -1-1. Nothing else can be joined.",
+   "patches": [
+    {
+     "id": "a1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "hidden": false,
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "-1-1 stands for 0101, 0111, 1101, 1111",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Six codes became two patterns. No picture was needed, only comparing rows, so a program can do it.",
+   "patches": [
+    {
+     "id": "b0",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a0",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a1",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a2",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a3",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a4",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "a5",
+     "set": {
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "6 comparisons became 2",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

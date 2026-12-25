@@ -167,7 +167,7 @@ export const cached: Algorithm = {
       }
       go(root, n)
       t.print(String(f[n]))
-      t.step('after', `Ran ${worked} times, not ${plain[n]}. For fib(30): 31 times, not 2,692,537.`)
+      t.step('after', worked < plain[n] ? `Ran ${worked} times, not ${plain[n]}. For fib(30): 31 times, not 2,692,537.` : `Ran ${worked} time${worked === 1 ? '' : 's'}, with or without the notes. Try a larger one.`)
     })
   },
 }

@@ -14,12 +14,58 @@ sources:
   - "Nexora's own text, examples and figures. Every table and every run is worked out by _checks/cd/ch04_lessons.py, _examples04.py and ch04_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch04_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.4."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-The parser has a variable on top of its stack and one token in front of it. Which rule now? The LL(1)
-table answers in one look. GATE rarely wants the whole table. It wants two or four cells, and by the
-end of this lesson each takes you a few seconds.
+In the last lesson you made two lists for each variable. They answer every question, but you still have to think each time: is the token in this list, can that one vanish?
+
+A program that parses a million tokens should not think. It should look something up.
+
+So we do all the thinking in advance and write the answers into a table. After that the parser needs only one look for each step.
+
+:::why{#why-ll1-table}
+- **The problem:** at every step the parser asks the same kind of question: this variable is on top, that token is next, which rule?
+- **The obvious way:** compute FIRST and FOLLOW of the rules at that moment and compare.
+- **Where it hurts:** the same few questions are answered again and again, for every token of every program ever compiled.
+- **The idea:** there are only so many pairs of a variable and a token. Answer each pair **once** and write it into a grid.
+:::
+
+:::viz{#story-timetable-viz spec="cd-story-timetable" mode="animate"}
+:::
+
+:::terms{#terms-ll1-table}
+- **Stack:** a pile where you add and take only at the top. Here it holds what the parser still expects to find.
+- **Cell `M[A, t]`:** the place in row A and column t.
+- **Match:** the token on top of the stack equals the next token of the input. Both are done with.
+- **Leftmost derivation:** always replace the first variable from the left.
+- **Move:** one step of the parser, a match or a replacement.
+:::
+
+## Use a table before you build one
+
+The grammar is `S → a S b | ε`: some a's, then as many b's. Here is its finished table.
+
+| | a | b | $ |
+|---|---|---|---|
+| **S** | `S → a S b` | `S → ε` | `S → ε` |
+
+Now parse `a b`. The stack starts with S, and `$` lies under it.
+
+1. Top S, next token a. The cell says `S → a S b`. Take S off and put a, S, b on, with a on top.
+2. Top a, next token a. They match. Both go.
+3. Top S, next token b. The cell says `S → ε`. Take S off and put nothing on.
+4. Top b, next token b. They match.
+5. The stack is down to `$`, and so is the input. Accepted, in 4 moves.
+
+Where did step 3 come from? S cannot start with b. But S can vanish, and b can stand after S. That is `FOLLOW` at work: **the table is the two lists, written in another form.**
+
+The stack is a list of promises. After step 1 it says: I still owe an a, an S and a b, in this order.
+
+:::world{#world-ll1-table}
+- **ANTLR and JavaCC:** build top-down parsers from a grammar. They may look at more than one token when one is not enough.
+- **A railway timetable, a multiplication table:** thinking done once, looked up many times. Programmers call it a lookup table.
+- **Teaching and small tools:** formats such as JSON have LL(1) grammars, so a table with a few rows reads them.
+:::
 
 ## What the table says
 
@@ -32,6 +78,8 @@ and t comes next, which rule do I use?** An empty cell means the input is wrong.
 :::
 
 ## Fill the whole table
+
+**Picture it:** you put guests' name cards on tables. You do not walk from chair to chair asking who sits there. You take one card at a time and place it wherever that guest belongs. Here each rule is a card.
 
 **Spot it:** “construct the LL(1) parsing table”, or “how many entries are not empty?”
 
@@ -162,6 +210,8 @@ That makes 1 + 1 + 2 + 1 = 5 cells.
 :::
 
 ## Fill the missing entries
+
+**Picture it:** you want to know one departure, not the whole timetable. So you ask only about that hour and that direction. A question with two missing cells wants two short answers, not the full grid.
 
 **Spot it:** a table with E1, E2 or numbered cells, and four options.
 
@@ -300,6 +350,10 @@ The first rule goes in.
 :::
 
 ## Run the parser
+
+**Picture it:** a shopping list on which one line says “things for a cake”. When you reach that line, you replace it by flour, eggs and sugar.
+
+When you reach a real article, you put it in the basket and cross it out. That is all the parser does.
 
 **Spot it:** “what is on the stack after…”, “how many moves?”, or “where is the error found?”
 

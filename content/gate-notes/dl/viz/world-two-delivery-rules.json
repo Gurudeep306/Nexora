@@ -1,0 +1,658 @@
+{
+ "version": 1,
+ "title": "One rule, said long and said short",
+ "width": 640,
+ "height": 270,
+ "narrow": {
+  "width": 360,
+  "height": 330
+ },
+ "intro": "An online shop has a delivery rule. The table lists the four kinds of customer it can meet.",
+ "elements": [
+  {
+   "id": "head",
+   "type": "text",
+   "x": 320.0,
+   "y": 22,
+   "text": "Free delivery: members, or non-members who spend over ₹500",
+   "size": 17,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "wide"
+  },
+  {
+   "id": "head-n",
+   "type": "text",
+   "x": 180.0,
+   "y": 22,
+   "text": "Who gets free delivery?",
+   "size": 15,
+   "anchor": "middle",
+   "weight": "bold",
+   "only": "narrow"
+  },
+  {
+   "id": "h0",
+   "type": "text",
+   "x": 76.0,
+   "y": 64,
+   "text": "member",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 57.0,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 172.0,
+   "y": 64,
+   "text": "over 500",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 139.0,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 268.0,
+   "y": 64,
+   "text": "long rule",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 221.0,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "h3",
+   "type": "text",
+   "x": 364.0,
+   "y": 64,
+   "text": "short rule",
+   "size": 14,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 303.0,
+    "y": 54,
+    "size": 13
+   }
+  },
+  {
+   "id": "c00",
+   "type": "box",
+   "x": 31,
+   "y": 80,
+   "w": 90,
+   "h": 30,
+   "label": "no",
+   "size": 14,
+   "narrow": {
+    "x": 19,
+    "y": 70,
+    "w": 76
+   }
+  },
+  {
+   "id": "c01",
+   "type": "box",
+   "x": 127,
+   "y": 80,
+   "w": 90,
+   "h": 30,
+   "label": "no",
+   "size": 14,
+   "narrow": {
+    "x": 101,
+    "y": 70,
+    "w": 76
+   }
+  },
+  {
+   "id": "c02",
+   "type": "box",
+   "x": 223,
+   "y": 80,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 183,
+    "y": 70,
+    "w": 76
+   }
+  },
+  {
+   "id": "c03",
+   "type": "box",
+   "x": 319,
+   "y": 80,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 265,
+    "y": 70,
+    "w": 76
+   }
+  },
+  {
+   "id": "c10",
+   "type": "box",
+   "x": 31,
+   "y": 116,
+   "w": 90,
+   "h": 30,
+   "label": "no",
+   "size": 14,
+   "narrow": {
+    "x": 19,
+    "y": 106,
+    "w": 76
+   }
+  },
+  {
+   "id": "c11",
+   "type": "box",
+   "x": 127,
+   "y": 116,
+   "w": 90,
+   "h": 30,
+   "label": "yes",
+   "size": 14,
+   "narrow": {
+    "x": 101,
+    "y": 106,
+    "w": 76
+   }
+  },
+  {
+   "id": "c12",
+   "type": "box",
+   "x": 223,
+   "y": 116,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 183,
+    "y": 106,
+    "w": 76
+   }
+  },
+  {
+   "id": "c13",
+   "type": "box",
+   "x": 319,
+   "y": 116,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 265,
+    "y": 106,
+    "w": 76
+   }
+  },
+  {
+   "id": "c20",
+   "type": "box",
+   "x": 31,
+   "y": 152,
+   "w": 90,
+   "h": 30,
+   "label": "yes",
+   "size": 14,
+   "narrow": {
+    "x": 19,
+    "y": 142,
+    "w": 76
+   }
+  },
+  {
+   "id": "c21",
+   "type": "box",
+   "x": 127,
+   "y": 152,
+   "w": 90,
+   "h": 30,
+   "label": "no",
+   "size": 14,
+   "narrow": {
+    "x": 101,
+    "y": 142,
+    "w": 76
+   }
+  },
+  {
+   "id": "c22",
+   "type": "box",
+   "x": 223,
+   "y": 152,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 183,
+    "y": 142,
+    "w": 76
+   }
+  },
+  {
+   "id": "c23",
+   "type": "box",
+   "x": 319,
+   "y": 152,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 265,
+    "y": 142,
+    "w": 76
+   }
+  },
+  {
+   "id": "c30",
+   "type": "box",
+   "x": 31,
+   "y": 188,
+   "w": 90,
+   "h": 30,
+   "label": "yes",
+   "size": 14,
+   "narrow": {
+    "x": 19,
+    "y": 178,
+    "w": 76
+   }
+  },
+  {
+   "id": "c31",
+   "type": "box",
+   "x": 127,
+   "y": 188,
+   "w": 90,
+   "h": 30,
+   "label": "yes",
+   "size": 14,
+   "narrow": {
+    "x": 101,
+    "y": 178,
+    "w": 76
+   }
+  },
+  {
+   "id": "c32",
+   "type": "box",
+   "x": 223,
+   "y": 188,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 183,
+    "y": 178,
+    "w": 76
+   }
+  },
+  {
+   "id": "c33",
+   "type": "box",
+   "x": 319,
+   "y": 188,
+   "w": 90,
+   "h": 30,
+   "label": "",
+   "size": 14,
+   "narrow": {
+    "x": 265,
+    "y": 178,
+    "w": 76
+   }
+  },
+  {
+   "id": "g0",
+   "type": "gate",
+   "x": 470,
+   "y": 76,
+   "w": 50,
+   "h": 36,
+   "kind": "not",
+   "narrow": {
+    "x": 30,
+    "y": 232
+   }
+  },
+  {
+   "id": "gt0",
+   "type": "text",
+   "x": 495,
+   "y": 126,
+   "text": "NOT",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 55,
+    "y": 282
+   }
+  },
+  {
+   "id": "g1",
+   "type": "gate",
+   "x": 550,
+   "y": 76,
+   "w": 50,
+   "h": 36,
+   "kind": "and",
+   "narrow": {
+    "x": 138,
+    "y": 232
+   }
+  },
+  {
+   "id": "gt1",
+   "type": "text",
+   "x": 575,
+   "y": 126,
+   "text": "AND",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 163,
+    "y": 282
+   }
+  },
+  {
+   "id": "g2",
+   "type": "gate",
+   "x": 470,
+   "y": 146,
+   "w": 50,
+   "h": 36,
+   "kind": "or",
+   "narrow": {
+    "x": 246,
+    "y": 232
+   }
+  },
+  {
+   "id": "gt2",
+   "type": "text",
+   "x": 495,
+   "y": 196,
+   "text": "OR",
+   "size": 13,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 271,
+    "y": 282
+   }
+  },
+  {
+   "id": "note",
+   "type": "text",
+   "x": 320,
+   "y": 250,
+   "text": "The shop's rule needs three gates",
+   "size": 15,
+   "anchor": "middle",
+   "tone": "muted",
+   "narrow": {
+    "x": 180,
+    "y": 312,
+    "size": 13
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The rule as written needs a NOT for “non-member”, an AND for “who spend over ₹500”, and an OR to join the two.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "tone": "warning",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "warning",
+      "fill": "none"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Only four kinds of customer exist. Work out the rule for each: three get free delivery, one does not.",
+   "patches": [
+    {
+     "id": "c02",
+     "set": {
+      "label": "no",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Four customers cover every case",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now drop the words “for non-members”. The rule becomes: members, or anyone who spends over ₹500.",
+   "patches": [
+    {
+     "id": "c03",
+     "set": {
+      "label": "no",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "c13",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c23",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "label": "yes",
+      "tone": "success",
+      "fill": "success"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "member OR over 500",
+      "tone": "muted"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Every row agrees. The dropped words said nothing new: a person who fails the first part is a non-member already.",
+   "patches": [
+    {
+     "id": "c02",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c03",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c12",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c13",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c22",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c23",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c32",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c33",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "Same answers for all four: the same rule",
+      "tone": "success"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "So two of the three gates can go. This lesson finds such savings by rules, with no table to fill.",
+   "patches": [
+    {
+     "id": "g0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "g1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "gt0",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "gt1",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "g2",
+     "set": {
+      "tone": "success",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "note",
+     "set": {
+      "text": "x + x′y = x + y: one gate instead of three",
+      "tone": "success"
+     }
+    }
+   ]
+  }
+ ]
+}

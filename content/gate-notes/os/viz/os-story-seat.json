@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "title": "One seat, two buyers",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 420,
+  "below": 560
+ },
+ "intro": "Asha and Ravi both open the booking app. The bus has one free seat, number 14.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "bus",
+   "icon": "bus",
+   "label": "Seat 14: free",
+   "cx": 320,
+   "cy": 60,
+   "r": 28,
+   "narrow": {
+    "cx": 170,
+    "cy": 45
+   }
+  },
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "phone",
+   "label": "Asha",
+   "cx": 110,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 70,
+    "cy": 160
+   }
+  },
+  {
+   "type": "box",
+   "id": "ba",
+   "label": "",
+   "size": 14,
+   "hidden": true,
+   "x": 20,
+   "y": 130,
+   "w": 180,
+   "h": 46,
+   "narrow": {
+    "x": 8,
+    "y": 215,
+    "w": 124
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "ea",
+   "hidden": true,
+   "from": "a",
+   "to": "bus"
+  },
+  {
+   "type": "icon",
+   "id": "r",
+   "icon": "phone",
+   "label": "Ravi",
+   "cx": 530,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 270,
+    "cy": 160
+   }
+  },
+  {
+   "type": "box",
+   "id": "br",
+   "label": "",
+   "size": 14,
+   "hidden": true,
+   "x": 440,
+   "y": 130,
+   "w": 180,
+   "h": 46,
+   "narrow": {
+    "x": 208,
+    "y": 215,
+    "w": 124
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "er",
+   "hidden": true,
+   "from": "r",
+   "to": "bus"
+  },
+  {
+   "type": "text",
+   "id": "t",
+   "text": "",
+   "size": 15,
+   "x": 320,
+   "y": 225,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 310
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 380
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha's app asks: is seat 14 free? Yes. In the program this is the first line, the check.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ea",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "sees: free",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Step 1: check"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "At this moment the CPU switches to Ravi's request. His app asks the same question. Nothing has been booked yet, so the answer is again: free.",
+   "patches": [
+    {
+     "id": "ea",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "er",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "sees: free",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A switch at an unlucky moment"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Ravi's request goes on and books the seat.",
+   "patches": [
+    {
+     "id": "br",
+     "set": {
+      "label": "books seat 14",
+      "hidden": false
+     }
+    },
+    {
+     "id": "bus",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Seat 14: Ravi"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Step 2: book"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The CPU returns to Asha. Her program has already checked, so it books as well, and writes over Ravi's name.",
+   "patches": [
+    {
+     "id": "er",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ea",
+     "set": {
+      "hidden": false
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "books seat 14",
+      "hidden": false
+     }
+    },
+    {
+     "id": "bus",
+     "set": {
+      "label": "Seat 14: Asha",
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "The answer was out of date"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Both phones say: booked. No line of the program is wrong. The mistake is that somebody could come in between check and book.",
+   "patches": [
+    {
+     "id": "ea",
+     "set": {
+      "hidden": true
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "Booked!",
+      "hidden": false
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "Booked!",
+      "hidden": false
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": "One seat, two tickets"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A race condition"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The cure: treat check and book as one piece, a critical section. While Asha is in it, Ravi has to wait.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "check + book",
+      "hidden": false
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "waits",
+      "hidden": false
+     }
+    },
+    {
+     "id": "bus",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "Seat 14: Asha"
+     }
+    },
+    {
+     "id": "t",
+     "set": {
+      "text": ""
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Only one at a time"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "When it is Ravi's turn, his check gives the right answer: the seat is taken. He may be sad, but he will not stand at the bus stop in vain.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "ba",
+     "set": {
+      "label": "Booked!",
+      "hidden": false
+     }
+    },
+    {
+     "id": "r",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "br",
+     "set": {
+      "label": "sees: taken",
+      "hidden": false
+     }
+    },
+    {
+     "id": "bus",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Now the check can be trusted"
+     }
+    }
+   ]
+  }
+ ]
+}

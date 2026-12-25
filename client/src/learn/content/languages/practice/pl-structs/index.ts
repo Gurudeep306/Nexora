@@ -92,7 +92,7 @@ const set: PracticeSet = {
       id: 'rooms',
       kind: 'hard',
       title: 'A room for every group',
-      task: 'The program has read rooms, each with a number and its beds, and then the sizes of some groups. Each group gets the free room with the **fewest** beds that is big enough. Print its number, or `none`. Then that room is taken.',
+      task: 'The program has read rooms (number, beds) and the sizes of some groups. Each group takes the free room with the **fewest** beds that is big enough; of two equal rooms, the **first**. Print its number, or `none`.',
       tests: [
         { input: '3\n101 4\n102 2\n103 3\n2 3 2 5\n', output: '102\n103\n101\nnone\n' },
         { input: '2\n1 3\n2 3\n3 3 3\n', output: '1\n2\nnone\n' },
@@ -112,6 +112,7 @@ const set: PracticeSet = {
       slips: [
         { id: 'first-big', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n', '1\n3\nnone\n'], say: 'You took the first room that is big enough. A smaller one would do, and leave this one for a larger group.' },
         { id: 'still-free', out: ['102\n103\n102\nnone\n', '1\n1\n1\n', 'none\n7\n', '12\n12\n12\n13\n', '2\n1\n3\n'], say: 'A room was given away twice. It has to be taken in the list itself, not in a copy.' },
+        { id: 'last-equal', out: ['102\n103\n101\nnone\n', '2\n1\nnone\n', 'none\n7\n', '12\n11\nnone\n13\n', '2\n1\n3\n'], say: 'Two rooms are equally large, and you gave away the second. When does a new room beat the best one so far?' },
         { id: 'biggest', out: ['101\n103\n102\nnone\n', '1\n2\nnone\n', 'none\n7\n', '11\n12\nnone\n13\n', '3\n1\nnone\n'], say: 'You gave away the largest room. Now there is nothing left for the big group.' },
       ],
     },

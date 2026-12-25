@@ -25,11 +25,10 @@ const slips: PackSlips = {
     'copy-only': swap(right.raised, ['marks[i] + 10', 'marks[i]']),
     'wrong-list': swap(right.raised, ['fresh[i] = marks[i] + 10;', '{\n            fresh[i] = marks[i];\n            marks[i] += 10;\n        }']),
   },
-  total: {
-    'stops-early': swap(right.total, ['i <= n', 'i < n']),
-    'only-last': swap(right.total, ['sum += i', 'sum = i']),
-    narrow: swap(right.total, ['static long total', 'static int total'], ['long sum', 'int sum']),
-    waits: swap(right.total, ['        long sum = 0;\n        for (int i = 1; i <= n; i++) sum += i;\n        return sum;', '        if (n == 0) return 0;\n        return n + total(n - 1);']),
+  fits: {
+    full: swap(right.fits, ['calls <= fit', 'calls < fit']),
+    'one-more': swap(right.fits, ['stack / frame', 'stack / frame + 1']),
+    bytes: swap(right.fits, ['calls <= fit', 'calls <= stack']),
   },
 }
 export default slips

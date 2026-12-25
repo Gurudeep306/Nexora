@@ -353,7 +353,7 @@ asyncio.run(main())
   makes: {
     finish: {
       starter: 'import asyncio\n\nasync def job(name, n):\n    print(name)  # your code here\n\nasync def main():\n    for word in input().split():\n        name, n = word.split(":")\n        await job(name, int(n))  # and here\n    print("all done")\n\nasyncio.run(main())\n',
-      idiom: '`async for t in asyncio.as_completed(tasks)` (3.13) hands you each result as soon as it is there.',
+      idiom: '`async for t in asyncio.as_completed(tasks)` (3.13) hands you each task when it is ready; then `await t`.',
     },
     limited: {
       starter: 'import asyncio\n\nrunning = most = 0\n\nasync def load(i):\n    global running, most\n    running += 1\n    most = max(most, running)\n    await asyncio.sleep(0.01)\n    running -= 1\n    return i\n\nasync def main():\n    limit, n = int(input()), int(input())\n    results = []\n    for i in range(n):\n        results.append(await load(i))  # your code here\n    print(most, sum(results))\n\nasyncio.run(main())\n',

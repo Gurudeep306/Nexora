@@ -535,6 +535,8 @@ fn main() {
     },
   },
   questions: {
+    'enm-cover': { answer: 0, miss: ['', 'The compiler does speak up. Every match must cover all choices.', 'No choice is ever changed for you.', 'You may add as many as you like.'], explain: 'Every match must cover all choices. So each forgotten place becomes an error, and you go through them one by one.' },
+    'rec-cp-who': { prompt: 's is a record with a String in it. How many records can you use after `let t = s;`?', answer: 2, miss: ['For a second one you have to write `s.clone()`.', 'Two owners of one record are not allowed.', '', 't is the owner now, and it has every field.'], explain: 'The record moved to t. A record marked Copy, with only plain numbers in it, would be copied.' },
     'rec-out': { code: prog`
 struct Point { x: i32, y: i32 }
 

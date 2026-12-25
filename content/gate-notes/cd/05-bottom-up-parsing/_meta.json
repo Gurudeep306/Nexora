@@ -1,4 +1,5 @@
 {
   "title": "Bottom-up parsing",
-  "summary": "Shift and reduce, the handle, LR(0) item sets and their conflicts, the parser table at work, and operator precedence."
+  "summary": "Shift and reduce, the handle, LR(0) item sets and their conflicts, the parser table at work, and operator precedence.",
+  "flow": true
 }
