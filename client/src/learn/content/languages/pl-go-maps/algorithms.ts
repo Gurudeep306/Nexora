@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Maps: a lookup that says whether the key was there, a missing key that
@@ -156,4 +157,4 @@ export const copy: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [ok, group, order, copy]
+export const algorithms: Algorithm[] = [...stories, ok, group, order, copy]
