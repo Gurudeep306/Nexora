@@ -21,7 +21,7 @@ const drawer = story({
   title: 'Where are the plasters?',
   blurb: 'The same nine things: loose in one drawer, then in four boxes with a name.',
   legend: { active: 'in your hand', dim: 'not this one', found: 'found', pick: 'the right box' },
-  inputs: [num('want', 'Which thing you need (1 is the first in the drawer)', 8, 1, 9)],
+  inputs: [num('want', 'Which thing in the drawer you need', 8, 1, 9)],
   random: () => ({ want: String(rint(4, 9)) }),
   plain: [
     ['start', 'first try: everything in one drawer'],

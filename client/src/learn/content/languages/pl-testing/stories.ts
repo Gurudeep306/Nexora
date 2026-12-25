@@ -13,7 +13,7 @@ const bicycle = story({
   title: 'A repair on the bicycle',
   blurb: 'You mend one part, and another one stops working. Who notices, and when?',
   legend: { write: 'just repaired', removed: 'does not work', done: 'checked, works', dim: 'not checked' },
-  inputs: [num('part', 'The part you repair (1 to 4)', 2, 1, 4)],
+  inputs: [num('part', 'The part you repair', 2, 1, 4)],
   random: () => ({ part: String(rint(1, 4)) }),
   plain: [
     ['repair', 'mend the part that is broken'],

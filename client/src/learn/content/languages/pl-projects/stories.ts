@@ -107,8 +107,8 @@ const jars = story({
   title: 'A new jar for each new label?',
   blurb: 'A helper sorts spices by exactly what the label says. How many spices are there really?',
   legend: { active: 'the label in your hand', removed: 'a jar too many', done: 'known already', write: 'new' },
-  inputs: [{ name: 'labels', label: 'Labels (2 to 5 words)', type: 'string', default: 'Salt salt SALT, Chili salt.' }],
-  random: () => ({ labels: [['Salt salt Chili', 'chili, Chili salt SALT', 'Salt, salt. SALT!'][rint(0, 2)]].join('') }),
+  inputs: [{ name: 'labels', label: 'Labels (2 to 4 words)', type: 'string', default: 'Salt SALT, Chili salt.' }],
+  random: () => ({ labels: [['Salt salt Chili', 'chili, Chili salt', 'Salt, salt. SALT!'][rint(0, 2)]].join('') }),
   plain: [
     ['strict', 'first try: another look, another jar'],
     ['many', 'count the jars'],
@@ -119,8 +119,8 @@ const jars = story({
   ],
   play: (t, v) => {
     const words = String(v.labels).trim().split(/\s+/).filter(Boolean)
-    if (words.length < 2 || words.length > 5) throw new Error('Use 2 to 5 words.')
-    if (words.some((w) => w.length > 9)) throw new Error('Use words of at most 9 signs.')
+    if (words.length < 2 || words.length > 4) throw new Error('Use 2 to 4 words.')
+    if (words.some((w) => w.length > 6)) throw new Error('Use words of at most 6 signs.')
     const L = t.array('labels', [...words], { label: 'the labels', index: false })
     const J = t.array('jars', [], { label: 'the jars', capacity: words.length, index: false })
     const exact = [...new Set(words)]
@@ -208,13 +208,13 @@ const index = story({
 /** The map: a robot that remembers walls, and one that looks. */
 const robot = story({
   id: 'pl-proj-story-robot',
-  title: 'The chair has moved',
-  blurb: 'One robot knows by heart where the chair stands. The other one looks at the next place.',
+  title: 'The sofa has moved',
+  blurb: 'One robot knows by heart where the sofa stands. The other one looks at the next place.',
   legend: { active: 'the robot', removed: 'bump', compare: 'looks here first' },
-  inputs: [num('was', 'The chair stood on place', 5, 2, 6), num('now', 'Now it stands on place', 3, 2, 6)],
-  random: () => ({ was: String(rint(2, 6)), now: String(rint(2, 6)) }),
+  inputs: [num('was', 'The sofa stood on place', 5, 2, 5), num('now', 'Now it stands on place', 3, 2, 5)],
+  random: () => ({ was: String(rint(2, 5)), now: String(rint(2, 5)) }),
   plain: [
-    ['heart', 'first try: learn by heart where the chair is'],
+    ['heart', 'first try: learn by heart where the sofa is'],
     ['go', 'go on, unless your memory says stop'],
     ['end', 'the memory was from yesterday'],
     ['look', 'second try: look at the next place'],
@@ -222,24 +222,24 @@ const robot = story({
     ['stop', 'not free: stay where you are'],
   ],
   play: (t, v) => {
-    const was = whole(v.was, 2, 6, 'a place')
-    const now = whole(v.now, 2, 6, 'a place')
-    const F = t.array('floor', ['', '', '', '', '', ''], { label: 'the floor, places 1 to 6', index: false })
-    const put = (robotAt: number, chair: number) => {
+    const was = whole(v.was, 2, 5, 'a place')
+    const now = whole(v.now, 2, 5, 'a place')
+    const F = t.array('floor', ['', '', '', '', ''], { label: 'places 1 to 5, R is the robot', index: false })
+    const put = (robotAt: number, sofa: number) => {
       F.clear()
-      for (let i = 0; i < 6; i++) F.set(i, i + 1 === robotAt ? 'robot' : i + 1 === chair ? 'chair' : '')
+      for (let i = 0; i < 5; i++) F.set(i, i + 1 === robotAt ? 'R' : i + 1 === sofa ? 'sofa' : '')
       F.role(robotAt - 1, 'active')
     }
     put(1, was)
     t.step('heart', `The robot stands on place 1 and learns one sentence: “From place ${was - 1}, don’t go on.”`)
     put(1, now)
     let at = 1
-    while (at < 6 && at !== was - 1 && at + 1 !== now) at++
+    while (at < 5 && at !== was - 1 && at + 1 !== now) at++
     put(at, now)
     const bump = at + 1 === now && at !== was - 1
-    t.step('go', now === was ? 'The next day the chair is still there, and the robot stops in time.' : `The next day the chair stands on ${now}. The robot goes to place ${at}.`)
+    t.step('go', now === was ? 'The next day the sofa is still there, and the robot stops in time.' : `The next day the sofa stands on ${now}. The robot goes to place ${at}.`)
     if (bump) F.role(now - 1, 'removed')
-    t.step('end', bump ? `Its memory says nothing about place ${at}, so it goes on. Bump.` : now === was ? 'But every chair in every room needs such a sentence. Move one, and somebody must teach it again.' : `Its memory says stop, though place ${at + 1} is free. The robot stands before nothing.`)
+    t.step('end', bump ? `Its memory says nothing about place ${at}, so it goes on. Bump.` : now === was ? 'But everything in every room needs such a sentence. Move one, and somebody must teach it again.' : `Its memory says stop, though place ${at + 1} is free. The robot stands before nothing.`)
     at = 1
     put(1, now)
     for (;;) {
@@ -252,7 +252,7 @@ const robot = story({
       put(at, now)
       t.step('step', `Free. Go to place ${at}.`)
     }
-    t.step('stop', `A chair. Stay on place ${at}. This robot knows one question, and it fits every room.`)
+    t.step('stop', `The sofa. Stay on place ${at}. This robot knows one question, and it fits every room.`)
   },
 })
 

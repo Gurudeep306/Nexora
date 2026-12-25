@@ -106,7 +106,7 @@ const best = story({
   id: 'pl-rec-story-best',
   title: 'Who is the best of the class?',
   blurb: 'Names and marks in two lists, then on one card for each student.',
-  legend: { swap: 'moved', active: 'looking at', best: 'best so far', removed: 'the wrong name' },
+  legend: { swap: 'moved', found: 'right, by luck', active: 'looking at', pick: 'best so far', removed: 'the wrong name' },
   inputs: [{ name: 'marks', label: 'Marks of Asha, Ravi, Meena, … (3 to 5 numbers)', type: 'array', default: '74 91 82 60', maxLen: 5 }],
   random: () => ({ marks: rarr(rint(3, 5), 30, 99).join(' ') }),
   plain: [
@@ -132,12 +132,11 @@ const best = story({
     G.clear()
     const top = Math.max(...marks)
     const right = names[marks.indexOf(top)]
-    G.role(0, 0, right === names[0] ? 'best' : 'removed')
+    G.role(0, 0, right === names[0] ? 'found' : 'removed')
     t.step('wrong', right === names[0] ? `${names[0]} stands first, and that is right by luck. The names below now have marks that aren’t theirs.` : `${names[0]} stands above ${top}. But ${names[0]} had ${marks[0]}.`)
     G.clear()
     marks.forEach((m, i) => G.set(1, i, m))
-    G.role(0, 0, 'best')
-    G.role(1, 0, 'best')
+    G.role(0, 0, 'pick')
     let b = 0
     t.step('cards', `Go back. Each column is now one card, and it never comes apart. Keep the first: ${names[0]}, ${marks[0]}.`, { best: `${names[0]} ${marks[0]}` })
     for (let i = 1; i < marks.length; i++) {
@@ -146,19 +145,16 @@ const best = story({
       if (higher) {
         const was = b
         b = i
-        G.role(0, i, 'best')
-        G.role(1, i, 'best')
+        G.role(0, i, 'pick')
         t.step('keep', `${names[i]} has ${marks[i]}, more than ${marks[was]}. Keep this card, name and all.`, { best: `${names[b]} ${marks[b]}` })
       } else {
-        G.role(0, b, 'best')
-        G.role(1, b, 'best')
+        G.role(0, b, 'pick')
         G.role(1, i, 'active')
         t.step('pass', `${names[i]} has ${marks[i]}. Not more than ${marks[b]}, so ${names[b]} stays.`, { best: `${names[b]} ${marks[b]}` })
       }
     }
     G.clear()
-    G.role(0, b, 'best')
-    G.role(1, b, 'best')
+    G.role(0, b, 'pick')
     t.step('done', `The best is ${names[b]}. You compared marks, and the name came along.`, { best: `${names[b]} ${marks[b]}` })
   },
 })
