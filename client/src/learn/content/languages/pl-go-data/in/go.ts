@@ -46,8 +46,8 @@ fmt.Println(s)          // @after
     'pl-go-da-marshal': prog`
 type user struct { // @start
 	Name string ${BT}json:"name"${BT} // @name
-	Age  int    ${BT}json:"age,omitempty"${BT} // @age
-	pin  int // @pin
+	Age int ${BT}json:"age,omitempty"${BT} // @age
+	pin int // @pin
 }
 u := user{"{=n}", {=a}, 1234} // @start
 data, _ := json.Marshal(u)
