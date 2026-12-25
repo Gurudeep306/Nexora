@@ -45,15 +45,15 @@ const notes = story({
     ['start', 'two lines are written'],
     ['copy', 'Ravi copies them, or not'],
     ['asha', 'Asha writes the third line'],
-    ['ravi', 'Ravi writes his third line'],
-    ['done', 'Asha looks at her notes again'],
+    ['ravi', 'Ravi writes a third line, too'],
+    ['done', 'Asha looks at the notes again'],
   ],
   play: (t, v) => {
     const copies = whole(v.copy, 0, 1, 'a number') === 1
     const N = t.array('notes', ['tea', 'egg', '', ''], { label: 'the notebook of Asha' })
     t.step('start', 'Asha and Ravi have both read lines 0 and 1. Each wants to go on in line 2.')
     const R = copies ? t.array('own', ['tea', 'egg', '', ''], { label: 'the copy of Ravi' }) : null
-    t.step('copy', copies ? 'Ravi copies the two lines into a notebook of his own.' : 'Ravi goes on in the same notebook. That is quicker.')
+    t.step('copy', copies ? 'Ravi copies the two lines into another notebook.' : 'Ravi goes on in the same notebook. That is quicker.')
     N.set(2, 'oil')
     N.role(2, 'active')
     t.step('asha', 'Asha writes oil into line 2.')
@@ -61,9 +61,9 @@ const notes = story({
     const mine = R ?? N
     mine.set(2, 'jam')
     mine.role(2, R ? 'active' : 'removed')
-    t.step('ravi', copies ? 'Ravi writes jam into line 2 of his own notebook.' : 'For Ravi, line 2 comes next, too. He writes jam there, over the oil.')
+    t.step('ravi', copies ? 'Ravi writes jam into line 2 of the copy.' : 'For Ravi, line 2 comes next, too. So jam goes there, over the oil.')
     mine.clear()
-    t.step('done', copies ? 'Asha still finds her oil. Two notebooks, and no quarrel.' : 'The oil is gone. Asha finds a line that she never wrote.')
+    t.step('done', copies ? 'The oil of Asha is still there. Two notebooks, and no quarrel.' : 'The oil is gone. In its place, Asha finds a line that somebody else wrote.')
   },
 })
 
@@ -108,7 +108,7 @@ const line = story({
   id: 'pl-go-sl-story-line',
   title: 'Who has a ticket may stay',
   blurb: 'Go along the line once. Whoever may stay moves up to the front.',
-  legend: { active: 'asked now', done: 'may stay' },
+  legend: { active: 'asked now', window: 'may stay' },
   inputs: [{ name: 'has', label: 'Tickets, 1 or 0 (2 to 5 people)', type: 'array', default: '1 0 1 0 1', maxLen: 5 }],
   random: () => ({ has: rarr(5, 0, 1).join(' ') }),
   plain: [
@@ -124,7 +124,7 @@ const line = story({
     let kept = 0
     const paint = (now?: number) => {
       Q.clear()
-      for (let k = 0; k < kept; k++) Q.role(k, 'done')
+      Q.range(kept ? [{ from: 0, to: kept - 1, role: 'window' }] : [])
       if (now !== undefined) Q.role(now, 'active')
     }
     t.step('start', 'A ✓ is a ticket. Nobody has been asked yet.')
@@ -140,7 +140,7 @@ const line = story({
         t.step('stay', at === i ? `Yes. ${who} stays at place ${at}.` : `Yes. ${who} moves up to place ${at}. Whoever stood there had no ticket.`)
       } else t.step('go', `No. The next one who may stay will get place ${kept}.`)
     })
-    while (Q.length > Math.max(kept, 0)) Q.remove(Q.length - 1)
+    while (Q.length > kept) Q.remove(Q.length - 1)
     paint()
     t.step('done', kept ? `${kept} may stay, in the old order. We went along the line once.` : 'Nobody had a ticket. The line is empty.')
   },

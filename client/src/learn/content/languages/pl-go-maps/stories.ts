@@ -42,7 +42,7 @@ const boxes = story({
   id: 'pl-go-mp-story-boxes',
   title: 'A box for each length',
   blurb: 'If there is no box yet, act as if there were an empty one.',
-  legend: { active: 'the word in the hand', write: 'just put in' },
+  legend: { active: 'the word in the hand', write: 'just put in', dim: 'put away' },
   inputs: [{ name: 'words', label: 'Words (2 to 5, up to 3 letters each)', type: 'string', default: 'tea go egg up oil' }],
   random: () => ({ words: ['tea go egg up oil', 'a we cat I sun', 'red to blu'][rint(0, 2)] }),
   plain: [
@@ -97,7 +97,7 @@ const cards = story({
     const first = whole(v.first, 1, 4, 'a card')
     const pulled = NAMES.map((_, i) => NAMES[(i + first - 1) % 4])
     const sorted = [...pulled].sort()
-    const N = t.array('names', ['', '', '', ''], { label: 'names on the table', index: false })
+    const N = t.array('names', ['', '', '', ''], { label: 'names', index: false, inline: true })
     t.step('start', 'Four cards in a box, in no order that anyone knows.')
     pulled.forEach((n, i) => N.set(i, n))
     t.step('pull', `They come out as ${pulled.join(', ')}. Tomorrow it may be another order.`)
@@ -110,7 +110,7 @@ const cards = story({
       }
     })
     t.step('sort', `Names can be put in order: ${sorted.join(', ')}.`)
-    const L = t.grid('wall', [sorted.map(() => ''), sorted.map(() => '')], { label: 'on the wall', rowLabels: ['name', 'points'], colLabels: sorted.map(() => '') })
+    const L = t.grid('wall', [sorted.map(() => ''), sorted.map(() => '')], { label: 'on the wall', rowLabels: ['name', 'points'], dense: true })
     sorted.forEach((n, i) => {
       N.clear()
       for (let k = 0; k < i; k++) N.role(k, 'dim')

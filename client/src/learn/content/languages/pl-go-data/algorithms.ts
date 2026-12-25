@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed } from '../own'
+import { stories } from './stories'
 
 /*
  * In and out: a Read that fills a small buffer, a writer that waits, a date
@@ -245,4 +246,4 @@ export const unmarshal: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [reader, writer, layout, marshal, unmarshal]
+export const algorithms: Algorithm[] = [...stories, reader, writer, layout, marshal, unmarshal]
