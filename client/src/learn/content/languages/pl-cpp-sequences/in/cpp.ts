@@ -29,9 +29,10 @@ std::cout << d[i];              // @read
     'pl-cpp-seq-list': prog`
 std::list<int> l = // @start
   {{=a}}; // @start
-auto it = std::prev(l.end());   // @walk
-l.insert(it, x);                // @insert
-// l has one more box   @after
+auto it =             // @walk
+  std::prev(l.end()); // @walk
+l.insert(it, x);      // @insert
+// one more box   @after
 `,
     'pl-cpp-seq-cost': prog`
 // c has n items   @start

@@ -23,10 +23,10 @@ function readLang(): Lang {
   return 'pseudo'
 }
 
-export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number }) {
+export function CodePanel({ algo, lang, step, src = algo.code[lang as Lang] ?? algo.code.pseudo ?? '', room, plain }: { algo: Algorithm; lang: Lang | PlLang; step: string; src?: string; room?: number; plain?: boolean }) {
   const { lines, steps } = parsed(src)
   // Named after its animation: a lesson with several players must not have several regions all called "Code".
-  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`Code: ${algo.title}`} room={room} />
+  return <CodeLines lines={lines} hot={new Set(steps.get(step) ?? [])} off={new Set(steps.get(`!${step}`) ?? [])} lang={lang} layoutKey={algo.id} label={`${plain ? 'Steps' : 'Code'}: ${algo.title}`} room={room} plain={plain} />
 }
 
 /**
@@ -176,7 +176,7 @@ export function VizPlayer({
       header={own ? undefined : header}
       compact={!!own}
       codeTabs={codeTabs}
-      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} />}
+      code={(frame) => <CodePanel algo={algo} lang={own?.lang ?? codeLang} step={frame?.step ?? ''} src={own && fillInputs(codeAt(own.code, frame ? frames.slice(0, frames.indexOf(frame) + 1).map((f) => f.step) : []), filled)} room={room} plain={!!own && algo.story} />}
       legend={algo.legend}
       resetKey={applied}
       syncTo={syncTo}
