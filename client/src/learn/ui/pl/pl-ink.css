@@ -256,7 +256,7 @@
 :root[data-ui='ink'] .pls-reason > li { position: relative; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li { padding: 0 0 var(--s4) var(--s5); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-reason > li:last-child { padding-block-end: 0; }
-:root[data-ui='ink'] .pls-reason > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em; box-sizing: border-box; inline-size: 11px; block-size: 11px; border: 2px solid var(--area-solid); border-radius: 50%; }
+:root[data-ui='ink'] .pls-reason > li::before { content: ''; position: absolute; inset-inline-start: 0; inset-block-start: .45em; box-sizing: border-box; inline-size: 11px; block-size: 11px; border: 2px solid var(--area-solid); border-radius: 50%; } /* ink-allow radius: a round dot on the line */
 :root[data-ui='ink'] .pls-reason > li:last-child::before { background-color: var(--area-solid); }
 :root[data-ui='ink'] .pls-reason > li:not(:last-child)::after { content: ''; position: absolute; inset-inline-start: 5px; inset-block: calc(.45em + 13px) -.3em; inline-size: 1px; background-color: var(--hair); }
 /* More examples: the question always shows, its working opens under it. */
