@@ -429,7 +429,7 @@ const union: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Reading another field than the last one written.', 'The same bytes, taken for another type: a strange number.', 'Remember beside it which field is in use.'],
+        ['Adding up the sizes of the fields.', 'Too much: they all lie in the same place.', '`sizeof`: the largest field, filled up if need be.'],
         ['Sending the bytes to another machine.', 'The number may arrive the other way round.', 'Take it apart with `>>` and `& 255`.'],
       ],
       points: [
