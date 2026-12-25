@@ -401,7 +401,7 @@ const qsort: Page = {
             'Sort them: 11, 12, 14, 15, 19.',
             'The middle place of five is place 2.',
           ],
-          answer: '14. Sorting first makes many questions easy: the middle, the largest three, doubles.',
+          answer: '14. Sorting first makes many questions easy: the middle, the largest three, equal items.',
         },
         {
           title: 'In order already',
@@ -416,7 +416,7 @@ const qsort: Page = {
       t: 'use',
       good: [
         ['Reports and lists', 'By price, by date, by name: only cmp changes.'],
-        ['Finding doubles', 'After sorting, equal items are neighbours.'],
+        ['Finding equal items', 'After sorting, they are neighbours.'],
         ['The middle value', 'Sort, then take the item in the middle.'],
       ],
       avoid: [
@@ -586,7 +586,7 @@ const records: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Handing the item itself to strcmp for `char *words[]`.', 'A mixed-up order, without any warning.', 'Follow once: `*(const char *const *)a`.'],
+        ['Stopping after the first key.', 'Equal marks may come in any order: qsort promises none.', 'On a tie, compare the next key.'],
         ['Returning a difference of `double` marks.', '91.5 and 91.2 count as equal.', 'Compare with `>` and `<`.'],
       ],
       points: [
@@ -741,7 +741,7 @@ const search: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Searching before sorting.', 'It says “not there” for an item you can see.', 'qsort, then bsearch, with one and the same cmp.'],
+        ['Sorting with one cmp and searching with another.', 'The order does not fit the question: “not there”.', 'One function for qsort and bsearch.'],
         ['Using the result without asking.', 'A crash when the key is missing.', '`if (p == NULL)` first.'],
       ],
       points: [

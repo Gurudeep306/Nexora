@@ -86,7 +86,7 @@ export const room: Algorithm = {
 export const order: Algorithm = {
   id: 'pl-c-und-order',
   title: 'a[i] = i++;',
-  blurb: 'One line that reads i and changes it. Nobody has said what comes first.',
+  blurb: 'One line that reads i and changes it. That is undefined: C promises nothing.',
   legend: { write: 'written', active: 'i after the line' },
   inputs: [{ name: 'i', label: 'i', type: 'number', default: '1', min: 0, max: 2 }],
   random: () => ({ i: String(rint(0, 2)) }),
@@ -97,14 +97,14 @@ export const order: Algorithm = {
       const A = t.array('a', [7, 7, 7, 7], { dense: true })
       A.ptr('i', i)
       t.step('start', `Four 7s, and i is ${i}.`, { i })
-      t.ask({ q: `i++ gives ${i}, and i becomes ${i + 1}. In which place is the ${i} stored?`, answer: 'nobody can say', wrong: [`always a[${i}]`, `always a[${i + 1}]`], why: 'The standard does not say whether a[i] is found before or after i++.' })
+      t.ask({ q: `i++ gives ${i}, and i becomes ${i + 1}. In which place is the ${i} stored?`, answer: 'nobody can say', wrong: [`always a[${i}]`, `always a[${i + 1}]`], why: 'One side reads i, the other changes it, and no order is fixed. That is undefined.' })
       A.set(i, i)
       A.role(i, 'write').ptr('i', i + 1)
-      t.step('one', `One compiler looks up a[i] first: a[${i}] gets the ${i}.`, { i: i + 1 })
+      t.step('one', `You may see this: a[i] is looked up first, and a[${i}] gets the ${i}.`, { i: i + 1 })
       A.clear().set(i, 7)
       A.set(i + 1, i)
       A.role(i + 1, 'write')
-      t.step('two', `Another does i++ first: a[${i + 1}] gets it.`, { i: i + 1 })
+      t.step('two', `Or this: i++ goes first, and a[${i + 1}] gets it. Neither is promised.`, { i: i + 1 })
       A.clear().set(i + 1, 7)
       A.set(i, i)
       A.role(i, 'write')

@@ -270,7 +270,7 @@ const names: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Using `#define Text char *`.', 'In `Text a, b;`, b is a single char.', '`typedef char *Text;`'],
+        ['Writing the new name first: `typedef Text char *;`.', 'The compiler refuses.', 'As with a variable: the type, then the name.'],
         ['Thinking that a new name is a new type.', 'Rupees and kilos can be added without a word.', 'Wrap the number in a struct.'],
       ],
       points: [
@@ -429,7 +429,7 @@ const union: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Filling two fields.', 'The first one has changed.', 'A struct keeps both.'],
+        ['Reading another field than the last one written.', 'The same bytes, taken for another type: a strange number.', 'Remember beside it which field is in use.'],
         ['Sending the bytes to another machine.', 'The number may arrive the other way round.', 'Take it apart with `>>` and `& 255`.'],
       ],
       points: [
@@ -587,14 +587,13 @@ const tagged: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Changing the value and not the tag.', 'The old kind is read from the new bytes.', 'One small function that sets both.'],
+        ['A `default` in the switch over the tag.', 'A new kind is forgotten, and nobody tells you.', 'Without it, `-Wall` names the missing kind.'],
         ['Reading a field without asking.', 'A number is taken for an address: a crash.', 'Tag first, always.'],
       ],
       points: [
         'Tag plus union is “one of these”.',
         'Set both together, ask before reading.',
         'A switch over the tag finds forgotten kinds.',
-        'Rust and Swift build this into the language.',
       ],
     },
     { t: 'arrange', id: 'show', title: 'Look first, then read', goal: 'Write the function that prints a value. It prints 42, then tea.' },

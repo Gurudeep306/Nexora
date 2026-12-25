@@ -61,7 +61,7 @@ export const questions: Question[] = [
     prompt: 'Which lines are well defined? Select all.',
     options: ['`i = i + 1;`', '`a[i] = i++;`', '`i = i++;`', '`if (i < n && a[i] > 0) i++;`'],
     answers: [0, 3],
-    explain: 'In the first, i is changed once, and only read to find its new value. In the last, && fixes the order. a[i] = i++ reads i on one side and changes it on the other, and i = i++ changes it twice.',
+    explain: 'In the first, i is changed once, and only read to find its new value. In the last, && fixes the order. a[i] = i++ reads i on one side and changes it on the other, and i = i++ changes it twice. Both are undefined.',
   },
   {
     id: 'cud-or-call', topic: T, page: 'order', kind: 'mcq', difficulty: 'medium',

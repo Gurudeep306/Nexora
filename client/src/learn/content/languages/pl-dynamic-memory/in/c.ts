@@ -292,45 +292,50 @@ int main(void) {
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct { int *items, count; } List;
-
-void push(List l, int x) {
-    l.items[l.count++] = x;
-}
-
 int main(void) {
-    List l = {calloc(8, sizeof(int)), 0};
-    if (l.items == NULL) return 1;
-    for (int x = 1; x <= 3; x++) push(l, x);
-    printf("%d\n", l.count);
-    free(l.items);
+    int cap = 2, count = 0;
+    int *a = malloc(cap * sizeof *a);
+    if (a == NULL) return 1;
+    for (int x = 1; x <= 3; x++) {
+        if (count == cap) {
+            int *b = realloc(a, 2 * cap * sizeof *a);
+            if (b == NULL) return 1;
+            a = b;
+        }
+        a[count++] = x;
+    }
+    printf("%d of %d\n", count, cap);
+    free(a);
     return 0;
 }
 `,
-      line: [6, 7, 13],
+      line: [9, 10, 11, 12],
       kind: 'wrong',
-      shows: '0\n',
-      why: 'push counts in its own copy of the struct. Hand over the address of the list.',
+      shows: '3 of 2\n',
+      why: 'The block has 4 places, but cap still says 2. count == cap never comes true again, so number 5 is written behind the block.',
       fix: prog`
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct { int *items, count; } List;
-
-void push(List *l, int x) {
-    l->items[l->count++] = x;
-}
-
 int main(void) {
-    List l = {calloc(8, sizeof(int)), 0};
-    if (l.items == NULL) return 1;
-    for (int x = 1; x <= 3; x++) push(&l, x);
-    printf("%d\n", l.count);
-    free(l.items);
+    int cap = 2, count = 0;
+    int *a = malloc(cap * sizeof *a);
+    if (a == NULL) return 1;
+    for (int x = 1; x <= 3; x++) {
+        if (count == cap) {
+            int *b = realloc(a, 2 * cap * sizeof *a);
+            if (b == NULL) return 1;
+            a = b;
+            cap *= 2;
+        }
+        a[count++] = x;
+    }
+    printf("%d of %d\n", count, cap);
+    free(a);
     return 0;
 }
 `,
-      out: '3\n',
+      out: '3 of 4\n',
     },
     make: {
       code: prog`
@@ -544,7 +549,7 @@ int main(void) {
     return 0;
 }
 `,
-      idiom: 'Start with `{NULL, 0, 0}`: realloc with a null pointer works like malloc.',
+      idiom: 'You can start with `{NULL, 0, 0}`: then grow to `cap ? cap * 2 : 4`, for twice 0 is still 0.',
     },
     mirror: {
       starter: prog`

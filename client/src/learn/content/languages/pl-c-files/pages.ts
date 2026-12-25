@@ -82,12 +82,12 @@ const buffer: Page = {
           answer: '3 trips, not 10000.',
         },
         {
-          title: 'The battery dies',
-          ask: 'A program writes `score 90` with fprintf and then waits for a key. The phone goes off. What is in the file?',
+          title: 'Stopped by force',
+          ask: 'A program writes `score 90` with fprintf and then waits for a key. You press Ctrl+C. What is in the file?',
           work: [
             'fprintf filled the buffer only.',
             'Nobody called fflush or fclose.',
-            'Memory is lost when the power is.',
+            'Ctrl+C ends the program at once, and its memory goes with it.',
           ],
           answer: 'Nothing. Before a long wait, flush.',
         },
@@ -151,6 +151,8 @@ const buffer: Page = {
           md: `Going to the disk is slow, thousands of times slower than writing into memory. So stdio collects some thousand characters and sends them in one trip.
 
 The screen is different: \`stdout\` is usually sent at every newline. When its output goes into a file or to another program, it waits like any file. That is why the last \`printf\` before a crash can be missing: end it with \`\\n\` and call \`fflush(stdout)\`, or print to \`stderr\`, which does not wait.
+
+\`fflush\` and \`fclose\` hand the text to the operating system, and that may keep it in memory for some seconds more. This protects you from a crash of the program, not from a power cut. For that, Linux and macOS have \`fsync\`, called after \`fflush\`.
 
 Read more: Kernighan and Ritchie, *The C Programming Language*, 7.5 and 8.5, where a small stdio is built. King, *C Programming: A Modern Approach*, chapter 22. [setvbuf](https://en.cppreference.com/w/c/io/setvbuf) on cppreference.`,
         },
@@ -430,7 +432,7 @@ const eof: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing `while (!feof(f))`.', 'The last item is used twice.', 'Test the read: `while (fscanf(…) == 1)`.'],
+        ['Reading numbers with `!= EOF`.', 'At a word fscanf gives 0 for ever, and the loop never ends.', '`== 1`: did I get my number?'],
         ['Keeping `fgetc` in a `char`.', 'It may stop too early, or never.', 'An `int` holds every character, and EOF as well.'],
       ],
       points: [
@@ -587,7 +589,7 @@ const seek: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Reading right after writing.', 'Nothing comes: you stand at the end.', '`rewind` or `fseek` in between.'],
+        ['Opening with `"w+b"` to change one record.', 'The whole file is emptied first.', '`"r+b"` keeps what is there.'],
         ['Using k as the place in bytes.', 'You land in the middle of a number.', 'k times `sizeof x`.'],
       ],
       points: [

@@ -11,8 +11,8 @@ const layout: Page = {
       t: 'start',
       title: 'Packing a shelf',
       scene: 'Large boxes may only stand on the marks of a shelf, one mark every four hands. After a small tin, the next large box leaves a gap.',
-      before: 'An early C had no structs. In 1972 Ken Thompson tried to write a system in it, and gave up.',
-      trouble: 'In 1973 structs were there, and the kernel of Unix was written again in C.',
+      before: 'You could add up the sizes: a `char`, an `int` and a `char` make 6 bytes.',
+      trouble: 'The struct has 12. Your buffer of 6 bytes is too short, and in a file every record is cut in half.',
       idea: 'A struct keeps its fields **in your order**, each where its type may start. What is left between them is a gap.',
       like: [
         ['cup', 'A small tin', 'a `char`: 1 byte'],
@@ -115,7 +115,7 @@ const layout: Page = {
       t: 'recap',
       mistakes: [
         ['Adding up the fields instead of `sizeof`.', 'Too little memory, or the wrong place in a file.', 'Always `sizeof(struct Tag)`.'],
-        ['Comparing two structs with `memcmp`.', 'Equal ones count as different: the gaps hold anything.', 'Compare field by field.'],
+        ['Sending a struct to another machine as it is.', 'Its gaps may be different there.', 'Write it field by field.'],
       ],
       points: [
         'Your order stays, gaps come in between.',
@@ -151,6 +151,8 @@ const layout: Page = {
           md: `A processor reads an int fastest when it lies at a multiple of 4. Some cannot read it anywhere else. So the compiler puts each field at such a place, and it never changes the order you wrote.
 
 \`_Alignof(int)\` tells you what a type asks for. gcc can leave out the gaps with \`__attribute__((packed))\`. That is for data that comes from a network or a device, not for saving a few bytes: reading gets slower, and a pointer to such a field is not safe.
+
+The first C had no structs at all. In 1972 Ken Thompson tried to write the kernel of Unix in it, and gave up. In 1973 structs were there, and it worked.
 
 Read more: King, *C Programming: A Modern Approach*, 16.3. Raymond, "[The Lost Art of Structure Packing](http://www.catb.org/esr/structure-packing/)". Seacord, *Effective C*, chapter 2. [Objects and alignment](https://en.cppreference.com/w/c/language/object) on cppreference.`,
         },
@@ -272,7 +274,7 @@ const array: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Writing `p += sizeof *p`.', 'It leaps over many structs, out of the array.', '`p++`.'],
+        ['Going on while `p <= s + n`.', 'It reads one struct behind the last.', '`p < s + n`.'],
         ['Writing `p.marks`.', 'The compiler refuses: p is a pointer.', '`p->marks`, or `(*p).marks`.'],
       ],
       points: [
@@ -588,7 +590,7 @@ const pass: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Changing the parameter and wondering.', 'Nothing has changed in main.', 'Hand over the address, use the arrow.'],
+        ['Leaving out `const` where you only look.', 'The reader fears a change, and a struct that is const can’t be handed over.', '`const Box *b`.'],
         ['Returning the address of a struct made in the function.', 'Rubbish or a crash: it is gone.', 'Return the struct itself.'],
       ],
       points: [
@@ -747,7 +749,7 @@ const bits: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Too few bits.', 'The top of the number is cut off: 9 becomes 1.', 'Count the bits of the largest value.'],
+        ['Writing `int month : 4;`.', 'One bit goes to the sign, so with gcc month 9 comes back as −7.', '`unsigned month : 4;`'],
         ['Writing `&d.month`.', 'The compiler refuses: an address leads to a byte, not to a bit.', 'Copy it into a variable.'],
       ],
       points: [

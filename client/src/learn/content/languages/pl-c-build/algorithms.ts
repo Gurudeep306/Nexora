@@ -177,7 +177,7 @@ export const make: Algorithm = {
       t.step('shop', all ? 'An object file is newer than shop now, so it is linked again.' : 'shop is up to date as well.')
       F.clear()
       t.print(all ? `${all} of 3 commands` : "make: 'shop' is up to date.")
-      t.step('after', 'With three files it saves a second. With three thousand, an hour.')
+      t.step('after', all === 3 ? 'Both .c files read the header, so nothing could be left out. A change in one .c file costs less.' : 'With three files it saves a second. With three thousand, an hour.')
     }, { snug: true })
   },
 }

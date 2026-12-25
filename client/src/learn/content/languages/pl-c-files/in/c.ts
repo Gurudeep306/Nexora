@@ -477,7 +477,7 @@ int main(void) {
 int main(void) {
     int x = 0, count = 0, sum = 0;
     // your loop here
-    printf("%d %d\n", count, sum + x);
+    printf("%d %d\n", count, sum);
     return 0;
 }
 `,

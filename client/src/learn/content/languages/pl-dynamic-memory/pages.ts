@@ -147,7 +147,7 @@ const malloc: Page = {
       t: 'deeper',
       title: 'And if there is none left?',
       blocks: [
-        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'malloc then hands back `NULL`. On a phone or in a small device that really happens, so ask each time.\n\nWrite `n * sizeof *a`, not `n * sizeof(int)`: if a becomes a `double *` one day, the line is still right. `calloc(n, sizeof *a)` fills the block with zeros, and it notices when n times the size is too big a number.\n\nRead more: Kernighan and Ritchie, *The C Programming Language*, 7.8.5. King, *C Programming: A Modern Approach*, 17.1 to 17.4. [malloc](https://en.cppreference.com/w/c/memory/malloc) on cppreference.' }] },
+        { t: 'only', langs: ['c'], blocks: [{ t: 'md', md: 'malloc then hands back `NULL`. In a small device that really happens, so ask each time.\n\nWrite `n * sizeof *a`, not `n * sizeof(int)`: if a becomes a `double *` one day, the line is still right. `calloc(n, sizeof *a)` fills the block with zeros, and it notices when n times the size is too big a number.\n\nRead more: Kernighan and Ritchie, *The C Programming Language*, 7.8.5. King, *C Programming: A Modern Approach*, 17.1 to 17.4. [malloc](https://en.cppreference.com/w/c/memory/malloc) on cppreference.' }] },
         { t: 'only', langs: ['cpp'], blocks: [{ t: 'md', md: '`new` never hands back null: it throws `std::bad_alloc`. `new int[n]()` with the two brackets fills the block with zeros.\n\nIn everyday C++ you write none of this. `std::vector<int> v(n);` asks, fills with zeros, knows its length, and gives the block back by itself. This chapter shows what happens inside.\n\nRead more: Stroustrup, *A Tour of C++*, chapters 5 and 6. Lippman, Lajoie and Moo, *C++ Primer*, 12.1.2 and 12.2.1. [new](https://en.cppreference.com/w/cpp/language/new) on cppreference.' }] },
       ],
     },
@@ -262,7 +262,7 @@ const grow: Page = {
         { any: 'Others hold addresses into the block: after a move, they dangle.', cpp: 'In everyday code: `std::vector` does exactly this.' },
       ],
     },
-    { t: 'breakit', id: 'push', title: 'Three numbers go in', say: 'It should print 3.' },
+    { t: 'breakit', id: 'push', title: 'The block grows, and then?', say: 'Three numbers go in, and the block has grown to 4 places. It should print 3 of 4.' },
     {
       t: 'recap',
       mistakes: [
@@ -440,7 +440,7 @@ const objects: Page = {
         { id: 'in-place', out: ['2 1\n2 1\n', '0 5\n0 5\n', '4 -3\n4 -3\n'], say: 'The first one changed as well. How many Points did you make?' },
       ],
     },
-    { t: 'check', ids: ['dyn-obj-match', 'dyn-obj-who', 'dyn-obj-star'] },
+    { t: 'check', ids: ['dyn-obj-back', 'dyn-obj-who', 'dyn-obj-star'] },
     {
       t: 'deeper',
       title: 'Say who owns it',
@@ -565,7 +565,7 @@ const bugs: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['“It works, so it is right.”', 'Memory that was given back often keeps its old values for a while.', 'Ask the four questions, and let a tool check.'],
+        ['“It works, so it is right.”', 'Memory that was given back may keep its old values for a while, or lose them at once.', 'Ask the four questions, and let a tool check.'],
         ['Setting p to null, but not the other pointers.', 'The others still lead to the old place.', 'Know all who hold the address.'],
       ],
       points: [
@@ -651,7 +651,7 @@ const tools: Page = {
       title: 'How to use them, and why',
       steps: [
         ['Compile with `-Wall -Wextra`.', 'The cheapest check: it does not even need a run.'],
-        ['Compile with `-g -fsanitize=address`, and run your tests.', 'It stops at the first bad access.'],
+        ['Compile with `-g -fsanitize=address`, and run your tests.', 'It stops at the first bad access. On Windows do it in WSL: MinGW and valgrind can’t do it there.'],
         ['Read the report from the top.', 'First what happened, then where, then where the block came from.'],
         ['Repair the first fault, and run again.', 'The others are often only its results.'],
       ],

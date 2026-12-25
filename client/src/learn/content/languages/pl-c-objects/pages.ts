@@ -112,7 +112,7 @@ const methods: Page = {
     {
       t: 'recap',
       mistakes: [
-        ['Keeping part of the data in a global or static variable.', 'All of them share it.', 'Everything that belongs to one goes into the struct.'],
+        ['Making one without filling it: `Counter c;`.', 'It starts with any number at all.', '`Counter c = {0};`, or a function that sets it up.'],
         ['Changing fields from everywhere.', 'The money is below 0, and nobody knows who did it.', 'Change them only in the functions.'],
       ],
       points: [
@@ -243,7 +243,7 @@ const hide: Page = {
             'For that it needs the size.',
             'The fields are unknown, so the size is too.',
           ],
-          answer: 'It refuses. main asks for one: `Stack *s = stack_new();`.',
+          answer: 'It refuses. main asks for one: `Stack *s = stack_create();`.',
         },
         {
           title: 'The other button',
@@ -283,17 +283,17 @@ const hide: Page = {
     {
       t: 'make',
       id: 'stack',
-      title: 'A stack with a limit',
-      task: 'Write `stack_push` and `stack_pop`. The stack has room for 3. push says false if it is full, pop if it is empty. A 0 in the input means pop.',
+      title: 'Look at the top',
+      task: 'Write `stack_top`: put the top number into `*x` and leave the stack as it was. Say false if it is empty. The fields are hidden from you.',
       tests: [
-        { input: '4 7 0 0\n', output: '7\n4\n' },
-        { input: '1 2 3 4 0\n', output: 'full\n3\n' },
-        { input: '0 5 0\n', output: 'empty\n5\n' },
+        { input: '2 4 7\n', output: 'top 7\n2 left\n' },
+        { input: '1 5\n', output: 'top 5\n1 left\n' },
+        { input: '0\n', output: 'empty\n0 left\n' },
       ],
-      hints: ['n is how many are in it, and also the next free place.', 'push: if `s->n == 3`, return false. Otherwise `s->items[s->n++] = x;`', 'pop: if `s->n == 0`, return false. Otherwise `*x = s->items[--s->n];`'],
+      hints: ['`s->n` does not compile here. Which of the functions gives you the top number?', '`if (!stack_pop(s, x)) return false;`', 'Now the number is gone from the stack. `stack_push(s, *x);` puts it back.'],
       slips: [
-        { id: 'queue', out: ['4\n7\n', 'full\n1\n', 'empty\n5\n'], say: 'The first one in comes out first. A stack gives back the last one.' },
-        { id: 'small', out: ['7\n4\n', 'full\nfull\n2\n', 'empty\n5\n'], say: 'It is full after two. There are three places.' },
+        { id: 'taken', out: ['top 7\n1 left\n', 'top 5\n0 left\n', 'empty\n0 left\n'], say: 'You looked, and the number is gone. How does it get back?' },
+        { id: 'unasked', out: ['top 7\n2 left\n', 'top 5\n1 left\n', 'top 0\n1 left\n'], say: 'The empty stack has a 0 in it now. What did pop tell you?' },
       ],
     },
     { t: 'check', ids: ['cob-hi-why', 'cob-hi-size', 'cob-hi-static'] },
@@ -466,7 +466,7 @@ const life: Page = {
 
 Let destroy accept NULL, as free does. Then the caller needs no if.
 
-Write down who owns what: "create copies the name", or "the name must live as long as the person". Half of all memory mistakes start where nobody said it.
+Write down who owns what: "create copies the name", or "the name must live as long as the person".
 
 Read more: Seacord, *Effective C*, chapter 6. SEI CERT C, [MEM12-C](https://wiki.sei.cmu.edu/confluence/display/c/MEM12-C.+Consider+using+a+goto+chain+when+leaving+a+function+on+error+when+using+and+releasing+resources). King, 19.4.`,
         },

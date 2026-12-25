@@ -262,7 +262,7 @@ int main(void) {
       line: 5,
       kind: 'wrong',
       shows: '6 5\n',
-      why: 'i is changed twice in one call, with no order between. gcc began on the right here.',
+      why: 'i is changed twice in one call, with no order between: undefined. gcc began on the right here, and need not do so tomorrow.',
       fix: prog`
 #include <stdio.h>
 

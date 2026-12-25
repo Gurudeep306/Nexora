@@ -595,7 +595,7 @@ const structs: Page = {
       ],
       points: [
         'Arrow for an address, dot for the struct.',
-        '`struct b = *p` makes a copy, `p` does not.',
+        { any: '`struct Point b = *p` copies it, `q = p` does not.', cpp: '`Point b = *p` copies it, `q = p` does not.' },
         'A field can lead to another struct.',
       ],
     },
@@ -745,7 +745,7 @@ const constant: Page = {
     {
       t: 'recap',
       mistakes: [
-        [{ any: 'Changing `p` in a function that got `int *p`.', cpp: 'Changing `p` in a function that got `int* p`.' }, 'The pointer in main stays where it was.', 'Hand over `&p`, or return the new one.'],
+        [{ any: 'Reading `const int *p` as “p can’t move”.', cpp: 'Reading `const int* p` as “p can’t move”.' }, 'p may lead elsewhere. Only the int is safe from it.', { any: 'A fixed pointer is `int *const p`.', cpp: 'A fixed pointer is `int* const p`.' }],
         ['Casting const away to make an error go.', 'A text in quotes is changed: a crash.', 'Make a copy, and change that.'],
       ],
       points: [

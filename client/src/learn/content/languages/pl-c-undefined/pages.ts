@@ -202,7 +202,7 @@ const numbers: Page = {
         ['Adding: `a > INT_MAX - b`, for numbers not below 0.', 'The room is worked out without going too far.'],
         ['Multiplying: turn one into a larger type first.', 'The type of the two numbers decides, not that of the result.'],
         ['Dividing: is the lower number 0?', 'There is no answer, and most PCs stop the program.'],
-        ['Shifting: from 0 to 31 places for an int.', 'More than that is undefined, not 0.'],
+        ['Shifting: take an `unsigned`, and 0 to 31 places.', '32 or more is undefined, not 0. So is `1 << 31` for an int: the result does not fit.'],
       ],
     },
     {
@@ -327,7 +327,7 @@ const order: Page = {
       title: 'Two cooks at once',
       scene: '“Taste the soup and add salt!” you call to two cooks. One tastes, one adds. Did they taste before the salt, or after? You did not say.',
       before: 'Short lines look clever: `a[i] = i++;` does two things at once.',
-      trouble: 'gcc and another compiler may put the number into different places. Both are right.',
+      trouble: 'One part changes i while another reads it. That is **undefined**: C promises neither the place nor anything else.',
       idea: 'Within one line, C often leaves open **what comes first**. Change a variable in a line of its own, and there is no question.',
       like: [
         ['cup', 'Tasting', 'reading `i`'],
@@ -345,7 +345,7 @@ const order: Page = {
       steps: [
         ['What do I read in a line such as `a[i] = i++;`?', 'From left to right, I would say. First find the place, then the number.'],
         ['Does the compiler have to do it in that order?', 'No. It has to give each part its value, but which part comes first is mostly left open.'],
-        ['When does the order matter?', 'When one part changes something that another part reads.'],
+        ['When does the order matter?', 'When one part changes something that another part reads. Then C promises nothing at all.'],
         ['Can I tell the compiler what I mean?', 'With brackets I can’t: they say what belongs together, not what comes first.'],
         ['What does fix an order?', 'The end of a statement. All that stands before the `;` is done when the next line begins.'],
         ['What is the rule, then?', '**One change to a variable in a statement**, and nobody else reads it there. Give the change a line of its own.'],
@@ -358,7 +358,7 @@ const order: Page = {
       title: 'How to keep the order clear',
       steps: [
         ['Change a variable once in a statement.', 'Twice, with no order between, is undefined.'],
-        ['If you change it, do not read it elsewhere in the line.', '`a[i] = i++` leaves open which i is meant.'],
+        ['If you change it, do not read it elsewhere in the line.', '`a[i] = i++` is undefined, although every compiler takes it.'],
         ['Use `&&`, `||` and `? :` where order matters.', 'They promise: left first. The right side may not run at all.'],
         ['Calls that depend on each other get a line each.', 'The arguments of a call come in any order.'],
       ],
@@ -378,7 +378,7 @@ const order: Page = {
     {
       t: 'worked',
       title: 'From place 0',
-      goal: 'i is 0. Where does the number go in one order, and where in the other?',
+      goal: 'i is 0. Where may the number turn up, and where does it go for sure with two lines?',
       algo: 'pl-c-und-order',
       input: { i: '0' },
     },
@@ -405,10 +405,10 @@ const order: Page = {
         },
         {
           title: 'Near the end',
-          ask: 'What are the two places when i is 2?',
+          ask: 'i is 2. Where does the number go?',
           algo: 'pl-c-und-order',
           input: { i: '2' },
-          answer: 'a[2] or a[3]. In two lines it is always a[2].',
+          answer: 'Nothing is promised. You may find it in a[2] or in a[3]. In two lines it is always a[2].',
         },
       ],
     },
@@ -460,7 +460,7 @@ const order: Page = {
       blocks: [
         {
           t: 'md',
-          md: `In \`f() + g()\` either call may come first, but one of the two orders does happen. That is **unspecified**, and fine as long as the two do not depend on each other. \`i = i++\` changes i twice with no order between, and that is **undefined**: anything goes.
+          md: `In \`f() + g()\` either call may come first, but one of the two orders does happen. That is **unspecified**, and fine as long as the two do not depend on each other. \`i = i++\` changes i twice with no order between, and \`a[i] = i++\` reads it on one side and changes it on the other. Both are **undefined**: anything goes.
 
 The order is fixed after each full statement, after the left side of \`&&\`, \`||\` and \`? :\`, and before a function starts. The commas between arguments fix nothing.
 
@@ -578,7 +578,7 @@ const catching: Page = {
       t: 'use',
       good: [
         ['Linux, 2009', 'A pointer was read one line before its test. gcc took the test out, and attackers could use the hole.'],
-        ['Every project in C', 'The two sanitizers in all test runs.'],
+        ['curl', 'Every change to it is tested with these two sanitizers switched on.'],
         ['`assert`', 'For what must be true if your own program is right.'],
       ],
       avoid: [

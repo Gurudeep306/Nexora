@@ -34,6 +34,7 @@ struct Person {
 struct Person b = a;       // @copy
 b.age++;                   // @age
 b.name[0] = 'X';           // @name
+// strdup: new block, same text
 b.name = strdup(a.name);   // @dup
 // two names now           @after
 `,
