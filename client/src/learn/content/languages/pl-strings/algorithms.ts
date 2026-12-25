@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Working with strings: find slides a pattern along the text, a slice keeps
@@ -281,4 +282,4 @@ export const parse: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [find, slice, split, build, parse]
+export const algorithms: Algorithm[] = [...stories, find, slice, split, build, parse]

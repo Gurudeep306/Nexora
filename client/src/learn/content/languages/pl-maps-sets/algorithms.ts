@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { TGrid, Tracer } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Maps and sets: a key is hashed to its bucket and two keys collide, a set
@@ -322,4 +323,4 @@ export const get: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [put, setAdd, count, ordered, get]
+export const algorithms: Algorithm[] = [...stories, put, setAdd, count, ordered, get]
