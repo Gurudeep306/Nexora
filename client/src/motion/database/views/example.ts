@@ -60,6 +60,21 @@ export const views: Views = {
       return d.done()
     },
   }),
+  /** Panel `er`: one rule drawn with arrows, with crow's feet, and a frame that makes one thing of a relationship. */
+  notations: view({
+    make: () => {
+      const d = db('One rule, two ways to draw it')
+      const [teacher, works, dept]: ErPanel['nodes'] = [
+        { id: 'teacher', part: 'entity', name: 'Teacher', at: [0, 0] }, { id: 'works', part: 'rel', name: 'works in', at: [1.5, 0] }, { id: 'dept', part: 'entity', name: 'Department', at: [3, 0] },
+      ]
+      const at = (nodes: ErPanel['nodes'], links: ErPanel['links'], frames?: ErPanel['frames']): AnyPanel[] => [{ id: 'er', kind: 'er', frames, links, nodes }]
+      const chen: ErPanel['links'] = [{ a: 'teacher', b: 'works' }, { a: 'dept', b: 'works', arrow: true }]
+      d.step('An arrow means one', 'The arrow points at the side of which there is at most one.', at([teacher, works, dept], chen))
+      d.step('Crow’s feet say min and max', 'The mark next to the box is the largest number, the inner one the smallest.', at([teacher, dept], [{ a: 'teacher', b: 'dept', feet: ['0..N', '1..1'] }]))
+      d.step('A frame makes one thing', 'What is inside the frame can take part in a relationship as a whole.', at([teacher, works, dept], chen, [{ id: 'f', name: 'one thing', nodes: ['teacher', 'works', 'dept'], tone: 'now' }]))
+      return d.done()
+    },
+  }),
   /** Panel `keys`: a leaf splits, and a copy of a key goes up. */
   split: view({
     make: () => {
