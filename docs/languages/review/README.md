@@ -61,7 +61,7 @@ Limits agreed with the authors: the old blocks keep about 150 words a page; the 
 | The Python track ([10.md](10.md)) | yes | P8 to P15 |
 | The Java track ([11.md](11.md)) | yes | J1 to J5 |
 | The JavaScript track ([13.md](13.md)) | yes | S1 to S8 |
-| The Go track ([14.md](14.md)) | yes | G1 to G10 |
+| The Go track ([14.md](14.md)) | yes | G1 to G11 |
 | The other nineteen shared stops | not there yet | |
 
 The shared faults
