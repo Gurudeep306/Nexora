@@ -17,10 +17,36 @@ sources:
 updated: "2026-12-22"
 ---
 
-Almost every PDA in GATE is one of six patterns. Learn what each one keeps on its stack, and you can
-write the machine without trial and error.
+A tea stall lets regular guests pay later. For every cup the owner puts a stone on a pile. For every payment a stone goes away. In the evening the pile must be gone. The owner never writes down a number, and still nobody can cheat.
+
+:::why{#why-pda-design}
+- **The problem:** you have a condition such as “twice as many b's as a's” and need a stack machine for it.
+- **The obvious way:** draw states and try which pushes and pops might work.
+- **Where it hurts:** the machine then works for the strings you tried, and you cannot say why. The next question has a small change, and you begin again.
+- **The idea:** decide first **what one symbol on the stack means**. In nearly every case it is a debt: something was promised and is still to come. Then every move follows from the meaning.
+:::
+
+:::viz{#story-debt-viz spec="toc-07-story-debt" mode="animate"}
+:::
+
+:::terms{#terms-pda-design}
+- **Debt:** a symbol on the stack that stands for a letter still to come.
+- **To match:** to pay one debt with one letter.
+- **Surplus:** letters that are left over after all debts are paid.
+- **Mirror $w^R$:** the string w written backwards.
+- **$\#a$:** the number of a's in a string.
+- **Lead:** by how much one side is ahead.
+:::
+
+:::world{#world-pda-design}
+- **HTML:** an opened `<ul>` owes a `</ul>`. The browser's checker pushes it and waits.
+- **Files and locks:** what a program opens it should close again, best in the opposite order.
+- **Undoing a trip through folders:** each step into a folder is pushed, and each “back” pops one.
+:::
 
 ## One question decides the design
+
+Try it on the stall: “One stone means **one cup that is not yet paid**.” If a cup costs two coins, change only the meaning: “one stone means **one coin still owed**”. Then each cup puts down two stones. No new state is needed.
 
 Before you draw a state, finish this sentence: **“One symbol on the stack means …”**
 
@@ -33,9 +59,13 @@ If you cannot finish the sentence, no number of states will help.
 
 ## What is one letter worth?
 
+**Picture it:** the price list of the stall. A cup costs 2 coins, so it makes 2 debts. If the guest may decide between 1 and 2 coins, the machine guesses at every cup.
+
 **Spot it:** “give a PDA for $a^nb^{2n}$”, or a range such as $n \le m \le 2n$.
 
 Let the push do the arithmetic. A range means a **choice** of how much to push.
+
+**On values, $a^nb^{2n}$ with `aabbbb`:** the first a pushes XX, the second a pushes XX. Four X's lie there. Four b's take one each. The pile is empty at the end.
 
 :::machine{#fig-range spec="toc-07-range" depth="quick"}
 :::
@@ -150,6 +180,8 @@ The guess is in the **first move**. After it, both branches are deterministic.
 :::
 
 ## Mirrors
+
+**Picture it:** put cards on a pile one by one: 1, 2, 3. Take them off: 3, 2, 1. The pile turns the order round without any effort.
 
 **Spot it:** $ww^R$, $wcw^R$, “palindromes”, or blanks to fill in such a machine.
 
@@ -281,6 +313,8 @@ are still what the question wants.
 
 ## Equal, more, fewer or different
 
+**Picture it:** dancers pair up, one from each row. When the music stops, look who is left standing. Nobody, somebody from the first row, or somebody from the second: that is all that can happen.
+
 **Spot it:** $a^nb^m$ with $n > m$, $n < m$ or $n \ne m$.
 
 Match the b’s against the a’s as always. Then look at **what is left over**.
@@ -392,6 +426,8 @@ Accept if an X is left, or if a b comes with Z on top.
 :::
 
 ## The letters come in any order
+
+**Picture it:** two teams score in any order. You do not need both results, only “A leads by 3”. A goal for B makes it 2. If it is level, the next goal decides who leads.
 
 **Spot it:** “equal number of a’s and b’s”, with no fixed order.
 
@@ -505,6 +541,8 @@ Two endings: `ε, A/A` and `ε, B/B`.
 
 ## Three blocks, one equation
 
+**Picture it:** one person pays for two others. That person stands in the middle, or on the outside, and must first settle with the one whose debt lies on top.
+
 **Spot it:** $a^ib^jc^k$ with $j = i + k$, $k = i + j$ or $i = j + k$.
 
 Find the block that is the **sum**. It settles its debts with both others.
@@ -617,6 +655,8 @@ An equation tests for Z. An inequality tests for X.
 
 ## Two rules joined by “or”
 
+**Picture it:** a guest shows a card and says “student **or** senior”. One of the two is enough. So send one checker for each and accept as soon as one nods.
+
 **Spot it:** “$i = j$ **or** $j = k$”, or a union of two languages.
 
 Do not check both. **Guess** which one is true, and check only that.
@@ -705,6 +745,8 @@ It has a PDA. Only $a^nb^nc^n$ is left out, and that language has none. So CFLs 
 :::
 
 ## Now build one
+
+Say the sentence first: “One X on the stack means …”.
 
 The a’s make all the debts. Check tries every string up to length 7.
 

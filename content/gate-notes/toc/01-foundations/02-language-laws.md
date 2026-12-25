@@ -17,20 +17,57 @@ sources:
 updated: "2026-12-22"
 ---
 
-Is $(L_1L_2)^* = L_1^*L_2^*$? It looks right, and it is wrong. This lesson gives you a quick way to break
-a false claim about languages, and the four counts that GATE keeps asking for.
+You know how to join languages and how to repeat them. Now a friend shows you a shortcut: $(L_1L_2)^* = L_1^*L_2^*$. It looks like
+school algebra, and it is wrong. How can you tell in ten seconds, without a proof?
+
+:::why{#why-language-laws}
+- **The problem:** the same language can be written in many ways, and you often want to swap a long expression for a short one. The swap is only safe if both sides hold exactly the same strings.
+- **The obvious way:** calculate as with numbers, where $(xy)^2 = x^2y^2$ is fine.
+- **Where it hurts:** with numbers $xy = yx$. With strings `ab` is not `ba`, so many laws you know by heart are false here.
+- **The idea:** a claim about **all** languages falls as soon as **one** small language breaks it. So test with tiny sets first, and count by building strings step by step.
+:::
+
+:::viz{#story-lights-viz spec="toc-01-story-lights" mode="animate"}
+:::
+
+:::terms{#terms-language-laws}
+- **Law:** an equation that holds for every choice of languages.
+- **Counterexample:** one choice for which the two sides differ. It ends the discussion.
+- **Power $L^k$:** exactly $k$ strings from $L$, joined.
+- **Reversal:** a string read from its last symbol to its first.
+- **Subsequence:** what is left when you delete some symbols and keep the order. A substring may have no gaps, a subsequence may.
+- **Recurrence:** a rule that gives the next number from the ones before it.
+:::
+
+:::world{#world-language-laws}
+- **Search tools:** an engine may rewrite your pattern into a faster one. It may only use laws that never change which texts match.
+- **Comparing two versions of a file:** tools such as `diff` look for a long common subsequence, the lines both versions kept in the same order.
+- **Storing bits on a disk:** some recording codes forbid certain runs of bits. How many strings of each length are left tells how much the code can store.
+:::
 
 ## Powers, and when they stop growing
+
+**Picture it:** a cash machine has only notes of certain values. With one note you can pay some amounts, with two notes more. At some point one
+more note gives you no new amount. When does that happen?
 
 **Spot it:** $L^0$, $L^i = L^{i-1}L$, and “the smallest $k$ with $L^k = L^{k+1}$”.
 
 Over one letter, a string is just its length. So joining strings means **adding lengths**. Draw a dot
 for each length.
 
+Take $L = \{\varepsilon, 0, 000\}$, so the lengths 0, 1 and 3:
+
+- One string: lengths 0, 1, 3.
+- Two strings: every sum of two of them, which is 0, 1, 2, 3, 4, 6.
+- The 5 is still missing. With three strings it appears, as $1 + 1 + 3$.
+
 :::strings{#fig-powers spec="toc-01-powers" depth="quick"}
 :::
 
 **Rule:** if $\varepsilon \in L$, each power contains the one before. Stop at the first that adds nothing.
+
+The reason: a blank card costs nothing. Whatever you made with two draws you can make with three, by drawing $\varepsilon$ once more. So the
+powers can only grow, and if one of them adds nothing, no later one will.
 
 ::::example{#ex-powers level="gate" title="It settles, but not at 0*" depth="quick"}
 $L = \{\varepsilon\} \cup \{0^n \mid n \ge 2\}$. Find the smallest $k$ with $L^k = L^{k+1}$.
@@ -152,15 +189,23 @@ $L^{k+1}$ holds $a^{k+1}$, and $L^k$ does not.
 
 ## Read a language backwards
 
+**Picture it:** you put on a sock, then a shoe. To undo it you take off the shoe first, then the sock. Turning something round changes the
+order of its parts, and each part is turned too.
+
 **Spot it:** $w^R$, $L^R$ or “the reversal of”.
 
 $w^R$ is $w$ read from right to left. $L^R$ does this to every string of $L$.
+
+**On values:** `ab` joined with `cd` is `abcd`. Read it backwards: `dcba`. That is `dc`, the second part turned, and then `ba`, the first
+part turned.
 
 :::strings{#fig-reverse spec="toc-01-reverse" depth="quick"}
 :::
 
 **Rule:** $(L_1L_2)^R = L_2^R\,L_1^R$, $(L_1 \cup L_2)^R = L_1^R \cup L_2^R$ and $(L^*)^R = (L^R)^*$. Only a join changes
 its order.
+
+A union has no order, so nothing changes places there. In a star all parts come from the same set, so changing their places gives nothing new either.
 
 ::::example{#ex-reverse level="medium" title="Turn a whole expression round" depth="quick"}
 Find the reversal of $(ab)^*c$.
@@ -270,15 +315,27 @@ $(ba)^*ba^*$, and `bab`.
 
 ## True for every language?
 
+**Picture it:** someone says “all swans are white”. A thousand white swans do not prove it. One black swan ends it. A law about all languages
+is the same kind of sentence.
+
 **Spot it:** “for all languages $L_1$ and $L_2$”, and two expressions that look alike.
 
-A law must hold for **every** choice. So look for one choice that breaks it.
+So you do not need to understand why a false law is false. You need one choice that breaks it. A good order to try:
+
+1. $\{a\}$ and $\{b\}$: the simplest two languages that differ.
+2. A set with $\varepsilon$ in it, or $\varnothing$: the special cases.
+3. $\{a\}$ and $\{aa\}$: different sets whose stars share strings.
+
+If all three pass, the law is probably true. Then look for the reason.
 
 :::strings{#fig-laws spec="toc-01-laws" depth="quick"}
 :::
 
 **Rule:** joining spreads over $\cup$, but not over $\cap$. Star spreads over neither, and
 $(L_1 \cup L_2)^* = (L_1^*L_2^*)^*$.
+
+Why is the last one true? A string of $(L_1 \cup L_2)^*$ is a row of pieces from both sets in any order. Each round of $(L_1^*L_2^*)^*$ can supply
+just one piece and leave the rest empty. So round after round it lays the same row.
 
 ::::example{#ex-laws level="gate" title="Break it, or prove it" depth="quick"}
 Is $(L_1 \cap L_2)^* = L_1^* \cap L_2^*$ for all languages?
@@ -397,9 +454,15 @@ $(L_1^*L_2)^*L_1^* = (L_1 \cup L_2)^*$
 
 ## Count subsequences and languages
 
+**Picture it:** you pack a bag from a line of four things. At each thing you say yes or no, and the order in the bag stays the order of the line.
+How many different bags are there?
+
 **Spot it:** “how many **subsequences**” or “how many **languages** over $\Sigma$”.
 
 A **subsequence** may skip symbols, but it keeps their order. For each symbol you keep it or leave it.
+
+**By hand for `abc`:** two answers for a, two for b, two for c. That is $2 \cdot 2 \cdot 2 = 8$: `abc`, `ab`, `ac`, `bc`, `a`, `b`, `c` and
+$\varepsilon$. Here `ac` is new. It has a gap, so it is a subsequence and not a substring.
 
 :::strings{#fig-choose spec="toc-01-choose" depth="quick"}
 :::
@@ -536,15 +599,29 @@ b at 3, a at 5, b at 6, and no b is left.
 
 ## Count strings that avoid a pattern
 
+**Picture it:** a row of seats in an exam hall, and no two students may sit side by side. Write 1 for a taken seat and 0 for a free one. How
+many ways are there to fill a row of $n$ seats?
+
 **Spot it:** “strings of length $n$ with no two consecutive 1s”, or a choice of recurrences.
 
 Grow only the good strings. A string that breaks the rule stays broken, so drop it at once.
+
+**Grow them by hand:**
+
+- Length 1: `0`, `1`. Both are fine: 2.
+- Length 2: `00`, `01`, `10`. Only `11` is thrown away: 3.
+- Length 3: `000`, `001`, `010`, `100`, `101`: 5.
+
+2, 3, 5: each number is the sum of the two before. Now look for the reason, so that you can trust it.
 
 :::strings{#fig-grow spec="toc-01-grow" depth="quick"}
 :::
 
 **Rule:** with no `11`, a good string ends in 0 after any good string, or in 01 after any good string. So
 $x_n = x_{n-1} + x_{n-2}$, with $x_1 = 2$ and $x_2 = 3$.
+
+Said slowly: put a 0 behind **any** good string and it stays good. A 1 is only allowed after a 0, so it always comes as the pair `01`, behind any
+good string that is **two** shorter.
 
 ::::example{#ex-grow level="gate" title="No 000" depth="quick"}
 How many binary strings of length 5 do not contain `000`?
@@ -639,7 +716,13 @@ There are $x_{n-2}$ of them, so $x_n = 3x_{n-1} - x_{n-2}$.
 
 ## No equal neighbours, and at least one pair
 
+**Picture it:** paint a fence with three colours so that two boards next to each other never look the same. The first board is free. Every
+later board has lost exactly one colour: the one beside it.
+
 **Spot it:** “no two adjacent symbols are equal”, “no two ones are adjacent”, or “at least one”.
+
+**Four boards, three colours:** $3 \cdot 2 \cdot 2 \cdot 2 = 24$ fences without equal neighbours. Without any rule there are $3^4 = 81$. So
+$81 - 24 = 57$ fences have at least one equal pair. Counting those 57 directly would mean many cases, and here it was one subtraction.
 
 :::strings{#fig-twins spec="toc-01-twins" depth="quick"}
 :::

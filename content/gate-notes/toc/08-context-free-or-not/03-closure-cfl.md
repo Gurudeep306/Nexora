@@ -17,10 +17,42 @@ sources:
 updated: "2026-12-22"
 ---
 
-Take two context-free languages and combine them. Is the result still context-free? GATE asks this almost
-every year, for one or two marks. One table and one habit answer all of it.
+Two people check the tickets at a gate, and each needs a pile of vouchers for it. If **one** of them has to agree, a guest simply goes to the right one. If **both** have to agree, both need the pile at the same moment, and there is only one table. This is the whole lesson in one picture.
+
+:::why{#why-closure-cfl}
+- **The problem:** you know two context-free languages. What about both together, one of them, or everything except the first?
+- **The obvious way:** build a new grammar or machine each time.
+- **Where it hurts:** for some combinations there is none, and you would search forever.
+- **The idea:** ask how many stacks the combination needs **at the same time**. One is fine. Two are too many. A partner without a stack, a regular language, never gets in the way.
+:::
+
+:::viz{#story-gate-viz spec="toc-08-story-gate" mode="animate"}
+:::
+
+:::terms{#terms-closure-cfl}
+- **Closed under an operation:** the result is **always** of the same kind again.
+- **CFL:** a context-free language.
+- **DCFL:** one that a stack machine accepts without guessing.
+- **Complement:** all strings that are not in the language.
+- **De Morgan:** “both” is the same as “not (not the one or not the other)”.
+- **Homomorphism:** write a fixed word in place of each letter.
+- **Prefix:** a beginning of a string.
+- **Quotient $L/R$:** cut an ending that lies in R off the strings of L.
+:::
+
+:::world{#world-closure-cfl}
+- **Compilers:** a scanner without a stack and a parser with one work side by side. It is the safe case: context-free and regular.
+- **Auto-complete:** while you type, the editor asks whether your beginning can still become a correct program. That is the question about prefixes.
+- **Two parsers for one file:** asking whether both accept the same file is an intersection, and there is no general program that decides whether such a file exists. Chapter 10 says why.
+:::
 
 ## The table to know by heart
+
+Do not learn it row by row. Three questions give most of it:
+
+- **May I guess?** Then “one of the two”, “first this, then that” and “several times” are easy.
+- **Do both need the stack at once?** Then it is not safe.
+- **Is there exactly one run?** Only then can you swap yes and no.
 
 **CFL** is a context-free language. **DCFL** is one that a *deterministic* PDA accepts. Every regular language is a
 DCFL, and every DCFL is a CFL.
@@ -45,6 +77,8 @@ Regular languages are closed under all of these. The two classes above are almos
 no can be swapped.
 
 ## Which operations are safe?
+
+**Picture it:** for “one or the other”, choose a gate at the entrance. For “one after the other”, the second begins when the pile of the first is cleared. For “both at once”, two people pull at one pile.
 
 **Spot it:** “closed under”, “always context-free”, “not necessarily context-free”.
 
@@ -152,6 +186,8 @@ Then $L - R$ is empty and $R - L$ is $\overline{L}$.
 
 ## Deterministic languages
 
+**Picture it:** a referee who gives exactly one verdict can be turned round: “out” becomes “in”. Of a group in which one yes is enough, you cannot say that. One member's “no” does not mean that the group says no.
+
 **Spot it:** “deterministic context-free”, “DPDA”, “accepted without guessing”.
 
 A deterministic PDA has exactly one run for each string. So its yes and no can be swapped. But it cannot guess, and
@@ -242,6 +278,8 @@ Only the **first** one. Both are context-free.
 :::
 
 ## With a regular language
+
+**Picture it:** one checker works with the pile, the other only watches the colour of the cards and keeps the last one in mind. They do not disturb each other.
 
 **Spot it:** one of the two is regular: $L \cap R$, $L - R$, $R - L$.
 
@@ -358,6 +396,8 @@ is always context-free. The answer is the option $L_1 \cap L_2$.
 
 ## Work out this intersection or union
 
+**Picture it:** two people describe the same hidden thing. “It has as many a's as b's.” “It has as many b's as c's.” Do not ask what kind of people they are. Put the two sentences together: all three are equal.
+
 **Spot it:** $L_1$ and $L_2$ are written out, and you must name the class of $L_1 \cap L_2$ or $L_1 \cup L_2$.
 
 Do not use the closure table here. It only says “not always”. **Write the set**: which strings meet both
@@ -450,6 +490,8 @@ $c^* \cup abc^* \cup aabbc^*$: **regular**.
 
 ## Prefixes of a context-free language
 
+**Picture it:** you interrupt somebody in the middle of a sentence. Could what you heard still become a correct sentence? Then it is a prefix.
+
 **Spot it:** $\text{init}(L)$, “the set of all prefixes of strings in $L$”.
 
 For a string $u$, ask one question: **can it still be saved?** If some ending carries it into $L$, then $u$ is a
@@ -536,6 +578,8 @@ $\{0,1\}^* \cup \{wcx : x \text{ is a prefix of } w^R\}$. Context-free, and **no
 :::
 
 ## Rename letters, or cut off an end
+
+**Picture it:** a secret code replaces each letter by a word. If the message had a structure, the coded one has it too: replace the letters already in the rules.
 
 **Spot it:** a homomorphism such as $h(a) = 0$, $h(b) = 01$, or a quotient $L / R$.
 

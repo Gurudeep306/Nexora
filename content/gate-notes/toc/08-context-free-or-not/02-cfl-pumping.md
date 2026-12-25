@@ -17,10 +17,38 @@ sources:
 updated: "2026-12-22"
 ---
 
-The patterns tell you *that* a language is not context-free. The pumping lemma **proves** it. Think of it
-as a game with four moves, where you play two of them.
+You know the wooden dolls that stand inside each other. Suppose a workshop has only three patterns to paint them. Somebody shows you a set of five dolls. Then you know without looking: at least one pattern comes twice. This is all you need to prove that some languages have no grammar.
+
+:::why{#why-cfl-pumping}
+- **The problem:** “I could not find a grammar” is not a proof. You must show that **nobody** can find one.
+- **The obvious way:** go through all grammars. There are infinitely many.
+- **Where it hurts:** you need something that holds for all of them at once, however clever they are.
+- **The idea:** each grammar has a fixed number of variables. In a long string one of them must appear **inside itself**, like a doll in a doll of the same pattern. The part between the two can be repeated. If your language does not survive that, it has no grammar.
+:::
+
+:::viz{#story-dolls-viz spec="toc-08-story-dolls" mode="animate"}
+:::
+
+:::terms{#terms-cfl-pumping}
+- **To pump:** to repeat a piece, or to leave it out.
+- **$v$ and $y$:** the two pieces that are repeated, one on the left and one on the right.
+- **$x$:** what stands between them. It stays as it is.
+- **$p$:** the length from which the lemma says something. It belongs to the language, and you do not know it.
+- **Window:** the part $vxy$. It is at most $p$ letters long.
+- **$i$:** how often the pieces are written. With $i = 0$ they disappear.
+:::
+
+:::world{#world-cfl-pumping}
+- **Nested lists:** in a web page a list may stand in a list. Its opening tag and its closing tag always come together, one on each side. So both sides grow by one.
+- **Sentences:** “the cat that the dog chased slept”. Each step inwards adds a noun on the left and a verb on the right.
+- **What it is used for:** language designers must know which rules a grammar can check, and which need another tool.
+:::
+
+**From before:** in Chapter 5 a finite machine came back to the same **state**, and one piece could be repeated. Here a grammar comes back to the same **variable**, and it has something on its left and on its right. That is why there are two pieces now.
 
 ## Two pieces repeat together
+
+**See it on $a^nb^n$:** the rule $S \to aSb$ writes one a on the left and one b on the right. In `aabb` take $v = $ `a` and $y = $ `b`. Repeat both once more: `aaabbb`. That is in the language again.
 
 In a long enough string of a context-free language, two pieces $v$ and $y$ can be repeated **together**,
 and the string stays in the language.
@@ -38,6 +66,8 @@ The part $vxy$ is a **window** of at most $p$ symbols. One of $v$ and $y$ may be
 
 ## Play the game with u v x y z
 
+**Picture it:** a seller says “this cloth can be stretched at some place, and the pattern stays right”. You may choose the piece of cloth. The seller chooses the place. You pull. If the pattern breaks at **every** place, the claim was false.
+
 **Spot it:** “show that $L$ is not context-free”, or a question about who chooses what.
 
 The opponent claims that $L$ is context-free. They choose $p$. **You** choose $s$ in $L$. They cut it.
@@ -47,6 +77,12 @@ The opponent claims that $L$ is context-free. They choose $p$. **You** choose $s
 :::
 
 **Rule:** choose $s$ with long blocks, so that a window of $p$ symbols touches at most two of them.
+
+**By hand for $a^nb^nc^n$:** you choose $s = a^pb^pc^p$.
+
+- The window has at most $p$ letters. To touch an a and a c it would have to reach over all $p$ b's, and that is too far.
+- So it touches at most two kinds of letters. Take $i = 2$: at least one of these kinds becomes more, and the third stays as it was.
+- The three counts are no longer equal. That holds for every cut, so you win.
 
 ::::example{#ex-game level="gate" title="One block must stay the largest" depth="quick"}
 Show that $\{a^n b^n c^m : m \le n\}$ is not context-free.
@@ -200,6 +236,8 @@ Every cut loses. **Not context-free.**
 
 ## Why it holds
 
+**Picture it:** a tower of dolls with more dolls than patterns. Two have the same pattern. Put the larger one, with all that is in it, where the smaller one stood. In the grammar a variable does not care where it stands.
+
 **Spot it:** “parse tree”, “number of variables”, “Chomsky normal form” next to the word pumping.
 
 A long string needs a tall parse tree. On a tall path there are more places than variables, so some variable
@@ -295,6 +333,8 @@ All arrows go forward in the order S, A, B, C. None comes back.
 :::
 
 ## When a language passes the lemma
+
+**Picture it:** a test for a driving licence with one task. Whoever fails cannot drive. Whoever passes may still not be able to drive.
 
 **Spot it:** “$L$ satisfies the pumping lemma, therefore …”.
 

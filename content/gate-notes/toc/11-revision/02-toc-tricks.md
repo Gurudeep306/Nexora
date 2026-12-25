@@ -15,8 +15,33 @@ sources:
 updated: "2026-12-22"
 ---
 
-A trick saves a minute only if you know when it fails. Read a title and say the move aloud, then the case where
-it breaks. If you cannot, open it: you land on the trick, beside its example.
+You know a short cut through the park. It saves ten minutes. In the evening the gate is locked, and the short cut
+costs you twenty. A trick in the exam is the same: it is worth something only if you know **when the gate is locked**.
+
+:::why{#why-toc-tricks}
+- **The problem:** you have less than three minutes for a question, and the full method often takes longer.
+- **The obvious way:** learn many tricks by heart.
+- **Where it hurts:** GATE changes one word, and the trick gives a wrong answer. It does not warn you.
+- **The idea:** learn each trick together with the reason why it works. If the reason is missing in the question, the trick is not allowed.
+:::
+
+:::viz{#story-shortcut-viz spec="toc-11-story-shortcut" mode="animate"}
+:::
+
+:::terms{#terms-toc-tricks}
+- **Condition:** what must be true so that the trick may be used.
+- **Works when:** the line of a trick that names its condition.
+- **Fails when:** the line that names a question which looks alike and is not.
+- **Look-alike:** a question with one word changed.
+:::
+
+:::world{#world-toc-tricks}
+- **Adding up digits** tells you whether a number is divisible by 3. The same trick with 7 gives nonsense: 16 has the digit sum 7.
+- **Reading only the headline** is quick, and usually enough. Sometimes the important word stands in the last line.
+:::
+
+**How to use this page:** read a title and say the move aloud, then the case where it breaks. If you cannot, open
+it: you land on the trick, beside its example.
 
 ## Strings and languages
 
@@ -287,6 +312,8 @@ it breaks. If you cannot, open it: you land on the trick, beside its example.
 :::
 
 ## When a trick fails
+
+**Picture it:** a key that fits the front door also goes into the lock of the cellar. It just does not turn. Notice it before you push harder.
 
 **Spot it:** the question looks like one you know, with one word changed: another alphabet, a limit, a condition that repeats.
 

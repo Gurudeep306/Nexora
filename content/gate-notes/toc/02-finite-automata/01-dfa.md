@@ -17,11 +17,47 @@ sources:
 updated: "2026-12-22"
 ---
 
-A machine with only two circles can check a string of a million symbols. It does not store the
-string. It stores one small fact about it. By the end of this lesson you can look at any DFA and
-say what it accepts, how many strings, and how it differs from another one.
+The light on a staircase has one push button. Today it was pressed 1,001 times, and it was off in the morning. Is it on or off now?
+You can answer, and so can the light, although it cannot count. What does it know?
+
+:::why{#why-dfa}
+- **The problem:** a machine must read a long input, one symbol after the other, and say yes or no at the end.
+- **The obvious way:** store everything that was read, and look at it when the input is over.
+- **Where it hurts:** the input can be a million symbols long, and nobody says in advance how long. A lamp, a lock or a cheap chip has room for a few bits.
+- **The idea:** do not store the input. Store only the **one fact about it that still matters**. If there are only a few possible facts, a few circles and arrows are the whole machine.
+:::
+
+:::viz{#story-light-viz spec="toc-02-story-light" mode="animate"}
+:::
+
+:::terms{#terms-dfa}
+- **State:** one possible memory of the machine, drawn as a circle. The light has two: on and off.
+- **Arrow (transition):** which state follows when a symbol is read.
+- **Start state:** where the machine is before it has read anything. A small arrow from nowhere points to it.
+- **Accepting state:** if the input ends here, the answer is yes. Drawn with a double ring.
+- **Run:** the row of states visited while reading one string.
+- **Accept, reject:** the machine's yes and no.
+:::
+
+:::world{#world-dfa}
+- **Turnstiles:** locked or open. A ticket opens it, a push locks it again.
+- **Traffic lights:** a fixed set of lamp patterns, and a timer that moves from one to the next.
+- **Compilers:** the part that splits a program into names and numbers is a finite automaton.
+- **Network connections:** the rules of TCP are written down as a set of states with arrows between them.
+:::
+
+**What comes from chapter 1:** a language is a set of strings. **What was missing:** a machine that says which strings are in it. This is
+the first and the weakest one, and it already does a surprising amount.
 
 ## One finger, one string
+
+Take the light and write it as a machine. A press is the symbol 1, and a 0 means that nothing was pressed. We want to know if the number of
+presses is even.
+
+- Two facts are possible, so there are two circles: *even* and *odd*.
+- Before the first symbol there were zero presses, and zero is even. So we start in *even*.
+- A 1 moves us to the other circle. A 0 leaves us where we are.
+- We want to say yes for even, so *even* gets the double ring.
 
 Put a finger on the start state. Read the string left to right. For each symbol, follow the one
 arrow with that symbol. When the string ends, look under your finger.
@@ -29,8 +65,13 @@ arrow with that symbol. When the string ends, look under your finger.
 :::machine{#fig-first spec="toc-02-first-dfa" depth="quick"}
 :::
 
+**Follow `1011` by hand:** even, then 1 takes us to odd, 0 stays in odd, 1 goes to even, 1 goes to odd. The string ends in *odd*: rejected.
+It has three 1s, so that is right.
+
 The number of 1s could be anything, yet two states are enough, because only **even or odd** matters.
 That is the whole subject in one line: **a state is what the machine remembers.**
+
+Now the same thing in the way books write it. It says no more than the picture:
 
 :::definition{#dfa-def term="DFA (deterministic finite automaton)" depth="quick"}
 Five things: $(Q, \Sigma, \delta, q_0, F)$. The states $Q$, the alphabet $\Sigma$, the arrows
@@ -49,6 +90,9 @@ when its **start state is accepting**. Check this first: it often removes two op
 :::
 
 ## Run a given string
+
+**Picture it:** a ticket gate that has seen a wrong ticket. You may wave a good one after it, and the gate stays shut. Some mistakes at the
+beginning can never be repaired.
 
 **Spot it:** a figure, a few short strings, and “which are accepted?”
 
@@ -140,9 +184,18 @@ In **q2**: accepted. $(ab)^{100}$ would stop in q0 and be rejected.
 
 ## Say in words what it accepts
 
+**Picture it:** you find an old lock without its instructions. You press buttons, watch what it does, and work out which code it wants. Here you
+have a drawing instead of a lock.
+
 **Spot it:** “the language recognised by M is…” with four sentences to choose from.
 
 Do not guess from the picture. Ask of each state: **what is true of every string that lands here?**
+
+**Ask it for the three states below:**
+
+- q0: you come here at the start and after every 1. Memory: “the last symbol was not 0”.
+- q1: from q0 by a single 0. Memory: “ends in exactly one 0”.
+- q2: one more 0, and further 0s stay. Memory: “ends in two or more 0s”.
 
 :::machine{#fig-read spec="toc-02-read-a-machine" depth="quick"}
 :::
@@ -266,10 +319,15 @@ satisfy option B and are still rejected. The other three options are plainly wro
 
 ## Count accepted strings of a fixed length
 
+**Picture it:** 100 people walk through a building with a few rooms. At each bell everyone takes a door. You do not follow every person. You
+only write on each room's door how many are inside.
+
 **Spot it:** “how many strings of length 8 are accepted?”
 
 Do not list strings. Keep one number per state: **how many strings of this length end here.** Each
 new symbol pushes the numbers along the arrows.
+
+Why is that allowed? All strings that end in the same state have the same future. The machine cannot tell them apart, so you do not need to either.
 
 :::machine{#fig-count spec="toc-02-count-strings" depth="quick"}
 :::
@@ -385,6 +443,9 @@ $1 + 2 + 3 + 5 + 8 = 19$
 
 ## How many DFAs are possible?
 
+**Picture it:** an order form with boxes to fill: “From A on 0, go to …”. Each box has the same few possible answers. The number of different
+forms is the answers multiplied, box by box.
+
 **Spot it:** “how many DFAs with 2 states over $\{0, 1\}$?”
 
 Building a machine is a row of free choices. Every arrow picks a state, and every state picks a ring or
@@ -392,6 +453,12 @@ no ring.
 
 :::machine{#fig-how-many spec="toc-02-how-many" depth="quick"}
 :::
+
+**Fill it for two states and two symbols:**
+
+- Arrows: each of 2 states has 2 arrows, so there are 4 boxes with 2 answers each: $2^4 = 16$.
+- Rings: each state has one or not: $2^2 = 4$.
+- Together $16 \cdot 4 = 64$ forms. Different forms may still accept the same language.
 
 **Rule:** $n$ named states, $k$ symbols, start state fixed: $n^{nk} \cdot 2^n$. If the start may be any
 state, multiply by $n$.
@@ -479,6 +546,9 @@ $3^4 = 81$ machines.
 :::
 
 ## Compare two machines
+
+**Picture it:** two shops claim to have the same price list. Ten articles cost the same in both. Is the claim true? One article with two
+prices proves that it is false. Ten equal ones prove nothing yet.
 
 **Spot it:** two figures, and options such as $L(D_1) = L(D_2)$ or $L(D_1) \subseteq L(D_2)$.
 
@@ -578,6 +648,8 @@ In all four pairs both accept or both reject.
 :::
 
 ## Now build one
+
+Up to here the machine was given. Now you decide what it remembers. Say the facts aloud first, then draw one circle for each.
 
 Fill the table and press Check. The answer is exact: if your machine is wrong, you get the shortest
 string it gets wrong.

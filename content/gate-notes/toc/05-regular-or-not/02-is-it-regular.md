@@ -17,10 +17,40 @@ sources:
 updated: "2026-12-22"
 ---
 
-This is the question GATE asks most about regular languages, and it wants a verdict, not a proof. One
-question decides almost all of them: **how much must be remembered, and does it have a limit?**
+A guard at a hall counts people on ten fingers: one finger up when somebody goes in, one down when somebody comes out. That works until the eleventh person comes. Whether the hall is empty is now a question the guard cannot answer. A finite
+machine is a guard with a fixed number of fingers.
+
+:::why{#why-is-it-regular}
+- **The problem:** before you design a DFA you want to know if there is one at all.
+- **The obvious way:** try to draw it, and give up after a while.
+- **Where it hurts:** giving up proves nothing. Perhaps a cleverer machine exists, and you have lost ten minutes of the exam.
+- **The idea:** look at the **memory** the rule needs. If it has a limit, however large, a DFA exists. If it grows with the string, none can.
+:::
+
+:::viz{#story-guard-viz spec="toc-05-story-guard" mode="animate"}
+:::
+
+:::terms{#terms-is-it-regular}
+- **Bounded:** there is one fixed limit that holds for all strings of the language.
+- **Free exponent:** in $a^n$ the number n may be anything. In $a^nb^n$ the second one is tied to the first.
+- **Modulo $k$:** only the remainder after dividing by k counts.
+- **Unary:** a number written as that many equal strokes. 5 is `00000`.
+- **Band:** a range that a number is never allowed to leave.
+- **Palindrome:** a string that reads the same from both ends.
+:::
+
+:::world{#world-is-it-regular}
+- **HTML and program code:** tags and brackets can stand inside each other to any depth. So a plain expression cannot check that all of them are closed.
+- **Real computers:** their memory is finite, but so large that “it may keep growing” is the better picture. That is why stronger machines come in chapter 7.
+- **Counters in devices:** a counter with 8 bits goes from 255 back to 0. It counts modulo 256, and that is regular.
+:::
 
 ## The one question
+
+**Try it on two rules that look alike:**
+
+- “The number of a's is even.” After a million a's you must know: even or odd. Two facts.
+- “As many a's as b's.” After a million a's you must know: exactly one million, because a million b's have to come. After one more a it is another number. No list of facts is long enough.
 
 Read a string from left to right and stop anywhere. Ask what you must know about the part you have
 read. A fixed amount means regular. An amount that keeps growing means not regular.
@@ -37,6 +67,8 @@ read. A fixed amount means regular. An amount that keeps growing means not regul
 :::
 
 ## Finite, or bounded by a constant
+
+**Picture it:** a phone book with a million entries is thick, and still it is a finished book. You could look up everything in it.
 
 **Spot it:** $n \le 10^6$, “at most 100”, “3-digit”.
 
@@ -142,6 +174,8 @@ Remember how many a’s there are, then how many b’s are still missing.
 
 ## Counts that must match without a limit
 
+**Picture it:** the guard at the hall. How many people are inside has no limit, and every number needs another finger.
+
 **Spot it:** $a^nb^n$, $n \ne m$, $n > m$, “as many 0s as 1s”, $ww$, prime or square lengths.
 
 :::pattern{#fig-meter spec="toc-05-meter" depth="quick"}
@@ -149,6 +183,11 @@ Remember how many a’s there are, then how many b’s are still missing.
 
 Give the machine more states and try a longer string. For $a^nb^n$ you always lose. For a remainder
 the meter never leaves the band.
+
+**Why more states never help:** with 100 states, read 101 different numbers of a's.
+
+- Two of them must end in the same state.
+- From there the machine treats both alike, although one needs more b's than the other. So it answers one of them wrongly.
 
 **Rule:** compare two free counts: not regular. Fix each count modulo $k$, or leave them free: regular.
 
@@ -295,6 +334,8 @@ An intersection can remove the hard part. With $L = \{a,b\}^*$ and $M = \{a^nb^n
 
 ## Every prefix, or only the end?
 
+**Picture it:** a dog on a lead of two metres. At every moment it is at most two metres from you, so you always know where to look. Without a lead, “it is back by the evening” says nothing about noon.
+
 **Spot it:** “for every prefix $s'$ of $s$, $|n_0(s') - n_1(s')| \le 2$”.
 
 The same number is measured in both cases. What matters is **when** it is checked.
@@ -399,9 +440,13 @@ Nothing else is forbidden: without aa and bb the letters alternate.
 
 ## Looks like w…wᴿ, but the middle is free
 
+**Picture it:** a sandwich: bread, filling, the same bread turned round. If the filling may be **anything**, you may also count most of the bread as filling. Only the outermost slices are left to compare.
+
 **Spot it:** $\{wxw^R\}$, $\{a^nwa^n\}$, with $x$ or $w$ any string.
 
 Take a string of the language and make $w$ as **short** as you can. The free part swallows the rest.
+
+**On values:** take `abbabaa`. You need not search for a long $w$. With $w$ = `a` the first and the last letter match, and all the rest, `bbaba`, is $x$. That is allowed, so nothing more needs checking.
 
 :::pattern{#fig-swallow spec="toc-05-swallow" depth="quick"}
 :::
@@ -524,6 +569,8 @@ If $w = \varepsilon$ is allowed, then $\{wxw\}$ with a free $x$ is simply $\Sigm
 
 ## Two patterns that take turns
 
+**Picture it:** you go into a house and out again. Between two entries there is always one exit. So the number of entries is never more than one ahead, though you may do it a thousand times.
+
 **Spot it:** “as many 110 as 011”, “equal numbers of 01 and 10”.
 
 It looks like counting. But if one pattern cannot come twice without the other in between, the
@@ -632,6 +679,8 @@ $0^{i+1}1^{i+1}$ is balanced, and $0^{i+1}1^{j+1}$ is not.
 :::
 
 ## Numbers in binary, against unary
+
+**Picture it:** a thousand written in digits has four signs. A thousand written in strokes fills a page. The same number, but another string, and so another question.
 
 **Spot it:** “written in binary”, “$0^n$ where $n$ is…”.
 
@@ -746,6 +795,8 @@ A ring gives one fixed step, and these gaps outgrow every step.
 :::
 
 ## Ten in a row
+
+Say the memory aloud each time: “a remainder”, “a difference without a limit”. Then the verdict comes by itself.
 
 Do these at exam speed: ten seconds each.
 

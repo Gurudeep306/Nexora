@@ -17,10 +17,36 @@ sources:
 updated: "2026-12-22"
 ---
 
-Every “minimum number of states” question has the same hidden answer: count the kinds of strings that
-must be kept apart. With this idea you can find the number **before** you draw anything.
+A ticket machine wants two things: a coin and a press of the button, in any order. You come to it and somebody was there before you. You do not ask what they did. You ask: **what is still missing?**
+
+:::why{#why-myhill-nerode}
+- **The problem:** you want the smallest number of states, or a proof that no number is enough.
+- **The obvious way:** build some DFA and minimise it.
+- **Where it hurts:** for a language without a DFA there is nothing to minimise. And even when there is one, you build a lot only to throw it away.
+- **The idea:** look at the strings themselves. Two beginnings that need **the same endings** can share a state. Two that need different endings cannot. So count the different kinds of beginnings, and you have the number.
+:::
+
+:::viz{#story-ticket-viz spec="toc-05-story-ticket" mode="animate"}
+:::
+
+:::terms{#terms-myhill-nerode}
+- **Beginning, ending:** the part that was read, and the part that may still come.
+- **To separate:** an ending separates two beginnings if it makes one of them a string of the language and the other not.
+- **Class:** all beginnings that nothing separates. They belong together.
+- **Representative:** one string that stands for its whole class, usually the shortest.
+:::
+
+:::world{#world-myhill-nerode}
+- **Learning a machine from outside:** some test tools ask an unknown device for its answers to many strings, sort the beginnings into classes, and so draw its state diagram.
+- **Resuming a task:** a program that saves its work must store enough that **every** possible continuation comes out right. That is exactly the class, and nothing more.
+:::
 
 ## When do two strings share a state?
+
+**On the ticket machine,** with a for the coin and b for the button, and the language $\{ab, ba\}$:
+
+- After `a` only b is missing. After `b` only a is missing. The ending b makes `ab`, which is in, and `bb`, which is not. So `a` and `b` are **separated**.
+- After `ab` and after `ba` nothing is missing. No ending tells them apart, so they are in **one class**.
 
 Take two strings $x$ and $y$. Add the same ending $z$ to both. If one result is in $L$ and the other is
 not, then $z$ **separates** them, and no DFA may bring them to the same state.
@@ -35,7 +61,14 @@ $L$ is regular exactly when the number of classes is **finite**. That number is 
 the smallest DFA, with the dead state counted.
 :::
 
+**Why this is so:**
+
+- A machine that puts two separated beginnings into one state treats both alike from then on, and is wrong for one of them. So it needs at least one state per class.
+- One per class is enough: take the classes themselves as the states.
+
 ## Name the classes
+
+**Picture it:** you sort letters into trays. For each new letter you ask: does it need the same treatment as those in some tray? If not, you put up a new tray.
 
 **Spot it:** “the Myhill–Nerode equivalence classes of $L$ are…”, or any “fewest states” question.
 
@@ -154,9 +187,13 @@ aa: aa·aa has length 4, a·aa has length 3.
 
 ## Prove non-regularity with endless classes
 
+**Picture it:** a shop where every customer waits for a different thing. With endlessly many different wishes, no finite number of shelves is enough.
+
 **Spot it:** “prove that $L$ is not regular”, when pumping gets messy.
 
 Find endlessly many strings, every two of them separated. No DFA is enough.
+
+For $a^nb^n$ take the beginnings `a`, `aa`, `aaa`, and so on. After `aa` exactly `bb` is missing. After `aaa` exactly `bbb` is. No two miss the same, and the row never ends.
 
 :::pattern{#fig-grid spec="toc-05-grid" depth="quick"}
 :::

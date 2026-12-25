@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "title": "Who holds the pen?",
+ "width": 640,
+ "height": 224,
+ "narrow": {
+  "width": 340,
+  "height": 206,
+  "below": 560
+ },
+ "intro": "S and A write a message together. S may write 0 and go on, or write 1 and pass the pen to A. A may write 0 and go on, or stop.",
+ "elements": [
+  {
+   "id": "s",
+   "type": "icon",
+   "icon": "user",
+   "label": "S",
+   "cx": 120,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 59,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "p",
+   "type": "icon",
+   "icon": "pen",
+   "label": "Pen at S",
+   "cx": 320,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 170,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "a",
+   "type": "icon",
+   "icon": "user",
+   "label": "A",
+   "cx": 520,
+   "cy": 56,
+   "r": 27,
+   "narrow": {
+    "cx": 281,
+    "cy": 46,
+    "r": 23
+   }
+  },
+  {
+   "id": "c0",
+   "type": "box",
+   "x": 239,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 89,
+    "y": 116
+   }
+  },
+  {
+   "id": "c1",
+   "type": "box",
+   "x": 281,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 131,
+    "y": 116
+   }
+  },
+  {
+   "id": "c2",
+   "type": "box",
+   "x": 323,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 173,
+    "y": 116
+   }
+  },
+  {
+   "id": "c3",
+   "type": "box",
+   "x": 365,
+   "y": 132,
+   "w": 36,
+   "h": 38,
+   "label": "",
+   "size": 15,
+   "narrow": {
+    "x": 215,
+    "y": 116
+   }
+  },
+  {
+   "id": "say",
+   "type": "text",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "anchor": "middle",
+   "x": 320,
+   "y": 206,
+   "narrow": {
+    "x": 170,
+    "y": 188
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "S writes 0 and keeps the pen. In the grammar: S → 0S.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "S → 0S"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S writes 0 again. Nothing has changed: whoever comes in now sees only that S has the pen.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "0"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "S writes 1 and passes the pen. From now on A decides, and A has no rule with 1.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "label": "Pen at A"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "c2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "1"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "S → 1A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "A writes 0 and keeps the pen, and then A stops. The message is 0010: exactly one 1.",
+   "patches": [
+    {
+     "id": "c0",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "c3",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "label": "0"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A → 0A, then A → ε"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Read it as a machine: who holds the pen is the state, what is written is the arrow. Rules that make a string and a machine that checks it are the same thing.",
+   "patches": [
+    {
+     "id": "s",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Variable = state, rule = arrow"
+     }
+    }
+   ]
+  }
+ ]
+}

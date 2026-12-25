@@ -16,12 +16,37 @@ sources:
 updated: "2026-12-22"
 ---
 
-Searching from the top can run into thousands of lines. The CYK table never does. It answers “can
-this grammar make this string?” for every CFG, in a fixed number of cells. No past question in our
-set asks for the table itself. It is here because it shows that membership in a CFL can be decided,
-and quickly.
+You have a row of cards and a rule book that says which two neighbours may be glued together, and what the glued piece is then called. Can the whole row become one piece with the name S? You could try all orders. Or you begin small and write everything down once.
+
+:::why{#why-cyk}
+- **The problem:** given a grammar and a string, a program must say yes or no: can this grammar make it?
+- **The obvious way:** begin with S and try all rules until the string appears.
+- **Where it hurts:** at every step there are several choices, and the number of tries grows terribly with the length. The same small piece is examined again and again.
+- **The idea:** go **from small to large**. Find out once for every piece of the string which variables can make it, and write that into a table. A longer piece is always two shorter ones side by side, and those are already in the table.
+:::
+
+:::viz{#story-cards-viz spec="toc-06-story-cards" mode="animate"}
+:::
+
+:::terms{#terms-cyk}
+- **CYK:** the first letters of Cocke, Younger and Kasami, who found the method in the 1960s.
+- **Piece (substring):** some neighbouring symbols of the string.
+- **Cell:** the place in the table for one piece. It holds all variables that can make this piece.
+- **Cut:** a way to divide a piece into a left and a right part.
+- **Membership:** the question whether a string belongs to a language.
+:::
+
+:::world{#world-cyk}
+- **Language processing:** programs that analyse human sentences use tables of this kind, because such grammars are ambiguous and every reading is wanted.
+- **RNA in biology:** which parts of a folded molecule pair up is computed with a close relative of this table.
+- **Not in most compilers:** they use grammars of a special kind that can be read in one pass, which is faster. Compiler Design shows how.
+:::
+
+You know this way of working if you have met dynamic programming: solve every small problem once, keep the answer, and build the large one from it.
 
 ## One cell for every piece
+
+For the string `abc` there are 6 pieces: `a`, `b`, `c`, then `ab`, `bc`, and at last `abc`. That is all there is to find out. Each piece gets one cell, and short ones come first.
 
 The grammar must be in CNF. Then a piece longer than one symbol is always made by a rule `A → BC`: a
 left part from B and a right part from C. Both parts are shorter, so their cells are already full.
@@ -99,6 +124,8 @@ Top cell: A.
 ::::
 
 ## Fill the table
+
+**Picture it:** a pyramid of stones. The lowest row lies on the ground. Each higher stone rests on stones that are already there, so you never have to go back.
 
 **Spot it:** a grammar in CNF, a string, and “which variables are in this cell?”
 
