@@ -24,6 +24,18 @@ const funcPage: Page = {
         ['Generic', 'Written with a type parameter.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ge-story-mould', caption: 'The mould has no taste. It gets one with each cake.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same in the three functions?', 'Every line. Only one word is different, the type.'],
+        ['Does the code care about the type?', 'Not here. It only moves items, and never looks into them.'],
+        ['Could I take `any` for all of them?', 'Then Go forgets what is inside. A `[]int` does not even fit into a `[]any`.'],
+        ['What do I want instead?', 'The type should stay known. But it is chosen only when somebody calls the function.'],
+        ['What do I call something that is chosen at the call?', 'A parameter. Until now that was a value. Here it is a type.'],
+        ['How do I write it?', '`func last[T any](xs []T) T`. T is a **type parameter**, and Go fills it in at each call.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ge-func', caption: 'Put 2.5, 4.5 into the second slice.' },
     { t: 'syntax', id: 'func', title: 'Square brackets for types' },
     {
@@ -58,6 +70,30 @@ const funcPage: Page = {
         { do: 'In the call, Go fills in the two gaps.', now: { K: 'string', V: 'int' } },
         { do: 'So the result is a slice of strings.', now: { K: 'string', V: 'int' }, out: '[]string' },
         { do: 'The keys themselves.', now: { K: 'string', V: 'int' }, out: '[tea]' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which T?',
+          ask: '`first(xs []T) T` gives the first item. You call it with a slice of texts, om and asha. What is T?',
+          work: ['The function asks for a []T.', 'It gets a []string.', 'So T is string, for this call.'],
+          answer: 'string. The result is om, and Go knows that it is a string.',
+        },
+        {
+          title: 'Two types at once',
+          ask: 'The header is `pair[T any](a, b T)`. Is `pair(1, "tea")` allowed?',
+          work: ['1 is an int, so T would be int.', '"tea" is a string, so T would be string.', 'In one call, T is only one type.'],
+          answer: 'No. With `[A, B any](a A, b B)`, it would be.',
+        },
+        {
+          title: 'Yes and no',
+          ask: 'The second slice of the animation now holds true and false. What is T there?',
+          algo: 'pl-go-ge-func',
+          input: { b: '[]bool{true, false}' },
+          answer: 'bool. The function was not changed for that.',
+        },
       ],
     },
     {
@@ -141,6 +177,18 @@ const constraintsPage: Page = {
         ['~int', 'int, and all types made from int, such as `type day int`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ge-story-licence', caption: 'No licence, no keys. You find out at the door, not on the road.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does sum do with the items?', 'It adds them: `s += x`.'],
+        ['Can every type do that?', 'No. Numbers can, but not maps, and not functions.'],
+        ['When do I want to hear about it?', 'Before the program runs, and at the place where someone hands over the wrong thing.'],
+        ['So what is missing in the header?', 'A condition: only types that can be added.'],
+        ['How do I say which ones?', 'I list them: `~int | ~float64`. The ~ also lets in types that are made from these.'],
+        ['What do I get for it?', 'Inside, I may use whatever all on the list can do. Such a condition is a **constraint**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ge-constraints', caption: 'Try string. Who turns it away?' },
     { t: 'syntax', id: 'constraints', title: 'From all types to a few' },
     {
@@ -174,6 +222,30 @@ const constraintsPage: Page = {
         { do: 'Go sees two texts: T is string. It has >, so it may come in.', now: { T: 'string' } },
         { do: '"tea" stands behind "biscuits" in the alphabet, so it is the larger one.', now: { T: 'string' }, out: 'tea' },
         { do: 'The next call has decimals.', now: { T: 'float64' }, out: '2.5' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Looking for an item',
+          ask: '`indexOf(xs, x)` walks along and compares with ==. Which constraint does T need?',
+          work: ['any is too little: two maps can’t be compared with ==.', '`cmp.Ordered` is too much: nobody asks which one is smaller.'],
+          answer: '`comparable`. Ask for just what the body uses.',
+        },
+        {
+          title: 'The longer list',
+          ask: '`longer(a, b []T) []T` compares the lengths and returns one of the two. Which constraint?',
+          work: ['len belongs to the slice, not to T.', 'The items are never looked at.'],
+          answer: '`any`. There is a < in the body, but not between two values of type T.',
+        },
+        {
+          title: 'Texts in the sum',
+          ask: 'The animation calls sum with a slice of string. What does the compiler say?',
+          algo: 'pl-go-ge-constraints',
+          input: { t: 'string' },
+          answer: 'No: string is not on the list. That is so even though texts have a +.',
+        },
       ],
     },
     {
@@ -255,6 +327,18 @@ const typesPage: Page = {
         ['Zero value', 'What a type has when nobody has set it: 0, "", false or nil.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ge-story-guests', caption: 'Then type numbers: another door, the same rule.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the list at the door do?', 'It takes an entry, and says whether it was there before.'],
+        ['Does it matter what an entry is?', 'No. I only have to see whether two entries are the same.'],
+        ['Why not one list for everything?', 'Then a ticket number may stand among the names, and nobody notices.'],
+        ['What should be fixed for each list?', 'One kind of entry: names at this door, numbers at the other.'],
+        ['Who fixes it?', 'Whoever makes the list: `set[string]{}` or `set[int]{}`.'],
+        ['What do both come from?', 'From one plan with a gap, a **generic type**: `type set[T comparable] map[T]bool`. Its methods carry the T along.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ge-types', caption: 'Use 3, 8. What does the empty stack give now?' },
     { t: 'syntax', id: 'types', title: 'A type with a parameter' },
     {
@@ -289,6 +373,30 @@ const typesPage: Page = {
         { do: 'Add tea, then egg.', now: { s: 'tea, egg' } },
         { do: 'Add tea again. The key is there already, so nothing changes.', now: { s: 'tea, egg' } },
         { do: 'Print how many there are.', now: { s: 'tea, egg' }, out: '2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What comes out?',
+          ask: '`type box[T any] struct{ v T }`. What type has the v of `box[int]{7}`? Can you add 1 to it?',
+          work: ['int stands in the brackets, so T is int.', 'Then v is an int, not “something”.'],
+          answer: 'It is an int, and `b.v + 1` is 8. Nobody has to ask for the type.',
+        },
+        {
+          title: 'An empty stack',
+          ask: 'pop finds a `stack[int]` empty. What does it return?',
+          work: ['It must return a T, but there is none.', '`var zero T` is the zero value of T, here 0.', 'The second result says that it does not count.'],
+          answer: '0 and false. A real 0 on the stack would come with true.',
+        },
+        {
+          title: 'A stack of bools',
+          ask: 'The animation gets true and false. What does the plan look like for this type?',
+          algo: 'pl-go-ge-types',
+          input: { v: 'true, false' },
+          answer: 'bool stands wherever T stood. For the empty stack, the zero value is false.',
+        },
       ],
     },
     {
@@ -370,6 +478,18 @@ const convertPage: Page = {
         ['Function as a value', 'A function without a name that you give to another function.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ge-story-sieve', caption: 'Change the net, and shake in the same way.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I do with the flour and with the beans?', 'The same: one after the other, does it stay or not?'],
+        ['What is different?', 'Only the question that decides it.'],
+        ['Where does it stand in my loop?', 'In the middle, in the if. All around it stays the same.'],
+        ['Can I take it out of there?', 'Yes, if I can hand it over, as I hand over a number.'],
+        ['What is a question, in code?', 'Something that gets an item, and answers true or false.'],
+        ['What is that in Go?', 'A **function as a value**: `keep func(T) bool`. The loop calls `keep(x)`, and the caller brings the question.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ge-convert', caption: 'Which of the two slices could hold texts?' },
     { t: 'syntax', id: 'convert', title: 'Two type parameters' },
     {
@@ -404,6 +524,30 @@ const convertPage: Page = {
         { do: 'Itoa(1) gives "1".', now: { out: '["1"]' } },
         { do: 'Itoa(20) gives "20".', now: { out: '["1" "20"]' } },
         { do: 'Print the slice and its type.', now: { out: '["1" "20"]' }, out: '["1" "20"] []string' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Under 100 rupees',
+          ask: 'The prices are 40, 250 and 90. keep says `p < 100`. What does filter return?',
+          work: ['40: true, so it goes into the result.', '250: false.', '90: true.'],
+          answer: '`[40 90]`. For another limit, you hand over another function.',
+        },
+        {
+          title: 'From names to lengths',
+          ask: '`convert(names, …)` gets om and asha, and a function that gives the length. What are A, B and the result?',
+          work: ['The names go in, so A is string.', 'The lengths come out, so B is int.', 'om gives 2, asha gives 4.'],
+          answer: 'A is string, B is int, and the result is `[2 4]`.',
+        },
+        {
+          title: 'Longer and longer',
+          ask: 'The animation gets a, bb and ccc. What is in out?',
+          algo: 'pl-go-ge-convert',
+          input: { w: 'a bb ccc' },
+          answer: '1, 2 and 3. One number for each word, in the same order.',
+        },
       ],
     },
     {

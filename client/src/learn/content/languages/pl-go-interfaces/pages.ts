@@ -23,6 +23,18 @@ const satisfyPage: Page = {
         ['Interface', 'A type that lists methods. Every type that has them all fits.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-if-story-rooms', caption: 'Three shapes, one question for all of them.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is done with each room?', 'Only one thing: ask for its area, and add that up.'],
+        ['Does the shape matter for that?', 'No. A round room works it out in another way, but it also answers with a number.'],
+        ['So what do I demand of a room?', 'That it can tell me its area. Nothing more.'],
+        ['Where do I write this demand?', 'Beside the code that adds up, because that is the code that needs it.'],
+        ['Must each room declare that it meets the demand?', 'No. Go can see for itself whether the method is there.'],
+        ['What is such a demand called?', 'A list of methods is an **interface**: `type shape interface { area() int }`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-satisfy', caption: 'Then put circle{2} in. What is different?' },
     { t: 'syntax', id: 'interface', title: 'An interface, and a type that fits' },
     {
@@ -57,6 +69,30 @@ const satisfyPage: Page = {
         { do: 'Fprint hands over the bytes of hello. Write adds 5.', now: { c: '5' } },
         { do: 'Then the bytes of go: 2 more.', now: { c: '7' } },
         { do: 'Print the number.', now: { c: '7' }, out: '7' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Who can pay?',
+          ask: 'A payer is anything with the method `pay(rupees int) bool`. card and cash have it, coupon has only `check`. Who fits?',
+          work: ['card has pay, with an int and a bool: it fits.', 'cash has it as well.', 'coupon has another method, and that does not count.'],
+          answer: 'card and cash. For coupon, the compiler says: missing method pay.',
+        },
+        {
+          title: 'How Println knows you',
+          ask: 'Your type clock has `String() string`, and `fmt.Println` prints 09:05. Where did you register it?',
+          work: ['fmt has an interface with this one method.', 'Println looks whether the value has it.'],
+          answer: 'Nowhere. fmt was written long before your type, and still they fit.',
+        },
+        {
+          title: 'The other shape',
+          ask: 'The animation now looks at `circle{2}`. Does it fit?',
+          algo: 'pl-go-if-satisfy',
+          input: { x: 'circle{2}' },
+          answer: 'No. It has area, but the second method is missing. Go says so before anything runs.',
+        },
       ],
     },
     {
@@ -138,6 +174,18 @@ const insidePage: Page = {
         ['Dynamic type', 'The real type of what is inside an interface value right now.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-if-story-vouchers', caption: 'The till does the same for every voucher.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the till do with a voucher?', 'It takes it off the price. That is always the same request.'],
+        ['Where is the difference, then?', 'In how much comes off: a fixed amount, or a part of the price.'],
+        ['Who can work that out?', 'The voucher. Its kind says how, and its number says how much.'],
+        ['So what must go along when I hand one over?', 'Both: its kind, and its number.'],
+        ['How is the right sum found?', 'At each call, Go looks which kind is inside, and runs the method of that kind.'],
+        ['What does that look like?', 'The variable has an interface type. It holds **a type and a value**, and `d.apply(price)` is one line for all kinds.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-inside', caption: 'Change the radius. Which of the two rows changes?' },
     { t: 'syntax', id: 'values', title: 'One slice, many types' },
     {
@@ -172,6 +220,30 @@ const insidePage: Page = {
         { do: 's = q puts a copy of q into the interface value.', now: { 'q.side': '3', 'in s': '3' } },
         { do: 'Now q is changed. The copy in s is not.', now: { 'q.side': '10', 'in s': '3' } },
         { do: 's.area() works with its copy: 3 times 3.', now: { 'q.side': '10', 'in s': '3' }, out: '9' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Which one first?',
+          ask: 'The price is 200. Take off 10 percent and then 50. What if you do it the other way round?',
+          work: ['10 percent of 200 is 20, so 180. Then 50 off: 130.', 'The other way: 200 minus 50 is 150. 10 percent of that is 15, so 135.'],
+          answer: '130 or 135. The till does what each voucher says, in the order they lie there.',
+        },
+        {
+          title: 'A loop over animals',
+          ask: 'A slice of speaker holds a dog, a cat and a dog. The loop calls `s.speak()`. Whose method runs?',
+          work: ['Round 1: a dog is inside, so that of dog.', 'Round 2: a cat is inside, so that of cat.', 'Round 3: a dog again.'],
+          answer: 'dog, cat, dog. The line in the loop is the same three times.',
+        },
+        {
+          title: 'Other sizes',
+          ask: 'The square now has side 5, and the circle radius 1. What does the animation print for both together?',
+          algo: 'pl-go-if-inside',
+          input: { a: '5', b: '1' },
+          answer: '25 and 3 make 28. This circle takes 3 for pi, to keep whole numbers.',
+        },
       ],
     },
     {
@@ -255,6 +327,18 @@ const errorsPage: Page = {
         ['Wrap', 'To put one error into another, which adds where it happened.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-if-story-vote', caption: 'One slip, with a sentence and with a number.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who hears “not possible”?', 'Two: a person who reads it, and a program that has to decide what to do.'],
+        ['What does the person need?', 'A sentence that says what to do now.'],
+        ['What does the program need?', 'The facts, such as the number of years. To dig them out of a sentence is guesswork.'],
+        ['What can hold facts?', 'A type with fields, like any other record.'],
+        ['And where does the sentence come from?', 'A method makes it out of the facts, when somebody wants to read it.'],
+        ['What does Go ask of such a type?', 'Just that method: `Error() string`. Whatever has it is an **error**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-errors', caption: 'Ask for 3 eggs, then for 4.' },
     { t: 'syntax', id: 'error', title: 'An error that knows more than a text' },
     {
@@ -289,6 +373,30 @@ const errorsPage: Page = {
         { do: 'b is another new one with the same text.', now: { a: 'no egg', b: 'no egg' } },
         { do: '== asks whether it is the same error. It is not: New makes its own each time.', now: { a: 'no egg', b: 'no egg' }, out: 'false' },
         { do: 'The texts are equal.', now: { a: 'no egg', b: 'no egg' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The cash machine',
+          ask: 'You want 500, and the account has 320. The error is `notEnough{missing: 180}`. What can the program do with it?',
+          work: ['500 minus 320 is 180.', '`errors.As` finds the notEnough, with its field.', '500 minus the 180 is what is really there.'],
+          answer: 'Offer 320. With only a text, it could just say no.',
+        },
+        {
+          title: 'Wrapped in another text',
+          ask: '`fmt.Errorf("order 7: %w", errEmpty)` is a new error. How do you ask whether it is errEmpty?',
+          work: ['`==` says no: this is another value, with a longer text.', 'But it still holds errEmpty inside.', '`errors.Is` looks inside as well.'],
+          answer: '`errors.Is(err, errEmpty)`, and the answer is true.',
+        },
+        {
+          title: 'Enough in the shop',
+          ask: 'The animation wants to buy 2 eggs, and there are 3. What is err?',
+          algo: 'pl-go-if-errors',
+          input: { n: '2' },
+          answer: 'nil. No error was made, so there is nothing inside.',
+        },
       ],
     },
     {
@@ -373,6 +481,18 @@ const switchPage: Page = {
         ['Type switch', 'A switch that asks for the type inside, not for the value.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-if-story-post', caption: 'Look at each piece, and then put it on its pile.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know about a thing from the sack?', 'That it is something. No more.'],
+        ['What can I do with “something”?', 'Hand it on, or print it. But I can’t add to it, or count its letters.'],
+        ['Has Go forgotten what it is?', 'No. The value still has its type inside. I only have to look.'],
+        ['What do I want after looking?', 'The same thing with its real type, so that I can use it.'],
+        ['And if it is something that I did not expect?', 'I need a pile for the rest. Otherwise it gets lost without a word.'],
+        ['How do I write all that?', 'As a **type switch**: `switch x := v.(type)`, one case for each type, and default for the rest.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-switch', caption: 'Try 2.5, "" and false.' },
     { t: 'syntax', id: 'switch', title: 'Ask for the type' },
     {
@@ -406,6 +526,30 @@ const switchPage: Page = {
         { do: 'v is an any, with the int 7 inside.', now: { v: '7' } },
         { do: 'Is there a string inside? No: s gets its zero value, and ok is false.', now: { s: '""', ok: 'false' }, out: '"" false' },
         { do: 'Is there an int inside? Yes, and n is an int.', now: { n: '7', ok: 'true' }, out: '7 true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A list from JSON',
+          ask: 'You read `[3, "om", null]` into an `any`. Which types are in the list?',
+          work: ['3 becomes a float64, as every number from JSON does.', '"om" becomes a string.', 'null becomes nil.'],
+          answer: 'float64, string and nil. A `case int` would never be chosen.',
+        },
+        {
+          title: 'Without ok',
+          ask: 'v holds the text tea. What does `n := v.(int)` do?',
+          work: ['There is a string inside, not an int.', 'There is no second name that could say so.'],
+          answer: 'It panics. With `n, ok := v.(int)`, you get 0 and false.',
+        },
+        {
+          title: 'Only texts',
+          ask: 'The animation gets the texts go, hi and tea. Which case runs, and how often?',
+          algo: 'pl-go-if-switch',
+          input: { v: '"go", "hi", "tea"' },
+          answer: 'The one for string, three times. n grows by the lengths 2, 2 and 3.',
+        },
       ],
     },
     {
@@ -487,6 +631,18 @@ const nilPage: Page = {
         ['Typed nil', 'A nil pointer inside an interface. The type is there, so the interface is not nil.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-if-story-desk', caption: 'Then write 2 complaints on the sheet. Does the boss react in another way?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the boss look at?', 'Whether there is a paper on the desk. Not what is on it.'],
+        ['What should lie there when all is well?', 'Nothing at all.'],
+        ['What did my function put there?', 'A sheet with a title and no lines: a pointer of type `*oops` that points at nothing.'],
+        ['Why is that not “nothing”?', 'Because an interface value keeps two things, a type and a value. The title is the type.'],
+        ['When is err really nil, then?', 'Only when both of them are missing.'],
+        ['How do I make sure of that?', 'In the good case, I never hand over my pointer. I write `return nil`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-if-nil', caption: 'Compare 4 with −2. Which half of err differs?' },
     { t: 'syntax', id: 'nil', title: 'Return nil itself' },
     {
@@ -520,6 +676,30 @@ const nilPage: Page = {
         { do: 'a holds an int, b holds a float64. Both show 1.', now: { a: 'int, 1', b: 'float64, 1' } },
         { do: '== on two interface values compares the types first. They differ.', now: { a: 'int, 1', b: 'float64, 1' }, out: 'false' },
         { do: 'Print the types.', now: { a: 'int, 1', b: 'float64, 1' }, out: 'int float64' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'An any with a zero',
+          ask: '`var v any`, and later `v = 0`. When is `v == nil` true?',
+          work: ['At the start there is no type and no value inside: true.', 'Then the type is int and the value is 0: false.'],
+          answer: 'Only at the start. A 0 is something.',
+        },
+        {
+          title: 'A nil slice, packed',
+          ask: '`var s []int` makes s nil. Then you write `var v any = s`. Is v nil, too?',
+          work: ['s has no array, so `s == nil` is true.', 'In v lies the type []int, and with it a nil.', 'The type is there, so v is not nil.'],
+          answer: 'No. s is nil, and v is not.',
+        },
+        {
+          title: 'A real problem',
+          ask: 'The animation gets −3, which is below 0. Is the answer right this time?',
+          algo: 'pl-go-if-nil',
+          input: { n: '-3' },
+          answer: 'Yes, err is not nil and there is a reason. That is why a test with a bad number never finds the mistake.',
+        },
       ],
     },
     {
