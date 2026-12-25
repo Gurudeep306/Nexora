@@ -424,6 +424,7 @@ int main(void) {
     },
   },
   questions: {
+    'pt-chg-still': { prompt: '`s` is "cat". A line says `toupper(s[0]);` and doesn’t store the answer. What is `s` now?', miss: ['It looks at one letter only, and it doesn’t write into s.', 'Nothing was taken out of s.', '', 'It would be, with `s[0] = toupper(s[0]);`.'], explain: '`toupper` gets a copy of the letter and hands back C. Nobody keeps it. Your own text can change, but only where you write into it.' },
     'pt-lit-count': { code: '"x\\ny\\\\"' },
   },
 }

@@ -348,6 +348,7 @@ fn main() {
     },
   },
   questions: {
+    'pt-chg-still': { prompt: '`s` is "cat". A line says `s.to_uppercase();` and doesn’t store the answer. What is `s` now?', explain: '`to_uppercase` only reads s, and makes a new String, "CAT". Nobody keeps it. A `mut` String can change, but only with calls that write into it, such as `push_str`.' },
     'pt-lit-count': { code: '"x\\ny\\\\"' },
   },
 }
