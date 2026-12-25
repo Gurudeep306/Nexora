@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "physical/sky",
+  "title": "Up and down again",
+  "hint": "Time runs downwards. Compare the three heights.",
+  "data": {
+    "orbit": "GEO",
+    "tries": [
+      "GEO",
+      "MEO",
+      "LEO"
+    ]
+  },
+  "wide": true
+}

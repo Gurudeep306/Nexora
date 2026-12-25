@@ -1,0 +1,22 @@
+{
+ "kind": "network",
+ "view": "apps/cache",
+ "title": "One file, three times",
+ "data": {
+  "wants": [
+   {
+    "at": 0,
+    "file": "logo"
+   },
+   {
+    "at": 15,
+    "file": "logo"
+   },
+   {
+    "at": 25,
+    "file": "logo"
+   }
+  ],
+  "fresh": 20
+ }
+}

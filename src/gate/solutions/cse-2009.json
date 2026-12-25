@@ -4268,7 +4268,8 @@
       "pitfalls": [
         "The question swaps the usual names (private $(e,n)$, public $(d,n)$); the equations are symmetric so it does not matter."
       ],
-      "verification": "$p=3,q=11$: $n=33$, $\\phi=20$, $e=3$, $d=7$ ($21 \\equiv 1 \\bmod 20$). $M=4$: $4^3 \\bmod 33 = 31$, $31^7 \\bmod 33 = 4$ ✓."
+      "verification": "$p=3,q=11$: $n=33$, $\\phi=20$, $e=3$, $d=7$ ($21 \\equiv 1 \\bmod 20$). $M=4$: $4^3 \\bmod 33 = 31$, $31^7 \\bmod 33 = 4$ ✓.",
+      "shortcut": "The exponents fit modulo φ, the messages modulo n. So III is right and II is wrong; I is right and IV is wrong: B.\n\n- **Works when:** you ask of each equation whether it is about exponents or about messages.\n- **Fails when:** an equation mixes both. Then work it out with n = 33."
     },
     "cse-2009-cs-47": {
       "approach": "Sequence numbers must never repeat while an older packet carrying the same number may still be alive. A packet can live 64 s, so the sequence numbers of a connection must move on by at least one every 64 s: minimum rate $= 1/64$ per second.",
@@ -4323,9 +4324,11 @@
       "pitfalls": [
         "The 32-bit clock wraps only every $2^{32}$ ms $\\approx 49.7$ days, far longer than 64 s, so the clock itself is not the constraint."
       ],
-      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$."
+      "verification": "$1/64 = 0.015625$; $|0.015625-0.015| = 0.0006$ vs $|0.015625-0.064| = 0.048$.",
+      "shortcut": "One new number per lifetime: 1/64 = 0.0156 per second, closest to 0.015. The clock rate of 1000 per second is not needed.\n\n- **Works when:** the minimum rate is asked.\n- **Fails when:** the maximum rate is asked. Then the clock is the limit: 1000 per second."
     },
     "cse-2009-cs-48": {
+      "shortcut": "Put 1 for $x$. An odd number of errors gives $E(1) = 1$. A generator with $G(1) = 0$ can never divide that, and $G(1) = 0$ means that $1 + x$ is a factor.\n\n- **Works when:** the question is about an odd number of errors.\n- **Fails when:** it asks for two errors. Then option B is the condition: $G$ must not divide $1 + x^k$.",
       "approach": "An error pattern $E(x)$ goes undetected only if $G(x)$ divides $E(x)$. If $(1+x) \\mid G(x)$, then $G(1)=0$; an odd number of errors gives $E(1)=1 \\ne 0$, so $G$ can never divide $E$.",
       "concepts": [
         "CRC",
@@ -4850,6 +4853,7 @@
       "verification": "With only key-based FDs, every relation is in BCNF by definition."
     },
     "cse-2009-cs-57": {
+      "shortcut": "Frames on the link: $T_p/T_t = 25$. The next power of two is $32 = 2^5$.\n\n- **Works when:** the question asks for the frames **in transit within the link**.\n- **Fails when:** full utilization is asked. Then it is $1 + 2a = 51$ frames and 6 bits, and that is no option here.",
       "approach": "Count the frames that can be in flight inside the link at once: propagation time ÷ transmission time. Each needs a distinct sequence number, so $l = \\lceil \\log_2(\\text{count}) \\rceil$.",
       "concepts": [
         "Transmission delay",
@@ -4905,6 +4909,7 @@
       "verification": "25 frames × 1 ms = 25 ms = propagation time ✓; 5 bits → 32 ≥ 25 ✓."
     },
     "cse-2009-cs-58": {
+      "shortcut": "Wait = time until the ACK − time of the window. The ACK rides on a frame: $1 + 25 + 1 + 25 = 52$ ms. Window: 32 ms. $52 - 32 = 20$ ms.\n\n- **Works when:** the receiver has data ready at once.\n- **Fails when:** the ACK goes alone and takes no time. Then it is 51 ms and the wait 19 ms.",
       "approach": "Timeline: the sender sends $2^5 = 32$ frames in 32 ms. The earliest acknowledgement for frame 1 is piggybacked on a 1000-bit data frame the receiver starts as soon as frame 1 arrives.",
       "concepts": [
         "Sliding window",

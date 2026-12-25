@@ -1,0 +1,21 @@
+{
+  "kind": "network",
+  "view": "window/cycle",
+  "title": "Ten times the rate, the same wait",
+  "data": {
+    "tries": [
+      {
+        "name": "1 Mbps",
+        "bits": 1000,
+        "rate": 1000000,
+        "tp": 5
+      },
+      {
+        "name": "10 Mbps",
+        "bits": 1000,
+        "rate": 10000000,
+        "tp": 5
+      }
+    ]
+  }
+}

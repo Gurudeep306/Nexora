@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/lost",
+  "title": "The slowest round",
+  "data": {"stations": 8, "hold": 10, "tp": 20, "unit": "µs", "fixed": true}
+}

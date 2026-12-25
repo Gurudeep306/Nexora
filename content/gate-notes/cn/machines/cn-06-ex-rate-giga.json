@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/rate",
+  "title": "The smallest frames at 1 Gbps",
+  "data": {"data": 46, "mbps": 1000, "fixed": true}
+}

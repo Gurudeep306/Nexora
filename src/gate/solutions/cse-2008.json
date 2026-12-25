@@ -829,7 +829,8 @@
           "reason": "1500 bytes is the Ethernet MTU, a link-layer limit."
         }
       ],
-      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments."
+      "verification": "A `send()` of 10 MB on a TCP socket is legal; TCP splits it into many segments.",
+      "shortcut": "Ask whose limit each number is. 1500 is Ethernet, 65535 is one IP packet. The program only fills a stream, and a stream has no size.\n\n- **Works when:** the transport is TCP.\n- **Fails when:** it is UDP: one write is one datagram, at most 65507 bytes with IPv4."
     },
     "cse-2008-cs-15": {
       "approach": "Use the quantifier duality $\\forall t\\,P\\equiv\\neg\\exists t\\,\\neg P$, keeping the range $t\\in r$ unchanged.",
@@ -995,7 +996,8 @@
           "reason": "`connect` sends the SYN."
         }
       ],
-      "verification": "A tcpdump trace shows the SYN at the moment the client calls `connect`."
+      "verification": "A tcpdump trace shows the SYN at the moment the client calls `connect`.",
+      "shortcut": "One call, one job: socket makes, bind names, listen waits, **connect calls**. Only the one who calls sends SYN.\n\n- **Works when:** the socket is a TCP socket.\n- **Fails when:** it is UDP: there connect sends nothing."
     },
     "cse-2008-cs-18": {
       "approach": "The expression returns $\\max(x,y,z)$; pick the option whose maximum is 4 — but trace each, since ties can change which branch runs.",
@@ -3790,7 +3792,8 @@
       "pitfalls": [
         "Mixing up slow start (exponential) with congestion avoidance (linear)."
       ],
-      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1."
+      "verification": "cwnd after $k$ RTTs $=2^k$ MSS starting from 1.",
+      "shortcut": "Per RTT the window doubles: 1, 2, 4, 8. That is exponential, whatever the name “slow” suggests.\n\n- **Works when:** the growth is seen over round trips.\n- **Fails when:** it is counted per ACK. Then it is +1 each time."
     },
     "cse-2008-cs-57": {
       "approach": "Count host bits from the mask: $255.255.248.0$ has 21 one-bits, leaving 11 host bits; subtract the all-zeros and all-ones addresses.",
@@ -3841,6 +3844,7 @@
           "reason": "2047 subtracts only one reserved address."
         }
       ],
+      "shortcut": "256 − 248 = 8 values of the third octet: $8 \\times 256 - 2 = 2046$, option (C).\n\n- **Works when:** the mask ends in the third octet.\n- **Fails when:** the question asks for **subnets**. A class B network with this mask has $2^5 = 32$ of them.",
       "pitfalls": [
         "Forgetting to subtract both the subnet and broadcast addresses."
       ],
@@ -3899,7 +3903,8 @@
       "pitfalls": [
         "Using $C/M$ and forgetting the refill."
       ],
-      "verification": "At $t=2$: tokens available $16+4=20$ Mb = bits sent $10\\times2=20$ Mb."
+      "verification": "At $t=2$: tokens available $16+4=20$ Mb = bits sent $10\\times2=20$ Mb.",
+      "shortcut": "The level falls by 10 − 2 = 8 Mbit per second. 16/8 = 2 s.\n\n- **Works when:** the bucket starts full, and all numbers are in megabits.\n- **Fails when:** the capacity is in bytes. Then times 8 first. 16/10 = 1.6 s is the trap in option A."
     },
     "cse-2008-cs-59": {
       "approach": "After `listen()`, the server kernel completes the TCP three-way handshake itself and queues the connection in the backlog; `accept()` only dequeues it. So the client's `connect()` can succeed even though the server process never ran `accept()`.",
@@ -3954,7 +3959,8 @@
       "pitfalls": [
         "Believing accept() performs the handshake."
       ],
-      "verification": "Consistent with POSIX/BSD semantics: completed connections wait in the listen queue."
+      "verification": "Consistent with POSIX/BSD semantics: completed connections wait in the listen queue.",
+      "shortcut": "Ask if the server's kernel can do it alone. After listen it can: it answers the SYN and keeps the connection in the queue. So connect returns successfully.\n\n- **Works when:** listen was called and the queue has room.\n- **Fails when:** listen was not called: then RST and an error."
     },
     "cse-2008-cs-60": {
       "approach": "All three parameters alias the same variable `c` except `x`, which is a copy. Trace `c` through the function, reading `z = *ppz` as the intended `**ppz` (as printed it would assign a pointer to an int).",

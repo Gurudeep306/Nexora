@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/points",
+  "title": "Four bits in one symbol",
+  "data": {
+    "kind": "qam",
+    "m": 16,
+    "baud": 250,
+    "push": 0.25
+  },
+  "wide": true
+}

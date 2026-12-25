@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/time",
+ "title": "The time of a page, block by block",
+ "hint": "Dot: a connection is opened. P: the page. A number: an object.",
+ "data": {
+  "objects": 4,
+  "connections": 2,
+  "fixed": [
+   "dns"
+  ]
+ }
+}

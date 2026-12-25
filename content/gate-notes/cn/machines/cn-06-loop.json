@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/loop",
+  "title": "A frame that never dies",
+  "data": {"net": {"bridges": {"S1": {"1": "a", "2": "x", "3": "y"}, "S2": {"1": "x", "2": "z"}, "S3": {"1": "y", "2": "z", "3": "b"}}, "hosts": {"A": "a", "B": "b"}}, "at": {"S1": [0, 0.7], "S2": [1, 0], "S3": [1, 1.4]}, "from": "A", "rounds": 4}
+}

@@ -1,0 +1,307 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "2000 machines and three sizes",
+  "data": {
+    "nodes": [
+      {
+        "id": "c",
+        "part": "house",
+        "name": "College",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "p",
+        "part": "router",
+        "name": "Provider",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "w",
+        "part": "cloud",
+        "name": "The world",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "c",
+        "b": "p"
+      },
+      {
+        "a": "p",
+        "b": "w"
+      }
+    ],
+    "steps": [
+      {
+        "title": "How large a network, please?",
+        "why": "The college has 2,000 machines. There are three sizes: 254 hosts, 65,534 hosts, or more than 16 million.",
+        "tones": {
+          "c": "now"
+        },
+        "notes": {
+          "c": "2,000 machines"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Network",
+              "Third octet"
+            ],
+            "rows": [],
+            "title": "Routers of the world",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "The middle size",
+        "why": "65,536 addresses. The college uses 2,002 of them. The other 63,534 are locked away: nobody else may have them.",
+        "tones": {
+          "c": "bad"
+        },
+        "notes": {
+          "c": "63,534 unused"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Network",
+              "Third octet"
+            ],
+            "rows": [
+              {
+                "id": "r-172.30.0.0",
+                "cells": [
+                  "172.30.0.0",
+                  "any"
+                ]
+              }
+            ],
+            "title": "Routers of the world",
+            "beside": true
+          }
+        ],
+        "result": "97 % wasted, and this size runs out"
+      },
+      {
+        "title": "Then eight small ones",
+        "why": "8 · 254 = 2,032 hosts. That is enough, and little is lost. But every router in the world now holds eight rows for one college.",
+        "tones": {
+          "w": "bad"
+        },
+        "notes": {
+          "c": "8 networks",
+          "w": "8 more rows"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Network",
+              "Third octet"
+            ],
+            "rows": [
+              {
+                "id": "r-198.51.200.0",
+                "cells": [
+                  "198.51.200.0",
+                  "11001 000"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.201.0",
+                "cells": [
+                  "198.51.201.0",
+                  "11001 001"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.202.0",
+                "cells": [
+                  "198.51.202.0",
+                  "11001 010"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.203.0",
+                "cells": [
+                  "198.51.203.0",
+                  "11001 011"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.204.0",
+                "cells": [
+                  "198.51.204.0",
+                  "11001 100"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.205.0",
+                "cells": [
+                  "198.51.205.0",
+                  "11001 101"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.206.0",
+                "cells": [
+                  "198.51.206.0",
+                  "11001 110"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r-198.51.207.0",
+                "cells": [
+                  "198.51.207.0",
+                  "11001 111"
+                ],
+                "tone": "bad"
+              }
+            ],
+            "title": "Routers of the world",
+            "beside": true
+          }
+        ],
+        "result": "addresses saved, tables burst"
+      },
+      {
+        "title": "Look at the eight numbers in bits",
+        "why": "200 to 207. The first five bits are the same in all of them. Only the last three run from 000 to 111.",
+        "tones": {
+          "p": "now"
+        },
+        "notes": {
+          "w": ""
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Network",
+              "Third octet"
+            ],
+            "rows": [
+              {
+                "id": "r-198.51.200.0",
+                "cells": [
+                  "198.51.200.0",
+                  "11001 000"
+                ]
+              },
+              {
+                "id": "r-198.51.201.0",
+                "cells": [
+                  "198.51.201.0",
+                  "11001 001"
+                ]
+              },
+              {
+                "id": "r-198.51.202.0",
+                "cells": [
+                  "198.51.202.0",
+                  "11001 010"
+                ]
+              },
+              {
+                "id": "r-198.51.203.0",
+                "cells": [
+                  "198.51.203.0",
+                  "11001 011"
+                ]
+              },
+              {
+                "id": "r-198.51.204.0",
+                "cells": [
+                  "198.51.204.0",
+                  "11001 100"
+                ]
+              },
+              {
+                "id": "r-198.51.205.0",
+                "cells": [
+                  "198.51.205.0",
+                  "11001 101"
+                ]
+              },
+              {
+                "id": "r-198.51.206.0",
+                "cells": [
+                  "198.51.206.0",
+                  "11001 110"
+                ]
+              },
+              {
+                "id": "r-198.51.207.0",
+                "cells": [
+                  "198.51.207.0",
+                  "11001 111"
+                ]
+              }
+            ],
+            "title": "Routers of the world",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "So write only what they share",
+        "why": "8 + 8 + 5 = 21 bits are common to all eight. One row says it: 198.51.200.0, and 21 bits count.",
+        "tones": {
+          "p": "done"
+        },
+        "notes": {
+          "c": "one block",
+          "w": "1 row"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Network",
+              "Third octet"
+            ],
+            "rows": [
+              {
+                "id": "r-198.51.200.0",
+                "cells": [
+                  "198.51.200.0",
+                  "11001"
+                ],
+                "tone": "done"
+              }
+            ],
+            "title": "Routers of the world",
+            "beside": true
+          }
+        ],
+        "result": "198.51.200.0/21: one block of 2,048 addresses"
+      }
+    ]
+  }
+}

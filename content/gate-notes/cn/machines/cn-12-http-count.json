@@ -1,0 +1,45 @@
+{
+ "kind": "network",
+ "view": "apps/count",
+ "title": "One request for each file",
+ "hint": "Switch the connections to persistent and count again.",
+ "data": {
+  "page": "S1",
+  "pages": [
+   {
+    "name": "One server",
+    "objects": [
+     {
+      "name": "a.png",
+      "server": "S1"
+     },
+     {
+      "name": "b.png",
+      "server": "S1"
+     },
+     {
+      "name": "c.js",
+      "server": "S1"
+     }
+    ]
+   },
+   {
+    "name": "Two servers",
+    "objects": [
+     {
+      "name": "a.png",
+      "server": "S1"
+     },
+     {
+      "name": "ad.js",
+      "server": "S2"
+     },
+     {
+      "name": "b.png",
+      "server": "S1"
+     }
+    ]
+   }
+  ]
+ }
+}

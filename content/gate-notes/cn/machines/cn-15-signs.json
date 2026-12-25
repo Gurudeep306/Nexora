@@ -1,0 +1,34 @@
+{
+  "kind": "network",
+  "view": "revision/signs",
+  "title": "What does the question show?",
+  "hint": "Name the topic before the last step.",
+  "data": {
+    "questions": [
+      {
+        "name": "Efficiency",
+        "text": "Frames of 1,000 bytes, 1 Mbps, 25 ms one way. Find the utilization of the sender."
+      },
+      {
+        "name": "Hosts",
+        "text": "A host has the address 172.16.75.9 and the subnet mask 255.255.240.0. How many hosts fit in its network?"
+      },
+      {
+        "name": "Slow start",
+        "text": "The congestion window is 32 KB when a timeout occurs. MSS is 2 KB and the round trip time 10 ms. When is cwnd 32 KB again?"
+      },
+      {
+        "name": "New costs",
+        "text": "Six routers run distance vector routing. The link costs are given. Which links are never used?"
+      },
+      {
+        "name": "Check bits",
+        "text": "The message 11001001 is sent with the generator polynomial x³ + 1. Which bits are sent?"
+      },
+      {
+        "name": "Statements",
+        "text": "Which statement about TCP and UDP is true?"
+      }
+    ]
+  }
+}

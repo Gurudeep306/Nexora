@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/share",
+ "title": "One file for many",
+ "hint": "Raise N, first alone, then with peers.",
+ "data": {
+  "file": 600,
+  "server": 30,
+  "up": 3,
+  "down": 60,
+  "n": 10
+ }
+}

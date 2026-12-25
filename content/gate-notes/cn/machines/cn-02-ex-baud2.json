@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "physical/baud",
+  "title": "Two and eight levels",
+  "data": {
+    "baud": 1000,
+    "levels": [
+      2,
+      8
+    ],
+    "bits": "101001110010"
+  }
+}

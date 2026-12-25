@@ -1,0 +1,192 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Reading a number over a bad phone line",
+  "hint": "Which part of the call tells you that a digit was heard?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "friend",
+        "part": "person",
+        "name": "Your friend",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "friend",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "You read all digits at once",
+        "why": "The line crackles. You say 98, 45, 60 in one breath and hang up.",
+        "notes": {
+          "you": "98 45 60",
+          "friend": "?"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "you",
+              "friend",
+              0.75
+            ],
+            "name": "98"
+          },
+          {
+            "id": "b",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "45",
+            "tone": "now"
+          },
+          {
+            "id": "c",
+            "at": [
+              "you",
+              "friend",
+              0.25
+            ],
+            "name": "60"
+          }
+        ]
+      },
+      {
+        "title": "One part is lost, and nobody knows",
+        "why": "45 was drowned by noise. Your friend heard 98 and 60 and thinks that was all. You think all is well.",
+        "result": "the loss stays hidden",
+        "notes": {
+          "friend": "98 60"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": "friend",
+            "name": "98",
+            "tone": "done"
+          },
+          {
+            "id": "b",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "45",
+            "tone": "bad"
+          },
+          {
+            "id": "c",
+            "at": "friend",
+            "name": "60",
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "title": "Now you read one part, then stop",
+        "why": "You say 98 and wait. You do not go on before you hear something back.",
+        "notes": {
+          "you": "waiting",
+          "friend": ""
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "98",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "“OK” means: heard it, go on",
+        "why": "Your friend answers. Only now do you know that 98 arrived.",
+        "notes": {
+          "friend": "98"
+        },
+        "packets": [
+          {
+            "id": "ok",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "OK",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "No “OK”? Say it again",
+        "why": "45 is lost again. No answer comes, and after a few seconds you repeat it. The silence has told you.",
+        "result": "every loss is noticed",
+        "notes": {
+          "friend": "98"
+        },
+        "packets": [
+          {
+            "id": "e",
+            "at": [
+              "you",
+              "friend",
+              0.5
+            ],
+            "name": "45",
+            "tone": "bad"
+          }
+        ]
+      },
+      {
+        "title": "Slow, but nothing is missing",
+        "why": "The second 45 arrives and gets its OK. This habit, one piece, then stop and wait for the answer, is the whole protocol.",
+        "notes": {
+          "you": "heard OK",
+          "friend": "98 45"
+        },
+        "packets": [
+          {
+            "id": "f",
+            "at": "friend",
+            "name": "45",
+            "tone": "done"
+          },
+          {
+            "id": "ok2",
+            "at": [
+              "you",
+              "friend",
+              0.4
+            ],
+            "name": "OK",
+            "tone": "now"
+          }
+        ]
+      }
+    ]
+  }
+}

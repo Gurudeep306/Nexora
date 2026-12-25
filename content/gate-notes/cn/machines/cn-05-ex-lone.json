@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/bands",
+  "title": "One frame, four hosts",
+  "data": {"frames": [1, 0, 0, 0], "tt": 1}
+}

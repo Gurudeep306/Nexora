@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "routing/idle",
+ "title": "As cheap as the way around",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "A B 2",
+     "B C 3",
+     "A C 5"
+    ]
+   }
+  ]
+ }
+}

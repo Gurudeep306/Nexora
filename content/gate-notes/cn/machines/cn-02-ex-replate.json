@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "physical/repair",
+  "title": "Repeaters too far apart",
+  "data": {
+    "bits": "1011",
+    "hops": 2,
+    "spread": 0.35,
+    "seed": 2
+  }
+}

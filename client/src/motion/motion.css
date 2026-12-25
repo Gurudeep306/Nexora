@@ -729,3 +729,62 @@ path.nm-zone-line { fill: none; }
 :root[data-ui='ink'] .nm-block[data-tone='base'] .nm-line .nm-face,
 :root[data-ui='ink'] .nm-block[data-tone='muted'] .nm-line .nm-face { stroke: transparent; fill: transparent; }
 :root[data-ui='ink'] .nm-block[data-tone='cat1'] .nm-line .nm-face { stroke: var(--fig-ink); stroke-width: 2; }
+
+/* space-time pictures (spacetime.ts) and rings (ring.ts), drawn by Plots.tsx */
+:root[data-ui='ink'] .nm-st-life { fill: none; stroke: var(--fig-line); stroke-width: 1; }
+:root[data-ui='ink'] .nm-st-moment { fill: none; stroke: var(--fig-quiet); stroke-width: 1; stroke-dasharray: 2 4; }
+:root[data-ui='ink'] .nm-st-text { fill: var(--fig-ink); font: 500 12px var(--fig-sans); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-st-name { transition: opacity 0.16s linear; }
+:root[data-ui='ink'] .nm-st-name[data-wait] { opacity: 0; }
+:root[data-ui='ink'] .nm-st-text[data-tone='muted'],
+:root[data-ui='ink'] .nm-st-text[data-tone='done'] { fill: var(--fig-index); }
+:root[data-ui='ink'] .nm-st-text[data-tone='named'] { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-st-text[data-tone='error'] { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-text[data-tone='warn'] { fill: var(--fig-warn); }
+:root[data-ui='ink'] .nm-st-fill { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--fig-line); stroke-width: var(--fig-stroke); stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-st-band[data-tone='active'] .nm-st-fill,
+:root[data-ui='ink'] .nm-st-band[data-tone='focus'] .nm-st-fill { fill: color-mix(in oklab, var(--text) 24%, transparent); stroke: var(--fig-ink); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-st-band[data-tone='named'] .nm-st-fill { fill: color-mix(in oklab, var(--fig-accent) 16%, transparent); stroke: var(--fig-accent); stroke-width: var(--fig-stroke-strong); }
+:root[data-ui='ink'] .nm-st-band[data-tone='done'] .nm-st-fill { fill: color-mix(in oklab, var(--text) 4%, transparent); stroke: var(--fig-quiet); }
+:root[data-ui='ink'] .nm-st-band[data-tone='muted'] .nm-st-fill { fill: none; stroke: var(--fig-quiet); stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-st-band[data-tone='cat2'] .nm-st-fill { fill: color-mix(in oklab, var(--text) 16%, transparent); stroke-dasharray: 6 3; }
+:root[data-ui='ink'] .nm-st-band[data-tone='error'] .nm-st-fill { fill: color-mix(in oklab, var(--fig-error) 12%, transparent); stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-band[data-tone='warn'] .nm-st-fill { fill: color-mix(in oklab, var(--fig-warn) 12%, transparent); stroke: var(--fig-warn); }
+:root[data-ui='ink'] .nm-st-edge { fill: none; stroke: var(--fig-line); stroke-width: 1.5; }
+:root[data-ui='ink'] .nm-st-head { fill: var(--fig-line); }
+:root[data-ui='ink'] .nm-st-band[data-tone='named'] .nm-st-edge { stroke: var(--fig-accent); stroke-width: 2; }
+:root[data-ui='ink'] .nm-st-band[data-tone='named'] .nm-st-head { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-st-band[data-tone='active'] .nm-st-edge,
+:root[data-ui='ink'] .nm-st-band[data-tone='focus'] .nm-st-edge { stroke: var(--fig-ink); stroke-width: 2; }
+:root[data-ui='ink'] .nm-st-band[data-tone='error'] .nm-st-edge { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-band[data-tone='muted'] .nm-st-edge { stroke: var(--fig-quiet); stroke-dasharray: 4 4; }
+:root[data-ui='ink'] .nm-st-clash-ground { fill: color-mix(in oklab, var(--fig-error) 14%, var(--fig-paper)); stroke: var(--fig-error); stroke-width: 1.5; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-st-hatch { stroke: var(--fig-error); stroke-width: 2; }
+:root[data-ui='ink'] .nm-st-span { fill: none; stroke: var(--fig-line); stroke-width: 1.25; }
+:root[data-ui='ink'] .nm-st-span[data-tone='named'] { stroke: var(--fig-accent); stroke-width: 2; }
+:root[data-ui='ink'] .nm-st-span[data-tone='active'],
+:root[data-ui='ink'] .nm-st-span[data-tone='focus'] { stroke: var(--fig-ink); stroke-width: 2; }
+:root[data-ui='ink'] .nm-st-span[data-tone='error'] { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-dot { fill: var(--fig-ink); stroke: var(--fig-paper); stroke-width: 1.5; }
+:root[data-ui='ink'] .nm-st-dot[data-tone='named'] { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-st-dot[data-tone='error'] { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-state path { stroke: var(--fig-line); stroke-width: 1.5; }
+:root[data-ui='ink'] .nm-st-state text { fill: var(--fig-index); font: 400 12px var(--fig-sans); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+:root[data-ui='ink'] .nm-st-state[data-now] text { fill: var(--fig-ink); font-weight: 600; }
+:root[data-ui='ink'] .nm-st-state[data-tone='named'] text { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-st-state[data-tone='error'] text { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-st-state[data-tone='base'] text { font-weight: 400; }
+:root[data-ui='ink'] .nm-st-now path { fill: none; stroke: var(--fig-ink); stroke-width: 1; }
+:root[data-ui='ink'] .nm-st-now text { fill: var(--fig-ink); font: 600 12px var(--fig-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; }
+:root[data-ui='ink'] .nm-ring-cable { fill: none; stroke: var(--fig-quiet); stroke-width: 1.5; }
+:root[data-ui='ink'] .nm-ring-bit { stroke: var(--fig-quiet); stroke-width: 1; }
+:root[data-ui='ink'] .nm-ring-arc path { fill: none; stroke: var(--fig-line); stroke-width: 7; }
+:root[data-ui='ink'] .nm-ring-arc circle { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 1.5; }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='active'] path, :root[data-ui='ink'] .nm-ring-arc[data-tone='focus'] path { stroke: var(--fig-ink); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='active'] circle, :root[data-ui='ink'] .nm-ring-arc[data-tone='focus'] circle { fill: var(--fig-ink); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='named'] path { stroke: var(--fig-accent); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='named'] circle { fill: var(--fig-accent); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='error'] path { stroke: var(--fig-error); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='error'] circle { fill: var(--fig-error); }
+:root[data-ui='ink'] .nm-ring-arc[data-tone='done'] path, :root[data-ui='ink'] .nm-ring-arc[data-tone='muted'] path { stroke: var(--fig-quiet); }
+:root[data-ui='ink'] .nm-ring-centre { fill: var(--fig-ink); font: 500 13px var(--fig-sans); }

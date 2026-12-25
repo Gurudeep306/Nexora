@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/link",
+  "title": "As long on the way as at the sender",
+  "data": {
+    "bits": 1000,
+    "mbps": 1,
+    "ms": 1
+  }
+}

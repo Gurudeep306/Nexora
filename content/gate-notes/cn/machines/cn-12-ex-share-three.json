@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/share",
+ "title": "Three receivers",
+ "data": {
+  "file": 600,
+  "server": 30,
+  "up": 3,
+  "down": 60,
+  "n": 3,
+  "most": 12
+ }
+}

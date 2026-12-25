@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "packets/arp",
+  "title": "Who has this address?",
+  "hint": "Compare the printer and the web server.",
+  "data": {}
+}

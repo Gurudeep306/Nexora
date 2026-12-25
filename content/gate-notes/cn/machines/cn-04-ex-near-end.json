@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "A loss near the end costs less",
+  "data": {
+    "protocol": "gbn",
+    "window": 4,
+    "bits": 3,
+    "frames": 6,
+    "frameLoss": [
+      "5",
+      "6"
+    ]
+  }
+}

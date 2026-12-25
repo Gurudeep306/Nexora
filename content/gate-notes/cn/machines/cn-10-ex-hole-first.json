@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "The first one is lost",
+  "data": {
+    "first": 230,
+    "sizes": [
+      60,
+      60
+    ],
+    "lost": 1,
+    "fixed": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/grow",
+  "title": "The window grows with every ACK",
+  "hint": "Switch between the two phases.",
+  "data": {
+    "mode": "slow"
+  }
+}

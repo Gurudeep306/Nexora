@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "tcp/usable",
+  "title": "A small receive window",
+  "data": {
+    "acked": 4096,
+    "sent": 6144,
+    "cwnd": 8192,
+    "rwnd": 3072,
+    "fixed": true
+  }
+}

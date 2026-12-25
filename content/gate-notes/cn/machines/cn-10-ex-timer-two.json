@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "tcp/timer",
+  "title": "Two samples",
+  "data": {
+    "samples": [
+      200,
+      240
+    ],
+    "short": true
+  }
+}

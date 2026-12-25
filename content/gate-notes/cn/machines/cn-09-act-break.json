@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "Lose a link",
+ "hint": "The marked links form the loop.",
+ "wide": true,
+ "data": {
+  "world": true,
+  "to": "Web",
+  "lost": [
+   "R2",
+   "Web"
+  ],
+  "rule": "none",
+  "ask": "What if the last link breaks?",
+  "can": "You can now say why bad news is slow."
+ }
+}

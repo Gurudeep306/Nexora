@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "packets/change",
+  "title": "What changes on the way?",
+  "hint": "Guess the fields first, then play.",
+  "data": {
+    "boxes": [
+      "router",
+      "switch",
+      "narrow",
+      "nat"
+    ]
+  }
+}

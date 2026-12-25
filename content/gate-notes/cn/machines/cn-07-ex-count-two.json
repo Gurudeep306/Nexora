@@ -1,0 +1,68 @@
+{
+  "kind": "network",
+  "view": "addressing/drawing",
+  "title": "Two routers in a row",
+  "data": {
+    "heading": "Two routers in a row",
+    "nodes": [
+      {
+        "id": "a",
+        "part": "host",
+        "name": "A",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r1",
+        "part": "router",
+        "name": "R1",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "r2",
+        "part": "router",
+        "name": "R2",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "host",
+        "name": "B",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "r1",
+        "subnet": "1"
+      },
+      {
+        "a": "r1",
+        "b": "r2",
+        "subnet": "2"
+      },
+      {
+        "a": "r2",
+        "b": "b",
+        "subnet": "3"
+      }
+    ],
+    "names": {
+      "1": "A to R1",
+      "2": "R1 to R2",
+      "3": "R2 to B"
+    }
+  }
+}

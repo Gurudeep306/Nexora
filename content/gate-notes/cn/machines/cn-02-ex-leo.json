@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "physical/sky",
+  "title": "A low orbit",
+  "data": {
+    "orbit": "LEO"
+  }
+}

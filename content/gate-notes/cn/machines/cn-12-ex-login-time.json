@@ -1,0 +1,12 @@
+{
+ "kind": "network",
+ "view": "apps/clock",
+ "title": "Our clock is 50 ms behind",
+ "hint": "Make the two ways different.",
+ "data": {
+  "ahead": 50,
+  "there": 8,
+  "back": 8,
+  "think": 4
+ }
+}

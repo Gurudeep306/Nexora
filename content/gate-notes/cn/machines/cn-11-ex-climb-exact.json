@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "A threshold of 12",
+  "data": {
+    "n": 7,
+    "threshold": 12,
+    "fixed": true
+  }
+}

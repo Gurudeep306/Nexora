@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "layers/place",
+  "title": "Put them in their layers",
+  "data": {
+    "protocols": [
+      "FTP",
+      "UDP",
+      "OSPF",
+      "Ethernet"
+    ]
+  },
+  "wide": true
+}

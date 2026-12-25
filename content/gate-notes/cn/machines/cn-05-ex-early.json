@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "B starts sooner",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 14, "dice": [0]}, {"name": "B", "x": 4, "ready": 1, "tt": 14, "dice": [1]}], "rule": {"listen": "one", "detect": true, "jam": 1}, "until": 5}
+}

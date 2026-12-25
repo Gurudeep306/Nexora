@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/token",
+  "title": "When is the token let go?",
+  "data": {"n": 10, "tt": 3, "tp": 5, "rules": true}
+}

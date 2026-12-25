@@ -1,0 +1,228 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "The exam has moved",
+ "hint": "Count the messages, and watch who hears something new.",
+ "data": {
+  "nodes": [
+   {
+    "id": "A",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "part": "person",
+    "name": "Ben",
+    "at": [
+     1.3,
+     0
+    ]
+   },
+   {
+    "id": "C",
+    "part": "person",
+    "name": "Chitra",
+    "at": [
+     0,
+     1.4
+    ]
+   },
+   {
+    "id": "D",
+    "part": "person",
+    "name": "Dev",
+    "at": [
+     1.3,
+     1.4
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "A",
+    "b": "B"
+   },
+   {
+    "a": "A",
+    "b": "C"
+   },
+   {
+    "a": "B",
+    "b": "C"
+   },
+   {
+    "a": "C",
+    "b": "D"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Asha has news for everybody",
+    "why": "The exam is on Monday now. Nobody has a list of the whole class. Each one only knows a few friends.",
+    "notes": {
+     "A": "knows"
+    },
+    "tones": {
+     "A": "now"
+    }
+   },
+   {
+    "title": "Tell all your friends",
+    "why": "Asha tells hers, and asks them to pass it on.",
+    "notes": {
+     "B": "knows",
+     "C": "knows"
+    },
+    "packets": [
+     {
+      "id": "1",
+      "at": [
+       "A",
+       "B",
+       0.7
+      ],
+      "name": "news",
+      "tone": "now"
+     },
+     {
+      "id": "2",
+      "at": [
+       "A",
+       "C",
+       0.7
+      ],
+      "name": "news",
+      "tone": "now"
+     }
+    ],
+    "result": "2 messages"
+   },
+   {
+    "title": "They tell their friends",
+    "why": "Dev has it now. But Ben and Chitra have told each other what both knew.",
+    "notes": {
+     "D": "knows"
+    },
+    "packets": [
+     {
+      "id": "3",
+      "at": [
+       "B",
+       "C",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     },
+     {
+      "id": "4",
+      "at": [
+       "C",
+       "B",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     },
+     {
+      "id": "5",
+      "at": [
+       "C",
+       "D",
+       0.7
+      ],
+      "name": "news",
+      "tone": "now"
+     }
+    ],
+    "result": "5 messages"
+   },
+   {
+    "title": "Everybody knows, and it goes on",
+    "why": "Each message is passed on again. Now Asha hears her own news, twice.",
+    "packets": [
+     {
+      "id": "6",
+      "at": [
+       "B",
+       "A",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     },
+     {
+      "id": "7",
+      "at": [
+       "C",
+       "A",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     },
+     {
+      "id": "8",
+      "at": [
+       "C",
+       "D",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     }
+    ],
+    "result": "8 messages"
+   },
+   {
+    "title": "It never stops",
+    "why": "Asha passes on what she has just heard, and the next round begins. In a circle of friends the news runs for ever.",
+    "packets": [
+     {
+      "id": "9",
+      "at": [
+       "A",
+       "B",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     },
+     {
+      "id": "10",
+      "at": [
+       "A",
+       "C",
+       0.7
+      ],
+      "name": "news",
+      "tone": "bad"
+     }
+    ],
+    "result": "10, and so on"
+   },
+   {
+    "title": "Remember what you have heard",
+    "why": "Write on the news: “Asha, number 1”. Whoever has seen it already says nothing. Then all is quiet after the second round.",
+    "notes": {
+     "A": "has Asha 1",
+     "B": "has Asha 1",
+     "C": "has Asha 1",
+     "D": "has Asha 1"
+    },
+    "tones": {
+     "A": "done",
+     "B": "done",
+     "C": "done",
+     "D": "done"
+    },
+    "result": "5 messages, then silence"
+   }
+  ]
+ }
+}

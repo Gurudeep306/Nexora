@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/domains",
+  "title": "Two switches and a router",
+  "data": {"boxes": {"A": {"box": "host", "at": [0, 0]}, "B": {"box": "host", "at": [2, 0]}, "s": {"box": "switch", "at": [1, 1]}, "r": {"box": "router", "at": [1, 2]}, "t": {"box": "switch", "at": [1, 3]}, "C": {"box": "host", "at": [0, 4]}, "D": {"box": "host", "at": [2, 4]}}, "cables": [["A", "s"], ["B", "s"], ["s", "r"], ["r", "t"], ["C", "t"], ["D", "t"]]}
+}

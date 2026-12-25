@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/output",
+  "title": "All in the burst",
+  "data": {
+    "capacity": 4,
+    "fill": 1,
+    "peak": 5,
+    "data": 4,
+    "fixed": true
+  }
+}

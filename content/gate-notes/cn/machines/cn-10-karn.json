@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/karn",
+  "title": "An ACK that fits two copies",
+  "hint": "Switch between the two stories. The sender sees the same."
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "network",
+ "view": "apps/order",
+ "title": "The number 1 arrives as 16777216",
+ "hint": "Switch to network order.",
+ "data": {
+  "tries": [
+   "1",
+   "258",
+   "5001"
+  ]
+ }
+}

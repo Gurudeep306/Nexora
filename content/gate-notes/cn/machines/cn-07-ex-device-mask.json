@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/device",
+  "title": "The mask is too short",
+  "data": {
+    "setups": [
+      "mask"
+    ]
+  }
+}

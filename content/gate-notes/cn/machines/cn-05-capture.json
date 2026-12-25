@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/capture",
+  "title": "Capture",
+  "data": {"rounds": 5}
+}

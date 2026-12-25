@@ -1,0 +1,66 @@
+{
+ "kind": "network",
+ "view": "apps/read",
+ "title": "A request and its answer, line by line",
+ "data": {
+  "talks": [
+   {
+    "name": "The request",
+    "from": "The browser",
+    "lines": [
+     [
+      "GET /a.html HTTP/1.1",
+      "The request line",
+      "What to do (GET: bring it), which file, and which version of HTTP."
+     ],
+     [
+      "Host: www.example.com",
+      "Which site",
+      "One machine may serve many sites, so the name goes along. HTTP/1.1 demands this line."
+     ],
+     [
+      "Connection: keep-alive",
+      "What to do afterwards",
+      "Leave the connection open. In HTTP/1.1 this is the normal case; close would end it after the answer."
+     ],
+     [
+      "",
+      "An empty line",
+      "Here the header ends. A GET has nothing after it."
+     ]
+    ]
+   },
+   {
+    "name": "The answer",
+    "from": "The server",
+    "lines": [
+     [
+      "HTTP/1.1 200 OK",
+      "The status line",
+      "200: the file is there and follows below."
+     ],
+     [
+      "Content-Type: text/html",
+      "What kind of file",
+      "HTTP names the kind so that the browser can choose what to do. What the page looks like stands in the file itself."
+     ],
+     [
+      "Content-Length: 512",
+      "How long the file is",
+      "On an open connection nothing else shows where this file ends and the next answer begins."
+     ],
+     [
+      "",
+      "An empty line",
+      "Here the header ends and the file begins."
+     ],
+     [
+      "<html> … </html>",
+      "The file",
+      "512 bytes that HTTP only carries. If they name pictures, the browser now sends a GET for each."
+     ]
+    ]
+   }
+  ]
+ }
+}

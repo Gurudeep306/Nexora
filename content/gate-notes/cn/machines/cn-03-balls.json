@@ -1,0 +1,39 @@
+{
+  "kind": "network",
+  "view": "framing/balls",
+  "title": "The walk from one codeword to the nearest other one",
+  "hint": "Try the other codes, or write your own words of equal length.",
+  "data": {
+    "codes": [
+      {
+        "name": "four",
+        "words": [
+          "00000",
+          "00111",
+          "11100",
+          "11011"
+        ]
+      },
+      {
+        "name": "parity",
+        "words": [
+          "0000",
+          "0011",
+          "0101",
+          "0110",
+          "1001",
+          "1010",
+          "1100",
+          "1111"
+        ]
+      },
+      {
+        "name": "five times",
+        "words": [
+          "00000",
+          "11111"
+        ]
+      }
+    ]
+  }
+}

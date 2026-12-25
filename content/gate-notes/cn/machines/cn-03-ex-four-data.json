@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "framing/checkBits",
+  "title": "Eight answers for eight needs",
+  "data": {
+    "data": 4
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/distance",
+  "title": "Count the places that differ",
+  "hint": "Change one bit of a word and say the new distance.",
+  "data": {
+    "a": "00111",
+    "b": "11100"
+  }
+}

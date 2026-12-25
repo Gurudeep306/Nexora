@@ -56,6 +56,8 @@ export interface FigureProps {
   playInView?: boolean
   /** Pause on each step at 1×, in ms; long enough to read the sentence when left out. */
   dwell?: number
+  /** It played to its end by itself (a scene goes on with its next act). */
+  onEnd?: () => void
 }
 
 export interface FigureStage {
@@ -97,7 +99,7 @@ function Sentence({ text, named }: { text: string; named: string[] }) {
   )
 }
 
-export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, playInView = true, dwell }: FigureProps) {
+export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, playInView = true, dwell, onEnd }: FigureProps) {
   const number = useFigureNumber(given)
   const n = lesson.frames.length
   const reduced = usePrefersReduced()
@@ -193,9 +195,16 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   // Autoplay: a dwell long enough to read the sentence (research/12 §2.8).
   useEffect(() => {
     if (!live || !settled) return
-    const id = window.setTimeout(() => (step >= n - 1 ? setPlaying(false) : go(step + 1, false)), step >= n - 1 ? 0 : dwell ? dwell / speed : dwellMs(sentence, speed))
+    const id = window.setTimeout(
+      () => {
+        if (step < n - 1) return go(step + 1, false)
+        setPlaying(false)
+        onEnd?.()
+      },
+      step >= n - 1 && !onEnd ? 0 : dwell ? dwell / speed : dwellMs(sentence, speed),
+    )
     return () => window.clearTimeout(id)
-  }, [live, settled, step, n, go, speed, sentence, dwell])
+  }, [live, settled, step, n, go, speed, sentence, dwell, onEnd])
 
   const play = () => {
     setPlayed(true)

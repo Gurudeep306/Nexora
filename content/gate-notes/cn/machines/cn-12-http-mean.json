@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "view": "apps/mean",
+ "title": "Ten requests and their mean",
+ "hint": "Change the number of hits.",
+ "data": {
+  "hits": 6,
+  "hit": 10,
+  "miss": 210
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "Two behind the hole",
+  "data": {
+    "first": 3000,
+    "sizes": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "lost": 3,
+    "fixed": true
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Six cars and a toll gate",
+  "hint": "Which part gets shorter when the gate is faster?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "gate",
+        "part": "gate",
+        "name": "Toll gate",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "town",
+        "part": "house",
+        "name": "Next town",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "gate",
+        "b": "town",
+        "label": "30 km"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Six cars stand at the gate",
+        "why": "They travel together. The gate lets one car through in 10 seconds, and the road is 30 km long.",
+        "notes": {
+          "gate": "6 cars"
+        }
+      },
+      {
+        "title": "The gate needs a minute",
+        "why": "6 × 10 seconds, until the last car is through. This time depends on the number of cars and on the gate.",
+        "result": "1 minute at the gate",
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "gate",
+              "town",
+              0.3
+            ],
+            "name": "first"
+          },
+          {
+            "id": "b",
+            "at": [
+              "gate",
+              "town",
+              0.05
+            ],
+            "name": "last",
+            "tone": "now"
+          }
+        ],
+        "notes": {
+          "gate": ""
+        }
+      },
+      {
+        "title": "The road needs half an hour",
+        "why": "30 km at 60 km an hour. This time depends on the length of the road, and the gate has no say in it.",
+        "result": "30 minutes on the road",
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "gate",
+              "town",
+              0.8
+            ],
+            "name": "first"
+          },
+          {
+            "id": "b",
+            "at": [
+              "gate",
+              "town",
+              0.5
+            ],
+            "name": "last",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "All six are there after 31 minutes",
+        "why": "The last car left after 1 minute and drove for 30. The group has arrived when the last one has.",
+        "result": "1 + 30 = 31 minutes",
+        "packets": [
+          {
+            "id": "b",
+            "at": "town",
+            "name": "last",
+            "tone": "done"
+          }
+        ],
+        "tones": {
+          "town": "done"
+        }
+      },
+      {
+        "title": "The gate becomes ten times as fast",
+        "why": "A fine new gate: 1 second for each car. Now the cars need 6 seconds there.",
+        "notes": {
+          "gate": "10 times faster"
+        },
+        "packets": [
+          {
+            "id": "b",
+            "at": [
+              "gate",
+              "town",
+              0.05
+            ],
+            "name": "last",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The trip hardly changes",
+        "why": "6 seconds and still 30 minutes. A faster gate does not shorten the road. A faster internet line does not either.",
+        "result": "30 minutes 6 seconds, in place of 31",
+        "notes": {
+          "gate": ""
+        }
+      }
+    ]
+  }
+}

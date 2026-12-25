@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/look",
+ "title": "One frame, four devices",
+ "hint": "Switch to HTTPS.",
+ "data": {}
+}

@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/sniff",
+ "title": "Listening at one router",
+ "hint": "Move Eve to another router.",
+ "data": {}
+}

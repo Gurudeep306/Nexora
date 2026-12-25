@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/udp",
+  "title": "The UDP header",
+  "hint": "Change the number of bytes.",
+  "data": {
+    "data": 512
+  }
+}

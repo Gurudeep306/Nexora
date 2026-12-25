@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/curve",
+  "title": "One curve for every link",
+  "hint": "Set the rate to 10 Mbps, then find a frame that makes up for it.",
+  "data": {
+    "bits": 10000,
+    "rate": 2,
+    "tp": 10
+  }
+}

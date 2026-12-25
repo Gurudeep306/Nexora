@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/dice",
+  "title": "The second race",
+  "data": {"a": 1, "b": 2, "fixed": true}
+}

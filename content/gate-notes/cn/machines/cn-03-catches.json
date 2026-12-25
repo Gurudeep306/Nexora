@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/catches",
+  "title": "All error patterns of a frame, tried one by one",
+  "hint": "Compare a generator with three terms and one with four.",
+  "data": {
+    "generators": [
+      "1011",
+      "11101",
+      "10011"
+    ]
+  }
+}

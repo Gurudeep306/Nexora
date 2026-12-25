@@ -660,6 +660,7 @@
       "verification": "Hardware vectors are spaced 8 apart: 0024H, 002CH, 0034H, 003CH."
     },
     "cse-1997-a-13": {
+      "shortcut": "A start bit stands before every byte, so it sets the clock for that one byte. Strike every option that says sequence or last byte.\n\n- **Works when:** the line is asynchronous, as RS-232 is.\n- **Fails when:** the question is about sync characters or a flag. They set the receiver for a whole block.",
       "approach": "RS-232 is asynchronous: each character is framed by its own start and stop bits, and the start bit's edge re-synchronises the receiver for that one byte.",
       "concepts": [
         "Asynchronous serial transmission",

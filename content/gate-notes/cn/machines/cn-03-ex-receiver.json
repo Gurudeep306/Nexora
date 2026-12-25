@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "Sender and receiver add the same words",
+  "data": {
+    "words": [
+      "4500 0030 F21C"
+    ]
+  }
+}

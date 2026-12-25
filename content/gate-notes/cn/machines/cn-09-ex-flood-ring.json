@@ -1,0 +1,21 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "A flood in a ring",
+ "data": {
+  "nets": [
+   {
+    "name": "Six",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "D E",
+     "E F",
+     "A F"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

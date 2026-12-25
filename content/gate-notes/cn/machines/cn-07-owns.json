@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "addressing/route",
+  "title": "What does each route really own?",
+  "hint": "Look at the last step: from above, only the topmost bar counts.",
+  "data": {
+    "addresses": [
+      "198.51.103.7",
+      "198.51.100.5",
+      "198.51.102.5"
+    ],
+    "table": [
+      "198.51.100.0/22 R1",
+      "198.51.100.0/23 R2",
+      "198.51.103.0/25 R3"
+    ]
+  }
+}

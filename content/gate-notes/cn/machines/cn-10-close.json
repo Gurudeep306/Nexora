@@ -1,0 +1,19 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Closing, state by state",
+  "hint": "C is the client, S the server. A marker moves when its side hears or does something.",
+  "data": {
+    "show": [
+      "states"
+    ],
+    "set": [
+      "close"
+    ],
+    "from": 200,
+    "start": {
+      "title": "The connection is open",
+      "text": "All data has arrived and both sides are ESTABLISHED. Now the client's program calls close."
+    }
+  }
+}

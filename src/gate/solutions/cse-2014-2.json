@@ -1846,7 +1846,8 @@
           "reason": "OSPF is not distance vector (\"Shortest Path First\" = Dijkstra on link states)."
         }
       ],
-      "verification": "Standard textbook classification (Kurose–Ross, Forouzan)."
+      "verification": "Standard textbook classification (Kurose–Ross, Forouzan).",
+      "shortcut": "“Shortest path first” needs a map, so OSPF is link state. RIP counts hops from its neighbours' word: distance vector. Answer A.\n\n- **Works when:** the choice is between RIP and OSPF.\n- **Fails when:** BGP is asked. It is neither: it passes on whole paths."
     },
     "cse-2014-2-cs-24": {
       "approach": "Recall the server-side socket sequence `socket → bind → listen → accept`. `listen()` marks the socket as passive (ready to accept connections).",
@@ -1901,7 +1902,8 @@
           "reason": "`accept` requires the socket to already be passive."
         }
       ],
-      "verification": "POSIX `listen(2)` man page: marks the socket as a passive socket."
+      "verification": "POSIX `listen(2)` man page: marks the socket as a passive socket.",
+      "shortcut": "Passive means waiting to be called. The word for that is listen. connect is the active one, accept takes a client out of the queue.\n\n- **Works when:** the question asks for the change from active to passive.\n- **Fails when:** it asks which call returns a new socket: then accept."
     },
     "cse-2014-2-cs-25": {
       "approach": "TTL is decremented only at the network layer. Bridges/switches inside a LAN and the LAN rings do not touch it; each IP router on the path does. The official key also counts the decrement when the IP layer at R processes the datagram.",
@@ -1937,6 +1939,7 @@
         "number": 26,
         "matchesKey": true
       },
+      "shortcut": "Count what opens the IP header: 5 routers, and R itself as the question counts it. $32 - 5 - 1 = 26$.\n\n- **Works when:** the key counts the receiver as well, as here.\n- **Fails when:** the question asks for TTL **on the last link**, or says that a host does not lower it. Then it is $32 - 5 = 27$.",
       "pitfalls": [
         "Decrementing TTL at LAN bridges/switches or token-ring stations — they are not network-layer devices.",
         "The answer 27 (routers only) is a common alternative reading; the official key is 26."
@@ -2215,7 +2218,7 @@
           "reason": "Correct: $T_1=T_3=3300\\,\\mu s$, $T_2=2400\\,\\mu s$."
         }
       ],
-      "shortcut": "$T=(n+2)(1000/n+100)\\,\\mu s$: $n=1\\to3300$, $n=10\\to2400$, $n=20\\to3300$.",
+      "shortcut": "Compare $(n + 2)(1000/n + 100)$: $3 \\times 1100$, $12 \\times 200$, $22 \\times 150$. That is $3300$, $2400$, $3300$, so $T_1 = T_3 > T_2$: (D).\n\n- **Works when:** all links have the same rate and only transmission counts. The common factor may be dropped.\n- **Fails when:** you guess that smaller packets are always faster. Headers grow with $n$ and bring the time up again.",
       "pitfalls": [
         "Forgetting the 100-byte header on each packet (then more packets would always be faster).",
         "Using $n\\times 3$ transmissions instead of pipelining."
@@ -2275,7 +2278,8 @@
       "pitfalls": [
         "Assuming link-layer addresses are end-to-end like IP addresses."
       ],
-      "verification": "Traced encapsulation: encryption at session layer, TCP/IP headers added afterwards, MAC header replaced at each router."
+      "verification": "Traced encapsulation: encryption at session layer, TCP/IP headers added afterwards, MAC header replaced at each router.",
+      "shortcut": "R2 is not next to Q or H, so their link addresses never reach it: I4 is out, and D with it. The URL is encrypted: I1 is out, and A and B with it. C is left.\n\n- **Works when:** encryption sits above TCP.\n- **Fails when:** IPsec is used. Then the ports are hidden as well."
     },
     "cse-2014-2-cs-28": {
       "approach": "Each object (the HTML page and the embedded image) is fetched by its own HTTP GET, so at least 2 requests are needed. With persistent HTTP (HTTP/1.1 default), both can go over one TCP connection.",
@@ -2326,7 +2330,8 @@
           "reason": "HTTP runs over TCP, and one request is not enough anyway."
         }
       ],
-      "verification": "HTTP/1.1 persistent connections (RFC 2616 §8.1) allow multiple requests per TCP connection."
+      "verification": "HTTP/1.1 persistent connections (RFC 2616 §8.1) allow multiple requests per TCP connection.",
+      "shortcut": "One request brings one file, so two files need 2 requests: strike C and D. A says “necessarily separate”: one persistent connection disproves it. B is left.\n\n- **Works when:** you test the strong words “necessarily” and “sufficient” with one example.\n- **Fails when:** the question fixes non-persistent HTTP. Then two connections are needed."
     },
     "cse-2014-2-cs-29": {
       "approach": "Build the precedence graph from conflicting pairs; acyclic ⇒ conflict serializable. For recoverability, check that every transaction that reads from another commits after the writer commits.",

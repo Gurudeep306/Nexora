@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/piggy",
+  "title": "No data in time, so the ACK goes alone",
+  "data": {
+    "ready": 40,
+    "patience": 10
+  }
+}

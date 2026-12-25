@@ -1,0 +1,92 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "The server restarts",
+ "data": {
+  "talks": [
+   {
+    "name": "POP3",
+    "actors": [
+     [
+      "client",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
+    ],
+    "begin": [
+     "The server is switched off and on between two requests",
+     "Can the client simply go on?"
+    ],
+    "lines": [
+     {
+      "from": "client",
+      "to": "server",
+      "says": "USER, PASS",
+      "title": "Log in",
+      "why": "The server writes down who this is."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "DELE 1",
+      "title": "One mark",
+      "why": "The server writes this down too."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "RETR 2",
+      "title": "After the restart",
+      "why": "Its notebook is empty. It does not know who is asking.",
+      "result": "not logged in",
+      "blocked": true
+     }
+    ]
+   },
+   {
+    "name": "HTTP",
+    "actors": [
+     [
+      "client",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
+    ],
+    "begin": [
+     "The server is switched off and on between two requests",
+     "Can the client simply go on?"
+    ],
+    "lines": [
+     {
+      "from": "client",
+      "to": "server",
+      "says": "GET /a.html",
+      "title": "First request",
+      "why": "Method, file and site: all that is needed."
+     },
+     {
+      "from": "server",
+      "to": "client",
+      "says": "200 OK",
+      "title": "Answered and forgotten",
+      "why": "The server keeps nothing."
+     },
+     {
+      "from": "client",
+      "to": "server",
+      "says": "GET /b.png",
+      "title": "After the restart",
+      "why": "This request is complete in itself, so a new server can answer it as well as the old one.",
+      "result": "nothing lost"
+     }
+    ]
+   }
+  ]
+ }
+}
