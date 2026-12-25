@@ -3,7 +3,7 @@
   Tokens only; every selector starts with :root[data-ui='ink'].
 */
 :root[data-ui='ink'] .sj-panel { outline: none; }
-:root[data-ui='ink'] .sj-book { display: flex; flex-direction: column; gap: var(--s2); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-book { display: flex; flex-direction: column; gap: var(--s2); }
 :root[data-ui='ink'] .sj-note { margin: var(--s2) 0 0; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
 :root[data-ui='ink'] .sj-muted { color: var(--text-3); }
 :root[data-ui='ink'] .sj-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
@@ -15,10 +15,10 @@
 :root[data-ui='ink'] .sj-level { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; }
 :root[data-ui='ink'] .sj-num { text-align: end; }
 :root[data-ui='ink'] .sj-table [data-me] { background-color: var(--surface-1); }
-:root[data-ui='ink'] .sj-bank { max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-bank { }
 
 /* plan */
-:root[data-ui='ink'] .sj-plan { display: flex; flex-direction: column; gap: var(--s5); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-plan { display: flex; flex-direction: column; gap: var(--s5); }
 :root[data-ui='ink'] .sj-plan-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 :root[data-ui='ink'] .sj-plan-top .sj-note { margin: 0; }
 :root[data-ui='ink'] .sj-plan-actions { display: flex; gap: var(--s2); }
@@ -28,7 +28,7 @@
 :root[data-ui='ink'] .sj-level-block { margin-block: var(--s3) var(--s5); }
 :root[data-ui='ink'] .sj-level-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
 :root[data-ui='ink'] .sj-level-word { font-weight: var(--w-title); }
-:root[data-ui='ink'] .sj-sec { margin-block-start: var(--s7); max-inline-size: 840px; }
+:root[data-ui='ink'] .sj-sec { margin-block-start: var(--s7); }
 :root[data-ui='ink'] .sj-sec:first-child { margin-block-start: 0; }
 :root[data-ui='ink'] .sj-h2 { margin: 0 0 var(--s3); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); color: var(--text); }
 :root[data-ui='ink'] .sj-h3 { margin: 0 0 var(--s2); font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
@@ -151,7 +151,7 @@
 
 
 /* A subject with nothing written yet (InkSubject): one calm card that says so, and its real past questions. */
-:root[data-ui='ink'] .sj-soon { display: grid; gap: var(--s2); max-inline-size: 640px; padding: var(--card-pad); }
+:root[data-ui='ink'] .sj-soon { display: grid; gap: var(--s2); padding: var(--card-pad); }
 :root[data-ui='ink'] .sj-soon-badge { justify-self: start; padding: 2px 10px; border-radius: var(--r-full); background-color: var(--area-tint); color: var(--area-text); font: var(--w-label) var(--t-cap) / var(--lh-cap) var(--font-ui); }
 :root[data-ui='ink'] .sj-soon-title { margin: var(--s2) 0 0; color: var(--text); font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
 :root[data-ui='ink'] .sj-soon-line { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-ui) var(--font-ui); }

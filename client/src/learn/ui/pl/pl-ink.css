@@ -6,10 +6,13 @@
   :root[data-ui='ink'], and :is(.rf-prose, body) beats the reader's resets.
 */
 :root[data-ui='ink'] .plb { min-inline-size: 0; margin-block: var(--s7) 0; }
+/* The blocks' text fills the lesson's column like every other course (owner, 2026-12-25), and grows with it. */
+@media (min-width: 1440px) { :root[data-ui='ink'] .rf-col .plb { --t-ui: 1.0625rem; } }
+@media (min-width: 1800px) { :root[data-ui='ink'] .rf-col .plb { --t-ui: 1.125rem; } }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb + .nr-check { margin-block-start: var(--s7); }
 :root[data-ui='ink'] .plb-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-block-end: var(--s2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-h { margin: 0; color: var(--text); font: var(--w-label) var(--t-h3, 1.125rem) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb-say { max-inline-size: 68ch; margin: 0 0 var(--s3); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb-say { margin: 0 0 var(--s3); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-quiet { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-strong { margin: 0 0 var(--s2); color: var(--text); font-weight: var(--w-label); }
 :root[data-ui='ink'] .plb-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-inline-size: 0; padding: var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
@@ -237,7 +240,7 @@
 :root[data-ui='ink'] .pls-told { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 :root[data-ui='ink'] .pls-why { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s1); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-why, .pls-terms, .pls-uses) dt { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-why, .pls-terms, .pls-uses) dd { max-inline-size: 68ch; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-why, .pls-terms, .pls-uses) dd { color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-why dd { margin-block-end: var(--s2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-why .pls-idea { color: var(--text); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-terms { display: grid; gap: var(--s2) var(--s5); margin-block-start: var(--s4); padding-block-start: var(--s3); border-block-start: 1px solid var(--hair); }
@@ -274,11 +277,11 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-steps, .pls-rows, .pls-stops) > li { padding-block: var(--s2); padding-inline-start: calc(24px + var(--s3)); }
 :root[data-ui='ink'] .pls-n { position: absolute; inset-inline-start: 0; inset-block-start: var(--s2); display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text-2); font: var(--w-label) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-act { color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-because { max-inline-size: 68ch; color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-because { color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-rows { padding: var(--s2) var(--card-pad); border-radius: var(--r-md); background-color: var(--surface-1); box-shadow: var(--ui-solid); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-rows > li + li { border-block-start: 1px solid var(--hair); }
 :root[data-ui='ink'] .pls-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s4); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-row > p { flex: 0 1 auto; max-inline-size: 60ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-row > p { flex: 0 1 auto; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .pls-now { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb :is(.pls-var, .pls-out) { padding: 0 var(--s2); border-radius: var(--r-xs); background-color: var(--surface-2); color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1.7 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-var[data-fresh] { background-color: var(--area-tint); color: var(--text); }
@@ -286,10 +289,10 @@
 :root[data-ui='ink'] .pls-out-l { color: var(--text-2); font-family: var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-uses { display: grid; gap: var(--s3); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-sub { margin: var(--s4) 0 var(--s1); color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-list > li { position: relative; max-inline-size: 68ch; margin-block: var(--s1); padding-inline-start: var(--s4); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-list > li { position: relative; margin-block: var(--s1); padding-inline-start: var(--s4); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .pls-list > li::before { content: ''; position: absolute; inset-inline-start: 2px; inset-block-start: .7em; inline-size: 5px; block-size: 5px; border-radius: var(--r-full, var(--r-xs)); background-color: var(--text-3); }
 :root[data-ui='ink'] .pls-mistakes { display: grid; gap: var(--s3); }
-:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-mistakes p { display: flex; gap: var(--s2); max-inline-size: 68ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-mistakes p { display: flex; gap: var(--s2); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb .pls-mistakes .pls-seen { padding-inline-start: calc(16px + var(--s2)); color: var(--text-2); }
 :root[data-ui='ink'] .pls-mistakes svg { flex: none; margin-block-start: .35em; }
 :root[data-ui='ink'] .pls-no { color: var(--err); }
