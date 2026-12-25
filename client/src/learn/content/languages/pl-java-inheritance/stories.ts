@@ -57,6 +57,7 @@ const courier = story({
     ['sign', 'whoever opened signs in their own way'],
     ['done', 'the courier never asked who it was'],
   ],
+  snug: true,
   play: (t, v) => {
     const who = words(v.s, 2, 4, 4)
     for (const x of who) if (!SIGNS[x]) throw new Error('Type Asha, Gran or Shop, with spaces between them.')

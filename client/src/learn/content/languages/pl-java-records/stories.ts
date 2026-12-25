@@ -19,6 +19,7 @@ const guard = story({
     ['out', 'an impossible number: stay outside'],
     ['done', 'inside, nobody asks again'],
   ],
+  snug: true,
   play: (t, v) => {
     const a = wholes(v.a, -99, 99, 2, 5)
     const D = t.array('door', a, { label: 'waiting at the door', index: false })

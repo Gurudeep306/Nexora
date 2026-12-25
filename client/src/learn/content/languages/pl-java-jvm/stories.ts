@@ -18,9 +18,10 @@ const cook = story({
     ['heart', 'known by heart: no reading any more'],
     ['done', 'was the learning worth it?'],
   ],
+  snug: true,
   play: (t, v) => {
     const n = whole(v.n, 1, 6, 'a number')
-    const M = t.array('min', [], { label: 'minutes, each time', bars: true, capacity: n, index: false, dense: true })
+    const M = t.array('min', [], { label: 'minutes, each time', bars: true, index: false })
     let sum = 0
     t.step('start', 'A new dish. Nobody learns a recipe by heart before knowing if it will be cooked again.')
     for (let i = 1; i <= n; i++) {
@@ -52,6 +53,7 @@ const desk = story({
     ['move', 'what is left goes into the cupboard'],
     ['done', 'the tray is empty for tomorrow'],
   ],
+  snug: true,
   play: (t, v) => {
     const a = wholes(v.a, 0, 9, 2, 5)
     const T = t.array('tray', a, { label: 'the tray', capacity: a.length, index: false })

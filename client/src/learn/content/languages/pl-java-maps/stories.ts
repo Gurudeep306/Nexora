@@ -89,6 +89,7 @@ const cards = story({
     ['card', 'back of one box, right place in the other'],
     ['done', 'the same cards, in two orders'],
   ],
+  snug: true,
   play: (t, v) => {
     const all = words(v.s, 2, 5, 4)
     if (new Set(all).size < all.length) throw new Error('Type each name only once.')

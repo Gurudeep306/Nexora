@@ -18,6 +18,7 @@ const back = story({
     ['stay', 'not shorter: stay here'],
     ['done', 'the line is in order'],
   ],
+  snug: true,
   play: (t, v) => {
     const cm = wholes(v.cm, 50, 250, 2, 4)
     const L = t.array('line', [cm[0]], { label: 'the line, in cm', bars: true, index: false, capacity: cm.length })
@@ -59,11 +60,12 @@ const deal = story({
     ['lay', 'lay the next card on the pile of its class'],
     ['done', 'look at the names within each pile'],
   ],
+  snug: true,
   play: (t, v) => {
     const c = wholes(v.c, 1, 3, 5, 5)
     const all = [1, 2, 3].filter((k) => c.includes(k))
-    const G = t.grid('cards', [NAMES, [...c]], { label: 'the cards', rowLabels: ['name', 'class'], colLabels: ['', '', '', '', ''], dense: true })
-    const piles = new Map(all.map((k) => [k, t.array(`p${k}`, [], { label: `class ${k}`, capacity: c.filter((x) => x === k).length, index: false, dense: true })]))
+    const G = t.grid('cards', [NAMES, [...c]], { label: 'the cards: a name, and a class', rowLabels: ['', ''], colLabels: ['', '', '', '', ''], dense: true })
+    const piles = new Map(all.map((k) => [k, t.array(`p${k}`, [], { label: `class ${k}`, capacity: c.filter((x) => x === k).length, index: false, inline: true })]))
     t.step('start', 'Sorted by name already. Will that order survive?')
     c.forEach((k, i) => {
       G.clear()

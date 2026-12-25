@@ -524,7 +524,7 @@ const optional: Page = {
         },
         {
           title: 'Two steps on a closed box',
-          ask: 'The box holds `" asha "`. What does `box.map(String::strip).map(String::length).orElse(0)` give?',
+          ask: 'The box holds `" asha "`. What does `box.map(String::strip)`, then `.map(String::length)`, then `.orElse(0)` give?',
           work: ['The first map takes the spaces off: asha.', 'The second one gives its length: 4.', 'The box is full, so the spare 0 isn’t needed.'],
           answer: '4. With an empty box, both steps are left out, and it is 0.',
         },

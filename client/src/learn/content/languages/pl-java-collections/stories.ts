@@ -21,6 +21,7 @@ const stall = story({
     ['again', 'sold before: only in the first'],
     ['done', 'now ask the questions'],
   ],
+  snug: true,
   play: (t, v) => {
     const sold = words(v.s, 2, 5, 4)
     const S = t.array('sales', [], { label: 'notebook 1: every sale, in order', capacity: sold.length })

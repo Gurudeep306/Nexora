@@ -21,6 +21,7 @@ const post = story({
     ['add', 'its bag is there: put the letter in'],
     ['done', 'every letter is in a bag'],
   ],
+  snug: true,
   play: (t, v) => {
     const towns = words(v.s, 2, 5, 5)
     const L = t.array('letters', towns.map((_, i) => i + 1), { label: 'the letters', index: false })
@@ -57,6 +58,7 @@ const juice = story({
     ['press', 'press it, and hand over the glass'],
     ['done', 'closing time'],
   ],
+  snug: true,
   play: (t, v) => {
     const n = whole(v.n, 0, 3, 'a number of customers')
     const JOBS = ['wash', 'cut', 'press']
@@ -92,6 +94,7 @@ const bags = story({
     ['none', 'an empty bag: nothing falls out'],
     ['done', 'one row of things, no bags left'],
   ],
+  snug: true,
   play: (t, v) => {
     const inside = String(v.s ?? '').split('/').map((b) => b.trim().split(/\s+/).filter(Boolean))
     const all = inside.flat()

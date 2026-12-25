@@ -47,6 +47,7 @@ const hunt = story({
   legend: { active: 'you are here', done: 'behind you' },
   inputs: [num('n', 'You want note', 3, 0, 4)],
   random: () => ({ n: String(rint(0, 4)) }),
+  snug: true,
   plain: [
     ['start', 'you know only where the first note is'],
     ['go', 'read the note, and go where it says'],
@@ -54,8 +55,8 @@ const hunt = story({
   ],
   play: (t, v) => {
     const n = whole(v.n, 0, 4, 'a note')
-    const places = ['oak', 'car', 'mat', 'pot', 'box']
-    const L = t.list('hunt', places, { label: 'from note to note' })
+    const places = ['tree', 'garage', 'mat', 'basket', 'shed']
+    const L = t.list('hunt', places, { label: 'from note to note', showHead: false })
     const ids = L.ids()
     L.role(ids[0], 'active')
     t.step('start', `Note 0 is at the ${places[0]}. Where note ${n} is, nobody has told you.`)

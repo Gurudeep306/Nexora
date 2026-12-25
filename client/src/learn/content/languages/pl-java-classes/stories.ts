@@ -94,6 +94,7 @@ const school = story({
     ['join', 'the count goes up, and the pupil gets it'],
     ['done', 'who could tell how many there are?'],
   ],
+  snug: true,
   play: (t, v) => {
     const n = whole(v.n, 1, 5, 'a number of pupils')
     const C = t.array('office', [0], { label: 'the office: one count for all', index: false })

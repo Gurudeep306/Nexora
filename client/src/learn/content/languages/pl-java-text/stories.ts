@@ -17,6 +17,7 @@ const letter = story({
     ['word', 'one more word on each of them'],
     ['done', 'add up what the hand has written'],
   ],
+  snug: true,
   play: (t, v) => {
     const n = whole(v.n, 1, 6, 'a number of words')
     const P = t.array('paper', [], { label: 'paper: words written each time', capacity: n, index: false, dense: true })

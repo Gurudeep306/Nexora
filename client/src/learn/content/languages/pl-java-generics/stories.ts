@@ -19,6 +19,7 @@ const jars = story({
     ['salt', 'salt: the label stops it, the other jar not'],
     ['tea', 'now make tea from the jar with no label'],
   ],
+  snug: true,
   play: (t, v) => {
     const s = words(v.s, 1, 4, 5).map((x) => x.toLowerCase())
     if (s.some((x) => x !== 'sugar' && x !== 'salt')) throw new Error('Type sugar or salt, with spaces between them.')

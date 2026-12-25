@@ -51,6 +51,7 @@ const canteen = story({
     ['line', 'from the line: the one in front'],
     ['done', 'compare the two orders'],
   ],
+  snug: true,
   play: (t, v) => {
     const k = whole(v.k, 1, 3, 'a number')
     const P = t.array('pile', [3, 2, 1], { label: 'pile of plates, the top one on the left', index: false })
@@ -87,6 +88,7 @@ const urgent = story({
     ['next', 'a doctor is free: find the most urgent'],
     ['done', 'the room is empty'],
   ],
+  snug: true,
   play: (t, v) => {
     const a = wholes(v.a, 1, 9, 2, 5)
     const R = t.array('room', a, { label: 'waiting, as they came', index: false })
@@ -121,6 +123,7 @@ const show = story({
     ['home', 'not better: go home'],
     ['done', 'the best three are left'],
   ],
+  snug: true,
   play: (t, v) => {
     const a = wholes(v.a, 0, 99, 3, 6)
     const S = t.array('stage', a, { label: 'the singers, in order', index: false, dense: true })
