@@ -64,7 +64,7 @@ const ticket = story({
     const order = wholes(v.order, 1, 3, 3, 3)
     if (new Set(order).size !== 3) throw new Error('Use 1, 2 and 3, each once.')
     const S = t.grid('slips', [order.map((n) => SLIPS[n - 1])], { label: 'the slips, as you hand them over', dense: true })
-    const G = t.grid('ticket', [[''], [''], ['']], { label: 'the ticket', rowLabels: ['line 1', 'line 2', 'line 3'] })
+    const G = t.grid('ticket', [[''], [''], ['']], { label: 'the ticket', rowLabels: ['line 1', 'line 2', 'line 3'], dense: true })
     t.step('start', 'Slip 1 is the train, slip 2 where it starts, slip 3 where it goes. The helper reads none of that.')
     order.forEach((n, i) => {
       S.clear().role(0, i, 'active')
@@ -97,7 +97,7 @@ const typewriter = story({
   ],
   play: (t, v) => {
     const lever = whole(v.lever, 0, 2, 'a piece')
-    const G = t.grid('paper', [Array(9).fill(''), Array(9).fill('')], { label: 'the paper', rowLabels: ['line 1', 'line 2'], dense: true })
+    const G = t.grid('paper', [Array(9).fill(''), Array(9).fill('')], { label: 'the paper', dense: true })
     let r = 0
     let c = 0
     t.step('start', 'Three pieces to type: TEA, three dots, HOT. The tip stands at the top left.')

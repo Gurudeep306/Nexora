@@ -123,7 +123,7 @@ const cart = story({
   ],
   play: (t, v) => {
     const counts = wholes(v.counts, 0, 99, 1, 4)
-    const G = t.grid('signs', counts.map((n) => [n, '', 'in your cart']), { dense: true })
+    const G = t.grid('signs', counts.map((n) => [n, '', 'in cart']), { dense: true })
     t.step('start', 'The number is there, and so is the end of the sentence. The word between them is missing.')
     counts.forEach((n, i) => {
       const word = n === 1 ? 'item' : 'items'
@@ -154,27 +154,27 @@ const cinema = story({
   ],
   play: (t, v) => {
     const from = whole(v.from, 6, 18, 'an age')
-    const G = t.grid('door', PEOPLE.map(([p]) => [p, '', '', '']), { colLabels: ['who', 'ticket', 'age', 'they hear'], dense: true })
+    const G = t.grid('door', PEOPLE.map(([p]) => [p, '', '', '']), { colLabels: ['who', 'ticket', 'age', 'result'], dense: true })
     t.step('start', `Tonight’s film is for ages from ${from}.`)
     PEOPLE.forEach(([name, has, age], i) => {
       G.set(i, 1, has ? 'yes' : 'no')
       G.clear().role(i, 1, 'active')
       t.step('ticket', `${name}: do you have a ticket? ${has ? 'Yes.' : 'No.'}`)
       if (!has) {
-        G.set(i, 3, 'buy one')
+        G.set(i, 3, 'desk')
         G.clear().role(i, 2, 'dim').role(i, 3, 'removed')
         t.step('desk', '“Buy a ticket, please.” Nobody asks for an age: it would change nothing.')
         return
       }
       const ok = age >= from
       G.set(i, 2, age)
-      G.set(i, 3, ok ? 'come in' : 'too young')
+      G.set(i, 3, ok ? 'in' : 'young')
       G.clear().role(i, 2, 'active').role(i, 3, ok ? 'pick' : 'removed')
       if (ok) t.step('enter', `Now the age: ${age}. That is ${from} or more: “come in”.`)
       else t.step('young', `Now the age: ${age}. That is below ${from}: “sorry, too young”. Another ticket would not help.`)
     })
     G.clear()
-    t.step('done', 'Two people can be turned away for two different reasons, and each hears the right one.')
+    t.step('done', 'No ticket, too young, or come in: three endings. Whoever has to turn back hears the reason that is theirs.')
   },
 })
 

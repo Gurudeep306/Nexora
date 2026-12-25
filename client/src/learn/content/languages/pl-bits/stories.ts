@@ -23,7 +23,7 @@ const fingers = story({
   ],
   play: (t, v) => {
     const upto = whole(v.upto, 1, 12, 'a number')
-    const G = t.grid('hand', [WORTH, WORTH.map(() => '')], { rowLabels: ['worth', 'finger'] })
+    const G = t.grid('hand', [WORTH, WORTH.map(() => '')], { rowLabels: ['worth', 'finger'], dense: true })
     const up = (n: number, i: number) => Math.floor(n / WORTH[i]) % 2 === 1
     t.step('start', 'Five fingers, all down. The count is 0.')
     for (let n = 1; n <= upto; n++) {
@@ -63,7 +63,7 @@ const storm = story({
     const before = [true, true, false, false, true, false]
     const after = before.map((x, i) => (hit.includes(i + 1) ? !x : x))
     const say = (x: boolean) => (x ? 'on' : 'off')
-    const G = t.grid('lamps', [before.map(say), after.map(say), before.map(() => '')], { rowLabels: ['before', 'after', 'changed'], dense: true })
+    const G = t.grid('lamps', [before.map(say), after.map(say), before.map(() => '')], { rowLabels: ['first', 'then', 'mark'], dense: true })
     t.step('start', 'Six lamps. You wrote down which were on, and wrote them down again after the storm.')
     before.forEach((x, i) => {
       G.keep('found').role(0, i, 'active').role(1, i, 'active')
@@ -144,7 +144,7 @@ const cover = story({
     const at = whole(v.at, 1, 5, 'a switch') - 1
     const on = [true, false, true, true, false]
     const was = on[at]
-    const G = t.grid('row', ROOMS.map((r, i) => [r, on[i] ? 'on' : 'off', '']), { colLabels: ['room', 'lamp', 'card'] })
+    const G = t.grid('row', ROOMS.map((r, i) => [r, on[i] ? 'on' : 'off', '']), { colLabels: ['room', 'lamp', 'card'], dense: true })
     t.step('start', `You want the ${ROOMS[at]} lamp off, and nobody else may notice.`)
     ROOMS.forEach((_, i) => (G.set(i, 2, i === at ? 'hole' : 'cover'), G.role(i, 2, i === at ? 'pick' : 'dim')))
     t.step('cut', `The card gets one hole, at the ${ROOMS[at]}. Making it needs no look at the lamps.`)

@@ -110,7 +110,7 @@ const years = story({
   ],
   play: (t, v) => {
     const list = wholes(v.years, 1, 9999, 1, 4)
-    const G = t.grid('years', list.map((y) => [y, '', '', '', '']), { colLabels: ['year', 'by 4', 'century', 'by 400', 'days'], dense: true })
+    const G = t.grid('years', list.map((y) => [y, '', '', '', '']), { colLabels: ['year', 'by 4', '100', '400', 'days'], dense: true })
     t.step('start', 'One rule for all of them: every fourth year, but not a century, unless it divides by 400.')
     const say = (r: number, c: number, yes: boolean) => {
       G.set(r, c, yes ? 'yes' : 'no')
@@ -163,14 +163,14 @@ const party = story({
   play: (t, v) => {
     const c = whole(v.children, 0, 10, 'a number of children')
     const s = whole(v.sweets, 0, 30, 'a number of sweets')
-    const G = t.grid('questions', [['did anyone come?', ''], ['two for each?', '']])
+    const G = t.grid('questions', [['anyone there?', ''], ['two for each?', '']])
     t.step('start', `${s} sweets and ${c} ${c === 1 ? 'child' : 'children'}. Can everyone have at least two?`)
     G.set(0, 1, c ? 'yes' : 'no')
     G.role(0, 1, 'active')
     t.step('came', `Did any children come? ${c ? `Yes, ${c}.` : 'No.'}`)
     if (!c) {
       G.clear().role(1, 0, 'dim').role(1, 1, 'dim')
-      t.step('skip', 'Then don’t share. Ten sweets among nobody: how many each? That question has no answer, so it is never asked.')
+      t.step('skip', 'Then don’t share. Sweets among nobody: how many each? That question has no answer, so it is never asked.')
       G.role(0, 1, 'pick')
       t.step('done', 'The answer is no, and the first question alone decided it.')
       return

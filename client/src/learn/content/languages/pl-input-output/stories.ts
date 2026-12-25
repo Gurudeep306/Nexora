@@ -100,13 +100,13 @@ const phone = story({
   play: (t, v) => {
     const n = [whole(v.a, 1, 99, 'a weight'), whole(v.b, 1, 99, 'a weight')]
     const heard = [...String(n[0]), 'pause', ...String(n[1])]
-    const H = t.array('heard', heard.map(() => ''), { label: 'what is heard', index: false })
+    const H = t.array('heard', heard.map(() => ''), { label: 'what is heard, – is a pause', index: false })
     const G = t.grid('paper', [[''], ['']], { rowLabels: ['weight 1', 'weight 2'] })
     t.step('start', 'You read the scale aloud, one digit after another.')
     let r = 0
     let now = 0
     heard.forEach((x, i) => {
-      H.set(i, x)
+      H.set(i, x === 'pause' ? '–' : x)
       H.clear()
       H.role(i, 'active')
       if (x === 'pause') {

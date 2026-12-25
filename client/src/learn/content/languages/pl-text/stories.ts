@@ -66,11 +66,11 @@ const sms = story({
   ],
   play: (t, v) => {
     const n = whole(v.n, 1, 200, 'a number of letters')
-    const G = t.grid('strip', [[n, '', ''], [n, '', '']], { rowLabels: ['English', 'Hindi'], colLabels: ['letters', 'squares', `of ${ROOM}`] })
+    const G = t.grid('strip', [[n, '', ''], [n, '', '']], { rowLabels: ['English', 'Hindi'], colLabels: ['letters', 'squares', 'fits?'], dense: true })
     const line = (r: number, each: number) => {
       const need = n * each
       G.set(r, 1, need)
-      G.set(r, 2, need <= ROOM ? 'fits' : 'too long')
+      G.set(r, 2, need <= ROOM ? 'yes' : 'no')
       G.clear().role(r, 1, 'active').role(r, 2, need <= ROOM ? 'pick' : 'removed')
       return need
     }
@@ -101,7 +101,7 @@ const dictation = story({
   play: (t, v) => {
     const knock = whole(v.knock, 0, 1, '1 or 0') === 1
     const say = ['She', 'said', 'quote', 'Hi', 'quote']
-    const G = t.grid('pages', say.map(() => ['', '']), { colLabels: ['you say', 'on the page'] })
+    const G = t.grid('pages', say.map(() => ['', '']), { colLabels: ['you say', 'on the page'], dense: true })
     t.step('start', knock ? 'You agree on one thing: after a knock on the table, the next word is meant as a sign.' : 'You agree on nothing. Your friend writes down every word they hear.')
     say.forEach((w, i) => {
       const sign = w === 'quote'
@@ -170,15 +170,21 @@ const wedding = story({
     const at = whole(v.at, 1, 5, 'a place') - 1
     const right = [...'MEENA']
     const wrong = right.map((c, i) => (i === at ? 'X' : c))
-    const G = t.grid('cards', [wrong, right.map(() => '')], { rowLabels: ['printed', 'new'] })
+    const G = t.grid('cards', [wrong, right.map(() => '')], { rowLabels: ['old', 'new'], dense: true })
     G.role(0, at, 'removed')
     t.step('old', `The card says ${wrong.join('')}. The ink is dry, so scratching at it only makes it worse.`)
-    for (let i = 0; i < at; i++) (G.set(1, i, right[i]), G.role(1, i, 'done'))
+    for (let i = 0; i < at; i++) {
+      G.set(1, i, right[i])
+      G.role(1, i, 'done')
+    }
     t.step('front', at ? `Take a new card. Copy the ${at === 1 ? 'letter' : `${at} letters`} before the mistake.` : 'Take a new card. There is nothing before the mistake.')
     G.set(1, at, right[at])
     G.role(1, at, 'write')
     t.step('fix', `Now the right letter: ${right[at]}, not X.`)
-    for (let i = at + 1; i < 5; i++) (G.set(1, i, right[i]), G.role(1, i, 'done'))
+    for (let i = at + 1; i < 5; i++) {
+      G.set(1, i, right[i])
+      G.role(1, i, 'done')
+    }
     t.step('back', at < 4 ? `Copy the rest as it was.` : 'Nothing comes after it.')
     G.clear()
     for (let i = 0; i < 5; i++) G.role(0, i, 'dim')

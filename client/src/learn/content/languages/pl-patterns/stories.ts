@@ -41,7 +41,10 @@ const floor = story({
         }
       else {
         before()
-        for (let c = 0; c < tiles; c++) (G.set(r, c, '■'), G.role(r, c, 'write'))
+        for (let c = 0; c < tiles; c++) {
+          G.set(r, c, '■')
+          G.role(r, c, 'write')
+        }
         t.step('row', `Row ${r + 1}: again ${tiles} tile${tiles === 1 ? '' : 's'}, from the left wall. Exactly the work of row 1.`)
       }
       if (r < rows - 1) t.step('down', `Only now move down, to row ${r + 2}, and count the tiles from 1 again.`)
@@ -71,7 +74,10 @@ const chairs = story({
     for (let r = 0; r < rows; r++) {
       G.clear()
       for (let y = 0; y < r; y++) for (let x = 0; x <= y; x++) G.role(y, x, 'done')
-      for (let x = 0; x <= r; x++) (G.set(r, x, '■'), G.role(r, x, 'write'))
+      for (let x = 0; x <= r; x++) {
+        G.set(r, x, '■')
+        G.role(r, x, 'write')
+      }
       t.step('row', `This is row ${r + 1}, so ${r + 1} chair${r ? 's' : ''}. No need to look at the row before.`)
     }
     G.clear()
@@ -104,7 +110,10 @@ const title = story({
       const free = (width - w.length) / 2
       G.clear()
       for (let y = 0; y < r; y++) for (let x = 0; x < width; x++) if (/[A-Z]/.test(String(G.rows[y][x]))) G.role(y, x, 'done')
-      for (let x = 0; x < free; x++) (G.set(r, x, '·'), G.role(r, x, 'window'))
+      for (let x = 0; x < free; x++) {
+        G.set(r, x, '·')
+        G.role(r, x, 'window')
+      }
       t.step('space', free ? `“${w}” has ${w.length} letter${w.length === 1 ? '' : 's'}, so ${width - w.length} squares stay free. Half of them go in front: ${free}.` : `“${w}” fills the whole line. No space at all.`)
       for (let x = 0; x < free; x++) G.role(r, x, null)
       ;[...w].forEach((ch, k) => (G.set(r, free + k, ch), G.role(r, free + k, 'write')))
@@ -147,7 +156,10 @@ const table = story({
     for (let r = 2; r <= n; r++) {
       G.clear()
       for (let y = 0; y < r - 1; y++) for (let x = 0; x < n; x++) G.role(y, x, 'done')
-      for (let c = 1; c <= n; c++) (G.set(r - 1, c - 1, r * c), G.role(r - 1, c - 1, 'write'))
+      for (let c = 1; c <= n; c++) {
+        G.set(r - 1, c - 1, r * c)
+        G.role(r - 1, c - 1, 'write')
+      }
       t.step('row', `Row ${r}: ${names.map((c) => r * Number(c)).join(', ')}. The columns begin at 1 again.`)
     }
     G.clear().role(n - 1, n - 1, 'active')
@@ -183,7 +195,10 @@ const frame = story({
     for (let r = 0; r < n; r++) {
       old()
       if (r === 0 || r === n - 1) {
-        for (let c = 0; c < n; c++) (G.set(r, c, '■'), G.role(r, c, 'write'))
+        for (let c = 0; c < n; c++) {
+          G.set(r, c, '■')
+          G.role(r, c, 'write')
+        }
         t.step(r ? 'bottom' : 'top', r ? 'The last row is edge all along: wood on every square.' : 'The first row is edge all along: wood on every square.')
         continue
       }

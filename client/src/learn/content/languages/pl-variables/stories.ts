@@ -133,7 +133,7 @@ const seats = story({
   play: (t, v) => {
     const now = whole(v.now, 41, 90, 'a number of seats')
     const miss = whole(v.miss, 1, 3, 'a place') - 1
-    const G = t.grid('places', PLACES.map(() => [40]), { rowLabels: PLACES })
+    const G = t.grid('places', PLACES.map(() => [40]), { rowLabels: PLACES, dense: true })
     t.step('old', `The bus has 40 seats, and three places say so. The new one has ${now}.`)
     PLACES.forEach((p, i) => {
       if (i === miss) return
@@ -144,7 +144,7 @@ const seats = story({
     G.clear().role(miss, 0, 'removed')
     t.step('forget', `The ${PLACES[miss]} still says 40. The two others are right, so nobody notices for weeks.`)
     G.clear()
-    PLACES.forEach((_, i) => G.set(i, 0, 'see notice'))
+    PLACES.forEach((_, i) => G.set(i, 0, 'notice'))
     const N = t.array('notice', [40], { label: 'notice: seats in the bus', index: false })
     N.role(0, 'pick')
     t.step('notice', 'Now begin again. One notice holds the number, and the three places only point to it.')
