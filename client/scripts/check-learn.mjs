@@ -236,6 +236,9 @@ try {
         const ex = shown.filter((b) => b.t === 'examples').flatMap((b) => b.items)
         if (ex.length < 2) err(T, `page ${p.id}: ${ex.length} more worked examples (at least 2, in an examples block)`)
         for (const x of ex) if (!x.ask?.trim() || !x.answer?.trim() || !x.work?.length) err(T, `page ${p.id}: the example "${x.title}" lacks its question, working or answer`)
+        // "100111. The lowest …" is read as item 100111 of a numbered list, and the number vanishes from the page.
+        for (const b of shown) if (['think', 'examples', 'steps'].includes(b.t))
+          for (const x of b.items ?? []) for (const s of [x.md, x.answer, ...(x.work ?? [])]) if (/^\s*\d+[.)] /.test(s ?? '')) err(T, `page ${p.id}: "${s.slice(0, 30)}…" starts like a numbered list; begin with a word`)
       })
     const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
     if (unused.length) warn(T, `animations not used on any page: ${unused.join(', ')}`)

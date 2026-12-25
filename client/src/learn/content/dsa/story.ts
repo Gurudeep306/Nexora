@@ -47,3 +47,6 @@ export function story(s: {
     run: (v) => trace((t) => s.play(t, v as Values)),
   }
 }
+
+/** 13 → ¹³, for powers inside a step's line. */
+export const sup = (n: number) => String(n).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])

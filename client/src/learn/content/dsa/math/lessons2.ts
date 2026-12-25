@@ -245,7 +245,7 @@ export const inclusionExclusion: Page = {
         { term: '|A|', md: 'How many things are in A.' },
       ],
     },
-    { t: 'viz', algo: 'math-clubs', caption: 'Set "both" to 0 and then to 5.' },
+    { t: 'viz', algo: 'math-clubs', caption: 'Set "both" to 0 and then to 4.' },
     {
       t: 'think',
       items: [
