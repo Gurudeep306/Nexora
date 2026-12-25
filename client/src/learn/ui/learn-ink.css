@@ -151,5 +151,31 @@
 :root[data-ui='ink'] .nr-deeper > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 :root[data-ui='ink'] .nr-deeper-body { padding: 0 var(--card-pad) var(--card-pad); }
 @media (prefers-reduced-motion: reduce) { :root[data-ui='ink'] .nr-deeper-chev { transition: none; } }
+/* The path from the problem to the method: one line down the side, a dot per question, the last one filled (the method is found). */
+:root[data-ui='ink'] .lbi-think { margin-block: var(--s5); }
+:root[data-ui='ink'] .lbi-think .nx-aside-label { margin: 0 0 var(--s3); color: var(--area-text); }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol { margin: 0; padding: 0; list-style: none; }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li { position: relative; margin: 0; padding: 0 0 var(--s4) var(--s5); }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li:last-child { padding-block-end: 0; }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li::before {
+  content: ''; position: absolute; inset-inline-start: 0; inset-block-start: 0.45em; box-sizing: border-box; inline-size: 11px; block-size: 11px;
+  border: 2px solid var(--area-solid); border-radius: var(--r-full);
+}
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li:last-child::before { background-color: var(--area-solid); }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li:not(:last-child)::after {
+  content: ''; position: absolute; inset-inline-start: 5px; inset-block: calc(0.45em + 13px) -0.35em; inline-size: 1px; background-color: var(--line, var(--color-border));
+}
+:root[data-ui='ink'] .rf-prose .lbi-think-ask { margin: 0 0 2px; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .rf-prose .lbi-think > ol > li > :last-child { margin-block-end: 0; }
+/* More worked examples: the question is always readable, the working opens under it. */
+:root[data-ui='ink'] .lbi-example + .lbi-example { border-block-start: 1px solid var(--line, var(--color-border)); }
+:root[data-ui='ink'] .lbi-example > summary { display: flex; align-items: center; gap: var(--s3); min-block-size: 44px; padding-block: var(--s3); cursor: pointer; list-style: none; }
+:root[data-ui='ink'] .lbi-example > summary::-webkit-details-marker { display: none; }
+:root[data-ui='ink'] .lbi-example > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .lbi-example-ask { flex: 1; min-inline-size: 0; display: grid; gap: 2px; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] .lbi-example-ask > b { font: var(--w-label) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .lbi-example > summary > .nr-deeper-chev { flex: none; }
+:root[data-ui='ink'] .lbi-example[open] > summary > .nr-deeper-chev { transform: rotate(90deg); }
+:root[data-ui='ink'] .rf-prose .lbi-example-answer { margin: 0 0 var(--s4); color: var(--text); }
 :root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child,
 :root[data-ui='ink'] :is(.rf-prose, body) .nr-deeper-body > :last-child > :last-child { margin-block-end: 0; }

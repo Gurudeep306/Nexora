@@ -15,6 +15,32 @@ export const xorTricks: Page = {
       md: 'A million numbers, each written twice, except one. A hash set would find it, but needs memory for all of them. One variable is enough, because XOR makes every pair disappear.',
     },
     {
+      t: 'why',
+      problem: 'Every guest at a party left a pair of shoes with a number on both. One shoe is alone. Which number is it?',
+      first: 'Remember each number you saw, and cross it out when the second one comes.',
+      hurts: 'For ten lakh numbers you keep up to five lakh in memory, only to find a single one.',
+      idea: 'Use a switch that **undoes itself**: pressing it twice changes nothing. XOR is such a switch for every bit, so each pair vanishes without being remembered.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'XOR', md: '1 where two bits differ. Written `^`.' },
+        { term: 'Cancel', md: 'x ^ x = 0. The second press undoes the first.' },
+        { term: 'Any order', md: 'a ^ b ^ a is the same as a ^ a ^ b, so pairs need not be neighbours.' },
+        { term: 'Single', md: 'The value that has no partner.' },
+      ],
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How would I look for the single one?', md: 'I would keep a list of all I have seen, and cross out a number when it comes again. For a million numbers that is a long list.' },
+        { ask: 'What do I really need from the list?', md: 'Not the numbers. Only that a second one **undoes** the first.' },
+        { ask: 'Which operation undoes itself?', md: 'A light switch: press twice, and all is as before. XOR does this for every bit.' },
+        { ask: 'But the partners don’t stand side by side.', md: 'They need not. Whether a lamp is on depends only on **how often** it was pressed, not on when.' },
+        { ask: 'When should I think of XOR?', md: 'At "all twice but one", "one is missing", "find what changed", or when something should be undone by the same step.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bit-xor-cancel',
       caption: 'XOR everything in. Each pair flips the same bits twice, so it leaves no trace.',
@@ -28,6 +54,17 @@ export const xorTricks: Page = {
       t: 'idea',
       md: '**XOR cancels pairs in any order. XOR is its own undo: (a ^ b) ^ b = a.**',
       points: ['One single among pairs: XOR everything', 'Missing number: XOR 0 … n with the list', 'Two singles: split by a bit where they differ', 'Range XOR: prefix XORs, p[r] ^ p[l − 1]'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 4, 7, 2, 7, 4',
+      items: [
+        { title: 'Start with 0, then 4', md: '000 ^ 100 = 100.' },
+        { title: 'Then 7', md: '100 ^ 111 = 011. The number means nothing now, and that is fine.' },
+        { title: 'Then 2', md: '011 ^ 010 = 001.' },
+        { title: 'The second 7', md: '001 ^ 111 = 110. The 7 is gone again.' },
+        { title: 'The second 4', md: '110 ^ 100 = 010 = 2. Only the single is left.' },
+      ],
     },
     {
       t: 'viz',
@@ -128,6 +165,38 @@ void two_singles(const int *a, int n, int *p, int *q) {
         { op: 'Range XOR queries', time: 'O(n + q)', space: 'O(n)' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'The single one',
+          ask: '5, 9, 5, 3, 9: XOR all.',
+          work: ['5 ^ 5 = 0 and 9 ^ 9 = 0.', '0 ^ 3.'],
+          answer: '3',
+        },
+        {
+          title: 'The missing number',
+          ask: 'The list holds 0 to 4 but one: 3, 0, 4, 1. Which is missing?',
+          work: ['XOR of 0 to 4: 4.', 'XOR of the list: 3 ^ 0 ^ 4 ^ 1 = 6.', '4 ^ 6.'],
+          answer: '2',
+        },
+        {
+          title: 'A secret message',
+          ask: 'The message is 1011, the key 0110. What is sent, and how is it read?',
+          work: ['1011 ^ 0110 = 1101 is sent.', '1101 ^ 0110 = 1011.'],
+          answer: 'the same key locks and opens',
+        },
+      ],
+    },
+    { t: 'viz', algo: 'bit-raid', caption: 'In real use: the spare disk is the XOR of the others.' },
+    {
+      t: 'world',
+      items: [
+        { place: 'Saving a broken disk', md: 'RAID 5 stores the XOR of the other disks. If one dies, XOR of the rest gives its data back.' },
+        { place: 'A missing number', md: 'Rolls 0 to n, one absent: XOR the full list with the present one.' },
+        { place: 'Checking a transfer', md: 'A parity bit is the XOR of all the bits. One flipped bit is noticed.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-xr-self', 'bit-q-xr-missing', 'bit-q-xr-swap', 'bit-q-xr-thrice', 'bit-q-xr-prefix'] },
     {
       t: 'deeper',
@@ -159,6 +228,32 @@ export const countingBits: Page = {
       md: 'How many 1 bits does 108 have? Checking all 64 positions works, but there is a loop that runs once per 1 bit, and a table of all counts from 0 to n that costs one addition per number.',
     },
     {
+      t: 'why',
+      problem: 'Two photos have a 64-bit fingerprint each. The fewer places where they differ, the more alike they are. So you count 1 bits, for a crore of photos.',
+      first: 'Look at each of the 64 places in turn.',
+      hurts: 'That is 64 crore steps, even if a number has only two 1s in it.',
+      idea: '**Jump from 1 to 1.** `n & (n − 1)` wipes the lowest 1, so you take as many steps as there are 1s and no more.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Popcount', md: 'How many 1 bits a number has.' },
+        { term: 'Lowest set bit', md: 'The 1 that stands furthest to the right.' },
+        { term: 'Hamming distance', md: 'In how many places two numbers differ.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-photo-twins', caption: 'Give both photos numbers that are close: 127 and 128. Are they alike?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I count the 1s?', md: 'Look at the last bit, shift, and repeat. That takes a step for each place, also for the zeros.' },
+        { ask: 'Can I jump over the zeros?', md: 'I need a step that goes straight to the lowest 1. What happens to it when I take 1 away?' },
+        { ask: 'Try it: 101000 − 1.', md: 'It gives 100111. The lowest 1 fell, all below turned over, and all above **stayed**. AND with the old number keeps only what stayed.' },
+        { ask: 'I need the count for all numbers up to n. Again each by itself?', md: 'No. i without its last bit is i >> 1. That is a smaller number, and I have its count already. Add the last bit.' },
+        { ask: 'And differences between many numbers?', md: 'Don’t compare pairs. Look at one **column**: each 0 differs from each 1 in it. Multiply, then add up the columns.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bit-kernighan',
       caption: 'n & (n − 1) clears the lowest 1. Count the steps until n is 0.',
@@ -172,6 +267,16 @@ export const countingBits: Page = {
       t: 'idea',
       md: '**popcount(n) = popcount(n >> 1) + (n & 1). Count columns, not pairs.**',
       points: ['Kernighan: one step per 1 bit', 'Table for 0 … n: bits[i] = bits[i >> 1] + (i & 1)', 'Hamming distance = popcount(a ^ b)', 'All pairs: c · (n − c) per bit position'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: the 1s in 44',
+      items: [
+        { title: 'Write it', md: '44 = 101100.' },
+        { title: '44 & 43', md: '101100 & 101011 = 101000 = 40. One 1 is gone.' },
+        { title: '40 & 39', md: '101000 & 100111 = 100000 = 32. Two.' },
+        { title: '32 & 31', md: 'Now it is 0. Three, so the popcount is 3, after 3 steps and not 6.' },
+      ],
     },
     {
       t: 'viz',
@@ -304,6 +409,37 @@ long long total_hamming(const int *a, int n) {
         { op: 'All 1 bits in 1 … n', time: 'O(log n)', note: 'one formula per bit position' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'By hand',
+          ask: 'Count the 1s of 52 with n & (n − 1).',
+          work: ['110100 → 110000 → 100000 → 0.'],
+          answer: '3 steps, so 3',
+        },
+        {
+          title: 'How far apart?',
+          ask: 'In how many bits do 10 and 7 differ?',
+          work: ['1010 ^ 0111 = 1101.'],
+          answer: '3',
+        },
+        {
+          title: 'From the table',
+          ask: 'bits[12] = 2. What are bits[24] and bits[25]?',
+          work: ['24 >> 1 = 12, and the last bit is 0.', '25 >> 1 = 12, and the last bit is 1.'],
+          answer: '2 and 3',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Similar pictures', md: 'Photo apps compare short fingerprints by Hamming distance to find near copies.' },
+        { place: 'Repairing errors', md: 'Codes for memory and space probes keep valid words far apart, so a few wrong bits can be put right.' },
+        { place: 'Counting members', md: 'If a set is stored as bits, its popcount is its size.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-ct-pop', 'bit-q-ct-steps', 'bit-q-ct-ham', 'bit-q-ct-table', 'bit-q-ct-pairs'] },
     {
       t: 'deeper',
@@ -335,6 +471,33 @@ export const subsets: Page = {
       md: 'Four items, each in or out: that is four yes-or-no answers, which is a 4-bit number. So the 16 subsets are simply the numbers 0 to 15, and a plain for loop visits them all.',
     },
     {
+      t: 'why',
+      problem: 'You have 4 items and a bag with a limited weight. Which choice is best?',
+      first: 'Write four nested loops, one for each item: take it or leave it.',
+      hurts: 'With 5 items you have to change the program. With 20 you would write 20 loops.',
+      idea: 'Four yes/no answers are **four bits**, and four bits are a number from 0 to 15. Counting from 0 to 15 visits every choice once.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Subset', md: 'Any choice of the items, also none or all.' },
+        { term: 'Mask', md: 'The number that stands for a subset: bit i says whether item i is in.' },
+        { term: '2ⁿ', md: 'The number of subsets of n items. Each new item doubles it.' },
+        { term: 'Submask', md: 'A choice made only from the items of another mask.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-pizza', caption: 'Read each row as a number, and as a pizza.' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How do I list all choices and forget none?', md: 'For each item there is one question: in or out? So a choice is a row of answers.' },
+        { ask: 'What does such a row look like?', md: '1 0 1. That is a number in binary! So each choice **is** a number, and each number is a choice.' },
+        { ask: 'How do I visit all?', md: 'Count from 0 to 2ⁿ − 1. The loop does not know anything about pizzas, and still can’t miss one.' },
+        { ask: 'What did this save?', md: 'No recursion and no lists to copy. A whole set sits in one variable, and "both sets" is one AND.' },
+        { ask: 'Where is the limit?', md: 'Each further item doubles the work. About 20 items are fine, 40 are not. Look at n in the problem: a small n invites this idea.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bit-subsets',
       caption: 'Bit i of the mask says “take item i”. Count the masks and check each sum.',
@@ -348,6 +511,16 @@ export const subsets: Page = {
       t: 'idea',
       md: '**Subsets of n items = the numbers 0 … 2ⁿ − 1. Submasks of m: sub = (sub − 1) & m.**',
       points: ['Item i is in mask when (mask >> i) & 1', 'Full set: (1 << n) − 1', 'Build a mask’s value from mask & (mask − 1) plus one item', 'All submasks of all masks: O(3ⁿ) in total'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: items worth 3, 5 and 6',
+      items: [
+        { title: 'How many masks?', md: '2³ = 8, from 000 to 111.' },
+        { title: 'Mask 5 = 101', md: 'Bits 0 and 2 are on, so items 3 and 6: the sum is 9.' },
+        { title: 'Mask 6 = 110', md: 'Bits 1 and 2: 5 + 6 = 11.' },
+        { title: 'Which gives 8?', md: 'Mask 3 = 011: 3 + 5 = 8. No other mask does.' },
+      ],
     },
     {
       t: 'viz',
@@ -461,6 +634,37 @@ void submasks(int m) {
         { op: 'Meet in the middle (n ≤ 40)', time: 'O(2^(n/2) · n)', note: 'two halves of 20' },
       ],
     },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Read a mask',
+          ask: 'Items: pen, book, cup, key (bits 0 to 3). What is mask 10?',
+          work: ['10 = 1010: bits 1 and 3.'],
+          answer: 'book and key',
+        },
+        {
+          title: 'Sets as numbers',
+          ask: 'A = 0110 and B = 0011. What are "in both", "in any" and "only in A"?',
+          work: ['A & B, A | B, A & ~B.'],
+          answer: '0010, 0111, 0100',
+        },
+        {
+          title: 'Is it possible?',
+          ask: 'n = 20 and n = 40: can you try all subsets in a second?',
+          work: ['2²⁰ is about 10 lakh.', '2⁴⁰ is about 1.1 lakh crore.'],
+          answer: '20 yes, 40 no',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Pizza toppings', md: '5 toppings, each yes or no: 32 different pizzas.' },
+        { place: 'The travelling salesman', md: 'The set of towns already visited is a mask, used as an index of a table.' },
+        { place: 'Its limit', md: '20 items are a million masks. 40 are a million million, and you need another idea.' },
+      ],
+    },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-ss-count', 'bit-q-ss-member', 'bit-q-ss-full', 'bit-q-ss-union', 'bit-q-ss-limit'] },
     {
       t: 'deeper',
@@ -492,6 +696,33 @@ export const tricks: Page = {
       md: '“Add two numbers without using + or −.” It sounds like a riddle, but it is exactly how the adder inside the CPU works: XOR gives the sum digits, AND gives the carries. Each trick here is one idea from the earlier lessons, used twice.',
     },
     {
+      t: 'why',
+      problem: 'Inside a processor there are no numbers and no plus sign, only small gates for AND, OR and XOR. Yet it adds.',
+      first: 'Store the result of every possible addition in a table.',
+      hurts: 'For two 32-bit numbers the table would need 2⁶⁴ entries. No memory is that large.',
+      idea: 'Add as you did at school: **write the digit, carry the one**. XOR gives the digits, AND finds the carries. Repeat until there is no carry.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Carry', md: 'The 1 that moves to the next column when 1 + 1 = 10.' },
+        { term: 'Sum without carry', md: '`a ^ b`: each column by itself.' },
+        { term: 'Greedy from the top', md: 'Decide the highest bit first, since it outweighs all lower ones together.' },
+        { term: 'Trie', md: 'A tree in which each step down reads one more bit.' },
+      ],
+    },
+    { t: 'viz', algo: 'bit-school-carry', caption: 'Try 999 + 1: how many rounds does the carry need?' },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Adding without +. Where do I begin?', md: 'Look at how I add on paper. For each column I do two things: write a digit, and remember a carry.' },
+        { ask: 'Can I separate the two jobs?', md: 'Yes. First all digits without any carry. Then all carries, each one place further left. The sum of both rows is still the answer.' },
+        { ask: 'What is each job in binary?', md: 'Digit: 1 when exactly one is 1, so **XOR**. Carry: 1 when both are 1, so **AND**, then one shift.' },
+        { ask: 'But now I have to add the two rows!', md: 'Yes, the same task again. The carries move left each round, so they run out. Then the digits are the answer.' },
+        { ask: 'And other riddles of this kind?', md: 'Do it by hand first, then say each small step with an operator. Tricks are not found by staring, they are **taken apart**.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'bit-add',
       caption: 'a ^ b is the sum without carries; (a & b) << 1 is the carries. Repeat.',
@@ -505,6 +736,16 @@ export const tricks: Page = {
       t: 'idea',
       md: '**Each trick reuses one fact: XOR adds without carry, x & −x finds the lowest 1, and high bits outweigh all lower ones.**',
       points: ['a + b = (a ^ b) + ((a & b) << 1)', 'Gosper: c = x & −x, r = x + c, next = (((r ^ x) >> 2) / c) | r', 'Power of four: one bit, at an even place', 'Max XOR: decide bits from the top, greedily'],
+    },
+    {
+      t: 'steps',
+      title: 'By hand: 5 + 3 without a plus',
+      items: [
+        { title: 'a = 101, b = 011', md: 'XOR is 110. AND is 001, moved left: 010.' },
+        { title: 'a = 110, b = 010', md: 'XOR is 100. AND is 010, moved left: 100.' },
+        { title: 'a = 100, b = 100', md: 'XOR is 000. AND is 100, moved left: 1000.' },
+        { title: 'a = 0000, b = 1000', md: 'XOR is 1000, and there is no carry left. The answer is 8.' },
+      ],
     },
     {
       t: 'viz',
@@ -598,6 +839,37 @@ int is_pow4(long long n) {
         { op: 'Power of four', time: 'O(1)' },
         { op: 'Largest XOR of two, trie', time: 'O(30 · n)', space: 'O(30 · n)' },
         { op: 'Largest XOR of two, all pairs', time: 'O(n²)' },
+      ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'Add by hand',
+          ask: '6 + 7 with XOR and AND.',
+          work: ['110 ^ 111 = 001. 110 & 111 = 110, shifted 1100.', '0001 ^ 1100 = 1101, and 0001 & 1100 = 0.'],
+          answer: '1101 = 13',
+        },
+        {
+          title: 'The lowest 1',
+          ask: 'What is 40 & −40, and what is it good for?',
+          work: ['40 = 101000. The lowest 1 is worth 8.'],
+          answer: '8; it is the largest power of two that divides 40',
+        },
+        {
+          title: 'The largest XOR',
+          ask: 'Which two of 3, 10, 5, 25 give the largest XOR?',
+          work: ['25 = 11001 has the highest bit. Look for one with opposite bits below.', '25 ^ 5 = 11100 = 28; 25 ^ 3 = 26; 25 ^ 10 = 19.'],
+          answer: '5 and 25, with 28',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'The adder in every chip', md: 'It is built from exactly these gates, with clever ways to make carries travel fast.' },
+        { place: 'Trying all teams', md: 'Gosper’s trick steps through every group of k out of n, without the others.' },
+        { place: 'In an interview', md: 'Nobody needs such a trick at work each day. It shows that you can reason from simple rules.' },
       ],
     },
     { t: 'check', title: 'Check yourself', ids: ['bit-q-tr-add', 'bit-q-tr-gosper', 'bit-q-tr-pow4', 'bit-q-tr-maxxor', 'bit-q-tr-why'] },

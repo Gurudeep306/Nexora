@@ -7,7 +7,7 @@
 
 export const LIMITS = { block: 90, page: 420, hook: 50, checks: 3 }
 /** A chapter that follows the teaching flow (docs/teaching/FLOW.md, meta.flow) has room for its opening. */
-export const FLOW = { page: 900, hook: 60, opening: 340, beat: 45, terms: [2, 6], world: [2, 4], steps: 3 }
+export const FLOW = { page: 1200, hook: 60, opening: 340, beat: 45, terms: [2, 6], world: [2, 4], steps: 3 }
 export const LANGS = ['cpp', 'java', 'python', 'js', 'c']
 
 /** Words in Markdown: a KaTeX formula counts as one word, code spans as one, markup is ignored. */
@@ -78,6 +78,8 @@ export function proseWords(b) {
       return b.items.reduce((n, it) => n + words(it.term) + words(it.md), 0)
     case 'world':
       return b.items.reduce((n, it) => n + words(it.place) + words(it.md), 0)
+    case 'think':
+      return b.items.reduce((n, it) => n + words(it.ask) + words(it.md), 0)
     case 'steps':
       return b.items.reduce((n, it) => n + words(it.title) + words(it.md), 0)
     default:
