@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * How objects live: names that point, copies that go only one level deep, a
@@ -164,4 +165,4 @@ export const ring: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [names, copies, count, ring]
+export const algorithms: Algorithm[] = [...stories, names, copies, count, ring]

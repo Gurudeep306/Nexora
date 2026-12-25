@@ -8,6 +8,35 @@ const ends: Page = {
   summary: 'Fast at both ends.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this track is for',
+      points: [
+        ['bulb', 'Why Python was made', 'Guido van Rossum began it at the end of 1989, as a language that is easy to read and quick to write.'],
+        ['chip', 'What it is good at', 'Small tools, websites, data and machine learning. A few lines do a lot.'],
+        ['library', 'Much is ready made', 'Python comes with a large library. Knowing what is in it saves more time than any trick.'],
+        ['box', 'Everything is an object', 'Numbers, texts, functions and classes too. So your own things can work like the ones that came with Python.'],
+        ['gauge', 'What it costs', 'A long calculation runs slower than in C. And many mistakes show only when the line runs.'],
+      ],
+      stops: [
+        ['deque, Counter and defaultdict', 'You can queue, count and group in one line each.'],
+        ['heapq and bisect', 'You can get the smallest at once, and find a place by halving.'],
+        ['itertools and functools', 'You can make values only when they are needed, and remember answers.'],
+        ['Text, patterns and dates', 'You can line up a bill, find a pattern and count days.'],
+        ['Files, JSON and CSV', 'You can keep data after the program ends, and hand it on.'],
+        ['Classes and objects', 'You can make a new kind of thing, with its own data and methods.'],
+        ['Special methods', 'You can make `print`, `+` and `for` work on your own things.'],
+        ['Inheritance, super and the MRO', 'You can build one class on another, and know when not to.'],
+        ['Type hints', 'You can have mistakes found before the program runs.'],
+        ['Properties and dataclasses', 'You can write classes for data in a few lines.'],
+        ['ABCs and protocols', 'You can say what a thing must be able to do.'],
+        ['Generators', 'You can write a function that pauses and goes on.'],
+        ['Decorators', 'You can add something to a function without changing it.'],
+        ['Context managers', 'You can make sure that the tidying up always happens.'],
+        ['The object model', 'You can say which names share one object, and when it goes.'],
+        ['asyncio, threads and the GIL', 'You can do several things at once, and pick the right way.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'Why a queue needs two open ends',
       scene: 'A ticket counter. People join at the back and leave at the front, all day long. Nobody wants to shuffle forward each time one person leaves.',
@@ -22,6 +51,18 @@ const ends: Page = {
       terms: [
         ['deque', 'Short for double-ended queue, said “deck”.'],
         ['Module', 'A file of ready-made code. `collections` is one that comes with Python.'],
+      ],
+    },
+    { t: 'viz', algo: 'pl-py-col-story-chairs', caption: 'The problem itself. Try 6 people, and compare the moves with 3.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What happens to the row all day long?', 'Two things only. Someone joins at the back, someone leaves at the front. Nobody is ever taken from the middle.'],
+        ['What does a list do when the first one leaves?', 'It has no gaps, so place 0 must be filled again. Everyone behind moves up.'],
+        ['Is that work needed?', 'No. The order stays the same. The people only move because “first” must mean “place 0”.'],
+        ['What if “first” could be any place?', 'Then I only remember where the row begins, and that mark moves by one. Nobody else does.'],
+        ['And at the back?', 'The same: remember where the row ends. Two marks, and both ends are cheap.'],
+        ['What is such a row called?', 'Open at both ends: a **double-ended queue**, in Python `deque`.'],
       ],
     },
     { t: 'viz', algo: 'pl-py-col-front', caption: 'Say it "deck". Count the moves, then think of a million people.' },
@@ -54,6 +95,30 @@ const ends: Page = {
       goal: 'Three people wait. Count what moves in the list, then in the deque.',
       algo: 'pl-py-col-front',
       input: { a: '2 8 4' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The undo button',
+          ask: 'An editor keeps your last actions. Undo takes back the newest one. Which end does it use?',
+          work: ['Each action goes in at the right, with `append`.', 'Undo wants the newest, and that is also at the right.', 'So undo is `pop()`. The left end is never touched.'],
+          answer: 'The right end only. A plain list does that just as well.',
+        },
+        {
+          title: 'A pack of cards',
+          ask: 'The cards are 2, 5, 9, left to right. Take the left one and put it at the right, twice. What is the row?',
+          work: ['`popleft()` gives 2, `append(2)`: the row is 5, 9, 2.', '`popleft()` gives 5, `append(5)`: the row is 9, 2, 5.'],
+          answer: '9, 2, 5. Nobody else had to move.',
+        },
+        {
+          title: 'Only one is waiting',
+          ask: 'One person stands in the list and in the deque. How many moves does the list make now?',
+          algo: 'pl-py-col-front',
+          input: { a: '6' },
+          answer: 'None. Nobody stands behind. The difference grows with the row, so you don’t see it with one.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -137,6 +202,17 @@ const window: Page = {
         ['Window', 'The last few items of a long row, moving along with it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-col-story-display', caption: 'When does something have to go for the first time?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the wall need?', 'The last three readings. Not all of them, and not only the newest.'],
+        ['A new one comes. Which one is of no use any more?', 'The one that has been there longest. It is always at the front.'],
+        ['When exactly does it go?', 'Only when all places are taken. With a free place, nothing has to go.'],
+        ['So what do I check each time?', '“Is it full?”, and then remove. The same check after every append, in every place of the program.'],
+        ['Who could check it for me?', 'The row itself, if it knows its size. A deque with a **`maxlen`** does exactly that.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-col-window', caption: 'Nobody ever writes "remove the oldest".' },
     { t: 'syntax', id: 'maxlen', title: 'A fixed number of places' },
     {
@@ -166,6 +242,30 @@ const window: Page = {
       goal: 'Keep the last 2 of the readings 5, 1, 7 and 3.',
       algo: 'pl-py-col-window',
       input: { a: '5 1 7 3', k: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Songs just played',
+          ask: 'The app keeps the last 2 songs. You play Lahar, Safar, Umeed. What is kept?',
+          work: ['Lahar comes in, then Safar. Both places are taken.', 'Umeed comes. Lahar has been there longest, so it goes.'],
+          answer: 'Safar and Umeed.',
+        },
+        {
+          title: 'Is the shop getting busier?',
+          ask: 'Customers per hour: 4, 6, 5, 9. What are the sums of the last 3, once 3 are there?',
+          work: ['After 4, 6, 5 the window is full: 15.', '9 comes in and 4 falls out: 6, 5, 9.', 'Their sum is 20.'],
+          answer: '15, then 20. The older hour no longer counts.',
+        },
+        {
+          title: 'Room for more than there is',
+          ask: 'Four places, and only two readings. What falls out?',
+          algo: 'pl-py-col-window',
+          input: { a: '4 8', k: '4' },
+          answer: 'Nothing. A window that is not full behaves like any other row.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -252,6 +352,17 @@ const counter: Page = {
         ['Count', 'The number stored under that key.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-col-story-votes', caption: 'Look at what happens when a name comes for the first time.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know at the end?', 'For each name, one number. So I need a place for a number beside every name.'],
+        ['Do I know the names beforehand?', 'No. The sheet begins empty, and a name appears when its first vote comes.'],
+        ['What do I do with one slip?', 'Find its name, and add 1 to the number there. The same for every slip.'],
+        ['What is different the first time?', 'There is no number yet. If “not there” simply meant 0, the first time would be like all the others.'],
+        ['Have I seen this before?', 'From a name to a number: that is a dict. A dict where missing means 0, and that does the counting itself, is a **`Counter`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-col-counter', caption: 'The loop from Maps and sets, ready made.' },
     { t: 'syntax', id: 'count', title: 'Count, then ask' },
     {
@@ -282,6 +393,30 @@ const counter: Page = {
       goal: 'Count the letters of noon.',
       algo: 'pl-py-col-counter',
       input: { w: 'noon' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Shoes for the shop',
+          ask: 'The sizes sold today are 7, 8, 7, 9, 7, 8. Which two sizes should be ordered first?',
+          work: ['Count: 7 came three times, 8 twice, 9 once.', '`most_common(2)` takes the two highest counts.'],
+          answer: '7 and 8. You get them with their counts: `[(7, 3), (8, 2)]`.',
+        },
+        {
+          title: 'The same letters?',
+          ask: 'Can you lay “listen” with the letter tiles of “silent”?',
+          work: ['Count “listen”: l, i, s, t, e, n, each once.', 'Count “silent”: s, i, l, e, n, t, each once.', 'Every letter has the same count in both.'],
+          answer: 'Yes. `Counter("listen") == Counter("silent")` is True. The order plays no part.',
+        },
+        {
+          title: 'Every letter once',
+          ask: 'The word is “tea”. Which letter is the most common?',
+          algo: 'pl-py-col-counter',
+          input: { w: 'tea' },
+          answer: 'All three have 1. `most_common(1)` gives t, because it came first.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -368,6 +503,18 @@ const defaults: Page = {
         ['Group', 'All items that share a key, collected in one list.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-col-story-boxes', caption: 'Count how often the sorting has to stop.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is the same for every letter?', 'Read the street, find its box, put the letter in.'],
+        ['When does that fail?', 'When the street is new. There is no box, so there is nothing to put the letter into.'],
+        ['What would I do then, each time?', 'Set up an empty box. It is always the same kind of box, whatever the street is called.'],
+        ['If it is always the same, must I be asked?', 'No. I can say it once, beforehand: “for a new street, set up an empty box”.'],
+        ['What do I hand over, a box or the way to make one?', 'The way to make one. A single box would have to serve all the streets.'],
+        ['How does Python write that?', '`defaultdict(list)`: a dict that calls `list` for every **new** key.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-col-default', caption: 'You hand over `list`, the function itself, without brackets.' },
     { t: 'syntax', id: 'factory', title: 'What to make for a new key' },
     {
@@ -398,6 +545,30 @@ const defaults: Page = {
       goal: 'Group red, blue, rose and bird by their first letter.',
       algo: 'pl-py-col-default',
       input: { w: 'red blue rose bird' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Pocket money',
+          ask: 'The notes say: Om 20, Asha 50, Om 30. How much did each one spend?',
+          work: ['A new name must begin with 0, and `int()` gives 0: `defaultdict(int)`.', 'Om: 0 + 20. Asha: 0 + 50.', 'Om again: 20 + 30.'],
+          answer: 'Om 50, Asha 50. The same idea, with a number in place of a list.',
+        },
+        {
+          title: 'Who plays what?',
+          ask: 'Asha plays cricket and chess, Om plays chess. Turn it round: who is there for each game?',
+          work: ['The game becomes the key, and the names are collected.', 'cricket is new: an empty list, then Asha.', 'chess is new: an empty list, then Asha. Then Om joins.'],
+          answer: 'cricket: Asha. chess: Asha and Om.',
+        },
+        {
+          title: 'All in one box',
+          ask: 'The words are bag, bat and bus. How often is a new list made?',
+          algo: 'pl-py-col-default',
+          input: { w: 'bag bat bus' },
+          answer: 'Once, for b. The other two find the list that is there.',
+        },
+      ],
     },
     {
       t: 'use',

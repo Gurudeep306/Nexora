@@ -26,6 +26,18 @@ const self: Page = {
         ['Attribute', 'A value that an object keeps, such as `self.name`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-cls-story-bank', caption: 'The rule never says a name. How does it know whose money to change?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What is different from account to account?', 'The name and the money. Each one needs a place of its own for these.'],
+        ['What is the same for all?', 'What you can do: pay in, take out, ask for the sum. Writing that a thousand times would be silly.'],
+        ['So what do I write down once?', 'A plan: these values, and these rules. From the plan I can make as many accounts as I like.'],
+        ['A rule says “add 50 to the money”. Whose money?', 'That of the account I am talking to right now. The rule needs a word for “this one here”.'],
+        ['Who fills in that word?', 'Python does. For `a.pay(50)` it hands a to the rule, as the first value.'],
+        ['What are the names for all this?', 'The plan is a **class**, each account is an **object**, and “this one here” is **`self`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-cls-self', caption: 'Follow the arrow of self.' },
     { t: 'syntax', id: 'class', title: 'Your own type' },
     {
@@ -56,6 +68,30 @@ const self: Page = {
       goal: 'Make Leo and Tara. Who is self when each one eats?',
       algo: 'pl-py-cls-self',
       input: { p: 'Leo', q: 'Tara' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two lamps',
+          ask: 'Two lamps can each be on or off. You switch on the one in the kitchen. What does the other one do?',
+          work: ['Both come from one class `Lamp`.', 'Each has its own `self.on`, and both begin with `False`.', '`kitchen.switch()` changes only the kitchen’s value.'],
+          answer: 'Nothing. One call, one object.',
+        },
+        {
+          title: 'What belongs in a player?',
+          ask: 'In a game every player has a name, 3 lives, and can be hit. What is a value, and what is a method?',
+          work: ['The name and the lives are something a player **has**: values, set in `__init__`.', 'Being hit is something that **happens**: a method, which takes a life away.'],
+          answer: 'Values: name, lives. Method: `hit`.',
+        },
+        {
+          title: 'Two with the same name',
+          ask: 'Both dogs are called Moti, and only the second one eats. What is printed?',
+          algo: 'pl-py-cls-self',
+          input: { p: 'Moti', q: 'Moti' },
+          answer: '0 1. The same name doesn’t make them the same dog.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -140,6 +176,18 @@ const shared: Page = {
         ['Object attribute', 'A value in one object, set with `self.name = …`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-cls-story-board', caption: 'Who follows the board, and who doesn’t?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Should every pupil get the closing time on paper?', 'Then a change means a new paper for each of them. One will be forgotten.'],
+        ['What if it stands in one place?', 'One change, and everybody knows. They only have to look there.'],
+        ['But what if one pupil needs another time?', 'That one gets a note. Then there are two places, and I must say which one counts.'],
+        ['Which place should come first?', 'The nearer one. My own note, and only if I have none, the board.'],
+        ['And if I write something down?', 'I write on my own note. The board stays as it is, so nobody else notices.'],
+        ['What are the two places in Python?', 'The **object** and its **class**. Reading looks in the object first. `a.x = …` always writes into the object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-cls-lookup', caption: 'Reading may go on to the class. Writing never does.' },
     { t: 'syntax', id: 'levels', title: 'Two levels' },
     {
@@ -170,6 +218,30 @@ const shared: Page = {
       goal: 'One of the objects gets 2 wheels. What do the others read?',
       algo: 'pl-py-cls-lookup',
       input: { w: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Train tickets',
+          ask: 'Every ticket costs 10 rupees, but each has its own number. Where do the two values go?',
+          work: ['The price is the same for all, and it changes for all: into the class.', 'The number belongs to one ticket: into `__init__`, with self.'],
+          answer: '`price` in the class, `self.nr` in the object.',
+        },
+        {
+          title: 'One basket for everyone',
+          ask: 'In class `Shopper` stands `basket = []`. Asha puts in milk, with `asha.basket.append("milk")`. What is in Om’s basket?',
+          work: ['`append` writes no new name into the object. It changes the list that is found.', 'The list was found in the class, and there is only one.', 'Om has none of his own, and finds the same list.'],
+          answer: 'Milk too. A list belongs in `__init__`.',
+        },
+        {
+          title: 'The same number as before',
+          ask: '`a.wheels = 4`, though the class says 4 already. Does anything change?',
+          algo: 'pl-py-cls-lookup',
+          input: { w: '4' },
+          answer: 'Yes: a has a value of its own now. If the class changes later, a stays at 4.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -256,6 +328,18 @@ const kinds: Page = {
         ['`cls`', 'The usual name for the class that comes in.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-cls-story-clock', caption: 'What does the helper do, and what does the clock do?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a clock need to be made?', 'Two numbers, the hour and the minute. Nothing else.'],
+        ['In what form do I get the time?', 'Often as a text: “9:05”. Someone has to take it apart first.'],
+        ['Who should do that?', 'If every caller does, the same lines stand in many places. It is better done where clocks are made.'],
+        ['Can a method of a clock do it?', 'There is no clock yet. So it can’t be called on an object. It must be called on the **class**.'],
+        ['What does it give back?', 'A finished clock, made in the ordinary way with two numbers.'],
+        ['What is it called?', 'A **classmethod**. It gets the class as `cls`, and ends with `return cls(h, m)`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-cls-kinds', caption: 'Python has only one __init__ per class. This is the way around it.' },
     { t: 'syntax', id: 'three', title: 'Three kinds' },
     {
@@ -286,6 +370,30 @@ const kinds: Page = {
       goal: 'Make a clock from 14:30.',
       algo: 'pl-py-cls-kinds',
       input: { s: '14:30' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Money as a text',
+          ask: 'On a price tag stands “12.50”. Your class needs rupees and paise as two whole numbers.',
+          work: ['A classmethod `from_text` gets “12.50”.', 'It cuts at the point: “12” and “50”.', '`return cls(12, 50)` makes the object.'],
+          answer: '`Money.from_text("12.50")`, and `Money(12, 50)` still works.',
+        },
+        {
+          title: 'Is this a time at all?',
+          ask: 'A small check says whether “25:00” is a time. It needs no clock and no class. What kind of method is it?',
+          work: ['It doesn’t use `self`, because there is no object.', 'It doesn’t make one either, so it doesn’t use `cls`.'],
+          answer: 'A static method, or simply a function beside the class.',
+        },
+        {
+          title: 'Midnight',
+          ask: 'Make a clock from 0:00. How many minutes does it have?',
+          algo: 'pl-py-cls-kinds',
+          input: { s: '0:00' },
+          answer: '0 · 60 + 0 = 0. The text “00” becomes the number 0.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -373,6 +481,18 @@ const privacy: Page = {
         ['Internal', 'Names the class needs for itself. They may change tomorrow.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-cls-story-lock', caption: 'Try 0: nobody touches the counter.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must always be true for my lock?', 'The counter shows how many wrong tries there were. Everything else relies on that.'],
+        ['Who can break that?', 'Any line that sets the counter directly. It need not be meant badly.'],
+        ['What should others do instead?', 'Use the buttons: press a number, open. These do the counting properly.'],
+        ['How do I tell them which part is which?', 'By the name. A sign that everybody knows means “not for you”.'],
+        ['Can they still do it?', 'Yes. Python trusts people. But nobody can say they didn’t see the sign.'],
+        ['What is the sign?', 'One **underscore** in front: `_count`. Two of them also change the name, so that a child class doesn’t hit it by accident.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-cls-hidden', caption: 'Look at the names under the boxes.' },
     { t: 'syntax', id: 'signs', title: 'How many underscores?' },
     {
@@ -403,6 +523,30 @@ const privacy: Page = {
       goal: 'Under which names are the values kept when the PIN is 77?',
       algo: 'pl-py-cls-hidden',
       input: { p: '77' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A thermometer',
+          ask: 'It stores the last ten readings and gives their average. Which names get an underscore?',
+          work: ['Others need the average: `average()` stays plain.', 'The list of readings is only there for that: `_readings`.', 'Tomorrow you may store a sum in its place, and nobody notices.'],
+          answer: 'Only `_readings`.',
+        },
+        {
+          title: 'May I read it?',
+          ask: 'A library has an object with `_cache`. Reading it would solve your problem today. Should you?',
+          work: ['It works, because an underscore stops nobody.', 'But the makers may rename it in the next version, without telling you.'],
+          answer: 'Better not. Look for a plain method, or ask for one.',
+        },
+        {
+          title: 'A PIN of 0',
+          ask: 'Under which name does the class keep the PIN 0?',
+          algo: 'pl-py-cls-hidden',
+          input: { p: '0' },
+          answer: '`_Card__pin`, whatever the value is. The name changes, not the PIN.',
+        },
+      ],
     },
     {
       t: 'use',

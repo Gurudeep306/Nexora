@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Generators: a call that stops halfway and goes on later, a tap that runs dry,
@@ -208,4 +209,4 @@ export const from: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [pause, dry, pipe, from]
+export const algorithms: Algorithm[] = [...stories, pause, dry, pipe, from]

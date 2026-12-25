@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed } from '../own'
+import { stories } from './stories'
 
 /*
  * Interfaces: only the method counts, an abstract class that refuses too early
@@ -118,4 +119,4 @@ export const proto: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [duck, abc, proto]
+export const algorithms: Algorithm[] = [...stories, duck, abc, proto]

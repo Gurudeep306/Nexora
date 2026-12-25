@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Text, patterns and dates: a number that is dressed for its field, a pattern
@@ -195,4 +196,4 @@ export const days: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [field, search, groups, days]
+export const algorithms: Algorithm[] = [...stories, field, search, groups, days]

@@ -24,6 +24,18 @@ const door: Page = {
         ['Block', 'The indented lines under `with`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-wit-story-till', caption: 'Now give the drawer a spring, and let the alarm ring.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must always happen at the end?', 'What I opened has to be closed: a file, a lock, a connection.'],
+        ['Why isn’t a line at the end enough?', 'Because I may never get there. An error, a `return`, a `break`: they all jump over it.'],
+        ['How many ways out are there?', 'Too many to think of each time. So the closing shouldn’t depend on the way.'],
+        ['What do all of them have in common?', 'They **leave** the block. If something watched the border of the block, it would notice every one.'],
+        ['What would that something need to know?', 'What to do on the way in, and what on the way out. Two methods, `__enter__` and `__exit__`.'],
+        ['What is it called?', 'A **context manager**, and `with` is the word that uses it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-door', caption: 'Play it once with an error, once without.' },
     { t: 'syntax', id: 'two', title: 'Two methods make a door' },
     {
@@ -54,6 +66,23 @@ const door: Page = {
       goal: 'The same door, and step_two works. Which lines run now?',
       algo: 'pl-py-wit-door',
       input: { e: 'no' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Silence, please',
+          ask: 'In a cinema the lights go down for the film, and up again after it. Even if the film breaks. What goes where?',
+          work: ['`__enter__`: lights down.', 'The block: the film.', '`__exit__`: lights up, also when an error ended the block.'],
+          answer: 'The lights are in the two methods, the film is in the block.',
+        },
+        {
+          title: 'Two files',
+          ask: 'You copy from one file to another: `with open(a) as f, open(b, "w") as g:`. An error comes in the middle. What is closed?',
+          work: ['Leaving the block calls the way out of both.', 'The one opened last is closed first.'],
+          answer: 'Both, g and then f. Only then does the error go on.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -147,6 +176,18 @@ const errors: Page = {
         ['To stop an error', 'The program goes on below the block, as if nothing had happened.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-wit-story-night', caption: 'Try the fire. Who has to hear of it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does `__exit__` get to know?', 'Whether there was an error, and which one. Without one, it gets `None`.'],
+        ['Why is it told?', 'Because success and failure may need different endings: keep the changes, or undo them.'],
+        ['What happens to the error afterwards?', 'Normally it goes on, to those who called. That is good, they have to know.'],
+        ['Is there an error nobody has to know about?', 'Now and then: deleting a file that is already gone. I wanted it gone, so all is well.'],
+        ['How do I say “this one is dealt with”?', '`__exit__` returns `True`. Every other answer lets the error go on.'],
+        ['What is the danger?', 'To say `True` too often. So compare the **`kind`** first, and stop only the one you expect.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-error', caption: 'One word decides: True or False.' },
     { t: 'syntax', id: 'exit', title: 'What __exit__ is told' },
     {
@@ -177,6 +218,30 @@ const errors: Page = {
       goal: 'A ValueError comes now, and the class only stops KeyError.',
       algo: 'pl-py-wit-error',
       input: { e: 'ValueError' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A folder that is there already',
+          ask: 'You make a folder, and it may exist. Which error may be stopped, and which not?',
+          work: ['“It is there already” is fine: `FileExistsError`.', '“You are not allowed” is a real problem: `PermissionError`.'],
+          answer: 'Only the first: `with suppress(FileExistsError):`',
+        },
+        {
+          title: 'Money from A to B',
+          ask: 'In the block, 100 goes away from A, then an error comes. What should `__exit__` do and return?',
+          work: ['`kind` is not `None`, so something went wrong.', 'Undo: A gets its 100 back.', 'The caller must know that nothing was sent.'],
+          answer: 'Undo it, and don’t return `True`. The error goes on.',
+        },
+        {
+          title: 'Nothing goes wrong',
+          ask: 'The block ends without an error. What is `__exit__` told?',
+          algo: 'pl-py-wit-error',
+          input: { e: 'none' },
+          answer: '`None`. There is no error to stop, so its answer plays no part.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -260,6 +325,18 @@ const halves: Page = {
         ['`finally`', 'Its lines run in every case, also after an error.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-wit-story-table', caption: 'Where is the helper while you eat?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have?', 'One thing to do before, and one after. They belong together.'],
+        ['Why does the class feel too big?', 'It tears the two apart, into two methods, and what one knows must be kept in `self` for the other.'],
+        ['How would I like to write it?', 'As one function, from top to bottom: before, then the block, then after.'],
+        ['But the block isn’t in my function. How can it run in the middle?', 'My function would have to pause there, and go on later.'],
+        ['Do I know something that can pause?', 'Yes, a generator. At **`yield`** it falls asleep, and the block runs.'],
+        ['What if the block ends with an error?', 'The error comes in at the `yield`. With `try` and `finally` around it, the second half runs all the same.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-wit-halves', caption: 'You know this sleep from generators.' },
     { t: 'syntax', id: 'cm', title: 'contextmanager' },
     {
@@ -290,6 +367,30 @@ const halves: Page = {
       goal: 'with tag("b"): what is written, and when does the function sleep?',
       algo: 'pl-py-wit-halves',
       input: { t: 'b' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How long did it take?',
+          ask: '`with timer():` should print the seconds that the block took. What stands in the function?',
+          work: ['Before: `start = time.perf_counter()`.', '`try: yield`, for the block.', '`finally:` print the time now, minus `start`.'],
+          answer: '`start` is an ordinary name. It is still there after the yield.',
+        },
+        {
+          title: 'Something to work with',
+          ask: '`with open_shop("Om") as shop:` Where does the value for shop come from?',
+          work: ['The function makes the shop before the `yield`.', '`yield shop` hands it over, and falls asleep.', 'After the block, it closes the shop.'],
+          answer: 'From the `yield`. What you yield is what `as` gets.',
+        },
+        {
+          title: 'A short tag',
+          ask: 'The tag is p. What is printed, line by line?',
+          algo: 'pl-py-wit-halves',
+          input: { t: 'p' },
+          answer: '`<p>`, News, `</p>`. The function still knew the name after its sleep.',
+        },
+      ],
     },
     {
       t: 'use',

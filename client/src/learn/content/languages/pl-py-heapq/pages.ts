@@ -24,6 +24,18 @@ const heap: Page = {
         ['Parent', 'The item one level above, when the list is drawn as a tree.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-heap-story-desk', caption: 'Coming in costs one look. Where does the work hide?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the desk ask for, again and again?', 'The most urgent card. Never the second or the fifth, only the top one.'],
+        ['Is sorting everything too much, then?', 'Yes. It puts even the least urgent cards in order, and nobody asks for those.'],
+        ['Is no order at all too little?', 'Yes. When the top card is taken, I must look at all the others.'],
+        ['Is there something in between?', 'Give every card two below it, and one rule: nobody is more urgent than the one above. Then the top is right by itself.'],
+        ['What does a new card do?', 'It starts at the bottom and looks only at the one above. More urgent? They change places. A thousand cards are only ten levels.'],
+        ['What is this called?', 'A **heap**. Python keeps it in a plain list, and `heapq` holds the rule.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-push', caption: 'The number under a node is its place in the list.' },
     { t: 'syntax', id: 'heap', title: 'Functions, not methods' },
     {
@@ -54,6 +66,30 @@ const heap: Page = {
       goal: 'Push 1 into the heap 4, 6, 9. Watch how far it climbs.',
       algo: 'pl-py-heap-push',
       input: { a: '4 6 9', x: '1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The three cheapest',
+          ask: 'A shop has a million prices, and you want the three lowest. Must you sort them all?',
+          work: ['`heapify` puts the list into heap order, in one go through it.', 'Three times `heappop`: the smallest, the next, the next.', 'The other prices never get into order.'],
+          answer: 'No. `heapq.nsmallest(3, prices)` does it in one line.',
+        },
+        {
+          title: 'Joining ropes',
+          ask: 'Ropes of 2, 3 and 6 metres. Joining two costs their length together. What is the cheapest way to one rope?',
+          work: ['Always join the two shortest: a heap gives them.', '2 and 3 cost 5. Put the 5 back.', '5 and 6 cost 11.', '5 + 11 = 16.'],
+          answer: '16. Beginning with 3 and 6 would cost 9 + 11 = 20.',
+        },
+        {
+          title: 'A new card that stays at the bottom',
+          ask: 'Push 50 into 3, 5 and 7. How many times does it change places?',
+          algo: 'pl-py-heap-push',
+          input: { a: '3 5 7', x: '50' },
+          answer: 'Never. The one above it is smaller, so one look is enough.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,17 @@ const priority: Page = {
         ['Priority', 'A number that says how urgent something is. Here 1 is the most urgent.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-heap-story-room', caption: 'When does the ticket matter, and when doesn’t it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What decides first?', 'The colour. Red goes before yellow, whoever came first.'],
+        ['When is the colour not enough?', 'When two people have the same one. Then “who is next?” has two answers.'],
+        ['What would be fair?', 'The one who came first. So I need something that says who came first: a number from the door.'],
+        ['Can two people still be equal?', 'No. The number goes up with everyone who comes in, so no two are the same.'],
+        ['How do I put both into one comparison?', 'Side by side: `(colour, number, person)`. Python compares such a **tuple** from left to right, and stops at the first difference.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-tasks', caption: '1 is the most urgent.' },
     { t: 'syntax', id: 'tuple', title: 'Three parts, compared in order' },
     {
@@ -169,6 +216,30 @@ const priority: Page = {
       goal: 'tea has 3, exam and game have 2, bus has 1. Who comes out when?',
       algo: 'pl-py-heap-tasks',
       input: { p: '3 2 2 1' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Homework by date',
+          ask: 'Maths is due on day 5, art on day 3, music on day 5. They were written down in this order. What comes first?',
+          work: ['The tuples: `(5, 0, "maths")`, `(3, 1, "art")`, `(5, 2, "music")`.', '3 is the smallest day: art.', 'Then two with 5. The numbers decide: 0 before 2.'],
+          answer: 'art, maths, music.',
+        },
+        {
+          title: 'The highest first',
+          ask: 'In a game the highest score goes first: Asha 40, Om 70. A heap gives the smallest. What now?',
+          work: ['Put a minus in front: −40 and −70.', '−70 is smaller than −40, so it comes out first.', 'Take the minus away again.'],
+          answer: 'Om with 70. Push `(-score, number, name)`.',
+        },
+        {
+          title: 'All the same',
+          ask: 'All four tasks have priority 1. In which order do they come out?',
+          algo: 'pl-py-heap-tasks',
+          input: { p: '1 1 1 1' },
+          answer: 'In the order they came. With equal priorities, it is an ordinary queue.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -252,6 +323,18 @@ const bisect: Page = {
         ['Position', 'The place in the list, counted from 0.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-heap-story-book', caption: 'How many chapters are out after one look?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I know about the pages?', 'They are in order. That is worth a lot, and going from the front makes no use of it.'],
+        ['What does one look tell me?', 'If page 250 is before mine, so is every page in front of it. One look says something about many pages.'],
+        ['Where should I look, so that it tells me the most?', 'In the middle. Then half is out, whichever way the answer goes.'],
+        ['And then?', 'The same with the half that is left. A million places become 500,000, then 250,000. After about 20 looks, one is left.'],
+        ['What if my value is not there?', 'I still end at one place: the one where it would belong. That is just as useful.'],
+        ['What is this called?', 'Cutting in two: to **bisect**. The module `bisect` gives you the place.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-bisect', caption: 'Each look throws half of the rest away.' },
     { t: 'syntax', id: 'sides', title: 'In front of the equal ones, or behind' },
     {
@@ -282,6 +365,30 @@ const bisect: Page = {
       goal: 'Look for 25 in 5, 12, 18, 25, 31. Count the looks.',
       algo: 'pl-py-heap-bisect',
       input: { a: '5 12 18 25 31', x: '25' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The right cylinder',
+          ask: 'Gas cylinders come in 2, 5, 10 and 19 kg. You need at least 7 kg. Which one?',
+          work: ['The sizes are in order: 2, 5, 10, 19.', 'Where would 7 belong? Behind 5, so at place 2.', 'At place 2 stands 10.'],
+          answer: '10 kg. `bisect_left(sizes, 7)` is 2.',
+        },
+        {
+          title: 'How many between?',
+          ask: 'The marks in order are 35, 40, 40, 62, 80. How many are from 40 to 70?',
+          work: ['`bisect_left(marks, 40)`: one mark is below 40, so 1.', '`bisect_right(marks, 70)`: four marks are up to 70, so 4.', '4 − 1 = 3.'],
+          answer: 'Three: 40, 40 and 62. Two short searches, and no counting.',
+        },
+        {
+          title: 'Larger than all',
+          ask: 'Look for 90 in 5, 12, 18 and 25. What place comes out?',
+          algo: 'pl-py-heap-bisect',
+          input: { a: '5 12 18 25', x: '90' },
+          answer: '4, behind the last one. There is no `a[4]`, so check before you read it.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -367,6 +474,18 @@ const ranges: Page = {
         ['Table', 'Data that takes the place of a row of `if` and `elif`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-heap-story-post', caption: 'Try 20, and then 21. Which column is it?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the clerk do with the weight?', 'Goes along the limits, and stops at the first one that is not passed.'],
+        ['What matters about the limits?', 'Only how many are passed. None, one, two: each number has its own price.'],
+        ['So what is the price, as a place?', 'The price at the place “number of limits passed”. Two lists side by side are enough.'],
+        ['How many answers do I need for three limits?', 'Four. In front of the first, twice in between, and behind the last.'],
+        ['Can I find that number without going along?', 'The limits are in order. So `bisect` tells me **how many** are passed.'],
+        ['What about a value exactly on a limit?', '“Up to 20” keeps 20 below: `bisect_left`. “From 40 on” puts 40 above: `bisect_right`, which is `bisect`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-heap-grade', caption: 'Put a mark exactly on a limit and see what happens.' },
     { t: 'syntax', id: 'table', title: 'A table instead of elif' },
     {
@@ -397,6 +516,30 @@ const ranges: Page = {
       goal: 'One mark below every limit, one exactly on a limit: 39 and 75.',
       algo: 'pl-py-heap-grade',
       input: { m: '39 75' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Tickets by age',
+          ask: 'Under 6 is free, from 6 on 50 rupees, from 60 on 30. What does a 60-year-old pay?',
+          work: ['Limits: 6, 60. Answers: 0, 50, 30.', '“From 60 on” means 60 itself belongs above. So take `bisect`.', '`bisect([6, 60], 60)` is 2.'],
+          answer: '30 rupees, the answer at place 2.',
+        },
+        {
+          title: 'Size of a shirt',
+          ask: 'Up to 90 cm is S, up to 100 is M, up to 110 is L, more is XL. What is 100 cm?',
+          work: ['“Up to” means the limit belongs below: `bisect_left`.', '`bisect_left([90, 100, 110], 100)` is 1.', 'The answers are S, M, L, XL.'],
+          answer: 'M. With `bisect` it would have been L.',
+        },
+        {
+          title: 'Exactly on two limits',
+          ask: 'The marks are 40 and 90. Which grades do they get?',
+          algo: 'pl-py-heap-grade',
+          input: { m: '40 90' },
+          answer: 'D and A. In this table a limit belongs to the better grade.',
+        },
+      ],
     },
     {
       t: 'use',

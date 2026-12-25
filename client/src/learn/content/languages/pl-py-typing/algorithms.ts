@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { oneOf, typed, whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Type hints: who reads them and when, how None gets out of the way, and one
@@ -117,4 +118,4 @@ export const generic: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [readers, narrow, generic]
+export const algorithms: Algorithm[] = [...stories, readers, narrow, generic]

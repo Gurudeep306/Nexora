@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * heapq and bisect: a list that keeps its smallest in front, tasks that leave
@@ -196,4 +197,4 @@ export const drawers: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [push, tasks, halve, drawers]
+export const algorithms: Algorithm[] = [...stories, push, tasks, halve, drawers]

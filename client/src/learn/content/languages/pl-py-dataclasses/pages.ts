@@ -24,6 +24,18 @@ const prop: Page = {
         ['Attribute', 'A value in the object, such as `r.w`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dat-story-garden', caption: 'When did the sign become wrong?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which numbers did somebody measure?', 'Width and length. The area was not measured, it was worked out.'],
+        ['Why is it dangerous to store the area?', 'The same fact then stands twice. When one changes, the other must follow, and somebody has to think of it.'],
+        ['What if I never store it?', 'Then I need the rule, and work it out each time someone asks. It is always right.'],
+        ['So a method `area()`?', 'Yes. But people write `r.width` and then `r.area()`. They have to know which one is stored.'],
+        ['Should they have to know?', 'No, that is my business. Reading should look the same for both.'],
+        ['How do I get that?', 'With **`@property`** above the method. Then `r.area` runs it, without brackets.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-prop', caption: 'Only two values are stored.' },
     { t: 'syntax', id: 'prop', title: 'One line above the method' },
     {
@@ -54,6 +66,30 @@ const prop: Page = {
       goal: 'Width 3 becomes 5. What does the area say each time?',
       algo: 'pl-py-dat-prop',
       input: { w: '3', k: '5' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How old?',
+          ask: 'A class `Person` stores the year of birth. Should it also store the age?',
+          work: ['The age follows from the year of birth and from today.', 'Stored, it would be wrong after the next birthday.', 'As a property it is worked out when it is read.'],
+          answer: 'No. Store what doesn’t change, and work out the rest.',
+        },
+        {
+          title: 'Full or not?',
+          ask: 'A bus has 40 seats and a list of passengers. “Is it full?” should read as `bus.full`. What does it do?',
+          work: ['It compares: `len(self.people) >= self.seats`.', 'Put `@property` above it, and it reads like a value.'],
+          answer: 'It gives True or False, always for this moment.',
+        },
+        {
+          title: 'The same width again',
+          ask: 'The width is 4, and it is set to 4. What does the area say?',
+          algo: 'pl-py-dat-prop',
+          input: { w: '4', k: '4' },
+          answer: '12 both times. It is worked out twice even so.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -139,6 +175,18 @@ const setter: Page = {
         ['Raise', 'To stop with an error that says what is wrong.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dat-story-guard', caption: 'How many places inside have to check?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Where can a wrong value come from?', 'From any line that writes it: a form, a file, a typing mistake.'],
+        ['So where should I check?', 'If I check at each of those lines, I will forget one. All of them have one thing in common: they write into **this** object.'],
+        ['What if everything had to pass one place?', 'Then one check is enough, and it can’t be forgotten.'],
+        ['Must everybody now write `t.set_c(25)`?', 'That would change all the code there is. `t.c = 25` should go on working.'],
+        ['What do I need, then?', 'A method that runs when someone writes `t.c = …`. That is a **setter**.'],
+        ['Where does the value lie, if c is a method?', 'Under another name inside: `_c`. If the setter wrote to `self.c`, it would call itself for ever.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-setter', caption: 'The value is stored under _c. The door is called c.' },
     { t: 'syntax', id: 'setter', title: 'Two methods, one name' },
     {
@@ -170,6 +218,30 @@ const setter: Page = {
       goal: 'Write −10, then −500, then 0. Which ones get in?',
       algo: 'pl-py-dat-setter',
       input: { a: '-10 -500 0' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Marks up to 100',
+          ask: 'A class should take marks from 0 to 100 only. Someone writes `s.mark = 105`. What should happen?',
+          work: ['The setter compares: is it below 0, or above 100?', '105 is above, so `raise ValueError`.', 'The old mark stays where it was.'],
+          answer: 'An error, in the line that brought the wrong value. Not a silent 100.',
+        },
+        {
+          title: 'Two forms of one fact',
+          ask: 'A thermometer stores Celsius. Someone writes `t.f = 212`, in Fahrenheit. What does the setter store?',
+          work: ['It turns 212 into Celsius: (212 − 32) · 5 / 9.', 'That is 100.', '`self.c = 100` passes the guard for Celsius too.'],
+          answer: '100, once. Reading `t.f` works it out again.',
+        },
+        {
+          title: 'Exactly on the edge',
+          ask: 'Write −273, then −274. Which one gets in?',
+          algo: 'pl-py-dat-setter',
+          input: { a: '-273 -274' },
+          answer: '−273 does, because the check says “below −273”. −274 is refused.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -253,6 +325,18 @@ const data: Page = {
         ['Default', 'The value used if none is given: `count: int = 1`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dat-story-forms', caption: 'What did you have to say, and what came by itself?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I really want to say about an item?', 'That it has a name and a price. Two words.'],
+        ['What do I have to write in a plain class?', 'name and price as parameters, then `self.name = name`, then both again for showing, and again for comparing.'],
+        ['Is there anything new in all these lines?', 'No. If I know the fields, I can write them without thinking. So a program can, too.'],
+        ['What does that program need from me?', 'The names of the fields, and their types.'],
+        ['When would it write the methods?', 'Once, when the class is made. Afterwards it is a class like any other.'],
+        ['What is it called?', '**`@dataclass`**. It stands above the class and reads the fields.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-made', caption: 'Two fields, three methods.' },
     { t: 'syntax', id: 'data', title: 'Names with types' },
     {
@@ -283,6 +367,30 @@ const data: Page = {
       goal: 'A cup for 80. What has `@dataclass` written for it?',
       algo: 'pl-py-dat-made',
       input: { n: 'cup', p: '80' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A song',
+          ask: 'A song has a title, a singer, and a number of plays that begins at 0. How do you write the fields?',
+          work: ['`title: str` and `singer: str` must be given each time.', '`plays: int = 0` has a default, so it goes last.'],
+          answer: 'Three lines. `Song("Lahar", "Asha")` begins with 0 plays.',
+        },
+        {
+          title: 'Which one is smaller?',
+          ask: 'You want to sort items by price. Two dataclass objects, and `a < b`. What happens?',
+          work: ['`@dataclass` writes `__eq__`, but by itself no `<`.', 'So Python raises a `TypeError`.', '`@dataclass(order=True)` writes it, and compares the fields in their order.'],
+          answer: 'An error. Either `order=True`, with price first, or `sorted(items, key=lambda i: i.price)`.',
+        },
+        {
+          title: 'Free of charge',
+          ask: 'A pen that costs 0. What does print show?',
+          algo: 'pl-py-dat-made',
+          input: { n: 'pen', p: '0' },
+          answer: "`Item(name='pen', price=0)`. Every field with its name, also a 0.",
+        },
+      ],
     },
     {
       t: 'use',
@@ -371,6 +479,17 @@ const fields: Page = {
         ['Frozen', 'No field can be set again after the object is made.'],
       ],
     },
+    { t: 'viz', algo: 'pl-py-dat-story-bags', caption: 'When did it go wrong: when the bag was handed out, or later?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does a default do?', 'It stands in for a value that isn’t given. For a number, that is simple: everybody gets a 0.'],
+        ['What is different with a list?', 'A list can change. If everybody gets **the same** one, a change for one is a change for all.'],
+        ['So what must happen for each object?', 'A new list has to be made, at the moment when the object is made.'],
+        ['What do I hand over, then?', 'Not a list, but the way to make one. Python calls it for each object: `default_factory=list`.'],
+        ['And what if nothing should ever change?', 'Then sharing does no harm at all. I can say so: `frozen=True`. Who wants another value makes a new object.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-py-dat-factory', caption: 'Two arrows, two lists.' },
     { t: 'syntax', id: 'fields', title: 'A recipe, a lock, a check' },
     {
@@ -401,6 +520,30 @@ const fields: Page = {
       goal: 'Two carts. Rice goes into the first. What is in the second?',
       algo: 'pl-py-dat-factory',
       input: { x: 'rice' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Teams',
+          ask: '`Team` has a list of players, empty at first. You make Red and Blue, and add Om to Red. How many are in Blue?',
+          work: ['With `field(default_factory=list)`, each team has called `list()` for itself.', 'Two teams, two lists.'],
+          answer: 'None.',
+        },
+        {
+          title: 'Moving a piece',
+          ask: '`Place(x, y)` is frozen. A piece goes one to the right. How?',
+          work: ['`p.x = p.x + 1` is an error.', '`replace(p, x=p.x + 1)` makes a new place, with the same y.', 'The old place is still there: good for “undo”.'],
+          answer: 'Make a new `Place`, and let the name p point to it.',
+        },
+        {
+          title: 'Tea for the first',
+          ask: 'Tea goes into the first cart. What does the last line print?',
+          algo: 'pl-py-dat-factory',
+          input: { x: 'tea' },
+          answer: "`['tea'] []`. Two carts, two lists.",
+        },
+      ],
     },
     {
       t: 'use',
