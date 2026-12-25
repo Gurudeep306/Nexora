@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/unknown",
+  "title": "The same cable, slower",
+  "data": {"bits": 80, "rate": 10, "length": 800, "speed": 200, "find": "bits", "fixed": true}
+}

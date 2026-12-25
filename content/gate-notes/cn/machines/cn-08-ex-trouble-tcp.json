@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/trouble",
+  "title": "A closed TCP port",
+  "data": {
+    "cases": [
+      "tcp"
+    ]
+  }
+}

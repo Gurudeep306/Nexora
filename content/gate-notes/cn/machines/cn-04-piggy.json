@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "window/piggy",
+  "title": "The ACK waits for a ride",
+  "hint": "Let the data of R2 come later and later. When does the ACK go alone?",
+  "data": {
+    "ready": 19,
+    "patience": 6
+  }
+}

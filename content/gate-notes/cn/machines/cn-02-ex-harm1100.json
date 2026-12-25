@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/harmonics",
+  "title": "Pairs of equal bits",
+  "data": {
+    "rate": 1000,
+    "bits": "11001100",
+    "hz": 800
+  }
+}

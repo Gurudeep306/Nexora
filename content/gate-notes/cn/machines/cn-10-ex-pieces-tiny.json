@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "tcp/pieces",
+  "title": "Many small writes, one segment",
+  "data": {
+    "writes": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "mss": 1460
+  }
+}

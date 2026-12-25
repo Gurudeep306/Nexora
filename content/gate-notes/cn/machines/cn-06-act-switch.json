@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/learn",
+  "title": "A switch in the middle",
+  "data": {"net": {"bridges": {"Switch": {"1": "a", "2": "c", "3": "d", "4": "b"}}, "hosts": {"A": "a", "C": "c", "D": "d", "B": "b"}}, "at": {"A": [0, 0], "C": [1, 0], "Switch": [0.5, 1], "D": [0, 2], "B": [1, 2]}, "frames": [["A", "B"], ["B", "A"], ["C", "D"]]}
+}

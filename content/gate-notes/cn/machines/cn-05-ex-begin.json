@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/sense",
+  "title": "Q begins later",
+  "data": {"d": 70, "v": 10, "begin": 3, "listen": 5, "max": 70, "fixed": true}
+}

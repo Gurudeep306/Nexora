@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/firewall",
+ "title": "Out is free, in is not",
+ "hint": "Take the simpler firewall and watch the last packet.",
+ "data": {}
+}

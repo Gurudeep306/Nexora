@@ -2372,54 +2372,143 @@
    "short": "CN",
    "stream": "core-cs",
    "color": "#84cc16",
+   "gate": true,
    "at": [
     2060,
     210
    ],
-   "lessons": 24,
-   "written": 0,
+   "lessons": 72,
+   "pyqs": 262,
+   "written": 15,
    "size": {
-    "w": 1074,
-    "h": 240
+    "w": 2718,
+    "h": 295
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-layers-and-switching",
+     "02-physical-layer"
     ],
     [
-     "z1",
-     "z3"
+     "02-physical-layer",
+     "03-framing-and-errors"
     ],
     [
-     "z2",
-     "z4"
+     "03-framing-and-errors",
+     "04-flow-control"
     ],
     [
-     "z4",
-     "z5"
+     "03-framing-and-errors",
+     "14-whole-journey"
+    ],
+    [
+     "04-flow-control",
+     "05-medium-access"
+    ],
+    [
+     "05-medium-access",
+     "06-ethernet-and-switches"
+    ],
+    [
+     "06-ethernet-and-switches",
+     "07-ip-addressing"
+    ],
+    [
+     "06-ethernet-and-switches",
+     "10-tcp-and-udp"
+    ],
+    [
+     "07-ip-addressing",
+     "08-ip-packets"
+    ],
+    [
+     "08-ip-packets",
+     "09-routing"
+    ],
+    [
+     "10-tcp-and-udp",
+     "11-congestion-control"
+    ],
+    [
+     "11-congestion-control",
+     "12-application-layer"
+    ],
+    [
+     "12-application-layer",
+     "13-network-security"
+    ],
+    [
+     "14-whole-journey",
+     "15-revision"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Foundations",
-     "written": false,
+     "id": "01-layers-and-switching",
+     "title": "Layers, switching and delay",
+     "written": true,
      "lessons": [
       {
-       "id": "layering",
-       "title": "Layering",
-       "href": "/courses/cn/skill/layering"
+       "id": "layer-jobs",
+       "title": "What each layer does",
+       "href": "/courses/cn/layer-jobs",
+       "minutes": 35,
+       "pyq": [
+        "cn/layering"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "switching-delays",
-       "title": "Switching & delays",
-       "href": "/courses/cn/skill/switching-delays"
+       "id": "encapsulation",
+       "title": "Wrapping, unwrapping and who opens what",
+       "href": "/courses/cn/encapsulation",
+       "minutes": 40,
+       "pyq": [
+        "cn/layering"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "framing-transmission",
-       "title": "Framing & bit rates",
-       "href": "/courses/cn/skill/framing-transmission"
+       "id": "delay",
+       "title": "The four delays",
+       "href": "/courses/cn/delay",
+       "minutes": 45,
+       "pyq": [
+        "cn/layering",
+        "cn/datalink"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "store-and-forward",
+       "title": "Many packets over many links",
+       "href": "/courses/cn/store-and-forward",
+       "minutes": 50,
+       "pyq": [
+        "cn/layering",
+        "cn/datalink"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "switching",
+       "title": "Circuit, packet and virtual circuit",
+       "href": "/courses/cn/switching",
+       "minutes": 40,
+       "pyq": [
+        "cn/layering"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "sharing-a-link",
+       "title": "Multiplexing, queues and throughput",
+       "href": "/courses/cn/sharing-a-link",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 1,
@@ -2429,156 +2518,808 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Data link layer",
-     "written": false,
+     "id": "02-physical-layer",
+     "title": "The physical layer",
+     "written": true,
      "lessons": [
       {
-       "id": "error-detection",
-       "title": "Error detection",
-       "href": "/courses/cn/skill/error-detection"
+       "id": "signals-and-bandwidth",
+       "title": "Signals, bandwidth and what a wire does to them",
+       "href": "/courses/cn/signals-and-bandwidth",
+       "minutes": 45,
+       "pyq": [
+        "cn/datalink"
+       ]
       },
       {
+       "id": "channel-capacity",
+       "title": "How fast can a channel be? Nyquist and Shannon",
+       "href": "/courses/cn/channel-capacity",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ]
+      },
+      {
+       "id": "modulation",
+       "title": "Bits on a carrier wave",
+       "href": "/courses/cn/modulation",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ]
+      },
+      {
+       "id": "multiplexing",
+       "title": "Many signals on one line",
+       "href": "/courses/cn/multiplexing",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ]
+      },
+      {
+       "id": "transmission-media",
+       "title": "Wires, light and radio",
+       "href": "/courses/cn/transmission-media",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ]
+      }
+     ],
+     "zone": 1,
+     "at": [
+      400,
+      120
+     ]
+    },
+    {
+     "id": "03-framing-and-errors",
+     "title": "Framing and errors",
+     "written": true,
+     "lessons": [
+      {
+       "id": "bits-on-the-wire",
+       "title": "Bits, baud and start bits",
+       "href": "/courses/cn/bits-on-the-wire",
+       "minutes": 30,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 12
+      },
+      {
+       "id": "framing",
+       "title": "Where does a frame end?",
+       "href": "/courses/cn/framing",
+       "minutes": 28,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "hamming-distance",
+       "title": "How far apart are the codewords?",
+       "href": "/courses/cn/hamming-distance",
+       "minutes": 28,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "hamming-code",
+       "title": "The Hamming code",
+       "href": "/courses/cn/hamming-code",
+       "minutes": 30,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "crc",
+       "title": "CRC",
+       "href": "/courses/cn/crc",
+       "minutes": 30,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "checksum",
+       "title": "The Internet checksum",
+       "href": "/courses/cn/checksum",
+       "minutes": 22,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 1,
+     "at": [
+      674,
+      120
+     ]
+    },
+    {
+     "id": "04-flow-control",
+     "title": "Flow control on a link",
+     "written": true,
+     "lessons": [
+      {
        "id": "stop-and-wait",
-       "title": "Stop-and-wait",
-       "href": "/courses/cn/skill/stop-and-wait"
+       "title": "Stop-and-Wait",
+       "href": "/courses/cn/stop-and-wait",
+       "minutes": 32,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 8
       },
       {
        "id": "sliding-window",
-       "title": "Sliding window",
-       "href": "/courses/cn/skill/sliding-window"
+       "title": "The sliding window",
+       "href": "/courses/cn/sliding-window",
+       "minutes": 32,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 9
       },
       {
-       "id": "mac-protocols",
-       "title": "MAC protocols",
-       "href": "/courses/cn/skill/mac-protocols"
+       "id": "go-back-n",
+       "title": "Go-Back-N",
+       "href": "/courses/cn/go-back-n",
+       "minutes": 28,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "lan-switching",
-       "title": "Bridges & switches",
-       "href": "/courses/cn/skill/lan-switching"
+       "id": "selective-repeat",
+       "title": "Selective Repeat",
+       "href": "/courses/cn/selective-repeat",
+       "minutes": 28,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 2,
      "at": [
-      400,
+      948,
       175
      ]
     },
     {
-     "id": "z3",
-     "title": "Network layer",
-     "written": false,
+     "id": "05-medium-access",
+     "title": "Medium access",
+     "written": true,
      "lessons": [
       {
-       "id": "ip-addressing",
-       "title": "IP addressing",
-       "href": "/courses/cn/skill/ip-addressing"
+       "id": "sharing-a-channel",
+       "title": "Divide the channel or compete for it",
+       "href": "/courses/cn/sharing-a-channel",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "ip-fragmentation",
-       "title": "IP fragmentation",
-       "href": "/courses/cn/skill/ip-fragmentation"
+       "id": "aloha",
+       "title": "ALOHA",
+       "href": "/courses/cn/aloha",
+       "minutes": 45,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "ip-header",
-       "title": "IPv4 header",
-       "href": "/courses/cn/skill/ip-header"
+       "id": "csma",
+       "title": "Listen before you talk",
+       "href": "/courses/cn/csma",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "network-support",
-       "title": "ARP, ICMP, DHCP, NAT",
-       "href": "/courses/cn/skill/network-support"
+       "id": "csma-cd",
+       "title": "Listen while you talk",
+       "href": "/courses/cn/csma-cd",
+       "minutes": 45,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 10
       },
       {
-       "id": "routing",
-       "title": "Routing",
-       "href": "/courses/cn/skill/routing"
+       "id": "backoff-and-efficiency",
+       "title": "Try again, and what it costs",
+       "href": "/courses/cn/backoff-and-efficiency",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "distance-vector",
-       "title": "Distance vector",
-       "href": "/courses/cn/skill/distance-vector"
+       "id": "wireless-csma-ca",
+       "title": "When you cannot hear the collision",
+       "href": "/courses/cn/wireless-csma-ca",
+       "minutes": 35,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "link-state",
-       "title": "Link state",
-       "href": "/courses/cn/skill/link-state"
+       "id": "polling-and-token-ring",
+       "title": "Taking turns",
+       "href": "/courses/cn/polling-and-token-ring",
+       "minutes": 40,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 6
+      }
+     ],
+     "zone": 2,
+     "at": [
+      1222,
+      175
+     ]
+    },
+    {
+     "id": "06-ethernet-and-switches",
+     "title": "Ethernet and switches",
+     "written": true,
+     "lessons": [
+      {
+       "id": "ethernet-frame",
+       "title": "What travels on the wire",
+       "href": "/courses/cn/ethernet-frame",
+       "minutes": 40,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "hubs-and-switches",
+       "title": "Who sees the frame?",
+       "href": "/courses/cn/hubs-and-switches",
+       "minutes": 50,
+       "pyq": [
+        "cn/datalink"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "spanning-tree",
+       "title": "A spare link without a loop",
+       "href": "/courses/cn/spanning-tree",
+       "minutes": 45,
+       "pyq": [
+        "cn/layering",
+        "cn/datalink"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 2,
+     "at": [
+      1496,
+      175
+     ]
+    },
+    {
+     "id": "07-ip-addressing",
+     "title": "IP addressing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "ip-addresses",
+       "title": "Addresses, classes and special ranges",
+       "href": "/courses/cn/ip-addresses",
+       "minutes": 45,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "subnetting",
+       "title": "Subnetting",
+       "href": "/courses/cn/subnetting",
+       "minutes": 60,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 15
+      },
+      {
+       "id": "cidr",
+       "title": "CIDR and aggregation",
+       "href": "/courses/cn/cidr",
+       "minutes": 50,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "forwarding",
+       "title": "Longest prefix match",
+       "href": "/courses/cn/forwarding",
+       "minutes": 45,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "address-assignment",
+       "title": "How an address is given out",
+       "href": "/courses/cn/address-assignment",
+       "minutes": 45,
+       "pyq": [
+        "cn/ip"
+       ]
       }
      ],
      "zone": 3,
      "at": [
-      400,
-      65
+      1770,
+      230
      ]
     },
     {
-     "id": "z4",
-     "title": "Transport layer",
-     "written": false,
+     "id": "08-ip-packets",
+     "title": "Inside an IP packet",
+     "written": true,
      "lessons": [
       {
-       "id": "udp",
-       "title": "UDP & sockets",
-       "href": "/courses/cn/skill/udp"
+       "id": "ip-header",
+       "title": "The IPv4 header",
+       "href": "/courses/cn/ip-header",
+       "minutes": 50,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 11
       },
       {
-       "id": "tcp",
-       "title": "TCP",
-       "href": "/courses/cn/skill/tcp"
+       "id": "fragmentation",
+       "title": "Fragmentation",
+       "href": "/courses/cn/fragmentation",
+       "minutes": 48,
+       "pyq": [
+        "cn/ip"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "arp",
+       "title": "ARP and the addresses at each hop",
+       "href": "/courses/cn/arp",
+       "minutes": 40,
+       "pyq": [
+        "cn/support",
+        "cn/datalink",
+        "cn/ip"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "dhcp",
+       "title": "DHCP",
+       "href": "/courses/cn/dhcp",
+       "minutes": 38,
+       "pyq": [
+        "cn/support"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "icmp",
+       "title": "ICMP, ping and traceroute",
+       "href": "/courses/cn/icmp",
+       "minutes": 38,
+       "pyq": [
+        "cn/support"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "nat",
+       "title": "NAT",
+       "href": "/courses/cn/nat",
+       "minutes": 35,
+       "pyq": [
+        "cn/support"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "ipv6",
+       "title": "IPv6, tunnels and one-to-many",
+       "href": "/courses/cn/ipv6",
+       "minutes": 45,
+       "pyq": [
+        "cn/ip"
+       ]
+      }
+     ],
+     "zone": 3,
+     "at": [
+      2044,
+      230
+     ]
+    },
+    {
+     "id": "09-routing",
+     "title": "Routing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "forwarding-and-routing",
+       "title": "Forwarding and routing",
+       "href": "/courses/cn/forwarding-and-routing",
+       "minutes": 30,
+       "pyq": [
+        "cn/routing"
+       ]
+      },
+      {
+       "id": "shortest-paths",
+       "title": "Shortest paths",
+       "href": "/courses/cn/shortest-paths",
+       "minutes": 40,
+       "pyq": [
+        "cn/routing"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "flooding",
+       "title": "Flooding",
+       "href": "/courses/cn/flooding",
+       "minutes": 30,
+       "pyq": [
+        "cn/routing"
+       ]
+      },
+      {
+       "id": "distance-vector",
+       "title": "Distance vector routing",
+       "href": "/courses/cn/distance-vector",
+       "minutes": 50,
+       "pyq": [
+        "cn/routing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "count-to-infinity",
+       "title": "Counting to infinity",
+       "href": "/courses/cn/count-to-infinity",
+       "minutes": 45,
+       "pyq": [
+        "cn/routing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "link-state",
+       "title": "Link state routing",
+       "href": "/courses/cn/link-state",
+       "minutes": 40,
+       "pyq": [
+        "cn/routing"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "routing-protocols",
+       "title": "RIP, OSPF and BGP",
+       "href": "/courses/cn/routing-protocols",
+       "minutes": 40,
+       "pyq": [
+        "cn/routing"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 3,
+     "at": [
+      2318,
+      230
+     ]
+    },
+    {
+     "id": "10-tcp-and-udp",
+     "title": "TCP and UDP",
+     "written": true,
+     "lessons": [
+      {
+       "id": "ports-and-udp",
+       "title": "Ports and UDP",
+       "href": "/courses/cn/ports-and-udp",
+       "minutes": 35,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "sockets",
+       "title": "Sockets",
+       "href": "/courses/cn/sockets",
+       "minutes": 30,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "tcp-segment",
+       "title": "The TCP segment",
+       "href": "/courses/cn/tcp-segment",
+       "minutes": 35,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 3
       },
       {
        "id": "tcp-connection",
-       "title": "TCP connections",
-       "href": "/courses/cn/skill/tcp-connection"
+       "title": "Opening and closing a connection",
+       "href": "/courses/cn/tcp-connection",
+       "minutes": 40,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 7
       },
       {
-       "id": "congestion-control",
-       "title": "Congestion control",
-       "href": "/courses/cn/skill/congestion-control"
+       "id": "tcp-loss-and-timer",
+       "title": "Loss, ACKs and the timer",
+       "href": "/courses/cn/tcp-loss-and-timer",
+       "minutes": 40,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "tcp-flow-control",
+       "title": "Flow control",
+       "href": "/courses/cn/tcp-flow-control",
+       "minutes": 40,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "sequence-wraparound",
+       "title": "Sequence numbers that come round",
+       "href": "/courses/cn/sequence-wraparound",
+       "minutes": 30,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 4,
      "at": [
-      674,
-      175
+      1770,
+      120
      ]
     },
     {
-     "id": "z5",
-     "title": "Applications & security",
-     "written": false,
+     "id": "11-congestion-control",
+     "title": "Congestion control",
+     "written": true,
      "lessons": [
       {
-       "id": "application-layer",
-       "title": "Application layer",
-       "href": "/courses/cn/skill/application-layer"
+       "id": "congestion-control",
+       "title": "Congestion control, round by round",
+       "href": "/courses/cn/congestion-control",
+       "minutes": 45,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "fast-recovery",
+       "title": "Losses, Tahoe and Reno, fairness",
+       "href": "/courses/cn/fast-recovery",
+       "minutes": 45,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "traffic-shaping",
+       "title": "Leaky and token buckets",
+       "href": "/courses/cn/traffic-shaping",
+       "minutes": 35,
+       "pyq": [
+        "cn/transport"
+       ],
+       "pyqs": 2
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2044,
+      120
+     ]
+    },
+    {
+     "id": "12-application-layer",
+     "title": "Application layer",
+     "written": true,
+     "lessons": [
+      {
+       "id": "application-protocols",
+       "title": "Who speaks which protocol?",
+       "href": "/courses/cn/application-protocols",
+       "minutes": 40,
+       "pyq": [
+        "cn/application"
+       ],
+       "pyqs": 8
       },
       {
        "id": "dns",
        "title": "DNS",
-       "href": "/courses/cn/skill/dns"
+       "href": "/courses/cn/dns",
+       "minutes": 45,
+       "pyq": [
+        "cn/application"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "http-email",
-       "title": "HTTP, FTP & email",
-       "href": "/courses/cn/skill/http-email"
+       "id": "http",
+       "title": "HTTP",
+       "href": "/courses/cn/http",
+       "minutes": 45,
+       "pyq": [
+        "cn/application"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "network-security",
-       "title": "Network security",
-       "href": "/courses/cn/skill/network-security"
+       "id": "email-and-ftp",
+       "title": "Email and FTP",
+       "href": "/courses/cn/email-and-ftp",
+       "minutes": 30,
+       "pyq": [
+        "cn/application",
+        "cn/security"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "public-key-crypto",
-       "title": "Public-key crypto",
-       "href": "/courses/cn/skill/public-key-crypto"
+       "id": "session-and-presentation",
+       "title": "The session and presentation layers",
+       "href": "/courses/cn/session-and-presentation",
+       "minutes": 30,
+       "pyq": [
+        "cn/layering"
+       ]
       }
      ],
      "zone": 5,
      "at": [
+      2318,
+      120
+     ]
+    },
+    {
+     "id": "13-network-security",
+     "title": "Network security",
+     "written": true,
+     "lessons": [
+      {
+       "id": "secret-and-public-keys",
+       "title": "Secret keys, public keys, RSA",
+       "href": "/courses/cn/secret-and-public-keys",
+       "minutes": 35,
+       "pyq": [
+        "cn/security"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "signatures-and-firewalls",
+       "title": "Hashes, signatures and firewalls",
+       "href": "/courses/cn/signatures-and-firewalls",
+       "minutes": 40,
+       "pyq": [
+        "cn/security"
+       ],
+       "pyqs": 10
+      }
+     ],
+     "zone": 5,
+     "at": [
+      2592,
+      120
+     ]
+    },
+    {
+     "id": "14-whole-journey",
+     "title": "The whole journey",
+     "written": true,
+     "lessons": [
+      {
+       "id": "one-click",
+       "title": "What happens after you press Enter?",
+       "href": "/courses/cn/one-click",
+       "minutes": 25,
+       "pyq": [
+        "cn/application"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "whole-network",
+       "title": "The whole network in one run",
+       "href": "/courses/cn/whole-network",
+       "minutes": 60
+      }
+     ],
+     "zone": 1,
+     "at": [
       948,
-      175
+      65
+     ]
+    },
+    {
+     "id": "15-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "cn-revision",
+       "title": "The whole subject on one page",
+       "href": "/courses/cn/cn-revision",
+       "minutes": 100
+      },
+      {
+       "id": "cn-formulas",
+       "title": "Every formula, and where it comes from",
+       "href": "/courses/cn/cn-formulas",
+       "minutes": 60
+      },
+      {
+       "id": "cn-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/cn/cn-tricks",
+       "minutes": 60
+      }
+     ],
+     "at": [
+      1222,
+      65
      ]
     }
    ]

@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "apps/time",
+ "title": "Three open connections",
+ "data": {
+  "objects": 5,
+  "connections": 3,
+  "modes": [
+   "open"
+  ],
+  "fixed": [
+   "objects",
+   "connections",
+   "dns"
+  ]
+ }
+}

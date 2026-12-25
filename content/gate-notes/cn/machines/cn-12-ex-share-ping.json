@@ -1,0 +1,43 @@
+{
+ "kind": "network",
+ "view": "apps/talk",
+ "title": "Ping has no server program",
+ "data": {
+  "talks": [
+   {
+    "name": "Ping",
+    "actors": [
+     [
+      "laptop",
+      "laptop"
+     ],
+     [
+      "server",
+      "server"
+     ]
+    ],
+    "begin": [
+     "Is anybody there?",
+     "Ping has no port and no program on the other side to talk to."
+    ],
+    "lines": [
+     {
+      "from": "laptop",
+      "to": "server",
+      "says": "Echo request",
+      "title": "An ICMP message",
+      "why": "It sits directly in an IP packet, without TCP or UDP."
+     },
+     {
+      "from": "server",
+      "to": "laptop",
+      "says": "Echo reply",
+      "title": "The system answers",
+      "why": "The operating system itself replies, even if no server program runs at all.",
+      "result": "no client and server"
+     }
+    ]
+   }
+  ]
+ }
+}

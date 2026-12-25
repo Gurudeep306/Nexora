@@ -1724,6 +1724,7 @@
           "reason": "Resolves MAC to IP addresses."
         }
       ],
+      "shortcut": "DNS: name to IP. ARP: IP to MAC. RARP: MAC to IP. DHCP translates nothing, it lends an address: option (C).\n\n- **Works when:** every other protocol can be written as “from … to …”.\n- **Fails when:** the question asks which one **gives a host its IP address**. RARP was once used for that as well.",
       "verification": "Standard protocol roles."
     },
     "cse-2016-1-cs-25": {
@@ -1787,7 +1788,8 @@
           "reason": "Omits FTP, which is also stateful."
         }
       ],
-      "verification": "Official GATE 2016 key: (ii) and (iv)."
+      "verification": "Official GATE 2016 key: (ii) and (iv).",
+      "shortcut": "Strike TCP first: it is no application protocol. Then ask who has a login: FTP and POP3. HTTP forgets every request.\n\n- **Works when:** the question asks for the application layer.\n- **Fails when:** it asks for stateful protocols of any layer. Then TCP belongs to them."
     },
     "cse-2016-1-cs-26": {
       "approach": "Factor out x^9 and use the series for (1 − x)^(−3); equivalently count solutions of a+b+c = 12 with each part ≥ 3.",
@@ -3509,7 +3511,8 @@
       "pitfalls": [
         "Mixing up signing (sender private key) with encryption for confidentiality (receiver public key)."
       ],
-      "verification": "Only the holder of K_B^- can create a value that K_B^+ maps back to H(m)."
+      "verification": "Only the holder of K_B^- can create a value that K_B^+ maps back to H(m).",
+      "shortcut": "B signs, so B's private key must appear: K_B with a minus. Only option B has it.\n\n- **Works when:** exactly one option uses the signer's private key.\n- **Fails when:** options also differ in m or H(m). A signature normally locks the digest."
     },
     "cse-2016-1-cs-53": {
       "approach": "Each fragment can carry MTU − header bytes of data, rounded down to a multiple of 8 (fragment offsets are in 8-byte units); divide the original payload by that.",
@@ -3540,6 +3543,7 @@
         "number": 13,
         "matchesKey": true
       },
+      "shortcut": "Room $100 - 20 = 80$, a multiple of 8. $980/80 = 12.25$, so 13.\n\n- **Works when:** the room is already a multiple of 8.\n- **Fails when:** it is not. With MTU 98 the room is 78, but only 72 can be used, and it takes 14 pieces.",
       "pitfalls": [
         "Dividing the whole 1000 B (including the original header) by 80.",
         "Using 100 B of data per fragment, ignoring each fragment's own header."
@@ -3582,9 +3586,11 @@
       "pitfalls": [
         "Using C/M = 1/20 = 0.05 s for the burst, forgetting that tokens keep arriving during it."
       ],
-      "verification": "Tokens available in 1.1 s = 1 MB (initial) + 10 × 1.1 = 12 MB, exactly the data sent."
+      "verification": "Tokens available in 1.1 s = 1 MB (initial) + 10 × 1.1 = 12 MB, exactly the data sent.",
+      "shortcut": "The full bucket pays for 1 MB, the tokens for the other 11 MB: 11/10 = 1.1 s.\n\n- **Works when:** the data outlasts the burst: here the burst is 1/(20 − 10) = 0.1 s = 2 MB, less than 12 MB.\n- **Fails when:** the data fits into the burst. Then divide it by the peak rate."
     },
     "cse-2016-1-cs-55": {
+      "shortcut": "Bytes of one frame ÷ one cycle. Four parts of 0.1 s each (frame, way, ACK, way): $1000/0.4 = 2500$ bytes per second.\n\n- **Works when:** one frame is out at a time and nothing is lost.\n- **Fails when:** you use the sender's 80 kbps for the ACK too. It goes at the receiver's 8 kbps, so it takes 0.1 s, not 0.01 s.",
       "approach": "In stop-and-wait, one frame is delivered per cycle = frame transmission + propagation + ACK transmission + propagation; throughput = frame size / cycle time.",
       "concepts": [
         "stop-and-wait ARQ",

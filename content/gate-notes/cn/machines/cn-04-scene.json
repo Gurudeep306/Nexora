@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "title": "One letter crosses one link",
+  "hint": "From eight bits to a link that is never idle. Open any act.",
+  "acts": [
+    "cn-04-act-pack",
+    "cn-04-act-unpack",
+    "cn-04-act-again",
+    "cn-04-act-wait",
+    "cn-04-act-window",
+    "cn-04-act-back",
+    "cn-04-act-keep",
+    "cn-04-act-numbers",
+    "cn-04-act-compare"
+  ]
+}

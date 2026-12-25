@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "routing/rounds",
+ "title": "News walks along a line",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "A B",
+     "B C",
+     "C D",
+     "D E"
+    ]
+   }
+  ]
+ }
+}

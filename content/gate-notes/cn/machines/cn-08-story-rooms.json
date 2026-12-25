@@ -1,0 +1,179 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A room for one night, with two receptions",
+  "data": {
+    "nodes": [
+      {
+        "id": "g",
+        "part": "person",
+        "name": "Guest",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "a",
+        "part": "shop",
+        "name": "Reception A",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "shop",
+        "name": "Reception B",
+        "at": [
+          1,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "g",
+        "b": "a",
+        "state": "wireless"
+      },
+      {
+        "a": "g",
+        "b": "b",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The guest knows nobody",
+        "why": "A dark hall, two receptions, and no sign. The guest cannot walk to anyone, so there is only one way: call out loud.",
+        "notes": {
+          "g": "no room"
+        }
+      },
+      {
+        "title": "“Is there a room?”",
+        "why": "Both receptions hear it. Nobody had to know their names.",
+        "tones": {
+          "g": "now"
+        },
+        "packets": [
+          {
+            "id": "d1",
+            "at": "a",
+            "name": "a room?",
+            "tone": "seen",
+            "via": [
+              "g"
+            ]
+          },
+          {
+            "id": "d2",
+            "at": "b",
+            "name": "a room?",
+            "tone": "seen",
+            "via": [
+              "g"
+            ]
+          }
+        ],
+        "result": "Discover"
+      },
+      {
+        "title": "Two offers",
+        "why": "Each reception takes a key from the board and keeps it back for this guest.",
+        "notes": {
+          "a": "10 kept back",
+          "b": "77 kept back"
+        },
+        "packets": [
+          {
+            "id": "o1",
+            "at": [
+              "a",
+              "g",
+              0.5
+            ],
+            "name": "room 10",
+            "tone": "seen"
+          },
+          {
+            "id": "o2",
+            "at": [
+              "b",
+              "g",
+              0.5
+            ],
+            "name": "room 77",
+            "tone": "seen"
+          }
+        ],
+        "result": "Offer"
+      },
+      {
+        "title": "What if the guest just goes to room 10?",
+        "why": "B still waits with key 77 in the hand. Nobody told it. Room 77 stays empty all night.",
+        "tones": {
+          "b": "bad"
+        },
+        "result": "so the choice must be heard by both"
+      },
+      {
+        "title": "“I take room 10 from A!”",
+        "why": "Said aloud, so that both hear it. B hangs its key back on the board.",
+        "tones": {
+          "g": "now"
+        },
+        "notes": {
+          "b": "77 free again"
+        },
+        "packets": [
+          {
+            "id": "r1",
+            "at": "a",
+            "name": "room 10!",
+            "tone": "seen",
+            "via": [
+              "g"
+            ]
+          },
+          {
+            "id": "r2",
+            "at": "b",
+            "name": "room 10!",
+            "tone": "seen",
+            "via": [
+              "g"
+            ]
+          }
+        ],
+        "result": "Request"
+      },
+      {
+        "title": "“It is yours until tomorrow”",
+        "why": "A writes it into the book. Only now may the guest use the room. The book also says when it is free again.",
+        "tones": {
+          "a": "done"
+        },
+        "notes": {
+          "g": "room 10",
+          "a": "10 until noon",
+          "b": ""
+        },
+        "packets": [
+          {
+            "id": "k",
+            "at": "g",
+            "name": "yes, until noon",
+            "tone": "done",
+            "via": [
+              "a"
+            ]
+          }
+        ],
+        "result": "Ack, with a lease"
+      }
+    ]
+  }
+}

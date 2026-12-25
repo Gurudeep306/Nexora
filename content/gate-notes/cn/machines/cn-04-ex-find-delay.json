@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/one",
+  "title": "From the efficiency back to the delay",
+  "data": {
+    "bits": 8000,
+    "tp": 8
+  }
+}

@@ -1,0 +1,165 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Sending a secret through strange hands",
+ "hint": "What may Eve see, and what must never travel?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "post",
+    "part": "post",
+    "name": "Eve's post",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "ben",
+    "part": "person",
+    "name": "Ben",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "post"
+   },
+   {
+    "a": "post",
+    "b": "ben"
+   }
+  ],
+  "steps": [
+   {
+    "title": "A postcard",
+    "why": "Everyone who carries it can read it. And you will not notice that somebody did.",
+    "result": "no secret at all",
+    "notes": {
+     "post": "reads it"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": "post",
+      "name": "PIN 4711",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "A box with a lock",
+    "why": "Asha locks the box. Now Eve sees only a box. Good. But how does Ben open it?",
+    "notes": {
+     "post": "sees a box",
+     "ben": "no key"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "post",
+       "ben",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Send the key as well?",
+    "why": "It goes through the same hands. Eve makes a copy and opens every box from now on.",
+    "result": "the key has the same problem",
+    "notes": {
+     "post": "has a copy"
+    },
+    "packets": [
+     {
+      "id": "k",
+      "at": [
+       "you",
+       "post",
+       0.5
+      ],
+      "name": "key",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "Turn it round: Ben sends an open padlock",
+    "why": "Ben keeps the only key at home. The padlock itself is no secret. Eve may copy it as often as she likes.",
+    "notes": {
+     "post": "a padlock, so what",
+     "ben": "keeps the key"
+    },
+    "packets": [
+     {
+      "id": "l",
+      "at": [
+       "post",
+       "ben",
+       0.5
+      ],
+      "name": "padlock",
+      "tone": "done"
+     }
+    ]
+   },
+   {
+    "title": "Asha clicks it shut",
+    "why": "For closing nobody needs a key. From this moment not even Asha could open the box again.",
+    "notes": {
+     "you": "locked",
+     "post": "sees a box"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "you",
+       "post",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Only Ben can open it",
+    "why": "The secret arrived, and nothing secret but the box itself was ever on the way.",
+    "result": "closing is public, opening is private",
+    "notes": {
+     "ben": "PIN 4711"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "post",
+       "ben",
+       0.6
+      ],
+      "name": "box",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "network",
+ "view": "security/lock",
+ "title": "Secret or proof?",
+ "data": {
+  "keys": [
+   "bp",
+   "as"
+  ]
+ }
+}

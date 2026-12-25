@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/split",
+  "title": "Twenty subnets of a class B network",
+  "data": {
+    "whole": "172.16.0.0/16",
+    "most": 5,
+    "borrow": 5
+  }
+}

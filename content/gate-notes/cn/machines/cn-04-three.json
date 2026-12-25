@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "window/three",
+  "title": "The same losses under three protocols",
+  "hint": "Lose nothing. What is left of the difference?",
+  "data": {
+    "frames": 7,
+    "window": 5,
+    "lost": [
+      "3",
+      "5",
+      "2, 4"
+    ]
+  }
+}

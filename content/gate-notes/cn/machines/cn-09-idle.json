@@ -1,0 +1,29 @@
+{
+ "kind": "network",
+ "view": "routing/idle",
+ "title": "Which links carry nothing?",
+ "hint": "Each link is held against the best way around it.",
+ "data": {
+  "nets": [
+   {
+    "name": "Five links",
+    "lines": [
+     "A B 2",
+     "B C 3",
+     "A C 6",
+     "C D 1",
+     "A D 9"
+    ]
+   },
+   {
+    "name": "All cost 1",
+    "lines": [
+     "A B",
+     "B C",
+     "A C",
+     "C D"
+    ]
+   }
+  ]
+ }
+}

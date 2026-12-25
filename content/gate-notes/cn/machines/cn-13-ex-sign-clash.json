@@ -1,0 +1,8 @@
+{
+ "kind": "network",
+ "view": "security/sign",
+ "title": "A message with the same digest",
+ "data": {
+  "only": "clash"
+ }
+}

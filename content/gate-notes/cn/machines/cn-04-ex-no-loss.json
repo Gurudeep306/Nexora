@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "window/three",
+  "title": "Nothing lost: a window is all that counts",
+  "data": {
+    "frames": 6,
+    "window": 4,
+    "lost": [
+      ""
+    ]
+  }
+}

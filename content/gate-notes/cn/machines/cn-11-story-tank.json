@@ -1,0 +1,59 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A thin pipe, a shower and a tank",
+  "hint": "What does the tank save, and when is it of no more use?",
+  "data": {
+    "nodes": [
+      { "id": "works", "part": "shop", "name": "Water works", "at": [0, 0] },
+      { "id": "tank", "part": "house", "name": "Your roof", "at": [1, 0] },
+      { "id": "you", "part": "person", "name": "Shower", "at": [2, 0] }
+    ],
+    "links": [{ "a": "works", "b": "tank" }, { "a": "tank", "b": "you" }],
+    "steps": [
+      {
+        "title": "The pipe gives 2 litres a minute",
+        "why": "All day and all night, never more. A shower needs 10 litres a minute.",
+        "notes": { "works": "2 per min", "you": "needs 10" },
+        "packets": [{ "id": "w1", "at": ["works", "tank", 0.5], "name": "2", "tone": "now" }]
+      },
+      {
+        "title": "Without a tank it only drips",
+        "why": "What comes in goes straight out. And all the water you did not use at night is simply not there.",
+        "result": "2 instead of 10",
+        "notes": { "tank": "no tank" },
+        "packets": [
+          { "id": "w1", "at": ["tank", "you", 0.5], "name": "2", "tone": "bad" },
+          { "id": "w2", "at": ["works", "tank", 0.5], "name": "2" }
+        ]
+      },
+      {
+        "title": "Put a tank of 80 litres on the roof",
+        "why": "While nobody needs water, it fills up. When it is full, it stays at 80: the pipe cannot add any more.",
+        "notes": { "tank": "80 litres", "you": "asleep" },
+        "tones": { "tank": "done" },
+        "packets": []
+      },
+      {
+        "title": "In the morning: full pressure",
+        "why": "10 litres leave each minute and 2 come in. So the tank goes down by 8 a minute, not by 10.",
+        "notes": { "tank": "40 after 5 min", "you": "10 per min" },
+        "packets": [
+          { "id": "s1", "at": ["tank", "you", 0.5], "name": "10", "tone": "now" },
+          { "id": "w3", "at": ["works", "tank", 0.5], "name": "2" }
+        ]
+      },
+      {
+        "title": "After 10 minutes it is empty",
+        "why": "80 litres, 8 fewer each minute. From now on you get only what drips in.",
+        "result": "80 / (10 − 2) = 10 minutes",
+        "notes": { "tank": "empty", "you": "2 per min" },
+        "tones": { "tank": "bad" },
+        "packets": [
+          { "id": "s2", "at": ["tank", "you", 0.5], "name": "2" },
+          { "id": "w4", "at": ["works", "tank", 0.5], "name": "2" }
+        ]
+      }
+    ]
+  }
+}

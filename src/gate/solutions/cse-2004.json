@@ -948,9 +948,11 @@
           "reason": "Network layer routes (4), it is not end-to-end process communication; transport does not encode signals."
         }
       ],
-      "verification": "Each Group 1 item used once; item 2 is the physical-layer distractor."
+      "verification": "Each Group 1 item used once; item 2 is the physical-layer distractor.",
+      "shortcut": "Fix the layer that owns one word. **Processes** belongs to the transport layer, so R is 3. Only (A) has R-3.\n\n- **Works when:** an option gives each layer one job, and one job names processes, nodes or a physical link.\n- **Fails when:** two options agree on that layer. Then use \"node to next node\" for the network layer."
     },
     "cse-2004-cs-16": {
+      "shortcut": "Bridge: layer 2, so MAC addresses. Router: layer 3, so IP addresses. The option that swaps the two is the false one.\n\n- **Works when:** the question compares what the two boxes read.\n- **Fails when:** it is about how the tables arise. Both have one, but a bridge learns from the senders, a router from routes.",
       "approach": "A bridge is a layer-2 device working with MAC addresses; a router is a layer-3 device working with IP addresses. Option B states the reverse.",
       "concepts": [
         "Transparent bridge",
@@ -1344,6 +1346,7 @@
       "verification": "This is the standard textbook statement (Silberschatz): the minimum number of frames is defined by the computer architecture."
     },
     "cse-2004-cs-22": {
+      "shortcut": "Count everything between two start bits: $1 + 8 + 1 + 2 = 12$. Then $9600/12 = 800$.\n\n- **Works when:** one signal carries one bit, as on this line.\n- **Fails when:** a signal carries more than one bit. With 4 levels, 9600 baud are 19200 bits per second, and the answer doubles.",
       "approach": "In asynchronous mode each character is framed with its own start, parity and stop bits; divide the bit rate by the bits per frame.",
       "concepts": [
         "Asynchronous transmission",
@@ -3657,6 +3660,7 @@
       "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row."
     },
     "cse-2004-cs-54": {
+      "shortcut": "A has a new frame: 1 collision, 2 slots. B still has the old one: 2 collisions, 4 slots. A is first with $1 - \\frac{2 + 1}{2 \\cdot 4} = \\frac{5}{8}$.\n\n- **Works when:** A picks from the smaller window.\n- **Fails when:** the first race was a tie. Then both frames have 2 collisions, and both windows have 4 slots.",
       "approach": "In binary exponential backoff, after its k-th collision a station picks uniformly from $\\{0,\\dots,2^k-1\\}$. A succeeded, so its counter resets (1st collision: {0,1}); B is on its 2nd collision ({0,1,2,3}). A wins if its slot is strictly smaller.",
       "concepts": [
         "CSMA/CD",
@@ -3764,6 +3768,7 @@
           "reason": "Eth3 is a host route for 192.12.17.5 only."
         }
       ],
+      "shortcut": "16 is below 128, so the /25 holds it: Eth1. 192.12.17.10 is not the single host 17.5, and nothing else matches: default, Eth2. Option (A).\n\n- **Works when:** a row with 255.255.255.255 is read as one host.\n- **Fails when:** you read 192.12.17.5 as a network. Then .10 would seem to match and give Eth3.",
       "pitfalls": [
         "Treating the /32 host route as covering the whole 192.12.17.x network."
       ],
@@ -3818,6 +3823,7 @@
           "reason": "3 fragments × 20-byte headers + 200 bytes = 260."
         }
       ],
+      "shortcut": "Room 80. $180 + 20 = 200 = 80 + 80 + 40$: 3 pieces. Bytes at the target: $200 + 3 \\times 20 = 260$, option (D).\n\n- **Works when:** no router joins the pieces, though network C could carry the whole.\n- **Fails when:** the question asks for the bytes given to **TCP**. The IP headers are taken off then: 200.",
       "pitfalls": [
         "Assuming the router into C reassembles the fragments.",
         "Using 100 bytes of payload per fragment (forgetting the IP header)."
@@ -3874,6 +3880,7 @@
           "reason": "Ignores all header overhead."
         }
       ],
+      "shortcut": "180 of 260 bytes are wanted, and the slowest link has 512 Kbps. $512 \\times 180/260 = 354.5$: option (B).\n\n- **Works when:** the pieces cross the slowest link.\n- **Fails when:** the slow link lies **before** the cut. There the message has only 220 bytes, and it would be $512 \\times 180/220 = 418.9$ Kbps.",
       "pitfalls": [
         "Using the unfragmented 220-byte datagram for the B–C link.",
         "Taking the 1 Mbps link as the bottleneck."

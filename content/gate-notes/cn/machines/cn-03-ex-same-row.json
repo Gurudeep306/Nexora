@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "framing/twoWay",
+  "title": "Two wrong bits in one row",
+  "data": {
+    "rows": [
+      "1011",
+      "0100",
+      "1110"
+    ],
+    "wrong": [
+      "7, 9"
+    ]
+  }
+}

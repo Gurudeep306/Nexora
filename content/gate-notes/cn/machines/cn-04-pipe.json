@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/pipe",
+  "title": "Frame 1 there and back, the others in between",
+  "hint": "Take a = 3 and find the smallest window that never stops.",
+  "data": {
+    "window": 5,
+    "a": [
+      "2",
+      "3",
+      "0.5"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A gap in the row of frames",
+  "hint": "Frame 4 is whole. Why can the receiver not simply hand it on?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "laptop",
+        "name": "Sender",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Receiver",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "f",
+        "part": "host",
+        "name": "The film file",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "f"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Frame 3 dies on the way",
+        "why": "1 and 2 have reached the file. 3 is destroyed by noise, and 4 and 5 are already right behind it.",
+        "notes": {
+          "s": "keeps 3 4 5",
+          "r": "waits for 3",
+          "f": "1 2"
+        },
+        "packets": [
+          {
+            "id": "p3",
+            "at": [
+              "s",
+              "r",
+              0.7
+            ],
+            "name": "3",
+            "tone": "bad"
+          },
+          {
+            "id": "p4",
+            "at": [
+              "s",
+              "r",
+              0.4
+            ],
+            "name": "4"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "r",
+              0.1
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "Hand frame 4 on as it comes?",
+        "why": "4 is whole, so it could go into the file. But then a piece of the film is missing in the middle.",
+        "result": "the order is broken",
+        "notes": {
+          "f": "1 2 4 ?"
+        },
+        "packets": [
+          {
+            "id": "p4",
+            "at": [
+              "r",
+              "f",
+              0.5
+            ],
+            "name": "4",
+            "tone": "now"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "r",
+              0.6
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "Take only the next one",
+        "why": "This receiver has no memory for early frames. It waits for 3, so it throws 4 and 5 away, although they are whole.",
+        "notes": {
+          "f": "1 2"
+        },
+        "packets": [
+          {
+            "id": "p4",
+            "at": "r",
+            "name": "4",
+            "tone": "bad"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "5"
+          }
+        ]
+      },
+      {
+        "title": "It says what it waits for",
+        "why": "Each time it answers with the same words: I still wait for 3.",
+        "notes": {
+          "r": "waits for 3"
+        },
+        "packets": [
+          {
+            "id": "k",
+            "at": [
+              "s",
+              "r",
+              0.4
+            ],
+            "name": "ACK 3",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The timer of 3 runs out",
+        "why": "No news about 3 in time. The sender still has its copy, goes back to 3 and sends everything from there again.",
+        "notes": {
+          "s": "back to 3"
+        },
+        "packets": [
+          {
+            "id": "n3",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "3",
+            "tone": "now"
+          },
+          {
+            "id": "n4",
+            "at": [
+              "s",
+              "r",
+              0.2
+            ],
+            "name": "4"
+          }
+        ]
+      },
+      {
+        "title": "Now all is in order",
+        "why": "3, 4 and 5 arrive one after another. The file has no hole. The price: 4 and 5 crossed the link twice.",
+        "result": "simple receiver, extra sendings",
+        "notes": {
+          "r": "waits for 5"
+        },
+        "packets": [
+          {
+            "id": "n3",
+            "at": [
+              "r",
+              "f",
+              0.5
+            ],
+            "name": "3 4",
+            "tone": "done"
+          },
+          {
+            "id": "n5",
+            "at": [
+              "s",
+              "r",
+              0.5
+            ],
+            "name": "5"
+          }
+        ]
+      }
+    ]
+  }
+}

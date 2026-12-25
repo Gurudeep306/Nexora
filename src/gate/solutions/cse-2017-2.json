@@ -1029,7 +1029,8 @@
       "pitfalls": [
         "Confusing OSPF with BGP, which is the routing protocol that runs over TCP (port 179)."
       ],
-      "verification": "Known ports and protocol numbers: RIP UDP 520, OSPF IP protocol 89, BGP TCP 179."
+      "verification": "Known ports and protocol numbers: RIP UDP 520, OSPF IP protocol 89, BGP TCP 179.",
+      "shortcut": "III is false: OSPF sits directly on IP. B and D are out. A and C differ only in II, and RIP does use UDP, port 520. Answer C.\n\n- **Works when:** you know one carrier for sure and the options split on it.\n- **Fails when:** BGP is asked. It does run over TCP."
     },
     "cse-2017-2-cs-10": {
       "approach": "Use the derivative condition to get R and the integral condition to get S.",
@@ -1656,7 +1657,8 @@
       "pitfalls": [
         "Applying TCP rules (connect may be called only once) to UDP."
       ],
-      "verification": "This is standard Linux/BSD behaviour as documented in the connect(2) man page and in Stevens, UNP §8.11–8.12."
+      "verification": "This is standard Linux/BSD behaviour as documented in the connect(2) man page and in Stevens, UNP §8.11–8.12.",
+      "shortcut": "Think of a notebook with one line for the other side. I: several at the same time do not fit. II: a new connect writes over the line.\n\n- **Works when:** the socket is a UDP socket.\n- **Fails when:** it is a TCP socket: a second connect on a connected one gives an error."
     },
     "cse-2017-2-cs-19": {
       "approach": "Follow the referential actions: deleting a T1 row triggers T2’s ON DELETE action on rows whose S references it; only a cascade into T2 could, in turn, cascade back to T1.",
@@ -1718,6 +1720,7 @@
         "number": 9,
         "matchesKey": true
       },
+      "shortcut": "15 words of 4 bytes are 60. Minus 20 fixed and 3 for the option itself: 37. $\\lfloor 37/4 \\rfloor = 9$.\n\n- **Works when:** Record Route is the only option.\n- **Fails when:** each router also writes its time (the timestamp option). Then a slot has 8 bytes and there are 4 bytes in front: $\\lfloor 36/8 \\rfloor = 4$.",
       "pitfalls": [
         "Dividing 40 by 4 and answering 10, forgetting the 3-byte option header."
       ],
@@ -2612,6 +2615,7 @@
       "verification": "Available after each step: $2 \\to 5 \\to 8 \\to 9$ = total drives ✓."
     },
     "cse-2017-2-cs-34": {
+      "shortcut": "`00000` and `01011` are 3 apart, so $p \\le 3$ and no option with 4 is left. Then $q = \\lfloor (3 - 1)/2 \\rfloor = 1$.\n\n- **Works when:** the options offer only two values for $p$. One close pair settles it.\n- **Fails when:** you use $p - 1 = 2$ for $q$. That is the number of detected errors, option B.",
       "approach": "Compute all $\\binom42 = 6$ pairwise Hamming distances (count of 1s in the XOR); then $q = \\lfloor (p-1)/2 \\rfloor$.",
       "concepts": [
         "Hamming distance",
@@ -2726,7 +2730,8 @@
         "Forgetting to convert bytes to bits.",
         "Using km instead of m."
       ],
-      "verification": "$400{,}000 \\text{ bits} \\div 1 \\text{ Mbps} = 0.4$ s; $10^4 \\text{ km} \\div 2 \\times 10^5 \\text{ km/s} = 0.05$ s."
+      "verification": "$400{,}000 \\text{ bits} \\div 1 \\text{ Mbps} = 0.4$ s; $10^4 \\text{ km} \\div 2 \\times 10^5 \\text{ km/s} = 0.05$ s.",
+      "shortcut": "$50{,}000$ bytes are $400{,}000$ bits. At $10^6$ bits a second that is $0.4$ s, so $p = 400$. Only (D) has it, and $q$ need not be computed.\n\n- **Works when:** one of the two delays already separates the options.\n- **Fails when:** two options share that value. Then use $10{,}000$ km at $2 \\times 10^8$ m/s $= 50$ ms."
     },
     "cse-2017-2-cs-36": {
       "approach": "In a BST's preorder the first key is the root, the keys smaller than it form the left subtree's preorder and the larger ones the right subtree's. Rebuild recursively, then read off postorder (left, right, root).",

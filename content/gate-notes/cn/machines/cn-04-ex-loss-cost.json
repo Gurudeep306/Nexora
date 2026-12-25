@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "What one loss costs in time",
+  "data": {
+    "protocol": "gbn",
+    "window": 5,
+    "bits": 3,
+    "frames": 9,
+    "frameLoss": [
+      "3"
+    ]
+  }
+}

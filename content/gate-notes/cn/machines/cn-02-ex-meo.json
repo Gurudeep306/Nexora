@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "physical/sky",
+  "title": "Navigation height",
+  "data": {
+    "orbit": "MEO"
+  }
+}

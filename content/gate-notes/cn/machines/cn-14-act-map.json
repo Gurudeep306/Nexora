@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/map",
+ "title": "Draw the whole map",
+ "data": {},
+ "wide": true
+}

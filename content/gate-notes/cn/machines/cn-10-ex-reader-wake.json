@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "tcp/reader",
+  "title": "It wakes up later",
+  "data": {
+    "read": 2,
+    "wake": 4,
+    "rounds": 6,
+    "fixed": true
+  }
+}

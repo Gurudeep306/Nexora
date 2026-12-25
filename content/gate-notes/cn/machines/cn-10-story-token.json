@@ -1,0 +1,119 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Tokens with two digits",
+  "hint": "When is token 07 dangerous?",
+  "data": {
+    "nodes": [
+      {
+        "id": "desk",
+        "part": "shop",
+        "name": "Counter",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "m",
+        "part": "person",
+        "name": "From the morning",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "n",
+        "part": "person",
+        "name": "Just arrived",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "desk",
+        "b": "m"
+      },
+      {
+        "a": "desk",
+        "b": "n"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The machine prints 00 to 99",
+        "why": "In the morning somebody gets token 07, and goes out for tea before it is called.",
+        "notes": {
+          "desk": "now: 07",
+          "m": "has 07"
+        },
+        "packets": []
+      },
+      {
+        "title": "After 99 comes 00 again",
+        "why": "Two digits are used up after 100 people. The machine has no other choice.",
+        "notes": {
+          "desk": "now: 99, next 00"
+        },
+        "packets": []
+      },
+      {
+        "title": "In the afternoon there is a new 07",
+        "why": "A second person holds the same number. Nobody has made a mistake.",
+        "notes": {
+          "desk": "now: 05",
+          "n": "has 07"
+        },
+        "packets": []
+      },
+      {
+        "title": "“Number 07, please”",
+        "why": "Both stand up. The counter cannot tell the old token from the new one, and serves the wrong person.",
+        "result": "same number, two meanings",
+        "notes": {
+          "desk": "now: 07"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": [
+              "desk",
+              "m",
+              0.5
+            ],
+            "name": "07",
+            "tone": "bad"
+          },
+          {
+            "id": "b",
+            "at": [
+              "desk",
+              "n",
+              0.5
+            ],
+            "name": "07",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Repair: more digits",
+        "why": "With four digits the numbers last for 10 000 people, longer than the day. No old token is left when 0007 comes again.",
+        "result": "one lap longer than any token lives",
+        "notes": {
+          "desk": "0000 to 9999",
+          "m": "gone",
+          "n": "has 0107"
+        },
+        "packets": [],
+        "tones": {
+          "desk": "done"
+        }
+      }
+    ]
+  }
+}

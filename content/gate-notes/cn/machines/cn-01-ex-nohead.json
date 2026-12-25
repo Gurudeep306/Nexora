@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/race",
+  "title": "Without headers",
+  "data": {
+    "data": 600,
+    "header": 0,
+    "pieces": [
+      1,
+      2,
+      6
+    ],
+    "hops": 2
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "network",
+ "view": "apps/remember",
+ "title": "Asked at 0, 50 and 70 seconds",
+ "data": {
+  "visits": [
+   {
+    "at": 0,
+    "name": "www.example.com"
+   },
+   {
+    "at": 50,
+    "name": "www.example.com"
+   },
+   {
+    "at": 70,
+    "name": "www.example.com"
+   }
+  ],
+  "ttl": {
+   "ns": 1000,
+   "a": 60
+  }
+ }
+}

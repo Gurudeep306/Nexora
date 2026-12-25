@@ -1,0 +1,311 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Three signs and no map",
+ "hint": "Which neighbour do you walk to?",
+ "data": {
+  "nodes": [
+   {
+    "id": "R",
+    "part": "house",
+    "name": "Your village",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "P",
+    "part": "house",
+    "name": "Palur",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "Q",
+    "part": "house",
+    "name": "Kotti",
+    "at": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "S",
+    "part": "house",
+    "name": "Sira",
+    "at": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "H",
+    "part": "house",
+    "name": "Hospital",
+    "at": [
+     2,
+     1
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "R",
+    "b": "P",
+    "label": "1 km"
+   },
+   {
+    "a": "R",
+    "b": "Q",
+    "label": "4 km"
+   },
+   {
+    "a": "R",
+    "b": "S",
+    "label": "8 km"
+   },
+   {
+    "a": "P",
+    "b": "H",
+    "state": "wireless"
+   },
+   {
+    "a": "Q",
+    "b": "H",
+    "state": "wireless"
+   },
+   {
+    "a": "S",
+    "b": "H",
+    "state": "wireless"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Nobody has a map",
+    "why": "You must get to the hospital. You know the roads to three villages. In each stands a sign with its own distance. The dotted ways you do not know.",
+    "notes": {
+     "P": "“9 km”",
+     "Q": "“5 km”",
+     "S": "“2 km”"
+    },
+    "tones": {
+     "R": "now"
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "To the hospital",
+      "cols": [
+       "Over",
+       "Road",
+       "Its sign",
+       "Together"
+      ],
+      "rows": [],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Go to the nearest village?",
+    "why": "Palur is 1 km away. But its sign says 9.",
+    "links": {
+     "R>P": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "To the hospital",
+      "cols": [
+       "Over",
+       "Road",
+       "Its sign",
+       "Together"
+      ],
+      "rows": [
+       {
+        "id": "P",
+        "cells": [
+         "Palur",
+         "1",
+         "9",
+         "10"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "1 + 9 = 10 km"
+   },
+   {
+    "title": "Follow the best sign?",
+    "why": "Sira is only 2 km from the hospital. But first you have to get to Sira.",
+    "links": {
+     "R>S": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "To the hospital",
+      "cols": [
+       "Over",
+       "Road",
+       "Its sign",
+       "Together"
+      ],
+      "rows": [
+       {
+        "id": "P",
+        "cells": [
+         "Palur",
+         "1",
+         "9",
+         "10"
+        ]
+       },
+       {
+        "id": "S",
+        "cells": [
+         "Sira",
+         "8",
+         "2",
+         "10"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "8 + 2 = 10 km"
+   },
+   {
+    "title": "Add the two",
+    "why": "The way over a village costs the road to it plus what its sign says. Do this sum for every neighbour and take the smallest.",
+    "links": {
+     "R>Q": {
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "To the hospital",
+      "cols": [
+       "Over",
+       "Road",
+       "Its sign",
+       "Together"
+      ],
+      "rows": [
+       {
+        "id": "P",
+        "cells": [
+         "Palur",
+         "1",
+         "9",
+         "10"
+        ]
+       },
+       {
+        "id": "S",
+        "cells": [
+         "Sira",
+         "8",
+         "2",
+         "10"
+        ]
+       },
+       {
+        "id": "Q",
+        "cells": [
+         "Kotti",
+         "4",
+         "5",
+         "9"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "4 + 5 = 9 km"
+   },
+   {
+    "title": "Put up your own sign",
+    "why": "Now your village has a sign too, and the next village can read it. So the distances travel from sign to sign, and nobody ever needs a map.",
+    "notes": {
+     "R": "“9 km”"
+    },
+    "tones": {
+     "R": "done"
+    },
+    "links": {
+     "R>Q": {
+      "tone": "done"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "To the hospital",
+      "cols": [
+       "Over",
+       "Road",
+       "Its sign",
+       "Together"
+      ],
+      "rows": [
+       {
+        "id": "P",
+        "cells": [
+         "Palur",
+         "1",
+         "9",
+         "10"
+        ]
+       },
+       {
+        "id": "S",
+        "cells": [
+         "Sira",
+         "8",
+         "2",
+         "10"
+        ]
+       },
+       {
+        "id": "Q",
+        "cells": [
+         "Kotti",
+         "4",
+         "5",
+         "9"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "9 km, by Kotti"
+   }
+  ]
+ }
+}

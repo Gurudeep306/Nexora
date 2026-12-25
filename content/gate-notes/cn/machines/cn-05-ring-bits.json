@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/bits",
+  "title": "Bits on the ring",
+  "data": {"length": 1000, "rate": 4, "stations": 20, "delay": 1, "token": 24}
+}

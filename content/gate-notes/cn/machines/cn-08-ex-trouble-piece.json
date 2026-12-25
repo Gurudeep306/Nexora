@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/trouble",
+  "title": "One piece is missing",
+  "data": {
+    "cases": [
+      "piece missing"
+    ]
+  }
+}

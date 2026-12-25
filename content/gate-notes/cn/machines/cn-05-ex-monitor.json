@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/lost",
+  "title": "Five stations and a monitor",
+  "data": {"stations": 5, "hold": 4, "tp": 2, "fixed": true}
+}
