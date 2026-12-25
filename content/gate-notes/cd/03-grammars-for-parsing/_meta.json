@@ -1,4 +1,5 @@
 {
   "title": "Grammars a parser can use",
-  "summary": "Find a second parse tree and remove it, read and write precedence and associativity, take out left recursion and common starts, and write a grammar for a piece of a programming language."
+  "summary": "Find a second parse tree and remove it, read and write precedence and associativity, take out left recursion and common starts, and write a grammar for a piece of a programming language.",
+  "flow": true
 }

@@ -1,0 +1,315 @@
+{
+ "version": 1,
+ "title": "Two coats on one hook",
+ "width": 640,
+ "height": 320,
+ "narrow": {
+  "width": 340,
+  "height": 380,
+  "below": 560
+ },
+ "intro": "A cloakroom gives each coat a hook by the first letter of the owner's name. The attendant looks only at that letter.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "p1",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p2",
+   "icon": "user",
+   "label": "Bela",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "p3",
+   "icon": "user",
+   "label": "Anil",
+   "tone": "muted",
+   "fill": "none",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "ha",
+   "label": "hook A",
+   "size": 15,
+   "x": 27,
+   "y": 133,
+   "w": 186,
+   "h": 54,
+   "narrow": {
+    "x": 12,
+    "y": 138,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "hb",
+   "label": "hook B",
+   "size": 15,
+   "x": 227,
+   "y": 133,
+   "w": 186,
+   "h": 54,
+   "narrow": {
+    "x": 120,
+    "y": 138,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "hc",
+   "label": "hook C",
+   "size": 15,
+   "x": 427,
+   "y": 133,
+   "w": 186,
+   "h": 54,
+   "narrow": {
+    "x": 228,
+    "y": 138,
+    "w": 100
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 290,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 335
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "Asha's coat goes to hook A, Bela's to hook B. One letter is enough to find each again.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "ha",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "hb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "One letter decides"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Now Anil comes. The letter is A again, and the hook is taken.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "hb",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "ha",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two claims on hook A"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Anil asks for the coat. The attendant knows only the letter A, and two coats hang there. Now only guessing is left.",
+   "patches": [
+    {
+     "id": "ha",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A clash: one letter is not enough"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "In a parser the coats are the rules of one variable, and the hooks are the tokens each rule claims. Hooks with one coat each: the grammar is LL(1).",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "label": "Rule 1"
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "label": "Rule 2"
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "label": "Rule 3"
+     }
+    },
+    {
+     "id": "ha",
+     "set": {
+      "label": "token a"
+     }
+    },
+    {
+     "id": "hb",
+     "set": {
+      "label": "token b"
+     }
+    },
+    {
+     "id": "hc",
+     "set": {
+      "label": "token c"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two rules, one token: not LL(1)"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "To be sure, compare the rules of one variable only with each other. Another variable has its own cloakroom.",
+   "patches": [
+    {
+     "id": "ha",
+     "set": {
+      "tone": "danger",
+      "fill": "danger"
+     }
+    },
+    {
+     "id": "hb",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "hc",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Compare inside one variable"
+     }
+    }
+   ]
+  }
+ ]
+}

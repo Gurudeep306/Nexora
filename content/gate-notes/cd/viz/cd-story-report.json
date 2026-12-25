@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "title": "Who wrote this number?",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 410,
+  "below": 560
+ },
+ "intro": "A report shows x. Asha wrote it first. Sometimes Ben changes it before the boss reads it.",
+ "elements": [
+  {
+   "type": "icon",
+   "id": "a",
+   "icon": "user",
+   "label": "Asha",
+   "cx": 120,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 62,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "b",
+   "icon": "user",
+   "label": "Ben",
+   "cx": 320,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 170,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "icon",
+   "id": "c",
+   "icon": "user",
+   "label": "Boss",
+   "cx": 520,
+   "cy": 60,
+   "r": 26,
+   "narrow": {
+    "cx": 278,
+    "cy": 55,
+    "r": 24
+   }
+  },
+  {
+   "type": "box",
+   "id": "wa",
+   "label": "x = 1",
+   "size": 15,
+   "x": 27,
+   "y": 127,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "wb",
+   "label": "x = 2",
+   "size": 15,
+   "x": 227,
+   "y": 127,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "rc",
+   "label": "reads x",
+   "size": 15,
+   "x": 427,
+   "y": 127,
+   "w": 186,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "w",
+   "label": "x comes from: ?",
+   "size": 15,
+   "x": 120,
+   "y": 215,
+   "w": 400,
+   "h": 44,
+   "narrow": {
+    "x": 14,
+    "y": 225,
+    "w": 312,
+    "h": 46
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 300,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 365
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The boss sees a number and wonders where it comes from.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Who wrote x?"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On days when Ben does nothing, Asha's number arrives unchanged.",
+   "patches": [
+    {
+     "id": "c",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "rc",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "a",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "label": "x comes from: Asha"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Asha's x reaches the boss"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "On other days Ben writes a new one. Asha's number ends there, and Ben's goes on.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "label": "x comes from: Ben"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A new write stops the old one"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The compiler does not know which day it is. So it keeps both as possible sources.",
+   "patches": [
+    {
+     "id": "a",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "wa",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "b",
+     "set": {
+      "tone": "ink",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "wb",
+     "set": {
+      "tone": "info",
+      "fill": "info"
+     }
+    },
+    {
+     "id": "w",
+     "set": {
+      "label": "x comes from: Asha or Ben"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Two definitions reach the reader"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "One says 1, the other 2, so x is no constant. Had both written 1, the reader could use 1 without looking.",
+   "patches": [
+    {
+     "id": "w",
+     "set": {
+      "label": "1 or 2: not a constant",
+      "tone": "warning",
+      "fill": "warning"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Do all sources agree?"
+     }
+    }
+   ]
+  }
+ ]
+}

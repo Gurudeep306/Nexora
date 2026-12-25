@@ -14,19 +14,67 @@ sources:
   - "Nexora's own text, examples and figures. Every tree, postfix form and count is worked out by _checks/cd/ch08_lessons.py and ch08_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg and related questions of data structures); every key derived again in _checks/cd/ch08_lessons.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, 2nd edition, sections 2.3, 2.5, 5.3 and 6.1."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A compiler does not jump from your program to machine code. It first writes the program in a simple form of its
-own. By the end you can recognise such a form, draw the syntax tree of an expression, and write its postfix form
-without a mistake.
+An architect does not hand the client's wishes straight to the bricklayer. First there is a plan. It has no colours and no bricks, only what matters: rooms, walls, doors. The same plan works for brick and for wood.
+
+The compiler now knows that your program is correct and what it means. Before it writes orders for one particular machine, it draws such a plan.
+
+This chapter is about plans, and this lesson about the two simplest: a **tree** and a **line without brackets**.
+
+:::why{#why-trees}
+- **The problem:** the program must be translated and also improved. Source text is full of brackets and blanks, and machine code is full of registers.
+- **The obvious way:** go straight from the parse tree to machine code.
+- **Where it hurts:** the parse tree is large and full of helpers such as E, T and F. And every improvement would have to be written again for each machine.
+- **The idea:** keep only what is calculated and in which order. A clean form in the middle is easy to improve and fits every machine.
+:::
+
+:::viz{#story-plan-viz spec="cd-story-plan" mode="animate"}
+:::
+
+:::terms{#terms-trees}
+- **Intermediate form:** the program between source and machine code.
+- **Parse tree:** shows every grammar rule that was used, helpers included.
+- **Syntax tree:** shows only operators and operands. Also called abstract syntax tree, AST.
+- **Operand:** what an operator works on.
+- **Infix:** the usual way, `a + b`.
+- **Postfix:** the operator after its operands, `a b +`.
+:::
+
+## From an expression to a plan, by hand
+
+Take `(a + b) * c`. How would you explain to a friend, step by step, what to calculate? “Take a. Take b. Add. Take c. Multiply.” Write down only that:
+
+`a b + c *`
+
+This is **postfix**, and you did not need brackets. In your spoken orders “add” came right after its two numbers, so nobody can mistake what is added.
+
+Now follow the orders for a = 2, b = 3, c = 4, with a pile of cards:
+
+1. `a`: put 2 down. `b`: put 3 on it.
+2. `+`: take the top two, 3 and 2. Put 5 back.
+3. `c`: put 4 on it.
+4. `*`: take 4 and 5. Put 20 back. The one card left is the answer.
+
+The same plan as a picture: a `*` on top, below it a `+` and c, and below the `+` a and b. That is the **syntax tree**. The brackets are gone here as well, because the shape says it: what is deeper is done first.
+
+A tree is good for people and for improving. A postfix line is good for a simple machine with a pile. **Both say the same thing.**
 
 :::definition{#ir-def term="Intermediate form" depth="quick"}
 A form of **the program itself**, between the source and the machine code. It keeps what is calculated and in which
 order. It drops brackets, spaces and every detail of one machine.
 :::
 
+:::world{#world-trees}
+- **The Java machine:** runs bytecode with a stack: push a, push b, add. WebAssembly in your browser works in the same style.
+- **HP calculators:** many are used in postfix, called RPN: type 2, Enter, 3, then `+`. They have no `=` key for it.
+- **Your editor:** when it folds a function or marks a bracket, it often uses a syntax tree of your file.
+:::
+
 ## Which of these is an intermediate form?
+
+**Picture it:** from a recipe you can cook the dish. From the shopping list you cannot, though it names the same things. The recipe is a form of the dish, the list is only information about it.
 
 **Spot it:** “which of these is NOT an intermediate representation”, over a list of compiler words.
 
@@ -140,6 +188,8 @@ One a, one b, one `*`, and the `+` that points at the `*` twice: 4 nodes.
 :::
 
 ## From parse tree to syntax tree
+
+**Picture it:** a finished house without the scaffolding. The scaffolding was needed while building, and nobody wants to live in it. E, T and F were the scaffolding of the parser.
 
 **Spot it:** “draw the syntax tree”, “abstract syntax tree”, or a count of its nodes.
 
@@ -269,6 +319,8 @@ Order: a, b, first `+`, c, second `+`.
 :::
 
 ## Infix to postfix
+
+**Picture it:** at a kitchen counter the orders “fry” and “mix” must wait until their ingredients lie there. The ingredients go straight on. If a more urgent order comes, the less urgent one waits longer. This waiting place is the stack.
 
 **Spot it:** “the postfix expression for”, or a row of operands and operators to work out with a stack.
 

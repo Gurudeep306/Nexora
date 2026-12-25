@@ -14,14 +14,56 @@ sources:
   - "Nexora's own text, examples and figures. Every verdict is worked out by _checks/cd/ch04_lessons.py, _examples04.py and ch04_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch04_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, section 4.4; Rosenkrantz and Stearns, Properties of deterministic top-down grammars (1970)."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-“Is this grammar LL(1)?” needs no table. You compare the choices of each variable, and most grammars
-fall in twenty seconds. By the end of this lesson you can say yes or no, give the reason, and
-judge the statements GATE makes about all LL(1) grammars.
+You filled a table, and suddenly two rules want the same cell. Which one does the parser take?
+
+If it must guess, the whole idea is gone. So before anybody builds such a parser, one question must be settled: will **one look** always be enough?
+
+A grammar for which it is enough is called LL(1). This lesson decides that question without drawing the table.
+
+:::why{#why-is-it-ll1}
+- **The problem:** a table with two rules in one cell is useless, and you want to know before you build it.
+- **The obvious way:** compute all sets, fill the whole table, and look for a crowded cell.
+- **Where it hurts:** for a grammar with 8 variables and 10 tokens that is 80 cells, and the clash may hide in one of them.
+- **The idea:** two rules can clash only if they belong to the **same variable**. So compare the choices of each variable with each other, and nothing else.
+:::
+
+:::viz{#story-keys-viz spec="cd-story-keys" mode="animate"}
+:::
+
+:::terms{#terms-is-it-ll1}
+- **Choice:** one of several rules of the same variable. In `S → a S | b` S has two choices.
+- **LL(1):** read from the left, replace the leftmost variable, look at 1 token, and never guess.
+- **Clash (conflict):** two choices want the same cell of the table.
+- **Counterexample:** one case in which a claim fails. It breaks a claim about “every grammar”.
+- **SLR(1), LALR(1), LR(1):** kinds of bottom-up parsers. The next two chapters explain them. Here you need only their names.
+:::
+
+## Two grammars, one difference
+
+**First grammar:** `S → a S | b`. S has two choices. The first starts with a, the second with b. See a, take the first. See b, take the second. Nothing else can happen. It is LL(1).
+
+**Second grammar:** `S → A a`, `A → a | ε`. Only A has a choice.
+
+1. The choice `A → a` wants the column a.
+2. The choice `A → ε` wants every token that can stand after A. Behind A stands `a`. So it also wants the column a.
+3. Now the input begins with a. Is it the a of A, or did A vanish, and it is the a behind it?
+
+One look cannot tell. For the input `a` A must vanish, for `a a` it must not, and the two begin alike. **The second token would tell, but we look only at one.**
+
+This is the pattern to remember. A choice claims its first tokens. A choice that can vanish claims what comes after. Two claims on one token, and the parser is stuck.
+
+:::world{#world-is-it-ll1}
+- **Python:** its official parser was LL(1) until version 3.8. Version 3.9 brought a new kind of parser, because one look had become too tight for the grammar.
+- **C:** `a * b;` may declare a pointer b or multiply two numbers. No number of looks at the grammar decides it. The compiler asks what kind of name `a` is.
+- **Pascal:** was designed so that a simple top-down parser can read almost all of it with one token.
+:::
 
 ## The test, choice by choice
+
+**Picture it:** a cloakroom with numbered hooks. Two coats on one hook, and the attendant no longer knows whose is whose. You do not compare all coats in town, only those hanging in this room.
 
 **Spot it:** “the grammar … is LL(1) / LR(1) / neither”, with the rules printed.
 
@@ -145,6 +187,8 @@ A claims a, B claims b.
 :::
 
 ## Not LL(1): give the reason
+
+**Picture it:** a car does not start. Empty tank, flat battery, no key: you check the three common causes first, in a fixed order. Only if all three are fine do you open the engine.
 
 **Spot it:** “the grammar is **not** LL(1) because…”
 
@@ -285,6 +329,8 @@ that is what stops a predictive parser directly.
 :::
 
 ## True or false: claims about LL(1)
+
+**Picture it:** “Every cat is an animal” is true. Turn it round, and it is false. Most wrong answers in this kind of question come from reading a true sentence backwards.
 
 **Spot it:** “which of the following is TRUE?” and no grammar is given.
 

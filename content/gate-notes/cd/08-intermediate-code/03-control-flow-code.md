@@ -14,19 +14,60 @@ sources:
   - "Nexora's own text, examples and figures. All code in the lesson was generated and run by _checks/cd/ch08_lessons.py and ch08_practice.py."
   - "PYQs: src/gate/questions.json (cd/icg, cd/sdt); every key derived again in _checks/cd/ch08_lessons.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools, 2nd edition, sections 6.6 to 6.8."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Three-address code has no `while` and no `else`. It has labels, `goto`, and one kind of test: `if x < y goto L`. By the
-end you can turn every condition and every loop into jumps, and explain how a compiler writes a jump before it knows
-the target.
+In an adventure book you read: “If you open the door, turn to page 52. If not, turn to page 17.” The pages lie in one row, 1, 2, 3 and so on. Still the story has branches and even circles, only by such little notes.
+
+A program in memory is such a row of lines. Your `if` and `while` must be told with nothing but “go to line 52”.
+
+:::why{#why-control-flow}
+- **The problem:** source code has blocks inside blocks: `while`, `if`, `else`. A machine has only a row of orders and the jump.
+- **The obvious way:** write the lines from top to bottom, and for each jump write down where it goes.
+- **Where it hurts:** at `if (a < b)` you must jump **over** a part that is not written yet. You cannot know its last line number.
+- **The idea:** leave the target open, note where the gap is, and fill it as soon as the place is known. It is a promise with a list of who is waiting.
+:::
+
+:::viz{#story-pages-viz spec="cd-story-pages" mode="animate"}
+:::
+
+:::terms{#terms-control-flow}
+- **Label:** a name for a place in the code, such as `L1`.
+- **`goto L1`:** go on at that place, always.
+- **Conditional jump:** `if x < y goto L1`. Go there only if the test is true, else simply read on.
+- **Fall through:** reading on in the next line, without any jump.
+- **Backpatching:** going back to fill the open targets.
+:::
+
+## Write a loop with nothing but jumps
+
+The program: `while (i < 3) i = i + 1;`. Number the lines from 100.
+
+1. The test comes first. If it is true, the body must run, and the body will stand somewhere below: `100: if i < 3 goto ___`.
+2. If it is false, the loop is over. Where does the loop end? Unknown: `101: goto ___`.
+3. Now the body begins, at 102. **So the first gap is known: 102.** Go back and fill it.
+4. The body: `102: t1 = i + 1` and `103: i = t1`.
+5. After the body the test must run again. That place is known already: `104: goto 100`.
+6. The loop is finished, and the next free line is 105. **So the second gap is 105.** Fill it.
+
+Check it with i = 2. Line 100: true, go to 102. i becomes 3. Back to 100: false. Line 101 leads out to 105. Right.
+
+Notice the difference. A jump **back** never has a gap, since you have been there. Only a jump **forward** must wait.
 
 :::definition{#jump-def term="Two ways to translate a condition" depth="quick"}
 **As a number:** every part is calculated to 1 or 0, like arithmetic. **As jumps** (short circuit): the code leaves as
 soon as the result is certain.
 :::
 
+:::world{#world-control-flow}
+- **`if (p != 0 && p->x > 5)`:** is safe in C only because `&&` jumps away as soon as the first part is false.
+- **Forms on paper:** “If no, go on to question 14.” Whoever wrote question 9 had to come back and fill in the 14.
+- **`goto` in C:** still exists. Dijkstra's letter of 1968 against using it freely is one reason why we write `while`.
+:::
+
 ## Boolean expressions as numbers
+
+**Picture it:** a judge who gives points: 1 for yes, 0 for no, for every question on the sheet, even when the first answer has already settled the case. At the end the points are combined. Nothing is skipped.
 
 **Spot it:** “partial evaluation is not permitted”, “without short circuit”, or a condition that must be stored in a
 variable.
@@ -162,6 +203,8 @@ $3 \times 4 + 2 = 14$
 :::
 
 ## Statements with labels
+
+**Picture it:** a walk through a museum. Mostly you just go into the next room. An arrow on the floor is needed only where the way does **not** go to the next room. Each such arrow is a jump.
 
 **Spot it:** “a syntax directed definition for the while statement”, `newlabel()`, or code with gaps after `goto`.
 
@@ -370,6 +413,8 @@ One check that the value is in the range, and one indexed jump.
 :::
 
 ## Backpatching
+
+**Picture it:** you invite friends before you have found a restaurant. “I will send you the address.” You keep a list of who is waiting. Once the place is booked, one message goes to everybody on the list.
 
 **Spot it:** truelist, falselist, nextlist, `backpatch(…)`, or “code generation in one pass”.
 

@@ -14,11 +14,49 @@ sources:
   - "Nexora's own text, examples and figures. Every verdict, table and value is worked out by _checks/cd/ch06_examples.py, ch06_tricks.py and ch06_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing); every key derived again in _checks/cd/ch06_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 4.6 to 4.8."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-GATE gives you a grammar and four parser names. You could build four tables. You will need one or two states instead.
-This lesson also ranks the methods, compares their tables, and shows how Yacc lives with an ambiguous grammar.
+Four parsers stand in a row: LR(0), SLR(1), LALR(1), CLR(1). You are given a grammar, and must say who can read it.
+
+Building all four tables would take an hour. But they differ in a single thing, so one good look at the right place is enough.
+
+:::why{#why-parser-power}
+- **The problem:** you must choose a parser for a grammar, or say which kinds would work.
+- **The obvious way:** build the table for each method and look for double entries.
+- **Where it hurts:** four tables with a dozen states each, and most of their cells are equal.
+- **The idea:** all four shift alike. They differ only in **when they dare to reduce**. So find the few states where a reduction is in doubt, and ask each method about these.
+:::
+
+:::viz{#story-guards-viz spec="cd-story-guards" mode="animate"}
+:::
+
+:::terms{#terms-parser-power}
+- **More powerful:** accepts every grammar the other accepts, and some more.
+- **Class:** all grammars that one method can handle, such as “the SLR(1) grammars”.
+- **Doubtful state:** one with a finished item and at least one other item.
+- **Error entry:** an empty cell. The parser stops and reports a syntax error.
+- **Yacc:** a tool that builds an LALR(1) parser from a grammar.
+:::
+
+## One state, asked four times
+
+The rules are `S → L = R | R`, `L → * R | id` and `R → L`: assignments such as `* p = q`. After reading one `L` the parser is in a state with two items: `S → L • = R` and `R → L •`. The next token is `=`.
+
+1. **LR(0):** “A rule is finished, so I reduce on everything. But `=` can also be shifted.” Conflict.
+2. **SLR(1):** “I reduce only if `=` is in FOLLOW(R).” In `L → * R` an R ends an L, and after an L comes `=`. So `=` is in the set. Conflict again.
+3. **LALR(1):** “At **this** place R would be the whole input, so only `$` can follow.” Then `=` means shift. No conflict.
+4. **CLR(1):** says the same, with exact lookaheads.
+
+So this grammar is LALR(1) but not SLR(1). We opened one state, not four tables.
+
+Notice where SLR(1) went wrong. The `=` in FOLLOW(R) was true, but it came from another place in the grammar: from an R behind a star. **Each stronger method is only better informed. None of them has a new kind of move.**
+
+:::world{#world-parser-power}
+- **The C grammar:** assignments like the one above appear in it. This is one reason why Yacc was built on LALR(1) and not on SLR(1).
+- **`%left '+'` in a Yacc file:** settles conflicts by precedence, so people keep the short ambiguous rules for expressions.
+- **Bison's GLR mode:** follows several possibilities at once when no single table can decide. C++ needs help of this kind.
+:::
 
 ## A grammar on every border
 
@@ -36,6 +74,8 @@ knowledge means fewer false conflicts, so more grammars fit.
 | CLR(1) | the item's own lookahead | this state only |
 
 ## Place one grammar
+
+**Picture it:** four sieves, from coarse to fine. You drop a stone in and see where it is caught. You need not try every sieve: once it passes one, it passes all the wider ones.
 
 **Spot it:** a grammar and options such as “LALR(1) but not SLR(1)”.
 
@@ -148,6 +188,8 @@ The decision needs the token **behind** the `a`.
 :::
 
 ## Rank the methods
+
+**Picture it:** “Every person who can lift 100 kg can lift 50 kg.” So the first group lies inside the second. To show that the groups are not equal you need one person who manages 50 and not 100. For parsers that person is one small grammar.
 
 **Spot it:** “most powerful”, “easy to implement”, or statements such as “every SLR(1) grammar is…”.
 
@@ -277,6 +319,8 @@ That was shown for [deterministic pushdown automata](lesson:toc/dpda). So no gra
 
 ## What the tables share
 
+**Picture it:** two editions of a city map, the second with corrected signs. All streets are the same. Only a few arrows are gone. The streets are the shifts and gotos, the arrows are the reductions.
+
 **Spot it:** SLR(1) and LALR(1) tables compared entry by entry: shift, reduce, goto, error.
 
 Both have the same states and the same moves between them. So shifts and gotos are equal, cell for cell. Lay one table on
@@ -370,6 +414,8 @@ LALR(1) keeps 1 entry for each: 4.
 :::
 
 ## Yacc and ambiguous grammars
+
+**Picture it:** two people meet at a narrow door. If a rule says “the one from the left goes first”, nobody stands still. The rule need not be deep, it only has to be fixed. Yacc has such rules for every conflict.
 
 **Spot it:** “fed to yacc”, an ambiguous expression grammar, and the value of one expression.
 

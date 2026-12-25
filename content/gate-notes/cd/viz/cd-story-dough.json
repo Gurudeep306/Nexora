@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "title": "Wait until the group is complete",
+ "width": 640,
+ "height": 330,
+ "narrow": {
+  "width": 340,
+  "height": 390,
+  "below": 560
+ },
+ "intro": "You read the sentence “the old man sleeps” word by word. Read words go onto the desk below.",
+ "elements": [
+  {
+   "type": "box",
+   "id": "w1",
+   "label": "the",
+   "size": 16,
+   "x": 27,
+   "y": 28,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 12,
+    "y": 23,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "w2",
+   "label": "old",
+   "size": 16,
+   "x": 177,
+   "y": 28,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 94,
+    "y": 23,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "w3",
+   "label": "man",
+   "size": 16,
+   "x": 327,
+   "y": 28,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 174,
+    "y": 23,
+    "w": 73
+   }
+  },
+  {
+   "type": "box",
+   "id": "w4",
+   "label": "sleeps",
+   "size": 16,
+   "x": 477,
+   "y": 28,
+   "w": 136,
+   "h": 44,
+   "narrow": {
+    "x": 256,
+    "y": 23,
+    "w": 73
+   }
+  },
+  {
+   "type": "icon",
+   "id": "me",
+   "icon": "user",
+   "label": "Reader",
+   "cx": 75,
+   "cy": 160,
+   "r": 26,
+   "narrow": {
+    "cx": 45,
+    "cy": 140
+   }
+  },
+  {
+   "type": "box",
+   "id": "p1",
+   "label": "the",
+   "size": 16,
+   "hidden": true,
+   "x": 147,
+   "y": 137,
+   "w": 146,
+   "h": 46,
+   "narrow": {
+    "x": 12,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "p2",
+   "label": "old",
+   "size": 16,
+   "hidden": true,
+   "x": 307,
+   "y": 137,
+   "w": 146,
+   "h": 46,
+   "narrow": {
+    "x": 120,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "p3",
+   "label": "man",
+   "size": 16,
+   "hidden": true,
+   "x": 467,
+   "y": 137,
+   "w": 146,
+   "h": 46,
+   "narrow": {
+    "x": 228,
+    "y": 192,
+    "w": 100
+   }
+  },
+  {
+   "type": "box",
+   "id": "g",
+   "label": "PERSON",
+   "size": 16,
+   "hidden": true,
+   "x": 150,
+   "y": 215,
+   "w": 460,
+   "h": 46,
+   "narrow": {
+    "x": 14,
+    "y": 265,
+    "w": 312,
+    "h": 44
+   }
+  },
+  {
+   "type": "text",
+   "id": "say",
+   "text": "",
+   "size": 15,
+   "weight": "bold",
+   "x": 320,
+   "y": 305,
+   "anchor": "middle",
+   "narrow": {
+    "x": 170,
+    "y": 360
+   }
+  }
+ ],
+ "steps": [
+  {
+   "caption": "The first word. Alone it means nothing yet, so you keep it and read on. This is a shift.",
+   "patches": [
+    {
+     "id": "w1",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "me",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take one: shift"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The second word. Still nothing complete: old what?",
+   "patches": [
+    {
+     "id": "w2",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "ink",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Take one more: shift"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "The third word. Now the group is complete: the old man is one person.",
+   "patches": [
+    {
+     "id": "w3",
+     "set": {
+      "tone": "muted",
+      "fill": "none"
+     }
+    },
+    {
+     "id": "p1",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "warning",
+      "fill": "warning",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "A complete group"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "You put the three words together and keep one thing in mind instead of three. This is a reduce.",
+   "patches": [
+    {
+     "id": "p1",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p2",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "p3",
+     "set": {
+      "tone": "muted",
+      "fill": "none",
+      "hidden": false
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "tone": "accent",
+      "fill": "accent",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Put together: reduce"
+     }
+    }
+   ]
+  },
+  {
+   "caption": "Then you go on: the person sleeps, and the sentence is complete. You never had to guess at the start what it would be.",
+   "patches": [
+    {
+     "id": "w4",
+     "set": {
+      "tone": "accent",
+      "fill": "accent"
+     }
+    },
+    {
+     "id": "g",
+     "set": {
+      "label": "PERSON sleeps = SENTENCE",
+      "tone": "info",
+      "fill": "info",
+      "hidden": false
+     }
+    },
+    {
+     "id": "say",
+     "set": {
+      "text": "Decide late, decide right"
+     }
+    }
+   ]
+  }
+ ]
+}

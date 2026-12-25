@@ -14,11 +14,59 @@ sources:
   - "Nexora's own text, programs and figures. Every tree and count is worked out by _checks/cd/ch09_lessons.py and ch09_tricks.py."
   - "PYQs: src/gate/questions.json (cd/runtime); every key derived again in _checks/cd/ch09_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi, Ullman, Compilers: Principles, Techniques, and Tools (2nd ed.), section 7.2."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-Every call of a procedure is one node of a tree and one record on the stack. Draw the tree once, and you can read
-off the order of the calls, the order of the returns and the stack at any moment.
+You read a novel, and in the middle of a page you want to look up a word. You put a bookmark in the novel and open the dictionary.
+
+There you find another strange word, put a bookmark in, and open a second book. Then you close them, the last one first, and you are back in your novel at the right line.
+
+A program does this at every function call. The bookmark, the open pages and your notes are its **activation record**.
+
+:::why{#why-records}
+- **The problem:** when a function is called, the caller stops in the middle. Later it must go on at the same line, with all its values as they were.
+- **The obvious way:** write the return address and the values into one fixed place for each function.
+- **Where it hurts:** as soon as a function is open twice, the second call destroys the notes of the first.
+- **The idea:** make a new sheet for **every call**, not for every function. Put it on the pile at the call, and take it off at the return.
+:::
+
+:::viz{#story-books-viz spec="cd-story-books" mode="animate"}
+:::
+
+:::terms{#terms-records}
+- **Caller and callee:** the function that calls, and the one that is called.
+- **Argument and parameter:** the value that is given, and the name that receives it.
+- **Return address:** the line at which the caller goes on afterwards.
+- **Activation:** one run of a function, from its call to its return.
+- **Tree of calls:** every call is a point, and hangs below the call that made it.
+:::
+
+## Watch the pile grow and shrink
+
+The program: `main` calls `a`. `a` calls `b`, and when b is finished, `a` calls `c`.
+
+| What happens | On the stack, newest last |
+|---|---|
+| the program starts | main |
+| main calls a | main, a |
+| a calls b | main, a, b |
+| b returns | main, a |
+| a calls c | main, a, c |
+| c returns | main, a |
+| a returns | main |
+
+Two things are worth a second look.
+
+- **b and c were never on the stack together.** They used the same piece of memory, one after the other. That is why the stack stays small, even if a program makes a million calls.
+- **At each moment the stack is one chain:** who called whom, from main to the running function. It never shows the calls that are over.
+
+So there are two pictures. The **tree** shows all calls of the whole run. The **stack** shows only the branch where you are now.
+
+:::world{#world-records}
+- **The error report of Python or Java:** the “traceback” lists the functions that were open when it crashed. It is the stack, printed.
+- **A debugger:** has a window named “call stack”. Click on a row, and you see the locals of that call.
+- **The Back button on a phone:** closes the newest screen and shows the one below. Screens lie on a stack too.
+:::
 
 ## One record for each call
 
@@ -59,6 +107,8 @@ A[2] at $12 + 2 \cdot 4 = 20$.
 ::::
 
 ## Draw the activation tree
+
+**Picture it:** a phone tree in a club. You call three people, each of them calls others. Draw who called whom, and you have the whole evening on one page, even though the calls happened one after another.
 
 **Spot it:** “activation tree”, “how many times is f called?”, “the sequence of calls and returns”.
 
@@ -200,6 +250,8 @@ Above d are main, a and c. The one called last is c.
 :::
 
 ## What is on the stack now?
+
+**Picture it:** you stand somewhere in a cave with many branches. The rope behind you lies only along your way in. It does not show the side branches you have left. The stack is this rope.
 
 **Spot it:** “which activation records are on the stack when…”, “the maximum depth of the stack”.
 

@@ -1,4 +1,5 @@
 {
   "title": "Syntax-directed translation",
-  "summary": "Hang rules on a grammar and let the parse tree compute, print and check types: attributes, translation schemes, S-attributed and L-attributed definitions, type checking."
+  "summary": "Hang rules on a grammar and let the parse tree compute, print and check types: attributes, translation schemes, S-attributed and L-attributed definitions, type checking.",
+  "flow": true
 }

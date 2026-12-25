@@ -14,14 +14,64 @@ sources:
   - "Nexora's own text, examples and figures. Every run is worked out by _checks/cd/ch04_lessons.py, _examples04.py and ch04_practice.py."
   - "PYQs: src/gate/questions.json (cd/parsing, cd/runtime); every key derived again in _checks/cd/ch04_pyqs.py."
   - "Facts checked against Aho, Lam, Sethi and Ullman, Compilers, sections 4.4.1 and 4.5."
-updated: "2026-12-23"
+updated: "2026-12-24"
 ---
 
-A grammar is almost a program already. Write one function per variable, let the functions call each
-other, and you have a parser. By the end of this lesson you can turn rules into functions, say when they never stop, and tell
-every top-down parser from a bottom-up one.
+You have a table, a stack and a loop that reads both. That is a fine parser for a machine to make. But suppose you want to write one yourself this evening, in plain C or Python, and still understand it tomorrow.
+
+Then forget the table. Look at the rule `S → a S b` and read it aloud: “match an a, do S, match a b.” That is already a program.
+
+:::why{#why-recursive-descent}
+- **The problem:** you want a parser you can write, read and debug by hand, with good error messages.
+- **The obvious way:** one big function with a loop, a table and your own stack.
+- **Where it hurts:** the table is only numbers. When something goes wrong at row 17, nobody sees which part of the language was being read.
+- **The idea:** give each variable a **function** of the same name. Each function reads its own piece and calls the others for theirs. The language you program in keeps the stack for you.
+:::
+
+:::viz{#story-staff-viz spec="cd-story-staff" mode="animate"}
+:::
+
+:::terms{#terms-recursive-descent}
+- **Function call:** one function asks another to do a part, and goes on when that one is finished.
+- **Recursion:** a function calls itself, directly or through others.
+- **`match(t)`:** a small helper. If the next token is t, it steps over it. If not, it reports an error.
+- **Predictive:** the parser knows from the next token which rule to take, and never goes back.
+- **Bottom-up:** the other way to build a tree, from the words up to the start variable.
+:::
+
+## Write one and watch it run
+
+The rule is `S → a S b | ε`. Read the two choices as two cases:
+
+```
+S() {
+  if (next == 'a') {
+    match('a');  S();  match('b');
+  }
+}
+```
+
+If no a comes, S does nothing. That is the choice ε. Now run it on `a a b b`.
+
+1. S sees a, matches it, and calls S. The first S now **waits** for its b.
+2. The second S sees a, matches it, and calls S. Two are waiting.
+3. The third S sees b. It does nothing and returns.
+4. The second S goes on where it stopped and matches the first b. It returns.
+5. The first S matches the second b. Finished.
+
+Nobody counted the a's. Each waiting function remembers one b that it still needs. Three calls were made, and three S stand in the tree. **The calls draw the tree.**
+
+:::world{#world-recursive-descent}
+- **GCC and Clang:** parse C and C++ with recursive descent, written by hand. GCC used a Bison grammar before.
+- **V8, inside Chrome and Node.js:** reads JavaScript with a parser of this kind.
+- **Your first own language:** nearly every tutorial starts here, since the code looks like the grammar.
+:::
 
 ## Grammar to functions
+
+**Picture it:** a manager with a report to write. The chapter on money goes to one colleague, the chapter on staff to another.
+
+The manager waits, then goes on with the next line. Each colleague may ask others in turn, and nobody needs to know the whole report.
 
 **Spot it:** “recursive descent”, “predictive parser”, or C functions named after variables.
 
@@ -165,6 +215,8 @@ every argument.
 :::
 
 ## Top-down or bottom-up?
+
+**Picture it:** two people do a jigsaw. One starts from the picture on the lid and looks for the pieces it needs. The other starts from two pieces that fit and joins them into bigger parts. Both end with the same picture.
 
 **Spot it:** “which derivation does a … parser use?”, or “which one is a top-down parser?”
 
