@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole, wholes } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* itertools and functools, before any code: a ticket machine, a match plan, a string of beads, notes with answers. */
 
@@ -13,22 +13,22 @@ const machine = story({
   inputs: [num('n', 'People who come', 4, 1, 6)],
   random: () => ({ n: String(rint(2, 6)) }),
   plain: [
-    ['start', 'the machine knows only the next number'],
+    ['start', 'it knows only the next number'],
     ['press', 'someone presses: print that number'],
     ['done', 'nobody presses: nothing happens'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 1, 6, 'a number of people')
     const T = t.array('tickets', [], { label: 'printed tickets', index: false, capacity: n })
-    t.step('start', 'No ticket is printed. The machine remembers one thing: the next number is 1.', { next: 1 })
+    t.step('start', 'No ticket is printed. The machine remembers one thing: the next number is 1.')
     for (let i = 1; i <= n; i++) {
       T.clear()
       T.push(i)
       T.role(i - 1, 'new')
-      t.step('press', `Someone presses the button: ticket ${i}. Next time it will be ${i + 1}.`, { next: i + 1 })
+      t.step('press', `Someone presses the button: ticket ${i}. Next time it will be ${i + 1}.`)
     }
     T.clear()
-    t.step('done', `${n} came, ${n} printed. Printing 100 in the morning would have wasted ${100 - n}. And the machine could go on for ever.`, { next: n + 1 })
+    t.step('done', `${n} came, ${n} printed. Printing 100 in the morning would have wasted ${100 - n}. And the machine could go on for ever.`)
   },
 })
 
@@ -78,7 +78,7 @@ const beads = story({
   plain: [
     ['first', 'take the first bead'],
     ['same', 'the same colour: count one more'],
-    ['change', 'another colour: say the count, start again'],
+    ['change', 'another colour: say the count'],
     ['done', 'the string ends: say the last count too'],
   ],
   play: (t, v) => {
@@ -87,14 +87,16 @@ const beads = story({
     const S = t.array('said', [], { label: 'what you say', index: false })
     let n = 1
     B.role(0, 'active')
-    t.step('first', `The first bead is ${COLOUR[s[0]]}. Count 1, and say nothing yet.`, { count: n })
+    t.step('first', `The first bead is ${COLOUR[s[0]]}. Count 1, and say nothing yet.`)
     for (let i = 1; i < s.length; i++) {
       B.role(i - 1, 'done').role(i, 'active')
-      if (s[i] === s[i - 1]) t.step('same', `${COLOUR[s[i]]} again: ${n + 1}.`, { count: ++n })
-      else {
+      if (s[i] === s[i - 1]) {
+        n++
+        t.step('same', `${COLOUR[s[i]].replace(/^./, (c) => c.toUpperCase())} again: ${n}.`)
+      } else {
         S.push(`${n} ${COLOUR[s[i - 1]]}`)
         n = 1
-        t.step('change', `${COLOUR[s[i]]} now. So say “${S.get(S.length - 1)}”, and count from 1 again.`, { count: n })
+        t.step('change', `Now ${COLOUR[s[i]]}. So say “${S.get(S.length - 1)}”, and count from 1 again.`)
       }
     }
     B.role(s.length - 1, 'done')
@@ -119,24 +121,25 @@ const notes = story({
   play: (t, v) => {
     const q = wholes(v.q, 1, 99, 2, 6)
     const Q = t.array('asked', q, { label: 'questions', index: false, dense: true })
-    const M = t.map('notes', { label: 'notes: plates → price' })
+    const M = new Sheet(t, 'notes', { label: 'notes: plates → price' })
     let work = 0
-    t.step('start', `${q.length} questions, and an empty board for notes.`, { worked: work })
+    t.step('start', `${q.length} questions, and an empty board for notes.`)
     q.forEach((x, i) => {
       if (i) Q.role(i - 1, 'dim')
       Q.role(i, 'active')
       M.clear()
       if (M.has(x)) {
         M.mark(x, 'found')
-        t.step('read', `${x} plates? There is a note: ${M.get(x)}. No work at all.`, { worked: work })
+        t.step('read', `${x} plates? There is a note: ${M.get(x)}. No work at all.`)
       } else {
         M.set(x, x * 23)
-        t.step('work', `${x} plates? No note. ${x} times 23 is ${x * 23}. Write it down.`, { worked: ++work })
+        t.step('work', `${x} plates? No note. ${x} times 23 is ${x * 23}. Write it down.`)
+        work++
       }
     })
     Q.clear()
     M.clear()
-    t.step('done', `${q.length} questions, worked out ${work} time${work === 1 ? '' : 's'}. This is right only because the price never changes.`, { worked: work })
+    t.step('done', `${q.length} questions, worked out ${work} time${work === 1 ? '' : 's'}. This is right only because the price never changes.`)
   },
 })
 

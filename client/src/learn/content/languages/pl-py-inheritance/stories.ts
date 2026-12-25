@@ -13,7 +13,7 @@ const rules = story({
   inputs: [{ name: 'q', label: 'You look for', type: 'string', default: 'name', hint: 'name, area, colour or price' }],
   random: () => ({ q: ['name', 'area', 'colour', 'price'][rint(0, 3)] }),
   plain: [
-    ['start', 'a page for circles, a book for all shapes'],
+    ['start', 'a page for circles, a book for shapes'],
     ['page', 'look at your own page first'],
     ['here', '    it is there: done'],
     ['book', 'not there: look into the book'],
@@ -47,7 +47,7 @@ const cake = story({
   id: 'pl-py-inh-story-cake',
   title: '“Make the basic cake. Then add …”',
   blurb: 'A recipe that is one line long, because the rest stands on another page.',
-  legend: { write: 'done now' },
+  legend: { active: 'you are here', write: 'done now', done: 'in the bowl' },
   inputs: [{ name: 'x', label: 'Add', type: 'string', default: 'lemon', hint: 'up to 6 letters' }],
   random: () => ({ x: ['lemon', 'cocoa', 'nuts', 'mango'][rint(0, 3)] }),
   plain: [
@@ -59,32 +59,31 @@ const cake = story({
   ],
   play: (t, v) => {
     const x = typed(v.x, /^[a-z]{1,6}$/i, 'Type a word of 1 to 6 English letters.')
-    const W = t.array('where', ['your page'], { label: 'you are reading', index: false })
-    const C = t.array('bowl', [], { label: 'in the bowl', index: false, capacity: 4 })
+    const G = t.grid('pages', [['p. 10', x, ''], ['flour', 'eggs', 'sugar']], { label: 'two pages of the cookbook', rowLabels: ['yours', 'p. 10'] })
+    const inBowl = (n: number) => {
+      G.clear()
+      for (let k = 0; k < n; k++) G.role(1, k, 'done')
+    }
     t.step('open', `The ${x} cake. The recipe has two lines.`)
-    W.set(0, 'page 10')
+    G.role(0, 0, 'active')
     t.step('go', 'Line 1: “Make the basic cake, page 10.” So go there. Your page waits.')
     ;['flour', 'eggs', 'sugar'].forEach((y, i) => {
-      C.clear()
-      C.push(y)
-      C.role(i, 'write')
+      inBowl(i)
+      G.role(1, i, 'write')
       t.step('basic', `Page 10 says: ${y}. It goes into your bowl, not into another one.`)
     })
-    C.clear()
-    W.set(0, 'your page')
+    inBowl(3)
     t.step('back', 'Page 10 is finished. Go back to where you were.')
-    C.push(x)
-    C.role(3, 'write')
+    G.role(0, 1, 'write')
     t.step('add', `Line 2: ${x}. If page 10 gets better next year, your cake gets better too.`)
   },
 })
 
-const JOB: Record<string, string> = { stamp: 'stamped', sign: 'signed', file: 'filed' }
 const office = story({
   id: 'pl-py-inh-story-office',
   title: 'The form goes from desk to desk',
   blurb: 'Each desk does one small thing, then says: pass it on.',
-  legend: { active: 'the form is here', done: 'has done its part', write: 'new on the form' },
+  legend: { active: 'the form is here', done: 'has done its part' },
   inputs: [{ name: 'd', label: 'Desks in order', type: 'string', default: 'stamp sign file', hint: 'stamp, sign and file, any order' }],
   random: () => ({ d: ['stamp sign file', 'sign stamp file', 'sign file', 'file stamp sign'][rint(0, 3)] }),
   plain: [
@@ -95,19 +94,18 @@ const office = story({
   ],
   play: (t, v) => {
     const d = typed(v.d, /^(?:(stamp|sign|file)(?!.*\b\1\b)\s*){1,3}$/, 'Type stamp, sign and file, each at most once, with spaces.').split(/\s+/)
-    const D = t.array('desks', d, { label: 'desks', index: false })
-    const F = t.array('form', [], { label: 'on the form', index: false, capacity: 3 })
+    const D = t.grid('desks', [d, d.map(() => '')], { label: 'the desks, and what is on the form', rowLabels: ['desk', 'form'] })
     t.step('line', 'The line is fixed before the form comes in. No desk has to know who works at the others.')
     d.forEach((x, i) => {
       D.clear()
-      for (let k = 0; k < i; k++) D.role(k, 'done')
-      D.role(i, 'active')
-      F.push(JOB[x])
+      for (let k = 0; k < i; k++) D.role(0, k, 'done')
+      D.role(0, i, 'active')
+      D.set(1, i, '✓')
       t.step('work', `The desk “${x}” does its one job.`)
       if (i < d.length - 1) t.step('pass', 'Then it passes the form on. It doesn’t say to whom: just the next in line.')
     })
     D.clear()
-    for (let k = 0; k < d.length; k++) D.role(k, 'done')
+    for (let k = 0; k < d.length; k++) D.role(0, k, 'done')
     t.step('last', 'Every desk had it once. A desk that forgets to pass it on would stop the form there.')
   },
 })

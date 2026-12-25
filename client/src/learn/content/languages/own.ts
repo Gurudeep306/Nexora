@@ -1,3 +1,6 @@
+import type { Role, Scalar } from '../../engine/types'
+import type { TGrid, Tracer } from '../../engine/tracer'
+
 /*
  * What the reader typed into an animation, exactly, or an error that says what
  * to type. The player shows the error in the picture's place, so a picture
@@ -33,4 +36,49 @@ export function wholes(v: unknown, least: number, most: number, lo = -999, hi = 
   if (a.length < least || a.length > most || a.some((n) => !Number.isInteger(n) || n < lo || n > hi))
     throw new Error(`Type ${many} whole number${most === 1 ? '' : 's'} from ${lo} to ${hi}.`)
   return [...a]
+}
+
+/**
+ * A sheet of paper with a name beside each line, for a story: `t.map` without
+ * its column heads "key" and "value", which mean nothing to a first reader.
+ */
+export class Sheet {
+  private grid: TGrid
+  private names: Scalar[] = []
+  constructor(t: Pick<Tracer, 'grid'>, id: string, opts: { label: string }) {
+    this.grid = t.grid(id, [], { ...opts, rowLabels: [] })
+  }
+  has(name: Scalar) {
+    return this.names.includes(name)
+  }
+  get(name: Scalar): Scalar | undefined {
+    return this.grid.rows[this.names.indexOf(name)]?.[0]
+  }
+  /** Writes beside the name; a new name gets a line of its own. */
+  set(name: Scalar, v: Scalar) {
+    if (!this.has(name)) {
+      this.names.push(name)
+      this.grid.rows.push([v])
+      // A new list each time: the frames drawn before keep theirs.
+      this.grid.opts.rowLabels = this.names.map(String)
+    } else this.grid.set(this.names.indexOf(name), 0, v)
+    return this
+  }
+  add(name: Scalar, by = 1) {
+    return this.set(name, Number(this.get(name) ?? 0) + by)
+  }
+  mark(name: Scalar, role: Role) {
+    this.grid.role(this.names.indexOf(name), 0, role)
+    return this
+  }
+  clear() {
+    this.grid.clear()
+    return this
+  }
+  get size() {
+    return this.names.length
+  }
+  get entries() {
+    return this.names.map((k, i) => ({ k, v: this.grid.rows[i][0] }))
+  }
 }

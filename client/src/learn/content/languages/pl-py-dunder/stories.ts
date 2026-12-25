@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole } from '../../dsa/story'
-import { oneOf, typed } from '../own'
+import { oneOf, Sheet, typed } from '../own'
 
 /* Special methods, before any code: “who are you?”, tickets in drawers, pieces of a cake, questions to a bus conductor. */
 
@@ -25,7 +25,7 @@ const names = story({
   play: (t, v) => {
     const who = oneOf(v.a, ['friend', 'office'] as const)
     const has = oneOf(v.n, ['yes', 'no'] as const) === 'yes'
-    const M = t.map('you', { label: 'what you can say' })
+    const M = new Sheet(t, 'you', { label: 'what you can say' })
     M.set('short', has ? 'Pinky' : '—').set('full', 'Priya Rao, 7B')
     t.step('ask', who === 'friend' ? 'A friend asks. Friends like it short.' : 'The office asks. They must not mix you up with anybody.')
     if (who === 'friend') {
@@ -61,22 +61,22 @@ const drawers = story({
     const r = whole(v.r, 1, 3, 'a row')
     const s = whole(v.s, 1, 12, 'a seat')
     const G = t.grid('drawers', [1, 2, 3].map((k) => [ROWS[k][0], ROWS[k][1] ?? '']), { label: 'seats sold', rowLabels: ['row 1', 'row 2', 'row 3'] })
-    t.step('start', `Row ${r}, seat ${s}. Is there a ticket for it already?`, { compared: 0 })
+    t.step('start', `Row ${r}, seat ${s}. Is there a ticket for it already?`)
     const shut = () => [0, 1, 2].filter((k) => k !== r - 1).forEach((k) => G.role(k, 0, 'dim').role(k, 1, 'dim'))
     shut()
-    t.step('open', `Only drawer ${r} can hold it. The other two stay shut.`, { compared: 0 })
+    t.step('open', `Only drawer ${r} can hold it. The other two stay shut.`)
     let n = 0
     for (const [i, x] of ROWS[r].entries()) {
       G.clear()
       shut()
       G.role(r - 1, i, x === s ? 'found' : 'compare')
       n++
-      t.step(x === s ? 'same' : 'look', x === s ? `Seat ${x} is seat ${s}. Another piece of paper, but the same seat: sold.` : `Seat ${x} is not seat ${s}. Next one.`, { compared: n })
+      t.step(x === s ? 'same' : 'look', x === s ? `Seat ${x} is seat ${s}. Another piece of paper, but the same seat: sold.` : `Seat ${x} is not seat ${s}. Next one.`)
       if (x === s) return
     }
     G.clear()
     shut()
-    t.step('free', `The drawer has no other ticket. The seat is free, and we compared only ${n} of 5.`, { compared: n })
+    t.step('free', `The drawer has no other ticket. The seat is free, and we compared only ${n} of 5.`)
   },
 })
 

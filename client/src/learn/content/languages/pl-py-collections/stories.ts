@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole, wholes } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* The collections module, before any code: chairs at a counter, a small display, a ballot box, a wall of boxes. */
 
@@ -23,25 +23,25 @@ const chairs = story({
     const n = whole(v.n, 2, 6, 'a number of people')
     const who = [...'ABCDEF'].slice(0, n)
     const C = t.array('chairs', who, { label: 'chairs, the counter is on the left', index: false, capacity: n })
-    t.step('start', `${n} people sit in a row. The one on the first chair is served.`, { moves: 0 })
+    t.step('start', `${n} people sit in a row. The one on the first chair is served.`)
     let moves = 0
     for (let k = 0; k < n; k++) {
       C.remove(0)
       moves += n - 1 - k
       const left = n - 1 - k
-      t.step('shift', left ? `${who[k]} leaves. ${left === 1 ? 'One person moves' : `${left} people move`} up one chair.` : `${who[k]} leaves. Nobody is left to move.`, { moves })
+      t.step('shift', left ? `${who[k]} leaves. ${left === 1 ? 'One person moves' : `${left} people move`} up one chair.` : `${who[k]} leaves. Nobody is left to move.`)
     }
     for (const x of who) C.push(x)
     C.role(0, 'active')
-    t.step('sit', 'The same people again. Now a sign says who is next, and the chairs stay where they are.', { moves, sign: 0 })
+    t.step('sit', 'The same people again. Now a sign says who is next, and the chairs stay where they are.')
     for (let k = 1; k < n; k++) {
       C.clear()
       for (let j = 0; j < k; j++) C.role(j, 'dim')
       C.role(k, 'active')
-      t.step('sign', `${who[k - 1]} leaves. The sign goes to ${who[k]}, and nobody stands up.`, { moves, sign: k })
+      t.step('sign', `${who[k - 1]} leaves. The sign goes to ${who[k]}, and nobody stands up.`)
     }
     C.clear()
-    t.step('done', `${moves} moves of people, or ${n - 1} of a sign. With twice the people, the moves grow about four times. The sign has only twice the way.`, { moves, sign: n - 1 })
+    t.step('done', `${moves} moves of people, or ${n - 1} of a sign. With twice the people, the moves grow about four times. The sign has only twice the way.`)
   },
 })
 
@@ -98,7 +98,7 @@ const votes = story({
   play: (t, v) => {
     const names = typed(v.v, /^[a-z]{1,5}(\s+[a-z]{1,5}){1,5}$/i, 'Type 2 to 6 names of up to 5 English letters.').split(/\s+/)
     const S = t.array('slips', names, { label: 'slips from the box', index: false, dense: true })
-    const M = t.map('sheet', { label: 'the sheet' })
+    const M = new Sheet(t, 'sheet', { label: 'the sheet' })
     t.step('start', `${names.length} slips, and nothing on the sheet.`)
     names.forEach((x, i) => {
       if (i) S.role(i - 1, 'dim')
@@ -133,22 +133,23 @@ const boxes = story({
   play: (t, v) => {
     const s = typed(v.s, /^[a-z]{1,5}(\s+[a-z]{1,5}){1,5}$/i, 'Type 2 to 6 names of up to 5 English letters.').split(/\s+/)
     const L = t.array('letters', s, { label: 'letters', index: false, dense: true })
-    const W = t.map('wall', { label: 'letters in each box' })
+    const W = new Sheet(t, 'wall', { label: 'letters in each box' })
     let stops = 0
-    t.step('start', `${s.length} letters, and no boxes on the wall.`, { stops })
+    t.step('start', `${s.length} letters, and no boxes on the wall.`)
     s.forEach((x, i) => {
       W.clear()
       if (!W.has(x)) {
         W.set(x, 0).mark(x, 'write')
-        t.step('box', `${x} has no box. Stop, and set up an empty one.`, { stops: ++stops })
+        t.step('box', `${x} has no box. Stop, and set up an empty one.`)
+        stops++
         W.clear()
       }
       W.add(x).mark(x, 'active')
       L.role(i, 'dim')
-      t.step('put', `Into the box for ${x}. It holds ${W.get(x)} now.`, { stops })
+      t.step('put', `Into the box for ${x}. It holds ${W.get(x)} now.`)
     })
     W.clear()
-    t.step('done', `The work stopped ${stops} time${stops === 1 ? '' : 's'}, always for the same reason. A helper who sets up new boxes would take that off your hands.`, { stops })
+    t.step('done', `The work stopped ${stops} time${stops === 1 ? '' : 's'}, always for the same reason. A helper who sets up new boxes would take that off your hands.`)
   },
 })
 

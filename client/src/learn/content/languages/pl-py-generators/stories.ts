@@ -13,10 +13,10 @@ const bookmark = story({
   random: () => ({ e: String(rint(1, 5)) }),
   plain: [
     ['start', 'the book is closed, page 1 is next'],
-    ['read', '“next page, please”: open at the bookmark, read'],
+    ['read', 'open at the bookmark and read a page'],
     ['sleep', 'bookmark in, book closed, good night'],
     ['end', 'no page is left: the story is over'],
-    ['stop', 'nobody asks any more: the bookmark stays'],
+    ['stop', 'nobody asks: the bookmark stays'],
   ],
   play: (t, v) => {
     const e = whole(v.e, 1, 5, 'a number of evenings')
@@ -96,23 +96,23 @@ const washing = story({
     const steps = ['wash', 'dry', 'put']
     const cols = Array.from({ length: n }, (_, i) => `plate ${i + 1}`)
     const G = t.grid('work', steps.map(() => cols.map(() => '')), { label: 'the numbers say what was done when', rowLabels: steps, colLabels: cols })
-    t.step('start', `${n} dirty plates, and three things to do with each.`, { jobs: 0 })
+    t.step('start', `${n} dirty plates, and three things to do with each.`)
     let k = 0
     steps.forEach((s, r) => {
       G.clear()
       for (let c = 0; c < n; c++) G.set(r, c, ++k)
-      if (r < 2) t.step('all', `${s === 'wash' ? 'Wash' : 'Dry'} all of them. Not one plate is ready.`, { jobs: k })
-      else t.step('late', `Put them away. The first plate was ready after ${2 * n + 1} jobs.`, { jobs: 2 * n + 1 })
+      if (r < 2) t.step('all', `${s === 'wash' ? 'Wash' : 'Dry'} all of them. Not one plate is ready.`)
+      else t.step('late', `Put them away. The first plate was ready after ${2 * n + 1} jobs.`)
     })
     for (let r = 0; r < 3; r++) for (let c = 0; c < n; c++) G.set(r, c, '')
     k = 0
-    t.step('again', 'The same plates, dirty again. Now three people stand in a row.', { jobs: 0 })
+    t.step('again', 'The same plates, dirty again. Now three people stand in a row.')
     for (let c = 0; c < n; c++) {
       for (let r = 0; r < 3; r++) G.set(r, c, ++k)
       G.role(2, c, 'done')
-      t.step('one', `Plate ${c + 1}: washed, dried, put away. ${c + 1} ${c ? 'are' : 'is'} ready after ${k} jobs.`, { jobs: k })
+      t.step('one', `Plate ${c + 1}: washed, dried, put away. ${c + 1} ${c ? 'are' : 'is'} ready after ${k} jobs.`)
     }
-    t.step('done', `The work is the same, ${3 * n} jobs. But the first plate was ready after 3, not after ${2 * n + 1}. If you need only one, you can stop there.`, { jobs: k })
+    t.step('done', `The work is the same, ${3 * n} jobs. But the first plate was ready after 3, not after ${2 * n + 1}. If you need only one, you can stop there.`)
   },
 })
 
@@ -120,35 +120,37 @@ const museum = story({
   id: 'pl-py-gen-story-museum',
   title: '“Please take over”',
   blurb: 'A guide leads you through three rooms. The second room has a guide of its own.',
-  legend: { active: 'speaks now' },
+  legend: { active: 'shown now' },
   inputs: [num('n', 'Pictures in room 2', 2, 0, 3)],
   random: () => ({ n: String(rint(0, 3)) }),
   plain: [
     ['one', 'your guide shows room 1'],
     ['hand', '“please take over”'],
-    ['inner', '    the colleague shows one picture after the other'],
+    ['inner', '    the other one shows its pictures'],
     ['back', 'no picture is left: your guide goes on'],
     ['three', 'your guide shows room 3'],
     ['done', 'for you it was one tour'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 0, 3, 'a number of pictures')
-    const W = t.array('who', ['guide', 'colleague'], { label: 'who speaks', index: false })
-    const S = t.array('seen', [], { label: 'what you have seen', index: false, capacity: n + 2 })
-    W.role(0, 'active')
-    S.push('sun')
+    const G = t.grid('tour', [0, 1].map(() => Array.from({ length: n + 2 }, () => '')), { label: 'who shows you what, from left to right', rowLabels: ['guide', 'other'] })
+    G.set(0, 0, 'sun')
+    G.role(0, 0, 'active')
     t.step('one', 'Room 1 has one picture, “sun”. Your guide shows it.')
-    W.clear().role(1, 'active')
-    t.step('hand', 'Room 2. Your guide says “please take over”, and waits at the door.')
-    ;['sea', 'hill', 'tree'].slice(0, n).forEach((x) => {
-      S.push(x)
+    G.clear()
+    t.step('hand', 'Room 2. Your guide says “please take over” to the other one, and waits at the door.')
+    ;['sea', 'sky', 'fox'].slice(0, n).forEach((x, i) => {
+      G.clear()
+      G.set(1, i + 1, x)
+      G.role(1, i + 1, 'active')
       t.step('inner', `The colleague shows you “${x}”. You hear it directly, not through your guide.`)
     })
-    W.clear().role(0, 'active')
+    G.clear()
     t.step('back', n ? 'The colleague has nothing more to show. Your guide goes on, exactly where the tour had stopped.' : 'Room 2 is empty, so the colleague is finished at once. Your guide goes on.')
-    S.push('moon')
-    t.step('three', 'Room 3: your guide shows “moon”.')
-    W.clear()
+    G.set(0, n + 1, 'owl')
+    G.role(0, n + 1, 'active')
+    t.step('three', 'Room 3: your guide shows “owl”.')
+    G.clear()
     t.step('done', `${n + 2} pictures, in one row. You never had to know that there were two guides.`)
   },
 })

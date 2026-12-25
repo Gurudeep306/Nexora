@@ -40,16 +40,16 @@ const pile = story({
     P.clear()
     P.remove(best)
     const rest = a.filter((_, i) => i !== best)
-    t.step('take', `Card ${a[best]} is taken. Which one is next? Nobody has kept track of the others.`, { looks: 0 })
+    t.step('take', `Card ${a[best]} is taken. Which one is next? Nobody has kept track of the others.`)
     let m = 0
     rest.forEach((x, i) => {
       if (x < rest[m]) m = i
       P.clear().role(m, 'best')
       if (i !== m) P.role(i, 'compare')
-      t.step('look', `Look at ${x}. The most urgent so far is ${rest[m]}.`, { looks: i + 1 })
+      t.step('look', `Look at ${x}. The most urgent so far is ${rest[m]}.`)
     })
     P.clear().role(m, 'best')
-    t.step('done', `${rest[m]} is next, after ${rest.length} looks. With a thousand cards it would be 999. A little order below the top would save most of them.`, { looks: rest.length })
+    t.step('done', `${rest[m]} is next, after ${rest.length} looks. With a thousand cards it would be 999. A little order below the top would save most of them.`)
   },
 })
 
@@ -69,7 +69,7 @@ const waiting = story({
   play: (t, v) => {
     const p = wholes(v.p, 1, 3, 4, 4)
     const NAME = ['', 'red', 'yellow', 'green']
-    const G = t.grid('room', [p.map((x) => NAME[x]), [1, 2, 3, 4]], { label: 'waiting room', rowLabels: ['colour', 'ticket'], colLabels: ['Asha', 'Om', 'Ravi', 'Zoya'] })
+    const G = t.grid('room', p.map((x, i) => [NAME[x], i + 1]), { label: 'waiting room', rowLabels: ['Asha', 'Om', 'Ravi', 'Zoya'], colLabels: ['colour', 'ticket'] })
     const who = ['Asha', 'Om', 'Ravi', 'Zoya']
     const gone = new Set<number>()
     t.step('start', 'The ticket says who came first. The colour says how urgent it is.')
@@ -78,10 +78,10 @@ const waiting = story({
       const top = Math.min(...left.map((i) => p[i]))
       const same = left.filter((i) => p[i] === top)
       G.clear()
-      for (const i of gone) G.role(0, i, 'dim').role(1, i, 'dim')
+      for (const i of gone) G.role(i, 0, 'dim').role(i, 1, 'dim')
       const now = same[0]
-      G.role(same.length > 1 ? 1 : 0, now, 'active')
-      if (same.length > 1) G.role(1, same[1], 'compare')
+      G.role(now, same.length > 1 ? 1 : 0, 'active')
+      if (same.length > 1) G.role(same[1], 1, 'compare')
       t.step(same.length > 1 ? 'ticket' : 'colour', same.length > 1 ? `${same.length} people have ${NAME[top]}. Ticket ${now + 1} is the lowest, so ${who[now]} goes in.` : `Only ${who[now]} has ${NAME[top]}. No need to look at the ticket.`)
       gone.add(now)
     }
@@ -90,23 +90,23 @@ const waiting = story({
   },
 })
 
-const PAGES = [1, 40, 85, 120, 170, 210, 260, 312]
+const PAGES = [1, 12, 25, 38, 50, 64, 77, 90]
 const book = story({
   id: 'pl-py-heap-story-book',
   title: 'Which chapter is this page in?',
   blurb: 'Open the book in the middle. One look, and half of it is out.',
   legend: { active: 'opened here', dim: 'ruled out', found: 'the chapter' },
-  inputs: [num('p', 'Page', 190, 1, 350)],
-  random: () => ({ p: String(rint(1, 350)) }),
+  inputs: [num('p', 'Page', 56, 1, 99)],
+  random: () => ({ p: String(rint(1, 99)) }),
   plain: [
     ['start', 'the whole book is possible'],
     ['open', 'open it in the middle of what is left'],
-    ['back', '    too far: forget this and all after it'],
+    ['back', '    too far: forget all from here on'],
     ['on', '    not too far: forget all before it'],
     ['done', 'one chapter is left'],
   ],
   play: (t, v) => {
-    const p = whole(v.p, 1, 350, 'a page')
+    const p = whole(v.p, 1, 99, 'a page')
     const B = t.array('book', PAGES, { label: 'first page of each chapter', index: false, dense: true })
     let lo = 0
     let hi = PAGES.length
@@ -115,21 +115,22 @@ const book = story({
       B.clear()
       PAGES.forEach((_, i) => (i < lo || i >= hi) && B.role(i, 'dim'))
     }
-    t.step('start', `Page ${p} is in one of ${PAGES.length} chapters. The chapters stand in order, and that is all we need.`, { looks })
+    t.step('start', `Page ${p} is in one of ${PAGES.length} chapters. The chapters stand in order, and that is all we need.`)
     while (hi - lo > 1) {
       const mid = (lo + hi) >> 1
       paint()
       B.role(mid, 'active')
-      t.step('open', `Open it here: page ${PAGES[mid]}. Is ${p} before that?`, { looks: ++looks })
+      t.step('open', `Open it here: page ${PAGES[mid]}. Is ${p} before that?`)
+      looks++
       const back = p < PAGES[mid]
       if (back) hi = mid
       else lo = mid
       paint()
-      t.step(back ? 'back' : 'on', back ? `Yes. This chapter and all after it are out.` : `No. All chapters before this one are out.`, { looks })
+      t.step(back ? 'back' : 'on', back ? `Yes. This chapter and all after it are out.` : `No. All chapters before this one are out.`)
     }
     paint()
     B.role(lo, 'found')
-    t.step('done', `Page ${p} is in chapter ${lo + 1}, after ${looks} looks. For 16 chapters it would be 4: twice the book, one look more.`, { looks })
+    t.step('done', `Page ${p} is in chapter ${lo + 1}, after ${looks} looks. For 16 chapters it would be 4: twice the book, one look more.`)
   },
 })
 
@@ -151,23 +152,23 @@ const post = story({
   ],
   play: (t, v) => {
     const g = whole(v.g, 1, 150, 'a weight')
-    const T = t.grid('table', [[...LIMIT, 'more'], [...PRICE]], { label: 'the table', rowLabels: ['up to', 'price'], colLabels: ['', '', '', ''] })
-    t.step('start', `The letter weighs ${g} grams.`, { passed: 0 })
+    const T = t.grid('table', [[...LIMIT, 'any'], [...PRICE]], { label: 'the table', rowLabels: ['to', 'price'], colLabels: ['', '', '', ''] })
+    t.step('start', `The letter weighs ${g} grams.`)
     let i = 0
     while (i < 3 && g > LIMIT[i]) {
       T.clear()
       for (let k = 0; k < i; k++) T.role(0, k, 'dim')
       T.role(0, i, 'compare')
       i++
-      t.step('past', `${g} is more than ${LIMIT[i - 1]}. One limit passed.`, { passed: i })
+      t.step('past', `${g} is more than ${LIMIT[i - 1]}. One limit passed.`)
     }
     T.clear()
     for (let k = 0; k < i; k++) T.role(0, k, 'dim')
     T.role(0, i, 'compare')
-    t.step(i < 3 ? 'stop' : 'last', i < 3 ? `${g} is not more than ${LIMIT[i]}. Stop here.` : 'All three limits are passed. Only “more” is left.', { passed: i })
+    t.step(i < 3 ? 'stop' : 'last', i < 3 ? `${g} is not more than ${LIMIT[i]}. Stop here.` : 'All three limits are passed. Only “any” is left.')
     T.role(0, i, null)
     T.role(1, i, 'found')
-    t.step('done', `${i} limit${i === 1 ? '' : 's'} passed, so column ${i}, counted from 0: ${PRICE[i]} rupees. A new price needs a new column, not a new rule.`, { passed: i })
+    t.step('done', `${i} limit${i === 1 ? '' : 's'} passed, so column ${i}, counted from 0: ${PRICE[i]} rupees. A new price needs a new column, not a new rule.`)
   },
 })
 

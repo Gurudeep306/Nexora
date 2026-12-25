@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole, wholes } from '../../dsa/story'
-import { oneOf } from '../own'
+import { oneOf, Sheet } from '../own'
 
 /* asyncio, threads and the GIL, before any code: tea and toast, three loads of washing, two sellers, a workshop with one machine. */
 
@@ -22,12 +22,12 @@ const kitchen = story({
   play: (t, v) => {
     const a = whole(v.a, 1, 4, 'a number of minutes')
     const b = whole(v.b, 1, 4, 'a number of minutes')
-    const M = t.map('kitchen', { label: 'minutes left' })
+    const M = new Sheet(t, 'kitchen', { label: 'minutes left' })
     M.set('tea', a).mark('tea', 'active')
-    t.step('tea', `The cook switches the kettle on. It needs ${a} minute${a === 1 ? '' : 's'}, but no cook.`, { minute: 0 })
+    t.step('tea', `The cook switches the kettle on. It needs ${a} minute${a === 1 ? '' : 's'}, but no cook.`)
     M.clear().mark('tea', 'window')
     M.set('toast', b).mark('toast', 'active')
-    t.step('toast', `So the cook has time, and puts the bread in: ${b} minute${b === 1 ? '' : 's'}.`, { minute: 0 })
+    t.step('toast', `So the cook has time, and puts the bread in: ${b} minute${b === 1 ? '' : 's'}.`)
     const end = Math.max(a, b)
     for (let m = 1; m <= end; m++) {
       M.clear()
@@ -37,10 +37,10 @@ const kitchen = story({
         M.mark(k, m >= x ? 'done' : 'window')
         if (m === x) ready.push(k)
       }
-      if (ready.length) t.step('ring', `Minute ${m}: ${ready.join(' and ')} ${ready.length > 1 ? 'are' : 'is'} ready. The cook goes there.`, { minute: m })
-      else t.step('wait', `Minute ${m}: nothing is ready. The cook may sit down.`, { minute: m })
+      if (ready.length) t.step('ring', `Minute ${m}: ${ready.join(' and ')} ${ready.length > 1 ? 'are' : 'is'} ready. The cook goes there.`)
+      else t.step('wait', `Minute ${m}: nothing is ready. The cook may sit down.`)
     }
-    t.step('done', `${end} minute${end === 1 ? '' : 's'}, not ${a + b}. There was only one cook, and nobody worked faster. The waiting happened side by side.`, { minute: end })
+    t.step('done', `${end} minute${end === 1 ? '' : 's'}, not ${a + b}. There was only one cook, and nobody worked faster. The waiting happened side by side.`)
   },
 })
 
@@ -65,17 +65,17 @@ const laundry = story({
     let at = 0
     d.forEach((x, r) => {
       for (let k = 0; k < x; k++) G.set(r, at + k, '■')
-      t.step('row', r ? `${'ABC'[r]} can begin only when ${'ABC'[r - 1]} is out: after ${at} hour${at === 1 ? '' : 's'}.` : `A goes in first, and takes ${x} hour${x === 1 ? '' : 's'}.`, { hours: at + x })
+      t.step('row', r ? `${'ABC'[r]} can begin only when ${'ABC'[r - 1]} is out: after ${at} hour${at === 1 ? '' : 's'}.` : `A goes in first, and takes ${x} hour${x === 1 ? '' : 's'}.`)
       at += x
     })
-    t.step('sum', `One machine: ${d.join(' + ')} = ${sum} hours. Most of the time the washing only waited for its turn.`, { hours: sum })
+    t.step('sum', `One machine: ${d.join(' + ')} = ${sum} hours. Most of the time the washing only waited for its turn.`)
     d.forEach((x, r) => {
       for (let k = 0; k < sum; k++) G.set(r, k, k < x ? '■' : '')
     })
-    t.step('side', 'Three machines: A, B and C all begin in the first hour.', { hours: 0 })
+    t.step('side', 'Three machines: A, B and C all begin in the first hour.')
     const r = d.indexOf(top)
     G.role(r, top - 1, 'active')
-    t.step('max', `Ready after ${top} hour${top === 1 ? '' : 's'}, when the longest load is done. The others were ready before or at the same time.`, { hours: top })
+    t.step('max', `Ready after ${top} hour${top === 1 ? '' : 's'}, when the longest load is done. The others were ready before or at the same time.`)
   },
 })
 
@@ -89,14 +89,14 @@ const sellers = story({
   plain: [
     ['start', 'the number of seats is in the notebook'],
     ['key', 'take the key: the other one has to wait'],
-    ['look', 'look into the notebook, remember the number'],
+    ['look', 'look, and remember the number'],
     ['write', 'sell one, write down one less'],
     ['done', 'compare with the seats that were sold'],
   ],
   play: (t, v) => {
     const n = whole(v.n, 2, 50, 'a number of seats')
     const key = oneOf(v.k, ['yes', 'no'] as const) === 'yes'
-    const M = t.map('desk', { label: 'on the desk, and in their heads' })
+    const M = new Sheet(t, 'desk', { label: 'on the desk, and in their heads' })
     M.set('notebook', n).set('Asha', '–').set('Om', '–')
     t.step('start', `The notebook says ${n}. Asha and Om each sell one seat, so ${n - 2} should be left.`)
     const look = (x: string) => {
@@ -151,8 +151,8 @@ const workshop = story({
       for (let h = 0; h < 4; h++) {
         const a = h % 2
         G.clear()
-        G.set(a, h, 'saws')
-        G.set(1 - a, h, 'waits')
+        G.set(a, h, 'saw')
+        G.set(1 - a, h, '–')
         G.role(a, h, 'active').role(1 - a, h, 'dim')
         t.step('saw', `Hour ${h + 1}: ${a ? 'Om' : 'Asha'} has the saw. ${a ? 'Asha' : 'Om'} stands beside it.`)
       }
@@ -161,8 +161,8 @@ const workshop = story({
       t.step('two', 'A second workshop with a saw of its own would have done it in two hours.')
     } else {
       for (let h = 0; h < 2; h++) {
-        G.set(0, h, 'dries')
-        G.set(1, h, 'dries')
+        G.set(0, h, 'dry')
+        G.set(1, h, 'dry')
         t.step('dry', `Hour ${h + 1}: both chairs dry, side by side. The saw is free.`)
       }
       t.step('done', 'Two hours for both, not four. Where people only wait, one saw is no problem at all.')

@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { story } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* Files, before any code: papers on piles, a list on the fridge, a list read over the phone, a table written as a line. */
 
@@ -21,7 +21,7 @@ const piles = story({
   play: (t, v) => {
     const f = typed(v.f, /^[a-z]{1,4}\.[a-z]{3}(\s+[a-z]{1,4}\.[a-z]{3}){1,3}$/, 'Type 2 to 4 names like goa.jpg, with spaces.').split(/\s+/)
     const B = t.array('box', f, { label: 'the box', index: false, dense: true })
-    const P = t.map('piles', { label: 'papers on each pile' })
+    const P = new Sheet(t, 'piles', { label: 'papers on each pile' })
     t.step('start', `${f.length} papers. Each has a name, a point, and what kind it is.`)
     f.forEach((x, i) => {
       const [stem, end] = x.split('.')
@@ -48,7 +48,7 @@ const fridge = story({
   random: () => ({ m: Array.from({ length: rint(3, 4) }, () => ['same', 'same', 'new'][rint(0, 2)]).join(' ') }),
   plain: [
     ['start', 'an empty sheet on the fridge'],
-    ['throw', 'a new sheet: the old one goes into the bin'],
+    ['throw', 'a new sheet: the old one is lost'],
     ['add', 'write below what is there'],
     ['done', 'what will you buy?'],
   ],
@@ -83,30 +83,28 @@ const call = story({
   inputs: [{ name: 'n', label: 'Name', type: 'string', default: 'Asha', hint: 'up to 6 letters' }, { name: 'c', label: 'City', type: 'string', default: 'Pune', hint: 'up to 6 letters' }],
   random: () => ({ n: ['Asha', 'Om', 'Ravi', 'Zoya'][rint(0, 3)], c: ['Pune', 'Goa', 'Delhi'][rint(0, 2)] }),
   plain: [
-    ['agree', 'agree first: “label: value”, line by line'],
+    ['agree', 'agree first: “label: value”'],
     ['say', 'turn one entry into a line of text'],
     ['write', 'turn the line back into an entry'],
     ['done', 'both cards say the same'],
   ],
   play: (t, v) => {
     const w = (x: unknown) => typed(x, /^[a-z]{1,6}$/i, 'Type 1 to 6 English letters.')
-    const card: [string, string | number][] = [['name', w(v.n)], ['age', 19], ['city', w(v.c)]]
-    const A = t.map('yours', { label: 'your card' })
-    for (const [k, x] of card) A.set(k, x)
+    const card: [string, string][] = [['name', w(v.n)], ['city', w(v.c)]]
+    const C = t.grid('cards', card.map(([, x]) => [x, '']), { label: 'left your card, right your friend’s', rowLabels: card.map(([k]) => k) })
     const W = t.array('line', [''], { label: 'on the way', index: false })
-    const B = t.map('theirs', { label: 'your friend’s card' })
     t.step('agree', 'The card itself can’t go through the phone. So you agree on how to say it: the label, a colon, the value.')
-    for (const [k, x] of card) {
-      A.clear().mark(k, 'active')
-      B.clear()
+    card.forEach(([k, x], i) => {
+      C.clear().role(i, 0, 'active')
       W.set(0, `${k}: ${x}`)
       t.step('say', `You say “${k}: ${x}”. That is only text now.`)
-      A.clear()
-      B.set(k, x).mark(k, 'write')
+      C.clear()
+      C.set(i, 1, x)
+      C.role(i, 1, 'write')
       t.step('write', `Your friend knows the form, and writes ${x} beside “${k}”.`)
-    }
+    })
     W.set(0, '')
-    B.clear()
+    C.clear()
     t.step('done', 'Two cards that say the same, and only text has travelled. It worked because both knew the form.')
   },
 })
@@ -128,13 +126,13 @@ const line = story({
   ],
   play: (t, v) => {
     const city = typed(v.c, /^[a-z]{1,5}(, ?[a-z]{1,4})?$/i, 'Type a city, or a city and a state like Pune, MH.')
-    const G = t.grid('table', [['', '', '', '']], { label: 'your friend’s table', colLabels: ['name', 'city', 'mark', '?'] })
+    const G = t.grid('table', [[''], [''], [''], ['']], { label: 'one row of your friend’s table', rowLabels: ['name', 'city', 'mark', '?'] })
     t.step('say', `The line is: Om,${city},9`)
     const p = ['Om', ...city.split(',').map((x) => x.trim()), '9']
     p.forEach((x, i) => {
-      G.set(0, i, x)
+      G.set(i, 0, x)
       G.clear()
-      G.role(0, i, 'active')
+      G.role(i, 0, 'active')
       t.step('cut', `Piece ${i + 1} is “${x}”. It goes into column ${i + 1}.`)
     })
     G.clear()
@@ -142,13 +140,13 @@ const line = story({
       t.step('done', 'Three pieces for three columns. With this city, cutting at each comma is enough.')
       return
     }
-    G.role(0, 2, 'removed')
+    G.role(2, 0, 'removed')
     t.step('wrong', `${p.length} pieces for 3 columns. The mark is now “${p[2]}”. The comma inside the city was taken for a border.`)
     G.clear()
-    for (let i = 0; i < 4; i++) G.set(0, i, '')
+    for (let i = 0; i < 4; i++) G.set(i, 0, '')
     t.step('quote', `So mark what belongs together: Om,"${city}",9`)
-    ;['Om', city, '9'].forEach((x, i) => G.set(0, i, x))
-    G.role(0, 1, 'active')
+    ;['Om', city, '9'].forEach((x, i) => G.set(i, 0, x))
+    G.role(1, 0, 'active')
     t.step('again', 'Inside the quotes, a comma is just a comma. The city stays in one piece.')
     G.clear()
     t.step('done', 'Three pieces, three columns. The quotes themselves belong to no cell.')

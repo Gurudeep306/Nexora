@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { story } from '../../dsa/story'
-import { oneOf } from '../own'
+import { oneOf, Sheet } from '../own'
 
 /* Type hints, before any code: labels on two holes, a phone list, a cloakroom. */
 
@@ -65,7 +65,7 @@ const phone = story({
   ],
   play: (t, v) => {
     const n = oneOf(v.n, ['asha', 'om', 'zoya'] as const)
-    const M = t.map('list', { label: 'your list' })
+    const M = new Sheet(t, 'list', { label: 'your list' })
     for (const k of Object.keys(BOOK)) M.set(k, BOOK[k] || '—')
     t.step('start', `You want to call ${n}.`)
     const has = !!BOOK[n]

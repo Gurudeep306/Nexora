@@ -55,25 +55,24 @@ const bag = story({
   ],
   play: (t, v) => {
     const n = whole(v.n, 0, 4, 'a number of things')
-    const B = t.array('bag', [], { label: 'in the bag', index: false, capacity: 4 })
-    const T = t.array('table', [], { label: 'on the table at home', index: false, capacity: 4 })
+    const G = t.grid('bag', [0, 1].map(() => ['', '', '', '']), { label: 'one bag, and later your table', rowLabels: ['bag', 'home'] })
     t.step('start', 'A box would have to be made for one thing. A bag takes one, four, or none at all.')
     for (let i = 0; i < n; i++) {
-      B.clear()
-      B.push(THINGS[i])
-      B.role(i, 'write')
+      G.clear()
+      G.set(0, i, THINGS[i])
+      G.role(0, i, 'write')
       t.step('pack', `In goes the ${THINGS[i]}.`)
     }
-    B.clear()
+    G.clear()
     t.step('carry', n ? `${n} thing${n === 1 ? '' : 's'} in the bag. The one who carries it doesn’t need to know what they are.` : 'You bought nothing. The empty bag works just as well.')
     for (let i = 0; i < n; i++) {
-      T.clear()
-      B.remove(0)
-      T.push(THINGS[i])
-      T.role(i, 'active')
+      G.clear()
+      G.set(0, i, '')
+      G.set(1, i, THINGS[i])
+      G.role(1, i, 'active')
       t.step('unpack', `Out comes the ${THINGS[i]}.`)
     }
-    T.clear()
+    G.clear()
     t.step('done', 'What arrives at home is exactly what was bought. So one kind of bag is enough for the whole shop.')
   },
 })
@@ -87,7 +86,7 @@ const wish = story({
   random: () => ({ k: String(rint(1, 4)) }),
   plain: [
     ['wish', 'you say how many sheets'],
-    ['ready', 'someone who can wrap like this is found'],
+    ['ready', 'the right wrapper is found'],
     ['give', 'only now do you hand over the gift'],
     ['sheet', 'later, at home: one sheet comes off'],
     ['done', 'the number was still known'],
@@ -101,7 +100,7 @@ const wish = story({
     M.clear().role(0, 'done').role(1, 'active')
     t.step('give', 'You hand over the gift, and get a parcel back. Nothing is unwrapped yet.')
     M.clear().role(0, 'done').role(1, 'done').role(2, 'active')
-    for (let i = 1; i <= k; i++) t.step('sheet', `At home, sheet ${i} of ${k} comes off.`, { sheets: i })
+    for (let i = 1; i <= k; i++) t.step('sheet', `At home, sheet ${i} of ${k} comes off.`)
     M.clear().role(0, 'done').role(1, 'done').role(2, 'done')
     t.step('done', `${k}, as you had said at the counter, long before. The parcel has kept your wish.`)
   },
@@ -123,22 +122,20 @@ const coat = story({
   ],
   play: (t, v) => {
     const o = typed(v.o, /^(shirt\s+coat|coat\s+shirt)$/, 'Type shirt coat, or coat shirt.').split(/\s+/)
-    const L = t.array('layers', ['', '', 'you', '', ''], { label: 'seen from above', index: false })
-    t.step('you', 'You stand in the middle. Everything goes around you.')
-    L.set(1, o[0])
-    L.set(3, o[0])
-    L.role(1, 'write')
-    t.step('inner', `First the ${o[0]}. It is next to you, on both sides.`)
+    const L = t.grid('layers', [[''], [''], ['you']], { label: 'from the outside in', rowLabels: ['outside', 'under it', 'inside'] })
+    t.step('you', 'You are on the inside. Everything goes around you.')
+    L.set(1, 0, o[0])
+    L.role(1, 0, 'write')
+    t.step('inner', `First the ${o[0]}. It is right next to you.`)
     L.clear()
-    L.set(0, o[1])
-    L.set(4, o[1])
-    L.role(0, 'write')
+    L.set(0, 0, o[1])
+    L.role(0, 0, 'write')
     t.step('outer', `Then the ${o[1]}. It goes around you and the ${o[0]}.`)
     L.clear()
-    L.role(0, 'active')
+    L.role(0, 0, 'active')
     t.step('look', o[1] === 'coat' ? 'People see the coat. That is what you want when it rains.' : 'People see a shirt over a coat. Nothing is missing, but the order is wrong.')
     L.clear()
-    L.role(0, 'removed')
+    L.role(0, 0, 'removed')
     t.step('off', `To get to you, one has to pass the ${o[1]} first, then the ${o[0]}. The last one on is the first one met.`)
   },
 })

@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole, wholes } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* Properties and dataclasses, before any code: a sign in a garden, a guard at a door, printed forms, shopping bags. */
 
@@ -22,7 +22,7 @@ const garden = story({
   play: (t, v) => {
     const a = whole(v.a, 1, 9, 'a width')
     const b = whole(v.b, 1, 9, 'a width')
-    const M = t.map('garden', { label: 'the garden' })
+    const M = new Sheet(t, 'garden', { label: 'the garden' })
     M.set('width', a).set('length', 4).set('sign', a * 4)
     t.step('sign', `${a} times 4 is ${a * 4}. That goes on the sign.`)
     M.set('width', b).mark('width', 'write')
@@ -133,7 +133,7 @@ const bags = story({
   ],
   play: (t, v) => {
     const x = typed(v.x, /^[a-z]{1,5}$/i, 'Type a word of 1 to 5 English letters.')
-    const M = t.map('bags', { label: 'who finds what in the bag' })
+    const M = new Sheet(t, 'bags', { label: 'who finds what in the bag' })
     M.set('Asha', '–').set('Om', '–')
     t.step('one', 'The shop shows both to the same bag. It is empty, so nobody notices.')
     M.set('Asha', x).set('Om', x).mark('Asha', 'write')

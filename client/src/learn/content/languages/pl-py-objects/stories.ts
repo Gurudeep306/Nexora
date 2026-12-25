@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole } from '../../dsa/story'
-import { oneOf, typed } from '../own'
+import { oneOf, Sheet, typed } from '../own'
 
 /* The object model, before any code: one person with two names, a list and a cupboard, a light with a counter, two who wait. */
 
@@ -56,7 +56,7 @@ const cupboard = story({
   ],
   play: (t, v) => {
     const m = whole(v.m, 0, 100, 'a mark')
-    const L = t.grid('lists', [['Om', 'shelf 1'], ['', '']], { label: 'the lists', rowLabels: ['old', 'yours'], colLabels: ['title', 'papers'] })
+    const L = t.grid('lists', [['Om', 'shelf 1'], ['', '']], { label: 'the lists: title, and where the papers are', rowLabels: ['old', 'yours'] })
     const C = t.grid('shelf', [[70, '']], { label: 'marks in the cupboard', colLabels: ['shelf 1', 'shelf 2'] })
     t.step('list', 'The list has a title, and it says where the papers are: shelf 1. The marks are not on the list.')
     L.set(1, 0, 'Om')
@@ -95,7 +95,7 @@ const light = story({
   ],
   play: (t, v) => {
     const s = typed(v.s, /^in(\s+(in|out)){1,5}$/, 'Type in or out, 2 to 6 times, and begin with in.').split(/\s+/)
-    const M = t.map('room', { label: 'the room' })
+    const M = new Sheet(t, 'room', { label: 'the room' })
     let n = 0
     for (const x of s) {
       if (x === 'out' && !n) throw new Error('Nobody is in the room, so nobody can go out.')
@@ -140,8 +140,8 @@ const hall = story({
     const p = w(v.p)
     const q = w(v.q)
     if (p.toLowerCase() === q.toLowerCase()) throw new Error('Type two different names.')
-    const G = t.graph('hall', [p, q, 'street'], [], { label: 'who waits for whom', directed: true })
-    const M = t.map('door', { label: 'at the door' })
+    const G = t.graph('hall', [p, q], [], { label: 'who waits for whom', directed: true })
+    const M = new Sheet(t, 'door', { label: 'at the door' })
     M.set('people', 2)
     t.step('start', 'Everyone else has gone. The counter says 2, so the light is on.')
     G.addEdge(p, q)

@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* Classes, before any code: accounts at a bank, a notice board and small notes, a clock, a lock that counts. */
 
@@ -14,13 +14,13 @@ const bank = story({
   random: () => ({ w: Array.from({ length: rint(2, 5) }, () => ['Asha', 'Om', 'Ravi'][rint(0, 2)]).join(' ') }),
   plain: [
     ['open', 'three accounts, all begin with 0'],
-    ['who', 'somebody comes: which account is meant?'],
+    ['who', 'somebody comes: which account?'],
     ['add', 'the one rule: add 50 to this account'],
     ['done', 'one rule, three different sums'],
   ],
   play: (t, v) => {
     const who = typed(v.w, /^(Asha|Om|Ravi)(\s+(Asha|Om|Ravi)){0,4}$/, 'Type Asha, Om or Ravi, 1 to 5 times, with spaces.').split(/\s+/)
-    const A = t.map('accounts', { label: 'accounts' })
+    const A = new Sheet(t, 'accounts', { label: 'accounts' })
     for (const x of ['Asha', 'Om', 'Ravi']) A.set(x, 0)
     t.step('open', 'Each account has a sum of its own. The rule for paying in is written down only once.')
     for (const x of who) {
@@ -46,7 +46,7 @@ const board = story({
     ['board', 'no note of your own: read the board'],
     ['note', 'a note of your own: that one counts'],
     ['change', 'somebody changes the board'],
-    ['done', 'one change, and all without a note follow'],
+    ['done', 'one change, all without a note follow'],
   ],
   play: (t, v) => {
     const n = whole(v.t, 1, 6, 'a time')
@@ -94,7 +94,7 @@ const clock = story({
     const s = typed(v.s, /^([01]?\d|2[0-3]):[0-5]\d$/, 'Type a time like 9:05.')
     const [h, m] = s.split(':')
     const P = t.array('said', [''], { label: 'what was said', index: false, capacity: 2 })
-    const W = t.map('wheels', { label: 'the wheels of the clock' })
+    const W = new Sheet(t, 'wheels', { label: 'the wheels of the clock' })
     W.set('hour', 0).set('minute', 0)
     t.step('start', 'You can set it by turning the wheels. That always works, and it needs two numbers.')
     P.set(0, s)
@@ -130,7 +130,7 @@ const lock = story({
   ],
   play: (t, v) => {
     const r = whole(v.r, 0, 3, 'a try')
-    const M = t.map('lock', { label: 'the lock' })
+    const M = new Sheet(t, 'lock', { label: 'the lock' })
     M.set('wrong tries', 0).set('blocked', 'no')
     t.step('start', r ? `A thief will try up to 4 times. After try ${r}, someone opens the back and touches the counter.` : 'A thief will try up to 4 times. Nobody touches the counter.')
     for (let i = 1; i <= 4; i++) {

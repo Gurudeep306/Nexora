@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { num, story, whole, wholes } from '../../dsa/story'
-import { typed } from '../own'
+import { Sheet, typed } from '../own'
 
 /* Text, patterns and dates, before any code: a bill on squared paper, amounts in a letter, a date on a form, a library book. */
 
@@ -13,8 +13,8 @@ const bill = story({
   inputs: [{ name: 'a', label: 'Prices in rupees (2 to 4 numbers)', type: 'array', default: '5 120 48', maxLen: 4 }],
   random: () => ({ a: Array.from({ length: rint(3, 4) }, () => [rint(1, 9), rint(10, 99), rint(100, 999), rint(1000, 9999)][rint(0, 3)]).join(' ') }),
   plain: [
-    ['wide', 'find the longest number: so many squares'],
-    ['put', 'write from the right, leave the rest empty'],
+    ['wide', 'the longest number: so many squares'],
+    ['put', 'write from the right, the rest is empty'],
     ['done', 'ones under ones, tens under tens'],
   ],
   play: (t, v) => {
@@ -73,13 +73,13 @@ const amounts = story({
       L.clear()
       for (let k = 0; k < from; k++) L.role(k, 'dim')
       L.role(i, 'active')
-      t.step(i === from ? 'begin' : 'more', i === from ? `“${s[i]}” is a digit. An amount begins here.` : `“${s[i]}” is a digit too. So far: ${got}.`, { amount: got })
+      t.step(i === from ? 'begin' : 'more', i === from ? `“${s[i]}” is a digit. An amount begins here.` : `“${s[i]}” is a digit too. So far: ${got}.`)
       i++
     }
     L.clear()
     for (let k = 0; k < from; k++) L.role(k, 'dim')
     L.role(from, 'found')
-    t.step('end', `${i < s.length ? 'No digit any more' : 'The text is over'}, so the amount is ${got}. Its shape was enough: one digit or more, side by side.`, { amount: got })
+    t.step('end', `${i < s.length ? 'No digit any more' : 'The text is over'}, so the amount is ${got}. Its shape was enough: one digit or more, side by side.`)
   },
 })
 
@@ -91,9 +91,9 @@ const form = story({
   inputs: [{ name: 'd', label: 'Date', type: 'string', default: '2026-12-23', hint: 'year-month-day' }],
   random: () => ({ d: `${rint(2020, 2030)}-${String(rint(1, 12)).padStart(2, '0')}-${String(rint(1, 28)).padStart(2, '0')}` }),
   plain: [
-    ['see', 'see three pieces, with lines between them'],
+    ['see', 'three pieces, with lines between them'],
     ['name', 'give each piece a name'],
-    ['put', 'write the piece with this name into its box'],
+    ['put', 'write each piece into its own box'],
     ['done', 'nothing was changed, only moved'],
   ],
   play: (t, v) => {
@@ -132,7 +132,7 @@ const loan = story({
   play: (t, v) => {
     const d = whole(v.d, 1, 28, 'a day')
     const n = whole(v.n, 1, 30, 'a number of days')
-    const M = t.map('desk', { label: 'on the slip' })
+    const M = new Sheet(t, 'desk', { label: 'on the slip' })
     M.set('borrowed', `${d} Feb`).set('days to go', n)
     t.step('start', `Borrowed on ${d} February, for ${n} days.`)
     const left = 28 - d

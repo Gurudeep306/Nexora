@@ -1,7 +1,7 @@
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { story } from '../../dsa/story'
-import { oneOf, typed } from '../own'
+import { oneOf, Sheet, typed } from '../own'
 
 /* Context managers, before any code: a till and an alarm, a guard at night, a table laid and cleared. */
 
@@ -26,7 +26,7 @@ const till = story({
   play: (t, v) => {
     const alarm = oneOf(v.a, ['yes', 'no'] as const) === 'yes'
     const spring = oneOf(v.s, ['yes', 'no'] as const) === 'yes'
-    const M = t.map('till', { label: 'the till' })
+    const M = new Sheet(t, 'till', { label: 'the till' })
     M.set('drawer', 'shut').set('money', '900')
     M.set('drawer', 'open').mark('drawer', 'active')
     t.step('open', `You open the drawer.${spring ? ' It has a spring that will pull it shut.' : ' You will have to shut it yourself at the end.'}`)
@@ -63,7 +63,7 @@ const night = story({
   ],
   play: (t, v) => {
     const w = oneOf(v.w, ['nothing', 'tap', 'fire'] as const)
-    const M = t.map('book', { label: 'the guard’s book' })
+    const M = new Sheet(t, 'book', { label: 'the guard’s book' })
     M.set('doors', 'locked').set('found', '?')
     t.step('round', 'First the doors are locked. That is done every night, whatever else has happened.')
     M.set('found', w).mark('found', 'active')
