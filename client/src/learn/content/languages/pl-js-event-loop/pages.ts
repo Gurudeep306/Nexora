@@ -358,7 +358,7 @@ const busy: Page = {
         ['Worker', 'A second thread for heavy work. It has its own program.'],
       ],
     },
-    { t: 'viz', algo: 'pl-js-loop-story-till', caption: 'How long does the last one wait? Then let the coins be counted in bits.' },
+    { t: 'viz', algo: 'pl-js-loop-story-till', caption: 'How long does the last one wait? Then let the coins be counted in portions.' },
     {
       t: 'reason',
       steps: [

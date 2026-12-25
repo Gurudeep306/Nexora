@@ -118,8 +118,8 @@ const till = story({
   title: 'One till and a sack of coins',
   blurb: 'The first customer’s coins take ten minutes. The three behind need one minute each.',
   legend: { active: 'at the till', done: 'has gone' },
-  inputs: [{ name: 'how', label: 'Count the coins', type: 'string', default: 'at once', hint: 'at once, or in bits' }],
-  random: () => ({ how: ['at once', 'in bits'][rint(0, 1)] }),
+  inputs: [{ name: 'how', label: 'Count the coins', type: 'string', default: 'at once', hint: 'at once, or in portions' }],
+  random: () => ({ how: ['at once', 'in portions'][rint(0, 1)] }),
   plain: [
     ['start', 'four customers, one till'],
     ['coins', 'count coins'],
@@ -127,7 +127,7 @@ const till = story({
     ['done', 'how long did they wait?'],
   ],
   play: (t, v) => {
-    const bits = oneOf(v.how, ['at once', 'in bits']) === 'in bits'
+    const bits = oneOf(v.how, ['at once', 'in portions']) === 'in portions'
     const G = t.grid('g', [['10', '1', '1', '1'], ['', '', '', '']], { rowLabels: ['needs', 'gone at'], colLabels: ['coins', 'Om', 'Eva', 'Bo'], dense: true })
     t.step('start', 'The numbers are minutes. The sack of coins came first.')
     let now = 0
