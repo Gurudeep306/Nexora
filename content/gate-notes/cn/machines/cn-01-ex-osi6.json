@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "layers/osi",
+  "title": "The form of the data",
+  "data": {
+    "look": "6"
+  }
+}

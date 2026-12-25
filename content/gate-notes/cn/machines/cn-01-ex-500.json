@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/sink",
+  "title": "500 bytes over TCP",
+  "data": {
+    "bytes": 500,
+    "transport": "TCP",
+    "only": "down"
+  }
+}

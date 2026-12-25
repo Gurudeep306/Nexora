@@ -36,6 +36,8 @@ import { domId } from './ids'
 
 const PyqEmbed = lazy(() => import('./PyqEmbed'))
 const TimedTest = lazy(() => import('./TimedTest').then((m) => ({ default: m.TimedTest })))
+const FormulaSheet = lazy(() => import('./FormulaSheet').then((m) => ({ default: m.FormulaSheet })))
+const TrickSheet = lazy(() => import('./TrickSheet').then((m) => ({ default: m.TrickSheet })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
 const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
@@ -83,7 +85,7 @@ function tex(src: string, display: boolean) {
   if (html === undefined) {
     try {
       // Long inline maths may wrap after a comma or a plus on narrow screens.
-      const body = display ? src : src.replace(/(?<!\\)([,+])/g, '$1\\allowbreak ')
+      const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)[,+]/g, (m) => (m.length > 1 ? m : `${m}\\allowbreak `))
       html = katex.renderToString(body, { displayMode: display, throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' })
     } catch {
       html = src.replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -93,6 +95,9 @@ function tex(src: string, display: boolean) {
   }
   return html
 }
+
+/** One formula on its own line. */
+export const TexLine = ({ src }: { src: string }) => <span className="nm" dangerouslySetInnerHTML={{ __html: tex(src, true) }} />
 
 /* ── Inline ──────────────────────────────────────────────────────────── */
 
@@ -470,6 +475,16 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   machine: ({ node }) => <MachineSlot node={node} />,
   strings: ({ node }) => <StringsSlot node={node} />,
   mock: ({ node, children }) => <MockSlot node={node}>{children}</MockSlot>,
+  formulas: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <FormulaSheet node={node} />
+    </Suspense>
+  ),
+  tricks: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <TrickSheet node={node} />
+    </Suspense>
+  ),
   pattern: ({ node }) => <PatternSlot node={node} />,
   regex: ({ node }) => <RegexSlot node={node} />,
   lab: ({ node }) => <LabSlot node={node} />,

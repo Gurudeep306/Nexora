@@ -1,0 +1,21 @@
+{
+ "kind": "network",
+ "view": "apps/remember",
+ "title": "Two domains under com",
+ "data": {
+  "visits": [
+   {
+    "at": 0,
+    "name": "www.example.com"
+   },
+   {
+    "at": 5,
+    "name": "www.sample.com"
+   }
+  ],
+  "ttl": {
+   "ns": 1000,
+   "a": 60
+  }
+ }
+}

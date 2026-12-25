@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/domains",
+  "title": "Whose signals meet?",
+  "data": {"boxes": {"A": {"box": "host", "at": [0, 0]}, "B": {"box": "host", "at": [2, 0]}, "x": {"box": "switch", "at": [1, 1]}, "C": {"box": "host", "at": [0, 2]}, "r": {"box": "router", "at": [1, 2]}, "h": {"box": "hub", "at": [1, 3]}, "D": {"box": "host", "at": [0, 4]}, "E": {"box": "host", "at": [2, 4]}}, "cables": [["A", "x"], ["B", "x"], ["C", "x"], ["x", "r"], ["r", "h"], ["D", "h"], ["E", "h"]], "swap": "x"}
+}

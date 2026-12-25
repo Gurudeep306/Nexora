@@ -1,0 +1,27 @@
+{
+ "kind": "network",
+ "view": "routing/update",
+ "title": "Three neighbours, one tie",
+ "data": {
+  "router": "R",
+  "links": {
+   "X": 2,
+   "Y": 4,
+   "Z": 1
+  },
+  "said": {
+   "X": {
+    "P": 9,
+    "Q": 3
+   },
+   "Y": {
+    "P": 5,
+    "Q": 8
+   },
+   "Z": {
+    "P": 8,
+    "Q": 5
+   }
+  }
+ }
+}

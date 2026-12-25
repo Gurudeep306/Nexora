@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "Three duplicates at 24",
+  "data": {
+    "n": 6,
+    "start": 24,
+    "threshold": 16,
+    "events": {
+      "1": "dup3"
+    },
+    "fixed": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "The staircase of packets",
+  "hint": "Set N and h, and compare the steps with the formula.",
+  "data": {
+    "n": 4,
+    "hops": 3,
+    "bits": 1000,
+    "link": {
+      "mbps": 1,
+      "ms": 2
+    },
+    "free": true
+  },
+  "wide": true
+}

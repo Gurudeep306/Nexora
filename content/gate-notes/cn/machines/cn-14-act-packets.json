@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/packets",
+ "title": "Why packets?",
+ "data": {},
+ "wide": true
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "layers/stairs",
+  "title": "One packet, three links",
+  "data": {
+    "n": 1,
+    "hops": 3,
+    "bits": 2000,
+    "link": {
+      "mbps": 1,
+      "ms": 0
+    }
+  }
+}

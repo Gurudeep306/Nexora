@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "routing/paths",
+ "title": "Who refuses the path?",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "P Q",
+     "Q R",
+     "P R"
+    ]
+   }
+  ],
+  "from": "P"
+ }
+}

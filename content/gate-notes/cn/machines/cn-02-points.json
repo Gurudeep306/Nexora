@@ -1,0 +1,31 @@
+{
+  "kind": "network",
+  "view": "physical/points",
+  "title": "A wave is a point",
+  "hint": "Choose a constellation. The noise has the same strength for each.",
+  "data": {
+    "kind": "qam",
+    "m": 16,
+    "tries": [
+      [
+        "ask",
+        4
+      ],
+      [
+        "psk",
+        4
+      ],
+      [
+        "qam",
+        16
+      ],
+      [
+        "qam",
+        64
+      ]
+    ],
+    "baud": 2400,
+    "push": 0.4
+  },
+  "wide": true
+}

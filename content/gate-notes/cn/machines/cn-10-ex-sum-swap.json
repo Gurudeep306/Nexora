@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/sum",
+  "title": "Damage that a sum cannot see",
+  "data": {
+    "words": [
+      "4500",
+      "0028",
+      "C0A8"
+    ],
+    "damage": "swap"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/one",
+  "title": "Half of the cycle is spent waiting",
+  "data": {
+    "bits": 4000,
+    "tp": 1
+  }
+}

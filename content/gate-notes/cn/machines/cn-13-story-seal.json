@@ -1,0 +1,144 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Who wrote this order?",
+ "hint": "What does the bank have to check?",
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "eve",
+    "part": "person",
+    "name": "Eve",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "bank",
+    "part": "shop",
+    "name": "Bank",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "bank"
+   },
+   {
+    "a": "eve",
+    "b": "bank"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Asha sends an order in a locked box",
+    "why": "“Pay 500 to Ben.” The box has the padlock of the bank. Nobody else can read it.",
+    "notes": {
+     "you": "500 to Ben"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "you",
+       "bank",
+       0.5
+      ],
+      "name": "box",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "But everybody has that padlock",
+    "why": "It is public. Eve closes a box too: “Pay 500 to Eve. Yours, Asha.” The bank opens it without any trouble.",
+    "result": "secret, but from whom?",
+    "notes": {
+     "eve": "500 to Eve",
+     "bank": "from Asha?"
+    },
+    "packets": [
+     {
+      "id": "f",
+      "at": [
+       "eve",
+       "bank",
+       0.5
+      ],
+      "name": "box",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "Asha needs something only she can do",
+    "why": "A seal that only she can press, and everybody can compare. Then the order must be hers.",
+    "notes": {
+     "you": "own seal",
+     "eve": "has no seal",
+     "bank": "knows the seal"
+    },
+    "packets": [],
+    "tones": {
+     "you": "done"
+    }
+   },
+   {
+    "title": "Eve cuts the seal off another letter",
+    "why": "She glues it under her own order. The seal is real, the text is not.",
+    "result": "the seal must belong to the text",
+    "notes": {
+     "eve": "old seal, new text"
+    },
+    "packets": [
+     {
+      "id": "f",
+      "at": [
+       "eve",
+       "bank",
+       0.5
+      ],
+      "name": "seal",
+      "tone": "bad"
+     }
+    ]
+   },
+   {
+    "title": "So the seal is made from the text",
+    "why": "Squeeze the order into a short number and press the seal on that. Change one letter, and the number does not fit any more.",
+    "result": "who wrote it, and that nothing changed",
+    "notes": {
+     "you": "seal of the text",
+     "eve": "does not fit",
+     "bank": "compares"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "you",
+       "bank",
+       0.5
+      ],
+      "name": "seal",
+      "tone": "done"
+     }
+    ]
+   }
+  ]
+ }
+}

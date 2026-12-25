@@ -1,0 +1,11 @@
+{
+  "title": "Computer Networks",
+  "order": 7,
+  "icon": "globe",
+  "color": "syntax-string",
+  "description": "Follow real data from one machine to another. Every protocol shown at work, every formula built from its picture, and the GATE questions beside the idea they test.",
+  "status": "published",
+  "pyq_scope": [
+    "cn"
+  ]
+}

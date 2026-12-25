@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/output",
+  "title": "The area is the data",
+  "hint": "Change the amount of data.",
+  "data": {
+    "capacity": 3,
+    "fill": 2,
+    "peak": 5,
+    "data": 11
+  }
+}

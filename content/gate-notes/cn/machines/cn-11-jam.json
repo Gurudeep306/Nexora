@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/jam",
+  "title": "Everybody sends as fast as they can",
+  "hint": "Change the number of laptops.",
+  "data": {
+    "senders": 3
+  }
+}

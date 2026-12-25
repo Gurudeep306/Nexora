@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/loop",
+  "title": "A square of switches",
+  "data": {"net": {"bridges": {"S1": {"1": "a", "2": "p", "3": "q"}, "S2": {"1": "p", "2": "r", "3": "b"}, "S3": {"1": "q", "2": "s", "3": "c"}, "S4": {"1": "r", "2": "s", "3": "d"}}, "hosts": {"A": "a", "B": "b", "C": "c", "D": "d"}}, "at": {"S1": [0, 0], "S2": [1, 0], "S3": [0, 1.4], "S4": [1, 1.4]}, "rounds": 5, "from": "A"}
+}

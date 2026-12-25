@@ -1,0 +1,23 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "The tables are repaired later",
+ "data": {
+  "nets": [
+   {
+    "name": "Three",
+    "lines": [
+     "A B 1",
+     "B C 1",
+     "A C 5"
+    ]
+   }
+  ],
+  "to": "C",
+  "lost": [
+   "B",
+   "C"
+  ],
+  "rule": "split"
+ }
+}

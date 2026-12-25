@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "journey/missing",
+ "title": "Which one is missing?",
+ "hint": "Break another part.",
+ "data": {}
+}

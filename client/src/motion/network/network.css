@@ -1,0 +1,239 @@
+/*
+  Nexora Motion, network. The figure grammar's ink and one accent (motion.css
+  --fig-*). The only other colours are those of the layers, one for each in the
+  whole course, always on a header and always with its name.
+*/
+.nt, .nt-scene {
+  --nt-app: var(--hue-pink-3); --nt-app-edge: var(--hue-pink-9);
+  --nt-transport: var(--hue-violet-3); --nt-transport-edge: var(--hue-violet-9);
+  --nt-network: var(--hue-blue-3); --nt-network-edge: var(--hue-blue-9);
+  --nt-link: var(--hue-jade-3); --nt-link-edge: var(--hue-jade-9);
+  --nt-physical: var(--hue-amber-3); --nt-physical-edge: var(--hue-amber-9);
+}
+.nt { width: 100%; min-width: 0; padding: 6px 0 10px; }
+.nt-in { position: relative; }
+.nt-in > div { position: relative; }
+.nt-svg { display: block; overflow: visible; }
+.nt-svg :is(rect, path, circle, text, g) { transition: fill 180ms, stroke 180ms; }
+
+.nt text { dominant-baseline: central; font: 500 12px var(--fig-sans); fill: var(--fig-ink); font-variant-numeric: tabular-nums; }
+.nt text.nt-title { font-size: 13px; fill: var(--fig-index); }
+.nt text[data-tone='gone'] { fill: var(--fig-quiet); }
+
+/* machines and wires */
+.nt-face { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); stroke-linejoin: round; }
+.nt-screen { fill: var(--fig-wash); }
+.nt-line { fill: none; stroke: var(--fig-quiet); stroke-width: 1.4px; stroke-linecap: round; }
+.nt-mark { fill: none; stroke: var(--fig-line); stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
+.nt-on { fill: var(--fig-line); }
+.nt-part[data-tone='now'] .nt-face { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt-part[data-tone='now'] :is(.nt-mark, .nt-line) { stroke: var(--fig-accent); }
+.nt-part[data-tone='now'] .nt-on { fill: var(--fig-accent); }
+.nt-part[data-tone='seen'] .nt-face { fill: var(--fig-wash); }
+.nt-part[data-tone='done'] .nt-face { stroke: var(--fig-ink); stroke-width: 2.25px; }
+.nt-part[data-tone='bad'] .nt-face { stroke: var(--err); stroke-width: 2.25px; }
+.nt-part[data-tone='gone'] { opacity: 0.35; }
+.nt text.nt-name { font-size: 12.5px; font-weight: 600; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; stroke-linejoin: round; }
+.nt text.nt-name[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.nt-note { font: 500 11px var(--fig-mono); fill: var(--text-2); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; stroke-linejoin: round; }
+.nt-wire { fill: none; stroke: var(--fig-quiet); stroke-width: 1.75px; stroke-linecap: round; }
+.nt-wire.nt-air { stroke-dasharray: 1 6; stroke-width: 2.25px; }
+.nt-wire.nt-shut { stroke-dasharray: 6 5; }
+.nt-wire[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.75px; }
+.nt-wire[data-tone='seen'] { stroke: var(--fig-line); stroke-width: 2.25px; }
+.nt-wire[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2.75px; }
+.nt-wire[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt-wire[data-tone='gone'] { stroke: var(--fig-faint); }
+.nt-cross { fill: none; stroke: var(--err); stroke-width: 2.25px; stroke-linecap: round; }
+.nt text.nt-label { font-size: 11.5px; fill: var(--text-2); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 5px; stroke-linejoin: round; }
+.nt text.nt-label[data-tone='now'] { fill: var(--fig-accent); font-weight: 600; }
+.nt-port { fill: var(--fig-paper); stroke: var(--fig-faint); }
+.nt text.nt-port-n { font: 600 11px var(--fig-mono); }
+.nt-port[data-tone='now'] { stroke: var(--fig-accent); }
+
+/* packets */
+.nt-packet { fill: var(--fig-line); }
+.nt text.nt-packet-t { font-size: 11px; font-weight: 600; fill: var(--fig-on-ink); }
+.nt-packet[data-tone='now'] { fill: var(--fig-accent); }
+.nt-packet[data-tone='bad'] { fill: var(--err); }
+.nt-packet[data-tone='gone'] { fill: var(--fig-faint); }
+.nt text.nt-packet-t[data-tone='gone'] { fill: var(--fig-line); }
+
+/* headers and data, by layer */
+.nt-seg { fill: var(--fig-paper); stroke: var(--fig-quiet); stroke-width: 1.25px; }
+.nt :is(.nt-seg, .nt-field)[data-layer='app'] { fill: var(--nt-app); stroke: var(--nt-app-edge); }
+.nt :is(.nt-seg, .nt-field)[data-layer='transport'] { fill: var(--nt-transport); stroke: var(--nt-transport-edge); }
+.nt :is(.nt-seg, .nt-field)[data-layer='network'] { fill: var(--nt-network); stroke: var(--nt-network-edge); }
+.nt :is(.nt-seg, .nt-field)[data-layer='link'] { fill: var(--nt-link); stroke: var(--nt-link-edge); }
+.nt :is(.nt-seg, .nt-field)[data-layer='physical'] { fill: var(--nt-physical); stroke: var(--nt-physical-edge); }
+.nt :is(.nt-seg, .nt-field)[data-tone='now'] { stroke-width: 2.5px; }
+.nt :is(.nt-seg, .nt-field)[data-tone='bad'] { fill: var(--fig-paper); stroke: var(--err); stroke-width: 2.5px; }
+.nt :is(.nt-seg, .nt-field)[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+.nt text.nt-seg-t { font-size: 12px; font-weight: 600; }
+.nt text.nt-seg-n { font-size: 11px; fill: var(--text-2); }
+
+/* a header by bit position: quiet until a field is named */
+.nt .nt-field[data-layer] { stroke-width: 1px; }
+.nt .nt-field[data-layer]:not([data-tone='now'], [data-tone='bad'], [data-tone='gone']) { fill: var(--fig-paper); stroke: var(--fig-faint); }
+.nt .nt-field[data-layer]:is([data-tone='seen'], [data-tone='done']) { fill: var(--fig-wash); stroke: var(--fig-quiet); }
+.nt .nt-field[data-layer][data-tone='now'] { stroke-width: 2.25px; }
+.nt text.nt-field-n { font-size: 11px; fill: var(--text-2); }
+.nt text.nt-field-v { font: 600 12px var(--fig-mono); }
+.nt text.nt-field-n[data-tone='now'] { fill: var(--fig-ink); font-weight: 600; }
+
+/* cells */
+.nt text.nt-tick { font: 500 11px var(--fig-mono); fill: var(--fig-index); }
+.nt text.nt-row-n { font-size: 12px; fill: var(--text-2); }
+.nt-cell { fill: var(--fig-wash); }
+.nt text.nt-cell-v { font: 600 12.5px var(--fig-mono); }
+.nt-cell[data-tone='now'] { fill: var(--fig-accent); }
+.nt-cell[data-tone='seen'] { fill: var(--fig-faint); }
+.nt-cell[data-tone='done'] { fill: var(--fig-line); }
+.nt-cell[data-tone='bad'] { fill: var(--err); }
+.nt-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.nt-cell-v:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt-rule { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.nt-brace { fill: none; stroke: var(--fig-line); stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; }
+.nt text.nt-brace-t { font-size: 11.5px; font-weight: 600; }
+.nt-brace[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt text.nt-brace-t[data-tone='now'] { fill: var(--fig-accent); }
+.nt-brace[data-tone='bad'] { stroke: var(--err); }
+.nt text.nt-brace-t[data-tone='bad'] { fill: var(--err); }
+
+/* a stream of numbered bytes and its windows (panels/ruler.ts) */
+.nt-ruler-cell { fill: var(--fig-wash); stroke: var(--fig-paper); stroke-width: 1px; }
+.nt-ruler-cell[data-tone='now'] { fill: var(--fig-accent); }
+.nt-ruler-cell[data-tone='seen'] { fill: var(--fig-faint); }
+.nt-ruler-cell[data-tone='done'] { fill: var(--fig-line); }
+.nt-ruler-cell[data-tone='bad'] { fill: var(--err); }
+.nt-ruler-cell:is(.is-out, [data-tone='gone']) { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.nt-ruler-name { font: 600 12px var(--fig-mono); }
+.nt text.nt-ruler-name:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt text.nt-ruler-number { font: 500 12px var(--fig-mono); fill: var(--fig-index); }
+.nt-ruler-window { fill: var(--nt-transport-edge); }
+.nt-ruler-2 { fill: var(--nt-physical-edge); }
+.nt-ruler-3 { fill: var(--nt-link-edge); }
+.nt-ruler-window[data-tone='bad'] { fill: var(--err); }
+.nt text.nt-ruler-words { font-size: 12px; }
+.nt-ruler-edge { fill: none; stroke: var(--fig-line); stroke-width: 1.5px; }
+.nt-ruler-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt text.nt-ruler-edge-name { font: 600 11.5px var(--fig-mono); }
+.nt text.nt-ruler-edge-name[data-tone='now'] { fill: var(--fig-accent); }
+
+/* bars on a line of numbers (panels/line.ts) */
+.nt-bar { fill: var(--fig-faint); }
+.nt-bar[data-tone='now'] { fill: var(--fig-accent); }
+.nt-bar[data-tone='done'] { fill: var(--fig-line); }
+.nt-bar[data-tone='bad'] { fill: var(--err); }
+.nt-bar[data-tone='seen'] { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.nt-bar[data-tone='gone'] { fill: none; stroke: var(--fig-quiet); stroke-dasharray: 3 3; }
+.nt text.nt-bar-t { font-weight: 600; }
+.nt text.nt-bar-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { fill: var(--fig-on-ink); }
+.nt-pointer { fill: none; stroke: var(--fig-accent); stroke-width: 2px; stroke-linecap: round; }
+.nt text.nt-pointer-t { font: 600 11.5px var(--fig-mono); fill: var(--fig-accent); }
+
+/* a state diagram (panels/states.ts) */
+.nt-state-box { fill: var(--fig-paper); stroke: var(--fig-quiet); stroke-width: 1.25px; }
+.nt-state-box[data-tone='seen'] { fill: var(--fig-wash); stroke: var(--fig-line); }
+.nt-state-box[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); stroke: var(--fig-accent); stroke-width: 2px; }
+.nt text.nt-state-name { font-weight: 600; }
+.nt-state-way { fill: none; stroke: var(--fig-quiet); stroke-width: 1.25px; }
+.nt-state-head { fill: var(--fig-quiet); }
+.nt-state-way[data-tone='seen'] { stroke: var(--fig-line); stroke-width: 2px; }
+.nt-state-head[data-tone='seen'] { fill: var(--fig-line); }
+.nt-state-way[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.nt-state-head[data-tone='now'] { fill: var(--fig-accent); }
+.nt-state-mark { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 1.5px; }
+.nt-state-mark[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.nt-state-mark-t { font-size: 11px; font-weight: 700; fill: var(--fig-on-ink); }
+
+/* a table */
+.nt text.nt-th { fill: var(--fig-index); }
+.nt text.nt-td-t { font-size: 12.5px; }
+.nt-tr { fill: transparent; }
+.nt-tr:is([data-tone='seen'], [data-tone='done']) { fill: var(--fig-wash); }
+.nt-tr[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); }
+.nt-tr[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 16%, var(--fig-paper)); }
+.nt-td { fill: none; stroke: var(--fig-line); stroke-width: 1.5px; }
+.nt-td[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt-td[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.nt-td[data-tone='gone'] { stroke: none; }
+.nt text.nt-td-t:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { font-weight: 600; }
+
+/* a curve */
+.nt-grid { fill: none; stroke: var(--fig-faint); stroke-width: 1px; opacity: 0.6; }
+.nt-axis { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
+.nt text.nt-axis-t { font-size: 11.5px; fill: var(--fig-index); }
+.nt-curve { fill: none; stroke: var(--fig-line); stroke-width: 2.25px; stroke-linecap: round; stroke-linejoin: round; }
+.nt-curve.nt-dash { stroke-dasharray: 6 5; }
+.nt-curve[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.75px; }
+.nt-curve[data-tone='bad'] { stroke: var(--err); }
+.nt-curve:is([data-tone='gone'], [data-tone='seen']) { stroke: var(--fig-quiet); }
+.nt text.nt-curve-t { font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; }
+.nt text.nt-curve-t[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.nt-curve-t[data-tone='bad'] { fill: var(--err); }
+.nt-mark-line, path.nt-mark { stroke: var(--fig-quiet); stroke-width: 1.25px; stroke-dasharray: 4 4; }
+.nt-part path.nt-mark { stroke: var(--fig-line); stroke-width: 1.7px; stroke-dasharray: none; }
+.nt text.nt-mark-t { font-size: 11.5px; fill: var(--text-2); }
+.nt-point { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 2px; }
+:is(.nt-point[data-tone='now'], .nt-handle .nt-point) { fill: var(--fig-accent); }
+.nt-point[data-tone='bad'] { fill: var(--err); }
+.nt text.nt-point-t { font: 600 12px var(--fig-mono); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 4px; }
+.nt-handle { cursor: ew-resize; touch-action: none; outline: none; }
+.nt-grab { fill: transparent; }
+.nt-handle:focus-visible .nt-grab { fill: none; stroke: var(--link); stroke-width: 2px; }
+
+/* space across, time down (panels/time.ts) */
+.nt-life { fill: none; stroke: var(--fig-line); stroke-width: 1px; }
+.nt-lane { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: var(--fig-stroke); }
+.nt text.nt-lane-name { font-size: 13px; font-weight: 600; }
+.nt-lane[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.nt-lane[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt-band { --c: var(--fig-line); fill: color-mix(in oklab, var(--c) 12%, transparent); stroke: var(--c); stroke-width: var(--fig-stroke); stroke-linejoin: round; }
+.nt-arrow { --c: var(--fig-line); fill: none; stroke: var(--c); stroke-width: 1.6px; }
+.nt-head { --c: var(--fig-line); fill: var(--c); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-layer='app'] { --c: var(--nt-app-edge); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-layer='transport'] { --c: var(--nt-transport-edge); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-layer='network'] { --c: var(--nt-network-edge); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-layer='link'] { --c: var(--nt-link-edge); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-tone='now'] { --c: var(--fig-accent); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-tone='bad'] { --c: var(--err); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-tone='done'] { --c: var(--fig-quiet); }
+.nt :is(.nt-band, .nt-arrow, .nt-head)[data-tone='gone'] { --c: var(--fig-faint); }
+.nt-band[data-tone='now'] { stroke-width: 2px; }
+.nt :is(text.nt-time-name, text.nt-state, text.nt-state-old, text.nt-now-time) { paint-order: stroke; stroke: var(--fig-paper); stroke-width: 3px; stroke-linejoin: round; }
+.nt text.nt-time-name[data-tone='now'] { fill: var(--fig-accent); font-weight: 600; }
+.nt text.nt-time-name[data-tone='bad'] { fill: var(--err); }
+.nt text.nt-state { font-weight: 600; }
+.nt text.nt-state-old { fill: var(--fig-index); }
+.nt-now { fill: none; stroke: var(--fig-ink); stroke-width: 1px; }
+.nt text.nt-now-time { font-weight: 600; }
+
+/* a collision */
+.nt-hatch { fill: var(--nt-hatch); stroke: var(--err); stroke-width: 1.25px; }
+.nt-hatch-line { stroke: var(--err); stroke-width: 1.5px; }
+
+/* formulas */
+/* place-content, not place-items: a line wider than its box hangs out evenly on both sides, so that it can be scaled about its middle */
+.nt-tex { position: absolute; left: 0; top: 0; display: grid; place-content: center; font-size: 17px; color: var(--fig-ink); pointer-events: none; }
+.nt-tex > div { max-width: none; white-space: nowrap; }
+:root[data-ui='ink'] .nt-tex .katex-display { margin: 0; overflow: visible; padding: 0; }
+.nt-tex .nt-now { color: var(--fig-accent); }
+.nt-tex[data-tone='gone'] { color: var(--fig-quiet); }
+.nt-tex[data-tone='bad'] { color: var(--err); }
+.nt-tex[data-tone='done'] .katex { font-size: 1.3em; }
+
+/* a big scene */
+.nt-scene { container-type: inline-size; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.nt-acts { position: relative; display: flex; gap: 2px; padding: 3px; overflow-x: auto; border-radius: 10px; background: var(--surface-3); scrollbar-width: none; }
+.nt-acts::-webkit-scrollbar { display: none; }
+.nt-act { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font: 500 14px var(--fig-sans); white-space: nowrap; cursor: pointer; }
+.nt-act:hover { color: var(--text); }
+.nt-act[aria-selected='true'] { background: var(--surface-1); color: var(--text); box-shadow: var(--shadow-1); }
+.nt-act:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.nt-act-n { font: 600 12px var(--fig-mono); color: var(--text-3); }
+.nt-act[data-seen] .nt-act-n { color: var(--ok); }
+.nt-wait { min-height: 320px; }
+:root[data-ui='ink'] .nt-scene .nt-hint { margin: 0; font-size: 14px; color: var(--text-2); }
+@media (pointer: coarse) { .nt-act { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .nt * { transition: none !important; } }

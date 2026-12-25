@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/calls",
+  "title": "The server forgets listen",
+  "data": {
+    "order": "no-listen",
+    "fixed": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "security/birthday",
+ "title": "A digest of 16 bits",
+ "data": {
+  "sizes": [
+   65536
+  ]
+ }
+}

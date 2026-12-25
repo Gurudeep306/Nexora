@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/pack",
+ "title": "Packed, locked, and no pattern left",
+ "data": {
+  "tries": [
+   "AAAABBBBCCCC"
+  ]
+ }
+}

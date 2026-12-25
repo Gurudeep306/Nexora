@@ -1,0 +1,34 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "No memory, only a hop limit",
+ "hint": "Copies of old packets are sent on as well.",
+ "data": {
+  "nets": [
+   {
+    "name": "Three links each",
+    "lines": [
+     "A B",
+     "A C",
+     "A D",
+     "B C",
+     "B D",
+     "C D"
+    ]
+   },
+   {
+    "name": "Five routers",
+    "lines": [
+     "A B",
+     "A C",
+     "B C",
+     "B D",
+     "C D",
+     "D E"
+    ]
+   }
+  ],
+  "limit": true,
+  "from": "A"
+ }
+}

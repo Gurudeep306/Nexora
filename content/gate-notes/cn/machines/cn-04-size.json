@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "window/size",
+  "title": "Stretch the frame until the target is reached",
+  "hint": "Ask for 80% instead of 50%. How much longer is the frame?",
+  "data": {
+    "target": 50,
+    "rate": 2000,
+    "tp": 10
+  }
+}

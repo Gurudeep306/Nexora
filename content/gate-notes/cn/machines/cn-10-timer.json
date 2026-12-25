@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/timer",
+  "title": "The timeout is built from samples",
+  "hint": "Change the last round trip."
+}

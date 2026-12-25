@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "layers/best",
+  "title": "Two costs and their sum",
+  "hint": "The sum is lowest where the two dashed lines cross.",
+  "data": {
+    "m": 200,
+    "head": 4,
+    "hops": 3,
+    "at": 20
+  },
+  "wide": true
+}

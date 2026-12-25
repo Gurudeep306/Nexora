@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "physical/pair",
+  "title": "Why the pair is twisted",
+  "hint": "Look at the last row: only the difference counts.",
+  "data": {
+    "volts": 1,
+    "noise": 0.6,
+    "far": 0.5
+  },
+  "wide": true
+}

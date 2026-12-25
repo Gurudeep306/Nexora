@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "layers/places",
+  "title": "Ten users, five places",
+  "data": {
+    "link": 1,
+    "each": 0.2,
+    "users": 10,
+    "talk": 10
+  }
+}

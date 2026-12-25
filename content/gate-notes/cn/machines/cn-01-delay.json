@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "layers/one",
+  "title": "One packet",
+  "hint": "The map and the space-time picture show the same moment.",
+  "wide": true
+}

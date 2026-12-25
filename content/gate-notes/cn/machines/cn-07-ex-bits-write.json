@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/write",
+  "title": "Every octet of one address",
+  "data": {
+    "tries": [
+      "10.0.255.6"
+    ],
+    "octet": 4
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "network",
+ "view": "security/digest",
+ "title": "The same letters in another order",
+ "data": {
+  "lists": [
+   {
+    "name": "Same letters",
+    "texts": [
+     "cab",
+     "Pay 12",
+     "Pay 21"
+    ]
+   }
+  ],
+  "values": 8
+ }
+}

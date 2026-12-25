@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/dhcp",
+  "title": "The broadcast flag is set",
+  "data": {
+    "flag": true
+  }
+}

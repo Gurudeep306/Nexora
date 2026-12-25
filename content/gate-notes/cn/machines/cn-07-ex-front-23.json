@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/front",
+  "title": "Two /24 blocks as one",
+  "data": {
+    "tries": [
+      "10.4.6.0 10.4.7.255"
+    ]
+  }
+}

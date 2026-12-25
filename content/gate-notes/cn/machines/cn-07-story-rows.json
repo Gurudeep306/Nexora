@@ -1,0 +1,422 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One number for a machine, or two parts?",
+  "hint": "Count the rows of the list in each step.",
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "host",
+        "name": "PC",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "host",
+        "name": "Printer",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "c",
+        "part": "host",
+        "name": "Tablet",
+        "at": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Router",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "d",
+        "part": "host",
+        "name": "Server",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "e",
+        "part": "host",
+        "name": "Camera",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "f",
+        "part": "host",
+        "name": "Phone, TV",
+        "at": [
+          2,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "r"
+      },
+      {
+        "a": "b",
+        "b": "r"
+      },
+      {
+        "a": "c",
+        "b": "r"
+      },
+      {
+        "a": "r",
+        "b": "d"
+      },
+      {
+        "a": "r",
+        "b": "e"
+      },
+      {
+        "a": "r",
+        "b": "f"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Every machine gets the next free number",
+        "why": "1, 2, 3, … as the machines are bought. No number comes twice. The router must know on which side each one is.",
+        "notes": {
+          "a": "1",
+          "b": "4",
+          "c": "5",
+          "d": "2",
+          "e": "3",
+          "f": "6"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-1",
+                "cells": [
+                  "1",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-2",
+                "cells": [
+                  "2",
+                  "right"
+                ]
+              },
+              {
+                "id": "r-3",
+                "cells": [
+                  "3",
+                  "right"
+                ]
+              },
+              {
+                "id": "r-4",
+                "cells": [
+                  "4",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-5",
+                "cells": [
+                  "5",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-6",
+                "cells": [
+                  "6",
+                  "right"
+                ]
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ],
+        "result": "6 machines, 6 rows"
+      },
+      {
+        "title": "One more machine, one more row",
+        "why": "A TV is switched on, the seventh machine. Now this router needs a new row, and so does every other router in the world. The numbers 4 and 7 say nothing about the side.",
+        "notes": {
+          "f": "6 and 7"
+        },
+        "tones": {
+          "r": "bad"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-1",
+                "cells": [
+                  "1",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-2",
+                "cells": [
+                  "2",
+                  "right"
+                ]
+              },
+              {
+                "id": "r-3",
+                "cells": [
+                  "3",
+                  "right"
+                ]
+              },
+              {
+                "id": "r-4",
+                "cells": [
+                  "4",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-5",
+                "cells": [
+                  "5",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-6",
+                "cells": [
+                  "6",
+                  "right"
+                ]
+              },
+              {
+                "id": "r-7",
+                "cells": [
+                  "7",
+                  "right"
+                ],
+                "tone": "bad"
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ],
+        "result": "billions of machines, billions of rows"
+      },
+      {
+        "title": "Number the networks first",
+        "why": "The left side is network 7, the right side is network 9. Inside each one the machines count 1, 2, 3 again.",
+        "notes": {
+          "a": "7.1",
+          "b": "7.2",
+          "c": "7.3",
+          "d": "9.1",
+          "e": "9.2",
+          "f": "9.3"
+        },
+        "tones": {
+          "r": "now"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-7",
+                "cells": [
+                  "7",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-9",
+                "cells": [
+                  "9",
+                  "right"
+                ]
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ],
+        "result": "6 machines, 2 rows"
+      },
+      {
+        "title": "A packet for 9.2",
+        "why": "The router reads only the 9 and sends the packet to the right. It need not know that a camera is number 2 there.",
+        "tones": {
+          "r": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "r",
+            "name": "to 9.2",
+            "tone": "seen",
+            "via": [
+              "a"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-7",
+                "cells": [
+                  "7",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-9",
+                "cells": [
+                  "9",
+                  "right"
+                ],
+                "tone": "now"
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "On the right, the 2 counts",
+        "why": "In its own network the packet needs only the second part.",
+        "tones": {
+          "e": "done"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "e",
+            "name": "to 9.2",
+            "tone": "done",
+            "via": [
+              "r"
+            ]
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-7",
+                "cells": [
+                  "7",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-9",
+                "cells": [
+                  "9",
+                  "right"
+                ]
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ]
+      },
+      {
+        "title": "A new machine changes no list",
+        "why": "9.4 joins on the right. The row for network 9 already covers it, in this router and in every other one.",
+        "notes": {
+          "f": "9.3 and 9.4"
+        },
+        "tones": {
+          "r": "done"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Number",
+              "Side"
+            ],
+            "rows": [
+              {
+                "id": "r-7",
+                "cells": [
+                  "7",
+                  "left"
+                ]
+              },
+              {
+                "id": "r-9",
+                "cells": [
+                  "9",
+                  "right"
+                ],
+                "tone": "done"
+              }
+            ],
+            "title": "The router's list",
+            "beside": true
+          }
+        ],
+        "result": "rows grow with networks, not with machines"
+      }
+    ]
+  }
+}

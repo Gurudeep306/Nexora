@@ -1421,7 +1421,7 @@
           "reason": "(i) is true, so \"both false\" is wrong."
         }
       ],
-      "shortcut": "ARP: IP → MAC (RARP is the reverse). TCP header always has an acknowledgement-number field ⇒ data + ACK together is routine.",
+      "shortcut": "(i) is the definition of ARP, so (C) and (D) fall. TCP has a sequence number **and** an acknowledgement number in every header, so one segment can do both: (ii) is false. Option (B).\n\n- **Works when:** the connection is open and both sides have something to send.\n- **Fails when:** the segment is the first SYN of a connection. It carries no acknowledgement, because nothing has arrived yet.",
       "pitfalls": [
         "Mixing up ARP (IP → MAC) with RARP (MAC → IP).",
         "Thinking ACKs are separate control packets as in simple stop-and-wait; TCP is full-duplex and piggybacks."
@@ -1479,7 +1479,7 @@
           "reason": "Distance-vector routing uses Bellman–Ford, not Dijkstra."
         }
       ],
-      "shortcut": "DV = Bellman–Ford (RIP); LS = Dijkstra (OSPF).",
+      "shortcut": "Two sure pairs. A distance vector is the neighbours' word, the equation of Bellman-Ford. Link state gives the whole map, and Dijkstra needs one. Answer A.\n\n- **Works when:** the list has these two families.\n- **Fails when:** path vector (BGP) is on the list. It picks by policy, not by either algorithm.",
       "pitfalls": [
         "Swapping the two: Dijkstra needs the whole graph, which only link-state routers have."
       ],
@@ -1574,7 +1574,7 @@
           "reason": "RIP runs over UDP port 520; the protocol field would show UDP (17), so RIP cannot be $X$."
         }
       ],
-      "shortcut": "Routing protocols: RIP → UDP 520, BGP → TCP 179, OSPF → directly on IP (89). ICMP/IGMP are IP-layer helpers.",
+      "shortcut": "Ask what each one rides in. ICMP, IGMP and OSPF stand directly in IP (1, 2 and 89). RIP uses UDP port 520, so IP would say 17, UDP: option (D).\n\n- **Works when:** you know which protocols have a port. A protocol with a port cannot be in the protocol field.\n- **Fails when:** BGP is in the list. It is a routing protocol like OSPF, but it uses TCP, so it is no candidate either.",
       "pitfalls": [
         "Thinking OSPF uses UDP like RIP — OSPF is encapsulated directly in IP.",
         "Treating ICMP as an application protocol: it is carried in IP with protocol number 1."
@@ -2242,7 +2242,7 @@
           "reason": "Payload $7496 = 5 \\times 1480 + 96$; last fragment $96 + 20 = 116$ bytes, 6 fragments in total."
         }
       ],
-      "shortcut": "Remainder of $(\\text{data} + 8) \\bmod 1480$, then $+20$: $7496 \\bmod 1480 = 96 \\Rightarrow 116$.",
+      "shortcut": "$7488 + 8 = 7496$ and $5 \\times 1480 = 7400$. 96 bytes are left for a 6th piece, and with its header it has 116: option (D).\n\n- **Works when:** only the last piece is asked. Subtract the full ones.\n- **Fails when:** you leave out one of the two headers: without UDP it is 108, option (C).",
       "pitfalls": [
         "Forgetting that the UDP header is part of what IP fragments (only the first fragment contains it, but it counts once).",
         "Forgetting that every fragment, including the last, gets its own 20-byte IP header.",
@@ -3520,7 +3520,7 @@
           "reason": "$66.67\\% = 2000/3000$ — divides rate by frame size, mixing up the quantities."
         }
       ],
-      "shortcut": "$U = \\frac{1}{1 + 2a}$ with $a = T_p / T_t = 100/1500 = 1/15$ ⇒ $15/17$.",
+      "shortcut": "$a = 100/1500 = 1/15$. With $a = 1/k$ the utilization is $k/(k+2) = 15/17 = 88.23\\%$.\n\n- **Works when:** the ACK and the handling take no time.\n- **Fails when:** only one delay is counted: $15/16 = 93.75\\%$ is option B.",
       "pitfalls": [
         "Using $T_t + T_p$ in the denominator (gives 93.75%).",
         "Mixing seconds and milliseconds."

@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/lock",
+ "title": "Four keys, one message",
+ "hint": "Try all four keys. One gives a secret, one a proof.",
+ "data": {}
+}

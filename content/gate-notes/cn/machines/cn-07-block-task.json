@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "addressing/block",
+  "title": "Your turn: one address, its whole network",
+  "data": {
+    "address": "172.16.45.200",
+    "length": 20
+  }
+}

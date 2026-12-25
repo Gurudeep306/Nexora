@@ -1757,6 +1757,7 @@
           "reason": "Only II holds: static routing needs no routing protocol."
         }
       ],
+      "shortcut": "I falls at once, because TTL changes. That removes (A) and (B). III falls, because only the target joins fragments. (D) is left.\n\n- **Works when:** one false statement strikes out several options.\n- **Fails when:** statement I says “does not modify the **data**”. That would be true for a router without NAT.",
       "pitfalls": [
         "Thinking a router forwards packets untouched (it always changes TTL)."
       ],
@@ -2281,7 +2282,8 @@
       "pitfalls": [
         "Answering 1 (that is persistent HTTP) or counting the text separately from the HTML file."
       ],
-      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6."
+      "verification": "Persistent mode would need 1; non-persistent needs one per object = 6.",
+      "shortcut": "Count files: one HTML file, which holds the text, and five images. Six files, one connection each: 6.\n\n- **Works when:** the mode is non-persistent and the cache is empty.\n- **Fails when:** the mode is persistent. Then count servers: 1 here."
     },
     "cse-2020-cs-26": {
       "approach": "Use Rice's theorem for non-trivial properties of L(M); a question about a bounded number of steps is decidable by direct simulation.",
@@ -3283,6 +3285,7 @@
           "reason": "I is misaligned and IV is outside the ISP space."
         }
       ],
+      "shortcut": "/21 has the step 8. 84 leaves a rest, so I is out. 144 is 128 or more, outside a /17 that starts at 0, so IV is out. Left: II and III, option (B).\n\n- **Works when:** the block sizes are equal and large enough.\n- **Fails when:** one option is smaller. A /22 from 64 starts well, but has only 1022 hosts for 1500 computers.",
       "pitfalls": [
         "A block like 84.0/21 would have host bits set in its network address — it is not a legal prefix."
       ],
@@ -4375,7 +4378,8 @@
         "Continuing to double past ssthresh.",
         "Capping at 50 KB too early — the window never reaches it by 60 ms."
       ],
-      "verification": "60/6 = 10 RTTs: 4 doublings (2→32) then 6 increments of 2 KB: 32 + 12 = 44."
+      "verification": "60/6 = 10 RTTs: 4 doublings (2→32) then 6 increments of 2 KB: 32 + 12 = 44.",
+      "shortcut": "In MSS of 2 KB: 60 ms are 10 RTTs, ssthresh is 16. 1 to 16 takes 4 of them, the other 6 add one each: 16 + 6 = 22 MSS = 44 KB.\n\n- **Works when:** the result is below rwnd, here 50 KB.\n- **Fails when:** the number of RTTs is smaller than the doublings, or the target passes rwnd."
     }
   }
 }

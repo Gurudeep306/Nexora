@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/bits",
+  "title": "A token on a small ring",
+  "data": {"length": 1000, "rate": 4, "stations": 2, "delay": 1, "token": 24, "fixed": true}
+}

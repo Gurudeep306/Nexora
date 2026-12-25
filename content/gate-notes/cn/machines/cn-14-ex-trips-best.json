@@ -1,0 +1,15 @@
+{
+ "kind": "network",
+ "view": "apps/time",
+ "title": "Six objects, address unknown",
+ "data": {
+  "objects": 6,
+  "connections": 3,
+  "dns": 2,
+  "fixed": [
+   "objects",
+   "connections",
+   "dns"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "network",
+  "view": "window/design",
+  "title": "The doubling is a step of its own",
+  "hint": "Change the use of the link to 100% and say the bits.",
+  "data": {
+    "protocol": "sr",
+    "tries": [
+      {
+        "name": "60% wanted",
+        "bits": 10000,
+        "rate": 1000000,
+        "tp": 45,
+        "use": 60
+      },
+      {
+        "name": "all of it",
+        "bits": 10000,
+        "rate": 1000000,
+        "tp": 45,
+        "use": 100
+      }
+    ]
+  }
+}

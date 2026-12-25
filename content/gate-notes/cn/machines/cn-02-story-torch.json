@@ -1,0 +1,403 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "Two roofs, one torch",
+  "hint": "What spoils the message first: speed, distance or other light?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "You",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "ravi",
+        "part": "person",
+        "name": "Ravi",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "ravi",
+        "state": "wireless"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Light on is 1, light off is 0",
+        "why": "It is night. You stand on one roof and Ravi on another. You have only a torch, and you want to send 1 0 1 1.",
+        "notes": {
+          "you": "torch"
+        },
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "·"
+                  },
+                  {
+                    "v": "·"
+                  },
+                  {
+                    "v": "·"
+                  },
+                  {
+                    "v": "·"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "How long is one bit?",
+        "why": "Light stays on for the two last bits. Is that one 1, or two? You must agree before: one second for each bit.",
+        "notes": {
+          "ravi": "counts seconds"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "you",
+              "ravi",
+              0.5
+            ],
+            "name": "light",
+            "tone": "now"
+          }
+        ],
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "1",
+                    "tone": "done"
+                  },
+                  {
+                    "v": "0",
+                    "tone": "done"
+                  },
+                  {
+                    "v": "1",
+                    "tone": "done"
+                  },
+                  {
+                    "v": "1",
+                    "tone": "done"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "result": "4 bits in 4 seconds"
+      },
+      {
+        "title": "Now faster: 100 bits in a second",
+        "why": "Ravi’s eyes cannot follow. He sees one grey glow. Every receiver, and every cable, can follow only up to some speed.",
+        "notes": {
+          "ravi": "a grey glow"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "you",
+              "ravi",
+              0.5
+            ],
+            "name": "flicker",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "result": "this limit is called bandwidth"
+      },
+      {
+        "title": "Now from farther away",
+        "why": "Slow again, but Ravi is two kilometres off. The light spreads, and only a weak glimmer reaches him.",
+        "notes": {
+          "ravi": "hardly sees it"
+        },
+        "packets": [
+          {
+            "id": "l",
+            "at": [
+              "you",
+              "ravi",
+              0.85
+            ],
+            "name": "weak"
+          }
+        ],
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "?",
+                    "tone": "bad"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "result": "this loss is called attenuation"
+      },
+      {
+        "title": "And a street lamp flickers",
+        "why": "Light that you did not send comes to his eye as well. While you mean 0, he sees a flash and writes 1.",
+        "notes": {
+          "ravi": "sees a flash"
+        },
+        "packets": [
+          {
+            "id": "n",
+            "at": "ravi",
+            "name": "lamp",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "result": "this is noise"
+      },
+      {
+        "title": "A cable has the same three troubles",
+        "why": "Too fast, too far, too much disturbance. Put a voltage in place of the light, and this is the whole chapter.",
+        "notes": {
+          "ravi": ""
+        },
+        "panels": [
+          {
+            "kind": "bits",
+            "id": "bits",
+            "rows": [
+              {
+                "id": "s",
+                "name": "You send",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "0"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              },
+              {
+                "id": "r",
+                "name": "Ravi reads",
+                "cells": [
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1",
+                    "tone": "bad"
+                  },
+                  {
+                    "v": "1"
+                  },
+                  {
+                    "v": "1"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

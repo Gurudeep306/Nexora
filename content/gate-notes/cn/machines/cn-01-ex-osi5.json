@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "layers/osi",
+  "title": "The thread of a dialogue",
+  "data": {
+    "look": "5"
+  }
+}

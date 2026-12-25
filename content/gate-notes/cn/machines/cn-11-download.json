@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "title": "One download, from the first SYN to the last ACK",
+  "acts": [
+    "cn-10-get-port",
+    "cn-10-get-open",
+    "cn-10-get-grow",
+    "cn-10-get-hole",
+    "cn-10-get-again",
+    "cn-10-get-half",
+    "cn-10-get-slope",
+    "cn-10-get-full",
+    "cn-10-get-probe",
+    "cn-10-get-timer",
+    "cn-10-get-close"
+  ]
+}

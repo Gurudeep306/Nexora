@@ -1,0 +1,24 @@
+{
+ "kind": "network",
+ "view": "routing/loss",
+ "title": "Poison reverse on a triangle",
+ "data": {
+  "nets": [
+   {
+    "name": "Triangle with a tail",
+    "lines": [
+     "A B",
+     "B C",
+     "A C",
+     "C D"
+    ]
+   }
+  ],
+  "to": "D",
+  "lost": [
+   "C",
+   "D"
+  ],
+  "rule": "poison"
+ }
+}

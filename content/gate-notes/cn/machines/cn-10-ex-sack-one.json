@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "tcp/hole",
+  "title": "One hole, one block",
+  "data": {
+    "first": 5001,
+    "sizes": [
+      500,
+      500,
+      500,
+      500
+    ],
+    "lost": 2,
+    "sack": true,
+    "fixed": true
+  }
+}

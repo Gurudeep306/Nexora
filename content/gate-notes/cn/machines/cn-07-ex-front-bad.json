@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "addressing/front",
+  "title": "A range across a border",
+  "data": {
+    "tries": [
+      "10.4.5.0 10.4.6.255"
+    ]
+  }
+}

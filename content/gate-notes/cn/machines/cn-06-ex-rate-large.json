@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/rate",
+  "title": "The largest frames",
+  "data": {"data": 1500, "mbps": 100, "fixed": true}
+}

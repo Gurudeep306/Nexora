@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "framing/count",
+  "title": "The second length arrives as 4",
+  "data": {
+    "sizes": [
+      5,
+      3,
+      4,
+      4
+    ],
+    "broken": 1,
+    "says": 4
+  }
+}
