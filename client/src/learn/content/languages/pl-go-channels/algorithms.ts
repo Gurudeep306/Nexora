@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
 import { whole, wholes } from '../own'
+import { stories } from './stories'
 
 /*
  * Channels: a value from hand to hand, a channel with places, the end of a
@@ -193,4 +194,4 @@ export const workers: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [handover, buffer, close, workers]
+export const algorithms: Algorithm[] = [...stories, handover, buffer, close, workers]

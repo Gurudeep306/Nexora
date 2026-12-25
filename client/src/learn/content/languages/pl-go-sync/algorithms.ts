@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import { whole } from '../own'
+import { stories } from './stories'
 
 /*
  * Waiting on several things (a taxi from two firms), an order that is called
@@ -202,4 +203,4 @@ export const once: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [select, context, mutex, once]
+export const algorithms: Algorithm[] = [...stories, select, context, mutex, once]

@@ -24,6 +24,18 @@ const handoverPage: Page = {
         ['Unbuffered', 'Without places: a value goes over only when both are there.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ch-story-plates', caption: 'Then type 0: now the one who dries is early.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What has to be passed on?', 'A plate. And also the news that it is ready.'],
+        ['Could I just put it down somewhere?', 'Then the other one has to look again and again, and may take it while I am still washing it.'],
+        ['What if I am early?', 'I hold out the plate, and wait.'],
+        ['And if the other one is early?', 'Then there is an empty hand waiting for me.'],
+        ['What do we both know afterwards?', 'That the plate has changed hands. Nobody had to look, and nobody had to count.'],
+        ['What is that in Go?', 'A **channel**. `ch <- 7` holds a value out, and `x := <-ch` takes it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-handover', caption: 'Who waits the first time, and who the second?' },
     { t: 'syntax', id: 'channel', title: 'Make, send, receive' },
     {
@@ -58,6 +70,30 @@ const handoverPage: Page = {
         { do: 'main wants to receive. There is nothing yet, so it waits.', now: { main: 'waits' } },
         { do: 'The goroutine prints its line.', now: { main: 'waits' }, out: 'working' },
         { do: 'It sends true. main takes it, and both can go on.', now: { main: 'runs' }, out: 'over' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Nobody on the other side',
+          ask: 'main makes a channel and writes `ch <- 7`. There is no other goroutine. What happens?',
+          work: ['The value needs a hand that takes it.', 'The only one who could do that is main, and main stands at this line.'],
+          answer: 'Everything stands still. Go sees that and stops with “all goroutines are asleep - deadlock!”.',
+        },
+        {
+          title: 'Two who send',
+          ask: 'One goroutine sends 1, another sends 2, on the same channel. main receives twice and adds. What comes out?',
+          work: ['Who comes first is not certain.', 'Each value is handed over exactly once.'],
+          answer: 'Always 3. The order is by chance, but a sum does not mind.',
+        },
+        {
+          title: 'A zero is a value',
+          ask: 'The animation sends 0 and then 5. Does the 0 arrive?',
+          algo: 'pl-go-ch-handover',
+          input: { xs: '0, 5' },
+          answer: 'Yes, like any other value. A channel hands over whatever it gets.',
+        },
       ],
     },
     {
@@ -139,6 +175,18 @@ const bufferPage: Page = {
         ['Buffered', 'With places. Sending waits only when all are full.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ch-story-shelf', caption: 'How far does the cook get with 1 place, and with 3?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does the cook wait when there is no shelf?', 'Each plate needs the waiter at that very moment.'],
+        ['Is the waiter too slow?', 'No. On the whole, both are equally fast. Only not at the same moment.'],
+        ['What is missing between them?', 'A place where a few plates can stand.'],
+        ['What if this place is full?', 'Then the cook waits. That is good, or the plates would pile up without end.'],
+        ['And if it is empty?', 'Then the waiter waits, as before.'],
+        ['How do I get that in Go?', 'I give the channel some places: `make(chan int, 3)`. It is now **buffered**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-buffer', caption: 'Try 1 place and 3 places. When does the sender stop?' },
     { t: 'syntax', id: 'buffered', title: 'How many places?' },
     {
@@ -173,6 +221,30 @@ const bufferPage: Page = {
         { do: 'Send 1 and 2. Both find a place, so main need not wait.', now: { len: '2', cap: '3' } },
         { do: 'Take one out: the 1, which came first.', now: { len: '1', cap: '3' } },
         { do: 'Print both numbers.', now: { len: '1', cap: '3' }, out: '1 3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The third one',
+          ask: 'A channel has 2 places, and nobody receives. A goroutine sends 1, 2 and 3. How far does it get?',
+          work: ['1 goes into the first place, 2 into the second.', 'For 3 there is no place.'],
+          answer: 'It stands still at the 3, until somebody takes the 1.',
+        },
+        {
+          title: 'A cook who is always faster',
+          ask: 'The cook makes 3 plates a minute, and the waiter takes 2. The shelf has 10 places. Does it help?',
+          work: ['Each minute, one plate more stays on the shelf.', 'After 10 minutes, all places are taken.'],
+          answer: 'Only for 10 minutes. A shelf helps with short delays, not against a side that is too slow.',
+        },
+        {
+          title: 'One place more',
+          ask: 'The animation gets 3 places for its 4 values. How often does the sender wait?',
+          algo: 'pl-go-ch-buffer',
+          input: { c: '3' },
+          answer: 'Once, at the 4. After that a place is free, and it can go on.',
+        },
       ],
     },
     {
@@ -255,6 +327,18 @@ const closePage: Page = {
         ['close', 'Says that no more values will come. It throws nothing away.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ch-story-belt', caption: 'A box with 0 in it is still a box.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why does the packer still stand there?', 'An empty belt can mean two things: nothing yet, or nothing more.'],
+        ['Could one special box mean “the end”?', 'Only if no real box ever looks like that. With numbers, any of them may be real.'],
+        ['Who knows that there is nothing more?', 'Whoever puts the boxes on the belt. Not the packer.'],
+        ['So who has to say it?', 'The sender, once, after the last box.'],
+        ['What about the boxes that are still on their way?', 'They arrive first. Only after them comes the end.'],
+        ['How do I say it in Go?', 'With `close(ch)`. Then `for v := range ch` stops by itself, and with `v, ok := <-ch`, ok is false.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-close', caption: 'Look at the two zeros. How do they differ?' },
     { t: 'syntax', id: 'close', title: 'close, ok and range' },
     {
@@ -288,6 +372,30 @@ const closePage: Page = {
         { do: 'Put tea in, and close. The tea stays inside.', now: { inside: 'tea' } },
         { do: 'Receive: tea comes out, and ok is true.', now: { inside: 'empty' }, out: '"tea" true' },
         { do: 'Receive again. Nothing is there, and nothing will come: the zero value, and ok is false.', now: { inside: 'empty' }, out: '"" false' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One more after the end',
+          ask: 'The sender calls `close(ch)` and then sends another 5. What happens?',
+          work: ['close was a promise: nothing more will come.', 'The 5 breaks it.'],
+          answer: 'A panic: send on closed channel. So close comes after the very last value.',
+        },
+        {
+          title: 'Two who send',
+          ask: 'Two goroutines send on one channel. Which of them calls close?',
+          work: ['If the first one closes when it is done, the other one panics.', 'Neither of them knows when both are done.'],
+          answer: 'Neither. A third one waits for both with a WaitGroup, and then closes.',
+        },
+        {
+          title: 'Only a zero',
+          ask: 'The animation sends a single 0 and closes. How do you tell it from the zero at the end?',
+          algo: 'pl-go-ch-close',
+          input: { xs: '0' },
+          answer: 'Only with ok: true for the one that was sent, false for the other.',
+        },
       ],
     },
     {
@@ -370,6 +478,18 @@ const workersPage: Page = {
         ['Worker pool', 'A fixed number of goroutines that share the jobs of one channel.'],
       ],
     },
+    { t: 'viz', algo: 'pl-go-ch-story-stamps', caption: 'Who takes most of the letters? Give one of them a 9.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Why not a thousand people for a thousand letters?', 'There are only three stamps. All the others would stand around, in the way.'],
+        ['Then a third of the pile for each of the three?', 'One may get all the slow letters. The other two are done early and sit there.'],
+        ['How does nobody sit there idle?', 'Everybody takes the next letter only when the last one is done.'],
+        ['Where do they take it from?', 'From one pile that belongs to all.'],
+        ['How do they know that it is over?', 'The pile is empty, and nobody will put anything on it any more.'],
+        ['What is that in Go?', 'The pile is a channel that is closed at the end. A few goroutines loop with `for j := range jobs`: a **worker pool**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-go-ch-workers', caption: 'Make the first job 9 seconds long. Who does the rest?' },
     { t: 'syntax', id: 'pool', title: 'Jobs in, results out' },
     {
@@ -405,6 +525,30 @@ const workersPage: Page = {
         { do: 'After 30 ms, B is done, and takes the last job.', now: { jobs: 'empty', A: '90', B: '30' } },
         { do: 'After 60 ms, B is done again.', now: { jobs: 'empty', A: '90' } },
         { do: 'After 90 ms, A is done. main has all three.', now: { jobs: 'empty' }, out: '30 30 90' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'One pile, or two halves?',
+          ask: 'The jobs take 4, 1, 1, 1 and 1 minutes, for two workers. How long does it take with one pile?',
+          work: ['A takes the 4.', 'B takes the 1s, one after the other: also 4 minutes.', 'With fixed parts, one would have 4, 1, 1: that is 6 minutes.'],
+          answer: '4 minutes.',
+        },
+        {
+          title: 'The right order',
+          ask: 'Job 1 takes 3 seconds and job 2 takes 1. The results come as 2, then 1. How do you put them in order?',
+          work: ['Send the number of the job along with its result.', 'main puts each result into the place with that number.'],
+          answer: 'With `out[r.i] = r.value`. It does not matter who was faster.',
+        },
+        {
+          title: 'Three equal jobs',
+          ask: 'The animation gets 2, 2 and 2 seconds for its two workers. When is all done?',
+          algo: 'pl-go-ch-workers',
+          input: { xs: '2, 2, 2' },
+          answer: 'After 4 seconds. One of the two has nothing to do at the end, because a job can’t be cut in two.',
+        },
       ],
     },
     {
