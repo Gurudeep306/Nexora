@@ -126,7 +126,7 @@ const bus = story({
   id: 'pl-run-story-stops',
   title: 'A stop crossed out',
   blurb: 'The driver goes down the list. A crossed-out line is passed over, and it can still be read.',
-  legend: { active: 'the bus stops', done: 'been there', dim: 'crossed out' },
+  legend: { active: 'the bus stops', done: 'been there', dim: 'crossed out', removed: 'passed over' },
   inputs: [num('out', 'Cross out stop', 2, 1, 4)],
   random: () => ({ out: String(rint(1, 4)) }),
   plain: [

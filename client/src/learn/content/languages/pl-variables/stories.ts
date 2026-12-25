@@ -44,7 +44,7 @@ const glasses = story({
   id: 'pl-var-story-glasses',
   title: 'Tea and juice change places',
   blurb: 'Two full glasses. Try it once with a third glass, and once without.',
-  legend: { active: 'just poured', removed: 'spoiled', found: 'in its new place' },
+  legend: { active: 'just poured', removed: 'spoiled', dim: 'of no use now', found: 'in its new place' },
   inputs: [num('third', 'Is there a third glass? 1 yes, 0 no', 1, 0, 1)],
   random: () => ({ third: String(rint(0, 1)) }),
   plain: [
@@ -63,7 +63,7 @@ const glasses = story({
       G.set(0, 0, '')
       G.clear().role(1, 0, 'removed')
       t.step('mix', 'You pour the tea into the juice. The left glass is free now, but both drinks are spoiled.')
-      G.clear().role(0, 0, 'removed').role(1, 0, 'removed')
+      G.clear().role(1, 0, 'dim')
       t.step('mix', 'Nothing brings the juice back. What you still need has to go somewhere safe first.')
       return
     }

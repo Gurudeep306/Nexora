@@ -13,7 +13,7 @@ const counter = story({
   id: 'pl-num-story-counter',
   title: 'A counter with four wheels',
   blurb: 'Each person who walks in turns the last wheel by one. A wheel that passes 9 pushes its neighbour.',
-  legend: { active: 'turned just now', removed: 'back to 0' },
+  legend: { active: 'turned just now', done: 'back to 0' },
   inputs: [num('shows', 'The counter shows', 9998, 0, 9999), num('people', 'People who walk in', 3, 1, 6)],
   random: () => ({ shows: String([9996, 9998, 1099, 199, 9999][rint(0, 4)]), people: String(rint(2, 4)) }),
   plain: [
@@ -38,7 +38,7 @@ const counter = story({
       now.forEach((d, i) => {
         if (d === old[i]) return
         W.set(i, d)
-        W.role(i, d === '0' ? 'removed' : 'active')
+        W.role(i, d === '0' ? 'done' : 'active')
       })
       if (n === 0) {
         over = true

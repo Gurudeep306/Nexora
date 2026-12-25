@@ -1,6 +1,7 @@
 import { trace, type Tracer } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * Nested loops: shapes that print themselves, cell by cell in the order the
@@ -332,4 +333,4 @@ export const frame: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [rect, triangle, pyramid, numbers, frame]
+export const algorithms: Algorithm[] = [...stories, rect, triangle, pyramid, numbers, frame]

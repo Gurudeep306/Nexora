@@ -2,6 +2,7 @@ import { trace } from '../../../engine/tracer'
 import type { Algorithm } from '../../../engine/types'
 import { rint } from '../../../algorithms/util'
 import type { PlLang } from '../langs'
+import { stories } from './stories'
 
 /*
  * if, else and switch: two roads that meet again, a chain of gates, a switch
@@ -280,4 +281,4 @@ export const nested: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [gate, ladder, jump, choose, nested]
+export const algorithms: Algorithm[] = [...stories, gate, ladder, jump, choose, nested]
