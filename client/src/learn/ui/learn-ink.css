@@ -127,6 +127,13 @@
   :root[data-ui='ink'] :is(.lbi-row, .lci-tab, .qc-solve) { transition: none; }
 }
 
+/* The space a languages block takes while its code arrives. */
+:root[data-ui='ink'] .lbi-wait { block-size: 240px; margin-block-start: var(--s7); border-radius: var(--r-md); background-color: var(--surface-1); }
+:root[data-ui='ink'] .lbi-wait[data-beat='start'] { block-size: 960px; margin-block-start: var(--s5); }
+@media (min-width: 900px) { :root[data-ui='ink'] .lbi-wait[data-beat='start'] { block-size: 560px; } }
+/* Why the option that was chosen is wrong, before the way to try again. */
+:root[data-ui='ink'] .qc-miss { margin-block: var(--s2) 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .qc-miss p { margin: 0; }
 /* ── Lesson format 2 (docs/dsa/LESSON-FORMAT.md): the key idea and "Go deeper" ── */
 /* The key idea: a solid card in the area's tint, one sentence and a few points. */
 :root[data-ui='ink'] .nr-idea {

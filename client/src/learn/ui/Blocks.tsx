@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidenote } from '@/components/reader/Sidenote'
 import { OPENING_LABEL, OpeningRows, type OpeningKind } from '@/components/reader/OpeningRows'
@@ -14,9 +14,11 @@ import { codeKey, isDone, useProgress } from '../progress'
 import type { Question } from '../questions/types'
 import type { Block, CalloutKind } from '../types'
 import { CodeTabs } from './CodeTabs'
-import { QuestionCard } from './QuestionCard'
+import { LocalQuestion } from './pl/LocalQuestion'
 import { PythonBlock } from './PythonBlock'
 import { InkLabBlock as LabBlock } from './InkLabBlock'
+import { useAnswered, useTopicPack } from './pl/packs'
+import { animationOf } from '../content/languages/pack'
 import { PL_LANGS, usePlLang, type PlLang } from '../content/languages/langs'
 import { AI_BOOKS } from '../content/ai/web.gen'
 
@@ -71,23 +73,29 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
   )
 }
 
+/** Stories never look at the language they are given. */
+const STORY_LANG = 'python' as const
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
 function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null; bank?: Map<string, Question> }) {
   const algo = getAlgorithm(b.algo)
+  const t = useTopicPack()
+  const answered = useAnswered()
+  // A story is the same picture and the same plain steps in every language, so it waits for no pack.
+  const own = t && algo?.story ? { lang: STORY_LANG, code: algo.code.pseudo ?? '', words: {} } : t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
   // Pause and predict: each question stops the animation; a right answer plays on.
   const ask = b.ask
     ?.map((a) => ({ a, q: bank.get(a.q) }))
     .filter((x): x is { a: (typeof x)['a']; q: Question } => !!x.q)
-    .map(({ a, q }) => ({ at: a.at, nth: a.nth, render: (resume: () => void) => <QuestionCard q={q} titleAs="h4" onResult={(ok) => ok && resume()} /> }))
+    .map(({ a, q }) => ({ at: a.at, nth: a.nth, render: (resume: () => void) => <LocalQuestion q={q} titleAs="h4" onResult={(ok) => ok && resume()} /> }))
   return (
     <figure className="nr-figure">
       <figcaption className="nr-figure-label">
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      <VizPlayer algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} />
-      {b.caption && <p className="nr-figure-caption">{b.caption}</p>}
+      {t && !own ? <div className="plb-wait-viz" role="status" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
+      {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )
 }
@@ -117,6 +125,42 @@ const EMPTY_BANK = new Map<string, Question>()
 const BOOKS: Record<string, { title: string; authors: string; url: string }> = AI_BOOKS
 // The 2D/3D engine is large, so it loads only on pages that have a stage block.
 const Stage = lazy(() => import('@/ai/stage/Stage'))
+
+// The languages course's lesson blocks load with its lessons, not with every course's.
+const PlBlockView = lazy(() => import('./pl'))
+function PlBlock({ b, bank }: { b: ComponentProps<typeof PlBlockView>['b']; bank: Map<string, Question> }) {
+  return (
+    <Suspense
+      fallback={
+        <>
+          {'title' in b && b.title && <h2 className="sr-only">{b.title}</h2>}
+          <div className="lbi-wait" data-beat={b.t === 'start' ? 'start' : undefined} aria-busy="true" />
+        </>
+      }
+    >
+      <PlBlockView b={b} render={(x, i) => <LessonBlock key={i} b={x} bank={bank} />} />
+    </Suspense>
+  )
+}
+
+/** The closed "Go deeper" fold. A languages lesson draws it with the course's own blocks. */
+function Deeper({ b, bank }: { b: Extract<Block, { t: 'deeper' }>; bank: Map<string, Question> }) {
+  if (useTopicPack()) return <PlBlock b={b} bank={bank} />
+  return (
+    <details className="nr-deeper">
+      <summary>
+        <span className="nx-aside-label">Go deeper</span>
+        <span className="nr-deeper-title">{b.title}</span>
+        <ChevronRight className="nr-deeper-chev" aria-hidden="true" />
+      </summary>
+      <div className="nr-deeper-body">
+        {b.blocks.map((x, i) => (
+          <LessonBlock key={i} b={x} bank={bank} />
+        ))}
+      </div>
+    </details>
+  )
+}
 
 /** One of the blocks that open a lesson (docs/teaching/FLOW.md). */
 function Opening({ kind, title, rows }: { kind: OpeningKind; title?: string; rows: { label: string; md: string }[] }) {
@@ -217,20 +261,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         </section>
       )
     case 'deeper':
-      return (
-        <details className="nr-deeper">
-          <summary>
-            <span className="nx-aside-label">Go deeper</span>
-            <span className="nr-deeper-title">{b.title}</span>
-            <ChevronRight className="nr-deeper-chev" aria-hidden="true" />
-          </summary>
-          <div className="nr-deeper-body">
-            {b.blocks.map((x, i) => (
-              <LessonBlock key={i} b={x} bank={bank} />
-            ))}
-          </div>
-        </details>
-      )
+      return <Deeper b={b} bank={bank} />
     case 'stage':
       return (
         <figure className="m-0 space-y-2" data-wide>
@@ -291,7 +322,7 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         <section className="nr-check space-y-3">
           <h3 className="!mt-0">{b.title ?? 'Check yourself'}</h3>
           {qs.map((q, i) => (
-            <QuestionCard key={q.id} q={q} index={i + 1} />
+            <LocalQuestion key={q.id} q={q} index={i + 1} />
           ))}
         </section>
       )
@@ -328,11 +359,30 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
         </section>
       )
     case 'lab':
+      if ('id' in b) return <PlBlock b={b} bank={bank} />
       return <LabBlock code={b.code} out={b.out} title={b.title} note={b.note} stdin={b.stdin} />
     case 'compare':
       return <CompareTable title={b.title} rows={b.rows} />
     case 'only':
       return <OnlyFor langs={b.langs} blocks={b.blocks} bank={bank} />
+    case 'opening':
+    case 'start':
+    case 'reason':
+    case 'tries':
+    case 'recipe':
+    case 'worked':
+    case 'use':
+    case 'recap':
+    case 'syntax':
+    case 'bridge':
+    case 'breakit':
+    case 'project':
+    case 'arrange':
+    case 'make':
+    case 'review':
+    case 'move':
+    case 'door':
+      return <PlBlock b={b} bank={bank} />
     case 'readmore':
       return (
         <section className="nr-readmore" aria-label="Read more">

@@ -1,209 +1,204 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm } from '../../../engine/types'
+import type { Algorithm, Inputs } from '../../../engine/types'
+import type { PlLang } from '../langs'
 import { rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
- * Numbers and arithmetic — what the bits do: a fixed-width counter that wraps
- * around, the two ways of rounding an integer division, and why 0.1 has no
- * exact binary form.
+ * Numbers and arithmetic: five pictures. What happens past the largest number
+ * differs by language, so the first one follows the reader's. The code beside
+ * them is in in/<language>.ts.
  */
 
-const int = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.trunc(v) : d)
+const num = (inp: Inputs, k: string, d: number) => (typeof inp[k] === 'number' && Number.isFinite(inp[k]) ? Math.trunc(inp[k]) : d)
 
-/* ───────────── An 8-bit integer counting past its maximum ───────────── */
+/* ── Page 1: one more than the largest ── */
 
-const bitsOf = (n: number) => Array.from({ length: 8 }, (_, i) => (n >> (7 - i)) & 1)
-const signed8 = (n: number) => (n & 0x80 ? n - 256 : n)
+type Limit = { values: [string, string, string]; wrong: string[]; says?: string; top: string; past: string; bad: boolean }
+const signed = (type: string): Limit => ({
+  values: ['2147483646', '2147483647', '-2147483648'],
+  wrong: ['2147483648'],
+  top: `The largest ${type}. There is no room above it.`,
+  past: 'One more, and it rolls over to the smallest. No message.',
+  bad: true,
+})
+const unsigned: Limit = {
+  values: ['4294967294', '4294967295', '0'],
+  wrong: ['4294967296'],
+  top: 'The largest unsigned int. All 32 bits are used.',
+  past: 'One more, and it rolls over to 0, like the counter in a car.',
+  bad: true,
+}
+const LIMIT: Partial<Record<PlLang, Limit>> = {
+  c: unsigned,
+  cpp: unsigned,
+  java: signed('int'),
+  go: signed('int32'),
+  rust: { ...signed('i32'), past: 'wrapping_add rolls over on purpose. A plain + would stop a debug build.' },
+  python: { values: ['2147483646', '2147483647', '2147483648'], wrong: ['-2147483648'], top: 'Many languages stop here: it is the largest 32-bit number.', past: 'Python just goes on. Its whole numbers have no limit.', bad: false },
+  js: { values: ['9007199254740991', '9007199254740992', '9007199254740992'], wrong: ['It grows'], says: 'It stays', top: 'Still right. But we are past the largest number it counts safely.', past: 'Nothing changed! From here on, not every whole number exists.', bad: true },
+}
 
-export const wrap8: Algorithm = {
-  id: 'pl-num-wrap',
-  title: 'Counting past the top of an 8-bit integer',
-  blurb: 'Eight bits hold 256 patterns. Add 1 to the largest and the carry falls off the end: the pattern starts again.',
-  legend: { write: 'bit just changed', removed: 'carry lost off the end', active: 'sign bit' },
-  inputs: [
-    { name: 'start', label: 'Start (0 to 255)', type: 'number', default: '125', min: 0, max: 255 },
-    { name: 'steps', label: 'How many + 1', type: 'number', default: '5', min: 1, max: 8 },
-  ],
-  random: () => ({ start: String(Math.random() < 0.5 ? rint(122, 127) : rint(250, 255)), steps: String(rint(3, 7)) }),
-  code: {
-    pseudo: `
-x ← start                  // @start
-repeat steps times
-    x ← x + 1              // @add,wrap,sign`,
-    c: `
-unsigned char u = start;   // @start
-signed char s = start;
-for (int i = 0; i < steps; i++) {
-    u = u + 1;             // @add,wrap,sign
-    s = s + 1;             // 128 does not fit back: GCC gives -128
-}`,
-    java: `
-byte b = (byte) start;     // @start
-for (int i = 0; i < steps; i++)
-    b++;                   // @add,wrap,sign`,
-  },
-  run: (inp) => {
-    const start = Math.min(255, Math.max(0, int(inp.start, 125)))
-    const steps = Math.min(8, Math.max(1, int(inp.steps, 5)))
-    return trace((t) => {
-      let x = start
-      const bits = t.array('bits', bitsOf(x), { label: 'The 8 bits (left one: sign bit when signed)', dense: true })
-      bits.role(0, 'active')
-      t.step('start', `Start at ${x}: in binary ${bitsOf(x).join('')}. Read unsigned it is ${x}; read signed (two's complement) it is ${signed8(x)}.`, { unsigned: x, signed: signed8(x) })
-      for (let k = 0; k < steps; k++) {
-        const before = bitsOf(x)
-        const next = (x + 1) & 0xff
-        const after = bitsOf(next)
-        bits.clear()
-        after.forEach((b, i) => {
-          bits.set(i, b)
-          if (b !== before[i]) bits.role(i, 'write')
-        })
-        if (bits.roles[0] !== 'write') bits.role(0, 'active')
-        let step = 'add'
-        let note = `Add 1: the lowest bits flip until a 0 becomes 1. ${x} + 1 = ${next}.`
-        if (x === 255) {
-          step = 'wrap'
-          for (let i = 0; i < 8; i++) bits.role(i, 'removed')
-          note = 'Add 1 to 11111111: every bit flips to 0 and the carry has nowhere to go. It falls off the end, so the unsigned value wraps from 255 to 0.'
-        } else if (x === 127) {
-          step = 'sign'
-          note = `Add 1 to 01111111: the carry reaches the leftmost bit. Unsigned, that is just 128. Signed, the leftmost bit means −128, so the value jumps from 127 to −128.`
-        }
-        x = next
-        t.step(step, note, { unsigned: x, signed: signed8(x) })
+export const limit: Algorithm = {
+  id: 'pl-num-limit',
+  title: 'Counting past the limit',
+  legend: { active: 'now', done: 'before', pivot: 'past the limit', found: 'correct' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const { values, wrong, says, top, past, bad } = LIMIT[lang] ?? LIMIT.python!
+      const g = t.grid('n', [[''], [''], ['']], { rowLabels: ['start', '+ 1', '+ 1'], colLabels: ['n'] })
+      const put = (i: number, role: 'active' | 'pivot' | 'found', step: string, note: string) => {
+        g.clear()
+        for (let k = 0; k < i; k++) g.role(k, 0, 'done')
+        g.set(i, 0, values[i])
+        g.role(i, 0, role)
+        t.step(step, note)
       }
-    })
-  },
+      put(0, 'active', 'start', 'A large number, one step from the edge.')
+      put(1, 'active', 'one', top)
+      t.ask({ q: 'One more + 1. What happens to n?', answer: says ?? values[2], wrong })
+      put(2, bad ? 'pivot' : 'found', 'two', past)
+      t.print(values[2])
+      t.step('print', bad ? 'Your program carries on with this value. You have to know the limit.' : 'Large numbers only take more memory.')
+    }),
 }
 
-/* ───────────── Integer division: toward zero or down? ───────────── */
+/* ── Page 2: bags and leftovers ── */
 
-export const divRound: Algorithm = {
-  id: 'pl-num-divide',
-  title: 'Two ways to round an integer division',
-  blurb: 'An integer division has to throw the fraction away. C, C++, Java, JavaScript, Go and Rust cut it toward zero; Python rounds down. The remainder follows the quotient.',
-  legend: { found: 'toward zero (C, C++, Java, JS, Go, Rust)', best: 'down, the floor (Python //)', window: 'exact answer lies here' },
+export const share: Algorithm = {
+  id: 'pl-num-share',
+  title: 'Whole division and what is left',
+  legend: { active: 'this bag', done: 'full bags', pivot: 'left over' },
   inputs: [
-    { name: 'a', label: 'a', type: 'number', default: '-7', min: -99, max: 99 },
-    { name: 'b', label: 'b (not 0)', type: 'number', default: '2', min: -20, max: 20 },
+    { name: 'sweets', label: 'Sweets', type: 'number', default: '17', min: 1, max: 30 },
+    { name: 'bag', label: 'In a bag', type: 'number', default: '5', min: 2, max: 6 },
   ],
-  random: () => ({ a: String(rint(-30, 30)), b: String((Math.random() < 0.5 ? -1 : 1) * rint(2, 6)) }),
-  code: {
-    pseudo: `
-exact ← a / b              // @exact
-q1 ← cut toward zero       // @trunc
-r1 ← a − b × q1            // @trunc
-q2 ← round down (floor)    // @floor
-r2 ← a − b × q2            // @floor`,
-    c: `
-int q1 = a / b;            // @trunc
-int r1 = a % b;            // @trunc`,
-    java: `
-int q1 = a / b;            // @trunc
-int r1 = a % b;            // @trunc
-int q2 = Math.floorDiv(a, b);   // @floor
-int r2 = Math.floorMod(a, b);   // @floor`,
-    python: `
-q2 = a // b                # @floor
-r2 = a % b                 # @floor`,
-    js: `
-const q1 = Math.trunc(a / b);   // @trunc
-const r1 = a % b;               // @trunc`,
-  },
+  random: () => ({ sweets: String(rint(7, 29)), bag: String(rint(3, 6)) }),
+  code: {},
   run: (inp) => {
-    const a = int(inp.a, -7)
-    let b = int(inp.b, 2)
-    if (b === 0) b = 2
-    const exact = a / b
-    const tq = Math.trunc(exact)
-    const fq = Math.floor(exact)
+    const n = Math.max(1, num(inp, 'sweets', 17))
+    const size = Math.max(2, num(inp, 'bag', 5))
+    const bags = Math.floor(n / size)
+    const left = n % size
     return trace((t) => {
-      const lo = Math.min(tq, fq) - 2
-      const hi = Math.max(tq, fq) + 2
-      const line = t.array(
-        'line',
-        Array.from({ length: hi - lo + 1 }, (_, i) => lo + i),
-        { label: 'The whole numbers around a / b' },
-      )
-      const idx = (v: number) => v - lo
-      const whole = Number.isInteger(exact)
-      if (!whole) line.range([{ from: idx(Math.floor(exact)), to: idx(Math.ceil(exact)), role: 'window', label: String(exact) }])
-      else line.role(idx(exact), 'window')
-      t.step('exact', whole ? `${a} / ${b} = ${exact} exactly: nothing to throw away, so every language agrees.` : `${a} / ${b} = ${exact}. That is not a whole number, so integer division must pick one of its two neighbours.`, { a, b, exact })
-      line.ptr('toward zero', idx(tq)).role(idx(tq), 'found')
-      const r1 = a - b * tq
-      t.step('trunc', `Cut toward zero: drop the fraction, giving ${tq}. Then the remainder is ${a} − ${b} × ${tq} = ${r1}. It takes the sign of a.`, { a, b, quotient: tq, remainder: r1 })
-      line.ptr('floor', idx(fq))
-      if (fq !== tq) line.role(idx(fq), 'best')
-      const r2 = a - b * fq
-      t.step(
-        'floor',
-        fq === tq
-          ? `Rounding down gives the same ${fq} here (the answer is ${exact >= 0 ? 'positive' : 'whole'}), so Python agrees: remainder ${r2}.`
-          : `Round down (toward minus infinity), Python's //: ${fq}. Its remainder is ${a} − ${b} × ${fq} = ${r2}, which takes the sign of b. Same a and b, different answers.`,
-        { a, b, quotient: fq, remainder: r2 },
-      )
-    })
-  },
-}
-
-/* ───────────── Why 0.1 is not exact in binary ───────────── */
-
-export const binaryFraction: Algorithm = {
-  id: 'pl-num-binary-fraction',
-  title: 'Writing 0.1 in binary',
-  blurb: 'To find a fraction\'s binary digits, keep doubling: each time the result reaches 1, the next digit is 1. For 0.1 the digits repeat for ever, so a double must cut them off.',
-  legend: { new: 'digit just found', window: 'the repeating part' },
-  inputs: [
-    { name: 'tenths', label: 'Fraction in tenths (1 = 0.1, 5 = 0.5)', type: 'number', default: '1', min: 1, max: 9 },
-    { name: 'digits', label: 'Digits to find', type: 'number', default: '10', min: 4, max: 14 },
-  ],
-  random: () => ({ tenths: String(rint(1, 9)), digits: String(rint(8, 12)) }),
-  code: {
-    pseudo: `
-x ← 0.1                         // @start
-repeat
-    x ← x × 2                   // @double
-    if x ≥ 1: digit 1, x ← x − 1     // @one
-    else: digit 0               // @zero`,
-  },
-  run: (inp) => {
-    const tenths = Math.min(9, Math.max(1, int(inp.tenths, 1)))
-    const n = Math.min(14, Math.max(4, int(inp.digits, 10)))
-    return trace((t) => {
-      // Exact arithmetic in tenths, so the animation itself has no rounding.
-      let x = tenths
-      const out = t.array('digits', [], { label: `0.${tenths} in binary: 0.…`, capacity: n, dense: true })
-      t.step('start', `Start with 0.${tenths}. Each doubling moves the binary point one place right; the whole part that appears is the next digit.`, { x: `0.${tenths}` })
-      const seen = new Map<number, number>()
-      for (let i = 0; i < n; i++) {
-        if (x === 0) {
-          t.step('zero', `The fraction is used up after ${i} digit${i === 1 ? '' : 's'}: 0.${tenths} = 0.${out.values().join('')} in binary exactly. A double stores it with no error.`, { x: '0' })
-          return
-        }
-        seen.set(x, i)
-        x *= 2
-        out.clear()
-        if (x >= 10) {
-          x -= 10
-          out.push(1)
-          out.role(i, 'new')
-          t.step('one', `Double: ${(x + 10) / 10}. It reached 1, so digit ${i + 1} is 1; keep the fraction 0.${x}.`, { x: `0.${x}` })
-        } else {
-          out.push(0)
-          out.role(i, 'new')
-          t.step('zero', `Double: 0.${x}. Still below 1, so digit ${i + 1} is 0.`, { x: `0.${x}` })
-        }
-        if (seen.has(x)) {
-          const from = seen.get(x)!
-          out.clear().range([{ from, to: i, role: 'window', label: 'repeats' }])
-          t.step('double', `The fraction 0.${x} has appeared before, so the digits from here repeat for ever: 0.${tenths} has no exact binary form. A double keeps 52 binary digits and rounds the rest, which is where 0.1 + 0.2 ≠ 0.3 comes from.`, { x: `0.${x}` })
-          return
-        }
+      const cells = (k: number) => Array.from({ length: size }, (_, i) => (i < k ? '●' : ''))
+      const g = t.grid('bags', Array.from({ length: bags + 1 }, () => cells(0)), { rowLabels: [...Array.from({ length: bags }, (_, i) => String(i + 1)), 'left'] })
+      t.step('start', `${n} sweets, ${size} to a bag.`)
+      t.ask({ q: `${n} sweets, ${size} a bag. Full bags?`, answer: String(bags), wrong: [String(bags + 1), String(n)] })
+      const doneTo = (r: number) => {
+        g.clear()
+        for (let y = 0; y < r; y++) for (let c = 0; c < size; c++) g.role(y, c, 'done')
       }
+      for (let b = 0; b < bags; b++) {
+        doneTo(b)
+        for (let c = 0; c < size; c++) g.set(b, c, '●')
+        g.role(b, 0, 'active')
+        t.step('group', `Bag ${b + 1} is full. ${n - (b + 1) * size} left.`)
+      }
+      doneTo(bags)
+      t.step('bags', bags ? `${bags} full ${bags === 1 ? 'bag' : 'bags'}: that is the whole division.` : 'Not even one full bag: the whole division gives 0.')
+      for (let c = 0; c < left; c++) g.set(bags, c, '●')
+      if (left) g.role(bags, 0, 'pivot')
+      t.step('left', left ? `${left} can't fill a bag: that is the remainder.` : 'Nothing is left: the remainder is 0.')
+      t.print(`${bags} ${left}`)
+      t.step('print', `${bags} × ${size} + ${left} = ${n}. The two answers always fit together.`)
     })
   },
 }
 
-export const algorithms: Algorithm[] = [wrap8, divRound, binaryFraction]
+/* ── Page 3: what is really stored ── */
+
+export const stored: Algorithm = {
+  id: 'pl-num-stored',
+  title: 'What 0.1 really is',
+  legend: { active: 'just stored', done: 'stored', compare: 'not equal' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const g = t.grid('stored', [[''], [''], [''], ['']], { rowLabels: ['0.1', '0.2', 'total', '0.3'], colLabels: ['stored as'] })
+      const put = (r: number, v: string, step: string, note: string) => {
+        g.clear()
+        for (let k = 0; k < r; k++) g.role(k, 0, 'done')
+        g.set(r, 0, v)
+        g.role(r, 0, 'active')
+        t.step(step, note)
+      }
+      put(0, '0.10000000000000000555', 'a', '0.1 never ends in binary, so it is cut off.')
+      put(1, '0.20000000000000001110', 'b', '0.2 is a tiny bit off too.')
+      put(2, '0.30000000000000004441', 'sum', 'The two errors add up.')
+      put(3, '0.29999999999999998890', 'want', '0.3 itself is stored just below.')
+      t.ask({ q: 'Is total equal to 0.3?', answer: 'No', wrong: ['Yes'] })
+      g.clear().role(2, 0, 'compare').role(3, 0, 'compare')
+      t.print({ python: 'False', c: '0', cpp: '0' }[lang as string] ?? 'false')
+      t.step('compare', 'Almost the same, but not equal.')
+    }),
+}
+
+/* ── Page 4: which operator goes first ── */
+
+export const order: Algorithm = {
+  id: 'pl-num-order',
+  title: 'Which part goes first?',
+  legend: { active: 'worked out now', done: 'the result so far', found: 'the answer' },
+  inputs: [],
+  code: {},
+  run: () =>
+    trace((t) => {
+      const solve = (id: string, first: string[], at: number, mid: string[], end: number, steps: [string, string][]) => {
+        const g = t.grid(id, [first, ['', '', '', '', ''], ['', '', '', '', '']])
+        t.step(steps[0][0], steps[0][1])
+        if (id === 'plain') t.ask({ q: 'Which sign goes first in 2 + 3 * 4?', answer: '*', wrong: ['+', 'The one on the left'] })
+        g.role(0, at, 'active')
+        g.rows[1] = mid
+        t.step(steps[1][0], steps[1][1])
+        g.clear().role(1, mid.findIndex((v) => v === '+' || v === '*'), 'active')
+        g.set(2, 2, end)
+        t.step(steps[2][0], steps[2][1])
+        g.clear().role(2, 2, 'found')
+        t.print(String(end))
+        t.step(steps[2][0], `The answer is ${end}.`)
+        t.drop(g)
+      }
+      solve('plain', ['2', '+', '3', '*', '4'], 3, ['2', '+', '', '12', ''], 14, [
+        ['plain', 'No brackets. Which sign goes first?'],
+        ['times', '* goes before +. 3 * 4 is 12.'],
+        ['plus', 'Then 2 + 12.'],
+      ])
+      solve('brackets', ['(2', '+', '3)', '*', '4'], 1, ['', '5', '', '*', '4'], 20, [
+        ['brackets', 'The same numbers, with brackets.'],
+        ['inside', 'Brackets go first. 2 + 3 is 5.'],
+        ['then', 'Then 5 * 4.'],
+      ])
+    }),
+}
+
+/* ── Page 5: from one kind of number to another ── */
+
+export const convert: Algorithm = {
+  id: 'pl-num-convert',
+  title: 'Three ways to a whole number',
+  legend: { active: 'converted now', done: 'converted' },
+  inputs: [],
+  code: {},
+  run: () =>
+    trace((t) => {
+      const g = t.grid('convert', [['3.99', ''], ['3.99', ''], ['"42"', '']], { rowLabels: ['cut', 'round', 'read'], colLabels: ['before', 'after'] })
+      t.step('start', 'A decimal number, and a number written as text.')
+      const put = (r: number, v: string, step: string, note: string) => {
+        g.clear()
+        for (let k = 0; k < r; k++) g.role(k, 1, 'done')
+        g.set(r, 1, v)
+        g.role(r, 1, 'active').arrow([r, 0], [r, 1])
+        t.step(step, note)
+      }
+      t.ask({ q: '3.99 is cut. What is left?', answer: '3', wrong: ['4', '399'] })
+      put(0, '3', 'cut', 'Converting cuts. The .99 is dropped, not rounded.')
+      put(1, '4', 'round', 'Rounding goes to the nearest whole number.')
+      put(2, '42', 'text', 'Text has to be read as a number before you can count with it.')
+    }),
+}
+
+export const algorithms: Algorithm[] = [...stories, limit, share, stored, order, convert]

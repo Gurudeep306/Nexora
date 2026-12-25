@@ -279,3 +279,17 @@
   :root[data-ui='ink'] .rf-grid { display: block; padding: 0; }
 }
 :root[data-ui='ink'] .rf[data-vp='phone'] .rf-head .lk-stepper { display: none; }
+
+/* A lesson that opens on its animation (languages course): title, one line, then the facts and the tools on one row. */
+:root[data-ui='ink'] .rf-head[data-compact] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); margin-block-end: var(--s4); padding-block-end: 0; box-shadow: none; }
+:root[data-ui='ink'] .rf-head[data-compact] > * { grid-column: 1 / -1; }
+:root[data-ui='ink'] .rf-head[data-compact] > .rf-title { margin-block-start: var(--s1); }
+:root[data-ui='ink'] .rf-head[data-compact] > .rf-standfirst { margin-block-start: var(--s1); font-size: var(--t-read); line-height: var(--lh-sm); }
+:root[data-ui='ink'] .rf-head[data-compact] > .rf-meta { grid-column: 1; margin-block-start: var(--s2); }
+:root[data-ui='ink'] .rf-head[data-compact] > .lk-tools { grid-column: 2; margin: var(--s2) 0 0; }
+:root[data-ui='ink'] .rf[data-vp='phone'] .rf-head[data-compact] > .rf-head-top { display: none; }
+:root[data-ui='ink'] .rf-grid:has(.rf-head[data-compact]) { padding-block-start: var(--s3); }
+:root[data-ui='ink'] .rf-head[data-compact] ~ .rf-prose > .nr-figure:first-child { margin-block-start: 0; }
+:root[data-ui='ink'] .rf-head[data-compact] ~ .rf-prose > .nr-figure:first-child > .nr-figure-label { padding-block: 0; margin-block-end: var(--s2); }
+/* Nothing to say yet: no bar over the page. */
+:root[data-ui='ink'] .rf-timeleft:empty { visibility: hidden; }

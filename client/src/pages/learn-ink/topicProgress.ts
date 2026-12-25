@@ -14,6 +14,12 @@ export function pagesRead(doneKeys: Iterable<string>, topic: string): number {
   return n
 }
 
+/** The first page not read yet, where Continue goes; the first page when all are read. */
+export function firstUnread(doneKeys: Iterable<string>, topic: string, pages: readonly { id: string }[]): string | undefined {
+  const done = new Set(doneKeys)
+  return (pages.find((p) => !done.has(`page:${topic}/${p.id}`)) ?? pages[0])?.id
+}
+
 export function topicState(read: number, pages: number | undefined): TopicStateName {
   if (!pages || read <= 0) return 'none'
   return read >= pages ? 'done' : 'part'

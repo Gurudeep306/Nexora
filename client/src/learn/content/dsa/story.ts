@@ -33,6 +33,8 @@ export function story(s: {
   plain: [step: string, line: string][]
   legend?: Algorithm['legend']
   random?: Algorithm['random']
+  /** Tight spacing, for a picture with several parts that would be too tall for a phone. */
+  snug?: boolean
   play: (t: Trace, v: Values) => void
 }): Algorithm {
   return {
@@ -44,7 +46,7 @@ export function story(s: {
     legend: s.legend,
     random: s.random,
     code: { pseudo: `\n${s.plain.map(([step, line]) => `${line}  // @${step}`).join('\n')}` },
-    run: (v) => trace((t) => s.play(t, v as Values)),
+    run: (v) => trace((t) => s.play(t, v as Values), s.snug ? { snug: true } : undefined),
   }
 }
 

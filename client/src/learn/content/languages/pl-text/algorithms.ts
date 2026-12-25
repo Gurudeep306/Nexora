@@ -1,192 +1,203 @@
 import { trace } from '../../../engine/tracer'
-import type { Algorithm } from '../../../engine/types'
-import { rint } from '../../../algorithms/util'
-
-const pick = <T,>(xs: T[]): T => xs[rint(0, xs.length - 1)]
+import type { Algorithm, Inputs } from '../../../engine/types'
+import { stories } from './stories'
 
 /*
- * Characters and strings — what the bytes are: characters stored as
- * numbers, one code point turned into UTF-8 bytes, and what repeated
- * joining costs when strings cannot change.
+ * Characters and strings: five pictures. Where the languages differ (what
+ * "length" counts, whether a text can change), the picture follows the
+ * reader's. The code beside them is in in/<language>.ts.
  */
 
-const hex = (n: number, w = 2) => n.toString(16).toUpperCase().padStart(w, '0')
-const shown = (ch: string) => (ch === ' ' ? '␣' : ch)
+const str = (inp: Inputs, k: string, d: string) => (typeof inp[k] === 'string' && inp[k] ? (inp[k] as string) : d)
 
-/* ───────────── Characters are stored as numbers ───────────── */
+/* ── Page 1: letters are numbers ── */
 
-export const charCodes: Algorithm = {
+export const codes: Algorithm = {
   id: 'pl-text-codes',
-  title: 'A string is a row of numbers',
-  blurb: 'Each character is stored as its code. C adds one more: a 0 byte that marks the end.',
-  legend: { active: 'character being read', new: 'the end marker (C only)', found: 'a digit character' },
-  inputs: [{ name: 'word', label: 'Text (plain letters, digits and signs)', type: 'string', default: 'Hi 5!' }],
-  random: () => ({ word: pick(['Hi 5!', 'GATE 26', 'a+b=7', 'OK 2', 'x9 Y']) }),
-  code: {
-    pseudo: `
-s ← word                         // @start
-for each character c in s
-    show c and its code          // @read,digit
-C only: one more byte, 0         // @end`,
-    c: `
-const char s[] = "Hi 5!";        // @start
-for (int i = 0; s[i] != '\\0'; i++)
-    printf("%c %d\\n", s[i], s[i]);  // @read,digit
-// s[5] is '\\0', the end marker   @end`,
-    java: `
-String s = "Hi 5!";              // @start
-for (char c : s.toCharArray())
-    System.out.println(c + " " + (int) c);   // @read,digit`,
-    python: `
-s = "Hi 5!"                      # @start
-for c in s:
-    print(c, ord(c))             # @read,digit`,
-    js: `
-const s = "Hi 5!";               // @start
-for (const c of s)
-    console.log(c, c.codePointAt(0));   // @read,digit`,
-  },
-  run: (inp) => {
-    const raw = typeof inp.word === 'string' ? inp.word : 'Hi 5!'
-    const word = [...raw].filter((c) => c.charCodeAt(0) >= 32 && c.charCodeAt(0) < 127).slice(0, 9).join('') || 'Hi 5!'
+  title: 'A text is a row of numbers',
+  legend: { active: 'stored now', done: 'stored', dim: 'the end mark' },
+  inputs: [{ name: 'word', label: 'A short text', type: 'string', default: 'A 7' }],
+  code: {},
+  run: (inp, lang = 'python') => {
+    if (inp.word === '') throw new Error('Type a short text first.')
+    const word = [...str(inp, 'word', 'A 7')]
+    // The code beside the picture shows the same text, so nothing is cut or left out here.
+    const end = lang === 'c'
+    const most = end ? 3 : 4
+    if (word.length > most || !/^[A-Za-z0-9 .,!?+-]+$/.test(word.join(''))) throw new Error(`Type 1 to ${most} plain characters: English letters, digits, spaces or simple signs.`)
     return trace((t) => {
-      const chars = t.array('chars', [...word].map(shown), { label: `The text "${word}"`, capacity: word.length + 1, dense: true })
-      const codes = t.array('codes', [], { label: 'What memory holds (the codes)', capacity: word.length + 1, dense: true })
-      t.step('start', `"${word}" is ${word.length} characters. Memory cannot hold letters, only numbers, so each character is stored as its code (ASCII, which is also the start of Unicode).`, { length: word.length })
-      for (let i = 0; i < word.length; i++) {
-        const c = word[i]
+      const g = t.grid('text', [[...word.map((c) => (c === ' ' ? '␣' : c)), ...(end ? [''] : [])], [...word.map(() => ''), ...(end ? [''] : [])]], { rowLabels: ['you see', 'stored'] })
+      t.step('start', 'Memory holds only numbers. So every character has a number of its own.')
+      word.forEach((c, i) => {
+        g.clear()
+        for (let k = 0; k < i; k++) g.role(1, k, 'done')
         const code = c.charCodeAt(0)
-        chars.clear()
-        codes.clear()
-        chars.role(i, 'active')
-        codes.push(code)
-        codes.role(i, 'active')
-        if (c >= '0' && c <= '9') {
-          chars.role(i, 'found')
-          codes.role(i, 'found')
-          t.step('digit', `'${c}' is a character, stored as ${code}, not as the number ${c}. The digits '0' to '9' have codes 48 to 57 in order, so '${c}' − '0' = ${code} − 48 = ${c}.`, { char: `'${c}'`, code })
-        } else {
-          const what = c === ' ' ? 'A space is a character too' : c >= 'A' && c <= 'Z' ? `Capital letters run from 65 ('A') to 90 ('Z')` : c >= 'a' && c <= 'z' ? `Small letters run from 97 ('a') to 122 ('z'), 32 above the capitals` : 'Signs have codes too'
-          t.step('read', `'${shown(c)}' is stored as ${code} (binary ${code.toString(2).padStart(8, '0')}). ${what}.`, { char: `'${shown(c)}'`, code })
-        }
+        g.set(1, i, code)
+        g.role(1, i, 'active')
+        t.step(
+          'read',
+          c === ' '
+            ? 'Even a space has a code: 32.'
+            : /\d/.test(c)
+              ? `The character ${c} is stored as ${code}, not as ${c}. The digits start at 48.`
+              : /[A-Z]/.test(c)
+                ? `${c} is ${code}. The capital letters start at 65, in order.`
+                : /[a-z]/.test(c)
+                  ? `${c} is ${code}. The small letters start at 97, in order.`
+                  : `${c} is ${code}.`,
+        )
+      })
+      if (end) {
+        const n = word.length
+        g.clear()
+        for (let k = 0; k < n; k++) g.role(1, k, 'done')
+        g.set(0, n, 'end')
+        g.set(1, n, 0)
+        g.role(1, n, 'dim')
+        t.step('end', 'C adds one more number, a 0, so that it can find the end.')
       }
-      chars.clear()
-      codes.clear()
-      codes.push(0)
-      codes.role(word.length, 'new')
-      t.step('end', `C stores one more byte, 0 (written '\\0'), after the last character. That is how C knows where the text ends: strlen counts until it finds the 0, and the array needs ${word.length + 1} bytes. The other languages store the length instead.`, { length: word.length, bytes: word.length + 1 })
+      t.ask({ q: `What is the number of ${word[0] === ' ' ? 'the space' : word[0]}?`, answer: String(word[0].charCodeAt(0)), wrong: ['1', String(word[0].charCodeAt(0) + 1)] })
+      g.clear().role(1, 0, 'active')
+      t.print(String(word[0].charCodeAt(0)))
+      t.step('print', 'Ask for the first character as a number, and you see its code.')
     })
   },
 }
 
-/* ───────────── One code point becomes UTF-8 bytes ───────────── */
+/* ── Page 2: one to four bytes ── */
 
-const PLANS = [
-  { max: 0x7f, bits: 7, marks: ['0'] },
-  { max: 0x7ff, bits: 11, marks: ['110', '10'] },
-  { max: 0xffff, bits: 16, marks: ['1110', '10', '10'] },
-  { max: 0x10ffff, bits: 21, marks: ['11110', '10', '10', '10'] },
+const CHARS: [string, string[], string][] = [
+  ['a', ['61'], 'The English a, number 97: one byte.'],
+  ['é', ['C3', 'A9'], 'The é with its accent, number 233: two bytes.'],
+  ['न', ['E0', 'A4', 'A8'], 'The Hindi न, number 2344: three bytes.'],
+  ['🙂', ['F0', '9F', '99', '82'], 'The emoji, number 128578: four bytes.'],
 ]
 
 export const utf8: Algorithm = {
   id: 'pl-text-utf8',
-  title: 'Turning a character into UTF-8 bytes',
-  blurb: 'A code point is cut into groups of bits; each group goes into one byte behind a marker that says how many bytes follow.',
-  legend: { active: 'the group being placed', new: 'byte just written', done: 'finished byte' },
-  inputs: [{ name: 'ch', label: 'One character (try A, é, न, 🙂)', type: 'string', default: 'न' }],
-  random: () => ({ ch: pick(['A', 'é', 'न', '₹', '🙂', 'ß', 'அ']) }),
-  code: {
-    pseudo: `
-cp ← code point of the character        // @start
-n ← bytes needed: 1, 2, 3 or 4           // @size
-cut cp's bits into n groups
-for each group: write marker + group     // @byte
-the n bytes are the character            // @done`,
-  },
-  run: (inp) => {
-    const raw = typeof inp.ch === 'string' && inp.ch.length ? inp.ch : 'न'
-    const cp = raw.codePointAt(0) ?? 0x928
-    const ch = String.fromCodePoint(cp)
-    const plan = PLANS.find((p) => cp <= p.max)!
-    const n = plan.marks.length
-    const bits = cp.toString(2).padStart(plan.bits, '0')
-    // The first byte keeps 8 − marker − … bits; the rest keep 6 each.
-    const firstLen = plan.bits - 6 * (n - 1)
-    const groups = [bits.slice(0, firstLen), ...Array.from({ length: n - 1 }, (_, k) => bits.slice(firstLen + 6 * k, firstLen + 6 * (k + 1)))]
-    return trace((t) => {
-      const show = cp <= 0x20 ? `code ${cp}` : `'${ch}'`
-      const g = t.array('groups', [], { label: `U+${hex(cp, 4)} in binary, cut into groups`, capacity: n })
-      const out = t.array('bytes', [], { label: 'UTF-8 bytes (hex)', capacity: n })
-      t.step('start', `${show} has the Unicode code point U+${hex(cp, 4)}, which is ${cp}. In binary: ${cp.toString(2)}.`, { codePoint: `U+${hex(cp, 4)}`, decimal: cp })
-      groups.forEach((x) => g.push(x))
-      const range = n === 1 ? 'up to 127 (plain ASCII)' : n === 2 ? 'from 128 to 2047' : n === 3 ? 'from 2048 to 65535' : 'from 65536 up'
-      t.step('size', `Code points ${range} take ${n} byte${n === 1 ? '' : 's'} in UTF-8, so the ${plan.bits} bits are cut into ${n} group${n === 1 ? '' : 's'}${n > 1 ? `: ${firstLen} bits for the first byte, 6 for each of the others` : ''}.`, { bytes: n })
-      for (let k = 0; k < n; k++) {
-        const byte = parseInt(plan.marks[k] + groups[k], 2)
-        g.clear()
-        g.role(k, 'active')
-        out.clear()
-        for (let j = 0; j < k; j++) out.role(j, 'done')
-        out.push(hex(byte))
-        out.role(k, 'new')
-        const why = k === 0 ? (n === 1 ? 'a 0 in front means "a one-byte character"' : `${plan.marks[0]} in front means "the first of ${n} bytes"`) : '10 in front means "a following byte"'
-        t.step('byte', `Byte ${k + 1}: ${plan.marks[k]} + ${groups[k]} = ${plan.marks[k] + groups[k]} = ${hex(byte)}. The marker ${why}.`, { byte: hex(byte) })
-      }
-      g.clear()
-      out.clear()
-      for (let j = 0; j < n; j++) out.role(j, 'done')
-      const hexes = out.values().join(' ')
-      t.step('done', `${show} is ${hexes} in UTF-8: ${n} byte${n === 1 ? '' : 's'}, one character. C, C++, Go and Rust count bytes (${n}); Python counts code points (1); Java and JavaScript count UTF-16 units (${cp > 0xffff ? 2 : 1}).`, { bytes: n, codePoints: 1, utf16: cp > 0xffff ? 2 : 1 })
-    })
-  },
-}
-
-/* ───────────── Joining in a loop when strings cannot change ───────────── */
-
-export const concatLoop: Algorithm = {
-  id: 'pl-text-concat',
-  title: 'Adding one character at a time',
-  blurb: 'When strings cannot change, s = s + c builds a whole new string and copies the old one into it, every time.',
-  legend: { compare: 'copied from the old string', new: 'the new character' },
-  inputs: [{ name: 'word', label: 'Text to build (up to 10 characters)', type: 'string', default: 'NEXORA' }],
-  random: () => ({ word: pick(['NEXORA', 'STRING', 'BANANA', 'GATE26', 'HELLO']) }),
-  code: {
-    pseudo: `
-s ← ""                          // @start
-for each character c
-    s ← s + c                   // @copy
-better: a builder, then join     // @builder`,
-    java: `
-String s = "";                  // @start
-for (char c : word.toCharArray())
-    s = s + c;                  // @copy
-// StringBuilder appends in place   @builder`,
-    python: `
-s = ""                          # @start
-for c in word:
-    s = s + c                   # @copy
-# "".join(parts) copies once      @builder`,
-  },
-  run: (inp) => {
-    const raw = typeof inp.word === 'string' ? inp.word : 'NEXORA'
-    const word = [...raw].slice(0, 10).join('') || 'NEXORA'
-    const n = [...word].length
-    return trace((t) => {
-      const s = t.array('s', [], { label: 'The current string s', capacity: n, dense: true })
-      let total = 0
-      t.step('start', 'Start with the empty string. Each + makes a brand-new string, because the old one cannot grow.', { length: 0, copiedNow: 0, copiedTotal: 0 })
-      ;[...word].forEach((c, i) => {
-        s.clear()
-        s.push(c)
-        for (let j = 0; j < i; j++) s.role(j, 'compare')
-        s.role(i, 'new')
-        total += i + 1
-        t.step('copy', `s + '${c}': make a new string of ${i + 1}, copy the ${i} old character${i === 1 ? '' : 's'} into it, then add '${c}'. ${i + 1} characters written this time, ${total} so far.`, { length: i + 1, copiedNow: i + 1, copiedTotal: total })
+  title: 'Four characters, ten bytes',
+  legend: { active: 'the character', done: 'its bytes' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const g = t.grid('bytes', CHARS.map(([c]) => [c, '', '', '', '']))
+      t.step('start', 'Every character has a number. UTF-8 writes it in bytes.')
+      CHARS.forEach(([, bytes, note], r) => {
+        g.clear().role(r, 0, 'active')
+        bytes.forEach((b, k) => {
+          g.set(r, 1 + k, b)
+          g.role(r, 1 + k, 'done')
+        })
+        t.step('char', note)
       })
-      s.clear()
-      t.step('builder', `Building ${n} characters this way wrote ${total} = 1 + 2 + … + ${n} characters: about n²/2, which is 5,000,050,000 for 100,000 characters. A builder (StringBuilder, a list joined at the end, strings.Builder) writes each character once: ${n}.`, { length: n, copiedTotal: total, withBuilder: n })
-    })
-  },
+      g.clear()
+      const units = lang === 'java' || lang === 'js'
+      const n = lang === 'python' ? 4 : units ? 5 : 10
+      t.ask({ q: 'What length does it print?', answer: String(n), wrong: ['4', '5', '10'].filter((x) => x !== String(n)) })
+      t.print(String(n))
+      t.step('count', lang === 'python' ? 'Python counts characters: 4.' : units ? 'It counts pieces of 2 bytes. The emoji needs two: 5.' : 'It counts bytes: 1 + 2 + 3 + 4 is 10.')
+    }),
 }
 
-export const algorithms: Algorithm[] = [charCodes, utf8, concatLoop]
+/* ── Page 3: what you type and what is kept ── */
+
+export const escapes: Algorithm = {
+  id: 'pl-text-escape',
+  title: 'What you type, what is kept',
+  legend: { active: 'read now', done: 'kept' },
+  inputs: [],
+  code: {},
+  run: () =>
+    trace((t) => {
+      const typed = ['a', '\\', 't', '\\', '"']
+      const g = t.grid('text', [typed, ['', '', '', '', '']], { rowLabels: ['in', 'out'] })
+      t.step('start', 'Between the quotes you typed five characters.')
+      const kept: number[] = []
+      const go = (c: number, v: string, step: string, note: string) => {
+        g.clear()
+        for (const k of kept) g.role(1, k, 'done')
+        g.set(1, c, v)
+        g.role(1, c, 'active')
+        kept.push(c)
+        t.step(step, note)
+      }
+      go(0, 'a', 'plain', 'An ordinary letter is kept as it is.')
+      t.ask({ q: 'How many characters is \\t?', answer: '1', wrong: ['2', '0'] })
+      go(2, 'tab', 'pair', 'A backslash changes the meaning of the next character. Together they are one tab.')
+      go(4, '"', 'pair', 'Alone, this quote would end the text. With a backslash it is just a quote.')
+      g.clear()
+      for (const k of kept) g.role(1, k, 'done')
+      t.print('a\t"')
+      t.step('print', 'Five typed, three kept.')
+    }),
+}
+
+/* ── Page 4: a number has to become text ── */
+
+export const joining: Algorithm = {
+  id: 'pl-text-join',
+  title: 'Gluing pieces together',
+  legend: { active: 'just made', done: 'used' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const q = (s: string) => `"${s}"`
+      const g = t.grid('pieces', [[q('Asha')], [''], [''], ['']], { rowLabels: ['name', 'score', 'as text', 'line'] })
+      g.role(0, 0, 'active')
+      t.step('start', 'A text.')
+      g.clear().set(1, 0, 92)
+      g.role(1, 0, 'active')
+      t.step('number', 'And a number. The two are stored in different ways.')
+      const glues = lang === 'java' || lang === 'js'
+      t.ask({ q: 'Can a text be joined to 92?', answer: glues ? 'Yes' : 'Not yet', wrong: [glues ? 'Not yet' : 'Yes', 'Never'] })
+      g.clear().set(2, 0, q('92'))
+      g.role(1, 0, 'done').role(2, 0, 'active')
+      t.step('convert', lang === 'java' || lang === 'js' ? '+ next to a text turns the number into the characters 9 and 2 for you.' : 'First the number becomes two characters, 9 and 2.')
+      g.clear().set(3, 0, q('Asha: 92'))
+      g.role(0, 0, 'done').role(2, 0, 'done').role(3, 0, 'active')
+      t.step('join', 'Now all the pieces are text, and they are put end to end.')
+      g.clear()
+      t.print('Asha: 92')
+      t.step('print', 'One text, ready to print.')
+    }),
+}
+
+/* ── Page 5: change it, or make a new one ── */
+
+export const change: Algorithm = {
+  id: 'pl-text-change',
+  title: 'From cat to bat',
+  legend: { active: 'new', done: 'copied' },
+  inputs: [],
+  code: {},
+  run: (_, lang = 'python') =>
+    trace((t) => {
+      const inPlace = lang === 'c' || lang === 'cpp' || lang === 'rust'
+      const g = t.grid('texts', inPlace ? [['c', 'a', 't']] : [['c', 'a', 't'], ['', '', '']], { rowLabels: inPlace ? ['s'] : ['s', 't'] })
+      t.step('start', 's holds three letters.')
+      t.ask({ q: 'Can the text s itself change?', answer: inPlace ? 'Yes' : 'No', wrong: [inPlace ? 'No' : 'Yes'] })
+      if (inPlace) {
+        g.set(0, 0, 'b')
+        g.role(0, 0, 'active')
+        t.step('change', 'The first letter is replaced, right where it is.')
+        g.clear()
+        t.print('bat')
+        t.step('print', 's itself has changed. "cat" is gone.')
+        return
+      }
+      g.set(1, 0, 'b')
+      g.role(1, 0, 'active')
+      t.step('change', 'In your language a text never changes. So a new one is started, with b.')
+      g.set(1, 1, 'a')
+      g.set(1, 2, 't')
+      g.role(1, 1, 'done').role(1, 2, 'done')
+      t.step('change', 'The rest is taken over from s.')
+      g.clear()
+      t.print('cat bat')
+      t.step('print', 'Now there are two texts. s is still "cat".')
+    }),
+}
+
+export const algorithms: Algorithm[] = [...stories, codes, utf8, escapes, joining, change]
