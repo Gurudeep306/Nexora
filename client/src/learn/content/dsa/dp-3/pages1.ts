@@ -464,7 +464,7 @@ export const digitDp: Page = {
         { title: 'One digit', md: '1 to 9: nothing to compare. 9 numbers.' },
         { title: 'First digit 1', md: 'Below 2, so the second digit is free, but not 1: 9 numbers.' },
         { title: 'First digit 2', md: 'Level with the limit. The second digit is 0 to 5, but not 2: 5 numbers.' },
-        { title: 'Add up', md: '23. Check: only 11 and 22 are missing from the 25.' },
+        { title: 'Add up', md: 'That makes 23. Check: only 11 and 22 are missing from the 25.' },
       ],
     },
     {

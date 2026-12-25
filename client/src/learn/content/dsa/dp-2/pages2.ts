@@ -74,7 +74,7 @@ export const partitionDp: Page = {
         { title: 'The second painter takes one board', md: 'The loads are 9 and 3. The slower one needs 9.' },
         { title: 'Two boards', md: '6 and 6. The slower one needs 6.' },
         { title: 'Three boards', md: '4 and 8. The slower one needs 8.' },
-        { title: 'Keep the best worst case', md: '6. We only had to choose where the last block starts.' },
+        { title: 'Keep the best worst case', md: 'It is 6. We only had to choose where the last block starts.' },
       ],
     },
     {
