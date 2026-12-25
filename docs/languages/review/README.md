@@ -12,10 +12,13 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f`, and PR 802, `177c6a5d`; fresh look with the ten steps, `9fd7a3ac` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455`; fresh look with the ten steps, `9fd7a3ac` |
 | [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c`; fresh look with the ten steps, `9fd7a3ac` |
+| [09.md](09.md) | the C++ track | PR 844, `99d6bc75` |
 | [10.md](10.md) | the Python track | launch branch, `c46d7ebfd`; all twelve lines at `9fd7a3ac` |
 | [11.md](11.md) | the Java track | launch branch, `9fd7a3ac` |
+| [12.md](12.md) | the C track | launch branch, `9fd7a3ac`; again at PR 846, `05f64291` |
 | [13.md](13.md) | the JavaScript track | launch branch, `9fd7a3ac` |
 | [14.md](14.md) | the Go track | launch branch, `9fd7a3ac` |
+| [15.md](15.md) | the Rust track | launch branch, `a2b014db`; again at PR 845, `10e45c13` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
 | [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
@@ -57,22 +60,22 @@ All shared stops but Loops were read again from the start, by someone who had no
 | Lessons | Line 13 and the ten steps | Still open |
 |---|---|---|
 | Loops ([01.md](01.md)) | yes | |
-| Start and Values, six stops ([03.md](03.md)) | yes, but for `pl-variables` | G3 |
-| Conditions, if and patterns ([04.md](04.md)) | conditions | `pl-if`: G4 · `pl-patterns`: G8 |
+| Start and Values, six stops ([03.md](03.md)) | yes | |
+| Conditions, if and patterns ([04.md](04.md)) | yes | |
 | Functions, five stops ([05.md](05.md)) | yes | |
-| Collections, five stops ([06.md](06.md)) | arrays, grids and strings | `pl-maps-sets`: G13 · `pl-iteration`: G9 |
-| Memory and files, five stops ([07.md](07.md)) | debugging and files | `pl-memory`: G10, G11 · `pl-structs`: G11 · `pl-errors`: G1, G11 |
-| Real programs, four stops ([08.md](08.md)) | modules, projects and the next language | `pl-testing`: G2, G7 |
-| The Python track ([10.md](10.md)) | yes | P8 to P15 |
-| The Java track ([11.md](11.md)) | yes | J1 to J5 |
-| The JavaScript track ([13.md](13.md)) | yes | S1 to S8 |
-| The Go track ([14.md](14.md)) | yes | G1 to G11 |
+| Collections, five stops ([06.md](06.md)) | yes | |
+| Memory and files, five stops ([07.md](07.md)) | yes | |
+| Real programs, four stops ([08.md](08.md)) | yes | |
+| The C++ track ([09.md](09.md)) | yes, but for the pages in its list | its 17 points |
+| The Python track ([10.md](10.md)) | yes | |
+| The Java track ([11.md](11.md)) | yes | |
+| The C track ([12.md](12.md)) | yes | C28, C29 (wording) |
+| The JavaScript track ([13.md](13.md)) | yes | |
+| The Go track ([14.md](14.md)) | yes | |
+| The Rust track ([15.md](15.md)) | yes | |
 
-**The list, most serious first**
-
-1. Wrong on the page: G1 (wrong numbers in `quiet`), G2 (Rust code that can’t be compiled), G3 (π in C), G4 (`switch`: the story and the picture disagree), G5 and G6 (two practice problems, [25.md](25.md)), G7 (a question against its own page).
-2. The way to the idea: G8 (pyramids give the rule away), G9 and G10 (taught twice as if new), G11 (eleven questions about languages the reader hasn’t met), G13 (a tree four languages never saw).
-3. Small: G12 (what should come out is not said, eleven times), G14 to G20.
+The 20 points of the fresh look at the shared stops, P8 to P15, J1 to J5, S1 to S8 and the Go track's G1 to G11 were
+fixed on the launch branch on 2026-12-25, after the files that list them were written.
 
 The table below holds the older looks at lines 1 to 12. Where the two differ, the newer one above counts.
 
