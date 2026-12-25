@@ -129,7 +129,7 @@ export function StepsBlock({ b }: { b: StepBlock }) {
     case 'worked':
       return (
         <Beat title={b.title} say={<S s={b.goal} />} kind="worked">
-          {pack ? <Rows b={b} pack={pack} /> : <div className="plb-wait" style={{ blockSize: 320 }} aria-busy="true" aria-label={`Loading: ${b.title}`} />}
+          {pack ? <Rows b={b} pack={pack} /> : <div className="plb-wait" role="status" style={{ blockSize: 320 }} aria-busy="true" aria-label={`Loading: ${b.title}`} />}
         </Beat>
       )
     case 'use':

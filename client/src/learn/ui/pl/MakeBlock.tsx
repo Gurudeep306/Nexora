@@ -83,7 +83,7 @@ function TranslateTask({ b, mine, topic }: { b: Make; mine: PlLang; topic: strin
           </button>
         </p>
       ) : (
-        <div className="plb-wait" style={{ blockSize: 420 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
+        <div className="plb-wait" role="status" style={{ blockSize: 420 }} aria-busy="true" aria-label={`Loading ${plInfo(to).label}`} />
       )}
     </Beat>
   )
