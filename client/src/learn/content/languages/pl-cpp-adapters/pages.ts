@@ -26,6 +26,18 @@ const stack: Page = {
         ['Adapter', 'A thin cover over another container that shows only a few of its calls.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ada-story-plates', caption: 'Whatever you put on last is what you get first. Try one plate.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which plate can I take without trouble?', 'Only the top one. Everything below carries something.'],
+        ['Which plate is that?', 'The one that was put there last. So the pile remembers the order of coming, just backwards.'],
+        ['When is "backwards" what I want?', 'When I have to finish the newest thing before I may go on with the older one: the last bracket, the last change, the last call.'],
+        ['What could go wrong if I may take from anywhere?', 'I take one from the middle by mistake, and the order is gone. Nothing would tell me.'],
+        ['So what do I allow?', 'Put on top, look at the top, take the top off. And a question: is there anything left?'],
+        ['What is that called?', 'A **stack**. It isn’t a new way of keeping items, only a cover over one, with a single way in and out.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-stack', caption: 'Try `([)]`: each kind is balanced, and it is still wrong.' },
     { t: 'syntax', id: 'stack', title: 'Four calls, and that is all' },
     {
@@ -61,6 +73,30 @@ const stack: Page = {
         { do: 'Then o, then t.' },
         { do: 's was the first in, so it is the last out. The stack is empty.' },
         { do: 'The loop asks empty, gets a yes and ends. The line reads:', out: 'pots' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Steps back in a browser',
+          ask: 'You open the pages A, B and C, then press Back twice. Where are you?',
+          work: ['A, B and C lie on the stack, with C on top.', 'Back: C is taken off, and B is on top.', 'Back again: B is taken off.'],
+          answer: 'On page A. Each press takes the newest page off.',
+        },
+        {
+          title: 'Can it come out like this?',
+          ask: '1, 2, 3 go in in this order, with pops in between. Can they come out as 2, 3, 1? As 3, 1, 2?',
+          work: ['For 2, 3, 1: push 1, push 2, pop 2. Push 3, pop 3. Pop 1.', 'For 3, 1, 2: to get 3 first, all three must be in.', 'Then 2 is on top of 1, so 1 can’t come out before it.'],
+          answer: '2, 3, 1 yes; 3, 1, 2 no. The 1 is always below the 2.',
+        },
+        {
+          title: 'Never closed',
+          ask: 'The text is `([`. No bracket is wrong so far. What does the animation say at the end?',
+          algo: 'pl-cpp-ada-stack',
+          input: { s: '([' },
+          answer: 'Not balanced. Both are still on the stack, waiting for a partner that never came.',
+        },
       ],
     },
     {
@@ -148,6 +184,18 @@ const queue: Page = {
         ['First in, first out', 'The item that came first leaves first.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ada-story-counter', caption: 'One more person joins while you serve. They wait like everybody else.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who should be served next?', 'The one who has waited longest. Anything else, and somebody could wait for ever.'],
+        ['Do I have to ask people how long they have waited?', 'No. If everybody joins at the back, whoever stands at the front has waited longest.'],
+        ['So what must nobody do?', 'Join in the middle, or leave from it. Then the front always tells the truth.'],
+        ['What may still happen while I am serving?', 'New people come. They stand behind all the others, so nothing I know about the front changes.'],
+        ['When may I close?', 'When nobody is waiting. I look at the line after each person, for I can’t know the number in the morning.'],
+        ['What is a line with one way in and one way out called?', 'A **queue**: `push` at the back, `front` and `pop` at the other end.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-queue', caption: 'This is how an operating system can share one processor.' },
     { t: 'syntax', id: 'queue', title: 'Two ends, two names' },
     {
@@ -182,6 +230,30 @@ const queue: Page = {
         { do: 'One pop: the front one leaves, and that is Asha.' },
         { do: 'Ravi moves up. Zoya is behind.' },
         { do: 'Meera joins, and stands behind Zoya. Now look at both ends.', out: 'Ravi and Meera' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two printers, one line',
+          ask: 'Jobs A, B, C and D wait. Printer 1 is free, then printer 2, then printer 1 again. Who prints what?',
+          work: ['Printer 1 takes the front one: A.', 'Printer 2 takes the next front one: B.', 'Printer 1 is free again and takes C.'],
+          answer: 'Printer 1 gets A and C, printer 2 gets B. D is now at the front.',
+        },
+        {
+          title: 'News from friend to friend',
+          ask: 'Asha tells Ravi and Zoya. Ravi tells Om, Zoya tells Mia. A queue decides who tells next. Who hears it when?',
+          work: ['Asha is in the queue. Take Asha out; Ravi and Zoya go in.', 'Take Ravi out; Om goes in behind Zoya.', 'Take Zoya out; Mia goes in behind Om.'],
+          answer: 'Asha, Ravi, Zoya, Om, Mia: first all near ones, then all far ones.',
+        },
+        {
+          title: 'One job alone',
+          ask: 'A single job needs 3 seconds, and nobody else waits. What happens to it after each second?',
+          algo: 'pl-cpp-ada-queue',
+          input: { a: '3' },
+          answer: 'It goes to the back, and is at the front again at once. The rule needs no special case.',
+        },
       ],
     },
     {
@@ -253,6 +325,18 @@ const priority: Page = {
         ['Heap', 'A tree in which no item is larger than the one above it. The largest is on top.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ada-story-clinic', caption: 'The new patient compares with a few people only. Try 1, then 9.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the nurse need to know?', 'One thing: who is the most urgent now. Who is fifth doesn’t matter yet.'],
+        ['What would sorting everybody give me?', 'The fifth and the fiftieth as well. That is work for answers nobody has asked for.'],
+        ['How little order is enough?', 'Let everyone have at most two people below them, both less urgent. Then the one at the top is the most urgent of all.'],
+        ['What if someone new comes in?', 'They start at the bottom. While they are more urgent than the one above, the two change places.'],
+        ['And when the top one goes in to the doctor?', 'Someone from the very bottom takes the free place, and sinks until nobody below is more urgent.'],
+        ['What is this half-ordered tree called?', 'A **heap**. The container built on it is the `priority_queue`.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-heap', caption: 'Push 90, then push 5. Count the trades.' },
     { t: 'syntax', id: 'priority', title: 'The same names as a stack' },
     {
@@ -288,6 +372,30 @@ const priority: Page = {
         { do: 'Take that off too. Now 7 is the largest.' },
         { do: 'Then 4, and at last 2.' },
         { do: 'Everything came out from large to small.', out: '9 9 7 4 2' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'How many trades?',
+          ask: 'A heap holds 1000 items on ten levels. A new item is the largest of all. How many trades does it need?',
+          work: ['It starts on the lowest level, the tenth.', 'Each trade brings it up by one level.', 'From level ten to level one there are nine trades.'],
+          answer: 'Nine at most. For a million items, about twenty.',
+        },
+        {
+          title: 'Is this a heap?',
+          ask: 'On top is 9, below it 4 and 7. Below the 4 are 5 and 1.',
+          work: ['9 is larger than 4 and 7. Good.', 'Below the 4 is a 5, and it is larger. That breaks the rule.', 'The 1 is fine.'],
+          answer: 'No. 5 and 4 have to change places. The fact that 7 is lower on paper than 9 is fine.',
+        },
+        {
+          title: 'The smallest of all',
+          ask: 'The animation pushed 50, and it climbed. What does a 1 do?',
+          algo: 'pl-cpp-ada-heap',
+          input: { x: '1' },
+          answer: 'Nothing: it stays where it was put. Being small costs no trade at all.',
+        },
       ],
     },
     {
@@ -375,6 +483,18 @@ const order: Page = {
         ['`std::greater`', 'A ready comparison that uses `>` where the queue would use `<`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-cpp-ada-story-homework', caption: 'Change the day of the art homework, and see what comes out first.' },
+    {
+      t: 'reason',
+      steps: [
+        ['Which homework do I do first?', 'The one that is due first, so the one with the smallest day.'],
+        ['What does my queue put on top?', 'The largest. For urgency that was right. For days it is exactly the wrong end.'],
+        ['Do I need another kind of queue?', 'No. It works with any order. It only ever asks one question about two items: is a less than b?'],
+        ['What if I answer that question the other way round?', 'Then the small ones count as large, and the smallest day comes up to the top.'],
+        ['When else is the smallest on top useful?', 'When I keep the best three. The weakest of them must be easy to find, because it has to go when a better one comes.'],
+        ['How do I tell the queue?', 'With the third part of its type, the comparison: **`std::greater`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-cpp-ada-keep', caption: 'To keep the largest, put the smallest on top. It is the next to go.' },
     { t: 'syntax', id: 'greater', title: 'Three parts in the brackets' },
     {
@@ -405,6 +525,30 @@ const order: Page = {
       goal: 'The two best of five marks, with never more than three in the queue.',
       algo: 'pl-cpp-ada-keep',
       input: { a: '48 91 66 30 85', k: '2' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Alarms',
+          ask: 'Alarms are set for 730, 615 and 900. Which one rings first, with `std::greater` and without it?',
+          work: ['Without it, the largest number is on top: 900.', 'With it, the smallest is on top: 615.', 'After it rang, pop, and 730 comes up.'],
+          answer: 'With it 615, which is right. Without it 900, and you would oversleep.',
+        },
+        {
+          title: 'Words, shortest first',
+          ask: 'You want the shortest word on top: plum, fig, banana. What does your comparison have to say?',
+          work: ['The queue puts on top whatever is "largest" in your order.', 'So the shortest has to count as the largest.', 'Of plum and fig, plum must come first, for it is longer. Then fig ends up on top.'],
+          answer: '"a is longer than b". The one that comes last in the order is on top.',
+        },
+        {
+          title: 'Keep only one',
+          ask: 'The animation keeps a single mark out of 30, 80 and 50. What is left at the end?',
+          algo: 'pl-cpp-ada-keep',
+          input: { a: '30 80 50', k: '1' },
+          answer: 'The largest, 80. Keeping the best one is the smallest case of keeping the best k.',
+        },
+      ],
     },
     {
       t: 'use',

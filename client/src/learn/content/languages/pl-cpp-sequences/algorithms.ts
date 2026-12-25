@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs, Role } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The sequence containers: a vector that moves to a bigger block, the shift an
@@ -228,4 +229,4 @@ export const cost: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [grow, shift, blocks, link, cost]
+export const algorithms: Algorithm[] = [...stories, grow, shift, blocks, link, cost]

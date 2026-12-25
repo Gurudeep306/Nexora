@@ -1,6 +1,7 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Inputs } from '../../../engine/types'
 import { rarr, rint } from '../../../algorithms/util'
+import { stories } from './stories'
 
 /*
  * The algorithms: sort splitting around a pivot, a comparison put to work,
@@ -285,4 +286,4 @@ export const fold: Algorithm = {
   },
 }
 
-export const algorithms: Algorithm[] = [split, byLength, bounds, compact, fold]
+export const algorithms: Algorithm[] = [...stories, split, byLength, bounds, compact, fold]
