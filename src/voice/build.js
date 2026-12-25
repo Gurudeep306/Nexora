@@ -17,6 +17,7 @@
 const agent = require("../ai/agent");
 const guru = require("./guru");
 const { LANG_CONFIG } = require("../judge");
+const { currentSlug, codeItems } = require("../learn/moved");
 
 const MAX_CODE = 20000;
 
@@ -66,7 +67,9 @@ async function accepted(db, username, problem) {
   if (problem.kind === "learn") {
     const slug = String(problem.id || "");
     if (!/^[\w-]{1,80}$/.test(slug)) return false;
-    const row = await db.get("SELECT status FROM learn_progress WHERE username=? AND item=?", [username, `code:${slug}`]).catch(() => null);
+    // A problem kept once counts the solves of its old copies too (src/learn/moved.js).
+    const keys = codeItems(currentSlug(slug));
+    const row = await db.get(`SELECT status FROM learn_progress WHERE username=? AND item IN (${keys.map(() => "?").join(",")}) ORDER BY status = 'solved' DESC LIMIT 1`, [username, ...keys]).catch(() => null);
     return row?.status === "solved";
   }
   return false;

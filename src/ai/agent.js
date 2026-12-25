@@ -17,6 +17,7 @@ const P = require("./prompts");
 const tools = require("./tools");
 const D = require("./data");
 const { extractAnimation, wantsAnimation } = require("./animation");
+const { currentSlug, codeItems } = require("../learn/moved");
 
 const MAX_ROUNDS = 5;
 const MAX_PARALLEL_TOOLS = 3;
@@ -221,7 +222,9 @@ async function pageContext(rawPage = {}) {
   if (/^\d+$/.test(pid)) {
     problem = await D.getProblem(pid, { maxChars: 5000 }).catch(() => null);
   } else if (pid && /^\/solve\/learn\//.test(page.path || "")) {
-    const r = await get("SELECT status FROM learn_progress WHERE username=? AND item=?", [me(), `code:${pid}`]).catch(() => null);
+    // A problem kept once counts the solves of its old copies too (src/learn/moved.js).
+    const keys = codeItems(currentSlug(pid));
+    const r = await get(`SELECT status FROM learn_progress WHERE username=? AND item IN (${keys.map(() => "?").join(",")}) ORDER BY status IN ('solved', 'correct') DESC LIMIT 1`, [me(), ...keys]).catch(() => null);
     learnSolved = r?.status === "solved" || r?.status === "correct";
   }
   // Checked on the server, never taken from the browser: whether this GATE

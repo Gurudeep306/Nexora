@@ -4,14 +4,11 @@ const T = 'two-pointers'
 
 /** Judged coding problems, one per problem in scripts/learn/problems/two-pointers.py. */
 export const codeQuestions = [
-  codeQ(T, 'tp-c-reverse', 'opposite-ends', 'Reverse the array', 'easy', 'Swap the two ends and walk inwards until they meet.'),
   codeQ(T, 'tp-c-palindrome', 'opposite-ends', 'Valid palindrome', 'easy', 'Compare letters from both ends, skipping anything that is not a letter or digit.'),
   codeQ(T, 'tp-c-almost-palindrome', 'opposite-ends', 'Palindrome after one deletion', 'medium', 'At the first mismatch, try deleting either letter once.'),
   codeQ(T, 'tp-c-reverse-words', 'opposite-ends', 'Reverse the words', 'medium', 'Reverse the order of the words, keeping each word as it is.'),
   codeQ(T, 'tp-c-rotate', 'opposite-ends', 'Rotate right by k', 'medium', 'Rotate right by k with three reversals and no extra array.'),
   codeQ(T, 'tp-c-reverse-vowels', 'opposite-ends', 'Reverse only the vowels', 'easy', 'Swap vowels from both ends, leaving every other letter in place.'),
-  codeQ(T, 'tp-c-dedupe', 'same-direction', 'Remove duplicates from a sorted array', 'easy', 'A reader and a writer keep one copy of each value in place.'),
-  codeQ(T, 'tp-c-move-zeroes', 'same-direction', 'Move zeroes to the end', 'easy', 'Push every zero to the end, keeping the other values in order.'),
   codeQ(T, 'tp-c-remove-value', 'same-direction', 'Remove every copy of a value', 'easy', 'Remove every copy of v in place and print what is left.'),
   codeQ(T, 'tp-c-dedupe-two', 'same-direction', 'At most two copies', 'medium', 'Keep at most two copies of each value in a sorted array.'),
   codeQ(T, 'tp-c-subsequence', 'same-direction', 'Is it a subsequence?', 'easy', 'Can s be found in t in order? One pointer on each string.'),

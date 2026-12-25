@@ -254,16 +254,6 @@ def gen_sorted(lo, hi, nmax=SIZE):
 
 
 check(sol_squares, lambda s: fmt(sorted(x * x for x in read_arr(s)[1])), lambda: gen_sorted(-9, 9, 9))
-add('sa-c-sorted-squares', 'Squares of a sorted array', T, 'merge-sort', 900, ['sorting', 'two pointers'],
-    '<p>The array is sorted in non-decreasing order and may contain negative values. Print the squares of all values, in non-decreasing order.</p><p>Squaring sorts the negatives backwards. Can you do it in O(n), merging from both ends, without sorting again?</p>',
-    '<p>The first line contains n (1 ≤ n ≤ 2·10<sup>5</sup>). The second line contains n integers in non-decreasing order (|a<sub>i</sub>| ≤ 10<sup>4</sup>).</p>',
-    '<p>The n squares in non-decreasing order, separated by spaces.</p>', sol_squares,
-    [in_arr([-4, -1, 0, 3, 10]), in_arr([-7, -3, 2, 3, 11])],
-    [in_arr([0]), in_arr([-5, -4, -3]), in_arr([1, 2, 3]), in_arr([-10**4, 10**4])],
-    lambda: gen_sorted(-10**4, 10**4), large=lambda: gen_sorted(-10**4, 10**4, LARGE),
-    viz='sa-merge')
-
-
 def sol_common(s):
     a, b = read_two(s)
     out, i, j = [], 0, 0
@@ -1100,16 +1090,6 @@ def brute_largest(s):
 
 
 check(sol_largest, brute_largest, lambda: gen_arr(0, 120, 6), rounds=200)
-add('sa-c-largest-number', 'The largest number', T, 'sorting-tool', 1300, ['sorting', 'comparator', 'strings'],
-    '<p>Write all the values next to each other, in some order, to form the largest possible number. Print it without leading zeros (print <code>0</code> if every value is 0).</p><p>Sort the values as strings with the rule “x goes before y when x + y &gt; y + x”.</p>',
-    '<p>The first line contains n (1 ≤ n ≤ 10<sup>5</sup>). The second line contains n integers (0 ≤ a<sub>i</sub> ≤ 10<sup>9</sup>).</p>',
-    '<p>The largest number, as digits.</p>', sol_largest,
-    [in_arr([3, 30, 34, 5, 9]), in_arr([10, 2])],
-    [in_arr([0]), in_arr([0, 0, 0]), in_arr([121, 12]), in_arr([1000000000, 9])],
-    lambda: gen_arr(0, 10**9), large=lambda: gen_arr(0, 10**9, LARGE // 2),
-    viz='sa-pairing')
-
-
 def sol_pairs_le(s):
     n, k, a = read_nk(s)
     a.sort()

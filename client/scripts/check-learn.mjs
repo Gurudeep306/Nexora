@@ -220,8 +220,10 @@ try {
       topic.pages.forEach((p, i) => {
         for (const m of lessonProblems(p, pageKind(p, i, topic.pages.length), meta.flow === true)) err(T, `page ${p.id} (format 2): ${m}`)
       })
-    const unused = [...algos.keys()].filter((id) => !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
-    if (unused.length) warn(T, `animations not used on any page: ${unused.join(', ')}`)
+    // An animation shown in a judged problem's Solution tab is in use too.
+    const inSolutions = new Set([...built.values()].map((p) => p.viz?.algo).filter(Boolean))
+    const unused = [...algos.keys()].filter((id) => !inSolutions.has(id) && !topic.pages.some((p) => [...walk(p.blocks)].some(({ b }) => b.t === 'viz' && b.algo === id)))
+    if (unused.length) warn(T, `animations not used on any page or problem: ${unused.join(', ')}`)
     const nCode = topic.questions.filter((q) => q.kind === 'code').length
     totals.algos += algos.size
     console.log(`✓ ${T}: ${topic.pages.length} pages · ${topic.questions.length - nCode} quiz questions · ${nCode} coding problems · ${algos.size} topic animations`)

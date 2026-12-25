@@ -1,9 +1,7 @@
 import type { Page } from '../../../types'
 import { codeOf, fold } from './lessons1'
-import { kadane as oldKadane, prefixSums, slidingWindow, twoD as oldTwoD, twoPointers } from './pages2'
+import { kadane as oldKadane, twoD as oldTwoD } from './pages2'
 import { indexAsHash as oldIndexAsHash } from './pages3'
-import { prefixHashing, range2d } from './pages4'
-import { kSum, waterProblems, windowCounting } from './pages5'
 import { kadaneVariants, majorityVote as oldMajority, matrixTechniques } from './pages6'
 
 /* Arrays, lesson format 2, lessons 7–10, the cheatsheet and the chapter test. */
@@ -199,16 +197,8 @@ export const cheatsheet: Page = {
     },
     {
       t: 'md',
-      md: '**Pattern practice.** Prefix sums, two pointers and sliding windows each get their own chapter in Level 2. Until those chapters are published, their array lessons are folded below, and their problems are in the list.',
+      md: '**Pattern practice.** Prefix sums, two pointers and sliding windows each have their own chapter in Level 2, with their own animations and problems: [Prefix sums](/courses/dsa/prefix-sums), [Two pointers](/courses/dsa/two-pointers) and [Sliding window](/courses/dsa/sliding-window).',
     },
-    fold('Prefix sums', prefixSums),
-    fold('Prefix sums with a hash map', prefixHashing),
-    fold('Range sums and updates in 2D', range2d),
-    fold('Two pointers', twoPointers),
-    fold('Two sum, three sum and k-sum', kSum),
-    fold('Trapping rain water', waterProblems),
-    fold('Sliding window', slidingWindow),
-    fold('Counting with a window', windowCounting),
     { t: 'check', title: 'Mixed review', ids: ['arr-q-ih-mismatch', 'arr-q-kv-rect', 'arr-q-mt-flat', 'arr-q-mv-trace', 'arr-q-ih-cyclic-trace'] },
   ],
 }

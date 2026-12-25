@@ -6,6 +6,7 @@ const { me } = require('../context');
 const sitemap = require('../sitemap');
 const { peekSettings } = require('../authz/site-settings');
 const { hasAnyAdminPerm } = require('../authz/permissions');
+const { currentSlug, withMovedSolves, currentItem } = require('../learn/moved');
 
 /** May this visitor see this DSA chapter (Admin → Site map, learn.dsa.<topic>)? */
 function chapterOpen(req, topic) {
@@ -92,7 +93,8 @@ function createLearnRouter({ get, all, run }) {
   router.get('/api/learn/problems/:slug', (req, res) => {
     let p;
     try {
-      p = findProblem(req.params.slug);
+      // A problem kept once (src/learn/moved.json) answers at its old address too.
+      p = findProblem(req.params.slug) || findProblem(currentSlug(req.params.slug));
     } catch (e) {
       return res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -141,7 +143,7 @@ function createLearnRouter({ get, all, run }) {
       const rows = await all('SELECT item, status, attempts, first_done_at, updated_at FROM learn_progress WHERE username=?', [u]);
       const items = {};
       for (const r of rows) items[r.item] = { status: r.status, attempts: r.attempts, doneAt: r.first_done_at, updatedAt: r.updated_at };
-      res.json({ ok: true, items });
+      res.json({ ok: true, items: withMovedSolves(items) });
     } catch (e) {
       res.status(500).json({ ok: false, error: errMessage(e) });
     }
@@ -150,7 +152,8 @@ function createLearnRouter({ get, all, run }) {
   router.post('/api/learn/progress', async (req, res) => {
     const u = me();
     if (!u) return res.status(401).json({ ok: false, error: 'Sign in to track progress' });
-    const { item, status } = req.body || {};
+    const { status } = req.body || {};
+    const item = currentItem(req.body?.item);
     if (typeof item !== 'string' || !ITEM_RE.test(item) || !STATUSES.has(status)) {
       return res.status(400).json({ ok: false, error: 'Bad progress item' });
     }

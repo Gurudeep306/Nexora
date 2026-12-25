@@ -1,11 +1,24 @@
 import { trace } from '../../../engine/tracer'
 import type { Algorithm, Range } from '../../../engine/types'
 import { list, rarr, rint } from '../../../algorithms/util'
-import { parseMatrix } from './algorithms2'
 
 /*
  * Arrays — Kadane variants, generalised majority vote, and in-place matrix techniques.
  */
+
+/** Parses "1 2 3; 4 5 6" into a matrix of numbers. */
+export function parseMatrix(text: string, maxR = 6, maxC = 7): number[][] {
+  const rows = String(text)
+    .split(/[;\n|]/)
+    .map((r) => r.trim())
+    .filter(Boolean)
+    .map((r) => r.split(/[\s,]+/).filter(Boolean).map(Number))
+  if (!rows.length) throw new Error('Write the matrix as rows separated by ";", e.g. "1 2; 3 4".')
+  if (rows.some((r) => r.length !== rows[0].length)) throw new Error('Every row must have the same number of values.')
+  if (rows.some((r) => r.some((x) => !Number.isFinite(x)))) throw new Error('Only numbers, please.')
+  if (rows.length > maxR || rows[0].length > maxC) throw new Error(`At most ${maxR} rows and ${maxC} columns.`)
+  return rows
+}
 
 const fmt = (x: number) => (x === -Infinity ? '−∞' : String(x))
 

@@ -18,7 +18,6 @@ export const codeQuestions = [
   codeQ(T, 'dp2-c-interleave', 'edit-distance', 'Shuffle two strings', 'hard', 'Is c a shuffle of a and b that keeps each one\'s order?'),
   codeQ(T, 'dp2-c-edit-k', 'edit-distance', 'Close enough?', 'hard', 'Edit distance of long strings, when only answers up to k matter.'),
   codeQ(T, 'dp2-c-count-pal', 'palindromes', 'Count palindromic substrings', 'medium', 'Count the substrings that read the same both ways.'),
-  codeQ(T, 'dp2-c-longest-pal', 'palindromes', 'Longest palindromic substring', 'medium', 'Find the longest block that is a palindrome.'),
   codeQ(T, 'dp2-c-lps', 'palindromes', 'Longest palindromic subsequence', 'medium', 'The longest palindrome you can keep by deleting letters.'),
   codeQ(T, 'dp2-c-pal-insert', 'palindromes', 'Fewest letters to a palindrome', 'medium', 'Insert as few letters as possible to make a palindrome.'),
   codeQ(T, 'dp2-c-pal-cuts', 'palindromes', 'Palindrome cuts', 'medium', 'Cut a string into the fewest palindromic pieces.'),

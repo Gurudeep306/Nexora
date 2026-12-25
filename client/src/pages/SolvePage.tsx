@@ -1,7 +1,7 @@
 import { codeKey, mark as markLearn } from '@/learn/progress'
 import { judgeOf } from '@/lib/sources'
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ContestBar } from '@/components/contests/hosted/ContestBar'
 import { AddToContest } from '@/components/contests/hosted/Pickers'
 import {
@@ -206,6 +206,12 @@ export default function SolvePage({ custom: customProp = false, learn = false }:
     { skip: !custom },
   )
   const adapted = useMemo(() => (customApi.data ? adaptCustom(customApi.data) : null), [customApi.data])
+  // A Learn problem kept once answers at its old address too: show the address it lives at now.
+  const navigate = useNavigate()
+  const servedId = learn ? customApi.data?.problem?.id : undefined
+  useEffect(() => {
+    if (servedId && servedId !== id) navigate(`/solve/learn/${servedId}${location.search}${location.hash}`, { replace: true })
+  }, [servedId, id, navigate])
   /* Workshop problems reuse the whole IDE; they're judged without problem_id (no XP) */
   const problemApi = useMemo(
     () =>

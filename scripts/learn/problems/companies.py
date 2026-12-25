@@ -1147,14 +1147,6 @@ def sol_squares(s):
     return fmt(sorted(x * x for x in v[1:1 + v[0]]))
 
 
-add('co-c-squares-sorted', 'Squares of a sorted array', T, 'onsite-rounds', 1100, ['two pointers'],
-    '<p>The array is sorted in non-decreasing order and may hold negative values. Print the squares of its values in non-decreasing order, in O(n).</p>',
-    N_SPEC + '<p>The values are sorted, with |a<sub>i</sub>| ≤ 10<sup>7</sup>.</p>', '<p>The sorted squares.</p>', sol_squares,
-    samples=[arr_input([-4, -1, 0, 3, 10]), arr_input([-7, -3, 2, 3, 11])], edge=[arr_input([0]), arr_input([-5, -3, -1]), arr_input([-10**7, 10**7])],
-    rand=lambda: arr_input(sorted(random.randint(-random.choice([10, 10**7]), 10**7) for _ in range(random.randint(1, SIZE)))), n_rand=8,
-    large=lambda: arr_input(sorted(random.randint(-10**7, 10**7) for _ in range(BIG))))
-
-
 def sol_inter(s):
     ls = lines_of(s)
     a = list(map(int, ls[1].split()))
@@ -1271,14 +1263,6 @@ def sol_kth_missing(s):
 def gen_kmiss(n):
     a = sorted(random.sample(range(1, random.choice([n + 5, 3 * n, 10**9]) + 1), n))
     return f"{n} {random.randint(1, random.choice([5, 10**9]))}\n{fmt(a)}\n"
-
-
-add('co-c-kth-missing', 'The k-th missing number', T, 'onsite-rounds', 1500, ['binary search'],
-    '<p>A strictly increasing list of positive integers is given. Print the k-th positive integer that is <b>not</b> in the list. Aim for O(log n): before position i, a<sub>i</sub> − (i + 1) numbers are missing.</p>',
-    '<p>The first line holds n (1 ≤ n ≤ 2·10<sup>5</sup>) and k (1 ≤ k ≤ 10<sup>9</sup>). The second line holds n strictly increasing integers between 1 and 10<sup>9</sup>.</p>',
-    '<p>The k-th missing positive integer.</p>', sol_kth_missing,
-    samples=['5 5\n2 3 4 7 11\n', '4 2\n1 2 3 4\n'], edge=['1 1\n1\n', '1 1\n2\n', '3 1000000000\n1 2 1000000000\n'],
-    rand=lambda: gen_kmiss(random.randint(1, SIZE)), n_rand=8, large=lambda: gen_kmiss(BIG))
 
 
 def sol_topk(s):

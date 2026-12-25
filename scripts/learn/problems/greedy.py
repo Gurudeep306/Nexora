@@ -535,17 +535,6 @@ def sol_chain(s):
     return str(c)
 
 
-add('gr-c-chain', 'Longest chain of pairs', T, 'interval-scheduling', 1100, ['greedy', 'intervals', 'sorting'],
-    '<p>Pair (a, b) has a &lt; b. Pair (c, d) can follow (a, b) if b &lt; c. Using each pair at most once and in any order, '
-    'print the length of the longest chain.</p>',
-    N_LINE + ' Each of the next n lines has <code>a b</code> (−10<sup>9</sup> ≤ a &lt; b ≤ 10<sup>9</sup>).</p>',
-    '<p>One integer.</p>', sol_chain,
-    samples=[pairs_input([(1, 2), (2, 3), (3, 4)]), pairs_input([(1, 2), (7, 8), (4, 5)])],
-    edge=[pairs_input([(-10**9, 10**9)]), pairs_input([(1, 2)] * 3), pairs_input([(1, 3), (3, 5), (5, 7)])],
-    rand=lambda: pairs_input([(lambda a: (a, a + random.randint(1, 30)))(random.randint(-1000, 1000)) for _ in range(random.randint(1, SIZE))]),
-    n_rand=7)
-
-
 def sol_erase(s):
     n = int(s.split()[0])
     return str(n - int(sol_activity(s)))
@@ -1262,17 +1251,6 @@ for _ in range(300):
     from itertools import combinations as _comb
     _cands = [(''.join(_n[i] for i in keep).lstrip('0') or '0') for keep in _comb(range(len(_n)), len(_n) - _k)] or ['0']
     assert sol_remove_k(f"{_n} {_k}\n") == min(_cands, key=_num_key)
-
-add('gr-c-remove-k', 'Remove k digits', T, 'greedy-sweeps', 1600, ['greedy', 'stack', 'monotonic stack'],
-    '<p>Remove exactly <code>k</code> digits from the number so that the digits left, in their original order, form the smallest possible number. '
-    'Print it without leading zeros (print <code>0</code> if nothing or only zeros remain).</p>',
-    '<p>One line: the number (1 to 2·10<sup>5</sup> digits, it may start with zeros), a space, and k (0 ≤ k ≤ number of digits).</p>',
-    '<p>One line: the smallest number.</p>', sol_remove_k,
-    samples=['1432219 3\n', '10200 1\n', '10 2\n'],
-    edge=['12345 2\n', '54321 2\n', '0 0\n', '000123 0\n', '9 1\n', '1111111 3\n'],
-    rand=lambda: (lambda n: f"{''.join(random.choice('0123456789'[:random.randint(2, 10)]) for _ in range(n))} {random.randint(0, n)}\n")(random.randint(1, SIZE)),
-    n_rand=8, viz='gr-remove-digits')
-
 
 def sol_queue(s):
     n, ppl, _ = read_pairs(s)
