@@ -20,7 +20,7 @@ const finger = story({
   id: 'pl-str-story-finger',
   title: 'A finger along the line',
   blurb: 'One question at every letter: does the word begin here?',
-  legend: { window: 'held against the word', found: 'here it is' },
+  legend: { window: 'held against the word', pick: 'here it is' },
   inputs: [
     { name: 'line', label: 'The line (up to 11 characters)', type: 'string', default: 'the cat sat' },
     { name: 'word', label: 'Look for (up to 3)', type: 'string', default: 'at' },
@@ -42,15 +42,15 @@ const finger = story({
     for (let i = 0; i <= last; i++) {
       const fits = word.every((c, k) => line[i + k] === c)
       L.clear()
-      for (let k = 0; k < word.length; k++) L.role(i + k, fits ? 'found' : 'window')
+      for (let k = 0; k < word.length; k++) L.role(i + k, fits ? 'pick' : 'window')
       if (fits) {
-        t.step('yes', `Here stands ${said}. ${i} letter${i === 1 ? '' : 's'} came before it, so its place is ${i}. You don’t read on.`, { passed: i })
+        t.step('yes', `Here stands ${said}. ${i} letter${i === 1 ? '' : 's'} came before it, so its place is ${i}. You don’t read on.`)
         return
       }
-      t.step('no', `“${line.slice(i, i + word.length).join('')}” is not ${said}. One letter on.`, { passed: i + 1 })
+      t.step('no', `“${line.slice(i, i + word.length).join('')}” is not ${said}. One letter on.`)
     }
     L.clear()
-    t.step('none', last < 0 ? 'The word is longer than the line. It can’t be in there.' : 'Too few letters are left for the word to begin. So it isn’t there, and that is an answer too.', { passed: line.length })
+    t.step('none', last < 0 ? 'The word is longer than the line. It can’t be in there.' : 'Too few letters are left for the word to begin. So it isn’t there, and that is an answer too.')
   },
 })
 
@@ -76,11 +76,11 @@ const stamp = story({
     const P = t.array('label', [], { label: 'on the label', dense: true })
     const where = (n: number) => (n === 10 ? 'behind the last character' : `in front of number ${n}, the “${date[n]}”`)
     t.step('start', 'Ten characters, with the numbers 0 to 9 under them.')
-    t.step('first', `The first cut is ${where(from)}.`, { from })
+    t.step('first', `The first cut is ${where(from)}.`)
     for (let k = from; k < to; k++) F.role(k, 'window')
-    t.step('second', `The second cut is ${where(to)}. ${to === from ? 'That is the same place.' : `Between the cuts: ${to} − ${from} = ${to - from}.`}`, { from, to })
+    t.step('second', `The second cut is ${where(to)}. ${to === from ? 'That is the same place.' : `Between the cuts: ${to} − ${from} = ${to - from}.`}`)
     for (let k = from; k < to; k++) P.push(date[k])
-    t.step('label', to === from ? 'Nothing lies between two cuts at the same place. The label stays empty.' : `The label says “${date.slice(from, to).join('')}”. The form still has its whole date.`, { from, to })
+    t.step('label', to === from ? 'Nothing lies between two cuts at the same place. The label stays empty.' : `The label says “${date.slice(from, to).join('')}”. The form still has its whole date.`)
   },
 })
 
@@ -216,20 +216,20 @@ const price = story({
     const H = t.array('head', [0], { label: 'in your head', index: false })
     digits.forEach((_, k) => D.role(k, 'dim'))
     let n = 0
-    t.step('start', 'You can’t see the tag. In your head there is 0.', { price: n })
+    t.step('start', 'You can’t see the tag. In your head there is 0.')
     digits.forEach((d, k) => {
       if (k) D.role(k - 1, null)
       D.role(k, 'active')
       const was = n
       n *= 10
       H.set(0, n)
-      t.step('ten', was ? `Another digit: “${d}”. So ${was} was not the end. It moves one place left and becomes ${n}.` : `“${d}”. ${k ? 'Ten times nothing is still nothing.' : 'It is the first, so there is nothing to move yet.'}`, { price: n })
+      t.step('ten', was ? `Another digit: “${d}”. So ${was} was not the end. It moves one place left and becomes ${n}.` : `“${d}”. ${k ? 'Ten times nothing is still nothing.' : 'It is the first, so there is nothing to move yet.'}`)
       n += d
       H.set(0, n)
-      t.step('add', `Add the ${d}: ${n}. If it ended here, that would be the price.`, { price: n })
+      t.step('add', `Add the ${d}: ${n}. If it ended here, that would be the price.`)
     })
     D.clear()
-    t.step('done', `No more digits. The price is ${n}, and now you can calculate with it.`, { price: n })
+    t.step('done', `No more digits. The price is ${n}, and now you can calculate with it.`)
   },
 })
 

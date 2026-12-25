@@ -14,7 +14,7 @@ const wall = story({
   id: 'pl-grid-story-wall',
   title: 'Reading a times table',
   blurb: 'One number picks a whole row. The other picks one place in it.',
-  legend: { window: 'the row', found: 'where the two meet' },
+  legend: { window: 'the row', pick: 'where the two meet' },
   inputs: [num('a', 'First number', 3, 1, 4), num('b', 'Second number', 2, 1, 5)],
   random: () => ({ a: String(rint(1, 4)), b: String(rint(1, 5)) }),
   plain: [
@@ -29,14 +29,14 @@ const wall = story({
     const G = t.grid('wall', upTo(4).map((r) => upTo(5).map((c) => r * c)), { label: 'on the wall', rowLabels: upTo(4).map(String), colLabels: upTo(5).map(String) })
     t.step('start', `Twenty numbers. How much is ${a} times ${b}?`)
     for (let c = 0; c < 5; c++) G.role(a - 1, c, 'window')
-    t.step('row', `${a} picks a whole row. The other fifteen numbers don’t matter any more.`, { row: a })
-    G.role(a - 1, b - 1, 'found')
-    t.step('along', `${b} picks one place in that row: ${a * b}.`, { row: a, column: b })
+    t.step('row', `${a} picks a whole row. The other fifteen numbers don’t matter any more.`)
+    G.role(a - 1, b - 1, 'pick')
+    t.step('along', `${b} picks one place in that row: ${a * b}.`)
     if (a !== b && b <= 4) {
       G.clear()
-      G.role(b - 1, a - 1, 'found')
-      t.step('turn', `Row ${b}, column ${a} is another place. It has the same number only because this is a times table.`, { row: b, column: a })
-    } else t.step('turn', a === b ? 'Both numbers are the same, so turning them round changes nothing.' : `There is no row ${b}: the table has four rows, but five columns. The order matters.`, { row: a, column: b })
+      G.role(b - 1, a - 1, 'pick')
+      t.step('turn', `Row ${b}, column ${a} is another place. It has the same number only because this is a times table.`)
+    } else t.step('turn', a === b ? 'Both numbers are the same, so turning them round changes nothing.' : `There is no row ${b}: the table has four rows, but five columns. The order matters.`)
   },
 })
 
@@ -45,38 +45,38 @@ const stamps = story({
   id: 'pl-grid-story-stamps',
   title: 'A sheet of stamps in one long strip',
   blurb: 'Cut the sheet into rows and lay them end to end. Where is your stamp now?',
-  legend: { window: 'the row being laid down', dim: 'skipped', found: 'your stamp' },
-  inputs: [num('row', 'Which row? The first is 1', 3, 1, 3), num('place', 'Which stamp in that row? The first is 1', 2, 1, 4)],
-  random: () => ({ row: String(rint(1, 3)), place: String(rint(1, 4)) }),
+  legend: { window: 'the row being laid down', dim: 'skipped', pick: 'your stamp' },
+  inputs: [num('row', 'Which row? The first is 1', 3, 1, 3), num('place', 'Which stamp in that row? The first is 1', 2, 1, 3)],
+  random: () => ({ row: String(rint(1, 3)), place: String(rint(1, 3)) }),
   plain: [
-    ['start', 'a sheet: 3 rows of 4 stamps'],
+    ['start', 'a sheet: 3 rows of 3 stamps'],
     ['cut', 'lay a row at the end'],
     ['rows', 'skip the full rows before yours'],
     ['more', 'skip those before it in its row'],
   ],
   play: (t, v) => {
     const row = whole(v.row, 1, 3, 'a row') - 1
-    const place = whole(v.place, 1, 4, 'a stamp') - 1
-    const sheet = [0, 1, 2].map((r) => upTo(4).map((c) => 'ABCDEFGHIJKL'[r * 4 + c - 1]))
+    const place = whole(v.place, 1, 3, 'a stamp') - 1
+    const sheet = [0, 1, 2].map((r) => upTo(3).map((c) => 'ABCDEFGHI'[r * 3 + c - 1]))
     const G = t.grid('sheet', sheet, { label: 'the sheet', dense: true })
-    const S = t.array('strip', upTo(12).map(() => ''), { label: 'the strip', dense: true })
+    const S = t.array('strip', upTo(9).map(() => ''), { label: 'the strip', dense: true })
     t.step('start', `Your stamp is number ${place + 1} in row ${row + 1}: the ${sheet[row][place]}.`)
     sheet.forEach((stampsHere, r) => {
       G.clear()
       stampsHere.forEach((x, c) => {
         G.role(r, c, 'window')
-        S.set(r * 4 + c, x)
+        S.set(r * 3 + c, x)
       })
       t.step('cut', r ? `Row ${r + 1} follows right behind.` : 'Row 1 goes down first.')
     })
     G.clear()
-    G.role(row, place, 'found')
-    for (let k = 0; k < row * 4; k++) S.role(k, 'dim')
-    t.step('rows', row ? `${row === 1 ? 'One full row comes' : 'Two full rows come'} before yours: skip ${row} × 4 = ${row * 4} stamps.` : 'Yours is the first row. No full row comes before it.', { skipped: row * 4 })
-    const at = row * 4 + place
+    G.role(row, place, 'pick')
+    for (let k = 0; k < row * 3; k++) S.role(k, 'dim')
+    t.step('rows', row ? `${row === 1 ? 'One full row comes' : 'Two full rows come'} before yours: skip ${row} × 3 = ${row * 3} stamps.` : 'Yours is the first row. No full row comes before it.')
+    const at = row * 3 + place
     for (let k = 0; k < at; k++) S.role(k, 'dim')
-    S.role(at, 'found')
-    t.step('more', `${place ? `Then skip ${place} more in its own row` : 'It is the first in its row, so skip no more'}. In all ${at} skipped, without searching.`, { skipped: at })
+    S.role(at, 'pick')
+    t.step('more', `${place ? `Then skip ${place} more in its own row` : 'It is the first in its row, so skip no more'}. In all ${at} skipped, without searching.`)
   },
 })
 
@@ -98,7 +98,7 @@ const shelves = story({
     const n = whole(v.books, 2, 5, 'a number of books')
     const shelfFirst = whole(v.way, 1, 2, 'a way') === 1
     const G = t.grid('shelves', [0, 1].map(() => upTo(n).map(() => 'book')), { label: 'two shelves', rowLabels: ['1', '2'] })
-    t.step('start', shelfFirst ? 'You stand at the first shelf. You will finish it before you leave.' : 'You stand at the first shelf. You will take the first book of each, then the second of each.', { counted: 0, runs: 0 })
+    t.step('start', shelfFirst ? 'You stand at the first shelf. You will finish it before you leave.' : 'You stand at the first shelf. You will take the first book of each, then the second of each.')
     const way = shelfFirst ? [0, 1].flatMap((r) => upTo(n).map((c) => [r, c - 1])) : upTo(n).flatMap((c) => [0, 1].map((r) => [r, c - 1]))
     let runs = 0
     way.forEach(([r, c], k) => {
@@ -106,11 +106,11 @@ const shelves = story({
       if (ran) runs++
       if (k) G.role(way[k - 1][0], way[k - 1][1], 'done')
       G.role(r, c, 'active')
-      t.step(ran ? 'run' : 'here', ran ? `Run to the ${r ? 'second' : 'first'} shelf. Book number ${k + 1}.` : `Book number ${k + 1}, ${k ? 'right beside the last one' : 'right in front of you'}.`, { counted: k + 1, runs })
+      t.step(ran ? 'run' : 'here', ran ? `Run to the ${r ? 'second' : 'first'} shelf. Book number ${k + 1}.` : `Book number ${k + 1}, ${k ? 'right beside the last one' : 'right in front of you'}.`)
     })
     G.role(way[way.length - 1][0], way[way.length - 1][1], 'done')
     const other = shelfFirst ? 2 * n - 1 : 1
-    t.step('done', `${2 * n} books, whichever way you go. You ran ${runs === 1 ? 'once' : `${runs} times`}. The other way it is ${other === 1 ? 'once' : `${other} times`}.`, { counted: 2 * n, runs })
+    t.step('done', `${2 * n} books, whichever way you go. You ran ${runs === 1 ? 'once' : `${runs} times`}. The other way it is ${other === 1 ? 'once' : `${other} times`}.`)
   },
 })
 

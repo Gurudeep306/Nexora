@@ -16,7 +16,7 @@ const office = story({
   id: 'pl-map-story-office',
   title: 'Which box is it in?',
   blurb: 'The first letter of a name leads to the box. The other boxes stay shut.',
-  legend: { window: 'the open box', compare: 'someone else', found: 'this is the one', dim: 'never opened' },
+  legend: { window: 'the open box', compare: 'someone else', pick: 'this is the one', dim: 'never opened' },
   inputs: [{ name: 'who', label: 'Whose letter? (a name from a to e)', type: 'string', default: 'amit' }],
   random: () => ({ who: pick([...PUPILS, 'bob', 'carl']) }),
   plain: [
@@ -30,22 +30,22 @@ const office = story({
     const who = String(v.who ?? '').trim().toLowerCase()
     if (!/^[a-e][a-z]{1,5}$/.test(who)) throw new Error('Use a name of 2 to 6 letters that begins with a, b, c, d or e.')
     const boxes = [...'abcde'].map((l) => PUPILS.filter((p) => p[0] === l))
-    const G = t.grid('wall', boxes.map((b) => [b[0] ?? '', b[1] ?? '']), { label: 'the wall of boxes', rowLabels: [...'abcde'] })
-    t.step('start', `Six letters lie in five boxes. Someone asks: is there one for ${who}?`, { compared: 0 })
+    const G = t.grid('wall', [0, 1].map((k) => boxes.map((b) => b[k] ?? '')), { label: 'the wall of boxes', colLabels: [...'abcde'], dense: true })
+    t.step('start', `Six letters lie in five boxes. Someone asks: is there one for ${who}?`)
     const b = who.charCodeAt(0) - 97
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) G.role(r, c, r === b ? 'window' : 'dim')
-    t.step('box', `${who} begins with ${who[0]}. So open box ${who[0]}, and no other.`, { compared: 0 })
+    for (let k = 0; k < 2; k++) for (let box = 0; box < 5; box++) G.role(k, box, box === b ? 'window' : 'dim')
+    t.step('box', `${who} begins with ${who[0]}. So open box ${who[0]}, and no other.`)
     for (let c = 0; c < boxes[b].length; c++) {
       const here = boxes[b][c]
-      G.role(b, c, here === who ? 'found' : 'compare')
+      G.role(c, b, here === who ? 'pick' : 'compare')
       if (here === who) {
-        t.step('found', `${here}: this is the one. ${c ? 'Two names shared the box, so you compared two' : 'You compared one name'}, not six.`, { compared: c + 1 })
+        t.step('found', `${here}: this is the one. ${c ? 'Two names shared the box, so you compared two' : 'You compared one name'}, not six.`)
         return
       }
-      t.step('other', `${here} begins with ${who[0]} too, but isn’t ${who}.`, { compared: c + 1 })
-      G.role(b, c, 'window')
+      t.step('other', `${here} begins with ${who[0]} too, but isn’t ${who}.`)
+      G.role(c, b, 'window')
     }
-    t.step('none', `Nothing ${boxes[b].length ? 'more ' : ''}in box ${who[0]}. If there were a letter for ${who}, it could only be here. So there is none.`, { compared: boxes[b].length })
+    t.step('none', `Nothing ${boxes[b].length ? 'more ' : ''}in box ${who[0]}. If there were a letter for ${who}, it could only be here. So there is none.`)
   },
 })
 
@@ -68,7 +68,7 @@ const guests = story({
     const V = t.array('visitors', xs, { label: 'the visitors', index: false, dense: true })
     const S = t.grid('sheet', [[1, 2, 3, 4, 5, 6], ['', '', '', '', '', '']], { label: 'houses, and a stamp under each', dense: true })
     let houses = 0
-    t.step('start', `${xs.length} visitors, and no stamp yet.`, { houses })
+    t.step('start', `${xs.length} visitors, and no stamp yet.`)
     xs.forEach((x, k) => {
       V.clear()
       S.clear()
@@ -79,11 +79,11 @@ const guests = story({
         houses++
       }
       S.role(1, x - 1, was ? 'found' : 'new')
-      t.step(was ? 'again' : 'new', was ? `House ${x}: there is a stamp already. The number of houses stays ${houses}.` : `House ${x}: no stamp yet, so this is the first from there. Stamp it.`, { houses })
+      t.step(was ? 'again' : 'new', was ? `House ${x}: there is a stamp already. The number of houses stays ${houses}.` : `House ${x}: no stamp yet, so this is the first from there. Stamp it.`)
     })
     V.clear()
     S.clear()
-    t.step('done', `${xs.length} visitors, ${houses} different house${houses === 1 ? '' : 's'}. For each visitor you looked at one place, never back through the list.`, { houses })
+    t.step('done', `${xs.length} visitors, ${houses} different house${houses === 1 ? '' : 's'}. For each visitor you looked at one place, never back through the list.`)
   },
 })
 
@@ -92,12 +92,12 @@ const signs = story({
   id: 'pl-map-story-signs',
   title: 'Marks beside the signs',
   blurb: 'Nobody told you which signs there are. The sheet grows by itself.',
-  legend: { active: 'the sign now', new: 'a new line on the sheet', write: 'one mark more', best: 'comes most often' },
+  legend: { active: 'the sign now', new: 'a new place on the sheet', write: 'one mark more', pick: 'comes most often' },
   inputs: [{ name: 'message', label: 'The message (3 to 9 signs: letters stand for the figures)', type: 'string', default: 'kmkpkm' }],
   random: () => ({ message: pick(['kmkpkm', 'zzxyzx', 'abcab', 'ttt']) }),
   plain: [
     ['start', 'an empty sheet'],
-    ['new', 'a new sign: new line, one mark'],
+    ['new', 'a new sign: new place, one mark'],
     ['more', 'a known sign: one mark more'],
     ['done', 'which has the most marks?'],
   ],
@@ -105,23 +105,28 @@ const signs = story({
     const xs = [...String(v.message ?? '').trim().toLowerCase()]
     if (xs.length < 3 || xs.length > 9 || xs.some((c) => !/[a-z]/.test(c)) || new Set(xs).size > 6) throw new Error('Use 3 to 9 letters, at most 6 different ones.')
     const M = t.array('message', xs, { label: 'the message', index: false, dense: true })
-    const S = t.map('sheet', { label: 'marks on your sheet' })
+    const S = t.grid('sheet', [0, 1].map(() => ['', '', '', '', '', '']), { label: 'your sheet: a sign, and its marks', dense: true })
+    const marks = new Map<string, number>()
     t.step('start', `${xs.length} signs. You don’t know yet how many different ones.`)
     xs.forEach((c, k) => {
       M.clear()
       S.clear()
       M.role(k, 'active')
-      const known = S.has(c)
-      S.add(c)
-      S.mark(c, known ? 'write' : 'new')
-      t.step(known ? 'more' : 'new', known ? `${c} again. Go to its line: that makes ${S.get(c)}.` : `${c} is new. Begin a line for it, with one mark.`, { read: k + 1 })
+      const known = marks.has(c)
+      marks.set(c, (marks.get(c) ?? 0) + 1)
+      const at = [...marks.keys()].indexOf(c)
+      S.set(0, at, c)
+      S.set(1, at, marks.get(c)!)
+      S.role(1, at, known ? 'write' : 'new')
+      t.step(known ? 'more' : 'new', known ? `${c} again. Go to its place: that makes ${marks.get(c)}.` : `${c} is new. Begin a place for it, with one mark.`)
     })
     M.clear()
     S.clear()
-    const top = S.entries.reduce((a, b) => (Number(b.v) > Number(a.v) ? b : a))
-    const even = S.entries.filter((e) => e.v === top.v).length > 1
-    if (!even) S.mark(top.k, 'best')
-    t.step('done', even ? `One walk through the message, and all the counts are there. More than one sign came ${times(Number(top.v))}.` : `One walk through the message. ${top.k} came most often: ${times(Number(top.v))}. In English, that may well be an e.`, { read: xs.length })
+    const most = Math.max(...marks.values())
+    const winners = [...marks.keys()].filter((c) => marks.get(c) === most)
+    const even = winners.length > 1
+    if (!even) S.role(1, [...marks.keys()].indexOf(winners[0]), 'pick')
+    t.step('done', even ? `One walk through the message, and all the counts are there. More than one sign came ${times(most)}.` : `One walk through the message. ${winners[0]} came most often: ${times(most)}. In English, that may well be an e.`)
   },
 })
 
@@ -168,7 +173,7 @@ const board = story({
   id: 'pl-map-story-board',
   title: 'What stands on the label?',
   blurb: 'One piece on a board, and a label that says where. Can someone else read it?',
-  legend: { found: 'the piece', window: 'also fits the label', active: 'the place someone asks about' },
+  legend: { pick: 'the piece', window: 'also fits the label', active: 'the place someone asks about' },
   inputs: [
     { name: 'piece', label: 'Row and column of the piece (0 to 2)', type: 'string', default: '0 1' },
     { name: 'asked', label: 'Row and column someone asks about (0 to 2)', type: 'string', default: '1 0' },
@@ -190,9 +195,9 @@ const board = story({
     const [r, c] = place(v.piece, 'the piece')
     const [r2, c2] = place(v.asked, 'the question')
     const same = r === r2 && c === c2
-    const G = t.grid('board', [0, 1, 2].map((i) => [0, 1, 2].map((j) => (i === r && j === c ? 'X' : ''))), { label: 'the board', rowLabels: ['0', '1', '2'], colLabels: ['0', '1', '2'] })
+    const G = t.grid('board', [0, 1, 2].map((i) => [0, 1, 2].map((j) => (i === r && j === c ? 'X' : ''))), { label: 'the board', rowLabels: ['0', '1', '2'], colLabels: ['0', '1', '2'], dense: true })
     const L = t.array('label', ['?'], { label: 'the label', index: false })
-    G.role(r, c, 'found')
+    G.role(r, c, 'pick')
     t.step('start', `The X stands in row ${r}, column ${c}. Write a label, so that others know where.`)
     L.set(0, r + c)
     let fits = 0
@@ -200,18 +205,18 @@ const board = story({
       fits++
       if (i !== r || j !== c) G.role(i, j, 'window')
     }
-    t.step('sum', `A label with the sum: ${r} + ${c} = ${r + c}. ${fits === 1 ? 'Only one place has this sum, by luck.' : `But ${fits} places have this sum.`}`, { label: r + c })
+    t.step('sum', `A label with the sum: ${r} + ${c} = ${r + c}. ${fits === 1 ? 'Only one place has this sum, by luck.' : `But ${fits} places have this sum.`}`)
     G.clear()
     G.role(r2, c2, 'active')
     const fooled = !same && r2 + c2 === r + c
-    t.step('wrong', `Is the X in row ${r2}, column ${c2}? ${r2} + ${c2} = ${r2 + c2}. ${fooled ? 'The label says yes, and that is wrong.' : same ? 'The label says yes. This time it is true.' : 'The label says no. It was lucky this time.'}`, { label: r + c })
+    t.step('wrong', `Is the X in row ${r2}, column ${c2}? ${r2} + ${c2} = ${r2 + c2}. ${fooled ? 'The label says yes, and that is wrong.' : same ? 'The label says yes. This time it is true.' : 'The label says no. It was lucky this time.'}`)
     G.clear()
-    G.role(r, c, 'found')
+    G.role(r, c, 'pick')
     L.set(0, `${r}, ${c}`)
-    t.step('both', `A label with both numbers: ${r}, ${c}. Exactly one place on the board fits it.`, { label: `${r}, ${c}` })
+    t.step('both', `A label with both numbers: ${r}, ${c}. Exactly one place on the board fits it.`)
     G.clear()
-    G.role(r2, c2, same ? 'found' : 'active')
-    t.step('right', same ? `Row ${r2}, column ${c2}? Both numbers agree. Yes.` : `Row ${r2}, column ${c2}? ${r2 !== r && c2 !== c ? 'Neither number agrees' : `The ${r2 !== r ? 'row' : 'column'} doesn’t agree`}. No, and that is always right.`, { label: `${r}, ${c}` })
+    G.role(r2, c2, same ? 'pick' : 'active')
+    t.step('right', same ? `Row ${r2}, column ${c2}? Both numbers agree. Yes.` : `Row ${r2}, column ${c2}? ${r2 !== r && c2 !== c ? 'Neither number agrees' : `The ${r2 !== r ? 'row' : 'column'} doesn’t agree`}. No, and that is always right.`)
   },
 })
 

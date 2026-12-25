@@ -379,10 +379,10 @@ const comprehensions: Page = {
       t: 'tries',
       items: [
         {
-          title: 'Letters for the badge',
-          ask: 'The names are asha, om and ravi. You want the first letters of the names with more than 2 letters. Which station does what?',
-          work: ['Filter: more than 2 letters. om falls out.', 'Map: take the first letter. a and r.', 'Reduce: put them side by side.'],
-          answer: '“ar”. Reduce isn’t only for sums.',
+          title: 'The heaviest small parcel',
+          ask: 'Parcels weigh 7, 30, 4 and 9 kg. The van takes up to 10 kg. How heavy is the heaviest one inside?',
+          work: ['Filter: up to 10 kg. The 30 falls out.', 'Map: nothing has to change, so leave this station out.', 'Reduce: keep the larger of two, 7, then 7, then 9.'],
+          answer: '9 kg. Not every line needs all three, and reduce isn’t only for sums.',
         },
         {
           title: 'How many passed?',

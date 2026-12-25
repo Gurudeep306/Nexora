@@ -194,13 +194,13 @@ const memory: Page = {
     {
       t: 'start',
       title: 'How a grid fits into one long line',
-      scene: 'A sheet has 12 stamps, 3 rows of 4. You cut it into rows and lay them end to end. Where is the second stamp of the third row now?',
+      scene: 'A sheet has 9 stamps, 3 rows of 3. You cut it into rows and lay them end to end. Where is the second stamp of the third row now?',
       before: 'You could keep every row by itself: first find the row, then the place in it.',
       trouble: 'Rows made one by one may lie far apart. For a picture with thousands of rows, that costs time and room.',
       idea: 'Lay the rows **end to end in one list**. Skip the full rows before yours, then a few more places.',
       like: [
         ['scissors', 'The rows, laid end to end', 'the one long list `line`'],
-        ['skip', 'Skip two rows of 4', '`r * cols`'],
+        ['skip', 'Skip two rows of 3', '`r * cols`'],
         ['plus', 'Then one stamp more', '`+ c`'],
       ],
       terms: [['Width', 'How long one row is: the number of columns.']],
@@ -210,10 +210,10 @@ const memory: Page = {
       t: 'reason',
       steps: [
         ['Memory has no rows. How do I put a table in it?', 'It is one long line of places. So the rows must go in one behind the other.'],
-        ['Is it still clear where a row begins?', 'Yes, if all the rows are equally long. After 4 places the second one begins, after 8 the third.'],
+        ['Is it still clear where a row begins?', 'Yes, if all the rows are equally long. After 3 places the second one begins, after 6 the third.'],
         ['I want row 2, column 1. What lies before it?', 'Two whole rows, and one item of its own row.'],
-        ['Can I count that without walking?', 'Two rows of 4 are 8 places. One more makes 9. A multiplication and an addition, however large the table is.'],
-        ['And from 9 back to row and column?', 'How many full fours fit into 9? Two, and 1 is left over. So row 2, column 1.'],
+        ['Can I count that without walking?', 'Two rows of 3 are 6 places. One more makes 7. A multiplication and an addition, however large the table is.'],
+        ['And from 7 back to row and column?', 'How many full threes fit into 7? Two, and 1 is left over. So row 2, column 1.'],
         ['What is this way of storing called?', 'Row after row in one line, found with row × width + column: **row-major order**.'],
       ],
     },
@@ -242,7 +242,7 @@ const memory: Page = {
     },
     {
       t: 'worked',
-      title: 'The second stamp of the third row',
+      title: 'Now with rows of 4',
       goal: 'The numbers 1 to 12 stand for 3 rows of 4. Find row 2, column 1.',
       lab: 'flat',
       rows: [

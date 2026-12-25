@@ -26,17 +26,17 @@ const doctor = story({
     const n = whole(v.people, 0, 5, 'a number of people')
     const Q = t.array('room', NAMES.slice(0, n), { label: 'waiting (the doctor can’t see this)', index: false })
     const D = t.array('doctor', [], { label: 'with the doctor', capacity: 1, index: false })
-    t.step('start', 'The doctor doesn’t know how many are waiting. Perhaps nobody.', { calls: 0 })
+    t.step('start', 'The doctor doesn’t know how many are waiting. Perhaps nobody.')
     for (let k = 0; k < n; k++) {
       Q.remove(0)
       if (D.length) D.set(0, NAMES[k])
       else D.push(NAMES[k])
       D.role(0, 'active')
-      t.step('comes', `“Next, please!” ${NAMES[k]} comes in. Is anyone else waiting? Only the next call can tell.`, { calls: k + 1 })
+      t.step('comes', `“Next, please!” ${NAMES[k]} comes in. Is anyone else waiting? Only the next call can tell.`)
     }
     if (D.length) D.remove(0)
     D.clear()
-    t.step('nobody', `“Next, please!” Nobody comes. ${n ? `${n} ${n === 1 ? 'person' : 'people'}, ${n + 1} calls: the last one said that it was over.` : 'One call was enough to know that the room is empty.'}`, { calls: n + 1 })
+    t.step('nobody', `“Next, please!” Nobody comes. ${n ? `${n} ${n === 1 ? 'person' : 'people'}, ${n + 1} calls: the last one said that it was over.` : 'One call was enough to know that the room is empty.'}`)
   },
 })
 
@@ -109,26 +109,26 @@ const sale = story({
     const P = t.array('old', prices, { label: 'old prices', index: false })
     const N = t.array('new', [], { label: 'new tags', index: false })
     let sum = 0
-    t.step('start', `${prices.length} things. Only those that cost 100 or more are in the sale.`, { sum })
+    t.step('start', `${prices.length} things. Only those that cost 100 or more are in the sale.`)
     prices.forEach((p, k) => {
       P.role(k, p >= 100 ? 'active' : 'removed')
       N.clear()
       if (p < 100) {
-        t.step('out', `${p} is below 100. The other two people never see it.`, { sum })
+        t.step('out', `${p} is below 100. The other two people never see it.`)
         P.role(k, 'dim')
         return
       }
-      t.step('in', `${p} is 100 or more. On to the second person.`, { sum })
+      t.step('in', `${p} is 100 or more. On to the second person.`)
       N.push(p - 10)
       N.role(N.length - 1, 'new')
-      t.step('tag', `10 less: a new tag with ${p - 10}. The old tag stays as it was.`, { sum })
+      t.step('tag', `10 less: a new tag with ${p - 10}. The old tag stays as it was.`)
       sum += p - 10
-      t.step('add', `The sum grows to ${sum}.`, { sum })
+      t.step('add', `The sum grows to ${sum}.`)
       P.role(k, null)
     })
     N.clear()
     P.clear()
-    t.step('done', N.length ? `${N.length} new tag${N.length === 1 ? '' : 's'}, and together ${sum}.` : 'Nothing was in the sale. No tag was written, and the sum is still the 0 it began with.', { sum })
+    t.step('done', N.length ? `${N.length} new tag${N.length === 1 ? '' : 's'}, and together ${sum}.` : 'Nothing was in the sale. No tag was written, and the sum is still the 0 it began with.')
   },
 })
 
@@ -137,7 +137,7 @@ const mirror = story({
   id: 'pl-it-story-mirror',
   title: 'The first mirror number',
   blurb: 'Nobody knows how far you must go. So never prepare more than one number.',
-  legend: { compare: 'the two ends', found: 'the same from both ends' },
+  legend: { compare: 'the two ends', pick: 'the same from both ends' },
   inputs: [num('above', 'Above which number?', 99, 9, 990)],
   random: () => ({ above: String([99, 135, 250, 57, 996 - 10 * rint(1, 9)][rint(0, 4)]) }),
   plain: [
@@ -148,7 +148,7 @@ const mirror = story({
   play: (t, v) => {
     const above = whole(v.above, 9, 990)
     const A = t.array('digits', [...String(above + 1)].map(() => ''), { label: 'the number you try', index: false })
-    t.step('start', `Which is the first number above ${above} that reads the same from both ends? It could be near or far.`, { tried: 0 })
+    t.step('start', `Which is the first number above ${above} that reads the same from both ends? It could be near or far.`)
     for (let x = above + 1, tried = 1; ; x++, tried++) {
       const d = [...String(x)]
       while (A.length < d.length) A.push('')
@@ -156,13 +156,13 @@ const mirror = story({
       A.clear()
       const end = d.length - 1
       const same = d[0] === d[end]
-      A.role(0, same ? 'found' : 'compare')
-      A.role(end, same ? 'found' : 'compare')
+      A.role(0, same ? 'pick' : 'compare')
+      A.role(end, same ? 'pick' : 'compare')
       if (same) {
-        t.step('yes', `${x}: ${d[0]} and ${d[end]} agree${d.length === 3 ? ', and the middle is its own mirror' : ''}. Stop. You tried ${tried} number${tried === 1 ? '' : 's'}, and nobody ever thought of ${x + 1}.`, { tried })
+        t.step('yes', `${x}: ${d[0]} and ${d[end]} agree${d.length === 3 ? ', and the middle is its own mirror' : ''}. Stop. You tried ${tried} number${tried === 1 ? '' : 's'}, and nobody ever thought of ${x + 1}.`)
         return
       }
-      t.step('no', `${x}: ${d[0]} and ${d[end]} differ. Forget it, take the next.`, { tried })
+      t.step('no', `${x}: ${d[0]} and ${d[end]} differ. Forget it, take the next.`)
     }
   },
 })
@@ -187,22 +187,22 @@ const friend = story({
     const S = t.array('said', [], { label: 'said aloud', index: false, dense: true })
     let a = 0
     let b = 1
-    t.step('start', 'Two numbers in mind, and nothing is said yet. Your friend waits for you.', { nods: 0 })
+    t.step('start', 'Two numbers in mind, and nothing is said yet. Your friend waits for you.')
     for (let k = 1; k <= nods; k++) {
       S.clear()
       S.push(a)
       S.role(k - 1, 'active')
       M.clear()
-      t.step('say', `You nod. Your friend says ${a}.`, { nods: k })
+      t.step('say', `You nod. Your friend says ${a}.`)
       const sum = a + b
       a = b
       b = sum
       M.set(0, a)
       M.set(1, b)
       S.clear()
-      t.step('ready', `Now ${a} and ${b} are in mind. And your friend waits again.`, { nods: k })
+      t.step('ready', `Now ${a} and ${b} are in mind. And your friend waits again.`)
     }
-    t.step('done', nods ? `${nods} nod${nods === 1 ? '' : 's'}, ${nods} number${nods === 1 ? '' : 's'}. There would always be one more, but nobody asks for it.` : 'You never nodded, so not one number was said. The endless row costs nothing.', { nods })
+    t.step('done', nods ? `${nods} nod${nods === 1 ? '' : 's'}, ${nods} number${nods === 1 ? '' : 's'}. There would always be one more, but nobody asks for it.` : 'You never nodded, so not one number was said. The endless row costs nothing.')
   },
 })
 
