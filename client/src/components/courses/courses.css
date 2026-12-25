@@ -309,58 +309,12 @@
   }
 }
 
-/* ── a subject's own web, full size (SubjectWeb) ───────────────────────── */
+/* ── a subject's own map (SubjectWeb): sizes and places come from chapterMap.ts, so it always fits ── */
 .sw {
   margin: 0 0 28px;
 }
-.sw-scroll {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  padding-bottom: 4px;
-}
-/* Phones: the web as steps, top to bottom (no sideways scroll). Wider screens draw the web;
-   a chapter box never shrinks below 132px, so a long chain scrolls sideways instead. */
-.sw-steps {
-  display: none;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-@media (max-width: 640px) {
-  .sw-scroll {
-    display: none;
-  }
-  .sw-steps {
-    display: grid;
-    gap: 18px;
-  }
-  .sw-step {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  .sw-step[data-cols='2'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  /* a short line down to the next row: "then" */
-  .sw-step + .sw-step::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: -16px;
-    height: 14px;
-    width: 1.4px;
-    background: color-mix(in oklab, var(--color-text-primary) 24%, transparent);
-  }
-  .sw-steps .sw-chapter {
-    position: relative;
-    min-height: 72px;
-  }
-}
 .sw-plane {
   position: relative;
-  width: 100%;
   margin: 0 auto;
 }
 .sw-links {
@@ -374,83 +328,65 @@
   fill: none;
   stroke: color-mix(in oklab, var(--color-text-primary) 24%, transparent);
   stroke-width: 1.4;
-  vector-effect: non-scaling-stroke;
 }
 .sw-link.is-lit {
   stroke: color-mix(in oklab, var(--cm-tone) 70%, var(--color-text-secondary));
 }
 .sw-chapter {
   position: absolute;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-  column-gap: 10px;
-  align-items: center;
-  padding: 10px 12px 12px;
-  border-radius: 15px;
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sw-gap);
+  padding: var(--sw-pad);
   text-decoration: none;
   overflow: hidden;
-  transition:
-    opacity 0.2s ease,
-    box-shadow 0.2s ease;
 }
-.sw-chapter:hover,
-.sw-chapter:focus-visible {
-  box-shadow: var(--ui-solid-hover);
+.sw-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sw-badge-gap);
+  min-width: 0;
 }
-.sw-chapter:focus-visible {
-  outline: 2px solid var(--color-accent-brand);
-  outline-offset: 2px;
+/* Compact boxes: the number is the start of the title's first line. */
+.sw-plane[data-compact] .sw-top {
+  display: block;
+  font-size: var(--sw-title);
+  line-height: var(--sw-title-lh);
 }
-.sw-chapter[data-state='new'] {
-  opacity: 0.66;
+.sw-plane[data-compact] .sw-top .sw-n {
+  float: left;
+  height: calc(var(--sw-title) * var(--sw-title-lh));
+  margin-right: var(--sw-badge-gap);
 }
 .sw-n {
-  grid-row: 1 / 3;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--cm-tone) 60%, var(--color-text-muted));
-}
-.sw-chapter[data-state='going'] .sw-n {
-  background: linear-gradient(90deg, color-mix(in oklab, var(--cm-tone) 35%, transparent) 50%, transparent 50%);
-}
-.sw-chapter[data-state='done'] .sw-n {
-  background: color-mix(in oklab, var(--cm-tone) 72%, var(--color-text-secondary));
-  color: var(--color-bg-app);
+  flex: none;
+  width: var(--sw-badge);
+  height: var(--sw-badge);
+  font-size: var(--sw-meta);
+  line-height: 1;
 }
 .sw-title {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: var(--sw-title);
+  line-height: var(--sw-title-lh);
 }
 .sw-meta {
-  font-size: 12px;
-  color: var(--color-text-muted);
+  font-size: var(--sw-meta);
+  line-height: var(--sw-meta-lh);
+  white-space: nowrap;
 }
 .sw-bar {
   position: absolute;
-  left: 12px;
-  right: 12px;
+  left: 10px;
+  right: 10px;
   bottom: 0;
   height: 2px;
-  background: color-mix(in oklab, var(--color-text-primary) 8%, transparent);
 }
 .sw-bar > span {
   display: block;
   height: 100%;
-  background: color-mix(in oklab, var(--cm-tone) 72%, var(--color-text-secondary));
 }
 
 /* ── a lesson's place in its chapter (ChapterTrail) ────────────────────── */
@@ -656,37 +592,4 @@
     justify-content: center;
     padding: 0;
   }
-}
-
-/*
-  A chapter box shrinks with the web when a subject has many chapters side by
-  side (DSA has seven), so its type and spacing follow the box's drawn width
-  (--sw-box is the box's share of the plane) instead of overflowing it.
-*/
-.sw-plane {
-  container-type: inline-size;
-  --sw-bw: calc(var(--sw-box, 0.2) * 100cqi);
-}
-.sw-plane .sw-chapter {
-  grid-template-rows: auto auto;
-  align-content: center;
-  row-gap: 1px;
-  column-gap: clamp(6px, calc(var(--sw-bw) * 0.05), 10px);
-  padding: clamp(5px, calc(var(--sw-bw) * 0.05), 10px) clamp(8px, calc(var(--sw-bw) * 0.06), 12px);
-}
-.sw-plane .sw-title {
-  font-size: clamp(11px, calc(var(--sw-bw) * 0.068), 14px);
-  line-height: 1.18;
-}
-.sw-plane .sw-meta {
-  font-size: clamp(10px, calc(var(--sw-bw) * 0.058), 12px);
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.sw-plane .sw-n {
-  width: clamp(20px, calc(var(--sw-bw) * 0.13), 26px);
-  height: clamp(20px, calc(var(--sw-bw) * 0.13), 26px);
-  font-size: clamp(10px, calc(var(--sw-bw) * 0.058), 12px);
 }
