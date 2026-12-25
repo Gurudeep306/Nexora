@@ -22,23 +22,21 @@
 
 :root[data-ui='ink'] .rf-grid {
   /* The side panels stay at the window's edges and the column takes the room between them,
-     growing when a panel folds (owner, 2026-12-18: "notes full screen, no clutter, nothing shifts").
-     The prose keeps a reading measure: 680 with both panels open, 760 with one folded, 840 with both;
-     the reading-width setting (Standard / Wide / Full, components/reader/panels.ts) moves that cap. */
-  --rf-max: var(--read-max);
+     growing when a panel folds. Every lesson of every course fills that room (owner, 2026-12-25:
+     no empty bands beside the text; folding a side makes it wider), up to --lesson-max on very large screens; the type grows a
+     little with it. Drawings stop at --lesson-fig, centred, so they never blow up. */
+  --rf-max: var(--lesson-max);
   display: grid; align-items: start;
   column-gap: var(--s7);
   grid-template-columns: 264px minmax(0, 1fr) 224px;
   padding-block: var(--s6) var(--s8); padding-inline: var(--s5);
 }
-:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 224px; --rf-max: calc(var(--read-max) + 80px); }
-:root[data-ui='ink'] .rf-grid[data-toc='folded'] { grid-template-columns: 264px minmax(0, 1fr) 48px; --rf-max: calc(var(--read-max) + 80px); }
-:root[data-ui='ink'] .rf-grid[data-rail='folded'][data-toc='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: calc(var(--read-max) + 160px); }
+:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 224px; --rf-max: var(--lesson-max-one); }
+:root[data-ui='ink'] .rf-grid[data-toc='folded'] { grid-template-columns: 264px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-one); }
+:root[data-ui='ink'] .rf-grid[data-rail='folded'][data-toc='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }
 :root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='open'] { grid-template-columns: 264px minmax(0, 1fr) 224px; }
-:root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: calc(var(--read-max) + 160px); }
-:root[data-ui='ink'] .rf-grid[data-rail='sheet'] { grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: var(--s5); --rf-max: calc(var(--read-max) + 120px); }
-:root[data-ui='ink'] .rf-grid[data-width='standard'] { --rf-max: var(--read-max); }
-:root[data-ui='ink'] .rf-grid[data-width='full'] { --rf-max: 100%; }
+:root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }
+:root[data-ui='ink'] .rf-grid[data-rail='sheet'] { grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: var(--s5); }
 :root[data-ui='ink'] .rf[data-vp='phone'] .rf-grid { display: block; padding: var(--s4) var(--s4) var(--s8); }
 
 :root[data-ui='ink'] .rf-rail,
@@ -48,7 +46,17 @@
   display: flex; flex-direction: column; min-inline-size: 0;
 }
 :root[data-ui='ink'] .rf-grid[data-toc='none'] .rf-rail { grid-column: 1; }
-:root[data-ui='ink'] .rf-col { --read-measure: 100%; position: relative; grid-column: 2; justify-self: center; inline-size: 100%; max-inline-size: var(--rf-max); min-inline-size: 0; transition: max-inline-size 320ms var(--ease-move); }
+:root[data-ui='ink'] .rf-col { --read-measure: 100%; --read-max: 100%; position: relative; grid-column: 2; justify-self: center; inline-size: 100%; max-inline-size: var(--rf-max); min-inline-size: 0; transition: max-inline-size 320ms var(--ease-move); }
+@media (min-width: 1440px) { :root[data-ui='ink'] .rf-col { --t-read: 1.1875rem; } }
+@media (min-width: 1800px) { :root[data-ui='ink'] .rf-col { --t-read: 1.25rem; } }
+/* One text size for every course: DSA, languages and AI prose (.nx-read) reads like the written notes. */
+:root[data-ui='ink'] .rf-col .nx-read { --read-size: var(--t-read); --read-leading: var(--lh-read); }
+/* Wide figures sit in the middle of their box (the size is needed: a figure is its own container, so auto margins alone collapse it to 0). */
+:root[data-ui='ink'] .rf-col .fig[data-width='wide'] { inline-size: 100%; margin-inline: auto; }
+:root[data-ui='ink'] .rf-col .fig:not([data-width]),
+:root[data-ui='ink'] .rf-col .fig[data-width='column'] { max-width: var(--lesson-fig); }
+:root[data-ui='ink'] .rf-col .fig[data-code] { max-width: 1120px; }
+:root[data-ui='ink'] .rf-col [data-slot='figure'][data-width='column'] { inline-size: min(var(--lesson-fig), 100%); margin-inline: auto; }
 /* Focus reading: one quiet button at the column's top corner folds both panels (\ does the same). */
 :root[data-ui='ink'] .rf-focus-btn { position: absolute; inset-block-start: 0; inset-inline-end: calc(-1 * var(--s7) + var(--s1)); color: var(--text-3); }
 :root[data-ui='ink'] .rf-focus-btn:hover { color: var(--text); }

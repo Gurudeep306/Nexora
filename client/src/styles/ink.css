@@ -21,6 +21,11 @@
   --page-margin: 16px;
   --content-max: 1280px;
   --read-max: 680px;
+  /* A lesson's column, the same in every course: with both side panels open, one folded, both folded; and its drawings. */
+  --lesson-max: 1280px;
+  --lesson-max-one: 1480px;
+  --lesson-max-folded: 1680px;
+  --lesson-fig: 800px;
   --form-max: 640px;
   --list-max: 1120px;
   --table-max: 1440px;
