@@ -15,6 +15,7 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [10.md](10.md) | the Python track | launch branch, `c46d7ebfd`; all twelve lines at `9fd7a3ac` |
 | [11.md](11.md) | the Java track | launch branch, `9fd7a3ac` |
 | [13.md](13.md) | the JavaScript track | launch branch, `9fd7a3ac` |
+| [14.md](14.md) | the Go track | launch branch, `9fd7a3ac` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
 | [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
@@ -57,7 +58,10 @@ Limits agreed with the authors: the old blocks keep about 150 words a page; the 
 | Loops ([01.md](01.md)) | yes | |
 | Start and Values, six stops ([03.md](03.md)) | yes | |
 | Conditions, if and patterns ([04.md](04.md)) | yes, but for `truthiness` | D1 to D4 |
-| The Python track ([10.md](10.md)) | yes, but for two pages | P1 to P7 |
+| The Python track ([10.md](10.md)) | yes | P8 to P15 |
+| The Java track ([11.md](11.md)) | yes | J1 to J5 |
+| The JavaScript track ([13.md](13.md)) | yes | S1 to S8 |
+| The Go track ([14.md](14.md)) | yes | G1 to G10 |
 | The other nineteen shared stops | not there yet | |
 
 The shared faults
