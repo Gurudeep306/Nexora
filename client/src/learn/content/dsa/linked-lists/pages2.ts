@@ -15,6 +15,55 @@ export const reversal: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'A list holds your bank payments from oldest to newest. The screen must show the newest first, and the list only walks forwards.',
+      first: 'Copy all n payments into an array, then build a second list from the array, back to front.',
+      hurts: 'It works, but n extra cells and n new nodes are used, although every box you need already exists.',
+      idea: 'Look at 1 → 2 → 3 and 3 → 2 → 1. The boxes are the same; **only the arrows turned round**. So flip one arrow per node.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'In place', md: 'Using the nodes that are there, with only a few extra variables.' },
+        { term: 'prev, cur, nxt', md: 'Three pointers: behind you, where you stand, and ahead.' },
+        { term: 'Sublist', md: 'A part of the list, such as positions 2 to 5.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-payments',
+      caption: 'First the careless way, then the careful one. Watch who is held on to.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'What is different in the finished list?', md: 'Write both down: 1 → 2 → 3 and 3 → 2 → 1. The boxes are the same. Only each arrow points the other way.' },
+        { ask: 'Can I turn one arrow by itself?', md: 'Yes: node 2 must point to 1. So when I stand on 2, I need to know who came before.' },
+        { ask: 'What do I destroy when I turn it?', md: 'The way to 3. So before turning, I must hold on to 3.' },
+        { ask: 'What do I have to remember, then?', md: 'Three things: the one before, the one I stand on, and the one after. Nothing else about the list matters.' },
+        { ask: 'What is true after each step?', md: 'Everything behind me is already reversed, everything ahead is untouched. When nothing is ahead, I am finished: **reversal with three pointers**.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## The one danger
+
+You stand on 2 and want it to point back to 1. But 2's arrow was your only way to 3. Flip it and 3 is lost.
+
+So hold on to three nodes: the one behind you (\`prev\`), the one you stand on (\`cur\`), and the one ahead (\`nxt\`), saved **before** you flip. It is like crossing a stream on stones: look for the next stone before you leave this one.`,
+    },
+    {
+      t: 'steps',
+      title: 'Reverse 1 → 2 → 3 by hand',
+      items: [
+        { title: 'Start', md: 'prev = null, cur = 1.' },
+        { title: 'On 1', md: 'Save nxt = 2. Point 1 at null. Step: prev = 1, cur = 2.' },
+        { title: 'On 2', md: 'Save nxt = 3. Point 2 at 1. Step: prev = 2, cur = 3.' },
+        { title: 'On 3', md: 'Save nxt = null. Point 3 at 2. Step: prev = 3, cur = null.' },
+        { title: 'Finished', md: 'cur fell off the end, so prev = 3 is the new head: 3 → 2 → 1.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'll-reverse-iter',
       ask: [{ at: 'save', nth: 3, q: 'll-q-ask-rev-state' }],
@@ -196,6 +245,36 @@ export const reversal: Page = {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'Two nodes',
+          ask: 'Reverse 8 → 5. Give prev, cur and nxt after each step.',
+          work: ['On 8: nxt = 5, 8 points to null, prev = 8, cur = 5.', 'On 5: nxt = null, 5 points to 8, prev = 5, cur = null.'],
+          answer: 'head = 5: 5 → 8',
+        },
+        {
+          title: 'Only the middle',
+          ask: 'Reverse positions 2 to 4 of 1 → 2 → 3 → 4 → 5.',
+          work: ['Stand on 1, the node before.', 'Reverse 2 → 3 → 4 into 4 → 3 → 2.', 'Join: 1 points to 4, and 2 points to 5.'],
+          answer: '1 → 4 → 3 → 2 → 5',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Reading digits', md: 'A number stored front digit first must be turned round before adding, because adding starts at the last digit.' },
+        { place: 'A step in other solutions', md: 'Palindrome check, reordering a list and reversing in groups all use it. You meet each of them in this chapter.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where reversal turns up',
+      md: 'Rarely as the whole question. It is the tool inside others: checking a palindrome, reordering a list, adding numbers whose digits are stored front first, reversing in groups. A singly list only walks forwards, so when you need it backwards, turn it round.',
+    },
+    {
       t: 'check',
       ids: ['ll-q-rev-trace', 'll-q-rev-invariant', 'll-q-rev-rec-crash', 'll-q-rev-fill', 'll-q-rev-between-numeric', 'll-q-rev-kgroup-multi', 'll-q-rev-order', 'll-q-rev-doubly'],
     },
@@ -302,6 +381,46 @@ export const fastSlow: Page = {
       md: `
         A list does not know its own length. How do you find its middle in a single pass? Send two runners from the head: one takes two steps for every step of the other.
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A list holds the runners of a marathon in order. You want the one in the middle, but nobody has written down how many there are.',
+      first: 'Walk to the end and count. Then walk again and stop at half the count.',
+      hurts: 'It is correct, and still O(n). But it reads the list twice, and it cannot start until it knows the end.',
+      idea: 'Send two walkers, one exactly twice as fast. When the fast one is at the end, the slow one is **halfway**. The speed difference did the measuring.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'One pass', md: 'Reading the list from front to back only once.' },
+        { term: 'slow and fast', md: 'Two pointers that start together. slow moves 1 node per round, fast moves 2.' },
+        { term: 'Fixed gap', md: 'Two pointers with the same speed, one of them a set number of nodes ahead.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-marathon',
+      caption: 'Compare the steps: counting walks the road one and a half times, two walkers walk it once.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why do I need to count at all?', md: '"Middle" means half of the length, and the length is unknown until the end.' },
+        { ask: 'Can I be halfway without knowing the length?', md: 'If someone always walks twice as far as I do, I am always at half of that distance.' },
+        { ask: 'When do I learn that I should stop?', md: 'When the other one reaches the end. At that moment half of the distance is the middle.' },
+        { ask: 'Does the same idea give other places?', md: 'Yes. If the other one is always exactly 3 ahead, I am 3 before the end when it falls off.' },
+        { ask: 'So what is the method?', md: 'Two pointers with a fixed **ratio** find the middle, two with a fixed **gap** find the n-th from the end: **fast and slow pointers**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Find the middle of 10 → 20 → 30 → 40 → 50',
+      items: [
+        { title: 'Start', md: 'slow = 10, fast = 10.' },
+        { title: 'Round 1', md: 'slow = 20, fast = 30.' },
+        { title: 'Round 2', md: 'slow = 30, fast = 50.' },
+        { title: 'Stop', md: 'fast has no next node to jump over. slow stands on 30, the middle.' },
+      ],
     },
     {
       t: 'viz',
@@ -434,6 +553,36 @@ struct Node* nth_from_end(struct Node* head, int n) {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'An even number',
+          ask: 'Find the middle of 1 → 2 → 3 → 4 with fast going 2 steps.',
+          work: ['Start: both on 1.', 'Round 1: slow 2, fast 3.', 'Round 2: slow 3, fast steps off the end.'],
+          answer: 'slow = 3, the second of the two middles',
+        },
+        {
+          title: 'The 2nd wagon from the end',
+          ask: 'Wagons A B C D E. Find the 2nd from the end in one walk.',
+          work: ['Move front 2 steps ahead: it stands on C, back on A.', 'Move both until front falls off: D/B, E/C, off/D.'],
+          answer: 'D',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Splitting work', md: 'Merge sort on a list uses this to cut the list in two halves.' },
+        { place: 'The last lines of a file', md: 'To show the last 10 lines in one read, keep a second marker 10 lines behind the first.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Signals in the question',
+      md: '"Middle", "n-th from the end", "in one pass", "without knowing the length", or "does it loop". Each asks for a position you cannot calculate, so let two moving pointers measure it.',
+    },
+    {
       t: 'check',
       ids: ['ll-q-fs-middle-trace', 'll-q-fs-even', 'll-q-fs-gap-numeric', 'll-q-fs-delete-fill', 'll-q-fs-guard-multi', 'll-q-fs-onepass', 'll-q-fs-split-2'],
     },
@@ -506,6 +655,47 @@ export const cycleDetection: Page = {
       md: `
         A broken list loops back on itself: some node points to an earlier node, and a walk never ends. Can you notice the loop without remembering every node you have seen?
       `,
+    },
+    {
+      t: 'why',
+      problem: 'A shortcut in folder A opens folder B, and one in B leads back to A. A program that follows them, one after another, never stops.',
+      first: 'Write down every place you visit. The first place you see twice is where the loop begins.',
+      hurts: 'That is correct, and O(n). But for a million nodes you keep a million addresses, only to answer yes or no.',
+      idea: 'Two runners. On a straight road the faster one just runs away. On a **circular track** it comes round and catches the slower one. Meeting proves the loop.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Cycle', md: 'A part of the list where following the arrows brings you back to the same node.' },
+        { term: 'Stem', md: 'The nodes before the loop starts.' },
+        { term: 'Entrance', md: 'The first node of the loop, where the stem joins it.' },
+        { term: 'Tortoise and hare', md: 'The slow and the fast pointer of this method, which is named after Robert Floyd.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-track',
+      caption: 'Follow the gap. It shrinks by exactly one each second.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'How would I notice a circle while walking in fog?', md: 'I would come to a place I have seen before. But that means remembering every place.' },
+        { ask: 'Can someone else notice it for me?', md: 'On a straight road a faster friend runs away for ever. On a round track the friend comes up from behind.' },
+        { ask: 'Could the friend jump over me?', md: 'If the friend is exactly 1 step per round faster, the gap falls 3, 2, 1, 0. It cannot skip 0.' },
+        { ask: 'And if there is no circle?', md: 'Then the fast one reaches the end first. So there are only two endings: the end, or a meeting.' },
+        { ask: 'So what is the method?', md: 'Slow goes 1, fast goes 2. If they ever stand on the same node, there is a loop. That is **Floyd’s cycle detection**, with two pointers as its only memory.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Why they must meet, with numbers',
+      items: [
+        { title: 'Both are inside the loop', md: 'Say fast is 3 steps behind slow, going round.' },
+        { title: 'One round', md: 'slow moves 1, fast moves 2. The gap is now 2.' },
+        { title: 'Two more rounds', md: 'The gap is 1, then 0. They stand on the same node.' },
+        { title: 'It cannot jump over', md: 'The gap shrinks by exactly 1 each round, so it always passes through 0.' },
+      ],
     },
     {
       t: 'viz',
@@ -621,6 +811,36 @@ export const cycleDetection: Page = {
       ],
     },
     {
+      t: 'examples',
+      items: [
+        {
+          title: 'A small loop',
+          ask: '1 → 2 → 3 → 4, and 4 points back to 2. Where do they meet?',
+          work: ['Start: both on 1.', 'Round 1: slow 2, fast 3.', 'Round 2: slow 3, fast 2 (3 → 4 → 2).', 'Round 3: slow 4, fast 4 (2 → 3 → 4).'],
+          answer: 'on node 4, so there is a loop',
+        },
+        {
+          title: 'Where does the loop begin?',
+          ask: 'In the same list they met on 4. Put one pointer on the head, and move both one step at a time.',
+          work: ['Pointers on 1 and 4.', 'One step: 2 and 2.'],
+          answer: 'the loop begins at 2',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Buggy data', md: 'One wrong pointer write makes a loop, and every later walk hangs. A check like this finds it.' },
+        { place: 'Random number generators', md: 'Each number is made from the last one, so the sequence must repeat one day. Floyd’s method finds when.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Same trick, no list',
+      md: 'Whenever a step always leads from one state to exactly one next state, and there are only so many states, the walk must end up in a loop. Floyd finds it: happy numbers, a duplicate in an array of 1…n, checking a random number generator.',
+    },
+    {
       t: 'check',
       ids: ['ll-q-cyc-gap', 'll-q-cyc-entrance-numeric', 'll-q-cyc-guard-fill', 'll-q-cyc-values', 'll-q-cyc-length', 'll-q-cyc-multi', 'll-q-cyc-brent'],
     },
@@ -710,6 +930,46 @@ export const palindromeHalves: Page = {
       md: `
         Is 1 → 2 → 3 → 2 → 1 the same backwards? With an array you would compare both ends. A singly list cannot walk backwards, so make it: reverse its second half.
       `,
+    },
+    {
+      t: 'why',
+      problem: '"madam" reads the same both ways: the first letter equals the last, the second equals the second-last. The letters are now in a singly linked list.',
+      first: 'Copy them to an array. Put one finger on each end and move both inwards.',
+      hurts: 'That needs n extra cells. And in the list itself the right finger cannot move, because no arrow leads backwards.',
+      idea: 'If you cannot walk backwards, **turn the second half round**. Then both halves are read with forward steps.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Palindrome', md: 'A sequence that is the same forwards and backwards.' },
+        { term: 'Middle', md: 'Where the second half begins. An odd length has one centre element with no partner.' },
+        { term: 'Restore', md: 'Undo your change to the input before you return.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-word',
+      caption: 'In the row both fingers move. In the list the right one is stuck until the arrows are turned.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Which pairs must agree?', md: 'First with last, second with second-last. So I need to read one half forwards and the other backwards.' },
+        { ask: 'What stops me in a list?', md: 'Reading backwards. Forwards is free.' },
+        { ask: 'Do I know a way to turn a list round?', md: 'Yes, reversal from two lessons ago. And only the second half needs it.' },
+        { ask: 'Where does the second half begin?', md: 'At the middle, and fast and slow pointers find that.' },
+        { ask: 'So what is the method?', md: 'Find the middle, reverse the second half, compare, and put it back. No new trick, only **known tools joined together**.' },
+      ],
+    },
+    {
+      t: 'steps',
+      title: 'Check 1 → 2 → 3 → 2 → 1',
+      items: [
+        { title: 'Find the middle', md: 'Slow and fast pointers stop on 3.' },
+        { title: 'Reverse what follows', md: '2 → 1 becomes 1 → 2.' },
+        { title: 'Walk both halves', md: '1 with 1, then 2 with 2. All pairs match, so it is a palindrome.' },
+        { title: 'Put it back', md: 'Reverse the second half again. The caller gets the list as it was.' },
+      ],
     },
     {
       t: 'viz',
@@ -838,6 +1098,36 @@ ListNode* reverse(ListNode* head) {     // page 5's template
         { op: 'palindrome (array copy)', time: 'O(n)', space: 'O(n)', note: 'the fallback to name first' },
         { op: 'restore', time: 'O(n)', space: 'O(1)', note: 'a second reversal of the half' },
       ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'An even length',
+          ask: 'Is 4 → 7 → 7 → 4 a palindrome?',
+          work: ['The second half is 7 → 4.', 'Turned round: 4 → 7.', 'Compare: 4 with 4, 7 with 7.'],
+          answer: 'yes',
+        },
+        {
+          title: 'Nearly',
+          ask: 'Is 1 → 2 → 3 → 1 a palindrome?',
+          work: ['The second half is 3 → 1, turned round 1 → 3.', '1 with 1 agrees.', '2 with 3 differs.'],
+          answer: 'no, found at the second pair',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'DNA', md: 'Biologists search for stretches that match their own reversed partner strand, because some enzymes cut there.' },
+        { place: 'Interviews', md: 'A favourite, since it joins three small tools: middle, reverse, compare.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'The bigger lesson',
+      md: 'A hard list question is often two or three easy ones in a row. Name the small tools first (middle, reverse, compare), then connect them.',
     },
     {
       t: 'check',

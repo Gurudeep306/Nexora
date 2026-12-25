@@ -15,6 +15,53 @@ export const extraPointers: Page = {
       `,
     },
     {
+      t: 'why',
+      problem: 'Each student in a class names one best friend, who may be anyone. For a play you need a double of every student, and each double’s friend must be a double.',
+      first: 'Walk through the class and make the doubles one by one, setting the friend as you go.',
+      hurts: 'You copy Asha. Her friend is Ravi, but Ravi’s double does not exist yet. Point to the real Ravi, and the copy is tied to the original.',
+      idea: 'First make **all** the doubles, in a way that lets you find anyone’s double. Then set the friends.',
+    },
+    {
+      t: 'terms',
+      items: [
+        { term: 'Deep copy', md: 'A copy that shares nothing with the original.' },
+        { term: 'random', md: 'The extra arrow. It may lead forwards, backwards, to itself or to null.' },
+        { term: 'Weave', md: 'Put each copied node directly behind its original.' },
+        { term: 'Child list', md: 'A whole list hanging from one node.' },
+      ],
+    },
+    {
+      t: 'viz',
+      algo: 'll-scene-friends',
+      caption: 'The upper row is the class, the lower row its doubles. No arrow may cross at the end.',
+    },
+    {
+      t: 'think',
+      items: [
+        { ask: 'Why does copying in one walk fail?', md: 'A friend may stand further on. Their double does not exist yet when I need it.' },
+        { ask: 'What if I separate the two jobs?', md: 'First make all doubles, then set the friends. In the second walk everybody exists.' },
+        { ask: 'Now what is missing?', md: 'A way from a real student to their double. I could keep a register: original → double.' },
+        { ask: 'Can the list itself be the register?', md: 'Yes. Put each double directly behind its original. Then "the double of X" is simply X.next.' },
+        { ask: 'So what is the method?', md: '**Two walks**: create, then connect, with a hash map or with the doubles woven into the list, and pull the lists apart at the end.' },
+      ],
+    },
+    {
+      t: 'md',
+      md: `## Two ways to know "who is the double of X?"
+
+- **A register.** Make all doubles first and note original → double in a hash map. Then fill in the friends by looking them up. Simple, O(n) extra memory.
+- **Stand next to your double.** Put every double directly **behind** its original. Then nobody needs a register: the double of X is always \`X.next\`.`,
+    },
+    {
+      t: 'steps',
+      title: 'The three passes on A → B, where A.random = B',
+      items: [
+        { title: 'Weave', md: 'A → A′ → B → B′.' },
+        { title: 'Set the randoms', md: 'A.random is B, so A′.random = B.next, which is B′.' },
+        { title: 'Unweave', md: 'Pull the two lists apart: A → B and A′ → B′. The original is as it was.' },
+      ],
+    },
+    {
       t: 'viz',
       algo: 'll-copy-random',
       ask: [{ at: 'random', nth: 2, q: 'll-q-ask-random' }],
@@ -313,6 +360,36 @@ struct Node* addTwoNumbers(struct Node* a, struct Node* b) {
         { op: 'flatten', time: 'O(n)', space: 'O(depth)', note: 'explicit stack = recursion without recursion' },
         { op: 'addTwoNumbers', time: 'O(max(na, nb))', space: 'O(1) aux', note: 'output list excluded; never forms the number' },
       ],
+    },
+    {
+      t: 'examples',
+      items: [
+        {
+          title: 'A friend of oneself',
+          ask: 'One node A, and A.random = A. What must the copy look like?',
+          work: ['Weave: A → A′.', 'A′.random = A.random.next = A.next = A′.', 'Pull apart.'],
+          answer: 'A′.random = A′, not A',
+        },
+        {
+          title: 'Add two numbers',
+          ask: 'Digits are stored from the back: 5 → 6 is 65 and 7 → 8 is 87. Add them.',
+          work: ['5 + 7 = 12: write 2, carry 1.', '6 + 8 + 1 = 15: write 5, carry 1.', 'Both lists are over, the carry is left: write 1.'],
+          answer: '2 → 5 → 1, which is 152',
+        },
+      ],
+    },
+    {
+      t: 'world',
+      items: [
+        { place: 'Save and duplicate', md: 'Copying a drawing or a game level whose parts point at each other needs exactly this care.' },
+        { place: 'Copying objects in code', md: 'Python’s `copy.deepcopy` keeps a register of what it has already copied, for the same reason.' },
+      ],
+    },
+    {
+      t: 'callout',
+      kind: 'tip',
+      title: 'Where deep copies matter',
+      md: 'Saving a game state, duplicating a drawing with linked shapes, copying any structure whose parts point at each other. If one pointer still leads into the original, changing the copy changes the original too.',
     },
     {
       t: 'check',
