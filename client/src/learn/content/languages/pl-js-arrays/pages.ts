@@ -8,6 +8,31 @@ const change: Page = {
   summary: 'Some methods give a new array. Others change the one you have.',
   blocks: [
     {
+      t: 'opening',
+      title: 'What this track is for',
+      points: [
+        ['page', 'Why JavaScript was made', 'In May 1995, Brendan Eich built the first version at Netscape in ten days. A few lines of it should bring a web page to life.'],
+        ['hand', 'What a page has to do', 'It waits for a click, a key, an answer from far away. It must not stand still while it waits.'],
+        ['people', 'Where it runs today', 'In every browser, and with Node on servers and on your own computer, too.'],
+        ['bulb', 'What you know already', 'Variables, loops, functions, lists and maps work as on the shared path. Here they get their JavaScript tools.'],
+        ['fork', 'What is different here', 'Objects without a class, a word `this` that changes its meaning, and work that finishes later.'],
+      ],
+      stops: [
+        ['Array methods', 'You can change, sort, search and sum a list, and know whether the old one stays.'],
+        ['Map, Set and WeakMap', 'You can look things up by any key, and compare two groups.'],
+        ['Spread, rest and destructuring', 'You can take values apart and put them together in one line.'],
+        ['JSON, dates and regular expressions', 'You can send data, count days and check what somebody typed.'],
+        ['Objects', 'You can read, copy and list objects without surprises.'],
+        ['this', 'You can say which object a function is working for.'],
+        ['Prototypes', 'You know where a method is found when the object does not have it.'],
+        ['Classes', 'You can make many objects from one plan and protect what is inside.'],
+        ['== and ===', 'You know when JavaScript changes a value by itself, and how to prevent it.'],
+        ['The event loop', 'You can say in which order things run, and why a page freezes.'],
+        ['Promises, async and await', 'You can write work that takes time, line by line.'],
+        ['Modules', 'You can split a program into files that find each other.'],
+      ],
+    },
+    {
       t: 'start',
       title: 'A copy, or the one you have',
       scene: 'A family keeps one shopping list on the fridge. You tear off two lines to shop for them. Now those two are missing for everybody else.',

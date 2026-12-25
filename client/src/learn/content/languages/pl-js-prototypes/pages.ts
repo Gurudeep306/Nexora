@@ -24,6 +24,18 @@ const chain: Page = {
         ['Prototype chain', 'An object, its prototype, the prototype of that one, and so on until `null`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-pro-story-clerks', caption: 'Who knows it? Let nobody know, and follow the question to the end.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does the visitor want?', 'One answer. Who gives it does not matter to the visitor.'],
+        ['Must the clerk at the front know everything?', 'No. It is enough to know whom to ask. The rare questions go one person further back.'],
+        ['Why not teach every clerk everything?', 'With a thousand clerks, each new rule must be taught a thousand times. If only the boss knows it, once is enough.'],
+        ['When does the asking end?', 'With the first one who knows it, or behind the boss, where nobody is left.'],
+        ['What does an object need for this?', 'Only an arrow to the next one to ask. Then its own fields can be few.'],
+        ['What is the next one called?', 'It is the **prototype** of the object, and the whole row is the **prototype chain**. Reading a field follows it by itself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-chain', caption: 'Then try wings, all the way to the end.' },
     { t: 'syntax', id: 'behind', title: 'Look behind an object' },
     {
@@ -58,6 +70,38 @@ const chain: Page = {
         { do: '`cat` is empty, with `animal` behind it. Nothing is copied.', now: { animal: 'legs: 4', cat: '(empty)' } },
         { do: '`animal` gets another number.', now: { animal: 'legs: 3', cat: '(empty)' } },
         { do: 'Read `cat.legs`: not in cat, so look in animal, now.', now: { animal: 'legs: 3', cat: '(empty)' }, out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Something every object can do',
+          ask: 'Now look for `toString`. How far does the search go?',
+          algo: 'pl-js-pro-chain',
+          input: { k: 'toString' },
+          answer: 'To the third one, `Object.prototype`. Neither cat nor animal has it.',
+        },
+        {
+          title: 'Two different answers',
+          ask: 'The clerk knows no opening hours. The colleague says 10 to 4, the boss says 9 to 6. What does the visitor hear?',
+          work: [
+            'The clerk has no answer, so the question goes to the colleague.',
+            'The colleague has one. The search is over.',
+            'The boss is never asked, whatever the boss would say.',
+          ],
+          answer: '10 to 4. The nearest one who has an answer wins.',
+        },
+        {
+          title: 'One step too many',
+          ask: 'Nobody has `wings`. What do `cat.wings` and `cat.wings.length` give?',
+          work: [
+            'The search ends at `null`, so `cat.wings` is `undefined`. That is no error.',
+            'The second one asks `undefined` for its length.',
+            '`undefined` has no fields at all.',
+          ],
+          answer: '`undefined`, and then a TypeError. `cat.wings?.length` stays quiet.',
+        },
       ],
     },
     {
@@ -144,6 +188,18 @@ const write: Page = {
         ['To hide', 'A field of the object covers one of the same name behind it.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-pro-story-notice', caption: 'Your own note, over the notice. Then scribble on the notice itself.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does everybody read?', 'The notice on the wall. It hangs there once, and that is why it is easy to change for all.'],
+        ['What if I need something else?', 'I put my own note over it, at my desk. Now I read my note first.'],
+        ['Has the notice changed?', 'No. All the others still read the old text, and so would I without my note.'],
+        ['What would happen if my writing went to the wall?', 'Each small wish of mine would hold for everybody. Nobody could rely on the notice any more.'],
+        ['So where must writing go?', 'To my own place, always. Only reading may go further back.'],
+        ['Is this what JavaScript does?', 'Yes. `b.n = 5` makes a field in b, and it **hides** the one behind. But `b.list.push(5)` only reads `b.list`, and then scribbles on the shared list.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-write', caption: 'Then push into the list. Now a sees it, too.' },
     { t: 'syntax', id: 'hide', title: 'Hide it, and show it again' },
     {
@@ -179,6 +235,38 @@ const write: Page = {
         { do: 'Read `b.n`: found in b.', now: { 'base.n': '1', b: 'n: 2', before: '2' } },
         { do: '`delete b.n` removes the field of b only.', now: { 'base.n': '1', b: '(empty)', before: '2' } },
         { do: 'Read `b.n` again: now the search reaches base.', now: { 'base.n': '1', b: '(empty)', before: '2' }, out: '2 1' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Push into the list',
+          ask: 'Now `b.list.push(5)`. How long is the list of a?',
+          algo: 'pl-js-pro-write',
+          input: { op: 'b.list.push(5)' },
+          answer: '1. There is one list, in `base`, and both find it.',
+        },
+        {
+          title: 'School begins later',
+          ask: '`base.start` is 8, and `winter` stands in front of `base`. You set `base.start = 9`, then `winter.start = 10`, then `base.start = 7`. When does winter school begin?',
+          work: [
+            '`winter` is empty at first. After the first line, it would read 9.',
+            '`winter.start = 10` gives it a field of its own.',
+            'The 7 goes into `base`. For winter it is hidden.',
+          ],
+          answer: 'At 10.',
+        },
+        {
+          title: 'A note with nothing on it',
+          ask: '`base.n` is 1. You write `b.n = undefined`. What does `b.n` give?',
+          work: [
+            'The `=` makes a field n in b.',
+            'Its value is `undefined`, but the field is there.',
+            'The search finds it and does not go on.',
+          ],
+          answer: '`undefined`, not 1. To see the 1 again, write `delete b.n`.',
+        },
       ],
     },
     {
@@ -266,6 +354,18 @@ const made: Page = {
         ['Instance', 'An object that a constructor has made.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-pro-story-biscuits', caption: 'Four steps for each one. Make three, and count them.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want?', 'Many pieces of the same kind. Each has the same shape and its own topping.'],
+        ['What is the same for each piece?', 'Take dough, give it the shape, put the topping on, lay it on the tray. Always these steps, in this order.'],
+        ['What happens if I leave one out?', 'Without the shape it is only a lump. In a program: without the arrow to the shared object, the methods are missing.'],
+        ['What is different from piece to piece?', 'Only the topping. So that is the one thing I want to say each time.'],
+        ['Can somebody do the other steps for me?', 'Yes, if they are always the same. I give a function that puts on the topping, and the rest runs by itself.'],
+        ['How do I say that?', 'With **`new`** before the call: `new Cup(200)`. The function that fills the object is a **constructor**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-new', caption: 'Follow the arrow called proto.' },
     { t: 'syntax', id: 'with-new', title: 'A function that builds' },
     {
@@ -301,6 +401,38 @@ const made: Page = {
         { do: 'Make b in the same way.', now: { 'Cup.prototype': 'full', a: 'size: 200', b: 'size: 300' } },
         { do: 'List what lies in a itself. The method is not there.', now: { a: 'size: 200', b: 'size: 300' }, out: "[ 'size' ]" },
         { do: 'Both find `full` in the same place, so it is the same function.', now: { a: 'size: 200', b: 'size: 300' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A small cup',
+          ask: 'Now the size is 50. What does `c.full()` say, and where does `full` lie?',
+          algo: 'pl-js-pro-new',
+          input: { n: '50' },
+          answer: '50 ml. `full` still lies in `Cup.prototype`, once for all cups.',
+        },
+        {
+          title: 'Two players',
+          ask: '`function Player(name) { this.name = name; this.points = 0 }`. You make a and b, then `a.points = 7`. What does b have?',
+          work: [
+            '`new` made two objects, one for each call.',
+            'The line `this.points = 0` ran twice, each time in another object.',
+            'The 7 goes into a.',
+          ],
+          answer: '0. Fields that are filled through `this` belong to one object only.',
+        },
+        {
+          title: 'A constructor that returns something',
+          ask: '`function Box() { this.n = 1; return { n: 2 } }`. What is `new Box().n`?',
+          work: [
+            '`new` makes an object, and `Box` puts n = 1 into it.',
+            'Then `Box` returns another object.',
+            'If an object is returned, `new` gives that one and forgets its own.',
+          ],
+          answer: '2. That is why a constructor usually has no `return`.',
+        },
       ],
     },
     {
@@ -386,6 +518,18 @@ const builtin: Page = {
         ['instanceof', 'Asks if the prototype of a class stands somewhere in the chain of an object.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-pro-story-manual', caption: 'Page 7 has a mistake. How many books must be corrected?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What does each helper need?', 'The same instructions: how to sharpen, how to oil, how to clean.'],
+        ['Could each one get a copy?', 'Yes, but a hundred helpers need a hundred books, and a correction must go into every one.'],
+        ['What if one book stands on the shelf?', 'Then nobody carries anything. Each only has to know which shelf to go to.'],
+        ['What is that in JavaScript?', 'A new list knows no methods itself. But behind it stands the object that has `map`, `push` and all the others.'],
+        ['And who stands behind the shelf for lists?', 'One more, for all kinds of objects. That is where `toString` comes from.'],
+        ['So what are these shelves?', 'The **prototypes** of the built-in kinds: `Array.prototype`, `Error.prototype`, `Object.prototype`. They work just like those you make yourself.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-pro-builtin', caption: 'Then try an array, and a function.' },
     { t: 'syntax', id: 'asks', title: 'Ask what a value is' },
     {
@@ -421,6 +565,38 @@ const builtin: Page = {
         { do: 'Is `Object.prototype` in it? Yes, in third place.', now: { a: 'true', b: 'true' } },
         { do: 'Print a.', now: { a: 'true', b: 'true' }, out: 'true' },
         { do: 'Print b.', now: { a: 'true', b: 'true' }, out: 'true' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'What stands behind a Map?',
+          ask: 'How many prototypes come before `null`?',
+          algo: 'pl-js-pro-builtin',
+          input: { v: 'new Map()' },
+          answer: 'Two: `Map.prototype` with `get` and `set`, then `Object.prototype`.',
+        },
+        {
+          title: 'A text that can do something',
+          ask: 'A text is no object. Why does `"hi".toUpperCase()` work?',
+          work: [
+            'A text has no fields of its own that you could fill.',
+            'At the dot, JavaScript looks in `String.prototype` for it.',
+            'There stands `toUpperCase`, and it runs with the text as `this`.',
+          ],
+          answer: 'The method comes from `String.prototype`. The result is `"HI"`.',
+        },
+        {
+          title: 'It only looks like a list',
+          ask: '`const x = { 0: "tea", length: 1 }`. Is it a list, and does `x.map` work?',
+          work: [
+            'It has a place 0 and a length, as a list has.',
+            'But behind it stands `Object.prototype`, not `Array.prototype`.',
+            'There is no `map` there, so `x.map` is `undefined`.',
+          ],
+          answer: "No, and no. `Array.from(x)` makes a real list of it: `[ 'tea' ]`.",
+        },
       ],
     },
     {

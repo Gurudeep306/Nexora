@@ -25,6 +25,18 @@ const fields: Page = {
         ['Field', 'A value that each object has for itself.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-cls-story-forms', caption: 'One empty form, and a sheet for each pupil. Who gets the mark?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must the school know about each pupil?', 'The same things for all: a name, a class, the marks. Only the answers differ.'],
+        ['What if every teacher writes down what comes to mind?', 'One forgets the class, another writes “grade”. Later, nobody can go through the sheets in one way.'],
+        ['What helps?', 'A form. Somebody thinks once about what belongs on it, and from then on each sheet has the same lines.'],
+        ['What stands on a new sheet already?', '“No marks yet”, for everybody. The name has to be given each time.'],
+        ['Does a mark on one sheet change the others?', 'No. Each sheet is a piece of paper of its own. Only the form is shared.'],
+        ['What is the form in JavaScript?', 'A **class**. Its **fields** are the lines, its **constructor** takes what is given, and `new` makes a sheet.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-fields', caption: 'Any start value, the same picture.' },
     { t: 'syntax', id: 'parts', title: 'The parts of a class' },
     {
@@ -60,6 +72,38 @@ const fields: Page = {
         { do: 'Put tea into the list of a.', now: { 'a.items': "['tea']", 'b.items': '[]' } },
         { do: 'Count the items of a.', now: { 'a.items': "['tea']", 'b.items': '[]' }, out: '1' },
         { do: 'Count the items of b.', now: { 'a.items': "['tea']", 'b.items': '[]' }, out: '0' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Starting at 7',
+          ask: 'Both counters start at 7, and one of them goes up. What is printed?',
+          algo: 'pl-js-cls-fields',
+          input: { n: '7' },
+          answer: '`8 7 true`. Two numbers, and one method for both.',
+        },
+        {
+          title: 'Two lamps',
+          ask: '`class Lamp { on = false; press() { this.on = !this.on; } }`. You press the first lamp twice and the second once. Which one is on?',
+          work: [
+            'Both start with `on = false`, each with a field of its own.',
+            'First lamp: true, then false again.',
+            'Second lamp: true.',
+          ],
+          answer: 'Only the second.',
+        },
+        {
+          title: 'The size was forgotten',
+          ask: '`new Cup()` is called without a size, although the constructor wants one. What happens?',
+          work: [
+            '`size` gets no value, so it is `undefined`.',
+            '`this.size = size` stores this `undefined`. There is no error.',
+            'Much later, `cup.size + 10` gives `NaN`.',
+          ],
+          answer: 'The cup is made, and the mistake shows up later. A default helps: `constructor(size = 200)`.',
+        },
       ],
     },
     {
@@ -147,6 +191,18 @@ const built: Page = {
         ['super', 'In a constructor: run the constructor of the upper class.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-cls-story-house', caption: 'Try to begin with the flat on the roof.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I have, and what do I want?', 'A house that is fine as it is, and one more flat with a few rooms of its own.'],
+        ['Must I build stairs and pipes again?', 'No. They are there. The flat uses those of the house.'],
+        ['What if I copied the house and added the flat to the copy?', 'Then there are two sets of pipes. If one is wrong, I must repair the other one as well, and must think of it.'],
+        ['Can I begin with the flat?', 'No. Without a house there is nothing to stand on. First the lower part, then mine.'],
+        ['How do I say this about classes?', '“A dog is an animal, plus something.” All that an animal has, a dog has, too.'],
+        ['What are the words for it?', '**`extends`** says what to build on. **`super(…)`** lets the class above do its part first.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-super', caption: 'Watch this: empty at first, then the dog.' },
     { t: 'syntax', id: 'extend', title: 'Take over, and add' },
     {
@@ -181,6 +237,38 @@ const built: Page = {
         { do: 'Animal’s constructor runs with “Rex”.', now: { 'd.name': 'Rex' } },
         { do: 'Now the fields of Dog are set.', now: { 'd.name': 'Rex', 'd.legs': '4' } },
         { do: 'Print both.', now: { 'd.name': 'Rex', 'd.legs': '4' }, out: 'Rex 4' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A dog called Moti',
+          ask: 'What happens first when `new Dog("Moti")` runs?',
+          algo: 'pl-js-cls-super',
+          input: { w: 'Moti' },
+          answer: '`Animal` sets the name. Then Dog adds the 4 legs.',
+        },
+        {
+          title: 'A bicycle knows its wheels',
+          ask: '`Vehicle` takes the number of wheels. `Bike` extends it. Why should `new Bike()` need no argument?',
+          work: [
+            'Every bike has 2 wheels, so the caller should not have to say it.',
+            'The constructor of `Bike` takes nothing, but calls `super(2)`.',
+            '`Vehicle` stores the 2, as it does for all vehicles.',
+          ],
+          answer: '`constructor() { super(2); }`. The lower class may know what the upper one asks for.',
+        },
+        {
+          title: 'Is it one, or does it have one?',
+          ask: 'School bus and bus. Car and engine. Which pair fits `extends`?',
+          work: [
+            '“A school bus is a bus.” That is true, and it can do all a bus can.',
+            '“A car is an engine.” That is wrong. A car has one.',
+            'What it has is a field: `this.engine = new Engine()`.',
+          ],
+          answer: 'Only the school bus.',
+        },
       ],
     },
     {
@@ -268,6 +356,18 @@ const over: Page = {
         ['To override', 'To write a method again in a lower class. It is found first.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-cls-story-hello', caption: 'The same order for all of them. Put the animals in another row.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to say to the animals?', 'One order for all: say hello. I don’t want to think about who is standing there.'],
+        ['Who knows how a duck says hello?', 'The duck. I don’t have to know.'],
+        ['What if I had to know?', 'Then I would ask at each animal: are you a dog? a cat? And at each new kind I would have to change my text.'],
+        ['Where should the difference be written, then?', 'With each kind. The dog’s way stands with the dog, and my order stays the same.'],
+        ['What if a kind has nothing special?', 'Then it does it the usual way, as written for all animals.'],
+        ['How does a class write its own way?', 'With a method of the **same name**. The search begins at the object, so its own version is found first. This is called **overriding**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-override', caption: 'Then make a Cat. It has no hi of its own.' },
     { t: 'syntax', id: 'replace', title: 'Replace, or add to it' },
     {
@@ -302,6 +402,38 @@ const over: Page = {
         { do: 'In it stands `this.kind()`. `this` is still the dog.', now: { this: 'a Dog' } },
         { do: 'The search begins at Dog, and there is a kind.', now: { this: 'a Dog', 'this.kind()': 'a dog' } },
         { do: 'Put together and print.', now: { this: 'a Dog', 'this.kind()': 'a dog' }, out: 'I am a dog' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A cat without a hi',
+          ask: 'Now x is a Cat. Its class is empty. What does `x.hi()` say?',
+          algo: 'pl-js-cls-override',
+          input: { c: 'Cat' },
+          answer: 'Hi. What a class does not write itself, it gets from above.',
+        },
+        {
+          title: 'A price in three steps',
+          ask: '`Price` has `total()`, which gives 100. `Sale` extends it and takes 10 off `super.total()`. `Happy` extends `Sale` and halves `super.total()`. What does a `Happy` cost?',
+          work: [
+            '`Happy` asks one class up: `Sale`.',
+            '`Sale` asks one class up: `Price` says 100. Take 10 off: 90.',
+            '`Happy` gets the 90 and halves it.',
+          ],
+          answer: '45. Each class only knows the one above it.',
+        },
+        {
+          title: 'One line for a whole row',
+          ask: '`pets` holds a Dog, a Cat and a Dog. What does `pets.map((p) => p.hi())` give?',
+          work: [
+            'The line asks each one the same question.',
+            'A Dog answers with its own version, the Cat with the one from above.',
+            'There is no `if` in this line. A new animal needs no change here.',
+          ],
+          answer: "`[ 'Hi, wuff', 'Hi', 'Hi, wuff' ]`",
+        },
       ],
     },
     {
@@ -389,6 +521,18 @@ const hidden: Page = {
         ['Static', 'Belongs to the class itself. It exists once.'],
       ],
     },
+    { t: 'viz', algo: 'pl-js-cls-story-cash', caption: 'Somebody reaches into the open box. Then put it behind the counter.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What must always be true about the cash box?', 'The sum in it is what was paid in, less what was paid out. It is never below 0.'],
+        ['Who could break that?', 'Anybody who can reach in. It need not be a thief. One careless hand is enough.'],
+        ['Can I ask everybody to be careful?', 'I can write “please do not touch” on it. That holds until the first one forgets.'],
+        ['What if only one person can reach it?', 'Then each payment goes over the counter. If the sum is wrong, I know where to look.'],
+        ['May the others know how much is in it?', 'Yes, looking does no harm. A display shows the sum, and nobody can change it there.'],
+        ['How do I build such a counter?', 'With **`#`** before the name, the field can be seen only inside the class. A getter is the display. And what belongs to the whole shop, once, is **`static`**.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-js-cls-private', caption: 'made is there once, #size in each cup.' },
     { t: 'syntax', id: 'marks', title: 'Two marks in front of a name' },
     {
@@ -424,6 +568,38 @@ const hidden: Page = {
         { do: 'The second one takes 2.', now: { 'a.id': '1', 'b.id': '2', 'Ticket.next': '3' } },
         { do: 'Print the number of b.', now: { 'b.id': '2', 'Ticket.next': '3' }, out: '2' },
         { do: 'Print the number that comes next.', now: { 'b.id': '2', 'Ticket.next': '3' }, out: '3' },
+      ],
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A cup of 80',
+          ask: 'The first cup has the size 80. What is printed?',
+          algo: 'pl-js-cls-private',
+          input: { n: '80' },
+          answer: '`2 40 undefined`. Two cups were made, half of 80 is 40, and there is no field `size` outside.',
+        },
+        {
+          title: 'People at a gate',
+          ask: 'A `Gate` has `#count`, a method `pass()` and a getter `count`. Two people pass. Then somebody writes `gate.count = 100`. What does `gate.count` say?',
+          work: [
+            'Each `pass()` raises `#count` by one: 2.',
+            '`count` has a getter and no setter, so nothing is stored.',
+            'In strict mode, the line is a TypeError. Otherwise nothing happens at all.',
+          ],
+          answer: 'Still 2.',
+        },
+        {
+          title: 'In through the back door?',
+          ask: 'Outside of the class, somebody writes `a["#size"]`. Do they get the size?',
+          work: [
+            'In square brackets stands an ordinary text.',
+            'It asks for a normal field whose name begins with that sign.',
+            'Such a field does not exist. The private one is something else.',
+          ],
+          answer: 'No, only `undefined`. There is no way in from outside.',
+        },
       ],
     },
     {
