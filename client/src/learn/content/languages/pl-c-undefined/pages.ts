@@ -25,6 +25,18 @@ const open: Page = {
         ['Implementation-defined', 'Each compiler decides, and must write it down.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-und-story-contract', caption: 'Then try a dry wall. When do the two agree?' },
+    {
+      t: 'reason',
+      steps: [
+        ['Who decides what a line of C does?', 'A written standard. Every compiler has to keep to it.'],
+        ['Does it say something about every line I can write?', 'No. For some it says: this must not happen, and if it does, we ask nothing of the compiler.'],
+        ['Why did they not make a rule for those too?', 'The machines did different things, and checking each sum would have cost time on all of them.'],
+        ['What does the compiler make of that?', 'It takes for granted that I keep my side. So it may leave out whatever is only there for the forbidden case.'],
+        ['What do I see of it?', 'Often nothing. The answer is right today, and another one after a new flag or a new version.'],
+        ['What is such a case called?', '**Undefined behaviour**. It is no error message, and it is not “whatever this machine does”.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-assume', caption: 'Then try 5.' },
     { t: 'project', id: 'builds', title: 'See it for yourself', say: 'One file, built twice. Only the flag is different.' },
     { t: 'syntax', id: 'open', title: 'Four kinds of rules' },
@@ -56,6 +68,37 @@ const open: Page = {
       goal: 'Now x is 41. Do both ways still give different answers?',
       algo: 'pl-c-und-assume',
       input: { x: '41' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'A variable with nothing in it',
+          ask: '`int n; printf("%d", n);` inside main. What is printed?',
+          work: [
+            'Nobody has given n a value.',
+            'Reading it is not defined for such a variable.',
+            'Many get a 0 at home, and something else elsewhere.',
+          ],
+          answer: 'Nobody can say. `int n = 0;` costs nothing, and `-Wall` warns you.',
+        },
+        {
+          title: 'Which one speaks first?',
+          ask: '`f() + g()`: f prints A, g prints B. What comes out?',
+          work: [
+            'The standard allows both orders.',
+            'It does not allow anything else.',
+          ],
+          answer: 'AB or BA. That is unspecified, not undefined: one of several, but never nonsense.',
+        },
+        {
+          title: 'One below the end',
+          ask: 'Do both builds agree for the last but one number?',
+          algo: 'pl-c-und-assume',
+          input: { x: '2147483646' },
+          answer: 'Yes. x + 1 is INT_MAX, and that still fits. Only the very last one falls off.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -138,6 +181,18 @@ const numbers: Page = {
         ['Remainder', 'What is left of a division: `7 % 2` is 1.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-und-story-glass', caption: 'Then 6 and 2: exactly full.' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I want to know?', 'Whether a + b still fits into an int.'],
+        ['Why don’t I add, and look?', 'If it does not fit, the harm is done with the adding itself. What I look at then means nothing.'],
+        ['Can I ask without adding?', 'I have to turn the question round, so that nothing in it can grow too large.'],
+        ['What is surely small enough?', 'A subtraction: the largest number, less b. If b is not below 0, that always fits.'],
+        ['And what does it tell me?', 'How large a may be at most. If a is larger, there is no room.'],
+        ['What is this way of asking called?', 'A **check before the operation**: `if (a > INT_MAX - b)` comes first, and `a + b` after it.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-room', caption: 'Then let b be 7.' },
     { t: 'syntax', id: 'numbers', title: 'Questions to ask first' },
     {
@@ -168,6 +223,38 @@ const numbers: Page = {
       goal: 'a is 2147483000 and b is 600. How much room is there?',
       algo: 'pl-c-und-room',
       input: { a: '2147483000', b: '600' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'The middle of two places',
+          ask: 'A search works out `(lo + hi) / 2`, with 1500000000 and 2000000000. What goes wrong?',
+          work: [
+            'The sum is 3500000000, more than INT_MAX.',
+            'The half would fit, but the sum comes first.',
+            'Half the distance is always small: 250000000.',
+          ],
+          answer: 'The sum overflows. `lo + (hi - lo) / 2` gives 1750000000, and never overflows here.',
+        },
+        {
+          title: 'The smallest number of all',
+          ask: 'What is `abs(INT_MIN)`?',
+          work: [
+            'INT_MIN is −2147483648.',
+            'Without the minus it is 2147483648.',
+            'INT_MAX is one less than that.',
+          ],
+          answer: 'Undefined: the answer does not fit. Below zero there is one number more than above.',
+        },
+        {
+          title: 'Full to the brim',
+          ask: 'a is INT_MAX and b is 0. May they be added?',
+          algo: 'pl-c-und-room',
+          input: { a: '2147483647', b: '0' },
+          answer: 'Yes. There is no room left, and none is needed.',
+        },
+      ],
     },
     {
       t: 'use',
@@ -252,6 +339,18 @@ const order: Page = {
         ['Statement', 'One command, up to its `;`.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-und-story-soup', caption: 'The soup is the same. What differs?' },
+    {
+      t: 'reason',
+      steps: [
+        ['What do I read in a line such as `a[i] = i++;`?', 'From left to right, I would say. First find the place, then the number.'],
+        ['Does the compiler have to do it in that order?', 'No. It has to give each part its value, but which part comes first is mostly left open.'],
+        ['When does the order matter?', 'When one part changes something that another part reads.'],
+        ['Can I tell the compiler what I mean?', 'With brackets I can’t: they say what belongs together, not what comes first.'],
+        ['What does fix an order?', 'The end of a statement. All that stands before the `;` is done when the next line begins.'],
+        ['What is the rule, then?', '**One change to a variable in a statement**, and nobody else reads it there. Give the change a line of its own.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-order' },
     { t: 'syntax', id: 'order', title: 'Where the order is fixed' },
     {
@@ -282,6 +381,36 @@ const order: Page = {
       goal: 'i is 0. Where does the number go in one order, and where in the other?',
       algo: 'pl-c-und-order',
       input: { i: '0' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Printed twice',
+          ask: '`int i = 1; printf("%d %d\\n", i, i++);`. Is it 1 1, or 2 1?',
+          work: [
+            'One argument reads i, the other changes it.',
+            'Nothing says which is worked out first.',
+          ],
+          answer: 'Neither can be promised: it is undefined. Print first, and count in the next line.',
+        },
+        {
+          title: 'And here?',
+          ask: '`if (i++ < 5 && a[i] > 0)`, with i = 0. Which item is looked at?',
+          work: [
+            '`&&` is an exception: the left side is finished first.',
+            'So i is 1 already.',
+          ],
+          answer: 'a[1], for sure. It is allowed, and still two lines would be easier to read.',
+        },
+        {
+          title: 'Near the end',
+          ask: 'What are the two places when i is 2?',
+          algo: 'pl-c-und-order',
+          input: { i: '2' },
+          answer: 'a[2] or a[3]. In two lines it is always a[2].',
+        },
+      ],
     },
     {
       t: 'use',
@@ -366,6 +495,18 @@ const catching: Page = {
         ['assert', 'A test that stops the program if it is not true.'],
       ],
     },
+    { t: 'viz', algo: 'pl-c-und-story-lock', caption: 'Then lock up first.' },
+    {
+      t: 'reason',
+      steps: [
+        ['When do I find out that a rule was broken?', 'Perhaps never. The program goes on, only not as I think.'],
+        ['So can I test for it afterwards?', 'No. By then anything may have happened. And the compiler may take my test away.'],
+        ['How can it do that?', 'It reads the dangerous line and concludes: this was allowed, so p is not null. Then the question has only one answer.'],
+        ['What must I do, then?', 'Ask before the dangerous line. There, the question still has two answers.'],
+        ['And if I forget one?', 'Then somebody should watch while the program runs, and call out at the first broken rule.'],
+        ['Who does that?', 'A **sanitizer**: `-fsanitize=undefined,address`, for all your tests. Together with `-Wall -Wextra`, it finds most of them.'],
+      ],
+    },
     { t: 'viz', algo: 'pl-c-und-vanish' },
     { t: 'syntax', id: 'catching', title: 'Tools, and assert' },
     { t: 'project', id: 'ubsan', title: 'Let the program tell you', say: 'Two mistakes, and a normal build that says nothing about either.' },
@@ -397,6 +538,41 @@ const catching: Page = {
       goal: 'The question now stands before the read. What does the compiler do with it?',
       algo: 'pl-c-und-vanish',
       input: { first: 'yes' },
+    },
+    {
+      t: 'tries',
+      items: [
+        {
+          title: 'Two questions, one line',
+          ask: '`while (a[i] > 0 && i < n) i++;`. What is wrong with it?',
+          work: [
+            'The left side is worked out first.',
+            'At i = n it reads a[n], and there is no such place.',
+            'Only then does it ask whether i is still inside.',
+          ],
+          answer: 'The order. `while (i < n && a[i] > 0)` asks first.',
+        },
+        {
+          title: 'A test that looks clever',
+          ask: '`if (a + b < a)` should find out whether the sum of two ints was too large, for b above 0. Does it?',
+          work: [
+            'If it was too large, the rule is broken already.',
+            'The compiler may say: with b above 0, a + b is never below a.',
+            'So the test can go.',
+          ],
+          answer: 'Not reliably. Ask before you add: `a > INT_MAX - b`.',
+        },
+        {
+          title: 'assert or if?',
+          ask: 'A user types a place that does not exist. Do you use `assert(i < n)` or `if (i >= n)`?',
+          work: [
+            'An assert is for mistakes in the program itself.',
+            'It can be switched off, and it ends the program.',
+            'Users will always type wrong things.',
+          ],
+          answer: 'An `if`, with a message. Keep assert for what can’t happen if your code is right.',
+        },
+      ],
     },
     {
       t: 'use',

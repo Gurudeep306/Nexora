@@ -117,7 +117,7 @@ const tin = story({
   ],
   play: (t, v) => {
     const n = whole(v.n, 0, 5, 'a number of biscuits')
-    const T = t.array('tin', ['?'], { label: 'the tin, closed', index: false })
+    t.array('tin', ['?'], { label: 'the tin, closed', index: false })
     const H = t.array('hand', [''], { label: 'your hand', index: false })
     t.step('start', 'How many are in there? The tin says nothing, and shaking it does not help.', { reached: 0, eaten: 0 })
     for (let i = 1; i <= n; i++) {
