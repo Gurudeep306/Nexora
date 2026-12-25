@@ -47,7 +47,7 @@ const boxes = scene(
   'sb-boxes',
   'Five heavy boxes: creep or carry?',
   'Two workers put the same boxes in order, lightest first. One swaps neighbours only. The other looks first and then carries.',
-  { done: 'in its final place', best: 'lightest one left' },
+  { done: 'in its final place', active: 'just carried' },
   `
 worker 1: swap wrong neighbours          // @creep
 worker 2: find the lightest box left,
@@ -81,7 +81,7 @@ compare the swaps                        // @done`,
         B.swap(r, m)
         N.add()
       }
-      B.role(r, 'best')
+      B.role(r, 'active')
       t.step('carry', `Worker 2, round ${r + 1}: the lightest box left is ${x}. ${m === r ? 'It already stands in the right place.' : 'One swap, straight to its final place.'}`, { creep: M.value, carry: N.value })
     }
     A.clear()
@@ -136,7 +136,7 @@ const mails = scene(
   'sb-mails',
   'Five mails, sorted by sender',
   'Ravi (R) and Asha (A) wrote mails between 9 and 13 o’clock. The mailbox groups them by sender. What happens to the times?',
-  { best: 'mails from Ravi', dim: 'mails from Asha' },
+  { dim: 'mails from Asha' },
   `
 mails in the order they arrived          // @start
 program 1: sort by sender,
@@ -146,8 +146,8 @@ program 2: sort by sender,
 compare the two lists                    // @same`,
   (t) => {
     const a = ['R9', 'A10', 'R11', 'A12', 'R13']
-    const paint = (X: { length: number; get(i: number): unknown; role(i: number, r: 'best' | 'dim'): unknown }) => {
-      for (let i = 0; i < X.length; i++) X.role(i, String(X.get(i))[0] === 'R' ? 'best' : 'dim')
+    const paint = (X: { length: number; get(i: number): unknown; role(i: number, r: 'dim' | null): unknown }) => {
+      for (let i = 0; i < X.length; i++) X.role(i, String(X.get(i))[0] === 'R' ? null : 'dim')
     }
     const S = t.array('in', a, { label: 'arrived: sender and hour' })
     const P = t.array('p1', a.map(() => ''), { label: 'program 1' })
@@ -175,7 +175,7 @@ const shop = scene(
   'sb-shop',
   'One shop, three buttons',
   'Four products. The buttons are "cheapest", "best rated" and "fastest". The sorting stays the same; only one question changes.',
-  { done: 'the column the question looks at', best: 'the second question, for a tie' },
+  { dim: 'not asked now', compare: 'the second question, for a tie' },
   `
 products as typed in                     // @start
 does x come before y?
@@ -191,19 +191,22 @@ does x come before y?
       ['mug', 200, 4.8, 5],
       ['pen', 50, 3.9, 2],
     ]
-    const G = t.grid('shop', items.map((r) => [...r]) as unknown as (string | number)[][], { label: 'products', colLabels: ['item', 'price', 'stars', 'days'] })
+    const G = t.grid('shop', items.map((r) => r.map(String)) as unknown as (string | number)[][], { label: 'products', colLabels: ['item', 'price', 'stars', 'days'] })
     t.step('start', 'The products as they were typed in. No order yet.')
     const show = (by: (x: Row, y: Row) => number, col: number) => {
       const s = [...items].sort(by)
       G.clear()
       s.forEach((r, i) => {
-        r.forEach((v, c) => G.set(i, c, v))
-        G.role(i, col, 'done')
+        r.forEach((v, c) => {
+          G.set(i, c, String(v))
+          if (c > 0 && c !== col) G.role(i, c, 'dim')
+        })
       })
       return s.map((r) => r[0])
     }
     const p = show((x, y) => x[1] - y[1] || y[2] - x[2], 1)
-    G.role(1, 2, 'best').role(2, 2, 'best')
+    G.role(1, 2, 'compare')
+    G.role(2, 2, 'compare')
     t.step('price', `Cheapest: ${p.join(', ')}. The cap and the mug both cost ₹200, a tie. So ask the second question: the mug has more stars.`)
     const r = show((x, y) => y[2] - x[2], 2)
     t.step('rating', `Best rated: ${r.join(', ')}. The same sorting, but now the question is "more stars?".`)

@@ -425,7 +425,7 @@ export const matrix: Page = {
       t: 'steps',
       title: 'Find 6 in the table 1 3 8 / 2 5 9 / 4 6 10',
       items: [
-        { title: 'Start at the top right', md: '8. Too large, and everything below it is larger still. Drop the **column**, go left.' },
+        { title: 'Start at the top right', md: 'The corner holds 8. Too large, and everything below it is larger still. Drop the **column**, go left.' },
         { title: '3', md: 'Too small, and everything left of it is smaller still. Drop the **row**, go down.' },
         { title: '5', md: 'Too small. Drop the row, go down.' },
         { title: '6', md: 'Found, after 4 looks out of 9 cells.' },

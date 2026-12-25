@@ -176,7 +176,7 @@ export const comparators: Page = {
         { term: 'Tie-break', md: 'The second rule, used only when the first one says "equal".' },
       ],
     },
-    { t: 'viz', algo: 'sb-shop', caption: 'Four products and three orders. Only the coloured column changes.' },
+    { t: 'viz', algo: 'sb-shop', caption: 'Four products and three orders. Only the question changes.' },
     {
       t: 'think',
       items: [

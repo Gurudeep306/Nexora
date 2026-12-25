@@ -12,11 +12,17 @@ function plan(t: Tracer, id: string, label: string, rows: string[], from: number
   return t.grid(id, rows.map(() => hours.map(() => null)) as Scalar[][], { label, rowLabels: rows, colLabels: hours })
 }
 
+/** Empty cells step back, filled ones stand out. */
+function calm(G: TGrid) {
+  G.clear()
+  G.rows.forEach((row, r) => row.forEach((v, c) => { if (v === null) G.role(r, c, 'dim') }))
+}
+
 const calendars = scene(
   'iv-calendars',
   'When is anybody busy?',
   'Five colleagues, each with one appointment, already sorted by its start. One walk gives the blocks in which somebody is busy.',
-  { best: 'appointment read now', done: 'busy block', dim: 'read' },
+  { active: 'the start that is read now', dim: 'free' },
   `
 first appointment opens a block          // @open
 for each next one
@@ -32,16 +38,13 @@ the rest of the day is free              // @done`,
       ['Kabi', 14, 15],
       ['Tara', 15, 17],
     ]
-    const G = plan(t, 'day', 'columns: the hour that begins', [...p.map((x) => x[0]), 'busy'], 9, 18)
+    const G = plan(t, 'day', 'columns: the hour that begins', [...p.map((x) => x[0]), 'anybody'], 9, 18)
     p.forEach(([, s, e], r) => {
-      for (let h = s; h < e; h++) G.set(r, h - 9, '•')
+      for (let h = s; h < e; h++) G.set(r, h - 9, p[r][0][0])
     })
     let from = 0
     let to = 0
     p.forEach(([name, s, e], r) => {
-      G.clear()
-      for (let q = 0; q < r; q++) for (let h = p[q][1]; h < p[q][2]; h++) G.role(q, h - 9, 'dim')
-      for (let h = s; h < e; h++) G.role(r, h - 9, 'best')
       const old = to
       const joins = r > 0 && s <= to
       if (joins) to = Math.max(to, e)
@@ -49,15 +52,15 @@ the rest of the day is free              // @done`,
         from = s
         to = e
       }
-      for (let h = s; h < e; h++) G.set(5, h - 9, '•')
-      for (let c = 0; c < 9; c++) if (G.rows[5][c] === '•') G.role(5, c, 'done')
+      for (let h = s; h < e; h++) G.set(5, h - 9, '✓')
+      calm(G)
+      G.role(r, s - 9, 'active')
       if (r === 0) t.step('open', `${name} is busy from ${s} to ${e}. This opens the first block.`, { block: `${from}–${to}` })
       else if (joins)
         t.step('grow', to > old ? `${name} starts at ${s}, and the block lasts until ${old}. They touch, so the block grows to ${to}.` : `${name} is busy from ${s} to ${e}, completely inside. The block still ends at ${to}.`, { block: `${from}–${to}` })
       else t.step('new', `${name} starts at ${s}, after the block has ended at ${old}. Nobody later starts earlier, so that block is finished. Open a new one.`, { block: `${from}–${to}` })
     })
-    G.clear()
-    for (let c = 0; c < 9; c++) if (G.rows[5][c] === '•') G.role(5, c, 'done')
+    calm(G)
     t.step('done', 'Two blocks: 9 to 13 and 14 to 17. So everybody is free from 13 to 14 and from 17 on.')
   },
 )
@@ -66,7 +69,7 @@ const slot = scene(
   'iv-slot',
   'When can the two of us meet?',
   'Both have a sorted list of free times. Compare one free time of each, note what they share, and move on in one list.',
-  { best: 'the two free times compared', found: 'free for both', dim: 'over' },
+  { compare: 'the two free times compared', dim: 'over, or not free' },
   `
 take the first free time of each
   shared part: later start to earlier end  // @share
@@ -79,24 +82,20 @@ all shared times                         // @done`,
     const G = plan(t, 'day', 'free times; columns: the hour that begins', ['Asha', 'Ravi', 'both'], 9, 17)
     a.forEach(([s, e], k) => { for (let h = s; h < e; h++) G.set(0, h - 9, k + 1) })
     b.forEach(([s, e], k) => { for (let h = s; h < e; h++) G.set(1, h - 9, k + 1) })
-    const mark = (row: number, [s, e]: [number, number], role: 'best' | 'dim') => {
-      for (let h = s; h < e; h++) G.role(row, h - 9, role)
-    }
-    const green = () => {
-      for (let c = 0; c < 8; c++) if (G.rows[2][c] === '✓') G.role(2, c, 'found')
+    const over = (row: number, [s, e]: [number, number]) => {
+      for (let h = s; h < e; h++) G.role(row, h - 9, 'dim')
     }
     let i = 0
     let j = 0
     while (i < a.length && j < b.length) {
       const lo = Math.max(a[i][0], b[j][0])
       const hi = Math.min(a[i][1], b[j][1])
-      G.clear()
-      for (let k = 0; k < i; k++) mark(0, a[k], 'dim')
-      for (let k = 0; k < j; k++) mark(1, b[k], 'dim')
-      mark(0, a[i], 'best')
-      mark(1, b[j], 'best')
       for (let h = lo; h < hi; h++) G.set(2, h - 9, '✓')
-      green()
+      calm(G)
+      for (let k = 0; k < i; k++) over(0, a[k])
+      for (let k = 0; k < j; k++) over(1, b[k])
+      G.role(0, a[i][0] - 9, 'compare')
+      G.role(1, b[j][0] - 9, 'compare')
       const first = a[i][1] <= b[j][1] ? 'Asha' : 'Ravi'
       const next = `${first}’s time ends first, so it cannot meet anything later. Move on there.`
       const pair = `Asha ${a[i][0]}–${a[i][1]}, Ravi ${b[j][0]}–${b[j][1]}.`
@@ -105,8 +104,7 @@ all shared times                         // @done`,
       if (first === 'Asha') i++
       else j++
     }
-    G.clear()
-    green()
+    calm(G)
     t.step('done', 'Three times fit both: 10–11, 13–14 and 15–16. Five free times needed only four comparisons.')
   },
 )
@@ -115,7 +113,7 @@ const rules = scene(
   'iv-three-rules',
   'One hall, four requests, three rules',
   'Which request should be accepted first? Three rules sound sensible. Try all of them on the same day.',
-  { found: 'accepted', dim: 'clashes, so refused' },
+  { dim: 'refused, or empty' },
   `
 four requests for one hall               // @start
 rule 1: whoever starts first             // @start1
@@ -130,14 +128,15 @@ rule 3: whoever ends first               // @end`,
     ]
     const G = plan(t, 'hall', 'columns: the hour that begins', p.map(([n, s, e]) => `${n} ${s}–${e}`), 9, 17)
     p.forEach(([n, s, e], r) => { for (let h = s; h < e; h++) G.set(r, h - 9, n) })
+    calm(G)
     t.step('start', 'Four requests. We want as many as possible in one hall. One may begin when another ends.')
     const run = (by: (x: Span) => number) => {
       const kept: Span[] = []
       ;[...p].sort((x, y) => by(x) - by(y)).forEach((x) => {
         if (kept.every((k) => k[2] <= x[1] || x[2] <= k[1])) kept.push(x)
       })
-      G.clear()
-      p.forEach((x, r) => { for (let h = x[1]; h < x[2]; h++) G.role(r, h - 9, kept.includes(x) ? 'found' : 'dim') })
+      calm(G)
+      p.forEach((x, r) => { if (!kept.includes(x)) for (let h = x[1]; h < x[2]; h++) G.role(r, h - 9, 'dim') })
       return kept.map((x) => x[0])
     }
     const r1 = run((x) => x[1])
@@ -153,7 +152,7 @@ const docks = scene(
   'iv-docks',
   'How many loading docks does the warehouse need?',
   'Six trucks with fixed times. A truck takes a dock that is free. Only if none is free, a new one must be built.',
-  { best: 'truck that arrives', done: 'planned' },
+  { active: 'the truck that arrives', dim: 'empty' },
   `
 for each truck, by arrival
   dock that is free first:
@@ -180,15 +179,13 @@ number of docks                          // @done`,
         d = free.length
         free.push(e)
       } else free[d] = e
-      for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) G.role(r, c, G.rows[r][c] ? 'done' : null)
-      for (let h = s; h < e; h++) {
-        G.set(d, h - 8, n)
-        G.role(d, h - 8, 'best')
-      }
+      for (let h = s; h < e; h++) G.set(d, h - 8, n)
+      calm(G)
+      G.role(d, s - 8, 'active')
       if (build) t.step('build', `Truck ${n} comes at ${s}. ${old ? `The first dock to be free is busy until ${old}, so all are busy.` : 'There is no dock yet.'} Build dock ${free.length}.`, { docks: free.length })
       else t.step('use', `Truck ${n} comes at ${s}. Dock ${d + 1} is free since ${old}. Use it, now until ${e}.`, { docks: free.length })
     })
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) G.role(r, c, G.rows[r][c] ? 'done' : null)
+    calm(G)
     t.step('done', 'Three docks. Could two be enough? Look at the column of 13: three trucks stand there at the same time. So no.', { docks: free.length })
   },
 )
@@ -242,7 +239,7 @@ const road = scene(
   'iv-road',
   'A road of 1,000 km with three building sites',
   'How many kilometres are under repair? Looking at every kilometre is a lot of work, because almost nothing changes from one to the next.',
-  { best: 'this team works here', done: 'under repair', dim: 'nobody works here' },
+  { active: 'where this team begins', dim: 'nobody works here' },
   `
 collect only the places where a site
   begins or ends, sort them              // @points
@@ -261,18 +258,18 @@ add the lengths of marked sections       // @sum`,
     const G = t.grid('sec', [...s.map(() => seg.map(() => null)), seg.map(() => null)] as Scalar[][], { label: 'sections between two neighbouring places', rowLabels: ['A', 'B', 'C', 'km'], colLabels: seg.map((_, i) => `${i}–${i + 1}`) })
     seg.forEach((x, i) => G.set(3, i, x))
     s.forEach(([n, a, b], r) => {
-      G.clear()
       const from = pts.indexOf(a)
       const to = pts.indexOf(b)
       for (let k = from; k < to; k++) {
         G.set(r, k, n)
-        G.role(r, k, 'best')
       }
+      calm(G)
+      G.role(r, from, 'active')
       t.step('team', `Team ${n}: km ${a} is place ${from}, km ${b} is place ${to}. Mark ${to - from} section${to - from > 1 ? 's' : ''} instead of ${b - a} kilometres.`)
     })
-    G.clear()
+    calm(G)
     const used = seg.map((_, k) => s.some(([, a, b]) => a <= pts[k] && pts[k + 1] <= b))
-    used.forEach((u, k) => G.role(3, k, u ? 'done' : 'dim'))
+    used.forEach((u, k) => { if (!u) G.role(3, k, 'dim') })
     P.clear()
     const sum = seg.filter((_, k) => used[k])
     t.step('sum', `${sum.join(' + ')} = ${sum.reduce((x, y) => x + y, 0)} km. Where A and B both work, the 100 km count only once. Five sections took the place of 1,000 kilometres.`)

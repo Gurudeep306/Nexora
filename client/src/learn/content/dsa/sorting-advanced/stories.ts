@@ -67,7 +67,7 @@ const films = scene(
   'sa-films',
   'How different are two tastes?',
   'The numbers are my ranks. The row is my friend’s order. Where a larger number stands before a smaller one, we disagree.',
-  { active: 'the film looked at', best: 'earlier, but I rank it lower' },
+  { active: 'the film looked at', compare: 'earlier, but I rank it lower' },
   `
 for each film in my friend’s order
   count the earlier films with a
@@ -81,7 +81,7 @@ the sum says how different we are        // @done`,
     f.forEach((x, i) => {
       A.clear().role(i, 'active')
       const e = f.slice(0, i).filter((y) => y > x)
-      f.slice(0, i).forEach((y, k) => y > x && A.role(k, 'best'))
+      f.slice(0, i).forEach((y, k) => y > x && A.role(k, 'compare'))
       M.add(e.length)
       t.step('count', `My number ${x}. ${e.length ? `My friend puts ${e.join(' and ')} before it, but I like ${x} better. ${e.length} pair${e.length > 1 ? 's' : ''}.` : 'Nothing before it has a larger number. We agree.'}`, { pairs: M.value })
     })
@@ -144,7 +144,7 @@ const divider = scene(
   'sa-divider',
   'Which letter should divide the pile?',
   'Eight letters, already in date order. One is the divider: earlier dates left, later dates right. How large is the bigger side?',
-  { active: 'the divider', best: 'a good divider', dim: 'a bad divider' },
+  { active: 'the divider', dim: 'a bad divider' },
   `
 the last letter as the divider           // @last
 try every other choice                   // @try
@@ -162,7 +162,7 @@ how many choices are good?               // @done`,
     show(n - 1, 'last', 'The last letter divides nothing: 7 letters on one side and none on the other. The next round is hardly smaller.')
     for (let i = 0; i < n - 1; i++) show(i, 'try', `Take the letter of day ${d[i]}: ${i} left, ${n - 1 - i} right. The bigger side has ${Math.max(i, n - 1 - i)}.`)
     A.clear()
-    for (let i = 0; i < n; i++) W.role(i, Math.max(i, n - 1 - i) <= 5 ? 'best' : 'dim')
+    for (let i = 0; i < n; i++) W.role(i, Math.max(i, n - 1 - i) <= 5 ? null : 'dim')
     t.step('done', 'Four of the eight choices leave at most 5 letters on a side. So a blind choice is good about every second time. That is enough.')
   },
 )
@@ -206,7 +206,7 @@ const stars = scene(
   'sa-stars',
   'Nine reviews with one to five stars',
   'There are only five possible values. So make five trays and count, instead of comparing reviews with each other.',
-  { active: 'read or written now', done: 'finished', best: 'its tray' },
+  { active: 'read or written now', done: 'finished', compare: 'its tray' },
   `
 five empty trays
 for each review
@@ -222,7 +222,7 @@ in order                                 // @done`,
       A.clear().role(i, 'active')
       C.clear()
       C.set(v - 1, (C.get(v - 1) as number) + 1)
-      C.role(v - 1, 'best')
+      C.role(v - 1, 'compare')
       t.step('count', `${v} star${v > 1 ? 's' : ''}: tray ${v} now has ${C.get(v - 1)}. No other review was looked at.`)
     })
     A.clear()
@@ -230,7 +230,7 @@ in order                                 // @done`,
     let k = 0
     for (let v = 1; v <= 5; v++) {
       const c = C.get(v - 1) as number
-      C.clear().role(v - 1, 'best')
+      C.clear().role(v - 1, 'compare')
       O.clear()
       for (let i = 0; i < k; i++) O.role(i, 'done')
       for (let i = 0; i < c; i++) O.set(k++, v)
@@ -245,23 +245,23 @@ in order                                 // @done`,
 const birthdays = scene(
   'sa-birthdays',
   'Birthdays in calendar order, with simple trays',
-  'Six cards, written as day/month. Sort by day, then by month. Why is the less important part done first?',
-  { best: 'cards from March' },
+  'Five cards, written as day/month. Sort by day, then by month. Why is the less important part done first?',
+  { dim: 'cards from other months' },
   `
 cards as they came                       // @start
 sort by day                              // @day
 sort by month, ties stay as they are     // @month
 the other way round                      // @wrong`,
   (t) => {
-    const c = ['14/3', '2/7', '9/3', '30/1', '2/3', '14/1']
+    const c = ['14/3', '2/7', '9/3', '2/3', '14/1']
     const day = (s: string) => Number(s.split('/')[0])
     const mon = (s: string) => Number(s.split('/')[1])
     const row = (id: string, label: string, v: string[]) => {
       const R = t.array(id, v, { label })
-      v.forEach((x, i) => mon(x) === 3 && R.role(i, 'best'))
+      v.forEach((x, i) => mon(x) !== 3 && R.role(i, 'dim'))
     }
     row('in', 'as they came', c)
-    t.step('start', 'Six cards. Watch the three from March.')
+    t.step('start', 'Five cards. Watch the three from March.')
     const d = [...c].sort((x, y) => day(x) - day(y))
     row('day', '1. sorted by day', d)
     t.step('day', 'First by day, whatever the month is. The March cards now stand as 2, 9, 14, but mixed with the others.')

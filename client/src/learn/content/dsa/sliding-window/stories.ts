@@ -193,7 +193,7 @@ const stairs = scene(
   'sw-stairs',
   'Which stretches of days cost at most ₹50?',
   'Every cell is one stretch: the row is its first day, the column its last. Fill in the costs and look at one column at a time.',
-  { done: 'at most ₹50', dim: 'too expensive', active: 'the longest good one' },
+  { dim: 'too expensive, or not filled in', active: 'the longest good one' },
   `
 for each last day
   write the cost from every first day    // @cost
@@ -204,6 +204,7 @@ add up the columns                       // @done`,
     const c = [20, 10, 40, 10, 30]
     const n = c.length
     const G = t.grid('all', c.map(() => c.map(() => null)) as (number | null)[][], { label: 'cost of each stretch (₹)', rowLabels: c.map((_, i) => `from ${i + 1}`), colLabels: c.map((_, i) => `to ${i + 1}`) })
+    for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) G.role(i, k, 'dim')
     let total = 0
     for (let r = 0; r < n; r++) {
       let m = 0
@@ -211,13 +212,13 @@ add up the columns                       // @done`,
       for (let l = r; l >= 0; l--) {
         sum += c[l]
         G.set(l, r, sum)
-        G.role(l, r, sum <= 50 ? 'done' : 'dim')
+        G.role(l, r, sum <= 50 ? null : 'dim')
         if (sum <= 50) m++
       }
       G.role(r - m + 1, r, 'active')
       total += m
       t.step('count', `Last day ${r + 1}. The longest good stretch starts on day ${r - m + 2} and costs ₹${c.slice(r - m + 1, r + 1).reduce((a, b) => a + b, 0)}. ${m === 1 ? 'That makes 1.' : `Every shorter one is cheaper, so all ${m} are good.`}`, { good: m, total })
-      G.role(r - m + 1, r, 'done')
+      G.role(r - m + 1, r, null)
     }
     t.step('done', `${total} good stretches. In each column the good cells lie together at the bottom. So their number is just the length of the longest one: no cell has to be tested.`, { total })
   },
@@ -227,7 +228,7 @@ const squad = scene(
   'sw-squad',
   'Who can still become the best bowler?',
   'Each year one bowler joins, and a contract lasts three years. Someone who is weaker and leaves earlier can never become the best.',
-  { active: 'joins this year', found: 'best this year', removed: 'crossed off' },
+  { active: 'joins this year', compare: 'best this year', removed: 'crossed off' },
   `
 each year
   contract over? off the list            // @old
@@ -262,7 +263,7 @@ each year
       }
       q.push(i)
       sync()
-      L.role(0, 'found')
+      L.role(0, 'compare')
       t.step('best', `Year ${i + 1}: ${x} is on the list${q.length > 1 ? ', behind the stronger ones' : ''}. The best of the year is at the front: ${v[q[0]]}.`, { year: i + 1, best: v[q[0]] })
     })
   },

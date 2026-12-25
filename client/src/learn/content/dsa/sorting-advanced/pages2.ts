@@ -353,7 +353,7 @@ export const radixSort: Page = {
         { term: 'Base', md: 'How many different digits there are: 10 for us, often 256 in a computer.' },
       ],
     },
-    { t: 'viz', algo: 'sa-birthdays', caption: 'Six birthdays. Follow the three cards from March through both passes.' },
+    { t: 'viz', algo: 'sa-birthdays', caption: 'Five birthdays. Follow the three cards from March through both passes.' },
     {
       t: 'think',
       items: [
