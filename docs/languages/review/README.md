@@ -12,7 +12,9 @@ Part 27 of [PARTS.md](../PARTS.md). Whoever writes here wrote none of the lesson
 | [06.md](06.md) | arrays, grids, strings, maps and iteration | `fcabd7b8`; again at PR 799, `d7ca7b5f`, and PR 802, `177c6a5d` |
 | [07.md](07.md) | memory, records, debugging, errors and files | PR 714, `a13c7ce8`; again at PR 774, `15848455` |
 | [08.md](08.md) | modules, testing, projects and the next language | `d3eea25c`; again at PR 796, `3e635509` and `6452f48c` |
-| [10.md](10.md) | the Python track: the ten steps only | launch branch, `c46d7ebfd` |
+| [10.md](10.md) | the Python track | launch branch, `c46d7ebfd`; all twelve lines at `9fd7a3ac` |
+| [11.md](11.md) | the Java track | launch branch, `9fd7a3ac` |
+| [13.md](13.md) | the JavaScript track | launch branch, `9fd7a3ac` |
 | [20.md](20.md) | syntax atlas A: thirteen languages, one page each | PR 801, `54b75320b`; again at `30c1fbf07` and `d946001ee` |
 | [21.md](21.md) | syntax atlas B: twelve languages, one page each | PR 809, `089c79863`; again at `ad4e0916` |
 | [23.md](23.md) | the six checkpoints | launch branch, `8024498d`; again at `790b0fa2` and `c9a413a1` |
