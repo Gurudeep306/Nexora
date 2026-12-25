@@ -173,18 +173,18 @@ test('crumbs: examples, page crumbs, and titles', async () => {
 
 test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam console has no shell', async () => {
   const { focusMode, isReaderPath } = await nav();
-  for (const p of ['/solve/two-sum', '/courses/os/process-states', '/courses/dsa/arrays/intro', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
+  for (const p of ['/solve/two-sum', '/courses/os/process-states', '/courses/dsa/arrays/intro', '/learn/languages/pl-loops', '/learn/languages/pl-loops/for-loops', '/learn/ai-courses/ml/linear-regression', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
     assert.equal(focusMode(p), 'focus', p);
   }
   for (const p of ['/gate/cbt', '/gate/cbt/gate-2024-set-1']) assert.equal(focusMode(p), 'exam', p);
-  for (const p of ['/hub', '/courses', '/courses/os', '/courses/os/skill/scheduling', '/courses/dsa/arrays/practice', '/gate', '/gate/pyqs', '/problems', '/social', '/live']) {
+  for (const p of ['/hub', '/courses', '/courses/os', '/courses/os/skill/scheduling', '/courses/dsa/arrays/practice', '/learn/languages', '/learn/languages/pl-loops/practice', '/learn/ai-courses/ml', '/gate', '/gate/pyqs', '/problems', '/social', '/live']) {
     assert.equal(focusMode(p), 'none', p);
   }
   // isReaderPath mirrors the reader's own rule, so "[" never fights the reader's panels.
   const panels = fs.readFileSync(path.join(SRC, 'components', 'reader', 'panels.ts'), 'utf8');
   const body = /export function isReaderRoute\(pathname: string\): boolean \{([\s\S]*?)\n\}/.exec(panels)[1];
   const isReaderRoute = new Function('pathname', body);
-  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
+  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/learn/languages/pl-loops', '/learn/languages/pl-loops/for-loops', '/learn/ai-courses/ml/linear-regression', '/learn/languages/pl-loops/practice', '/learn/ai-courses/ml', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
     assert.equal(isReaderPath(p), isReaderRoute(p), p);
   }
 });
@@ -192,7 +192,7 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
 test('the left-edge hover strip never covers a reader\'s own lesson list', async () => {
   const { edgePeek } = await nav();
   // Readers and Engineering lessons keep a lesson list on the left: the sidebar opens from the top bar or ⌘\ there.
-  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
+  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/learn/languages/pl-loops', '/learn/languages/pl-loops/for-loops', '/learn/ai-courses/ml/linear-regression', '/engineering/02-01-refresh-warning', '/engineering-preview']) {
     assert.equal(edgePeek(p), false, p);
   }
   assert.equal(edgePeek('/solve/two-sum'), true);

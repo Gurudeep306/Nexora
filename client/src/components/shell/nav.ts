@@ -536,6 +536,8 @@ export function focusMode(pathname: string): FocusMode {
   if (/^\/engineering-studio\/(course|fixture|broken)\/[^/]+\/?$/.test(pathname)) return 'focus'
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return 'none'
   if (/^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)) return 'focus'
+  // A lesson of the languages or AI courses reads like every other lesson.
+  if (/^\/learn\/(languages|ai-courses\/[^/]+)\/[^/]+(\/[^/]+)?\/?$/.test(pathname)) return 'focus'
   return 'none'
 }
 
@@ -553,5 +555,6 @@ export function edgePeek(pathname: string): boolean {
 export function isReaderPath(pathname: string): boolean {
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return false
   if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
+  if (/^\/learn\/(languages|ai-courses\/[^/]+)\/[^/]+(\/[^/]+)?\/?$/.test(pathname)) return true
   return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
 }

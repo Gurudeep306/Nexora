@@ -417,10 +417,13 @@ from a range, since test files run in parallel and a clash fails the run.
   BFS) or shows real numbers. Copy stays true to the site: no invented stats.
 - **Notes and lessons** share one reader (`styles/reader.css`): a lesson list on
   the left and "On this page" on the right, each folding to a slim strip (the
-  shared `components/reader/panels.ts`, keys `[` and `]`), and one reading
-  column in between that grows with the window and when a panel folds
-  (`--nr-col` in `theme/styles.css`; figures, animations and code break out
-  to `--nr-wide`). Reading pages use the whole window (`isReaderRoute`), with
+  shared `components/reader/panels.ts`, keys `[` and `]`), and one column in
+  between. **Every lesson of every course has the same width (owner,
+  2026-12-25)**: the column fills the room between the panels, up to
+  `--lesson-max` (`styles/ink.css`); simple drawings stop at `--lesson-fig`,
+  centred. Never cap a lesson's text narrower, and add a new course's lesson
+  address to `isReaderRoute` and `focusMode` or its lessons keep the site's
+  sidebar. Reading pages use the whole window (`isReaderRoute`), with
   no GATE frame and no Dock. GATE notes and DSA lessons both use it, and a
   skill with written notes opens them here (the skill card is `?card=1`).
   Members can highlight and annotate notes lessons (`components/reader/LessonHighlights.tsx`,

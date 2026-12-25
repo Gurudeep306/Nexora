@@ -282,8 +282,8 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
   ) : null
 
   return (
-    <div className="nr-page el-page" data-width={panels.width}>
-      <div className={cn('nr-layout', panels.left && 'is-tree-hidden', panels.right && 'is-toc-hidden')} data-width={panels.width}>
+    <div className="nr-page el-page">
+      <div className={cn('nr-layout', panels.left && 'is-tree-hidden', panels.right && 'is-toc-hidden')}>
         <nav className="nr-tree" aria-label={t('eng.ui.player.lessons', { n: moduleN })}>
           {panels.left ? (
             <div className="nr-mini">

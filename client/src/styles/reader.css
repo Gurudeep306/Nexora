@@ -1410,44 +1410,22 @@
   }
 }
 
-/* ═══ Reading width (2026-12): Standard · Wide · Full ════════════════════════
-   The reader chooses how much of the window the lesson takes (ReaderTools,
-   remembered with the panels). Wide is the default: text and figures share
-   one generous column, so animations line up with the text instead of
-   standing out past it. Standard keeps the classic book measure above;
-   Full uses the whole reading area. Higher specificity than the column rules
-   above and the journal kit's (theme/styles.css), on purpose. */
-.nr-layout[data-width='wide'] .nr-main.nr-main.nr-main {
-  --nr-col: min(100%, 60rem);
-  --nr-wide: min(100%, 60rem);
+/* ═══ Reading width ══════════════════════════════════════════════════════════
+   One width for every lesson of every course (owner, 2026-12-25): text and
+   figures share one column that fills the room between the panels, capped only
+   on very large screens (--lesson-max, styles/ink.css; the Ink reader uses the
+   same numbers). Higher specificity than the column rules above and the
+   journal kit's (theme/styles.css), on purpose. */
+.nr-layout .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, var(--lesson-max, 80rem));
+  --nr-wide: var(--nr-col);
 }
-.nr-layout[data-width='wide']:is(.is-tree-hidden, .is-toc-hidden) .nr-main.nr-main.nr-main {
-  --nr-col: min(100%, 66rem);
-  --nr-wide: min(100%, 66rem);
-}
-.nr-layout[data-width='wide'].is-tree-hidden.is-toc-hidden .nr-main.nr-main.nr-main {
-  --nr-col: min(100%, 72rem);
-  --nr-wide: min(100%, 72rem);
-}
-.nr-layout[data-width='full'] .nr-main.nr-main.nr-main,
-.nr-layout[data-width='full']:is(.is-tree-hidden, .is-toc-hidden) .nr-main.nr-main.nr-main {
-  --nr-col: 100%;
-  --nr-wide: 100%;
+.nr-layout.is-tree-hidden.is-toc-hidden .nr-main.nr-main.nr-main {
+  --nr-col: min(100%, var(--lesson-max-folded, 90rem));
 }
 /* Wider lines read better a touch larger. */
 @media (min-width: 1440px) {
-  .nr-layout:is([data-width='wide'], [data-width='full']) .nr-main.nr-main.nr-main {
-    --read-size: 1.25rem;
-  }
-}
-@media (min-width: 1800px) {
-  .nr-layout:is([data-width='wide'], [data-width='full']) .nr-main.nr-main.nr-main {
-    --read-size: 1.3rem;
-  }
-}
-/* In wide and full, the reading area loses its 120rem cap. */
-.nr-page[data-width='full'] {
-  max-width: none;
+  .nr-layout .nr-main.nr-main.nr-main { --read-size: 1.25rem; }
 }
 
 /* Reader tools: width menu and focus. */
