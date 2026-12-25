@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/checksum",
+  "title": "The carry walks round to the other end",
+  "hint": "Write your own words. Add them before you play.",
+  "data": {
+    "words": [
+      "8A3C 9512 4001",
+      "FFFF 0001",
+      "1234 5678 9ABC"
+    ]
+  }
+}

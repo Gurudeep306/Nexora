@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-full",
+  "title": "The reader falls asleep",
+  "hint": "The end of the window stands still; its beginning moves until nothing is left."
+}

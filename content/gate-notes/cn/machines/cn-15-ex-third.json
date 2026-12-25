@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/block",
+  "title": "The mask ends in the third octet",
+  "data": {
+    "tries": [
+      "10.4.130.77/18"
+    ]
+  }
+}

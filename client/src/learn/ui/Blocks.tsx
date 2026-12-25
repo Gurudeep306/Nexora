@@ -1,6 +1,7 @@
 import { lazy, Suspense, useRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidenote } from '@/components/reader/Sidenote'
+import { OPENING_LABEL, OpeningRows, type OpeningKind } from '@/components/reader/OpeningRows'
 import { useScrollSync } from '@/components/reader/useScrollSync'
 import { CheckCircle2, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -72,12 +73,15 @@ function PracticeList({ ids, title, bank }: { ids: string[]; title?: string; ban
   )
 }
 
+/** Stories never look at the language they are given. */
+const STORY_LANG = 'python' as const
 /** A lesson figure: the animation on a figure spread, numbered, with its caption. */
 function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz' }>; syncTo?: number | null; bank?: Map<string, Question> }) {
   const algo = getAlgorithm(b.algo)
   const t = useTopicPack()
   const answered = useAnswered()
-  const own = t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
+  // A story is the same picture and the same plain steps in every language, so it waits for no pack.
+  const own = t && algo?.story ? { lang: STORY_LANG, code: algo.code.pseudo ?? '', words: {} } : t?.pack && t.pack.animations[b.algo] !== undefined ? { lang: t.pack.lang, ...animationOf(t.pack.animations[b.algo]) } : undefined
   if (!algo) return <p className="text-state-error">Missing animation: {b.algo}</p>
   // Pause and predict: each question stops the animation; a right answer plays on.
   const ask = b.ask
@@ -90,7 +94,7 @@ function Figure({ b, syncTo, bank = EMPTY_BANK }: { b: Extract<Block, { t: 'viz'
         <span className="nr-fig-no" />
         {algo.title}
       </figcaption>
-      {t && !own && !algo.story ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
+      {t && !own ? <div className="plb-wait-viz" aria-busy="true" aria-label={`Loading: ${algo.title}`} /> : <VizPlayer key={own?.lang} algo={algo} initial={b.initial} syncTo={syncTo} ask={ask} own={own} onAnswer={t ? (ok) => answered('ask', b.algo, ok) : undefined} />}
       {b.caption && <p className="nr-figure-caption"><Inline text={b.caption} /></p>}
     </figure>
   )
@@ -158,6 +162,17 @@ function Deeper({ b, bank }: { b: Extract<Block, { t: 'deeper' }>; bank: Map<str
   )
 }
 
+/** One of the blocks that open a lesson (docs/teaching/FLOW.md). */
+function Opening({ kind, title, rows }: { kind: OpeningKind; title?: string; rows: { label: string; md: string }[] }) {
+  const label = title ?? OPENING_LABEL[kind]
+  return (
+    <section className="op-card" aria-label={label}>
+      <span className="nx-aside-label">{label}</span>
+      <OpeningRows kind={kind} rows={rows.map((r) => ({ label: r.label, text: <Inline text={r.md} /> }))} />
+    </section>
+  )
+}
+
 /** Renders one lesson block. */
 export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question> }) {
   switch (b.t) {
@@ -183,6 +198,23 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
           )}
         </section>
       )
+    case 'why':
+      return (
+        <Opening
+          kind="why"
+          title={b.title}
+          rows={[
+            { label: 'The problem', md: b.problem },
+            { label: 'The obvious way', md: b.first },
+            { label: 'Where it hurts', md: b.hurts },
+            { label: 'The idea', md: b.idea },
+          ]}
+        />
+      )
+    case 'terms':
+      return <Opening kind="terms" rows={b.items.map((x) => ({ label: x.term, md: x.md }))} />
+    case 'world':
+      return <Opening kind="world" rows={b.items.map((x) => ({ label: x.place, md: x.md }))} />
     case 'deeper':
       return <Deeper b={b} bank={bank} />
     case 'stage':
@@ -338,14 +370,17 @@ export function LessonBlock({ b, bank }: { b: Block; bank: Map<string, Question>
       )
     case 'steps':
       return (
-        <ol className="nx-steps">
-          {b.items.map((s, i) => (
-            <li key={i}>
-              <p className="lbi-step-title">{s.title}</p>
-              <Markdown md={s.md} />
-            </li>
-          ))}
-        </ol>
+        <>
+          {b.title && <p className="lbi-steps-head">{b.title}</p>}
+          <ol className="nx-steps" aria-label={b.title}>
+            {b.items.map((s, i) => (
+              <li key={i}>
+                <p className="lbi-step-title">{s.title}</p>
+                <Markdown md={s.md} />
+              </li>
+            ))}
+          </ol>
+        </>
       )
   }
 }

@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/race",
+  "title": "A single link",
+  "data": {
+    "data": 400,
+    "header": 40,
+    "pieces": [
+      1,
+      2,
+      4
+    ],
+    "hops": 1
+  }
+}

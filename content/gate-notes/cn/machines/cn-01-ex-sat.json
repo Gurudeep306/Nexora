@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "layers/link",
+  "title": "Down from a satellite",
+  "data": {
+    "bytes": 1250,
+    "mbps": 10,
+    "km": 36000,
+    "v": 3,
+    "names": [
+      "Satellite",
+      "Station"
+    ]
+  }
+}

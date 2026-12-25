@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "packets/read",
+  "title": "A header longer than 20 bytes",
+  "data": {
+    "hlen": 8,
+    "total": 432,
+    "offset": 100,
+    "more": true
+  }
+}

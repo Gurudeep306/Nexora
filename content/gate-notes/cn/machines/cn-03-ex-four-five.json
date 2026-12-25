@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "framing/strike",
+  "title": "Strike out words with too many 0s at an end",
+  "hint": "Allow one 0 less and count again.",
+  "data": {
+    "front": 1,
+    "back": 2
+  }
+}

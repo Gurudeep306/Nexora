@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "congestion/climb",
+  "title": "Three duplicates at 16",
+  "data": {
+    "n": 10,
+    "threshold": 32,
+    "events": {
+      "5": "dup3"
+    },
+    "fixed": true
+  }
+}

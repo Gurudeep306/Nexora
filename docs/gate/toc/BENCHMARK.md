@@ -7,6 +7,9 @@ No lesson ships below it. Open the two finished lessons first (`/courses/toc/dfa
 It outranks `docs/gate/notes-pipeline/README.md` and `content/gate-notes/_style.md` wherever they ask for
 longer lessons. What to teach is in `OUTLINE.md`; who builds what is in `docs/gate/notes-pipeline/toc.md`.
 
+**The teaching flow in `docs/teaching/FLOW.md` comes first** (2026-12-24): the opening blocks, **Picture it:** before
+**Spot it:**, and higher word limits for chapters with `"flow": true`. Where it and this page differ, the flow wins.
+
 **M** = a program measures it: `node scripts/gate-notes/toc-benchmark.mjs <chapter>`, also run by
 `tests/toc-benchmark.test.js`. **R** = you read or look, and say in the pull request that you did.
 

@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "apps/guess",
+ "title": "One word, two protocols",
+ "data": {
+  "sets": [
+   {
+    "name": "Same",
+    "words": [
+     "RETR",
+     "RETR 2",
+     "RETR a.txt"
+    ]
+   }
+  ]
+ }
+}

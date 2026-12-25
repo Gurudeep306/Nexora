@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/blind",
+  "title": "A close neighbour",
+  "data": {"length": 200, "at": 6, "fixed": true}
+}

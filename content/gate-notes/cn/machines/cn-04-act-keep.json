@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/scene",
+  "title": "Selective Repeat loses one",
+  "hint": "Lose the same sending as before.",
+  "data": {
+    "protocol": "sr",
+    "window": 5,
+    "bits": 4,
+    "frames": 7,
+    "frameLoss": [
+      "3",
+      "1",
+      "5"
+    ]
+  }
+}

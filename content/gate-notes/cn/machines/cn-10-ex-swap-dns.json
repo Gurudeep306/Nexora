@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "tcp/swap",
+  "title": "A question to the name server",
+  "data": {
+    "proto": "UDP",
+    "client": 61000,
+    "server": 53,
+    "service": "name server"
+  }
+}

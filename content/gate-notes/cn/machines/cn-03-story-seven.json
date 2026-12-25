@@ -1,0 +1,257 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A number that must divide by 7",
+  "hint": "Why does the damaged number give itself away?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "laptop",
+        "name": "Sender",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r",
+        "part": "router",
+        "name": "Receiver",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "r"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Both know the number 7",
+        "why": "They agree on it once, long before any message. The sender wants to send 52.",
+        "notes": {
+          "s": "knows 7",
+          "r": "knows 7"
+        },
+        "packets": [
+          {
+            "id": "p52",
+            "at": "s",
+            "name": "52",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Make room at the end",
+        "why": "The sender puts a 0 behind and divides: 520 leaves 2.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "number",
+              "÷ 7 leaves"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "520",
+                  "2"
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fill the room so that it divides",
+        "why": "5 more, and nothing is left: 525. The 52 can still be read, and the last digit is the check.",
+        "packets": [
+          {
+            "id": "p52",
+            "at": [
+              "s",
+              "r",
+              0.3
+            ],
+            "name": "525",
+            "tone": "now"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "number",
+              "÷ 7 leaves"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "520",
+                  "2"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "525",
+                  "0"
+                ],
+                "tone": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Without damage it leaves 0",
+        "why": "The receiver divides by 7 as well. 0 is left, so it cuts off the check digit and has 52.",
+        "notes": {
+          "r": "52, good"
+        },
+        "packets": [
+          {
+            "id": "p52",
+            "at": "r",
+            "name": "525",
+            "tone": "done"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "number",
+              "÷ 7 leaves"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "520",
+                  "2"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "525",
+                  "0"
+                ],
+                "tone": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Noise turns the 2 into a 6",
+        "why": "565 arrives. It leaves 5, so it cannot be what was sent.",
+        "result": "the damage shows",
+        "notes": {
+          "r": "leaves 5"
+        },
+        "packets": [
+          {
+            "id": "p52",
+            "at": [
+              "s",
+              "r",
+              0.8
+            ],
+            "name": "565",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "number",
+              "÷ 7 leaves"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "520",
+                  "2"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "525",
+                  "0"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "565",
+                  "5"
+                ],
+                "tone": "bad"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A CRC does this with bits",
+        "why": "The frame is one long number. The agreed number is called the generator. The remainder is the check.",
+        "result": "the same idea, with an easier kind of division",
+        "notes": {
+          "s": "knows G",
+          "r": "knows G"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "number",
+              "÷ 7 leaves"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "520",
+                  "2"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "525",
+                  "0"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "565",
+                  "5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

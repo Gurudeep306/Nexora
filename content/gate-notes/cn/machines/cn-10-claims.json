@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/claims",
+  "title": "Is this statement about TCP true?",
+  "hint": "Choose a statement and look for a number against it."
+}

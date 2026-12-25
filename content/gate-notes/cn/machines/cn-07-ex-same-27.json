@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/same",
+  "title": "Close numbers, two networks",
+  "data": {
+    "pairs": [
+      "198.51.100.30 198.51.100.33"
+    ],
+    "length": 27
+  }
+}

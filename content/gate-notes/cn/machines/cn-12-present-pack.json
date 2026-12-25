@@ -1,0 +1,12 @@
+{
+ "kind": "network",
+ "view": "apps/pack",
+ "title": "Pack, then lock",
+ "hint": "Change the order and compare the lengths.",
+ "data": {
+  "tries": [
+   "AAAAAABBBB",
+   "CCCCCCCCDDDD"
+  ]
+ }
+}

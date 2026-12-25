@@ -1,0 +1,210 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "A parcel through four offices",
+ "hint": "Who decides where the parcel goes next?",
+ "data": {
+  "nodes": [
+   {
+    "id": "T",
+    "part": "post",
+    "name": "Town",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "R",
+    "part": "post",
+    "name": "River",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "H",
+    "part": "post",
+    "name": "Hill",
+    "at": [
+     1,
+     1.4
+    ]
+   },
+   {
+    "id": "P",
+    "part": "post",
+    "name": "Port",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "T",
+    "b": "R"
+   },
+   {
+    "a": "R",
+    "b": "P"
+   },
+   {
+    "a": "T",
+    "b": "H"
+   },
+   {
+    "a": "H",
+    "b": "P"
+   },
+   {
+    "a": "R",
+    "b": "H"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Write the whole way on the parcel",
+    "why": "Your parcel goes to the port. You write on it: River, then Port. The offices only obey.",
+    "packets": [
+     {
+      "id": "p",
+      "at": "T",
+      "name": "River, Port",
+      "tone": "now"
+     }
+    ],
+    "tones": {
+     "T": "now"
+    }
+   },
+   {
+    "title": "The bridge is out",
+    "why": "At River the parcel says “Port next”, but the bridge fell last night. Nobody here may choose another way, so it lies there. You could not know this when you wrote.",
+    "packets": [
+     {
+      "id": "p",
+      "at": "R",
+      "name": "River, Port",
+      "tone": "bad",
+      "via": [
+       "T"
+      ]
+     }
+    ],
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    },
+    "result": "stuck"
+   },
+   {
+    "title": "Write only where it must go",
+    "why": "A second try. The parcel says “to Port” and nothing else. Now every office keeps a list: for the port, hand it to …",
+    "packets": [
+     {
+      "id": "p",
+      "at": "T",
+      "name": "to Port",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "T": "Port: River",
+     "R": "Port: Hill",
+     "H": "Port: direct"
+    },
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    }
+   },
+   {
+    "title": "River reads its own list",
+    "why": "The people at River know about their bridge. Since today their list says Hill.",
+    "packets": [
+     {
+      "id": "p",
+      "at": "R",
+      "name": "to Port",
+      "tone": "now",
+      "via": [
+       "T"
+      ]
+     }
+    ],
+    "tones": {
+     "R": "now"
+    },
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    }
+   },
+   {
+    "title": "Hill reads its list",
+    "why": "For the port: direct. Hill never heard of you, and need not.",
+    "packets": [
+     {
+      "id": "p",
+      "at": "H",
+      "name": "to Port",
+      "tone": "now",
+      "via": [
+       "R"
+      ]
+     }
+    ],
+    "tones": {
+     "H": "now"
+    },
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    }
+   },
+   {
+    "title": "It arrives",
+    "why": "Three offices looked at three lists. None of them knew the whole way.",
+    "packets": [
+     {
+      "id": "p",
+      "at": "P",
+      "name": "to Port",
+      "via": [
+       "H"
+      ]
+     }
+    ],
+    "tones": {
+     "P": "done"
+    },
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    },
+    "result": "3 looks at a list"
+   },
+   {
+    "title": "Two different jobs",
+    "why": "Reading the list takes a second, for each parcel. Keeping the lists right is another job: somebody must hear of the bridge and write a new row.",
+    "tones": {
+     "R": "now"
+    },
+    "links": {
+     "R>P": {
+      "state": "cut"
+     }
+    },
+    "result": "read a list, write a list"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "tcp/silly",
+  "title": "Wait for a whole segment",
+  "data": {
+    "mode": "on",
+    "read": 500,
+    "reads": 4,
+    "fixed": true
+  }
+}

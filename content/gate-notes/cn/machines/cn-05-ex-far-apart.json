@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/hidden",
+  "title": "Two talks at once",
+  "data": {"hosts": ["P", "Q", "R", "S", "T"], "first": ["P", "Q"], "second": ["S", "T"], "range": 1}
+}

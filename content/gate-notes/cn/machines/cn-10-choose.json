@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/choose",
+  "title": "Ask the program what it needs",
+  "hint": "Choose a program.",
+  "data": {
+    "app": "file"
+  }
+}

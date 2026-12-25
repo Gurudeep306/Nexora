@@ -1,0 +1,33 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Both close at once",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "client",
+        "do": "close"
+      },
+      {
+        "at": 200,
+        "who": "server",
+        "do": "close"
+      }
+    ],
+    "show": [
+      "states"
+    ],
+    "from": 200
+  }
+}

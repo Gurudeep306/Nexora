@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "nx-cn-01-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A packet reaches a machine that has four outgoing links. Which layer decides on which of them it leaves, when the packet is addressed to a host far away?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Physical"
+      },
+      {
+        "l": "B",
+        "t": "Data link"
+      },
+      {
+        "l": "C",
+        "t": "Network"
+      },
+      {
+        "l": "D",
+        "t": "Transport"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The choice depends on the address of a far **host**.",
+      "Host to host is the reach of the network layer, and each router makes this choice again."
+    ],
+    "concept": "Choosing the way to a far host is routing.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Data link brings a frame over one link. It does not know the far host."
+      },
+      {
+        "answer": "D",
+        "why": "Transport works only in the two end hosts, not in the machines between them."
+      }
+    ],
+    "blocks": [
+      "fig-between",
+      "ex-job"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these jobs end at the **next** machine on the path, and are done anew on the next link?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Agreeing how long a bit lasts"
+      },
+      {
+        "l": "B",
+        "t": "Checking a frame for damage"
+      },
+      {
+        "l": "C",
+        "t": "Finding the process that gets the data"
+      },
+      {
+        "l": "D",
+        "t": "Deciding who may send on a shared cable"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Bit timing, the frame check and taking turns on a shared cable concern one link: physical and data link.",
+      "Finding the process by its port happens once, at the far host."
+    ],
+    "concept": "Physical and data link reach as far as one link.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Ports are read at the far host only. Routers on the way do not need them."
+      }
+    ],
+    "blocks": [
+      "fig-jobs",
+      "fig-between"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-01-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these belong to the network layer?",
+    "options": [
+      {
+        "l": "A",
+        "t": "ICMP"
+      },
+      {
+        "l": "B",
+        "t": "UDP"
+      },
+      {
+        "l": "C",
+        "t": "OSPF"
+      },
+      {
+        "l": "D",
+        "t": "FTP"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "ICMP rides in IP, has no ports and reports on IP: network.",
+      "OSPF finds ways between routers: network.",
+      "UDP has ports: transport. FTP is spoken by programs: application."
+    ],
+    "concept": "File a protocol by its job.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "UDP rides in IP as ICMP does, but it has ports and connects processes."
+      }
+    ],
+    "blocks": [
+      "fig-rack",
+      "trick-job-not-carrier"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A device is sold as a “layer 3 switch”. What can it do that a layer 2 switch cannot?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Read MAC addresses"
+      },
+      {
+        "l": "B",
+        "t": "Forward by IP address"
+      },
+      {
+        "l": "C",
+        "t": "Block by port number"
+      },
+      {
+        "l": "D",
+        "t": "Read the words of a web page"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Count from the wire: layer 3 is network.",
+      "So it reads IP addresses and forwards packets between IP networks."
+    ],
+    "concept": "The layer number says how deep the device looks.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Port numbers are in layer 4."
+      },
+      {
+        "answer": "A",
+        "why": "Every switch reads MAC addresses. That is layer 2."
+      }
+    ],
+    "blocks": [
+      "fig-osi",
+      "trick-please"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-01-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The OSI model has seven layers. How many of them have **no** layer of their own in the five-layer model of the Internet?",
+    "answer": 2,
+    "solution": [
+      "Physical, data link, network, transport and application exist in both.",
+      "Session and presentation are left: 2."
+    ],
+    "concept": "Session and presentation are the application’s own work.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Three OSI layers become the application layer, but one of them, application, has the same name and keeps its place."
+      }
+    ],
+    "blocks": [
+      "fig-osi"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A program sends 300 bytes over TCP, IPv4 (no options in either) and Ethernet. How many bytes has the Ethernet frame, with header and check and without the preamble?",
+    "answer": 358,
+    "solution": [
+      "TCP: 300 + 20 = 320. IP: 320 + 20 = 340.",
+      "Ethernet: 14 in front and 4 behind, so 340 + 18 = 358."
+    ],
+    "concept": "Add every header once, and the check behind the frame.",
+    "common_wrong": [
+      {
+        "answer": 354,
+        "why": "The check of 4 bytes behind the frame is missing."
+      },
+      {
+        "answer": 366,
+        "why": "The 8 bytes of preamble are counted, and the question leaves them out."
+      }
+    ],
+    "blocks": [
+      "fig-sink",
+      "ex-unit-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A packet goes from host S through a switch, a router, another switch and a second router to host D. How many times in total is it handled by a data link layer?",
+    "answer": 10,
+    "solution": [
+      "There are 6 machines and so 5 links.",
+      "Each link has two ends: 2 × 5 = 10."
+    ],
+    "concept": "Data link visits are link ends.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "This counts each machine once. A machine in the middle takes a frame in and sends one out."
+      },
+      {
+        "answer": 4,
+        "why": "This is the number of network layer visits."
+      }
+    ],
+    "blocks": [
+      "fig-visits",
+      "trick-link-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A frame with a TCP segment over IPv4 travels through a switch and then a router (no NAT) to a server. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The switch reads the destination MAC address"
+      },
+      {
+        "l": "B",
+        "t": "The router reads the destination IP address"
+      },
+      {
+        "l": "C",
+        "t": "The router reads the destination port"
+      },
+      {
+        "l": "D",
+        "t": "The server reads the destination port"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The switch needs only the destination MAC address.",
+      "The router reads the destination IP address, and it lowers the TTL.",
+      "Ports are for the hosts. A router without NAT does not need them."
+    ],
+    "concept": "Each field has its reader.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "A router works up to the network layer. Ports are in the header behind it."
+      }
+    ],
+    "blocks": [
+      "fig-wrap",
+      "fig-fields"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which pair of fields has the same length?",
+    "options": [
+      {
+        "l": "A",
+        "t": "MAC address, IPv4 address"
+      },
+      {
+        "l": "B",
+        "t": "Port number, TTL"
+      },
+      {
+        "l": "C",
+        "t": "IPv6 address, MAC address"
+      },
+      {
+        "l": "D",
+        "t": "TCP sequence number, IPv4 address"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "MAC address 48 and IPv4 address 32: different. Port 16 and TTL 8: different.",
+      "IPv6 address 128 and MAC address 48: different.",
+      "TCP sequence number 32 and IPv4 address 32: the same."
+    ],
+    "concept": "32 bits: IPv4 address and TCP sequence number.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A MAC address has 48 bits, an IPv4 address 32."
+      }
+    ],
+    "blocks": [
+      "fig-fields"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A voice program sends 160 bytes of sound in each packet over UDP, IPv4 and Ethernet (18 bytes with the check, no preamble). It sends 50 packets each second. How many kbps does it use on the wire? (1 kbps = 1000 bits/s; one decimal place)",
+    "answer": 82.4,
+    "solution": [
+      "One frame: 160 + 8 + 20 + 18 = 206 bytes.",
+      "206 × 8 × 50 = 82,400 bits per second = 82.4 kbps. The voice alone needs 64 kbps."
+    ],
+    "concept": "Headers use the link as data does.",
+    "common_wrong": [
+      {
+        "answer": 64,
+        "why": "This is the sound without any header."
+      },
+      {
+        "answer": 87.2,
+        "why": "This takes 20 bytes for the UDP header. That is TCP's; UDP has 8."
+      }
+    ],
+    "blocks": [
+      "fig-share",
+      "ex-share"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A packet of 1000 bytes goes over 4000 km of fibre at 100 Mbps, signal speed $2 \\times 10^8$ m/s. Which change makes it arrive earliest?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A rate of 1 Gbps"
+      },
+      {
+        "l": "B",
+        "t": "Packets of 100 bytes"
+      },
+      {
+        "l": "C",
+        "t": "Half the distance"
+      },
+      {
+        "l": "D",
+        "t": "A router in the middle"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$T_t$ = 8000 / 100 = 80 µs and $T_p$ = 4000 × 5 = 20,000 µs.",
+      "Half the distance saves 10 ms. A faster rate or a smaller packet can save less than 0.08 ms."
+    ],
+    "concept": "Improve the larger of the two delays.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The rate changes only 80 µs of about 20,080 µs."
+      }
+    ],
+    "blocks": [
+      "fig-link",
+      "ex-link-double"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A packet of 2500 bytes crosses 400 km of cable (signal speed $2 \\times 10^8$ m/s) and is complete at the receiver 6 ms after its first bit was sent. What is the rate of the link in Mbps?",
+    "answer": 5,
+    "solution": [
+      "$T_p$ = 400 × 5 µs = 2 ms.",
+      "So $T_t$ = 6 − 2 = 4 ms.",
+      "R = 20,000 bits / 4 ms = 5 Mbps."
+    ],
+    "concept": "Take the wire away first; what remains is L / R.",
+    "common_wrong": [
+      {
+        "answer": 3.33,
+        "why": "This divides by all 6 ms and forgets propagation."
+      },
+      {
+        "answer": 0.625,
+        "why": "This divides bytes, not bits, by 4 ms."
+      }
+    ],
+    "blocks": [
+      "fig-link",
+      "trick-last-bit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sends 1500 bytes to B over a link of 12 Mbps and 600 km (signal speed $2 \\times 10^8$ m/s). B answers at once with a packet so small that its transmission time can be neglected. How many ms after the first bit was sent does A have the answer?",
+    "answer": 7,
+    "solution": [
+      "$T_t$ = 12,000 bits / 12 Mbps = 1 ms. $T_p$ = 600 × 5 µs = 3 ms.",
+      "There and back: 1 + 3 + 3 = 7 ms."
+    ],
+    "concept": "A round trip has one transmission of the data and two propagations.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "Two transmissions are counted, but the answer has none."
+      },
+      {
+        "answer": 4,
+        "why": "This is the arrival at B."
+      }
+    ],
+    "blocks": [
+      "ex-arrive",
+      "fig-space"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A satellite sends 500 bytes at 1 Mbps. The ground station has the whole packet 9 ms after the first bit was sent. How high is the satellite, in km? (Signal speed $3 \\times 10^8$ m/s)",
+    "answer": 1500,
+    "solution": [
+      "$T_t$ = 4000 bits / 1 Mbps = 4 ms, so $T_p$ = 5 ms.",
+      "300 km in each ms: 5 × 300 = 1500 km."
+    ],
+    "concept": "Subtract the transmission, then turn time into distance.",
+    "common_wrong": [
+      {
+        "answer": 2700,
+        "why": "All 9 ms are taken as propagation."
+      },
+      {
+        "answer": 1000,
+        "why": "This uses $2 \\times 10^8$ m/s, the speed in cable."
+      }
+    ],
+    "blocks": [
+      "ex-arrive-sat",
+      "trick-five-us"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A sea cable of 6000 km carries 10 Gbps, signal speed $2 \\times 10^8$ m/s. How many **megabits** (1 Mbit = $10^6$ bits) are on the cable when it is full?",
+    "answer": 300,
+    "solution": [
+      "$T_p$ = 6000 × 5 µs = 30 ms.",
+      "$10^{10} \\times 0.03 = 3 \\times 10^8$ bits = 300 Mbit."
+    ],
+    "concept": "A full wire holds R × Tp.",
+    "common_wrong": [
+      {
+        "answer": 600,
+        "why": "This is a round trip. The question asks for the cable, one way."
+      },
+      {
+        "answer": 37.5,
+        "why": "These are megabytes."
+      }
+    ],
+    "blocks": [
+      "fig-wire",
+      "ex-wire"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-03-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A router sends on a link of 8 Mbps. Packets of 1000 bytes arrive at an average of 1100 per second, for a long time. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The queue stays near 1 packet"
+      },
+      {
+        "l": "B",
+        "t": "The average wait is 11 transmissions"
+      },
+      {
+        "l": "C",
+        "t": "The queue empties after some seconds"
+      },
+      {
+        "l": "D",
+        "t": "The queue grows until packets are lost"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The load is 1100 × 8000 / 8,000,000 = 1.1.",
+      "Each second brings 0.8 Mbit more than leaves. The queue grows until the buffer is full."
+    ],
+    "concept": "With a load above 1 the queue never settles.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The formula I / (1 − I) holds only below 1. At 1.1 it gives a negative number."
+      }
+    ],
+    "blocks": [
+      "fig-load",
+      "ex-load"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "20 packets of 1000 bits cross a path of equal links of 1 Mbps. Propagation and processing are negligible. The last packet arrives after 23 ms. How many **routers** are on the path?",
+    "answer": 3,
+    "solution": [
+      "$T_t$ = 1 ms, so N + h − 1 = 23.",
+      "h = 23 − 19 = 4 links.",
+      "4 links have 3 routers between them."
+    ],
+    "concept": "The formula counts links; routers are one fewer.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This is the number of links."
+      }
+    ],
+    "blocks": [
+      "fig-stairs",
+      "ex-stairs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sends 8 packets of 1500 bytes through 3 routers to B. All links have 12 Mbps and 2 ms of propagation. After how many ms has the **first router** sent the last bit of the last packet?",
+    "answer": 11,
+    "solution": [
+      "$T_t$ = 12,000 bits / 12 Mbps = 1 ms.",
+      "The last packet is complete at the first router after 8 + 2 = 10 ms.",
+      "The router needs 1 ms to send it: 11 ms."
+    ],
+    "concept": "Stop the clock at the machine the question names.",
+    "common_wrong": [
+      {
+        "answer": 19,
+        "why": "This is the arrival at B: (8 + 3) + 4 × 2."
+      },
+      {
+        "answer": 13,
+        "why": "Here the last bit has already crossed the second wire."
+      }
+    ],
+    "blocks": [
+      "fig-stairs",
+      "trap-wire-once"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A file of 1200 bytes crosses 4 equal links. Every packet has 60 bytes of header. Only transmission counts. Which number of packets is fastest?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "8"
+      },
+      {
+        "l": "D",
+        "t": "20"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "(N + 3) × (1200 / N + 60) byte times.",
+      "2: 5 × 660 = 3300. 4: 7 × 360 = 2520.",
+      "8: 11 × 210 = 2310. 20: 23 × 120 = 2760."
+    ],
+    "concept": "More pieces fill the pipeline, and each brings a header.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "23 packet times are many, although each is short. Half of the wire then carries headers."
+      }
+    ],
+    "blocks": [
+      "fig-race",
+      "trick-byte-times"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A message of 1800 bytes is sent with 50 bytes of header in each packet. The optimum is 150 bytes of data per packet. How many links has the path?",
+    "answer": 5,
+    "solution": [
+      "x² = MH / (h − 1), so h − 1 = 1800 × 50 / 150².",
+      "90,000 / 22,500 = 4, so h = 5."
+    ],
+    "concept": "The best size also tells how long the path is.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This is h − 1, the number of routers."
+      }
+    ],
+    "blocks": [
+      "fig-best",
+      "trick-root"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "5 packets of 2000 bits cross three links of 2 Mbps, 0.5 Mbps and 1 Mbps. Propagation and processing are negligible. After how many ms has the last packet arrived?",
+    "answer": 23,
+    "solution": [
+      "The first packet: 1 + 4 + 2 = 7 ms.",
+      "Each of the other 4 adds one slowest transmission: 4 × 4 = 16 ms.",
+      "7 + 16 = 23 ms."
+    ],
+    "concept": "First packet over every link, then one slowest transmission for each other.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "This is file / slowest rate. It leaves out the first packet’s other links, which matter for a small file."
+      },
+      {
+        "answer": 35,
+        "why": "This sends each packet only when the one before has arrived."
+      }
+    ],
+    "blocks": [
+      "fig-slow",
+      "ex-slow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file of 4 Mbit crosses links of 2 Mbps, 0.5 Mbps and 1 Mbps. It is sent once as **one** message, and once as very many tiny packets without headers. Only transmission counts. How many seconds does the second way save?",
+    "answer": 6,
+    "solution": [
+      "One message is stored whole at each node: 2 + 8 + 4 = 14 s.",
+      "Tiny packets: 4 / 0.5 = 8 s.",
+      "14 − 8 = 6 s."
+    ],
+    "concept": "The bottleneck rule needs small packets.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "The bottleneck alone does not decide for a single stored message: every link counts in full."
+      }
+    ],
+    "blocks": [
+      "trick-slowest",
+      "fig-slow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-05-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true for a virtual circuit network that reserves nothing?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Each switch keeps state for the connection"
+      },
+      {
+        "l": "B",
+        "t": "The delay of every packet is the same"
+      },
+      {
+        "l": "C",
+        "t": "Packets arrive in the order in which they were sent"
+      },
+      {
+        "l": "D",
+        "t": "Every data packet carries the full destination address"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Every switch on the path stores a row at set-up.",
+      "All packets take one path, so they stay in order.",
+      "Links are shared, so queues form and the delay varies.",
+      "Packets carry a short number, not the full address."
+    ],
+    "concept": "Decided once, but not reserved.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Nothing is reserved, so there are queues."
+      },
+      {
+        "answer": "D",
+        "why": "The full address is needed only for the set-up."
+      }
+    ],
+    "blocks": [
+      "fig-traits",
+      "ex-kind"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "S1: in port 1, number 9 → out port 3, number 4; in port 2, number 9 → out port 3, number 7. Port 3 of S1 is joined to port 1 of S2. S2: in port 1, number 4 → out port 2, number 11; in port 1, number 7 → out port 2, number 9. A packet enters S1 on port **2** with number 9. With which number does it leave S2?",
+    "answer": 9,
+    "solution": [
+      "At S1 the key is (2, 9): out on port 3 with number 7.",
+      "At S2 the key is (1, 7): out on port 2 with number 9."
+    ],
+    "concept": "The key is in port and in number together.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "This follows the row for port 1 at S1. The number is the same, the port is not."
+      }
+    ],
+    "blocks": [
+      "fig-vc",
+      "trick-chain-numbers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A link of 2 Mbps is divided by TDM into 20 equal slots, and a circuit gets one slot. Set-up takes 0.5 s. How many seconds does it take to send a file of 400,000 bits, counted from the start of the set-up? Neglect propagation.",
+    "answer": 4.5,
+    "solution": [
+      "One slot in 20 gives 2 Mbps / 20 = 100 kbps.",
+      "400,000 / 100,000 = 4 s, and 0.5 s before it."
+    ],
+    "concept": "A circuit in TDM has only its share of the rate.",
+    "common_wrong": [
+      {
+        "answer": 0.7,
+        "why": "This gives the circuit the whole link."
+      }
+    ],
+    "blocks": [
+      "fig-faster",
+      "trick-extras"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A message of 6000 bits crosses 3 links of 1 Mbps. How many ms are saved when it is cut into 6 equal packets instead of being stored and forwarded as a whole? Neglect headers, propagation and processing.",
+    "answer": 10,
+    "solution": [
+      "As a whole: 3 × 6 = 18 ms.",
+      "As 6 packets of 1000 bits: (6 + 2) × 1 = 8 ms.",
+      "18 − 8 = 10 ms."
+    ],
+    "concept": "Message switching is packet switching with N = 1.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "This compares with 6 ms, which would be a circuit without a set-up."
+      }
+    ],
+    "blocks": [
+      "fig-faster",
+      "ex-faster"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "50 packets with 9500 bits of data and 500 bits of header go over 4 links of 1 Mbps. A circuit has the same path and rate. What is the longest set-up time in ms for which the circuit is not slower?",
+    "answer": 55,
+    "solution": [
+      "Extras of the packets: 50 × 0.5 = 25 ms of headers, and h − 1 = 3 packets of 10 ms.",
+      "25 + 30 = 55 ms. The set-up may cost as much."
+    ],
+    "concept": "Compare only what one way has and the other has not.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "The three transmissions of the pipeline are missing."
+      }
+    ],
+    "blocks": [
+      "trick-extras",
+      "ex-faster-equal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A voice source sends 64 kbps while a person talks and nothing in the pauses. People talk 40% of the time. A link of 1.6 Mbps has a very large buffer. What is the largest number of sources for which the queue does not grow without end?",
+    "answer": 62,
+    "solution": [
+      "Average: 0.4 × 64 = 25.6 kbps.",
+      "1600 / 25.6 = 62.5, so 62 sources."
+    ],
+    "concept": "With a large buffer the average counts.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "This divides by the peak: right only without a buffer."
+      },
+      {
+        "answer": 63,
+        "why": "63 sources bring 1612.8 kbps on average, more than the link has."
+      }
+    ],
+    "blocks": [
+      "fig-peak",
+      "ex-peak-round"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Packets arrive in five ticks: 7, 1, 4, 8, 0. What is the smallest whole number of packets sent per tick for which no packet is left at the **end of the fifth tick**?",
+    "answer": 4,
+    "solution": [
+      "With 4: 3, 0, 0, 4, 0. The queue is empty at the end.",
+      "With 3: 4, 2, 3, 8, 5. Not empty."
+    ],
+    "concept": "Go tick by tick; the last tick decides here.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "With 8 no packet ever waits, but the question asks only for the end."
+      },
+      {
+        "answer": 5,
+        "why": "It works too, but 4 is smaller."
+      }
+    ],
+    "blocks": [
+      "fig-queue",
+      "ex-queue"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-06-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Arrivals are 5, 5, 0, 5 and 3 packets leave in each tick, in the order of arrival. Packets that leave in the tick of their arrival wait 0 ticks. What is the longest wait of any packet, in ticks?",
+    "answer": 2,
+    "solution": [
+      "The queue after each tick: 2, 4, 1, 3.",
+      "Packets are numbered 1 to 15. Tick 1 sends 1 to 3, tick 2 sends 4 to 6, tick 3 sends 7 to 9, tick 4 sends 10 to 12, tick 5 sends 13 to 15.",
+      "4 and 5 came in tick 1, 7 to 9 in tick 2, 13 to 15 in tick 4: each waits 1. Packet 10 came in tick 2 and leaves in tick 4."
+    ],
+    "concept": "Number the packets and compare the tick of arrival with the tick of leaving.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Most packets wait one tick, but packet 10 came in tick 2 and leaves in tick 4."
+      },
+      {
+        "answer": 4,
+        "why": "This is the longest queue in packets, not a time."
+      }
+    ],
+    "blocks": [
+      "fig-queue"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four independent users share a link that can serve two at a time. Each is active half of the time. What is the probability that more than two are active? (two decimal places)",
+    "answer": [0.31, 0.32],
+    "solution": [
+      "Three active: 4 × 1/16 = 4/16. Four active: 1/16.",
+      "5/16 = 0.3125."
+    ],
+    "concept": "More than two is three or four.",
+    "common_wrong": [
+      {
+        "answer": 0.69,
+        "why": "This is the chance of at most two: 11/16."
+      },
+      {
+        "answer": 0.25,
+        "why": "The case with all four is missing."
+      }
+    ],
+    "blocks": [
+      "fig-places",
+      "trick-complement"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-cn-01-06-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A TDM frame has 8 equal slots on a link of 4 Mbps. Only one user has data, 1,000,000 bits, in its own slot. How many times faster would it be with packet switching on the idle link?",
+    "answer": 8,
+    "solution": [
+      "In TDM the user has 1/8 of the rate: 0.5 Mbps, so 2 s.",
+      "Shared, it has all 4 Mbps: 0.25 s.",
+      "2 / 0.25 = 8."
+    ],
+    "concept": "A reserved slot stays yours, and stays small.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The other slots pass empty. TDM does not lend them."
+      }
+    ],
+    "blocks": [
+      "ex-places-none"
+    ],
+    "source": "nexora"
+  }
+]

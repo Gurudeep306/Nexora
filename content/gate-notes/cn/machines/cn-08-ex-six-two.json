@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/six",
+  "title": "Two equal runs",
+  "data": {
+    "tries": [
+      "2001:db8:0:0:1:0:0:1"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "tcp/repair",
+  "title": "Two duplicates are not enough",
+  "data": {
+    "lost": "s4",
+    "fixed": true
+  }
+}

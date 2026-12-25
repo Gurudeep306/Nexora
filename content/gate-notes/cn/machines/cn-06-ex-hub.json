@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/domains",
+  "title": "Four PCs on a hub",
+  "data": {"boxes": {"A": {"box": "host", "at": [0, 0]}, "B": {"box": "host", "at": [2, 0]}, "h": {"box": "hub", "at": [1, 1]}, "C": {"box": "host", "at": [0, 2]}, "D": {"box": "host", "at": [2, 2]}}, "cables": [["A", "h"], ["B", "h"], ["C", "h"], ["D", "h"]]}
+}

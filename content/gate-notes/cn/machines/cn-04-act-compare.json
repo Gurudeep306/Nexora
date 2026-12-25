@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "window/three",
+  "title": "Three ways, one loss",
+  "hint": "Lose the 5th sending, or none.",
+  "data": {
+    "frames": 7,
+    "window": 5,
+    "lost": [
+      "3",
+      "5",
+      ""
+    ]
+  }
+}

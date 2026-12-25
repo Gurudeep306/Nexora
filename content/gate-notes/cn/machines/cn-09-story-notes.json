@@ -1,0 +1,366 @@
+{
+ "kind": "network",
+ "view": "story/tell",
+ "title": "Three notes make a map",
+ "hint": "What does Asha know after each step?",
+ "data": {
+  "nodes": [
+   {
+    "id": "A",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "B",
+    "part": "person",
+    "name": "Ben",
+    "at": [
+     1,
+     1.4
+    ]
+   },
+   {
+    "id": "C",
+    "part": "person",
+    "name": "Chitra",
+    "at": [
+     2,
+     0
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "A",
+    "b": "B"
+   },
+   {
+    "a": "A",
+    "b": "C"
+   },
+   {
+    "a": "B",
+    "b": "C"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Everybody sees one corner",
+    "why": "Three friends stand at three crossings of a new campus. Each can measure only the roads that start at their own feet.",
+    "notes": {
+     "A": "sees 2 roads",
+     "B": "sees 2 roads",
+     "C": "sees 2 roads"
+    },
+    "links": {
+     "A>B": {
+      "label": "2"
+     },
+     "A>C": {
+      "label": "5"
+     }
+    },
+    "tones": {
+     "A": "now"
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Notes that Asha holds",
+      "cols": [
+       "Written by",
+       "Says"
+      ],
+      "rows": [
+       {
+        "id": "A",
+        "cells": [
+         "Asha",
+         "Ben 2, Chitra 5"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Do not tell what you think",
+    "why": "“I reach Chitra in 3” is a conclusion, and it may be out of date. “My road to Chitra is 5 long” is something Asha has seen.",
+    "tones": {
+     "A": "now"
+    },
+    "links": {
+     "A>C": {
+      "label": "5",
+      "tone": "now"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Notes that Asha holds",
+      "cols": [
+       "Written by",
+       "Says"
+      ],
+      "rows": [
+       {
+        "id": "A",
+        "cells": [
+         "Asha",
+         "Ben 2, Chitra 5"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Copy your note for everybody",
+    "why": "Asha sends what she sees to all others, word for word.",
+    "notes": {
+     "A": "",
+     "B": "",
+     "C": ""
+    },
+    "packets": [
+     {
+      "id": "1",
+      "at": [
+       "A",
+       "B",
+       0.7
+      ],
+      "name": "note A"
+     },
+     {
+      "id": "2",
+      "at": [
+       "A",
+       "C",
+       0.7
+      ],
+      "name": "note A"
+     }
+    ],
+    "links": {
+     "A>B": {
+      "label": "2"
+     },
+     "A>C": {
+      "label": "5"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Notes that Asha holds",
+      "cols": [
+       "Written by",
+       "Says"
+      ],
+      "rows": [
+       {
+        "id": "A",
+        "cells": [
+         "Asha",
+         "Ben 2, Chitra 5"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "The others do the same",
+    "why": "Now each of the three holds the same three notes.",
+    "packets": [
+     {
+      "id": "3",
+      "at": [
+       "B",
+       "A",
+       0.7
+      ],
+      "name": "note B"
+     },
+     {
+      "id": "4",
+      "at": [
+       "B",
+       "C",
+       0.7
+      ],
+      "name": "note B"
+     },
+     {
+      "id": "5",
+      "at": [
+       "C",
+       "A",
+       0.7
+      ],
+      "name": "note C"
+     },
+     {
+      "id": "6",
+      "at": [
+       "C",
+       "B",
+       0.7
+      ],
+      "name": "note C"
+     }
+    ],
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Notes that Asha holds",
+      "cols": [
+       "Written by",
+       "Says"
+      ],
+      "rows": [
+       {
+        "id": "A",
+        "cells": [
+         "Asha",
+         "Ben 2, Chitra 5"
+        ]
+       },
+       {
+        "id": "B",
+        "cells": [
+         "Ben",
+         "Asha 2, Chitra 1"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "C",
+        "cells": [
+         "Chitra",
+         "Asha 5, Ben 1"
+        ],
+        "tone": "now"
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Lay the notes side by side",
+    "why": "Each road stands on two notes, once from each end. Together they are the whole map.",
+    "links": {
+     "A>B": {
+      "label": "2"
+     },
+     "A>C": {
+      "label": "5"
+     },
+     "B>C": {
+      "label": "1"
+     }
+    },
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "title": "Notes that Asha holds",
+      "cols": [
+       "Written by",
+       "Says"
+      ],
+      "rows": [
+       {
+        "id": "A",
+        "cells": [
+         "Asha",
+         "Ben 2, Chitra 5"
+        ]
+       },
+       {
+        "id": "B",
+        "cells": [
+         "Ben",
+         "Asha 2, Chitra 1"
+        ]
+       },
+       {
+        "id": "C",
+        "cells": [
+         "Chitra",
+         "Asha 5, Ben 1"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "3 roads"
+   },
+   {
+    "title": "Plan alone",
+    "why": "Asha needs nobody’s advice now. Over Ben it is 2 + 1, and straight it is 5.",
+    "links": {
+     "A>B": {
+      "label": "2",
+      "tone": "done"
+     },
+     "A>C": {
+      "label": "5"
+     },
+     "B>C": {
+      "label": "1",
+      "tone": "done"
+     }
+    },
+    "tones": {
+     "A": "now",
+     "C": "done"
+    },
+    "result": "to Chitra: 3, by Ben"
+   },
+   {
+    "title": "A road is closed",
+    "why": "Ben and Chitra each write a new note, with a higher number on it. The newer note counts. Nobody can repeat an old rumour as if it were news.",
+    "notes": {
+     "A": "",
+     "B": "new note 2",
+     "C": "new note 2"
+    },
+    "tones": {
+     "B": "seen",
+     "C": "seen"
+    },
+    "links": {
+     "A>B": {
+      "label": "2"
+     },
+     "A>C": {
+      "label": "5"
+     },
+     "B>C": {
+      "state": "cut"
+     }
+    },
+    "result": "to Chitra: 5, direct"
+   }
+  ]
+ }
+}

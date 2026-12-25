@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "congestion/grow",
+  "title": "From two segments",
+  "data": {
+    "mode": "slow",
+    "start": 2,
+    "fixed": true
+  }
+}

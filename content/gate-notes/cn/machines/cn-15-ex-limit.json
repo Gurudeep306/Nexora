@@ -1,0 +1,25 @@
+{
+  "kind": "network",
+  "view": "revision/chain",
+  "title": "Who is the brake?",
+  "data": {
+    "asks": [
+      {
+        "name": "Who is the brake?",
+        "text": "The TCP window is 64,000 bytes, the RTT 100 ms, the link 10 Mbps. How fast does the file go?",
+        "parts": [
+          [
+            "TCP",
+            "One window for each round trip: 512,000 bits in 0.1 s.",
+            "5.12 Mbps"
+          ],
+          [
+            "One link",
+            "The link would carry 10 Mbps. Both work at the same time, so the smaller one counts.",
+            "5.12 Mbps"
+          ]
+        ]
+      }
+    ]
+  }
+}

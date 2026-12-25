@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "physical/shannon",
+  "title": "The limit with noise",
+  "hint": "More signal or less noise: more levels fit.",
+  "data": {
+    "hz": 3000,
+    "db": 15,
+    "tries": [
+      0,
+      10,
+      15,
+      20,
+      30
+    ]
+  },
+  "wide": true
+}

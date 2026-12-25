@@ -1,0 +1,246 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A film over a long link",
+  "hint": "Look at the link: how much of it is empty?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "server",
+        "name": "Film server",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "y",
+        "part": "laptop",
+        "name": "You",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "y"
+      }
+    ],
+    "steps": [
+      {
+        "title": "One frame, then silence",
+        "why": "The server follows Stop-and-Wait. Frame 1 is on its way, and nothing may follow it.",
+        "notes": {
+          "s": "waits",
+          "y": ""
+        },
+        "packets": [
+          {
+            "id": "p1",
+            "at": [
+              "s",
+              "y",
+              0.5
+            ],
+            "name": "1",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The answer crosses an empty link",
+        "why": "The ACK needs just as long for the way back. All this time the server had thousands of frames ready.",
+        "result": "the link is empty almost all the time",
+        "notes": {
+          "y": "has 1"
+        },
+        "packets": [
+          {
+            "id": "pACK",
+            "at": [
+              "s",
+              "y",
+              0.5
+            ],
+            "name": "ACK",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Then send all, without waiting?",
+        "why": "Now frame follows frame. Your laptop has room for three and is busy. The fourth finds no place and is lost.",
+        "result": "too fast is wrong as well",
+        "notes": {
+          "s": "never waits",
+          "y": "full"
+        },
+        "packets": [
+          {
+            "id": "p2",
+            "at": "y",
+            "name": "2",
+            "tone": "done"
+          },
+          {
+            "id": "p3",
+            "at": "y",
+            "name": "3",
+            "tone": "done"
+          },
+          {
+            "id": "p4",
+            "at": "y",
+            "name": "4",
+            "tone": "done"
+          },
+          {
+            "id": "p5",
+            "at": [
+              "s",
+              "y",
+              0.8
+            ],
+            "name": "5",
+            "tone": "bad"
+          },
+          {
+            "id": "p6",
+            "at": [
+              "s",
+              "y",
+              0.45
+            ],
+            "name": "6"
+          },
+          {
+            "id": "p7",
+            "at": [
+              "s",
+              "y",
+              0.15
+            ],
+            "name": "7"
+          }
+        ]
+      },
+      {
+        "title": "A limit: three may be out",
+        "why": "The server sends three frames without waiting, then stops. It keeps a copy of each until its ACK comes.",
+        "notes": {
+          "s": "keeps 2 3 4",
+          "y": "room for 3"
+        },
+        "packets": [
+          {
+            "id": "q2",
+            "at": [
+              "s",
+              "y",
+              0.8
+            ],
+            "name": "2"
+          },
+          {
+            "id": "q3",
+            "at": [
+              "s",
+              "y",
+              0.5
+            ],
+            "name": "3"
+          },
+          {
+            "id": "q4",
+            "at": [
+              "s",
+              "y",
+              0.2
+            ],
+            "name": "4",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "ACK 2 is back: frame 5 may go",
+        "why": "One frame is safe, so its copy can go. That makes room for one new frame.",
+        "notes": {
+          "s": "keeps 3 4 5"
+        },
+        "packets": [
+          {
+            "id": "q3",
+            "at": "y",
+            "name": "3",
+            "tone": "done"
+          },
+          {
+            "id": "q4",
+            "at": [
+              "s",
+              "y",
+              0.75
+            ],
+            "name": "4"
+          },
+          {
+            "id": "k",
+            "at": "s",
+            "name": "ACK 2",
+            "tone": "now"
+          },
+          {
+            "id": "q5",
+            "at": [
+              "s",
+              "y",
+              0.1
+            ],
+            "name": "5",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Each ACK moves the limit on",
+        "why": "3 is safe, 6 may go. The three allowed numbers slide along the row of frames: a sliding window.",
+        "result": "the link stays filled, and nobody is flooded",
+        "notes": {
+          "s": "keeps 4 5 6"
+        },
+        "packets": [
+          {
+            "id": "q4",
+            "at": "y",
+            "name": "4",
+            "tone": "done"
+          },
+          {
+            "id": "q5",
+            "at": [
+              "s",
+              "y",
+              0.6
+            ],
+            "name": "5"
+          },
+          {
+            "id": "q6",
+            "at": [
+              "s",
+              "y",
+              0.1
+            ],
+            "name": "6",
+            "tone": "now"
+          }
+        ]
+      }
+    ]
+  }
+}

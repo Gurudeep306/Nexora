@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/wifi",
+  "title": "The 802.11 cycle",
+  "data": {"radios": [{"name": "A", "ready": 0, "count": [2, 3, 1], "tt": 12}, {"name": "B", "ready": 0, "count": [5, 6, 2], "tt": 12}, {"name": "C", "ready": 0, "count": [3, 1, 5], "tt": 12}], "set": ["B"]}
+}

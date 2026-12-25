@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "packets/six",
+  "title": "An IPv6 address made short",
+  "hint": "Write an address with two runs of zeros.",
+  "data": {
+    "tries": [
+      "2001:0db8:0000:0000:0000:ff00:0042:8329",
+      "2001:db8:0:0:1:0:0:1",
+      "fe80::1",
+      "::1"
+    ]
+  }
+}

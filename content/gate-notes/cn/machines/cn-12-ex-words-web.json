@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "apps/guess",
+ "title": "Two methods and a code",
+ "data": {
+  "sets": [
+   {
+    "name": "Web",
+    "words": [
+     "GET /a.html",
+     "HEAD",
+     "404 Not Found"
+    ]
+   }
+  ]
+ }
+}

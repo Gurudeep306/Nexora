@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/harmonics",
+  "title": "Too narrow",
+  "data": {
+    "rate": 10000,
+    "bits": "101010",
+    "hz": 4000
+  }
+}

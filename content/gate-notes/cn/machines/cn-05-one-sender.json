@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "access/slot",
+  "title": "Exactly one sender",
+  "rest": "last",
+  "data": {"p": [0.5, 0.5, 0.5], "tries": ["0.5 0.5 0.5", "0.1 0.2 0.3", "0.3 0.3"]}
+}

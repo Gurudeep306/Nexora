@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "packets/change",
+  "title": "A router before a narrow link",
+  "data": {
+    "boxes": [
+      "narrow"
+    ]
+  }
+}

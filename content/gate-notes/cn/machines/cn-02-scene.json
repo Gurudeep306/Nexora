@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "title": "One byte on its way",
+  "hint": "The byte 10110010, from clean bits to a symbol of radio. Go through the acts, or let them run.",
+  "acts": [
+    "cn-02-act-sines",
+    "cn-02-act-wear",
+    "cn-02-act-repair",
+    "cn-02-act-keys",
+    "cn-02-act-points"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/poll",
+  "title": "Longer turns",
+  "data": {"stations": 3, "ask": 250, "tt": 2000, "fixed": true}
+}

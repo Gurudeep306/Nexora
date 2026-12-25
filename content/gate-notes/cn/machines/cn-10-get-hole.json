@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "tcp/get-hole",
+  "title": "A segment is lost",
+  "hint": "The ACK stays at the left edge of the hole."
+}

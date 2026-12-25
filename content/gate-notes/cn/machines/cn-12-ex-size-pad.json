@@ -1,0 +1,10 @@
+{
+ "kind": "network",
+ "view": "apps/base64",
+ "title": "Four bytes, one alone",
+ "data": {
+  "tries": [
+   "GATE"
+  ]
+ }
+}

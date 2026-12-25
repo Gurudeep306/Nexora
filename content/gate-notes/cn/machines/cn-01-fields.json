@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "layers/fields",
+  "title": "Who reads it, and how long is it?",
+  "hint": "The lit machine is the one that needs this field.",
+  "data": {
+    "show": [
+      "mac",
+      "ipv4",
+      "ttl",
+      "port",
+      "seq"
+    ]
+  },
+  "wide": true
+}

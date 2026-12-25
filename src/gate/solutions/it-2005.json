@@ -1490,7 +1490,8 @@
           "reason": "PROMPT is not SMTP and RCPT is not FTP."
         }
       ],
-      "verification": "RCPT and HEAD are unambiguous (SMTP, HTTP), which already forces option B."
+      "verification": "RCPT and HEAD are unambiguous (SMTP, HTTP), which already forces option B.",
+      "shortcut": "RCPT names the recipient of a mail, so the last one is SMTP: B or C. HEAD is an HTTP method: B.\n\n- **Works when:** one word belongs to a single protocol.\n- **Fails when:** the word is shared, such as USER or RETR."
     },
     "it-2005-cs-26": {
       "approach": "Traceroute sends probes with TTL = 1, 2, 3, …; the router at hop $k$ discards the probe when its TTL expires and returns an ICMP Time Exceeded message, so replies arrive hop by hop in ascending distance from A.",
@@ -1538,12 +1539,14 @@
           "reason": "Traceroute discovers the actual path empirically; it does not compute a shortest path."
         }
       ],
+      "shortcut": "Remember the trick with TTL: 1, 2, 3, … Each packet dies one router further, and that router reports to A. “Ascending order” in (C) describes exactly this.\n\n- **Works when:** one option says that each router on the way answers A in order.\n- **Fails when:** the option speaks of a list **inside** the packet. That is the Record Route option of IP, not traceroute, option (B).",
       "pitfalls": [
         "Reading “starting with the first router” in A as the TTL technique — A still says routers are *queried about the next router*."
       ],
       "verification": "Checked against RFC 1393 / standard traceroute description (TTL expiry → ICMP Time Exceeded from each hop)."
     },
     "it-2005-cs-27": {
+      "shortcut": "The frame must last a round trip. To a satellite and back that is a very long time, so frames would have to be huge.\n\n- **Works when:** the propagation delay is far above the frame time.\n- **Fails when:** the cable is short. Then CSMA/CD fits well.",
       "approach": "Test each statement against facts about CSMA/CD: it relies on detecting a collision while still transmitting, which needs propagation delay small relative to frame time.",
       "concepts": [
         "CSMA/CD",
@@ -1592,6 +1595,7 @@
       "verification": "Each false option contradicts a standard fact."
     },
     "it-2005-cs-28": {
+      "shortcut": "A bridge is a switch: it splits collision domains and lets every broadcast pass. So the sentence about the **broadcast** domain is the false one.\n\n- **Works when:** the box is a bridge or a switch without VLANs.\n- **Fails when:** the box is a router. A router splits both kinds.",
       "approach": "A bridge is a layer-2 device that splits collision domains but forwards broadcast frames to all ports, so it does not split the broadcast domain.",
       "concepts": [
         "Bridge",
@@ -1684,7 +1688,8 @@
           "reason": "TCP congestion control (slow start, AIMD) is unrelated."
         }
       ],
-      "verification": "Standard textbook association (Tanenbaum, Kurose)."
+      "verification": "Standard textbook association (Tanenbaum, Kurose).",
+      "shortcut": "Counting needs hearsay: a number built on a neighbour's number, which was built on yours. Only distance vector works like that. Link state routers work from the links themselves.\n\n- **Works when:** the options name whole families of routing.\n- **Fails when:** BGP is an option. It listens to neighbours too, but each route carries its whole path, so a router sees itself in it."
     },
     "it-2005-cs-30": {
       "approach": "Both GET and POST can carry form fields to the server; the question explicitly removes security from consideration, so neither method is ruled out.",
@@ -4836,6 +4841,7 @@
       "verification": "Recomputed all four closures; only {B,D}⁺ misses an attribute on the right side."
     },
     "it-2005-cs-71": {
+      "shortcut": "Mbps · metres / 100: $\\frac{1000 \\cdot 1000}{100} = 10000$ bits. Read the unit: option B has the same number in bytes.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** repeaters are on the way. Then add their delay to $T_p$ first.",
       "approach": "For CSMA/CD a sender must still be transmitting when a collision from the far end returns, so frame transmission time ≥ round-trip propagation time.",
       "concepts": [
         "CSMA/CD",
@@ -4887,6 +4893,7 @@
       "verification": "Units: 1e9 bit/s × 10 µs = 10⁴ bits."
     },
     "it-2005-cs-72": {
+      "shortcut": "One half means: the frame is as long as the round trip. $4$ bits in a ms $\\times\\ 40$ ms $= 160$ bits.\n\n- **Works when:** the target is 50% and the ACK takes no time.\n- **Fails when:** you stop at the number 160. The options have it as bits and as bytes.",
       "approach": "Stop-and-wait efficiency is $T_t/(T_t+2T_p)$ when the ACK time is negligible; set it ≥ 1/2 and solve for the frame length.",
       "concepts": [
         "Stop-and-wait",
@@ -4989,7 +4996,8 @@
       "pitfalls": [
         "Taking the receiver window alone; the sender is limited by min(cwnd, rwnd)."
       ],
-      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048."
+      "verification": "The variable names match Peterson–Davie, whose EffectiveWindow formula gives 2048.",
+      "shortcut": "Smaller window minus bytes in flight: min(4096, 6144) − (10240 − 8192) = 4096 − 2048 = 2048 bytes.\n\n- **Works when:** “current window” means what may still leave now, as here.\n- **Fails when:** the question asks for the most that may be unacknowledged. Then it is min(cwnd, rwnd) = 4096."
     },
     "it-2005-cs-74": {
       "approach": "Total probability: condition on which link is taken; the packet survives a link only if all L bits are error-free.",
@@ -5042,6 +5050,7 @@
       "verification": "With b₁ = b₂ = 0 the expression gives p₁ + p₂ = 1, as it should."
     },
     "it-2005-cs-75": {
+      "shortcut": "Turn it round: how long may a cycle last? 100 bits at $\\frac{2}{3}$ bit in a microsecond need 150 µs. A slot is $10 + 5 = 15$ µs. So $\\frac{150}{15} = 10$ stations.\n\n- **Works when:** each station has one slot in a cycle.\n- **Fails when:** a slot is only the burst. The words “plus the end-to-end propagation delay” add the 5 µs, and without them the answer would be 15.",
       "approach": "One TDM cycle has N slots; each station sends 100 bits per cycle, so its throughput is 100 bits ÷ (N × slot time).",
       "concepts": [
         "TDM",
@@ -5138,6 +5147,7 @@
           "reason": "One /25 and two /26 blocks, all aligned and disjoint — feasible."
         }
       ],
+      "shortcut": "A /25 can start only at 0 or 128. (A) and (B) have a /25 at 64, and (C) has a /26 at 224, which is no multiple of 64. Only (D) is left.\n\n- **Works when:** the options are full plans.\n- **Fails when:** all starts are good. Then blocks can still overlap: 0/25 and 64/26 both look right alone.",
       "pitfalls": [
         "Ignoring alignment: a /26 must start at .0, .64, .128 or .192."
       ],
@@ -5192,9 +5202,11 @@
       "pitfalls": [
         "Writing the octets in forward order (145.128…) instead of reversed."
       ],
-      "verification": "Matches the standard in-addr.arpa delegation used by PTR queries."
+      "verification": "Matches the standard in-addr.arpa delegation used by PTR queries.",
+      "shortcut": "The search starts from an address, so nobody knows the domain yet: strike A and B, which ask servers of `dom`. D begins at `145.in-addr.arpa`, which nobody has named yet. C is left.\n\n- **Works when:** nothing is cached.\n- **Fails when:** the resolver already knows the server of `145.in-addr.arpa`. Then it may start there, as in D."
     },
     "it-2005-cs-78": {
+      "shortcut": "Degree 5: put five zeros behind the message. Then XOR `110101` under the first 1 that is left, again and again. Six XORs leave `01110`.\n\n- **Works when:** the generator has terms in the middle, and the message has too many 1s for ready-made remainders.\n- **Fails when:** you put six zeros behind, one for each bit of `110101`. The degree is 5, and the remainder would be moved by one place.",
       "approach": "Generator 110101 has degree 5: append five 0s to M and do modulo-2 (XOR) long division; the 5-bit remainder is the CRC.",
       "concepts": [
         "CRC",
@@ -5367,7 +5379,8 @@
           "reason": "6 does not arise from either computation."
         }
       ],
-      "verification": "Both parties get 4, and 3¹⁰ mod 7 = (3⁶)·3⁴ mod 7 = 81 mod 7 = 4."
+      "verification": "Both parties get 4, and 3¹⁰ mod 7 = (3⁶)·3⁴ mod 7 = 81 mod 7 = 4.",
+      "shortcut": "The key is 3 to the 2 · 5 = 10, modulo 7. Exponents repeat after 6, so take 3⁴ = 81. 81 − 77 = 4.\n\n- **Works when:** the modulus is prime: the exponent is reduced modulo p − 1.\n- **Fails when:** you reduce modulo p. 10 mod 7 = 3 gives 6, which is option D."
     },
     "it-2005-cs-80": {
       "approach": "Check each DTD against the document: the second Book has no title (so title must be optional), type has only an attribute (so it is EMPTY), and accno holds text (#PCDATA). Also the declarations themselves must be legal DTD syntax.",
@@ -6002,7 +6015,8 @@
           }
         ],
         "caption": "Router graph (unit costs)"
-      }
+      },
+      "shortcut": "All links cost 1, so a cost is a number of links. Count on the picture. A to D is 2 by B, not 3. C to F is 2 by E, not 3. D to A is 2, not 3. Only the table of B has no such slip: C.\n\n- **Works when:** every link has the same cost.\n- **Fails when:** costs differ. In R1–R3–R2 with $3+2$ against a direct 6, more links are cheaper."
     },
     "it-2005-cs-85-2": {
       "approach": "When A fails, B and C still hear stale routes to A from each other and from D, E, F, so distance-vector suffers count-to-infinity: costs grow by about 1 per update interval and never reach ∞ in 100 intervals.",
@@ -6159,7 +6173,8 @@
           ]
         ],
         "reveal": 0
-      }
+      },
+      "shortcut": "With unit links and the destination gone, each round writes 1 + the smallest number among the neighbours. The smallest old cost is 1, so after $k$ rounds F says $k+1$. After 100 rounds: 101, finite.\n\n- **Works when:** no value stands for infinity, as here, where none is named.\n- **Fails when:** 16 means infinite, as in RIP. Then F says $\\infty$ long before round 100."
     }
   }
 }

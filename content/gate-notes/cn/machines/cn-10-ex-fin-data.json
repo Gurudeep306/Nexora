@@ -1,0 +1,43 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "A FIN after 1000 bytes",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "server",
+        "do": "listen"
+      },
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      },
+      {
+        "at": 200,
+        "who": "client",
+        "do": "send",
+        "bytes": 1000
+      },
+      {
+        "at": 330,
+        "who": "client",
+        "do": "close"
+      }
+    ],
+    "first": {
+      "client": 4999,
+      "server": 299
+    },
+    "show": [
+      "segments"
+    ],
+    "together": "server",
+    "from": 200,
+    "start": {
+      "title": "The connection is open",
+      "text": "The next numbers are 5000 from the client and 300 from the server."
+    }
+  }
+}

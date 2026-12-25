@@ -1,0 +1,17 @@
+{
+ "kind": "network",
+ "view": "routing/first",
+ "title": "Two updates on the way",
+ "hint": "Change who sends first.",
+ "data": {
+  "nets": [
+   {
+    "name": "Line",
+    "lines": [
+     "P Q",
+     "Q R"
+    ]
+   }
+  ]
+ }
+}

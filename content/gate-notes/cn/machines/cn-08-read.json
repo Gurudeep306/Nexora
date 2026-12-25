@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "packets/read",
+  "title": "One fragment, read backwards",
+  "hint": "Write the fields of another fragment.",
+  "data": {
+    "hlen": 5,
+    "total": 1396,
+    "offset": 172,
+    "more": true
+  }
+}

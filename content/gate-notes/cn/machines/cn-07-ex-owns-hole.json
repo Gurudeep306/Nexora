@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "addressing/route",
+  "title": "A block with a hole",
+  "data": {
+    "addresses": [
+      "198.51.100.200"
+    ],
+    "table": [
+      "198.51.100.0/24 R1",
+      "198.51.100.64/26 R2"
+    ]
+  }
+}

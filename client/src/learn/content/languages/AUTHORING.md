@@ -44,6 +44,8 @@ Types: `learn/types.ts` (what a page writes) and `pack.ts` (what a language writ
 - **A story** at least once in a stop, and on each page that brings a new picture: the scene of `start` played out, with no word of
   programming in it. Write it with `story()` (`content/dsa/story.ts`) in the stop's `stories.ts`, and put `...stories` first in
   `algorithms`. It is one picture for every language: nothing for it in `in/`. Give the reader an input to change, and an end that says what was learned.
+  To fit a phone: at most five boxes in a row (or `dense: true`), values of three letters or fewer, no variables in `t.step`, each
+  plain line on one line. The one thing to watch has the role `pick`. `first-screen.cjs` checks the fit of the story and of the main animation.
 - **`tries`** on every page: 2 to 4 examples from **other settings** than the scene (a bill, a bus row, a phone battery), the last
   one an edge case when there is one (zero, one item, nothing found). The reader tries first; the working opens on a tap. With
   `algo`, the page's animation works it out on another input than `viz` and `worked` use.

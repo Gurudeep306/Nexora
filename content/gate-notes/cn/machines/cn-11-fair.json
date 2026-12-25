@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "congestion/fair",
+  "title": "Two flows share a link",
+  "hint": "Change where A starts.",
+  "data": {
+    "total": 100,
+    "x": 10,
+    "y": 70
+  }
+}

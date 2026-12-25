@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "addressing/masks",
+  "title": "Where may the edge stand?",
+  "hint": "Behind the edge there may only be ones.",
+  "data": {
+    "tries": [
+      "172.16.79.255",
+      "198.51.100.63",
+      "10.255.255.255"
+    ]
+  }
+}

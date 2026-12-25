@@ -1,0 +1,189 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One big piece, or four small ones",
+  "hint": "How many links work at the same time?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "a",
+        "part": "laptop",
+        "name": "Laptop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r1",
+        "part": "router",
+        "name": "R1",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "r2",
+        "part": "router",
+        "name": "R2",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "server",
+        "name": "Server",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "a",
+        "b": "r1"
+      },
+      {
+        "a": "r1",
+        "b": "r2"
+      },
+      {
+        "a": "r2",
+        "b": "b"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The whole file goes in one piece",
+        "why": "It needs 4 seconds on a link. R1 has to wait until it has everything, because it checks before it passes on.",
+        "notes": {
+          "b": "0 s"
+        },
+        "packets": [
+          {
+            "id": "f",
+            "at": [
+              "a",
+              "r1",
+              0.5
+            ],
+            "name": "file",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Then R1 sends, and the others rest",
+        "why": "Again 4 seconds. Only one link works, and the two others are idle.",
+        "notes": {
+          "b": "4 s"
+        },
+        "packets": [
+          {
+            "id": "f",
+            "at": [
+              "r1",
+              "r2",
+              0.5
+            ],
+            "name": "file",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Three links, three times 4 seconds",
+        "why": "Each link had to carry the whole file, one after the other.",
+        "result": "12 seconds in one piece",
+        "notes": {
+          "b": "12 s"
+        },
+        "packets": [
+          {
+            "id": "f",
+            "at": "b",
+            "name": "file",
+            "tone": "done"
+          }
+        ]
+      },
+      {
+        "title": "Now cut the file into four pieces",
+        "why": "A piece takes 1 second on a link. After 1 second, piece 1 may already go on.",
+        "notes": {
+          "b": "0 s"
+        },
+        "packets": [
+          {
+            "id": "p1",
+            "at": [
+              "a",
+              "r1",
+              0.5
+            ],
+            "name": "1",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "All three links work at once",
+        "why": "Piece 1 is on the last link, 2 in the middle, and 3 on the first. That is where the time is won.",
+        "notes": {
+          "b": "2 s"
+        },
+        "packets": [
+          {
+            "id": "p1",
+            "at": [
+              "r2",
+              "b",
+              0.5
+            ],
+            "name": "1"
+          },
+          {
+            "id": "p2",
+            "at": [
+              "r1",
+              "r2",
+              0.5
+            ],
+            "name": "2"
+          },
+          {
+            "id": "p3",
+            "at": [
+              "a",
+              "r1",
+              0.5
+            ],
+            "name": "3",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Half the time, over the same links",
+        "why": "Piece 1 is there after 3 seconds, and each second brings one more.",
+        "result": "6 seconds in four pieces",
+        "notes": {
+          "b": "6 s"
+        },
+        "packets": [
+          {
+            "id": "all",
+            "at": "b",
+            "name": "1 2 3 4",
+            "tone": "done"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1277,7 +1277,7 @@
           "reason": "Swaps R and S: Next Header is 8 bits and the sequence number is 32 bits, not the reverse."
         }
       ],
-      "shortcut": "Q-I (MAC = 48) appears in B, C and D, so look at the port: only C and D give 16 bits, and the 8-bit Next Header then picks C.",
+      "shortcut": "A MAC address has 48 bits in three options, so it helps little. The port has **16** bits: only (C) and (D) are left. Next Header is one byte, so (C).\n\n- **Works when:** you test the field on which the options differ most.\n- **Fails when:** the field is an address. IPv6 made the address four times as long, but Next Header stayed 8 bits.",
       "pitfalls": [
         "Mixing up the 8-bit Next Header with the 20-bit IPv6 Flow Label or the 16-bit Payload Length."
       ],
@@ -1337,7 +1337,8 @@
         "Mixing up the per-ACK increase (+1 MSS) with the per-RTT effect (doubling).",
         "Mixing up slow start (exponential) with congestion avoidance (additive, +1 MSS per RTT)."
       ],
-      "verification": "Example: cwnd 1 → 2 → 4 → 8 MSS over successive RTTs."
+      "verification": "Example: cwnd 1 → 2 → 4 → 8 MSS over successive RTTs.",
+      "shortcut": "+1 MSS per ACK, × 2 per RTT. (i) says +2 per ACK, (ii) doubles per ACK, (iii) says +1 per RTT: all false. Only (iv).\n\n- **Works when:** slow start, one ACK per segment.\n- **Fails when:** the phase is congestion avoidance. Then (iii) is the true one."
     },
     "cse-2018-cs-15": {
       "approach": "A trial ends the game unless it is a tie. Winning on the 3rd trial means two ties and then a non-tie, a geometric probability.",
@@ -2003,7 +2004,8 @@
         "Forgetting that sequence numbers count bytes, not bits (that gives 4.29 s).",
         "The starting value 1234 does not matter; only the size of the space does."
       ],
-      "verification": "$1\\text{ Gbps} = 125$ MB/s and $4.295\\times10^9 / 1.25\\times10^8 = 34.36$."
+      "verification": "$1\\text{ Gbps} = 125$ MB/s and $4.295\\times10^9 / 1.25\\times10^8 = 34.36$.",
+      "shortcut": "32 bits last 34.4 s at 1 Gbps. The start 1234 does not matter, because one full lap is always 2³² bytes. Answer: 34.\n\n- **Works when:** the field has 32 bits and numbers bytes. For other speeds divide by the speed in Gbps.\n- **Fails when:** the numbers count packets. Then multiply by the packet size."
     },
     "cse-2018-cs-26": {
       "approach": "P is 2×2 (eigenvectors are 2-vectors). Two distinct eigenvalues would give two independent eigenvectors, so the eigenvalue must be repeated and its eigenspace is 1-dimensional. That makes P defective, so it is not diagonalizable. Nothing forces the eigenvalue to be 0.",
@@ -3943,6 +3945,7 @@
         "number": 144,
         "matchesKey": true
       },
+      "shortcut": "Room 580, in blocks of 8: 72. The third piece starts after two of them: $2 \\times 72 = 144$. The 40 bytes of TCP header are data for IP and change nothing.\n\n- **Works when:** you count in blocks of 8 from the start.\n- **Fails when:** you take $580/8 = 72.5$ and compute $2 \\times 72.5 = 145$. Round down **before** you multiply.",
       "pitfalls": [
         "Subtracting the 40-byte TCP header from each fragment — only the first fragment contains it, as ordinary data.",
         "Using 580 (not a multiple of 8)."
@@ -3950,6 +3953,7 @@
       "verification": "$4480 = 7\\times576 + 448$ ⇒ 8 fragments; offsets 0, 72, 144, …, 504."
     },
     "cse-2018-cs-55": {
+      "shortcut": "Only two moments count. P's first bit arrives at Q at $\\frac{d}{10}$. Q would start when its 5 units of listening are over. So $\\frac{d}{10} \\le 5$, and $d = 50$ m. The 20 units of a transmission play no part.\n\n- **Works when:** Q begins to listen at the moment P starts.\n- **Fails when:** Q begins later, at $s$. Then $\\frac{d}{10} \\le s + 5$.",
       "approach": "Q avoids a collision only if it hears P's signal while still carrier-sensing. Q senses during t = 0 to 5, so P's signal must reach Q within 5 time units: d/10 ≤ 5.",
       "concepts": [
         "CSMA",

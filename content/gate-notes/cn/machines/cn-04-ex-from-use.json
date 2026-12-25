@@ -1,0 +1,17 @@
+{
+  "kind": "network",
+  "view": "window/design",
+  "title": "Half of a long link",
+  "data": {
+    "protocol": "sr",
+    "tries": [
+      {
+        "name": "half",
+        "bits": 1000,
+        "rate": 1000000,
+        "tp": 20,
+        "use": 50
+      }
+    ]
+  }
+}

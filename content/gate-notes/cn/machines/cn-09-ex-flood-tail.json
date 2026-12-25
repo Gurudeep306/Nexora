@@ -1,0 +1,20 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "A triangle with a tail",
+ "data": {
+  "limit": true,
+  "nets": [
+   {
+    "name": "Four",
+    "lines": [
+     "A B",
+     "A C",
+     "B C",
+     "C D"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

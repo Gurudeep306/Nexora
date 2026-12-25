@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/queue",
+  "title": "Two clients, nobody accepts",
+  "data": {
+    "clients": 2
+  }
+}

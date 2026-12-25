@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "layers/burst",
+  "title": "Five at the same moment",
+  "data": {
+    "n": 5,
+    "bits": 1000,
+    "mbps": 1
+  }
+}

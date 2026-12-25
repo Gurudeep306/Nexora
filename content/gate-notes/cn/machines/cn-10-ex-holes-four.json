@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/holes",
+  "title": "Four losses",
+  "data": {
+    "losses": 4
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "network",
+ "view": "security/pairs",
+ "title": "One key for each pair",
+ "hint": "Let more people join.",
+ "data": {
+  "n": 6
+ }
+}
