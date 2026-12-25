@@ -1,0 +1,59 @@
+# Database figures
+
+The figures of the Databases course: `"kind": "database"`. They stand on the stage of the Computer Networks figures, so **[`network-figures.md`](network-figures.md) holds here too**: figure files, `rest`, `wide`, big scenes with
+`acts`, controls, tasks, tones, the rule "same id = same thing". This page has what is different. Code: `client/src/motion/database/`. The bar: `docs/gate/cn/BENCHMARK.md` §2.
+
+**Look first**: `npm run client:dev`, then `/viz-lab?machine=dbms/db-00-example`: one short figure for every panel. The code to copy is `database/views/example.ts`; a chapter's real views are in `views/dependencies.ts`.
+(Restart the dev server after adding a figure file: it lists them when it starts.)
+
+## Writing a view
+
+```ts
+import { view, type Views } from '../../compiler/view.ts'
+import { table } from '../college.ts'
+import { db } from '../picture.ts'
+
+export const views: Views = {
+  select: view<{ year: number }>({
+    controls: (d) => [{ kind: 'number', key: 'year', label: 'Year', min: 1, max: 3, value: d.year }],
+    make: (_, input) => {
+      const d = db('Select rows')
+      const keep = table('student', { cols: ['roll', 'name', 'year'], rows: (r) => r.year === Number(input.year) })
+      const all = table('student', { cols: ['roll', 'name', 'year'] })
+      d.step('The whole table', 'A selection looks at one row after another.', [{ id: 'x', kind: 'relations', tables: [all] }])
+      d.step(`Only year ${input.year}`, 'The rows that pass are copied as they are.', [{ id: 'x', kind: 'relations', tables: [all, { ...keep, id: 'result', name: 'result', rows: keep.rows.map((r) => ({ ...r, from: `student.${r.id}` })) }] }])
+      return d.done()
+    },
+  }),
+}
+```
+
+Steps, titles and reasons have the limits of the network figures: at most 14 steps, 60 and 260 characters, 3 panels a step.
+
+## Panels
+
+| Kind | Shows | Notes |
+|---|---|---|
+| `relations` | Tables side by side, below each other on a phone | A column's `mark`: `key`, `foreign`. `null` is drawn as a quiet NULL. A new row's `from: 'student.1'` (or two rows, for a join): each cell flies from the column of the same name. `arrows` from a cell (`student.1.dept_id`) to a row. Row tone `gone` strikes it out. `tones` marks single cells |
+| `er` | ER diagrams in Chen's notation | `part`: `entity`, `weak`, `rel`, `idrel`, `attr`, `key`, `partial`, `multi`, `derived`, `isa`. `at` is a column and a row, halves allowed; `small` is the place on a phone. A link's `label` stands at its `a` end, `total` draws a double line |
+| `keys` | B-trees and B+ trees | `slots`: most keys in a node. Keys glide when nodes split; a key **copied** up needs its own `id` and `from`. `next` links leaves, `path` lights arrows (`"r>b"`). One key too many stands outside the node. Lies on its side on a phone |
+| `plan` | Operator trees | `note` over a node: rows or blocks that come out. A node keeps its id when it moves |
+| `graph` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
+| `schedule` | Transactions as columns, time running down | At most 14 operations. A swap is seen as a swap. `arrows` for conflicts |
+| `pages` | Blocks on a disk, frames of a buffer, buckets, sorted runs | `size`: records in a page. `frames` draws empty places. `from: 'disk.b2'` copies a page |
+| `fds` | Attributes and dependency arrows under them | At most 7 dependencies. `groups` are brackets over some attributes: a key, a part of a decomposition |
+
+All network panels work as well: `table` (a matrix, a log), `formula`, `plot`, `line`, `lanes`, `bits`, `map` for stories (parts `database` and `file` are new). Combine at most three.
+
+- A table on a phone has about 40 letters across a row. Choose the columns that the step needs with `table(name, { cols })`.
+- **Rows come from `college.ts`**, results are worked out from them. Never type a result.
+- Ids with a dot are refused; `p` and `a` are not ids for a table.
+- A story on the map without code: `"view": "story/tell"`, as in `cn/TEACHING.md` §3.
+
+## A new panel kind
+
+Its type in `picture.ts`, a file in `panels/` (numbers in, shapes out, no React), one line in `panels/register.ts`, an example in `views/example.ts`, a row here. A commit of its own.
+
+## What the tests hold every figure to
+
+`tests/database-figures.test.js` and `database-overlap.test.js`, for everything a figure offers, at 238 (328 when `wide`), 640 and 860 px: nothing leaves the stage, no two texts touch, no shape jumps between two frames, no id twice, at most 320 shapes.

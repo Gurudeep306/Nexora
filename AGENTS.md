@@ -808,6 +808,10 @@ from a range, since test files run in parallel and a clash fails the run.
   ledger `docs/gate/cn/formulas/NN.json` with its derivation and a worked example (`_checks/cn/formulas.py`). `:::formulas{#id}` and
   `:::tricks{#id}` draw the sheets of a whole subject from the lessons, so nothing is typed twice. The last chapter's
   scene runs the whole syllabus as 23 acts on one network; the course home's map is view `course/map` (step = chapter number).
+- **GATE Databases** (`content/gate-notes/dbms/`; being written, 2026-12; 91 lessons, 17 chapters) follows the CN course's bar. Job book, parts and shared-file
+  rules `docs/gate/notes-pipeline/dbms.md`, outline `docs/gate/dbms/OUTLINE.md`, model lesson `closure`. Figures are views in `client/src/motion/database/` on the network stage
+  (`docs/ui/database-figures.md`): rows that move, ER, B+ trees, operator trees, schedules, dependencies. One college for every example
+  (`college.ts`, `_checks/dbms/college.py`). SQL is not written there: chapter 6 is the subject `sql`.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

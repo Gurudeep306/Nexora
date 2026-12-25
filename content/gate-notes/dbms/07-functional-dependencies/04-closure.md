@@ -72,7 +72,7 @@ What is in the bag at the end is the **closure**. Why may you trust it? Look at 
 Each step is **forced**: the rows agree here, so they must agree there. Where nothing is forced, the rows are free to differ, and the last step
 shows a table that breaks no rule. So the bag holds everything that $X$ gives, and nothing else.
 
-:::proof{#why-exact of="the closure finds all of it, and nothing false" depth="deep"}
+:::proof{#why-exact of="both halves: nothing false, and nothing missing" depth="deep"}
 **Nothing false.** Two rows that agree in $X$ agree in everything in the bag. That is true at the start, and each arrow $L \to R$ that fires keeps it true:
 $L$ is in the bag, so the rows agree in $L$, hence in $R$.
 
@@ -105,9 +105,9 @@ to know if it really follows from the rules that you have.
 :::
 
 :::note{#rule-follows title="Rule: a dependency follows when the bag holds its right side" depth="quick"}
-$$X \to Y \text{ follows from } F \quad\Longleftrightarrow\quad Y \subseteq X^+$$
+$$X \to Y \;\Longleftrightarrow\; Y \subseteq X^+$$
 
-$F$ is the given list. The sign $\subseteq$ means that **all** of $Y$ is inside. One closure answers this for every $Y$ at once.
+Read it as: $X \to Y$ follows from the list exactly when $Y$ is inside. The sign $\subseteq$ means that **all** of $Y$ is inside. One closure answers this for every $Y$ at once.
 :::
 
 ::::example{#ex-follows level="medium" title="Three steps to F" depth="quick"}
@@ -267,7 +267,9 @@ is not needed. A key must do two things:
 :::
 
 :::note{#rule-key title="Rule: two tests for a candidate key" depth="quick"}
-$$X^+ = R \qquad\text{and}\qquad (X - \{a\})^+ \ne R \text{ for every } a \in X$$
+$$X^+ = R$$
+
+$$(X - \{a\})^+ \ne R \;\text{ for each } a \in X$$
 
 $R$ is the set of all attributes. The first test alone says **superkey**. For the second it is enough to take out **one** attribute at a time: a smaller set
 never reaches more.

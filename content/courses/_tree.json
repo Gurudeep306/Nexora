@@ -2160,27 +2160,29 @@
    "short": "DBMS",
    "stream": "core-cs",
    "color": "#22c55e",
+   "gate": true,
    "at": [
     1756,
     344
    ],
-   "lessons": 23,
-   "written": 0,
+   "lessons": 20,
+   "pyqs": 6,
+   "written": 1,
    "size": {
     "w": 800,
     "h": 350
    },
    "links": [
     [
-     "z1",
+     "07-functional-dependencies",
      "z2"
     ],
     [
-     "z1",
+     "07-functional-dependencies",
      "z3"
     ],
     [
-     "z1",
+     "07-functional-dependencies",
      "z5"
     ],
     [
@@ -2190,29 +2192,19 @@
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Data models",
-     "written": false,
+     "id": "07-functional-dependencies",
+     "title": "Functional dependencies",
+     "written": true,
      "lessons": [
       {
-       "id": "er-model",
-       "title": "ER model",
-       "href": "/courses/dbms/skill/er-model"
-      },
-      {
-       "id": "er-to-relational",
-       "title": "ER to tables",
-       "href": "/courses/dbms/skill/er-to-relational"
-      },
-      {
-       "id": "relational-model",
-       "title": "Relational model",
-       "href": "/courses/dbms/skill/relational-model"
-      },
-      {
-       "id": "keys",
-       "title": "Keys",
-       "href": "/courses/dbms/skill/keys"
+       "id": "closure",
+       "title": "The closure of a set of attributes",
+       "href": "/courses/dbms/closure",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 1,
