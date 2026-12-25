@@ -1,0 +1,19 @@
+{
+ "kind": "network",
+ "view": "routing/flood",
+ "title": "A flood without circles",
+ "data": {
+  "nets": [
+   {
+    "name": "Star",
+    "lines": [
+     "M A",
+     "M B",
+     "M C",
+     "M D"
+    ]
+   }
+  ],
+  "from": "A"
+ }
+}

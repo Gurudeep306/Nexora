@@ -12,7 +12,8 @@
   "rankTitle": "Packet Navigator",
   "gate": {
     "pyqSubject": "cn",
-    "notesSubject": null
+    "notesSubject": "cn",
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -62,7 +63,17 @@
         "PDU",
         "header"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "layer-jobs",
+        "encapsulation",
+        "session-and-presentation",
+        "one-click",
+        "whole-network"
+      ],
+      "syllabus": [
+        "gate-cs:cn.concept-of-layering-osi-and-tcp-ip-proto"
+      ]
     },
     {
       "id": "switching-delays",
@@ -94,7 +105,16 @@
         "throughput",
         "packet-size"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "delay",
+        "store-and-forward",
+        "switching",
+        "sharing-a-link"
+      ],
+      "syllabus": [
+        "gate-cs:cn.basics-of-packet-circuit-and-virtual-cir"
+      ]
     },
     {
       "id": "framing-transmission",
@@ -124,7 +144,19 @@
         "bit-stuffing",
         "baud"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "bits-on-the-wire",
+        "signals-and-bandwidth",
+        "channel-capacity",
+        "modulation",
+        "multiplexing",
+        "transmission-media",
+        "framing"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "error-detection",
@@ -156,7 +188,16 @@
         "checksum",
         "parity"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "hamming-distance",
+        "hamming-code",
+        "crc",
+        "checksum"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "stop-and-wait",
@@ -185,7 +226,13 @@
         "efficiency",
         "propagation"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "stop-and-wait"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "sliding-window",
@@ -215,7 +262,15 @@
         "sequence",
         "bandwidth-delay"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "sliding-window",
+        "go-back-n",
+        "selective-repeat"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "mac-protocols",
@@ -248,7 +303,19 @@
         "minimum-frame",
         "collision"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "sharing-a-channel",
+        "aloha",
+        "csma",
+        "csma-cd",
+        "backoff-and-efficiency",
+        "wireless-csma-ca",
+        "polling-and-token-ring"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "lan-switching",
@@ -277,7 +344,15 @@
         "spanning",
         "switch"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "ethernet-frame",
+        "hubs-and-switches",
+        "spanning-tree"
+      ],
+      "syllabus": [
+        "gate-cs:cn.data-link-layer-framing-error-detection-"
+      ]
     },
     {
       "id": "ip-addressing",
@@ -309,7 +384,17 @@
         "longest",
         "prefix"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "ip-addresses",
+        "subnetting",
+        "cidr",
+        "forwarding",
+        "address-assignment"
+      ],
+      "syllabus": [
+        "gate-cs:cn.fragmentation-and-ip-addressing-ipv4-cid"
+      ]
     },
     {
       "id": "ip-fragmentation",
@@ -337,7 +422,13 @@
         "mtu",
         "MTU"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "fragmentation"
+      ],
+      "syllabus": [
+        "gate-cs:cn.fragmentation-and-ip-addressing-ipv4-cid"
+      ]
     },
     {
       "id": "ip-header",
@@ -365,7 +456,14 @@
         "ttl",
         "TTL"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "ip-header",
+        "ipv6"
+      ],
+      "syllabus": [
+        "gate-cs:cn.fragmentation-and-ip-addressing-ipv4-cid"
+      ]
     },
     {
       "id": "network-support",
@@ -388,7 +486,16 @@
       "pyqTopics": [
         "cn/support"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "arp",
+        "dhcp",
+        "icmp",
+        "nat"
+      ],
+      "syllabus": [
+        "gate-cs:cn.basics-of-ip-support-protocols-arp-dhcp-"
+      ]
     },
     {
       "id": "routing",
@@ -412,7 +519,16 @@
       "pyqTopics": [
         "cn/routing"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "forwarding-and-routing",
+        "shortest-paths",
+        "flooding",
+        "routing-protocols"
+      ],
+      "syllabus": [
+        "gate-cs:cn.routing-protocols-shortest-path-flooding"
+      ]
     },
     {
       "id": "distance-vector",
@@ -443,7 +559,14 @@
         "bellman",
         "Bellman"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "distance-vector",
+        "count-to-infinity"
+      ],
+      "syllabus": [
+        "gate-cs:cn.routing-protocols-shortest-path-flooding"
+      ]
     },
     {
       "id": "link-state",
@@ -472,7 +595,13 @@
         "OSPF",
         "dijkstra"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "link-state"
+      ],
+      "syllabus": [
+        "gate-cs:cn.routing-protocols-shortest-path-flooding"
+      ]
     },
     {
       "id": "udp",
@@ -501,7 +630,14 @@
         "udp",
         "socket"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "ports-and-udp",
+        "sockets"
+      ],
+      "syllabus": [
+        "gate-cs:cn.transport-layer-flow-control-and-congest"
+      ]
     },
     {
       "id": "tcp",
@@ -525,7 +661,15 @@
       "pyqTopics": [
         "cn/transport"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "tcp-segment",
+        "tcp-loss-and-timer",
+        "tcp-flow-control"
+      ],
+      "syllabus": [
+        "gate-cs:cn.transport-layer-flow-control-and-congest"
+      ]
     },
     {
       "id": "tcp-connection",
@@ -555,7 +699,14 @@
         "wrap",
         "state"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "tcp-connection",
+        "sequence-wraparound"
+      ],
+      "syllabus": [
+        "gate-cs:cn.transport-layer-flow-control-and-congest"
+      ]
     },
     {
       "id": "congestion-control",
@@ -584,7 +735,15 @@
         "token",
         "timeout"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "congestion-control",
+        "fast-recovery",
+        "traffic-shaping"
+      ],
+      "syllabus": [
+        "gate-cs:cn.transport-layer-flow-control-and-congest"
+      ]
     },
     {
       "id": "application-layer",
@@ -607,7 +766,13 @@
       "pyqTopics": [
         "cn/application"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "application-protocols"
+      ],
+      "syllabus": [
+        "gate-cs:cn.application-layer-protocols-dns-smtp-htt"
+      ]
     },
     {
       "id": "dns",
@@ -635,7 +800,13 @@
         "dns",
         "DNS"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "dns"
+      ],
+      "syllabus": [
+        "gate-cs:cn.application-layer-protocols-dns-smtp-htt"
+      ]
     },
     {
       "id": "http-email",
@@ -668,7 +839,14 @@
         "pop",
         "POP"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "http",
+        "email-and-ftp"
+      ],
+      "syllabus": [
+        "gate-cs:cn.application-layer-protocols-dns-smtp-htt"
+      ]
     },
     {
       "id": "network-security",
@@ -691,7 +869,11 @@
       "pyqTopics": [
         "cn/security"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "secret-and-public-keys",
+        "signatures-and-firewalls"
+      ]
     },
     {
       "id": "public-key-crypto",
@@ -722,7 +904,11 @@
         "diffie",
         "signature"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "secret-and-public-keys",
+        "signatures-and-firewalls"
+      ]
     }
   ]
 }

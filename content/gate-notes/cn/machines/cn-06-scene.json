@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "title": "One cable becomes a campus",
+  "hint": "Seventeen acts. Play them in a row, or open any one.",
+  "acts": ["cn-06-act-lab", "cn-06-act-clash", "cn-06-act-slots", "cn-06-act-aloha", "cn-06-act-listen", "cn-06-act-detect", "cn-06-act-least", "cn-06-act-dice", "cn-06-act-air", "cn-06-act-reserve", "cn-06-act-token", "cn-06-act-frame", "cn-06-act-switch", "cn-06-act-loop", "cn-06-act-tree", "cn-06-act-break", "cn-06-act-campus"]
+}

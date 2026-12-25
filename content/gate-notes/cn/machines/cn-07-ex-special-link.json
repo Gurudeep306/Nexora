@@ -1,0 +1,11 @@
+{
+  "kind": "network",
+  "view": "addressing/special",
+  "title": "No DHCP server answered",
+  "data": {
+    "tries": [
+      "169.254.7.9",
+      "169.253.7.9"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "framing/distance",
+  "title": "XOR marks the differences",
+  "data": {
+    "a": "101101",
+    "b": "110100"
+  }
+}

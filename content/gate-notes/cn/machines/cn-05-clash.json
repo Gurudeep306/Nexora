@@ -1,0 +1,7 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "One wire, many voices",
+  "hint": "Hatched: two signals at one place at the same time.",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 6}, {"name": "B", "x": 2, "ready": 1, "tt": 6}, {"name": "C", "x": 4, "ready": 14, "tt": 6}], "rule": {"listen": false}}
+}

@@ -1,0 +1,263 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "A bill with its total",
+  "hint": "Which mistakes does the total not show?",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "shop",
+        "name": "Shop",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "y",
+        "part": "person",
+        "name": "You",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "y"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The shop writes three prices",
+        "why": "And below them the total, 195. You add up for yourself.",
+        "notes": {
+          "s": "total 195"
+        },
+        "packets": [
+          {
+            "id": "pbill",
+            "at": [
+              "s",
+              "y",
+              0.4
+            ],
+            "name": "bill",
+            "tone": "now"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "what arrives",
+              "sum"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "120 45 30",
+                  "195"
+                ],
+                "tone": "done"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One price is misread",
+        "why": "45 has become 75. Your sum is 225, not 195. Something is wrong, and you ask for a new bill.",
+        "result": "the mistake shows",
+        "notes": {
+          "y": "225?"
+        },
+        "packets": [
+          {
+            "id": "pbill",
+            "at": [
+              "s",
+              "y",
+              0.8
+            ],
+            "name": "bill",
+            "tone": "bad"
+          }
+        ],
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "what arrives",
+              "sum"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "120 45 30",
+                  "195"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "120 75 30",
+                  "225"
+                ],
+                "tone": "bad"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two prices change places",
+        "why": "The sum is still 195. Adding does not care about the order.",
+        "result": "this one stays hidden",
+        "notes": {
+          "y": "195, fine"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "what arrives",
+              "sum"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "120 45 30",
+                  "195"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "120 75 30",
+                  "225"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "45 120 30",
+                  "195"
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Two mistakes cancel",
+        "why": "One price is 10 too high, another 10 too low. The total fits again.",
+        "result": "this one too",
+        "notes": {
+          "y": "195, fine"
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "what arrives",
+              "sum"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "120 45 30",
+                  "195"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "120 75 30",
+                  "225"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "45 120 30",
+                  "195"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "130 35 30",
+                  "195"
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Weak, but very cheap",
+        "why": "Anyone who can add can test it. Most mistakes are single ones, and those always show.",
+        "result": "the Internet checksum is such a total",
+        "notes": {
+          "y": ""
+        },
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "what arrives",
+              "sum"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "120 45 30",
+                  "195"
+                ],
+                "tone": "done"
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "120 75 30",
+                  "225"
+                ],
+                "tone": "bad"
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "45 120 30",
+                  "195"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "130 35 30",
+                  "195"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/address",
+  "title": "Two cards of one maker",
+  "data": {"addresses": ["00:1a:2b:00:00:01", "00:1a:2b:ff:ff:fe"]}
+}

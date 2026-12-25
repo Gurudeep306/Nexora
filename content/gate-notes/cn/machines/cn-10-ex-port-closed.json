@@ -1,0 +1,21 @@
+{
+  "kind": "network",
+  "view": "tcp/talk",
+  "title": "Nobody listens on this port",
+  "data": {
+    "deeds": [
+      {
+        "at": 0,
+        "who": "client",
+        "do": "connect"
+      }
+    ],
+    "show": [
+      "numbers"
+    ],
+    "start": {
+      "title": "No program has this port",
+      "text": "The server machine is running, but no program listens on the port. The client calls anyway."
+    }
+  }
+}

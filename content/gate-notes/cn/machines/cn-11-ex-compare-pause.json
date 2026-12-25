@@ -1,0 +1,18 @@
+{
+  "kind": "network",
+  "view": "congestion/compare",
+  "title": "A long pause first",
+  "data": {
+    "arrivals": [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0
+    ],
+    "size": 5,
+    "rate": 1,
+    "fixed": true
+  }
+}

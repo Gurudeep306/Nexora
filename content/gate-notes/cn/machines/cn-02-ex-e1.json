@@ -1,0 +1,16 @@
+{
+  "kind": "network",
+  "view": "physical/carrier",
+  "title": "E1: 32 slots",
+  "data": {
+    "system": "E1",
+    "slots": 32,
+    "bits": 8,
+    "extra": 0,
+    "persec": 8000,
+    "own": [
+      0,
+      16
+    ]
+  }
+}

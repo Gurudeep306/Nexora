@@ -1059,6 +1059,7 @@
       "verification": "Consistent with standard testing texts: loop testing is a separate technique beyond basis-path testing."
     },
     "it-2008-it-18": {
+      "shortcut": "$15 \\times 9600 = 144000$ bits, and each byte needs $1 + 8 + 1 + 2 = 12$. So 12,000 bytes.\n\n- **Works when:** the time and the rate are given, and every byte is sent as one character.\n- **Fails when:** the start bit is left out: 11 bits give about 13,091, and no option fits. That is a sign that a bit is missing.",
       "approach": "Count bits per character frame in asynchronous mode (start + data + parity + stop) and divide the total bits sent.",
       "concepts": [
         "Asynchronous framing",
@@ -1206,7 +1207,8 @@
       "pitfalls": [
         "A proxy can also cache, but DNS cannot act as a firewall, so the only consistent assignment is I-a, IV-b."
       ],
-      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing."
+      "verification": "Eliminated A, B by II/III; D by the impossible DNS–firewall pairing.",
+      "shortcut": "Start with II: KaZaA and DC++ share files between users, so c. Then III: SLIP is the older brother of PPP, d. C and D are left. DNS stores answers, so IV is b: C.\n\n- **Works when:** the sure pairs are taken first.\n- **Fails when:** you begin with the proxy. It fits both caching and firewall."
     },
     "it-2008-it-21": {
       "approach": "Concept tested: **moving ∃ out of a hypothesis flips it**: (∃x α(x)) → β ≡ ∀x(α(x) → β) when β has no free x.",
@@ -4220,6 +4222,7 @@
       "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different."
     },
     "it-2008-it-64": {
+      "shortcut": "One quarter: the window of 127 frames fills a quarter of the cycle. So $T_t \\approx 0.25 \\times 487\\ \\text{ms}/127 = 0.96$ ms, 960 bits, 120 bytes.\n\n- **Works when:** $T_t$ is tiny against the round trip, so the cycle is nearly $2T_p$.\n- **Fails when:** you count the height once for each direction. The signal goes up **and** down: otherwise you get 60 bytes, option B.",
       "approach": "For a window of W frames, utilization = $W\\,T_t / (T_t + 2T_p)$. The signal between the ground stations goes up to the satellite and back down, so one-way $T_p$ = 2 × altitude / speed.",
       "concepts": [
         "sliding window efficiency",
@@ -4276,6 +4279,7 @@
       "verification": "Check: $T_t + 2T_p = 0.00096 + 0.48672 = 0.48768$ s; $127\\times0.00096 = 0.12192$; ratio $= 0.25$. ✓"
     },
     "it-2008-it-65": {
+      "shortcut": "Mbps · metres / 100: $\\frac{1000 \\cdot 200}{100} = 2000$ bits. The options are in bytes: 250.\n\n- **Works when:** the signal speed is $2 \\times 10^8$ m/s and there are no repeaters.\n- **Fails when:** another speed is given, or repeaters add their delay.",
       "approach": "CSMA/CD needs the frame transmission time to be at least the round-trip propagation time so a collision is detected while still sending: $L \\ge 2\\,T_p\\,B$.",
       "concepts": [
         "CSMA/CD",
@@ -4324,6 +4328,7 @@
       "verification": "Units: $\\mu s\\times$ Gbps $=10^{-6}\\times10^9 = 10^3$ bits per µs; 2 µs → 2000 bits."
     },
     "it-2008-it-66": {
+      "shortcut": "Count odd rows and odd columns: 1 and 3. The larger number is the answer: 3.\n\n- **Works when:** the block has parity for rows and columns, and the minimum is asked. Count the parity row and column too.\n- **Fails when:** you add the two counts and get 4. One flip mends a row and a column at the same time.",
       "approach": "Recompute every row and column parity of the received 5×8 block. Each corrupted bit flips exactly one row check and one column check, so the minimum number of errors is at least the number of failing columns (and rows); then show that many flips suffice.",
       "concepts": [
         "2D parity",
@@ -4563,7 +4568,8 @@
       "pitfalls": [
         "Thinking LS has a central route server — it is fully distributed; each node computes its own tree."
       ],
-      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4."
+      "verification": "S2 and S3 are clearly false, which rules out A, B and C regardless of S4.",
+      "shortcut": "S2 is false: every router runs Dijkstra itself. S2 stands in A, B and C. Answer D, without looking at the rest.\n\n- **Works when:** one false statement stands in all options but one.\n- **Fails when:** an option holds the true statements only in part, or several options may be right. Then judge all four."
     },
     "it-2008-it-68": {
       "approach": "Recall which TCP/UDP mechanisms address the receiver (flow control) versus the network (congestion control).",
@@ -4619,7 +4625,8 @@
       "pitfalls": [
         "Treating slow start as flow control because it limits the sender — it limits by the congestion window, not the receiver's window."
       ],
-      "verification": "S2 is false, eliminating A and D; S1 is true, eliminating C."
+      "verification": "S2 is false, eliminating A and D; S1 is true, eliminating C.",
+      "shortcut": "Ask whom each one protects. TCP does both jobs, so S1 is true. UDP does neither: strike S2, and with it A and D. Slow start is about the network only: strike S4, and with it C. Left: B.\n\n- **Works when:** each statement names one mechanism or one protocol.\n- **Fails when:** a statement speaks of the window that is really used. min(cwnd, rwnd) serves both."
     },
     "it-2008-it-69": {
       "approach": "Walk through the TCP state machine for the passive opener (server) and ask what happens when each handshake segment is lost.",
@@ -4677,7 +4684,8 @@
       "pitfalls": [
         "Mixing client and server states: SYN_SENT belongs to the active opener only."
       ],
-      "verification": "S3 and S4 are mutually exclusive descriptions of the server path; the standard state diagram confirms S4, leaving B or D, and S2 is false."
+      "verification": "S3 and S4 are mutually exclusive descriptions of the server path; the standard state diagram confirms S4, leaving B or D, and S2 is false.",
+      "shortcut": "SYN-SENT belongs to the side that calls, so S3 is false and S4 is true. That leaves B and D. A lost third segment is repaired by the first data segment, so S2 is false.\n\n- **Works when:** the server only listens.\n- **Fails when:** both sides call at once: then both really pass SYN-SENT."
     },
     "it-2008-it-70": {
       "approach": "Secret-key cryptography needs one shared key per pair; public-key cryptography needs one key pair per person.",
@@ -4728,7 +4736,8 @@
           "reason": "Counts only public keys; the $n$ private keys are also keys."
         }
       ],
-      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$)."
+      "verification": "n = 2: one shared secret key ($2\\cdot1/2 = 1$) and four public/private keys ($2\\cdot2 = 4$).",
+      "shortcut": "Try n = 3: three pairs, so 3 secret keys; three people with 2 keys each, so 6. A gives 6 and 6, B gives 6 and 3, C gives 3 and 6, D gives 3 and 3.\n\n- **Works when:** public and private keys are both counted.\n- **Fails when:** only the published keys are asked. Then it is n."
     },
     "it-2008-it-71": {
       "approach": "A valid search path for 273 keeps a shrinking interval (low, high): after each node the next key must lie strictly inside the interval, which is updated on the right (node < 273) or left (node > 273).",
@@ -5653,6 +5662,7 @@
           "reason": "No fourth block appears among the given addresses."
         }
       ],
+      "shortcut": "Round each address down to a multiple of 32: 97 and 110 → 96, 80 and 67 → 64, 135 and 155 → 128. Three different networks: option (C).\n\n- **Works when:** all machines use the same mask.\n- **Fails when:** you count the cables of a drawing you made yourself. The given addresses only prove three; more could exist.",
       "verification": "Each router has its two interfaces in different subnets, as a router must."
     },
     "it-2008-it-85": {
@@ -5700,6 +5710,7 @@
           "reason": ".155 is R2's interface on the .128 subnet."
         }
       ],
+      "shortcut": "The gateway must be in X's own block, 96 to 127. Of the four addresses only 110 is: option (B).\n\n- **Works when:** each option is a router port with a full address.\n- **Fails when:** you take the port that leads towards Y. X cannot reach 135 directly, because it is on another subnet.",
       "verification": "110 = 0110 1110; AND 1110 0000 → 0110 0000 = 96, same as X."
     }
   }

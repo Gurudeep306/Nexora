@@ -1,0 +1,37 @@
+{
+ "kind": "network",
+ "view": "apps/cache",
+ "title": "Hit, miss, or “has it changed?”",
+ "hint": "Make the time longer: fewer questions, but older copies.",
+ "data": {
+  "wants": [
+   {
+    "at": 0,
+    "file": "logo"
+   },
+   {
+    "at": 5,
+    "file": "logo"
+   },
+   {
+    "at": 30,
+    "file": "logo"
+   },
+   {
+    "at": 32,
+    "file": "news"
+   },
+   {
+    "at": 70,
+    "file": "news"
+   }
+  ],
+  "edits": [
+   {
+    "at": 50,
+    "file": "news"
+   }
+  ],
+  "fresh": 10
+ }
+}

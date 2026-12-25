@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/doubt",
+  "title": "Two levels carry one bit",
+  "data": {
+    "about": [
+      "baud"
+    ]
+  }
+}

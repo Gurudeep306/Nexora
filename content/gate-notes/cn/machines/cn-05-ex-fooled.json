@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "The frame ends too soon",
+  "data": {"hosts": [{"name": "A", "x": 0, "ready": 0, "tt": 4.8, "dice": [0]}, {"name": "B", "x": 4, "ready": 3.5, "tt": 4.8, "dice": [1]}], "rule": {"listen": "one", "detect": true, "jam": 0}, "until": 4.8}
+}

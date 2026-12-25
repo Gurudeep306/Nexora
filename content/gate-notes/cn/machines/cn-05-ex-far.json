@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/sense",
+  "title": "A little too far",
+  "data": {"d": 60, "v": 10, "begin": 0, "listen": 5, "max": 60, "fixed": true}
+}

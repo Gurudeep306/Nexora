@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "physical/pcm",
+  "title": "A voice with fewer levels",
+  "data": {
+    "what": "A voice",
+    "fmax": 3000,
+    "bits": 6
+  }
+}

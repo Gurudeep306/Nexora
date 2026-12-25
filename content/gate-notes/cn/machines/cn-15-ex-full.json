@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/link",
+  "title": "A window for a longer link",
+  "data": {
+    "bits": 20000,
+    "mbps": 10,
+    "ms": 4
+  }
+}

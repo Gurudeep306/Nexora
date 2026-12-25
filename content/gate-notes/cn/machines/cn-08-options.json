@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "packets/options",
+  "title": "How many routers fit?",
+  "hint": "Try more routers than there is room for.",
+  "data": {
+    "routers": 9
+  }
+}

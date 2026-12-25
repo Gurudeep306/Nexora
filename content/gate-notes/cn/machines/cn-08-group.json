@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/group",
+  "title": "One packet for many",
+  "hint": "Try 224.129.1.5 and look at the Ethernet address.",
+  "data": {
+    "groups": [
+      "239.1.1.5",
+      "224.129.1.5",
+      "224.1.1.5"
+    ]
+  }
+}

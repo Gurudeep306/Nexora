@@ -1,0 +1,12 @@
+{
+ "kind": "network",
+ "view": "apps/reverse",
+ "title": "An address becomes a name",
+ "hint": "The part that says most must stand last.",
+ "data": {
+  "tries": [
+   "198.51.100.80",
+   "192.0.2.44"
+  ]
+ }
+}

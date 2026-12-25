@@ -1,0 +1,12 @@
+{
+  "kind": "network",
+  "view": "congestion/most",
+  "title": "The most in any interval",
+  "hint": "Pull the point.",
+  "data": {
+    "capacity": 6,
+    "fill": 2,
+    "peak": 5,
+    "time": 4
+  }
+}

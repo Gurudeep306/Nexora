@@ -1,0 +1,206 @@
+{
+  "kind": "network",
+  "view": "story/tell",
+  "title": "One campus, one network",
+  "data": {
+    "nodes": [
+      {
+        "id": "ex",
+        "part": "host",
+        "name": "Exam office",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "lab",
+        "part": "host",
+        "name": "Lab PC",
+        "at": [
+          0,
+          1.2
+        ]
+      },
+      {
+        "id": "sw",
+        "part": "switch",
+        "name": "All switches",
+        "at": [
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "pr",
+        "part": "host",
+        "name": "Printer",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "st",
+        "part": "laptop",
+        "name": "Hostel laptop",
+        "at": [
+          2,
+          1.2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "ex",
+        "b": "sw"
+      },
+      {
+        "a": "lab",
+        "b": "sw"
+      },
+      {
+        "a": "sw",
+        "b": "pr"
+      },
+      {
+        "a": "sw",
+        "b": "st"
+      }
+    ],
+    "steps": [
+      {
+        "title": "The exam office looks for its printer",
+        "why": "It knows the IP address of the printer, but not its MAC address. So it asks everybody on this network: who has 172.16.0.9?",
+        "tones": {
+          "ex": "now"
+        },
+        "packets": [
+          {
+            "id": "q",
+            "at": [
+              "ex",
+              "sw",
+              0.5
+            ],
+            "name": "who has?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Everybody must listen",
+        "why": "Switches pass a question to all out through every port. The lab and the hostel hear it too, open it, and throw it away.",
+        "notes": {
+          "lab": "not me",
+          "st": "not me"
+        },
+        "tones": {
+          "sw": "now"
+        },
+        "packets": [
+          {
+            "id": "q1",
+            "at": "pr",
+            "name": "who has?",
+            "tone": "seen",
+            "via": [
+              "sw"
+            ],
+            "from": "q"
+          },
+          {
+            "id": "q2",
+            "at": "lab",
+            "name": "who has?",
+            "tone": "bad",
+            "via": [
+              "sw"
+            ],
+            "from": "q"
+          },
+          {
+            "id": "q3",
+            "at": "st",
+            "name": "who has?",
+            "tone": "bad",
+            "via": [
+              "sw"
+            ],
+            "from": "q"
+          }
+        ],
+        "result": "1 answer, everybody disturbed"
+      },
+      {
+        "title": "Now all of them ask",
+        "why": "65,534 hosts fit into this network. If each asks one question a minute, every machine hears 1,092 questions a second.",
+        "notes": {
+          "lab": "1,092 a second",
+          "st": "1,092 a second",
+          "ex": "1,092 a second",
+          "pr": "1,092 a second"
+        },
+        "tones": {
+          "sw": "bad"
+        }
+      },
+      {
+        "title": "One broken laptop is enough",
+        "why": "A laptop in the hostel sends questions without end. The exam office stands still, although it never talks to the hostel.",
+        "notes": {
+          "lab": "stuck",
+          "ex": "stuck",
+          "pr": "stuck",
+          "st": "asks for ever"
+        },
+        "tones": {
+          "st": "bad"
+        },
+        "packets": [
+          {
+            "id": "b1",
+            "at": "ex",
+            "name": "who has?",
+            "tone": "bad",
+            "via": [
+              "st",
+              "sw"
+            ]
+          },
+          {
+            "id": "b2",
+            "at": "lab",
+            "name": "who has?",
+            "tone": "bad",
+            "via": [
+              "st",
+              "sw"
+            ]
+          },
+          {
+            "id": "b3",
+            "at": "pr",
+            "name": "who has?",
+            "tone": "bad",
+            "via": [
+              "st",
+              "sw"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "We need walls",
+        "why": "A router is such a wall: it does not pass on a question to all. But then it must know from the number on which side of the wall a machine is.",
+        "notes": {
+          "lab": "",
+          "ex": "",
+          "pr": "",
+          "st": ""
+        },
+        "result": "so the number must say the department"
+      }
+    ]
+  }
+}

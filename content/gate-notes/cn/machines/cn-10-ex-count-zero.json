@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "tcp/count",
+  "title": "Counting from 0",
+  "data": {
+    "first": 0,
+    "sizes": [
+      536,
+      536,
+      100
+    ]
+  }
+}

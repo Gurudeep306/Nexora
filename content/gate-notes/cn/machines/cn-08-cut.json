@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "packets/cut",
+  "title": "Cutting a datagram",
+  "hint": "Write the size, then one MTU for each narrow link.",
+  "data": {
+    "sizes": [
+      "3820 1400",
+      "4000 1500",
+      "1500 620"
+    ]
+  }
+}

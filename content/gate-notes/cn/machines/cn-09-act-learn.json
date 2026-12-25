@@ -1,0 +1,12 @@
+{
+ "kind": "network",
+ "view": "routing/rounds",
+ "title": "Fill the tables",
+ "hint": "Every router sends its row to its neighbours only.",
+ "wide": true,
+ "data": {
+  "world": true,
+  "ask": "Who tells a router where to send?",
+  "can": "You can now fill such a table yourself."
+ }
+}

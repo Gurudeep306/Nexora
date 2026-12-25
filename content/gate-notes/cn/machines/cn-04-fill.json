@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "Send on while the first ACK is on its way",
+  "hint": "Raise the window one by one. When does the idle part vanish?",
+  "data": {
+    "window": 3
+  }
+}

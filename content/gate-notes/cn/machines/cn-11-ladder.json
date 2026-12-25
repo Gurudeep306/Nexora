@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/ladder",
+  "title": "Which round carries segment 11?",
+  "hint": "Choose a segment.",
+  "data": {
+    "k": 11
+  }
+}

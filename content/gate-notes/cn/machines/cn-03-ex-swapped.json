@@ -1,0 +1,15 @@
+{
+  "kind": "network",
+  "view": "framing/codes",
+  "title": "The move in the middle, or the edge at the start",
+  "hint": "Turn both waves upside down in your head. Which one still says 1011?",
+  "data": {
+    "bits": [
+      "1011"
+    ],
+    "codes": [
+      "manchester",
+      "differential"
+    ]
+  }
+}

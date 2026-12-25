@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "congestion/tooth",
+  "title": "A small tooth",
+  "data": {
+    "window": 12,
+    "fixed": true
+  }
+}

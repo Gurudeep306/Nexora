@@ -1,0 +1,14 @@
+{
+  "kind": "network",
+  "view": "packets/group",
+  "title": "Two listeners at home",
+  "data": {
+    "groups": [
+      "239.1.1.5"
+    ],
+    "listeners": [
+      "laptop",
+      "phone"
+    ]
+  }
+}

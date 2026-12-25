@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "window/fill",
+  "title": "Seven frames where five are enough",
+  "data": {
+    "window": 7
+  }
+}

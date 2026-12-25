@@ -1,0 +1,10 @@
+{
+  "kind": "network",
+  "view": "revision/doubt",
+  "title": "The ACK has a size",
+  "data": {
+    "about": [
+      "ack"
+    ]
+  }
+}

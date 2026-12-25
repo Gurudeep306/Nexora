@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/sockets",
+  "title": "Three senders, one socket",
+  "data": {
+    "proto": "UDP"
+  }
+}

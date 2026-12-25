@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "packets/loop",
+  "title": "Five hops, no more",
+  "data": {
+    "ttl": 5
+  }
+}

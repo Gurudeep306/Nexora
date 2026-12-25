@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "ethernet/build",
+  "title": "A square with a diagonal",
+  "data": {"net": {"bridges": {"S4": {"1": "p", "2": "q"}, "S2": {"1": "p", "2": "r", "3": "t"}, "S3": {"1": "q", "2": "s", "3": "t"}, "S1": {"1": "r", "2": "s"}}, "hosts": {}}, "at": {"S4": [0, 0], "S2": [1, 0], "S3": [0, 1.5], "S1": [1, 1.5]}, "tie": "standard"}
+}

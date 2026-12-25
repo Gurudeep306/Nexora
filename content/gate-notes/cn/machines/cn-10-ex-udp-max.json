@@ -1,0 +1,8 @@
+{
+  "kind": "network",
+  "view": "tcp/udp",
+  "title": "The largest datagram",
+  "data": {
+    "data": 65507
+  }
+}

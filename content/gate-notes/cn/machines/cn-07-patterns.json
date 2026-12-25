@@ -1,0 +1,9 @@
+{
+  "kind": "network",
+  "view": "addressing/patterns",
+  "title": "Why 2ʰ − 2 hosts",
+  "hint": "Set 4 host bits and count again.",
+  "data": {
+    "bits": 3
+  }
+}

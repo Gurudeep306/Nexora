@@ -1,0 +1,7 @@
+{
+ "kind": "network",
+ "view": "security/chain",
+ "title": "A chain of signatures",
+ "hint": "Put Eve's own authority at the top.",
+ "data": {}
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "network",
+  "view": "access/cable",
+  "title": "Both at once",
+  "data": {"hosts": [{"name": "B", "x": 0, "ready": 2, "tt": 6}, {"name": "A", "x": 2, "ready": 0, "tt": 8}, {"name": "C", "x": 4, "ready": 6, "tt": 6}], "rule": {"listen": "one"}}
+}

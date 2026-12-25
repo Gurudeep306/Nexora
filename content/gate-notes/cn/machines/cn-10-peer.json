@@ -1,0 +1,5 @@
+{
+  "kind": "network",
+  "view": "tcp/peer",
+  "title": "A connected UDP socket"
+}

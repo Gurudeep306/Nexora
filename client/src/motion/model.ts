@@ -146,7 +146,7 @@ export interface Pointer {
  * function with what it captured): a variable that refers to one holds a
  * reference field to its first cell.
  */
-export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop' | 'frames' | 'flow' | 'listing'
+export type StructureKind = 'list' | 'array' | 'tree' | 'graph' | 'stack' | 'queue' | 'hash' | 'table' | 'grid' | 'timeline' | 'circuit' | 'axis' | 'venn' | 'sequence' | 'note' | 'free' | 'scope' | 'wire' | 'pipeline' | 'filemap' | 'classes' | 'loop' | 'frames' | 'flow' | 'listing' | 'space' | 'ring'
 
 /** A shaded region over cells of a grid (a K-map group, a DP range). */
 export interface Region {
@@ -161,7 +161,60 @@ export interface Region {
   open?: Side[]
 }
 
+/** A stretch of signal on its way between two places of a space-time picture (spacetime.ts). Times are in one unit of your choice. */
+export interface SpaceSignal {
+  id: string
+  from: string
+  to: string
+  /** When its first bit leaves, how long the sender sends (Tt), how long a bit travels (Tp). */
+  t0: number
+  tt: number
+  tp: number
+  tone: Tone
+  label?: string
+  /** Lost on the way: the share of the way it got (0 to 1). */
+  lost?: number
+}
+
+/** space: distance across, time down, both to scale. */
+export interface SpaceData {
+  /** The machines along the cable, left to right, each at its distance. */
+  places: { name: string; at: number }[]
+  /** End-to-end delay between the first place and the last. */
+  tp: number
+  /** One shared cable: signals that overlap are a collision. Off: a full-duplex link, where they pass each other. */
+  shared?: boolean
+  signals: SpaceSignal[]
+  /** A length of time beside a place ("Tt", "2 Tp"). */
+  spans: { id: string; place: string; t0: number; t1: number; label: string; tone: Tone; side?: 'left' | 'right' }[]
+  /** A moment, marked across the whole picture; its label is the time when left out. */
+  moments: { id: string; t: number; label?: string; tone: Tone }[]
+  /** A point at a place and time (the collision is noticed). */
+  dots: { id: string; place: string; t: number; tone: Tone }[]
+  /** What a machine is doing from a time on ("SYN-SENT"), beside it until its next state. */
+  states: { id: string; place: string; t: number; text: string; side?: 'left' | 'right'; /** An event, not a state: it keeps its colour when something follows it. */ event?: Tone }[]
+  /** The clock: only what has happened by now is drawn. null: all of it. */
+  now: number | null
+  /** What one unit of time stands for in the labels, and its name ("µs"). */
+  scale?: number
+  /** What the clock shows at the top, for a piece of a longer story; 0 when left out. */
+  zero?: number
+  unit?: string
+}
+
+/** ring: stations on a circle and what is on the cable, in turns of the ring (ring.ts). */
+export interface RingData {
+  stations: string[]
+  arcs: { id: string; head: number; len: number; tone: Tone; label?: string }[]
+  /** Marks for this many bits round the ring (its latency in bits). */
+  bits?: number
+  /** Lines of text in the middle. */
+  centre?: string[]
+}
+
 export interface Structure {
+  space?: SpaceData
+  ring?: RingData
   id: string
   kind: StructureKind
   /** Shown above the structure ("Stack", "A[ ]"). */

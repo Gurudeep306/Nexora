@@ -1,0 +1,13 @@
+{
+  "kind": "network",
+  "view": "framing/pack",
+  "title": "A letter becomes a frame",
+  "hint": "Type a letter of your own. Does it need an extra 0?",
+  "data": {
+    "letters": [
+      "?",
+      "o",
+      "A"
+    ]
+  }
+}
