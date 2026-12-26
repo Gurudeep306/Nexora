@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "recovery/lab",
+  "title": "Your own log",
+  "hint": "One record on each line: start T1, then T1 X 5 8 for “T1 changes X from 5 to 8”, then commit T1.",
+  "data": {
+    "tries": [
+      {
+        "name": "A payment and a loser",
+        "log": "start T1; T1 A 1000 500; start T2; T2 R 700 500; T1 C 200 700; commit T1; T2 C 700 900"
+      },
+      {
+        "name": "With a checkpoint",
+        "log": "start T1; T1 X 5 8; start T2; commit T1; checkpoint; T2 Y 6 9; start T3; T3 X 8 1; commit T3"
+      },
+      {
+        "name": "Taken back",
+        "log": "start T1; T1 X 5 8; abort T1; start T2; T2 X 5 9; commit T2"
+      }
+    ]
+  }
+}

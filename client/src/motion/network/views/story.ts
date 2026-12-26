@@ -29,7 +29,8 @@ interface Story {
   turn?: false
 }
 
-export const views: Views = {
+/** The Databases course tells its stories the same way, under its own name (../../database/views/story.ts). */
+export const stories = (write: typeof net): Views => ({
   tell: view<Story>({
     problems: (d) => {
       const out: string[] = []
@@ -41,7 +42,7 @@ export const views: Views = {
       return out
     },
     make: (d) => {
-      const n = net(d.steps[0].title)
+      const n = write(d.steps[0].title)
       let notes: Record<string, string> = {}
       for (const s of d.steps) {
         notes = { ...notes, ...s.notes }
@@ -58,4 +59,5 @@ export const views: Views = {
       return n.done()
     },
   }),
-}
+})
+export const views = stories(net)

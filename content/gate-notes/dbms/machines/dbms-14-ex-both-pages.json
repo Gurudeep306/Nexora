@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "recovery/shadow",
+  "title": "Every page changes",
+  "data": {
+    "pages": [
+      5,
+      6
+    ],
+    "change": [
+      {
+        "page": 1,
+        "value": 8
+      },
+      {
+        "page": 2,
+        "value": 9
+      }
+    ]
+  }
+}

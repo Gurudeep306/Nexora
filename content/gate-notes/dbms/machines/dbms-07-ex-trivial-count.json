@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "dependencies/howmany",
+  "title": "Count the trivial ones",
+  "data": {
+    "n": 3,
+    "kinds": [
+      "trivial"
+    ]
+  }
+}

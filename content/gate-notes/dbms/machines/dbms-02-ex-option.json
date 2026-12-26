@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Which set is a table?",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "X",
+          "key": [
+            "x1"
+          ],
+          "attrs": [
+            "x2"
+          ]
+        },
+        {
+          "name": "Y",
+          "key": [
+            "y1"
+          ],
+          "attrs": [
+            "y2"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "R",
+          "ends": [
+            {
+              "e": "X",
+              "max": "N"
+            },
+            {
+              "e": "Y",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "er/count",
+  "title": "More teachers than rooms",
+  "data": {
+    "left": [
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ],
+    "right": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "names": [
+      "teacher",
+      "room"
+    ],
+    "pairs": [
+      [
+        "t1",
+        "r1"
+      ],
+      [
+        "t2",
+        "r2"
+      ],
+      [
+        "t3",
+        "r3"
+      ],
+      [
+        "t4",
+        "r1"
+      ]
+    ]
+  }
+}

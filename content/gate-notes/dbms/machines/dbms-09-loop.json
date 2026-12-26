@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "A scan that is one page too long",
+  "hint": "Now let the page that was used last leave: MRU.",
+  "data": {
+    "asks": "A B C D A B C D A B C D",
+    "frames": 3,
+    "policy": "LRU",
+    "policies": [
+      "LRU",
+      "MRU"
+    ]
+  }
+}

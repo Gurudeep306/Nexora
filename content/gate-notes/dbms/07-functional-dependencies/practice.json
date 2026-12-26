@@ -1,0 +1,1560 @@
+[
+  {
+    "id": "nx-dbms-07-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A college stores `course(course_id, teacher, room)` with the key `course_id`. A new teacher joins and has no course yet, so the teacher cannot be entered. What is this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Update anomaly"
+      },
+      {
+        "l": "B",
+        "t": "Insertion anomaly"
+      },
+      {
+        "l": "C",
+        "t": "Deletion anomaly"
+      },
+      {
+        "l": "D",
+        "t": "No anomaly: the row can hold NULL as its `course_id`"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Somebody wants to **add** a fact.",
+      "Every row needs a `course_id`, because it is the key. There is none yet.",
+      "A true fact finds no row: insertion anomaly."
+    ],
+    "concept": "The name comes from what somebody tried to do.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "A key is never empty. It is what names the row."
+      },
+      {
+        "answer": "A",
+        "why": "Nothing that is stored has changed."
+      }
+    ],
+    "blocks": [
+      "trick-verb",
+      "fig-anomalies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`stock(item, shop, city, pieces)` has the key `item, shop`. It holds 8 shops with 15 items each. A shop is in one city. One shop moves to another city. How many rows must change?",
+    "answer": 15,
+    "solution": [
+      "The city is about the shop.",
+      "The shop stands in one row for each of its 15 items.",
+      "All of them name the old city: 15 rows."
+    ],
+    "concept": "One fact stands in as many rows as share its left side.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That would be true in a table of its own, `shop(shop, city)`."
+      },
+      {
+        "answer": 120,
+        "why": "The other shops did not move."
+      }
+    ],
+    "blocks": [
+      "fig-wide",
+      "ex-branch"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`work(emp, project, client, hours)` has the key `emp, project`. A project has one client. The only employee of project P9 leaves, and all rows of this employee are deleted. What is lost although it is still true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The hours of the other projects"
+      },
+      {
+        "l": "B",
+        "t": "The client of P9"
+      },
+      {
+        "l": "C",
+        "t": "The names of all clients"
+      },
+      {
+        "l": "D",
+        "t": "Nothing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The client is about the project alone.",
+      "Only the rows of P9 say who its client is, and there was one such row.",
+      "With it goes the client of P9: a deletion anomaly."
+    ],
+    "concept": "Ask which other fact lived only in the deleted row.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The project goes on, and nobody can say for whom."
+      },
+      {
+        "answer": "C",
+        "why": "A client with other projects still stands in their rows."
+      }
+    ],
+    "blocks": [
+      "fig-anomalies",
+      "ex-loan"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A table with only two rows can hold a redundant cell."
+      },
+      {
+        "l": "B",
+        "t": "Every value that stands in two rows is redundant."
+      },
+      {
+        "l": "C",
+        "t": "After a good cut, the shared column may still repeat its values."
+      },
+      {
+        "l": "D",
+        "t": "If the values of a column $X$ are all different, what $X$ tells is never written twice."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: two rows of one course already write its teacher twice.",
+      "B is false: the course number in two enrolments says two different things.",
+      "C: the course number still stands in each enrolment. It is needed there.",
+      "D: with $n = k$ the number of copies is $(n - k) \\cdot m = 0$."
+    ],
+    "concept": "Redundant means that other rows already tell the value.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Equal values are not always copies: two students may both have 90 marks."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "The shared column is the way back. Its values repeat and are no redundancy."
+      }
+    ],
+    "blocks": [
+      "ex-no-copy",
+      "rule-copies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A table has 50 rows and 5 columns. One column $X$ takes 10 different values, and two other columns only tell something about $X$. These two move into a table of their own, together with $X$; $X$ also stays. How many cells fewer are stored in total?",
+    "answer": 70,
+    "solution": [
+      "Before: $50 \\cdot 5 = 250$ cells.",
+      "The first table keeps 3 columns: $50 \\cdot 3 = 150$. The new one has 10 rows of 3 columns: 30.",
+      "$250 - 180 = 70$.",
+      "Check: $(50 - 10) \\cdot 2 = 80$ copies go, and 10 values of $X$ are written once more."
+    ],
+    "concept": "Copies go, and the shared column is written once more for each value.",
+    "common_wrong": [
+      {
+        "answer": 80,
+        "why": "The 10 values of $X$ in the new table are new cells."
+      },
+      {
+        "answer": 100,
+        "why": "The two columns do not vanish. 10 rows of them stay."
+      }
+    ],
+    "blocks": [
+      "ex-copies",
+      "rule-copies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The rows of $R(A, B, C)$ are $(1, 2, 3)$, $(4, 2, 3)$, $(5, 3, 3)$, $(1, 2, 3)$. Which pair of dependencies do they satisfy?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$ and $B \\to C$"
+      },
+      {
+        "l": "B",
+        "t": "$B \\to A$ and $B \\to C$"
+      },
+      {
+        "l": "C",
+        "t": "$C \\to B$ and $A \\to C$"
+      },
+      {
+        "l": "D",
+        "t": "$B \\to A$ and $C \\to A$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$A = 1$ comes twice, with $B = 2$ both times: $A \\to B$ is satisfied.",
+      "$C$ is 3 in every row, so every column gives it: $B \\to C$ is satisfied.",
+      "$B = 2$ comes with $A = 1$ and $A = 4$: $B \\to A$ is broken.",
+      "$C = 3$ comes with $B = 2$ and $B = 3$: $C \\to B$ is broken."
+    ],
+    "concept": "Look only at left values that come twice.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Rows 1 and 2 have $B = 2$ and different $A$."
+      },
+      {
+        "answer": "C",
+        "why": "A column with one value everywhere gives only other constant columns."
+      }
+    ],
+    "blocks": [
+      "fig-instance",
+      "ex-count-satisfied"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(P, Q, S)$ has the dependency $PQ \\to S$ and holds the rows $(1, 1, 7)$, $(1, 2, 8)$, $(2, 1, 9)$. Which rows may be added?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(2, 2, 7)$"
+      },
+      {
+        "l": "B",
+        "t": "$(1, 1, 8)$"
+      },
+      {
+        "l": "C",
+        "t": "$(3, 1, 7)$"
+      },
+      {
+        "l": "D",
+        "t": "$(2, 1, 8)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: the pair $P = 2$, $Q = 2$ is new, so nothing is asked.",
+      "B: $P = 1$, $Q = 1$ stands there with $S = 7$. The new row says 8: refused.",
+      "C: $P = 3$, $Q = 1$ is new.",
+      "D: $P = 2$, $Q = 1$ stands there with $S = 9$: refused."
+    ],
+    "concept": "Rows must agree in the whole left side before the dependency speaks.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$(1, 1, 8)$ and $(1, 1, 7)$ agree in $PQ$ and differ in $S$."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "$S = 7$ may come with several left sides."
+      }
+    ],
+    "blocks": [
+      "fig-overlay",
+      "ex-two-columns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In an instance of $R(A, B)$ with 5,000 rows, no two rows agree in $A$ and differ in $B$. What can you conclude for certain?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$ holds for the schema"
+      },
+      {
+        "l": "B",
+        "t": "$B \\to A$ does not hold"
+      },
+      {
+        "l": "C",
+        "t": "The instance satisfies $A \\to B$"
+      },
+      {
+        "l": "D",
+        "t": "$A$ is a key of the schema"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "No pair of rows breaks $A \\to B$, so this instance satisfies it.",
+      "A later row may break it, so nothing is proved for the schema.",
+      "About $B \\to A$ the question says nothing."
+    ],
+    "concept": "Rows can refute a rule, never prove it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Even 5,000 rows are only what has happened so far."
+      },
+      {
+        "answer": "D",
+        "why": "That would need a rule from the meaning of the data."
+      }
+    ],
+    "blocks": [
+      "trick-only-no",
+      "fig-tomorrow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which dependencies are trivial?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ABC \\to CA$"
+      },
+      {
+        "l": "B",
+        "t": "$A \\to AB$"
+      },
+      {
+        "l": "C",
+        "t": "$BD \\to D$"
+      },
+      {
+        "l": "D",
+        "t": "$AD \\to BD$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "$C$ and $A$ stand on the left of the first one: trivial.",
+      "$A \\to AB$ says $A \\to B$, which is new.",
+      "$D$ is a part of $BD$: trivial.",
+      "$AD \\to BD$ says $AD \\to B$, which is new."
+    ],
+    "concept": "Trivial means that the whole right side stands on the left.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Sharing a letter is not enough. $B$ is new in $A \\to AB$."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "$B$ does not stand in $AD$."
+      }
+    ],
+    "blocks": [
+      "trick-inside",
+      "fig-trivial"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R$ has 5 attributes. How many non-trivial dependencies $X \\to A$ are there with a single attribute $A$ on the right and a non-empty $X$?",
+    "answer": 75,
+    "solution": [
+      "Choose $A$: 5 ways.",
+      "$X$ is a non-empty set of the other 4 attributes: $2^4 - 1 = 15$.",
+      "$5 \\cdot 15 = 75$."
+    ],
+    "concept": "With one attribute on the right, non-trivial means that $A$ is not in $X$.",
+    "common_wrong": [
+      {
+        "answer": 80,
+        "why": "The empty $X$ was counted."
+      },
+      {
+        "answer": 155,
+        "why": "$5 \\cdot 31$ also counts every $X$ that contains $A$."
+      }
+    ],
+    "blocks": [
+      "trick-places",
+      "fig-howmany"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many dependencies $X \\to Y$ over 5 attributes have non-empty sides that share no attribute?",
+    "answer": 180,
+    "solution": [
+      "Each attribute is in $X$, in $Y$, or in neither: $3^5 = 243$.",
+      "Remove the ways with an empty side: $2 \\cdot 2^5 = 64$.",
+      "Put back the one way in which both are empty: $243 - 64 + 1 = 180$."
+    ],
+    "concept": "Three places for each attribute, minus the empty sides.",
+    "common_wrong": [
+      {
+        "answer": 179,
+        "why": "The way with both sides empty was removed twice."
+      },
+      {
+        "answer": 961,
+        "why": "$31 \\cdot 31$ allows the sides to share attributes."
+      }
+    ],
+    "blocks": [
+      "rule-howmany",
+      "ex-howmany"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-03-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which claims are true in every table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$X \\to Y$ implies $XZ \\to YZ$"
+      },
+      {
+        "l": "B",
+        "t": "$XZ \\to YZ$ implies $X \\to Y$"
+      },
+      {
+        "l": "C",
+        "t": "$X \\to Y$ and $YZ \\to W$ imply $XZ \\to W$"
+      },
+      {
+        "l": "D",
+        "t": "$X \\to YZ$ implies $XZ \\to Y$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is augmentation.",
+      "B is false: let two rows agree in $X$ and differ in $Y$ and $Z$. Then $XZ \\to YZ$ asks nothing, and $X \\to Y$ is broken.",
+      "C is pseudotransitivity.",
+      "D: the right side became smaller and the left side larger."
+    ],
+    "concept": "Letters on both sides cannot simply be cancelled.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$Z$ may be what makes the difference: `year` and `roll in class` give the student, `roll in class` alone does not."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Splitting the right side and growing the left side are both safe."
+      }
+    ],
+    "blocks": [
+      "rule-two-rows",
+      "trick-grow-shrink"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-03-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Claim: from $A \\to B$ and $C \\to B$ follows $AC \\to B$ and also $B \\to A$. Which pair of rows $(A, B, C)$ keeps the given dependencies and breaks the claim?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(0, 0, 0)$, $(0, 1, 0)$"
+      },
+      {
+        "l": "B",
+        "t": "$(0, 0, 0)$, $(1, 0, 1)$"
+      },
+      {
+        "l": "C",
+        "t": "$(0, 0, 0)$, $(1, 1, 1)$"
+      },
+      {
+        "l": "D",
+        "t": "$(0, 0, 0)$, $(0, 0, 1)$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$AC \\to B$ is true, so only $B \\to A$ can break.",
+      "The rows must agree in $B$ and differ in $A$. Only the second pair does.",
+      "It keeps $A \\to B$ and $C \\to B$: the rows differ in $A$ and in $C$."
+    ],
+    "concept": "Attack the half of the claim that is false.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "These rows agree in $A$ and differ in $B$: a given dependency is broken."
+      },
+      {
+        "answer": "C",
+        "why": "The rows differ in $B$, so $B \\to A$ asks nothing."
+      }
+    ],
+    "blocks": [
+      "fig-rule",
+      "trick-differ"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Consider: (i) $XY \\to Z$ and $Z \\to X$ imply $Z \\to Y$. (ii) $X \\to Z$ and $Y \\to W$ imply $XY \\to ZW$. (iii) $XY \\to Z$ and $X \\to Y$ imply $X \\to Z$. Which are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(ii) only"
+      },
+      {
+        "l": "B",
+        "t": "(i) and (ii)"
+      },
+      {
+        "l": "C",
+        "t": "(ii) and (iii)"
+      },
+      {
+        "l": "D",
+        "t": "All three"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "(i): $Z^+ = XZ$. $Y$ is missing, so it is false.",
+      "(ii): both arrows fire from $XY$.",
+      "(iii): $X$ gives $Y$, and then $XY$ gives $Z$."
+    ],
+    "concept": "One closure for each claim.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "In (i) nothing gives $Y$, so it can never be on the right."
+      },
+      {
+        "answer": "A",
+        "why": "In (iii) the letter $Y$ may leave the left side, because $X$ gives it."
+      }
+    ],
+    "blocks": [
+      "ex-four-claims",
+      "ex-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Given $A \\to C$. A proof reads: 1. $A \\to C$ (given). 2. $AB \\to BC$ (…). 3. $BC \\to C$ (…). 4. $AB \\to C$ (…). What are the three missing reasons, in order?",
+    "options": [
+      {
+        "l": "A",
+        "t": "augmentation, reflexivity, transitivity"
+      },
+      {
+        "l": "B",
+        "t": "reflexivity, augmentation, transitivity"
+      },
+      {
+        "l": "C",
+        "t": "augmentation, transitivity, reflexivity"
+      },
+      {
+        "l": "D",
+        "t": "transitivity, reflexivity, augmentation"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Line 2: $B$ was written on both sides of line 1: augmentation.",
+      "Line 3: $C$ is a part of $BC$: reflexivity.",
+      "Line 4: line 2 ends with $BC$ and line 3 starts with it: transitivity."
+    ],
+    "concept": "Compare each line with the lines above it.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Line 2 is not of the form “a set gives its part”: $C$ is not in $AB$."
+      },
+      {
+        "answer": "C",
+        "why": "Line 3 uses no other line at all."
+      }
+    ],
+    "blocks": [
+      "fig-reasons",
+      "fig-proof"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-03-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "You may use only reflexivity and transitivity. Given $A \\to B$ and $B \\to C$. Which dependencies can you prove?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to C$"
+      },
+      {
+        "l": "B",
+        "t": "$AD \\to B$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\to BC$"
+      },
+      {
+        "l": "D",
+        "t": "$AB \\to C$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "$A \\to C$: transitivity.",
+      "$AD \\to B$: $AD \\to A$ by reflexivity, then $A \\to B$.",
+      "$AB \\to C$: $AB \\to B$ by reflexivity, then $B \\to C$.",
+      "$A \\to BC$ needs a right side that is larger than any given one. Without augmentation there is none."
+    ],
+    "concept": "Reflexivity only drops letters, transitivity only chains.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$A \\to BC$ is true, but these two axioms cannot build it."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A larger left side needs no augmentation: it gives its part first."
+      }
+    ],
+    "blocks": [
+      "rule-needed",
+      "trick-what-changes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(A, B, C, D, E, G)$ has the dependencies $AB \\to C$, $C \\to D$, $DE \\to G$ and $G \\to A$. How many attributes are in $(BG)^+$?",
+    "answer": 5,
+    "solution": [
+      "$BG$ is inside. $G \\to A$ adds $A$.",
+      "Now $A$ and $B$ are both there: $C$ comes in, and then $D$.",
+      "$DE \\to G$ needs $E$, but $G$ is there anyway. Nothing gives $E$.",
+      "$(BG)^+ = ABCDG$: 5 attributes."
+    ],
+    "concept": "Go through the list again after every success.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "This stops after $G \\to A$ and does not go back to $AB \\to C$."
+      },
+      {
+        "answer": 6,
+        "why": "$E$ stands on no right side, so it cannot come in."
+      }
+    ],
+    "blocks": [
+      "rule-follows",
+      "ex-unlucky-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$F = \\{K \\to L,\\; LM \\to N,\\; N \\to K\\}$ on $R(K, L, M, N)$. Which of these dependencies follow from $F$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$KM \\to N$"
+      },
+      {
+        "l": "B",
+        "t": "$MN \\to L$"
+      },
+      {
+        "l": "C",
+        "t": "$K \\to N$"
+      },
+      {
+        "l": "D",
+        "t": "$N \\to L$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "$(KM)^+$: $L$, then $N$. So $KM \\to N$ follows.",
+      "$(MN)^+$: $K$, then $L$. So $MN \\to L$ follows.",
+      "$K^+ = KL$ has no $N$: $K \\to N$ does not follow, because $M$ is missing.",
+      "$N^+ = KLN$, so $N \\to L$ follows."
+    ],
+    "concept": "One closure for each left side.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "$N \\to L$ is true in two steps: $N \\to K$ and $K \\to L$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$LM \\to N$ needs $M$ too. $K$ alone never gives it."
+      }
+    ],
+    "blocks": [
+      "ex-one-by-one",
+      "trick-hardest-letter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$F = \\{A \\to B,\\; B \\to C,\\; A \\to C,\\; C \\to D\\}$. Which dependency can be deleted from $F$ without changing any closure?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$"
+      },
+      {
+        "l": "B",
+        "t": "$B \\to C$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\to C$"
+      },
+      {
+        "l": "D",
+        "t": "$C \\to D$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A dependency can go when the **other** three still give it.",
+      "Without $A \\to C$: $A$ gives $B$, and $B$ gives $C$. It is still there.",
+      "Without $A \\to B$, nothing gives $B$. Without $B \\to C$, $B^+ = B$. Without $C \\to D$, nothing gives $D$."
+    ],
+    "concept": "A dependency is not needed when the rest implies it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "No other arrow ends at $B$, so $B$ would be lost from $A^+$."
+      },
+      {
+        "answer": "B",
+        "why": "$A$ would still give $C$, but $B$ would not."
+      }
+    ],
+    "blocks": [
+      "rule-follows",
+      "trick-who-gives-it"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(V, W, X, Y, Z)$ has the dependencies $VW \\to X$, $X \\to Y$ and $Y \\to V$. Which set is a candidate key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$VWX$"
+      },
+      {
+        "l": "B",
+        "t": "$WYZ$"
+      },
+      {
+        "l": "C",
+        "t": "$WZ$"
+      },
+      {
+        "l": "D",
+        "t": "$WXYZ$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Nothing gives $W$ or $Z$, so both are in every key. That strikes $VWX$.",
+      "$(WYZ)^+$: $V$, then $X$. That is everything.",
+      "$WZ$ alone gives nothing, so $Y$ is needed.",
+      "$WXYZ$ contains $WYZ$ and is only a superkey, and $WZ$ does not reach $V$."
+    ],
+    "concept": "Strike what lacks a must, then test the smallest.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It reaches everything, but $X$ is spare."
+      },
+      {
+        "answer": "C",
+        "why": "$W$ and $Z$ must be in every key, but alone they give nothing more."
+      }
+    ],
+    "blocks": [
+      "trick-only-left",
+      "trick-smallest-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has the dependencies $A \\to B$, $B \\to A$ and $AC \\to D$. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$BC$ is a candidate key."
+      },
+      {
+        "l": "B",
+        "t": "$A$ is a superkey."
+      },
+      {
+        "l": "C",
+        "t": "$ABC$ is a superkey, but no candidate key."
+      },
+      {
+        "l": "D",
+        "t": "$C$ is in every candidate key."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "$(BC)^+$: $A$, then $D$. Everything is reached, and neither $B$ nor $C$ can go: $BC$ is a candidate key.",
+      "$(ABC)^+$ is everything, but $B$ is spare. So it is a superkey and no candidate key.",
+      "$C$ is on no right side, so it is in every key.",
+      "$A^+ = AB$, so $A$ is not a superkey."
+    ],
+    "concept": "Two attributes that give each other can stand in for each other in a key.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$A^+ = AB$ lacks $C$ and $D$."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "$BC$ works too: $B$ gives $A$, and then $AC \\to D$ fires."
+      }
+    ],
+    "blocks": [
+      "rule-key",
+      "ex-two-keys"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-04-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A library stores `loan(book, copy, member, day, due, city)`. A copy number belongs to one book. A member lives in one city. A copy is lent at most once a day, and the due date follows from the day. How many attributes does the only candidate key have?",
+    "answer": 2,
+    "solution": [
+      "`copy → book`, `member → city`, `copy, day → member`, `day → due`.",
+      "No sentence gives `copy` or `day`, so both are in every key.",
+      "`copy, day` gives `book`, `due`, `member`, and then `city`: everything.",
+      "The key is `{copy, day}`: 2 attributes."
+    ],
+    "concept": "Turn each sentence into an arrow, then start with what no arrow gives.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The member is given by the copy and the day, so it is spare."
+      },
+      {
+        "answer": 1,
+        "why": "The copy alone does not say on which day it was lent."
+      }
+    ],
+    "blocks": [
+      "ex-timetable",
+      "trick-only-left"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-05-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(A, B, C, D, E, F, G)$ has the dependencies $AB \\to C$, $C \\to D$, $E \\to F$. How many attributes does its only candidate key have?",
+    "answer": 4,
+    "solution": [
+      "The right sides are $C$, $D$, $F$. Nothing gives $A$, $B$, $E$, $G$.",
+      "$(ABEG)^+$: $C$, then $D$, then $F$. Everything is reached.",
+      "The core is the only key: 4 attributes."
+    ],
+    "concept": "What no arrow gives is in every key.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$G$ stands in no dependency at all. Nothing gives it, so it belongs to the key."
+      },
+      {
+        "answer": 7,
+        "why": "$C$, $D$ and $F$ are reached."
+      }
+    ],
+    "blocks": [
+      "rule-core",
+      "ex-core"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-05-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(P, Q, S, T, U)$ with $PQ \\to S$, $S \\to T$, $T \\to Q$. Which attributes are in **every** candidate key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$P$"
+      },
+      {
+        "l": "B",
+        "t": "$Q$"
+      },
+      {
+        "l": "C",
+        "t": "$T$"
+      },
+      {
+        "l": "D",
+        "t": "$U$"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "No arrow gives $P$, and none gives $U$.",
+      "$PU$ alone reaches nothing more. $Q$, $S$ or $T$ completes it.",
+      "The keys are $PQU$, $PSU$, $PTU$. Only $P$ and $U$ are in all of them."
+    ],
+    "concept": "In every key: exactly the attributes that no arrow gives, and here nothing more.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "$PSU$ is a key without $Q$."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "$U$ is on no side, so nothing can give it."
+      }
+    ],
+    "blocks": [
+      "fig-sort",
+      "trick-core-strikes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ with $A \\to B$, $B \\to A$, $C \\to D$, $D \\to C$, $E \\to F$, $F \\to E$. How many candidate keys does $R$ have?",
+    "answer": 8,
+    "solution": [
+      "Three separate pairs: in each pair one letter gives the other.",
+      "A key needs one letter from each pair, and two from one pair would be spare.",
+      "$2 \\cdot 2 \\cdot 2 = 8$."
+    ],
+    "concept": "Independent circles multiply.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The choices are made together, not one after the other: multiply, do not add."
+      },
+      {
+        "answer": 2,
+        "why": "$ACE$ and $BDF$ are keys, and so are the mixed ones such as $ADE$."
+      }
+    ],
+    "blocks": [
+      "trick-pairs",
+      "ex-twins"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ with $AB \\to C$, $C \\to DE$, $E \\to A$, $D \\to B$. How many candidate keys does $R$ have?",
+    "answer": 5,
+    "solution": [
+      "$AB$ gives $C$, and $C$ gives $D$ and $E$: $AB$ is a key.",
+      "$E \\to A$: take $A$ out, put $E$ in: $BE$. $D \\to B$: take $B$ out, put $D$ in: $AD$. From $BE$ comes $DE$.",
+      "$AB \\to C$ gives $C$. $C$ alone gives $D$, $E$, then $A$ and $B$: $C$ is a key.",
+      "Keys: $C$, $AB$, $BE$, $AD$, $DE$. That makes 5."
+    ],
+    "concept": "Exchange, shrink, repeat.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$C$ and $AB$ are only the start. $E$ can replace $A$, and $D$ can replace $B$."
+      },
+      {
+        "answer": 4,
+        "why": "Both exchanges can be made at once: $DE$ gives $A$ and $B$."
+      }
+    ],
+    "blocks": [
+      "fig-all",
+      "ex-spare-exchange"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ with $AB \\to C$, $C \\to B$, $C \\to D$, $D \\to E$. How many attributes are non-prime?",
+    "answer": 2,
+    "solution": [
+      "Nothing gives $A$ or $F$. $AF$ alone reaches nothing more.",
+      "$B$ or $C$ completes it: the keys are $ABF$ and $ACF$.",
+      "Prime: $A$, $B$, $C$, $F$. Non-prime: $D$ and $E$."
+    ],
+    "concept": "Find all keys, then lay them over each other.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$C$ is prime: it is in the key $ACF$."
+      },
+      {
+        "answer": 4,
+        "why": "All members of the two keys are prime."
+      }
+    ],
+    "blocks": [
+      "fig-prime",
+      "ex-prime"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-06-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A relation has 7 attributes. Its only candidate key has 3 attributes. How many superkeys does it have?",
+    "answer": 16,
+    "solution": [
+      "The three key attributes are fixed.",
+      "The other $7 - 3 = 4$ are free: $2^4 = 16$."
+    ],
+    "concept": "Fixed attributes give no choice, free ones double.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "The key itself is a superkey too."
+      },
+      {
+        "answer": 8,
+        "why": "$2^3$ counts the choices inside the key."
+      }
+    ],
+    "blocks": [
+      "rule-one-key",
+      "fig-switches"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A relation with exactly one candidate key has 32 superkeys and 8 attributes. How many attributes does the key have?",
+    "answer": 3,
+    "solution": [
+      "$32 = 2^5$, so 5 attributes are free.",
+      "$8 - 5 = 3$ attributes form the key."
+    ],
+    "concept": "Read $2^{n-k}$ backwards.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "5 is the number of free attributes."
+      },
+      {
+        "answer": 4,
+        "why": "$32$ is $2^5$, not $8 \\cdot 4$ sets of a key of four."
+      }
+    ],
+    "blocks": [
+      "rule-one-key",
+      "ex-one-key-count"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-06-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has exactly the candidate keys $AB$ and $CD$. How many superkeys does it have?",
+    "answer": 28,
+    "solution": [
+      "Each key leaves 4 free attributes: $16 + 16 = 32$.",
+      "Both together are $ABCD$ and leave 2 free: $2^2 = 4$ sets were counted twice.",
+      "$32 - 4 = 28$."
+    ],
+    "concept": "Add, then take the shared supersets away once.",
+    "common_wrong": [
+      {
+        "answer": 32,
+        "why": "The sets with $ABCD$ inside were counted for both keys."
+      },
+      {
+        "answer": 24,
+        "why": "The union has 4 attributes, so $2^2$ sets are shared, not $2^3$."
+      }
+    ],
+    "blocks": [
+      "rule-two-keys",
+      "fig-overlap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(P, Q, S, T, U)$ with $PQ \\to S$, $S \\to Q$, $S \\to T$. How many superkeys does $R$ have?",
+    "answer": 6,
+    "solution": [
+      "Nothing gives $P$ or $U$. Both are in every key.",
+      "$Q$ or $S$ completes them: the keys are $PQU$ and $PSU$.",
+      "Fix $P$ and $U$. The rest is a choice from $Q$, $S$, $T$ with at least $Q$ or $S$.",
+      "$8 - 2 = 6$: only the empty choice and $T$ alone fail."
+    ],
+    "concept": "Fix what all keys share and count the rest.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is the count for one key. $PSU$ is a key as well."
+      },
+      {
+        "answer": 8,
+        "why": "The two sets counted for both keys, $PQSU$ and $PQSTU$, must go once."
+      }
+    ],
+    "blocks": [
+      "trick-common",
+      "ex-keys-from-fds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ with $A \\to BC$, $CD \\to A$. Which sets are superkeys?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ADE$"
+      },
+      {
+        "l": "B",
+        "t": "$CDE$"
+      },
+      {
+        "l": "C",
+        "t": "$ABCE$"
+      },
+      {
+        "l": "D",
+        "t": "$BDE$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Nothing gives $D$ or $E$: every superkey has both. That strikes C.",
+      "$ADE$: $A$ gives $B$ and $C$. Everything.",
+      "$CDE$: $CD$ gives $A$, then $B$. Everything.",
+      "$BDE$: no arrow starts from $B$, $D$, $E$ alone. It stays as it is."
+    ],
+    "concept": "A superkey contains a candidate key: here $ADE$ or $CDE$.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "$B$ gives nothing, so $BDE$ reaches only itself."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "$CD \\to A$ makes $CDE$ a key too."
+      }
+    ],
+    "blocks": [
+      "trick-contains",
+      "trick-common"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-07-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$F = \\{A \\to BC,\\; B \\to C,\\; AB \\to D,\\; D \\to C\\}$. How many dependencies does a minimal cover of $F$ have, with one attribute on each right side?",
+    "answer": 4,
+    "solution": [
+      "Pass 1: $A \\to B$, $A \\to C$, $B \\to C$, $AB \\to D$, $D \\to C$.",
+      "Pass 2: $A$ gives $B$, so $AB \\to D$ becomes $A \\to D$.",
+      "Pass 3: $A \\to C$ goes, because $A$ gives $B$ and $B$ gives $C$.",
+      "Left: $A \\to B$, $B \\to C$, $A \\to D$, $D \\to C$. Without any one of them something is lost."
+    ],
+    "concept": "Three passes, then count.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$D \\to C$ is not given by the others: $D^+ = D$ without it."
+      },
+      {
+        "answer": 5,
+        "why": "$A \\to C$ follows from $A \\to B$ and $B \\to C$."
+      }
+    ],
+    "blocks": [
+      "fig-cover",
+      "ex-reduce"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-07-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$F = \\{PQ \\to S,\\; Q \\to T,\\; T \\to P\\}$. Which attribute is extraneous on the left side of $PQ \\to S$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$P$ only"
+      },
+      {
+        "l": "B",
+        "t": "$Q$ only"
+      },
+      {
+        "l": "C",
+        "t": "Each of them alone"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Leave out $P$: $Q$ gives $T$, $T$ gives $P$, and $PQ$ gives $S$. So $P$ is spare.",
+      "Leave out $Q$: $P^+ = P$. So $Q$ is needed."
+    ],
+    "concept": "The closure of what remains, with all arrows.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$Q$ reaches $P$ in two steps."
+      },
+      {
+        "answer": "C",
+        "why": "$P$ alone gives nothing."
+      }
+    ],
+    "blocks": [
+      "ex-spare-left",
+      "rule-cover"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-07-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$F = \\{A \\to B,\\; B \\to D,\\; AC \\to E,\\; A \\to D,\\; E \\to C\\}$. Which dependency is redundant?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$B \\to D$"
+      },
+      {
+        "l": "B",
+        "t": "$AC \\to E$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\to D$"
+      },
+      {
+        "l": "D",
+        "t": "$E \\to C$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Only $D$ stands on two right sides, so only its two arrows can be redundant.",
+      "Without $A \\to D$: $A$ gives $B$, $B$ gives $D$. It is redundant.",
+      "Without $B \\to D$: $B^+ = B$. It is needed."
+    ],
+    "concept": "Test only letters that several arrows give.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without it $B$ gives nothing."
+      },
+      {
+        "answer": "B",
+        "why": "It is the only arrow to $E$."
+      }
+    ],
+    "blocks": [
+      "trick-only-source",
+      "ex-shortcut"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-07-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which list is equivalent to $F = \\{A \\to B,\\; B \\to C,\\; C \\to B\\}$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{A \\to C,\\; B \\to C,\\; C \\to B\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{A \\to B,\\; A \\to C,\\; B \\to C\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{A \\to B,\\; B \\to C,\\; C \\to A\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{A \\to BC,\\; BC \\to A\\}$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "A: $A$ gives $C$, then $B$. $B$ and $C$ give each other, as in $F$. And $F$ gives $A \\to C$. Equivalent.",
+      "B lacks $C \\to B$: $C^+ = C$ there.",
+      "C says $C \\to A$, which $F$ does not.",
+      "D gives nothing from $B$ alone."
+    ],
+    "concept": "Test the lines that differ, in both directions.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It says less than $F$: from $C$ nothing follows."
+      },
+      {
+        "answer": "C",
+        "why": "It says more than $F$."
+      }
+    ],
+    "blocks": [
+      "fig-equal",
+      "trick-same-lines"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-07-07-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two minimal covers of one list can have different numbers of dependencies."
+      },
+      {
+        "l": "B",
+        "t": "Equivalent lists have the same candidate keys."
+      },
+      {
+        "l": "C",
+        "t": "If no dependency in $G$ is redundant and $G$ follows from $F$, then $G$ is a minimal cover of $F$."
+      },
+      {
+        "l": "D",
+        "t": "The left sides must be shortened before whole dependencies are struck."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: $A \\to BC$, $B \\to AC$, $C \\to AB$ has minimal covers with 3 and with 4 arrows.",
+      "B: equal closures, so the same sets reach everything.",
+      "C is false: $G$ must also give all of $F$. The empty list follows from everything and covers little.",
+      "D: a shorter arrow can make another one redundant, so the order matters."
+    ],
+    "concept": "Minimal cover: equivalent and nothing to spare.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$\\{A \\to B\\}$ follows from $\\{A \\to B, B \\to C\\}$ and is no cover of it."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "Minimal does not mean smallest. The result depends on the order."
+      }
+    ],
+    "blocks": [
+      "ex-two-covers",
+      "ex-claimed-cover",
+      "rule-equal"
+    ],
+    "source": "nexora"
+  }
+]

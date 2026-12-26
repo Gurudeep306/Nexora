@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "processing/merge",
+  "title": "Three runs at once",
+  "data": {
+    "runs": [
+      [
+        4,
+        9,
+        30
+      ],
+      [
+        6,
+        7,
+        25
+      ],
+      [
+        1,
+        18,
+        40
+      ]
+    ],
+    "per": 1
+  }
+}

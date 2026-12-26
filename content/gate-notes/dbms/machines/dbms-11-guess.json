@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "The same join, before or after the filter",
+  "hint": "The optimiser must know these numbers before anything has run.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Filter on the year",
+        "why": "Before the join, {rows} students are left. But the optimiser may not run the filter to find that out.",
+        "plan": [
+          "join",
+          "roll",
+          [
+            "select",
+            "year = 1",
+            "student"
+          ],
+          "enrolled"
+        ],
+        "now": "σ year = 1",
+        "result": "kept: {rows} of 8"
+      },
+      {
+        "title": "Filter on the marks",
+        "why": "Another first step leaves {rows} rows. Which one is better can only be said with numbers for both.",
+        "plan": [
+          "join",
+          "roll",
+          [
+            "select",
+            "marks > 80",
+            "enrolled"
+          ],
+          "student"
+        ],
+        "now": "σ marks > 80",
+        "result": "kept: {rows} of 12"
+      }
+    ]
+  }
+}

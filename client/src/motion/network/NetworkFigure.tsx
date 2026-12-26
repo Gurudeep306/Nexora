@@ -20,17 +20,23 @@ function load(view: string) {
 }
 
 export function NetworkFigure({ spec }: { spec: NetworkSpec }) {
-  return isScene(spec) ? <Scene spec={spec} /> : <One spec={spec} />
+  return <PanelFigure spec={spec} load={load} />
 }
 
-function One({ spec, play, onEnd }: { spec: Figure; play?: boolean; onEnd?: () => void }) {
+type Load = (view: string) => Promise<{ views: Views }>
+/** The same shell for another course (../database/DatabaseFigure.tsx): only where the views come from differs. */
+export function PanelFigure({ spec, load }: { spec: NetworkSpec; load: Load }) {
+  return isScene(spec) ? <Scene spec={spec} load={load} /> : <One spec={spec} load={load} />
+}
+
+function One({ spec, load, play, onEnd }: { spec: Figure; load: Load; play?: boolean; onEnd?: () => void }) {
   const view = use(load(spec.view)).views[spec.view.split('/')[1]]
   return <ViewFigure spec={spec} view={view} play={play} onEnd={onEnd} />
 }
 
 const NONE: Figure[] = []
 
-function Scene({ spec }: { spec: NetworkScene }) {
+function Scene({ spec, load }: { spec: NetworkScene; load: Load }) {
   const acts = spec.scenes ?? NONE
   const [at, setAt] = useState(0)
   const [seen, setSeen] = useState<number[]>([])
@@ -57,7 +63,7 @@ function Scene({ spec }: { spec: NetworkScene }) {
       void load(acts[at + 1].view)
       open(at + 1)
     }
-  }, [at, acts, open])
+  }, [at, acts, open, load])
   const key = (e: KeyboardEvent) => {
     const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: acts.length - 1 }[e.key]
     if (to === undefined || !acts[to]) return
@@ -77,7 +83,7 @@ function Scene({ spec }: { spec: NetworkScene }) {
       </div>
       <div role="tabpanel" aria-label={acts[at].title}>
         <Suspense fallback={<div className="nt-wait" />}>
-          <One key={at} spec={acts[at]} play={play} onEnd={end} />
+          <One key={at} spec={acts[at]} load={load} play={play} onEnd={end} />
         </Suspense>
       </div>
       {spec.hint && <p className="nt-hint">{spec.hint}</p>}

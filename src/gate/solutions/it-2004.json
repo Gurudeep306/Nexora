@@ -4512,7 +4512,8 @@
       "pitfalls": [
         "A 1:m relationship without attributes needs no table of its own."
       ],
-      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF."
+      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF.",
+      "shortcut": "Two boxes, a 1:m that folds into E2, and one double oval A23 that needs its own table: $2 + 0 + 1 = 3$.\n\n- **Works when:** multivalued attributes are named in the question.\n- **Fails when:** you skip the double oval. A row of E2 cannot hold several values of A23."
     },
     "it-2004-it-74": {
       "approach": "A comma-separated FROM list with no WHERE clause is a Cartesian product: rows multiply, columns add.",

@@ -1,0 +1,5 @@
+{
+  "title": "Storage and files",
+  "summary": "Why the disk decides how fast a database is: blocks, records in blocks, three kinds of files, and the pages that stay in memory.",
+  "flow": true
+}

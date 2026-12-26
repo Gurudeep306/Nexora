@@ -1,0 +1,102 @@
+{
+  "kind": "database",
+  "view": "story/tell",
+  "title": "A replica copies the mistake too",
+  "hint": "What would a backup from last night hold?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "Clerk",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "main",
+        "part": "database",
+        "name": "Main server",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "copy",
+        "part": "database",
+        "name": "Replica",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "main"
+      },
+      {
+        "a": "main",
+        "b": "copy"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Two servers hold the same rows",
+        "why": "Every change goes to the replica within a moment. If one machine burns, the other goes on.",
+        "notes": {
+          "main": "8 students",
+          "copy": "8 students"
+        }
+      },
+      {
+        "title": "A clerk deletes the wrong rows",
+        "why": "The WHERE was forgotten. For the database it is a correct, committed change.",
+        "notes": {
+          "main": "0 students"
+        },
+        "tones": {
+          "main": "bad"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": "main",
+            "name": "delete",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The replica does its duty",
+        "why": "It copies this change as fast as any other.",
+        "notes": {
+          "copy": "0 students"
+        },
+        "tones": {
+          "copy": "bad"
+        },
+        "packets": [
+          {
+            "id": "d",
+            "at": [
+              "main",
+              "copy",
+              0.6
+            ],
+            "name": "delete",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Both are empty",
+        "why": "A replica protects against a broken machine. Against a wrong command only an older copy helps: a backup, and the log up to the minute before.",
+        "result": "8 rows are gone twice"
+      }
+    ]
+  }
+}

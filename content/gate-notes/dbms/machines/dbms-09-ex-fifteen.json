@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/binary",
+  "title": "Fifteen blocks",
+  "data": {
+    "blocks": 15,
+    "per": 2,
+    "step": 5,
+    "key": 60
+  }
+}

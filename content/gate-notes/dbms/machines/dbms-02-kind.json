@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: which oval is it?",
+  "data": {
+    "ask": "Which kind of attribute is it for a car?",
+    "options": [
+      "simple",
+      "composite",
+      "multivalued",
+      "derived"
+    ],
+    "items": [
+      {
+        "name": "number plate",
+        "is": "simple",
+        "why": "one value, and nobody asks for a part of it."
+      },
+      {
+        "name": "colours (red and white)",
+        "is": "multivalued",
+        "why": "one car, two values of the same sort."
+      },
+      {
+        "name": "engine (power, fuel)",
+        "is": "composite",
+        "why": "one engine with two different parts."
+      },
+      {
+        "name": "years since it was built",
+        "is": "derived",
+        "why": "it follows from the year of building."
+      }
+    ]
+  }
+}

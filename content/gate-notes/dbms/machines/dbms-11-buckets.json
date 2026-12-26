@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "processing/buckets",
+  "title": "Partners in the same bucket",
+  "hint": "Change the number of buckets.",
+  "wide": true,
+  "data": {
+    "r": "r",
+    "s": "s",
+    "left": [
+      14,
+      3,
+      8,
+      21,
+      10,
+      5
+    ],
+    "right": [
+      8,
+      27,
+      5,
+      16,
+      14,
+      9
+    ],
+    "parts": 3,
+    "per": 2
+  }
+}

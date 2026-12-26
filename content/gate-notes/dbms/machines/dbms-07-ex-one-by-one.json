@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "One closure for each option",
+  "data": {
+    "schema": "PQRST",
+    "fds": "PQ -> R; S -> T; R -> S",
+    "from": [
+      "PQ",
+      "PR",
+      "QS"
+    ]
+  }
+}

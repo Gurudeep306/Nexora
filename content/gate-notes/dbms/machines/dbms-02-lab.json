@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "er/lab",
+  "title": "Your own diagram, counted",
+  "hint": "Set the ratio and the double lines. Watch the number of tables.",
+  "wide": true,
+  "data": {
+    "a": "A",
+    "b": "B",
+    "rel": "R"
+  }
+}

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "nx-dbms-09-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A disk has an average seek time of 4 ms and turns at 15,000 rpm. Copying one block takes 0.05 ms. What is the average time in ms to read one randomly placed block? (Answer up to two decimal places)",
+    "answer": [
+      6.04,
+      6.06
+    ],
+    "solution": [
+      "One turn takes $60{,}000/15{,}000 = 4$ ms.",
+      "On average the head waits half a turn: 2 ms.",
+      "$4 + 2 + 0.05 = 6.05$ ms."
+    ],
+    "concept": "Seek, half a turn, copy.",
+    "common_wrong": [
+      {
+        "answer": 8.05,
+        "why": "This counts a full turn. On average only half a turn is missing."
+      },
+      {
+        "answer": 4.05,
+        "why": "This forgets that the platter must turn first."
+      }
+    ],
+    "blocks": [
+      "rule-access",
+      "trick-half-turn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file has 200 blocks. The average seek time is 8 ms, the average rotational delay 4 ms, and copying one block takes 0.1 ms. How many ms are **saved** if the blocks are read in a row and not scattered over the disk? (After the first block, blocks in a row need only the copying.)",
+    "answer": 2388,
+    "solution": [
+      "Scattered: $200 \\times (8 + 4 + 0.1) = 2420$ ms.",
+      "In a row: $8 + 4 + 200 \\times 0.1 = 32$ ms.",
+      "Saved: $2420 - 32 = 2388$ ms, which is 199 times seek plus wait."
+    ],
+    "concept": "In a row, the seek and the wait are paid once.",
+    "common_wrong": [
+      {
+        "answer": 2400,
+        "why": "This saves 200 times 12 ms. The first block still needs its seek and its wait."
+      },
+      {
+        "answer": 2420,
+        "why": "This is the time of the scattered file, not the saving."
+      }
+    ],
+    "blocks": [
+      "rule-sequential",
+      "trick-count-seeks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-01-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "For one randomly placed block of 4 KB on a hard disk, which change shortens the access time the most? At present: seek 8 ms, 7200 rpm, 100 MB/s.",
+    "options": [
+      {
+        "l": "A",
+        "t": "Doubling the transfer rate"
+      },
+      {
+        "l": "B",
+        "t": "Halving the block size"
+      },
+      {
+        "l": "C",
+        "t": "Doubling the speed of rotation"
+      },
+      {
+        "l": "D",
+        "t": "Reading two neighbouring blocks at once"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Now: 8 ms seek, 4.17 ms wait, 0.04 ms copy.",
+      "A and B save about 0.02 ms each.",
+      "Twice the speed halves the wait: it saves 2.08 ms.",
+      "D reads more, so this access does not get shorter."
+    ],
+    "concept": "Shorten what is long: the moving parts.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The copying is only 0.04 ms. Half of it hardly shows."
+      },
+      {
+        "answer": "B",
+        "why": "A smaller block needs the same seek and the same wait."
+      }
+    ],
+    "blocks": [
+      "rule-access",
+      "ex-access"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A database counts block accesses because one of them takes longer than very many operations in memory."
+      },
+      {
+        "l": "B",
+        "t": "On an SSD, a scan in a row and random reads of the same blocks always take the same time."
+      },
+      {
+        "l": "C",
+        "t": "Doubling the block size doubles the time of a random access on a hard disk."
+      },
+      {
+        "l": "D",
+        "t": "After one row was read, other rows of the same block can be used without a new block access while the page stays in memory."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is the reason for the whole chapter: a disk access takes as long as about 1,00,000 looks into memory.",
+      "B is false: there is no seek, but one large request is still faster than many small ones.",
+      "C is false: only the copying doubles, and it is the smallest part.",
+      "D is true: the whole block came."
+    ],
+    "concept": "Few trips, much in each.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "An SSD has no moving parts, but each request has a cost of its own."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Seek and wait do not depend on the block size."
+      }
+    ],
+    "blocks": [
+      "ex-ssd",
+      "rule-access"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A table has 50,000 rows. One column holds whole numbers from −99,999 to 99,999. It is changed from text (one byte for each character, room for the sign in every row) to the smallest integer of 1, 2, 4 or 8 bytes. How many bytes does the table save in all?",
+    "answer": 100000,
+    "solution": [
+      "As text: 5 digits and a sign, 6 bytes.",
+      "Two bytes end at 32,767, so 4 bytes are needed.",
+      "Each row saves 2 bytes: $50{,}000 \\times 2 = 1{,}00{,}000$ bytes."
+    ],
+    "concept": "The largest value fixes the size of the integer.",
+    "common_wrong": [
+      {
+        "answer": 50000,
+        "why": "This forgets the byte for the sign."
+      },
+      {
+        "answer": 200000,
+        "why": "This takes 2 bytes for the integer, but 99,999 does not fit in 2 bytes."
+      }
+    ],
+    "blocks": [
+      "rule-saving",
+      "ex-six-digits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-01-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A column holds whole numbers from 0 to 60,000. What is the smallest integer type that holds all of them?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1 byte, no sign"
+      },
+      {
+        "l": "B",
+        "t": "2 bytes with a sign"
+      },
+      {
+        "l": "C",
+        "t": "2 bytes, no sign"
+      },
+      {
+        "l": "D",
+        "t": "4 bytes with a sign"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "One byte ends at 255.",
+      "Two bytes with a sign end at $2^{15} - 1 = 32{,}767$: too small.",
+      "Two bytes without a sign end at $2^{16} - 1 = 65{,}535$: enough."
+    ],
+    "concept": "The sign takes one bit, and with it half of the range.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "One bit is spent on the sign, so the limit is 32,767."
+      },
+      {
+        "answer": "D",
+        "why": "It holds all values, but it is not the smallest."
+      }
+    ],
+    "blocks": [
+      "rule-saving",
+      "trick-ten-bits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A table `sale` has 45,000 records of 120 bytes. Blocks have 2048 bytes, and no record is split. How many blocks does the file have?",
+    "answer": 2648,
+    "solution": [
+      "$\\lfloor 2048/120 \\rfloor = 17$ records in a block.",
+      "$45{,}000/17 = 2647.06$, so 2648 blocks."
+    ],
+    "concept": "Down in the block, up for the file.",
+    "common_wrong": [
+      {
+        "answer": 2647,
+        "why": "The last 1 record needs a block too."
+      },
+      {
+        "answer": 2637,
+        "why": "This divides all bytes by the block size, as if records could be cut."
+      }
+    ],
+    "blocks": [
+      "rule-blocks",
+      "trick-two-roundings"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file of 6000 fixed-length records must fit in 500 blocks of 1024 bytes, unspanned. What is the largest record size in bytes?",
+    "answer": 85,
+    "solution": [
+      "$6000/500 = 12$ records must fit in each block.",
+      "$1024/12 = 85.33$, so a record may have 85 bytes.",
+      "Check: $12 \\times 85 = 1020 \\le 1024$, and $12 \\times 86 = 1032$ is too much."
+    ],
+    "concept": "Work backwards: first the blocking factor, then the size.",
+    "common_wrong": [
+      {
+        "answer": 86,
+        "why": "Twelve records of 86 bytes need 1032 bytes."
+      },
+      {
+        "answer": 87,
+        "why": "This compares only 512,000 bytes with 6000 records and rounds up."
+      }
+    ],
+    "blocks": [
+      "rule-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Records of 400 bytes are stored in blocks of 1000 bytes. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Unspanned, each full block has 200 unused bytes."
+      },
+      {
+        "l": "B",
+        "t": "Spanned, five records fill two blocks completely."
+      },
+      {
+        "l": "C",
+        "t": "Spanned, every record can be read with one block access."
+      },
+      {
+        "l": "D",
+        "t": "For 1000 records, unspanned needs 100 blocks more than spanned."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Two records take 800 bytes: 200 are left. A is true.",
+      "$5 \\times 400 = 2000$ bytes, exactly two blocks. B is true.",
+      "The third of each five lies across a border and needs two accesses. C is false.",
+      "Unspanned: 500 blocks. Spanned: 400 blocks. D is true."
+    ],
+    "concept": "Cutting saves room and costs accesses.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "$\\lceil 1000/2 \\rceil = 500$ and $\\lceil 400{,}000/1000 \\rceil = 400$: D is true as well."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A record that is cut needs both of its blocks."
+      }
+    ],
+    "blocks": [
+      "ex-cut",
+      "rule-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A slotted page has 2048 bytes. Its head takes 48 bytes and each slot 6 bytes. How many records of 74 bytes can it hold?",
+    "answer": 25,
+    "solution": [
+      "$2048 - 48 = 2000$ bytes for slots and records.",
+      "Each record takes $74 + 6 = 80$ bytes.",
+      "$2000/80 = 25$."
+    ],
+    "concept": "Each record pays for its slot.",
+    "common_wrong": [
+      {
+        "answer": 27,
+        "why": "This forgets the slots: $2000/74 = 27.02$."
+      },
+      {
+        "answer": 24,
+        "why": "Both sums work out exactly. Nothing has to be rounded down here."
+      }
+    ],
+    "blocks": [
+      "rule-slotted",
+      "ex-slotted"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In a slotted page, records are pushed together to close a hole. What changes?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The slot numbers of the records that moved"
+      },
+      {
+        "l": "B",
+        "t": "The start positions in the slots of the records that moved"
+      },
+      {
+        "l": "C",
+        "t": "The record ids that other pages and indexes hold"
+      },
+      {
+        "l": "D",
+        "t": "The number of slots"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A record id is (block, slot), and both parts stay.",
+      "Only the start that is written in the slot is corrected.",
+      "The empty slot stays in the list, so later slots keep their numbers."
+    ],
+    "concept": "The slot stands still, the record moves.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "This is what the slots prevent: nothing outside the page must be touched."
+      },
+      {
+        "answer": "D",
+        "why": "The empty slot stays and can be used again."
+      }
+    ],
+    "blocks": [
+      "trick-slot-stays",
+      "fig-slotted"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A slotted page has 30 free bytes between the slots and the records, and holes of 40 and 25 bytes. No slot is empty, and a slot takes 5 bytes. What is the largest record that can be added if the page may be reorganised?",
+    "options": [
+      {
+        "l": "A",
+        "t": "25 bytes"
+      },
+      {
+        "l": "B",
+        "t": "40 bytes"
+      },
+      {
+        "l": "C",
+        "t": "90 bytes"
+      },
+      {
+        "l": "D",
+        "t": "95 bytes"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Pushed together, there are $30 + 40 + 25 = 95$ free bytes.",
+      "The new record needs a new slot of 5 bytes.",
+      "$95 - 5 = 90$."
+    ],
+    "concept": "Join the holes, then pay for the slot.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The new record needs a slot of its own."
+      },
+      {
+        "answer": "A",
+        "why": "Without reorganising, $30 - 5 = 25$ would be right."
+      }
+    ],
+    "blocks": [
+      "trick-free-piece",
+      "rule-slotted"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Match each job with the file that needs the fewest block accesses for it.\nP: store measurements that arrive every second\nQ: find the account with a given number\nR: list all bills between two dates",
+    "options": [
+      {
+        "l": "A",
+        "t": "P heap, Q hashed on the number, R sorted by date"
+      },
+      {
+        "l": "B",
+        "t": "P sorted by time of day, Q heap, R hashed on the date"
+      },
+      {
+        "l": "C",
+        "t": "P heap, Q sorted by name, R hashed on the date"
+      },
+      {
+        "l": "D",
+        "t": "P hashed on the value, Q heap, R sorted by amount"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "P only adds records: a heap needs 2 accesses for each.",
+      "Q asks for equality on the number: hashing needs 1.",
+      "R is a range of dates: only a file sorted by date has them beside each other."
+    ],
+    "concept": "First the operation, then the file.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A hash on the date scatters neighbouring days over all blocks."
+      },
+      {
+        "answer": "C",
+        "why": "A file sorted by name does not help to find a number."
+      }
+    ],
+    "blocks": [
+      "rule-costs",
+      "trick-hash-equal"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file of 800 blocks is searched 50 times a day for one key that exists, and 1000 records are inserted a day. It is a heap. Every key is equally likely to be asked for. A search reads 400 blocks on average, and an insert takes 2 accesses. How many block accesses are made in a day on average?",
+    "answer": 22000,
+    "solution": [
+      "Searches: $50 \\times 400 = 20{,}000$.",
+      "Inserts: $1000 \\times 2 = 2000$.",
+      "Together 22,000."
+    ],
+    "concept": "Weigh each cost with how often it happens.",
+    "common_wrong": [
+      {
+        "answer": 21000,
+        "why": "An insert reads the last block and writes it back: 2 accesses, not 1."
+      },
+      {
+        "answer": 42000,
+        "why": "This reads the whole file for each search. That is right only for keys that are not there."
+      }
+    ],
+    "blocks": [
+      "ex-mix",
+      "rule-costs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A heap file is sorted by `roll`, without leaving free places. Which operations on it need fewer block accesses afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Find the student with a given roll"
+      },
+      {
+        "l": "B",
+        "t": "Read all students"
+      },
+      {
+        "l": "C",
+        "t": "Insert a new student with any roll"
+      },
+      {
+        "l": "D",
+        "t": "List the students with rolls from 100 to 200"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: a binary search replaces the scan.",
+      "B: all blocks are read before and after.",
+      "C gets worse: records must move to keep the order.",
+      "D: one search, then neighbouring blocks."
+    ],
+    "concept": "Order helps those who look for a part of the order.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "A scan reads every block, in any order of the records."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Keeping the order is what makes an insert expensive."
+      }
+    ],
+    "blocks": [
+      "fig-files",
+      "trick-all-records"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sorted file has 60,000 records of 150 bytes in blocks of 1024 bytes, unspanned. How many block accesses does a binary search on the blocks need in the worst case? (Use $\\lceil \\log_2 b \\rceil$.)",
+    "answer": 14,
+    "solution": [
+      "$\\lfloor 1024/150 \\rfloor = 6$ records in a block.",
+      "$60{,}000/6 = 10{,}000$ blocks.",
+      "$2^{13} = 8192 < 10{,}000 \\le 16{,}384 = 2^{14}$: 14 accesses."
+    ],
+    "concept": "Records, then blocks, then the power of 2.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "This halves the 60,000 records, not the blocks."
+      },
+      {
+        "answer": 13,
+        "why": "$2^{13} = 8192$ is not enough for 10,000 blocks."
+      }
+    ],
+    "blocks": [
+      "rule-binary",
+      "trick-power-of-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file is sorted by date and has 2000 blocks with 10 records each. A query wants the 250 records of one month, and the first of them stands at the beginning of a block. Counting $\\lceil \\log_2 b \\rceil$ accesses to reach the first block of the month, how many accesses are made in all?",
+    "answer": 35,
+    "solution": [
+      "$2^{10} < 2000 \\le 2^{11}$: 11 accesses reach the first block.",
+      "250 records fill 25 blocks, and the first of them is read already.",
+      "$11 + 24 = 35$."
+    ],
+    "concept": "One search, then the next blocks.",
+    "common_wrong": [
+      {
+        "answer": 36,
+        "why": "The first block of the month is counted twice."
+      },
+      {
+        "answer": 261,
+        "why": "This reads one block for each record. Ten records stand in each block."
+      }
+    ],
+    "blocks": [
+      "trick-range-tail",
+      "ex-range-sorted"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-03-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "By the formula $\\lceil \\log_2 b \\rceil$, a binary search over a sorted file may use at most 7 block accesses. Each block holds 12 records. How many records can the file have at most?",
+    "answer": 1536,
+    "solution": [
+      "7 accesses are enough for $2^7 = 128$ blocks.",
+      "$128 \\times 12 = 1536$ records."
+    ],
+    "concept": "Each further access doubles the file.",
+    "common_wrong": [
+      {
+        "answer": 128,
+        "why": "These are the blocks. Each holds 12 records."
+      },
+      {
+        "answer": 768,
+        "why": "This is the limit for 6 accesses."
+      }
+    ],
+    "blocks": [
+      "rule-binary",
+      "trick-power-of-two"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A buffer has 4 frames, all empty, and uses LRU. The pages are requested in the order 1 2 3 4 2 5 1 2 3. How many pages are read from disk?",
+    "answer": 7,
+    "solution": [
+      "1, 2, 3, 4 are read, then 2 is a hit.",
+      "5 comes. Page 1 was used longest ago and leaves: 5 reads.",
+      "1 comes back and pushes out 3: 6 reads. 2 is a hit.",
+      "3 comes back: 7 reads."
+    ],
+    "concept": "Look back: how many different pages since the last use?",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The last 3 is a miss: since its last use 4, 2, 5 and 1 were asked for."
+      },
+      {
+        "answer": 5,
+        "why": "This counts each page once. Pages 1 and 3 are read twice."
+      }
+    ],
+    "blocks": [
+      "rule-miss",
+      "trick-look-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A buffer has 2 empty frames and uses LRU. Requests in order: read A, change B, change C, read A, read B. No page is pinned after its request. Pages are written only when they leave. How many disk accesses (reads and writes) are made?",
+    "answer": 7,
+    "solution": [
+      "A, B are read: 2.",
+      "C pushes out A (clean): 1 read. Now 3.",
+      "A pushes out B (dirty): 1 write, 1 read. Now 5.",
+      "B pushes out C (dirty): 1 write, 1 read. Now 7."
+    ],
+    "concept": "A dirty page is written before its frame is used again.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "These are the reads only. B and C were changed and must be written when they leave."
+      },
+      {
+        "answer": 6,
+        "why": "Two dirty pages leave, B and C."
+      }
+    ],
+    "blocks": [
+      "trick-writes-last",
+      "rule-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-04-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A miss occurs and all frames are full. Which pages can be given up **without writing** anything to the disk?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A page that is not pinned and not changed"
+      },
+      {
+        "l": "B",
+        "t": "A page that is not pinned and dirty"
+      },
+      {
+        "l": "C",
+        "t": "A pinned page that is not changed"
+      },
+      {
+        "l": "D",
+        "t": "A page that is not pinned, was dirty, and has been written to disk since its last change"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "The page must not be pinned: C is out.",
+      "A dirty page has to be written first: B is out.",
+      "After it was written, the copy on the disk is equal again, so the page is clean: D counts."
+    ],
+    "concept": "Not in use, and equal to the copy on the disk.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A page that was written since its last change is clean too."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Somebody still works on a pinned page."
+      }
+    ],
+    "blocks": [
+      "fig-pins",
+      "rule-miss"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-04-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A table of 30 pages is read from the first to the last page, 10 times in a row. The buffer has 29 frames for it, is empty at first, and uses LRU. How many pages are read from disk?",
+    "answer": 300,
+    "solution": [
+      "30 pages do not fit in 29 frames.",
+      "With LRU, each page has just left when it is needed again.",
+      "Every request is a miss: $10 \\times 30 = 300$."
+    ],
+    "concept": "One page too many, and nothing is ever found.",
+    "common_wrong": [
+      {
+        "answer": 39,
+        "why": "This would be one extra miss for each later scan. With LRU all pages miss."
+      },
+      {
+        "answer": 30,
+        "why": "This is right only when all 30 pages fit."
+      }
+    ],
+    "blocks": [
+      "rule-loop",
+      "trick-fits-or-not"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-09-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A list of 5 pages is scanned again and again from the first page to the last. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "With 5 frames, LRU reads each page once."
+      },
+      {
+        "l": "B",
+        "t": "With 4 frames, LRU has no hit at all."
+      },
+      {
+        "l": "C",
+        "t": "With 4 frames, FIFO has no hit at all."
+      },
+      {
+        "l": "D",
+        "t": "With 4 frames, MRU has no hit at all."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "With 5 frames nothing ever leaves.",
+      "With 4 frames, LRU always throws out the page that comes next. In a circle, FIFO does exactly the same.",
+      "MRU gives up the newest page and keeps the older ones: from the second scan on it has hits."
+    ],
+    "concept": "In a circle the oldest page is the next one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "In a scan, pages are used in the order in which they came, so FIFO and LRU choose the same page."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "MRU keeps pages 1 to 3 for the second scan."
+      }
+    ],
+    "blocks": [
+      "fig-policies",
+      "trick-loop-mru"
+    ],
+    "source": "nexora"
+  }
+]

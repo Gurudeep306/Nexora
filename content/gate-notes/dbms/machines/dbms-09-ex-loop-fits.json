@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "The scan fits",
+  "data": {
+    "asks": "A B C A B C A B C",
+    "frames": 3,
+    "policy": "LRU"
+  }
+}

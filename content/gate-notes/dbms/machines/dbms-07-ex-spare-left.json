@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "dependencies/cover",
+  "title": "A spare letter on the left",
+  "data": {
+    "lists": [
+      {
+        "name": "t",
+        "fds": "P -> Q; PQ -> R; Q -> S"
+      }
+    ]
+  }
+}

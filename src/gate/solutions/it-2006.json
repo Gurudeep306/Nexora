@@ -4009,7 +4009,8 @@
       "pitfalls": [
         "Choosing a superkey (VWXY) instead of a minimal key."
       ],
-      "verification": "$\\{X,Y,Z\\}^+$: $ZY\\to V$, $VY\\to W$ → also a key, but it is not among the options; VXY is."
+      "verification": "$\\{X,Y,Z\\}^+$: $ZY\\to V$, $VY\\to W$ → also a key, but it is not among the options; VXY is.",
+      "shortcut": "No arrow ends at $X$ or $Y$: that strikes A. The other three all contain $VXY$. It gives $W$, then $Z$, so it reaches everything, and the larger ones have something to spare: B.\n\n- **Works when:** a candidate key is asked, and one option lies inside the others.\n- **Fails when:** you stop at $XY$: alone they give nothing more."
     },
     "it-2006-cs-61": {
       "approach": "A non-leaf B+ tree node of order p holds p block pointers and p − 1 keys; it must fit in one block.",

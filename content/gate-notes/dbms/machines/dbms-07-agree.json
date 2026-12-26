@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "dependencies/agree",
+  "title": "Two rows with the same roll number",
+  "hint": "A question mark is a value that nothing has fixed yet.",
+  "wide": true,
+  "data": {
+    "cols": [
+      "roll",
+      "name",
+      "dept",
+      "building",
+      "course",
+      "marks"
+    ],
+    "fds": "roll -> name, dept; dept -> building; roll, course -> marks",
+    "from": "roll",
+    "one": [
+      1,
+      "Asha",
+      "CS",
+      "Block A",
+      "C1",
+      88
+    ],
+    "other": [
+      1,
+      "Asha",
+      "CS",
+      "Block A",
+      "C2",
+      75
+    ]
+  }
+}

@@ -74,7 +74,7 @@ export default function VizLab() {
 /** A figure file; a big scene of the networks course brings its acts, as the notes build does. */
 async function whole(key: string): Promise<FigureSpec> {
   const spec = (await MACHINES[key]()) as FigureSpec
-  if (spec.kind !== 'network' || !spec.acts) return spec
+  if ((spec.kind !== 'network' && spec.kind !== 'database') || !spec.acts) return spec
   const scenes = await Promise.all(spec.acts.map((a) => MACHINES[key.replace(/[^/]+$/, `${a}.json`)]?.()))
   return { ...spec, scenes: scenes.filter(Boolean) as NetworkFigure[] }
 }

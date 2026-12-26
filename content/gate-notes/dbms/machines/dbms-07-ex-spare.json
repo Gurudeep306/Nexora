@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "One attribute too many",
+  "data": {
+    "schema": "ABCD",
+    "fds": "A -> B; B -> C; C -> D",
+    "from": "AC"
+  }
+}

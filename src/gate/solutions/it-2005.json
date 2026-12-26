@@ -1296,7 +1296,8 @@
           "reason": "Lodging is the right place."
         }
       ],
-      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information."
+      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information.",
+      "shortcut": "Say “900 rupees” and ask of which person, and for which room. Both are needed, and the relationship is many-to-many. So the rent belongs to the diamond, Lodging.\n\n- **Works when:** one value belongs to a pair of an M:N relationship.\n- **Fails when:** each person had only one room (N:1). Then Person would be a possible place as well."
     },
     "it-2005-cs-22": {
       "approach": "Find the key, then look for partial dependencies (a non-prime attribute depending on part of the key).",
@@ -4834,7 +4835,7 @@
           "reason": "$A\\to B$ gives $AC\\to BC$ by augmentation."
         }
       ],
-      "shortcut": "Only B and D can come from {B, D}; no FD starts from B or D alone except B → D, so C is unreachable.",
+      "shortcut": "Strike what the left side has already. $BD \\to CD$ asks only for $C$, and $C$ comes only from $A$. From $B$ and $D$ no arrow leads to $A$. So B is not implied.\n\n- **Works when:** you want the one option that fails: look for a letter that cannot come in.\n- **Fails when:** the letter is reached in several steps: $CD$ gives $A$ by way of $E$.",
       "pitfalls": [
         "Forgetting to chain FDs (e.g. CD → E → A → B) when computing a closure."
       ],
@@ -5552,6 +5553,7 @@
     },
     "it-2005-cs-82-1": {
       "approach": "In (record-at-a-time) nested-loop join the inner table is scanned once per outer record: cost = b_outer + n_outer × b_inner. Try both orders.",
+      "shortcut": "Rows in a block: T1 has 25, T2 has 20. Fewer goes outside, so only one sum is needed: $20 + 400 \\cdot 80 = 32020$, option (C).\n\n- **Works when:** the inner table is read once for each **row** of the outer one.\n- **Fails when:** the loop runs block by block. Then the table with fewer blocks goes outside.",
       "concepts": [
         "Nested-loop join",
         "Block accesses"
@@ -5606,6 +5608,7 @@
     },
     "it-2005-cs-82-2": {
       "approach": "Block nested-loop join scans the inner table once per outer block: cost = b_outer + b_outer × b_inner. Subtract from the 32020 found in 82.1.",
+      "shortcut": "$20 + 20 \\cdot 80 = 1620$ block by block. Before, it was 32020. The difference is 30400: option (B). With T2 outside both times, it is just $(400 - 20) \\cdot 80$.\n\n- **Works when:** the same table is outside in both joins.\n- **Fails when:** the best outer table changes. Then subtract the two best sums.",
       "concepts": [
         "Block nested-loop join",
         "Block accesses"

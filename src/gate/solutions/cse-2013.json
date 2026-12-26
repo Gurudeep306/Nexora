@@ -4355,7 +4355,8 @@
       "pitfalls": [
         "Forgetting D — then no key would exist from the FDs alone."
       ],
-      "verification": "$(CDGH)^+ = CDGH$, so no key avoids A, B, E, F; each of those four with D closes to all 8 attributes."
+      "verification": "$(CDGH)^+ = CDGH$, so no key avoids A, B, E, F; each of those four with D closes to all 8 attributes.",
+      "shortcut": "$D$ is in no dependency, so it is in every key. $A \\to B \\to F \\to E \\to A$ is a circle, so $A$, $B$, $F$, $E$ replace each other. $A^+$ is all but $D$: 4 keys.\n\n- **Works when:** single letters give each other all the way round, and one of them with the core is a key.\n- **Fails when:** a letter is only given by the circle: $C$, $H$ and $G$ lead nowhere, not even $CH$ together."
     },
     "cse-2013-cs-55": {
       "approach": "Prime attributes = those in some key (A, B, D, E, F). Look for a non-prime attribute that depends on a proper subset of a key.",

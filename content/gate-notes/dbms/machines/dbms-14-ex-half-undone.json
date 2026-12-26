@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "recovery/pass3",
+  "title": "A crash during the undo",
+  "hint": "Move the second crash.",
+  "wide": true,
+  "data": {
+    "run": "start T1; T1 P1 5 8; T1 P2 6 9; T1 P1 8 3",
+    "stop": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "dependencies/howmany",
+  "title": "Count all dependencies",
+  "hint": "Change the number of attributes. The second count checks the first.",
+  "data": {
+    "n": 4
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "intro/shift",
+  "title": "A change, and how far it is felt",
+  "hint": "Choose a change. See which mapping is rewritten.",
+  "data": {
+    "shifts": [
+      {
+        "name": "A new index",
+        "level": 2,
+        "before": "one plain file",
+        "after": "file and an index",
+        "map": "It now knows a second way to the rows.",
+        "still": "The tables have the same columns and rows, so views and programs are untouched. Only the speed changes."
+      },
+      {
+        "name": "A table is split",
+        "level": 1,
+        "before": "student with address",
+        "after": "student, address",
+        "map": "The view now joins the two new tables. Its columns stay the same.",
+        "still": "Programs that read the view notice nothing."
+      },
+      {
+        "name": "A column is dropped",
+        "level": 1,
+        "before": "student with phone",
+        "after": "student, no phone",
+        "map": "",
+        "still": "",
+        "breaks": "The phone is gone. No rewritten mapping can bring it back, so each program that shows it must change."
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "dependencies/cover",
+  "title": "A chain and its shortcut",
+  "data": {
+    "lists": [
+      {
+        "name": "t",
+        "fds": "A -> B; B -> C; A -> C"
+      }
+    ]
+  }
+}

@@ -2885,7 +2885,8 @@
         "value": "(i) virtual records / logical parent–child pointers instead of duplicate segments; (ii) each record stored once and shared through owner–member set links (pointers); (iii) normalization (decomposition into normal forms)",
         "matchesKey": true
       },
-      "verification": "Each answer names the mechanism by which a single fact is stored in exactly one place in that model."
+      "verification": "Each answer names the mechanism by which a single fact is stored in exactly one place in that model.",
+      "shortcut": "Ask for each model what stands in the place of the second copy: a pointer in the tree (virtual record), one shared record with several owners in the network, and in tables a split with equal values (normalization).\n\n- **Works when:** the question asks how a model avoids storing a fact twice.\n- **Fails when:** it asks how a model finds related data. Then the network answer is still links, but the relational answer is a join."
     },
     "cse-1992-b-13-b": {
       "approach": "Select Rama's liked snacks from LIKES, keep only the SNACKS column, join with SERVES on SNACKS, and project HOTEL. FREQUENTS is not needed.",

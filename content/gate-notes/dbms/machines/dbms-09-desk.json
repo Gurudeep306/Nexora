@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "Three frames of memory",
+  "hint": "How often is the disk asked?",
+  "data": {
+    "asks": "A B A C A D A",
+    "frames": 3,
+    "policy": "LRU"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "One report, two folders",
+  "data": {
+    "steps": [
+      {
+        "title": "A tree of folders",
+        "why": "The report belongs to the project and to the course. In a tree it can hang in one folder only.",
+        "tables": [
+          {
+            "name": "project",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v1"
+              ]
+            ]
+          },
+          {
+            "name": "course",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "title": "So it is copied",
+        "why": "Now both folders have it.",
+        "result": "2 copies",
+        "tables": [
+          {
+            "name": "project",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v1"
+              ]
+            ]
+          },
+          {
+            "name": "course",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v1"
+              ]
+            ],
+            "now": [
+              "report"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One copy is changed",
+        "why": "Which one is right? The tree does not say.",
+        "tables": [
+          {
+            "name": "project",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v2"
+              ]
+            ],
+            "now": [
+              "report"
+            ]
+          },
+          {
+            "name": "course",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v1"
+              ]
+            ],
+            "bad": [
+              "report"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A shortcut instead",
+        "why": "The second folder keeps only a pointer to the file. Hierarchical databases call this a virtual record.",
+        "result": "1 copy, 1 pointer",
+        "tables": [
+          {
+            "name": "project",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "v2"
+              ]
+            ]
+          },
+          {
+            "name": "course",
+            "cols": [
+              "file",
+              "size"
+            ],
+            "rows": [
+              [
+                "report",
+                "see project"
+              ]
+            ],
+            "done": [
+              "report"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

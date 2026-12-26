@@ -3118,7 +3118,8 @@
         "Creating a separate table for the 1:n relationship (gives 5).",
         "Trying to merge the m:n relationship into an entity — it would repeat entity data and break 3NF."
       ],
-      "verification": "The minimum is forced: three entities need three relations, and an m:n relationship always needs its own."
+      "verification": "The minimum is forced: three entities need three relations, and an m:n relationship always needs its own.",
+      "shortcut": "Add the stiff pieces: 3 entity sets and one m:n relationship. The 1:n folds into $E_3$. No attribute is multivalued. $3 + 1 = 4$.\n\n- **Works when:** all attributes depend only on the keys, so 3NF asks for nothing more.\n- **Fails when:** a 1:1 relationship with two total sides is there. Then two boxes melt into one."
     },
     "cse-2015-1-cs-42": {
       "approach": "For a single-entry single-exit program, cyclomatic complexity = number of binary decision points + 1.",

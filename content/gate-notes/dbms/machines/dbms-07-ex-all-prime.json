@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/prime",
+  "title": "Every letter is prime",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> A"
+      }
+    ]
+  }
+}

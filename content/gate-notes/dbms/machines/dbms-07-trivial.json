@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/trivial",
+  "title": "Strike what is on both sides",
+  "hint": "Try each one. When is nothing left?",
+  "data": {
+    "schema": "ABCD",
+    "fds": [
+      "AB -> BC",
+      "ABC -> AC",
+      "AB -> CD"
+    ]
+  }
+}

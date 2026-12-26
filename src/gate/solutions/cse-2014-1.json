@@ -1860,7 +1860,8 @@
           "reason": "$\\{E\\}^+ = \\{E\\}$."
         }
       ],
-      "verification": "Dropping any of $E, F, H$ loses that attribute itself, since nothing derives it."
+      "verification": "Dropping any of $E, F, H$ loses that attribute itself, since nothing derives it.",
+      "shortcut": "No arrow ends at $E$, $F$ or $H$, so every key holds all three. That strikes A and D. C contains B, so if B reaches everything, C has something to spare. It does: B.\n\n- **Works when:** one option is contained in another.\n- **Fails when:** the smaller one does not reach everything: with $E$ and $F$ alone, $K$ and $L$ are missing."
     },
     "cse-2014-1-cs-22": {
       "approach": "Test each statement against SQL semantics: a foreign key must reference a key of the parent table, and foreign keys carry referential actions that a CHECK assertion cannot reproduce.",

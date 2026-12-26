@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "A product is never needed here",
+  "hint": "The lines are as thick as the number of rows.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Everything with everything",
+        "why": "6 courses and 12 enrolments give {rows} pairs. Nearly all of them say nothing.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "product",
+            "course",
+            "enrolled"
+          ]
+        ],
+        "now": "×"
+      },
+      {
+        "title": "Only pairs that belong together",
+        "why": "The same two tables, joined on course_id: {rows} rows. A product followed by its condition is a join, so take the join at once.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            "enrolled",
+            "course"
+          ]
+        ],
+        "now": "⋈ course_id"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/rule",
+  "title": "Given in pieces",
+  "data": {
+    "rules": [
+      {
+        "name": "chain",
+        "given": "A -> B; AB -> C",
+        "goal": "A -> C"
+      }
+    ]
+  }
+}

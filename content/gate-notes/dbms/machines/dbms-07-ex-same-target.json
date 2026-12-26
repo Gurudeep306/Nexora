@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/rule",
+  "title": "Two arrows to one place",
+  "data": {
+    "rules": [
+      {
+        "name": "target",
+        "given": "A -> C; B -> C",
+        "goal": "A -> B"
+      }
+    ]
+  }
+}

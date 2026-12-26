@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/range",
+  "title": "Nobody at work at the checkpoint",
+  "data": {
+    "log": "start T1; T1 X 5 8; commit T1; start T2; T2 Y 6 9",
+    "at": 3,
+    "fixed": true
+  }
+}

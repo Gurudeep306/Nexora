@@ -1,0 +1,9 @@
+{
+  "title": "Databases",
+  "order": 8,
+  "icon": "database",
+  "color": "syntax-number",
+  "description": "From a drawing to tables, from a question to the disk and back. Every operation shown on real rows, every rule built from what goes wrong without it, and the GATE questions beside the idea they test.",
+  "status": "draft",
+  "pyq_scope": ["db/er", "db/ra", "db/normalization", "db/transactions", "db/indexing"]
+}

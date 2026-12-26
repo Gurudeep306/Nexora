@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "storage/ladder",
+  "title": "If memory took one second",
+  "hint": "The three times are typical ones; every machine differs a little.",
+  "data": {
+    "rows": [
+      {
+        "name": "Memory",
+        "ns": 100
+      },
+      {
+        "name": "SSD",
+        "ns": 100000
+      },
+      {
+        "name": "Disk",
+        "ns": 10000000
+      }
+    ]
+  }
+}

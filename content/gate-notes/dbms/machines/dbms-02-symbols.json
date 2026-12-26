@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: what does it stand for?",
+  "data": {
+    "ask": "What does the symbol stand for?",
+    "options": [
+      "weak entity set",
+      "identifying relationship",
+      "multivalued attribute",
+      "partial key"
+    ],
+    "items": [
+      {
+        "name": "double diamond",
+        "is": "identifying relationship",
+        "why": "a diamond is a relationship, and double means that it lends a key."
+      },
+      {
+        "name": "double oval",
+        "is": "multivalued attribute",
+        "why": "an oval is an attribute."
+      },
+      {
+        "name": "double rectangle",
+        "is": "weak entity set",
+        "why": "a rectangle is an entity set."
+      },
+      {
+        "name": "dashed underline",
+        "is": "partial key",
+        "why": "it is half of an underline, for half of a key."
+      }
+    ]
+  }
+}

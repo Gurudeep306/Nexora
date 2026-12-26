@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Who gives this order?",
+  "data": {
+    "ask": "Who usually does this?",
+    "options": [
+      "end user",
+      "programmer",
+      "administrator"
+    ],
+    "items": [
+      {
+        "name": "Pay a bill on the phone",
+        "is": "end user",
+        "why": "somebody who only uses a finished program."
+      },
+      {
+        "name": "Write the program behind the button",
+        "is": "programmer",
+        "why": "an application programmer puts queries into programs."
+      },
+      {
+        "name": "Give the clerk a right",
+        "is": "administrator",
+        "why": "rights and storage are the work of the DBA."
+      }
+    ]
+  }
+}

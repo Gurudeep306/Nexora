@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "dependencies/switches",
+  "title": "First the key, then the count",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "PQRST",
+        "keys": [
+          "PT"
+        ]
+      }
+    ]
+  }
+}

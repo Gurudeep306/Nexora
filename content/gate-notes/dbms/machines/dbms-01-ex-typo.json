@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "intro/journey",
+  "title": "A wrong column name",
+  "data": {
+    "trips": [
+      {
+        "name": "A wrong name",
+        "stops": [
+          {
+            "at": "user",
+            "title": "A typing mistake",
+            "why": "The question asks for the column rol of student.",
+            "carry": "rol"
+          },
+          {
+            "at": "parser",
+            "title": "The grammar is fine",
+            "why": "It is a well-formed sentence: the parser can cut it up.",
+            "carry": "rol"
+          },
+          {
+            "at": "catalog",
+            "title": "No such column",
+            "why": "The catalog lists roll, name, dept_id, year and cgpa. There is no rol.",
+            "carry": "rol?",
+            "notes": {
+              "catalog": "no rol"
+            }
+          },
+          {
+            "at": "user",
+            "title": "An error comes back",
+            "why": "The optimiser, the executor and the disk never heard of it.",
+            "carry": "error",
+            "via": [
+              "parser"
+            ],
+            "result": "0 blocks read"
+          }
+        ]
+      }
+    ]
+  }
+}

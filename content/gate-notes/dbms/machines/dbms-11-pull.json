@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "processing/pull",
+  "title": "Rows on demand",
+  "hint": "Then choose the plan with a sort. When does its first row come?",
+  "wide": true,
+  "data": {
+    "plans": [
+      {
+        "name": "without a sort",
+        "plan": [
+          "project",
+          "roll, course_id",
+          [
+            "select",
+            "marks > 90",
+            "enrolled"
+          ]
+        ]
+      },
+      {
+        "name": "with a sort",
+        "plan": [
+          "project",
+          "roll, course_id, marks",
+          [
+            "sort",
+            "marks",
+            [
+              "select",
+              "marks > 80",
+              "enrolled"
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

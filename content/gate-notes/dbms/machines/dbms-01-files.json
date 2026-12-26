@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/files",
+  "title": "Four ways to lose a fact",
+  "hint": "Choose what happens. The last step always shows the same moment in a database.",
+  "wide": true,
+  "data": {}
+}

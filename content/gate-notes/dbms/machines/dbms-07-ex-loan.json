@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "dependencies/anomaly",
+  "title": "A copy that nobody borrowed",
+  "data": {
+    "table": {
+      "name": "loan",
+      "cols": [
+        "copy",
+        "day",
+        "book"
+      ],
+      "key": [
+        "copy",
+        "day"
+      ],
+      "rows": [
+        [
+          "K1",
+          3,
+          "Algebra"
+        ],
+        [
+          "K1",
+          9,
+          "Algebra"
+        ],
+        [
+          "K2",
+          4,
+          "Optics"
+        ]
+      ]
+    },
+    "fd": "copy -> book",
+    "insert": {
+      "cells": {
+        "copy": "K3",
+        "book": "Botany"
+      },
+      "why": "The library buys a copy"
+    },
+    "remove": {
+      "row": 2,
+      "why": "Old loans are cleaned up"
+    }
+  }
+}

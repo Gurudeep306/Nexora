@@ -125,6 +125,20 @@ const ART: Record<Part, ReactElement> = {
       <path className="nt-line" d="M-11 0H-7M7 0H11M-18 -6V6M18 -6V6M0 9V13M-5 17a6 6 0 0 1 10 0" />
     </>
   ),
+  // For the Databases course (../database/).
+  database: (
+    <>
+      <path className="nt-face" d="M-17 -13V13C-17 17 -9 19.5 0 19.5S17 17 17 13V-13" />
+      <path className="nt-line" d="M-17 -4.5C-17 -0.5 -9 2 0 2S17 -0.5 17 -4.5M-17 4.5C-17 8.5 -9 11 0 11S17 8.5 17 4.5" />
+      <ellipse className="nt-face" cy={-13} rx={17} ry={6.5} />
+    </>
+  ),
+  file: (
+    <>
+      <path className="nt-face" d="M-14 -19H6L14 -11V19H-14Z" />
+      <path className="nt-line" d="M6 -19V-11H14M-8.5 -5H8.5M-8.5 1H8.5M-8.5 7H8.5M-8.5 13H3" />
+    </>
+  ),
   gate: (
     <>
       {box(-23, -10, 15, 28.5, 2.5)}

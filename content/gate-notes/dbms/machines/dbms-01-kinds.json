@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "intro/kinds",
+  "title": "What does the order change?",
+  "hint": "Look at the database afterwards, not at the words.",
+  "data": {
+    "orders": [
+      {
+        "text": "make a table for clubs",
+        "kind": "DDL",
+        "where": "catalog",
+        "why": "A new table is a new entry in the catalog. No row of data exists yet."
+      },
+      {
+        "text": "add the chess club",
+        "kind": "DML",
+        "where": "data",
+        "why": "One more row. The catalog is as before."
+      },
+      {
+        "text": "list all clubs",
+        "kind": "query",
+        "where": "nothing",
+        "why": "Reading belongs to the DML too, although nothing is different afterwards."
+      },
+      {
+        "text": "let the clerk read clubs",
+        "kind": "DCL",
+        "where": "rights",
+        "why": "Who may do what is stored as well, beside the tables."
+      },
+      {
+        "text": "add a column for the fee",
+        "kind": "DDL",
+        "where": "catalog",
+        "why": "The form of the table changes, so its entry in the catalog does."
+      }
+    ]
+  }
+}

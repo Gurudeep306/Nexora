@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "A projection that takes too much",
+  "data": {
+    "steps": [
+      {
+        "title": "Right: keep the join column",
+        "why": "roll is not wanted in the answer, but the join above needs it.",
+        "plan": [
+          "project",
+          "name",
+          [
+            "join",
+            "roll",
+            [
+              "project",
+              "roll, name",
+              "student"
+            ],
+            [
+              "select",
+              "marks > 85",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "π roll, name"
+      },
+      {
+        "title": "Too early: only at the top",
+        "why": "The last step drops roll, after its last use. {rows} rows come out, and one name can stand there twice.",
+        "plan": [
+          "project",
+          "name",
+          [
+            "join",
+            "roll",
+            [
+              "project",
+              "roll, name",
+              "student"
+            ],
+            [
+              "select",
+              "marks > 85",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "π name"
+      }
+    ]
+  }
+}

@@ -3570,7 +3570,7 @@
           "reason": "Augmentation: adding attributes to the left side of a valid FD keeps it valid, so $PQ \\to R$."
         }
       ],
-      "shortcut": "Adding attributes on the **left** never breaks an FD (C, D true); removing attributes from the left can (A, B false).",
+      "shortcut": "Adding letters on the left is safe, so D is true, and in C both arrows fire from $PQ$. A and B take letters away on the left. Two rows with $Q = 0$ and different $P$, $R$ break A. So C and D.\n\n- **Works when:** the claim makes a left side larger or fires given arrows.\n- **Fails when:** the dropped letter is given by the rest: with $P \\to Q$ and $PQ \\to R$ you may drop $Q$.",
       "pitfalls": [
         "Treating $PQ \\to R$ like a logical OR and splitting it into $P \\to R$ or $Q \\to R$.",
         "Using the decomposition rule on the left side — decomposition only splits the **right** side."
@@ -8498,7 +8498,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Every superkey contains $A$ (both keys do): $2^3 = 8$ sets containing $A$, minus those with neither $B$ nor $C$ ($A$, $AD$): $8 - 2 = 6$.",
+      "shortcut": "$A$ is in both keys: fix it. Of $B$, $C$, $D$ any choice works that has $B$ or $C$. Of 8 choices only the empty one and $D$ alone fail: $8 - 2 = 6$.\n\n- **Works when:** a letter is in every key.\n- **Fails when:** the keys share no letter. For $AB$ and $CD$ use $4 + 4 - 1 = 7$.",
       "pitfalls": [
         "Adding 4 + 4 = 8 and double-counting ABC and ABCD.",
         "Forgetting that the candidate keys themselves are superkeys."

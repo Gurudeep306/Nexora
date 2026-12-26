@@ -1,0 +1,124 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "Two addresses",
+  "data": {
+    "nodes": [
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Person",
+        "at": [
+          0,
+          1
+        ],
+        "small": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "addr",
+        "part": "multi",
+        "name": "address",
+        "at": [
+          1.5,
+          1
+        ],
+        "small": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "street",
+        "part": "attr",
+        "name": "street",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "city",
+        "part": "attr",
+        "name": "city",
+        "at": [
+          3,
+          1
+        ],
+        "small": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "pin",
+        "part": "attr",
+        "name": "pin",
+        "at": [
+          3,
+          2
+        ],
+        "small": [
+          2,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "p",
+        "b": "addr"
+      },
+      {
+        "a": "addr",
+        "b": "street"
+      },
+      {
+        "a": "addr",
+        "b": "city"
+      },
+      {
+        "a": "addr",
+        "b": "pin"
+      }
+    ],
+    "steps": [
+      {
+        "title": "An address has parts",
+        "why": "Street, city and pin code are different things. So the oval has children.",
+        "result": "composite",
+        "add": [
+          "p",
+          "addr",
+          "street",
+          "city",
+          "pin"
+        ],
+        "nodes": {
+          "addr": {
+            "part": "attr"
+          }
+        }
+      },
+      {
+        "title": "And a person may have two",
+        "why": "One at home, one at college. Each of them has the same three parts, so the oval gets a double border.",
+        "result": "composite and multivalued",
+        "now": [
+          "addr"
+        ],
+        "nodes": {
+          "addr": {
+            "part": "multi"
+          }
+        }
+      }
+    ]
+  }
+}

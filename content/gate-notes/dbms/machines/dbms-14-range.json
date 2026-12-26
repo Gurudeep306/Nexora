@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "recovery/range",
+  "title": "How much of the log is read?",
+  "hint": "Move the checkpoint later. What gets shorter, and what does not?",
+  "wide": true,
+  "data": {
+    "log": "start T1; T1 A 1 2; start T2; T2 B 3 4; commit T1; start T3; T3 C 5 6; commit T3; T2 D 7 8",
+    "at": 5
+  }
+}

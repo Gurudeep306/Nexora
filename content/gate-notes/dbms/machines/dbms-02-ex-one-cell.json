@@ -1,0 +1,121 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two phones in one cell",
+  "data": {
+    "steps": [
+      {
+        "title": "The diagram allows it",
+        "why": "In the ER model one student may have two phones. Someone writes both into one cell.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "phone"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "94, 98"
+              ],
+              [
+                2,
+                "Ravi",
+                "77"
+              ]
+            ],
+            "bad": [
+              "1.phone"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Whose phone is 98?",
+        "why": "The program compares 98 with the text “94, 98”. They are not equal.",
+        "result": "nobody? wrong",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "phone"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "94, 98"
+              ],
+              [
+                2,
+                "Ravi",
+                "77"
+              ]
+            ],
+            "bad": [
+              "1.phone"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One value in each cell",
+        "why": "A table of its own holds one row for each phone. This is what the relational model asks for.",
+        "result": "roll 1",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha"
+              ],
+              [
+                2,
+                "Ravi"
+              ]
+            ]
+          },
+          {
+            "name": "phone",
+            "cols": [
+              "roll",
+              "phone"
+            ],
+            "rows": [
+              [
+                1,
+                "94"
+              ],
+              [
+                1,
+                "98"
+              ],
+              [
+                2,
+                "77"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "now": [
+              "b"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

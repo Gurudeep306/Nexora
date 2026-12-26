@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Which side takes the key?",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Teacher",
+          "key": [
+            "tid"
+          ],
+          "attrs": [
+            "tname"
+          ]
+        },
+        {
+          "name": "Dept",
+          "key": [
+            "did"
+          ],
+          "attrs": [
+            "building"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "heads",
+          "ends": [
+            {
+              "e": "Teacher",
+              "max": "1"
+            },
+            {
+              "e": "Dept",
+              "max": "1",
+              "total": true
+            }
+          ],
+          "attrs": [
+            "since"
+          ]
+        }
+      ]
+    }
+  }
+}

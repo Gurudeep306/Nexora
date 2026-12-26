@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "title": "One figure for each panel of the course",
+  "acts": [
+    "db-00-join",
+    "db-00-er",
+    "db-00-split",
+    "db-00-push",
+    "db-00-conflict",
+    "db-00-lattice",
+    "db-00-buffer",
+    "db-00-disk",
+    "db-00-blocks",
+    "db-00-closure",
+    "db-00-field",
+    "db-00-ring",
+    "db-00-cube"
+  ]
+}

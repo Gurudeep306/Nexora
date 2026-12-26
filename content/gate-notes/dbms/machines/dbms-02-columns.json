@@ -1,0 +1,69 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "The finished tables of a shop",
+  "hint": "Stop at the end and hold each option against the tables.",
+  "wide": true,
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Seller",
+          "key": [
+            "sid"
+          ],
+          "attrs": [
+            "sname"
+          ]
+        },
+        {
+          "name": "Item",
+          "key": [
+            "ino"
+          ],
+          "attrs": [
+            "iname",
+            "price"
+          ]
+        },
+        {
+          "name": "Rack",
+          "key": [
+            "rno"
+          ],
+          "attrs": [
+            "place"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "sells",
+          "ends": [
+            {
+              "e": "Seller",
+              "max": "N"
+            },
+            {
+              "e": "Item",
+              "max": "N"
+            }
+          ]
+        },
+        {
+          "name": "stands_on",
+          "ends": [
+            {
+              "e": "Item",
+              "max": "N"
+            },
+            {
+              "e": "Rack",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

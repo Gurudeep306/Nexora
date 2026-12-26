@@ -1,0 +1,5 @@
+{
+  "kind": "database",
+  "view": "example/notations",
+  "title": "The same rule in two notations"
+}

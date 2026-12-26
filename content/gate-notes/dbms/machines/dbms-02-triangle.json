@@ -1,0 +1,182 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "The triangle ISA",
+  "hint": "Read it as “is a”: a student is a person.",
+  "data": {
+    "nodes": [
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Person",
+        "at": [
+          1,
+          0
+        ],
+        "small": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "id",
+        "part": "key",
+        "name": "id",
+        "at": [
+          0,
+          0
+        ],
+        "small": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "name",
+        "part": "attr",
+        "name": "name",
+        "at": [
+          2,
+          0
+        ],
+        "small": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "isa",
+        "part": "isa",
+        "name": "ISA",
+        "at": [
+          1,
+          1
+        ],
+        "small": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "s",
+        "part": "entity",
+        "name": "Student",
+        "at": [
+          0,
+          2
+        ],
+        "small": [
+          0.2,
+          2
+        ]
+      },
+      {
+        "id": "t",
+        "part": "entity",
+        "name": "Teacher",
+        "at": [
+          2,
+          2
+        ],
+        "small": [
+          1.8,
+          2
+        ]
+      },
+      {
+        "id": "cgpa",
+        "part": "attr",
+        "name": "cgpa",
+        "at": [
+          0,
+          3
+        ],
+        "small": [
+          0.2,
+          3
+        ]
+      },
+      {
+        "id": "sal",
+        "part": "attr",
+        "name": "salary",
+        "at": [
+          2,
+          3
+        ],
+        "small": [
+          1.8,
+          3
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "p",
+        "b": "id"
+      },
+      {
+        "a": "p",
+        "b": "name"
+      },
+      {
+        "a": "p",
+        "b": "isa"
+      },
+      {
+        "a": "s",
+        "b": "isa"
+      },
+      {
+        "a": "t",
+        "b": "isa"
+      },
+      {
+        "a": "s",
+        "b": "cgpa"
+      },
+      {
+        "a": "t",
+        "b": "sal"
+      }
+    ],
+    "steps": [
+      {
+        "title": "What all share",
+        "why": "Every person has an id and a name.",
+        "add": [
+          "p",
+          "id",
+          "name"
+        ]
+      },
+      {
+        "title": "Two kinds of persons",
+        "why": "Below the triangle stand the kinds. Each is a part of the set above.",
+        "add": [
+          "isa",
+          "s",
+          "t"
+        ]
+      },
+      {
+        "title": "What only one kind has",
+        "why": "A CGPA is for students, a salary for teachers.",
+        "add": [
+          "cgpa",
+          "sal"
+        ]
+      },
+      {
+        "title": "What comes from above",
+        "why": "A student also has an id and a name, without drawing them again. This is called inheritance.",
+        "result": "Student: id, name, cgpa",
+        "now": [
+          "id",
+          "name",
+          "s"
+        ]
+      }
+    ]
+  }
+}
