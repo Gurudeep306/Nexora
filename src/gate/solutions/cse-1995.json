@@ -5077,7 +5077,8 @@
       "pitfalls": [
         "Using π_PNAME(BOOK), which lists only publishers with at least one book."
       ],
-      "verification": "PNAME is the key of PUBLISHER, so the result has one row per publisher."
+      "verification": "PNAME is the key of PUBLISHER, so the result has one row per publisher.",
+      "shortcut": "“All publishers” come from the table of publishers: $\\pi_{PNAME}(PUBLISHER)$. $BOOK$ knows only those with a book.\n\n- **Works when:** the sentence has no other condition.\n- **Fails when:** the question were “publishers who have published a book”. Then $\\pi_{PNAME}(BOOK)$ is right."
     },
     "cse-1995-b-75-b": {
       "approach": "Select the books of TECHNICAL PUBLISHERS, natural-join with AUTHOR on ANAME, and project back to the AUTHOR attributes.",
@@ -5111,7 +5112,8 @@
       "pitfalls": [
         "Skipping the final projection returns TITLE and PNAME too, and repeats an author once per book."
       ],
-      "verification": "Equivalent: AUTHOR ⋉ σ(BOOK) (semijoin) gives the same tuples."
+      "verification": "Equivalent: AUTHOR ⋉ σ(BOOK) (semijoin) gives the same tuples.",
+      "shortcut": "Both ends: shown are the columns of $AUTHOR$, known is $PNAME$, which already stands in $BOOK$. One step along $ANAME$: $AUTHOR \\bowtie \\sigma_{PNAME = \\dots}(BOOK)$, then $\\pi$ on the author’s columns. $PUBLISHER$ is not needed.\n\n- **Works when:** the known column is a foreign key in the neighbour table.\n- **Fails when:** the condition were on the publisher’s city. Then $PUBLISHER$ is on the way."
     },
     "cse-1995-b-75-c": {
       "approach": "Select publishers located in Madras, join with BOOK on PNAME to get their books, and project the author names.",
@@ -5145,7 +5147,8 @@
       "pitfalls": [
         "Selecting on ACITY = 'Madras' (the author's city) instead of the publisher's city PCITY."
       ],
-      "verification": "AUTHOR is not needed: ANAME is already in BOOK."
+      "verification": "AUTHOR is not needed: ANAME is already in BOOK.",
+      "shortcut": "Shown: $ANAME$, which stands in $BOOK$. Known: $PCITY$ in $PUBLISHER$. They touch at $PNAME$: $\\pi_{ANAME}(BOOK \\bowtie \\sigma_{PCITY = Madras}(PUBLISHER))$.\n\n- **Works when:** the author’s name is all that is shown.\n- **Fails when:** you join $AUTHOR$ as well. That is not wrong, but it adds nothing except work."
     }
   }
 }

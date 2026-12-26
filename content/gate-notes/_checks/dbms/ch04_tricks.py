@@ -534,5 +534,74 @@ def a_minus_is_needed():
     assert ask("r ÷ s", r=("X Y", [(1, 2)]), s=("Y", [(2,)])) and not ask("r ÷ s", r=("X Y", [(1, 2)]), s=("Y", [(2,), (3,)]))
 
 
+# ─────────────────────────────────────────────────────────── 7  writing-queries
+def agree(schemas, *pairs, n=250, only=None):
+    """Each expression gives, on random tables, the set that a sentence of Python describes."""
+    seen = 0
+    for db in some(n, schemas):
+        t = {k: set(rows) for k, (_, rows) in db.items()}
+        if only and not only(t):
+            continue
+        seen += 1
+        for expr, want in pairs:
+            assert ask(expr, db=db) == {w if isinstance(w, tuple) else (w,) for w in want(t)}, expr
+    assert seen > 30
+
+
+BOOKS = {"AUTHOR": "ANAME* INSTITUTION ACITY AGE", "PUBLISHER": "PNAME* PCITY", "BOOK": "TITLE* ANAME PNAME"}
+
+
+@proves("trick-ends-first", "trick-home", "cse-1995-b-75-a", "cse-1995-b-75-b", "cse-1995-b-75-c", "cse-1992-b-13-b", "cse-1997-b-76-a", "ex-over-90", "ex-common", "ex-triangle")
+def follow_the_joins():
+    """The answers of 1992, 1995 and 1997 against their sentences; one table less, or a mention instead of the home table, where the trick says so."""
+    agree(BOOKS, ("π[PNAME](PUBLISHER)", lambda t: {p for p, _ in t["PUBLISHER"]}),
+          ("π[ANAME, INSTITUTION, ACITY, AGE](AUTHOR ⋈ σ[PNAME = 1](BOOK))", lambda t: {a for a in t["AUTHOR"] if any(b[1] == a[0] and b[2] == 1 for b in t["BOOK"])}),
+          ("π[ANAME](BOOK ⋈ σ[PCITY = 1](PUBLISHER))", lambda t: {b[1] for b in t["BOOK"] if (b[2], 1) in t["PUBLISHER"]}))
+    assert differ("π[PNAME](PUBLISHER)", "π[PNAME](BOOK)", BOOKS)
+    agree({"FREQUENTS": "CUSTOMER HOTEL", "SERVES": "HOTEL SNACKS", "LIKES": "CUSTOMER SNACKS"},
+          ("π[HOTEL](SERVES ⋈ π[SNACKS](σ[CUSTOMER = 1](LIKES)))", lambda t: {h for h, x in t["SERVES"] if (1, x) in t["LIKES"]}),
+          ("π[HOTEL](SERVES ⋈ σ[CUSTOMER = 1](LIKES))", lambda t: {h for h, x in t["SERVES"] if (1, x) in t["LIKES"]}))
+    agree({"EMP": "eno* name age", "INVOLVED": "eno pno"},
+          ("π[EMP.eno](σ[EMP.eno = INVOLVED.eno ∧ INVOLVED.pno = 3](EMP × INVOLVED))", lambda t: {e[0] for e in t["EMP"] if (e[0], 3) in t["INVOLVED"]}))
+    agree({"v": "who hotel", "s": "hotel snack", "l": "who snack"},
+          ("π[who](v ⋈ s ⋈ l)", lambda t: {w for w, h in t["v"] if any((h, x) in t["s"] for a, x in t["l"] if a == w)}))
+    assert shown("write-x-top") == {("Asha",), ("Nisha",)} and shown("write-x-three") == {("Asha",)}
+    db, _ = fig("write-x-extra")
+    assert len(ask("course ⋈ teach", db=db)) == 1 and len(ask("course ⋈[course.tid = teach.tid] teach", db=db)) == 2
+
+
+@proves("trick-opposite", "trick-key-minus", "cse-1994-b-36-a", "cse-2002-b-63-a-i", "ex-never", "ex-only", "ex-neither")
+def say_the_opposite():
+    """“Not”, “never”, “only” and “neither” against their sentences; σ with ≠ and the wrong candidates differ."""
+    reg = {"S": "roll*", "R": "cno roll"}
+    agree(reg, ("π[roll](S) − π[roll](σ[cno = 1](R))", lambda t: {s for (s,) in t["S"] if (1, s) not in t["R"]}),
+          ("S ▷ R", lambda t: {s for (s,) in t["S"] if s not in {r for _, r in t["R"]}}),
+          ("S − π[roll](σ[cno = 1 ∨ cno = 2](R))", lambda t: {s for (s,) in t["S"] if (1, s) not in t["R"] and (2, s) not in t["R"]}),
+          ("(S − π[roll](σ[cno = 1](R))) ∪ (S − π[roll](σ[cno = 2](R)))", lambda t: {s for (s,) in t["S"] if not {(1, s), (2, s)} <= t["R"]}),
+          ("π[roll](R) − π[roll](σ[cno ≠ 1](R))", lambda t: {r for _, r in t["R"] if all(c == 1 for c, x in t["R"] if x == r)}))
+    assert differ("π[roll](S) − π[roll](σ[cno = 1](R))", "π[roll](σ[cno ≠ 1](R))", reg)
+    job = {"ST": "roll* name deg", "I": "firm roll day", "O": "firm roll pay"}
+    agree(job, ("π[roll, name](ST ⋈ (π[roll](I) − π[roll](O)))", lambda t: {s[:2] for s in t["ST"] if s[0] in {i[1] for i in t["I"]} and s[0] not in {o[1] for o in t["O"]}}))
+    assert differ("π[roll](I) − π[roll](O)", "π[roll](ST) − π[roll](O)", job) and differ("π[roll](I) − π[roll](O)", "π[roll](π[firm, roll](I) − π[firm, roll](O))", job)
+    assert shown("write-x-only") == {(1,)} and shown("write-x-never") == {(4,)}
+
+
+@proves("trick-rows-or-one", "trick-counterexample", "cse-2002-b-63-a-ii", "cse-1991-b-12-b", "ex-namesakes", "ex-offers", "ex-one-city")
+def two_rows_two_answers():
+    """“Both”, “every” and “another city” against their sentences; ∩ on names finds a name that no one person earns."""
+    job = {"ST": "roll* name deg", "I": "firm roll day", "O": "firm roll pay"}
+    pairs = lambda t, k: {(x[0], x[1]) for x in t[k]}  # noqa: E731
+    agree(job, ("π[roll, name](ST ⋈ (π[roll](I) − π[roll](π[firm, roll](I) − π[firm, roll](O))))",
+                lambda t: {s[:2] for s in t["ST"] if (mine := {f for f, r in pairs(t, "I") if r == s[0]}) and all((f, s[0]) in pairs(t, "O") for f in mine)}))
+    supply = {"S": "scode* sname city", "P": "pr* prname city", "SP": "scode pcode pr qty"}
+    agree(supply, ("π[scode](σ[pr = 1](SP)) ∩ π[scode](σ[pr = 2](SP))", lambda t: {x[0] for x in t["SP"] if {1, 2} <= {y[2] for y in t["SP"] if y[0] == x[0]}}),
+          ("π[pr](σ[scity ≠ pcity](ρ[S(scode, sname, scity)](S) ⋈ SP ⋈ ρ[P(pr, prname, pcity)](P)))",
+           lambda t: {p[0] for p in t["P"] for x in t["SP"] for s in t["S"] if x[2] == p[0] and x[0] == s[0] and s[2] != p[2]}))
+    for one_row in some(100, supply):
+        assert not ask("σ[pr = 1 ∧ pr = 2](SP)", db=one_row)
+    assert shown("write-x-names") == {("Asha",), ("Ravi",)} and ask("π[roll](σ[course = 'C1'](took)) ∩ π[roll](σ[course = 'C2'](took))", db=fig("write-x-names")[0]) == {(1,)}
+    assert shown("write-x-offers") == {(1,)}
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

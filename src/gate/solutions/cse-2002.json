@@ -4105,7 +4105,8 @@
         "Subtracting before projecting: $\\text{INTERVIEW} - \\text{OFFER}$ is not union-compatible (idate vs osalary).",
         "Using STUDENT − OFFER also returns students who never interviewed."
       ],
-      "verification": "A student with interviews but zero offers survives the difference; any student with one or more offers is removed."
+      "verification": "A student with interviews but zero offers survives the difference; any student with one or more offers is removed.",
+      "shortcut": "Opposite first: students with an offer, $\\pi_{srollno}(OFFER)$. The candidates are those with an interview: $\\pi_{srollno}(INTERVIEW)$. Subtract, then join $STUDENT$ for the name.\n\n- **Works when:** the minus works on the key alone.\n- **Fails when:** you subtract pairs $(cname, srollno)$. That gives interviews without an offer, and a student with another offer would stay."
     },
     "cse-2002-b-63-a-ii": {
       "approach": "\"Offer from every company interviewed with\" = interviewed and **no** (company, student) interview pair is missing from OFFER. Find the missing pairs with a difference on (cname, srollno), and remove those students.",
@@ -4137,7 +4138,8 @@
         "Starting from STUDENT instead of INTERVIEW would include students who never interviewed (vacuously \"every company\").",
         "Division by all companies is wrong — only the companies the student interviewed with matter."
       ],
-      "verification": "Student interviewed by C1, C2 with offers from both: no pair in X, kept. Offer only from C1: (C2, s) in X, removed."
+      "verification": "Student interviewed by C1, C2 with offers from both: no pair in X, kept. Offer only from C1: (C2, s) in X, removed.",
+      "shortcut": "What spoils “every”? An interview without an offer: $\\pi_{cname, srollno}(INTERVIEW) - \\pi_{cname, srollno}(OFFER)$. Take these students from those with an interview, then join the name.\n\n- **Works when:** the pairs keep $cname$ until after the inner minus.\n- **Fails when:** you close $cname$ too early. One offer from any firm would then be enough."
     },
     "cse-2002-b-63-b": {
       "approach": "Join STUDENT with OFFER, group by degree, keep groups with more than five distinct offered students, and output the degree with AVG(osalary).",

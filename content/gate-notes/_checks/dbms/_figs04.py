@@ -115,5 +115,30 @@ add("div-x-pre", "algebra/run", "Which courses are open to Nisha?", tables={"cou
     ask=ask(("open", "course − π[cno](need ▷ done)", "C3 and C4 need nothing, so nothing is missing for them.")))
 add("div-x-who", "algebra/run", "Who are the candidates?", tables={"emp": {"cols": "eid*", "rows": [["e1"], ["e2"], ["e4"]]}, "own": {"cols": "eid* bid*", "rows": [["e1", 1], ["e1", 2], ["e2", 1]]}, "brand": {"cols": "bid*", "rows": [[1], [2]]}}, tree=False, ask=ask(("holes", "π[eid]((emp × brand) − own)", "e4 owns nothing at all and is found as well.")))
 
+# ── writing-queries ─────────────────────────────────────────────────────────
+COLLEGE = {t: t for t in ("student", "enrolled", "course", "teacher", "department")}
+add("write-lab", "algebra/lab", "Try your own expression", "Change one of these, or write your own.", wide=True, tables={"student": "student", "enrolled": "enrolled", "course": {"of": "course", "cols": "course_id title dept_id"}},
+    tries=["project[name](select[year = 2](student))", "project[title](course join select[roll = 5](enrolled))", "project[roll](student) minus project[roll](enrolled)", "project[roll, course_id](enrolled) divide project[course_id](select[dept_id = 'CS'](course))"])
+add("write-way", "algebra/way", "From the wanted column to the condition", "Try each question. Which tables are not on the way?", wide=True, tables=COLLEGE,
+    at={"student": [0, 0], "enrolled": [0, 1.7], "course": [0, 3.4], "teacher": [1.5, 3.4], "department": [1.5, 0]},
+    edges=[["student", "enrolled", "roll"], ["enrolled", "course", "course_id"], ["course", "teacher", "teacher_id"], ["student", "department", "dept_id"], ["teacher", "department", "dept_id"]],
+    ask=[dict(want="student.name", where="course", test="title = Databases", name="Who takes Databases?", expr="π[name](student ⋈ π[roll](enrolled ⋈ σ[title = 'Databases'](course)))"),
+         dict(want="teacher.name", where="enrolled", test="roll = 2", name="Who teaches roll 2?", expr="π[name](teacher ⋈ π[teacher_id](course ⋈ σ[roll = 2](enrolled)))"),
+         dict(want="student.name", where="department", test="building = Block A", name="Who studies in Block A?", expr="π[name](student ⋈ π[dept_id](σ[building = 'Block A'](department)))")])
+add("write-x-top", "algebra/run", "Somebody with more than 90", tables={"stud": SOME["student"], "took": {"cols": "roll* cid* marks", "rows": [[1, "C1", 88], [1, "C3", 91], [2, "C1", 64], [3, "C4", 95]]}}, tree=False, ask=ask(("over 90", "π[name](stud ⋈ σ[marks > 90](took))")))
+add("write-x-extra", "algebra/rows", "A name too many", tables={"course": {"cols": "cid* dept tid", "rows": [["C1", "CS", "T1"], ["C7", "ME", "T1"]]}, "teach": {"cols": "tid* dept", "rows": [["T1", "CS"]]}}, ask=ask(("course ⋈ teach", "course ⋈ teach")))
+add("write-x-three", "algebra/run", "Three tables that share everything", tables={"visits": {"cols": "who hotel", "rows": [["Asha", "h1"], ["Ravi", "h2"]]}, "serves": {"cols": "hotel snack", "rows": [["h1", "dosa"], ["h2", "idli"]]}, "likes": {"cols": "who snack", "rows": [["Asha", "dosa"], ["Ravi", "dosa"]]}}, tree=False,
+    ask=ask(("happy", "π[who](visits ⋈ serves ⋈ likes)", "Ravi goes to h2, which has no dosa.")))
+REG = {"stud": {"cols": "roll*", "rows": [[1], [2], [3], [4]]}, "took": {"cols": "roll* course*", "rows": [[1, "C1"], [1, "C2"], [2, "C1"], [3, "C2"]]}}
+add("write-not", "algebra/run", "Who has not taken C1?", "Who is wrongly in, and who is wrongly out?", wide=True, tables=REG, tree=False, label="Written with",
+    ask=ask(("σ and ≠", "π[roll](σ[course ≠ 'C1'](took))", "1 took C1 as well and is wrongly in. 4 took nothing and is wrongly out."), ("a minus", "π[roll](stud) − π[roll](σ[course = 'C1'](took))", "Right: everybody, without those who took C1.")))
+add("write-x-only", "algebra/run", "Only CS courses", tables={"took": {"cols": "roll* dept*", "rows": [[1, "CS"], [3, "CS"], [3, "EE"], [6, "EE"]]}}, tree=False, ask=ask(("only CS", "π[roll](took) − π[roll](σ[dept ≠ 'CS'](took))")))
+add("write-x-never", "algebra/rows", "No row in the other table", tables={"stud": REG["stud"], "took": REG["took"]}, ask=ask(("stud ▷ took", "stud ▷ took")))
+add("write-both", "algebra/run", "Who has taken C1 and C2?", "Why is the first answer empty?", wide=True, tables=REG, tree=False, label="Written with",
+    ask=ask(("one σ", "π[roll](σ[course = 'C1' ∧ course = 'C2'](took))", "No single row can be C1 and C2."), ("two answers and ∩", "π[roll](σ[course = 'C1'](took)) ∩ π[roll](σ[course = 'C2'](took))")))
+RAVI = {"took": {"cols": "roll* name course*", "rows": [[1, "Asha", "C1"], [1, "Asha", "C2"], [2, "Ravi", "C1"], [7, "Ravi", "C2"]]}}
+add("write-x-names", "algebra/run", "Two people, one name", tables=RAVI, tree=False, ask=ask(("by name", "π[name](σ[course = 'C1'](took)) ∩ π[name](σ[course = 'C2'](took))", "Ravi is in, and no Ravi took both: these are roll 2 and roll 7.")))
+add("write-x-offers", "algebra/run", "An offer after every interview", tables={"interview": {"cols": "firm* roll*", "rows": [["A", 1], ["B", 1], ["A", 2], ["B", 2]]}, "offer": {"cols": "firm* roll*", "rows": [["A", 1], ["B", 1], ["A", 2]]}}, tree=False, ask=ask(("every", "π[roll](interview) − π[roll](interview − offer)")))
+
 if __name__ == "__main__":
     FIGS.write()

@@ -2919,7 +2919,8 @@
       "pitfalls": [
         "Joining LIKES directly without projecting away CUSTOMER first is still correct here, but joining FREQUENTS would wrongly restrict to hotels Rama visits."
       ],
-      "verification": "Each output hotel h has a tuple (h, s) in SERVES with (Rama, s) in LIKES, and every such h appears — exactly the query."
+      "verification": "Each output hotel h has a tuple (h, s) in SERVES with (Rama, s) in LIKES, and every such h appears — exactly the query.",
+      "shortcut": "Shown: $HOTEL$ in $SERVES$. Known: Rama in $LIKES$. They touch at $SNACKS$: $\\pi_{HOTEL}(SERVES \\bowtie \\sigma_{CUSTOMER = Rama}(LIKES))$. $FREQUENTS$ is a trap.\n\n- **Works when:** you ask which tables lie **between** the two ends.\n- **Fails when:** you join $FREQUENTS$ too. Then only hotels that Rama visits would be left."
     },
     "cse-1992-b-14-a": {
       "approach": "Pair every element with its inverse. Elements that are not self-inverse come in pairs, so the number of self-inverse elements has the same parity as $|G|$, i.e. even; since $e$ is one of them, there is another.",

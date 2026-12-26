@@ -1,0 +1,37 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Only CS courses",
+  "data": {
+    "tables": {
+      "took": {
+        "cols": "roll* dept*",
+        "rows": [
+          [
+            1,
+            "CS"
+          ],
+          [
+            3,
+            "CS"
+          ],
+          [
+            3,
+            "EE"
+          ],
+          [
+            6,
+            "EE"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "only CS",
+        "expr": "π[roll](took) − π[roll](σ[dept ≠ 'CS'](took))"
+      }
+    ]
+  }
+}

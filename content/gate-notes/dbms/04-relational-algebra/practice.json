@@ -1266,5 +1266,231 @@
       "ex-how-many"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$doctor(did, name, ward)$, $visit(did, pid)$, $patient(pid, name, ward)$. Which expression gives the names of the doctors who visited a patient called Omar?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{name}(doctor \\bowtie visit \\bowtie \\sigma_{name = Omar}(patient))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{name}(doctor \\bowtie \\pi_{did}(visit \\bowtie \\pi_{pid}(\\sigma_{name = Omar}(patient))))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{name}(\\sigma_{name = Omar}(doctor \\bowtie visit))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{name}(doctor \\bowtie \\pi_{did, name}(visit \\bowtie \\sigma_{name = Omar}(patient)))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Known: the name in $patient$. The way: $pid$ to $visit$, $did$ to $doctor$.",
+      "$doctor$ and $patient$ also share $name$ and $ward$. These must be closed before the last join.",
+      "B passes on only $pid$ and then only $did$.",
+      "A and D also ask that the doctor is called Omar. C looks for a doctor called Omar."
+    ],
+    "concept": "Pass on only the column that the next join needs.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The natural join compares $name$ and $ward$ of the doctor and the patient as well."
+      },
+      {
+        "answer": "D",
+        "why": "$name$ is still open and is compared with the doctor’s name."
+      }
+    ],
+    "blocks": [
+      "rule-way",
+      "ex-common"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$user(uid, name)$ and $buys(uid, item)$. Which expression gives the $uid$ of all users who never bought a pen?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{uid}(\\sigma_{item \\ne pen}(buys))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{uid}(buys) - \\pi_{uid}(\\sigma_{item = pen}(buys))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{uid}(user) - \\pi_{uid}(\\sigma_{item = pen}(buys))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{uid}(user) - \\pi_{uid}(\\sigma_{item \\ne pen}(buys))$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The opposite: users who bought a pen, $\\pi_{uid}(\\sigma_{item = pen}(buys))$.",
+      "The candidates are all users, also those who bought nothing.",
+      "B forgets the users without any purchase."
+    ],
+    "concept": "“Never” starts from the list of everybody.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A user with a pen and a book is in this answer."
+      },
+      {
+        "answer": "B",
+        "why": "Somebody who bought nothing never bought a pen either."
+      }
+    ],
+    "blocks": [
+      "rule-not",
+      "trick-opposite"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$took(roll, course)$. Let $A$ be the students with C1 and $B$ those with some course other than C1. $T = \\pi_{roll}(took)$. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A - B$ are the students whose only course is C1."
+      },
+      {
+        "l": "B",
+        "t": "$T - B = A - B$"
+      },
+      {
+        "l": "C",
+        "t": "$T - A$ are the students of $T$ who have not taken C1."
+      },
+      {
+        "l": "D",
+        "t": "$B$ are the students who have not taken C1."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: they have C1 and nothing else.",
+      "B: whoever is in $T$ and has no other course must have C1.",
+      "C: everybody in $T$ without those with C1.",
+      "D: a student with C1 and C2 is in $B$ too. False."
+    ],
+    "concept": "“Has another one” and “has not this one” are different sentences.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$\\sigma$ with ≠ finds a row, it does not exclude a person."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "In $T - B$ everybody has at least one course, and it can only be C1."
+      }
+    ],
+    "blocks": [
+      "ex-only",
+      "ex-neither"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Wrote(author, book)$ has the key $\\{author, book\\}$. Which expression gives the books that both Knuth and Ullman wrote?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth \\wedge author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth \\vee author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth}(Wrote)) \\cap \\pi_{book}(\\sigma_{author = Ullman}(Wrote))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{book}(\\sigma_{author = Knuth}(Wrote) \\cap \\sigma_{author = Ullman}(Wrote))$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The two authors of a book stand in two rows.",
+      "One answer for each author, then the books that are in both.",
+      "In D whole rows are compared, and the author differs in each pair, so nothing is left."
+    ],
+    "concept": "First close the column that differs, then intersect.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$(Knuth, b)$ and $(Ullman, b)$ are different rows."
+      },
+      {
+        "answer": "B",
+        "why": "A book by only one of them is enough here."
+      }
+    ],
+    "blocks": [
+      "trick-rows-or-one",
+      "rule-both"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Task(emp, job)$ is $\\{(1, a), (1, b), (2, a), (3, b), (3, c), (4, c)\\}$ and $Done(emp, job)$ is $\\{(1, a), (2, a), (2, b), (3, b), (3, c)\\}$. $Emp$ holds $1, 2, 3, 4, 5$. How many employees does $Emp - \\pi_{emp}(Task - Done)$ return?",
+    "answer": 3,
+    "solution": [
+      "$Task - Done = \\{(1, b), (4, c)\\}$: tasks that are not done.",
+      "Employees 1 and 4 are taken away.",
+      "2 and 3 are left, and also 5, who has no task and therefore no open one."
+    ],
+    "concept": "Without an entry there is no counterexample.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Employee 5 has no task at all and passes “all tasks done”."
+      },
+      {
+        "answer": 4,
+        "why": "Employee 1 has done $a$ but not $b$, and one open task is enough."
+      }
+    ],
+    "blocks": [
+      "trick-counterexample",
+      "rule-both"
+    ],
+    "source": "nexora"
   }
 ]

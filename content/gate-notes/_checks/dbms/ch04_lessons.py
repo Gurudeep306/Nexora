@@ -1,6 +1,8 @@
 """Chapter 4: what the lessons and figures say, worked out from the definitions of the operators (_lib_ra.py)."""
 from _figs04 import FIGS
-from _lib_ra import ask, differ, of_figure, one
+import random
+
+from _lib_ra import ask, differ, of_figure, one, tables
 
 FIGS.check()
 d = FIGS["sel-fill"]
@@ -50,5 +52,18 @@ db = of_figure(FIGS["div-missing"]["tables"])
 gaps = ask("(π[roll](took) × cs) − took", db=db)
 assert len(ask("π[roll](took) × cs", db=db)) == 18 and len(gaps) == 9 and sorted(sum(g[0] == r for g in gaps) for r in (2, 3, 4, 6)) == [1, 2, 3, 3]
 assert one("took ÷ cs", db=db) == {1, 5} and one(FIGS["div-times"]["ask"][0]["expr"], db=of_figure(FIGS["div-times"]["tables"])) == {1, 5}
+
+# ── writing-queries ─────────────────────────────────────────────────────────
+three = {"student": "roll* name dept", "enrolled": "roll cid", "course": "cid* title dept"}
+for db in (tables(random.Random(i), three) for i in range(300)):
+    want = {(n,) for r_, n, _ in db["student"][1] if any((r_, c) in db["enrolled"][1] for c, t, _ in db["course"][1] if t == 1)}
+    assert ask("π[name](student ⋈ π[roll](enrolled ⋈ σ[title = 1](course)))", db=db) == want
+assert differ("π[name](student ⋈ π[roll](enrolled ⋈ σ[title = 1](course)))", "π[name](student ⋈ enrolled ⋈ σ[title = 1](course))", three)
+assert [len(ask(x["expr"])) for x in FIGS["write-way"]["ask"]] == [4, 1, 3]
+db = of_figure(FIGS["write-not"]["tables"])
+assert [one(x["expr"], db=db) for x in FIGS["write-not"]["ask"]] == [{1, 3}, {3, 4}] and [one(x["expr"], db=db) for x in FIGS["write-both"]["ask"]] == [set(), {1}]
+for db in (tables(random.Random(i), {"I": "firm roll", "O": "firm roll"}) for i in range(300)):
+    want = {(r_,) for _, r_ in db["I"][1] if all((f, r_) in db["O"][1] for f, x in db["I"][1] if x == r_)}
+    assert ask("π[roll](I) − π[roll](I − O)", db=db) == want
 
 print("chapter 4: figures and open examples agree with the definitions")

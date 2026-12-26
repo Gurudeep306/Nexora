@@ -1,0 +1,42 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Two people, one name",
+  "data": {
+    "tables": {
+      "took": {
+        "cols": "roll* name course*",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "C1"
+          ],
+          [
+            1,
+            "Asha",
+            "C2"
+          ],
+          [
+            2,
+            "Ravi",
+            "C1"
+          ],
+          [
+            7,
+            "Ravi",
+            "C2"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "by name",
+        "expr": "π[name](σ[course = 'C1'](took)) ∩ π[name](σ[course = 'C2'](took))",
+        "end": "Ravi is in, and no Ravi took both: these are roll 2 and roll 7."
+      }
+    ]
+  }
+}

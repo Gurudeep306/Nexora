@@ -3089,7 +3089,8 @@
       "pitfalls": [
         "Using $\\sigma_{cno\\ne322}$ instead of set difference."
       ],
-      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required."
+      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required.",
+      "shortcut": "Cross out the “not”: $\\pi_{rollno}(\\sigma_{cno = 322}(REGISTERED\\_FOR))$. Take it from everybody: $\\pi_{rollno}(STUDENTS) - \\dots$\n\n- **Works when:** the candidates come from $STUDENTS$, so that those without any course are in.\n- **Fails when:** you write $\\sigma_{cno \\ne 322}$. It keeps students who have 322 and another course."
     },
     "cse-1994-b-36-b": {
       "approach": "Group STUDENTS by year and take MIN(age) in each group.",

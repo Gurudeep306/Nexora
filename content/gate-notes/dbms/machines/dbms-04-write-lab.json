@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "algebra/lab",
+  "title": "Try your own expression",
+  "hint": "Change one of these, or write your own.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": "student",
+      "enrolled": "enrolled",
+      "course": {
+        "of": "course",
+        "cols": "course_id title dept_id"
+      }
+    },
+    "tries": [
+      "project[name](select[year = 2](student))",
+      "project[title](course join select[roll = 5](enrolled))",
+      "project[roll](student) minus project[roll](enrolled)",
+      "project[roll, course_id](enrolled) divide project[course_id](select[dept_id = 'CS'](course))"
+    ]
+  }
+}

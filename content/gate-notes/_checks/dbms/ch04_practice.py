@@ -98,4 +98,37 @@ for db in (tables(rnd, three) for _ in range(3000)):
 answer("nx-dbms-04-06-q04", choices(**right))
 answer("nx-dbms-04-06-q05", 10 - (10 * 4 - 34))
 
+# ── writing-queries ─────────────────────────────────────────────────────────
+def fits(schemas, sentence, options):
+    """Which options give what the sentence says, on random tables. An option that cannot be worked out does not."""
+    right = dict.fromkeys(options, True)
+    for x in (tables(rnd, schemas) for _ in range(400)):
+        want = {(w,) for w in sentence({k: set(rows) for k, (_, rows) in x.items()})}
+        for o, e in options.items():
+            right[o] &= ask(e, db=x) == want
+    return choices(**right)
+
+
+hospital = {"doctor": "did* name ward", "visit": "did pid", "patient": "pid* name ward"}
+answer("nx-dbms-04-07-q01", fits(hospital, lambda t: {n for d, n, _ in t["doctor"] if any((d, p) in t["visit"] for p, who, _ in t["patient"] if who == 1)}, {
+    "A": "π[name](doctor ⋈ visit ⋈ σ[name = 1](patient))", "B": "π[name](doctor ⋈ π[did](visit ⋈ π[pid](σ[name = 1](patient))))",
+    "C": "π[name](σ[name = 1](doctor ⋈ visit))", "D": "π[name](doctor ⋈ π[did, name](visit ⋈ σ[name = 1](patient)))"})[0])
+shop = {"user": "uid* name", "buys": "uid item"}
+answer("nx-dbms-04-07-q02", fits(shop, lambda t: {u for u, _ in t["user"] if (u, 1) not in t["buys"]}, {
+    "A": "π[uid](σ[item ≠ 1](buys))", "B": "π[uid](buys) − π[uid](σ[item = 1](buys))", "C": "π[uid](user) − π[uid](σ[item = 1](buys))", "D": "π[uid](user) − π[uid](σ[item ≠ 1](buys))"})[0])
+A, B, T, truth = "π[roll](σ[c = 1](k))", "π[roll](σ[c ≠ 1](k))", "π[roll](k)", dict.fromkeys("ABCD", True)
+for x in (tables(rnd, {"k": "roll c"}) for _ in range(300)):
+    has = {}
+    for r_, c in x["k"][1]:
+        has.setdefault(r_, set()).add(c)
+    truth["A"] &= ask(f"{A} − {B}", db=x) == {(r_,) for r_, c in has.items() if c == {1}}
+    truth["B"] &= ask(f"{T} − {B}", db=x) == ask(f"{A} − {B}", db=x)
+    truth["C"] &= ask(f"{T} − {A}", db=x) == {(r_,) for r_, c in has.items() if 1 not in c}
+    truth["D"] &= ask(B, db=x) == {(r_,) for r_, c in has.items() if 1 not in c}
+answer("nx-dbms-04-07-q03", choices(**truth))
+answer("nx-dbms-04-07-q04", fits({"W": "a b"}, lambda t: {b for _, b in t["W"] if {(1, b), (2, b)} <= t["W"]}, {
+    "A": "π[b](σ[a = 1 ∧ a = 2](W))", "B": "π[b](σ[a = 1 ∨ a = 2](W))", "C": "π[b](σ[a = 1](W)) ∩ π[b](σ[a = 2](W))", "D": "π[b](σ[a = 1](W) ∩ σ[a = 2](W))"})[0])
+answer("nx-dbms-04-07-q05", len(ask("Emp − π[emp](Task − Done)", Emp=("emp", [(i,) for i in range(1, 6)]), Task=("emp job", [(1, "a"), (1, "b"), (2, "a"), (3, "b"), (3, "c"), (4, "c")]),
+    Done=("emp job", [(1, "a"), (2, "a"), (2, "b"), (3, "b"), (3, "c")]))))
+
 all_answered("nx-dbms-04-")

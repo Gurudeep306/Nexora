@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Three tables that share everything",
+  "data": {
+    "tables": {
+      "visits": {
+        "cols": "who hotel",
+        "rows": [
+          [
+            "Asha",
+            "h1"
+          ],
+          [
+            "Ravi",
+            "h2"
+          ]
+        ]
+      },
+      "serves": {
+        "cols": "hotel snack",
+        "rows": [
+          [
+            "h1",
+            "dosa"
+          ],
+          [
+            "h2",
+            "idli"
+          ]
+        ]
+      },
+      "likes": {
+        "cols": "who snack",
+        "rows": [
+          [
+            "Asha",
+            "dosa"
+          ],
+          [
+            "Ravi",
+            "dosa"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "happy",
+        "expr": "π[who](visits ⋈ serves ⋈ likes)",
+        "end": "Ravi goes to h2, which has no dosa."
+      }
+    ]
+  }
+}

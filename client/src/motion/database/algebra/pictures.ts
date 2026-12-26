@@ -156,12 +156,17 @@ export const pictures = {
       })
       const top = run(parse(q.expr), base)
       const n = db(q.name)
-      n.step('The tables and what joins them', 'An arrow means that two tables share a column. Only along these arrows can one row find the other.', [map(0)])
-      n.step(`Wanted: ${wc}`, `The answer shows ${wc}, and that column stands in ${wt}. This will be the π at the top.`, [map(1)])
-      n.step(`Given: ${q.test}`, `The condition is about ${q.where}. This will be the σ at the bottom.`, [map(2)])
-      n.step(path.length > 1 ? `The way: ${path.join(', ')}` : 'No way to go', path.length > 1 ? `Each arrow on the way is one join: ${path.length - 1}. Tables off the way are not needed.` : 'Both are in one table, so no join is needed.', [map(3)], { result: count(path.length - 1, 'join') })
-      n.step('The way becomes the expression', 'Condition at the bottom, one join for each arrow, the wanted column at the top.', [map(4), tree('tree', top, { note: (r) => (r.e.op === 'table' ? undefined : count(r.out.rows.length)), beside: true })], { result: count(top.out.rows.length) })
-      n.step('The answer', `${count(top.out.rows.length)}. Projection has removed the copies.`, [{ id: 'ans', kind: 'relations', tables: [sheet('out', 'the answer', top.out, { rows: Object.fromEntries(top.out.rows.map((r) => [r.id, 'done'])) })] }, tree('tree', top, { note: (r) => (r.e.op === 'table' ? undefined : count(r.out.rows.length)), beside: true })], { result: count(top.out.rows.length) })
+      // The parts of the expression light up as they are found; the numbers come when all of it stands.
+      const plan = (k: number) => tree('tree', top, {
+        note: k === 4 ? (r) => (r.e.op === 'table' ? undefined : count(r.out.rows.length)) : undefined, beside: true,
+        tone: (r) => (r === top ? (k === 1 ? 'now' : k > 1 ? 'done' : undefined) : r.e.op === 'σ' ? (k === 2 ? 'now' : k > 2 ? 'done' : undefined) : r.kids.length > 1 ? (k === 3 ? 'now' : k > 3 ? 'done' : undefined) : undefined),
+      })
+      const at = (k: number): AnyPanel[] => [map(k), plan(k)]
+      n.step('The tables and the expression', 'An arrow means that two tables share a column. Only along these arrows can one row find the other. The tree is what we are after.', at(0))
+      n.step(`Shown: ${wc}`, `The answer shows ${wc}, and that column stands in ${wt}. This is the π at the top.`, at(1))
+      n.step(`Known: ${q.test}`, `The condition is about ${q.where}. This is the σ at the bottom.`, at(2))
+      n.step(path.length > 1 ? `The way: ${path.join(', ')}` : 'No way to go', path.length > 1 ? `Each arrow on the way is one join: ${path.length - 1}. Tables off the way are not needed.` : 'Both are in one table, so no join is needed.', at(3), { result: count(path.length - 1, 'join') })
+      n.step('Now let it run', `From the bottom to the top. ${count(top.out.rows.length)} in the answer, and π has removed the copies.`, at(4), { result: list(top.out.rows.map((r) => r.cells.map(text).join(', '))) })
       return n.done()
     },
   }),

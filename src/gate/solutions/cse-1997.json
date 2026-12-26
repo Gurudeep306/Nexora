@@ -5206,7 +5206,8 @@
       "pitfalls": [
         "Using natural join ⋈ — it is not in the allowed operator set {σ, π, ×, ∪, −}."
       ],
-      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result."
+      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result.",
+      "shortcut": "Clause by clause: FROM is $\\times$, WHERE is $\\sigma$, SELECT is $\\pi$. $\\pi_{eno}(\\sigma_{EMP.eno = INVOLVED.eno \\wedge pno = 3}(EMP \\times INVOLVED))$.\n\n- **Works when:** the query is a plain SELECT, FROM, WHERE.\n- **Fails when:** SQL is asked for the exact rows: it keeps copies without DISTINCT, and $\\pi$ does not. Here an employee stands once per project, so there are none."
     },
     "cse-1997-b-76-b-i": {
       "approach": "Recognise the standard division pattern: (all employees × all projects) − actual pairs gives the missing pairs; employees with a missing pair are removed.",

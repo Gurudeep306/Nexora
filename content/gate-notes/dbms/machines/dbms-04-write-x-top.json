@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Somebody with more than 90",
+  "data": {
+    "tables": {
+      "stud": {
+        "of": "student",
+        "cols": "roll name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "7"
+        ]
+      },
+      "took": {
+        "cols": "roll* cid* marks",
+        "rows": [
+          [
+            1,
+            "C1",
+            88
+          ],
+          [
+            1,
+            "C3",
+            91
+          ],
+          [
+            2,
+            "C1",
+            64
+          ],
+          [
+            3,
+            "C4",
+            95
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "over 90",
+        "expr": "π[name](stud ⋈ σ[marks > 90](took))"
+      }
+    ]
+  }
+}
