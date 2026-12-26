@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A pair needs two rows",
+  "hint": "Only a column of colour is asked for. Still nothing comes out.",
+  "data": {
+    "setup": "CREATE TABLE colour (name text);\nCREATE TABLE size (size text);\nINSERT INTO colour VALUES ('white'), ('blue'), ('black');\n",
+    "sql": "SELECT colour.name\nFROM colour, size"
+  }
+}

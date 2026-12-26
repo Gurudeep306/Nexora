@@ -5002,6 +5002,7 @@
           "body": "In a real database system names with a hyphen must be put in double quotes, as in `E.\"Employee-name\"`. Otherwise the hyphen is read as a minus."
         }
       ],
+      "shortcut": "Underline what is asked for and what is tested, and write its table beside each: name and salary in EMP, location in DEPT. Two tables need one joining equality.\n\n- **Works when:** each fact stands in one table and the tables share a key.\n- **Fails when:** the question says “no”, “only” or “every”. One row cannot prove these, so a join and a WHERE are not enough.",
       "answer": {
         "value": "SELECT E.Employee-name FROM EMP E, DEPT D WHERE E.Dept-no = D.Dept-no AND D.Location = 'Calcutta' AND E.Salary > 50000;",
         "matchesKey": true

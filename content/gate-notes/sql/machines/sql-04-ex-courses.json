@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Courses with their teachers",
+  "hint": "Robotics has NULL in place of a teacher.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id"
+  }
+}

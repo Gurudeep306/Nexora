@@ -21,6 +21,8 @@ const TYPES = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".wasm": "application/wasm",
+  // PostgreSQL's files for the SQL editor (6 MB plain, 1.3 MB compressed).
+  ".data": "application/octet-stream",
 };
 
 /** Does this Accept-Encoding take Brotli? ("br;q=0" says no.) */

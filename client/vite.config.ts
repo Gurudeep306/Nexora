@@ -112,6 +112,9 @@ export default defineConfig(({ mode }) => ({
       '/socket.io': { target: 'http://localhost:3000', ws: true },
     },
   },
+  // PGlite finds its .wasm beside its own file; bundled ahead of time in dev it would look in the wrong place.
+  optimizeDeps: { exclude: ['@electric-sql/pglite'] },
+  worker: { format: 'es' },
   build: {
     outDir: 'dist',
     sourcemap: false,

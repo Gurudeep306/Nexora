@@ -3,7 +3,7 @@
   The part of the Theory of Computation benchmark a program can measure
   (docs/gate/toc/BENCHMARK.md). Every lesson of every chapter is held to the
   same numbers; the rest of the benchmark is read by a person. Compiler Design
-  (docs/gate/cd/BENCHMARK.md) is held to them too.
+  (docs/gate/cd/BENCHMARK.md) and SQL (docs/gate/notes-pipeline/sql.md) are held to them too.
 
     node scripts/gate-notes/toc-benchmark.mjs            # every toc lesson
     node scripts/gate-notes/toc-benchmark.mjs 06         # one chapter
@@ -38,6 +38,8 @@ export const LIMITS = {
   /** Practice questions in a lesson. */
   practice: 5,
 }
+/** Problems solved by writing a query (:::solve) in every lesson of a subject that has the editor. */
+export const SOLVES = { sql: 4 }
 /** A chapter that follows the teaching flow (docs/teaching/FLOW.md, `flow` in its _meta.json) has room to explain. Its opening blocks are counted by flow-check.mjs. */
 export const FLOW_LIMITS = { ...LIMITS, lesson: 2400, section: 320 }
 const OPENING = /^(:{3,})(?:why|terms|world)\{.*\}\n[^]*?^\1$/gm
@@ -62,7 +64,7 @@ export function trickProblems(text, labels, limit) {
 }
 
 /** What is below the benchmark in one lesson ([] when nothing is). `years` gives the year of a past question, `shortcuts` the trick in its solution. */
-export function lessonProblems(source, { practice = [], years = {}, shortcuts, flow = false } = {}) {
+export function lessonProblems(source, { practice = [], years = {}, shortcuts, flow = false, solves = 0 } = {}) {
   const max = flow ? FLOW_LIMITS : LIMITS
   const out = []
   const body = source.split(/^---$/m).slice(2).join('---')
@@ -133,6 +135,9 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, f
   for (const e of body.matchAll(/^:{3,}step\{(.*)\}$/gm)) if (!attr(e[0], 'why')) out.push('a step of a worked example has no why="…"')
   if (/^:{3,}step\s*$/m.test(body)) out.push('a step of a worked example has no why="…"')
 
+  const written = body.match(/^:{3,}solve\{/gm)?.length ?? 0
+  if (written < solves) out.push(`${written} problems to solve by writing a query (:::solve); at least ${solves} are needed`)
+
   const sum = /^(:{3,})summary\{.*\}\n([^]*?)^\1$/m.exec(body)?.[2]
   if (!sum) out.push('no :::summary at the end')
   else if ((sum.match(/^- /gm) ?? []).length > LIMITS.summary) out.push(`the summary has more than ${LIMITS.summary} lines`)
@@ -156,7 +161,7 @@ export function checkCourse(root = ROOT, only = '', subject = 'toc') {
     const flow = fs.existsSync(metaFile) && JSON.parse(fs.readFileSync(metaFile, 'utf8')).flow === true
     for (const f of fs.readdirSync(path.join(dir, ch)).filter((x) => /^\d\d-.*\.md$/.test(x)).sort()) {
       const practice = all.filter((q) => q.id.startsWith(`nx-${subject}-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
-      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, flow }) })
+      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, flow, solves: SOLVES[subject] }) })
     }
   }
   return out

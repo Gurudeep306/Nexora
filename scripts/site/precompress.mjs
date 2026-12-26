@@ -4,8 +4,8 @@
 
     node scripts/site/precompress.mjs [client/dist]
 
-  Writes <file>.br next to every script, stylesheet, JSON, SVG and WebAssembly
-  file in dist/assets that is worth it; src/static-assets.js sends them. The
+  Writes <file>.br next to every script, stylesheet, JSON, SVG, WebAssembly
+  and data file in dist/assets that is worth it; src/static-assets.js sends them. The
   deploy runs it after the build, so the small server never compresses a file
   for each visitor. Safe to run again: files already done are skipped.
 */
@@ -24,7 +24,7 @@ export async function precompress(dist) {
   const dir = join(dist, 'assets')
   const names = await readdir(dir)
   const have = new Set(names)
-  const todo = names.filter((n) => /\.(m?js|css|json|svg|wasm)$/.test(n) && !have.has(`${n}.br`))
+  const todo = names.filter((n) => /\.(m?js|css|json|svg|wasm|data)$/.test(n) && !have.has(`${n}.br`))
   const sum = { files: 0, from: 0, to: 0 }
   const worker = async () => {
     for (let n = todo.pop(); n; n = todo.pop()) {
@@ -35,7 +35,7 @@ export async function precompress(dist) {
           [z.BROTLI_PARAM_QUALITY]: raw.length > HUGE ? 9 : 11,
           [z.BROTLI_PARAM_LGWIN]: 22,
           [z.BROTLI_PARAM_SIZE_HINT]: raw.length,
-          [z.BROTLI_PARAM_MODE]: n.endsWith('.wasm') ? z.BROTLI_MODE_GENERIC : z.BROTLI_MODE_TEXT,
+          [z.BROTLI_PARAM_MODE]: /\.(wasm|data)$/.test(n) ? z.BROTLI_MODE_GENERIC : z.BROTLI_MODE_TEXT,
         },
       })
       if (small.length >= raw.length * 0.95) continue

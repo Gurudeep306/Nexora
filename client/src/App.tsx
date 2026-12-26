@@ -94,6 +94,7 @@ const EngineeringPage = pageLazy(pageLoaders.EngineeringPage)
 const NotesFontsPage = pageLazy(pageLoaders.NotesFontsPage)
 const SocialPage = pageLazy(pageLoaders.SocialPage)
 const MessagesPage = pageLazy(pageLoaders.MessagesPage)
+const SqlEditorPage = pageLazy(pageLoaders.SqlEditorPage)
 const ExplorePage = pageLazy(pageLoaders.ExplorePage)
 const JobsFeedPage = pageLazy(pageLoaders.JobsFeedPage)
 const JobPage = pageLazy(pageLoaders.JobPage)
@@ -420,6 +421,7 @@ const router = createBrowserRouter(
         <Route path="/gate/cbt/:paperId" element={<GateCbtPage />} />
         <Route path="/social" element={<SocialPage />} />
         <Route path="/messages" element={<MessagesPage />} />
+        <Route path="/learn/sql-editor" element={<SqlEditorPage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/jobs" element={<JobsFeedPage />} />
         <Route path="/jobs/psu" element={<Navigate to="/jobs?kind=psu,govt" replace />} />

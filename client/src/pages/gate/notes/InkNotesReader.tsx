@@ -75,8 +75,8 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const focus = useFocusMode(prose, lesson.id)
 
   const ctx = useMemo<NotesContext>(
-    () => ({ subject, lessonId: lesson.id, practice: data.practice, viz: data.viz, machines: data.machines, strings: data.strings, patterns: data.patterns, regex: data.regex, pyqTopics: lesson.pyq_topics, pyqLinks: lesson.pyqLinks, concepts: conceptTitles(lesson) }),
-    [subject, lesson, data.practice, data.viz, data.machines, data.strings, data.patterns, data.regex],
+    () => ({ subject, lessonId: lesson.id, practice: data.practice, solves: data.solves, viz: data.viz, machines: data.machines, strings: data.strings, patterns: data.patterns, regex: data.regex, pyqTopics: lesson.pyq_topics, pyqLinks: lesson.pyqLinks, concepts: conceptTitles(lesson) }),
+    [subject, lesson, data.practice, data.solves, data.viz, data.machines, data.strings, data.patterns, data.regex],
   )
 
   // Reading position → the top line, time left and the saved place.
@@ -104,7 +104,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   const figures = lesson.viz.length + (lesson.machines?.length ?? 0) + (lesson.strings?.length ?? 0) + (lesson.patterns?.length ?? 0) + (lesson.regex?.length ?? 0)
 
   // Done is earned: read to the end and answer the lesson's checks (the server decides).
-  const checkIds = Object.keys(data.practice)
+  const checkIds = [...Object.keys(data.practice), ...Object.keys(data.solves ?? {})]
   const answered = (p.checked ?? []).filter((q) => checkIds.includes(q)).length
 
   // Words in the lesson, counted once it is drawn (for time left).
@@ -195,7 +195,7 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
           </>
         }
         title={lesson.title}
-        meta={{ minutes: lesson.est_minutes, checks: lesson.practice.length, figures, past: pyqCount }}
+        meta={{ minutes: lesson.est_minutes, checks: lesson.practice.length + (lesson.solves?.length ?? 0), figures, past: pyqCount }}
         difficulty={LEVEL[lesson.difficulty as keyof typeof LEVEL]}
         before={lesson.prerequisites.map((pr) => ({ to: NOTES_ROUTES.lesson(pr.subject, pr.id), title: pr.title }))}
         tools={tools}

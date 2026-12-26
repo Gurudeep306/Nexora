@@ -1,0 +1,220 @@
+[
+ {
+  "id": "nx-sql-04-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`emp` has 12 rows and 4 columns. `dept` has 5 rows and 3 columns, and one column name is the same in both. How many **values** (rows × columns) does `SELECT * FROM emp, dept` print?",
+  "answer": 420,
+  "solution": [
+   "Rows: $12 \\times 5 = 60$, because no condition is written.",
+   "Columns: $4 + 3 = 7$. The common name is printed twice, since a comma merges nothing.",
+   "$60 \\times 7 = 420$."
+  ],
+  "concept": "A cross product multiplies rows and adds columns.",
+  "common_wrong": [
+   {
+    "answer": 360,
+    "why": "That merges the common column. Only `NATURAL JOIN` and `USING` do that."
+   }
+  ],
+  "blocks": [
+   "fig-cross",
+   "trick-multiply"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`p` and `q` both have rows. For which changes is the answer of `SELECT p.a FROM p, q` **certainly** empty?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All rows of `q` are deleted"
+   },
+   {
+    "l": "B",
+    "t": "Every value of `p.a` becomes `NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`p` and `q` have no value in common"
+   },
+   {
+    "l": "D",
+    "t": "All rows of `p` are deleted"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "The answer has (rows of `p`) × (rows of `q`) rows. It is empty exactly when one of the tables is empty.",
+   "(A) and (D) make the product 0. In (B) the rows are still paired: a `NULL` is a value to print, not a missing row. In (C) no pair is lost, since nothing is compared."
+  ],
+  "concept": "An empty table empties a cross product, a NULL does not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`NULL` matters only when it is compared. Without a condition nothing is compared."
+   }
+  ],
+  "blocks": [
+   "ex-empty",
+   "fig-cross"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`course.teacher_id` is a foreign key to `teacher`. Which rows can be **missing** in the answer of `course JOIN teacher ON course.teacher_id = teacher.teacher_id`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A course without a teacher"
+   },
+   {
+    "l": "B",
+    "t": "A teacher with two courses"
+   },
+   {
+    "l": "C",
+    "t": "A teacher without a course"
+   },
+   {
+    "l": "D",
+    "t": "Two courses with one teacher"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A course whose `teacher_id` is `NULL` has no partner. A teacher who gives no course has no partner either.",
+   "A teacher with two courses is in two pairs, so the row is repeated, not lost. Courses that share a teacher are each in one pair."
+  ],
+  "concept": "An inner join loses the rows without a partner, on both sides.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A row with two partners comes twice. It is never dropped."
+   }
+  ],
+  "blocks": [
+   "fig-on",
+   "ex-courses"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-01-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`emp(eid, did, salary)`, `dept(did, city)`. There are 3 departments in Pune. What does this query print?\n\n```sql\nSELECT e.eid FROM emp e, dept d\nWHERE d.city = 'Pune' AND e.salary > 50000\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Employees in Pune above 50000, once each"
+   },
+   {
+    "l": "B",
+    "t": "Employees in Pune above 50000, three times each"
+   },
+   {
+    "l": "C",
+    "t": "All employees above 50000, three times each"
+   },
+   {
+    "l": "D",
+    "t": "An error, because the join condition is missing"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Nothing connects `e.did` with `d.did`, so each employee meets each department.",
+   "The filters leave the employees above 50000 and the 3 departments in Pune. Every such employee meets all 3."
+  ],
+  "concept": "Without the bridge, filters on two tables do not belong to each other.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That needs `e.did = d.did`. The query never asks where the employee works."
+   }
+  ],
+  "blocks": [
+   "ex-forgotten",
+   "trick-bridge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`r.x` holds 1, 2, 2, 3, 3, 3 and `s.x` holds 2, 3, 3, 4, NULL. How many rows has `r JOIN s ON r.x = s.x`?",
+  "answer": 8,
+  "solution": [
+   "Tally: 1 gives $1 \\cdot 0$, 2 gives $2 \\cdot 1 = 2$, 3 gives $3 \\cdot 2 = 6$, 4 gives $0 \\cdot 1$. `NULL` never fits.",
+   "$2 + 6 = 8$."
+  ],
+  "concept": "For each value, left times right, then add.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That counts the rows of `r` that have a partner. Each 3 has two partners and comes twice."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-tally"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`orders(oid, cid, amount)` has 1000 rows. `cid` is `NOT NULL` and a foreign key to `customer(cid)`, the key of a table with 300 rows. How many rows has `orders JOIN customer USING (cid)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "300"
+   },
+   {
+    "l": "B",
+    "t": "1000"
+   },
+   {
+    "l": "C",
+    "t": "Between 300 and 1000"
+   },
+   {
+    "l": "D",
+    "t": "Between 0 and 300000"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`cid` is the key of `customer`, so an order has at most one partner.",
+   "`cid` is never `NULL` and must name an existing customer, so it has at least one.",
+   "Exactly one partner each: 1000 rows."
+  ],
+  "concept": "Foreign key NOT NULL joined to its key: exactly the rows of the referring table.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A customer may have no order. That customer adds no row, and an order needs only its own customer."
+   }
+  ],
+  "blocks": [
+   "ex-bounds",
+   "ex-key"
+  ],
+  "source": "nexora"
+ }
+]

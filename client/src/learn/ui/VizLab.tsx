@@ -71,9 +71,14 @@ export default function VizLab() {
   return <AlgoLab q={q} />
 }
 
-/** A figure file; a big scene of the networks course brings its acts, as the notes build does. */
+/** A figure file; a big scene of the networks course brings its acts, and an SQL figure its answers, as the notes build does. */
 async function whole(key: string): Promise<FigureSpec> {
   const spec = (await MACHINES[key]()) as FigureSpec
+  if (spec.kind === 'sql') {
+    const [{ dataset }, { answerFigure }] = await Promise.all([import('@/sql/data'), import('@/sql/client')])
+    const asked = spec.data ?? {}
+    return { ...spec, data: { ...asked, ...(await answerFigure(asked, asked.db ? (await dataset(asked.db)).sql : '')) } }
+  }
   if (spec.kind !== 'network' || !spec.acts) return spec
   const scenes = await Promise.all(spec.acts.map((a) => MACHINES[key.replace(/[^/]+$/, `${a}.json`)]?.()))
   return { ...spec, scenes: scenes.filter(Boolean) as NetworkFigure[] }

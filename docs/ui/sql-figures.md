@@ -1,0 +1,149 @@
+# SQL in lessons: figures, live queries, checked problems
+
+**Nobody types a result.** You write the question; PostgreSQL 19 writes the answer while the notes are built. The same
+PostgreSQL (PGlite, Apache-2.0) runs in the reader's browser, so what a lesson shows is what the reader gets.
+
+| You want | You write | Section |
+|---|---|---|
+| A query shown step by step | a figure with `lens/steps` | 2 |
+| A story on tables: a first idea, a mistake, arrows between rows | a figure with `story/tell` | 3 |
+| Two queries that look alike | a figure with `compare/two` | 4 |
+| Statements that change tables, or fail | a figure with `change/script` | 5 |
+| A query in the text with its result, to change and run | `:::sql` | 7 |
+| A problem the reader solves by writing SQL | `:::solve` and `problems.json` | 8 |
+
+The lesson to copy from: `content/gate-notes/sql/04-joining-tables/` and its figures `sql/machines/sql-04-*.json`.
+
+## 1. The tables
+
+`"db"` names a file of `client/src/sql/data/`:
+
+| Name | Holds | Good for |
+|---|---|---|
+| `college` | department, teacher, student, course, enrolled, prereq | lessons of chapters 1 to 6, and the DBMS course |
+| `company` | dept, emp, project, works_on | managers, equal salaries, interview questions |
+| `shop` | customer, product, orders, item | dates, money, running totals |
+| `empty` | nothing | tables of your own, made in `setup` |
+
+- Some facts are missing on purpose: Zoya has no department, Chemistry has no student, Robotics has no teacher.
+- **`setup`** is SQL that runs after the tables are loaded. Make small tables of your own there, or add the awkward row.
+- **A new file in `data/` or a changed row belongs to the base**: every figure of the course depends on these rows. Ask.
+
+## 2. A query, step by step: `lens/steps`
+
+```json
+{ "kind": "sql", "view": "lens/steps", "title": "Each student finds one department",
+  "hint": "Zoya has no department. She is not in the answer.",
+  "data": { "db": "college", "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id" } }
+```
+
+- This is all. The query is taken apart, PostgreSQL answers each stage, and the steps, lines, groups, ticks and sentences are made from that.
+- It draws: CTEs, recursion round by round, every join, `USING`, subqueries (once, or once for each row), `WHERE` with yes, no and unknown, groups,
+  `HAVING`, windows with the frame of one row, `SELECT`, `DISTINCT`, `ORDER BY`, `LIMIT`, and `UNION`, `INTERSECT`, `EXCEPT`.
+- `"rows": 6` in `data` shows fewer rows of a long table.
+- The reader gets the same drawing for any own query, with the button **How it runs**.
+- **Choose the query so that the point of the lesson is visible in few rows**: 3 to 8 rows, at most 5 columns.
+- **When not to use it:** when the reader should first see the idea without SQL. Then tell a story.
+
+## 3. A story on tables: `story/tell`
+
+```json
+{ "kind": "sql", "view": "story/tell", "title": "The building of Asha, found by hand",
+  "data": {
+    "db": "college",
+    "asks": { "student": "SELECT roll, name, dept_id FROM student WHERE roll <= 3 ORDER BY roll",
+              "department": "SELECT dept_id, building FROM department ORDER BY dept_id" },
+    "steps": [
+      { "title": "Two lists, and one question", "text": "Where does Asha sit?", "show": [{ "of": "student", "lit": { "1": "now" } }, "department"] },
+      { "title": "Find the row with the same value", "text": "The row CS holds the building.", "result": "Asha sits in Block A",
+        "show": [{ "of": "student", "lit": { "1.dept_id": "now" } }, { "of": "department", "lit": { "CS": "now" } }],
+        "links": [["student:1", "department:CS"]] } ] } }
+```
+
+- **`asks`**: queries by name. Always `ORDER BY`, so that the rows cannot change places.
+- **`steps`**: `title`, `text`, `show`; when useful `result`, `sql` (a statement beside the tables), `lit` (pieces of that statement; `"id#2"` is the second place), `links`.
+- **`show`**: a name, or `{ "of": name, … }` with `as` (its id on the stage), `name` (over the table; `""` for none), `cols`, `soft` (columns that may go on a phone),
+  `rows`, `lit` (a row `"1"`, a column `"building"`, a cell `"1.dept_id"`), `marks` (`{"1": "yes"}`), `at` (after which statement of `script`).
+- **A row's name** is its value in the first column; say `"keys": { "enrolled": ["roll", "course_id"] }` when that is not enough. A table with the same `as` on two steps keeps its rows: they glide.
+- Tones: `now` (this step), `seen`, `done`, `bad`, `gone`. One `now` idea a step.
+- For tables that change, write `script` (statements) and `watch` (queries asked after each).
+
+## 4. Two queries side by side: `compare/two`
+
+```json
+{ "kind": "sql", "view": "compare/two", "title": "With the bridge, and without it",
+  "data": { "db": "college", "names": ["With the bridge", "Without it"],
+            "asks": { "a": "SELECT …", "b": "SELECT …" },
+            "lit": [["s.dept_id = d.dept_id"], ["d.building = 'Block A'"]],
+            "say": ["About the first.", "About the second.", "About the difference."] } }
+```
+
+Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` shows other queries of `asks` before.
+
+## 5. Statements that change tables: `change/script`
+
+```json
+{ "kind": "sql", "view": "change/script", "title": "The parent goes, and its children",
+  "data": { "db": "empty", "setup": "CREATE TABLE …; INSERT …;",
+            "script": ["DELETE FROM dept WHERE id = 1"], "watch": { "dept": "TABLE dept", "emp": "SELECT * FROM emp ORDER BY id" },
+            "start": "Two departments and three people.", "say": [["The department goes", "CASCADE takes its people with it."]] } }
+```
+
+New rows and changed cells are lit, rows that go turn grey once, and an error stands there in PostgreSQL's words.
+
+## 6. A view of your own
+
+When none of the four fits (an index as a tree, two sessions side by side, a calendar), write a view in **your part's file**
+`client/src/motion/sql/views/<part>.ts`; all of them are registered already. The best model is `views/compare.ts`.
+
+- A view is a function from the figure's `data` to steps. `f.step(title, reason, panels, { result })`. The shell draws, times and folds.
+- Panels: `sql` and `rel` (`motion/sql/panels.ts`), and every panel of the networks course: `table`, `map`, `time`, `states`, `plot`, `lanes`, `formula` … (`motion/network/picture.ts`,
+  [`network-figures.md`](network-figures.md)). `beside: true` puts a panel at the right when there is room. For a tree or a graph a view may return a
+  recording of Nexora Motion instead (`m.tree`, `m.graph`), as the views in `motion/compiler/views/` do.
+- `controls` and `tasks` let the reader change something: see the network views.
+- Ask PostgreSQL through `asks`, `sql` or `script` and read `got`, `trace`, `states`. **Never write a result into the file.**
+- Whatever has the same id on two steps moves; a cell with `from` comes out of another one.
+
+**Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
+on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
+
+**Look at it:** `npm run client:dev`, then `/viz-lab?machine=sql/sql-05` (every figure whose name you give). At 1280 and at 360 px, light and dark, every step.
+
+## 7. A live query: `:::sql`
+
+````
+:::sql{#sql-first db="college" title="Each student with the building"}
+```sql
+SELECT s.name, d.building
+FROM student s
+JOIN department d ON d.dept_id = s.dept_id;
+```
+:::
+````
+
+- The result stands under it at once, without loading anything. **Change it and run it** opens the editor there.
+- `guess="How many rows?"` hides the result until the reader has thought. Use it often.
+- `expect="error"` for a statement that must fail; the build demands the error. A block ` ```setup ` before the query makes your own tables.
+- The answer must be the same each time: an `ORDER BY` where the order matters, no `now()`, no `random()`. The build runs it twice.
+
+## 8. A problem to solve: `:::solve`
+
+In the lesson: `:::solve{id="nx-sql-04-01-s01" view="row" depth="quick"}`. In the chapter's `problems.json`:
+
+| Field | What |
+|---|---|
+| `id` | `nx-sql-CC-LL-sNN` |
+| `title`, `level`, `tags` | `easy`, `medium` or `hard` |
+| `db`, `setup` | the tables |
+| `ask` | the question, with every column name it wants. Say what happens with ties, `NULL` and repeated rows |
+| `start` | text in the editor at the beginning, if any |
+| `hints` | from a nudge to nearly the answer |
+| `solutions` | `sql`, `name`, `note`. Two different ways where there are two |
+| `wrong` | **mistakes people really make**, each with its `why`. The reader who makes it reads this sentence |
+| `cases` | hidden tables: `name` and the `sql` that changes the rows. An empty table, a tie, a `NULL`, a group without rows |
+| `ordered` | `true` only when the question asks for an order |
+| `probe` | for `INSERT`, `UPDATE`, `CREATE …`: the query that reads what the answer left |
+| `uses`, `avoid` | words the question asks for or forbids (“without a window function”) |
+
+**The build proves it:** every solution passes every case, every wrong answer fails one, and no two wrong answers are confused. If a wrong answer is
+accepted, the cases are too weak: add one. Answers are compared as bags of rows; column names do not matter, their number and order do.

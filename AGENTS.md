@@ -808,6 +808,11 @@ from a range, since test files run in parallel and a clash fails the run.
   ledger `docs/gate/cn/formulas/NN.json` with its derivation and a worked example (`_checks/cn/formulas.py`). `:::formulas{#id}` and
   `:::tricks{#id}` draw the sheets of a whole subject from the lessons, so nothing is typed twice. The last chapter's
   scene runs the whole syllabus as 23 acts on one network; the course home's map is view `course/map` (step = chapter number).
+- **SQL course and editor** (`content/gate-notes/sql/`; being written, hidden until all parts are in). Job book and parts
+  `docs/gate/notes-pipeline/sql.md`, outline `docs/gate/sql/OUTLINE.md`, figures, live queries and problems `docs/ui/sql-figures.md`.
+  **Never type a result**: PostgreSQL (PGlite, in `client/src/sql/`) answers every figure (`kind: "sql"`), every `:::sql` query and every problem
+  (`problems.json`, shown with `:::solve`) while the notes are built (`scripts/gate-notes/sql.mjs`), and proves that each solution passes and each
+  listed wrong answer fails. The same database runs in the reader's browser (`/learn/sql-editor`); “How it runs” (`motion/sql/lens.ts`) draws any SELECT.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

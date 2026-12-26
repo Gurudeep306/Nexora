@@ -2576,6 +2576,7 @@
           "body": "Option (A)."
         }
       ],
+      "shortcut": "Try the smallest tables that could break it: an empty $s$, and an $r$ with one row written twice. Each option that allows one of the two is out.\n\n- **Works when:** the question asks when two results are always equal, and the options are conditions on the tables.\n- **Fails when:** NULLs or a WHERE decide the result. Then these two tables are not enough, and a table with a NULL must be tried as well.",
       "answer": {
         "value": "r has no duplicates and s is non-empty",
         "choice": [
